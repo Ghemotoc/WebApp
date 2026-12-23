@@ -28,6 +28,8 @@
  * name; it replaced the Messages icon and the bell of S1-E7-01 and CALM-2.
  * Investor numbers (S1-E15-04): ActiveMinutesCounter says "here" once a minute while someone is
  * signed in, for the day's totals; it draws nothing.
+ * Time zone (S1-E7-04): TimeZoneKeeper keeps the signed-in member's device zone, so quiet hours
+ * follow their own clock; it draws nothing.
  * The join prompt for visitors (board A19): LazyJoinPromptHost loads it only for a visitor who
  * isn't logged in, after the page.
  * The offer banner (board A10c, PLANS-1): OfferBanner draws a slim lilac strip above the header
@@ -85,6 +87,7 @@ import { usePendingPictureRetry } from '@/features/pictures/hooks/usePictures';
 import { NoticeStrip } from '@/features/website/components/NoticeStrip';
 import { DesktopOnlyGate } from '@/features/trial/components/DesktopOnlyGate';
 import { TrialFeedback } from '@/features/trial/components/TrialFeedback';
+import { TimeZoneKeeper } from '@/features/time-zone/components/TimeZoneKeeper';
 
 import { PageGates } from './PageGates';
 import { FocusHeader } from './FocusHeader';
@@ -172,6 +175,24 @@ function useShellHeader(ownership: PageHeaderOwnership) {
 }
 
 /**
+ * The small parts that keep something up to date for a signed-in member and draw nothing.
+ *
+ * @returns the three parts, once for the whole site
+ */
+function SignedInKeepers() {
+  return (
+    <>
+      {/* "Show when I'm online": a beat a minute, only while switched on (S1-E13-01). */}
+      <PresenceHeartbeat />
+      {/* The minutes a member is active, for the investor numbers' totals. */}
+      <ActiveMinutesCounter />
+      {/* The member's time zone, for quiet hours (S1-E7-04). */}
+      <TimeZoneKeeper />
+    </>
+  );
+}
+
+/**
  * Renders the frame and the current page inside it.
  *
  * @returns the whole page layout
@@ -238,9 +259,7 @@ export function AppLayout() {
             </FooterAboutContext.Provider>
           </PageHeaderContext.Provider>
         </main>
-        {/* "Show when I'm online": a beat a minute, only while switched on (S1-E13-01). */}
-        <PresenceHeartbeat />
-        <ActiveMinutesCounter />
+        <SignedInKeepers />
         <LazyJoinPromptHost />
         {/* On a story's pages the footer starts with the story statement (CALM-9s); on the
             others with the page's own summary (FOOTER-SEO-1). */}

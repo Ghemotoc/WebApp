@@ -139,6 +139,14 @@ object GhemotocIcons {
         ))
     }
 
+    val Clipboard: ImageVector by lazy {
+        lineIcon("clipboard", listOf(
+            Line("M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"),
+            Line("M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"),
+            Line("m9 14 2 2 4-4"),
+        ))
+    }
+
     val Clock: ImageVector by lazy {
         lineIcon("clock", listOf(
             Line("M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z"),
@@ -621,6 +629,14 @@ object GhemotocIcons {
         ))
     }
 
+    val Shuffle: ImageVector by lazy {
+        lineIcon("shuffle", listOf(
+            Line("m18 14 4 4-4 4M18 2l4 4-4 4"),
+            Line("M2 18h2a4 4 0 0 0 3.3-1.7l5.4-8.6A4 4 0 0 1 16 6h6"),
+            Line("M2 6h2a4 4 0 0 1 3.6 2.2M22 18h-6a4 4 0 0 1-3.3-1.8l-.4-.5"),
+        ))
+    }
+
     val Sliders: ImageVector by lazy {
         lineIcon("sliders", listOf(
             Line("M4 6h9"),
@@ -684,6 +700,14 @@ object GhemotocIcons {
             Line("M11 5c0 4-3 8-6 9"),
             Line("M13 21l4-9 4 9"),
             Line("M14.5 18h5"),
+        ))
+    }
+
+    val Trophy: ImageVector by lazy {
+        lineIcon("trophy", listOf(
+            Line("M6 2h12v7a6 6 0 0 1-12 0zM4 22h16"),
+            Line("M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"),
+            Line("M10 14.7V17c0 .6-.5 1-1 1.2-1.1.5-2 2-2 3.8M14 14.7V17c0 .6.5 1 1 1.2 1.1.5 2 2 2 3.8"),
         ))
     }
 

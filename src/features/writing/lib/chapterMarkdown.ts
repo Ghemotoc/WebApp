@@ -16,6 +16,8 @@
  * else in the Markdown (raw HTML, other pictures, code) becomes plain text, so nothing
  * unexpected survives.
  *
+ * Bold and italic are written by chapterMarks.ts (S1-E3-17).
+ *
  * Who calls it: useChapterEditor (Markdown → document when the chapter loads; document →
  * Markdown on every save). Tests: chapterMarkdown.test.ts (a round trip for every node).
  */
@@ -27,6 +29,7 @@ import { FOOTNOTE_ADDRESS, isFootnoteAddress, oneLineNote } from '@/lib/chapter-
 import { pictureAddress, pictureIdFromAddress } from '@/lib/chapter-pictures';
 import { isAllowedLink } from '@/lib/safe-links';
 
+import { repairOldMarks, writeStyledWords, type StyledWords } from './chapterMarks';
 import { playBlockToParagraph } from './playDocument';
 
 /** A mark on a run of text: bold, italic or a link. */
@@ -187,6 +190,40 @@ function blocksToEditor(nodes: RootContent[]): EditorNode[] {
   return result;
 }
 
+/** Whether the parser left a star in the words that no backslash makes ordinary: a mark that failed. */
+function hasFailedMark(node: MarkdownNode, markdown: string): boolean {
+  if (node.type === 'text') {
+    const stored = markdown.slice(node.position?.start.offset, node.position?.end.offset);
+    return stored.replace(/\\./gsu, '').includes('*');
+  }
+  return 'children' in node && node.children.some((child) => hasFailedMark(child, markdown));
+}
+
+/** Every paragraph and heading, those in quotes and lists included. */
+function linesOfText(node: MarkdownNode): MarkdownNode[] {
+  if (node.type === 'paragraph' || node.type === 'heading') return [node];
+  return 'children' in node ? node.children.flatMap(linesOfText) : [];
+}
+
+/**
+ * Repairs the marks of a chapter saved before S1-E3-17, where "**bold **x" shows its asterisks. An
+ * asterisk that a writer typed is stored as "\\*", so a bare one in the words is a mark that failed.
+ *
+ * @param markdown - the chapter body as saved
+ * @returns the body with the marks of those paragraphs written again; the rest is untouched
+ */
+function repairFailedMarks(markdown: string): string {
+  const failed = linesOfText(fromMarkdown(markdown)).filter((line) =>
+    hasFailedMark(line, markdown),
+  );
+  // From the last to the first, so that the earlier places stay right.
+  return failed.reduceRight((body, line) => {
+    const start = line.position?.start.offset ?? 0;
+    const end = line.position?.end.offset ?? 0;
+    return body.slice(0, start) + repairOldMarks(body.slice(start, end)) + body.slice(end);
+  }, markdown);
+}
+
 /**
  * Turns stored Markdown into the editor's document.
  *
@@ -194,7 +231,7 @@ function blocksToEditor(nodes: RootContent[]): EditorNode[] {
  * @returns a TipTap document; an empty body gives one empty paragraph
  */
 export function markdownToEditorDocument(markdown: string): EditorNode {
-  const tree = fromMarkdown(markdown);
+  const tree = fromMarkdown(repairFailedMarks(markdown));
   const content = blocksToEditor(tree.children);
   return { type: 'doc', content: content.length === 0 ? [{ type: 'paragraph' }] : content };
 }
@@ -223,30 +260,63 @@ export function escapeMarkdownText(text: string): string {
     .replace(lineStartNumbers, '$1$2\\$3');
 }
 
-/** The marks around one run of text, innermost first: link, then italic, then bold. */
-function wrapWithMarks(text: string, marks: EditorMark[]): string {
-  let result = text;
-  if (marks.some((mark) => mark.type === 'italic')) result = `*${result}*`;
-  if (marks.some((mark) => mark.type === 'bold')) result = `**${result}**`;
-  const link = marks.find((mark) => mark.type === 'link');
-  if (link !== undefined && isAllowedLink(link.attrs?.href ?? '')) {
-    result = `[${result}](${link.attrs?.href ?? ''})`;
-  }
-  return result;
+/** The address of a text node's link, or null when it has none we allow. */
+function linkOf(node: EditorNode): string | null {
+  const href = node.marks?.find((mark) => mark.type === 'link')?.attrs?.href ?? '';
+  return isAllowedLink(href) ? href : null;
 }
 
-/** Inline content back to Markdown. Runs with the same marks are joined before wrapping. */
-function inlineToMarkdown(nodes: EditorNode[] | undefined): string {
+/** The words of a text node, escaped, with their look. */
+function styledWordsOf(node: EditorNode): StyledWords {
+  const hasMark = (type: EditorMark['type']) =>
+    node.marks?.some((mark) => mark.type === type) === true;
+  return {
+    text: escapeMarkdownText(node.text ?? ''),
+    isBold: hasMark('bold'),
+    isItalic: hasMark('italic'),
+  };
+}
+
+/**
+ * Text nodes that follow each other with the same link (or none), back to Markdown. They are written
+ * together, because their marks depend on the letters beside them (chapterMarks.ts, S1-E3-17).
+ */
+function textRunToMarkdown(nodes: EditorNode[], link: string | null): string {
+  const words = writeStyledWords(nodes.map(styledWordsOf));
+  return link === null ? words : `[${words}](${link})`;
+}
+
+/** Adds a link or a footnote. A "!" just before it would make it a picture, so it is escaped. */
+function withBracketAfter(before: string, bracket: string): string {
+  return before.endsWith('!') ? `${before.slice(0, -1)}\\!${bracket}` : before + bracket;
+}
+
+/** Splits inline nodes into groups: text nodes with the same link together, anything else alone. */
+function inlineGroups(nodes: EditorNode[]): EditorNode[][] {
+  const groups: EditorNode[][] = [];
+  for (const node of nodes) {
+    const before = groups.at(-1);
+    const isSameText =
+      node.type === 'text' && before?.[0]?.type === 'text' && linkOf(before[0]) === linkOf(node);
+    if (isSameText) before.push(node);
+    else groups.push([node]);
+  }
+  return groups;
+}
+
+/** Inline content back to Markdown. */
+function inlineToMarkdown(nodes: EditorNode[] = []): string {
   let result = '';
-  for (const node of nodes ?? []) {
-    if (node.type === 'hardBreak') {
+  for (const group of inlineGroups(nodes)) {
+    const [node] = group;
+    if (node?.type === 'hardBreak') {
       result += '  \n';
-    } else if (node.type === 'text') {
-      result += wrapWithMarks(escapeMarkdownText(node.text ?? ''), node.marks ?? []);
-    } else if (node.type === 'chapterFootnote') {
-      // A "!" just before the note would make it a picture ("![…](…)"), so it is escaped.
-      if (result.endsWith('!')) result = `${result.slice(0, -1)}\\!`;
-      result += footnoteToMarkdown(node);
+    } else if (node?.type === 'text') {
+      const link = linkOf(node);
+      const words = textRunToMarkdown(group, link);
+      result = link === null ? result + words : withBracketAfter(result, words);
+    } else if (node?.type === 'chapterFootnote') {
+      result = withBracketAfter(result, footnoteToMarkdown(node));
     }
   }
   return result;

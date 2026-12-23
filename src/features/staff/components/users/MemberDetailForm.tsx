@@ -21,6 +21,8 @@ import { interfaceLanguages } from '@/schemas/interfaceLanguages';
 
 import type { MemberDetailChange, MemberDetailName } from '../../api/memberDetails';
 
+import { ageFromDate } from '../../lib/ageFromDate';
+
 import { MemberCountryField } from './MemberCountryField';
 
 /** What the form needs. */
@@ -64,12 +66,15 @@ function ValueField({ detail, value, onChange }: ValueFieldProps) {
   const label = t('users.details.newValue');
   if (detail === 'avatar') return null;
   // The date of birth: one date box, typed fresh (the saved date is never shown to staff).
+  // The age it gives shows under it, so a slip in the year is seen before it is saved (S1-E2-28).
   if (detail === 'birth_date') {
+    const age = ageFromDate(value);
     return (
       <DateTimeField
         id={id}
         isDateOnly
         dateLabel={t('users.details.birthDateNewValue')}
+        note={age === null ? undefined : t('users.details.birthDateAge', { age })}
         value={{ date: value, time: '' }}
         onChange={(typed) => onChange(typed.date)}
       />
@@ -134,7 +139,11 @@ export function MemberDetailForm({
       <ReasonForm
         id={`member-detail-reason-${detail}`}
         label={t('users.details.reason')}
-        hint={t('users.details.reasonHint')}
+        hint={t(
+          detail === 'birth_date'
+            ? 'users.details.reasonHintBirthDate'
+            : 'users.details.reasonHint',
+        )}
         confirmLabel={t(`users.details.confirm.${detail}`)}
         isBusy={isBusy}
         onConfirm={(reason) => onSave({ detail, value, reason })}

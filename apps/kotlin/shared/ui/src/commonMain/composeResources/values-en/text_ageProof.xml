@@ -10,11 +10,12 @@
     <string name="ageProof__needed__nextTitle">Next: one document</string>
     <string name="ageProof__needed__nextText">A person checks it, usually within 2 working days.</string>
     <string name="ageProof__needed__send">Send proof</string>
-    <string name="ageProof__needed__readOnly">Read-only until then. The account never closes for this.</string>
+    <string name="ageProof__needed__readOnly">Read-only until then. A refused document alone doesn’t close the account.</string>
     <string name="ageProof__needed__readOnlySend">Read-only until then. Send it within 14 days, or we delete the account.</string>
     <string name="ageProof__needed__readOnlyUntil">Read-only until then.</string>
     <string name="ageProof__needed__refusedTitle">Not confirmed</string>
     <string name="ageProof__needed__sendAnother">Send another document</string>
+    <string name="ageProof__needed__staysOpen">The account stays as it is until then.</string>
     <string name="ageProof__page__documentTitle">Send proof of age</string>
     <string name="ageProof__page__title1">Show the</string>
     <string name="ageProof__page__title2">date of birth.</string>
@@ -71,8 +72,6 @@
     <string name="ageProof__guardianLink__failures__not_available">Proof of age isn’t needed now.</string>
     <string name="ageProof__guardianLink__failures__too_soon">Wait a minute before sending again.</string>
     <string name="ageProof__guardianLink__failures__unavailable">Not sent. Try again shortly.</string>
-    <string name="ageProof__languages__en">English</string>
-    <string name="ageProof__languages__ro">Română</string>
     <string name="ageProof__sent__documentTitle">Proof received</string>
     <string name="ageProof__sent__title1">Thank</string>
     <string name="ageProof__sent__title2">you.</string>

@@ -5,6 +5,9 @@
  * this version", the quiet "Copy its text" and the note "Now stays as a version, so nothing is
  * lost. Readers see a restored version only after Publish."
  * With Now picked, the box says only what Now is.
+ * In a recipe or a how-to guide, a version without its boxes (kept before S1-E3-18, or written in
+ * another layout) can't come back: the box says so in place of the button, and its text can still
+ * be copied.
  * Who uses it: ChapterHistoryView. What it calls: Switch, copyText; Restore calls back to the
  * page, which keeps the editor's text.
  */
@@ -24,13 +27,16 @@ import { versionMoment } from '../lib/versionMoment';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 /** Why a restore didn't happen, as History says it. */
-export type RestoreProblem = 'conflict' | 'notActive' | 'notFound' | 'notSaved' | 'failed';
+export type RestoreProblem =
+  'conflict' | 'notActive' | 'notFound' | 'notSaved' | 'noBoxes' | 'failed';
 
 /** What the box needs. */
 export interface ChapterHistoryBoxProps {
   history: ChapterHistoryState;
   /** True while the chapter is published, for "what readers see now". */
   isPublished: boolean;
+  /** True when the version has no boxes for this recipe or guide, so it can't be restored. */
+  isMissingBoxes: boolean;
   isRestoring: boolean;
   restoreProblem: RestoreProblem | null;
   onRestore: (version: ChapterVersionSummary) => void;
@@ -61,10 +67,30 @@ function CopyButton({ text }: { text: string | null }) {
   );
 }
 
+/** "Restore this version" with its problem line, or why this version can't come back here. */
+function RestoreAction(props: ChapterHistoryBoxProps & { version: ChapterVersionSummary }) {
+  const { t } = useEditorTranslation();
+  if (props.isMissingBoxes) return <Notice tone="info">{t('history.problems.noBoxes')}</Notice>;
+  return (
+    <>
+      <Button
+        className="h-auto min-h-11 w-full py-2 text-center whitespace-normal"
+        isLoading={props.isRestoring}
+        onClick={() => props.onRestore(props.version)}
+      >
+        {t('history.restore')}
+      </Button>
+      {props.restoreProblem !== null && (
+        <Notice tone="error">{t(`history.problems.${props.restoreProblem}`)}</Notice>
+      )}
+    </>
+  );
+}
+
 /** The box for a version: what it is, the switch, Restore, Copy and the note. */
 function VersionActions(props: ChapterHistoryBoxProps & { version: ChapterVersionSummary }) {
   const { t } = useEditorTranslation();
-  const { history, version } = props;
+  const { history } = props;
   const text = history.chosenText === null ? null : markdownToPlainText(history.chosenText.body);
   return (
     <>
@@ -78,18 +104,11 @@ function VersionActions(props: ChapterHistoryBoxProps & { version: ChapterVersio
           onToggle={() => history.setShowingOnly(!history.isShowingOnly)}
         />
       </div>
-      <Button
-        className="h-auto min-h-11 w-full py-2 text-center whitespace-normal"
-        isLoading={props.isRestoring}
-        onClick={() => props.onRestore(version)}
-      >
-        {t('history.restore')}
-      </Button>
-      {props.restoreProblem !== null && (
-        <Notice tone="error">{t(`history.problems.${props.restoreProblem}`)}</Notice>
-      )}
+      <RestoreAction {...props} />
       <CopyButton text={text} />
-      <p className="m-0 type-meta text-ink-muted">{t('history.restoreNote')}</p>
+      {!props.isMissingBoxes && (
+        <p className="m-0 type-meta text-ink-muted">{t('history.restoreNote')}</p>
+      )}
     </>
   );
 }

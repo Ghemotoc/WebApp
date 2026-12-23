@@ -9,7 +9,7 @@
     "deleteLabel": "Delete the account",
     "deleteHint": "Stories, chapters and comments go with it.",
     "staysLabel": "What stays",
-    "staysHint": "Forum posts, as “Deleted account” with no profile. Reports and moderation decisions, as long as the law requires, without the profile."
+    "staysHint": "Forum posts, as “Deleted account” with no profile. Reports and moderation decisions stay for 3 years after the case closes, without the profile."
   },
   "confirm": {
     "heading": "Delete the account?",
@@ -54,7 +54,7 @@
       "daysTitle_one": "{{count}} day",
       "daysTitle_few": "{{count}} days",
       "daysTitle_other": "{{count}} days",
-      "daysText": "Then everything is deleted for good.",
+      "daysText": "Then the account is deleted for good.",
       "mindTitle": "Changed the mind?",
       "mindText": "Keep the account: nothing is lost."
     },

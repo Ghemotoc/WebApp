@@ -11,7 +11,7 @@
  *   5. otherwise English.
  * This file is steps 2 to 5 at start-up. Step 1 is src/features/language/hooks/useAccountLanguage.ts;
  * src/features/language/hooks/useFirstVisitLanguage.ts repeats step 4 once the open languages are
- * known, for a language staff opened (Swedish, Danish, Norwegian).
+ * known, for a language staff opened after English and Romanian (S1-E18-01).
  *
  * Who calls it: src/main.tsx (to start in the right language before the first paint) and the
  * language hooks in src/features/language/hooks/. Nothing here stores the browser's language.
@@ -39,8 +39,8 @@ export function readDeviceLanguage(): SupportedLanguage {
 }
 
 /**
- * Says whether this browser holds a language choice at all (bundle MARKETS-2, part a): the
- * first-visit hint from the country (useFirstVisitLanguage) runs only while it doesn't.
+ * Says whether this browser holds a language choice at all (bundle MARKETS-2, part a):
+ * the first-visit step (useFirstVisitLanguage) runs only while it doesn't.
  *
  * @returns true when a valid language is saved; false when none is, or storage is unavailable
  */

@@ -71,7 +71,7 @@
     <string name="privacy__keep__loadFailed">Nu am putut încărca lista. Încearcă din nou peste un minut.</string>
     <string name="privacy__suggest__label">Recomandă-mă pe mine și poveștile mele altora</string>
     <string name="privacy__suggest__hint">Apari în Scriitori de urmărit și Scriitori noi în ascensiune. Oprit, ieși imediat. Pornit pentru adulți, oprit sub 18 ani.</string>
-    <string name="privacy__suggest__askParent">Sub 16 ani: și un părinte sau tutore trebuie să spună da. Îi trimitem o întrebare pe email.</string>
+    <string name="privacy__suggest__askParent">Și un părinte sau tutore trebuie să spună da. Îi trimitem o întrebare pe email.</string>
     <string name="privacy__suggest__askButton">Întreabă un părinte</string>
     <string name="privacy__suggest__waiting">Așteptăm acordul părintelui.</string>
     <string name="privacy__suggest__askAgain">Trimite emailul din nou</string>

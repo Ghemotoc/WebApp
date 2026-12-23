@@ -24,18 +24,21 @@ import { usePageSearchOverride } from './usePageSearchOverride';
  * @param kind - the kind of page, for its extra words; null for a page with none
  * @param extraParts - words of the page's own that go before the kind's words (a chapter's
  *   writer); none by default
+ * @param pageLanguage - the language the page's own text is in, when it can differ from the
+ *   interface: a guide written only in English keeps English words at "/ro" too (S1-E11-61)
  * @returns the title text: staff's own for this page when there is one, otherwise the automatic one
  */
 export function useSearchTitle(
   pageTitle: string,
   kind: SearchTitleKind | null,
   extraParts: readonly string[] = [],
+  pageLanguage?: string,
 ): string {
   const { i18n } = useTranslation();
   // Step 1: staff's own title for this page, in the visitor's language, wins as written.
   const savedTitle = usePageSearchOverride(i18n.language);
   if (savedTitle !== null) return withSiteNameIn(savedTitle, brand.productName);
   // Step 2: otherwise the automatic title.
-  const kindWords = kind === null ? [] : searchTitleExtras(kind, i18n.language);
+  const kindWords = kind === null ? [] : searchTitleExtras(kind, pageLanguage ?? i18n.language);
   return fitSearchTitle(pageTitle, [...extraParts, ...kindWords], brand.productName);
 }

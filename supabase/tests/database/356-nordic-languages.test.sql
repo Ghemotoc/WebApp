@@ -43,8 +43,8 @@ select results_eq(
      where code in ('sv', 'da', 'nb') order by code $$,
   $$ values ('da', 'closed', true), ('nb', 'closed', true), ('sv', 'closed', true) $$,
   'Swedish, Danish and Norwegian Bokmål arrive as closed interface languages');
-select is(public.interface_language_codes(), array['en', 'ro', 'sv', 'da', 'nb'],
-  'the database lists the same five languages as src/schemas/interfaceLanguages.ts');
+select ok(public.interface_language_codes() @> array['en', 'ro', 'sv', 'da', 'nb'],
+  'the three are on the database''s one list of interface languages (the whole list: test 619)');
 
 -- A member can't choose a closed language, even by calling the function directly.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
@@ -53,7 +53,7 @@ select throws_ok($$ select public.set_my_locale('sv') $$, '22023', null,
 select is(public.set_my_locale('en'), 'en', 'English is still saved as before');
 reset role;
 
--- A language that isn't one of the five never becomes a person's language.
+-- A language that isn't on the list never becomes a person's language.
 select throws_ok(
   $$ update public.profiles set locale = 'fi' where id = '00000000-0000-4000-8000-000000000001' $$,
   '23514', null, 'a language the app doesn''t know is refused by the table');

@@ -12,19 +12,24 @@ test('the home page carries its description, canonical link and share tags for s
   request,
 }) => {
   const html = await (await request.get('/ro')).text();
-  // The seed's search description (HEADLINE-1, canvas Version 57).
+  // The home page's search description (S1-E11-85).
   expect(html).toContain(
-    '<meta name="description" content="Citește mai mult. Scrie mai mult. Discută cu lumea. Povești gratuite, de la clasici la scriitori noi.">',
+    '<meta name="description" content="Citește gratuit online povești, poezii și cărți clasice. Scrie o poveste, public-o capitol cu capitol și discută despre ea cu cititorii.">',
   );
   // LANG-1: the Romanian page names itself canonical, with one alternate per listed language and
   // English at the plain address.
   expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"]+\/ro">/);
   expect(html).toMatch(/<link rel="alternate" hreflang="en" href="http:\/\/[^"]+\/">/);
-  // SEO-FIX-4: the seed's search title is the share title and leads the <title>.
+  // SEO-FIX-4: the search title is the share title and the <title>; with the site's name after it,
+  // it would pass 60 characters, so it goes out alone (src/lib/searchTitle.ts).
   expect(html).toContain(
-    '<meta property="og:title" content="Citește și scrie povești, poezii și clasici">',
+    '<meta property="og:title" content="Citește și scrie povești și poezii online, gratuit">',
   );
-  expect(html).toMatch(/<title data-page-head[^>]*>Citește și scrie povești, poezii și clasici · /);
+  expect(html).toMatch(
+    /<title data-page-head[^>]*>Citește și scrie povești și poezii online, gratuit<\/title>/,
+  );
+  // S1-E11-85: the first HTML names the live number of classics, never a raw token.
+  expect(html).not.toContain('{{');
   // SEO-FIX-4: the home page's questions go into the first HTML with their answers.
   expect(html).toMatch(/<h3>[^<]+\?<\/h3><p>[^<]+<\/p>/);
 });

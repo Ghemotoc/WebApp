@@ -38,7 +38,9 @@ cross join (values ('anon'), ('authenticated')) as roles (role_name)
 cross join (values ('SELECT'), ('INSERT'), ('UPDATE'), ('DELETE'), ('TRUNCATE'), ('REFERENCES'),
   ('TRIGGER'), ('MAINTAIN')) as privileges (privilege)
 where schemas.nspname = 'public' and tables.relkind in ('r', 'p')
-  and has_table_privilege(roles.role_name, tables.oid, privileges.privilege);
+  and (has_table_privilege(roles.role_name, tables.oid, privileges.privilege)
+    -- Named columns count for SELECT: some tables open only the member's own part (S1-E10-31).
+    or (privileges.privilege = 'SELECT' and has_any_column_privilege(roles.role_name, tables.oid, 'SELECT')));
 
 select is_empty(
   $$ select * from policy_needs except select * from role_holds $$,

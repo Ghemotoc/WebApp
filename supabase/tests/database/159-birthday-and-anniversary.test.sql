@@ -6,7 +6,7 @@
 -- - there is no birthday day anywhere, so the year of birth and the birthday can never make a
 --   full date of birth (CLAUDE.md rule 5; QA-7, finding P1);
 -- - the birthday never reaches a public view (get_writer_profile());
--- - the year of birth never changes, not even for a database owner;
+-- - the year of birth changes only through a correction by staff (S1-E2-28), not even for a database owner;
 -- - staff (a moderator) correct a birthday month with a reason and it is logged; support is
 --   refused;
 -- - greeting_for() says birthday month all month, anniversary in the month they joined from the
@@ -58,7 +58,7 @@ select ok(
   (public.get_writer_profile('adult_writer')::text not like '%birthday%'),
   'the public profile never carries the birthday');
 
-/* ---------- 4. The year of birth never changes ---------- */
+/* ---------- 4. Nobody changes the year directly ---------- */
 
 select pg_temp.sign_out();
 select throws_ok(

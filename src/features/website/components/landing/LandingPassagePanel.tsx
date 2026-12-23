@@ -1,21 +1,21 @@
 /**
- * LandingPassagePanel: the sky panel beside the landing's title (NEWLOOK-3b; board A02, "the sky
- * panel with its paper passage and bookmark").
+ * LandingPassagePanel: the passage beside the home page's title (NEWLOOK-3b; redrawn in S1-E11-85,
+ * the drawing Robert approved on 23 Dec 2026).
  *
- * A passage on paper from the first chapter of a classic rated for all ages, with the raspberry
- * bookmark at its top right, then where it comes from (title and author), Read from here and
- * Another passage. The reader comment staff picked and its reader agreed to show (GAPS-13) sits at
- * the panel's bottom left, as the board's note beside the passage. The panel stays away while
- * there is neither a passage nor a comment.
+ * A passage from the first chapter of a classic rated for all ages, on paper with the raspberry
+ * bookmark at its top right and a big quotation mark behind the words. A poem keeps its lines.
  * Which story is this? (Robert, canvas comment 4 Dec 2026, 12:53 UTC) hides the source behind a
  * guess with three choices (HERO-1, LandingPassageGuess); only when the database sends fewer than
- * three choices does the source show under the passage straight away.
+ * three choices does the source show under the passage straight away. The reader comment staff
+ * picked and its reader agreed to show (GAPS-13) sits under the paper. Nothing is drawn while
+ * there is neither a passage nor a comment.
  * Who shows it: LandingHero. What it calls: useLandingPassage, useHomeComment, HomeCommentCard and
  * LandingPassageGuess.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { PassageLines } from '@/components/ui/PassageLines';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import type { LandingPassage } from '../../api/landingPassage';
@@ -36,7 +36,7 @@ const choicesForAGuess = 3;
 function SourceLine({ passage, onAnother }: { passage: LandingPassage; onAnother: () => void }) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-hairline pt-4">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <p className="m-0 min-w-0 flex-1 type-meta text-ink-muted">
         <b className="text-ink-heading">{passage.storyTitle}</b> · {passage.author}
       </p>
@@ -70,7 +70,7 @@ function PassageCard({ passage, onAnother }: { passage: LandingPassage; onAnothe
   return (
     <article
       aria-labelledby="landing-passage-label"
-      className="relative flex flex-col gap-4 rounded-card border border-hairline bg-story-paper p-6 lg:p-8"
+      className="@container relative overflow-hidden rounded-card bg-story-paper px-4 py-6 sm:p-8"
     >
       {/* The bookmark: small, its notch on the card's top edge (the cover ribbon rule). */}
       <span
@@ -82,9 +82,15 @@ function PassageCard({ passage, onAnother }: { passage: LandingPassage; onAnothe
       <p id="landing-passage-label" className="sr-only">
         {t('website.landing.passageLabel')}
       </p>
-      {/* The right padding keeps the first line clear of the bookmark. */}
-      <blockquote className="m-0 pr-10 font-story type-reading text-ink-heading">
-        <p className="m-0">{passage.passage}</p>
+      {/* The mark is a picture of a quotation, so screen readers skip it. */}
+      <span aria-hidden="true" className="landing-quote-mark" data-look-exempt>
+        {t('website.landing.quoteMark')}
+      </span>
+      <blockquote
+        className="landing-passage relative m-0 mb-6 min-h-40 px-2 pt-8 font-story text-ink-heading sm:min-h-44 sm:px-5"
+        data-look-exempt
+      >
+        <PassageLines passage={passage.passage} />
       </blockquote>
       {passage.choices.length >= choicesForAGuess ? (
         // A new passage starts a new guess: the key resets its state.
@@ -106,7 +112,7 @@ export function LandingPassagePanel() {
   const { comment } = useHomeComment();
   if (passage === null && comment === null) return null;
   return (
-    <div className="flex min-w-0 flex-col gap-6 rounded-card bg-card-sky p-6 lg:p-10">
+    <div className="flex min-w-0 flex-col gap-4 self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
       {passage !== null && <PassageCard passage={passage} onAnother={showAnother} />}
       <HomeCommentCard />
     </div>

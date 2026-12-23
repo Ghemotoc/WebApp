@@ -22,7 +22,7 @@ const underSixteen: readonly AgeBand[] = ['under_13', '13_to_15', 'unknown'];
  * The ratings the yellow button may offer.
  *
  * Rules (brief section 3): never for a picture outside a story (a profile picture, a banner);
- * nothing for a story whose owner is under 16, who may rate only up to 13+; 18+ only for a
+ * nothing for a story whose owner is under 16, who may rate only Everyone; Adult only for a
  * picture uploaded by an adult (builder's proposal for the lawyer: a writer under 18 can't add
  * nude or sexual pictures, so such a picture is red).
  *

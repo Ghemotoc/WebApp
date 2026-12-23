@@ -52,7 +52,7 @@
     <string name="editor__saving__savedJustNow">Saved now.</string>
     <!-- %1 = time -->
     <string name="editor__saving__savedAt">Saved at %1$s.</string>
-    <string name="editor__saving__conflict">Changed on another device. Saving paused so nothing is lost. Choose a version to keep.</string>
+    <string name="editor__saving__conflict">Changed on another device. Choose a version to keep. The other stays in History.</string>
     <string name="editor__saving__failed">Not saved yet. Retrying in 10 seconds; the text stays on this device.</string>
     <string name="editor__saving__notActive">This account can’t save chapters yet.</string>
     <string name="editor__saving__offline">Saved on this device. Syncs when back online.</string>
@@ -97,7 +97,7 @@
     <string name="editor__publish__problems__notActive">This account can’t publish yet.</string>
     <string name="editor__publish__problems__originalNotPublished">Publish the original chapter first.</string>
     <string name="editor__publish__problems__notLast">A later chapter is out or scheduled, so this can’t be the last.</string>
-    <string name="editor__publish__problems__adultNeeds18">18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.</string>
+    <string name="editor__publish__problems__adultNeeds18">Adult is for writers of 18 and over. To publish, change what makes it Adult, then lower the rating.</string>
     <string name="editor__publish__problems__failed">Couldn’t do that. Try again.</string>
     <string name="editor__publish__webReadingNote">Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.</string>
     <string name="editor__publish__lastSwitch">This is the last chapter</string>
@@ -144,8 +144,9 @@
     <string name="editor__errors__footnoteTooLong">Footnotes stop at 600 characters.</string>
     <string name="editor__conflict__keepMine">Keep this version</string>
     <string name="editor__conflict__compare">Compare versions</string>
+    <string name="editor__conflict__keepFailed">Couldn’t put the other version in History, so nothing changed. Both are still here. Try again.</string>
     <string name="editor__compare__heading">Compare versions</string>
-    <string name="editor__compare__intro">Pick the version to keep. The other is replaced.</string>
+    <string name="editor__compare__intro">Pick the version to keep. The other stays in History.</string>
     <string name="editor__compare__thisDevice">This device</string>
     <string name="editor__compare__otherDevice">The other device</string>
     <!-- %1 = time -->
@@ -414,7 +415,7 @@
     <string name="editor__poem__rating">Rating</string>
     <!-- %1 = rating -->
     <string name="editor__poem__ratingSame">Same as the book · %1$s</string>
-    <string name="editor__poem__ratingNote">A poem’s rating can match the book’s or go higher, never lower.</string>
+    <string name="editor__poem__ratingNote">A poem can be rated higher than the book, not lower.</string>
     <string name="editor__poem__ratingFailed">Couldn’t change the rating. Try again.</string>
     <string name="editor__poem__keysLabel">Keys</string>
     <string name="editor__poem__keys__enter">new line</string>
@@ -522,6 +523,7 @@
     <string name="editor__history__problems__notActive">This account can’t save chapters yet.</string>
     <string name="editor__history__problems__notFound">Version gone. Versions are kept 90 days.</string>
     <string name="editor__history__problems__notSaved">Not saved yet. Try again once the draft says Saved.</string>
+    <string name="editor__history__problems__noBoxes">This version has no boxes for this layout, so it can’t be restored here. Copy its text instead.</string>
     <string name="editor__history__problems__failed">Couldn’t restore the version. Try again.</string>
     <!-- %1 = heading, %2 = moment -->
     <string name="editor__history__barMeta">%1$s · comparing with %2$s</string>

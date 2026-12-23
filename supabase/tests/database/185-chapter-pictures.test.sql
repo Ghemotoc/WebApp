@@ -47,6 +47,10 @@ exception when others then
   return sqlstate || coalesce(':' || nullif(error_hint, ''), '');
 end;
 $$;
+-- A picture's staff fields, read with the test's own rights: members and staff read them through functions (S1-E10-31).
+create function pg_temp.case_of(picture_id text) returns uuid language sql security definer as $$
+  select case_id from public.picture_checks where id = picture_id::uuid;
+$$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
 -- Uploads on, the signing secret in Vault, and a draft chapter on adult_writer's seed story.
@@ -133,8 +137,7 @@ select is(public.record_picture_check((select body from payloads where label = '
   'a flagged one is held for a person');
 -- A moderator (…10) approves the clean one on Pictures to check, so readers see it below.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
-select public.admin_approve_picture((select case_id from public.picture_checks
-  where id = (select id from named where label = 'clean')), 'Hand-drawn map.');
+select public.admin_approve_picture(pg_temp.case_of((select id from named where label = 'clean')::text), 'Hand-drawn map.');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 
 /* ---------- 3. The text (criterion 1, rule 8) ---------- */
@@ -214,7 +217,7 @@ select pg_temp.as_postgres();
 select is(public.reportable_item_summary('picture', (select id from named where label = 'clean')),
   'Picture in chapter 1 of Stația meteo', 'the queue says which chapter the picture is in');
 select is(
-  public.notification_item_json((select case_id from public.picture_checks where id = (select id from named where label = 'flagged')))
+  public.notification_item_json(pg_temp.case_of((select id from named where label = 'flagged')::text))
     ->> 'address',
   '/s/statia-meteo-seed01/t185pics', 'a notice about the picture links to its chapter');
 

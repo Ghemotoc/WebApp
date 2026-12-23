@@ -12,7 +12,7 @@
     <string name="appLibrary__undo">Undo</string>
     <string name="appLibrary__lists">Lists</string>
     <string name="appLibrary__onlyYouSeeThem">Only you can see them</string>
-    <string name="appLibrary__listsNote">Lists fill as you read, save and follow.</string>
+    <string name="appLibrary__listsNote">Only you see these lists.</string>
     <string name="appLibrary__readLately">Read lately</string>
     <string name="appLibrary__readLatelyNote">Where each story stopped, and on which device</string>
     <!-- %1 = number -->
@@ -39,7 +39,7 @@
     <string name="appLibrary__dayShort__sat">Sat</string>
     <string name="appLibrary__dayShort__sun">Sun</string>
     <string name="appLibrary__nameLabel">Name</string>
-    <string name="appLibrary__newShelfHint">Up to 60 characters. Only you can see a new shelf.</string>
+    <string name="appLibrary__newShelfHint">Up to 60 characters. Only you see it.</string>
     <string name="appLibrary__tooManyShelves">No room for another shelf. Delete one first.</string>
     <string name="appLibrary__openStory">Open story</string>
     <string name="appLibrary__moveToAnother">Move to another shelf</string>
@@ -56,7 +56,7 @@
     <string name="appLibrary__deleteShelf">Delete shelf</string>
     <!-- %1 = name -->
     <string name="appLibrary__deleteQuestion">Delete “%1$s”?</string>
-    <string name="appLibrary__deleteBody">The stories stay where they are. A deleted shelf can’t come back.</string>
+    <string name="appLibrary__deleteBody">The stories are kept. This can’t be undone.</string>
     <!-- %1 = count -->
     <plurals name="appLibrary__shelfCount">
         <item quantity="one">%1$s shelf</item>

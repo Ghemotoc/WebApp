@@ -4,7 +4,9 @@
  * the design canvas"). In the board's order: Prose, Poem and Play, then Bold, Italic, Heading,
  * Quote, List, Scene break, Link and Undo (no Picture until members
  * can add pictures, Robert, 13 Dec 2026), then Aa at the right. Under 600 px the bar
- * keeps Bold, Italic, Heading and Undo, and More shows the rest (board A02 at 390 px).
+ * keeps Bold, Italic, Heading and Undo, and More shows the rest (board A02 at 390 px). Since
+ * S1-E11-85 the layouts are five; Recipe and How-to are filled in box by box, so they show no
+ * formatting and no Aa.
  *
  * Each tool is a 36 px button with its line icon and its name for screen readers; the ones that
  * format the caret's place show as pressed (aria-pressed). Until the editor has loaded, a press
@@ -30,10 +32,12 @@ import {
 import { useSketchTranslation } from '../../registerSketchTranslations';
 
 import {
+  isFieldKind,
   nextSketchSize,
   sketchKinds,
   type SketchKind,
   type SketchSize,
+  type SketchTextKind,
 } from '../../lib/sketchChoices';
 import {
   phoneSketchTools,
@@ -123,6 +127,61 @@ function ToolButton({
 }
 
 /**
+ * The formatting tools of a text layout, then More on phones.
+ *
+ * @param props.kind - prose, poem or play
+ * @param props.bar - the bar's own props
+ * @returns the group of tools
+ */
+function FormattingTools({ kind, bar }: { kind: SketchTextKind; bar: LandingSketchToolbarProps }) {
+  const { t } = useSketchTranslation();
+  return (
+    <div role="group" aria-label={t('toolbarLabel')} className="flex flex-wrap items-center gap-1">
+      {/* The bar changes with the layout, as the chapter editor's does (sketchToolsByLayout). */}
+      {sketchToolsByLayout[kind].map((tool) => (
+        <ToolButton key={tool} tool={tool} bar={bar} />
+      ))}
+      <button
+        type="button"
+        aria-label={t('more')}
+        data-hover-label={t('more')}
+        aria-expanded={bar.isMoreOpen}
+        onClick={bar.onMoreToggle}
+        className={`${toolClassName} min-[600px]:hidden`}
+      >
+        <ActionIcon name="more" size={18} />
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Aa, which steps the text size.
+ *
+ * @returns the button
+ */
+function TextSizeButton({
+  size,
+  onSizeChange,
+}: Pick<LandingSketchToolbarProps, 'size' | 'onSizeChange'>) {
+  const { t } = useSketchTranslation();
+  // "Aa" is a picture of the action; the button's name says what it is and the size now.
+  const name = t('textSize', { size: t(`sizes.${size}`) });
+  return (
+    <button
+      type="button"
+      aria-label={name}
+      data-hover-label={name}
+      data-hover-label-align="end"
+      onClick={() => onSizeChange(nextSketchSize[size])}
+      className="ml-auto inline-flex min-h-11 items-center rounded-field px-3 type-label text-ink-heading hover:bg-tint"
+    >
+      <span aria-hidden="true">Aa</span>
+    </button>
+  );
+}
+
+/**
  * Renders the bar.
  *
  * @param props - see LandingSketchToolbarProps
@@ -130,52 +189,23 @@ function ToolButton({
  */
 export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
   const { t } = useSketchTranslation();
-  const { kind, onKindChange, size, onSizeChange, isMoreOpen, onMoreToggle } = props;
+  const { kind, onKindChange, size, onSizeChange } = props;
   return (
-    <div className="flex flex-wrap items-center gap-1 border-b border-hairline bg-paper px-3 py-2">
+    <div className="flex flex-wrap items-center gap-2 px-2 py-3 sm:px-4">
       <CompactSegments<SketchKind>
         legend={t('layoutLabel')}
         name="landing-sketch-layout"
-        options={sketchKinds.map((value) => ({
-          value,
-          label: t(`${value}`),
-        }))}
+        options={sketchKinds.map((value) => ({ value, label: t(value) }))}
         value={kind}
         onChange={onKindChange}
+        isTightOnPhones
       />
-      <div
-        role="group"
-        aria-label={t('toolbarLabel')}
-        className="ml-2 flex flex-wrap items-center gap-1"
-      >
-        {/* The bar changes with the layout, as the chapter editor's does (sketchToolsByLayout). */}
-        {sketchToolsByLayout[kind].map((tool) => (
-          <ToolButton key={tool} tool={tool} bar={props} />
-        ))}
-        <button
-          type="button"
-          aria-label={t('more')}
-          data-hover-label={t('more')}
-          aria-expanded={isMoreOpen}
-          onClick={onMoreToggle}
-          className={`${toolClassName} min-[600px]:hidden`}
-        >
-          <ActionIcon name="more" size={18} />
-        </button>
-      </div>
-      {/* "Aa" is a picture of the action; the button's name says what it is and the size now. */}
-      <button
-        type="button"
-        aria-label={t('textSize', {
-          size: t(`sizes.${size}`),
-        })}
-        data-hover-label={t('textSize', { size: t(`sizes.${size}`) })}
-        data-hover-label-align="end"
-        onClick={() => onSizeChange(nextSketchSize[size])}
-        className="ml-auto inline-flex min-h-11 items-center rounded-field px-3 type-label text-ink-heading hover:bg-tint"
-      >
-        <span aria-hidden="true">Aa</span>
-      </button>
+      {!isFieldKind(kind) && (
+        <>
+          <FormattingTools kind={kind} bar={props} />
+          <TextSizeButton size={size} onSizeChange={onSizeChange} />
+        </>
+      )}
     </div>
   );
 }

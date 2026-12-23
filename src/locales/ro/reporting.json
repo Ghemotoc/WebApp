@@ -26,7 +26,7 @@
     "details": "Altceva? (opțional)",
     "detailsHint": "Orice ne ajută să verificăm. Cel mult {{max}} de caractere.",
     "detailsTooLong": "Păstrează sub 2.000 de caractere.",
-    "aPersonReads": "Un om din echipă o citește și îți spune decizia.",
+    "aPersonReads": "Un om o citește și îți spune decizia.",
     "messageContext": "Trimitem acest mesaj și până la 20 dinaintea lui, ca cine verifică să vadă ce s-a întâmplat.",
     "close": "Închide",
     "cancel": "Renunță",
@@ -55,7 +55,7 @@
   },
   "sent": {
     "heading": "Raportare trimisă",
-    "body": "Mulțumim. Un om din echipă o citește și îți spune decizia.",
+    "body": "Un om o citește și îți spune decizia.",
     "reference": "Referința: {{reference}}, primită la {{receivedAt}}.",
     "back": "Înapoi"
   },

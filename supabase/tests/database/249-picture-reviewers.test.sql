@@ -42,6 +42,10 @@ exception when others then
   return found_hint;
 end;
 $$;
+-- A picture's staff fields, read with the test's own rights: members and staff read them through functions (S1-E10-31).
+create function pg_temp.case_of(picture_id text) returns uuid language sql security definer as $$
+  select case_id from public.picture_checks where id = picture_id::uuid;
+$$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
 select vault.create_secret('test-picture-secret', 'picture_check_secret')
@@ -113,11 +117,9 @@ select is(pg_temp.error_hint('select public.admin_pictures_to_check()'), 'not_pi
   'a moderator without picture review can''t open Pictures to check');
 select is(public.picture_reader_may_see('covers', '00000000-0000-4000-9000-000000000001/t249a.png'), false,
   'a moderator without picture review can''t read a waiting picture''s file');
-select is(public.admin_case_picture((select case_id from public.picture_checks
-                                     where id = '00000000-0000-4000-9000-000000002491')) ->> 'canSee', 'false',
+select is(public.admin_case_picture(pg_temp.case_of('00000000-0000-4000-9000-000000002491')) ->> 'canSee', 'false',
   'the case page tells a moderator without picture review they can''t see the picture');
-select is(pg_temp.error_hint($$select public.admin_decide_case((select case_id from public.picture_checks
-    where id = '00000000-0000-4000-9000-000000002491'), 'no_action', 'Looks fine.')$$), 'not_picture_reviewer',
+select is(pg_temp.error_hint($$select public.admin_decide_case(pg_temp.case_of('00000000-0000-4000-9000-000000002491'), 'no_action', 'Looks fine.')$$), 'not_picture_reviewer',
   'a moderator without picture review can''t decide a picture case from the queue');
 
 /* ---------- 4. Opening a picture is logged and alerted ---------- */
@@ -145,8 +147,7 @@ select is((select count(*)::integer from public.notifications
 
 update public.settings set value = '["admin"]'::jsonb where key = 'picture_open_alert_handles';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000008');
-select public.admin_case_picture((select case_id from public.picture_checks
-                                  where id = '00000000-0000-4000-9000-000000002492'));
+select public.admin_case_picture(pg_temp.case_of('00000000-0000-4000-9000-000000002492'));
 reset role;
 select is((select count(*)::integer from public.notifications
            where user_id = '00000000-0000-4000-8000-000000000009' and kind = 'picture_opened_by_staff'), 1,
@@ -158,8 +159,7 @@ select is(jsonb_array_length(public.admin_recent_picture_openings()) >= 2, true,
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
 select is(public.admin_recent_picture_openings(), null,
   'someone who isn''t alerted doesn''t see the list');
-select is(public.admin_decide_case((select case_id from public.picture_checks
-    where id = '00000000-0000-4000-9000-000000002491'), 'no_action', 'A drawing of a lighthouse.'), true,
+select is(public.admin_decide_case(pg_temp.case_of('00000000-0000-4000-9000-000000002491'), 'no_action', 'A drawing of a lighthouse.'), true,
   'a picture reviewer decides a picture case from the queue');
 
 select * from finish();

@@ -99,6 +99,8 @@ export function CompletedShelf() {
       request={shelfRequest('completed')}
       // A new mix on every page load (Robert's decision card, 12 Dec 2026); Trending stays ranked.
       isShuffled
+      // At most one Bible and one anthem, so neither fills the row (S1-E11-85).
+      isVaried
     />
   );
 }

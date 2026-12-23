@@ -212,7 +212,7 @@ test.describe('epic S1-E11 journeys', () => {
     const admin = await openAs(browser, 'admin', '/staff/website');
     await admin.getByRole('radio', { name: 'Română' }).check();
     const lede = admin.getByRole('textbox', { name: 'Line under the headline' });
-    await expect(lede).toHaveValue(/Publică povești/);
+    await expect(lede).toHaveValue(/Scrie și publică online povești/);
     await lede.fill(newLine);
     const tomorrow = runSql('select (public.romania_today() + 1)::text;');
     await admin.getByLabel('Show from').fill(tomorrow);
@@ -221,7 +221,7 @@ test.describe('epic S1-E11 journeys', () => {
     await expect(admin.getByText(/Published\. It goes live on/)).toBeVisible();
     // Step 2: until then a visitor keeps the line that is live.
     const early = await openAsVisitor(browser, '/', 'ro');
-    await expect(early.getByText(/Publică povești/)).toBeVisible();
+    await expect(early.getByText(/Scrie și publică online povești/)).toBeVisible();
     await expect(early.getByText(newLine)).toHaveCount(0);
     // Step 3: when the date comes (moved to today here), the new line is live.
     runSql(`update public.cms_versions set show_from = public.romania_today()

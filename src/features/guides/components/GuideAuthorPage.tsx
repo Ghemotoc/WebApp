@@ -104,7 +104,7 @@ function AuthorContent({ author, state }: { author: GuideAuthorEntry; state: Gui
   return (
     <>
       {/* SEO-FIX-4: "Robert · Author of writing guides · SiteName". */}
-      <SearchTitle title={name} kind="guide_author" />
+      <SearchTitle title={name} kind="guide_author" language={author.languageCode} />
       <AuthorBand author={author} guides={guides} />
       {guides.length > 0 && (
         <PageContainer className="pt-12 pb-16">

@@ -6,7 +6,7 @@
  * Who shows it: the router, at /write/s/:storySlug/chapters; Chapters on Writing and the story
  * link in the editor's breadcrumb lead here.
  * What it shows (board D03): the breadcrumb (Writing / the story), the story's title, the lead
- * line ("Ongoing · 13+ · 3 chapters out, chapter 4 in draft"), New chapter (the one main button:
+ * line ("Ongoing · Young Adult · 3 chapters out, chapter 4 in draft"), New chapter (the one main button:
  * an empty chapter after the last one), Download, Story settings and Open the plan; the chapter
  * list (ChapterList) with each row's numbers; Recently deleted; ChaptersSide (readers waiting and
  * the plan) beside it from 1200 px; and the delete or move question on top when asked.
@@ -59,7 +59,7 @@ interface PendingMove {
 
 /**
  * The header (board D03): the breadcrumb (Writing / the story), the story's title in display
- * type, the lead line ("Ongoing · 13+ · 3 chapters out, chapter 4 in draft") and the buttons at
+ * type, the lead line ("Ongoing · Young Adult · 3 chapters out, chapter 4 in draft") and the buttons at
  * the left: New chapter (the one main button), Download, Story settings and Open the plan. A book
  * of poems (board D18) says "A book of poems · Everyone · 6 poems out, poem 7 in draft", New poem
  * and Book settings.

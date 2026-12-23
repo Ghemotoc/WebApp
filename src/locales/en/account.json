@@ -47,8 +47,8 @@
     "heading": "Settings",
     "signedInAs": "Signed in as {{name}} · @{{handle}}",
     "accountHeading": "Account",
-    "usernameHint": "How people find you. Changes once every {{days}} days.",
-    "penNameHint": "Shows on stories instead of the username. Left empty, the username shows. Changes once every {{days}} days.",
+    "usernameHint": "Can change once every {{days}} days.",
+    "penNameHint": "Shown instead of the username. Can change once every {{days}} days.",
     "nextChange": "You can change it again on {{date}}.",
     "save": "Save",
     "saving": "Saving…",
@@ -57,7 +57,7 @@
     "legalText": "Terms, Privacy notice and Community guidelines, with earlier versions.",
     "legalLink": "Open the Legal centre",
     "noHandle": "Choose a username first.",
-    "contactLink": "Contact and company details",
+    "contactLink": "Contact and legal details",
     "contactUsLink": "Contact us",
     "groupsLabel": "Settings sections",
     "myReportsLink": "Reports sent",
@@ -228,6 +228,11 @@
       "openBody": "Reply within 5 working days. Read-only until then.",
       "refusedTitle": "Couldn’t confirm the age by hand.",
       "refusedBody": "Reason: {{reason}} Start a new check with Didit."
+    },
+    "birthDateNotice": {
+      "heading": "Send one document",
+      "body": "Support needs it to correct the date of birth. Nothing else changes meanwhile.",
+      "action": "Send document"
     }
   },
   "parentConsent": {
@@ -287,7 +292,7 @@
       "guidelineKind": "Be kind. No bullying, threats or hate.",
       "guidelineOwnWork": "Post only your own work. You answer for it.",
       "guidelinePrivate": "Keep address, school and phone number private.",
-      "guidelineRate": "Rate each story: All ages, 13+, 16+ or 18+.",
+      "guidelineRate": "Rate each story: Everyone, Young Adult or Adult.",
       "fullGuidelines": "Read the guidelines"
     },
     "notice": {

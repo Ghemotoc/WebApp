@@ -12,7 +12,7 @@
     <string name="legal__documents__guidelines__tab">Regulile comunității</string>
     <string name="legal__documents__guidelines__name">Regulile comunității</string>
     <string name="legal__documents__contact__tab">Contact</string>
-    <string name="legal__documents__contact__name">Contact și datele companiei</string>
+    <string name="legal__documents__contact__name">Contact și date legale</string>
     <string name="legal__documents__accessibility__tab">Accesibilitate</string>
     <string name="legal__documents__accessibility__name">Declarație de accesibilitate</string>
     <string name="legal__status__label">Starea documentului</string>
@@ -20,7 +20,8 @@
     <string name="legal__status__version">Versiunea %1$s</string>
     <!-- %1 = date -->
     <string name="legal__status__updated">Actualizat la %1$s</string>
-    <string name="legal__status__bothLanguages">În română și engleză</string>
+    <!-- %1 = languages -->
+    <string name="legal__status__inLanguages">În %1$s</string>
     <string name="legal__fallbackLanguage">Încă netradus, așa că apare în engleză.</string>
     <string name="legal__summaryHeading">Pe scurt</string>
     <string name="legal__shortVersion">Pe scurt</string>

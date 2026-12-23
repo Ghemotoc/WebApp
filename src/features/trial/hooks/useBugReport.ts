@@ -69,7 +69,7 @@ function failureOf(hasFailed: boolean, error: unknown): BugReportFailure | null 
 /**
  * Gives the panel a send function and the state of the last send.
  *
- * @param language - the page's language ("ro", "en", or a Nordic one, read in English)
+ * @param language - the page's language ("ro", "en", or another one, read in English)
  * @returns send(draft), whether it is sending, why it failed (null when it didn't), whether it has
  *   been sent, and reset()
  */

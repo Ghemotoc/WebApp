@@ -46,7 +46,7 @@ type Ending = GuardianLinkState | 'done';
  *
  * @param language - the email's language, or null before it loads
  */
-function useLinkLanguage(language: 'en' | 'ro' | null | undefined) {
+function useLinkLanguage(language: string | null | undefined) {
   const { i18n } = useTranslation();
   const hasSwitched = useRef(false);
   useEffect(() => {

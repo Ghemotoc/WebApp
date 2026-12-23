@@ -159,7 +159,9 @@
       "daysChoose": "Choose…",
       "message": "What we tell the person (required)",
       "messageHint": "Goes into their statement of reasons: what happened and why, in plain words. Don’t name the reporter.",
-      "messageMissing": "Write what we tell the person. Every decision but “No action” sends a statement of reasons."
+      "messageMissing": "Write what we tell the person. Every decision but “No action” sends a statement of reasons.",
+      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it.",
+      "banMessageMissing": "Write the reason for the person first."
     },
     "summary": "{{what}}. Reports: {{count}}, first received {{when}}. Reports on the same item are grouped here.",
     "statementsHeading": "Statement of reasons",
@@ -191,7 +193,8 @@
     "unreachable": "Couldn’t reach our server. Try again.",
     "not_built": "This isn’t built yet.",
     "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again.",
-    "file_not_deleted": "The file is still there. Keep this page open, wait a few minutes, then try again. If it is still there after that, tell an owner today."
+    "file_not_deleted": "The file is still there. Keep this page open, wait a few minutes, then try again. If it is still there after that, tell an owner today.",
+    "still_under_18": "The account’s date of birth still says under 18. Correct it first (Users, Member details), then decide the appeal."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",
@@ -307,10 +310,10 @@
     "heading": "Safeguarding",
     "steps": {
       "risk": "Read the reports and the content. Is anyone at risk right now?",
-      "emergency": "If a life is at risk, call 112 first, then carry on here.",
+      "emergency": "If a life is at risk, call 112 first and say which country the person is in. Then carry on here.",
       "contacts": "Give the person the helpline below in your message, in their language.",
       "evidence": "Build the evidence pack if the police or a helpline will need it.",
-      "refer": "Report a sexual image of a child to the police the same day: “Report to the police today” below says how. Log every referral to an authority, with their reference.",
+      "refer": "Report a sexual image of a child the same day to the police of the country concerned. If the country is unclear, call the Swedish police on 114 14. The steps are below, under “Report to the police today”. Log every referral to an authority, with their reference.",
       "decide": "Decide the case. The decision and the statement of reasons follow the usual rules."
     },
     "contactsHeading": "Support contacts for the person ({{country}})",
@@ -526,8 +529,8 @@
   "pictures": {
     "documentTitle": "Pictures to check · {{productName}}",
     "heading": "Pictures to check",
-    "intro": "Every picture in an All ages or 13+ story, and every picture from someone under 16, waits here after the automatic check. Nobody else sees it until you decide.",
-    "guidance": "Approve any picture that fits the story’s rating: drawings, illustrations, vectors and photos of places and things. Reject a picture that shows a real person or a celebrity. Sexual pictures are allowed only as drawings in 18+ stories. If a character could look under 18, press Reject.",
+    "intro": "Every picture in a story rated Everyone, and every picture from someone under 16, waits here after the automatic check. Nobody else sees it until you decide.",
+    "guidance": "Approve any picture that fits the story’s rating: drawings, illustrations, vectors and photos of places and things. Reject a picture that shows a real person or a celebrity. Sexual pictures are allowed only as drawings in Adult stories. If a character could look under 18, press Reject.",
     "notAllowed": "Only staff with picture review permission can check pictures. An owner or admin grants it in Staff › Roles.",
     "loading": "Loading the pictures…",
     "none": "No pictures are waiting.",
@@ -542,16 +545,16 @@
     "raise": "Approve and raise the rating",
     "raiseQuestion": "What does the picture show?",
     "raiseChoices": {
-      "18_plus": "Nudity, erotic or explicit drawn content of adults: the story becomes 18+",
-      "16_plus": "Suggestive, no nudity: the story becomes at least 16+"
+      "18_plus": "Nudity, erotic or explicit drawn content of adults: the story becomes Adult",
+      "16_plus": "Suggestive, no nudity: the story becomes at least Young Adult"
     },
     "raiseSubmit": "Approve and raise",
     "raiseMessage": "A picture in your story needs a higher rating, so we raised the story to {{rating}}. Ratings only go up when staff change them.",
     "ratings": {
-      "all_ages": "All ages",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Everyone",
+      "13_plus": "Everyone",
+      "16_plus": "Young Adult",
+      "18_plus": "Adult"
     },
     "reject": "Reject",
     "rejectQuestion": "What does this image show?",

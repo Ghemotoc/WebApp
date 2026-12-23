@@ -10,6 +10,7 @@
  */
 import {
   homePageLimits,
+  type HomeClosing,
   type HomePageContent,
   type HomeSteps,
   type HomeStay,
@@ -68,6 +69,8 @@ function partFieldsOf(name: StoryPartName): HomePageField[] {
       ...fields,
       field(`${prefix}.note`, homePageLimits.partNote),
       field(`${prefix}.answer`, homePageLimits.partNote),
+      field(`${prefix}.line`, homePageLimits.markedLine),
+      field(`${prefix}.lineRest`, homePageLimits.markedLineRest, true),
     ];
   }
   if (name === 'classes') {
@@ -75,6 +78,9 @@ function partFieldsOf(name: StoryPartName): HomePageField[] {
       ...fields,
       field(`${prefix}.figure`, homePageLimits.partFigure),
       field(`${prefix}.figureLabel`, homePageLimits.partFigureLabel),
+      ...[0, 1, 2].map((index) =>
+        field(`${prefix}.points.${String(index)}`, homePageLimits.classPoint),
+      ),
     ];
   }
   return fields;
@@ -87,7 +93,10 @@ export const storyPartFields: HomePageField[] = [
   ...storyPartNames.flatMap((name) => partFieldsOf(name)),
 ];
 
-/** "Start in 3 steps" and "Why readers and writers stay", then the questions heading. */
+/**
+ * "Start in 3 steps" and "What you get, free", then the questions heading and the last band
+ * (S1-E11-85).
+ */
 export const lowerFields: HomePageField[] = [
   field('steps.heading', homePageLimits.sectionHeading),
   ...[0, 1, 2].flatMap((index) => [
@@ -104,6 +113,10 @@ export const lowerFields: HomePageField[] = [
   field('stay.note', homePageLimits.partNote),
   field('stay.answer', homePageLimits.partNote),
   field('questionsHeading', homePageLimits.sectionHeading),
+  field('closing.heading', homePageLimits.sectionHeading),
+  field('closing.body', homePageLimits.closingBody, true),
+  field('closing.primaryButton', homePageLimits.partLink),
+  field('closing.secondaryButton', homePageLimits.partLink),
 ];
 
 /**
@@ -118,8 +131,8 @@ export function emptyStoryParts(): HomeStoryParts {
     lede: '',
     write: { ...part(), button: '' },
     read: part(),
-    together: { ...part(), note: '', answer: '' },
-    classes: { ...part(), figure: '', figureLabel: '' },
+    together: { ...part(), note: '', answer: '', line: '', lineRest: '' },
+    classes: { ...part(), figure: '', figureLabel: '', points: ['', '', ''] },
   };
 }
 
@@ -147,6 +160,15 @@ export function emptyStay(): HomeStay {
 }
 
 /**
+ * An empty last band (S1-E11-85).
+ *
+ * @returns the band with every field empty
+ */
+export function emptyClosing(): HomeClosing {
+  return { heading: '', body: '', primaryButton: '', secondaryButton: '' };
+}
+
+/**
  * A home page with every optional block present, so the editor can write into each (versions
  * saved before the new look lack them).
  *
@@ -159,6 +181,7 @@ export function withEveryPart(page: HomePageContent): HomePageContent {
     storyParts: page.storyParts ?? emptyStoryParts(),
     steps: page.steps ?? emptySteps(),
     stay: page.stay ?? emptyStay(),
+    closing: page.closing ?? emptyClosing(),
   };
 }
 
@@ -181,5 +204,6 @@ export function emptyHomePage(): HomePageContent {
     storyParts: emptyStoryParts(),
     steps: emptySteps(),
     stay: emptyStay(),
+    closing: emptyClosing(),
   };
 }

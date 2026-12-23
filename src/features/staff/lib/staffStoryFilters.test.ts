@@ -28,13 +28,18 @@ describe('staff story filters in the address', () => {
     expect(staffStoryPageFrom(params)).toBe(0);
   });
 
+  it('an old address with 13_plus opens as Everyone (S1-E3-15)', () => {
+    const filters = staffStoryFiltersFrom(new URLSearchParams('rating=13_plus'));
+    expect(filters.rating).toBe('all_ages');
+  });
+
   it('filters written to the address read back the same, with pages shown from 1', () => {
     const filters = {
       searchText: 'inkwolf',
       status: 'hidden' as const,
       categorySlug: 'poetry',
       languageCode: 'ro',
-      rating: '13_plus' as const,
+      rating: '16_plus' as const,
       readableBy: 'class' as const,
       onlyOpenReports: true,
       onlyMinorWriters: true,

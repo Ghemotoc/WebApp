@@ -3657,6 +3657,11 @@ begin
   if btrim(coalesce(note_text, '')) = '' then
     raise exception 'Write a note with the sanction.' using errcode = 'check_violation';
   end if;
+  -- A ban needs the reason in words for the person: they get it by email (S1-E13-14; DSA art. 17(3)(b)).
+  if wanted_kind = 'ban' and btrim(coalesce(message_to_person, '')) = '' then
+    raise exception 'Write the reason for the person.'
+      using errcode = 'check_violation', hint = 'person_message_missing';
+  end if;
   -- Step 2: one live sanction of a kind at a time (a warning is only a record, so any number).
   if wanted_kind <> 'warning' and (public.active_sanction(target_user_id, wanted_kind)).id is not null then
     raise exception 'This account already has a live % .', wanted_kind using errcode = 'check_violation';
@@ -4149,6 +4154,42 @@ ALTER FUNCTION "public"."admin_archive_landing_page"("target_page_id" "uuid") OW
 
 
 COMMENT ON FUNCTION "public"."admin_archive_landing_page"("target_page_id" "uuid") IS 'Takes a landing page''s address down for good; staff with the landing pages area; logged (S1-E11-14, S1-E11-34).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: a staff role that may act on accounts, a reason and a live account.
+  perform public.require_account_action_allowed(target_user_id, reason_given);
+  -- Step 2: one open check at a time.
+  if exists (select 1 from public.manual_age_checks
+             where manual_age_checks.user_id = target_user_id and manual_age_checks.status = 'open') then
+    raise exception 'This member can already send proof of age.'
+      using errcode = 'check_violation', hint = 'already_asked';
+  end if;
+  -- Step 3: only for a member who is under 18 on the date we hold.
+  if exists (select 1 from public.profiles where profiles.id = target_user_id
+             and public.person_age(profiles.birth_date, profiles.birth_year, profiles.birth_month,
+               (now() at time zone 'Europe/Bucharest')::date) >= 18) then
+    raise exception 'The account already says 18 or over, so no document is needed.'
+      using errcode = 'check_violation', hint = 'proof_not_needed';
+  end if;
+  -- Step 4: the check, the ticket and the audit row.
+  perform public.open_age_proof_ticket(target_user_id, true);
+  perform public.log_staff_action('account.birth_date_proof_asked', 'profiles', target_user_id::text,
+    target_user_id, btrim(reason_given));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") IS 'Staff ask a member for one document so a wrong date of birth can be corrected (S1-E2-28).';
 
 
 
@@ -4947,6 +4988,39 @@ ALTER FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") OWNER T
 
 
 COMMENT ON FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") IS 'A published chapter''s words, read-only, for staff who may change stories (S1-E11-08).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date" DEFAULT NULL::"date") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  request public.manual_age_checks;
+begin
+  -- Step 1: the same people who may decide.
+  if not public.staff_may('users', 'act') then
+    raise exception 'Only staff who handle accounts may decide manual age checks.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: an open request, and a date that fits it when one is given or needed.
+  select * into request from public.manual_age_checks
+  where manual_age_checks.id = request_id and manual_age_checks.status = 'open';
+  if not found then
+    raise exception 'This manual check is already decided.' using errcode = 'check_violation', hint = 'not_open';
+  end if;
+  if corrected_birth_date is not null or request.is_for_birth_date then
+    perform public.check_birth_date_of_proof(request, decision, corrected_birth_date, btrim(coalesce(reason, '')));
+  end if;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") IS 'Staff check a decision with a date of birth before the document is deleted; saves nothing (S1-E2-28).';
 
 
 
@@ -6215,7 +6289,7 @@ COMMENT ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chose
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date" DEFAULT NULL::"date") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -6250,6 +6324,9 @@ begin
              where age_proof_files.manual_age_check_id = request.id) then
     raise exception 'Delete the proof first.' using errcode = 'check_violation', hint = 'proof_not_deleted';
   end if;
+  if corrected_birth_date is not null or request.is_for_birth_date then
+    perform public.check_birth_date_of_proof(request, decision, corrected_birth_date, clean_reason);
+  end if;
   -- Step 3: the decision on the request, and the proof's rows go with their deletion date.
   deleted_on := case when request.proof_sent_at is null then null
                      else coalesce(request.proof_deleted_at, now()) end;
@@ -6267,22 +6344,27 @@ begin
     set age_check_result = after_result, age_checked_at = now(), age_check_method = 'manual'
     where profiles.id = request.user_id;
   end if;
+  -- Step 4b: the date of birth the document shows (S1-E2-28).
+  if corrected_birth_date is not null then
+    perform public.write_corrected_birth_date(request.user_id, corrected_birth_date, clean_reason);
+  end if;
   -- Step 5: the audit log, the ticket's answer and the member's notification.
   perform public.log_staff_action('manual_age_check.decided', 'manual_age_checks', request.id::text,
     request.user_id, clean_reason, jsonb_build_object('age_check_result', before_result),
     jsonb_build_object('age_check_result', after_result, 'decision', decision,
       'proof_route', request.proof_route));
-  perform public.answer_age_check_ticket(request.user_id, decision, clean_reason, deleted_on);
+  perform public.answer_age_check_ticket(request.user_id, decision, clean_reason, deleted_on,
+    request.is_for_birth_date);
   perform public.notify(request.user_id, 'age_check_decided', null, '{}'::jsonb);
   return jsonb_build_object('outcome', 'ok', 'result', after_result);
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") IS 'Staff: decides one manual age check once its proof is deleted; logged, the ticket answered and the person told (S1-E2-08b, DIDIT-1b).';
+COMMENT ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") IS 'Staff decide a manual age check with a reason, and may correct the date of birth from the document (S1-E2-08b, DIDIT-1b, S1-E2-28).';
 
 
 
@@ -6867,7 +6949,9 @@ begin
     where (admin_featured_candidates.category_slug is null
            or candidate_rows.category_slug = admin_featured_candidates.category_slug)
       and (admin_featured_candidates.rating is null
-           or candidate_rows.rating = admin_featured_candidates.rating)
+           or candidate_rows.rating = admin_featured_candidates.rating
+           -- Everyone is two stored ratings: asking for either finds both (S1-E3-15).
+           or (admin_featured_candidates.rating <= '13_plus' and candidate_rows.rating <= '13_plus'))
       and (view <> 'rising' or coalesce(candidate_rows.rank_change, 0) > 0)
       and (view <> 'new_writers' or candidate_rows.is_new_writer)
       and (view <> 'promising'
@@ -8362,7 +8446,7 @@ COMMENT ON FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") IS 'S
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_manual_age_checks"() RETURNS TABLE("request_id" "uuid", "handle" "text", "birth_year" integer, "birth_month" integer, "age_band" "public"."age_band", "age_check_result" "public"."age_check_result", "requested_at" timestamp with time zone, "answer_by" "date", "attempts" "jsonb", "has_proof" boolean, "proof_expired" boolean)
+CREATE OR REPLACE FUNCTION "public"."admin_manual_age_checks"() RETURNS TABLE("request_id" "uuid", "handle" "text", "birth_year" integer, "birth_month" integer, "age_band" "public"."age_band", "age_check_result" "public"."age_check_result", "requested_at" timestamp with time zone, "answer_by" "date", "attempts" "jsonb", "has_proof" boolean, "proof_expired" boolean, "is_for_birth_date" boolean)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -8377,7 +8461,7 @@ begin
   -- Step 2: each open request, the ones whose proof ran out first, then the oldest.
   for request in
     select manual_age_checks.id, manual_age_checks.user_id, manual_age_checks.created_at,
-      manual_age_checks.proof_deleted_at, profiles.handle, profiles.birth_year, profiles.birth_month,
+      manual_age_checks.proof_deleted_at, manual_age_checks.is_for_birth_date, profiles.handle, profiles.birth_year, profiles.birth_month,
       profiles.age_check_result,
       exists (select 1 from public.age_proof_files
               where age_proof_files.manual_age_check_id = manual_age_checks.id) as holds_proof
@@ -8401,6 +8485,7 @@ begin
     attempts := public.age_check_attempt_history(request.user_id);
     has_proof := request.holds_proof;
     proof_expired := request.proof_deleted_at is not null;
+    is_for_birth_date := request.is_for_birth_date;
     return next;
   end loop;
 end;
@@ -8410,7 +8495,7 @@ $$;
 ALTER FUNCTION "public"."admin_manual_age_checks"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_manual_age_checks"() IS 'Staff: the open manual age checks with the year of birth, attempts and proof state; each read logged (S1-E2-08b, DIDIT-1b).';
+COMMENT ON FUNCTION "public"."admin_manual_age_checks"() IS 'The open manual age checks for staff, with each year of birth logged as a sensitive read (S1-E2-08b, DIDIT-1b, S1-E2-28).';
 
 
 
@@ -12513,7 +12598,9 @@ begin
       and (story_status is null or public.admin_story_status(stories) = story_status)
       and (admin_search_stories.category_slug is null or categories.slug = admin_search_stories.category_slug)
       and (admin_search_stories.language_code is null or stories.language_code = admin_search_stories.language_code)
-      and (wanted_rating is null or stories.rating = wanted_rating)
+      -- Everyone is two stored ratings, all_ages and 13_plus: asking for either finds both (S1-E3-15).
+      and (wanted_rating is null or stories.rating = wanted_rating
+           or (wanted_rating <= '13_plus' and stories.rating <= '13_plus'))
       and (not only_open_reports
            or (public.admin_story_report_counts(stories.id) ->> 'open')::integer > 0)
       and (not only_minor_writers or public.admin_story_owner_is_minor(stories.user_id))
@@ -12635,7 +12722,6 @@ CREATE OR REPLACE FUNCTION "public"."admin_set_birth_date"("target_user_id" "uui
     AS $$
 declare
   old_date date;
-  change_id uuid;
 begin
   -- Step 1: the shared checks: a staff role that may act on accounts, not their own, a reason,
   -- a live account.
@@ -12651,19 +12737,13 @@ begin
     raise exception 'That is already the account''s date of birth.'
       using errcode = 'check_violation', hint = 'unchanged';
   end if;
-  -- Step 3: save it; the trigger brings the year and month along.
-  update public.profiles set birth_date = new_birth_date where profiles.id = target_user_id;
-  -- Step 4: the record, the audit row and the notice, in the same transaction. The record that
-  -- other staff and the member's notice read keeps no dates (staff see the age group only,
-  -- architecture 1.8.3); the dates stay in the append-only audit log, which only admins read.
-  insert into public.profile_staff_changes (user_id, changed_by_user_id, detail, reason_text, before_value, after_value)
-  values (target_user_id, (select auth.uid()), 'birth_date', btrim(reason_given), null, null)
-  returning id into change_id;
-  perform public.log_staff_action(
-    'account.birth_date_changed_by_staff', 'profiles', target_user_id::text, target_user_id, btrim(reason_given),
-    jsonb_build_object('birth_date', old_date), jsonb_build_object('birth_date', new_birth_date));
-  insert into public.notifications (user_id, kind, profile_change_id, is_required)
-  values (target_user_id, 'profile_changed_by_staff', change_id, true);
+  -- Step 3: a date that makes the member older needs an accepted proof of age.
+  if public.birth_date_needs_proof(target_user_id, new_birth_date) then
+    raise exception 'A date of birth that makes the member older needs proof of age first.'
+      using errcode = 'check_violation', hint = 'proof_needed';
+  end if;
+  -- Step 4: save it, with the record, the audit row and the member's notice.
+  perform public.write_corrected_birth_date(target_user_id, new_birth_date, reason_given);
   return new_birth_date;
 end;
 $$;
@@ -12672,7 +12752,7 @@ $$;
 ALTER FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") IS 'Staff correct a member''s date of birth with a reason: recorded, logged and the member told (DOB-1).';
+COMMENT ON FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") IS 'Staff correct a member''s date of birth with a reason; a date that makes the member older needs an accepted proof of age (DOB-1; S1-E2-28).';
 
 
 
@@ -16086,6 +16166,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "age_warning_sent_for" timestamp with time zone,
     "age_warning_sent_at" timestamp with time zone,
     "age_email_claimed_at" timestamp with time zone,
+    "time_zone" "text",
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
@@ -16108,6 +16189,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_reading_languages_shape" CHECK ((("reading_languages" IS NULL) OR ((("cardinality"("reading_languages") >= 1) AND ("cardinality"("reading_languages") <= 10)) AND ("array_to_string"("reading_languages", ','::"text") ~ '^[a-z]{2,3}(-[A-Z]{2})?(,[a-z]{2,3}(-[A-Z]{2})?)*$'::"text")))),
     CONSTRAINT "profiles_signature_short" CHECK ((("signature" IS NULL) OR ((("char_length"("signature") >= 1) AND ("char_length"("signature") <= 300)) AND ("array_length"("string_to_array"("signature", '
 '::"text"), 1) <= 3)))),
+    CONSTRAINT "profiles_time_zone_is_a_name" CHECK (("time_zone" ~ '^[A-Za-z]+(/[A-Za-z0-9_+-]+){1,2}$'::"text")),
     CONSTRAINT "profiles_website_url_shape" CHECK ((("website_url" IS NULL) OR (("char_length"("website_url") <= 200) AND "public"."is_profile_website"("website_url"))))
 );
 
@@ -16120,7 +16202,7 @@ One row per account; id is the user ID from Supabase Auth (architecture 1.6). Mi
 
 
 
-COMMENT ON COLUMN "public"."profiles"."birth_year" IS 'Year of birth from sign-up; never changes. Empty only once the account is deleted (S1-E2-02, S1-E2-08).';
+COMMENT ON COLUMN "public"."profiles"."birth_year" IS 'Year of birth from sign-up. Only a correction by staff changes it (S1-E2-28). Empty once the account is deleted (S1-E2-02, S1-E2-08).';
 
 
 
@@ -16232,11 +16314,11 @@ COMMENT ON COLUMN "public"."profiles"."message_quiet_hours_on" IS 'Whether messa
 
 
 
-COMMENT ON COLUMN "public"."profiles"."message_quiet_from" IS 'When message quiet hours start, Romanian time; empty means the default for the age group.';
+COMMENT ON COLUMN "public"."profiles"."message_quiet_from" IS 'When message quiet hours start, on the member''s clock (person_time_zone()); empty means the default for the age group.';
 
 
 
-COMMENT ON COLUMN "public"."profiles"."message_quiet_until" IS 'When message quiet hours end, Romanian time; empty means 07:00.';
+COMMENT ON COLUMN "public"."profiles"."message_quiet_until" IS 'When message quiet hours end, on the member''s clock (person_time_zone()); empty means 07:00.';
 
 
 
@@ -16361,6 +16443,10 @@ COMMENT ON COLUMN "public"."profiles"."age_warning_sent_at" IS 'When the "7 days
 
 
 COMMENT ON COLUMN "public"."profiles"."age_email_claimed_at" IS 'When the worker last took an age check email for this account (S1-E2-31).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."time_zone" IS 'The latest time zone of the member''s device, for quiet hours and reminders only; read only by the member (S1-E7-04).';
 
 
 
@@ -16992,7 +17078,7 @@ COMMENT ON FUNCTION "public"."another_appeals_decider_exists"() IS 'Internal: tr
 
 
 
-CREATE OR REPLACE FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean DEFAULT false) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -17010,8 +17096,11 @@ begin
   end if;
   -- Step 2: the canned reply in the ticket's language, filled in.
   select * into reply from public.support_canned_replies
-  where support_canned_replies.id = case when decision = 'refused'
-      then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e02'::uuid else '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e01'::uuid end
+  where support_canned_replies.id = case
+      when is_for_birth_date and decision = 'refused' then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e05'::uuid
+      when is_for_birth_date then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e04'::uuid
+      when decision = 'refused' then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e02'::uuid
+      else '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e01'::uuid end
     and support_canned_replies.deleted_at is null;
   if found then
     result_words := case when decision = 'passed_18' then '18+' else '13+' end;
@@ -17025,8 +17114,9 @@ begin
     insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
     values (ticket.id, 'staff_reply', null, body, 'in_app', true);
   end if;
-  -- Step 3: a pass ends the ticket; a refusal leaves it waiting on the member.
-  if decision <> 'refused' then
+  -- Step 3: a pass ends the ticket, and so does any answer about a wrong date of birth: that account
+  -- waits for nothing. Another refusal leaves the ticket waiting on the member.
+  if decision <> 'refused' or is_for_birth_date then
     update public.support_tickets set status = 'solved', solved_at = now(), last_message_at = now()
     where support_tickets.id = ticket.id;
     perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('solved'::text));
@@ -17038,10 +17128,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) OWNER TO "postgres";
+ALTER FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) IS 'Internal: the automatic answer on a member''s age-check ticket after a manual decision (DIDIT-1b).';
+COMMENT ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean) IS 'Internal: answers the member''s open age-check ticket with the decision on their proof (DIDIT-1b; S1-E2-28).';
 
 
 
@@ -18469,6 +18559,27 @@ COMMENT ON FUNCTION "public"."avatar_upload_allowed"("object_name" "text") IS 'T
 
 
 
+CREATE OR REPLACE FUNCTION "public"."ban_reasons_json"("statement_reference" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.statement_json(statements)
+    || case when statements.item_type in ('message', 'space_join_note', 'class_point_note', 'class_teacher_note')
+                 or (statements.ground_key in ('child_sexual_content', 'terrorism', 'authority_order')
+                     and statements.item_type not in ('profile', 'story', 'chapter', 'picture'))
+            then jsonb_build_object('item_summary', null) else '{}'::jsonb end
+  from public.statements_of_reasons as statements
+  where statements.reference = statement_reference;
+$$;
+
+
+ALTER FUNCTION "public"."ban_reasons_json"("statement_reference" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."ban_reasons_json"("statement_reference" "text") IS 'Internal: the reasons for a ban, for the email about it (S1-E13-14; DSA art. 17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."banned_account_items"("target_user_id" "uuid") RETURNS TABLE("item_type" "public"."reportable_type", "item_id" "uuid")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -18627,7 +18738,8 @@ begin
   if not public.age_proof_can_send(person) then
     raise exception 'Proof of age isn''t needed now.' using errcode = 'check_violation', hint = 'not_available';
   end if;
-  if begin_guardian_age_proof.language is null or begin_guardian_age_proof.language not in ('en', 'ro') then
+  -- S1-E18-01: any language that is open, where it was English or Romanian.
+  if not public.is_open_interface_language(begin_guardian_age_proof.language) then
     raise exception 'Unknown language.' using errcode = 'check_violation', hint = 'unknown_language';
   end if;
   if char_length(wanted_email) not between 6 and 254 or wanted_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
@@ -18681,6 +18793,10 @@ begin
       'consent|' || me || '|' || wanted_email || '|' || begin_parental_consent.language || '|'
         || begin_parental_consent.token_hash, signature) then
     raise exception 'This request wasn''t signed by our server.' using errcode = 'insufficient_privilege';
+  end if;
+  -- S1-E18-01: the form offers only the languages that are open; a closed one is refused here too.
+  if not public.is_open_interface_language(begin_parental_consent.language) then
+    raise exception 'Unknown language.' using errcode = 'check_violation', hint = 'unknown_language';
   end if;
   -- Step 2: only while consent is needed and nobody withdrew it.
   if not coalesce((public.my_parental_consent() ->> 'can_send')::boolean, false) then
@@ -18847,6 +18963,52 @@ COMMENT ON FUNCTION "public"."bio_for_caller"("person" "public"."profiles") IS '
 
 
 
+CREATE OR REPLACE FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+  person public.profiles;
+  earliest_now date;
+  accepted text;
+begin
+  -- Step 1: the date on the account; with only a year (and month), its first possible day.
+  select * into person from public.profiles where profiles.id = target_user_id;
+  earliest_now := coalesce(person.birth_date,
+    make_date(person.birth_year::integer, coalesce(person.birth_month, 1)::integer, 1));
+  -- Step 2: the same age or younger: no document (GDPR art. 5(1)(c), no more data than needed).
+  if earliest_now is null or new_birth_date >= earliest_now then
+    return false;
+  end if;
+  -- Step 3: 18 or over on the date we hold: no rule changes above 18 (Vera, 23 Dec 2026). With only
+  -- a year, the youngest age it can mean (born on its last day).
+  if public.person_age(person.birth_date, person.birth_year, person.birth_month, today) >= 18 then
+    return false;
+  end if;
+  -- Step 4: the latest document staff accepted since the date last changed. One that showed under 18
+  -- opens nothing: it may show 14 while the new date says 17, which would skip a parent's yes (Nora,
+  -- SAFETY, 23 Dec 2026). Staff then ask again and save the date together with the decision.
+  select checks.status into accepted from public.manual_age_checks as checks
+  where checks.user_id = target_user_id and checks.status in ('passed_13', 'passed_18')
+    and checks.proof_sent_at is not null
+    and checks.decided_at > coalesce((
+      select max(changes.created_at) from public.profile_staff_changes as changes
+      where changes.user_id = target_user_id and changes.detail = 'birth_date'), '-infinity')
+  order by checks.decided_at desc
+  limit 1;
+  return accepted is distinct from 'passed_18';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") IS 'Internal: whether a corrected date of birth makes a member under 18 older without an accepted proof of age (S1-E2-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."birth_date_problem"("typed_date" "date") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -18973,6 +19135,37 @@ ALTER FUNCTION "public"."block_space_member"("slug" "text", "handle" "text", "re
 
 
 COMMENT ON FUNCTION "public"."block_space_member"("slug" "text", "handle" "text", "reason" "text") IS 'Takes someone out of an open space and keeps them from asking again; logged (BOOKS-7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept_body text := body;
+  lost_picture_id uuid;
+begin
+  for lost_picture_id in
+    select distinct used.picture_id from public.chapter_picture_references(body) as used
+    where not public.writer_has_picture(used.picture_id, writer_id)
+  loop
+    -- The blank line before the picture goes with it; at the start of the text, the one after it.
+    kept_body := regexp_replace(kept_body,
+      '(^|\n\n)!\[(?:[^]\\]|\\.)*\]\(picture:' || lost_picture_id || '\)', '', 'g');
+  end loop;
+  if kept_body is distinct from body then
+    kept_body := ltrim(kept_body, E'\n');
+  end if;
+  return kept_body;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") IS 'Internal: a version''s words without the pictures deleted since then (S1-E3-18).';
 
 
 
@@ -19515,6 +19708,57 @@ ALTER FUNCTION "public"."bootstrap_first_owner"("target_user_id" "uuid") OWNER T
 
 
 COMMENT ON FUNCTION "public"."bootstrap_first_owner"("target_user_id" "uuid") IS 'Makes the first owner, once, from the SQL editor only; logged (S1-E2-07a, Q14b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when chapter_layout = 'recipe' and fields ? 'ingredients' then fields
+    when chapter_layout = 'how_to' and fields ? 'materials' then fields
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") IS 'Internal: saved recipe or how-to boxes when they belong to this chapter layout, else null (S1-E3-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept_fields jsonb := fields;
+begin
+  -- Step 1: the photo of the dish or the finished piece.
+  if fields ? 'picture' and not public.writer_has_picture((fields #>> '{picture,id}')::uuid, writer_id) then
+    kept_fields := kept_fields - 'picture';
+  end if;
+  -- Step 2: each step's photo, the steps in their order.
+  if jsonb_array_length(coalesce(fields -> 'steps', '[]'::jsonb)) > 0 then
+    kept_fields := jsonb_set(kept_fields, '{steps}', (
+      select jsonb_agg(
+        case when step.value ? 'picture'
+               and not public.writer_has_picture((step.value #>> '{picture,id}')::uuid, writer_id)
+             then step.value - 'picture' else step.value end
+        order by step.ordinality)
+      from jsonb_array_elements(fields -> 'steps') with ordinality as step(value, ordinality)));
+  end if;
+  return kept_fields;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") IS 'Internal: a version''s recipe or how-to boxes without the photos deleted since then (S1-E3-18).';
 
 
 
@@ -20283,6 +20527,21 @@ ALTER FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", 
 
 
 COMMENT ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", "reported_handle" "text", "reason_filter" "public"."report_reason", "claimed_filter" "text", "search_text" "text") IS 'Internal: the queue''s reason, claimed and search filters (S1-E10-03b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."case_restriction_reason"("case_reference" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 'Decided in case ' || case_reference || '. The note is on the case.';
+$$;
+
+
+ALTER FUNCTION "public"."case_restriction_reason"("case_reference" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_restriction_reason"("case_reference" "text") IS 'Internal: the reason on a story restriction that a decided case made (S1-E10-31).';
 
 
 
@@ -21425,8 +21684,9 @@ begin
   if exists (select 1 from public.chapters where chapters.id = chapter.id and chapters.is_last) then
     update public.stories set completion_status = 'completed' where stories.id = chapter.story_id;
   end if;
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (chapter.id, chapter.user_id, chapter.user_id, 'published', chapter.draft_title, chapter.draft_body);
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+  values (chapter.id, chapter.user_id, chapter.user_id, 'published', chapter.draft_title, chapter.draft_body,
+    public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout));
   -- Board D06: the job says whether followers are told.
   insert into public.jobs (kind, payload) values ('chapter_published',
     jsonb_build_object('chapter_id', chapter.id, 'story_id', chapter.story_id,
@@ -22021,6 +22281,104 @@ ALTER FUNCTION "public"."check_bible_text"("body" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."check_bible_text"("body" "text") IS 'Internal: refuses over-long, HTML and script-link entry text; corrects ş/ţ (S1-E17-18, rule 8).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."manual_age_checks" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "status" "text" DEFAULT 'open'::"text" NOT NULL,
+    "decision_reason" "text",
+    "decided_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "proof_route" "text",
+    "proof_sent_at" timestamp with time zone,
+    "proof_deleted_at" timestamp with time zone,
+    "guardian_confirmed" boolean DEFAULT false NOT NULL,
+    "is_for_birth_date" boolean DEFAULT false NOT NULL,
+    CONSTRAINT "manual_age_checks_decided_together" CHECK (((("status" = 'open'::"text") = ("decided_at" IS NULL)) AND (("status" = 'open'::"text") = ("decision_reason" IS NULL)))),
+    CONSTRAINT "manual_age_checks_proof_route_known" CHECK ((("proof_route" IS NULL) OR ("proof_route" = ANY (ARRAY['own'::"text", 'guardian'::"text"])))),
+    CONSTRAINT "manual_age_checks_reason_length" CHECK ((("decision_reason" IS NULL) OR (("char_length"("decision_reason") >= 1) AND ("char_length"("decision_reason") <= 1000)))),
+    CONSTRAINT "manual_age_checks_status_known" CHECK (("status" = ANY (ARRAY['open'::"text", 'passed_13'::"text", 'passed_18'::"text", 'refused'::"text"])))
+);
+
+
+ALTER TABLE "public"."manual_age_checks" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."manual_age_checks" IS 'kind: user_action
+A request for a manual age check after a failed Yoti check, and the staff decision (S1-E2-08b). Who decided is in the audit log only.';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."user_id" IS 'The person asking; never shown publicly (rule 15).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_route" IS 'Who sent the proof: own (the member''s document) or guardian (a parent''s or guardian''s ID and the birth certificate); kept as the method (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_sent_at" IS 'When the latest proof arrived; the files go 30 days after it at the latest (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_deleted_at" IS 'When the proof files were deleted: at the decision, or by the nightly job after 30 days (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."guardian_confirmed" IS 'The parent or guardian ticked that they are the member''s parent or guardian (board H21).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."is_for_birth_date" IS 'True when staff asked for the document to correct a wrong date of birth, so the account itself waits for nothing (S1-E2-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") RETURNS "void"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  new_age integer;
+begin
+  -- Step 1: a refusal changes no date; accepting a document sent for a wrong date needs the date.
+  if decision = 'refused' then
+    if corrected_birth_date is not null then
+      raise exception 'A refused document can''t correct the date of birth.'
+        using errcode = 'check_violation', hint = 'date_with_refusal';
+    end if;
+    return;
+  end if;
+  if corrected_birth_date is null then
+    raise exception 'Type the date of birth the document shows.' using errcode = 'check_violation', hint = 'date_needed';
+  end if;
+  -- Step 2: who may act on this account, and a real past day that is new.
+  perform public.require_account_action_allowed(request.user_id, reason_given);
+  if public.birth_date_problem(corrected_birth_date) is not null then
+    raise exception 'A date of birth must be a day in the past.' using errcode = 'check_violation', hint = 'not_a_past_day';
+  end if;
+  if exists (select 1 from public.profiles
+             where profiles.id = request.user_id and profiles.birth_date = corrected_birth_date) then
+    raise exception 'That is already the account''s date of birth.' using errcode = 'check_violation', hint = 'unchanged';
+  end if;
+  -- Step 3: the document itself, and an age that fits the decision.
+  if request.proof_sent_at is null then
+    raise exception 'The member hasn''t sent a document yet.' using errcode = 'check_violation', hint = 'proof_needed';
+  end if;
+  new_age := public.age_on(corrected_birth_date, (now() at time zone 'Europe/Bucharest')::date);
+  if (decision = 'passed_18') <> (new_age >= 18) or new_age < 13 then
+    raise exception 'The date doesn''t fit the decision.' using errcode = 'check_violation', hint = 'date_does_not_fit';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") IS 'Internal: checks the date of birth staff read on a document before the decision is saved (S1-E2-28).';
 
 
 
@@ -22812,6 +23170,32 @@ ALTER FUNCTION "public"."check_story_labels"("labels" "jsonb") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."check_story_labels"("labels" "jsonb") IS 'Internal: refuses labels the rules don''t allow, with a plain message (S1-E3-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean_fields jsonb := public.clean_layout_fields(chapter_layout, fields);
+begin
+  if exists (
+    select 1 from public.layout_picture_ids(clean_fields) as used(picture_id)
+    where not public.writer_has_picture(used.picture_id, writer_id)
+  ) then
+    raise exception 'That picture isn''t one of yours (S1-E3-14).'
+      using errcode = 'check_violation', hint = 'picture_unknown';
+  end if;
+  return clean_fields;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") IS 'Internal: a recipe''s or how-to''s boxes, tidied, under the rules of a save, with only the writer''s own photos (S1-E3-18).';
 
 
 
@@ -25372,7 +25756,7 @@ begin
   -- confirmed here, by the person who closes the account; a second call changes nothing (S1-E10-23).
   perform public.keep_abuse_image_addresses(abuse_image_evidence.id)
     from public.abuse_image_evidence where abuse_image_evidence.case_id = found_case.id;
-  perform public.admin_apply_sanction(found_case.user_id, 'ban', null, found_case.id, note_text, null);
+  perform public.admin_apply_sanction(found_case.user_id, 'ban', null, found_case.id, note_text, account_message);
   perform public.hold_abuse_image_notice(found_case, null, account_message);
   return true;
 end;
@@ -26074,6 +26458,39 @@ COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Int
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_home_added_problems"("page" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select
+    -- Together: the sentence a reader marked and the words after it.
+    public.cms_optional_group_problems(
+      array[page #>> '{storyParts,together,line}', page #>> '{storyParts,together,lineRest}'],
+      array['storyParts.together.line', 'storyParts.together.lineRest'],
+      array[80, 160])
+    -- Classes: the three class tools beside the figure.
+    || public.cms_optional_group_problems(
+      array[page #>> '{storyParts,classes,points,0}', page #>> '{storyParts,classes,points,1}',
+        page #>> '{storyParts,classes,points,2}'],
+      array['storyParts.classes.points.0', 'storyParts.classes.points.1',
+        'storyParts.classes.points.2'],
+      array[30, 30, 30])
+    -- The last band: a heading, its text and two buttons.
+    || public.cms_optional_group_problems(
+      array[page #>> '{closing,heading}', page #>> '{closing,body}',
+        page #>> '{closing,primaryButton}', page #>> '{closing,secondaryButton}'],
+      array['closing.heading', 'closing.body', 'closing.primaryButton', 'closing.secondaryButton'],
+      array[60, 260, 30, 30]);
+$$;
+
+
+ALTER FUNCTION "public"."cms_home_added_problems"("page" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_home_added_problems"("page" "jsonb") IS 'Internal: the checks for the home page''s marked line, class tools and last band (S1-E11-85).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_home_page_problems"("page" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -26095,10 +26512,11 @@ begin
   -- Step 2: the note under the buttons and the facts line, each optional.
   if char_length(coalesce(page ->> 'heroNote', '')) > 160 then problems := problems || 'heroNote:too_long'::text; end if;
   if char_length(coalesce(page ->> 'factsLine', '')) > 160 then problems := problems || 'factsLine:too_long'::text; end if;
-  -- Step 3: the optional blocks, in the page's order.
+  -- Step 3: the optional blocks, in the page's order, then the fields S1-E11-85 added to them.
   problems := problems
     || public.cms_landing_parts_problems(coalesce(page -> 'storyParts', '{}'::jsonb))
-    || public.cms_landing_lists_problems(page);
+    || public.cms_landing_lists_problems(page)
+    || public.cms_home_added_problems(page);
   -- Step 4: the questions heading.
   problems := problems || public.cms_text_problem(page ->> 'questionsHeading', 'questionsHeading', 60);
   -- Step 5: the parts the new landing no longer draws, while a page still holds them.
@@ -26111,7 +26529,7 @@ $$;
 ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06) for the landing in the new look: the hero (its line above the title optional since LANDING-FIX-1a), the optional note and facts line, the tabs, three steps and why people stay (NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06): the hero, the tabs, three steps, what people get and the last band (NEWLOOK-3b, S1-E11-85).';
 
 
 
@@ -29401,7 +29819,7 @@ CREATE TABLE IF NOT EXISTS "public"."parental_consents" (
     "spotlight_token_hash" "text",
     "spotlight_requested_at" timestamp with time zone,
     CONSTRAINT "parental_consents_email_looks_right" CHECK (((("length"("parent_email") >= 6) AND ("length"("parent_email") <= 254)) AND ("parent_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text"))),
-    CONSTRAINT "parental_consents_language_is_known" CHECK (("language" = ANY (ARRAY['ro'::"text", 'en'::"text"]))),
+    CONSTRAINT "parental_consents_language_is_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "parental_consents_status_is_known" CHECK (("status" = ANY (ARRAY['waiting'::"text", 'agreed'::"text", 'refused'::"text", 'withdrawn'::"text", 'replaced'::"text"]))),
     CONSTRAINT "parental_consents_withdrawn_by_is_known" CHECK ((("withdrawn_by" IS NULL) OR ("withdrawn_by" = ANY (ARRAY['parent'::"text", 'staff'::"text"]))))
 );
@@ -29641,15 +30059,15 @@ begin
   if chosen_action in ('warn', 'suspend', 'ban') then
     sanction_id := public.admin_apply_sanction(target.user_id,
       case chosen_action when 'warn' then 'warning' when 'suspend' then 'suspension' else 'ban' end::public.sanction_kind,
-      suspension_days, target.id, note_text, null);
+      suspension_days, target.id, note_text, message_to_person);
   elsif chosen_action in ('hide', 'remove') then
     perform public.moderate_item(target.item_type, target.item_id, target.user_id,
       case chosen_action when 'hide' then 'hidden' else 'removed' end::public.moderated_state, target.id, note_text);
   elsif chosen_action = 'restrict' then
-    -- A restricted story still opens from a link but leaves every list (S1-E11-08); the case
-    -- note is the reason staff see on the story's admin page (the column allows 1,000 characters).
+    -- A restricted story still opens from a link but leaves every list (S1-E11-08). The reason names the
+    -- case, where staff read the note; the note is in one place only (S1-E10-31).
     insert into public.story_restrictions (user_id, story_id, restricted_by_user_id, reason)
-    values (target.user_id, target.item_id, (select auth.uid()), left(btrim(note_text), 1000));
+    values (target.user_id, target.item_id, (select auth.uid()), public.case_restriction_reason(target.reference));
   elsif chosen_action = 'public_note' then
     perform public.add_copied_work_note(target);
   end if;
@@ -31122,6 +31540,9 @@ begin
       update public.email_outbox set sent_at = now() where email_outbox.id = queued.id;
       continue;
     end if;
+    if queued.delivery = 'required' then
+      items := public.with_ban_notice(queued.user_id, items);
+    end if;
     update public.email_outbox set claimed_at = now(), attempts = queued.attempts + 1
     where email_outbox.id = queued.id;
     claimed := claimed || jsonb_build_object(
@@ -31583,6 +32004,7 @@ begin
   set deleted_at = coalesce(profiles.deleted_at, now()), birth_date = null, birth_year = null, birth_month = null,
       age_checked_at = null, age_check_method = null, pen_name = null, pen_name_changed_at = null,
       bio = '', headline = '', website_url = null, birthday_month = null, region_code = null, country_code = null,
+      time_zone = null,
       legal_region_code = '',
       shows_online_status = false, last_active_at = null, marketing_email_opt_in = false,
       teacher_badge_since = null, messages_from = null, profile_visible_to = null
@@ -31817,9 +32239,12 @@ CREATE OR REPLACE FUNCTION "public"."export_held_about_of"("owner_id" "uuid") RE
         'after_values', case when held.change_kind = 'passage' then null else held.after_values end,
         'created_at', held.created_at) order by held.created_at)
       from public.story_revisions as held where held.user_id = owner_id), '[]'::jsonb),
-    -- Stories staff left out of Discover, shelves and search.
+    -- Stories staff left out of Discover, shelves and search. After a decided case the reason is in the
+    -- statement of reasons, which the export has too, so this one stays empty (S1-E10-31).
     'story_restrictions', coalesce((select jsonb_agg(jsonb_build_object(
-        'story_id', held.story_id, 'reason', held.reason, 'lifted_at', held.lifted_at,
+        'story_id', held.story_id,
+        'reason', case when held.reason like public.case_restriction_reason('%') then null else held.reason end,
+        'lifted_at', held.lifted_at,
         'created_at', held.created_at) order by held.created_at)
       from public.story_restrictions as held where held.user_id = owner_id), '[]'::jsonb),
     -- The public "copies a published work" notes on their stories.
@@ -31919,6 +32344,32 @@ ALTER FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") 
 
 
 COMMENT ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") IS 'True when the request carries the token of the parent''s link that opens this copy (S1-E11-09, STORAGE-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."export_pictures_of"("owner_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', owned.id, 'user_id', owned.user_id, 'bucket', owned.bucket, 'path', owned.path, 'kind', owned.kind,
+      'story_id', owned.story_id, 'chapter_id', owned.chapter_id, 'status', owned.status,
+      'rights_confirmed_at', owned.rights_confirmed_at, 'created_at', owned.created_at,
+      'updated_at', owned.updated_at, 'deleted_at', owned.deleted_at,
+      'uploader_ip_scrambled', case when address.is_kept then owned.uploader_ip_scrambled end,
+      'uploader_ip_period', case when address.is_kept then owned.uploader_ip_period end)
+      order by owned.created_at), '[]'::jsonb)
+  from public.picture_checks as owned
+  cross join lateral (select owned.created_at >= now()
+    - make_interval(days => public.keep_setting('scrambled_ip_keep_days', 30)) as is_kept) as address
+  where owned.user_id = owner_id;
+$$;
+
+
+ALTER FUNCTION "public"."export_pictures_of"("owner_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."export_pictures_of"("owner_id" "uuid") IS 'Internal: the pictures a person uploaded, with the same named fields for each, for their data export (S1-E10-31).';
 
 
 
@@ -32068,14 +32519,17 @@ declare
 begin
   -- Step 1: every included table of data_export_tables(), the person's own rows.
   for entry in select listed.table_name from public.data_export_tables() as listed
-               where listed.is_included order by listed.table_name loop
+               where listed.is_included and listed.table_name <> 'picture_checks'
+               order by listed.table_name loop
     execute format(
       'select coalesce(jsonb_agg(public.export_row_for_owner(to_jsonb(owned)) order by owned.created_at), ''[]''::jsonb)
        from public.%I as owned where owned.user_id = $1', entry.table_name)
       into table_rows using owner_id;
     result := result || jsonb_build_object(entry.table_name, table_rows);
   end loop;
-  -- Step 2: the support tickets, then what staff tables hold about them (QA-7).
+  -- Step 2: their pictures, with the fields listed in export_pictures_of() (S1-E10-31).
+  result := result || jsonb_build_object('picture_checks', public.export_pictures_of(owner_id));
+  -- Step 3: the support tickets, then what staff tables hold about them (QA-7).
   result := result || jsonb_build_object('support_tickets', public.export_support_tickets_of(owner_id));
   return result || jsonb_build_object('held_about_you', public.export_held_about_of(owner_id));
 end;
@@ -35442,7 +35896,7 @@ CREATE TABLE IF NOT EXISTS "public"."age_proof_guardian_links" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "age_proof_guardian_links_email_shape" CHECK (((("char_length"("guardian_email") >= 6) AND ("char_length"("guardian_email") <= 254)) AND ("guardian_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text"))),
-    CONSTRAINT "age_proof_guardian_links_language_known" CHECK (("language" = ANY (ARRAY['en'::"text", 'ro'::"text"]))),
+    CONSTRAINT "age_proof_guardian_links_language_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "age_proof_guardian_links_status_known" CHECK (("status" = ANY (ARRAY['sent'::"text", 'used'::"text", 'declined'::"text", 'replaced'::"text"]))),
     CONSTRAINT "age_proof_guardian_links_two_names" CHECK (("cardinality"("issued_names") = ANY (ARRAY[0, 2])))
 );
@@ -36203,24 +36657,25 @@ declare
   person public.profiles;
   choices jsonb;
   quiet_end timestamp;
+  person_zone text := public.person_time_zone(person_id);
 begin
   -- Step 1: adults get their instant emails at once.
   if not public.is_under_18_or_unknown(person_id) then
     return made_at;
   end if;
-  -- Step 2: the same quiet hours as message emails (always on under 18, Q50).
+  -- Step 2: the same quiet hours as message emails (always on under 18, Q50), on the person's own clock.
   select * into person from public.profiles where profiles.id = person_id;
   if person.id is null then
     return made_at;
   end if;
   choices := public.message_email_choices(person);
-  quiet_end := public.quiet_hours_end_after(made_at at time zone 'Europe/Bucharest',
+  quiet_end := public.quiet_hours_end_after(made_at at time zone person_zone,
     (choices ->> 'quiet_from')::time, (choices ->> 'quiet_until')::time);
   -- Step 3: inside quiet hours, the email waits for their end.
   if quiet_end is null then
     return made_at;
   end if;
-  return quiet_end at time zone 'Europe/Bucharest';
+  return quiet_end at time zone person_zone;
 end;
 $$;
 
@@ -36228,7 +36683,7 @@ $$;
 ALTER FUNCTION "public"."instant_email_send_time"("person_id" "uuid", "made_at" timestamp with time zone) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."instant_email_send_time"("person_id" "uuid", "made_at" timestamp with time zone) IS 'Internal: when an instant email may go; under 18, after quiet hours (design books S5; Q50).';
+COMMENT ON FUNCTION "public"."instant_email_send_time"("person_id" "uuid", "made_at" timestamp with time zone) IS 'Internal: when an instant email may go; under 18, after quiet hours on their own clock (design books S5; Q50; S1-E7-04).';
 
 
 
@@ -36236,14 +36691,14 @@ CREATE OR REPLACE FUNCTION "public"."interface_language_codes"() RETURNS "text"[
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select array['en', 'ro', 'sv', 'da', 'nb']::text[];
+  select array['en', 'ro', 'sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt']::text[];
 $$;
 
 
 ALTER FUNCTION "public"."interface_language_codes"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."interface_language_codes"() IS 'Every interface language the app knows, open or not: en, ro, sv, da, nb (MARKETS-2a). The twin of src/schemas/interfaceLanguages.ts.';
+COMMENT ON FUNCTION "public"."interface_language_codes"() IS 'Every interface language the app knows, open or not: en, ro, sv, nb, da, de, fr, es, it, pt (S1-E18-01). The twin of src/schemas/interfaceLanguages.ts.';
 
 
 
@@ -37840,11 +38295,12 @@ begin
     raise exception 'A date of birth must be a day in the past.'
       using errcode = 'check_violation', hint = 'not_a_past_day';
   end if;
-  -- Step 2: the year of birth set at sign-up never changes, for anyone (S1-E2-12; Robert,
-  -- 25 Oct 2026), and nor does a month given with it, so the full date must agree with them.
-  -- profiles_birth_year_never_changes only fires when a statement names birth_year, so the
-  -- check is repeated here for a statement that names only birth_date.
-  if tg_op = 'UPDATE' and old.birth_year is not null and (
+  -- Step 2: the year of birth set at sign-up, and a month given with it, change only through staff
+  -- (S1-E2-28; Laura, LEGAL, 23 Dec 2026; Terms, section 2; GDPR art. 16), so any other full date
+  -- must agree with them. profiles_birth_year_never_changes only fires when a statement names
+  -- birth_year, so the check is repeated here for a statement that names only birth_date.
+  if tg_op = 'UPDATE' and old.birth_year is not null
+     and coalesce(current_setting('app.birth_date_correction', true), '') <> old.id::text and (
        extract(year from new.birth_date)::smallint <> old.birth_year
        or (old.birth_month is not null and extract(month from new.birth_date)::smallint <> old.birth_month)) then
     raise exception 'The date of birth must match the year of birth given at sign-up.'
@@ -37861,7 +38317,7 @@ $$;
 ALTER FUNCTION "public"."keep_birth_year_with_birth_date"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."keep_birth_year_with_birth_date"() IS 'Trigger: refuses a future date of birth or one that disagrees with the year (and month) given at sign-up, and keeps birth_year and birth_month in step with birth_date (DOB-1).';
+COMMENT ON FUNCTION "public"."keep_birth_year_with_birth_date"() IS 'Trigger: refuses a future date of birth, or one that disagrees with the year (and month) given at sign-up unless staff correct it (S1-E2-28), and keeps birth_year and birth_month in step with birth_date (DOB-1).';
 
 
 
@@ -37894,9 +38350,10 @@ begin
   ) then
     return new;
   end if;
-  -- Step 5: keep the words as they stood until now.
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (new.id, new.user_id, caller_id, 'autosave', old.draft_title, old.draft_body);
+  -- Step 5: keep the words and the boxes as they stood until now, once. The editor saves the
+  -- words first and the boxes right after, so `old` still holds the boxes of the old words.
+  perform public.keep_chapter_words(new.id, new.user_id, old.draft_title, old.draft_body,
+    public.boxes_of_layout(old.draft_layout_fields, old.layout));
   return new;
 end;
 $$;
@@ -37906,6 +38363,48 @@ ALTER FUNCTION "public"."keep_chapter_autosave"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."keep_chapter_autosave"() IS 'Trigger: keeps the words a writer''s own save replaces as an autosave revision, at most once every 10 minutes (NEWLOOK-7b, board D20).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  same_words public.chapter_revisions;
+begin
+  -- Step 1: look for the same words and boxes among the versions History lists.
+  select listed.* into same_words
+  from (
+    select * from public.chapter_revisions
+    where chapter_revisions.chapter_id = target_chapter_id
+      and chapter_revisions.created_at > now() - interval '90 days'
+    order by chapter_revisions.created_at desc
+    limit 50
+  ) as listed
+  where listed.title = kept_title and listed.body = kept_body
+    and listed.layout_fields is not distinct from kept_fields
+  order by listed.created_at desc
+  limit 1;
+  -- Step 2: new words become a new version.
+  if same_words.id is null then
+    insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+    values (target_chapter_id, writer_id, writer_id, 'autosave', kept_title, kept_body, kept_fields);
+    return true;
+  end if;
+  -- Step 3: the same words again: an automatic version starts its 90 days anew.
+  if same_words.reason = 'autosave' then
+    update public.chapter_revisions set created_at = now() where chapter_revisions.id = same_words.id;
+  end if;
+  return false;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") IS 'Internal: puts a chapter''s words and boxes in History once; true when a new version was added (S1-E3-16, S1-E3-18).';
 
 
 
@@ -38065,6 +38564,78 @@ ALTER FUNCTION "public"."keep_story_genres_within_rating"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."keep_story_genres_within_rating"() IS 'Trigger: an 18+ genre comes off a story that isn''t rated 18+ (S1-E3-01, rule 18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text" DEFAULT NULL::"text", "unpicked_body" "text" DEFAULT NULL::"text", "unpicked_fields" "jsonb" DEFAULT NULL::"jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  chapter public.chapters;
+  keeps_saved_draft boolean := unpicked_title is null and unpicked_body is null
+    and unpicked_fields is null;
+  kept_title text;
+  kept_body text;
+  kept_fields jsonb;
+begin
+  -- Step 1: a signed-in writer who may write (is_active_member, S1-E1-02).
+  if caller_id is null then
+    raise exception 'Sign in to keep a version.' using errcode = 'insufficient_privilege';
+  end if;
+  if not public.is_active_member() then
+    return jsonb_build_object('status', 'not_active');
+  end if;
+  -- Step 2: their own live chapter, locked so two calls at once can't keep the same words twice.
+  select * into chapter from public.chapters
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null
+  for update;
+  if not found then
+    return jsonb_build_object('status', 'not_found');
+  end if;
+  -- Step 3: the words that lose: the saved draft, or this device's text under a save's rules.
+  if keeps_saved_draft then
+    kept_title := chapter.draft_title;
+    kept_body := chapter.draft_body;
+    kept_fields := public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout);
+  else
+    kept_title := public.normalise_romanian_letters(
+      regexp_replace(btrim(coalesce(unpicked_title, '')), '\s+', ' ', 'g'));
+    if char_length(kept_title) > 200 then
+      raise exception 'A chapter title can have at most 200 characters (TITLES-1).' using errcode = 'check_violation';
+    end if;
+    kept_body := public.check_chapter_text(coalesce(unpicked_body, ''));
+    perform public.check_chapter_pictures(kept_body, caller_id);
+    perform public.check_chapter_embeds(kept_body, caller_id);
+    -- The boxes only of a recipe or a guide: a written chapter has none (S1-E3-18).
+    if unpicked_fields is not null and chapter.layout in ('recipe', 'how_to') then
+      kept_fields := public.checked_layout_fields(chapter.layout, unpicked_fields, caller_id);
+    end if;
+  end if;
+  -- Step 4: nothing to keep, or the draft already says the same.
+  if btrim(coalesce(kept_title, '')) = '' and btrim(coalesce(kept_body, '')) = '' then
+    return jsonb_build_object('status', 'nothing_to_keep');
+  end if;
+  if not keeps_saved_draft and kept_title = chapter.draft_title and kept_body = chapter.draft_body
+    and kept_fields is not distinct from public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout) then
+    return jsonb_build_object('status', 'already_kept');
+  end if;
+  -- Step 5: the hourly limit, so nobody can fill History with it (S1-E10-12).
+  perform public.take_rate_limit('chapter_pick');
+  -- Step 6: into History, once.
+  if public.keep_chapter_words(chapter.id, caller_id, kept_title, kept_body, kept_fields) then
+    return jsonb_build_object('status', 'kept');
+  end if;
+  return jsonb_build_object('status', 'already_kept');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") IS 'Before a writer''s pick between two versions is applied, puts the other one in History, boxes included: the saved draft, or this device''s text when it is sent: {status: kept | already_kept | nothing_to_keep | not_active | not_found} (S1-E3-16, S1-E3-18).';
 
 
 
@@ -38816,13 +39387,18 @@ COMMENT ON FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text") I
 
 
 
-CREATE OR REPLACE FUNCTION "public"."landing_paragraphs"("chapter_body" "text") RETURNS TABLE("place" bigint, "passage" "text")
+CREATE OR REPLACE FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) RETURNS TABLE("place" bigint, "passage" "text")
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select pieces.place, btrim(regexp_replace(regexp_replace(pieces.piece, '[*_]+', '', 'g'), '\s+', ' ', 'g'))
+  -- Step 3: a stanza may start with a line that holds only its number ("I", "XIV.", "3"). The
+  -- number isn't part of the poem, so the passage starts at the first line of words.
+  select pieces.place,
+    regexp_replace(
+      public.passage_with_lines(regexp_replace(pieces.piece, '[*_]+', '', 'g'), keeps_every_line),
+      '^\(?([IVXLCDM]+|[0-9]+)[.):]*\n+', '')
   from regexp_split_to_table(coalesce(chapter_body, ''), '\n\s*\n') with ordinality as pieces (piece, place)
-  -- Step 1: plain prose only: no Markdown block that starts with a sign, and no link or picture.
+  -- Step 1: words only: no Markdown block that starts with a sign, and no link or picture.
   where btrim(pieces.piece) !~ '^[#>|!\[\-*+0-9]'
     and pieces.piece !~ '\]\('
     -- Step 2: long enough to say something, short enough to read in a breath.
@@ -38830,10 +39406,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_paragraphs"("chapter_body" "text") 
 $$;
 
 
-ALTER FUNCTION "public"."landing_paragraphs"("chapter_body" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") IS 'Internal: the paragraphs of a chapter that read well alone, 12 to 60 words of plain prose (NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) IS 'Internal: the paragraphs and stanzas of a chapter that read well alone, 12 to 60 words, a stanza with its lines (NEWLOOK-3b, S1-E5-20).';
 
 
 
@@ -38867,7 +39443,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
     from candidates
     cross join lateral (
       select chapters.id, chapters.code, chapters.published_title, chapters.published_body,
-        chapters.own_rating
+        chapters.own_rating,
+        chapters.layout in ('poem', 'play') as keeps_every_line
       from public.chapters
       where chapters.story_id = candidates.id and chapters.status = 'published'
         and chapters.deleted_at is null
@@ -38877,7 +39454,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
     ) as first_chapter
     cross join lateral (
       select paragraphs.passage
-      from (select * from public.landing_paragraphs(first_chapter.published_body) limit 10) as paragraphs
+      from (select * from public.landing_paragraphs(first_chapter.published_body,
+                                                    first_chapter.keeps_every_line) limit 10) as paragraphs
       order by random()
       limit 1
     ) as picked
@@ -39420,9 +39998,10 @@ CREATE OR REPLACE FUNCTION "public"."latest_legal_version"("document_slug" "text
     AS $$
   select versions.id from public.legal_document_versions as versions
   join public.legal_documents as documents on documents.id = versions.document_id
-  where documents.slug = document_slug and versions.language = wanted_language
-    and versions.published_at <= now()
-  order by versions.published_at desc limit 1;
+  where documents.slug = document_slug and versions.published_at <= now()
+    and versions.language in (wanted_language, 'en')
+  order by (versions.language = wanted_language) desc, versions.published_at desc
+  limit 1;
 $$;
 
 
@@ -41800,6 +42379,83 @@ COMMENT ON FUNCTION "public"."log_thread_moderation"("thread" "public"."forum_th
 
 
 
+CREATE OR REPLACE FUNCTION "public"."main_time_zone_of_country"("country" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select '{
+    "AD":"Europe/Andorra", "AE":"Asia/Dubai", "AF":"Asia/Kabul", "AG":"America/Antigua",
+    "AI":"America/Anguilla", "AL":"Europe/Tirane", "AM":"Asia/Yerevan", "AO":"Africa/Luanda",
+    "AQ":"Antarctica/McMurdo", "AR":"America/Argentina/Buenos_Aires", "AS":"Pacific/Pago_Pago",
+    "AT":"Europe/Vienna", "AU":"Australia/Sydney", "AW":"America/Aruba", "AX":"Europe/Mariehamn",
+    "AZ":"Asia/Baku", "BA":"Europe/Sarajevo", "BB":"America/Barbados", "BD":"Asia/Dhaka",
+    "BE":"Europe/Brussels", "BF":"Africa/Ouagadougou", "BG":"Europe/Sofia", "BH":"Asia/Bahrain",
+    "BI":"Africa/Bujumbura", "BJ":"Africa/Porto-Novo", "BL":"America/St_Barthelemy", "BM":"Atlantic/Bermuda",
+    "BN":"Asia/Brunei", "BO":"America/La_Paz", "BQ":"America/Kralendijk", "BR":"America/Sao_Paulo",
+    "BS":"America/Nassau", "BT":"Asia/Thimphu", "BW":"Africa/Gaborone", "BY":"Europe/Minsk",
+    "BZ":"America/Belize", "CA":"America/Toronto", "CC":"Indian/Cocos", "CD":"Africa/Kinshasa",
+    "CF":"Africa/Bangui", "CG":"Africa/Brazzaville", "CH":"Europe/Zurich", "CI":"Africa/Abidjan",
+    "CK":"Pacific/Rarotonga", "CL":"America/Santiago", "CM":"Africa/Douala", "CN":"Asia/Shanghai",
+    "CO":"America/Bogota", "CR":"America/Costa_Rica", "CU":"America/Havana", "CV":"Atlantic/Cape_Verde",
+    "CW":"America/Curacao", "CX":"Indian/Christmas", "CY":"Asia/Nicosia", "CZ":"Europe/Prague",
+    "DE":"Europe/Berlin", "DJ":"Africa/Djibouti", "DK":"Europe/Copenhagen", "DM":"America/Dominica",
+    "DO":"America/Santo_Domingo", "DZ":"Africa/Algiers", "EC":"America/Guayaquil", "EE":"Europe/Tallinn",
+    "EG":"Africa/Cairo", "EH":"Africa/El_Aaiun", "ER":"Africa/Asmara", "ES":"Europe/Madrid",
+    "ET":"Africa/Addis_Ababa", "FI":"Europe/Helsinki", "FJ":"Pacific/Fiji", "FK":"Atlantic/Stanley",
+    "FM":"Pacific/Pohnpei", "FO":"Atlantic/Faroe", "FR":"Europe/Paris", "GA":"Africa/Libreville",
+    "GB":"Europe/London", "GD":"America/Grenada", "GE":"Asia/Tbilisi", "GF":"America/Cayenne",
+    "GG":"Europe/Guernsey", "GH":"Africa/Accra", "GI":"Europe/Gibraltar", "GL":"America/Nuuk",
+    "GM":"Africa/Banjul", "GN":"Africa/Conakry", "GP":"America/Guadeloupe", "GQ":"Africa/Malabo",
+    "GR":"Europe/Athens", "GS":"Atlantic/South_Georgia", "GT":"America/Guatemala", "GU":"Pacific/Guam",
+    "GW":"Africa/Bissau", "GY":"America/Guyana", "HK":"Asia/Hong_Kong", "HN":"America/Tegucigalpa",
+    "HR":"Europe/Zagreb", "HT":"America/Port-au-Prince", "HU":"Europe/Budapest", "ID":"Asia/Jakarta",
+    "IE":"Europe/Dublin", "IL":"Asia/Jerusalem", "IM":"Europe/Isle_of_Man", "IN":"Asia/Kolkata",
+    "IO":"Indian/Chagos", "IQ":"Asia/Baghdad", "IR":"Asia/Tehran", "IS":"Atlantic/Reykjavik",
+    "IT":"Europe/Rome", "JE":"Europe/Jersey", "JM":"America/Jamaica", "JO":"Asia/Amman", "JP":"Asia/Tokyo",
+    "KE":"Africa/Nairobi", "KG":"Asia/Bishkek", "KH":"Asia/Phnom_Penh", "KI":"Pacific/Tarawa",
+    "KM":"Indian/Comoro", "KN":"America/St_Kitts", "KP":"Asia/Pyongyang", "KR":"Asia/Seoul", "KW":"Asia/Kuwait",
+    "KY":"America/Cayman", "KZ":"Asia/Almaty", "LA":"Asia/Vientiane", "LB":"Asia/Beirut",
+    "LC":"America/St_Lucia", "LI":"Europe/Vaduz", "LK":"Asia/Colombo", "LR":"Africa/Monrovia",
+    "LS":"Africa/Maseru", "LT":"Europe/Vilnius", "LU":"Europe/Luxembourg", "LV":"Europe/Riga",
+    "LY":"Africa/Tripoli", "MA":"Africa/Casablanca", "MC":"Europe/Monaco", "MD":"Europe/Chisinau",
+    "ME":"Europe/Podgorica", "MF":"America/Marigot", "MG":"Indian/Antananarivo", "MH":"Pacific/Majuro",
+    "MK":"Europe/Skopje", "ML":"Africa/Bamako", "MM":"Asia/Yangon", "MN":"Asia/Ulaanbaatar", "MO":"Asia/Macau",
+    "MP":"Pacific/Saipan", "MQ":"America/Martinique", "MR":"Africa/Nouakchott", "MS":"America/Montserrat",
+    "MT":"Europe/Malta", "MU":"Indian/Mauritius", "MV":"Indian/Maldives", "MW":"Africa/Blantyre",
+    "MX":"America/Mexico_City", "MY":"Asia/Kuala_Lumpur", "MZ":"Africa/Maputo", "NA":"Africa/Windhoek",
+    "NC":"Pacific/Noumea", "NE":"Africa/Niamey", "NF":"Pacific/Norfolk", "NG":"Africa/Lagos",
+    "NI":"America/Managua", "NL":"Europe/Amsterdam", "NO":"Europe/Oslo", "NP":"Asia/Kathmandu",
+    "NR":"Pacific/Nauru", "NU":"Pacific/Niue", "NZ":"Pacific/Auckland", "OM":"Asia/Muscat",
+    "PA":"America/Panama", "PE":"America/Lima", "PF":"Pacific/Tahiti", "PG":"Pacific/Port_Moresby",
+    "PH":"Asia/Manila", "PK":"Asia/Karachi", "PL":"Europe/Warsaw", "PM":"America/Miquelon",
+    "PN":"Pacific/Pitcairn", "PR":"America/Puerto_Rico", "PS":"Asia/Gaza", "PT":"Europe/Lisbon",
+    "PW":"Pacific/Palau", "PY":"America/Asuncion", "QA":"Asia/Qatar", "RE":"Indian/Reunion",
+    "RO":"Europe/Bucharest", "RS":"Europe/Belgrade", "RU":"Europe/Moscow", "RW":"Africa/Kigali",
+    "SA":"Asia/Riyadh", "SB":"Pacific/Guadalcanal", "SC":"Indian/Mahe", "SD":"Africa/Khartoum",
+    "SE":"Europe/Stockholm", "SG":"Asia/Singapore", "SH":"Atlantic/St_Helena", "SI":"Europe/Ljubljana",
+    "SJ":"Arctic/Longyearbyen", "SK":"Europe/Bratislava", "SL":"Africa/Freetown", "SM":"Europe/San_Marino",
+    "SN":"Africa/Dakar", "SO":"Africa/Mogadishu", "SR":"America/Paramaribo", "SS":"Africa/Juba",
+    "ST":"Africa/Sao_Tome", "SV":"America/El_Salvador", "SX":"America/Lower_Princes", "SY":"Asia/Damascus",
+    "SZ":"Africa/Mbabane", "TC":"America/Grand_Turk", "TD":"Africa/Ndjamena", "TF":"Indian/Kerguelen",
+    "TG":"Africa/Lome", "TH":"Asia/Bangkok", "TJ":"Asia/Dushanbe", "TK":"Pacific/Fakaofo", "TL":"Asia/Dili",
+    "TM":"Asia/Ashgabat", "TN":"Africa/Tunis", "TO":"Pacific/Tongatapu", "TR":"Europe/Istanbul",
+    "TT":"America/Port_of_Spain", "TV":"Pacific/Funafuti", "TW":"Asia/Taipei", "TZ":"Africa/Dar_es_Salaam",
+    "UA":"Europe/Kiev", "UG":"Africa/Kampala", "UM":"Pacific/Wake", "US":"America/New_York",
+    "UY":"America/Montevideo", "UZ":"Asia/Tashkent", "VA":"Europe/Vatican", "VC":"America/St_Vincent",
+    "VE":"America/Caracas", "VG":"America/Tortola", "VI":"America/St_Thomas", "VN":"Asia/Ho_Chi_Minh",
+    "VU":"Pacific/Efate", "WF":"Pacific/Wallis", "WS":"Pacific/Apia", "XK":"Europe/Belgrade", "YE":"Asia/Aden",
+    "YT":"Indian/Mayotte", "ZA":"Africa/Johannesburg", "ZM":"Africa/Lusaka", "ZW":"Africa/Harare"
+  }'::jsonb ->> country;
+$$;
+
+
+ALTER FUNCTION "public"."main_time_zone_of_country"("country" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."main_time_zone_of_country"("country" "text") IS 'Internal: the time zone most people in a country live in (S1-E7-04).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."make_bible_sections"("plan_story_id" "uuid", "writer_id" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -43091,6 +43747,7 @@ declare
   choices jsonb;
   earliest timestamptz := queued_at + interval '5 minutes';
   quiet_end timestamp;
+  person_zone text := public.person_time_zone(person_id);
 begin
   -- Step 1: the person's choices; without quiet hours the email goes after the short wait.
   select public.message_email_choices(profiles) into choices
@@ -43098,13 +43755,13 @@ begin
   if choices is null or not (choices ->> 'quiet_hours_on')::boolean then
     return earliest;
   end if;
-  -- Step 2: inside quiet hours, the email waits for their end (Romanian time).
-  quiet_end := public.quiet_hours_end_after(earliest at time zone 'Europe/Bucharest',
+  -- Step 2: inside quiet hours, the email waits for their end, on the person's own clock.
+  quiet_end := public.quiet_hours_end_after(earliest at time zone person_zone,
     (choices ->> 'quiet_from')::time, (choices ->> 'quiet_until')::time);
   if quiet_end is null then
     return earliest;
   end if;
-  return quiet_end at time zone 'Europe/Bucharest';
+  return quiet_end at time zone person_zone;
 end;
 $$;
 
@@ -43112,7 +43769,7 @@ $$;
 ALTER FUNCTION "public"."message_email_send_time"("person_id" "uuid", "queued_at" timestamp with time zone) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."message_email_send_time"("person_id" "uuid", "queued_at" timestamp with time zone) IS 'Internal: when a message email may leave: 5 minutes on, after quiet hours (IDEAS-2 idea 6).';
+COMMENT ON FUNCTION "public"."message_email_send_time"("person_id" "uuid", "queued_at" timestamp with time zone) IS 'Internal: when a message email may leave: 5 minutes on, after quiet hours on their own clock (IDEAS-2 idea 6; S1-E7-04).';
 
 
 
@@ -43369,16 +44026,11 @@ CREATE OR REPLACE FUNCTION "public"."most_used_story_languages"() RETURNS SETOF 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- Each shown story, widened to every readable edition of it, as story_languages_written_in().
+  -- Each story counts once in each language it can be read in.
   select editions.language_code
-  from public.listed_stories('popular', null, null, null, null) as shown
-  join public.stories as editions
-    on coalesce(editions.edition_of_story_id, editions.id) = coalesce(shown.edition_of_story_id, shown.id)
-  where editions.deleted_at is null
-    and public.story_has_readable_chapter(editions.id)
-    and not public.is_moderated_away('story', editions.id)
+  from public.readable_language_editions() as editions
   group by editions.language_code
-  order by count(distinct editions.id) desc, editions.language_code
+  order by count(*) desc, editions.language_code
   limit 10;
 $$;
 
@@ -48002,7 +48654,7 @@ COMMENT ON FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") IS '
 
 
 
-CREATE OR REPLACE FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean DEFAULT false) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -48015,7 +48667,8 @@ begin
   -- Step 1: the manual check staff decide, unless one is already open.
   if not exists (select 1 from public.manual_age_checks
                  where manual_age_checks.user_id = person_id and manual_age_checks.status = 'open') then
-    insert into public.manual_age_checks (user_id) values (person_id);
+    insert into public.manual_age_checks (user_id, is_for_birth_date)
+    values (person_id, open_age_proof_ticket.is_for_birth_date);
   end if;
   -- Step 2: one open age-check ticket at a time.
   if exists (select 1 from public.support_tickets
@@ -48028,7 +48681,8 @@ begin
   select public.written_language_for(profiles.locale) into ticket_language
   from public.profiles where profiles.id = person_id;
   ticket_language := coalesce(ticket_language, 'ro');
-  subject_text := coalesce(public.setting_value('age_check_proof_ticket_subject') ->> ticket_language,
+  subject_text := coalesce(public.setting_value(case when is_for_birth_date then 'birth_date_ticket_subject'
+    else 'age_check_proof_ticket_subject' end) ->> ticket_language,
                            'Age check');
   insert into public.support_tickets (requester_user_id, language, subject, channel, status, priority,
     category, tags)
@@ -48041,7 +48695,8 @@ begin
   -- by {{name}} like every canned reply: the pen name they chose, or else @username, never a
   -- real name (Robert, 11 Dec 2026).
   select * into reply from public.support_canned_replies
-  where support_canned_replies.id = '2cc63418-aefb-434d-aa47-d8ad153116a8'
+  where support_canned_replies.id = case when is_for_birth_date
+      then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e03'::uuid else '2cc63418-aefb-434d-aa47-d8ad153116a8'::uuid end
     and support_canned_replies.deleted_at is null;
   if found then
     insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
@@ -48054,10 +48709,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") OWNER TO "postgres";
+ALTER FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") IS 'Internal: after a face age check that doesn''t match, opens a manual age check and a ticket asking for proof of age (DIDIT-1).';
+COMMENT ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean) IS 'Internal: the manual age check and the support ticket that ask for proof of age, after a face check that didn''t match (DIDIT-1) or to correct a date of birth (S1-E2-28).';
 
 
 
@@ -48687,20 +49342,32 @@ COMMENT ON FUNCTION "public"."paragraph_comments"("story_slug" "text", "chapter_
 
 
 
-CREATE OR REPLACE FUNCTION "public"."paragraph_excerpt"("block_text" "text") RETURNS "text"
+CREATE OR REPLACE FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
-    AS $$
-  select left(btrim(regexp_replace(regexp_replace(
-    regexp_replace(coalesce(block_text, ''), '!\[([^\]]*)\]\([^)]*\)', '[\1]', 'g'),
-    '[*_>#`]+', '', 'g'), '\s+', ' ', 'g')), 160);
-$$;
+    AS $_$
+  with plain as (
+    -- Step 1: the words without their Markdown marks, with the lines the writer set.
+    select public.passage_with_lines(regexp_replace(
+      regexp_replace(coalesce(block_text, ''), '!\[([^\]]*)\]\([^)]*\)', '[\1]', 'g'),
+      '[*_>#`]+', '', 'g'), keeps_every_line) as words
+  )
+  -- Step 2: at most 160 characters. The 161st character is read too: when it is a line break, the
+  -- line before it is whole and stays.
+  select case
+    when char_length(plain.words) <= 160 then plain.words
+    when strpos(left(plain.words, 161), E'\n') > 0 then
+      btrim(regexp_replace(left(plain.words, 161), '\n[^\n]*$', ''), E' \n')
+    else left(plain.words, 160)
+  end
+  from plain;
+$_$;
 
 
-ALTER FUNCTION "public"."paragraph_excerpt"("block_text" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."paragraph_excerpt"("block_text" "text") IS 'Internal: a paragraph''s first words for the dashboard (IDEAS-1d).';
+COMMENT ON FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) IS 'Internal: a paragraph''s first words for the dashboard, a stanza with its lines (IDEAS-1d, S1-E5-20).';
 
 
 
@@ -48955,6 +49622,38 @@ COMMENT ON FUNCTION "public"."passage_text"("body" "text", "first_block" integer
 
 
 
+CREATE OR REPLACE FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  with marked as (
+    -- Step 1: a line break the writer set (two spaces or a backslash before it) gets a mark that no
+    -- text holds; in a poem or a play every line break gets it.
+    select regexp_replace(coalesce(words, ''),
+      case when keeps_every_line then '( {2,}|\\)?\n' else '( {2,}|\\)\n' end, chr(1), 'g') as text
+  ),
+  tidied as (
+    -- Step 2: every other run of spaces and line breaks is one space, as in prose. Non-breaking
+    -- spaces are left out of the run (\s would take them too), because they hold a line's indent.
+    -- Step 3: the marks become line breaks again; two empty lines in a row count as one.
+    select btrim(regexp_replace(
+        regexp_replace(regexp_replace(marked.text, '[ \t\r\n\f\v]+', ' ', 'g'), ' *' || chr(1) || ' *', E'\n', 'g'),
+        '\n{3,}', E'\n\n', 'g'), E' \n') as text
+    from marked
+  )
+  -- Step 4: prose has no indent, so it starts at its first word.
+  select case when strpos(tidied.text, E'\n') > 0 then tidied.text else btrim(tidied.text, E' \u00a0') end
+  from tidied;
+$$;
+
+
+ALTER FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) IS 'Internal: a passage with single spaces and the line breaks its writer set (S1-E5-20).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."person_age"("birth_date" "date", "birth_year" integer, "birth_month" integer, "on_date" "date") RETURNS integer
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -48988,6 +49687,25 @@ ALTER FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" inte
 
 
 COMMENT ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" integer, "birth_month" integer, "check_result" "public"."age_check_result", "on_date" "date") IS 'A person''s age group on a day: exact from birth_date, else from the year and month (DOB-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."person_time_zone"("person_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    (select coalesce(profiles.time_zone, public.main_time_zone_of_country(profiles.country_code))
+     from public.profiles
+     where profiles.id = person_id and public.is_feature_enabled('member_time_zone')),
+    'Europe/Bucharest');
+$$;
+
+
+ALTER FUNCTION "public"."person_time_zone"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."person_time_zone"("person_id" "uuid") IS 'Internal: the time zone that counts for a member''s quiet hours and reminders (S1-E7-04).';
 
 
 
@@ -51925,8 +52643,11 @@ CREATE OR REPLACE FUNCTION "public"."queue_daily_digests"() RETURNS integer
 declare
   queued integer;
 begin
-  insert into public.email_outbox (user_id, delivery, notification_ids)
-  select notifications.user_id, 'daily', array_agg(notifications.id order by notifications.updated_at desc)
+  insert into public.email_outbox (user_id, delivery, notification_ids, send_after)
+  select notifications.user_id, 'daily', array_agg(notifications.id order by notifications.updated_at desc),
+    -- Under 18, a digest that falls in quiet hours waits for their end (Q50).
+    case when public.is_feature_enabled('member_time_zone')
+      then public.instant_email_send_time(notifications.user_id, now()) end
   from public.notifications
   where notifications.read_at is null
     and notifications.updated_at > now() - interval '1 day'
@@ -52165,6 +52886,38 @@ ALTER FUNCTION "public"."quote_words"("value" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."quote_words"("value" "text") IS 'Internal: a text''s words only, for matching chosen words against a chapter (READER-SELECT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  with source as (
+    -- Step 1: the blocks as a reader sees them: Markdown marks out, lines kept, an empty line
+    -- between two blocks.
+    select string_agg(public.passage_with_lines(regexp_replace(blocks.block_text, '[*_>#`]+', '', 'g'),
+      keeps_every_line), E'\n\n' order by blocks.block_number) as words
+    from public.chapter_blocks(chapter_body) as blocks
+    where blocks.block_number between first_block and last_block
+  ),
+  found as (
+    -- Step 2: the quoted words in the same order, with any space or line break between them. Every
+    -- sign in the quote is escaped, so it can only match itself.
+    select substring(source.words from
+      '(' || regexp_replace(regexp_replace(btrim(quoted), '([^[:alnum:][:space:]])', '\\\1', 'g'),
+                            '\s+', '[\\s\u00a0]+', 'g') || ')') as words
+    from source
+  )
+  -- Step 3: a line break inside a stanza makes it verse; an empty line alone is only a new paragraph.
+  select found.words from found where found.words ~ '[^\n]\n[^\n]';
+$$;
+
+
+ALTER FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) IS 'Internal: a quoted passage found in its chapter again, with the poem''s line breaks (S1-E5-20).';
 
 
 
@@ -52490,6 +53243,48 @@ ALTER FUNCTION "public"."readable_chapters_for_ranking"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."readable_chapters_for_ranking"() IS 'Internal: the chapters chapter_is_readable() allows, as one set, for the ranking job (QA-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."readable_language_editions"() RETURNS TABLE("story_id" "uuid", "language_code" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the stories this reader finds. A story in several languages is in this list once.
+  with shown as materialized (
+    select stories.id, stories.language_code, stories.edition_of_story_id
+    from public.listed_story_ids('popular', null, null, null, null) as listed
+    join public.stories on stories.id = listed.story_id
+  ),
+  -- Step 2: the other languages of those stories, through the index on edition_of_story_id. Few
+  -- stories have any, so the slower checks in step 3 are asked about few stories.
+  other_editions as (
+    select editions.id, editions.language_code
+    from shown
+    join public.stories as editions
+      on editions.edition_of_story_id = coalesce(shown.edition_of_story_id, shown.id)
+    where editions.deleted_at is null and editions.id <> shown.id
+    union
+    -- The first edition, when the list shows one of its translations.
+    select first_editions.id, first_editions.language_code
+    from shown
+    join public.stories as first_editions on first_editions.id = shown.edition_of_story_id
+    where first_editions.deleted_at is null
+  )
+  -- Step 3: the shown stories need no second check, because listed_story_ids() has just made it
+  -- (a readable chapter, not removed by moderators). The others are checked here.
+  select shown.id, shown.language_code from shown
+  union
+  select other_editions.id, other_editions.language_code from other_editions
+  where public.story_has_readable_chapter(other_editions.id)
+    and not public.is_moderated_away('story', other_editions.id);
+$$;
+
+
+ALTER FUNCTION "public"."readable_language_editions"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."readable_language_editions"() IS 'Internal: every story this reader can find, once for each language it can be read in (S1-E5-18).';
 
 
 
@@ -55561,6 +56356,43 @@ COMMENT ON FUNCTION "public"."renumber_story_chapters"("target_story_id" "uuid")
 
 
 
+CREATE OR REPLACE FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  earlier_visibility text;
+begin
+  -- Step 1: the record of the closing, written in the same transaction as the statement.
+  select audit_log.before_values ->> 'visibility' into earlier_visibility from public.audit_log
+  where audit_log.action in ('story.adult_closed_under_18', 'chapter.adult_closed_under_18')
+    and audit_log.target_user_id = statement.user_id and audit_log.created_at = statement.created_at
+    and (audit_log.target_id = statement.story_id::text or statement.item_type = 'chapter')
+  limit 1;
+  if not found then
+    return;
+  end if;
+  -- Step 2: the rule itself has no exception (Robert, 22 Dec 2026), so the date comes first.
+  if public.writer_is_known_under_18(statement.user_id) then
+    raise exception 'The account still says under 18. Correct the date of birth first.'
+      using errcode = 'check_violation', hint = 'still_under_18';
+  end if;
+  -- Step 3: the story as it was, unless the writer or staff changed it since.
+  if statement.item_type = 'story' then
+    update public.stories set visibility = earlier_visibility::public.story_visibility
+    where stories.id = statement.story_id and stories.visibility = 'private' and stories.deleted_at is null;
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") IS 'Internal: a won appeal opens a story the site closed because of a wrong date of birth (S1-E2-28; S1-E10-17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."replace_sent_teacher_link"("target_user_id" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -57389,6 +58221,8 @@ declare
   chosen public.chapter_revisions;
   chapter public.chapters;
   saved_time timestamptz := now();
+  restored_body text;
+  restored_fields jsonb;
 begin
   if caller_id is null then
     raise exception 'Sign in to restore a version.' using errcode = 'insufficient_privilege';
@@ -57414,19 +58248,34 @@ begin
     return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version,
       'saved_at', chapter.draft_saved_at);
   end if;
-  -- Step 4: "Now stays as a version, so nothing is lost" (board D20).
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (chapter.id, chapter.user_id, caller_id, 'autosave', chapter.draft_title, chapter.draft_body);
-  -- Step 5: the draft takes the chosen words; the published text stays as it is.
+  -- Step 4: a recipe or a guide is its boxes, and the next save writes its words from them. A
+  -- version without boxes for this layout would be lost again at once, so nothing changes.
+  if chapter.layout in ('recipe', 'how_to')
+    and public.boxes_of_layout(chosen.layout_fields, chapter.layout) is null then
+    return jsonb_build_object('status', 'no_boxes');
+  end if;
+  -- Step 5: a photo deleted since then leaves its place empty; everything else comes back.
+  restored_body := public.body_without_lost_pictures(chosen.body, caller_id);
+  restored_fields := case when chapter.layout in ('recipe', 'how_to')
+    then public.boxes_without_lost_pictures(chosen.layout_fields, caller_id) else chapter.draft_layout_fields end;
+  -- Step 6: "Now stays as a version, so nothing is lost" (board D20), boxes included.
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+  values (chapter.id, chapter.user_id, caller_id, 'autosave', chapter.draft_title, chapter.draft_body,
+    public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout));
+  -- Step 7: the draft takes the chosen words and boxes; the published text stays as it is.
   update public.chapters set
     draft_title = chosen.title,
-    draft_body = chosen.body,
+    draft_body = restored_body,
+    draft_layout_fields = restored_fields,
     draft_version = chapter.draft_version + 1,
     draft_saved_at = saved_time,
-    word_count = public.count_words(chosen.body)
+    word_count = public.count_words(restored_body)
   where chapters.id = chapter.id;
   return jsonb_build_object('status', 'saved', 'version', chapter.draft_version + 1,
-    'saved_at', saved_time, 'word_count', public.count_words(chosen.body));
+    'saved_at', saved_time, 'word_count', public.count_words(restored_body),
+    -- What the screen shows now, which can differ from the version by a deleted photo.
+    'body', restored_body,
+    'layout_fields', case when chapter.layout in ('recipe', 'how_to') then restored_fields end);
 end;
 $$;
 
@@ -57434,7 +58283,7 @@ $$;
 ALTER FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) IS 'History''s Restore this version (board D20): keeps the draft as a version, then puts the chosen version''s words in the draft: {status: saved, version, saved_at, word_count} | conflict | not_active | not_found (NEWLOOK-7b).';
+COMMENT ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) IS 'History (board D20): puts one of the caller''s own versions back in the draft, a recipe''s or guide''s boxes included, after keeping the draft as a version: {status: saved, version, saved_at, word_count, body, layout_fields} | conflict | not_active | not_found | no_boxes (NEWLOOK-7b, S1-E3-18).';
 
 
 
@@ -58799,17 +59648,7 @@ begin
     return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version, 'saved_at', chapter.draft_saved_at);
   end if;
   -- Step 4: the rules, then save and move the version on.
-  clean_fields := public.clean_layout_fields(chapter.layout, fields);
-  if exists (
-    select 1 from public.layout_picture_ids(clean_fields) as used(picture_id)
-    where not exists (select 1 from public.picture_checks
-                      where picture_checks.id = used.picture_id and picture_checks.user_id = caller_id
-                        and picture_checks.kind in ('chapter_picture', 'drawing')
-                        and picture_checks.deleted_at is null)
-  ) then
-    raise exception 'That picture isn''t one of yours (S1-E3-14).'
-      using errcode = 'check_violation', hint = 'picture_unknown';
-  end if;
+  clean_fields := public.checked_layout_fields(chapter.layout, fields, caller_id);
   update public.chapters set
     draft_layout_fields = clean_fields,
     draft_version = chapter.draft_version + 1,
@@ -59082,6 +59921,46 @@ ALTER FUNCTION "public"."save_my_region"("wanted_region" "text") OWNER TO "postg
 
 
 COMMENT ON FUNCTION "public"."save_my_region"("wanted_region" "text") IS 'Sets or clears the caller''s county, which must be in their own country (S1-E2-06, COUNTRY-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  if caller_id is null then
+    raise exception 'Log in first.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: only with the switch on, and only a name that says a place.
+  if not public.is_feature_enabled('member_time_zone')
+     or device_time_zone is null
+     or device_time_zone !~ '^[A-Z][A-Za-z]+/'
+     or device_time_zone ~ '^Etc/'
+     or not public.is_known_time_zone(device_time_zone) then
+    return false;
+  end if;
+  -- Step 2: the latest one only; the same zone again writes nothing.
+  update public.profiles set time_zone = device_time_zone
+  where profiles.id = caller_id and profiles.deleted_at is null and not profiles.is_staff_account
+    and profiles.time_zone is distinct from device_time_zone;
+  if not found then
+    return false;
+  end if;
+  -- Step 3: a reading streak counts its next days on the same clock.
+  update public.reading_habits set time_zone = device_time_zone
+  where reading_habits.user_id = caller_id and reading_habits.time_zone <> device_time_zone;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") IS 'Keeps the time zone of the signed-in member''s device for quiet hours and reminders (S1-E7-04).';
 
 
 
@@ -60377,16 +61256,12 @@ CREATE OR REPLACE FUNCTION "public"."send_assignment_reminders"("run_at" timesta
 declare
   due_student record;
   sent integer := 0;
-  local_moment timestamp := run_at at time zone 'Europe/Bucharest';
 begin
   -- Step 0: forget reminders 30 days after their due moment (storage limitation, GDPR art. 5(1)(e)).
   delete from public.assignment_reminders where assignment_reminders.due_at < run_at - interval '30 days';
-  -- Step 1: never during quiet hours (22:00 to 07:00).
-  if public.is_in_quiet_hours(local_moment::time) then
-    return 0;
-  end if;
-  -- Step 2: each student who hasn't replied to an assignment due in the next 24 hours and wasn't
-  -- reminded. The first run outside quiet hours inside that window sends it.
+  -- Step 1: each student who hasn't replied to an assignment due in the next 24 hours and wasn't
+  -- reminded, never in the student's own quiet hours (22:00 to 07:00). The first run outside them
+  -- inside that window sends it.
   for due_student in
     select forum_threads.id as thread_id, forum_threads.due_at, spaces.id as space_id,
            space_members.user_id
@@ -60412,8 +61287,9 @@ begin
                       where reminders.thread_id = forum_threads.id
                         and reminders.user_id = space_members.user_id
                         and reminders.due_at = forum_threads.due_at)
+      and not public.is_in_quiet_hours((run_at at time zone public.person_time_zone(space_members.user_id))::time)
   loop
-    -- Step 3: remember it first, so a second run sends nothing; when another run got there
+    -- Step 2: remember it first, so a second run sends nothing; when another run got there
     -- first, the row already exists and nothing is sent.
     insert into public.assignment_reminders (user_id, thread_id, due_at)
     values (due_student.user_id, due_student.thread_id, due_student.due_at)
@@ -68190,7 +69066,8 @@ CREATE OR REPLACE FUNCTION "public"."storage_files_to_sweep"("max_files" integer
   where (
       objects.created_at < now() - make_interval(hours => public.keep_setting('storage_sweep_grace_hours', 24))
       and (
-        (objects.bucket_id in ('covers', 'avatars', 'chapter-images', 'atlas-images')
+        (objects.bucket_id in ('covers', 'avatars', 'chapter-images', 'atlas-images',
+                               'quote-card-pictures', 'signature-pictures', 'space-banners')
           and not exists (select 1 from public.picture_checks
                           where picture_checks.bucket = objects.bucket_id
                             and picture_checks.path = objects.name))
@@ -69673,15 +70550,8 @@ CREATE OR REPLACE FUNCTION "public"."story_languages_written_in"() RETURNS SETOF
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- listed_stories() shows a story in several languages once, so each shown story is widened
-  -- back to every edition of it that can itself be read.
   select distinct editions.language_code
-  from public.listed_stories('popular', null, null, null, null) as shown
-  join public.stories as editions
-    on coalesce(editions.edition_of_story_id, editions.id) = coalesce(shown.edition_of_story_id, shown.id)
-  where editions.deleted_at is null
-    and public.story_has_readable_chapter(editions.id)
-    and not public.is_moderated_away('story', editions.id)
+  from public.readable_language_editions() as editions
   order by editions.language_code;
 $$;
 
@@ -73419,6 +74289,10 @@ begin
                                          where cases.id = statement.case_id and cases.item_type = 'story')
       and story_restrictions.lifted_at is null;
   end if;
+  -- Step 6: a story the site closed because the date of birth was wrong opens as it was (S1-E2-28).
+  if statement.automated_decision and statement.ground_key = 'rating_rules' then
+    perform public.reopen_adult_story_of(statement);
+  end if;
 end;
 $$;
 
@@ -74006,8 +74880,9 @@ begin
     published_word_count = chapter.word_count,
     edited_at = now()
   where chapters.id = chapter.id;
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (chapter.id, chapter.user_id, chapter.user_id, 'edited', chapter.draft_title, chapter.draft_body);
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+  values (chapter.id, chapter.user_id, chapter.user_id, 'edited', chapter.draft_title, chapter.draft_body,
+    public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout));
   return jsonb_build_object('outcome', 'ok', 'edited_at', now());
 end;
 $$;
@@ -75300,6 +76175,40 @@ COMMENT ON FUNCTION "public"."who_is_online"("wanted_handles" "text"[]) IS 'Whic
 
 
 
+CREATE OR REPLACE FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  ban_position integer;
+  reasons jsonb;
+begin
+  -- Step 1: the notification about the ban, while that ban stands.
+  select (listed.position - 1)::integer into ban_position
+  from jsonb_array_elements(items) with ordinality as listed(entry, position)
+  where listed.entry ->> 'kind' = 'moderation_decision'
+    and (listed.entry ->> 'decision' = 'ban' or listed.entry #>> '{statement,action}' = 'ban')
+  order by listed.position limit 1;
+  if ban_position is null or (public.active_sanction(target_user_id, 'ban')).id is null then
+    return items;
+  end if;
+  -- Step 2: its statement of reasons, when there is one.
+  reasons := public.ban_reasons_json(items -> ban_position #>> '{statement,reference}');
+  if reasons is null then
+    return items;
+  end if;
+  return jsonb_set(items, array[ban_position::text, 'ban_reasons'], reasons);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") IS 'Internal: puts the reasons into the email about a ban (S1-E13-14).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."with_comma_below"("value" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -76207,6 +77116,48 @@ COMMENT ON FUNCTION "public"."write_contest_certificate"("contest" "public"."con
 
 
 
+CREATE OR REPLACE FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_date date;
+  needed_consent boolean := coalesce(public.needs_country_consent(target_user_id), false);
+  change_id uuid;
+begin
+  -- Step 1: the date; the trigger brings the year and month along for this one account. Adult work
+  -- closes through profiles_close_adult_work when the writer is now under 18.
+  select profiles.birth_date into old_date from public.profiles where profiles.id = target_user_id for update;
+  perform set_config('app.birth_date_correction', target_user_id::text, true);
+  update public.profiles set birth_date = new_birth_date where profiles.id = target_user_id;
+  perform set_config('app.birth_date_correction', '', true);
+  -- Step 2: a parent's yes this age newly needs is needed at once. The 14 days to get it count from
+  -- today: without this, tonight's clean-up would delete an account that joined longer ago.
+  if public.needs_country_consent(target_user_id) and not needed_consent then
+    update public.profiles set consent_grace_until = now() where profiles.id = target_user_id;
+  end if;
+  -- Step 3: the record, the audit row and the notice, in the same transaction. The record that
+  -- other staff and the member's notice read keeps no dates (staff see the age group only,
+  -- architecture 1.8.3); the dates stay in the append-only audit log, which only admins read.
+  insert into public.profile_staff_changes (user_id, changed_by_user_id, detail, reason_text, before_value, after_value)
+  values (target_user_id, (select auth.uid()), 'birth_date', btrim(reason_given), null, null)
+  returning id into change_id;
+  perform public.log_staff_action(
+    'account.birth_date_changed_by_staff', 'profiles', target_user_id::text, target_user_id, btrim(reason_given),
+    jsonb_build_object('birth_date', old_date), jsonb_build_object('birth_date', new_birth_date));
+  insert into public.notifications (user_id, kind, profile_change_id, is_required)
+  values (target_user_id, 'profile_changed_by_staff', change_id, true);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") IS 'Internal: saves a date of birth staff corrected, year included, with its record, audit row and notice (S1-E2-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."write_forum_names"("target_forum_id" "uuid", "names" "jsonb") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -76583,6 +77534,26 @@ COMMENT ON FUNCTION "public"."writer_followers_line"("range_days" integer) IS 'T
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.picture_checks
+    where picture_checks.id = wanted_picture_id and picture_checks.user_id = writer_id
+      and picture_checks.kind in ('chapter_picture', 'drawing')
+      and picture_checks.deleted_at is null
+  );
+$$;
+
+
+ALTER FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") IS 'Internal: true while a chapter picture or drawing is this writer''s own and not deleted (S1-E3-18).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writer_is_known_under_18"("writer_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -76670,12 +77641,13 @@ CREATE OR REPLACE FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uu
     SET "search_path" TO ''
     AS $$
   with paragraphs as (
-    select blocks.block_number, blocks.block_text, public.paragraph_key_of(blocks.block_text) as paragraph_key
+    select blocks.block_number, blocks.block_text, public.paragraph_key_of(blocks.block_text) as paragraph_key,
+      chapters.layout in ('poem', 'play') as keeps_every_line
     from public.chapters, lateral public.chapter_blocks(chapters.published_body) as blocks
     where chapters.id = target_chapter_id
   ),
   counted as (
-    select paragraphs.block_number, paragraphs.block_text,
+    select paragraphs.block_number, paragraphs.block_text, paragraphs.keeps_every_line,
       (select coalesce(sum(paragraph_shares.total), 0) from public.paragraph_shares
         where paragraph_shares.chapter_id = target_chapter_id
           and paragraph_shares.paragraph_key = paragraphs.paragraph_key) as shares,
@@ -76693,7 +77665,7 @@ CREATE OR REPLACE FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uu
   )
   select coalesce(jsonb_agg(jsonb_build_object(
     'number', top_five.block_number,
-    'excerpt', public.paragraph_excerpt(top_five.block_text),
+    'excerpt', public.paragraph_excerpt(top_five.block_text, top_five.keeps_every_line),
     'shares', public.shown_count(top_five.shares),
     'comments', public.shown_count(top_five.comments),
     'total', public.shown_count(top_five.shares + top_five.comments)
@@ -77382,7 +78354,7 @@ $$;
 ALTER FUNCTION "public"."written_language_for"("code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'ro or en: the language an email or statement is written in for a person''s language; sv, da and nb read in English (MARKETS-2a).';
+COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'ro or en: the language an email or statement is written in for a person''s language; every other interface language reads in English (MARKETS-2a, S1-E18-01).';
 
 
 
@@ -78145,7 +79117,9 @@ CREATE TABLE IF NOT EXISTS "public"."chapter_revisions" (
     "reason" "public"."revision_reason" NOT NULL,
     "title" "text" NOT NULL,
     "body" "text" NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "layout_fields" "jsonb",
+    CONSTRAINT "chapter_revisions_layout_fields_are_objects" CHECK ((("layout_fields" IS NULL) OR ("jsonb_typeof"("layout_fields") = 'object'::"text")))
 );
 
 
@@ -78154,6 +79128,10 @@ ALTER TABLE "public"."chapter_revisions" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."chapter_revisions" IS 'kind: user_content; reportable: chapter
 Snapshots of a chapter''s text when it is published, edited or restored; written by S1-E3-03 and S1-E11-08 (S1-E3-02a).';
+
+
+
+COMMENT ON COLUMN "public"."chapter_revisions"."layout_fields" IS 'A recipe''s or how-to''s boxes as they stood with these words; null for a written chapter and for versions kept before S1-E3-18.';
 
 
 
@@ -79691,53 +80669,6 @@ ALTER TABLE "public"."live_sessions" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."live_sessions" IS 'kind: platform
 Live sessions listed on the Writers'' hub: staff-written title and place in Romanian and English, the start, the language, the youngest age group and an optional link (GAPS-12h). No personal data.';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."manual_age_checks" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "status" "text" DEFAULT 'open'::"text" NOT NULL,
-    "decision_reason" "text",
-    "decided_at" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "proof_route" "text",
-    "proof_sent_at" timestamp with time zone,
-    "proof_deleted_at" timestamp with time zone,
-    "guardian_confirmed" boolean DEFAULT false NOT NULL,
-    CONSTRAINT "manual_age_checks_decided_together" CHECK (((("status" = 'open'::"text") = ("decided_at" IS NULL)) AND (("status" = 'open'::"text") = ("decision_reason" IS NULL)))),
-    CONSTRAINT "manual_age_checks_proof_route_known" CHECK ((("proof_route" IS NULL) OR ("proof_route" = ANY (ARRAY['own'::"text", 'guardian'::"text"])))),
-    CONSTRAINT "manual_age_checks_reason_length" CHECK ((("decision_reason" IS NULL) OR (("char_length"("decision_reason") >= 1) AND ("char_length"("decision_reason") <= 1000)))),
-    CONSTRAINT "manual_age_checks_status_known" CHECK (("status" = ANY (ARRAY['open'::"text", 'passed_13'::"text", 'passed_18'::"text", 'refused'::"text"])))
-);
-
-
-ALTER TABLE "public"."manual_age_checks" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."manual_age_checks" IS 'kind: user_action
-A request for a manual age check after a failed Yoti check, and the staff decision (S1-E2-08b). Who decided is in the audit log only.';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."user_id" IS 'The person asking; never shown publicly (rule 15).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."proof_route" IS 'Who sent the proof: own (the member''s document) or guardian (a parent''s or guardian''s ID and the birth certificate); kept as the method (DIDIT-1b).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."proof_sent_at" IS 'When the latest proof arrived; the files go 30 days after it at the latest (DIDIT-1b).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."proof_deleted_at" IS 'When the proof files were deleted: at the decision, or by the nightly job after 30 days (DIDIT-1b).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."guardian_confirmed" IS 'The parent or guardian ticked that they are the member''s parent or guardian (board H21).';
 
 
 
@@ -92126,6 +93057,11 @@ GRANT ALL ON FUNCTION "public"."admin_archive_landing_page"("target_page_id" "uu
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_ask_data_request_confirmation"("target_request_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_ask_data_request_confirmation"("target_request_id" "uuid") TO "authenticated";
 
@@ -92233,6 +93169,11 @@ GRANT ALL ON FUNCTION "public"."admin_change_story_settings"("target_story_id" "
 
 REVOKE ALL ON FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") TO "authenticated";
 
 
 
@@ -92403,8 +93344,8 @@ GRANT ALL ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "cho
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") TO "authenticated";
 
 
 
@@ -93769,7 +94710,7 @@ REVOKE ALL ON FUNCTION "public"."another_appeals_decider_exists"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean) FROM PUBLIC;
 
 
 
@@ -93945,6 +94886,10 @@ GRANT ALL ON FUNCTION "public"."avatar_upload_allowed"("object_name" "text") TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."ban_reasons_json"("statement_reference" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."banned_account_items"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -93991,6 +94936,10 @@ REVOKE ALL ON FUNCTION "public"."bio_for_caller"("person" "public"."profiles") F
 
 
 
+REVOKE ALL ON FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."birth_date_problem"("typed_date" "date") FROM PUBLIC;
 
 
@@ -94001,6 +94950,10 @@ REVOKE ALL ON FUNCTION "public"."blank_old_scrambled_ips"() FROM PUBLIC;
 
 REVOKE ALL ON FUNCTION "public"."block_space_member"("slug" "text", "handle" "text", "reason" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."block_space_member"("slug" "text", "handle" "text", "reason" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -94070,6 +95023,14 @@ REVOKE ALL ON FUNCTION "public"."booked_sponsor_ad_for_slot"("wanted_slot_key" "
 
 
 REVOKE ALL ON FUNCTION "public"."bootstrap_first_owner"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -94161,6 +95122,10 @@ REVOKE ALL ON FUNCTION "public"."case_item_content"("target" "public"."cases") F
 
 
 REVOKE ALL ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", "reported_handle" "text", "reason_filter" "public"."report_reason", "claimed_filter" "text", "search_text" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."case_restriction_reason"("case_reference" "text") FROM PUBLIC;
 
 
 
@@ -94292,7 +95257,54 @@ REVOKE ALL ON FUNCTION "public"."chapter_paragraphs"("body" "text") FROM PUBLIC;
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."picture_checks" TO "service_role";
-GRANT SELECT ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("bucket") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("path") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("kind") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("deleted_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("chapter_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("rights_confirmed_at") ON TABLE "public"."picture_checks" TO "authenticated";
 
 
 
@@ -94418,6 +95430,15 @@ REVOKE ALL ON FUNCTION "public"."check_bible_text"("body" "text") FROM PUBLIC;
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."manual_age_checks" TO "service_role";
+GRANT SELECT ON TABLE "public"."manual_age_checks" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_birthday"("wanted_month" integer) FROM PUBLIC;
 
 
@@ -94512,6 +95533,10 @@ REVOKE ALL ON FUNCTION "public"."check_story_cover"("cover" "jsonb") FROM PUBLIC
 
 
 REVOKE ALL ON FUNCTION "public"."check_story_labels"("labels" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -94948,6 +95973,10 @@ REVOKE ALL ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") FROM PUBLIC
 
 
 REVOKE ALL ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_home_added_problems"("page" "jsonb") FROM PUBLIC;
 
 
 
@@ -95750,6 +96779,10 @@ GRANT ALL ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."export_pictures_of"("owner_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."export_row_for_owner"("stored_row" "jsonb") FROM PUBLIC;
 
 
@@ -96548,6 +97581,10 @@ REVOKE ALL ON FUNCTION "public"."keep_chapter_autosave"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_furthest_reading_place"() FROM PUBLIC;
 
 
@@ -96561,6 +97598,11 @@ REVOKE ALL ON FUNCTION "public"."keep_sign_up_sketch"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") TO "authenticated";
 
 
 
@@ -96656,7 +97698,7 @@ REVOKE ALL ON FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text"
 
 
 
-REVOKE ALL ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) FROM PUBLIC;
 
 
 
@@ -97063,6 +98105,10 @@ REVOKE ALL ON FUNCTION "public"."log_staff_action"("action_taken" "text", "targe
 
 
 REVOKE ALL ON FUNCTION "public"."log_thread_moderation"("thread" "public"."forum_threads", "action_taken" "text", "reason" "text", "values_before" "jsonb", "values_after" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."main_time_zone_of_country"("country" "text") FROM PUBLIC;
 
 
 
@@ -97956,7 +99002,7 @@ REVOKE ALL ON FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") F
 
 
 
-REVOKE ALL ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean) FROM PUBLIC;
 
 
 
@@ -98047,7 +99093,7 @@ GRANT ALL ON FUNCTION "public"."paragraph_comments"("story_slug" "text", "chapte
 
 
 
-REVOKE ALL ON FUNCTION "public"."paragraph_excerpt"("block_text" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) FROM PUBLIC;
 
 
 
@@ -98097,11 +99143,19 @@ GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."person_age"("birth_date" "date", "birth_year" integer, "birth_month" integer, "on_date" "date") FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" integer, "birth_month" integer, "check_result" "public"."age_check_result", "on_date" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."person_time_zone"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -98573,6 +99627,10 @@ GRANT ALL ON FUNCTION "public"."quote_card_state"("story_slug" "text", "chapter_
 
 
 
+REVOKE ALL ON FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."raise_rating_for_picture"("picture" "public"."picture_checks", "new_rating" "public"."story_rating", "reason_given" "text") FROM PUBLIC;
 
 
@@ -98621,6 +99679,10 @@ REVOKE ALL ON FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid")
 
 
 REVOKE ALL ON FUNCTION "public"."readable_chapters_for_ranking"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."readable_language_editions"() FROM PUBLIC;
 
 
 
@@ -99005,6 +100067,10 @@ REVOKE ALL ON FUNCTION "public"."renumber_series"("target_series_id" "uuid") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."renumber_story_chapters"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") FROM PUBLIC;
 
 
 
@@ -99422,6 +100488,11 @@ GRANT ALL ON FUNCTION "public"."save_my_preferences"("read_categories" "text"[],
 
 REVOKE ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") TO "authenticated";
 
 
 
@@ -101548,6 +102619,10 @@ GRANT ALL ON FUNCTION "public"."who_is_online"("wanted_handles" "text"[]) TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."withdraw_contest_entry"("target_contest_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."withdraw_contest_entry"("target_contest_id" "uuid") TO "authenticated";
 
@@ -101579,6 +102654,10 @@ GRANT SELECT ON TABLE "public"."contest_entries" TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."write_contest_certificate"("contest" "public"."contests", "entry" "public"."contest_entries") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") FROM PUBLIC;
 
 
 
@@ -101623,6 +102702,10 @@ GRANT ALL ON FUNCTION "public"."writer_follow_state"("wanted_handle" "text") TO 
 
 REVOKE ALL ON FUNCTION "public"."writer_followers_line"("range_days" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."writer_followers_line"("range_days" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -101795,7 +102878,46 @@ GRANT UPDATE ON SEQUENCE "public"."appeal_reference_seq" TO "service_role";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."appeals" TO "service_role";
-GRANT SELECT ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("reference") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("statement_id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("explanation") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("message_to_person") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("decided_at") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."appeals" TO "authenticated";
 
 
 
@@ -102224,11 +103346,6 @@ GRANT SELECT ON TABLE "public"."live_sessions" TO "authenticated";
 
 
 
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."manual_age_checks" TO "service_role";
-GRANT SELECT ON TABLE "public"."manual_age_checks" TO "authenticated";
-
-
-
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."member_hints" TO "service_role";
 GRANT SELECT ON TABLE "public"."member_hints" TO "authenticated";
 
@@ -102570,7 +103687,30 @@ GRANT SELECT ON TABLE "public"."story_rank_snapshots" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_restrictions" TO "service_role";
-GRANT SELECT ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("lifted_at") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."story_restrictions" TO "authenticated";
 
 
 

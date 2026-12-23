@@ -464,6 +464,77 @@ describe('the notification email worker', () => {
   });
 });
 
+describe('the email about a ban (S1-E13-14)', () => {
+  const ban = {
+    kind: 'moderation_decision',
+    actors: [],
+    actor_count: 0,
+    story: null,
+    chapter: null,
+    comment_excerpt: null,
+    ban_reasons: {
+      reference: 'S-000012',
+      case_reference: 'C-000123',
+      item_type: 'chapter',
+      item_summary: 'Chapter 3 of The Harbor',
+      facts: 'The chapter calls for an attack.',
+      ground: 'law',
+      ground_key: 'terrorism',
+      automated_detection: false,
+      automated_decision: false,
+      issued_at: '2026-12-23T10:00:00+00:00',
+      appeal_until: '2027-06-23T10:00:00+00:00',
+    },
+  } satisfies EmailNotificationItem;
+
+  /** The one email about a ban, in a language, with some of the reasons changed. */
+  async function banEmail(
+    language: 'en' | 'ro',
+    changed: Partial<NonNullable<EmailNotificationItem['ban_reasons']>> = {},
+    overrides?: Map<string, string>,
+  ) {
+    const item = { ...ban, ban_reasons: { ...ban.ban_reasons, ...changed } };
+    const [email] = await sendOnce(
+      [claimed({ language, delivery: 'required', unsubscribe_key: null, items: [item] })],
+      overrides,
+    );
+    return email;
+  }
+
+  it('gives the reasons and the ways to complain, because the person can’t sign in to read them', async () => {
+    const email = await banEmail('en');
+    expect(email?.subject).toBe('The account is closed');
+    // The parts of a statement of reasons (DSA art. 17(3)).
+    for (const words of [
+      'Decided 23 December 2026 · C-000123',
+      'About: Chapter 3 of The Harbor',
+      'What we did: The account is closed for good',
+      'Why: The chapter calls for an attack.',
+      'The law: terrorist content',
+      'How we found it: Someone reported it',
+      'To appeal, reply to this email by 23 June 2027.',
+      'an out-of-court dispute body or to a court',
+      'https://site.test/legal/terms',
+    ]) {
+      expect(email?.text).toContain(words);
+    }
+    // Nothing sends the person to a page that needs a sign-in.
+    expect(email?.text).not.toContain('/notifications');
+  });
+
+  it('names a private message without quoting it, in both languages', async () => {
+    const message = { item_type: 'message', item_summary: null };
+    expect((await banEmail('en', message))?.text).toContain('About: A private message');
+    const romanian = await banEmail('ro', message);
+    expect(romanian?.subject).toBe('Contul este închis');
+    expect(romanian?.text).toContain('Un mesaj privat');
+    expect(romanian?.text).toContain('până la 23 iunie 2027');
+    expect((await banEmail('en', { item_type: 'comment', item_summary: null }))?.text).toContain(
+      'About: One item',
+    );
+  });
+});
+
 describe('the one-click unsubscribe', () => {
   /** A fake database that knows one key. */
   function fakeKeys() {

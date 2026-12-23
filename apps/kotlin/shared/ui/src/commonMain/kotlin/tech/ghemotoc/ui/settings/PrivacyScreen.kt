@@ -199,7 +199,7 @@ private fun switchHint(switch: PrivacySwitch, settings: PrivacySettings): String
     )
 }
 
-/** Where the parent's yes to suggestions stands; nothing from 16. */
+/** Where the parent's yes to suggestions stands; nothing when the member needs no parent. */
 @Composable
 private fun parentLine(settings: PrivacySettings): String? = when (settings.parentSpotlight) {
     "not_needed" -> null

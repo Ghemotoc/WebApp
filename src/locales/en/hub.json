@@ -219,10 +219,10 @@
         "ro": "Romanian"
       },
       "rating": {
-        "all_ages": "All ages",
-        "13_plus": "13+",
-        "16_plus": "16+",
-        "18_plus": "18+"
+        "all_ages": "Everyone",
+        "13_plus": "Everyone",
+        "16_plus": "Young Adult",
+        "18_plus": "Adult"
       },
       "remindFailed": "Couldn’t change the reminder. The session may have started.",
       "loadFailed": "Couldn’t load live sessions. Try again.",

@@ -92,7 +92,7 @@ function SettingsMenu() {
   );
 }
 
-/** The small preview: the cover, the title, "Ongoing · 13+ · 3 chapters" and a note. */
+/** The small preview: the cover, the title, "Ongoing · Young Adult · 3 chapters" and a note. */
 function SettingsPreview(props: { story: MyStory; answers: StoryAnswers; penName: string }) {
   const { t } = useTranslation('writing');
   const { answers } = props;

@@ -7,7 +7,9 @@
  * ChapterHistoryBox.
  */
 import type { ChapterVersionSummary } from '../api/chapterHistory';
+import type { ChapterLayout } from '../api/chapters';
 import type { ChapterHistoryState } from '../hooks/useChapterHistory';
+import { lacksBoxes } from '../lib/versionBoxes';
 
 import { ChapterHistoryBox, type RestoreProblem } from './ChapterHistoryBox';
 import { ChapterHistoryPaper } from './ChapterHistoryPaper';
@@ -22,6 +24,8 @@ export interface ChapterHistoryViewProps {
   wordCount: number;
   /** The story's language (RTL-1). */
   language: string;
+  /** The chapter's layout: a recipe or a guide takes back only a version with its boxes. */
+  layout: ChapterLayout;
   isPublished: boolean;
   isRestoring: boolean;
   restoreProblem: RestoreProblem | null;
@@ -36,6 +40,7 @@ export interface ChapterHistoryViewProps {
  * @returns the three columns
  */
 export function ChapterHistoryView(props: ChapterHistoryViewProps) {
+  const { chosenText } = props.history;
   return (
     <div className={props.columnClassName}>
       <ChapterHistoryVersions history={props.history} wordCount={props.wordCount} />
@@ -48,6 +53,7 @@ export function ChapterHistoryView(props: ChapterHistoryViewProps) {
       <ChapterHistoryBox
         history={props.history}
         isPublished={props.isPublished}
+        isMissingBoxes={chosenText !== null && lacksBoxes(chosenText.layoutFields, props.layout)}
         isRestoring={props.isRestoring}
         restoreProblem={props.restoreProblem}
         onRestore={props.onRestore}

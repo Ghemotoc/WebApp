@@ -16,9 +16,9 @@ describe('certificateDate', () => {
     expect(certificateDate('2027-06-15T10:00:00Z', 'en')).toBe('15 June 2027');
   });
 
-  it('any page language other than English prints in Romanian', () => {
-    expect(certificateLanguageOf('fr')).toBe('ro');
-    expect(certificateLanguageOf('en')).toBe('en');
+  it('a page language that certificates do not come in prints in English (S1-E18-01)', () => {
+    expect(certificateLanguageOf('fr')).toBe('en');
+    expect(certificateLanguageOf('ro')).toBe('ro');
   });
 });
 

@@ -25,16 +25,16 @@ import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { runningPauseEnd } from '@/lib/comment-pause';
 import { languageMenuName } from '@/lib/language-names';
 import { formatLocalDayAndTime } from '@/lib/local-time';
-import { ratingMinimumAge } from '@/schemas/story';
+import { isForEveryone, ratingMinimumAge } from '@/schemas/story';
 
 import type { StoryPageData } from '../api/storyPage';
 import { languageAttributes } from '@/lib/text-direction';
 
-/** The rating row: "16+ · hidden from readers under 16"; All ages and 13+ say only the name. */
+/** The rating row: "Young Adult · hidden from readers under 16"; Everyone says only the name. */
 function ratingRowText(rating: StoryPageData['labels']['rating'], t: TFunction<'reading'>) {
   const name = t(`rating.${rating}`, { ns: 'writing' });
-  // Nobody under 13 has an account, so 13+ hides the story from no reader (docs/board-fixes.md).
-  if (rating === 'all_ages' || rating === '13_plus') return name;
+  // Nobody under 13 has an account, so 13_plus hides the story from no reader (docs/board-fixes.md).
+  if (isForEveryone(rating)) return name;
   return t('storyPage.ratingHidden', { rating: name, age: ratingMinimumAge[rating] });
 }
 

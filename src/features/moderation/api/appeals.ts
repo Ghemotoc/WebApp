@@ -102,7 +102,9 @@ export async function listAppeals(
  * @param appealId - the appeal's ID
  * @param decision - the outcome, the team's note and the words to the person
  * Errors: throws ModerationError: not_allowed (42501: the original decider while someone else
- *   could decide, or no permission), refused (23514: decided already, or a missing message).
+ *   could decide, or no permission), still_under_18 (23514 with that hint: the appeal opens an Adult
+ *   story of an account that still says under 18, S1-E2-28), refused (23514: decided already, or a
+ *   missing message).
  */
 export async function decideAppeal(
   client: AppSupabaseClient,
@@ -115,7 +117,9 @@ export async function decideAppeal(
     note_text: decision.note,
     message_to_person: decision.messageToPerson,
   });
-  if (error !== null) throw new ModerationError(failureFromCode(error.code));
+  if (error === null) return;
+  const isStillUnder18 = error.code === '23514' && error.hint === 'still_under_18';
+  throw new ModerationError(isStillUnder18 ? 'still_under_18' : failureFromCode(error.code));
 }
 
 /**

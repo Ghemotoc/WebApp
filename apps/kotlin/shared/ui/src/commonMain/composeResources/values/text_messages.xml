@@ -157,8 +157,10 @@
     <string name="messages__emails__intro">Primești un email când vine un mesaj sau o cerere. Numește expeditorul, niciodată textul, și așteaptă 5 minute, ca să nu vină în timpul conversației.</string>
     <string name="messages__emails__emailsLabel">Trimite-mi un email când primesc un mesaj</string>
     <string name="messages__emails__quietLabel">Ore de liniște: păstrează aceste emailuri până dimineața</string>
-    <string name="messages__emails__quietHint">Emailurile așteaptă până se termină orele de liniște. Ora României.</string>
-    <string name="messages__emails__under18Hint">Sub 18 ani, orele de liniște rămân pornite. Le poți muta, dacă acoperă 22:00–07:00. Ora României.</string>
+    <string name="messages__emails__quietHint">Emailurile așteaptă până se termină orele de liniște.</string>
+    <string name="messages__emails__under18Hint">Sub 18 ani, orele de liniște rămân pornite. Le poți muta, dacă acoperă 22:00–07:00.</string>
+    <string name="messages__emails__localClock">Orele urmează ceasul dispozitivului tău.</string>
+    <string name="messages__emails__romanianClock">Ora României.</string>
     <string name="messages__emails__quietFrom">De la</string>
     <string name="messages__emails__quietUntil">Până la</string>
     <string name="messages__emails__save">Salvează alegerile pentru emailuri</string>

@@ -33,8 +33,8 @@ describe('the list of files the build makes', () => {
 
   it("names each language's text, so it comes with the app's files (SPEED-3)", () => {
     const { sets, texts } = startFilesListOf(builtFiles(), '<html></html>');
-    expect(texts.ro.map((number) => sets[number])).toEqual(['romanianFirstText.ts']);
-    expect(texts.en.map((number) => sets[number])).toEqual(['englishFirstText.ts']);
+    expect(texts.ro?.map((number) => sets[number])).toEqual(['romanianFirstText.ts']);
+    expect(texts.en?.map((number) => sets[number])).toEqual(['englishFirstText.ts']);
   });
 
   it('names files that always go together once, as one set, and leaves out what every page has', () => {

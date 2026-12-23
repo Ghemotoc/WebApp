@@ -27,6 +27,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Select } from '@/components/ui/Select';
 import { Sheet } from '@/components/ui/Sheet';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
+import { isForEveryone } from '@/schemas/story';
 
 import {
   everyLanguage,
@@ -213,7 +214,7 @@ function FilterFields({
 
 /**
  * The parts of the summary line for "Ratings up to", Length and "Leave out", only those in use
- * (user story 1.5): "Up to 13+", "Under 10 chapters", "Leaving out 2 labels".
+ * (user story 1.5): "Up to Young Adult", "Under 10 chapters", "Leaving out 2 labels".
  *
  * @returns the parts, possibly none
  */
@@ -222,7 +223,9 @@ function useReaderChoiceParts(request: ListRequest): string[] {
   const { t: tWriting } = useTranslation('writing');
   const parts: string[] = [];
   if (request.highestRating != null) {
-    parts.push(t('seeAll.upToRating', { rating: tWriting(`rating.${request.highestRating}`) }));
+    // Nothing sits below Everyone, so that cap needs no "Up to" (S1-E3-15).
+    const rating = tWriting(`rating.${request.highestRating}`);
+    parts.push(isForEveryone(request.highestRating) ? rating : t('seeAll.upToRating', { rating }));
   }
   if (request.storyLength != null) parts.push(t(`seeAll.lengths.${request.storyLength}`));
   const leftOutCount = request.leftOutLabels?.length ?? 0;

@@ -128,7 +128,7 @@
     <string name="people__settings__unblockLabel">Unblock @%1$s</string>
     <string name="people__settings__headlineLabel">Headline</string>
     <!-- %1 = max -->
-    <string name="people__settings__headlineHint">One public line under the name, up to %1$s characters.</string>
+    <string name="people__settings__headlineHint">Public. Up to %1$s characters.</string>
     <!-- %1 = max -->
     <string name="people__settings__headlineTooLong">Headline: %1$s characters at most.</string>
     <string name="people__settings__headlineSave">Save headline and website</string>

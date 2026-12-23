@@ -5,7 +5,7 @@
     "classics": "{{count}} de clasici din domeniul public se pot citi gratuit integral, fiecare cu sursa și licența pe pagina cărții.",
     "community": "Membrii vorbesc despre scris și citit pe forumuri și în spațiile publice.",
     "ratings": "Fiecare poveste are o clasificare, iar cititorii nu văd niciodată o poveste clasificată peste vârsta lor.",
-    "languages": "Interfața este în română și engleză."
+    "languages": "Interfața este în {{languages}}."
   },
   "sections": {
     "pages": "Pagini principale",

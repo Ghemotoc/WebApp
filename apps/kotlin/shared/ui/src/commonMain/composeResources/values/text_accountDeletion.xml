@@ -7,7 +7,7 @@
     <string name="accountDeletion__settings__deleteLabel">Șterge contul</string>
     <string name="accountDeletion__settings__deleteHint">Poveștile, capitolele și comentariile se șterg odată cu el.</string>
     <string name="accountDeletion__settings__staysLabel">Ce rămâne</string>
-    <string name="accountDeletion__settings__staysHint">Postările din forum, ca „Cont șters”, fără profil. Raportările și deciziile de moderare, cât cere legea, fără profil.</string>
+    <string name="accountDeletion__settings__staysHint">Postările din forum, ca „Cont șters”, fără profil. Raportările și deciziile de moderare rămân 3 ani după închiderea cazului, fără profil.</string>
     <!-- %1 = count -->
     <plurals name="accountDeletion__settings__intro">
         <item quantity="one">Se închide imediat și se șterge definitiv după %1$s zi. O conectare până atunci anulează ștergerea.</item>
@@ -57,7 +57,7 @@
     <string name="accountDeletion__closing__lead">Cont închis. Conectează-te până pe %1$s ca să-l păstrezi.</string>
     <!-- %1 = date -->
     <string name="accountDeletion__closing__unusedLead">Nicio conectare de 5 ani, deci contul e închis. Conectează-te până pe %1$s ca să-l păstrezi.</string>
-    <string name="accountDeletion__closing__notes__daysText">Apoi totul se șterge definitiv.</string>
+    <string name="accountDeletion__closing__notes__daysText">Apoi contul se șterge definitiv.</string>
     <string name="accountDeletion__closing__notes__mindTitle">Te-ai răzgândit?</string>
     <string name="accountDeletion__closing__notes__mindText">Păstrează contul: nu se pierde nimic.</string>
     <!-- %1 = count -->

@@ -32,6 +32,13 @@ $$;
 create function pg_temp.signed(payload text) returns text language sql as $$
   select encode(extensions.hmac(payload, 'test-picture-secret', 'sha256'), 'hex');
 $$;
+-- A picture's staff fields, read with the test's own rights: members and staff read them through functions (S1-E10-31).
+create function pg_temp.case_of(picture_id text) returns uuid language sql security definer as $$
+  select case_id from public.picture_checks where id = picture_id::uuid;
+$$;
+create function pg_temp.attempts_of(picture_id text) returns integer language sql security definer as $$
+  select attempts from public.picture_checks where id = picture_id::uuid;
+$$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
 -- Uploads on, the signing secret in Vault, and two files adult_writer (…01) uploaded: a profile
@@ -108,7 +115,7 @@ insert into payloads values
 select is(public.record_picture_check((select body from payloads where label = 'down'),
     pg_temp.signed((select body from payloads where label = 'down')))::text, 'pending',
   'a service that is down leaves the picture pending');
-select is((select attempts from public.picture_checks where id = (select id from named where label = 'cover')), 1,
+select is(pg_temp.attempts_of((select id from named where label = 'cover')::text), 1,
   'and counts the attempt, so the screen can try again');
 select is((select count(*)::integer from public.my_pending_pictures()), 3,
   'my_pending_pictures lists the three still waiting');
@@ -136,7 +143,7 @@ select is(public.record_picture_check((select body from payloads where label = '
     pg_temp.signed((select body from payloads where label = 'pass')))::text, 'passed',
   'a result for a picture already checked changes nothing');
 reset role;
-insert into named select 'match_case', case_id from public.picture_checks where id = (select id from named where label = 'match');
+insert into named select 'match_case', pg_temp.case_of((select id from named where label = 'match')::text);
 select results_eq(
   $$ select item_type::text, source::text, tier::text, is_safeguarding, preserve_until is null
      from public.cases where id = (select id from named where label = 'match_case') $$,
@@ -193,7 +200,7 @@ select throws_ok($$ select public.update_my_story('statia-meteo-seed01',
   '23514', null, 'but not a file that skipped the check');
 reset role;
 update public.stories set first_published_at = now() where id = '00000000-0000-4000-9000-000000000001';
-insert into named select 'cover_case', case_id from public.picture_checks where id = (select id from named where label = 'cover');
+insert into named select 'cover_case', pg_temp.case_of((select id from named where label = 'cover')::text);
 select pg_temp.sign_out();
 select is(public.story_cover_picture('statia-meteo-seed01'), '{"state": "waiting_for_person", "bucket": null, "path": null}'::jsonb,
   'readers see only that the cover is being checked, never the file');

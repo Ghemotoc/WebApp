@@ -13,14 +13,13 @@ import {
   escapeResourceText,
   flattenGroup,
   iosStringCatalog,
-  isStaffPath,
   positionalPlaceholders,
   resourceName,
-  staffFiles,
   staleAppTextFiles,
   websiteOnlyFiles,
   type AppText,
 } from './app-texts';
+import { isStaffPath, staffFiles } from './staff-texts';
 
 const root = process.cwd();
 

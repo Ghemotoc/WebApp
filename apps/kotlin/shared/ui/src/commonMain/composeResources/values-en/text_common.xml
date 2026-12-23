@@ -138,14 +138,19 @@
     <string name="common__language__en">English</string>
     <string name="common__language__ro">Română</string>
     <string name="common__language__sv">Svenska</string>
-    <string name="common__language__da">Dansk</string>
     <string name="common__language__nb">Norsk bokmål</string>
+    <string name="common__language__da">Dansk</string>
+    <string name="common__language__de">Deutsch</string>
+    <string name="common__language__fr">Français</string>
+    <string name="common__language__es">Español</string>
+    <string name="common__language__it">Italiano</string>
+    <string name="common__language__pt">Português</string>
     <string name="common__language__savedToAccount">Language saved to the account.</string>
     <string name="common__language__keptOnDevice">Saved on this device only. Try again to save it to the account.</string>
     <string name="common__language__settingsHeading">Language</string>
     <string name="common__language__settingsIntro">Buttons, menus and emails. Applies on every device.</string>
     <string name="common__language__settingsLegend">Interface language</string>
-    <string name="common__language__settingsNote">Logged out, the site opens in the country’s language: Romanian in Romania and Moldova, English elsewhere. Each story keeps the language its writer picked.</string>
+    <string name="common__language__settingsNote">On a first visit, the site opens in the browser’s language, or in English if the site doesn’t have that language. Each story keeps the language its writer picked.</string>
     <string name="common__language__readingHeading">Reading languages</string>
     <!-- %1 = interface -->
     <string name="common__language__readingIntro">Read and genre pages show stories in these languages. None chosen: %1$s and English.</string>
@@ -309,6 +314,7 @@
     <string name="common__website__landing__guessRight">Right: it is &lt;b&gt;%1$s&lt;/b&gt; by %2$s.</string>
     <!-- %1 = title, %2 = author -->
     <string name="common__website__landing__guessWrong">Not this one. It is &lt;b&gt;%1$s&lt;/b&gt; by %2$s.</string>
+    <string name="common__website__landing__quoteMark">“</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">
         <item quantity="one">%1$s person writing right now</item>

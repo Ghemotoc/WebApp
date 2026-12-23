@@ -169,7 +169,7 @@
       "stories": "Find any story by title, username or user ID, and open it to see its details and chapters.",
       "support_tickets": "Every support request from email, Contact us and the app, as a numbered ticket.",
       "data_requests": "Log and answer requests to see, move, correct or delete someone’s data, each within its deadline.",
-      "pictures": "Pictures in All ages and 13+ stories, and pictures from under-16s, waiting for a moderator.",
+      "pictures": "Pictures in stories rated Everyone, and pictures from under-16s, waiting for a moderator.",
       "featured": "Pick Featured this week for Discover from the ranking.",
       "landing_pages": "Contest, campaign and information pages, built from ready blocks in both languages.",
       "guides": "Write writing guides, review each other’s and publish them, in each language."
@@ -527,7 +527,7 @@
         "reset_pen_name": "The pen name is removed and the username shows instead. The person can choose a new pen name straight away; the old one stays in the audit log.",
         "sign_out_everywhere": "Signs out every device on this account. Open pages keep working for up to an hour.",
         "approve_username": "Use this when the word checks refused a harmless name by mistake. The person then saves the name themselves.",
-        "correct_birthday": "Use this only when the person asked for it. Pick the birthday they gave you; \"Not set\" removes it. The year of birth never changes.",
+        "correct_birthday": "Use this only when the person asked for it. Pick the birthday they gave you; \"Not set\" removes it. A wrong date of birth is corrected in Member details.",
         "withdraw_parental_consent": "Use this only when the parent or guardian asked us to. The account becomes read-only straight away and the writer is told; nothing is deleted.",
         "withdraw_spotlight_consent": "Use this only when the parent or guardian asked us to. We stop suggesting the writer to other readers straight away and tell them; the account itself doesn’t change."
       },
@@ -566,7 +566,8 @@
       },
       "dataRequests": "Data export and deletion: open a request in Data requests.",
       "message": "What we tell the person",
-      "messageHint": "Their statement of reasons: what happened and why, in plain words. Left empty, it says the moderator added no details."
+      "messageHint": "Their statement of reasons: what happened and why, in plain words. Left empty, it says the moderator added no details.",
+      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it."
     },
     "cases": {
       "heading": "Open cases",
@@ -597,6 +598,7 @@
       "staff_account": "Only the owner can do this on a staff account.",
       "reason_missing": "Write a reason first. It goes to the audit log.",
       "no_such_account": "There is no such account. Search again.",
+      "person_message_missing": "Write the reason for the person first.",
       "no_pen_name": "This account has no pen name.",
       "refused": "Not saved. The sanction may already exist, or a field is missing.",
       "unreachable": "Couldn’t reach our server. Try again.",
@@ -680,6 +682,7 @@
       "newValue": "New value",
       "reason": "Reason",
       "reasonHint": "It goes to the audit log, and the member reads it in a notice.",
+      "reasonHintBirthDate": "It goes to the audit log, and the member reads it in a notice. Don’t write the date here.",
       "explain": {
         "handle": "A new username for the account. The usual username rules apply; the member may choose again at once.",
         "pen_name": "A new pen name, or leave the field empty to remove it. The member may choose again at once.",
@@ -687,7 +690,7 @@
         "avatar": "Removes the picture or drawn avatar. The profile shows the initials until the member picks a new one.",
         "country": "The country the account belongs to. In Canada and the United States, some provinces and states have ages of their own; while it isn’t known, the strictest ones apply. The rule must allow the member’s age.",
         "locale": "The language the app and emails use for the account. Only open languages are saved.",
-        "birth_date": "Corrects the day and the month of the member’s date of birth. The year changes only through the age check, with proof. Staff never see the saved date; it stays in the audit log."
+        "birth_date": "Corrects the date of birth, year included. A later date (the member is younger) needs no document, and the rules for that age apply at once. An earlier date (the member is older) needs a document first when the account says under 18, and none from 18 on. Staff never see the saved date; it stays in the audit log."
       },
       "confirm": {
         "handle": "Save username",
@@ -699,7 +702,7 @@
         "birth_date": "Save date of birth"
       },
       "done": "{{detail}} changed. The member has a notice with the reason.",
-      "birthYear": "Staff correct the day and the month of the date of birth here. The year changes only through the age check, with proof.",
+      "birthYear": "Staff correct a wrong date of birth here. Under 18, a date that makes the member older needs one document first.",
       "failures": {
         "not_allowed": "This role can’t change member details.",
         "own_account": "Use Settings for your own account.",
@@ -718,13 +721,23 @@
         "refused": "Not saved. It breaks a name rule, or a field is missing.",
         "unreachable": "Couldn’t reach our server. Try again.",
         "not_a_past_day": "Type a day in the past.",
-        "birth_year_fixed": "The year can’t change here. Only the age check changes it, with proof."
+        "proof_needed": "The account says under 18 and this date makes the member older, so a document comes first. Ask for it below.",
+        "already_asked": "The member can already send a document. Decide on it in Manual age checks.",
+        "proof_not_needed": "The account already says 18 or over, so no document is needed. Save the date above."
       },
       "region": "Province or state",
       "regionOther": "Another one, with the country’s usual ages",
       "regionNotKnown": "province or state not known",
       "birthDateHidden": "Hidden: staff see the age group only",
-      "birthDateNewValue": "Corrected date of birth"
+      "birthDateNewValue": "Corrected date of birth",
+      "birthDateAge": "Age on this date of birth: {{age}}",
+      "proof": {
+        "explain": "Under 18, an earlier date needs one document that shows it. The member gets a message and a button to send it, in every country. The account stays as it is meanwhile. Correct the date in Manual age checks, together with the decision.",
+        "ask": "Ask for a document",
+        "reason": "Reason",
+        "confirm": "Send the request",
+        "asked": "Asked. The member has a message with the way to send the document."
+      }
     },
     "sections": {
       "about": "About the account",
@@ -1233,7 +1246,7 @@
       "category": "Category",
       "rating": "Rating",
       "contentNote": "Content note (optional)",
-      "contentNoteHint": "For example for violence in a 16+ work. Readers see it before they start.",
+      "contentNoteHint": "For example for violence in a Young Adult work. Readers see it before they start.",
       "sourceLegend": "Public domain",
       "kind": "Kind",
       "originalLanguage": "Original language",
@@ -1428,7 +1441,12 @@
     "failures": {
       "not_allowed": "This role can’t do this.",
       "refused": "That didn’t work: the request may already be decided. Reload the page.",
-      "unreachable": "Couldn’t reach the database. Try again in a moment."
+      "unreachable": "Couldn’t reach the database. Try again in a moment.",
+      "date_needed": "Type the date of birth the document shows.",
+      "date_does_not_fit": "The date and the decision don’t agree: check the age.",
+      "not_a_past_day": "Type a day in the past.",
+      "unchanged": "The account already has that date. Leave the field empty, or choose “Can’t confirm”.",
+      "proof_needed": "No document has arrived yet."
     },
     "proof": {
       "heading": "Proof of age",
@@ -1454,7 +1472,11 @@
       "none": "No proof waiting.",
       "loadFailed": "The proof couldn’t load. Try again in a moment.",
       "openFailed": "The file couldn’t open. Try again in a moment."
-    }
+    },
+    "forBirthDate": "Asked for by staff to correct a wrong date of birth.",
+    "documentDate": "Date of birth on the document",
+    "dateNeededNote": "Needed to confirm.",
+    "dateOptionalNote": "Only if the date on the account is wrong."
   },
   "teacherChecks": {
     "documentTitle": "Verify teachers",
@@ -1697,7 +1719,7 @@
       "settingsIntro": "Fix a setting the writer got wrong. Title, blurb, content note and words stay the writer’s. A raised rating sends a statement of reasons; other changes send a notification saying what and why.",
       "commentsOn": "Comments on",
       "commentsHint": "Readers can comment on the chapters.",
-      "abuseHint": "It then needs the 16+ or 18+ rating and the writer’s own content note. If there is no note, ask the writer to add one.",
+      "abuseHint": "It then needs the Young Adult or Adult rating and the writer’s own content note. If there is no note, ask the writer to add one.",
       "tagsLabel": "Tags",
       "tagsHint": "Separate tags with commas, at most 10. A new tag waits for staff before it shows.",
       "saveSettings": "Save settings",
@@ -1731,7 +1753,7 @@
         "nothing_changed": "Nothing changed: the story already has these settings.",
         "no_cover": "Already showing the automatic cover; nothing to hide.",
         "removed_by_case": "A moderation case removed this. Only that case or an appeal can bring it back.",
-        "not_valid": "The story can’t be saved like this. A story about abuse or coercion needs the 16+ or 18+ rating and the writer’s content note, and a story can have at most 10 tags.",
+        "not_valid": "The story can’t be saved like this. A story about abuse or coercion needs the Young Adult or Adult rating and the writer’s content note, and a story can have at most 10 tags.",
         "unreachable": "The change wasn’t saved. Try again.",
         "text_changed": "Those words moved: the writer changed the chapter since. Reopen it and select them again.",
         "no_such_case": "No case you can see has that reference. Check it, or leave it empty.",
@@ -1913,7 +1935,7 @@
       "moveDown": "Move “{{title}}” down",
       "remove": "Remove",
       "removeLabel": "Remove “{{title}}”",
-      "noYoungerPick": "None of these stories is rated All ages or 13+, so readers aged 13 to 15 and signed-out visitors will see no band.",
+      "noYoungerPick": "None of these stories is rated Everyone, so readers aged 13 to 15 and signed-out visitors will see no band.",
       "reason": "Why are you changing Featured this week?",
       "reasonHint": "For the audit log. Each newly picked writer gets a notification.",
       "save": "Save Featured this week",
@@ -1949,7 +1971,7 @@
     },
     "homeComment": {
       "heading": "Reader comment on the home page",
-      "intro": "Invite a reader to have one comment shown on the home page’s cover wall. The reader gets a notification and an invitation on the hub, and visitors see the comment only after the reader agrees. The newest agreement is the one shown. Listed below: comments from the last 90 days, up to 200 characters, by adults, on public stories rated All ages or 13+, never spoilers.",
+      "intro": "Invite a reader to have one comment shown on the home page’s cover wall. The reader gets a notification and an invitation on the hub, and visitors see the comment only after the reader agrees. The newest agreement is the one shown. Listed below: comments from the last 90 days, up to 200 characters, by adults, on public stories rated Everyone, never spoilers.",
       "loading": "Loading the comments…",
       "picksHeading": "Picks",
       "candidatesHeading": "Recent comments",

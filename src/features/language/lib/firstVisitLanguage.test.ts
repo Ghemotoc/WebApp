@@ -27,6 +27,12 @@ describe('firstVisitLanguage', () => {
     expect(firstVisitLanguage('/', ['no'], ['en', 'ro', 'nb'])).toBe('nb');
   });
 
+  it('reads Spanish and Portuguese the same for every country (S1-E18-01)', () => {
+    const open = ['en', 'ro', 'es', 'pt'] as const;
+    expect(firstVisitLanguage('/', ['es-MX', 'en-US'], open)).toBe('es');
+    expect(firstVisitLanguage('/', ['pt-BR', 'en-US'], open)).toBe('pt');
+  });
+
   it('leaves an address that names its own language to the page', () => {
     expect(firstVisitLanguage('/ro/help', ['en-GB'], ['en', 'ro'])).toBeNull();
     expect(firstVisitLanguage('/sv', ['ro'], ['en', 'ro', 'sv'])).toBeNull();

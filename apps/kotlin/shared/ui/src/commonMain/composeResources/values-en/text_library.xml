@@ -260,7 +260,7 @@
     <string name="library__tabs__following">Following</string>
     <string name="library__tabs__history">History</string>
     <string name="library__start__heading">No bookshelves yet</string>
-    <string name="library__start__body">Group stories that belong together. Stories you start show in History.</string>
+    <string name="library__start__body">Add stories to a shelf.</string>
     <string name="library__start__findStory">Find a story</string>
     <string name="library__start__makeBookshelf">Make a bookshelf</string>
     <string name="library__start__writersToTry">Writers to try</string>

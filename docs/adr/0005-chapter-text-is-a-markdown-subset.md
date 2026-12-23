@@ -16,7 +16,7 @@ The text is sanitised twice on save, as architecture 1.9 asks: the shared zod sc
 - Rule 8 names Markdown.
 - It exports to Word later (S1-E13-02), cuts cleanly for the teaser (S1-E4-04) and searches with Postgres full text (S1-E5-04).
 - It is readable by a person in the database and in an export, which matters for data requests (S1-E11-09).
-- The cost is the two converters, which have a round-trip test for every allowed node.
+- The cost is the two converters, which have a round-trip test for every allowed node. Markdown can't hold a mark with a space on its inside, so a space at the edge of bold or italic words is stored outside the mark (`chapterMarks.ts`, S1-E3-17).
 
 Pasted HTML (Word, Google Docs, web pages) is cleaned before the editor parses it (`lib/pasteCleaning.ts`, S1-E3-02b): it is read into a detached document where nothing runs or loads, scripts, pictures and media are removed, Word's list paragraphs become lists, and every attribute goes except a link's address and the bold and italic styles. The editor's schema then keeps only the allowed nodes.
 

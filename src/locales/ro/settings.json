@@ -188,6 +188,7 @@
     "olderAccount": "După aceea, pe oră",
     "save": "Salvează limitele de ritm",
     "actions": {
+      "chapter_pick": "Versiuni de capitol păstrate după o alegere",
       "appeal": "Contestații",
       "moderator_mail": "Mesaje către moderatori",
       "picture_upload": "Încărcări de poze"

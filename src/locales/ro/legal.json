@@ -18,7 +18,7 @@
     },
     "contact": {
       "tab": "Contact",
-      "name": "Contact și datele companiei"
+      "name": "Contact și date legale"
     },
     "accessibility": {
       "tab": "Accesibilitate",
@@ -29,7 +29,7 @@
     "label": "Starea documentului",
     "version": "Versiunea {{version}}",
     "updated": "Actualizat la {{date}}",
-    "bothLanguages": "În română și engleză"
+    "inLanguages": "În {{languages}}"
   },
   "fallbackLanguage": "Încă netradus, așa că apare în engleză.",
   "summaryHeading": "Pe scurt",

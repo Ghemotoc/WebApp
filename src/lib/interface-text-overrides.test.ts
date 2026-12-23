@@ -40,6 +40,18 @@ describe('interface text overrides', () => {
     expect(i18n.exists('no.such.key')).toBe(false);
   });
 
+  it('fills a text that isn’t translated yet, and the rest stays in English (S1-E18-01)', async () => {
+    const i18n = createI18n('en');
+    const english = i18n.t('nav.contact');
+    installInterfaceTextOverrides(i18n, (locale) =>
+      Promise.resolve(locale === 'sv' ? [{ textKey: 'common:nav.help', text: 'Hjälp' }] : []),
+    );
+    await i18n.changeLanguage('sv');
+    await settle();
+    expect(i18n.t('nav.help')).toBe('Hjälp');
+    expect(i18n.t('nav.contact')).toBe(english);
+  });
+
   it('when the read fails the file text stays', async () => {
     const i18n = createI18n('en');
     const before = i18n.t('nav.help');

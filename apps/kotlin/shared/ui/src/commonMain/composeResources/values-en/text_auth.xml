@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Join · %1$s</string>
     <string name="auth__signUp__heading">Join free</string>
-    <string name="auth__signUp__earlyMemberOffer">Join by 31 January: Pro free for 12 months.</string>
+    <string name="auth__signUp__earlyMemberOffer">Join by 31 January 2027: Pro free for 12 months.</string>
     <string name="auth__signUp__subheading">One account to read and write. Takes a minute.</string>
     <string name="auth__signUp__formLabel">Join with email</string>
     <string name="auth__signUp__email__label">Email</string>
@@ -12,7 +12,7 @@
     <string name="auth__signUp__password__hint">At least 10 characters</string>
     <string name="auth__signUp__birthDate__label">Date of birth</string>
     <string name="auth__signUp__birthDate__why">Why the date of birth is asked</string>
-    <string name="auth__signUp__birthDate__tooltip">Used only to match stories to age. Nobody sees it.</string>
+    <string name="auth__signUp__birthDate__tooltip">Used for the age rules: stories, messages and a parent’s consent. Other members never see it.</string>
     <string name="auth__signUp__birthDate__day">Day</string>
     <string name="auth__signUp__birthDate__month">Month</string>
     <string name="auth__signUp__birthDate__year">Year</string>

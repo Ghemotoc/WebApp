@@ -298,7 +298,7 @@
     <string name="notifications__emailSettings__saved">Saved.</string>
     <string name="notifications__emailSettings__saveFailed">Couldn’t save that. Try again.</string>
     <string name="notifications__emailSettings__loadFailed">Couldn’t load email choices. Try again.</string>
-    <string name="notifications__emailSettings__digestNote">One digest each morning, only when something happened.</string>
+    <string name="notifications__emailSettings__digestNote">One digest each morning.</string>
     <string name="notifications__emailSettings__noMarketingTitle">No marketing emails.</string>
     <string name="notifications__emailSettings__noMarketing">No promotional emails to anyone under 18.</string>
     <string name="notifications__emailSettings__unsubscribeNote">Every email, except account, safety and legal ones, has a one-click unsubscribe.</string>

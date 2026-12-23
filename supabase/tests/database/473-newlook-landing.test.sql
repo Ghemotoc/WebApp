@@ -134,7 +134,7 @@ select is(jsonb_array_length(public.landing_passage('en', 'landing-473-second') 
   'HERO-1: Another passage still offers three choices: the skipped classic can be a wrong one');
 select isnt(public.landing_passage('en', 'landing-473-second') ->> 'story_slug', 'landing-473-second',
   'HERO-1: the skipped classic is never the answer');
-select throws_ok($$ select * from public.landing_paragraphs('x') $$, '42501', null,
+select throws_ok($$ select * from public.landing_paragraphs('x', false) $$, '42501', null,
   'denied: the paragraph helper stays closed to visitors');
 reset role;
 

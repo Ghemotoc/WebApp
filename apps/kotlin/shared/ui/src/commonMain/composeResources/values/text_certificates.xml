@@ -7,7 +7,7 @@
     <string name="certificates__results__readers_choice">Alegerea cititorilor</string>
     <string name="certificates__my__documentTitle">Diplome</string>
     <string name="certificates__my__title">Diplome</string>
-    <string name="certificates__my__intro">Diplomele primite, cele mai noi primele. Oricine verifică una după cod.</string>
+    <string name="certificates__my__intro">Oricine poate verifica o diplomă după cod.</string>
     <!-- %1 = productName -->
     <string name="certificates__my__empty">Nicio diplomă încă. Le dau profesorii și concursurile %1$s.</string>
     <string name="certificates__my__loadFailed">Nu am putut încărca diplomele. Încearcă din nou.</string>

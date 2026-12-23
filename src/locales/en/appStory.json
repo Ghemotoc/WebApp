@@ -1,8 +1,8 @@
 {
   "back": "Back",
   "moreOptions": "More options",
-  "newestChapters": "Newest chapters",
-  "newestPoems": "Newest poems",
+  "newestChapters": "Chapters",
+  "newestPoems": "Poems",
   "onShelf": "In library: {{shelf}}",
   "removeFromLibrary": "Remove from library",
   "moods": "Moods",

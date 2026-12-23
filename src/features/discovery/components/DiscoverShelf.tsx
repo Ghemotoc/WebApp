@@ -21,6 +21,7 @@ import { useShuffledOnce } from '@/lib/shuffle';
 import type { ListRequest, ListedStory } from '../api/storyLists';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { listAddress } from '../lib/listAddresses';
+import { oneOfAKind } from '../lib/oneOfAKind';
 import { readCardLines, type ReadCardLines } from '../lib/readCardLines';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
@@ -64,6 +65,8 @@ export interface DiscoverShelfProps {
    * so Trending keeps its ranking.
    */
   isShuffled?: boolean;
+  /** True keeps at most one Bible and one anthem in the row (S1-E11-85; lib/oneOfAKind.ts). */
+  isVaried?: boolean;
   /** Six covers in view from 1200 px instead of five (the Classics page, board A18). */
   coversPerRow?: 5 | 6;
   /** True keeps the row's place from the first moment, so the rows under it don't move. */
@@ -118,6 +121,7 @@ export function DiscoverShelf({
   headerAction,
   coversPerRow,
   isShuffled = false,
+  isVaried = false,
   holdsSpace = false,
 }: DiscoverShelfProps) {
   const { t, i18n } = useDiscoveryTranslation();
@@ -165,7 +169,7 @@ export function DiscoverShelf({
       anchorId={anchorId}
       headerAction={headerAction}
       {...(coversPerRow === undefined ? {} : { coversPerRow })}
-      items={storyItems(stories, cardLines, t, i18n.language)}
+      items={storyItems(isVaried ? oneOfAKind(stories) : stories, cardLines, t, i18n.language)}
     />
   );
 }

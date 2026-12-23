@@ -125,7 +125,11 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
   return (
     <>
       {/* SEO-FIX-4: the search title with "Writing guides" and the site's name where they fit. */}
-      <SearchTitle title={content.search?.title.trim() || withBrand(content.title)} kind="guide" />
+      <SearchTitle
+        title={content.search?.title.trim() || withBrand(content.title)}
+        kind="guide"
+        language={guide.languageCode}
+      />
       <div className="flex min-w-0 flex-col gap-12">
         <article {...languageAttributes(guide.languageCode)} className="flex flex-col gap-12">
           <GuideHeader guide={guide} state={state} />

@@ -138,14 +138,19 @@
     <string name="common__language__en">English</string>
     <string name="common__language__ro">Română</string>
     <string name="common__language__sv">Svenska</string>
-    <string name="common__language__da">Dansk</string>
     <string name="common__language__nb">Norsk bokmål</string>
+    <string name="common__language__da">Dansk</string>
+    <string name="common__language__de">Deutsch</string>
+    <string name="common__language__fr">Français</string>
+    <string name="common__language__es">Español</string>
+    <string name="common__language__it">Italiano</string>
+    <string name="common__language__pt">Português</string>
     <string name="common__language__savedToAccount">Limba a fost salvată în cont.</string>
     <string name="common__language__keptOnDevice">Salvată doar pe acest dispozitiv. Încearcă din nou ca s-o salvezi în cont.</string>
     <string name="common__language__settingsHeading">Limbă</string>
     <string name="common__language__settingsIntro">Butoane, meniuri și e-mailuri. Se aplică pe orice dispozitiv.</string>
     <string name="common__language__settingsLegend">Limba interfeței</string>
-    <string name="common__language__settingsNote">Fără cont, site-ul se deschide în limba țării: română în România și Republica Moldova, engleză în rest. Fiecare poveste are limba aleasă de autor.</string>
+    <string name="common__language__settingsNote">La prima vizită, site-ul se deschide în limba browserului sau în engleză, dacă site-ul nu are acea limbă. Fiecare poveste are limba aleasă de autor.</string>
     <string name="common__language__readingHeading">Limbile în care citesc</string>
     <!-- %1 = interface -->
     <string name="common__language__readingIntro">Citește și paginile de genuri arată povești în aceste limbi. Niciuna aleasă: %1$s și engleză.</string>
@@ -309,6 +314,7 @@
     <string name="common__website__landing__guessRight">Corect: este &lt;b&gt;%1$s&lt;/b&gt; de %2$s.</string>
     <!-- %1 = title, %2 = author -->
     <string name="common__website__landing__guessWrong">Nu aceasta. Este &lt;b&gt;%1$s&lt;/b&gt; de %2$s.</string>
+    <string name="common__website__landing__quoteMark">”</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">
         <item quantity="one">%1$s persoană scrie acum</item>

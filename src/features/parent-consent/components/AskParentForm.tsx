@@ -14,19 +14,18 @@ import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 
 import {
-  consentLanguages,
   consentRequestSchema,
   type ConsentFailure,
-  type ConsentLanguage,
   type ConsentRequest,
 } from '../../../schemas/parentConsent';
+import { useEmailLanguage } from '@/features/language/hooks/useEmailLanguage';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 import { useParentConsentTranslation } from '../registerParentConsentTranslations';
 
 /** What the form needs. */
 export interface AskParentFormProps {
   /** The language picked at first: the email's last language, or the interface's. */
-  initialLanguage: ConsentLanguage;
+  initialLanguage: string;
   isSending: boolean;
   failure: ConsentFailure | null;
   onSend: (request: ConsentRequest) => Promise<unknown>;
@@ -40,7 +39,7 @@ export interface AskParentFormProps {
 export function AskParentForm({ initialLanguage, isSending, failure, onSend }: AskParentFormProps) {
   const { t } = useParentConsentTranslation();
   const [email, setEmail] = useState('');
-  const [language, setLanguage] = useState<ConsentLanguage>(initialLanguage);
+  const { language, pickLanguage, options } = useEmailLanguage(initialLanguage);
   const [isEmailWrong, setIsEmailWrong] = useState(false);
 
   /** Checks the email here first, then asks our server; a refusal shows from `failure`. */
@@ -68,12 +67,8 @@ export function AskParentForm({ initialLanguage, isSending, failure, onSend }: A
         isLabelVisible
         placement="form"
         value={language}
-        onChange={(value) => setLanguage(value === 'en' ? 'en' : 'ro')}
-        options={consentLanguages.map((code) => ({
-          value: code,
-          label: t(`languages.${code}`),
-          lang: code,
-        }))}
+        onChange={pickLanguage}
+        options={options}
       />
       {failure !== null && <Notice tone="error">{t(`failures.${failure}`)}</Notice>}
       <Button type="submit" className="self-start" disabled={isSending}>

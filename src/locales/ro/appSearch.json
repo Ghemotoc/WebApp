@@ -3,9 +3,9 @@
   "recent": "Recente",
   "browse": "Răsfoiește",
   "tag": "Etichetă",
-  "checkSpelling": "Verifică ortografia sau încearcă mai puține cuvinte.",
+  "checkSpelling": "Verifică ortografia sau încearcă un scriitor ori o #etichetă.",
   "searchFor": "Caută „{{term}}”",
   "kinds": "Feluri de scrieri",
-  "classicsNote": "Gratuite. Opere din domeniul public, verificate cuvânt cu cuvânt după sursele lor.",
+  "classicsNote": "Gratuite. Opere din domeniul public, fiecare cu sursa indicată.",
   "everyClassic": "Toate operele clasice"
 }

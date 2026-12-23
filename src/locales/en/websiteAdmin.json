@@ -34,11 +34,16 @@
     "marketHint": "One page shows in every country. Pick a country only for wording that country alone needs."
   },
   "languages": {
-    "ro": "Română",
     "en": "English",
+    "ro": "Română",
     "sv": "Svenska",
+    "nb": "Norsk bokmål",
     "da": "Dansk",
-    "nb": "Norsk bokmål"
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
   },
   "showFrom": "Show from",
   "showFromHint": "Today goes live within a minute; a later date at 00:00 Romanian time that day, with the current version up until then. Saving a draft changes nothing on the site.",
@@ -111,7 +116,7 @@
     "preview": "Preview",
     "heroLegend": "Hero",
     "partsLegend": "Everything a story needs (leave it empty to hide it)",
-    "lowerLegend": "Start in 3 steps, why people stay and the questions",
+    "lowerLegend": "Start in 3 steps, what people get, the questions and the last band",
     "fields": {
       "eyebrow": "Line above the headline",
       "headlineFirst": "Headline, first line",
@@ -134,7 +139,10 @@
         "note": "{{part}}: reader’s note",
         "answer": "{{part}}: writer’s answer",
         "figure": "{{part}}: figure",
-        "figureLabel": "{{part}}: words beside the figure"
+        "figureLabel": "{{part}}: words beside the figure",
+        "line": "{{part}}: the line the reader marks",
+        "lineRest": "{{part}}: the words after it",
+        "points": "{{part}}: class tool {{number}}"
       },
       "partNames": {
         "write": "Write",
@@ -161,6 +169,12 @@
         "answer": "Card 2: writer’s answer"
       },
       "questionsHeading": "Questions: heading",
+      "closing": {
+        "heading": "Last band: heading (leave it empty to hide it)",
+        "body": "Last band: text",
+        "primaryButton": "Last band: first button",
+        "secondaryButton": "Last band: second button"
+      },
       "search": {
         "title": "Search title",
         "description": "Search description",
@@ -256,9 +270,11 @@
     "showsDefault": "The default text shows.",
     "back": "Back to the list",
     "search": "Find a text",
-    "searchHint": "Search by the words on screen, in either language, or by key.",
+    "searchHint": "Search by the words on screen, in any language, or by key.",
     "count": "Showing {{shown}} of {{total}}",
-    "more": "Show 50 more"
+    "more": "Show 50 more",
+    "otherLanguage": "Another language",
+    "noOtherLanguage": "None"
   },
   "branding": {
     "heading": "Logo and emblem",

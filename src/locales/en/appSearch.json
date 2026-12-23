@@ -3,9 +3,9 @@
   "recent": "Recent",
   "browse": "Browse",
   "tag": "Tag",
-  "checkSpelling": "Check the spelling, or try fewer words.",
+  "checkSpelling": "Check the spelling, or try a writer or #tag.",
   "searchFor": "Search for “{{term}}”",
   "kinds": "Kinds of writing",
-  "classicsNote": "Free to read. Public-domain works, checked word for word against their sources.",
+  "classicsNote": "Free to read. Public-domain works, with the source named on every one.",
   "everyClassic": "Every classic"
 }

@@ -21,12 +21,15 @@
  * Private message emails (IDEAS-2 idea 6) come the same way, with delivery 'message': one line
  * naming who wrote and a link to the chat, never the words, held by the database until the
  * recipient's quiet hours end.
+ * An email about a ban also holds the reasons (./notification-emails/ban-reasons.ts, S1-E13-14).
  * Never logged: addresses, keys or the words of an email (CLAUDE.md rule 12).
  * Who calls it: functions/api/notification-emails.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally (where the e2e tests call it themselves, because local pg_cron never calls out).
  */
 import englishEmail from '../src/locales/en/email.json';
+import englishStatements from '../src/locales/en/statements.json';
 import romanianEmail from '../src/locales/ro/email.json';
+import romanianStatements from '../src/locales/ro/statements.json';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
 import {
@@ -37,7 +40,8 @@ import {
   type EmailContent,
   type LinkedLine,
 } from './email-layout';
-import { emailBrandOf, textOf } from './send-email';
+import { banReasonsParagraphs, type BanReasons } from './notification-emails/ban-reasons';
+import { emailBrandOf, statementTextOf, textOf } from './send-email';
 import { ACCOUNT_CLOSING_PATH } from '../src/lib/account-closing-path';
 import { writtenLanguageFor } from '../src/schemas/interfaceLanguages';
 
@@ -46,6 +50,9 @@ type EmailTexts = Record<string, string | Record<string, string>>;
 
 /** The bundled default texts. */
 const defaultTexts: Record<'ro' | 'en', EmailTexts> = { ro: romanianEmail, en: englishEmail };
+
+/** The words of a decision, shared with Reports and decisions on the site (S1-E13-14). */
+const statementTexts = { ro: romanianStatements, en: englishStatements };
 
 /** One notification in a claimed email, as notification_json() draws it (only the parts used). */
 export interface EmailNotificationItem {
@@ -81,6 +88,8 @@ export interface EmailNotificationItem {
   data_request?: { reference: string; deadline: string; extension_reason: string | null } | null;
   /** For a private message email (IDEAS-2 idea 6): whether the chat is still a request. */
   is_request?: boolean;
+  /** On a ban: the reasons, because a banned person can't sign in to read them (S1-E13-14). */
+  ban_reasons?: BanReasons;
 }
 
 /** One claimed email, as email_worker_claim() answers it. */
@@ -233,7 +242,7 @@ function whereOf(item: EmailNotificationItem, read: ReadText): string {
 function dateInWords(calendarDate: string | undefined, language: string): string {
   if (calendarDate === undefined) return '';
   // Noon UTC is the same calendar day in Bucharest in every season.
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'ro', {
+  return new Intl.DateTimeFormat(language === 'ro' ? 'ro' : 'en-GB', {
     timeZone: 'Europe/Bucharest',
     day: 'numeric',
     month: 'long',
@@ -335,12 +344,35 @@ function footerLinesOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink[] {
 }
 
 /**
+ * Whether an email is about a closed account: it holds the reasons for a ban.
+ *
+ * @returns true for such an email
+ */
+function isAboutClosedAccount(claimed: ClaimedEmail): boolean {
+  return claimed.items.some((item) => item.ban_reasons !== undefined);
+}
+
+/**
+ * One notification's paragraphs: its line, or the reasons for a ban.
+ *
+ * @returns one string for each paragraph
+ */
+function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: string): string[] {
+  if (item.ban_reasons === undefined) return [notificationLine(item, read, language)];
+  return [
+    read('notificationEmails.accountClosedDecision'),
+    ...banReasonsParagraphs(item.ban_reasons, read, language),
+  ];
+}
+
+/**
  * The subject: the line itself for one instant email, otherwise the digest's, or for an email that
  * is always sent, the subject of its kind (a decision, or a change to the ways to log in).
  *
  * @returns the subject
  */
 function subjectOf(claimed: ClaimedEmail, lines: string[], read: ReadText): string {
+  if (isAboutClosedAccount(claimed)) return read('notificationEmails.subjectAccountClosed');
   if (claimed.delivery === 'required') {
     const firstKind = claimed.items[0]?.kind ?? 'moderation_decision';
     const subjectKey = requiredSubjectKeys[firstKind] ?? 'subjectDecision';
@@ -398,6 +430,10 @@ function backLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink {
   // "You're in" (WAITLIST-1): a link to log in, never a code (Robert, 6 Nov 2026, 17:27 UTC).
   if (claimed.items[0]?.kind === 'waitlist_admitted') {
     return { path: 'notificationEmails.waitlistSignIn', link: `${siteUrl}/sign-in` };
+  }
+  // A banned person can't sign in, so the link opens the Terms (S1-E13-14).
+  if (isAboutClosedAccount(claimed)) {
+    return { path: 'notificationEmails.accountClosedTerms', link: `${siteUrl}/legal/terms` };
   }
   // An account nobody uses (INACTIVE-2) gets a link of its own.
   const unusedAccountLink = unusedAccountLinkOf(claimed.items[0]?.kind, siteUrl);
@@ -498,7 +534,7 @@ export function composeNotificationEmail(
   context: NotificationEmailContext,
 ): OutgoingEmail {
   const { siteUrl, read } = context;
-  const lines = claimed.items.map((item) => notificationLine(item, read, claimed.language));
+  const lines = claimed.items.flatMap((item) => paragraphsOf(item, read, claimed.language));
   const text = [
     introOf(claimed, read),
     '',
@@ -568,7 +604,12 @@ function readersByLanguage(options: NotificationEmailOptions) {
       .then(
         (overrides): ReadText =>
           (path, values = {}) =>
-            fillPlaceholders(textOf(defaultTexts[locale], overrides, path, options), values),
+            fillPlaceholders(
+              path.startsWith('statements:')
+                ? statementTextOf(statementTexts[locale], overrides, path)
+                : textOf(defaultTexts[locale], overrides, path, options),
+              values,
+            ),
       );
     readers.set(locale, reader);
     return reader;

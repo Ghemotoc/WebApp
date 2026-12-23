@@ -6,7 +6,7 @@
  * Who calls it: hooks/useStaffStories.ts. What it calls: nothing; plain conversions, so the unit
  * tests can check them without a browser.
  */
-import type { Enums } from '@/lib/database.types';
+import { ratingChoices, type StoryRating } from '@/schemas/story';
 
 import {
   staffStoryAudiences,
@@ -14,13 +14,21 @@ import {
   type StaffStoryFilters,
 } from '../api/staffStories';
 
-/** The four ratings, in the order the filter lists them. */
-export const staffStoryRatings: Enums<'story_rating'>[] = [
-  'all_ages',
-  '13_plus',
-  '16_plus',
-  '18_plus',
-];
+/**
+ * The ratings the filter lists (S1-E3-15). all_ages stands for Everyone; admin_search_stories()
+ * then finds the stories saved as all_ages and as 13_plus.
+ */
+export const staffStoryRatings: readonly StoryRating[] = ratingChoices;
+
+/**
+ * The rating filter from the address. An old address with 13_plus opens as Everyone.
+ *
+ * @param value - ?rating=
+ * @returns one of the three choices, or null
+ */
+function ratingFrom(value: string | null): StoryRating | null {
+  return oneOf(value === '13_plus' ? 'all_ages' : value, staffStoryRatings);
+}
 
 /**
  * One of the allowed values, or null for anything else (an old or hand-typed address).
@@ -45,7 +53,7 @@ export function staffStoryFiltersFrom(params: URLSearchParams): StaffStoryFilter
     status: oneOf(params.get('status'), staffStoryStatuses),
     categorySlug: params.get('category'),
     languageCode: params.get('language'),
-    rating: oneOf(params.get('rating'), staffStoryRatings),
+    rating: ratingFrom(params.get('rating')),
     readableBy: oneOf(params.get('read'), staffStoryAudiences),
     onlyOpenReports: params.get('reports') === 'open',
     onlyMinorWriters: params.get('writers') === 'under18',

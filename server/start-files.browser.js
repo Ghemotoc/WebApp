@@ -33,11 +33,11 @@
 
   // Step 1: the language the app will start in, by the rule in src/lib/language-preference.ts:
   // the choice kept in this browser, else the address ("/ro/help"), else the browser's own
-  // language, else English. Only "Romanian or not" matters: every other language reads English.
-  function startsInRomanian(path) {
+  // language when it is Romanian or English, else English.
+  function startingLanguage(path) {
     const chosen = storedValue('interface-language');
-    if (list.languages.includes(chosen)) return chosen === 'ro';
-    if (/^\/ro(\/|$)/.test(path)) return true;
+    if (list.languages.includes(chosen)) return chosen;
+    if (/^\/ro(\/|$)/.test(path)) return 'ro';
     const first = (navigator.languages || [])
       .map(function primaryPart(tag) {
         return tag.toLowerCase().split('-')[0];
@@ -45,7 +45,7 @@
       .find(function isOffered(language) {
         return language === 'ro' || language === 'en';
       });
-    return first === 'ro';
+    return first || 'en';
   }
 
   // Step 2: which of a page's files this visitor needs.
@@ -67,8 +67,15 @@
     return new RegExp(candidate.address).test(pagePath);
   });
 
-  // Step 4: gather the sets of files, each once.
-  const wanted = new Set(startsInRomanian(path) ? list.texts.ro : list.texts.en);
+  // Step 4: gather the sets of files, each once. A language other than Romanian needs English too:
+  // a text that isn't translated yet reads in English (src/lib/i18n-loading.ts).
+  const language = startingLanguage(path);
+  const wanted = new Set(list.texts[language]);
+  if (language !== 'ro') {
+    list.texts.en.forEach(function addEnglish(set) {
+      wanted.add(set);
+    });
+  }
   const groups = page === undefined ? [] : page.groups;
   list.everyPage.concat(groups).forEach(function addGroup(group) {
     if (!isWanted[group.who]) return;

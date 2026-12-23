@@ -8,7 +8,7 @@
   "my": {
     "documentTitle": "Certificates",
     "title": "Certificates",
-    "intro": "Certificates given to you, newest first. Anyone can check one with its code.",
+    "intro": "Anyone can check a certificate with its code.",
     "empty": "No certificates yet. Teachers and {{productName}} contests give them.",
     "loadFailed": "Couldn’t load certificates. Try again.",
     "revoked": "Revoked",

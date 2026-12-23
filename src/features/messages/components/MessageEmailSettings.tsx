@@ -7,8 +7,9 @@
  * names who wrote, never the words, and goes no sooner than 5 minutes after the message, so
  * someone chatting in the app gets none. Under 18, quiet hours are on from 21:00 to 07:00 and
  * stay on: the person can move them but not end them before 07:00 or start them after 22:00
- * (Q50); the tick is shown ticked and can't be changed, with a line saying why. Times are
- * Romanian time (the database's rule).
+ * (Q50); the tick is shown ticked and can't be changed, with a line saying why. Times
+ * follow the member's own clock once the `member_time_zone` switch is on, Romanian time until then
+ * (S1-E7-04; the database's person_time_zone() decides).
  * Who shows it: MessageSettingsSection. What it calls: useSaveMessageEmails.
  */
 import { useState, type FormEvent } from 'react';
@@ -16,6 +17,7 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { TextInput } from '@/components/ui/TextInput';
+import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import type { MessageEmailChoices } from '../api/messageEmails';
 import { useSaveMessageEmails } from '../hooks/useMessageSettings';
@@ -105,6 +107,7 @@ function Tick({
 export function MessageEmailSettings({ choices }: MessageEmailSettingsProps) {
   const { t } = useMessagesTranslation();
   const saving = useSaveMessageEmails();
+  const followsOwnClock = useFeatureFlags().isOn('member_time_zone', false);
   const [draft, setDraft] = useState(choices);
   const [isChanged, setIsChanged] = useState(false);
 
@@ -150,7 +153,8 @@ export function MessageEmailSettings({ choices }: MessageEmailSettingsProps) {
         onChange={(checked) => change({ quietHoursOn: checked })}
       />
       <p id="message-quiet-hint" className="m-0 type-meta text-ink-muted">
-        {draft.mustKeepQuietHours ? t('emails.under18Hint') : t('emails.quietHint')}
+        {draft.mustKeepQuietHours ? t('emails.under18Hint') : t('emails.quietHint')}{' '}
+        {followsOwnClock ? t('emails.localClock') : t('emails.romanianClock')}
       </p>
       {showsHours && <QuietHourFields draft={draft} change={change} />}
       <Button type="submit" variant="secondary" className="w-fit" disabled={saving.isSaving}>

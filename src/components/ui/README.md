@@ -34,6 +34,7 @@ The shared building blocks every screen uses, one component per file. Built by S
 | `AdSlot` | Banner, portrait, side box and in-list card ad slots, labelled "Ad" or "Sponsored" |
 | `PageContainer` | The centred column (at most 1312 px, so at 1440 px it lines up with the bar 64 px from the window, as the new-look boards draw it; NEWLOOK-4b) |
 | `MetaLine` | A line of facts joined by middots, a state first in bold, in place of information pills (CALM-2) |
+| `PassageLines` | A passage taken out of a chapter: prose as one paragraph, a poem with each line on its own line and a gap between stanzas (S1-E5-20). Use it wherever a passage is shown |
 | `StateWord` | One state on its own as a bold word ("This device", "Connected"), where a pill used to stand (CALM-9d) |
 | `choiceRowStyles` | `choiceRowClassName`: one choice of a settings radio group as a glass row, the chosen one with a plum border (G11b) |
 

@@ -12,7 +12,7 @@
     <string name="appLibrary__undo">Anulează</string>
     <string name="appLibrary__lists">Liste</string>
     <string name="appLibrary__onlyYouSeeThem">Doar tu le vezi</string>
-    <string name="appLibrary__listsNote">Listele se umplu pe măsură ce citești, păstrezi și urmărești.</string>
+    <string name="appLibrary__listsNote">Doar tu vezi aceste liste.</string>
     <string name="appLibrary__readLately">Citite recent</string>
     <string name="appLibrary__readLatelyNote">Unde s-a oprit fiecare poveste și pe ce dispozitiv</string>
     <!-- %1 = number -->
@@ -39,7 +39,7 @@
     <string name="appLibrary__dayShort__sat">Sâm</string>
     <string name="appLibrary__dayShort__sun">Dum</string>
     <string name="appLibrary__nameLabel">Nume</string>
-    <string name="appLibrary__newShelfHint">Cel mult 60 de caractere. Doar tu vezi un raft nou.</string>
+    <string name="appLibrary__newShelfHint">Cel mult 60 de caractere. Doar tu îl vezi.</string>
     <string name="appLibrary__tooManyShelves">Nu mai e loc pentru încă un raft. Șterge unul mai întâi.</string>
     <string name="appLibrary__openStory">Deschide povestea</string>
     <string name="appLibrary__moveToAnother">Mută pe alt raft</string>
@@ -56,7 +56,7 @@
     <string name="appLibrary__deleteShelf">Șterge raftul</string>
     <!-- %1 = name -->
     <string name="appLibrary__deleteQuestion">Ștergi „%1$s”?</string>
-    <string name="appLibrary__deleteBody">Poveștile rămân unde sunt. Un raft șters nu se mai poate recupera.</string>
+    <string name="appLibrary__deleteBody">Poveștile se păstrează. Ștergerea nu se poate anula.</string>
     <!-- %1 = count -->
     <plurals name="appLibrary__shelfCount">
         <item quantity="one">%1$s raft</item>

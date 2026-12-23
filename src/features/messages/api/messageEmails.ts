@@ -8,7 +8,7 @@
  */
 import type { Json } from '@/lib/database.types';
 
-/** The person's message email choices; times are "HH:MM", Romanian time. */
+/** The person's message email choices; times are "HH:MM" on the clock person_time_zone() picks (S1-E7-04). */
 export interface MessageEmailChoices {
   emailsOn: boolean;
   quietHoursOn: boolean;

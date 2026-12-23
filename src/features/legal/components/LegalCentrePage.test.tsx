@@ -78,12 +78,19 @@ function openLegalCentre(path: string, language: 'ro' | 'en' = 'en') {
 describe('LegalCentrePage', () => {
   beforeEach(() => vi.clearAllMocks());
 
+  it('names only the open languages a document is written in (S1-E18-01)', () => {
+    // A German text waits for German to open; a text in one language needs no line.
+    loadedVersions([version('en'), version('de')]);
+    openLegalCentre('/legal/terms');
+    expect(screen.queryByText(/^In .*(English|German)/)).not.toBeInTheDocument();
+  });
+
   it('shows the terms with their sections, the version line and the questions, and no draft label or version history', () => {
     loadedVersions([version('en'), version('ro')]);
     openLegalCentre('/legal/terms');
     expect(screen.getByRole('heading', { level: 1, name: 'Terms of use' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: '1. Who can join' })).toBeInTheDocument();
-    expect(screen.getByText('In Romanian and English')).toBeInTheDocument();
+    expect(screen.getByText('In English and Romanian')).toBeInTheDocument();
     // Robert, 9 Dec 2026: nothing public says "draft", and the version history is gone.
     expect(screen.queryByText(/Draft/)).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Version history' })).not.toBeInTheDocument();

@@ -128,7 +128,7 @@
     <string name="people__settings__unblockLabel">Deblochează @%1$s</string>
     <string name="people__settings__headlineLabel">Titlu</string>
     <!-- %1 = max -->
-    <string name="people__settings__headlineHint">Un rând public sub nume, cel mult %1$s de caractere.</string>
+    <string name="people__settings__headlineHint">Public. Cel mult %1$s de caractere.</string>
     <!-- %1 = max -->
     <string name="people__settings__headlineTooLong">Titlu: cel mult %1$s de caractere.</string>
     <string name="people__settings__headlineSave">Salvează titlul și site-ul</string>

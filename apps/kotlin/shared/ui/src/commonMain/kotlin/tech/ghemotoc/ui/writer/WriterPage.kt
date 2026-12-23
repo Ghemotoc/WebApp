@@ -140,7 +140,7 @@ private fun LazyListScope.openProfile(content: WriterContent, actions: WriterAct
     }
 }
 
-/** "15 chapters · 13+". */
+/** "15 chapters · Everyone". */
 @Composable
 private fun writerStoryFacts(story: WriterStoryAnswer): String = metaLine(
     partCount(story.chapterCount, story.isPoetry),

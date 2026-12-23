@@ -7,10 +7,13 @@
  */
 import { z } from 'zod';
 
-import { writtenLanguages } from './interfaceLanguages';
+import { interfaceLanguages } from './interfaceLanguages';
 
-/** The two languages the parent's or guardian's email can be in (board H20b). */
-export const ageProofLanguages = writtenLanguages;
+/**
+ * The languages the parent's or guardian's email can be in (board H20b). The form offers the open
+ * ones, and the database refuses a closed one (S1-E18-01).
+ */
+export const ageProofLanguages = interfaceLanguages;
 export type AgeProofLanguage = (typeof ageProofLanguages)[number];
 
 /** The kinds of document a member may send; the database's age_proof_files check has the same list. */
