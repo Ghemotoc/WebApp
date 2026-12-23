@@ -16,10 +16,12 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.contentDescription
@@ -33,6 +35,7 @@ import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.plainBarColour
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.navigation.LocalIsMenuPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.search__form__clearLabel
@@ -75,9 +78,10 @@ internal fun SearchBar(
             .background(plainBarColour())
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.medium),
+        contentAlignment = Alignment.TopCenter,
     ) {
         val tooShort = words.tooShort.takeIf { isTooShort }
-        Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
+        Column(Modifier.widthIn(max = GhemotocSize.columnMax), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
             FieldBox(
                 typed,
                 onValueChange = { actions.type(it.take(LONGEST_TERM)) },
@@ -94,10 +98,10 @@ internal fun SearchBar(
     }
 }
 
-/** Back on Android; on iPhone, where Search is a tab of its own, only the search icon. */
+/** Back on Android; the search icon alone where Search is a page of the menu or an iPhone's tab. */
 @Composable
 private fun LeadingButton() {
-    if (!LocalDrawsBackButton.current) {
+    if (!LocalDrawsBackButton.current || LocalIsMenuPage.current) {
         Icon(GhemotocIcons.Search, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
         return
     }

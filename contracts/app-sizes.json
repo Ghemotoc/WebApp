@@ -1,108 +1,68 @@
 {
   "text": {
     "titlePage": {
-      "value": {
-        "phone": "heading",
-        "smallTablet": "h2",
-        "tablet": "h2"
-      },
+      "value": "heading",
       "use": "The headline of a page without a bar, such as Join free, and a tab's name on a tablet."
     },
     "titleBar": {
       "value": {
-        "phone": {
-          "font": "Heading",
-          "size": 17,
-          "lineHeight": 22,
-          "weight": 600
-        },
-        "smallTablet": "subheading",
-        "tablet": "subheading"
+        "font": "Heading",
+        "size": 17,
+        "lineHeight": 22,
+        "weight": 600
       },
       "use": "The name of a page in the top bar."
     },
     "titleBarWithLine": {
       "value": {
-        "phone": {
-          "font": "Heading",
-          "size": 17,
-          "lineHeight": 22,
-          "weight": 600
-        },
-        "smallTablet": "card-title",
-        "tablet": "card-title"
+        "font": "Heading",
+        "size": 17,
+        "lineHeight": 22,
+        "weight": 600
       },
       "use": "The same when a second line stands under it."
     },
     "titleStory": {
-      "value": {
-        "phone": "heading",
-        "smallTablet": "h2",
-        "tablet": "h2"
-      },
+      "value": "heading",
       "use": "The name of a story or a writer on their own page."
     },
     "titleSection": {
-      "value": {
-        "phone": "card-title",
-        "smallTablet": "subheading",
-        "tablet": "subheading"
-      },
+      "value": "card-title",
       "use": "A section's name, such as New chapters or a shelf."
     },
     "titleCard": {
       "value": {
-        "phone": {
-          "font": "Heading",
-          "size": 17,
-          "lineHeight": 22,
-          "weight": 600
-        },
-        "smallTablet": "subheading",
-        "tablet": "subheading"
+        "font": "Heading",
+        "size": 17,
+        "lineHeight": 22,
+        "weight": 600
       },
       "use": "The story's name on the Continue reading card."
     },
     "titleRow": {
       "value": {
-        "phone": {
-          "font": "Heading",
-          "size": 16,
-          "lineHeight": 20,
-          "weight": 600
-        },
-        "smallTablet": "card-title",
-        "tablet": "card-title"
+        "font": "Heading",
+        "size": 16,
+        "lineHeight": 20,
+        "weight": 600
       },
       "use": "A story or a chapter in a list."
     },
     "titleUnderCover": {
       "value": {
-        "phone": {
-          "font": "Body",
-          "size": 13,
-          "lineHeight": 18,
-          "weight": 600
-        },
-        "smallTablet": "label",
-        "tablet": "label"
+        "font": "Body",
+        "size": 13,
+        "lineHeight": 18,
+        "weight": 600
       },
       "use": "The story's name under a cover on a shelf."
     },
-    "titleStrip": {
-      "value": "card-title",
-      "use": "The story's name in the Continue reading strip."
-    },
     "titleBox": {
       "value": {
-        "phone": {
-          "font": "Heading",
-          "size": 17,
-          "lineHeight": 22,
-          "weight": 600
-        },
-        "smallTablet": "card-title",
-        "tablet": "card-title"
+        "font": "Heading",
+        "size": 17,
+        "lineHeight": 22,
+        "weight": 600
       },
       "use": "The heading inside a box, such as the safety contacts."
     },
@@ -111,23 +71,15 @@
       "use": "The heading of a full page: a gate, or a page that did not load."
     },
     "titleEmpty": {
-      "value": {
-        "phone": "card-title",
-        "smallTablet": "heading",
-        "tablet": "heading"
-      },
+      "value": "card-title",
       "use": "The heading of an empty list inside a page."
     },
     "titleWindow": {
       "value": {
-        "phone": {
-          "font": "Heading",
-          "size": 17,
-          "lineHeight": 22,
-          "weight": 600
-        },
-        "smallTablet": "heading",
-        "tablet": "heading"
+        "font": "Heading",
+        "size": 17,
+        "lineHeight": 22,
+        "weight": 600
       },
       "use": "The title of a window that asks something."
     },
@@ -137,14 +89,10 @@
     },
     "passage": {
       "value": {
-        "phone": {
-          "font": "Story",
-          "size": 18,
-          "lineHeight": 30,
-          "weight": 400
-        },
-        "smallTablet": "reading",
-        "tablet": "reading"
+        "font": "Story",
+        "size": 18,
+        "lineHeight": 30,
+        "weight": 400
       },
       "use": "A few lines quoted from a story or a poem."
     },
@@ -154,27 +102,19 @@
     },
     "body": {
       "value": {
-        "phone": {
-          "font": "Body",
-          "size": 15,
-          "lineHeight": 22,
-          "weight": 400
-        },
-        "smallTablet": "body",
-        "tablet": "body"
+        "font": "Body",
+        "size": 15,
+        "lineHeight": 22,
+        "weight": 400
       },
       "use": "Running text: blurbs, messages, menu lines."
     },
     "long": {
       "value": {
-        "phone": {
-          "font": "Body",
-          "size": 15,
-          "lineHeight": 22,
-          "weight": 400
-        },
-        "smallTablet": "long",
-        "tablet": "long"
+        "font": "Body",
+        "size": 15,
+        "lineHeight": 22,
+        "weight": 400
       },
       "use": "Text of more than a few lines, and what a member types in a field."
     },
@@ -192,14 +132,10 @@
     },
     "buttonSmall": {
       "value": {
-        "phone": {
-          "font": "Body",
-          "size": 14,
-          "lineHeight": 20,
-          "weight": 600
-        },
-        "smallTablet": "label",
-        "tablet": "label"
+        "font": "Body",
+        "size": 14,
+        "lineHeight": 20,
+        "weight": 600
       },
       "use": "The words on a small button and on a text link."
     },
@@ -223,7 +159,12 @@
     },
     "tabName": {
       "use": "The words under the tabs.",
-      "value": { "font": "Body", "size": 12, "lineHeight": 16, "weight": 600 }
+      "value": {
+        "font": "Body",
+        "size": 12,
+        "lineHeight": 16,
+        "weight": 600
+      }
     },
     "lineNumber": {
       "value": {
@@ -251,6 +192,33 @@
         "weight": 600
       },
       "use": "The large A at its end."
+    },
+    "titleMenuStory": {
+      "value": {
+        "font": "Heading",
+        "size": 15,
+        "lineHeight": 20,
+        "weight": 600
+      },
+      "use": "The story to continue, at the foot of the side menu."
+    },
+    "menuRow": {
+      "value": {
+        "font": "Body",
+        "size": 15,
+        "lineHeight": 20,
+        "weight": 400
+      },
+      "use": "A page in the open side menu; the open one is semibold."
+    },
+    "wordmark": {
+      "value": {
+        "font": "Heading",
+        "size": 18,
+        "lineHeight": 24,
+        "weight": 600
+      },
+      "use": "The product's name beside the cat; it is drawn in the logo's own font."
     }
   },
   "space": {
@@ -295,7 +263,11 @@
       "use": "Above a part that stands alone."
     },
     "pageMargin": {
-      "value": 16,
+      "value": {
+        "phone": 16,
+        "smallTablet": 32,
+        "tablet": 32
+      },
       "use": "The page's margin at both sides."
     },
     "readerMargin": {
@@ -363,15 +335,15 @@
       "use": "Above and below the words in a text field."
     },
     "rowEnds": {
-      "value": {
-        "phone": 8,
-        "smallTablet": 12,
-        "tablet": 12
-      },
+      "value": 8,
       "use": "Above and below the words in a row."
     },
     "gridCovers": {
-      "value": 12,
+      "value": {
+        "phone": 12,
+        "smallTablet": 8,
+        "tablet": 8
+      },
       "use": "The least room between the covers of a grid."
     },
     "shelfBandCovers": {
@@ -393,11 +365,7 @@
       "use": "The smallest area a finger can press."
     },
     "button": {
-      "value": {
-        "phone": 44,
-        "smallTablet": 48,
-        "tablet": 48
-      },
+      "value": 44,
       "use": "The least height of a button."
     },
     "buttonSmall": {
@@ -414,16 +382,8 @@
     },
     "field": {
       "value": {
-        "iphone": {
-          "phone": 44,
-          "smallTablet": 50,
-          "tablet": 50
-        },
-        "android": {
-          "phone": 48,
-          "smallTablet": 50,
-          "tablet": 50
-        }
+        "iphone": 44,
+        "android": 48
       },
       "use": "The least height of a text field."
     },
@@ -432,49 +392,25 @@
       "use": "The same for a date part and a digit of the code."
     },
     "row": {
-      "value": {
-        "phone": 56,
-        "smallTablet": 72,
-        "tablet": 72
-      },
+      "value": 56,
       "use": "The least height of a row with two lines."
     },
     "rowShort": {
-      "value": {
-        "phone": 48,
-        "smallTablet": 56,
-        "tablet": 56
-      },
+      "value": 48,
       "use": "The least height of a row with one line."
     },
     "tabs": {
-      "value": {
-        "phone": 40,
-        "smallTablet": 52,
-        "tablet": 52
-      },
+      "value": 40,
       "use": "The tabs inside a page, such as Shelves and Lists."
     },
     "tabsWidest": {
-      "value": {
-        "phone": 300,
-        "smallTablet": 720,
-        "tablet": 720
-      },
+      "value": 300,
       "use": "The widest those tabs grow."
     },
     "bar": {
       "value": {
-        "iphone": {
-          "phone": 48,
-          "smallTablet": 64,
-          "tablet": 64
-        },
-        "android": {
-          "phone": 56,
-          "smallTablet": 64,
-          "tablet": 64
-        }
+        "iphone": 48,
+        "android": 56
       },
       "use": "The top bar."
     },
@@ -482,32 +418,16 @@
       "value": 44,
       "use": "The reader's bar at the foot."
     },
-    "continueStrip": {
-      "value": 60,
-      "use": "The Continue reading strip."
-    },
     "coverStory": {
-      "value": {
-        "phone": 120,
-        "smallTablet": 184,
-        "tablet": 184
-      },
+      "value": 120,
       "use": "The width of the cover on a story's page."
     },
     "coverShelf": {
-      "value": {
-        "phone": 96,
-        "smallTablet": 112,
-        "tablet": 112
-      },
+      "value": 96,
       "use": "The width of a cover on a shelf and a card."
     },
     "portrait": {
-      "value": {
-        "phone": 72,
-        "smallTablet": 80,
-        "tablet": 80
-      },
+      "value": 72,
       "use": "The member's circle on Profile."
     },
     "portraitRow": {
@@ -515,11 +435,7 @@
       "use": "A person's circle in a row."
     },
     "portraitLarge": {
-      "value": {
-        "phone": 72,
-        "smallTablet": 88,
-        "tablet": 88
-      },
+      "value": 72,
       "use": "A writer's circle on their page."
     },
     "iconArrow": {
@@ -645,6 +561,38 @@
     "placeholderCard": {
       "value": 64,
       "use": "In place of the Continue reading card."
+    },
+    "menu": {
+      "value": 240,
+      "use": "The open menu at the left of a tablet."
+    },
+    "menuNarrow": {
+      "value": 80,
+      "use": "The same when it is closed: icons with their names under them."
+    },
+    "menuNarrowRow": {
+      "value": 60,
+      "use": "The least height of a row in the closed menu."
+    },
+    "menuMarkWidth": {
+      "value": 56,
+      "use": "The colored mark behind the open page's icon in the closed menu."
+    },
+    "menuMark": {
+      "value": 28,
+      "use": "Its height."
+    },
+    "menuLogoWidth": {
+      "value": 24,
+      "use": "The cat beside the name at the top of the menu."
+    },
+    "menuLogo": {
+      "value": 27,
+      "use": "Its height."
+    },
+    "buttonBesideCover": {
+      "value": 180,
+      "use": "The usual width of a button beside a cover, on a wide window."
     }
   },
   "fixed": {
@@ -666,15 +614,11 @@
     },
     "sideMenuFromWidth": {
       "value": 600,
-      "use": "From this width the tabs stand in a side menu."
+      "use": "From this width the pages of the bar at the foot stand in a menu at the left."
     },
     "sideMenuFromHeight": {
       "value": 480,
       "use": "Lower than this, the side menu does not fit."
-    },
-    "twoColumnsFromWidth": {
-      "value": 760,
-      "use": "From this width a page has two columns."
     },
     "narrowestDateRow": {
       "value": 300,
@@ -695,10 +639,6 @@
     "progressLine": {
       "value": 3,
       "use": "The line that shows how far the reader is."
-    },
-    "progressLineThin": {
-      "value": 2,
-      "use": "The same on the Continue reading strip."
     },
     "cornerTab": {
       "value": 10,
@@ -747,6 +687,14 @@
     "coverSmallestWriter": {
       "value": 9,
       "use": "The smallest the writer's name gets on a cover."
+    },
+    "openMenuFromWidth": {
+      "value": 1000,
+      "use": "From this width the side menu has room to stand open."
+    },
+    "headBesideFromWidth": {
+      "value": 600,
+      "use": "From this width a story's cover stands beside its title."
     }
   }
 }

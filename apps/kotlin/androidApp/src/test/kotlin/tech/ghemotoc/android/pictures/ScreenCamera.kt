@@ -15,6 +15,7 @@ import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -42,6 +43,7 @@ import tech.ghemotoc.data.SessionRepository
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
@@ -77,6 +79,8 @@ enum class Device(val qualifiers: String) {
     PhoneNight("w390dp-h844dp-night-xhdpi"),
     SmallPhone("w320dp-h640dp-notnight-xhdpi"),
     Tablet("w1024dp-h768dp-notnight-hdpi"),
+    TabletNight("w1024dp-h768dp-night-hdpi"),
+    UprightTablet("w800dp-h1280dp-notnight-mdpi"),
 }
 
 /**
@@ -128,7 +132,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
 
     // Step 3: the tab, then the screen on top of it.
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
-    shot.route?.let { navigation.navigate(pushedScreenRoute(shot.tab, it)) }
+    shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
 
     shot.searchFor?.let { words ->
@@ -186,9 +190,10 @@ private fun typeAndSend(screen: View, words: String) {
 
 /** Scrolls the page to its end, as a screen reader would. */
 private fun scrollToFoot(screen: View) {
-    // Only what goes up and down: a shelf of covers scrolls sideways.
+    // Only what goes up and down: a shelf of covers scrolls sideways. A tablet's menu scrolls too, and the page is wider.
     val page = everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode)
-        .first { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
+        .filter { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
+        .maxBy { it.size.width }
     page.config[SemanticsActions.ScrollBy].action?.invoke(0f, LONG_WAY)
 }
 

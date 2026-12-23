@@ -27,10 +27,6 @@ fun windowWidthOf(window: DpSize): WindowWidth = when {
     else -> WindowWidth.PHONE
 }
 
-/** True when the window takes the phone's sizes. */
-@Composable
-internal fun isPhoneWindow(): Boolean = windowWidthOf(windowSize()) == WindowWidth.PHONE
-
 /** The value for the window as it is now; it changes when the phone turns or a foldable opens. */
 @Composable
 internal fun <Value> forWindow(phone: Value, smallTablet: Value, tablet: Value): Value =

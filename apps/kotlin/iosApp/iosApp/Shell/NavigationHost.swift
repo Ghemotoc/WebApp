@@ -9,6 +9,7 @@
 // SceneStorage, so the app reopens on the same screen after iOS closed it in the background.
 import SwiftUI
 import SharedUi
+import UIKit
 
 /// One tab's (or Search's) navigation stack.
 struct NavigationHost: View {
@@ -92,7 +93,10 @@ private struct PushedScreen: View {
 
     /// True for a screen that has no tab bar under it; Kotlin decides, so both phones agree.
     private var isFullScreen: Bool {
-        PhoneShellBridgeKt.isFullScreenRouteKey(routeKey: routeKey)
+        PhoneShellBridgeKt.hidesTabs(
+            routeKey: routeKey,
+            isPad: UIDevice.current.userInterfaceIdiom == .pad
+        )
     }
 }
 

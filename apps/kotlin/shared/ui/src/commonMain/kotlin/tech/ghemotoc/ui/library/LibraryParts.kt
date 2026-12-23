@@ -79,7 +79,7 @@ internal fun PushedPage(
             Modifier.weight(1f).fillMaxWidth().windowInsetsPadding(belowTheBar),
             contentAlignment = Alignment.TopCenter,
         ) {
-            Box(Modifier.widthIn(max = GhemotocSize.columnMax).fillMaxSize().padding(horizontal = GhemotocSpace.pageMargin)) { content() }
+            Box(Modifier.padding(horizontal = GhemotocSpace.pageMargin).widthIn(max = GhemotocSize.columnMax).fillMaxSize()) { content() }
         }
     }
 }

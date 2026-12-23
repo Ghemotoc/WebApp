@@ -20,13 +20,18 @@ package tech.ghemotoc.ui.navigation
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.coroutines.MainScope
 import platform.UIKit.UIViewController
+import tech.ghemotoc.ui.continuing.ContinueBox
 import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
-import tech.ghemotoc.ui.continuing.StripScreen
-import tech.ghemotoc.ui.continuing.WithContinueStrip
+import tech.ghemotoc.ui.continuing.FollowReading
+import tech.ghemotoc.ui.continuing.storyToContinue
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.data.backendForScreens
 import tech.ghemotoc.ui.theme.GhemotocTheme
@@ -63,12 +68,16 @@ fun isKnownTabRoute(route: String?): Boolean = TopLevelDestination.fromRoute(rou
 fun isKnownRouteKey(routeKey: String): Boolean = AppRoute.fromKey(routeKey) != null
 
 /**
- * Says whether a pushed screen takes the whole phone, so SwiftUI hides the tab bar under it.
+ * Says whether a pushed screen takes the whole screen, so SwiftUI hides the tabs.
  *
  * @param routeKey the screen's [AppRoute.key].
+ * @param isPad true on an iPad, where a chat and a thread keep the tabs.
  * @return true for the reader.
  */
-fun isFullScreenRouteKey(routeKey: String): Boolean = AppRoute.fromKey(routeKey)?.isFullScreen == true
+fun hidesTabs(routeKey: String, isPad: Boolean): Boolean {
+    val route = AppRoute.fromKey(routeKey) ?: return false
+    return if (isPad) route.hidesSideMenu else route.isFullScreen
+}
 
 /**
  * The iPhone's [AppNavigator]: it passes each request to the Swift navigation stack it belongs to.
@@ -87,8 +96,33 @@ private class PhoneNavigator(
     override fun back() = goBack()
 }
 
+/** Where the tabs stand now. Every hosted screen reads it, so it changes with Apple's own menu. */
+private var sideMenu by mutableStateOf(SideMenu.None)
+
 /**
- * The Continue reading strip's story, one for every tab, so a newly pushed screen has it at once.
+ * Tells the shared screens where Apple's tabs stand (S1-E16-18g), so Home leaves out what the iPad's
+ * menu already shows. Swift calls it each time the tabs move.
+ *
+ * @param isInMenu true while the iPad's menu is open beside the page.
+ * @param isAtTop true while the tabs stand at the top of an iPad. Both are false on iPhone.
+ */
+fun tabsMoved(isInMenu: Boolean, isAtTop: Boolean) {
+    sideMenu = when {
+        isInMenu -> SideMenu.Open
+        isAtTop -> SideMenu.TabsOnTop
+        else -> SideMenu.None
+    }
+}
+
+/**
+ * The pages that only the iPad's menu has beside the tabs and Search: Inbox and Together.
+ *
+ * @return them in the menu's order.
+ */
+fun menuOnlyPages(): List<MenuPage> = listOf(MenuPage.Inbox, MenuPage.Together)
+
+/**
+ * The story to continue, one for every tab, so the menu and the screens agree.
  * Made on first use, after connectPhoneBackend() ran at launch, and kept for the app's life.
  */
 private val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeeper(MainScope(), backendForScreens) }
@@ -98,11 +132,11 @@ private val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeep
  * Each hosted screen is its own Compose tree, so each needs both around it.
  *
  * @param navigator the stack this screen belongs to.
- * @param place the screen as the Continue reading strip sees it; null leaves the strip out.
+ * @param route the screen when it was opened on top of a tab; a chapter moves the story to continue.
  * @param screen the screen itself.
  * @return a UIKit view controller for SwiftUI to place.
  */
-private fun hostedScreen(navigator: AppNavigator, place: StripScreen?, screen: @Composable () -> Unit): UIViewController =
+private fun hostedScreen(navigator: AppNavigator, route: AppRoute? = null, screen: @Composable () -> Unit): UIViewController =
     ComposeUIViewController {
         // Step 1: the new look's colours and type; day or night follows the phone (GhemotocTheme).
         GhemotocTheme {
@@ -115,9 +149,11 @@ private fun hostedScreen(navigator: AppNavigator, place: StripScreen?, screen: @
                 LocalDrawsBackButton provides false,
                 // Search is a tab of its own (RootTabView.swift).
                 LocalHasSearchTab provides true,
+                LocalSideMenu provides sideMenu,
             ) {
-                // Step 3: the Continue reading strip under it, above Apple's tab bar (APPS-HUB-9).
-                if (place == null) screen() else WithContinueStrip(place, continueReading, navigator, screen)
+                // Step 3: once the reader closes, the menu's story to continue moves on.
+                FollowReading(route, continueReading)
+                screen()
             }
         }
     }
@@ -135,7 +171,7 @@ fun TabRootViewController(
     destination: TopLevelDestination,
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack), StripScreen.Tab(destination)) {
+): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) {
     TabRoot(destination = destination, modifier = Modifier.fillMaxSize())
 }
 
@@ -149,9 +185,39 @@ fun TabRootViewController(
 fun SearchRootViewController(
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack), StripScreen.SearchTab) {
+): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) {
     SearchRoot(modifier = Modifier.fillMaxSize())
 }
+
+/**
+ * A UIKit view controller for a page only the iPad's menu has: Inbox or Together.
+ *
+ * @param openRouteKey pushes a screen onto the page's stack, given its route key.
+ * @param goBack pops the top screen off that stack.
+ * @return the view controller hosting [MenuPageRoot].
+ */
+fun MenuPageViewController(
+    page: MenuPage,
+    openRouteKey: (String) -> Unit,
+    goBack: () -> Unit,
+): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) { MenuPageRoot(page, hasMenu = true) }
+
+/**
+ * A UIKit view controller for the story to continue, at the foot of the iPad's menu. It is empty and
+ * clear while there is none.
+ *
+ * @param openRouteKey opens the chapter on the open tab.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+fun ContinueBoxViewController(openRouteKey: (String) -> Unit): UIViewController =
+    ComposeUIViewController(configure = { opaque = false }) {
+        GhemotocTheme {
+            CompositionLocalProvider(LocalGhemotocBackend provides backendForScreens) {
+                val reading = storyToContinue(continueReading)
+                if (reading != null) ContinueBox(reading, PhoneNavigator(openRouteKey, goBack = {}))
+            }
+        }
+    }
 
 /**
  * A UIKit view controller for a screen pushed onto a stack (a story, a chapter, a writer...).
@@ -172,7 +238,7 @@ fun RouteViewController(
     val route = AppRoute.fromKey(routeKey)
 
     // Step 2: draw it; an unknown key draws nothing rather than crashing.
-    return hostedScreen(PhoneNavigator(openRouteKey, goBack), route?.let(StripScreen::Pushed)) {
+    return hostedScreen(PhoneNavigator(openRouteKey, goBack), route) {
         if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
     }
 }

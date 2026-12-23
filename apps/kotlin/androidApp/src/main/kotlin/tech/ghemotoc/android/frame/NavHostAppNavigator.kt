@@ -11,7 +11,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavHostController
 import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
-import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.navigation.MenuPage
 
 /**
  * Opens shared screens inside the tab that is open.
@@ -30,10 +30,10 @@ class NavHostAppNavigator(private val navController: NavHostController) : AppNav
         // Step 1: find the open tab. Outside the tabs the screen joins the start tab, so the
         // bottom bar comes back with it.
         val screenRoute = screenOnTop.destination.route
-        val tab = tabForScreen(screenRoute) ?: TopLevelDestination.start
+        val page = pageForScreen(screenRoute) ?: MenuPage.start
 
         // Step 2: push the screen on that tab's history.
-        navController.navigate(pushedScreenRoute(tab, route))
+        navController.navigate(pushedScreenRoute(page, route))
     }
 
     override fun back() {

@@ -1,5 +1,5 @@
 /*
- * Keeps the Continue reading strip's story while the phone turns (APPS-HUB-9).
+ * Keeps the story a tablet's menu offers to continue while the tablet turns (APPS-HUB-9; S1-E16-18g).
  * Who calls it: PhoneFrame, once for the whole app.
  * What it calls next: ContinueReadingKeeper, which holds the rules.
  */

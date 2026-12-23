@@ -62,10 +62,6 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
     }
 }
 
-/** The screens that open before anyone is signed in. */
-private val AppRoute.isWayIn: Boolean
-    get() = this == AppRoute.LogIn || this == AppRoute.Join || this == AppRoute.FinishJoining
-
 /** The screen itself. */
 @Composable
 private fun ScreenOf(route: AppRoute, modifier: Modifier) {

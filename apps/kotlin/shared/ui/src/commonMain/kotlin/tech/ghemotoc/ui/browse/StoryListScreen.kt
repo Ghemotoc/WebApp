@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.browse
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -56,6 +57,7 @@ import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.columnMargin
 import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -208,24 +210,26 @@ private fun StoryListGrid(
     val covers = remember(stories) { coversForRow(stories.map { it.coverSource }) }
     // The words on a cover can't grow, so with large text the covers become rows.
     val isLarge = hasLargeText()
-    LazyVerticalGrid(
-        columns = CoverColumns,
-        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
-        contentPadding = PaddingValues(horizontal = GhemotocSpace.pageMargin),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        wholeLine("head") {
-            Box(Modifier.padding(top = GhemotocSpace.tiny)) { ListHead(filter, listed.total, onOpenFilter) }
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+        LazyVerticalGrid(
+            columns = CoverColumns,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = columnMargin(maxWidth)),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            wholeLine("head") {
+                Box(Modifier.padding(top = GhemotocSpace.tiny)) { ListHead(filter, listed.total, onOpenFilter) }
+            }
+            when {
+                stories.isEmpty() -> wholeLine("none") { NothingListed(request, actions.change) }
+                // One writer's covers would all name the same writer (board C05).
+                request.kind == StoryListKind.Writer -> storyRows(stories, actions.openStory) { storyFactsOfOneWriter(it) }
+                isLarge -> storyRows(stories, actions.openStory) { it.writer.shownName }
+                else -> storyGrid(stories, covers, onOpen = { actions.openStory(it.slug) })
+            }
+            if (listed.hasMore) wholeLine("more") { MoreFoot(stories.size, listed.hasMoreFailed, actions.more) }
+            wholeLine("foot") { PageFoot() }
         }
-        when {
-            stories.isEmpty() -> wholeLine("none") { NothingListed(request, actions.change) }
-            // One writer's covers would all name the same writer (board C05).
-            request.kind == StoryListKind.Writer -> storyRows(stories, actions.openStory) { storyFactsOfOneWriter(it) }
-            isLarge -> storyRows(stories, actions.openStory) { it.writer.shownName }
-            else -> storyGrid(stories, covers, onOpen = { actions.openStory(it.slug) })
-        }
-        if (listed.hasMore) wholeLine("more") { MoreFoot(stories.size, listed.hasMoreFailed, actions.more) }
-        wholeLine("foot") { PageFoot() }
     }
 }
 
