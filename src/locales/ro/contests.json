@@ -185,7 +185,8 @@
       "status": {
         "valid": "Validă",
         "withdrawn": "Retrasă",
-        "disqualified": "Descalificată"
+        "disqualified": "Descalificată",
+        "story_deleted": "Poveste ștearsă"
       },
       "statusWithReference": "{{status}} ({{reference}})",
       "disqualifyEntry": "Descalifică înscrierea: {{name}}",
@@ -240,7 +241,8 @@
         "parent_consent_needed": "Câștigătorul are sub 16 ani. Confirmă întâi că există acordul unui părinte sau tutore.",
         "not_allowed": "Doar proprietarul și administratorii pot stabili rezultatele concursurilor.",
         "failed": "Nu a mers. Încearcă din nou.",
-        "no_contest": "Concursul nu mai există."
+        "no_contest": "Concursul nu mai există.",
+        "story_deleted": "Autorul a șters povestea, așa că ea nu poate primi un loc sau un premiu. Dacă anulează ștergerea, înscrierea contează din nou."
       },
       "certificatesHint": "Fiecare înscriere validă primește o diplomă în Diplome: câștigătorii și finaliștii după loc, ceilalți pentru participare. Doar pseudonimul. Ai schimbat un loc? Emite din nou; se actualizează doar diplomele schimbate.",
       "issueCertificates": "Emite diplomele"
