@@ -130,7 +130,7 @@ IA și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor �
 
 Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor de IA pe care le cunoaștem. Nu este folosit niciodată pentru a antrena IA. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena IA.
 
-Motoarele de căutare și instrumentele de IA pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Clasicii din domeniul public sunt deschiși tuturor.
+Motoarele de căutare și instrumentele de IA pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Motoarele de căutare și instrumentele de căutare cu IA pot citi și textul celor mai mulți clasici din domeniul public.
 
 Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Cont șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
 
