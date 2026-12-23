@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.1, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.2, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -64,7 +64,8 @@ Ce primim de la alții:
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui. Păstrăm și data și versiunea acestei note pe care a văzut-o.
 - Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email. Dacă permiți, primim și numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Țara ta: când te înscrii, o citim din conexiunea ta la internet și păstrăm doar codul țării. În Canada și Statele Unite citim și provincia sau statul. Îi păstrăm codul doar dacă locul acela are reguli de vârstă proprii.
-- Adresa ta IP (numărul care îți identifică conexiunea la internet): când îți creezi un cont sau încarci o imagine, păstrăm adresa într-o formă amestecată, timp de 30 de zile, pentru siguranță. Supabase, care se ocupă de conectare, păstrează și adresa completă a fiecărei conectări, până te deconectezi de pe acel dispozitiv. Noi nu folosim adresa completă și nu o arătăm nimănui. Dacă un cont interzis a folosit aceeași adresă amestecată în ultimele 30 de zile, un moderator se uită la contul nou. Nu blocăm pe nimeni din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
+- Fusul tău orar, de exemplu Europe/Stockholm: îl citim de pe dispozitivul tău când folosești ghemotoc. Îl păstrăm doar pe cel mai recent. Niciun alt membru nu îl poate vedea, iar paginile echipei noastre nu îl arată.
+- Adresa ta IP (numărul care îți identifică conexiunea la internet): când îți creezi un cont, păstrăm adresa într-o formă amestecată, timp de 30 de zile, pentru siguranță. Supabase, care se ocupă de conectare, păstrează și adresa completă a fiecărei conectări, până te deconectezi de pe acel dispozitiv. Nu folosim adresa completă și nu o arătăm nimănui, cu o singură excepție. Dacă echipa noastră confirmă o imagine sexuală suspectă cu un copil, păstrăm pentru poliție adresele IP pe care le avem pentru acel cont. Dacă un cont interzis a folosit aceeași adresă amestecată în ultimele 30 de zile, un moderator se uită la contul nou. Nu blocăm pe nimeni din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: păstrăm o notă de fiecare dată când aplicația cere ceva serverelor noastre. Ea spune ce fel de cerere a fost, dacă a mers, codul erorii și cât a durat. Spune și pe ce pagină erai, versiunea aplicației și, dacă ești conectat, ID-ul contului tău. Nu spune niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, iar noi notăm fiecare privire la cererile unei persoane. Ștergem notele după 30 de zile.
 - Alți oameni: raportări despre tine sau conținutul tău și, într-un spațiu de clasă, ce adaugă profesorul tău.
 - Autorități: ordinele și cererile pe care ni le trimit.
@@ -125,11 +126,15 @@ Temei legal: obligația noastră legală în acele țări. Pentru estimarea din 
 
 Dovada vârstei. Uneori trebuie să-ți verificăm vârsta de mână. De exemplu, o verificare a vârstei poate să nu se potrivească cu data nașterii pe care ai dat-o. Sau putem avea motive serioase să credem că o dată a nașterii e falsă. Atunci deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Până decidem, poți doar să citești.
 
+Îți cerem o dovadă a vârstei și dacă ne spui că data nașterii e greșită, data din cont arată că ai sub 18 ani și data corectă te face mai mare. Cât timp verificăm asta, îți poți folosi contul ca înainte.
+
 Poți trimite pașaportul, cartea de identitate sau certificatul de naștere. Merge orice document oficial care arată data nașterii, pentru că nu toată lumea de vârsta ta are carte de identitate. Trimite documentul întreg, fără părți acoperite sau tăiate, ca să putem vedea că e autentic.
 
 Dacă nu ai niciun document, te poate ajuta un părinte sau tutore. Ne dai adresa lui de email și îi trimitem un link privat. El trimite actul lui de identitate și certificatul tău de naștere. Le folosim doar ca să-ți confirmăm vârsta și că e părintele sau tutorele tău. Regulile de ștergere de mai jos se aplică și fișierelor lui.
 
 Un om din echipa noastră îl verifică. Ne uităm doar la data nașterii și la autenticitatea documentului. Nu copiem nimic altceva din el și îl folosim doar ca să-ți confirmăm vârsta. Ștergem fișierul imediat ce decidem, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis.
+
+Dacă îți corectăm data nașterii, salvăm data nouă în contul tău. Evidența echipei noastre păstrează data veche și data nouă timp de 3 ani.
 
 Temei legal: obligația noastră legală de a-i proteja pe minori (art. 6 alin. (1) lit. (c) din GDPR; art. 28 din DSA) și contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR).
 
@@ -146,6 +151,8 @@ Temei legal: consimțământul tău și, sub vârsta de acord din țara ta, al p
 Siguranța oamenilor. Citim raportări, moderăm, avertizăm, suspendăm, trimitem expuneri ale motivelor și ne ocupăm de contestații. Verificăm și imaginile la încărcare, cât timp această verificare e pornită. Temei legal: obligațiile noastre legale din legislația UE privind platformele. Este și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
 
 Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în pericol, putem împărtăși ce este necesar cu poliția sau serviciile de urgență. Temei legal: obligația noastră legală de a raporta amenințările la adresa vieții sau siguranței și protejarea intereselor vitale ale cuiva.
+
+Adrese IP pentru poliție. Dacă echipa noastră confirmă o imagine sexuală suspectă cu un copil, păstrăm adresele IP pe care le avem pentru acel cont, ca poliția să poată afla cine le-a folosit. Temei legal: interesul nostru legitim de a proteja copiii.
 
 Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă cât timp interdicția este în vigoare, chiar dacă ne ceri să îl ștergem. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere. Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Temei legal: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
 
@@ -180,6 +187,7 @@ Păstrarea evidențelor în caz de dispută. Păstrarea raportărilor și decizi
 
 Numărarea a ce funcționează. Numărăm aceste lucruri ca totaluri, fără cookie-uri și fără să urmărim pe nimeni:
 
+- operele și capitolele publicate și comentariile;
 - citirile și capitolele terminate;
 - înscrierile, membrii activi și cititorii care revin;
 - minutele petrecute în aplicație și citind.
@@ -208,6 +216,8 @@ Ca să primești poveștile înapoi, deschide un cont nou cu aceeași adresă de
 Ștergem arhiva după 5 ani. O ștergem mai devreme dacă poveștile sunt aduse înapoi, dacă ne ceri asta sau dacă ghemotoc se închide. Temei legal pentru arhivă: interesul nostru legitim, și al autorului, de a nu-i pierde munca (art. 6 alin. (1) lit. (f) din GDPR). Te poți opune oricând.
 
 Sugestii din lectură. Când termini o poveste, ea poate conta pentru „Povești asemănătoare”. Lista arată povești pe care le-au terminat cel puțin 5 dintre aceiași cititori. Folosește totaluri fără nume. Descoperă arată și „Pentru că ai citit”, pornind de la poveștile pe care le-ai terminat. Opțiunea este pornită pentru adulți și oprită pentru cei sub 18 ani. O poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim. Pentru membrii sub 18 ani, este alegerea lor de a o porni.
+
+Fusul tău orar și zilele tale de citit. Folosim fusul tău orar pentru orele de liniște, memento-uri, orele din emailurile tale și graficul tău de citit. Nu îl folosim pentru nimic altceva. Dacă nu îl știm, folosim fusul orar principal al țării tale. Dacă ne ceri să-ți numărăm zilele de citit, cu sau fără serie, păstrăm și minutele în care citești în fiecare zi, ținta ta zilnică și ora pentru memento. Niciun alt membru nu le poate vedea. Temei legal: contractul cu tine. Pentru orele de liniște care îi protejează pe membrii sub 18 ani, este interesul nostru legitim de a-i lăsa să se odihnească noaptea.
 
 Scriu acum. Avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină dacă:
 
@@ -321,7 +331,8 @@ Contul tău
 - Dovada că ai acceptat Termenii și această notă, cu versiunea și data: o păstrăm după ștergerea contului, ca dovadă. O ștergem când nimeni nu mai poate face o cerere în justiție despre ea.
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
-- Dacă nicio verificare a vârstei nu trece în 14 zile și nu ai trimis o dovadă a vârstei, ștergem contul și tot ce conține. Facem la fel dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Într-o țară unde legea cere verificarea vârstei, ștergem contul și tot ce conține dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Dacă ai scris ceva pe ghemotoc, îți trimitem întâi un email și așteptăm cel puțin 7 zile după el. În alte țări, dacă îți cerem o dovadă a vârstei pentru că credem că data nașterii e falsă, poți doar să citești până luăm o decizie. Ștergem contul și tot ce conține și dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Cele 14 zile pentru verificarea vârstei încep când te înscrii. Încep din nou dacă te muți într-o țară unde legea cere verificarea sau când îți cerem o dovadă a vârstei. Dacă un părinte sau tutore trimite dovada, așteptăm până expiră linkul lui.
 - Dacă ești sub vârsta de înscriere din țara ta, nu păstrăm nimic din ce ai scris.
 
 Verificarea vârstei
@@ -351,13 +362,14 @@ Siguranță
 - Conținutul dintr-un proces în desfășurare: păstrat până se termină procesul.
 - Dovezile păstrate pentru poliție într-un caz de siguranță a unui copil: cât timp au nevoie de ele poliția sau o instanță pentru caz. Apoi le ștergem.
 - Notițele echipei noastre pe contul tău: 3 ani de la scrierea fiecărei notițe. La fel de mult păstrăm și evidența a ceea ce a făcut echipa.
-- O imagine sexuală suspectă cu un copil: ștergem imediat imaginea în sine și nu o păstrăm niciodată. Păstrăm dovezile 5 ani. Dovezile sunt cazul, contul și momentul în care imaginea a fost încărcată și găsită. Ele includ și amprenta fișierului (un hash SHA-256, adică un cod calculat din fișier), adresa IP amestecată și o scurtă descriere a unui moderator pentru poliție. Le păstrăm mai mult doar dacă poliția ni le cere în acest timp.
+- O imagine sexuală suspectă cu un copil: ștergem imediat imaginea în sine și nu o păstrăm niciodată. Păstrăm dovezile 5 ani. Dovezile sunt cazul, contul și momentul în care imaginea a fost încărcată și găsită. Ele includ și amprenta fișierului (un hash SHA-256, adică un cod calculat din fișier) și o scurtă descriere a unui moderator pentru poliție. Le păstrăm mai mult doar dacă poliția ni le cere în acest timp. Adresele IP au propria limită, la „Securitate”, mai jos.
 
 Securitate
 
 - Evidența cererilor aplicației: 30 de zile.
-- Adresa IP completă pe care Supabase o păstrează pentru o conectare: până te deconectezi de pe acel dispozitiv.
-- Adresele IP amestecate: șterse după 30 de zile. Există o singură excepție. Dacă de la o adresă a fost încărcată o imagine sexuală suspectă cu un copil, păstrăm acea adresă amestecată împreună cu dovezile (mai sus).
+- Adresa IP completă pe care Supabase o păstrează pentru o conectare: până te deconectezi de pe acel dispozitiv. Excepția este o imagine sexuală suspectă cu un copil (mai jos).
+- Adresele IP amestecate: șterse după 30 de zile. Excepția este o imagine sexuală suspectă cu un copil (mai jos).
+- Adresele IP păstrate pentru poliție, când echipa noastră confirmă o imagine sexuală suspectă cu un copil: păstrăm aceste adrese IP, complete și amestecate, timp de 12 luni. Le păstrăm mai mult doar dacă poliția ni le cere în acest timp. Le pot vedea doar cei din echipă care se ocupă de siguranța copiilor.
 - Lista dispozitivelor pe care ești conectat: un dispozitiv rămâne pe ea până te deconectezi de pe el sau de peste tot. Lista dispare când îți ștergi contul.
 
 Cereri și suport
@@ -375,6 +387,8 @@ Extra, dacă vrei
 
 - Dovada pentru insigna de Profesor: ștearsă imediat ce am verificat-o. Păstrăm doar cum ai cerut, decizia noastră, data și cine a decis.
 - Dovada vârstei: ștearsă imediat ce am decis, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis. Dacă te-a ajutat un părinte sau tutore, îi ștergem adresa de email și linkul în cel mult 30 de zile după ce linkul e folosit sau expiră.
+- Fusul tău orar: doar cel mai recent, până când îți este șters contul.
+- Zilele tale de citit: minutele fiecărei zile sunt șterse după 14 zile. Dacă oprești numărătoarea, ștergem imediat minutele, ținta și ora pentru memento.
 - Certificatele: șterse când îți este șters contul. Codul certificatului arată atunci „nu mai este disponibil”.
 - Amintirea pentru semestrul viitor: adresa de email a școlii este ștearsă după ce trimitem emailul. Dacă nu confirmi adresa, o ștergem după 30 de zile.
 - Citatele de pe paginile noastre: scoase în cel mult un minut după ce îți retragi acordul. Păstrăm răspunsul tău, da sau nu, cât timp există contul.
