@@ -18715,6 +18715,16 @@ export type Database = {
         };
         Returns: string;
       };
+      landing_tool_field_rules: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          block_kind: string;
+          field_name: string;
+          is_required: boolean;
+          longest: number;
+        }[];
+      };
+      landing_tool_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_words_this_month: { Args: Record<PropertyKey, never>; Returns: number };
       landing_writers_this_month: { Args: Record<PropertyKey, never>; Returns: number };
       landing_youngest_ratings: {

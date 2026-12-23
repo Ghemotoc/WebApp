@@ -41619,7 +41619,8 @@ declare
   problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
                      || public.landing_plan_problems(block, block_path)
                      || public.landing_signature_problems(block, block_path)
-                     || public.landing_about_problems(block, block_path);
+                     || public.landing_about_problems(block, block_path)
+                     || public.landing_tool_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
   showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
@@ -41631,7 +41632,9 @@ begin
   -- Step 1 (LANDING-CTA): a product picture is one we draw, and says what it shows in both
   -- languages, because a screen reader reads that description instead of the drawing. ABOUT-3:
   -- the About us wall of covers is one of them; its description names the wall.
-  if showcase_kind <> '' then
+  -- S1-E11-92: a product page's hero ("tool") draws the page's own try box, which is read as text
+  -- and has its own words, so there is no picture to describe.
+  if showcase_kind not in ('', 'tool') then
     if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
@@ -41667,7 +41670,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature and About us blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature, About us and product page blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3, S1-E11-92).';
 
 
 
@@ -41853,14 +41856,18 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('journey', 'end_words', 300, false),
     ('icon_tiles', 'heading', 80, true), ('icon_tiles', 'tiles', 1500, true),
     ('help_band', 'heading', 80, true), ('help_band', 'body', 800, false),
-    ('help_band', 'ways', 2000, true), ('help_band', 'button_label', 60, false);
+    ('help_band', 'ways', 2000, true), ('help_band', 'button_label', 60, false)
+  union all
+  -- S1-E11-92: the product pages' own blocks.
+  select tool_rules.block_kind, tool_rules.field_name, tool_rules.longest, tool_rules.is_required
+  from public.landing_tool_field_rules() as tool_rules;
 $$;
 
 
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table; LANDING-FIX-1b adds the hero''s facts, three_ways, story_shelves, noticeboard, timeline and facts_table; ABOUT-3 adds the About us sections).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA, PLANS-1, LANDING-FIX-1b and ABOUT-3 added blocks; S1-E11-92 adds landing_tool_field_rules()).';
 
 
 
@@ -42753,6 +42760,70 @@ ALTER FUNCTION "public"."landing_text_problem"("block" "jsonb", "language_code" 
 
 
 COMMENT ON FUNCTION "public"."landing_text_problem"("block" "jsonb", "language_code" "text", "field_name" "text", "field_path" "text", "longest" integer, "is_required" boolean) IS 'Internal: one landing page text field''s problem, or null; text only (S1-E11-14, S1-E11-34).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("block_kind" "text", "field_name" "text", "longest" integer, "is_required" boolean)
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  values
+    ('picture_cards', 'heading', 80, true), ('picture_cards', 'cards', 2000, true),
+    ('closing', 'heading', 80, true), ('closing', 'body', 300, false),
+    ('closing', 'second_label', 40, false),
+    ('try_play', 'heading', 80, true), ('try_play', 'typed_label', 60, true),
+    ('try_play', 'readers_label', 60, true), ('try_play', 'scene', 600, true),
+    ('rename_cast', 'heading', 80, true), ('rename_cast', 'body', 300, false),
+    ('rename_cast', 'field_label', 60, true), ('rename_cast', 'name', 24, true),
+    ('rename_cast', 'scene', 600, true);
+$$;
+
+
+ALTER FUNCTION "public"."landing_tool_field_rules"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_tool_field_rules"() IS 'Internal: the text fields of the product pages'' own landing page blocks, with their limits (S1-E11-92).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := '{}';
+  second_link text := btrim(coalesce(block ->> 'link', ''));
+  has_second_label boolean;
+begin
+  -- Step 1: the cards' lines.
+  if block ->> 'kind' = 'picture_cards' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|pick|direction) *\|[^|]*[^| ][^|]*$');
+  end if;
+  -- Step 2: the band's tint, when one is set.
+  if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
+    problems := problems || (block_path || '.tint:unknown');
+  end if;
+  -- Step 3: the closing band's second link.
+  if block ->> 'kind' = 'closing' then
+    has_second_label := btrim(coalesce(block #>> '{ro,second_label}', '')) <> ''
+      or btrim(coalesce(block #>> '{en,second_label}', '')) <> '';
+    if second_link = '' and has_second_label then
+      problems := problems || (block_path || '.link:empty');
+    elsif second_link <> ''
+      and second_link !~ '^(/([a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)?)?|https://[^\s]+)$' then
+      problems := problems || (block_path || '.link:bad_link');
+    end if;
+  end if;
+  return problems;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a product page block''s problems beyond its text fields: card lines, tint and second link (S1-E11-92).';
 
 
 
@@ -102597,6 +102668,14 @@ REVOKE ALL ON FUNCTION "public"."landing_signature_problems"("block" "jsonb", "b
 
 
 REVOKE ALL ON FUNCTION "public"."landing_text_problem"("block" "jsonb", "language_code" "text", "field_name" "text", "field_path" "text", "longest" integer, "is_required" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_tool_field_rules"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 
