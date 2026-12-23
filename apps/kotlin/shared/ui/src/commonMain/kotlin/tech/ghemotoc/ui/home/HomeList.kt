@@ -37,6 +37,7 @@ import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.inbox.InboxButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__fromFollowed
 import tech.ghemotoc.ui.resources.appHome__joinLine
@@ -60,10 +61,10 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page for [state], always under its [title], so the title never jumps while content loads. */
 @Composable
-internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: HomeActions) {
+internal fun HomeList(state: ScreenState<HomeContent>, title: String, inboxCount: Int?, actions: HomeActions) {
     val failedTries = rememberFailedTries(state)
     LazyColumn(Modifier.fillMaxSize()) {
-        item(key = "title") { PageTitle(title) }
+        item(key = "title") { HomeTitle(title, inboxCount, actions) }
         when (state) {
             ScreenState.Loading -> item(key = "loading") {
                 PageSection { LoadingPlaceholder(pageName = title) { HomeSkeleton() } }
@@ -80,6 +81,12 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: H
         }
         item(key = "foot") { PageFoot() }
     }
+}
+
+/** The title, with the Inbox above it for a member (board K09). */
+@Composable
+private fun HomeTitle(title: String, inboxCount: Int?, actions: HomeActions) {
+    if (inboxCount == null) PageTitle(title) else PageTitle(title) { InboxButton(inboxCount, actions.openInbox) }
 }
 
 /** A member's sections: the card, then new chapters or, with none, trending stories. */

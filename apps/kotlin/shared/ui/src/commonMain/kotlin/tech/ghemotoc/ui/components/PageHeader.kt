@@ -10,10 +10,15 @@
 package tech.ghemotoc.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -21,6 +26,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -38,15 +44,32 @@ fun StatusBarStrip() {
     )
 }
 
-/** The page's title on the lilac band; screen readers can jump to it. */
+/**
+ * The page's title on the lilac band; screen readers can jump to it.
+ *
+ * @param title the page's name.
+ * @param buttons icon buttons in a row above the title, or null for no row.
+ */
 @Composable
-fun PageTitle(title: String) {
-    Box(Modifier.fillMaxWidth().background(GhemotocTokens.colors.navGlass)) {
+fun PageTitle(title: String, buttons: (@Composable RowScope.() -> Unit)? = null) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(GhemotocTokens.colors.navGlass)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+    ) {
+        if (buttons != null) {
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+                content = buttons,
+            )
+        }
         Text(
             text = title,
             modifier = Modifier
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp)
+                .padding(start = 16.dp, end = 16.dp, top = if (buttons == null) 16.dp else 0.dp, bottom = 12.dp)
                 .semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
             color = GhemotocTokens.colors.heading,

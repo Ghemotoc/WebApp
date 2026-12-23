@@ -2430,6 +2430,15 @@ object UnderstandSearchRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function unread_message_count(). */
+object UnreadMessageCountRpc {
+    /** The name to call it by. */
+    const val NAME = "unread_message_count"
+
+    /** Reads what it returns: Double. */
+    val result: KSerializer<Double> = Double.serializer()
+}
+
 /** The database function unsubscribe_from_emails(). */
 object UnsubscribeFromEmailsRpc {
     /** The name to call it by. */
