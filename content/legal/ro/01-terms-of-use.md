@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -399,7 +399,7 @@ Suspendarea. Cât timp contul tău e suspendat, te poți conecta în continuare,
 
 Închiderea. Dacă îți închidem contul pentru încălcarea regulilor, rămâne închis și nu poți deschide altul. Blocăm adresa de email pe care ai folosit-o. Putem închide orice cont nou despre care credem în mod rezonabil că e al tău. Înainte să închidem un cont, te anunțăm și îți dăm ocazia să răspunzi. Nu facem asta când răul e grav sau legea ne oprește.
 
-Poți cere în continuare datele tale. Poți cere și o copie a poveștilor tale. Nu putem da înapoi nimic din ce este ilegal de distribuit. Dacă ne ceri să îți ștergem poveștile, îți dăm mai întâi copia.
+Poți cere în continuare datele tale. Îți poți descărca și poveștile, în afară de cazul în care ele au fost motivul închiderii.
 
 Conturile pe care nu le folosește nimeni. Dacă nimeni nu se conectează la un cont timp de 5 ani, îl închidem și îl ștergem. Trimitem întâi emailurile descrise în Nota de confidențialitate. Îi păstrăm apoi poveștile, capitolele și Story Atlas (fără imagini) într-o arhivă privată încă 5 ani. Nimeni nu citește arhiva. Ca să recuperezi poveștile, deschide un cont nou cu aceeași adresă de email și dovedește că vechiul cont era al tău. Dacă îți ștergi singur contul, nu arhivăm nimic.
 
