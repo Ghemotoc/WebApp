@@ -1,0 +1,7 @@
+title	author	language	live page	what is missing	status
+尹文子	尹文	lzh	story-w7kph3	the 序 (preface); the 四部叢刊本 printing lacks it too	search for a complete free text after batch 1; live page stays
+范文正公集	范仲淹	lzh	story-is4ddm	別集 卷2 to 5; the 四部叢刊本 printing lacks the 年譜 and the 遺事錄 parts	search for a complete free text after batch 1; live page stays
+意林	馬總	lzh	story-dmnu3n	the 原序二首 (preface) and most of the 逸文; the 四部叢刊本 printing lacks the 序 and the 逸文 too	search for a complete free text after batch 1; live page stays
+The Twelve Caesars	Suetonius	en		withdrawn by decfix (7f61693a8): the edition could not be cleaned	search for a clean complete free text
+The Faerie Queene	Edmund Spenser	en		withdrawn by decfix (7f61693a8): the edition could not be cleaned	search for a clean complete free text
+Kubla Khan and other poems	Samuel Taylor Coleridge	en	kubla-khan-and-other-poems-cpk9j4	no clean complete text found; decrepairb withdraws the live page	search for a clean complete free text; otherwise it goes down with the last batch
