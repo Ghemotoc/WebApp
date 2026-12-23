@@ -41,14 +41,14 @@ select is(
 -- 3. A journey stop with an icon the page doesn't draw is refused.
 select ok(
   exists (select 1 from unnest(pg_temp.problems_with(7, array['en', 'stops'],
-    E'rocket | Age 14 | A forum | words\nspark | Now | The platform | words | now')) as found
+    E'rocket | Age 14 | A forum | words\npin | Now | The platform | words | now')) as found
     where found like '%stops%bad_line%'),
   'Publish refuses a journey stop with an unknown icon');
 
 -- 4. A stop without a title is refused.
 select ok(
   exists (select 1 from unnest(pg_temp.problems_with(7, array['en', 'stops'],
-    E'pen | Age 14 |  | words\nspark | Now | The platform | words | now')) as found
+    E'pen | Age 14 |  | words\npin | Now | The platform | words | now')) as found
     where found like '%stops%bad_line%'),
   'Publish refuses a journey stop without a title');
 

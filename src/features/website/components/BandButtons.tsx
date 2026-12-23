@@ -5,7 +5,7 @@
  * Who uses it: WriteBand, CommunityBand, FirstStoryBand and AppsBand.
  */
 
-import { withBrand } from '../lib/brandText';
+import { withPlainBrand } from '../lib/brandText';
 import { WebsiteLink } from './WebsiteLink';
 
 /** The look of the buttons on each background. */
@@ -45,11 +45,11 @@ export function BandButtons({ tone, first, second }: BandButtonsProps) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <WebsiteLink to={first.to} className={`${pill} ${buttonClasses[tone].first}`}>
-        {withBrand(first.label)}
+        {withPlainBrand(first.label)}
       </WebsiteLink>
       {second.label.trim() !== '' && (
         <WebsiteLink to={second.to} className={`${pill} ${buttonClasses[tone].second}`}>
-          {withBrand(second.label)}
+          {withPlainBrand(second.label)}
         </WebsiteLink>
       )}
     </div>

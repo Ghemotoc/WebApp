@@ -146,7 +146,7 @@ export function LandingPageView({
     <article
       {...languageAttributes(language)}
       data-about-page={isAboutPage ? '' : undefined}
-      className="flex flex-col gap-16"
+      className="group/landing flex flex-col gap-16"
     >
       {hasEnded && <EndedLine pageType={pageType} takeDownOn={takeDownOn} language={language} />}
       <Suspense fallback={<WaitingHero hero={hero} language={language} />}>

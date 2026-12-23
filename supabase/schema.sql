@@ -1407,7 +1407,7 @@ CREATE OR REPLACE FUNCTION "public"."about_cover_wall"() RETURNS "jsonb"
       and profiles.deleted_at is null
   ),
   open_stories as (
-    select stories.id, stories.user_id, stories.hidden_in_countries,
+    select stories.id, stories.user_id, stories.hidden_in_countries, stories.classic_author_id,
            stories.user_id in (select classics_account.id from classics_account) as is_classic
     from public.stories
     where stories.rating = 'all_ages'
@@ -1415,23 +1415,51 @@ CREATE OR REPLACE FUNCTION "public"."about_cover_wall"() RETURNS "jsonb"
       and stories.visibility = 'public'
       and not stories.class_only
   ),
-  member_pool as (
-    select * from open_stories where not open_stories.is_classic order by random() limit 60
+  -- Members: a random 300 stories with a chapter out, then one per writer. The chapter is asked
+  -- for here, so a writer with one empty story keeps a place through the others.
+  member_draw as (
+    select * from open_stories
+    where not open_stories.is_classic
+      and exists (select 1 from public.chapters
+                  where chapters.story_id = open_stories.id and chapters.status = 'published'
+                    and chapters.deleted_at is null)
+    order by random() limit 300
   ),
-  classic_pool as (
-    select * from open_stories where open_stories.is_classic order by random() limit 60
+  member_pool as (
+    select distinct on (member_draw.user_id) member_draw.* from member_draw
+    order by member_draw.user_id, random()
   ),
   members_picked as (
-    select member_pool.id from member_pool
-    where public.featured_ineligible_reason(member_pool.id) is null
-      and public.age_band_of(member_pool.user_id) = '18_plus'
-      and not public.story_hidden_here(member_pool.hidden_in_countries, member_pool.user_id)
+    select shuffled.id from (select * from member_pool order by random() limit 60) as shuffled
+    where public.featured_ineligible_reason(shuffled.id) is null
+      and public.age_band_of(shuffled.user_id) = '18_plus'
+      and not public.story_hidden_here(shuffled.hidden_in_countries, shuffled.user_id)
     limit 9
   ),
+  -- Classics: a random 300 works, each with the group only one cover may come from.
+  classic_draw as (
+    select * from open_stories where open_stories.is_classic order by random() limit 300
+  ),
+  classic_groups as (
+    select classic_draw.*,
+      case when works.anthem_kind is not null then 'anthem'
+           else coalesce(classic_draw.classic_author_id, series.series_id, classic_draw.id)::text
+      end as one_cover_group
+    from classic_draw
+    left join public.classic_works as works on works.story_id = classic_draw.id
+    left join lateral (
+      select entries.series_id from public.story_series_stories as entries
+      where entries.story_id = classic_draw.id order by entries.series_id limit 1
+    ) as series on true
+  ),
+  classic_pool as (
+    select distinct on (classic_groups.one_cover_group) classic_groups.* from classic_groups
+    order by classic_groups.one_cover_group, random()
+  ),
   classics_picked as (
-    select classic_pool.id from classic_pool
-    where public.featured_ineligible_reason(classic_pool.id) is null
-      and not public.story_hidden_here(classic_pool.hidden_in_countries, classic_pool.user_id)
+    select shuffled.id from (select * from classic_pool order by random() limit 60) as shuffled
+    where public.featured_ineligible_reason(shuffled.id) is null
+      and not public.story_hidden_here(shuffled.hidden_in_countries, shuffled.user_id)
     limit 18
   ),
   wall as (
@@ -1451,7 +1479,7 @@ $$;
 ALTER FUNCTION "public"."about_cover_wall"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for the About us hero, shuffled on every call: All ages, public, members aged 18 or over and classics, never hidden here (ABOUT-3).';
+COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for the About us hero, shuffled on every call: All ages, public, members aged 18 or over and classics, never hidden here, one per writer or classic author and one anthem at most (ABOUT-3, ABOUT-5b).';
 
 
 SET default_tablespace = '';
@@ -37605,7 +37633,7 @@ CREATE OR REPLACE FUNCTION "public"."landing_about_problems"("block" "jsonb", "b
 declare
   block_kind text := block ->> 'kind';
   -- The pieces of the patterns: an icon, a part with words and a part that may be empty.
-  icon text := '\s*(pen|chat|book|spark|news|hands|building|bookmark|cap|library|globe|heart|languages|key|no_ai|eye_off|person_check|code|coins|mail)\s*';
+  icon text := '\s*(pen|chat|book|pin|news|hands|building|bookmark|cap|library|globe|heart|languages|key|no_ai|eye_off|person_check|code|coins|mail)\s*';
   words text := '[^|]*[^|[:space:]][^|]*';
   any_words text := '[^|]*';
   problems text[] := '{}';
@@ -37652,7 +37680,7 @@ $_$;
 ALTER FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the problems of the About us page''s blocks beyond their text fields: their line formats and links (ABOUT-3).';
+COMMENT ON FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the problems of the About us page''s blocks beyond their text fields: their line formats and links (ABOUT-3; the map pin icon, ABOUT-5e).';
 
 
 

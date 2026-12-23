@@ -1,6 +1,6 @@
 /**
  * CoverWallHero: the About us page's hero (ABOUT-3, board v5.8): the lilac band with the title
- * ("Every story starts as a tangle."), the introduction and a quiet "Follow the thread", and the
+ * ("Every story starts tangled."; Robert, 22 Dec 2026, 20:43 UTC), the introduction and a quiet "Follow the thread", and the
  * wall of real story covers filling the band's other half edge to edge (on phones and tablets,
  * under the words). Picked by the hero's "cover_wall" picture (lib/heroLook.ts).
  *
@@ -15,9 +15,9 @@ import type { MouseEvent } from 'react';
 import { AboutIcon } from '@/components/icons/AboutIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
-import { journeyTipShare } from '../../hooks/useJourneyThread';
 import { landingBlockAnchor } from '../../lib/anchors';
 import { wordsOf } from '../../lib/blocks';
+import { journeyTipShare } from '../../lib/journeyGlide';
 import type { HeroLookProps } from '../HeroLooks';
 import { HeroTitle } from '../HeroText';
 

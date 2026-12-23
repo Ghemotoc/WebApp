@@ -110,7 +110,13 @@ export function NameMeaningsBlock({
           panelId={panelId}
           onPick={(position) => setPicked((current) => (current === position ? null : position))}
         />
-        <div id={panelId} aria-live="polite" className="mt-5 min-h-21 type-long text-ink">
+        {/* From 1024 px the panel keeps its place beside the quote; under it, an empty panel would
+            leave a gap before the quote, so it takes no room until a tile is pressed (ABOUT-5). */}
+        <div
+          id={panelId}
+          aria-live="polite"
+          className="type-long text-ink not-empty:mt-5 not-empty:min-h-21 lg:mt-5 lg:min-h-21"
+        >
           {chosen !== undefined && (
             <>
               <strong className="mb-1 block font-heading type-subheading text-ink-heading">

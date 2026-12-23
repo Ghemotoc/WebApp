@@ -91,6 +91,24 @@
   --card-pink: #ffeaf8;
   /* The Library's first bookshelf band (NEWLOOK-6; kit --card-lilac, board C01 Reading now). */
   --card-lilac: #f6f1fb;
+  /* The vision card on About us (ABOUT-5d; Robert, 22 Dec 2026, 20:43 UTC: light green). */
+  --card-green: #ddf7e8;
+  /* The fades behind the white words on About us's three value photos, one brand colour each and
+     its deeper end (ABOUT-5c; Robert, 22 Dec 2026, 20:41 UTC). White reads at 5:1 or more. */
+  --value-fade-raspberry: #ca064b;
+  --value-fade-raspberry-deep: #a9033e;
+  --value-fade-violet: #8e1ae7;
+  --value-fade-violet-deep: #7010bc;
+  --value-fade-blue: #1c51ff;
+  --value-fade-blue-deep: #123ac8;
+  /* The UN goals' own colours, read from the foot of each official icon (ABOUT-5; Robert, 22 Dec
+     2026, 20:26 UTC), the same by day and at night. White on goal 5's is 3.8:1: Robert chose the
+     flat official colour for that one card on 22 Dec 2026, 20:33 UTC. */
+  --sdg-4: #c82132;
+  --sdg-5: #f14231;
+  --sdg-8: #a41d45;
+  --sdg-10: #e01483;
+  --sdg-16: #13689e;
   --on-card: #2a0e33;
   /* The lilac hero box and its edge (NEWLOOK-4d; kit --hero, --hero-line): the visitor's sign-up
      band at the foot of a guide (board A14 .vband), the same lilac as the top bar. */
@@ -414,6 +432,19 @@
   --card-yellow: #26262b;
   --card-pink: #26262b;
   --card-lilac: #26262b;
+  --card-green: #26262b;
+  /* About us's photo fades and UN goal cards keep their day colours at night (ABOUT-5). */
+  --value-fade-raspberry: #ca064b;
+  --value-fade-raspberry-deep: #a9033e;
+  --value-fade-violet: #8e1ae7;
+  --value-fade-violet-deep: #7010bc;
+  --value-fade-blue: #1c51ff;
+  --value-fade-blue-deep: #123ac8;
+  --sdg-4: #c82132;
+  --sdg-5: #f14231;
+  --sdg-8: #a41d45;
+  --sdg-10: #e01483;
+  --sdg-16: #13689e;
   --on-card: #ffffff;
   /* The hero box at night: the top bar's #141416 with the night line (kit night --hero). */
   --hero: #141416;
@@ -1103,6 +1134,14 @@
   --card-yellow: #ffffff;
   --card-pink: #ffffff;
   --card-lilac: #ffffff;
+  --card-green: #ffffff;
+  /* The UN goal cards in high contrast: each colour deepened until white reads at 7:1, goal 5's
+     too, because this mode is a promise about contrast (CONTRAST-1, ABOUT-5). */
+  --sdg-4: #aa1c2a;
+  --sdg-5: #a12c20;
+  --sdg-8: #a41d45;
+  --sdg-10: #a70e62;
+  --sdg-16: #105b8b;
   --on-card: #000000;
   /* Story Atlas relationship colours in high contrast: deeper still, so every line and dot
      stands 4.5:1 on white (CONTRAST-1's line for edges; CALM-9, board E25). */
@@ -1263,6 +1302,14 @@
   --card-yellow: #000000;
   --card-pink: #000000;
   --card-lilac: #000000;
+  --card-green: #000000;
+  /* The UN goal cards in high contrast: each colour deepened until white reads at 7:1, goal 5's
+     too, because this mode is a promise about contrast (CONTRAST-1, ABOUT-5). */
+  --sdg-4: #aa1c2a;
+  --sdg-5: #a12c20;
+  --sdg-8: #a41d45;
+  --sdg-10: #a70e62;
+  --sdg-16: #105b8b;
   --on-card: #ffffff;
   /* Story Atlas relationship colours in high contrast at night: the night values already stand
      4.5:1 on black (CALM-9, board E25). */
@@ -1577,6 +1624,7 @@
   --color-card-yellow: var(--card-yellow);
   --color-card-pink: var(--card-pink);
   --color-card-lilac: var(--card-lilac);
+  --color-card-green: var(--card-green);
   --color-on-card: var(--on-card);
   --color-editor-page: var(--editor-page);
   --color-editor-paper: var(--editor-paper);

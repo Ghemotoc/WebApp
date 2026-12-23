@@ -28,7 +28,7 @@ export const aboutLineIcons = [
   'pen',
   'chat',
   'book',
-  'spark',
+  'pin',
   'news',
   'hands',
   'building',
@@ -227,16 +227,29 @@ export function parseGoals(words: string): AboutGoal[] {
 }
 
 /**
+ * A stop's icon as staff can name it today. Versions saved before 22 Dec 2026 name today's stop
+ * "spark"; it became a map pin (Robert, 22 Dec 2026, 20:45 UTC), so those still draw.
+ *
+ * @param icon - the icon's name as stored
+ * @returns the name to draw
+ */
+function currentIconName(icon: string): string {
+  return icon === 'spark' ? 'pin' : icon;
+}
+
+/**
  * Reads the journey's stops: "icon | when | title | words", with "| now" after today's stop.
  *
  * @param words - the "stops" field
  * @returns the stops in order
  */
 export function parseStops(words: string): AboutStop[] {
-  return partsOfLines(words).flatMap(([icon = '', when = '', title = '', stopWords = '', now]) =>
-    isOneOf(aboutLineIcons, icon) && title !== ''
-      ? [{ icon, when, title, words: stopWords, isNow: now === 'now' }]
-      : [],
+  return partsOfLines(words).flatMap(
+    ([storedIcon = '', when = '', title = '', stopWords = '', now]) => {
+      const icon = currentIconName(storedIcon);
+      if (!isOneOf(aboutLineIcons, icon) || title === '') return [];
+      return [{ icon, when, title, words: stopWords, isNow: now === 'now' }];
+    },
   );
 }
 
