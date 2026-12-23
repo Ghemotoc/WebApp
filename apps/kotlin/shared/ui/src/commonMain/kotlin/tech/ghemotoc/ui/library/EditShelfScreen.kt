@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,9 +29,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BarLink
 import tech.ghemotoc.ui.components.ChoiceRow
 import tech.ghemotoc.ui.components.HintLine
-import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
@@ -77,7 +76,7 @@ fun EditShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
     PushedPage(
         modifier,
         title,
-        buttons = { if (content is ScreenState.Ready) LinkButton(done, model::finish) },
+        buttons = { if (content is ScreenState.Ready) BarLink(done, model::finish) },
     ) {
         LibraryPage(content, title, model.loader::tryAgain, { EditSkeleton() }) { EditPage(it, form, model) }
     }
@@ -157,9 +156,7 @@ private fun EntryRow(entry: ShelfEntryAnswer, onRemove: () -> Unit) {
         titleLook(),
         onOpen = null,
         before = {
-            IconButton(onRemove) {
-                Icon(GhemotocIcons.Minus, contentDescription = label, tint = GhemotocTokens.colors.destructive)
-            }
+            IconButton(GhemotocIcons.Minus, label, onRemove, tint = GhemotocTokens.colors.destructive)
         },
     )
 }

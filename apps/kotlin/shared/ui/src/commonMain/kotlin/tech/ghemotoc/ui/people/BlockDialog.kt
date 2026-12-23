@@ -9,10 +9,8 @@ package tech.ghemotoc.ui.people
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,6 +25,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BlockRepository
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__blockDialog__body
@@ -37,6 +36,7 @@ import tech.ghemotoc.ui.resources.people__blockDialog__saving
 import tech.ghemotoc.ui.resources.people__blockDialog__title
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
+import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps a block on its way while the phone turns. */
 class BlockViewModel(blocks: BlockRepository) : ViewModel() {
@@ -67,7 +67,7 @@ fun BlockDialog(handle: String, onClose: () -> Unit, onBlocked: () -> Unit) {
         title = { Text(stringResource(Res.string.people__blockDialog__title, handle), style = GhemotocText.titleWindow) },
         text = { BlockDialogText(hasFailed = step == BlockStep.Failed) },
         confirmButton = { ConfirmButton(isSaving = step == BlockStep.Saving, onClick = { flow.block(handle) }) },
-        dismissButton = { TextButton(onClick = close) { Text(stringResource(Res.string.people__blockDialog__cancel)) } },
+        dismissButton = { LinkButton(stringResource(Res.string.people__blockDialog__cancel), close) },
     )
 }
 
@@ -90,11 +90,5 @@ private fun BlockDialogText(hasFailed: Boolean) {
 @Composable
 private fun ConfirmButton(isSaving: Boolean, onClick: () -> Unit) {
     val text = if (isSaving) Res.string.people__blockDialog__saving else Res.string.people__blockDialog__confirm
-    TextButton(
-        onClick = onClick,
-        enabled = !isSaving,
-        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-    ) {
-        Text(stringResource(text))
-    }
+    LinkButton(stringResource(text), onClick, color = GhemotocTokens.colors.destructive, isResting = isSaving)
 }

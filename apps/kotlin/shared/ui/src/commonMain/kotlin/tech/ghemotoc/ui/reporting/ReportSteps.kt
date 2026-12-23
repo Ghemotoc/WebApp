@@ -12,12 +12,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,8 +28,11 @@ import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.ReportReceipt
 import tech.ghemotoc.data.SafetyContacts
+import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReporting__backToReasons
 import tech.ghemotoc.ui.resources.appReporting__reasonLine
@@ -54,7 +53,6 @@ import tech.ghemotoc.ui.resources.reporting__sent__back
 import tech.ghemotoc.ui.resources.reporting__sent__body
 import tech.ghemotoc.ui.resources.reporting__sent__heading
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -94,9 +92,7 @@ private fun ReasonRow(reason: ReportReason, onClick: () -> Unit) {
 @Composable
 internal fun DetailsStep(reason: ReportReason, state: ReportState, actions: ReportActions) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-        IconButton(onClick = actions.backToReasons, enabled = !state.isSending) {
-            Icon(GhemotocIcons.Back, contentDescription = stringResource(Res.string.appReporting__backToReasons))
-        }
+        IconButton(GhemotocIcons.Back, stringResource(Res.string.appReporting__backToReasons), actions.backToReasons, isResting = state.isSending)
         SectionTitle(stringResource(Res.string.appReporting__reasonLine, stringResource(labelFor(reason))))
     }
     if (reason == ReportReason.COPIED_PUBLISHED_WORK) {
@@ -105,25 +101,23 @@ internal fun DetailsStep(reason: ReportReason, state: ReportState, actions: Repo
     DetailsField(state, actions.writeDetails)
     state.failure?.let { FailureText(it) }
     val sendText = if (state.isSending) Res.string.reporting__dialog__sending else Res.string.reporting__dialog__send
-    MainButton(stringResource(sendText), onClick = actions.send, Modifier.fillMaxWidth())
+    ButtonGroup { MainButton(stringResource(sendText), onClick = actions.send) }
     MetaText(stringResource(Res.string.reporting__dialog__aPersonReads))
 }
 
 /** "Anything else? (optional)", locked while the report is on its way. */
 @Composable
 private fun DetailsField(state: ReportState, onWrite: (String) -> Unit) {
-    OutlinedTextField(
-        value = state.details,
-        onValueChange = onWrite,
-        modifier = Modifier.fillMaxWidth(),
-        enabled = !state.isSending,
-        label = { Text(stringResource(Res.string.reporting__dialog__details)) },
-        supportingText = {
-            Text(stringResource(Res.string.reporting__dialog__detailsHint, REPORT_DETAILS_MAX_LENGTH.toString()))
-        },
-        isError = state.failure == ReportFailure.DetailsTooLong,
+    val hint = stringResource(Res.string.reporting__dialog__detailsHint, REPORT_DETAILS_MAX_LENGTH.toString())
+    TextField(
+        stringResource(Res.string.reporting__dialog__details),
+        state.details,
+        onWrite,
+        // Too long: the hint with the limit turns into the problem.
+        problem = hint.takeIf { state.failure == ReportFailure.DetailsTooLong },
+        hint = hint,
         minLines = 3,
-        shape = RoundedCornerShape(GhemotocRadii.field),
+        isLocked = state.isSending,
     )
 }
 
@@ -148,16 +142,7 @@ private fun CopiedField(
     lines: Int = 1,
     onWrite: (String) -> Unit,
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onWrite,
-        modifier = Modifier.fillMaxWidth(),
-        enabled = !isLocked,
-        label = { Text(stringResource(label)) },
-        singleLine = lines == 1,
-        minLines = lines,
-        shape = RoundedCornerShape(GhemotocRadii.field),
-    )
+    TextField(stringResource(label), value, onWrite, minLines = lines, isLocked = isLocked)
 }
 
 /** What went wrong, read out by screen readers as soon as it appears. */
@@ -187,7 +172,7 @@ internal fun SentStep(receipt: ReportReceipt, onClose: () -> Unit) {
         )
         MetaText(stringResource(Res.string.appReporting__receivedNow, receipt.reportReference))
     }
-    MainButton(stringResource(Res.string.reporting__sent__back), onClick = onClose, Modifier.fillMaxWidth())
+    ButtonGroup { MainButton(stringResource(Res.string.reporting__sent__back), onClick = onClose) }
 }
 
 /** A small supporting line. */

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -20,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,8 +27,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import org.jetbrains.compose.resources.pluralStringResource
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__band__followers
@@ -112,12 +110,5 @@ private fun writerNumbers(content: WriterContent): String {
 private fun WebsiteLink(address: String?) {
     val host = websiteHost(address) ?: return
     val browser = LocalUriHandler.current
-    TextButton(onClick = { browser.openUri(address.orEmpty()) }, modifier = Modifier.heightIn(min = GhemotocSize.touch)) {
-        Text(
-            host,
-            style = GhemotocText.body.copy(textDecoration = TextDecoration.Underline),
-            color = GhemotocTokens.colors.onCard,
-            textAlign = TextAlign.Center,
-        )
-    }
+    LinkButton(host, onClick = { browser.openUri(address.orEmpty()) }, color = GhemotocTokens.colors.onCard)
 }

@@ -6,6 +6,7 @@
  */
 package tech.ghemotoc.ui.reader
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.MissingTranslationAnswer
+import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
@@ -60,15 +63,16 @@ internal fun MissingTranslationPage(answer: MissingTranslationAnswer, pageColour
                 )
             }
             PageSection(top = GhemotocSpace.wide) {
-                MainButton(
-                    readOriginalWords(answer),
-                    onClick = { navigator.open(AppRoute.Chapter(original.slug, original.code)) },
-                    Modifier.fillMaxWidth(),
-                )
+                ButtonGroup {
+                    MainButton(
+                        readOriginalWords(answer),
+                        onClick = { navigator.open(AppRoute.Chapter(original.slug, original.code)) },
+                    )
+                }
             }
             answer.previousCode?.let { code ->
                 PageSection(top = GhemotocSpace.small) {
-                    LinkButton(stringResource(Res.string.reading__reader__previousChapter)) { onOpenChapter(code) }
+                    LinkButton(stringResource(Res.string.reading__reader__previousChapter), onClick = { onOpenChapter(code) })
                 }
             }
             PageFoot()

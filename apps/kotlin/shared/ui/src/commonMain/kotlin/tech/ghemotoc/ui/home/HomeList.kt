@@ -24,7 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.BarButton
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
@@ -93,7 +93,7 @@ private fun HomeTitle(title: String, inboxCount: Int?, actions: HomeActions) {
     if (openSearch == null && inboxCount == null) return PageTitle(title)
     PageTitle(title) {
         if (openSearch != null) {
-            BarButton(GhemotocIcons.Search, stringResource(Res.string.search__page__heading), onClick = openSearch)
+            IconButton(GhemotocIcons.Search, stringResource(Res.string.search__page__heading), onClick = openSearch)
         }
         if (inboxCount != null) InboxButton(inboxCount, actions.openInbox)
     }

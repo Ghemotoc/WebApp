@@ -13,7 +13,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -22,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -47,7 +45,9 @@ import androidx.compose.ui.window.DialogProperties
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.HistoricalDocumentAnswer
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.adultGate__adultGate__title
 import tech.ghemotoc.ui.resources.appStates__ageQuestion
@@ -252,14 +252,10 @@ private fun GateText(text: AnnotatedString) {
 private fun GateButtons(work: GateWork, step: GateStep, actions: GateActions) {
     val asksAnswer = work.question == GateQuestion.ANSWER
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-        if (asksAnswer) AcceptButton(work.historical, actions.accept)
-        OutlinedButton(
-            onClick = actions.goBack,
-            modifier = Modifier.fillMaxWidth().heightIn(min = GhemotocSize.button),
-            shape = RoundedCornerShape(GhemotocRadii.field),
-        ) {
+        ButtonGroup {
+            if (asksAnswer) AcceptButton(work.historical, actions.accept)
             val no = if (asksAnswer) Res.string.matureGate__matureGate__decline else Res.string.matureGate__matureGate__goBack
-            Text(stringResource(no), style = GhemotocText.button)
+            QuietButton(stringResource(no), actions.goBack)
         }
         if (step == GateStep.Failed) SaveFailed(isHistorical = work.historical != null)
         if (asksAnswer) {
@@ -282,7 +278,7 @@ private fun GateButtons(work: GateWork, step: GateStep, actions: GateActions) {
 private fun AcceptButton(historical: HistoricalDocumentAnswer?, onAccept: (HistoricalAcceptance?) -> Unit) {
     if (historical == null) {
         val words = stringResource(Res.string.matureGate__matureGate__confirm)
-        MainButton(words, onClick = { onAccept(null) }, Modifier.fillMaxWidth())
+        MainButton(words, onClick = { onAccept(null) })
         return
     }
     val words = stringResource(Res.string.historicalDocument__historicalGate__confirm)
@@ -291,7 +287,6 @@ private fun AcceptButton(historical: HistoricalDocumentAnswer?, onAccept: (Histo
     MainButton(
         words,
         onClick = { onAccept(HistoricalAcceptance(historical.textVersion, language, shownAcceptance(line, words))) },
-        Modifier.fillMaxWidth(),
     )
 }
 

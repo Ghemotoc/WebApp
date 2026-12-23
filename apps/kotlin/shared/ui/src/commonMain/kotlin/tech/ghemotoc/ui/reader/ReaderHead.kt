@@ -10,11 +10,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +24,7 @@ import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__noteBody
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__noteTitle
@@ -35,7 +34,6 @@ import tech.ghemotoc.ui.resources.reading__reader__goToSavedPlace
 import tech.ghemotoc.ui.resources.reading__reader__savedPlace
 import tech.ghemotoc.ui.resources.reading__reader__savedPlace_poem
 import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -73,7 +71,7 @@ internal fun HistoricalNote(isFirstChapter: Boolean) {
                 )
             }
             Text(stringResource(body), style = GhemotocText.body, color = GhemotocTokens.colors.body)
-            LinkButton(stringResource(Res.string.historicalDocument__historicalGate__whyWePublish)) { browser.openUri(WHY_ADDRESS) }
+            LinkButton(stringResource(Res.string.historicalDocument__historicalGate__whyWePublish), onClick = { browser.openUri(WHY_ADDRESS) })
         }
     }
 }
@@ -103,12 +101,4 @@ internal fun SavedPlaceOffer(percent: Double, isPoem: Boolean, onGo: () -> Unit)
 private fun QuietBox(content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(GhemotocRadii.card)
     Column(Modifier.fillMaxWidth().clip(shape).background(GhemotocTokens.colors.surfaceBox)) { content() }
-}
-
-/** A text button in the link colour, 48 dp tall. */
-@Composable
-internal fun LinkButton(words: String, onClick: () -> Unit) {
-    TextButton(onClick, Modifier.heightIn(min = GhemotocSize.touch)) {
-        Text(words, style = GhemotocText.button, color = GhemotocTokens.colors.link)
-    }
 }

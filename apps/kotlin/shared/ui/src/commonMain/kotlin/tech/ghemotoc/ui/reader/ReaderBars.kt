@@ -6,6 +6,7 @@
 package tech.ghemotoc.ui.reader
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -17,11 +18,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +36,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.components.IconButtonBox
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -73,7 +73,7 @@ private const val TEXT_SIGN = "Aa"
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions) {
     ScreenTopBar(titleOf(chapter), chapter.story.title, chapter.story.languageCode, pageColour) {
         val spokenName = stringResource(Res.string.appReader__textButton)
-        IconButton(actions.openText, Modifier.size(GhemotocSize.touch).semantics { contentDescription = spokenName }) {
+        IconButtonBox(actions.openText, Modifier.semantics { contentDescription = spokenName }) {
             Text(
                 TEXT_SIGN,
                 Modifier.clearAndSetSemantics { },

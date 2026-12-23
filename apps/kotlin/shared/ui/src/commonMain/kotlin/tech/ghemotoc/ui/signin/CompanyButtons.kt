@@ -10,9 +10,9 @@ package tech.ghemotoc.ui.signin
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -30,12 +30,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInCompany
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
+import tech.ghemotoc.ui.components.buttonPadding
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__company__hasAccount
 import tech.ghemotoc.ui.resources.appSignIn__company__or
@@ -88,12 +91,14 @@ internal fun CompanyButtons(flow: CompanySignInFlow) {
     if (state.companies.isEmpty()) return
     val isNight = LocalGhemotocColors.current === GhemotocNightColors
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
-        for (company in state.companies) {
-            val look = when (company) {
-                SignInCompany.Google -> googleLook
-                SignInCompany.Apple -> appleLook(isNight)
+        ButtonGroup(isStacked = true) {
+            for (company in state.companies) {
+                val look = when (company) {
+                    SignInCompany.Google -> googleLook
+                    SignInCompany.Apple -> appleLook(isNight)
+                }
+                CompanyButton(look, isResting = state.isBusy) { flow.open(company) }
             }
-            CompanyButton(look, isResting = state.isBusy) { flow.open(company) }
         }
         state.message?.let { ProblemLine(stringResource(textFor(it))) }
         OrLine()
@@ -106,11 +111,11 @@ private fun CompanyButton(look: CompanyLook, isResting: Boolean, onClick: () -> 
     OutlinedButton(
         // It keeps its colours while it rests, because a faded logo breaks the companies' rules.
         onClick = { if (!isResting) onClick() },
-        modifier = Modifier.fillMaxWidth().heightIn(min = GhemotocSize.button),
+        modifier = Modifier.heightIn(min = GhemotocSize.button),
         shape = RoundedCornerShape(GhemotocRadii.field),
         border = BorderStroke(GhemotocFixed.line, look.edge),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = look.fill, contentColor = look.ink),
-        contentPadding = PaddingValues(horizontal = GhemotocSpace.buttonSides, vertical = GhemotocSpace.buttonEnds),
+        contentPadding = buttonPadding(),
     ) {
         Image(
             look.logo,

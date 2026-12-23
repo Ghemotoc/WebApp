@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -26,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.StatusBarStrip
@@ -101,13 +100,8 @@ private fun MemberPage() {
 @Composable
 private fun SettingsButton() {
     val navigator = LocalAppNavigator.current
-    IconButton(onClick = { navigator.open(AppRoute.Settings) }) {
-        Icon(
-            GhemotocIcons.Settings,
-            contentDescription = stringResource(Res.string.account__settings__heading),
-            tint = GhemotocTokens.colors.heading,
-        )
-    }
+    val name = stringResource(Res.string.account__settings__heading)
+    IconButton(GhemotocIcons.Settings, name, onClick = { navigator.open(AppRoute.Settings) })
 }
 
 /** The headline, one line a sentence, and the two ways in. */

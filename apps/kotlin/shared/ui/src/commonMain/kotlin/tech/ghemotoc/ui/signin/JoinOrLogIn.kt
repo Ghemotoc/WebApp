@@ -5,9 +5,6 @@
  */
 package tech.ghemotoc.ui.signin
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,6 +15,7 @@ import tech.ghemotoc.data.AppAccess
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -27,26 +25,14 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__join
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
 import tech.ghemotoc.ui.theme.GhemotocSize
-import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Join free (main) and Log in (quiet). */
 @Composable
 fun JoinOrLogIn(modifier: Modifier = Modifier) {
     val navigator = LocalAppNavigator.current
-    Column(
-        modifier.widthIn(max = GhemotocSize.widestForm).fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-    ) {
-        MainButton(
-            stringResource(Res.string.joinPrompt__dialog__join),
-            onClick = { navigator.open(AppRoute.Join) },
-            Modifier.fillMaxWidth(),
-        )
-        QuietButton(
-            stringResource(Res.string.joinPrompt__dialog__logIn),
-            onClick = { navigator.open(AppRoute.LogIn) },
-            Modifier.fillMaxWidth(),
-        )
+    ButtonGroup(modifier.widthIn(max = GhemotocSize.widestForm)) {
+        MainButton(stringResource(Res.string.joinPrompt__dialog__join), onClick = { navigator.open(AppRoute.Join) })
+        QuietButton(stringResource(Res.string.joinPrompt__dialog__logIn), onClick = { navigator.open(AppRoute.LogIn) })
     }
 }
 

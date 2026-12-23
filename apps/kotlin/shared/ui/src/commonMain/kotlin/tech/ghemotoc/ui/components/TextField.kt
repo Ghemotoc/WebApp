@@ -1,36 +1,24 @@
 /*
- * A text field with its label above and its problem below (APPS-3f; the canvas's .field: the
- * label stays visible while typing, unlike Material's label inside the field).
- * Who calls it: Log in and Join free.
- * What it calls next: Material 3's OutlinedTextField, so typing, selection, paste and the phone's
- * password manager behave as people expect.
+ * A text field with its label above and its problem below (APPS-3f; S1-E16-17b, LabelledField
+ * before). The label stays visible while typing.
+ * Who calls it: every form.
+ * What it calls next: FieldBox, the box people type in.
  */
 package tech.ghemotoc.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.contentType
-import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
-import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -51,7 +39,7 @@ class FieldTyping(
 )
 
 /**
- * A labelled one-line field.
+ * A labelled field.
  *
  * @param label the field's name, above it and read by screen readers.
  * @param modifier the whole field with its label.
@@ -60,9 +48,10 @@ class FieldTyping(
  * @param hint a short help line, shown while there is no [problem].
  * @param trailing a button inside the field's end, such as Show password.
  * @param minLines more than one for a longer text, which then grows with what is typed.
+ * @param isLocked true while the form is on its way: the text stays, but nobody can change it.
  */
 @Composable
-fun LabelledField(
+fun TextField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -73,29 +62,11 @@ fun LabelledField(
     hint: String? = null,
     trailing: (@Composable () -> Unit)? = null,
     minLines: Int = 1,
+    isLocked: Boolean = false,
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
         FieldLabel(label)
-        OutlinedTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = fieldModifier.fillMaxWidth().heightIn(min = GhemotocSize.field).semantics {
-                contentDescription = label
-                if (problem != null) error(problem)
-                if (typing.autofill != null) contentType = typing.autofill
-            },
-            singleLine = minLines == 1,
-            minLines = minLines,
-            isError = problem != null,
-            textStyle = GhemotocText.long,
-            trailingIcon = trailing,
-            visualTransformation = typing.look,
-            keyboardOptions = typing.keyboard,
-            keyboardActions = typing.onKeyboardDone?.let { done -> KeyboardActions { done() } }
-                ?: KeyboardActions.Default,
-            shape = RoundedCornerShape(GhemotocRadii.field),
-            colors = fieldColors(),
-        )
+        FieldBox(value, onValueChange, label, fieldModifier, typing, problem, trailing = trailing, minLines = minLines, isLocked = isLocked)
         when {
             problem != null -> ProblemLine(problem)
             hint != null -> HintLine(hint)
@@ -129,23 +100,4 @@ fun ProblemLine(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun HintLine(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
-}
-
-/** The generated colours, so no Material default shows through. */
-@Composable
-private fun fieldColors(): TextFieldColors {
-    val colors = GhemotocTokens.colors
-    return OutlinedTextFieldDefaults.colors(
-        focusedContainerColor = colors.field,
-        unfocusedContainerColor = colors.field,
-        errorContainerColor = colors.field,
-        focusedTextColor = colors.ink,
-        unfocusedTextColor = colors.ink,
-        errorTextColor = colors.ink,
-        focusedBorderColor = colors.focusRing,
-        unfocusedBorderColor = colors.controlBorder,
-        errorBorderColor = colors.destructive,
-        cursorColor = colors.link,
-        errorCursorColor = colors.destructive,
-    )
 }

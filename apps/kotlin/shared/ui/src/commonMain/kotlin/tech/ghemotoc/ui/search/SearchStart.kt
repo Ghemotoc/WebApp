@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.browse.KindTiles
+import tech.ghemotoc.ui.components.IconButtonBox
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowLook
@@ -62,6 +62,6 @@ private fun RecentRow(term: String, onSearch: () -> Unit, onRemove: () -> Unit) 
         look = RowLook(GhemotocText.body, colors.heading, GhemotocText.meta),
         onOpen = onSearch,
         before = { Icon(GhemotocIcons.History, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = colors.meta) },
-        after = { IconButton(onClick = onRemove) { CrossIcon(stringResource(Res.string.search__recent__remove, term)) } },
+        after = { IconButtonBox(onRemove) { CrossIcon(stringResource(Res.string.search__recent__remove, term)) } },
     )
 }

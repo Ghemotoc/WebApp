@@ -120,6 +120,7 @@ private fun CardWords(
             onClick = onContinue,
             modifier = Modifier.padding(top = GhemotocSpace.tiny),
             spokenText = stringResource(Res.string.hub__hub__continue__continueLabel, story.title),
+            isSmall = true,
         )
     }
 }

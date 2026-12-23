@@ -7,23 +7,23 @@
  */
 package tech.ghemotoc.ui.story
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.ForwardArrow
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowLook
@@ -134,13 +134,7 @@ private fun ChaptersHeading(isPoetry: Boolean, onOpenContents: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         val heading = if (isPoetry) Res.string.appStory__newestPoems else Res.string.appStory__newestChapters
         SectionTitle(stringResource(heading), Modifier.weight(1f))
-        TextButton(onClick = onOpenContents, modifier = Modifier.heightIn(min = GhemotocSize.touch)) {
-            Text(
-                stringResource(Res.string.reading__contents__button),
-                style = GhemotocText.button,
-                color = GhemotocTokens.colors.link,
-            )
-        }
+        LinkButton(stringResource(Res.string.reading__contents__button), onOpenContents)
     }
 }
 
