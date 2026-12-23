@@ -76,6 +76,10 @@ test.describe('staff metrics (S1-E15-02)', () => {
     runSql(`update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona'
       where id = '${adultWriterId}';`);
     try {
+      // Other tests on the same machine may have signed somebody up before, so the expected number
+      // comes from the database instead of being fixed at 1.
+      const memberCount = runSql('select count(*) from public.counted_members();');
+      expect(Number(memberCount)).toBeGreaterThan(0);
       const page = await openAs(browser, 'owner', '/staff/metrics');
       const growth = page.getByRole('region', { name: 'Growth over time' });
       await expect(growth.getByRole('heading', { level: 3 })).toHaveText([
@@ -87,10 +91,10 @@ test.describe('staff metrics (S1-E15-02)', () => {
         'Writers who published a chapter',
       ]);
       const members = growth.getByRole('region', { name: 'Members', exact: true });
-      await expect(members.getByText(/^\+1 since /)).toBeVisible();
+      await expect(members.getByText(new RegExp(`^\\+${memberCount} since `))).toBeVisible();
       // The arrow keys show a point's number and day.
       await members.getByRole('img').press('End');
-      await expect(members.locator('b')).toHaveText('1');
+      await expect(members.locator('b')).toHaveText(memberCount);
       // New ones instead of the total, then another range, then the table.
       await growth.getByRole('radio', { name: 'New', exact: true }).check();
       await growth.getByRole('radio', { name: '30 days' }).check();
