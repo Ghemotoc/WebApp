@@ -1454,6 +1454,94 @@ ALTER FUNCTION "public"."about_cover_wall"() OWNER TO "postgres";
 COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for the About us hero, shuffled on every call: All ages, public, members aged 18 or over and classics, never hidden here (ABOUT-3).';
 
 
+SET default_tablespace = '';
+
+SET default_table_access_method = "heap";
+
+
+CREATE TABLE IF NOT EXISTS "public"."cases" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "reference" "text" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "item_type" "public"."reportable_type" NOT NULL,
+    "item_id" "uuid" NOT NULL,
+    "source" "public"."case_source" NOT NULL,
+    "tier" "public"."case_tier" NOT NULL,
+    "received_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "deadline_at" timestamp with time zone NOT NULL,
+    "top_reason" "public"."report_reason",
+    "report_count" integer DEFAULT 0 NOT NULL,
+    "reporter_under_18" boolean DEFAULT false NOT NULL,
+    "is_safeguarding" boolean DEFAULT false NOT NULL,
+    "status" "public"."case_status" DEFAULT 'open'::"public"."case_status" NOT NULL,
+    "decision" "public"."moderation_action",
+    "decided_at" timestamp with time zone,
+    "decided_by_user_id" "uuid",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "disabled_at" timestamp with time zone,
+    "preserve_until" timestamp with time zone,
+    "claimed_by_user_id" "uuid",
+    "claimed_at" timestamp with time zone,
+    CONSTRAINT "cases_claim_fields_go_together" CHECK ((("claimed_by_user_id" IS NULL) = ("claimed_at" IS NULL))),
+    CONSTRAINT "cases_decided_fields_go_together" CHECK ((("status" = 'decided'::"public"."case_status") = (("decision" IS NOT NULL) AND ("decided_at" IS NOT NULL) AND ("decided_by_user_id" IS NOT NULL))))
+);
+
+
+ALTER TABLE "public"."cases" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."cases" IS 'kind: staff
+One moderation case per reported item while it is open: from a report, an authority order or a flagged picture, never text screening; user_id is the account whose item it is (S1-E10-03a).';
+
+
+
+COMMENT ON COLUMN "public"."cases"."user_id" IS 'The account whose item is in the case; never shown publicly (rule 15).';
+
+
+
+COMMENT ON COLUMN "public"."cases"."disabled_at" IS 'When an authority order''s item came down (S1-E10-09; TCO art. 3(3)).';
+
+
+
+COMMENT ON COLUMN "public"."cases"."preserve_until" IS 'Until when the removed item is kept for the authorities (TCO art. 6; S1-E10-09).';
+
+
+
+COMMENT ON COLUMN "public"."cases"."claimed_by_user_id" IS 'The moderator working on the case, or null (S1-E10-03b).';
+
+
+
+COMMENT ON COLUMN "public"."cases"."claimed_at" IS 'When the case was claimed (S1-E10-03b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."abuse_image_case"("target_case_id" "uuid") RETURNS "public"."cases"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.cases;
+begin
+  perform public.require_picture_reviewer();
+  select * into target from public.cases where cases.id = target_case_id for update;
+  if target.is_safeguarding and not public.staff_may('safeguarding', 'act') then
+    raise exception 'Only safeguarding staff can decide this case.' using errcode = 'insufficient_privilege';
+  end if;
+  if target.id is null or target.item_type <> 'picture' or target.status <> 'open' then
+    raise exception 'This isn''t a picture waiting for a decision.' using errcode = 'check_violation';
+  end if;
+  return target;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."abuse_image_case"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."abuse_image_case"("target_case_id" "uuid") IS 'Internal: the open picture case a picture reviewer (and, on a safeguarding case, safeguarding staff) may treat as a suspected abuse image (S1-E10-18).';
+
+
 
 CREATE OR REPLACE FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
@@ -1889,10 +1977,6 @@ ALTER FUNCTION "public"."act_of_story"("target_story_id" "uuid", "act_id" "text"
 
 COMMENT ON FUNCTION "public"."act_of_story"("target_story_id" "uuid", "act_id" "text") IS 'Internal: one of the story''s acts by its ID, or null for none (S1-E17-24).';
 
-
-SET default_tablespace = '';
-
-SET default_table_access_method = "heap";
 
 
 CREATE TABLE IF NOT EXISTS "public"."sanctions" (
@@ -2400,63 +2484,6 @@ COMMENT ON FUNCTION "public"."add_character_relationship"("from_character_id" "u
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."cases" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "reference" "text" NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "item_type" "public"."reportable_type" NOT NULL,
-    "item_id" "uuid" NOT NULL,
-    "source" "public"."case_source" NOT NULL,
-    "tier" "public"."case_tier" NOT NULL,
-    "received_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "deadline_at" timestamp with time zone NOT NULL,
-    "top_reason" "public"."report_reason",
-    "report_count" integer DEFAULT 0 NOT NULL,
-    "reporter_under_18" boolean DEFAULT false NOT NULL,
-    "is_safeguarding" boolean DEFAULT false NOT NULL,
-    "status" "public"."case_status" DEFAULT 'open'::"public"."case_status" NOT NULL,
-    "decision" "public"."moderation_action",
-    "decided_at" timestamp with time zone,
-    "decided_by_user_id" "uuid",
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "disabled_at" timestamp with time zone,
-    "preserve_until" timestamp with time zone,
-    "claimed_by_user_id" "uuid",
-    "claimed_at" timestamp with time zone,
-    CONSTRAINT "cases_claim_fields_go_together" CHECK ((("claimed_by_user_id" IS NULL) = ("claimed_at" IS NULL))),
-    CONSTRAINT "cases_decided_fields_go_together" CHECK ((("status" = 'decided'::"public"."case_status") = (("decision" IS NOT NULL) AND ("decided_at" IS NOT NULL) AND ("decided_by_user_id" IS NOT NULL))))
-);
-
-
-ALTER TABLE "public"."cases" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."cases" IS 'kind: staff
-One moderation case per reported item while it is open: from a report, an authority order or a flagged picture, never text screening; user_id is the account whose item it is (S1-E10-03a).';
-
-
-
-COMMENT ON COLUMN "public"."cases"."user_id" IS 'The account whose item is in the case; never shown publicly (rule 15).';
-
-
-
-COMMENT ON COLUMN "public"."cases"."disabled_at" IS 'When an authority order''s item came down (S1-E10-09; TCO art. 3(3)).';
-
-
-
-COMMENT ON COLUMN "public"."cases"."preserve_until" IS 'Until when the removed item is kept for the authorities (TCO art. 6; S1-E10-09).';
-
-
-
-COMMENT ON COLUMN "public"."cases"."claimed_by_user_id" IS 'The moderator working on the case, or null (S1-E10-03b).';
-
-
-
-COMMENT ON COLUMN "public"."cases"."claimed_at" IS 'When the case was claimed (S1-E10-03b).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."add_copied_work_note"("target" "public"."cases") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2942,13 +2969,22 @@ COMMENT ON FUNCTION "public"."add_to_activity_totals"("for_day" "date", "new_mem
 
 
 CREATE OR REPLACE FUNCTION "public"."admin_abuse_image_evidence"("target_case_id" "uuid") RETURNS "jsonb"
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+declare
+  found public.abuse_image_evidence;
 begin
   if not public.staff_may('safeguarding', 'view') then
     raise exception 'Only safeguarding staff can see this.' using errcode = 'insufficient_privilege';
   end if;
+  select * into found from public.abuse_image_evidence where abuse_image_evidence.case_id = target_case_id;
+  if found.id is null then
+    return null;
+  end if;
+  -- Every opening of the record is logged (Nora, 23 Dec 2026; S1-E10-18).
+  perform public.log_staff_action('safeguarding.abuse_image_evidence_viewed', 'abuse_image_evidence',
+    found.id::text, found.user_id);
   return (select jsonb_build_object(
       'id', evidence.id, 'source', evidence.source, 'uploadedAt', evidence.uploaded_at,
       'reportedAt', evidence.reported_at, 'fileSha256', evidence.file_sha256,
@@ -2959,8 +2995,13 @@ begin
       'legalHoldReason', evidence.legal_hold_reason,
       'accountClosed', (public.active_sanction(evidence.user_id, 'ban')).id is not null,
       'uploaderIsStaff', exists (select 1 from public.staff_roles where staff_roles.user_id = evidence.user_id),
+      'policeReported', public.is_reported_to_police(evidence.case_id),
+      'notice', (select jsonb_build_object('isWaiting', notices.sent_at is null, 'dueAt', notices.due_at,
+                   'sentAt', notices.sent_at, 'policeHoldUntil', notices.police_hold_until,
+                   'policeHoldName', notices.police_hold_name, 'policeHoldReference', notices.police_hold_reference)
+                 from public.abuse_image_notices as notices where notices.case_id = evidence.case_id),
       'uploaderLocale', (select profiles.locale from public.profiles where profiles.id = evidence.user_id))
-    from public.abuse_image_evidence as evidence where evidence.case_id = target_case_id);
+    from public.abuse_image_evidence as evidence where evidence.id = found.id);
 end;
 $$;
 
@@ -4476,6 +4517,7 @@ begin
       'canSee', can_see, 'status', picture.status,
       'flags', picture.flags, 'provider', picture.provider, 'attempts', picture.attempts,
       'checked_at', picture.checked_at,
+      'uploaderLocale', (select profiles.locale from public.profiles where profiles.id = picture.user_id),
       'story', (select jsonb_build_object('slug', stories.slug, 'title', stories.title)
                 from public.stories where stories.id = picture.story_id))
     where picture.id is not null);
@@ -4502,7 +4544,8 @@ begin
   return coalesce((
     select jsonb_agg(jsonb_build_object('authority_name', referrals.authority_name,
         'authority_reference', referrals.authority_reference, 'note', referrals.note,
-        'referred_at', referrals.referred_at, 'referred_by', profiles.handle) order by referrals.referred_at)
+        'referred_at', referrals.referred_at, 'referred_by', profiles.handle,
+        'is_police_report', referrals.is_police_report) order by referrals.referred_at)
     from public.safeguarding_referrals as referrals
     join public.profiles on profiles.id = referrals.user_id
     where referrals.case_id = target_case_id), '[]'::jsonb);
@@ -5053,6 +5096,7 @@ CREATE OR REPLACE FUNCTION "public"."admin_close_account_for_abuse_image"("targe
     AS $$
 declare
   target public.cases;
+  was_closed boolean;
 begin
   if not public.staff_may('safeguarding', 'act') or not public.staff_may('user_sanctions', 'act') then
     raise exception 'Only safeguarding staff can close the account.' using errcode = 'insufficient_privilege';
@@ -5067,7 +5111,10 @@ begin
      or char_length(account_message) > 4000 then
     raise exception 'Write the note and the message.' using errcode = 'check_violation';
   end if;
-  return public.close_account_for_abuse_image(target, note_text, account_message);
+  was_closed := public.close_account_for_abuse_image(target, note_text, account_message);
+  -- The notice leaves now when the police report is already logged (S1-E10-18).
+  perform public.release_abuse_image_notice(target.id);
+  return was_closed;
 end;
 $$;
 
@@ -6003,6 +6050,13 @@ begin
   end if;
   if chosen_action = 'public_note' and target.item_type not in ('story', 'chapter') then
     raise exception 'A public note goes on a story or a chapter only.' using errcode = 'check_violation';
+  end if;
+  -- Step 2b: a suspected abuse image goes through its own step, which holds the notice back until
+  -- the police report (S1-E10-18); deciding it here would tell the uploader at once.
+  if chosen_action <> 'no_action' and exists (
+      select 1 from public.abuse_image_evidence where abuse_image_evidence.case_id = target.id) then
+    raise exception 'Use "Sexual image of a minor" on this case.' using errcode = 'check_violation',
+      hint = 'use_abuse_image_step';
   end if;
   -- Step 3: "restrict" (QA-9) is for a story readers can still see, and not already restricted.
   if chosen_action = 'restrict' then
@@ -6959,6 +7013,81 @@ ALTER FUNCTION "public"."admin_growth_numbers"("range_days" integer) OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) IS 'The staff Metrics page''s growth graphs: members, works, classics, reads, active members and writers over time, totals only, for the owner and admins (GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.cases := public.abuse_image_case(target_case_id);
+  picture public.picture_checks;
+begin
+  -- A space's own hide isn't enough: moderate_item() replaces it with the team's.
+  if not exists (select 1 from public.moderated_items
+                 where moderated_items.item_type = 'picture' and moderated_items.item_id = target.item_id
+                   and moderated_items.restored_at is null and moderated_items.space_id is null) then
+    perform public.moderate_item('picture', target.item_id, target.user_id, 'hidden', target.id,
+      'Hidden at once: it may show someone under 18 in a sexual way.');
+  end if;
+  select * into picture from public.picture_checks where picture_checks.id = target.item_id;
+  return jsonb_build_object('pictureId', picture.id, 'bucket', picture.bucket, 'path', picture.path,
+    'hasHash', picture.file_sha256 is not null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") IS 'Hides a picture that may show a child in a sexual way at once, before the record is written (S1-E10-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_hold_abuse_image_notice"("target_case_id" "uuid", "police_name" "text", "police_reference" "text", "wait_until" "date") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  waiting public.abuse_image_notices;
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+begin
+  -- Step 1: the permission, and a notice that still waits.
+  if not public.staff_may('safeguarding', 'act') then
+    raise exception 'Only safeguarding staff can hold a notice.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into waiting from public.abuse_image_notices
+    where abuse_image_notices.case_id = target_case_id and abuse_image_notices.sent_at is null for update;
+  if waiting.id is null then
+    raise exception 'No notice waits on this case.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: a hold is only ever a recorded request with an end.
+  if wait_until is not null and (btrim(coalesce(police_name, '')) = '' or btrim(coalesce(police_reference, '')) = ''
+      or wait_until < today or wait_until > today + interval '6 months') then
+    raise exception 'Name the police, their reference and a day within six months.' using errcode = 'check_violation';
+  end if;
+  update public.abuse_image_notices set
+    police_hold_until = wait_until,
+    police_hold_name = case when wait_until is not null then btrim(police_name) end,
+    police_hold_reference = case when wait_until is not null then btrim(police_reference) end
+  where abuse_image_notices.id = waiting.id;
+  perform public.log_staff_action(
+    case when wait_until is null then 'safeguarding.notice_hold_ended' else 'safeguarding.notice_held' end,
+    'abuse_image_notices', waiting.id::text, waiting.user_id, null,
+    jsonb_build_object('until', waiting.police_hold_until, 'reference', waiting.police_hold_reference),
+    jsonb_build_object('until', wait_until, 'name', btrim(police_name), 'reference', btrim(police_reference)));
+  -- Step 3: with the hold gone the notice may be free to leave.
+  perform public.release_abuse_image_notice(target_case_id);
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_hold_abuse_image_notice"("target_case_id" "uuid", "police_name" "text", "police_reference" "text", "wait_until" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_hold_abuse_image_notice"("target_case_id" "uuid", "police_name" "text", "police_reference" "text", "wait_until" "date") IS 'Records a police request to wait before telling the uploader, with its reference and end date, or ends it (S1-E10-18).';
 
 
 
@@ -7938,7 +8067,7 @@ COMMENT ON FUNCTION "public"."admin_log_compliance_entry"("kind" "public"."compl
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text" DEFAULT NULL::"text", "note_text" "text" DEFAULT NULL::"text") RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text" DEFAULT NULL::"text", "note_text" "text" DEFAULT NULL::"text", "is_police_report" boolean DEFAULT false) RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -7953,22 +8082,26 @@ begin
   if btrim(coalesce(authority_name, '')) = '' then
     raise exception 'Name the authority.' using errcode = 'check_violation';
   end if;
-  insert into public.safeguarding_referrals (case_id, user_id, authority_name, authority_reference, note)
+  insert into public.safeguarding_referrals (case_id, user_id, authority_name, authority_reference, note, is_police_report)
   values (target.id, (select auth.uid()), btrim(authority_name), nullif(btrim(coalesce(authority_reference, '')), ''),
-          nullif(btrim(coalesce(note_text, '')), ''))
+          nullif(btrim(coalesce(note_text, '')), ''), coalesce(admin_log_referral.is_police_report, false))
   returning id into new_referral_id;
   perform public.log_staff_action('safeguarding.referred', 'safeguarding_referrals', new_referral_id::text, target.user_id,
     nullif(btrim(coalesce(note_text, '')), ''), null,
-    jsonb_build_object('case_id', target.id, 'authority_name', btrim(authority_name), 'authority_reference', authority_reference));
+    jsonb_build_object('case_id', target.id, 'authority_name', btrim(authority_name), 'authority_reference', authority_reference,
+      'is_police_report', coalesce(admin_log_referral.is_police_report, false)));
+  -- Once the police report is logged, a waiting notice about an abuse image may leave. Any other
+  -- referral changes nothing here: release_abuse_image_notice() reads the tick (S1-E10-18).
+  perform public.release_abuse_image_notice(target.id);
   return new_referral_id;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text", "is_police_report" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text") IS 'Safeguarding staff log a referral of a case to an authority; logged (S1-E10-10; DSA art. 18).';
+COMMENT ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text", "is_police_report" boolean) IS 'Safeguarding staff log a referral of a case to an authority, and tick the police report; logged (S1-E10-10, S1-E10-18; DSA art. 18).';
 
 
 
@@ -9640,17 +9773,84 @@ COMMENT ON FUNCTION "public"."admin_record_story_change"("story_row" "public"."s
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text", "police_description" "text" DEFAULT NULL::"text", "account_message" "text" DEFAULT NULL::"text") RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."admin_reject_abuse_image"("target_case_id" "uuid", "police_description" "text", "picture_message" "text", "account_message" "text", "note_text" "text", "hash_payload" "text" DEFAULT NULL::"text", "hash_signature" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.cases := public.abuse_image_case(target_case_id);
+  picture public.picture_checks;
+  earlier_status public.picture_status;
+  was_closed boolean;
+begin
+  -- Step 1: the words for the police, for the person and for the log.
+  if btrim(coalesce(police_description, '')) = '' or char_length(police_description) > 500 then
+    raise exception 'Describe the image for the police.' using errcode = 'check_violation',
+      hint = 'police_description_missing';
+  end if;
+  if btrim(coalesce(picture_message, '')) = '' or btrim(coalesce(account_message, '')) = ''
+     or btrim(coalesce(note_text, '')) = '' or char_length(picture_message) > 4000
+     or char_length(account_message) > 4000 then
+    raise exception 'Write the messages and the note.' using errcode = 'check_violation';
+  end if;
+  -- Step 2: the file's hash. While the picture check is off nothing kept it at upload, so the server
+  -- reads the file now; without a hash there is no record, and the file must not go.
+  select * into picture from public.picture_checks where picture_checks.id = target.item_id for update;
+  earlier_status := picture.status;
+  if picture.file_sha256 is null then
+    update public.picture_checks
+      set file_sha256 = public.signed_abuse_image_hash(picture.id, hash_payload, hash_signature)
+      where picture_checks.id = picture.id
+      returning * into picture;
+  end if;
+  if picture.file_sha256 is null then
+    raise exception 'The file could not be read, so there is no record yet.' using errcode = 'check_violation',
+      hint = 'file_hash_missing';
+  end if;
+  -- Step 3: to safeguarding, and the notice waits; before the decision, so its trigger tells the
+  -- reporters and leaves the uploader out.
+  update public.cases set is_safeguarding = true where cases.id = target.id returning * into target;
+  perform public.hold_abuse_image_notice(target, picture_message, null);
+  -- Step 4: the quick hide gives way to the removal, which the case decides.
+  update public.moderated_items
+    set restored_at = now(), restored_by_user_id = (select auth.uid()), restore_reason = 'Replaced by the removal.'
+    where moderated_items.item_type = 'picture' and moderated_items.item_id = target.item_id
+      and moderated_items.restored_at is null;
+  perform public.decide_case(target, 'remove', note_text, null, null, false);
+  perform public.log_staff_action('picture.rejected', 'picture_checks', picture.id::text, target.user_id,
+    note_text, jsonb_build_object('status', earlier_status),
+    jsonb_build_object('status', 'removed', 'reason', 'sexual_image_of_minor'));
+  -- Step 5: the evidence, after which the file goes, and the account closes at once.
+  perform public.record_abuse_image_evidence(picture, target, 'moderator', police_description, (select auth.uid()));
+  was_closed := public.close_account_for_abuse_image(target, note_text, account_message);
+  -- Step 6: a case whose police report was already logged has nothing to wait for.
+  perform public.release_abuse_image_notice(target.id);
+  return jsonb_build_object('accountClosed', was_closed,
+    'uploaderIsStaff', exists (select 1 from public.staff_roles where staff_roles.user_id = target.user_id));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_reject_abuse_image"("target_case_id" "uuid", "police_description" "text", "picture_message" "text", "account_message" "text", "note_text" "text", "hash_payload" "text", "hash_signature" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_reject_abuse_image"("target_case_id" "uuid", "police_description" "text", "picture_message" "text", "account_message" "text", "note_text" "text", "hash_payload" "text", "hash_signature" "text") IS 'Records and removes a suspected abuse image and closes the account; the uploader is told after the police report or 24 hours (S1-E10-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   target public.cases := public.picture_review_case(target_case_id);
-  is_minor boolean := reason_key = 'sexual_image_of_minor';
-  picture public.picture_checks;
+  earlier_status public.picture_status;
 begin
-  -- Step 1: a known reason, a message for the person and a note for staff; for a minor, the
-  -- words for the police and the account message too.
+  -- Step 1: a known reason, a message for the person and a note for staff.
+  if reason_key = 'sexual_image_of_minor' then
+    raise exception 'Use the step for a sexual image of a minor.' using errcode = 'check_violation',
+      hint = 'use_abuse_image_step';
+  end if;
   if not exists (select 1 from public.settings, jsonb_array_elements_text(settings.value) as allowed(reason)
                  where settings.key = 'picture_reject_reasons' and allowed.reason = reason_key) then
     raise exception 'Choose what the picture shows.' using errcode = 'check_violation';
@@ -9659,38 +9859,26 @@ begin
      or char_length(message_to_person) > 4000 then
     raise exception 'Write the message and the note.' using errcode = 'check_violation';
   end if;
-  if is_minor and (btrim(coalesce(police_description, '')) = '' or char_length(police_description) > 500
-                   or btrim(coalesce(account_message, '')) = '' or char_length(account_message) > 4000) then
-    raise exception 'Describe the image for the police.' using errcode = 'check_violation',
-      hint = 'police_description_missing';
-  end if;
   -- Step 2: the statement first, so the case's notification links it when the case is decided.
-  perform public.issue_statement_of_reasons(target.user_id, 'remove',
-    case when is_minor then 'law' else 'terms' end::public.statement_ground,
-    case when is_minor then 'child_sexual_content' else 'picture_check' end, message_to_person,
+  perform public.issue_statement_of_reasons(target.user_id, 'remove', 'terms', 'picture_check', message_to_person,
     jsonb_build_object('case_id', target.id, 'item_type', 'picture', 'item_id', target.item_id,
       'automated_detection', target.source = 'picture_check'));
   -- Step 3: remove it through the case (moderate_item, the decision trigger, notifications, audit).
+  -- The log keeps the status the picture really had: a reported one was on show, not held.
+  select picture_checks.status into earlier_status from public.picture_checks where picture_checks.id = target.item_id;
   perform public.decide_case(target, 'remove', note_text, message_to_person, null, false);
   perform public.log_staff_action('picture.rejected', 'picture_checks', target.item_id::text, target.user_id,
-    note_text, jsonb_build_object('status', 'held'), jsonb_build_object('status', 'removed', 'reason', reason_key));
-  if not is_minor then
-    return true;
-  end if;
-  -- Step 4 (a minor): the evidence, the file deleted, the case to safeguarding, the account closed.
-  select * into picture from public.picture_checks where id = target.item_id;
-  perform public.record_abuse_image_evidence(picture, target, 'moderator', police_description, (select auth.uid()));
-  update public.cases set is_safeguarding = true where id = target.id;
-  perform public.close_account_for_abuse_image(target, note_text, account_message);
+    note_text, jsonb_build_object('status', earlier_status),
+    jsonb_build_object('status', 'removed', 'reason', reason_key));
   return true;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text", "police_description" "text", "account_message" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text", "police_description" "text", "account_message" "text") IS 'Staff: rejects a waiting picture with a reason; for a sexual image of a minor also keeps the evidence, deletes the file and closes the account (ADMIN-2e1b, ADMIN-2e2b).';
+COMMENT ON FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text") IS 'Rejects a waiting picture with a statement of reasons; a sexual image of a minor has its own step (ADMIN-2 part e1b, S1-E10-18).';
 
 
 
@@ -17635,8 +17823,11 @@ declare
   reason_tier public.report_reason_tiers;
   open_case public.cases;
   new_deadline timestamptz;
+  own_rank integer;
+  is_graver boolean;
 begin
   select * into reason_tier from public.report_reason_tiers where reason = new_report.reason;
+  own_rank := public.tier_rank(reason_tier.tier);
   -- Step 0 (PICTURES-LIVE): no check runs before a picture shows, so a report about a picture is
   -- looked at the same day at the latest, whatever reason the reporter picked.
   if new_report.item_type = 'picture' and public.tier_rank(reason_tier.tier) > public.tier_rank('same_day') then
@@ -17657,14 +17848,20 @@ begin
     returning * into open_case;
     return open_case.id;
   end if;
-  -- Step 2: join the open case; the more urgent tier and the earliest deadline win.
+  -- Step 2: join the open case; the more urgent tier and the earliest deadline win. The reason shown
+  -- first is the graver one by its own tier: every picture case is same-day already, so comparing with
+  -- the case's tier would leave "spam" on top of a report about a child (S1-E10-20).
+  is_graver := open_case.top_reason is null
+    or (reason_tier.is_safeguarding and not open_case.is_safeguarding)
+    or own_rank < (select public.tier_rank(tiers.tier) from public.report_reason_tiers as tiers
+                   where tiers.reason = open_case.top_reason);
   new_deadline := open_case.received_at + make_interval(hours => public.tier_hours(reason_tier.tier));
   update public.cases set
     report_count = report_count + 1,
     reporter_under_18 = reporter_under_18 or new_report.reporter_age_band in ('under_13', '13_to_15', '16_to_17'),
     is_safeguarding = is_safeguarding or reason_tier.is_safeguarding,
     tier = case when public.tier_rank(reason_tier.tier) < public.tier_rank(tier) then reason_tier.tier else tier end,
-    top_reason = case when public.tier_rank(reason_tier.tier) < public.tier_rank(tier) then new_report.reason else top_reason end,
+    top_reason = case when is_graver then new_report.reason else top_reason end,
     deadline_at = least(deadline_at, new_deadline)
   where id = open_case.id;
   return open_case.id;
@@ -24689,13 +24886,12 @@ CREATE OR REPLACE FUNCTION "public"."close_account_for_abuse_image"("found_case"
     AS $$
 begin
   if exists (select 1 from public.staff_roles where staff_roles.user_id = found_case.user_id)
-     or (public.active_sanction(found_case.user_id, 'ban')).id is not null then
+     or (public.active_sanction(found_case.user_id, 'ban')).id is not null
+     or not public.staff_may('user_sanctions', 'act') then
     return false;
   end if;
   perform public.admin_apply_sanction(found_case.user_id, 'ban', null, found_case.id, note_text, null);
-  perform public.issue_statement_of_reasons(found_case.user_id, 'ban', 'law', 'child_sexual_content',
-    account_message, jsonb_build_object('case_id', found_case.id, 'item_type', 'profile',
-      'item_id', found_case.user_id, 'automated_detection', false));
+  perform public.hold_abuse_image_notice(found_case, null, account_message);
   return true;
 end;
 $$;
@@ -28392,6 +28588,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     AS $$
   values
     ('abuse_image_evidence', false, 'evidence kept for the police about a suspected child abuse image; handing it out could harm an investigation (GDPR art. 23; lawyer to check)'),
+    ('abuse_image_notices', false, 'a notice that waits until the police report about a suspected child abuse image is logged; naming it before then could harm an investigation (GDPR art. 23; lawyer to check), and once it leaves the person has it as a statement of reasons, which is included'),
     ('account_staff_notes', false, 'staff notes can name other people (a reporter, a linked account) or a safeguarding concern, so they are not in the automatic file; when the person asks for their data, staff copy the notes in by hand after taking out other people''s details (GDPR art. 15(4) and art. 23; lawyer to check)'),
     ('audit_log', false, 'the record of what staff did; the changes it records about the person are in the groups below'),
     ('brand_assets', false, 'user_id is the staff member who chose a logo, not data about their account'),
@@ -35103,6 +35300,28 @@ COMMENT ON FUNCTION "public"."historical_document_text_version"() IS 'Internal: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."hold_abuse_image_notice"("found_case" "public"."cases", "picture_words" "text", "account_words" "text") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  insert into public.abuse_image_notices (user_id, case_id, picture_message, account_message)
+  values (found_case.user_id, found_case.id, nullif(btrim(picture_words), ''), nullif(btrim(account_words), ''))
+  on conflict (case_id) do update set
+    picture_message = coalesce(excluded.picture_message, abuse_image_notices.picture_message),
+    account_message = coalesce(excluded.account_message, abuse_image_notices.account_message),
+    -- A notice that already left starts a new wait for the new words.
+    due_at = case when abuse_image_notices.sent_at is null then abuse_image_notices.due_at else excluded.due_at end,
+    sent_at = null;
+$$;
+
+
+ALTER FUNCTION "public"."hold_abuse_image_notice"("found_case" "public"."cases", "picture_words" "text", "account_words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."hold_abuse_image_notice"("found_case" "public"."cases", "picture_words" "text", "account_words" "text") IS 'Internal: puts words in the notice that waits for the police report (S1-E10-18).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."home_comment_can_show"("target_comment" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -35999,6 +36218,23 @@ ALTER FUNCTION "public"."is_premium_writer"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium features: today that is Pro (PREMIUM-1, OPEN-SIGNUP).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_reported_to_police"("target_case_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.safeguarding_referrals
+                 where safeguarding_referrals.case_id = target_case_id
+                   and safeguarding_referrals.is_police_report);
+$$;
+
+
+ALTER FUNCTION "public"."is_reported_to_police"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_reported_to_police"("target_case_id" "uuid") IS 'True when a referral on the case is ticked as the police report (S1-E10-18). For database functions only.';
 
 
 
@@ -46504,10 +46740,13 @@ begin
   if new.status = 'decided' and old.status is distinct from 'decided' then
     -- Step 1: the owner, with the newest statement stored with the case. A removal order that
     -- forbids telling the uploader (TCO art. 11(3); S1-E10-09) leaves them with no statement and
-    -- no notification.
+    -- no notification. A picture removed as a sexual image of a minor tells them later: the notice
+    -- waits for the police report (abuse_image_notices, S1-E10-18).
     select statements_of_reasons.id into statement_id from public.statements_of_reasons
     where statements_of_reasons.case_id = new.id order by statements_of_reasons.issued_at desc limit 1;
-    if not (new.source = 'authority_order' and new.decision <> 'no_action' and statement_id is null) then
+    if not (new.source = 'authority_order' and new.decision <> 'no_action' and statement_id is null)
+       and not exists (select 1 from public.abuse_image_notices
+                       where abuse_image_notices.case_id = new.id and abuse_image_notices.picture_message is not null) then
       perform public.notify(new.user_id, 'moderation_decision', null,
         jsonb_build_object('case_id', new.id, 'decision', new.decision, 'statement_id', statement_id));
     end if;
@@ -53586,6 +53825,88 @@ COMMENT ON FUNCTION "public"."relationship_json"("link" "public"."story_characte
 
 
 
+CREATE OR REPLACE FUNCTION "public"."release_abuse_image_notice"("target_case_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  waiting public.abuse_image_notices;
+  found_case public.cases;
+  statement_id uuid;
+begin
+  -- Step 1: a notice that waits, locked so two callers never send it twice.
+  select * into waiting from public.abuse_image_notices
+    where abuse_image_notices.case_id = target_case_id and abuse_image_notices.sent_at is null for update;
+  if waiting.id is null then
+    return false;
+  end if;
+  -- Step 2: the police may ask us to wait; without that, their report or 24 hours lets it go.
+  if waiting.police_hold_until >= (now() at time zone 'Europe/Bucharest')::date then
+    return false;
+  end if;
+  if waiting.due_at > now() and not public.is_reported_to_police(target_case_id) then
+    return false;
+  end if;
+  -- Step 3: the statement and its notification for the picture. Neither says the police were told.
+  select * into found_case from public.cases where cases.id = target_case_id;
+  if waiting.picture_message is not null then
+    statement_id := public.issue_statement_of_reasons(waiting.user_id, 'remove', 'law', 'child_sexual_content',
+      waiting.picture_message, jsonb_build_object('case_id', found_case.id, 'item_type', 'picture',
+        'item_id', found_case.item_id, 'automated_detection', found_case.source = 'picture_check'));
+    perform public.notify(waiting.user_id, 'moderation_decision', null,
+      jsonb_build_object('case_id', found_case.id, 'decision', 'remove', 'statement_id', statement_id));
+  end if;
+  -- Step 4: the same for the closed account.
+  if waiting.account_message is not null then
+    statement_id := public.issue_statement_of_reasons(waiting.user_id, 'ban', 'law', 'child_sexual_content',
+      waiting.account_message, jsonb_build_object('case_id', found_case.id, 'item_type', 'profile',
+        'item_id', waiting.user_id, 'automated_detection', false));
+    perform public.notify(waiting.user_id, 'moderation_decision', null,
+      jsonb_build_object('case_id', found_case.id, 'decision', 'ban', 'statement_id', statement_id));
+  end if;
+  -- Step 5: sent; the words live in the statements now.
+  update public.abuse_image_notices set picture_message = null, account_message = null, sent_at = now()
+    where abuse_image_notices.id = waiting.id;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."release_abuse_image_notice"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."release_abuse_image_notice"("target_case_id" "uuid") IS 'Internal: sends the notice about a suspected abuse image once the police report is logged or 24 hours passed, unless the police asked to wait (S1-E10-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."release_due_abuse_image_notices"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  waiting_case_id uuid;
+  sent_count integer := 0;
+begin
+  for waiting_case_id in
+    select abuse_image_notices.case_id from public.abuse_image_notices
+    where abuse_image_notices.sent_at is null and abuse_image_notices.due_at <= now()
+  loop
+    if public.release_abuse_image_notice(waiting_case_id) then
+      sent_count := sent_count + 1;
+    end if;
+  end loop;
+  return sent_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."release_due_abuse_image_notices"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."release_due_abuse_image_notices"() IS 'Job: sends the abuse image notices whose 24 hours have passed (S1-E10-18).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."release_series_book"("target_series_id" "uuid", "leaving_story_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -54566,9 +54887,11 @@ begin
     raise exception 'Staff accounts act on the staff site, not here.'
       using errcode = 'insufficient_privilege', hint = 'staff_account';
   end if;
-  -- Step 1b: a paused reporter waits (S1-E10-06, Q83).
+  -- Step 1b: a paused reporter waits (S1-E10-06, Q83), except where someone may be in danger: those
+  -- four reasons always get through (S1-E10-20; DSA arts 16 and 18). The hourly limit still counts.
   pause := public.active_sanction(reporter_id, 'reporting_pause');
-  if pause.id is not null then
+  if pause.id is not null
+     and reason not in ('child_sexual_content', 'threat_to_minor', 'self_harm', 'terrorism') then
     raise exception 'Your reporting is paused until %.', pause.ends_at using errcode = 'object_not_in_prerequisite_state';
   end if;
   -- Step 2: the item, and whose it is; never one's own.
@@ -54576,10 +54899,18 @@ begin
   if item.owner_user_id = reporter_id then
     raise exception 'You can''t report your own %.', item_type using errcode = 'check_violation';
   end if;
-  -- Step 3: the same report twice within a day gives the same reference.
+  -- Step 3: the same report twice within a day gives the same reference. Another reason or new words
+  -- are new information, so they are saved and reach the case (S1-E10-20).
   select * into existing from public.reports
     where reports.user_id = reporter_id and reports.item_type = report_item.item_type
       and reports.item_id = item.item_id and reports.created_at > now() - interval '24 hours'
+      and reports.reason = report_item.reason
+      and coalesce(reports.details, '') = coalesce(btrim(report_item.details), '')
+      and coalesce(reports.copy_source_title, '') = coalesce(btrim(copy ->> 'sourceTitle'), '')
+      and coalesce(reports.copy_source_author, '') = coalesce(btrim(copy ->> 'sourceAuthor'), '')
+      and coalesce(reports.copy_source_reference, '') = coalesce(btrim(copy ->> 'sourceReference'), '')
+      and coalesce(reports.copy_source_passage, '') = coalesce(btrim(copy ->> 'sourcePassage'), '')
+      and coalesce(reports.reported_passage, '') = coalesce(btrim(copy ->> 'reportedPassage'), '')
     order by reports.created_at desc limit 1;
   if existing.id is not null then
     return query select existing.reference, existing.created_at;
@@ -54977,6 +55308,50 @@ ALTER FUNCTION "public"."reportable_item_summary"("item_type" "public"."reportab
 
 
 COMMENT ON FUNCTION "public"."reportable_item_summary"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'A few words saying what was reported, one branch per reportable_type (shared contract, S1-E10-01; comment S1-E6-01; picture S1-E10-05, GAPS-6).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") RETURNS TABLE("picture_id" "uuid", "picture_kind" "public"."picture_kind")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  item record;
+begin
+  -- Step 1: the item, by the same rules as reporting it.
+  if (select auth.uid()) is null or item_type not in ('story', 'profile', 'space', 'forum_post') then
+    return;
+  end if;
+  begin
+    select * into item from public.reportable_item_owner(item_type, item_reference);
+  exception when check_violation then
+    return;
+  end;
+  -- Step 2: its uploaded pictures that show right now, the caller's own left out.
+  return query
+    select pictures.id, pictures.kind from public.picture_checks as pictures
+    where pictures.user_id <> (select auth.uid())
+      and public.picture_is_visible(pictures.bucket, pictures.path)
+      and case item_type
+        when 'story' then exists (select 1 from public.stories where stories.id = item.item_id
+          and pictures.bucket = 'covers' and pictures.path in (stories.cover_tall_path, stories.cover_square_path))
+        when 'profile' then exists (select 1 from public.profiles where profiles.id = item.item_id
+          and profiles.avatar_picture_id = pictures.id)
+        when 'space' then exists (select 1 from public.spaces where spaces.id = item.item_id
+          and pictures.id in (spaces.banner_picture_id, spaces.logo_picture_id))
+        -- A forum post shows its writer's signature picture (S1-E8-08).
+        else exists (select 1 from public.profiles where profiles.id = item.owner_user_id
+          and profiles.signature_picture_id = pictures.id)
+      end
+    order by pictures.kind;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") IS 'The uploaded pictures on a story, profile, space or forum post that the caller sees, for the report dialog (S1-E10-20).';
 
 
 
@@ -63345,6 +63720,40 @@ COMMENT ON FUNCTION "public"."signature_picture_file_may_go"("object_name" "text
 
 
 
+CREATE OR REPLACE FUNCTION "public"."signed_abuse_image_hash"("target_picture_id" "uuid", "payload" "text", "signature" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  secret text;
+  answer jsonb;
+begin
+  -- Step 1: the signature, before anything in the payload is read.
+  select decrypted_secret into secret from vault.decrypted_secrets where name = 'signup_context_secret';
+  if coalesce(secret, '') = '' or payload is null or signature is null
+     or encode(extensions.hmac(payload, secret, 'sha256'), 'hex') <> lower(signature) then
+    return null;
+  end if;
+  -- Step 2: made for this picture, just now, with a hash in the right shape.
+  answer := payload::jsonb;
+  if answer ->> 'purpose' is distinct from 'abuse_image'
+     or answer ->> 'pictureId' is distinct from target_picture_id::text
+     or coalesce((answer ->> 'issuedAt')::bigint, 0) < extract(epoch from now())::bigint - 600
+     or coalesce(answer ->> 'fileSha256', '') !~ '^[0-9a-f]{64}$' then
+    return null;
+  end if;
+  return answer ->> 'fileSha256';
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."signed_abuse_image_hash"("target_picture_id" "uuid", "payload" "text", "signature" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."signed_abuse_image_hash"("target_picture_id" "uuid", "payload" "text", "signature" "text") IS 'Internal: the hash of a suspected abuse image from a payload our server signed for that picture in the last ten minutes, else null (S1-E10-18).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."signed_up_reader_count"("for_day" "date") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -65294,17 +65703,26 @@ begin
       using errcode = 'insufficient_privilege';
   end if;
 
-  -- Step 2: moderation: reports waiting for a decision, those past their deadline, the
+  -- Step 2: moderation: reports waiting for a decision (a picture someone reported included), the
+  -- public notices nobody matched to an item yet, those past their deadline, the
   -- pictures waiting for a reviewer and the removal orders still open (the same cases admin_pictures_to_check() lists, counted
   -- here without opening any file).
   if public.staff_may('moderation', 'view') then
     numbers := numbers || jsonb_build_object('moderation', jsonb_build_object(
       'waiting', (select count(*) from public.cases
-        where cases.status = 'open' and cases.item_type <> 'picture'
-          and (not cases.is_safeguarding or may_see_safeguarding)),
+        where cases.status = 'open' and (cases.item_type <> 'picture' or cases.is_safeguarding
+               or cases.source not in ('picture_review', 'picture_check'))
+          and (not cases.is_safeguarding or may_see_safeguarding))
+        + (select count(*) from public.today_notice_items()),
       'overdue', (select count(*) from public.cases
-        where cases.status = 'open' and cases.item_type <> 'picture' and cases.deadline_at < now()
-          and (not cases.is_safeguarding or may_see_safeguarding)),
+        where cases.status = 'open' and (cases.item_type <> 'picture' or cases.is_safeguarding
+               or cases.source not in ('picture_review', 'picture_check')) and cases.deadline_at < now()
+          and (not cases.is_safeguarding or may_see_safeguarding))
+        + (select count(*) from public.today_notice_items() as notices where notices.deadline_at < now()),
+      -- Only how many, never which: someone who can't open these cases can still fetch a person who
+      -- can (S1-E10-20). Zero for safeguarding staff, who see the cases themselves.
+      'safeguardingWaiting', (select count(*) from public.cases
+        where cases.status = 'open' and cases.is_safeguarding and not may_see_safeguarding),
       'pictures', (select count(*) from public.cases
         join public.picture_checks as picture on picture.id = cases.item_id
         where cases.item_type = 'picture' and cases.status = 'open' and not cases.is_safeguarding
@@ -65556,6 +65974,44 @@ ALTER FUNCTION "public"."staff_opened_recently"("opening" "text", "item_type" "t
 
 
 COMMENT ON FUNCTION "public"."staff_opened_recently"("opening" "text", "item_type" "text", "item_id" "uuid") IS 'Internal: true when the caller logged opening this item in the last five minutes (S1-E2-25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_permission_gaps"() RETURNS "public"."staff_permission"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  has_safeguarding boolean;
+  has_picture_review boolean;
+begin
+  if not public.staff_may('roles', 'view') then
+    raise exception 'Only an owner or admin can see the staff list.' using errcode = 'insufficient_privilege';
+  end if;
+  has_safeguarding := exists (
+    select 1 from public.staff_permissions
+    join public.staff_roles on staff_roles.user_id = staff_permissions.user_id
+    join public.staff_role_areas on staff_role_areas.role = staff_roles.role
+      and staff_role_areas.area = 'safeguarding' and staff_role_areas.access = 'act'
+    join public.profiles on profiles.id = staff_permissions.user_id and profiles.deleted_at is null
+    where staff_permissions.permission = 'safeguarding');
+  has_picture_review := exists (
+    select 1 from public.staff_permissions
+    join public.staff_roles on staff_roles.user_id = staff_permissions.user_id
+    join public.profiles on profiles.id = staff_permissions.user_id and profiles.deleted_at is null
+    where staff_permissions.permission = 'picture_review'
+      and public.is_picture_reviewer(staff_permissions.user_id));
+  return array_remove(array[
+    case when not has_safeguarding then 'safeguarding'::public.staff_permission end,
+    case when not has_picture_review then 'picture_review'::public.staff_permission end], null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."staff_permission_gaps"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_permission_gaps"() IS 'Which of safeguarding and picture review nobody on the team holds, for the warning on Roles (S1-E10-20).';
 
 
 
@@ -71533,7 +71989,9 @@ CREATE OR REPLACE FUNCTION "public"."today_moderation_items"() RETURNS TABLE("ki
     AS $$
   -- Step 1: open cases and held pictures, the same rows the queue and staff_dashboard() count.
   select
-    case when cases.item_type = 'picture' then 'picture' else 'case' end,
+    -- A reported picture opens as a case: Pictures to check lists only what the check held (S1-E10-18).
+    case when cases.item_type = 'picture' and not cases.is_safeguarding
+           and cases.source in ('picture_review', 'picture_check') then 'picture' else 'case' end,
     cases.id::text,
     cases.reference,
     public.reportable_item_summary(cases.item_type, cases.item_id),
@@ -71556,7 +72014,19 @@ CREATE OR REPLACE FUNCTION "public"."today_moderation_items"() RETURNS TABLE("ki
     threads.last_message_at, 'open', false
   from public.moderator_mail_threads as threads
   where threads.status = 'open'
-    and (threads.assigned_to_user_id is null or threads.assigned_to_user_id = auth.uid());
+    and (threads.assigned_to_user_id is null or threads.assigned_to_user_id = auth.uid())
+  union all
+  -- Step 3: public notices nobody matched to an item yet (S1-E10-20).
+  select * from public.today_notice_items()
+  union all
+  -- Step 4: abuse images whose police report isn't logged yet, for safeguarding staff (S1-E10-18).
+  -- The deadline is 24 hours: past it the notice to the uploader has left anyway, so the row turns
+  -- to the warning colour until someone logs the report.
+  select 'police_report', evidence.case_id::text, evidence.case_reference, null,
+    evidence.reported_at + interval '24 hours', evidence.reported_at, 'open', false
+  from public.abuse_image_evidence as evidence
+  where evidence.case_id is not null and public.staff_may('safeguarding', 'act')
+    and not public.is_reported_to_police(evidence.case_id);
 $$;
 
 
@@ -71564,6 +72034,26 @@ ALTER FUNCTION "public"."today_moderation_items"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."today_moderation_items"() IS 'Internal: the moderation rows of the Today list (cases, pictures, removal orders, mail); S1-E11-44.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."today_notice_items"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "deadline_at" timestamp with time zone, "waiting_since" timestamp with time zone, "action" "text", "is_removal_order" boolean)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select 'notice', notices.id::text, notices.reference, left(notices.content_url, 200),
+    notices.received_at + case when notices.kind = 'removal_order' then interval '1 hour'
+      else make_interval(hours => public.tier_hours('same_day')) end,
+    notices.received_at, 'open', notices.kind = 'removal_order'
+  from public.public_notices as notices
+  where notices.case_id is null and notices.closed_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."today_notice_items"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."today_notice_items"() IS 'Internal: public notices nobody matched yet, with a same-day deadline, for Today and the numbers (S1-E10-20).';
 
 
 
@@ -75886,6 +76376,34 @@ COMMENT ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."abuse_image_notices" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "case_id" "uuid" NOT NULL,
+    "picture_message" "text",
+    "account_message" "text",
+    "due_at" timestamp with time zone DEFAULT ("now"() + '24:00:00'::interval) NOT NULL,
+    "police_hold_until" "date",
+    "police_hold_name" "text",
+    "police_hold_reference" "text",
+    "sent_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "abuse_image_notices_hold_fields_go_together" CHECK (((("police_hold_until" IS NULL) = ("police_hold_name" IS NULL)) AND (("police_hold_until" IS NULL) = ("police_hold_reference" IS NULL)))),
+    CONSTRAINT "abuse_image_notices_hold_lengths" CHECK ((("char_length"(COALESCE("police_hold_name", ''::"text")) <= 200) AND ("char_length"(COALESCE("police_hold_reference", ''::"text")) <= 200))),
+    CONSTRAINT "abuse_image_notices_message_lengths" CHECK ((("char_length"(COALESCE("picture_message", ''::"text")) <= 4000) AND ("char_length"(COALESCE("account_message", ''::"text")) <= 4000))),
+    CONSTRAINT "abuse_image_notices_waits_or_sent" CHECK ((("sent_at" IS NULL) = (("picture_message" IS NOT NULL) OR ("account_message" IS NOT NULL))))
+);
+
+
+ALTER TABLE "public"."abuse_image_notices" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."abuse_image_notices" IS 'kind: staff
+What an uploader will be told about a suspected abuse image, waiting for the police report or 24 hours; the words are emptied once sent. Never shown to the uploader before that (S1-E10-18; DSA art. 17).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."account_deletions" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -78973,6 +79491,7 @@ CREATE TABLE IF NOT EXISTS "public"."safeguarding_referrals" (
     "referred_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "is_police_report" boolean DEFAULT false NOT NULL,
     CONSTRAINT "safeguarding_referrals_authority_is_named" CHECK ((("btrim"("authority_name") <> ''::"text") AND ("char_length"("authority_name") <= 200))),
     CONSTRAINT "safeguarding_referrals_note_length" CHECK ((("note" IS NULL) OR ("char_length"("note") <= 4000))),
     CONSTRAINT "safeguarding_referrals_reference_length" CHECK ((("authority_reference" IS NULL) OR ("char_length"("authority_reference") <= 200)))
@@ -78984,6 +79503,10 @@ ALTER TABLE "public"."safeguarding_referrals" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."safeguarding_referrals" IS 'kind: staff
 Each referral of a safeguarding case to the police or a prosecutor (S1-E10-10; DSA art. 18). Append-only; kept 3 years after the case closes.';
+
+
+
+COMMENT ON COLUMN "public"."safeguarding_referrals"."is_police_report" IS 'True when the staff member ticked "This is the police report": it lets a waiting abuse image notice leave (S1-E10-18).';
 
 
 
@@ -80284,6 +80807,16 @@ The prompt of the week on the Writers'' hub: staff-written words in Romanian and
 
 ALTER TABLE ONLY "public"."abuse_image_evidence"
     ADD CONSTRAINT "abuse_image_evidence_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_notices"
+    ADD CONSTRAINT "abuse_image_notices_case_id_key" UNIQUE ("case_id");
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_notices"
+    ADD CONSTRAINT "abuse_image_notices_pkey" PRIMARY KEY ("id");
 
 
 
@@ -82104,6 +82637,14 @@ CREATE INDEX "abuse_image_evidence_user_id_idx" ON "public"."abuse_image_evidenc
 
 
 
+CREATE INDEX "abuse_image_notices_user_id_idx" ON "public"."abuse_image_notices" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "abuse_image_notices_waiting_idx" ON "public"."abuse_image_notices" USING "btree" ("due_at") WHERE ("sent_at" IS NULL);
+
+
+
 CREATE INDEX "account_deletions_due" ON "public"."account_deletions" USING "btree" ("delete_after") WHERE (("cancelled_at" IS NULL) AND ("completed_at" IS NULL));
 
 
@@ -83724,6 +84265,14 @@ CREATE OR REPLACE TRIGGER "abuse_image_evidence_set_updated_at" BEFORE UPDATE ON
 
 
 
+CREATE OR REPLACE TRIGGER "abuse_image_notices_refuse_user_id_change" BEFORE UPDATE ON "public"."abuse_image_notices" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "abuse_image_notices_set_updated_at" BEFORE UPDATE ON "public"."abuse_image_notices" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "account_deletions_refuse_user_id_change" BEFORE UPDATE ON "public"."account_deletions" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
 
 
@@ -85237,6 +85786,16 @@ ALTER TABLE ONLY "public"."abuse_image_evidence"
 
 ALTER TABLE ONLY "public"."abuse_image_evidence"
     ADD CONSTRAINT "abuse_image_evidence_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE RESTRICT;
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_notices"
+    ADD CONSTRAINT "abuse_image_notices_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_notices"
+    ADD CONSTRAINT "abuse_image_notices_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -87633,6 +88192,13 @@ ALTER TABLE "public"."abuse_image_evidence" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "abuse_image_evidence_select_safeguarding" ON "public"."abuse_image_evidence" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('safeguarding'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+ALTER TABLE "public"."abuse_image_notices" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "abuse_image_notices_select_safeguarding" ON "public"."abuse_image_notices" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('safeguarding'::"text", 'view'::"text") AS "staff_may"));
 
 
 
@@ -90163,6 +90729,15 @@ GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "authenticated";
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."cases" TO "service_role";
+GRANT SELECT ON TABLE "public"."cases" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."abuse_image_case"("target_case_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") TO "authenticated";
 
@@ -90265,11 +90840,6 @@ GRANT ALL ON FUNCTION "public"."add_character_field"("story_slug" "text", "field
 
 REVOKE ALL ON FUNCTION "public"."add_character_relationship"("from_character_id" "uuid", "to_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."add_character_relationship"("from_character_id" "uuid", "to_character_id" "uuid", "relationship_kind" "text", "custom_label" "text", "note" "text", "reverse_label" "text", "cousin_degree" integer, "cousin_removed" integer) TO "authenticated";
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."cases" TO "service_role";
-GRANT SELECT ON TABLE "public"."cases" TO "authenticated";
 
 
 
@@ -90829,6 +91399,16 @@ GRANT ALL ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) TO "
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_hide_abuse_image"("target_case_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_hold_abuse_image_notice"("target_case_id" "uuid", "police_name" "text", "police_reference" "text", "wait_until" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_hold_abuse_image_notice"("target_case_id" "uuid", "police_name" "text", "police_reference" "text", "wait_until" "date") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_home_comment_candidates"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_home_comment_candidates"() TO "authenticated";
 
@@ -90959,8 +91539,8 @@ GRANT ALL ON FUNCTION "public"."admin_log_compliance_entry"("kind" "public"."com
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text", "is_police_report" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "authority_name" "text", "authority_reference" "text", "note_text" "text", "is_police_report" boolean) TO "authenticated";
 
 
 
@@ -91180,8 +91760,13 @@ REVOKE ALL ON FUNCTION "public"."admin_record_story_change"("story_row" "public"
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text", "police_description" "text", "account_message" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text", "police_description" "text", "account_message" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_reject_abuse_image"("target_case_id" "uuid", "police_description" "text", "picture_message" "text", "account_message" "text", "note_text" "text", "hash_payload" "text", "hash_signature" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_reject_abuse_image"("target_case_id" "uuid", "police_description" "text", "picture_message" "text", "account_message" "text", "note_text" "text", "hash_payload" "text", "hash_signature" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_reject_picture"("target_case_id" "uuid", "reason_key" "text", "message_to_person" "text", "note_text" "text") TO "authenticated";
 
 
 
@@ -94470,6 +95055,10 @@ REVOKE ALL ON FUNCTION "public"."historical_document_text_version"() FROM PUBLIC
 
 
 
+REVOKE ALL ON FUNCTION "public"."hold_abuse_image_notice"("found_case" "public"."cases", "picture_words" "text", "account_words" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."home_comment_can_show"("target_comment" "uuid") FROM PUBLIC;
 
 
@@ -94618,6 +95207,10 @@ REVOKE ALL ON FUNCTION "public"."is_premium_reader"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."is_premium_writer"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_reported_to_police"("target_case_id" "uuid") FROM PUBLIC;
 
 
 
@@ -97086,6 +97679,14 @@ REVOKE ALL ON FUNCTION "public"."relationship_json"("link" "public"."story_chara
 
 
 
+REVOKE ALL ON FUNCTION "public"."release_abuse_image_notice"("target_case_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."release_due_abuse_image_notices"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."release_series_book"("target_series_id" "uuid", "leaving_story_id" "uuid") FROM PUBLIC;
 
 
@@ -97234,6 +97835,11 @@ REVOKE ALL ON FUNCTION "public"."reportable_item_owner"("item_type" "public"."re
 
 
 REVOKE ALL ON FUNCTION "public"."reportable_item_summary"("item_type" "public"."reportable_type", "item_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") TO "authenticated";
 
 
 
@@ -98303,6 +98909,10 @@ GRANT ALL ON FUNCTION "public"."signature_picture_file_may_go"("object_name" "te
 
 
 
+REVOKE ALL ON FUNCTION "public"."signed_abuse_image_hash"("target_picture_id" "uuid", "payload" "text", "signature" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") FROM PUBLIC;
 
 
@@ -98617,6 +99227,11 @@ GRANT ALL ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access"
 
 
 REVOKE ALL ON FUNCTION "public"."staff_opened_recently"("opening" "text", "item_type" "text", "item_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_permission_gaps"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."staff_permission_gaps"() TO "authenticated";
 
 
 
@@ -99423,6 +100038,10 @@ REVOKE ALL ON FUNCTION "public"."today_moderation_items"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."today_notice_items"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."today_people_items"() FROM PUBLIC;
 
 
@@ -99876,6 +100495,11 @@ GRANT ALL ON FUNCTION "public"."written_language_for"("code" "text") TO "authent
 REVOKE ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "anon";
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."abuse_image_notices" TO "service_role";
+GRANT SELECT ON TABLE "public"."abuse_image_notices" TO "authenticated";
 
 
 

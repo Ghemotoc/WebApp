@@ -5,7 +5,9 @@
  *
  * It shows the facts as label rows (the source, the times, the file's SHA-256 fingerprint,
  * whether a scrambled IP is kept and the description for the police), never the scrambled IP
- * itself: that goes to the police in the evidence pack. The actions are in EvidenceActions.
+ * itself: that goes to the police in the evidence pack. Above them, "Report to the police today"
+ * and what the uploader's notice waits for (PoliceReportStep, S1-E10-18). The actions are in
+ * EvidenceActions. The database logs each time the record is opened.
  * Shows nothing for a case without evidence. Plain staff components, no doodles.
  * Who shows it: CasePage, inside the safeguarding section. What it calls: useAbuseImageEvidence.
  */
@@ -19,6 +21,7 @@ import type { AbuseImageEvidence } from '../api/abuseImageEvidence';
 import { useAbuseImageEvidence } from '../hooks/useAbuseImageEvidence';
 
 import { EvidenceActions } from './EvidenceActions';
+import { PoliceReportStep } from './PoliceReportStep';
 import { dateLocaleFor } from '../../../lib/romania-time';
 
 /**
@@ -81,6 +84,7 @@ export function AbuseImageEvidencePanel({ caseId }: { caseId: string }) {
       <h3 id="abuse-evidence-heading" className="m-0 type-body font-bold text-ink-heading">
         {t('abuseEvidence.heading')}
       </h3>
+      <PoliceReportStep caseId={caseId} evidence={state.evidence} state={state} />
       <p className="m-0 type-body text-ink-muted">{t('abuseEvidence.intro')}</p>
       <LabelRows rows={factRows(state.evidence, t, format)} />
       <EvidenceActions caseId={caseId} evidence={state.evidence} state={state} />

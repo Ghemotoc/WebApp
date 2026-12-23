@@ -35,7 +35,23 @@
     "signedOut": "Ca să raportezi,",
     "logIn": "intră în cont",
     "orPublicForm": "sau folosește",
-    "publicForm": "formularul public de raportare."
+    "publicForm": "formularul public de raportare.",
+    "what": {
+      "legend": "Despre ce e vorba?",
+      "whole": {
+        "story": "Toată povestea",
+        "profile": "Tot profilul",
+        "space": "Tot spațiul",
+        "forum_post": "Tot mesajul"
+      },
+      "pictures": {
+        "cover": "Coperta",
+        "avatar": "Poza de profil",
+        "space_banner": "Bannerul",
+        "space_logo": "Logoul",
+        "signature_picture": "Imaginea din semnătură"
+      }
+    }
   },
   "sent": {
     "heading": "Raportare trimisă",

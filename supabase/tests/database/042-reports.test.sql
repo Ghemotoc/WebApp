@@ -87,9 +87,9 @@ select throws_ok($$ select * from public.report_item('profile', 'teen_17', 'othe
 
 create temp table first_report as select * from public.report_item('profile', 'teen_17', 'spam', 'Spam links');
 grant select on first_report to authenticated;
-select is((select report_reference from public.report_item('profile', 'teen_17', 'harassment')),
+select is((select report_reference from public.report_item('profile', 'teen_17', 'spam', ' Spam links ')),
   (select report_reference from first_report),
-  'the same item reported again within a day gives the same reference, not a new row');
+  'the same report sent again within a day gives the same reference, not a new row');
 reset role;
 select is((select count(*)::integer from public.reports where user_id = (select adult_writer from ids)), 1,
   'and only one row exists for it');

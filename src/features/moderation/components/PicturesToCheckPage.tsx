@@ -19,6 +19,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { usePicturesToCheck } from '../hooks/usePicturesToCheck';
 import { registerModerationTranslations } from '../registerModerationTranslations';
 
+import { AbuseImageDoneNotice } from './AbuseImageDoneNotice';
 import { PictureToCheckCard } from './PictureToCheckCard';
 
 /**
@@ -75,6 +76,7 @@ export function PicturesToCheckPage() {
         {state.decisionFailure !== null && (
           <Notice tone="error">{t(`failures.${state.decisionFailure}`)}</Notice>
         )}
+        <AbuseImageDoneNotice outcome={state.abuseOutcome} />
       </div>
       <div className="max-w-[880px]">
         <PicturesList state={state} />

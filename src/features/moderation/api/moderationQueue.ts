@@ -110,7 +110,13 @@ export const defaultQueueFilters: QueueFilters = {
 };
 
 /** Why a call was refused, in words the page can explain. */
-export type ModerationFailure = 'not_allowed' | 'refused' | 'not_built' | 'unreachable';
+export type ModerationFailure =
+  | 'not_allowed'
+  | 'refused'
+  | 'not_built'
+  | 'unreachable'
+  /** Only from "Sexual image of a minor" (api/abuseImage.ts, S1-E10-18): press it again. */
+  | 'hidden_not_recorded';
 
 /** The error a refused call throws. */
 export class ModerationError extends Error {

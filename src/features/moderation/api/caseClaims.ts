@@ -25,6 +25,8 @@ export interface CasePicture {
   story: { slug: string; title: string } | null;
   /** False for staff without the picture review permission: no file for them (ADMIN-2e2a). */
   canSee: boolean;
+  /** The uploader's language, for the notices they get (S1-E10-18). */
+  uploaderLocale: string;
   /** A signed address that lasts ten minutes; null when Storage refused or canSee is false. */
   url: string | null;
 }
@@ -84,6 +86,7 @@ function pictureDetailsFrom(data: Record<string, Json | undefined>): Omit<CasePi
     checkedAt: textOf(data, 'checked_at'),
     story: storyOf(data.story),
     canSee: data.canSee === true,
+    uploaderLocale: textOf(data, 'uploaderLocale') ?? 'en',
   };
 }
 

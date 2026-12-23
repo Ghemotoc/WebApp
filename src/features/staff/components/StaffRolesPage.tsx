@@ -36,6 +36,12 @@ function StaffRolesBody({ roles }: { roles: ReturnType<typeof useStaffRoles> }) 
   if (roles.loadFailure !== null) return <Notice tone="error">{t('roles.loadFailed')}</Notice>;
   return (
     <>
+      {/* Reports about children or pictures wait unseen while nobody holds these (S1-E10-20). */}
+      {roles.permissionGaps.map((permission) => (
+        <Notice key={permission} tone="warning">
+          {t(`roles.gaps.${permission}`)}
+        </Notice>
+      ))}
       {roles.changeFailure !== null && (
         <Notice tone="error">
           {t(`roles.failures.${roles.changeFailure}`)}{' '}

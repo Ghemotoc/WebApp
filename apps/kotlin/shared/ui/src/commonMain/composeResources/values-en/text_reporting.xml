@@ -37,6 +37,16 @@
     <string name="reporting__dialog__logIn">log in</string>
     <string name="reporting__dialog__orPublicForm">or use</string>
     <string name="reporting__dialog__publicForm">the public report form.</string>
+    <string name="reporting__dialog__what__legend">What is it about?</string>
+    <string name="reporting__dialog__what__whole__story">The whole story</string>
+    <string name="reporting__dialog__what__whole__profile">The whole profile</string>
+    <string name="reporting__dialog__what__whole__space">The whole space</string>
+    <string name="reporting__dialog__what__whole__forum_post">The whole post</string>
+    <string name="reporting__dialog__what__pictures__cover">The cover</string>
+    <string name="reporting__dialog__what__pictures__avatar">The profile picture</string>
+    <string name="reporting__dialog__what__pictures__space_banner">The banner</string>
+    <string name="reporting__dialog__what__pictures__space_logo">The logo</string>
+    <string name="reporting__dialog__what__pictures__signature_picture">The signature picture</string>
     <string name="reporting__sent__heading">Report sent</string>
     <string name="reporting__sent__body">Thanks. A person on our team reads it and tells you the decision.</string>
     <!-- %1 = reference, %2 = receivedAt -->

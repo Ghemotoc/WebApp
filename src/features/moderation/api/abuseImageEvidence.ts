@@ -8,13 +8,26 @@
  * Who calls it: hooks/useAbuseImageEvidence.ts (AbuseImageEvidencePanel on the case page).
  * What it calls next: admin_abuse_image_evidence(), admin_describe_abuse_image(),
  * admin_set_evidence_hold() and admin_close_account_for_abuse_image()
- * (…_admin2_e2b_abuse_image_evidence.sql). Each checks the safeguarding permission and writes
+ * (…_admin2_e2b_abuse_image_evidence.sql), and admin_hold_abuse_image_notice()
+ * (…_s1_e10_18_report_route.sql). Each checks the safeguarding permission and writes
  * the audit log in the same transaction.
  */
 import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import { failureFromCode, ModerationError } from './moderationQueue';
+
+/** The uploader's notice, which waits for the police report (S1-E10-18). */
+export interface WaitingNotice {
+  isWaiting: boolean;
+  /** When it leaves on its own, police report or not (24 hours after the decision). */
+  dueAt: string;
+  sentAt: string | null;
+  /** The police's request to wait longer, if one is recorded: the last day, who and their number. */
+  policeHoldUntil: string | null;
+  policeHoldName: string | null;
+  policeHoldReference: string | null;
+}
 
 /** The evidence, as the case page shows it (never the scrambled IP itself). */
 export interface AbuseImageEvidence {
@@ -35,6 +48,10 @@ export interface AbuseImageEvidence {
   uploaderIsStaff: boolean;
   /** The uploader's language, for the message they get when their account is closed. */
   uploaderLocale: string;
+  /** True once a referral to an authority is logged on the case (S1-E10-18). */
+  policeReported: boolean;
+  /** The notice, or null while the account wasn't closed from this case. */
+  notice: WaitingNotice | null;
 }
 
 /** A JSON object's fields, or an empty object for anything else. */
@@ -47,6 +64,26 @@ function fieldsOf(value: Json | null): Record<string, Json | undefined> {
 function textOrNull(record: Record<string, Json | undefined>, key: string): string | null {
   const value = record[key];
   return typeof value === 'string' ? value : null;
+}
+
+/**
+ * Reads the notice part of the answer.
+ *
+ * @param value - the "notice" object
+ * @returns the notice, or null when none was made
+ */
+function noticeFrom(value: Json | undefined): WaitingNotice | null {
+  const fields = fieldsOf(value ?? null);
+  const dueAt = textOrNull(fields, 'dueAt');
+  if (dueAt === null) return null;
+  return {
+    isWaiting: fields.isWaiting === true,
+    dueAt,
+    sentAt: textOrNull(fields, 'sentAt'),
+    policeHoldUntil: textOrNull(fields, 'policeHoldUntil'),
+    policeHoldName: textOrNull(fields, 'policeHoldName'),
+    policeHoldReference: textOrNull(fields, 'policeHoldReference'),
+  };
 }
 
 /**
@@ -75,6 +112,8 @@ export function evidenceFrom(value: Json | null): AbuseImageEvidence | null {
     accountClosed: fields.accountClosed === true,
     uploaderIsStaff: fields.uploaderIsStaff === true,
     uploaderLocale: textOrNull(fields, 'uploaderLocale') ?? 'ro',
+    policeReported: fields.policeReported === true,
+    notice: noticeFrom(fields.notice),
   };
 }
 
@@ -101,7 +140,15 @@ export async function fetchAbuseImageEvidence(
 export type EvidenceChange =
   | { kind: 'describe'; evidenceId: string; description: string }
   | { kind: 'hold'; evidenceId: string; shouldHold: boolean; reason: string }
-  | { kind: 'close_account'; caseId: string; note: string; message: string };
+  | { kind: 'close_account'; caseId: string; note: string; message: string }
+  /** The police asked for the notice to wait; a null day ends that (S1-E10-18). */
+  | {
+      kind: 'hold_notice';
+      caseId: string;
+      policeName: string;
+      policeReference: string;
+      waitUntil: string | null;
+    };
 
 /**
  * Sends one change.
@@ -126,6 +173,14 @@ export async function changeEvidence(
       evidence_id: change.evidenceId,
       should_hold: change.shouldHold,
       reason_given: change.reason,
+    });
+  } else if (change.kind === 'hold_notice') {
+    result = await client.rpc('admin_hold_abuse_image_notice', {
+      target_case_id: change.caseId,
+      police_name: change.policeName,
+      police_reference: change.policeReference,
+      // The generated type can't say so, but a null day is how the wait ends.
+      wait_until: change.waitUntil as string,
     });
   } else {
     result = await client.rpc('admin_close_account_for_abuse_image', {

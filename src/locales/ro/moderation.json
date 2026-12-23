@@ -189,7 +189,8 @@
     "not_allowed": "Nu poți face asta. Doar echipa de moderare poate, iar cazurile de protecția copilului cer permisiunea de protecție.",
     "refused": "Baza de date a refuzat: nota poate fi goală, cazul deja decis sau povestea deja restricționată, ascunsă sau eliminată.",
     "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
-    "not_built": "Încă nu este construit."
+    "not_built": "Încă nu este construit.",
+    "hidden_not_recorded": "Imaginea e ascunsă de toată lumea, dar dovada nu s-a salvat, așa că fișierul e păstrat. Încearcă din nou."
   },
   "reason": {
     "hint": "Ajunge în jurnalul de audit. Doar echipa o poate citi.",
@@ -308,7 +309,7 @@
       "emergency": "Dacă o viață este în pericol, sună întâi la 112, apoi continuă aici.",
       "contacts": "Dă-i persoanei linia de ajutor de mai jos în mesajul tău, în limba ei.",
       "evidence": "Pregătește pachetul de probe dacă poliția sau o linie de ajutor va avea nevoie de el.",
-      "refer": "O imagine de abuz sexual asupra unui copil se sesizează întâi poliției, care o transmite mai departe (de exemplu la DIICOT). Notează mai jos fiecare sesizare către o autoritate, cu referința ei.",
+      "refer": "O imagine sexuală cu un copil se sesizează la poliție în aceeași zi: „Sesizează poliția azi” de mai jos spune cum. Notează fiecare sesizare către o autoritate, cu referința ei.",
       "decide": "Decide cazul. Decizia și motivarea urmează regulile obișnuite."
     },
     "contactsHeading": "Contacte de sprijin pentru persoană ({{country}})",
@@ -329,10 +330,12 @@
     "noReferrals": "Nicio sesizare notată încă.",
     "noReference": "fără referință",
     "referralLine": "{{authority}} ({{reference}}), {{when}}, de @{{handle}}",
+    "policeLine": "Sesizarea la poliție: {{authority}} ({{reference}}), {{when}}, de @{{handle}}",
     "authority": "Autoritatea (de exemplu poliția sau protecția copilului)",
     "authorityMissing": "Numește autoritatea.",
     "authorityReference": "Referința autorității (opțional)",
     "referralNote": "Notă (opțional)",
+    "policeReport": "Aceasta este sesizarea la poliție",
     "logReferral": "Notează sesizarea",
     "move": "Mută la protecția copilului",
     "moveIntro": "Dacă acest caz e despre un copil în pericol, mută-l la protecția copilului. Îl vor vedea doar cei cu această permisiune.",
@@ -567,11 +570,11 @@
     },
     "openedNote": "Deschiderea unei imagini aici intră în jurnalul de audit, iar proprietarul e anunțat.",
     "policeDescription": "Descrie imaginea în câteva cuvinte, pentru poliție.",
-    "policeDescriptionHint": "Imaginea se șterge imediat, așa că poliția va citi doar ce scrii aici. Spune simplu ce arată.",
-    "minorWarning": "Imaginea se șterge imediat și nu se păstrează. Păstrăm dovezile 5 ani: cazul, contul, orele, amprenta fișierului și descrierea ta. Contul se închide definitiv, iar cazul trece la Protecția copilului, de unde se face sesizarea la poliție.",
+    "policeDescriptionHint": "Fișierul se șterge după ce se salvează dovada, așa că poliția va citi doar ce scrii aici. Spune simplu ce arată.",
+    "minorWarning": "O singură apăsare ascunde imediat imaginea, salvează dovada și șterge fișierul; imaginea nu se păstrează. Dovada rămâne 5 ani: cazul, contul, orele, amprenta fișierului și această descriere. Contul se închide definitiv, dacă nu e un cont din echipă, iar cazul trece la Protecția copilului, de unde se face azi sesizarea la poliție.",
     "describeMissing": "Descrie imaginea pentru poliție.",
-    "rejectMessageMinor": "Am șters imaginea ta pentru că este o imagine sexuală cu o persoană sub 18 ani, ceea ce încalcă legea și regulile comunității noastre: {{link}}",
-    "closeAccountMessage": "Am închis definitiv contul tău pentru că de pe el s-a încărcat o imagine sexuală cu o persoană sub 18 ani. Asta încalcă legea și regulile comunității noastre: {{link}}. Nu ai voie să îți faci alt cont. Poți contesta această decizie."
+    "rejectMessageMinor": "Am șters o imagine încărcată de tine pentru că ar putea arăta o persoană sub 18 ani într-un mod sexual, ceea ce încalcă legea și regulile comunității noastre: {{link}}. Poți contesta această decizie.",
+    "closeAccountMessage": "Am închis definitiv contul tău pentru că o imagine încărcată de pe el ar putea arăta o persoană sub 18 ani într-un mod sexual. Asta încalcă legea și regulile comunității noastre: {{link}}. Nu ai voie să îți faci alt cont. Poți contesta această decizie."
   },
   "abuseEvidence": {
     "heading": "Dovezi despre imagine",
@@ -638,5 +641,38 @@
     "reporterUnder18": "Sub 18 ani",
     "reporterNotUnder18": "Nu are sub 18 ani",
     "claimedBy": "Preluat de"
+  },
+  "abuseStep": {
+    "heading": "Imagine sexuală cu un minor",
+    "intro": "Folosește asta dacă imaginea ar putea arăta o persoană sub 18 ani într-un mod sexual. Ascunde imediat imaginea, salvează dovada pentru poliție, șterge fișierul și închide contul. Un cont din echipă rămâne deschis.",
+    "reviewersOnly": "Doar cei cu permisiunea de verificare a imaginilor pot face asta. Un proprietar sau administrator o dă în Echipă › Roluri.",
+    "open": "Imagine sexuală cu un minor",
+    "preview": "Persoana care a încărcat-o va citi asta după ce sesizarea la poliție e notată sau după 24 de ore:",
+    "confirm": "Ascunde, salvează dovada și șterge",
+    "tryAgain": "Încearcă din nou",
+    "done": "Imaginea a dispărut, dovada e salvată, iar contul e închis. Echipa de protecția copilului face acum sesizarea la poliție.",
+    "doneStaff": "Imaginea a dispărut, iar dovada e salvată. Este un cont din echipă, așa că e încă deschis: un proprietar îi scoate rolul în Echipă › Roluri, apoi echipa de protecția copilului îl închide pe pagina cazului. Echipa de protecția copilului face acum sesizarea la poliție."
+  },
+  "policeReport": {
+    "heading": "Sesizează poliția azi",
+    "steps": {
+      "danger": "Este un copil în pericol acum? Sună întâi la 112.",
+      "where": "Sesizează poliția din țara în cauză. Dacă țara nu e clară, sună la poliția suedeză, 114 14.",
+      "wait": "Dacă poliția cere ca persoana care a încărcat-o să nu afle încă, notează cererea aici înainte să notezi sesizarea.",
+      "log": "Notează sesizarea la Sesizări către autorități, cu referința poliției. Bifează „Aceasta este sesizarea la poliție”: odată cu ea pleacă notificarea către persoana care a încărcat imaginea. Orice altă sesizare nu o anunță."
+    },
+    "late": "Nicio sesizare la poliție nu e notată și au trecut 24 de ore. Fă sesizarea acum și noteaz-o mai jos.",
+    "done": "Sesizarea la poliție e notată.",
+    "noticeWaits": "Persoana care a încărcat-o nu a aflat încă. Notificarea pleacă atunci când sesizarea la poliție e notată sau cel târziu la {{when}}.",
+    "noticeHeld": "Notificarea către persoana care a încărcat-o așteaptă până la {{when}}: a cerut {{name}} ({{reference}}).",
+    "noticeSent": "Notificarea către persoana care a încărcat-o a plecat la {{when}}.",
+    "hold": "Notează o cerere de așteptare de la poliție",
+    "changeHold": "Schimbă cererea poliției",
+    "endHold": "Încheie așteptarea",
+    "holdName": "Cine a cerut (secția și polițistul)",
+    "holdReference": "Referința lor",
+    "holdUntil": "Ultima zi de așteptare",
+    "holdSave": "Salvează cererea",
+    "fieldMissing": "Completează întâi aici."
   }
 }

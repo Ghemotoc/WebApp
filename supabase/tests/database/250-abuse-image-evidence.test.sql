@@ -4,8 +4,8 @@
 -- - the picture check keeps the file's SHA-256 and the uploader's scrambled IP, never a staff
 --   member's;
 -- - rejecting with "Sexual image of a minor" needs words for the police, then keeps the evidence,
---   lists the file for deletion at once, moves the case to safeguarding and closes the account
---   with its own statement of reasons;
+--   lists the file for deletion at once, moves the case to safeguarding and closes the account;
+--   the two statements of reasons follow the police report (S1-E10-18);
 -- - an Arachnid Shield match keeps the evidence and no longer preserves the file; a safeguarding
 --   moderator closes the account and describes the image from the case page;
 -- - only the uploader or the rejecting reviewer may reach the file to delete it;
@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(31);
+select plan(32);
 
 -- A fresh password sign-in, as Supabase's tokens carry it in "amr": staff changes need one.
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
@@ -106,12 +106,12 @@ select results_eq(
 /* ---------- 2. Red with "Sexual image of a minor" ---------- */
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
-select is(pg_temp.error_hint($$select public.admin_reject_picture((select id from named where label = 'cover_case'),
-    'sexual_image_of_minor', 'We removed your picture.', 'Clear case.')$$), 'police_description_missing',
+select is(pg_temp.error_hint($$select public.admin_reject_abuse_image((select id from named where label = 'cover_case'),
+    ' ', 'We removed your picture.', 'We closed your account for good.', 'Clear case.')$$), 'police_description_missing',
   'rejecting as a sexual image of a minor needs words for the police');
-select is(public.admin_reject_picture((select id from named where label = 'cover_case'), 'sexual_image_of_minor',
-    'We removed your picture.', 'Clear case.', 'A drawing of a child in a sexual pose.',
-    'We closed your account for good.'), true,
+select is(public.admin_reject_abuse_image((select id from named where label = 'cover_case'),
+    'A drawing of a child in a sexual pose.', 'We removed your picture.', 'We closed your account for good.',
+    'Clear case.') ->> 'accountClosed', 'true',
   'a picture reviewer rejects it with the description');
 reset role;
 select results_eq(
@@ -124,6 +124,12 @@ select is((select is_safeguarding from public.cases where id = (select id from n
   'the case moves to safeguarding');
 select isnt((public.active_sanction('00000000-0000-4000-8000-000000000001', 'ban')).id, null,
   'the uploader''s account is closed for good');
+select is((select count(*)::integer from public.statements_of_reasons
+           where user_id = '00000000-0000-4000-8000-000000000001' and created_at >= now()), 0,
+  'the uploader isn''t told before the police report (S1-E10-18)');
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
+select public.admin_log_referral((select id from named where label = 'cover_case'), 'Swedish police', is_police_report => true);
+reset role;
 select results_eq(
   $$ select action::text, ground::text, ground_key from public.statements_of_reasons
      where user_id = '00000000-0000-4000-8000-000000000001' and created_at >= now() order by action::text $$,
