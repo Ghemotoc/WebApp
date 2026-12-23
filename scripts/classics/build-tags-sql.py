@@ -2,7 +2,8 @@
 
 What it is for: CLASSICS-TAGS (Robert, 12 Dec 2026: "add tags to every classic book that we
 currently have"). The list is content/classics/tags/classic-tags.jsonl, one work per line:
-{id, author, title, genres: [slug, ...], tags: [name, ...], language?}. The rules are in
+{id, author, title, genres: [slug, ...], tags: [name, ...], language?, and for a translation
+translator_name? and source_url?; was_title? and was_author? after a label fix (LABELS-1)}. The rules are in
 content/classics/tags/README.md. Each work also gets up to two moods, worked out from its genres and
 tags by content/classics/tags/mood-rules.tsv (CLASSICMOODS-1), never chosen by hand or by AI.
 Who calls it: the "Load classics" GitHub workflow when its mode is "tags"
@@ -156,9 +157,10 @@ def read_list(path, vocabulary, genre_slugs):
                 problems.append("is listed twice")
             if problems:
                 raise ValueError(f"{path} line {number} ({work.get('id')}): {'; '.join(problems)}")
-            # Works with the same title and author need a language each, or one takes the other's tags.
-            name = (work["author"], work["title"], work.get("language"))
-            if name in names or (name[2] and (*name[:2], None) in names) or (not name[2] and name[:2] in pairs):
+            # Works with the same title and author need a language each, or one takes the other's tags;
+            # in one language, a translator each (LABELS-1, 23 Dec 2026: four English Iliads).
+            name = (work["author"], work["title"], work.get("language"), work.get("translator_name"))
+            if name in names or (name[2] and (*name[:2], None, None) in names) or (not name[2] and name[:2] in pairs):
                 raise ValueError(f"{path} line {number} ({work['id']}): shares its title and author with another "
                                  "work; give both a different language, or a title of their own")
             names.add(name)
@@ -180,6 +182,11 @@ def part_text(number, total, works, tagger, vocabulary, mood_rules):
         + dollar_quote(json.dumps({**{key: work[key] for key in ("author", "title", "genres", "tags")},
                                    # Two works may share a title and author; the language tells them apart.
                                    **({"language": work["language"]} if work.get("language") else {}),
+                                   # ... and one language, the translator; the source tells a story
+                                   # with no translator saved apart (LABELS-1). "was_title" and
+                                   # "was_author" find a book whose label was corrected.
+                                   **{key: work[key] for key in ("translator_name", "source_url", "was_title", "was_author")
+                                      if work.get(key)},
                                    "moods": moods_for(work, mood_rules)},
                                   ensure_ascii=False))
         + "::jsonb);\n"

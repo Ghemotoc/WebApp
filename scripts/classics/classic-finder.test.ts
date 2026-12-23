@@ -36,6 +36,25 @@ describe('how a classic is found again', () => {
     expect(finder).toContain("classic_works.translator_name = work ->> 'translator_name'");
   });
 
+  // LABELS-1 (Robert, 23 Dec 2026): a corrected label finds the book under its old title first, and
+  // a story with no translator saved is only the work when its source is the work's own.
+  it('looks under the title before a label fix, and tells translations apart by source', () => {
+    const finder = finderIn('load-classic.sql');
+    expect(finder).toContain("btrim(work ->> 'was_title')");
+    expect(finder).toContain(
+      "classic_works.translator_name is null and classic_works.source_url = work ->> 'source_url'",
+    );
+    expect(finder).not.toContain('or classic_works.translator_name is null\n');
+  });
+
+  it('gives the tags and atlas loaders the translator and the old title', () => {
+    for (const builder of ['build-tags-sql.py', 'build-atlas-sql.py']) {
+      for (const key of ['translator_name', 'source_url', 'was_title', 'was_author']) {
+        expect(readLoader(builder)).toContain(`"${key}"`);
+      }
+    }
+  });
+
   it.each(loaders)('is the same search in %s, and that loader uses it', (name) => {
     expect(finderIn(name)).toBe(finderIn('load-classic.sql'));
     expect(readLoader(name)).toMatch(/pg_temp\.find_classic\((work|atlas), array\[/);

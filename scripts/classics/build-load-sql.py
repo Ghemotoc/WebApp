@@ -118,6 +118,45 @@ def check_language(work):
         raise ValueError(f"{work.get('id') or work.get('title')}: no story can have the language {code!r}")
 
 
+# LABELS-1 (Robert, 23 Dec 2026): "On the tags we should never have the translators." A title or
+# author that names the translator ("The Iliad (translated by Alexander Pope)", "Kojiki
+# (Chamberlain)", "Walter Scott; translated by A. H. Tammsaare") is refused; the translator goes in
+# translator_name, which the book's credit shows.
+TRANSLATOR_PHRASES = re.compile(
+    r"translated by|translation by|\(translator|\(tr\.|\btr\. |tõlkinud|übersetzt (?:von|durch)|versehen von|"
+    r"\bdịch\)|అనువాదం", re.I)
+# The same phrases that mean "translated by" only when a name follows ("Una traducción del Quijote"
+# and "Traducción de dominio público" are titles of their own).
+TRANSLATOR_BEFORE_NAME = re.compile(
+    r"(?:[Tt]radução de|[Tt]raduction de|[Tt]raduzione di|[Tt]raducción de|[Пп]еревод|[Пп]ереклад)\s+[A-ZÀ-ÝА-ЯЁІЇЄҐ]")
+
+
+def check_label(work):
+    """Refuse a title or author that names the translator (LABELS-1).
+
+    Input: one work dict. Raises: ValueError naming the work. A translator who is also the work's
+    own author (a collector such as "Hymns from the German" by Frances Elizabeth Cox) is allowed.
+    """
+    if work.get("delete") or work.get("withdraw"):
+        return
+    title, author = work.get("title") or "", work.get("author") or ""
+    label = f"{work.get('id') or title}"
+    for field, text in (("title", title), ("author", author)):
+        if TRANSLATOR_PHRASES.search(text) or TRANSLATOR_BEFORE_NAME.search(text):
+            raise ValueError(f"{label}: its {field} {text!r} names a translator; put the name in translator_name")
+    translators = [name.strip() for name in re.split(r",| and |;", work.get("translator_name") or "") if name.strip()]
+    for name in translators:
+        if name == author:
+            continue
+        surname = name.split()[-1]
+        # An author line is only checked when it holds more than one name ("X; Y (translator)"), so
+        # a collector credited as both (W. R. S. Ralston) is not refused.
+        for field, text in (("title", title), ("author", author if re.search(r"[;(]", author) else "")):
+            if len(surname) >= 3 and re.search(rf"(?<!\w){re.escape(surname)}(?!\w)", text):
+                raise ValueError(f"{label}: its {field} {text!r} names the translator {name!r}; "
+                                 "the credit shows the translator, the label never does")
+
+
 def pieces(work):
     """Cut one work into payloads that each fit in a part; a chapter is never cut here.
 
@@ -137,7 +176,8 @@ def pieces(work):
     # A hidden incomplete book being deleted has no copy to name; the loader checks that it isn't live.
     if work.get("delete") and work.get("hidden") is not True and not all((work.get("keep") or {}).get(key) for key in ("title", "author", "chapters")):
         raise ValueError(f"{work.get('id') or work.get('title')}: a delete must name the entry to keep")
-    if work.get("withdraw") or work.get("delete") or work.get("details_only"):
+    check_label(work)
+    if work.get("withdraw") or work.get("delete") or work.get("details_only") or work.get("labels_only"):
         yield dict(header, chapters=[])
         return
     current, size = [], 0

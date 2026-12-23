@@ -100,6 +100,27 @@ select pg_temp.load_classic(pg_temp.edition('Mutual Aid', 'en', null, 'text') ||
 select pg_temp.load_classic(pg_temp.edition('Mutual Aid', 'en', null, 'text') || '{"author":"Peter Kropotkin","was_author":"Pyotr Kropotkin"}');
 select pg_temp.expect('a corrected author name moves the book and adds no copy',
   (select string_agg(a.name, ', ') from public.stories s join public.classic_authors a on a.id = s.classic_author_id where s.title = 'Mutual Aid'), 'Peter Kropotkin');
+-- LABELS-1 (Robert, 23 Dec 2026): a label fix renames the book it names and nothing else.
+create function pg_temp.relabel(old_title text, new_title text, translator text, body text) returns jsonb language sql as $$
+  select jsonb_strip_nulls(jsonb_build_object('title', new_title, 'was_title', old_title, 'author', 'William Shakespeare',
+    'language', (select language_code from public.stories where title = old_title limit 1), 'translator_name', translator,
+    'translator_died_year', 1900, 'translation_rights', 'public_domain', 'source_url', 'https://' || body,
+    'details_only', true, 'labels_only', true, 'chapters', '[]'::jsonb)) $$;
+select pg_temp.load_classic(pg_temp.edition('The Iliad (translated by Alexander Pope)', 'en', 'Alexander Pope', 'pope')),
+  pg_temp.load_classic(pg_temp.edition('The Iliad', 'en', 'Samuel Butler', 'butler'));
+select pg_temp.expect('a label fix renames the book', pg_temp.load_classic(pg_temp.relabel('The Iliad (translated by Alexander Pope)', 'The Iliad', 'Alexander Pope', 'pope')), 'The Iliad: label corrected');
+select pg_temp.expect('two translations now share the title, each with its own text', pg_temp.live('The Iliad'), 'en/Alexander Pope/pope en/Samuel Butler/butler');
+select pg_temp.expect('a second label run changes nothing', pg_temp.load_classic(pg_temp.relabel('The Iliad (translated by Alexander Pope)', 'The Iliad', 'Alexander Pope', 'pope')), 'The Iliad: label already right');
+select pg_temp.expect('a label fix keeps the blurb', (select string_agg(blurb, ',') from public.stories where title = 'The Iliad'), 'x,x');
+select pg_temp.expect('a label fix never adds a book', pg_temp.load_classic(pg_temp.relabel('Not Loaded (Somebody)', 'Not Loaded', null, 'none')), 'Not Loaded: not found, nothing to save');
+select pg_temp.load_classic(pg_temp.edition('Stilla natt (Evers)', 'sv', null, 'evers')), pg_temp.load_classic(pg_temp.edition('Stilla natt (Mannström)', 'sv', null, 'mann'));
+select pg_temp.load_classic(pg_temp.relabel('Stilla natt (Evers)', 'Stilla natt', 'Edvard Evers', 'evers')),
+  pg_temp.load_classic(pg_temp.relabel('Stilla natt (Mannström)', 'Stilla natt', 'Carl Oscar Mannström', 'mann'));
+select pg_temp.expect('two translations with no translator saved are told apart by their source, and get their credit',
+  pg_temp.live('Stilla natt'), 'sv/Edvard Evers/evers sv/Carl Oscar Mannström/mann');
+select pg_temp.load_classic(pg_temp.edition('Stilla natt', 'sv', 'A Third Translator', 'third'));
+select pg_temp.expect('a work naming another translator is a book of its own', pg_temp.live('Stilla natt'),
+  'sv/Edvard Evers/evers sv/Carl Oscar Mannström/mann sv/A Third Translator/third');
 -- The tags and atlas loaders hold the same search; their own copy finds the edition named too.
 \ir tag-classic.sql
 select pg_temp.expect('the tags loader finds the German Macbeth', (select language_code from public.stories where id = pg_temp.find_classic('{"author":"William Shakespeare","language":"de"}', array['Macbeth'])), 'de');

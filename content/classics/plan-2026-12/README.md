@@ -42,3 +42,14 @@ Anthems with a living or recent lyricist load and show worldwide (no hidden coun
 ## Spain (16 Dec 2026, Robert: "Spanish works are still a bit low")
 
 `spain.csv`: 664 rows of works from Spanish authors (born in Spain or Spanish citizens) who died by 1955, from Spanish Wikisource via Wikidata, not already live or listed. Authors with more than 10 pieces become "<author>: obras escogidas" (53 anthologies, members in `anthology-members-spain.csv`, 3,293 pieces). Hidden in: MX for deaths 1926 and later; ES and CO for deaths 1946 and later. One author label came back as a Wikidata id (Q185085): look up the name before packing.
+
+## Cover labels without translators (LABELS-1)
+
+Robert, 23 Dec 2026: "On the tags we should never have the translators." `label-fixes.json` holds
+each corrected label (new title and/or author, and an empty translator credit filled from the
+source page, with the link), and `label-fixes.csv` lists every pack row before and after, with what
+is live, what is still to load and the unsure cases. `scripts/classics/dec-load/labels.py` applies
+it to the packs (keeping the old label as was_title / was_author) and the tags list, and writes
+`works-labelfix.jsonl.gz`: labels_only rows for the books already on the site. It is safe to run
+twice; run it again after any pack is rebuilt (decrepair). works-labelfix runs before dupdelete
+and TAGS2.

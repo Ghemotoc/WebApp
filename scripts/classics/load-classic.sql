@@ -34,6 +34,9 @@
 -- A work with "context_note": "extremist_historical" (and "context_note_views", its per-work line
 -- per interface language) loads as a historical document, rated Adult, behind its gate; a work
 -- with "mature_content" gets the mature flag (HISTDOC-1, MATURE-1), also on a details_only re-run.
+-- A work with "labels_only": true (LABELS-1; Robert, 23 Dec 2026: no translator on a cover label)
+-- only corrects a loaded book's title and author, found under "was_title" and "was_author", and fills
+-- an empty translator credit; it never creates a book and leaves its blurb, form, text and slug alone.
 -- pg_temp.repair_classic_chapter(saved, new_title, new_body, owner): gives a loaded classic chapter
 -- the pack's text and title. A live chapter changes at once and keeps the earlier text among its
 -- versions (chapter_revisions), the way admin_fix_classic_typo() does; a draft changes in place.
@@ -61,9 +64,13 @@ $repair$;
 -- author alone, the French Hamlet replaced the text of the English one. "language" must be the
 -- story's own. Two codes are one language here: any two of the Chinese family (packs were retagged
 -- from zh to lzh after loading), and xx or ron, which no reader can pick and the loader corrects. A translator
--- the pack and the story both name must be the same. A work that names no language is found by title
+-- the pack names must be the story's own, and a story that names none counts only when its
+-- source is the work's own (LABELS-1, 23 Dec 2026: the four English Iliads differ only by translator). A work that names no language is found by title
 -- and author, as before. "was_author" is the author's name as the pack had it when the
--- work was loaded, so a corrected name doesn't make a second copy. The same function stands in load-classic.sql, tag-classic.sql and
+-- work was loaded, so a corrected name doesn't make a second copy. "was_title" is the title as the pack had it
+-- before a label was corrected (LABELS-1, Robert, 23 Dec 2026: no translator's name on a cover
+-- label); the work is looked for under it first, then under its new title, so the fix renames the
+-- book and makes no second copy. The same function stands in load-classic.sql, tag-classic.sql and
 -- load-classic-atlas.sql, because each runs on its own; classic-finder.test.ts keeps them equal.
 create or replace function pg_temp.find_classic(work jsonb, titles text[],
   chinese text[] default array['zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn']) returns uuid
@@ -71,19 +78,57 @@ language sql stable as $finder$
   select stories.id from public.stories
   join public.classic_authors on classic_authors.id = stories.classic_author_id
   left join public.classic_works on classic_works.story_id = stories.id
-  where classic_authors.name in (work ->> 'author', work ->> 'was_author') and stories.title = any (titles)
+  where classic_authors.name in (work ->> 'author', work ->> 'was_author')
+    and (stories.title = any (titles) or stories.title in (btrim(work ->> 'was_title'),
+         public.normalise_letters_for(btrim(work ->> 'was_title'), work ->> 'language')))
     and stories.deleted_at is null and stories.edition_of_story_id is null
     and (work ->> 'language' is null or stories.language_code = work ->> 'language'
          or stories.language_code in ('xx', 'ron')
          or (stories.language_code = any (chinese) and work ->> 'language' = any (chinese)))
-    and (work ->> 'translator_name' is null or classic_works.translator_name is null
-         or classic_works.translator_name = work ->> 'translator_name')
-  order by (classic_authors.name = work ->> 'author') desc, (stories.title = titles[1]) desc,
+    and (work ->> 'translator_name' is null
+         or classic_works.translator_name = work ->> 'translator_name'
+         or (classic_works.translator_name is null and classic_works.source_url = work ->> 'source_url'))
+  order by (stories.title is not distinct from btrim(work ->> 'was_title')
+            or stories.title is not distinct from public.normalise_letters_for(btrim(work ->> 'was_title'), work ->> 'language')) desc,
+    (classic_authors.name = work ->> 'author') desc, (stories.title = titles[1]) desc,
     (stories.language_code is not distinct from work ->> 'language') desc,
     (classic_works.translator_name is not distinct from work ->> 'translator_name') desc,
     stories.created_at
   limit 1;
 $finder$;
+
+-- pg_temp.fill_translator(story_id, work, owner_id): gives a loaded classic the pack's translator
+-- credit where it has none (LABELS-1; Robert, 23 Dec 2026: the translator goes in the credit, never
+-- on the cover label). Only empty fields are filled, and only while the story names no translator or
+-- the pack's own, so a credit staff saved is never overwritten. Returns true when it filled one.
+-- Called by pg_temp.load_classic() below, on every run and on a labels_only or details_only one.
+create or replace function pg_temp.fill_translator(target_story_id uuid, work jsonb, owner_id uuid)
+  returns boolean
+language plpgsql as $fill$
+declare
+  filled integer;
+begin
+  if nullif(btrim(coalesce(work ->> 'translator_name', '')), '') is null then
+    return false;
+  end if;
+  update public.classic_works
+  set translator_name = coalesce(classic_works.translator_name, work ->> 'translator_name'),
+    translator_died_year = coalesce(classic_works.translator_died_year, (work ->> 'translator_died_year')::integer),
+    translation_rights = coalesce(classic_works.translation_rights, work ->> 'translation_rights')
+  where classic_works.story_id = target_story_id
+    and (classic_works.translator_name is null or classic_works.translator_name = work ->> 'translator_name')
+    and (classic_works.translator_name is null
+         or (classic_works.translator_died_year is null and work ->> 'translator_died_year' is not null)
+         or (classic_works.translation_rights is null and work ->> 'translation_rights' is not null));
+  get diagnostics filled = row_count;
+  if filled > 0 then
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', target_story_id::text, public.classics_account_id(),
+      'Translator credit added from the pack (Robert, 23 Dec 2026)', public.classic_work_json(target_story_id));
+  end if;
+  return filled > 0;
+end;
+$fill$;
 
 create or replace function pg_temp.load_classic(work jsonb) returns text
 language plpgsql as $loader$
@@ -197,8 +242,30 @@ begin
   -- and have no classic_works row, so the row is not required here; Step 3c adds it.
   saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
   -- A work sent only for its details is never created here (Step 3d keeps its text alone).
-  if saved_story_id is null and coalesce((work ->> 'details_only')::boolean, false) then
+  if saved_story_id is null and (coalesce((work ->> 'details_only')::boolean, false)
+                                 or coalesce((work ->> 'labels_only')::boolean, false)) then
     return clean_title || ': not found, nothing to save';
+  end if;
+  -- Step 3j: a work with "labels_only": true corrects only a loaded book's label (LABELS-1; Robert,
+  -- 23 Dec 2026: "On the tags we should never have the translators"): its title and author, found
+  -- under "was_title" and "was_author", and an empty translator credit. Its blurb, form, rating,
+  -- text and address (slug) stay as they are. A second run finds nothing to change.
+  if saved_story_id is not null and coalesce((work ->> 'labels_only')::boolean, false) then
+    if exists (select 1 from public.stories where stories.id = saved_story_id
+         and (stories.title is distinct from clean_title or stories.classic_author_id is distinct from author_id)) then
+      insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+      select owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+        'Cover label corrected: no translator or author in the title (Robert, 23 Dec 2026)',
+        jsonb_build_object('title', stories.title, 'classic_author_id', stories.classic_author_id),
+        jsonb_build_object('title', clean_title, 'classic_author_id', author_id)
+      from public.stories where stories.id = saved_story_id;
+      update public.stories set title = clean_title, classic_author_id = author_id where stories.id = saved_story_id;
+      repaired := 1;
+    end if;
+    if pg_temp.fill_translator(saved_story_id, work, owner_id) then
+      repaired := repaired + 1;
+    end if;
+    return clean_title || case when repaired > 0 then ': label corrected' else ': label already right' end;
   end if;
   -- The work's form: Plays exists from FORMS-1 (27 Nov 2026); a database without it yet files a
   -- play under Fiction, and the next run moves it.
@@ -264,6 +331,10 @@ begin
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Missing source added (Robert, 12 Dec 2026)', public.classic_work_json(saved_story_id));
+  end if;
+  -- Step 3k: an empty translator credit takes the pack's (LABELS-1, 23 Dec 2026; see fill_translator).
+  if saved_story_id is not null then
+    perform pg_temp.fill_translator(saved_story_id, work, owner_id);
   end if;
   -- Step 3f: two books once shared this title and author, and the other one made this entry (19 Dec
   -- 2026). "replaces_source" lists the other books' addresses: only a source that is still one of

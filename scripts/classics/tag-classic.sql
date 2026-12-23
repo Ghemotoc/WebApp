@@ -100,9 +100,13 @@ $namer$;
 -- author alone, the French Hamlet replaced the text of the English one. "language" must be the
 -- story's own. Two codes are one language here: any two of the Chinese family (packs were retagged
 -- from zh to lzh after loading), and xx or ron, which no reader can pick and the loader corrects. A translator
--- the pack and the story both name must be the same. A work that names no language is found by title
+-- the pack names must be the story's own, and a story that names none counts only when its
+-- source is the work's own (LABELS-1, 23 Dec 2026: the four English Iliads differ only by translator). A work that names no language is found by title
 -- and author, as before. "was_author" is the author's name as the pack had it when the
--- work was loaded, so a corrected name doesn't make a second copy. The same function stands in load-classic.sql, tag-classic.sql and
+-- work was loaded, so a corrected name doesn't make a second copy. "was_title" is the title as the pack had it
+-- before a label was corrected (LABELS-1, Robert, 23 Dec 2026: no translator's name on a cover
+-- label); the work is looked for under it first, then under its new title, so the fix renames the
+-- book and makes no second copy. The same function stands in load-classic.sql, tag-classic.sql and
 -- load-classic-atlas.sql, because each runs on its own; classic-finder.test.ts keeps them equal.
 create or replace function pg_temp.find_classic(work jsonb, titles text[],
   chinese text[] default array['zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn']) returns uuid
@@ -110,14 +114,19 @@ language sql stable as $finder$
   select stories.id from public.stories
   join public.classic_authors on classic_authors.id = stories.classic_author_id
   left join public.classic_works on classic_works.story_id = stories.id
-  where classic_authors.name in (work ->> 'author', work ->> 'was_author') and stories.title = any (titles)
+  where classic_authors.name in (work ->> 'author', work ->> 'was_author')
+    and (stories.title = any (titles) or stories.title in (btrim(work ->> 'was_title'),
+         public.normalise_letters_for(btrim(work ->> 'was_title'), work ->> 'language')))
     and stories.deleted_at is null and stories.edition_of_story_id is null
     and (work ->> 'language' is null or stories.language_code = work ->> 'language'
          or stories.language_code in ('xx', 'ron')
          or (stories.language_code = any (chinese) and work ->> 'language' = any (chinese)))
-    and (work ->> 'translator_name' is null or classic_works.translator_name is null
-         or classic_works.translator_name = work ->> 'translator_name')
-  order by (classic_authors.name = work ->> 'author') desc, (stories.title = titles[1]) desc,
+    and (work ->> 'translator_name' is null
+         or classic_works.translator_name = work ->> 'translator_name'
+         or (classic_works.translator_name is null and classic_works.source_url = work ->> 'source_url'))
+  order by (stories.title is not distinct from btrim(work ->> 'was_title')
+            or stories.title is not distinct from public.normalise_letters_for(btrim(work ->> 'was_title'), work ->> 'language')) desc,
+    (classic_authors.name = work ->> 'author') desc, (stories.title = titles[1]) desc,
     (stories.language_code is not distinct from work ->> 'language') desc,
     (classic_works.translator_name is not distinct from work ->> 'translator_name') desc,
     stories.created_at
