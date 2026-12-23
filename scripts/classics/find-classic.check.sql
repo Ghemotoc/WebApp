@@ -131,6 +131,13 @@ select pg_temp.expect('the completed credit and its year', (select translator_na
 update public.classic_works set translator_name = 'Staff Name' where source_url = 'https://evers';
 select pg_temp.load_classic(pg_temp.relabel('Stilla natt (Evers)', 'Stilla natt', 'Edvard Evers', 'evers') || '{"was_translator_name": "Somebody Else"}');
 select pg_temp.expect('a credit staff changed is never replaced', (select translator_name from public.classic_works where source_url = 'https://evers'), 'Staff Name');
+select pg_temp.load_classic(pg_temp.edition('Biblia (Wulfila)', 'got', 'Wulfila', 'goth'));
+select pg_temp.expect('a credit the source does not give is removed',
+  pg_temp.load_classic((pg_temp.relabel('Biblia (Wulfila)', 'Biblia', null, 'goth') - 'translator_died_year' - 'translation_rights') || '{"clear_translator_name": "Wulfila"}'), 'Biblia: label corrected');
+select pg_temp.expect('the credit, year and rights are empty', (select coalesce(translator_name, '') || coalesce(translator_died_year::text, '') || coalesce(translation_rights, '')
+  from public.classic_works where source_url = 'https://goth'), '');
+select pg_temp.expect('a second clear changes nothing',
+  pg_temp.load_classic((pg_temp.relabel('Biblia (Wulfila)', 'Biblia', null, 'goth') - 'translator_died_year' - 'translation_rights') || '{"clear_translator_name": "Wulfila"}'), 'Biblia: label already right');
 -- The tags and atlas loaders hold the same search; their own copy finds the edition named too.
 \ir tag-classic.sql
 select pg_temp.expect('the tags loader finds the German Macbeth', (select language_code from public.stories where id = pg_temp.find_classic('{"author":"William Shakespeare","language":"de"}', array['Macbeth'])), 'de');

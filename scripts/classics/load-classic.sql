@@ -122,7 +122,7 @@ begin
       then coalesce((work ->> 'translator_died_year')::integer, classic_works.translator_died_year)
       else coalesce(classic_works.translator_died_year, (work ->> 'translator_died_year')::integer) end,
     translation_rights = coalesce(classic_works.translation_rights, work ->> 'translation_rights')
-  where classic_works.story_id = target_story_id
+  where classic_works.story_id = target_story_id and work ->> 'translator_name' is not null
     and (classic_works.translator_name is null
          or classic_works.translator_name in (work ->> 'translator_name', work ->> 'was_translator_name'))
     and (classic_works.translator_name is null
@@ -273,6 +273,22 @@ begin
       repaired := 1;
     end if;
     if pg_temp.fill_translator(saved_story_id, work, owner_id) then
+      repaired := repaired + 1;
+    end if;
+    -- "clear_translator_name": a credit an earlier load wrote that the source doesn't give (the
+    -- Gothic Bible's "Wulfila"). It goes, with its year and rights, only while the saved credit is
+    -- still exactly that value, so a credit staff changed stays.
+    if work ->> 'clear_translator_name' is not null and exists (select 1 from public.classic_works
+         where classic_works.story_id = saved_story_id and classic_works.translator_name = work ->> 'clear_translator_name') then
+      insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+      select owner_id, 'classics.work_saved', 'classic_works', saved_story_id::text, classics_id,
+        'Translator credit removed: the source names no translator (23 Dec 2026)',
+        jsonb_build_object('translator_name', classic_works.translator_name, 'translator_died_year', classic_works.translator_died_year,
+          'translation_rights', classic_works.translation_rights),
+        jsonb_build_object('translator_name', null, 'translator_died_year', null, 'translation_rights', null)
+      from public.classic_works where classic_works.story_id = saved_story_id;
+      update public.classic_works set translator_name = null, translator_died_year = null, translation_rights = null
+      where classic_works.story_id = saved_story_id and classic_works.translator_name = work ->> 'clear_translator_name';
       repaired := repaired + 1;
     end if;
     return clean_title || case when repaired > 0 then ': label corrected' else ': label already right' end;
