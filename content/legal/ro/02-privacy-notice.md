@@ -331,7 +331,7 @@ Contul tău
 - Dovada că ai acceptat Termenii și această notă, cu versiunea și data: o păstrăm după ștergerea contului, ca dovadă. O ștergem când nimeni nu mai poate face o cerere în justiție despre ea.
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
-- Dacă nicio verificare a vârstei nu trece în 14 zile și nu ai trimis o dovadă a vârstei, ștergem contul și tot ce conține. Facem la fel dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Într-o țară unde legea cere verificarea vârstei, ștergem contul și tot ce conține dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. În alte țări, dacă îți cerem o dovadă a vârstei și nu o trimiți în 14 zile, închidem contul. Se aplică atunci termenele pentru o interdicție. Ștergem contul și tot ce conține și dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
 - Cele 14 zile pentru verificarea vârstei încep când te înscrii. Încep din nou dacă te muți într-o țară unde legea cere verificarea sau când îți cerem o dovadă a vârstei. Dacă un părinte sau tutore trimite dovada, așteptăm până expiră linkul lui.
 - Dacă ești sub vârsta de înscriere din țara ta, nu păstrăm nimic din ce ai scris.
 

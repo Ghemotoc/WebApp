@@ -66,7 +66,7 @@ Your date of birth must be true. A false date of birth breaks these terms. Somet
 - something you posted;
 - something you told us.
 
-We may then ask you for proof of age, and a person on our team checks it. While we check, you can only read. We close the account if the date was false, or if you don’t send proof of age within 14 days. The closing rules in section 15 then apply.
+We may then ask you for proof of age, and a person on our team checks it. While we check, you can only read. We close the account if the date was false, or if you don’t send proof of age within 14 days. The closing rules in section 15 then apply. If you send proof later and it shows that the date was true, we open the account again.
 
 Are you a parent or guardian? If you think your child joined with a false date of birth, write to us and we’ll act on it.
 

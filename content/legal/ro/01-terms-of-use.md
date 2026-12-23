@@ -64,7 +64,7 @@ Data nașterii trebuie să fie adevărată. O dată a nașterii falsă încalcă
 - a ceva ce ai publicat;
 - a ceva ce ne-ai spus.
 
-Atunci îți putem cere o dovadă a vârstei, pe care o verifică un om din echipa noastră. Cât timp verificăm, poți doar să citești. Închidem contul dacă data era falsă sau dacă nu trimiți dovada vârstei în 14 zile. Se aplică atunci regulile de închidere din secțiunea 15.
+Atunci îți putem cere o dovadă a vârstei, pe care o verifică un om din echipa noastră. Cât timp verificăm, poți doar să citești. Închidem contul dacă data era falsă sau dacă nu trimiți dovada vârstei în 14 zile. Se aplică atunci regulile de închidere din secțiunea 15. Dacă trimiți dovada mai târziu și ea arată că data era adevărată, redeschidem contul.
 
 Ești părinte sau tutore? Dacă crezi că copilul tău s-a înscris cu o dată a nașterii falsă, scrie-ne și ne ocupăm.
 
