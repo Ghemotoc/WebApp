@@ -308,10 +308,10 @@
     "heading": "Protecția copilului",
     "steps": {
       "risk": "Citește raportările și conținutul. Este cineva în pericol chiar acum?",
-      "emergency": "Dacă o viață este în pericol, sună întâi la 112, apoi continuă aici.",
+      "emergency": "Dacă o viață este în pericol, sună întâi la 112 și spune în ce țară e persoana. Apoi continuă aici.",
       "contacts": "Dă-i persoanei linia de ajutor de mai jos în mesajul tău, în limba ei.",
       "evidence": "Pregătește pachetul de probe dacă poliția sau o linie de ajutor va avea nevoie de el.",
-      "refer": "O imagine sexuală cu un copil se sesizează la poliție în aceeași zi: „Sesizează poliția azi” de mai jos spune cum. Notează fiecare sesizare către o autoritate, cu referința ei.",
+      "refer": "O imagine sexuală cu un copil se sesizează în aceeași zi la poliția din țara în cauză. Dacă țara nu e clară, sună la poliția suedeză, 114 14. Pașii sunt mai jos, la „Sesizează poliția azi”. Notează fiecare sesizare către o autoritate, cu referința ei.",
       "decide": "Decide cazul. Decizia și motivarea urmează regulile obișnuite."
     },
     "contactsHeading": "Contacte de sprijin pentru persoană ({{country}})",
@@ -498,7 +498,7 @@
       "public_note": "Notă publică",
       "reporting_pause": "Raportări oprite",
       "rating_raised": "Clasificare ridicată",
-      "ai_label_added": "Etichetă IA adăugată",
+      "ai_label_added": "Etichetă AI adăugată",
       "title_hidden": "Titlu ascuns",
       "cover_hidden": "Copertă ascunsă",
       "contest_disqualified": "Înscriere descalificată din concurs"
@@ -527,8 +527,8 @@
   "pictures": {
     "documentTitle": "Imagini de verificat · {{productName}}",
     "heading": "Imagini de verificat",
-    "intro": "Fiecare imagine dintr-o poveste pentru toate vârstele sau 13+ și fiecare imagine de la cineva sub 16 ani așteaptă aici după verificarea automată. Nimeni altcineva nu o vede până nu decizi.",
-    "guidance": "Aprobă orice imagine potrivită pentru ratingul poveștii: desene, ilustrații, grafică vectorială și fotografii cu locuri și obiecte. Respinge o imagine care arată o persoană reală sau o vedetă. Imaginile sexuale sunt permise doar ca desene, în poveștile 18+. Dacă un personaj ar putea părea sub 18 ani, apasă Respinge.",
+    "intro": "Fiecare imagine dintr-o poveste clasificată Pentru toți și fiecare imagine de la cineva sub 16 ani așteaptă aici după verificarea automată. Nimeni altcineva nu o vede până nu decizi.",
+    "guidance": "Aprobă orice imagine potrivită pentru ratingul poveștii: desene, ilustrații, grafică vectorială și fotografii cu locuri și obiecte. Respinge o imagine care arată o persoană reală sau o vedetă. Imaginile sexuale sunt permise doar ca desene, în poveștile clasificate Adulți. Dacă un personaj ar putea părea sub 18 ani, apasă Respinge.",
     "notAllowed": "Doar cei cu permisiunea de verificare a imaginilor pot verifica imagini. Un proprietar sau administrator o acordă în Echipă › Roluri.",
     "loading": "Se încarcă imaginile…",
     "none": "Nicio imagine nu așteaptă.",
@@ -543,16 +543,16 @@
     "raise": "Aprobă și crește ratingul",
     "raiseQuestion": "Ce arată imaginea?",
     "raiseChoices": {
-      "18_plus": "Nuditate, conținut erotic sau explicit desenat, cu adulți: povestea devine 18+",
-      "16_plus": "Sugestiv, fără nuditate: povestea devine cel puțin 16+"
+      "18_plus": "Nuditate, conținut erotic sau explicit desenat, cu adulți: povestea primește clasificarea Adulți",
+      "16_plus": "Sugestiv, fără nuditate: povestea primește cel puțin clasificarea Young Adult"
     },
     "raiseSubmit": "Aprobă și crește",
     "raiseMessage": "O imagine din povestea ta cere un rating mai mare, așa că am crescut povestea la {{rating}}. Când echipa schimbă ratingul, el doar crește.",
     "ratings": {
-      "all_ages": "Toate vârstele",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Pentru toți",
+      "13_plus": "Pentru toți",
+      "16_plus": "Young Adult",
+      "18_plus": "Adulți"
     },
     "reject": "Respinge",
     "rejectQuestion": "Ce arată imaginea?",

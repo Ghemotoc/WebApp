@@ -1,12 +1,11 @@
 /**
  * writerStoryFacts: the meta line under a story's title in "Story by story" on Writing (board D01,
- * NEWLOOK-7a): "Ongoing · 13+ · 3 chapters out · 153 reads", "· chapter 8 in draft" on a closed
+ * NEWLOOK-7a): "Ongoing · Young Adult · 3 chapters out · 153 reads", "· chapter 8 in draft" on a closed
  * row, or "Only you · nothing published yet" while nothing is out.
  *
  * The state comes first and in bold: "Only you" until the first chapter is out, then "Ongoing", or
- * "Completed" once the writer marks it so. The rating follows in today's words (All ages, 13+, 16+,
- * 18+) until the Everyone, Young Adult and Adult ratings are built (docs/board-fixes.md, C04 and
- * B01). Staff's "AI-written, not disclosed" label stays on the line, bold, because a writer must see
+ * "Completed" once the writer marks it so. The rating follows: Everyone, Young Adult or
+ * Adult (S1-E3-15). Staff's "AI-written, not disclosed" label stays on the line, bold, because a writer must see
  * it (Q24); the writer's own AI answer, the category and the last update leave it (board D01).
  * Who calls it: WriterStoryRow. What it calls: nothing; the words come from the writing texts.
  */

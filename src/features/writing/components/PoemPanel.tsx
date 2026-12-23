@@ -9,7 +9,7 @@
  * Enter, Enter twice, Tab, Shift+Enter (and Esc, then Tab, which leaves the text: WCAG 2.1.2).
  * Since NEWLOOK-7b's database part the box also holds the board's "Line numbers" switch ("Readers
  * see them only when this is on"; the editor always shows them) and "Rating": "Same as the book ·
- * All ages" or a higher rating, never a lower one, with the note under it (usePoemSettings).
+ * Everyone" or a higher rating, never a lower one, with the note under it (usePoemSettings).
  * Who uses it: ChapterEditorPage. What it calls: CompactSegments, Switch, Select, poemCounts().
  */
 import type { Editor } from '@tiptap/react';
@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
-import { storyRatings, type StoryRating } from '@/schemas/story';
+import { isForEveryone, ratingChoicesFor, type StoryRating } from '@/schemas/story';
 
 import { poemAlignments, type PoemAlignment } from '../api/chapters';
 import type { PoemAlignmentState } from '../hooks/usePoemAlignment';
@@ -66,7 +66,7 @@ function LineNumbersRow({ settings }: { settings: PoemSettingsState }) {
 }
 
 /**
- * The Rating drop-down: the book's rating first ("Same as the book · 13+"), then each higher one
+ * The Rating drop-down: the book's rating first ("Same as the book · Everyone"), then each higher one
  * the writer may give (useRatingsIMayGive), never a lower one (board D15).
  */
 function PoemRatingRow({
@@ -82,8 +82,9 @@ function PoemRatingRow({
   const id = useId();
   const noteId = useId();
   // Step 1: the book's rating and the ones above it that the writer may give.
-  const lowest = storyRatings.indexOf(bookRating);
-  const options = storyRatings
+  const choices = ratingChoicesFor(bookRating);
+  const lowest = choices.indexOf(bookRating);
+  const options = choices
     .filter(
       (rating, index) => index >= lowest && (rating === bookRating || ratings.includes(rating)),
     )
@@ -94,7 +95,10 @@ function PoemRatingRow({
           ? t('poem.ratingSame', { rating: tWriting(`rating.${rating}`) })
           : tWriting(`rating.${rating}`),
     }));
-  // Step 2: the poem's own rating, or the book's when it has none.
+  // Step 2: the poem's own rating, or the book's when it has none. A poem saved as 13_plus in a
+  // book saved as all_ages shows as the book's: both are Everyone (S1-E3-15).
+  const own = settings.ownRating ?? bookRating;
+  const shownRating = isForEveryone(own) && isForEveryone(bookRating) ? bookRating : own;
   return (
     <div className="flex w-full flex-col items-start gap-2">
       <Select
@@ -102,10 +106,10 @@ function PoemRatingRow({
         label={t('poem.rating')}
         isLabelAbove
         options={options}
-        value={settings.ownRating ?? bookRating}
+        value={shownRating}
         descriptionId={noteId}
         onChange={(value) => {
-          const picked = storyRatings.find((rating) => rating === value);
+          const picked = choices.find((rating) => rating === value);
           if (picked !== undefined) settings.changeRating(picked, bookRating);
         }}
       />

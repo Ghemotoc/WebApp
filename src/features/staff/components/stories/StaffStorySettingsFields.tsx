@@ -2,7 +2,7 @@
  * StaffStorySettingsFields: the settings staff may change on a story, as form fields (bundle
  * ADMIN-2, part b1; story S1-E11-08; board AdminStory 8.11): rating, finished or ongoing,
  * category, language, comments, the three content labels and the tags; since SPONSORS-f also why
- * a 16+ or 18+ story has its rating (StaffRatingReasons).
+ * a Young Adult or Adult story has its rating (StaffRatingReasons).
  *
  * Never the title, blurb, content note or a chapter's words: those are the writer's (Q14). The
  * labels use the writer's own words from the writing namespace, so staff and writers see the same.
@@ -16,10 +16,10 @@ import { TextInput } from '@/components/ui/TextInput';
 import { LabelCheckbox } from '@/features/writing/components/LabelCheckbox';
 import { LanguagePicker } from '@/features/writing/components/LanguagePicker';
 import { useStoryFormOptions } from '@/features/writing/hooks/useStoryFormOptions';
+import { ratingChoicesFor } from '@/schemas/story';
 
 import type { StaffStorySettings } from '../../api/staffStories';
 import { useStaffStoryWords } from '../../hooks/useStaffStoryWords';
-import { staffStoryRatings } from '../../lib/staffStoryFilters';
 
 import { StaffRatingReasons } from './StaffRatingReasons';
 
@@ -44,6 +44,8 @@ function RatingAndStatus({
   const { t } = useTranslation('staff');
   const { t: tWriting } = useTranslation('writing');
   const words = useStaffStoryWords();
+  // A story saved as 13_plus keeps that value under the name Everyone (S1-E3-15).
+  const ratings = ratingChoicesFor(settings.rating);
   return (
     <>
       <Select
@@ -55,10 +57,10 @@ function RatingAndStatus({
         onChange={(value) =>
           onChange({
             ...settings,
-            rating: staffStoryRatings.find((rating) => rating === value) ?? settings.rating,
+            rating: ratings.find((rating) => rating === value) ?? settings.rating,
           })
         }
-        options={staffStoryRatings.map((rating) => ({
+        options={ratings.map((rating) => ({
           value: rating,
           label: words.rating(rating),
         }))}

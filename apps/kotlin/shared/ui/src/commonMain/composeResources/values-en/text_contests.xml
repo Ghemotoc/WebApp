@@ -25,7 +25,7 @@
     <string name="contests__card__problems__class_only">It’s shared only with the class.</string>
     <string name="contests__card__problems__fan_fiction">Labelled fan fiction. Contests take original stories only.</string>
     <string name="contests__card__problems__language">Its language isn’t accepted here.</string>
-    <string name="contests__card__problems__rating">Open to writers under 16, so only All ages or 13+ stories.</string>
+    <string name="contests__card__problems__rating">Open to writers under 16, so only stories rated Everyone.</string>
     <string name="contests__card__problems__word_limit">Published chapters exceed the word limit.</string>
     <string name="contests__card__entrySaved">Story entered. Good luck!</string>
     <string name="contests__card__withdrawn">Entry withdrawn. Enter again until entries close.</string>
@@ -39,7 +39,7 @@
     <string name="contests__card__failures__class_only">Shared with the class only.</string>
     <string name="contests__card__failures__fan_fiction">Labelled fan fiction. Contests take original stories only.</string>
     <string name="contests__card__failures__language">Stories in this language aren’t accepted here.</string>
-    <string name="contests__card__failures__rating">Only stories rated All ages or 13+.</string>
+    <string name="contests__card__failures__rating">Only stories rated Everyone.</string>
     <string name="contests__card__failures__word_limit">Longer than the word limit.</string>
     <string name="contests__card__failures__failed">That didn’t work. Try again.</string>
 </resources>

@@ -156,7 +156,7 @@
     <string name="discovery__seeAll__lengths__short">Sub 10 capitole</string>
     <string name="discovery__seeAll__lengths__long">10 capitole sau mai multe</string>
     <string name="discovery__seeAll__leaveOut">Lasă deoparte</string>
-    <string name="discovery__seeAll__leaveOutHint">Ascunde poveștile 16+ și 18+ clasificate pentru aceste motive.</string>
+    <string name="discovery__seeAll__leaveOutHint">Ascunde poveștile clasificate Young Adult sau Adulți din aceste motive.</string>
     <string name="discovery__seeAll__ratingSentence">Clasificările peste vârsta cititorului nu apar niciodată.</string>
     <string name="discovery__seeAll__otherLists">Alte liste</string>
     <string name="discovery__seeAll__sideLabel">Mai multe liste</string>
@@ -290,8 +290,8 @@
     <string name="discovery__classicsPage__documentTitle">Clasici · %1$s</string>
     <string name="discovery__classicsPage__kicker">Clasici</string>
     <string name="discovery__classicsPage__titleNoCount">Cărți gratuite și complete</string>
-    <string name="discovery__classicsPage__lead">Gratuite, integral. Fiecare cuvânt verificat cu sursa, cu sursa și licența numite.</string>
-    <string name="discovery__classicsPage__howLink">Cum alegem și verificăm clasicii</string>
+    <string name="discovery__classicsPage__lead">Gratuite, integral, fiecare cu sursa și licența indicate.</string>
+    <string name="discovery__classicsPage__howLink">Cum alegem clasicii</string>
     <string name="discovery__classicsPage__passageLabel">Un fragment din clasici</string>
     <string name="discovery__classicsPage__readFromHere">Citește de aici</string>
     <!-- %1 = title -->
@@ -311,8 +311,8 @@
     <string name="discovery__classicsPage__steps__heading">Cum ajunge aici un clasic</string>
     <string name="discovery__classicsPage__steps__found__title">Găsit într-o sursă publică</string>
     <string name="discovery__classicsPage__steps__found__body">Wikisource, Project Gutenberg sau o bibliotecă națională; autorul a murit în 1955 sau mai devreme, iar cartea a apărut înainte de 1931.</string>
-    <string name="discovery__classicsPage__steps__checked__title">Verificat cuvânt cu cuvânt</string>
-    <string name="discovery__classicsPage__steps__checked__body">Fiecare rând, cu sursa. Se schimbă doar așezarea.</string>
+    <string name="discovery__classicsPage__steps__checked__title">Pregătit pentru citit</string>
+    <string name="discovery__classicsPage__steps__checked__body">Textul vine din acea sursă. Se schimbă doar așezarea în pagină.</string>
     <string name="discovery__classicsPage__steps__credited__title">Cu sursa numită</string>
     <string name="discovery__classicsPage__steps__credited__body">Sursa și licența cu link la fiecare carte. Câteva sunt ascunse unde încă au drepturi de autor.</string>
     <string name="discovery__classicsPage__endTitle">Acestea sunt toate rafturile</string>

@@ -2,7 +2,7 @@
  * PictureShareButton: "Share picture" under a chapter picture in the reader (story S1-E4-11,
  * first criterion; board 3.6 Share).
  *
- * It shows only while the writer lets pictures be shared and the story is All ages or 13+
+ * It shows only while the writer lets pictures be shared and the story is rated Everyone
  * (share_options()), and ChapterText draws it only for a picture readers can see (its check has
  * passed, legal note). Pressing it opens the picture card, with the link to the picture's spot in
  * the chapter: the block the picture sits in, read from ChapterText's data-block mark.

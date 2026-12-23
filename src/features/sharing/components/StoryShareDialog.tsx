@@ -5,7 +5,7 @@
  * The Share button has already copied the link when this opens; "Copy link" copies it again. The
  * link is the story page's own address with nothing added (no sharer, no tracking). "How the link
  * looks in a chat" copies what the link preview really sends (lib/sharedStory.ts): the cover
- * colour, the title, "by <pen name>" and the blurb; for a 16+ or 18+ story only the title and the
+ * colour, the title, "by <pen name>" and the blurb; for a Young Adult or Adult story only the title and the
  * rating, as for chapters.
  * "Send in Messages" (bundle GAPS-7, part a) takes a signed-in reader to Messages with the link
  * ready for the chat they pick.
@@ -18,12 +18,7 @@ import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Button } from '@/components/ui/Button';
 import { brand } from '@/config/brand';
 
-import {
-  ratingLabels,
-  showsTitleOnly,
-  storyPreviewColour,
-  type SharedStory,
-} from '../lib/sharedStory';
+import { showsTitleOnly, storyPreviewColour, type SharedStory } from '../lib/sharedStory';
 import { storyShareLink } from '../lib/shareLink';
 
 import { SendInMessagesLink } from './SendInMessagesLink';
@@ -47,11 +42,12 @@ export interface StoryShareDialogProps {
  */
 function PreviewWords({ story }: { story: SharedStory }) {
   const { t } = useTranslation('sharing');
+  const { t: tWriting } = useTranslation('writing');
   if (showsTitleOnly(story.rating)) {
     return (
       <>
         <p className="m-0 type-body font-semibold text-ink-heading">{story.title}</p>
-        <p className="m-0 type-body text-ink-muted">{ratingLabels[story.rating]}</p>
+        <p className="m-0 type-body text-ink-muted">{tWriting(`rating.${story.rating}`)}</p>
       </>
     );
   }
@@ -72,6 +68,7 @@ function PreviewWords({ story }: { story: SharedStory }) {
  */
 function StoryChatPreview({ story }: { story: SharedStory }) {
   const { t } = useTranslation('sharing');
+  const { t: tWriting } = useTranslation('writing');
   return (
     <div className="flex flex-col gap-2">
       <h3 className="m-0 eyebrow">{t('dialog.previewHeading')}</h3>
@@ -90,7 +87,7 @@ function StoryChatPreview({ story }: { story: SharedStory }) {
       </div>
       <p className="m-0 type-body text-ink-muted">
         {showsTitleOnly(story.rating)
-          ? t('story.titleOnlyNote', { rating: ratingLabels[story.rating] })
+          ? t('story.titleOnlyNote', { rating: tWriting(`rating.${story.rating}`) })
           : t('story.friendNote')}
       </p>
     </div>

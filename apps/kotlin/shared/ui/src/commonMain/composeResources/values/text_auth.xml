@@ -4,7 +4,7 @@
     <!-- %1 = productName -->
     <string name="auth__signUp__documentTitle">Înscrie-te · %1$s</string>
     <string name="auth__signUp__heading">Înscrie-te gratuit</string>
-    <string name="auth__signUp__earlyMemberOffer">Înscrie-te până pe 31 ianuarie: Pro gratuit 12 luni.</string>
+    <string name="auth__signUp__earlyMemberOffer">Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni.</string>
     <string name="auth__signUp__subheading">Un cont pentru citit și scris. Durează un minut.</string>
     <string name="auth__signUp__formLabel">Înscriere cu email</string>
     <string name="auth__signUp__email__label">Email</string>
@@ -12,7 +12,7 @@
     <string name="auth__signUp__password__hint">Cel puțin 10 caractere</string>
     <string name="auth__signUp__birthDate__label">Data nașterii</string>
     <string name="auth__signUp__birthDate__why">De ce se cere data nașterii</string>
-    <string name="auth__signUp__birthDate__tooltip">Folosită doar ca poveștile să se potrivească vârstei. Nu o vede nimeni.</string>
+    <string name="auth__signUp__birthDate__tooltip">Folosită pentru regulile de vârstă: povești, mesaje și acordul unui părinte. Ceilalți membri nu o văd niciodată.</string>
     <string name="auth__signUp__birthDate__day">Zi</string>
     <string name="auth__signUp__birthDate__month">Lună</string>
     <string name="auth__signUp__birthDate__year">An</string>

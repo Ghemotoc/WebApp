@@ -148,3 +148,44 @@ describe('the meaning of a search (SEARCH-2d)', () => {
     expect(other).not.toHaveProperty('query_meaning');
   });
 });
+
+describe('the rating filter a list sends (S1-E3-15)', () => {
+  /** What went to browse_stories() for some rating filters. */
+  async function ratingInputs(filters: Partial<ListRequest>) {
+    const rpc = vi.fn().mockResolvedValue({ data: { total: 0, stories: [] }, error: null });
+    await fetchStoryList(
+      { rpc } as unknown as AppSupabaseClient,
+      { ...plainList('popular'), ...filters },
+      { pageSize: 21, offset: 0 },
+    );
+    const inputs = rpc.mock.calls[0]?.[1] as Record<string, unknown>;
+    return { exactly: inputs.story_rating, upTo: inputs.highest_rating };
+  }
+
+  it.each(['all_ages', '13_plus'] as const)(
+    'finds every Everyone story, whether the address says %s or its twin',
+    async (rating) => {
+      const everyone = { exactly: undefined, upTo: '13_plus' };
+      expect(await ratingInputs({ storyRating: rating })).toEqual(everyone);
+      expect(await ratingInputs({ highestRating: rating })).toEqual(everyone);
+    },
+  );
+
+  it('asks for Young Adult or Adult alone, and for a list up to Young Adult', async () => {
+    expect(await ratingInputs({ storyRating: '18_plus' })).toEqual({
+      exactly: '18_plus',
+      upTo: undefined,
+    });
+    expect(await ratingInputs({ highestRating: '16_plus' })).toEqual({
+      exactly: undefined,
+      upTo: '16_plus',
+    });
+  });
+
+  it('finds nothing for Young Adult in a list up to Everyone', async () => {
+    expect(await ratingInputs({ storyRating: '16_plus', highestRating: 'all_ages' })).toEqual({
+      exactly: '16_plus',
+      upTo: '13_plus',
+    });
+  });
+});

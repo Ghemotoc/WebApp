@@ -71,7 +71,7 @@
     <string name="privacy__keep__loadFailed">Couldn’t load this list. Try again in a minute.</string>
     <string name="privacy__suggest__label">Suggest me and my stories to others</string>
     <string name="privacy__suggest__hint">Appear in Writers to follow and New and rising writers. Turning it off removes you at once. On for adults, off under 18.</string>
-    <string name="privacy__suggest__askParent">Under 16: a parent or guardian must also say yes. We’ll email them one question.</string>
+    <string name="privacy__suggest__askParent">A parent or guardian must also say yes. We’ll email them one question.</string>
     <string name="privacy__suggest__askButton">Ask a parent</string>
     <string name="privacy__suggest__waiting">Waiting for the parent’s yes.</string>
     <string name="privacy__suggest__askAgain">Send the email again</string>

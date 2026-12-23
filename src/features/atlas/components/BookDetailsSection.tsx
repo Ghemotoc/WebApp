@@ -43,7 +43,7 @@ export interface BookDetailsSectionProps {
 /** Title, Kind of poems, Rating and Writing status, in the board's order. */
 function BookFirstFields({ page, saveStory, savePlan }: BookDetailsSectionProps) {
   const { t } = useAtlasTranslation();
-  const { audienceOptions } = useStoryChoiceOptions();
+  const { audienceOptions } = useStoryChoiceOptions(page.story.rating);
   return (
     <>
       <PlanTextField

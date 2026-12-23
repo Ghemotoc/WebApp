@@ -121,10 +121,10 @@
     "factsLabel": "Despre poveste",
     "ratingTipLabel": "Ce înseamnă {{rating}}",
     "ratingTip": {
-      "all_ages": "Toate vârstele: o poate citi oricine.",
-      "13_plus": "13+: pericol și emoții puternice, fără scene explicite.",
-      "16_plus": "16+: teme mai grele, explicate în nota despre conținut.",
-      "18_plus": "18+: doar adulți. Ascunsă de oricine are sub 18 ani."
+      "all_ages": "Pentru toți: pentru oricine are vârsta de înscriere; potrivită pentru clasă. Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.",
+      "13_plus": "Pentru toți: pentru oricine are vârsta de înscriere; potrivită pentru clasă. Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.",
+      "16_plus": "Young Adult: pentru cititori de 16 ani și peste. Poate include înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.",
+      "18_plus": "Adulți: pentru cititori de 18 ani și peste. Poate include sex explicit între adulți, violență explicită și genul Erotica, care setează mereu Adulți."
     },
     "chapterRead": "Citit",
     "placePercent": "{{percent}}%",
@@ -374,7 +374,7 @@
     "playGenre": "Citește gratuit {{title}}, o piesă de teatru din genul {{genre}} de {{writer}}, pe {{site}}.",
     "site": "{{site}} este un site gratuit unde citești și scrii povești online. Citește acum primul capitol, fără descărcare, sau adaugă povestea în bibliotecă ca să revii la ea.",
     "siteReader": "Citește {{chapter}} din {{title}} gratuit online pe {{site}}. Schimbă mărimea textului sau trece pe modul de noapte, comentează orice paragraf și continuă data viitoare din același loc.",
-    "siteClassic": "Citește {{title}} de {{writer}} gratuit online pe {{site}}: textul complet, fără descărcare. Fiecare clasic este verificat cuvânt cu cuvânt după sursă, numită împreună cu licența pe pagina cărții.",
+    "siteClassic": "Citește {{title}} de {{writer}} gratuit online pe {{site}}: textul complet, fără descărcare. Sursa și licența sunt indicate pe pagina cărții.",
     "matureReaders": "Pentru cititori maturi",
     "credit": "{{title}} de {{writer}}",
     "translatedBy": "traducere de {{translator}}",

@@ -82,7 +82,7 @@ internal val StoryPageAnswer.coverSource: CoverSource
         uploadedFor = slug.takeIf { cover.kind == StoryPageAnswer.Cover.Kind.UPLOAD },
     )
 
-/** "All ages", "13+", "16+" or "18+". */
+/** "Everyone", "Young Adult" or "Adult"; two stored ratings read Everyone (S1-E3-15). */
 internal fun ratingName(rating: Rating): StringResource = when (rating) {
     Rating.ALL_AGES -> Res.string.writing__rating__all_ages
     Rating.V13_PLUS -> Res.string.writing__rating__13_plus

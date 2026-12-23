@@ -7,7 +7,7 @@
  * What it calls: the stub (stub.ts) when PICTURE_CHECK is "stub" or unset, otherwise Arachnid
  * Shield (arachnid.ts: known child sexual abuse material) on every picture. Sightengine
  * (sightengine.ts: nudity and gore) is off: Robert decided on 2 Nov 2026, 08:19 that it isn't
- * used, because a moderator looks at every picture in an All ages or 13+ story and every picture
+ * used, because a moderator looks at every picture in an Everyone story and every picture
  * from an under-16 (bundle ADMIN-2, part e1). It stays here, switched on only by
  * PICTURE_CHECK_SIGHTENGINE = "on", so it could come back without new code. The answers are merged
  * into one verdict.

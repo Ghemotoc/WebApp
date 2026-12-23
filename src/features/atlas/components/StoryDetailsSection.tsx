@@ -43,7 +43,7 @@ export interface StoryDetailsSectionProps {
 /** The story's own three: its title, genre and rating, which Story settings shares. */
 function StoryOwnFields({ page, saveStory }: Omit<StoryDetailsSectionProps, 'savePlan'>) {
   const { t } = useAtlasTranslation();
-  const { genreOptions, audienceOptions } = useStoryChoiceOptions();
+  const { genreOptions, audienceOptions } = useStoryChoiceOptions(page.story.rating);
   return (
     <>
       <PlanTextField

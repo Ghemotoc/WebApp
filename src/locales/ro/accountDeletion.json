@@ -9,7 +9,7 @@
     "deleteLabel": "Șterge contul",
     "deleteHint": "Poveștile, capitolele și comentariile se șterg odată cu el.",
     "staysLabel": "Ce rămâne",
-    "staysHint": "Postările din forum, ca „Cont șters”, fără profil. Raportările și deciziile de moderare, cât cere legea, fără profil."
+    "staysHint": "Postările din forum, ca „Cont șters”, fără profil. Raportările și deciziile de moderare rămân 3 ani după închiderea cazului, fără profil."
   },
   "confirm": {
     "heading": "Ștergi contul?",
@@ -54,7 +54,7 @@
       "daysTitle_one": "{{count}} zi",
       "daysTitle_few": "{{count}} zile",
       "daysTitle_other": "{{count}} de zile",
-      "daysText": "Apoi totul se șterge definitiv.",
+      "daysText": "Apoi contul se șterge definitiv.",
       "mindTitle": "Te-ai răzgândit?",
       "mindText": "Păstrează contul: nu se pierde nimic."
     },

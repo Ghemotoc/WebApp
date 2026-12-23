@@ -122,7 +122,7 @@
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} asked you to agree to their {{productName}} account",
-    "requestBody": "Someone who joined {{productName}} as @{{handle}} gave this email as their parent or guardian. They’re under 16, so they need your agreement before they can publish, comment, post or message. Until then they can only read.",
+    "requestBody": "Someone who joined {{productName}} as @{{handle}} gave this email as their parent or guardian. At their age, they need your agreement before they can publish, comment, post or message. Until then they can only read.",
     "requestAction": "Read what we keep and how we protect under-18s, then answer: {{link}}",
     "requestDeadline": "If nobody says yes by {{deadline}}, we delete the account and its data.",
     "agreedSubject": "You agreed to @{{handle}}’s account",
@@ -134,7 +134,7 @@
     "refusedBody": "Your parent or guardian didn’t agree, so we deleted the {{productName}} account and its data. Sign up again later and ask another parent or guardian.",
     "agreedSpotlight": "You also agreed we may suggest @{{handle}} and their stories to other readers, for example in New and rising writers. To take back only that: {{spotlightLink}}",
     "spotlightRequestSubject": "May we suggest @{{handle}} to other readers?",
-    "spotlightRequestBody": "@{{handle}} would like {{productName}} to suggest them and their stories to other readers, for example in New and rising writers. They’re under 16, so only with your yes. A no changes nothing else.",
+    "spotlightRequestBody": "@{{handle}} would like {{productName}} to suggest them and their stories to other readers, for example in New and rising writers. At their age, we do it only with your yes. A no changes nothing else.",
     "spotlightRequestAction": "Read what it means and answer here: {{link}}",
     "spotlightRequestNoAnswer": "No answer means no suggestions. Change your mind any time from the same page.",
     "spotlightAgreedSubject": "You agreed that we may suggest @{{handle}}",

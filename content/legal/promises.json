@@ -282,7 +282,7 @@
         }
       ],
       "switch": null,
-      "decision": "CLAUDE.md rule 5 (no legal names); Robert, 11 Dec 2026: certificates print pen name or username, real names only typed by the teacher at export; Robert, 14 Dec 2026: Classes page copy; Laura, 23 Dec 2026: \"We never ask for real names\" replaces \"No real names stored\" (S1-E11-63)",
+      "decision": "CLAUDE.md rule 5 (no legal names); Robert, 11 Dec 2026: certificates print pen name or username, real names only typed by the teacher at export; Robert, 14 Dec 2026: Classes page copy; LEGAL thread, 23 Dec 2026: \"We never ask for real names\" replaces \"No real names stored\" (S1-E11-63)",
       "pages": [
         {
           "kind": "landing_page",

@@ -127,12 +127,12 @@ internal fun partCount(count: Int, isPoetry: Boolean): String? {
     return pluralStringResource(words, count, count)
 }
 
-/** "15 chapters · 13+", for a list of one writer's stories. */
+/** "15 chapters · Everyone", for a list of one writer's stories. */
 @Composable
 internal fun storyFactsWithoutWriter(story: StoryCardAnswer): String =
     metaLine(partCount(story), ratingName(story.rating)?.let { stringResource(it) })
 
-/** "inkwolf · 15 chapters · 13+". */
+/** "inkwolf · 15 chapters · Everyone". */
 @Composable
 internal fun storyFacts(story: StoryCardAnswer): String =
     metaLine(story.writer.shownName, storyFactsWithoutWriter(story))

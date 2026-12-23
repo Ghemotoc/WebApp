@@ -10,10 +10,10 @@
  * - a refused manual check: the reason staff gave and "Send another document";
  * - otherwise: "Next: one document" and Send proof (the one raspberry button).
  * Under the button, a line says that the account only reads until then. After a refusal it adds that
- * the account never closes for this (Robert, 11 Dec 2026); before any proof it names the 14 days
- * (Terms section 2; S1-E2-29), but only where the account is deleted without it (S1-E2-31).
- * An account that isn't read-only, because staff asked for a document to correct a wrong date of
- * birth, reads that it stays as it is (S1-E2-28).
+ * a refused document alone doesn't close the account (Terms section 2; S1-E14-13); before any proof
+ * it names the 14 days (Terms section 2; S1-E2-29), but only where the account is deleted without it
+ * (S1-E2-31). An account that isn't read-only, because staff asked for a document to correct a wrong
+ * date of birth, reads that it stays as it is (S1-E2-28).
  * Send proof goes to /age-check/proof (AgeProofPage).
  */
 import { Link } from 'react-router';

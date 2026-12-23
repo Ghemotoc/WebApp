@@ -8,9 +8,15 @@ import { MetaLine } from './MetaLine';
 
 describe('MetaLine', () => {
   it('shows each fact as its own list item, with no dots in the text', () => {
-    render(<MetaLine facts={[{ text: 'Mystery' }, { text: '15 chapters' }, { text: '13+' }]} />);
+    render(
+      <MetaLine facts={[{ text: 'Mystery' }, { text: '15 chapters' }, { text: 'Young Adult' }]} />,
+    );
     const items = screen.getAllByRole('listitem');
-    expect(items.map((item) => item.textContent)).toEqual(['Mystery', '15 chapters', '13+']);
+    expect(items.map((item) => item.textContent)).toEqual([
+      'Mystery',
+      '15 chapters',
+      'Young Adult',
+    ]);
   });
 
   it('draws a state in bold ink and a deadline in the warning colour', () => {

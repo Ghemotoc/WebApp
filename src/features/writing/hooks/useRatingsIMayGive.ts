@@ -2,8 +2,8 @@
  * useRatingsIMayGive: which ratings the writer may give a story, by their age (bundle ADMIN-2,
  * part e1; Robert, 2 Nov 2026, 08:50; ADULT-18a).
  *
- * A writer under 16 may rate a story All ages or 13+ only, and 18+ (Adult) is only for writers of
- * 18 and over (Robert, 22 Dec 2026, 23:36 UTC). Until the age is known, 18+ isn't offered. The
+ * A writer under 16 may rate a story Everyone (all_ages or 13_plus) only, and Adult (18_plus) is only for writers of
+ * 18 and over (Robert, 22 Dec 2026, 23:36 UTC). Until the age is known, Adult isn't offered. The
  * database refuses anything higher whatever the screen shows (writer_may_give_rating()); this
  * only keeps the choices honest.
  * Who calls it: StoryLabelsSection and PoemPanel. What it calls: useMyAgeBand.
