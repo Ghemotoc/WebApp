@@ -44,8 +44,9 @@ data class JoinRules(
     val isAgeCheckLive: Boolean,
 )
 
+/** One switch. */
 @Serializable
-private data class FlagRow(val key: String, @SerialName("is_enabled") val isEnabled: Boolean)
+internal data class FlagRow(val key: String, @SerialName("is_enabled") val isEnabled: Boolean)
 
 @Serializable
 private data class SettingRow(val key: String, val value: JsonElement? = null)
@@ -132,7 +133,7 @@ private fun <T> DataResult<List<T>>.orEmptyList(): List<T> =
     }
 
 /** A switch by name, or [otherwise] when there is no such row. */
-private fun List<FlagRow>.isOn(key: String, otherwise: Boolean): Boolean =
+internal fun List<FlagRow>.isOn(key: String, otherwise: Boolean): Boolean =
     firstOrNull { it.key == key }?.isEnabled ?: otherwise
 
 /** The age-check countries from the settings, or the ones decided. */

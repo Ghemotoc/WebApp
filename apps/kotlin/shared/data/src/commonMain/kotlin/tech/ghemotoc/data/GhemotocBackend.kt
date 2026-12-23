@@ -44,6 +44,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Signing in: password, emailed code, Google and Apple. */
     val signIn: SignInRepository = SignInRepository(services.auth, calls)
 
+    /** Which of Google and Apple people can continue with now. */
+    val signInCompanies: SignInCompaniesRepository = SignInCompaniesRepository(services.tables)
+
     /** Joining. */
     val signUp: SignUpRepository =
         SignUpRepository(services.auth, calls, services.connection, services.leakedHashes)

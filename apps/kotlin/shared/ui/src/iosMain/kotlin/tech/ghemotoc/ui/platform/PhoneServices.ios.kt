@@ -33,3 +33,6 @@ actual fun languageName(languageCode: String, inLanguage: String): String =
 
 /** Every iPhone the app runs on can blur. */
 actual val canBlurPages: Boolean = true
+
+/** This is one. */
+actual val isApplePhone: Boolean = true

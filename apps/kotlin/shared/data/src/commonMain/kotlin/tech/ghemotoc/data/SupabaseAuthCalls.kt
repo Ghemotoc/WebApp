@@ -15,7 +15,6 @@ import io.github.jan.supabase.auth.exception.AuthRestException
 import io.github.jan.supabase.auth.providers.Apple
 import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
-import io.github.jan.supabase.auth.providers.builtin.IDToken
 import io.github.jan.supabase.auth.providers.builtin.OTP
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.JsonObject
@@ -58,17 +57,25 @@ internal class SupabaseAuthCalls(private val client: SupabaseClient) : AuthCalls
     override suspend fun resendConfirmation(email: String): AuthAnswer =
         answerOf { client.auth.resendEmail(OtpType.Email.SIGNUP, email) }
 
-    override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?): AuthAnswer =
-        answerOf {
-            client.auth.signInWith(IDToken) {
-                this.idToken = idToken
-                this.nonce = nonce
-                provider = when (company) {
-                    SignInCompany.Google -> Google
-                    SignInCompany.Apple -> Apple
-                }
-            }
+    // supabase-kt can add the secret by itself, but only through a setting for the whole app, and
+    // that would also change the links in our emails, which open on the website. So it is added here.
+    override suspend fun companyPage(company: SignInCompany): String {
+        // Step 1: a fresh secret, kept on the phone until the code comes back.
+        val secret = newPageSecret()
+        client.auth.codeVerifierCache.saveCodeVerifier(secret)
+        // Step 2: the page's address, with only the secret's fingerprint in it.
+        val provider = when (company) {
+            SignInCompany.Google -> Google
+            SignInCompany.Apple -> Apple
         }
+        return client.auth.getOAuthUrl(provider, COMPANY_RETURN_ADDRESS) {
+            queryParams["code_challenge"] = fingerprintOf(secret)
+            queryParams["code_challenge_method"] = "s256"
+        }
+    }
+
+    override suspend fun signInWithCompanyCode(code: String): AuthAnswer =
+        answerOf { client.auth.exchangeCodeForSession(code) }
 
     override fun signedInEmail(): String? = client.auth.currentUserOrNull()?.email
 

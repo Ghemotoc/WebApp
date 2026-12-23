@@ -42,6 +42,8 @@ class ScreenPicturesTest {
         Shot("visitor-write", TopLevelDestination.Write),
         Shot("visitor-profile", TopLevelDestination.Profile),
         Shot("visitor-log-in", route = AppRoute.LogIn),
+        Shot("visitor-log-in-night", route = AppRoute.LogIn, device = Device.PhoneNight),
+        Shot("visitor-log-in-ro-large", route = AppRoute.LogIn, language = "ro", textSize = LARGEST_TEXT),
         Shot("visitor-join", route = AppRoute.Join),
         Shot("visitor-story", route = AppRoute.Story("sample-1")),
         Shot("visitor-reader", route = AppRoute.Chapter("sample-1", "smp00101")),
