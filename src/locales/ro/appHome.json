@@ -1,0 +1,28 @@
+{
+  "visitorTitle": "Explorează",
+  "newChapters": "Capitole noi",
+  "fromFollowed": "De la scriitorii urmăriți",
+  "poemPlace": "{{writer}} · poezia {{number}}",
+  "joinLine": "Cititul e gratuit. Înscrie-te ca să urmărești scriitori, să scrii și să lași note.",
+  "ago": {
+    "now": "chiar acum",
+    "minutes_one": "acum {{count}} minut",
+    "minutes_few": "acum {{count}} minute",
+    "minutes_other": "acum {{count}} de minute",
+    "hours_one": "acum {{count}} oră",
+    "hours_few": "acum {{count}} ore",
+    "hours_other": "acum {{count}} de ore",
+    "days_one": "acum {{count}} zi",
+    "days_few": "acum {{count}} zile",
+    "days_other": "acum {{count}} de zile",
+    "weeks_one": "acum {{count}} săptămână",
+    "weeks_few": "acum {{count}} săptămâni",
+    "weeks_other": "acum {{count}} de săptămâni",
+    "months_one": "acum {{count}} lună",
+    "months_few": "acum {{count}} luni",
+    "months_other": "acum {{count}} de luni",
+    "years_one": "acum {{count}} an",
+    "years_few": "acum {{count}} ani",
+    "years_other": "acum {{count}} de ani"
+  }
+}

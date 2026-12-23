@@ -76,8 +76,8 @@ class TabLabelResourceTest {
 /** Shared screens pushed with AppNavigator (APPS-ANDROID-2). */
 class PushedScreenTest {
     private val sampleRoutes = listOf(
-        AppRoute.Story(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001"),
-        AppRoute.Chapter(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001", chapterId = "c-2"),
+        AppRoute.Story(storySlug = "the-salt-mine-choir"),
+        AppRoute.Chapter(storySlug = "the-salt-mine-choir", chapterCode = "c-2"),
         AppRoute.Writer(handle = "inkwolf"),
         AppRoute.Settings,
     )
