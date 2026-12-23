@@ -66,6 +66,17 @@ function waitingNumber(answer: Record<string, Json | undefined>, source: Waiting
 }
 
 /**
+ * How many safeguarding cases wait for someone else: the person may not open them, but can fetch a
+ * colleague who can (S1-E10-20). Only the number, never which.
+ *
+ * @param answer - the JSON the database returned
+ * @returns the number; 0 for safeguarding staff, who see the cases themselves
+ */
+export function safeguardingWaitingFromAnswer(answer: Json): number {
+  return waitingNumber(objectOf(answer), { section: 'moderation', field: 'safeguardingWaiting' });
+}
+
+/**
  * Turns staff_dashboard()'s answer into one number per side menu group.
  *
  * @param answer - the JSON the database returned

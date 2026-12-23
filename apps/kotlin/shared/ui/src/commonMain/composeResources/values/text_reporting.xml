@@ -37,6 +37,16 @@
     <string name="reporting__dialog__logIn">intră în cont</string>
     <string name="reporting__dialog__orPublicForm">sau folosește</string>
     <string name="reporting__dialog__publicForm">formularul public de raportare.</string>
+    <string name="reporting__dialog__what__legend">Despre ce e vorba?</string>
+    <string name="reporting__dialog__what__whole__story">Toată povestea</string>
+    <string name="reporting__dialog__what__whole__profile">Tot profilul</string>
+    <string name="reporting__dialog__what__whole__space">Tot spațiul</string>
+    <string name="reporting__dialog__what__whole__forum_post">Tot mesajul</string>
+    <string name="reporting__dialog__what__pictures__cover">Coperta</string>
+    <string name="reporting__dialog__what__pictures__avatar">Poza de profil</string>
+    <string name="reporting__dialog__what__pictures__space_banner">Bannerul</string>
+    <string name="reporting__dialog__what__pictures__space_logo">Logoul</string>
+    <string name="reporting__dialog__what__pictures__signature_picture">Imaginea din semnătură</string>
     <string name="reporting__sent__heading">Raportare trimisă</string>
     <string name="reporting__sent__body">Mulțumim. Un om din echipă o citește și îți spune decizia.</string>
     <!-- %1 = reference, %2 = receivedAt -->

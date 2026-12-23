@@ -18,7 +18,11 @@ export type TodayItemKind =
   | 'ticket'
   | 'age_check'
   | 'data_request'
-  | 'teacher_check';
+  | 'teacher_check'
+  /** A public notice nobody matched to an item yet (S1-E10-20). */
+  | 'notice'
+  /** A suspected abuse image whose police report isn't logged yet (S1-E10-18). */
+  | 'police_report';
 
 /** One waiting item. */
 export interface TodayItem {
@@ -49,6 +53,8 @@ const todayPages: Record<TodayItemKind, (recordId: string) => string> = {
   age_check: () => '/staff/users/age-checks',
   data_request: (recordId) => `/staff/data-requests/${recordId}`,
   teacher_check: () => '/staff/schools/teachers',
+  notice: () => '/staff/moderation',
+  police_report: (recordId) => `/staff/moderation/cases/${recordId}`,
 };
 
 /**

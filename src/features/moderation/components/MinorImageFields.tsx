@@ -5,7 +5,7 @@
  * A required box, "Describe the image in a few words for the police.", because the image itself
  * is deleted at once and never kept, and a plain warning of what the decision does: the evidence
  * kept 5 years, the account closed for good, the case moved to safeguarding.
- * Who shows it: RejectPictureForm. What it calls: the onChange it is given.
+ * Who shows it: RejectPictureForm and AbuseImageStep. What it calls: the onChange it is given.
  */
 import { useTranslation } from 'react-i18next';
 

@@ -49,6 +49,8 @@ select results_eq(
   $$ select * from (values
        -- Evidence about suspected child abuse images: safeguarding staff only (ADMIN-2e2b).
        ('abuse_image_evidence', 0::bigint),
+       -- The uploader's notice, waiting for the police report: safeguarding staff only (S1-E10-18).
+       ('abuse_image_notices', 0::bigint),
        -- Delete my account: each person's own requests (S1-E13-03).
        ('account_deletions', 0::bigint),
        -- The last day each account was used: each person's own row (INACTIVE-1).

@@ -24,7 +24,9 @@ the reason. After that only safeguarding staff see it.
    through the authority's own channel, then **delete your copy**: we never keep it.
 5. **Report a child sexual abuse image to the police first.** They pass it on (for example to
    DIICOT, the prosecutors for organised crime). **[lawyer to check]**: who we must tell, and
-   whether a national hotline report is also expected. Then log the referral.
+   whether a national hotline report is also expected. Then log the referral and tick
+   **This is the police report**: only that one lets the uploader's notice leave (S1-E10-18). A
+   helpline or another authority can be logged before or after, without the tick.
 6. **Log every referral.** Under "Referrals to authorities": the authority, their reference and a
    short note. This is our record that we told them.
 7. **Decide the case.** The usual Decision panel: the action, the note for the log, and what we tell
@@ -36,16 +38,44 @@ the reason. After that only safeguarding staff see it.
 - The contacts on the case page come from `content/safety-contacts.json` (S1-E10-13a). If a
   country is missing, the gap is noted for the next update of that list.
 
-## A suspected child sexual abuse image (ADMIN-2e2b)
+- To report a suspected sexual image of a minor: the police of the country concerned. If the country
+  is unclear, the Swedish police on 114 14. If a child is in danger now, 112 first.
 
-Robert's brief of 2 Nov 2026, section 4. It starts in one of two ways:
+## A suspected child sexual abuse image (ADMIN-2e2b, S1-E10-18)
+
+Robert's brief of 2 Nov 2026, section 4, and Nora's (SAFETY) of 22 Dec 2026. It starts in one of
+three ways:
+
+- **Someone reports a picture.** While uploads aren't checked first, this is the usual way. Open the
+  case and press **Sexual image of a minor** under Decide. It needs the picture review permission,
+  and on a safeguarding case the safeguarding permission too.
 
 - **A picture reviewer presses red with "Sexual image of a minor".** The form asks for a few words
-  for the police. The picture's file is deleted at once, the evidence is kept, the case moves to
-  safeguarding and the uploader's account is closed for good, with a statement of reasons.
+  for the police, as on the case page.
 - **Arachnid Shield matches a known image.** The file is deleted at once and the evidence is kept,
-  with a stand-in description. The case opens in safeguarding, same day. A person closes the
-  account: **Close the account for good** in "Evidence about the image" on the case page.
+  with a stand-in description. The case opens in safeguarding, same day. A person
+  decides: **Sexual image of a minor**, or **Close the account for good** in "Evidence about the
+  image" on the case page.
+
+One press hides the picture from everyone at once, saves the record, deletes the file, moves the case
+to safeguarding and closes the uploader's account for good. A staff account stays open and the page says so: an owner
+removes its role first, then safeguarding staff close it on the case page. If the record can't be saved, the page
+says so: the picture stays hidden, the file is kept, and **Try again** finishes the job.
+
+**Report to the police the same day.** The case page lists the steps. Log the report under "Referrals
+to authorities" and tick **This is the police report**. Until then the uploader hears nothing: their notice says only that the picture was
+removed because it may show someone under 18 in a sexual way, that the account is closed and how to
+appeal. Never tell them about the police. The notice leaves when that ticked report is logged, or 24 hours
+after the decision whatever happens; from then on a missing report stays on Today and shows in the
+warning colour. If the police ask us to wait, press **Record a police request to wait** and give who
+asked, their reference and the last day.
+
+If the police ask for the file before it is deleted, follow their written instruction and don't
+press the button until they answer.
+
+**When nobody can open the case.** Staff without the safeguarding permission see only how many such
+cases wait, on Today. Staff › Roles warns while nobody active holds the safeguarding or the picture
+review permission.
 
 The image is never kept, and there is no quarantine bucket. "Evidence about the image" on the case
 page shows what is kept: the times, the file's SHA-256 fingerprint, whether a scrambled IP address

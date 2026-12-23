@@ -9,7 +9,9 @@
  * - a match: the file is deleted from Storage at once, the evidence is kept and the account stays
  *   open until a person decides;
  * - red with "Sexual image of a minor" needs a few words for the police, then deletes the file,
- *   keeps the evidence, moves the case to safeguarding and closes the account for good;
+ *   keeps the evidence, moves the case to safeguarding and closes the account for good, while the
+ *   uploader's notice waits for the police report (S1-E10-18);
+ * - logging the police report sends that notice, which never mentions the police;
  * - on the safeguarding case page a safeguarding moderator reads the evidence, rewrites the
  *   description and puts a legal hold on it;
  * - the case page with the evidence passes axe at 390, 768 and 1440 px, in both themes and
@@ -85,7 +87,9 @@ function filesOf(characterId: string): string {
 function cleanUp() {
   runSql(`
     update public.feature_flags set is_enabled = false where key = 'picture_uploads';
-    delete from vault.secrets where name = 'picture_check_secret';
+    delete from vault.secrets where name in ('picture_check_secret', 'signup_context_secret');
+    delete from public.safeguarding_referrals where case_id in (${ownCases});
+    delete from public.abuse_image_notices where user_id = '${writerId}';
     delete from public.abuse_image_evidence where user_id = '${writerId}';
     delete from public.notifications where case_id in (${ownCases});
     delete from public.statements_of_reasons where case_id in (${ownCases});
@@ -111,7 +115,9 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
         ('${matchCharacterId}', '${storyId}', '${writerId}', 'Match test', 'supporting'),
         ('${rejectCharacterId}', '${storyId}', '${writerId}', 'Reject test', 'supporting');
       update public.feature_flags set is_enabled = true where key = 'picture_uploads';
-      select vault.create_secret('local-e2e-picture-secret', 'picture_check_secret');`);
+      select vault.create_secret('local-e2e-picture-secret', 'picture_check_secret');
+      -- /api/abuse-image signs the file's hash with the sign-up secret (S1-E10-18).
+      select vault.create_secret('local-e2e-signup-secret', 'signup_context_secret');`);
   });
   test.afterAll(cleanUp);
 
@@ -143,7 +149,7 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
     const card = page.getByRole('listitem').filter({ hasText: '@adult_writer' });
     await card.getByRole('button', { name: 'Reject', exact: true }).click();
     await card.getByLabel('What does this image show?').selectOption('sexual_image_of_minor');
-    await expect(card.getByText(/deletes the image at once; it is never kept/)).toBeVisible();
+    await expect(card.getByText(/deletes the file; the picture is never kept/)).toBeVisible();
     await card.getByRole('textbox', { name: 'Note for the team' }).fill('Clear case.');
     await card.getByRole('button', { name: 'Reject and remove' }).click();
     await expect(card.getByRole('alert')).toHaveText('Describe the image for the police.');
@@ -164,6 +170,51 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
         `select count(*) from public.sanctions where user_id = '${writerId}' and kind = 'ban'`,
       ),
     ).toBe('1');
+    // The uploader hears nothing before the police report is logged.
+    expect(
+      runSql(`select sent_at is null and picture_message is not null
+        from public.abuse_image_notices where user_id = '${writerId}'`),
+    ).toBe('t');
+    expect(
+      runSql(`select count(*) from public.statements_of_reasons where user_id = '${writerId}'
+        and case_id in (${ownCases})`),
+    ).toBe('0');
+  });
+
+  test('logging the police report sends the uploader’s notice', async ({ browser }) => {
+    const caseId = runSql(`select case_id from public.abuse_image_evidence
+      where user_id = '${writerId}' and source = 'moderator'`);
+    const page = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId}`);
+    const panel = page.getByRole('region', { name: 'Evidence about the image' });
+    await expect(panel.getByText(/The uploader hasn’t been told yet/)).toBeVisible();
+    await expect(panel.getByText(/Swedish police on 114 14/)).toBeVisible();
+    // The police ask for more time: who, their reference and the last day, then no wait again.
+    await panel.getByRole('button', { name: 'Record a police request to wait' }).click();
+    await panel.getByRole('button', { name: 'Save the request' }).click();
+    await expect(panel.getByText('Fill this in first.').first()).toBeVisible();
+    await panel.getByRole('button', { name: 'Cancel' }).click();
+    // A helpline is logged without the tick: the uploader still isn't told.
+    const authority = page.getByRole('textbox', { name: /^Authority \(for example/ });
+    const policeTick = page.getByRole('checkbox', { name: 'This is the police report' });
+    await expect(policeTick).not.toBeChecked();
+    await authority.fill('A children’s helpline');
+    await page.getByRole('button', { name: 'Log the referral' }).click();
+    await expect(page.getByText(/^A children’s helpline \(no reference\)/)).toBeVisible();
+    await expect(panel.getByText(/The uploader hasn’t been told yet/)).toBeVisible();
+    // The police report is logged with the tick: the notice leaves.
+    await authority.fill('Police, child protection unit');
+    await policeTick.check();
+    await page.getByRole('textbox', { name: /^Authority’s reference/ }).fill('K-1');
+    await page.getByRole('button', { name: 'Log the referral' }).click();
+    await expect(panel.getByText('The police report is logged.')).toBeVisible();
+    await expect(page.getByText(/^Police report: Police, child protection unit/)).toBeVisible();
+    await expect(policeTick).not.toBeChecked();
+    await expect(panel.getByText(/^The uploader’s notice left on/)).toBeVisible();
+    await page.context().close();
+    const words = runSql(`select string_agg(facts, ' ') from public.statements_of_reasons
+      where user_id = '${writerId}' and case_id = '${caseId}'`);
+    expect(words).toContain('18');
+    expect(words).not.toMatch(/poli[cț]|police/i);
   });
 
   test('a safeguarding moderator reads the evidence and puts a legal hold on it', async ({

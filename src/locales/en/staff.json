@@ -47,7 +47,11 @@
     "showEmail": "Show email",
     "showEmailFor": "Show the email of {{name}}",
     "accountMissing": "Find and pick the account first.",
-    "intern": "Intern (never reviews pictures)"
+    "intern": "Intern (never reviews pictures)",
+    "gaps": {
+      "safeguarding": "Nobody holds the safeguarding permission, so reports about children wait unseen. Give it to someone trained.",
+      "picture_review": "Nobody holds the picture review permission, so reported pictures can’t be looked at. Give it to someone aged 18 or over."
+    }
   },
   "roleNames": {
     "owner": "Owner",
@@ -221,8 +225,13 @@
       "ticket": "Support ticket",
       "age_check": "Age check",
       "data_request": "Data request",
-      "teacher_check": "Teacher check"
-    }
+      "teacher_check": "Teacher check",
+      "notice": "Public notice",
+      "police_report": "Police report"
+    },
+    "safeguardingWaiting_one": "{{count}} safeguarding case waiting for someone with the permission",
+    "safeguardingWaiting_few": "{{count}} safeguarding cases waiting for someone with the permission",
+    "safeguardingWaiting_other": "{{count}} safeguarding cases waiting for someone with the permission"
   },
   "logs": {
     "documentTitle": "Logs · Staff",

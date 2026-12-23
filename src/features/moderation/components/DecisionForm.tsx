@@ -12,7 +12,7 @@
  * carries the action out at once. Any action but "No action" also sends the person a statement of
  * reasons (S1-E10-04; DSA art. 17): "What we tell the person" holds the facts in plain words, so
  * the form asks for it before sending; the note stays for staff only.
- * Who shows it: CasePage. What it calls: the decide() it is given (useCase).
+ * Who shows it: CasePage and OpenPictureDecision. What it calls: the decide() it is given (useCase).
  */
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -31,6 +31,8 @@ import { errorShownByHook } from '@/lib/errorShownByHook';
 export interface DecisionFormProps {
   /** What the case is about: a public note goes on a story or a chapter only (S1-E10-08). */
   itemType: string;
+  /** A record of a suspected abuse image exists: only "No action" is left here (S1-E10-18). */
+  hasAbuseRecord?: boolean;
   onDecide: (decision: Decision) => Promise<unknown>;
   isDeciding: boolean;
   failure: ModerationFailure | null;
@@ -41,12 +43,16 @@ type Problem = 'action_missing' | 'days_missing' | 'note_missing' | 'message_mis
 
 /**
  * The actions a moderator may pick on a case: "Restrict" only on a story (QA-9) and "Add a public
- * note" only on a story or a chapter (S1-E10-08); the database refuses both elsewhere too.
+ * note" only on a story or a chapter (S1-E10-08); the database refuses both elsewhere too. With a
+ * record of a suspected abuse image, taking the picture down goes through "Sexual image of a
+ * minor" instead, so the uploader hears nothing before the police (S1-E10-18).
  *
  * @param itemType - what the case is about
+ * @param hasAbuseRecord - whether such a record exists
  * @returns the actions to offer
  */
-function offeredActionsFor(itemType: string): ModerationAction[] {
+function offeredActionsFor(itemType: string, hasAbuseRecord: boolean): ModerationAction[] {
+  if (hasAbuseRecord) return ['no_action'];
   // Step 1: what this kind of item allows.
   const isStory = itemType === 'story';
   const allowsPublicNote = isStory || itemType === 'chapter';
@@ -255,7 +261,13 @@ function NoteField({
  *
  * @returns the Decision panel
  */
-export function DecisionForm({ itemType, onDecide, isDeciding, failure }: DecisionFormProps) {
+export function DecisionForm({
+  itemType,
+  hasAbuseRecord = false,
+  onDecide,
+  isDeciding,
+  failure,
+}: DecisionFormProps) {
   const { t } = useTranslation('moderation');
   const [action, setAction] = useState<ModerationAction | null>(null);
   const [days, setDays] = useState('');
@@ -293,7 +305,7 @@ export function DecisionForm({ itemType, onDecide, isDeciding, failure }: Decisi
         {t('case.form.heading')}
       </h2>
       <ActionChips
-        offeredActions={offeredActionsFor(itemType)}
+        offeredActions={offeredActionsFor(itemType, hasAbuseRecord)}
         chosen={action}
         onChoose={setAction}
         problem={problem}

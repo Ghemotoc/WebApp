@@ -101,6 +101,25 @@ export async function listStaff(client: AppSupabaseClient): Promise<StaffMember[
   }));
 }
 
+/** The permissions reports depend on (S1-E10-20). */
+const neededPermissions = ['safeguarding', 'picture_review'] as const;
+
+/** A permission reports depend on that nobody holds. */
+export type PermissionGap = (typeof neededPermissions)[number];
+
+/**
+ * Lists which permissions that reports depend on nobody in the team holds (S1-E10-20).
+ *
+ * @param client - the shared Supabase client
+ * @returns safeguarding, picture_review, both or neither
+ * Errors: throws StaffChangeError('not_allowed') for anyone but owner and admin.
+ */
+export async function listPermissionGaps(client: AppSupabaseClient): Promise<PermissionGap[]> {
+  const { data, error } = await client.rpc('staff_permission_gaps');
+  if (error !== null) throw new StaffChangeError(failureFromRefusal(error));
+  return neededPermissions.filter((permission) => data.includes(permission));
+}
+
 /** One change on the page. */
 export type StaffChange =
   | { kind: 'grant_role'; userId: string; role: StaffRole; reason: string }

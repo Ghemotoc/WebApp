@@ -22,7 +22,7 @@ import { moderationFailureOf } from './useModerationQueue';
  * Follows the list and sends decisions.
  *
  * @returns the pictures, the reasons, decide(decision), whether a decision is running, the case it
- *   is about, and why loading or the last decision failed
+ *   is about, what the last one did to an account (abuseOutcome) and why loading or the last decision failed
  */
 export function usePicturesToCheck() {
   const queryClient = useQueryClient();
@@ -48,6 +48,7 @@ export function usePicturesToCheck() {
     decide: (chosen: PictureDecision) => decision.mutate(chosen),
     isDeciding: decision.isPending,
     decidingCaseId: decision.variables?.caseId ?? null,
+    abuseOutcome: decision.data ?? null,
     decisionFailure: moderationFailureOf(decision.isError, decision.error),
   };
 }

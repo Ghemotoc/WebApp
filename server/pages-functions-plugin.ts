@@ -12,6 +12,7 @@
  * tests put in the local Vault; its emails go to Mailpit too) and
  * POST /api/picture-check (server/picture-check.ts, S1-E10-05: always the stub locally, signed
  * with PICTURE_CHECK_SECRET, the same value the tests put in the local Vault),
+ * POST /api/abuse-image (server/abuse-image.ts, S1-E10-18: signed with SIGNUP_CONTEXT_SECRET),
  * GET /api/picture-preview/… (server/picture-preview.ts, IDEAS-2f: a shared picture's preview),
  * POST /api/embed (server/embeds.ts, S1-E3-10: always the oEmbed stand-in locally, so nothing
  * leaves the machine),
@@ -121,6 +122,7 @@ import {
 } from './notification-emails.ts';
 import { handleParentConsent } from './parent-consent.ts';
 import { handleTeacherCheck } from './teacher-check.ts';
+import { handleAbuseImage } from './abuse-image.ts';
 import { handlePictureCheck } from './picture-check.ts';
 import { pictureChecker } from './picture-check/index.ts';
 import { overridesFromDatabase } from './send-email.ts';
@@ -491,6 +493,27 @@ function supportHandlerFor(
 }
 
 /**
+ * Picks the handler for "Sexual image of a minor" (S1-E10-18): the local Supabase and the same
+ * secret the sign-up functions use.
+ *
+ * @param url - the request's address
+ * @param environment - the VITE_ values: the local Supabase's address and anon key
+ * @returns the function that answers it, or null for every other address
+ */
+function abuseImageHandlerFor(
+  url: string | undefined,
+  environment: Record<string, string>,
+): FunctionHandler | null {
+  if (url !== '/api/abuse-image') return null;
+  return (request) =>
+    handleAbuseImage(request, {
+      supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+      anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+      secret: process.env.SIGNUP_CONTEXT_SECRET,
+    });
+}
+
+/**
  * Picks the handler for the functions that read or write the local database.
  *
  * @param url - the request's address
@@ -557,6 +580,7 @@ function databaseHandlerFor(
   // The support ticket emails (ADMIN-2h2), shared pictures (IDEAS-2f) and the email workers
   // (WAITLIST-2, CONFIRM-1) read the database too.
   return (
+    abuseImageHandlerFor(url, environment) ??
     picturePreviewHandlerFor(url, environment) ??
     supportHandlerFor(url, environment) ??
     emailWorkerHandlerFor(url, environment)

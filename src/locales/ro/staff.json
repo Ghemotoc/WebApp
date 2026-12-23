@@ -47,7 +47,11 @@
     "showEmail": "Arată emailul",
     "showEmailFor": "Arată emailul pentru {{name}}",
     "accountMissing": "Găsește și alege mai întâi contul.",
-    "intern": "Stagiar (nu verifică niciodată imagini)"
+    "intern": "Stagiar (nu verifică niciodată imagini)",
+    "gaps": {
+      "safeguarding": "Nimeni nu are permisiunea de protecție a copilului, așa că raportările despre copii așteaptă nevăzute. Dă-o cuiva instruit.",
+      "picture_review": "Nimeni nu are permisiunea de verificare a imaginilor, așa că imaginile raportate nu pot fi verificate. Dă-o cuiva de cel puțin 18 ani."
+    }
   },
   "roleNames": {
     "owner": "Proprietar",
@@ -221,8 +225,13 @@
       "ticket": "Cerere de asistență",
       "age_check": "Verificare de vârstă",
       "data_request": "Cerere privind datele",
-      "teacher_check": "Verificare de profesor"
-    }
+      "teacher_check": "Verificare de profesor",
+      "notice": "Sesizare publică",
+      "police_report": "Sesizare la poliție"
+    },
+    "safeguardingWaiting_one": "{{count}} caz de protecția copilului așteaptă pe cineva cu permisiunea",
+    "safeguardingWaiting_few": "{{count}} cazuri de protecția copilului așteaptă pe cineva cu permisiunea",
+    "safeguardingWaiting_other": "{{count}} de cazuri de protecția copilului așteaptă pe cineva cu permisiunea"
   },
   "logs": {
     "documentTitle": "Jurnale · Echipa",

@@ -12,6 +12,8 @@
  * With "Copied from a published work" it asks where the text came from, all optional, and attaches
  * the passage the reader selected before pressing Report (S1-E10-08). For a private message it
  * says that the message and up to 20 before it go with the report (S1-E9-02).
+ * When the item shows an uploaded picture, it first asks whether the report is about the whole item
+ * or the picture (ReportTargetList, S1-E10-18).
  * Signed out, it says to log in: reporting needs an account (the web form is S1-E10-02).
  * Above the form, "Is someone in danger right now?" shows the helplines for the reader's country
  * (S1-E10-13a), because a report is never the right tool for an emergency.
@@ -38,10 +40,12 @@ import {
 
 import type { ReportableType } from '../api/reports';
 import { useReportItem } from '../hooks/useReportItem';
+import { useReportTarget } from '../hooks/useReportTarget';
 
 import { CopySourceFields } from './CopySourceFields';
 import { ReportReasonList } from './ReportReasonList';
 import { ReportSent } from './ReportSent';
+import { ReportTargetList } from './ReportTargetList';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
 /** What the dialog needs. */
@@ -129,12 +133,14 @@ function MessageContextLine({ itemType }: { itemType: ReportableType }) {
  */
 function ReportForm(props: ReportDialogProps & { report: ReturnType<typeof useReportItem> }) {
   const { t } = useTranslation('reporting');
+  const target = useReportTarget(props.itemType, props.itemReference);
   const [reason, setReason] = useState<ReportReason | null>(null);
   const [details, setDetails] = useState('');
   const [problem, setProblem] = useState<ReturnType<typeof findReportProblem>>(null);
   // "Copied from a published work" (S1-E10-08): the source, and the passage selected on the page.
   const [copySource, setCopySource] = useState<CopySource>(emptyCopySource);
   const [passage, setPassage] = useState(props.selectedPassage ?? null);
+  const whatIsReported = { itemType: target.itemType, itemReference: target.itemReference };
 
   /** Checks the answers, then sends. A refusal is shown from useReportItem. */
   async function handleSubmit(event: FormEvent) {
@@ -147,18 +153,13 @@ function ReportForm(props: ReportDialogProps & { report: ReturnType<typeof useRe
       ...(passage === null ? {} : { reportedPassage: passage }),
     };
     await props.report
-      .send({
-        itemType: props.itemType,
-        itemReference: props.itemReference,
-        reason,
-        details,
-        copyDetails,
-      })
+      .send({ ...whatIsReported, reason, details, copyDetails })
       .catch(errorShownByHook);
   }
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <ReportTargetList target={target} />
       <div className="grid items-start gap-6 min-[600px]:grid-cols-2">
         <ReportReasonList
           chosen={reason}

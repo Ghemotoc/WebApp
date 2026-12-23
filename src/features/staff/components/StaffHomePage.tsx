@@ -4,6 +4,7 @@
  *
  * Who shows it: the router, inside StaffLayout. Drawn as board S01 (NEWLOOK-14). What it shows,
  * top to bottom: the title "Today" with the date and how many things wait (TodaySummaryLine);
+ * how many safeguarding cases wait for someone else (SafeguardingWaitingLine, S1-E10-20);
  * any open removal order with its time left; the Needs you list of waiting items from the areas
  * the person can act on (StaffTodayList → staff_today()); the Numbers box, closed by default and
  * remembered (TodayNumbersBox → staff_dashboard()); and, for owners and anyone named in
@@ -16,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { PageContainer } from '@/components/ui/PageContainer';
 
 import { PictureOpeningsPanel } from './PictureOpeningsPanel';
+import { SafeguardingWaitingLine } from './today/SafeguardingWaitingLine';
 import { StaffTodayList } from './today/StaffTodayList';
 import { TodayNumbersBox } from './today/TodayNumbersBox';
 import { TodaySummaryLine } from './today/TodaySummaryLine';
@@ -36,6 +38,7 @@ export function StaffHomePage() {
         <h1 className="m-0 type-title text-ink-heading">{t('today.heading')}</h1>
         <TodaySummaryLine />
       </header>
+      <SafeguardingWaitingLine />
       <StaffTodayList />
       <TodayNumbersBox />
       <PictureOpeningsPanel />

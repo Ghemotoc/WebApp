@@ -104,7 +104,7 @@ insert into payloads values
   ('pass', json_build_object('pictureId', (select id from named where label = 'avatar'), 'outcome', 'passed',
      'provider', 'stub', 'flags', json_build_object('nudity', 0.01))::text),
   ('match', json_build_object('pictureId', (select id from named where label = 'match'), 'outcome', 'flagged',
-     'provider', 'stub', 'isKnownAbuseMatch', true, 'flags', json_build_object('arachnid', 'match'))::text);
+     'provider', 'stub', 'isKnownAbuseMatch', true, 'fileSha256', repeat('a', 64), 'flags', json_build_object('arachnid', 'match'))::text);
 select is(public.record_picture_check((select body from payloads where label = 'down'),
     pg_temp.signed((select body from payloads where label = 'down')))::text, 'pending',
   'a service that is down leaves the picture pending');
@@ -159,20 +159,26 @@ select is(public.admin_case_picture((select id from named where label = 'match_c
 
 /* ---------- 6. A person decides (criterion 3) ---------- */
 
-select lives_ok($$ select public.admin_decide_case((select id from named where label = 'match_case'), 'remove',
-  'Matched a known image; referred under S1-E10-10.', null, 'Your picture broke our rules and was removed.') $$,
+-- Since S1-E10-18 a suspected abuse image has its own step, and the notice waits for the police report.
+select lives_ok($$ select public.admin_reject_abuse_image((select id from named where label = 'match_case'),
+  'Matched a known image.', 'Your picture broke our rules and was removed.', 'We closed the account.',
+  'Matched a known image; referred under S1-E10-10.') $$,
   'the moderator removes it');
+select public.admin_log_referral((select id from named where label = 'match_case'), 'Police', is_police_report => true);
 select is((select status::text from public.picture_checks where id = (select id from named where label = 'match')), 'removed',
   'the picture is removed');
 select ok(exists (select 1 from public.statements_of_reasons where case_id = (select id from named where label = 'match_case')
-    and ground_key = 'picture_check' and automated_detection),
+    and automated_detection),
   'with a statement of reasons that says an automated check found it');
 reset role;
 select is((select avatar_picture_id from public.profiles where id = '00000000-0000-4000-8000-000000000001'),
   (select id from named where label = 'avatar'), 'the passed profile picture stays the profile''s');
 
--- A nudity flag on the cover, then approved.
+-- A nudity flag on the cover, then approved. The step above closed the writer's account; the rest of
+-- this test needs it open again.
 reset role;
+update public.sanctions set lifted_at = now(), lifted_by_user_id = '00000000-0000-4000-8000-000000000010'
+  where user_id = '00000000-0000-4000-8000-000000000001';
 update public.picture_checks set status = 'pending' where id = (select id from named where label = 'cover');
 insert into payloads values ('nudity', json_build_object('pictureId', (select id from named where label = 'cover'),
   'outcome', 'flagged', 'provider', 'stub', 'flags', json_build_object('nudity', 0.97))::text);
