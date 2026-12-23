@@ -83,6 +83,14 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The member's privacy, message and email settings. */
     val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls)
 
+    /**
+     * Whether the account is closing, for every screen. Made on first use, because it follows the
+     * sign-in state from then on.
+     */
+    val accountDeletion: AccountDeletionKeeper by lazy {
+        AccountDeletionKeeper(AccountDeletionRepository(calls), session)
+    }
+
     /** Blocks. */
     val blocks: BlockRepository = BlockRepository(calls)
 

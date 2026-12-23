@@ -49,6 +49,8 @@ internal object UnavailableAuthCalls : AuthCalls {
     override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?): AuthAnswer =
         unreachable
 
+    override fun signedInEmail(): String? = null
+
     override suspend fun signOutHere(): AuthAnswer = AuthAnswer.Done
 }
 

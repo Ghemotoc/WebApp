@@ -3,7 +3,7 @@
 <resources>
     <string name="appProfile__stories">Stories</string>
     <string name="appProfile__backToEditing">Change it</string>
-    <string name="appProfile__accountAndData">Email, password, data and closing the account</string>
+    <string name="appProfile__accountAndData">Email, password and data</string>
     <!-- %1 = siteDomain -->
     <string name="appProfile__onWebsite">On %1$s</string>
     <string name="appProfile__opensInBrowser">Opens in the browser</string>
@@ -14,6 +14,9 @@
     <string name="appProfile__contactDetailsQuestion">Looks like contact details. Save anyway?</string>
     <string name="appProfile__saveAnyway">Save anyway</string>
     <string name="appProfile__notEverythingSaved">Not everything was saved. Check the fields below.</string>
+    <!-- %1 = day, %2 = month, %3 = year -->
+    <string name="appProfile__longDate">%1$s %2$s %3$s</string>
+    <string name="appProfile__codeOnItsWay">6-digit code sent to the account’s email. Valid for an hour.</string>
     <!-- %1 = count -->
     <plurals name="appProfile__storyCount">
         <item quantity="one">%1$s story</item>

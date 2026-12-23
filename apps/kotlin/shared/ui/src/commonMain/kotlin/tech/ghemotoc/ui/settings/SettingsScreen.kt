@@ -39,6 +39,7 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.accountDeletion__settings__heading
 import tech.ghemotoc.ui.resources.account__settings__heading
 import tech.ghemotoc.ui.resources.appProfile__accountAndData
 import tech.ghemotoc.ui.resources.appProfile__onWebsite
@@ -90,6 +91,7 @@ fun SettingsPartScreen(page: SettingsPage, modifier: Modifier = Modifier) {
         SettingsPage.Privacy -> PrivacyScreen(modifier)
         SettingsPage.Messages -> MessageSettingsScreen(modifier)
         SettingsPage.BlockedAccounts -> BlockedAccountsScreen(modifier)
+        SettingsPage.DeleteAccount -> DeleteAccountScreen(modifier)
     }
 }
 
@@ -103,6 +105,7 @@ private val pageRows = listOf(
     PageRow(SettingsPage.Privacy, GhemotocIcons.Shield, Res.string.privacy__settings__heading),
     PageRow(SettingsPage.Messages, GhemotocIcons.Messages, Res.string.common__nav__messages),
     PageRow(SettingsPage.BlockedAccounts, GhemotocIcons.Block, Res.string.people__settings__blockedHeading),
+    PageRow(SettingsPage.DeleteAccount, GhemotocIcons.Bin, Res.string.accountDeletion__settings__heading),
 )
 
 /** The pages in the app. */

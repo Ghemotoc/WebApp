@@ -28,10 +28,10 @@ import kotlin.time.Instant
 const val CODE_LENGTH: Int = 6
 
 /** How long a code lasts (otp_expiry in supabase/config.toml). */
-private val codeLifetime = 1.hours
+internal val codeLifetime = 1.hours
 
-/** The wait before another email can be sent. */
-private val waitBetweenEmails = 60.seconds
+/** The wait before another email can be sent, here, on Join free and on Delete account. */
+internal val waitBetweenEmails = 60.seconds
 
 /** The page Log in shows. */
 enum class LogInStep { Form, Code, Paused, Reset, ResetSent }

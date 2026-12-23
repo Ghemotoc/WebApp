@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
@@ -28,6 +29,21 @@ import tech.ghemotoc.ui.signin.SignInScreen
  */
 @Composable
 fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
+    // Logging in as someone else stays possible while an account is closing.
+    if (route.isWayIn) {
+        ScreenOf(route, modifier)
+    } else {
+        AccountClosingGate(modifier) { ScreenOf(route, modifier) }
+    }
+}
+
+/** The screens that open before anyone is signed in. */
+private val AppRoute.isWayIn: Boolean
+    get() = this == AppRoute.LogIn || this == AppRoute.Join || this == AppRoute.FinishJoining
+
+/** The screen itself. */
+@Composable
+private fun ScreenOf(route: AppRoute, modifier: Modifier) {
     // Each branch is the entry point an area builder replaces with its screen.
     when (route) {
         is AppRoute.Story -> EmptyRouteScreen(modifier)

@@ -44,6 +44,8 @@ class FakeAuth(var answer: AuthAnswer = AuthAnswer.Done) : AuthCalls {
     override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?) =
         note("company")
 
+    override fun signedInEmail(): String? = "lia.writes@example.com"
+
     override suspend fun signOutHere(): AuthAnswer {
         made.add("sign out")
         return AuthAnswer.Done

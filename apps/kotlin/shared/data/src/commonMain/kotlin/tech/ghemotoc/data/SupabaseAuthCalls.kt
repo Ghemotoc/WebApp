@@ -70,6 +70,8 @@ internal class SupabaseAuthCalls(private val client: SupabaseClient) : AuthCalls
             }
         }
 
+    override fun signedInEmail(): String? = client.auth.currentUserOrNull()?.email
+
     override suspend fun signOutHere(): AuthAnswer = answerOf { client.auth.signOut(SignOutScope.LOCAL) }
 }
 

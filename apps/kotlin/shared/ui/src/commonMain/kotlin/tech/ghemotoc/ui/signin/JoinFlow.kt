@@ -36,14 +36,10 @@ import tech.ghemotoc.data.SendEmailResult
 import tech.ghemotoc.data.SignUpRepository
 import tech.ghemotoc.data.UsernameAnswer
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
 /** How long typing rests before the username is checked. */
 private val usernameRest = 400.milliseconds
-
-/** The wait before the confirmation can be sent again. */
-private val waitBetweenEmails = 60.seconds
 
 /** The page Join free shows. */
 sealed interface JoinStep {

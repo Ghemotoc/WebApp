@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import tech.ghemotoc.data.GhemotocBackend
+import kotlin.time.Clock
 
 /** Privacy. */
 class PrivacyViewModel(backend: GhemotocBackend) : ViewModel() {
@@ -39,4 +40,10 @@ class EditProfileViewModel(backend: GhemotocBackend) : ViewModel() {
     /** Its state and actions. */
     val model =
         EditProfileModel(viewModelScope, backend.session.signInState, backend.myProfile, backend.memberSettings)
+}
+
+/** Delete account. */
+class DeleteAccountViewModel(backend: GhemotocBackend) : ViewModel() {
+    /** Its state and actions. */
+    val model = DeleteAccountModel(viewModelScope, backend, now = { Clock.System.now() })
 }

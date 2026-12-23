@@ -24,6 +24,9 @@ enum class SettingsPage(val pageName: String) {
 
     /** Accounts the member blocked. */
     BlockedAccounts("blocked"),
+
+    /** Closing the account. */
+    DeleteAccount("delete-account"),
     ;
 
     companion object {

@@ -58,6 +58,9 @@ interface AuthCalls {
      */
     suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?): AuthAnswer
 
+    /** The signed-in account's email address, or null when nobody is signed in. */
+    fun signedInEmail(): String?
+
     /** Signs out on this device only. */
     suspend fun signOutHere(): AuthAnswer
 }

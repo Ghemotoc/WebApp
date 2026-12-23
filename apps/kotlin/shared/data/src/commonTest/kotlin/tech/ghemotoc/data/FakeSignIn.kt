@@ -8,7 +8,10 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonObject
 
 /** Answers every sign-in call with [answer] and remembers what was asked. */
-class FakeAuthCalls(private val answer: AuthAnswer = AuthAnswer.Done) : AuthCalls {
+class FakeAuthCalls(
+    private val answer: AuthAnswer = AuthAnswer.Done,
+    private val email: String? = null,
+) : AuthCalls {
     /** The calls made, in order. */
     val made = mutableListOf<String>()
 
@@ -41,6 +44,8 @@ class FakeAuthCalls(private val answer: AuthAnswer = AuthAnswer.Done) : AuthCall
 
     override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?) =
         note("company $company")
+
+    override fun signedInEmail(): String? = email
 
     override suspend fun signOutHere(): AuthAnswer {
         made.add("sign out")

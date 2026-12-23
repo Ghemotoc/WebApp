@@ -7,7 +7,7 @@
   "followerCount_other": "{{count}} followers",
   "stories": "Stories",
   "backToEditing": "Change it",
-  "accountAndData": "Email, password, data and closing the account",
+  "accountAndData": "Email, password and data",
   "onWebsite": "On {{siteDomain}}",
   "opensInBrowser": "Opens in the browser",
   "contactDetailsHint": "Before a bio, comment, post or message goes out, the app checks it for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.",
@@ -15,5 +15,7 @@
   "askParentOnWebsite": "Under 16, a parent or guardian must also say yes. Ask them in Settings on {{siteDomain}}.",
   "contactDetailsQuestion": "Looks like contact details. Save anyway?",
   "saveAnyway": "Save anyway",
-  "notEverythingSaved": "Not everything was saved. Check the fields below."
+  "notEverythingSaved": "Not everything was saved. Check the fields below.",
+  "longDate": "{{day}} {{month}} {{year}}",
+  "codeOnItsWay": "6-digit code sent to the account’s email. Valid for an hour."
 }

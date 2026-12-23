@@ -66,7 +66,7 @@ import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** January to December. */
-private val monthNames: List<StringResource> = listOf(
+internal val monthNames: List<StringResource> = listOf(
     Res.string.appSignIn__months__january,
     Res.string.appSignIn__months__february,
     Res.string.appSignIn__months__march,

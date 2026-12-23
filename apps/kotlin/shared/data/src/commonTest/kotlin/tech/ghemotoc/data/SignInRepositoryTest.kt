@@ -136,4 +136,30 @@ class SignInRepositoryTest {
         // The SHA-256 of "lia@example.com", worked out outside this code.
         assertEquals("c289ddd0f48cad9b7e104b656490514e83ab762f0d38306bbd67407a2d478373", hashEmail("  Lia@Example.com "))
     }
+
+    @Test
+    fun loggingInAgainUsesTheAccountsOwnEmailAndNeverSignsOut() = runTest {
+        val auth = FakeAuthCalls(email = EMAIL)
+        // Without an answer to my_app_access() a normal sign-in would sign the account out.
+        val calls = DatabaseByName(mapOf("sign_in_pause_until" to "null", "clear_my_sign_in_failures" to ""))
+        assertEquals(SignInResult.SignedIn, SignInRepository(auth, calls).confirmWithPassword("a password"))
+        assertEquals(listOf("password $EMAIL"), auth.made)
+    }
+
+    @Test
+    fun aWrongPasswordCountsWhenLoggingInAgainToo() = runTest {
+        val auth = FakeAuthCalls(AuthAnswer.Refused("invalid_credentials", DataProblem.Refused), EMAIL)
+        val calls = database()
+        assertEquals(SignInResult.WrongDetails, SignInRepository(auth, calls).confirmWithPassword("x"))
+        assertTrue("record_sign_in_failure" in calls.names)
+    }
+
+    @Test
+    fun loggingInAgainNeedsSomeoneSignedIn() = runTest {
+        val signIn = SignInRepository(FakeAuthCalls(), database())
+        val signedOut = SignInResult.Failed(DataProblem.SignedOut)
+        assertEquals(signedOut, signIn.confirmWithPassword("x"))
+        assertEquals(signedOut, signIn.confirmWithCode("123456", isCodeExpired = false))
+        assertEquals(SendEmailResult.Failed(DataProblem.SignedOut), signIn.sendConfirmingCode())
+    }
 }
