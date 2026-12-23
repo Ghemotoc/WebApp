@@ -230,7 +230,7 @@ describe('notificationText', () => {
     };
     const text = notificationText(englishT(), decision, null);
     expect(text.who).not.toContain('Moderation team');
-    expect(text.what).toBe('only you can see something you posted now.');
+    expect(text.what).toBe('something you posted is now visible only to you.');
     expect(text.href).toBe('/my-reports#S-000009');
   });
 

@@ -266,7 +266,7 @@
     <string name="notifications__statementDecisions__title_hidden">a moderator hid your story’s title.</string>
     <string name="notifications__statementDecisions__cover_hidden">a moderator hid your story’s cover.</string>
     <string name="notifications__statementDecisions__contest_disqualified">staff disqualified your contest entry.</string>
-    <string name="notifications__automaticDecisions__hide">only you can see something you posted now.</string>
+    <string name="notifications__automaticDecisions__hide">something you posted is now visible only to you.</string>
     <!-- %1 = reference -->
     <string name="notifications__reportOutcomes__removed">we checked report %1$s and removed what was reported.</string>
     <!-- %1 = reference -->
