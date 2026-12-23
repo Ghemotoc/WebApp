@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.PictureView
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -35,6 +33,8 @@ import tech.ghemotoc.ui.pictures.PictureAnswer
 import tech.ghemotoc.ui.pictures.rememberPictureAnswer
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__pictures__beingChecked
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -116,11 +116,11 @@ internal fun BoxScope.UploadedCover(
 @Composable
 private fun QuietBox(hasWords: Boolean = false) {
     val colors = GhemotocTokens.colors
-    Box(Modifier.fillMaxSize().background(colors.panel).padding(8.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(colors.panel).padding(GhemotocSpace.small), contentAlignment = Alignment.Center) {
         if (!hasWords) return@Box
         Text(
             stringResource(Res.string.common__pictures__beingChecked),
-            style = MaterialTheme.typography.bodySmall,
+            style = GhemotocText.meta,
             color = colors.meta,
             textAlign = TextAlign.Center,
         )

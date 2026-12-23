@@ -12,11 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
@@ -26,6 +24,9 @@ import tech.ghemotoc.ui.resources.reading__contents__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** How many grey rows fill a phone. */
@@ -41,7 +42,9 @@ fun ContentsScreen(storySlug: String, modifier: Modifier = Modifier) {
         bar = { content, _ -> ScreenTopBar(title, subtitle = content?.story?.title) },
         loading = {
             LoadingPlaceholder(pageName = title) {
-                repeat(SKELETON_ROWS) { SkeletonBlock(Modifier.fillMaxWidth().padding(top = 16.dp).height(48.dp)) }
+                repeat(SKELETON_ROWS) {
+                    SkeletonBlock(Modifier.fillMaxWidth().padding(top = GhemotocSpace.large).height(GhemotocSize.button))
+                }
             }
         },
         page = { content, actions -> ContentsPage(content, onOpen = actions.openChapter) },
@@ -69,13 +72,13 @@ internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: Strin
             PageSection {
                 Text(
                     metaLine(chapterCountLine(story), wordCountLine(story), stringResource(statusName(story.completionStatus))),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = GhemotocText.meta,
                     color = GhemotocTokens.colors.meta,
                 )
             }
         }
         items(story.chapters, key = { it.code }) { chapter ->
-            PageSection(top = 0) {
+            PageSection(top = GhemotocSpace.none) {
                 ChapterRow(chapter, story, chapter.code == content.currentChapterCode, onOpen = { onOpen(chapter.code) })
             }
         }

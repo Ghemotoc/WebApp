@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,7 +30,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.pluralStringResource
 import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
@@ -40,13 +38,10 @@ import tech.ghemotoc.ui.resources.people__band__stories
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.groupedNumber
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** The circle's size on the page (board C04). */
-private val CIRCLE = 88.dp
-
-/** Lines longer than this are hard to read on a wide window. */
-private val WIDEST_TEXT = 560.dp
 
 /** The band. */
 @Composable
@@ -57,23 +52,23 @@ internal fun WriterHead(content: WriterContent) {
             .fillMaxWidth()
             .background(GhemotocTokens.colors.cardPink)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = 24.dp, end = 24.dp, bottom = 20.dp),
+            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, bottom = GhemotocSpace.headFoot),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
-        PersonCircle(profile.displayName, profile.handle, content.circleColour, CIRCLE)
+        PersonCircle(profile.displayName, profile.handle, content.circleColour, GhemotocSize.portraitLarge)
         HeadLine(
             profile.displayName,
-            MaterialTheme.typography.headlineMedium,
-            Modifier.padding(top = 8.dp).semantics { heading() },
+            GhemotocText.titleStory,
+            Modifier.padding(top = GhemotocSpace.small).semantics { heading() },
         )
         val numbers = writerNumbers(content)
-        if (numbers.isNotEmpty()) HeadLine(numbers, MaterialTheme.typography.bodySmall)
+        if (numbers.isNotEmpty()) HeadLine(numbers, GhemotocText.meta)
         if (profile.headline.isNotBlank()) {
-            HeadLine(profile.headline, MaterialTheme.typography.bodyMedium, Modifier.padding(top = 8.dp))
+            HeadLine(profile.headline, GhemotocText.body, Modifier.padding(top = GhemotocSpace.small))
         }
         if (profile.bio.isNotBlank()) {
-            HeadLine(profile.bio, MaterialTheme.typography.bodyMedium, Modifier.padding(top = 8.dp))
+            HeadLine(profile.bio, GhemotocText.body, Modifier.padding(top = GhemotocSpace.small))
         }
         WebsiteLink(profile.websiteUrl)
     }
@@ -84,7 +79,7 @@ internal fun WriterHead(content: WriterContent) {
 private fun HeadLine(text: String, style: TextStyle, modifier: Modifier = Modifier) {
     Text(
         text,
-        modifier = modifier.widthIn(max = WIDEST_TEXT),
+        modifier = modifier.widthIn(max = GhemotocSize.widestText),
         style = style,
         color = GhemotocTokens.colors.onCard,
         textAlign = TextAlign.Center,
@@ -117,10 +112,10 @@ private fun writerNumbers(content: WriterContent): String {
 private fun WebsiteLink(address: String?) {
     val host = websiteHost(address) ?: return
     val browser = LocalUriHandler.current
-    TextButton(onClick = { browser.openUri(address.orEmpty()) }, modifier = Modifier.heightIn(min = 48.dp)) {
+    TextButton(onClick = { browser.openUri(address.orEmpty()) }, modifier = Modifier.heightIn(min = GhemotocSize.touch)) {
         Text(
             host,
-            style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.Underline),
+            style = GhemotocText.body.copy(textDecoration = TextDecoration.Underline),
             color = GhemotocTokens.colors.onCard,
             textAlign = TextAlign.Center,
         )

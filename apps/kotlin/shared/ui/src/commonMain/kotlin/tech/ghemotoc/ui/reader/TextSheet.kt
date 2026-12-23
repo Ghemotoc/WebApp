@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -36,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -45,20 +43,19 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.rules.LARGEST_TEXT_SIZE
 import tech.ghemotoc.core.database.ReadingFont
 import tech.ghemotoc.core.database.ReadingPaper
+import tech.ghemotoc.core.rules.LARGEST_TEXT_SIZE
 import tech.ghemotoc.core.rules.SMALLEST_TEXT_SIZE
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsChange
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.reading.fontName
 import tech.ghemotoc.ui.reading.fontsInOrder
 import tech.ghemotoc.ui.reading.paperColours
@@ -73,8 +70,12 @@ import tech.ghemotoc.ui.resources.readingSettings__settings__textSize
 import tech.ghemotoc.ui.resources.readingSettings__settings__typeface
 import tech.ghemotoc.ui.resources.reading__footnote__heading
 import tech.ghemotoc.ui.resources.settingsReading__chapters__heading
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTheme
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -103,8 +104,8 @@ internal fun TextSheet(
     couldNotSave: Boolean,
     actions: TextSheetActions,
 ) {
-    val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val size = readingTextSize(settings, LocalDensity.current.fontScale, windowWidth)
+    val window = windowSize()
+    val size = readingTextSize(settings, LocalDensity.current.fontScale, window)
     ReaderSheet(actions.close) {
         SectionHeading(stringResource(Res.string.appReader__text))
         if (couldNotSave) ProblemLine(stringResource(Res.string.readingSettings__settings__saveFailed))
@@ -142,8 +143,11 @@ private fun ReaderSheet(onClose: () -> Unit, content: @Composable ColumnScope.()
         containerColor = GhemotocTokens.colors.paper,
     ) {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = GhemotocSpace.sheetEdgeWide, end = GhemotocSpace.sheetEdgeWide, bottom = GhemotocSpace.sheetFoot),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide),
             content = content,
         )
     }
@@ -153,8 +157,8 @@ private fun ReaderSheet(onClose: () -> Unit, content: @Composable ColumnScope.()
 @Composable
 private fun SizeSlider(size: Int, onSize: (Int) -> Unit) {
     val spokenName = stringResource(Res.string.readingSettings__settings__textSize)
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LetterA(16)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
+        LetterA(GhemotocText.letterSmall)
         Slider(
             value = size.toFloat(),
             onValueChange = { onSize(it.roundToInt()) },
@@ -165,17 +169,17 @@ private fun SizeSlider(size: Int, onSize: (Int) -> Unit) {
             valueRange = SMALLEST_TEXT_SIZE.toFloat()..LARGEST_TEXT_SIZE.toFloat(),
             steps = LARGEST_TEXT_SIZE - SMALLEST_TEXT_SIZE - 1,
         )
-        LetterA(28)
+        LetterA(GhemotocText.letterLarge)
     }
 }
 
 /** The letter at one end of the slider; the slider itself is named for screen readers. */
 @Composable
-private fun LetterA(size: Int) {
+private fun LetterA(style: TextStyle) {
     Text(
         "A",
         Modifier.clearAndSetSemantics { },
-        style = MaterialTheme.typography.titleMedium.copy(fontSize = size.sp, lineHeight = (size + 4).sp),
+        style = style,
         color = GhemotocTokens.colors.heading,
     )
 }
@@ -187,16 +191,16 @@ private fun <Choice> ChoiceGroup(
     choices: List<Choice>,
     tile: @Composable (Choice, Modifier) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         Text(
             stringResource(name),
             Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleSmall,
+            style = GhemotocText.label,
             color = GhemotocTokens.colors.heading,
         )
-        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
             choices.chunked(CHOICES_IN_A_LINE).forEach { line ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
                     line.forEach { tile(it, Modifier.weight(1f)) }
                 }
             }
@@ -234,15 +238,16 @@ private fun ChoiceTile(
 ) {
     val shape = RoundedCornerShape(GhemotocRadii.field)
     val colors = GhemotocTokens.colors
-    val edge = if (isPicked) BorderStroke(2.dp, colors.heading) else BorderStroke(1.dp, colors.controlBorder)
+    val edge =
+        if (isPicked) BorderStroke(GhemotocFixed.lineThick, colors.heading) else BorderStroke(GhemotocFixed.line, colors.controlBorder)
     Row(
         modifier.clip(shape).background(background).border(edge, shape)
             .selectable(selected = isPicked, role = Role.RadioButton, onClick = onPick)
-            .heightIn(min = 56.dp).padding(horizontal = 8.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            .heightIn(min = GhemotocSize.choice).padding(horizontal = GhemotocSpace.small, vertical = GhemotocSpace.medium),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (isPicked) Icon(GhemotocIcons.Check, null, Modifier.size(16.dp), tint = ink)
-        Text(words, style = font(MaterialTheme.typography.labelLarge), color = ink, textAlign = TextAlign.Center)
+        if (isPicked) Icon(GhemotocIcons.Check, null, Modifier.size(GhemotocSize.iconSmall), tint = ink)
+        Text(words, style = font(GhemotocText.label), color = ink, textAlign = TextAlign.Center)
     }
 }

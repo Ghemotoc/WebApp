@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
+import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -49,8 +48,9 @@ import tech.ghemotoc.ui.resources.common__nav__logOutFailed
 import tech.ghemotoc.ui.settings.DownloadDataLink
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-import kotlin.time.Instant
 
 /** The page. @param deleteAfter when the account is deleted for good. */
 @Composable
@@ -104,10 +104,10 @@ private class ClosingActions(private val backend: GhemotocBackend, private val s
 @Composable
 private fun ClosingState(deleteAfter: Instant) {
     RowsBox {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(GhemotocSpace.cardInside), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
             Text(
                 stringResource(Res.string.accountDeletion__closing__stateTitle, longDate(deleteAfter)),
-                style = MaterialTheme.typography.labelLarge,
+                style = GhemotocText.label,
                 color = GhemotocTokens.colors.heading,
             )
             PageText(stringResource(Res.string.accountDeletion__closing__stateText))
@@ -132,7 +132,7 @@ private fun ReopeningLine() {
     Text(
         stringResource(Res.string.accountDeletion__closing__keeping),
         Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.bodyMedium,
+        style = GhemotocText.body,
         color = GhemotocTokens.colors.body,
     )
 }

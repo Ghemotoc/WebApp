@@ -35,7 +35,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -43,8 +42,8 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
-import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.core.database.ReadingPaper
+import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsState
@@ -76,10 +75,11 @@ import tech.ghemotoc.ui.story.GateActions
 import tech.ghemotoc.ui.story.GateWork
 import tech.ghemotoc.ui.story.StoryGate
 import tech.ghemotoc.ui.story.StoryMessage
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /** From this width on the short side, the place is saved as read on a tablet. */
-private val TabletWidth = 600.dp
+private val TabletWidth = GhemotocFixed.sideMenuFromWidth
 
 /** How long a chapter waits for the saved text settings before it opens with the usual ones. */
 private val LongestSettingsWait = 1.seconds

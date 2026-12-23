@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import org.jetbrains.compose.resources.pluralStringResource
@@ -50,6 +48,9 @@ import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps the tab while the phone turns or another screen is on top. */
@@ -64,13 +65,13 @@ internal fun MyProfilePage(page: MyProfile) {
     val navigator = LocalAppNavigator.current
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         WhoIAm(page)
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(GhemotocSpace.large))
         QuietButton(
             stringResource(Res.string.common__nav__editProfile),
             onClick = { navigator.open(AppRoute.SettingsPart(SettingsPage.EditProfile)) },
             Modifier.fillMaxWidth(),
         )
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(GhemotocSpace.huge))
         SectionHeading(stringResource(Res.string.appProfile__stories))
         if (page.stories.isEmpty()) NoStories()
         page.stories.forEach { story ->
@@ -84,12 +85,12 @@ internal fun MyProfilePage(page: MyProfile) {
 private fun ColumnScope.WhoIAm(page: MyProfile) {
     val profile = page.profile
     val colors = GhemotocTokens.colors
-    PersonCircle(profile.shownName, profile.handle.orEmpty(), profile.initialsColour, size = 80.dp)
-    Spacer(Modifier.height(12.dp))
+    PersonCircle(profile.shownName, profile.handle.orEmpty(), profile.initialsColour, size = GhemotocSize.portrait)
+    Spacer(Modifier.height(GhemotocSpace.medium))
     Text(
         profile.shownName,
         Modifier.semantics { heading() },
-        style = MaterialTheme.typography.headlineSmall,
+        style = GhemotocText.titleProfile,
         color = colors.heading,
         textAlign = TextAlign.Center,
     )
@@ -101,8 +102,8 @@ private fun ColumnScope.WhoIAm(page: MyProfile) {
             pluralStringResource(Res.plurals.appProfile__storyCount, stories, stories),
             followers,
         ),
-        Modifier.padding(top = 4.dp),
-        style = MaterialTheme.typography.bodySmall,
+        Modifier.padding(top = GhemotocSpace.tiny),
+        style = GhemotocText.meta,
         color = colors.meta,
         textAlign = TextAlign.Center,
     )
@@ -110,8 +111,8 @@ private fun ColumnScope.WhoIAm(page: MyProfile) {
     if (!headline.isNullOrBlank()) {
         Text(
             headline,
-            Modifier.padding(top = 12.dp),
-            style = MaterialTheme.typography.bodyMedium,
+            Modifier.padding(top = GhemotocSpace.medium),
+            style = GhemotocText.body,
             color = colors.body,
             textAlign = TextAlign.Center,
         )
@@ -132,10 +133,10 @@ private fun storyFacts(story: ProfileStory): String = metaLine(
 /** Nothing published yet, and what puts something here. */
 @Composable
 private fun NoStories() {
-    Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = GhemotocSpace.small), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
         Text(
             stringResource(Res.string.people__profile__noStoriesTitle),
-            style = MaterialTheme.typography.labelLarge,
+            style = GhemotocText.label,
             color = GhemotocTokens.colors.heading,
         )
         PageText(stringResource(Res.string.people__profile__noStoriesMine))
@@ -146,14 +147,14 @@ private fun NoStories() {
 @Composable
 internal fun ColumnScope.MyProfileSkeleton() {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        SkeletonBlock(Modifier.size(80.dp), CircleShape)
-        Spacer(Modifier.height(16.dp))
-        SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(28.dp))
-        Spacer(Modifier.height(16.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(48.dp))
+        SkeletonBlock(Modifier.size(GhemotocSize.portrait), CircleShape)
+        Spacer(Modifier.height(GhemotocSpace.large))
+        SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(GhemotocSize.placeholderTitle))
+        Spacer(Modifier.height(GhemotocSpace.large))
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.button))
     }
     repeat(2) {
-        Spacer(Modifier.height(24.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(48.dp))
+        Spacer(Modifier.height(GhemotocSpace.section))
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.button))
     }
 }

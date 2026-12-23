@@ -18,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.SectionHeading
@@ -29,6 +28,8 @@ import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The sheet. @param story the one that moves. */
@@ -40,15 +41,17 @@ internal fun MoveSheet(story: StoryCardAnswer, model: ShelfModel, onClose: () ->
     LaunchedEffect(story.id) { model.loadOtherShelves() }
     ModalBottomSheet(onDismissRequest = onClose, containerColor = GhemotocTokens.colors.surfaceDialog) {
         Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(start = GhemotocSpace.sheetEdge, end = GhemotocSpace.sheetEdge, bottom = GhemotocSpace.sheetFoot),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) {
             SectionHeading(title)
             LibraryPage(
                 shelves,
                 title,
                 onTryAgain = model::loadOtherShelves,
-                loading = { SkeletonBlock(Modifier.fillMaxWidth().height(112.dp)) },
+                loading = { SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderList)) },
             ) { others ->
                 OtherShelves(others) { target ->
                     model.move(story, target)

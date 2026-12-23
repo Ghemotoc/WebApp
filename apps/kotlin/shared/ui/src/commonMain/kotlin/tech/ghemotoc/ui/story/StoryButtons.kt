@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.components.BarButton
@@ -44,15 +42,19 @@ import tech.ghemotoc.ui.resources.people__follow__followingStory
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The main button and, for a member, the shelf button beside it. */
 @Composable
 internal fun StoryButtons(content: StoryPageContent, actions: StoryActions) {
     val step = readingStep(content.story, content.library)
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium), verticalAlignment = Alignment.CenterVertically) {
         if (step != null) {
             MainButton(
                 readingStepText(step, content.story.isPoetry),
@@ -84,14 +86,14 @@ private fun ShelfButton(shelf: LibraryShelf?, onPick: (LibraryShelf?) -> Unit) {
     Box {
         OutlinedIconButton(
             onClick = { isOpen = true },
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(GhemotocSize.button),
             shape = RoundedCornerShape(GhemotocRadii.field),
-            border = BorderStroke(1.dp, GhemotocTokens.colors.controlBorder),
+            border = BorderStroke(GhemotocFixed.line, GhemotocTokens.colors.controlBorder),
         ) {
             Icon(
                 if (shelf == null) GhemotocIcons.Plus else GhemotocIcons.Check,
                 contentDescription = spokenName,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(GhemotocSize.iconLarge),
                 tint = GhemotocTokens.colors.heading,
             )
         }
@@ -106,7 +108,7 @@ private fun ShelfMenu(isOpen: Boolean, shelf: LibraryShelf?, onClose: () -> Unit
         LibraryShelf.entries.forEach { choice ->
             val isCurrent = choice == shelf
             DropdownMenuItem(
-                text = { Text(stringResource(shelfName(choice)), style = MaterialTheme.typography.bodyMedium) },
+                text = { Text(stringResource(shelfName(choice)), style = GhemotocText.body) },
                 onClick = {
                     onClose()
                     if (!isCurrent) onPick(choice)

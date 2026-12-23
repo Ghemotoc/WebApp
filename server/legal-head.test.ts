@@ -159,6 +159,21 @@ describe('handleLegalPage', () => {
   });
 
   it.each([
+    ['/legal/contact', 'en'],
+    ['/ro/legal/contact', 'ro'],
+  ])('keeps the contact email of %s readable without JavaScript', async (path, language) => {
+    const head = { ...terms, slug: 'contact', language, bodyMarkdown: '{{contactEmail}}' };
+    const response = await handleLegalPage(
+      new Request(`https://example.test${path}`),
+      hostWith(head),
+    );
+    const html = await response.text();
+    // Cloudflare hides every address outside these two marks (S1-E14-20).
+    const readable = /<!--email_off-->(.*)<!--\/email_off-->/s.exec(html)?.[1] ?? '';
+    expect(readable).toContain(`<p>${brandDefaults.contactEmail}</p>`);
+  });
+
+  it.each([
     ['/legal/cookies', '/legal/privacy#section-7'],
     ['/ro/legal/cookies', '/ro/legal/privacy#section-7'],
   ])('forwards %s for good to the cookies section', async (path, target) => {

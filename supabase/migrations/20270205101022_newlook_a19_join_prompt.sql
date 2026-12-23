@@ -64,11 +64,16 @@ grant select on public.join_prompt_promotions to authenticated;
 
 -- Step 2: today's promotion, in English and Romanian (Robert, 2 Dec 2026: members who join by
 -- 31 Dec 2026 get Pro free for 12 months). It ends at 23:59 Stockholm time on 31 December.
+-- The start is a fixed date, the day the board was approved, and not now(): with now(), a database
+-- built after 31 December had a start later than its end, the table's check refused the rows and no
+-- later migration could run (S1-E1-16). The live database ran this file before the change.
 insert into public.join_prompt_promotions (language_code, words, shows_from, ends_at)
 values
-  ('en', 'Join by 31 December: Pro free for 12 months.', now(),
+  ('en', 'Join by 31 December: Pro free for 12 months.',
+   timestamp '2026-12-10 10:14:00' at time zone 'UTC',
    timestamp '2026-12-31 23:59:00' at time zone 'Europe/Stockholm'),
-  ('ro', 'Intră până pe 31 decembrie: Pro gratuit 12 luni.', now(),
+  ('ro', 'Intră până pe 31 decembrie: Pro gratuit 12 luni.',
+   timestamp '2026-12-10 10:14:00' at time zone 'UTC',
    timestamp '2026-12-31 23:59:00' at time zone 'Europe/Stockholm');
 
 -- Step 2b: the switch, on from the start (board A19 approved for every visitor). The seed turns it

@@ -9,12 +9,12 @@ package tech.ghemotoc.ui.components
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** One line of a menu; picking it closes the menu first. */
@@ -27,7 +27,7 @@ fun MenuLine(
     onPick: () -> Unit,
 ) {
     DropdownMenuItem(
-        text = { Text(words, style = MaterialTheme.typography.bodyMedium) },
+        text = { Text(words, style = GhemotocText.body) },
         onClick = {
             onClose()
             onPick()
@@ -40,5 +40,5 @@ fun MenuLine(
 /** A menu's icon; the words beside it say what it means. */
 @Composable
 fun MenuIcon(icon: ImageVector) {
-    Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = GhemotocTokens.colors.heading)
+    Icon(icon, contentDescription = null, modifier = Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.heading)
 }

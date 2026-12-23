@@ -20,14 +20,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
@@ -54,6 +52,9 @@ import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page. @param modifier size and padding from the frame. */
@@ -78,7 +79,7 @@ fun FollowingScreen(modifier: Modifier = Modifier) {
 private fun LazyListScope.followedGroups(follows: FollowsAnswer, open: (AppRoute) -> Unit) {
     if (follows.total == 0) {
         item(key = "empty") {
-            Box(Modifier.padding(top = 16.dp)) { PageText(stringResource(Res.string.library__following__empty)) }
+            Box(Modifier.padding(top = GhemotocSpace.large)) { PageText(stringResource(Res.string.library__following__empty)) }
         }
     }
     group(Res.string.library__following__writers, follows.writers.size)
@@ -99,7 +100,7 @@ private fun LazyListScope.followedGroups(follows: FollowsAnswer, open: (AppRoute
 private fun LazyListScope.group(heading: StringResource, count: Int) {
     if (count == 0) return
     item(key = "heading-${heading.key}") {
-        SectionHeading(stringResource(heading, count), Modifier.padding(top = 24.dp))
+        SectionHeading(stringResource(heading, count), Modifier.padding(top = GhemotocSpace.section))
     }
 }
 
@@ -109,14 +110,14 @@ private fun WriterRow(writer: FollowedWriterAnswer, onOpen: () -> Unit) {
     val colors = GhemotocTokens.colors
     Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.row).padding(vertical = GhemotocSpace.rowEnds),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
                     coverWriterName(writer.handle, writer.displayName),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = GhemotocText.titleRow,
                     color = colors.heading,
                 )
                 MetaText(lastUpdate(writer.lastPublishedAt))
@@ -140,8 +141,8 @@ private fun TopicRow(name: String) {
     Column {
         Text(
             name,
-            Modifier.fillMaxWidth().padding(vertical = 16.dp),
-            style = MaterialTheme.typography.labelLarge,
+            Modifier.fillMaxWidth().padding(vertical = GhemotocSpace.large),
+            style = GhemotocText.label,
             color = GhemotocTokens.colors.heading,
         )
         HorizontalDivider(color = GhemotocTokens.colors.border)

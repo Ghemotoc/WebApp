@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,7 +29,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldTyping
@@ -42,10 +43,9 @@ import tech.ghemotoc.ui.resources.auth__signIn__hidePasswordLabel
 import tech.ghemotoc.ui.resources.auth__signIn__linkCard__sendAgainIn
 import tech.ghemotoc.ui.resources.auth__signIn__showPasswordLabel
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.Instant
 
 /** The page's heading; screen readers can jump to it. */
 @Composable
@@ -53,7 +53,7 @@ internal fun PageHeading(text: String) {
     Text(
         text,
         modifier = Modifier.semantics { heading() },
-        style = MaterialTheme.typography.headlineMedium,
+        style = GhemotocText.titlePage,
         color = GhemotocTokens.colors.heading,
     )
 }
@@ -61,7 +61,7 @@ internal fun PageHeading(text: String) {
 /** A line of page text. */
 @Composable
 internal fun PageText(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.body)
+    Text(text, style = GhemotocText.body, color = GhemotocTokens.colors.body)
 }
 
 /**
@@ -150,7 +150,7 @@ private fun ShowPasswordButton(isShown: Boolean, onToggle: () -> Unit) {
 internal fun OtherWay(question: String, link: String, onOpen: () -> Unit) {
     FlowRow(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         PageText(question)

@@ -21,7 +21,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -58,6 +56,9 @@ import tech.ghemotoc.ui.resources.library__lists__seenBy__public
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -90,17 +91,17 @@ fun EditShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
 private fun EditPage(content: EditShelfContent, form: EditShelfState, model: EditShelfModel) {
     val shelf = content.shelf
     var isAsking by remember { mutableStateOf(false) }
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.none)) {
         item(key = "name") { NameOfShelf(shelf, form, model) }
         // Bookshelves are private under 18, so there is nothing to choose (SHELF-18).
         if (content.mayBePublic) item(key = "audience") { WhoSeesIt(shelf.isPublic, model::setPublic) }
         item(key = "stories") {
-            SectionHeading(stringResource(Res.string.appLibrary__stories), Modifier.padding(top = 24.dp))
+            SectionHeading(stringResource(Res.string.appLibrary__stories), Modifier.padding(top = GhemotocSpace.section))
             if (shelf.entries.isEmpty()) PageText(stringResource(Res.string.library__lists__page__emptyTitle))
         }
         items(shelf.entries, key = { it.slug }) { entry -> EntryRow(entry, onRemove = { model.remove(entry) }) }
         item(key = "delete") {
-            Column(Modifier.padding(vertical = 24.dp)) {
+            Column(Modifier.padding(vertical = GhemotocSpace.section)) {
                 RowsBox {
                     BoxRow(
                         GhemotocIcons.Bin,
@@ -129,7 +130,7 @@ private fun EditPage(content: EditShelfContent, form: EditShelfState, model: Edi
 private fun NameOfShelf(shelf: ShelfAnswer, form: EditShelfState, model: EditShelfModel) {
     val nameFocus = remember { FocusRequester() }
     LaunchedEffect(form.refusal) { if (form.refusal?.isAboutName == true) nameFocus.requestFocus() }
-    Box(Modifier.padding(top = 16.dp)) {
+    Box(Modifier.padding(top = GhemotocSpace.large)) {
         ShelfNameField(
             name = form.name ?: shelf.name,
             onChange = model::typeName,
@@ -143,7 +144,7 @@ private fun NameOfShelf(shelf: ShelfAnswer, form: EditShelfState, model: EditShe
 /** Only you, or anyone with the link. */
 @Composable
 private fun WhoSeesIt(isPublic: Boolean, onPick: (Boolean) -> Unit) {
-    Column(Modifier.padding(top = 24.dp).selectableGroup()) {
+    Column(Modifier.padding(top = GhemotocSpace.section).selectableGroup()) {
         SectionHeading(stringResource(Res.string.library__lists__page__audienceLabel))
         ChoiceRow(stringResource(Res.string.library__lists__seenBy__onlyYou), isPicked = !isPublic) { onPick(false) }
         ChoiceRow(stringResource(Res.string.library__lists__seenBy__public), isPicked = isPublic) { onPick(true) }
@@ -157,8 +158,8 @@ private fun EntryRow(entry: ShelfEntryAnswer, onRemove: () -> Unit) {
     val colors = GhemotocTokens.colors
     Column {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.rowShort),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onRemove) {
@@ -167,8 +168,8 @@ private fun EntryRow(entry: ShelfEntryAnswer, onRemove: () -> Unit) {
             }
             Text(
                 entry.title,
-                Modifier.weight(1f).padding(vertical = 8.dp),
-                style = MaterialTheme.typography.titleMedium,
+                Modifier.weight(1f).padding(vertical = GhemotocSpace.small),
+                style = GhemotocText.titleRow,
                 color = colors.heading,
             )
         }
@@ -179,11 +180,11 @@ private fun EntryRow(entry: ShelfEntryAnswer, onRemove: () -> Unit) {
 /** Grey blocks in the shape of the title, the field and three stories. */
 @Composable
 private fun ColumnScope.EditSkeleton() {
-    SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(32.dp))
-    Spacer(Modifier.height(24.dp))
-    SkeletonBlock(Modifier.fillMaxWidth().height(50.dp))
+    SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(GhemotocSize.placeholderPageTitle))
+    Spacer(Modifier.height(GhemotocSpace.section))
+    SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.field))
     repeat(3) {
-        Spacer(Modifier.height(16.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(40.dp))
+        Spacer(Modifier.height(GhemotocSpace.large))
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderRow))
     }
 }

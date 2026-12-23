@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AppAccess
@@ -27,12 +26,17 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__join
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Join free (main) and Log in (quiet). */
 @Composable
 fun JoinOrLogIn(modifier: Modifier = Modifier) {
     val navigator = LocalAppNavigator.current
-    Column(modifier.widthIn(max = 480.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        modifier.widthIn(max = GhemotocSize.widestForm).fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
+    ) {
         MainButton(
             stringResource(Res.string.joinPrompt__dialog__join),
             onClick = { navigator.open(AppRoute.Join) },

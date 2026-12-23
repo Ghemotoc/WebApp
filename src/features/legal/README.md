@@ -4,7 +4,7 @@ The Legal centre (screen 7.2) and the "We've updated our Terms" notice. Built by
 
 - `components/LegalCentrePage.tsx`: the page at `/legal/:documentSlug` in English and `/ro/legal/:documentSlug` in Romanian (S1-E14-10; `/legal` opens the terms, `/legal/cookies` opens section 7 of the privacy notice): the board's header, the row of documents and the chosen document.
 - `components/LegalDocumentNav.tsx`: the row of documents. Links with their own addresses, not tabs, so sign-up, Settings and the footer can link to one document.
-- `components/LegalDocumentView.tsx`: one document: title, introduction, status line (version, date, languages), the English-fallback note, the document's "In short" and the section cards. No draft label or version history shows (Robert, 9 Dec 2026).
+- `components/LegalDocumentView.tsx`: one document: its name as the page's main heading and in the browser tab (S1-E14-19), introduction, status line (version, date, languages), the English-fallback note, the document's "In short" and the section cards. No draft label or version history shows (Robert, 9 Dec 2026).
 - `components/LegalSectionCard.tsx`: one part of the text, with its number when it has one ("What we believe" in the terms has none, S1-E14-10); only a drafting note stays hidden. "In short", then the full text in a dashed box that scrolls on its own.
 - `components/LegalMarkdown.tsx`: renders a part of the text with react-markdown (no raw HTML), with highlighted `[placeholders]`; the drafts' "after the invited test" marker is taken off and never shown (AUDIT-1).
 - `components/LegalUpdateNotice.tsx`: shown at the top of every page (AppLayout) when a signed-in person must accept a new important version before posting.

@@ -12,7 +12,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,6 +22,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import tech.ghemotoc.ui.covers.firstLetter
+import tech.ghemotoc.ui.theme.GhemotocText
 
 /** How big the letters are beside the circle. */
 private const val LETTERS_SHARE = 0.36f
@@ -69,7 +69,7 @@ fun PersonCircle(name: String, handle: String, storedColour: String?, size: Dp) 
         Modifier.size(size).background(colour.circle, CircleShape).clearAndSetSemantics { },
         contentAlignment = Alignment.Center,
     ) {
-        val style: TextStyle = MaterialTheme.typography.labelLarge
+        val style: TextStyle = GhemotocText.label
         Text(
             initialsOf(name),
             style = style.copy(fontSize = letterSize, lineHeight = letterSize),

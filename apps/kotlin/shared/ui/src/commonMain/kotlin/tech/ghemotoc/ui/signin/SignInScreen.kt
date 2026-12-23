@@ -28,7 +28,6 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.intl.Locale
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -38,10 +37,9 @@ import tech.ghemotoc.ui.home.interfaceLanguageFor
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.platform.CompanyPage
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** A form wider than this is hard to scan. */
-private val widestForm = 480.dp
 
 /**
  * The screen.
@@ -90,10 +88,10 @@ private fun ScrollingForm(modifier: Modifier, content: @Composable () -> Unit) {
                 .fillMaxWidth()
                 .windowInsetsPadding(belowTheBar)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 24.dp),
+                .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.section),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(Modifier.widthIn(max = widestForm).fillMaxWidth()) { content() }
+            Box(Modifier.widthIn(max = GhemotocSize.widestForm).fillMaxWidth()) { content() }
         }
     }
 }

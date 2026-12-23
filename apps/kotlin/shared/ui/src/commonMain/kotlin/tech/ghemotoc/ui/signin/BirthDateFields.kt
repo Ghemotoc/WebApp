@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,7 +38,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldLabel
@@ -62,7 +60,11 @@ import tech.ghemotoc.ui.resources.auth__signUp__birthDate__day
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__month
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__monthPlaceholder
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__year
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** January to December. */
@@ -82,7 +84,7 @@ internal val monthNames: List<StringResource> = listOf(
 )
 
 /** The narrowest row, at normal text size, where "septembrie" still fits its box. */
-private val narrowestRow = 300.dp
+private val narrowestRow = GhemotocFixed.narrowestDateRow
 
 /**
  * The three boxes, side by side where they fit and under each other where they don't.
@@ -94,13 +96,13 @@ internal fun BirthDateFields(form: JoinForm, focus: JoinFocus, onChange: (JoinFi
     val textSize = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (maxWidth >= narrowestRow * textSize) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
                 DayField(form, focus, onChange, Modifier.weight(0.8f))
                 MonthField(form.month, focus, onChange, Modifier.weight(1.5f))
                 YearField(form, focus, onChange, Modifier.weight(1f))
             }
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
                 DayField(form, focus, onChange, Modifier)
                 MonthField(form.month, focus, onChange, Modifier)
                 YearField(form, focus, onChange, Modifier)
@@ -142,7 +144,7 @@ private fun MonthField(month: String, focus: JoinFocus, onChange: (JoinField, St
     val label = stringResource(Res.string.auth__signUp__birthDate__month)
     val chosen = month.toIntOrNull()?.let { monthNames.getOrNull(it - 1) }
     val shown = stringResource(chosen ?: Res.string.auth__signUp__birthDate__monthPlaceholder)
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
         FieldLabel(label)
         Box {
             // "Month" before a choice, "Month, March" after it.
@@ -155,7 +157,7 @@ private fun MonthField(month: String, focus: JoinFocus, onChange: (JoinField, St
             DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
                 monthNames.forEachIndexed { index, name ->
                     DropdownMenuItem(
-                        text = { Text(stringResource(name), style = MaterialTheme.typography.bodyLarge) },
+                        text = { Text(stringResource(name), style = GhemotocText.long) },
                         onClick = {
                             isOpen = false
                             onChange(JoinField.Month, "${index + 1}")
@@ -173,16 +175,16 @@ private fun MonthButton(text: String, isChosen: Boolean, modifier: Modifier, onO
     val colors = GhemotocTokens.colors
     OutlinedButton(
         onClick = onOpen,
-        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = GhemotocSize.fieldTall),
         shape = RoundedCornerShape(GhemotocRadii.field),
-        border = BorderStroke(1.dp, colors.controlBorder),
+        border = BorderStroke(GhemotocFixed.line, colors.controlBorder),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = colors.field),
-        contentPadding = PaddingValues(horizontal = 12.dp),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.medium),
     ) {
         Text(
             text,
             Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge,
+            style = GhemotocText.long,
             color = if (isChosen) colors.ink else colors.meta,
         )
         DownArrow()
@@ -193,9 +195,9 @@ private fun MonthButton(text: String, isChosen: Boolean, modifier: Modifier, onO
 @Composable
 private fun DownArrow() {
     val colour = GhemotocTokens.colors.heading
-    Canvas(Modifier.size(14.dp)) {
+    Canvas(Modifier.size(GhemotocSize.iconArrow)) {
         val tip = Offset(size.width * 0.5f, size.height * 0.68f)
-        val line = 2.dp.toPx()
+        val line = GhemotocFixed.lineThick.toPx()
         drawLine(colour, Offset(size.width * 0.14f, size.height * 0.32f), tip, line, StrokeCap.Round)
         drawLine(colour, tip, Offset(size.width * 0.86f, size.height * 0.32f), line, StrokeCap.Round)
     }
