@@ -33,6 +33,11 @@ describe('heroPartnerOf', () => {
     expect(heroPartnerOf(heroWith('reader'), blocks)).toBe(firstChapter);
   });
 
+  it('gives a product page’s hero the page’s first try box (S1-E11-92)', () => {
+    const tryPlay: LandingBlock = { id: 'play', kind: 'try_play', en: {}, ro: {} };
+    expect(heroPartnerOf(heroWith('tool'), [...blocks, tryPlay])).toBe(tryPlay);
+  });
+
   it('gives the other heroes nothing, and nothing when the page has no such block', () => {
     expect(heroPartnerOf(heroWith('forum'), blocks)).toBeUndefined();
     expect(heroPartnerOf(heroWith('editor'), [heroWith('editor')])).toBeUndefined();

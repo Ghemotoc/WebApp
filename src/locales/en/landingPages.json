@@ -40,7 +40,11 @@
     "goal_cards": "Goal cards",
     "journey": "Journey",
     "icon_tiles": "Icon tiles",
-    "help_band": "Help band"
+    "help_band": "Help band",
+    "picture_cards": "Picture cards",
+    "closing": "Closing band",
+    "try_play": "Try a play script",
+    "rename_cast": "Rename a character"
   },
   "languages": {
     "ro": "Română",
@@ -209,7 +213,14 @@
       "end_title": "Open end: title",
       "end_words": "Open end: words",
       "tiles": "Tiles",
-      "ways": "Ways to help"
+      "ways": "Ways to help",
+      "cards": "Cards",
+      "second_label": "Second link text",
+      "typed_label": "Typing side: title",
+      "readers_label": "Readers’ side: title",
+      "scene": "Scene",
+      "field_label": "Name field: label",
+      "tint": "Background tint"
     },
     "problems": {
       "empty": "fill this in",
@@ -248,7 +259,7 @@
       "bad_format": "the lines don’t follow the format in the hint",
       "plans_unequal": "both languages need the same number of cards",
       "rows_unequal": "both languages need the same plans and the same rows, in the same order",
-      "showcase_unknown": "Pick one of the four pictures, or none.",
+      "showcase_unknown": "Pick one of the pictures, or none.",
       "lines_wrong_number": "the number of lines is outside the limits in the hint, or differs between languages",
       "bad_line": "a line doesn’t follow the format in the hint, or names an icon, photo or goal the page doesn’t have"
     },
@@ -350,7 +361,9 @@
       "goals": "One goal a line: “goal number | name | words”. Goal: 4, 5, 8, 10 or 16. Up to 5 lines; **bold** works in the words.",
       "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
+      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "cards": "One card a line: “Title | words | picture | item ; item”. Picture: list, pick or direction. 2 to 6 lines, the same number in both languages. In pick, the first item is what was typed.",
+      "scene": "One line a row: “NAME: words”, or a stage direction in brackets."
     },
     "showcase": {
       "none": "No picture",
@@ -358,9 +371,18 @@
       "reader": "The reader at night",
       "forum": "A forum thread",
       "class_space": "A class space",
-      "cover_wall": "A wall of story covers"
+      "cover_wall": "A wall of story covers",
+      "tool": "Try box (the page’s first one)"
     },
-    "buttonDirect": "The button opens the link for visitors too, without Sign up first"
+    "buttonDirect": "The button opens the link for visitors too, without Sign up first",
+    "tints": {
+      "lilac": "Lilac",
+      "sky": "Sky",
+      "yellow": "Yellow",
+      "pink": "Pink",
+      "green": "Green"
+    },
+    "offerLine": "Show the early-member offer until its last day"
   },
   "picture": {
     "states": {

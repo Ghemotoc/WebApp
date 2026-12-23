@@ -14,14 +14,17 @@
  *                teacher needs beside the title (board A10gp).
  *   cover_wall   About us (ABOUT-3, board v5.8): the lilac band with a slowly drifting wall of real
  *                story covers, shuffled on every visit (CoverWallHero, a lazy chunk).
+ *   tool         The product pages (S1-E11-92; Plays first): a tinted band with the title, the words
+ *                and the button on top and the page's try box working under them (ToolHero, a lazy
+ *                chunk). The page's first try box moves into it.
  *   plain        Any other page (contests, campaigns): the older open hero of board A10.
  * Who calls it: LandingPageView (to leave the moved block out of the list) and LandingHero (to
  * draw it). What it calls: nothing.
  */
-import type { LandingBlock, LandingBlockKind } from '@/schemas/landingPages';
+import type { LandingBlock, LandingBlockKind, LandingShowcaseKind } from '@/schemas/landingPages';
 
-/** The six hero looks. */
-export type HeroLook = 'editor' | 'reader' | 'forum' | 'class_space' | 'cover_wall' | 'plain';
+/** The seven hero looks. */
+export type HeroLook = LandingShowcaseKind | 'plain';
 
 /**
  * The look a hero takes from its product picture.
@@ -33,15 +36,18 @@ export function heroLookOf(hero: LandingBlock | undefined): HeroLook {
   return hero?.showcase ?? 'plain';
 }
 
-/** The block kind each look draws inside the hero, when the page has one. */
-const partnerKinds: Partial<Record<HeroLook, LandingBlockKind>> = {
-  editor: 'try_editor',
-  reader: 'first_chapter',
+/** The block kinds each look draws inside the hero, when the page has one. */
+const partnerKinds: Partial<Record<HeroLook, readonly LandingBlockKind[]>> = {
+  editor: ['try_editor'],
+  reader: ['first_chapter'],
+  // Each product page has its own try box; the story that builds the page adds its kind here.
+  tool: ['try_play'],
 };
 
 /**
  * The block the hero draws inside itself: the page's first Try the editor block for the editor
- * look, its first Read a first chapter block for the reader look, nothing otherwise.
+ * look, its first Read a first chapter block for the reader look, its first try box for a product
+ * page, nothing otherwise.
  *
  * @param hero - the hero block, or undefined
  * @param blocks - every block of the page
@@ -53,7 +59,7 @@ export function heroPartnerOf(
 ): LandingBlock | undefined {
   const wanted = partnerKinds[heroLookOf(hero)];
   if (wanted === undefined) return undefined;
-  return blocks.find((block) => block.kind === wanted);
+  return blocks.find((block) => wanted.includes(block.kind));
 }
 
 /** The signature sections of LANDING-FIX-1b, drawn by SignatureBlocks.tsx. */
@@ -99,4 +105,25 @@ export const aboutKinds: readonly LandingBlockKind[] = [
  */
 export function isAboutKind(kind: LandingBlockKind): boolean {
   return aboutKinds.includes(kind);
+}
+
+/**
+ * The product pages' own blocks (S1-E11-92), drawn by the lazy chunk
+ * components/tools/ToolBlockView.tsx so their code loads only on those pages.
+ */
+export const toolKinds: readonly LandingBlockKind[] = [
+  'picture_cards',
+  'closing',
+  'try_play',
+  'rename_cast',
+];
+
+/**
+ * Says whether a block kind is one of the product pages' own.
+ *
+ * @param kind - the block's kind
+ * @returns true for picture cards, the closing band and the try boxes
+ */
+export function isToolKind(kind: LandingBlockKind): boolean {
+  return toolKinds.includes(kind);
 }

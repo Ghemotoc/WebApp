@@ -6,7 +6,7 @@
  * browser without IntersectionObserver and a visitor who lands below the steps never wait for it.
  * Only when motion is welcome and the steps are still below the screen does the thread go back
  * and wait (WCAG 2.2, 2.3.3).
- * Who calls it: LandingSteps. What it calls: nothing outside the browser.
+ * Who calls it: ThreadSteps. What it calls: nothing outside the browser.
  */
 import { useEffect, useState, type RefObject } from 'react';
 

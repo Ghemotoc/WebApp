@@ -4,16 +4,24 @@
  *
  * Part a2a adds how a Featured stories block picks its stories (FeaturedFields). BOOKS-A10 adds
  * the hero's link (where its buttons go) and its live count switch (HeroFields). LANDING-CTA adds
- * the hero's product picture and its direct button (HeroShowcaseFields).
+ * the hero's product picture and its direct button (HeroShowcaseFields). S1-E11-92 adds a band's
+ * tint and the closing band's offer line.
  * Dates are plain dates in Romanian time, shown without a countdown (no countdown timers, plan
  * 13a1). The Rules link is one of our own pages ("/help/contest-rules") or an https address; the
  * database checks it before publishing.
  * Who shows it: BlockCard, under the two language columns. What it calls: nothing on the server.
  */
 import { Chip } from '@/components/ui/Chip';
+import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
-import { landingAgeGroups, landingLinkKinds, type LandingBlock } from '@/schemas/landingPages';
+import {
+  landingAgeGroups,
+  landingLinkKinds,
+  landingTintKinds,
+  landingTints,
+  type LandingBlock,
+} from '@/schemas/landingPages';
 
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
@@ -132,6 +140,60 @@ function LinkField({ block, index, problems, onChange }: BlockSharedFieldsProps)
 }
 
 /**
+ * The background tint of a product page's band (S1-E11-92): the hero with a try box, the rename
+ * box and the closing band.
+ *
+ * @returns the drop-down
+ */
+function TintField({ block, index, onChange }: BlockSharedFieldsProps) {
+  const { t } = useLandingPageTranslation();
+  return (
+    <Select
+      id={`landing-b${index}-tint`}
+      label={t('editor.fields.tint')}
+      isLabelAbove
+      placement="form"
+      value={block.tint ?? 'lilac'}
+      options={landingTints.map((tint) => ({ value: tint, label: t(`editor.tints.${tint}`) }))}
+      onChange={(value) =>
+        onChange({ ...block, tint: landingTints.find((tint) => tint === value) })
+      }
+    />
+  );
+}
+
+/**
+ * The closing band's fields (S1-E11-92): where its second link goes, its tint and whether it
+ * shows the live early-member offer.
+ *
+ * @returns the three fields
+ */
+function ClosingFields(props: BlockSharedFieldsProps) {
+  const { t } = useLandingPageTranslation();
+  const { block, index, onChange } = props;
+  const switchId = `landing-b${index}-offer-line`;
+  return (
+    <div className="flex flex-col gap-3">
+      <LinkField {...props} />
+      <TintField {...props} />
+      <label
+        htmlFor={switchId}
+        className="inline-flex min-h-6 items-center gap-2 type-body text-ink"
+      >
+        <input
+          id={switchId}
+          type="checkbox"
+          className="h-5 w-5"
+          checked={block.offer_line === true}
+          onChange={(event) => onChange({ ...block, offer_line: event.target.checked })}
+        />
+        {t('editor.offerLine')}
+      </label>
+    </div>
+  );
+}
+
+/**
  * The hero's shared fields (BOOKS-A10, board A10): where its buttons go, and whether it shows the
  * words every writer wrote this month; then its product picture and direct button (LANDING-CTA).
  *
@@ -158,6 +220,8 @@ function HeroFields(props: BlockSharedFieldsProps) {
         {t('editor.liveCount')}
       </label>
       <HeroShowcaseFields {...props} />
+      {/* Only a product page's hero is a tinted band (S1-E11-92). */}
+      {block.showcase === 'tool' && <TintField {...props} />}
     </div>
   );
 }
@@ -171,6 +235,8 @@ export function BlockSharedFields(props: BlockSharedFieldsProps) {
   if (props.block.kind === 'key_dates') return <KeyDatesFields {...props} />;
   if (props.block.kind === 'who_can_enter') return <AgeGroupFields {...props} />;
   if (props.block.kind === 'hero') return <HeroFields {...props} />;
+  if (props.block.kind === 'closing') return <ClosingFields {...props} />;
+  if (landingTintKinds.includes(props.block.kind)) return <TintField {...props} />;
   // A Rules block and a call to action both link to a page of ours or an https address.
   if (landingLinkKinds.includes(props.block.kind)) return <LinkField {...props} />;
   if (props.block.kind === 'featured') return <FeaturedFields {...props} />;

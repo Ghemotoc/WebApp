@@ -40,7 +40,11 @@
     "goal_cards": "Carduri cu obiective",
     "journey": "Drum",
     "icon_tiles": "Plăci cu pictograme",
-    "help_band": "Bandă de ajutor"
+    "help_band": "Bandă de ajutor",
+    "picture_cards": "Carduri cu imagine",
+    "closing": "Bandă de încheiere",
+    "try_play": "Încearcă un text de teatru",
+    "rename_cast": "Redenumește un personaj"
   },
   "languages": {
     "ro": "Română",
@@ -209,7 +213,14 @@
       "end_title": "Final deschis: titlu",
       "end_words": "Final deschis: text",
       "tiles": "Plăci",
-      "ways": "Moduri de a ajuta"
+      "ways": "Moduri de a ajuta",
+      "cards": "Carduri",
+      "second_label": "Textul celui de-al doilea link",
+      "typed_label": "Partea de scris: titlu",
+      "readers_label": "Partea cititorilor: titlu",
+      "scene": "Scenă",
+      "field_label": "Câmpul pentru nume: etichetă",
+      "tint": "Culoarea fundalului"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -248,7 +259,7 @@
       "bad_format": "rândurile nu urmează formatul din indicație",
       "plans_unequal": "ambele limbi au nevoie de același număr de carduri",
       "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine",
-      "showcase_unknown": "Alege una dintre cele patru imagini sau niciuna.",
+      "showcase_unknown": "Alege una dintre imagini sau niciuna.",
       "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi",
       "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are"
     },
@@ -350,7 +361,9 @@
       "goals": "Un obiectiv pe rând: „număr | nume | text”. Obiectiv: 4, 5, 8, 10 sau 16. Până la 5 rânduri; **îngroșat** merge în text.",
       "stops": "O oprire pe rând: „pictogramă | când | titlu | text”; adaugă „| now” după oprirea de azi. 2 până la 10 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
+      "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagine: list, pick sau direction. Între 2 și 6 rânduri, același număr în ambele limbi. La pick, primul element este ce s-a scris.",
+      "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -358,9 +371,18 @@
       "reader": "Cititorul, noaptea",
       "forum": "O discuție pe forum",
       "class_space": "Un spațiu de clasă",
-      "cover_wall": "Un perete de coperți"
+      "cover_wall": "Un perete de coperți",
+      "tool": "Caseta de încercat (prima de pe pagină)"
     },
-    "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte"
+    "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte",
+    "tints": {
+      "lilac": "Liliac",
+      "sky": "Bleu",
+      "yellow": "Galben",
+      "pink": "Roz",
+      "green": "Verde"
+    },
+    "offerLine": "Arată oferta pentru primii membri până în ultima ei zi"
   },
   "picture": {
     "states": {

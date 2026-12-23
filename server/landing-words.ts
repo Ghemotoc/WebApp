@@ -1,0 +1,115 @@
+/**
+ * landing-words: a landing page's own text, block by block, for its first HTML (S1-E11-92). A
+ * crawler or an AI search tool that never runs JavaScript then reads the whole page: headings,
+ * paragraphs, cards, steps, the starting text of a try box and every question with its answer,
+ * the closed ones included. Until S1-E11-92 only the hero's title and introduction were there.
+ *
+ * It reads the fields that hold prose, the same in every block kind, and leaves out what the page
+ * doesn't show as text on its own: picture descriptions, the drawings' words (showcase_*) and
+ * button labels. Nothing here is hidden text: the app draws the same words when it starts.
+ * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards and plainWordsOf, so
+ * the lines are read exactly as the page reads them.
+ */
+import { parsePictureCards } from '../src/features/landing-pages/lib/pictureCardLines.ts';
+import {
+  landingBlocksOf,
+  plainWordsOf,
+  textOf,
+  type LandingLanguage,
+} from '../src/lib/searchWords.ts';
+import { escapeHtml } from './link-preview.ts';
+
+/** One piece of the page's text and the element it goes into. */
+export interface LandingTextPart {
+  tag: 'h2' | 'h3' | 'p';
+  text: string;
+}
+
+/** One language's words of a block, as stored: texts by field, and lists of small objects. */
+type StoredWords = Record<string, unknown>;
+
+/** The prose fields under a block's heading, in the order the page shows them. */
+const proseFields = ['intro', 'body', 'quote', 'passage', 'note'] as const;
+
+/**
+ * A part, or none when its text is empty.
+ *
+ * @param tag - the element
+ * @param text - the text, Markdown marks included
+ * @returns a list of one or no parts
+ */
+function part(tag: LandingTextPart['tag'], text: unknown): LandingTextPart[] {
+  const words = plainWordsOf(textOf(text));
+  return words === '' ? [] : [{ tag, text: words }];
+}
+
+/**
+ * A stored list of small objects (questions, cards, steps).
+ *
+ * @param value - whatever the content holds there
+ * @returns the objects that can be read
+ */
+function listOf(value: unknown): StoredWords[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is StoredWords => typeof item === 'object' && item !== null);
+}
+
+/**
+ * The text of one block in one language.
+ *
+ * @param words - the block's words
+ * @returns its parts, in reading order
+ */
+function blockParts(words: StoredWords): LandingTextPart[] {
+  return [
+    // Step 1: the heading and the prose under it.
+    ...part('h2', words.heading),
+    ...proseFields.flatMap((field) => part('p', words[field])),
+    // Step 2: cards and steps, then questions with their answers.
+    ...listOf(words.entries).flatMap((entry) => [
+      ...part('h3', entry.title),
+      ...part('p', entry.body),
+    ]),
+    ...listOf(words.items).flatMap((item) => [
+      ...part('h3', item.question),
+      ...part('p', item.answer),
+    ]),
+    // Step 3: the product pages' picture cards, with the words in their small notes.
+    ...parsePictureCards(textOf(words.cards)).flatMap((card) => [
+      ...part('h3', card.title),
+      ...part('p', card.words),
+      ...part('p', card.items.join(', ')),
+    ]),
+    // Step 4: the scene a try box starts with, one paragraph a line.
+    ...textOf(words.scene)
+      .split('\n')
+      .flatMap((line) => part('p', line)),
+  ];
+}
+
+/**
+ * The text of every block after the hero, in one language.
+ *
+ * @param blocks - the content's blocks, as stored
+ * @param language - the page's language
+ * @returns the parts, in the page's order
+ */
+export function landingTextParts(blocks: unknown, language: LandingLanguage): LandingTextPart[] {
+  return landingBlocksOf(blocks)
+    .filter((block) => block.kind !== 'hero')
+    .flatMap((block) => blockParts((block[language] ?? {}) as StoredWords));
+}
+
+/**
+ * The parts as HTML, every word escaped.
+ *
+ * @param parts - the page's text
+ * @param fill - fills the tokens of one text ("{{productName}}")
+ * @returns the HTML
+ */
+export function landingPartsHtml(
+  parts: readonly LandingTextPart[],
+  fill: (text: string) => string,
+): string {
+  return parts.map(({ tag, text }) => `<${tag}>${escapeHtml(fill(text))}</${tag}>`).join('');
+}

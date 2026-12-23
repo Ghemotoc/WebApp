@@ -6,7 +6,8 @@
  * action is a box, with the live offer line above its button when the block asks for it
  * (offer_line, LANDING-FIX-1a). The Steps block carries the id the hero's "How it works" jumps to.
  * LANDING-CTA (boards A10d to A10g, kit `.lpquote`): a quote with a note sits on a paper card
- * with the raspberry bookmark, and the note beside it on the sky block.
+ * with the raspberry bookmark, and the note beside it on the sky block. S1-E11-92: three steps are
+ * drawn by ThreadSteps, the home page's own part; any other number keeps the row of circles.
  *
  * Every block is real HTML with an h2, like the other blocks (one heading order). Long text is the
  * CMS's safe Markdown subset (CmsMarkdown); card and step words are plain text. A call to action
@@ -18,6 +19,7 @@ import type { ReactNode } from 'react';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { OfferClosingLine } from '@/features/join-prompt/components/OfferClosingLine';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
+import { ThreadSteps } from '@/features/website/components/landing/ThreadSteps';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { cn } from '@/lib/utils';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
@@ -221,6 +223,27 @@ function CallToAction(props: BuilderBlockProps) {
   );
 }
 
+/** Three steps make the band the home page has; the thread is drawn for three. */
+const threadStepCount = 3;
+
+/**
+ * Three steps on the red thread, the same part as on the home page (S1-E11-92: one shared part
+ * for every page), with the page's main button under them.
+ *
+ * @returns the band
+ */
+function ThreadedSteps({ block, language, joinButton }: BuilderBlockProps) {
+  return (
+    <ThreadSteps
+      anchor={landingBlockAnchor(block)}
+      heading={wordsOf(block, language, 'heading')}
+      steps={entriesOf(block, language)}
+    >
+      {joinButton}
+    </ThreadSteps>
+  );
+}
+
 /**
  * Renders one of the page builder's blocks by its kind.
  *
@@ -230,5 +253,9 @@ export function BuilderBlockView(props: BuilderBlockProps) {
   if (props.block.kind === 'picture_text') return <PictureText {...props} />;
   if (props.block.kind === 'quote') return <Quote {...props} />;
   if (props.block.kind === 'call_to_action') return <CallToAction {...props} />;
+  const isThreaded =
+    props.block.kind === 'steps' &&
+    entriesOf(props.block, props.language).length === threadStepCount;
+  if (isThreaded) return <ThreadedSteps {...props} />;
   return <Entries {...props} />;
 }

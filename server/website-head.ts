@@ -599,7 +599,7 @@ export function withClassicsCount(
  * @param settings - the Supabase address and public anon key
  * @returns the number, or null when it can't be read (a nicety, never a reason to fail)
  */
-async function fetchClassicsCount(settings: DatabaseSettings): Promise<number | null> {
+export async function fetchClassicsCount(settings: DatabaseSettings): Promise<number | null> {
   try {
     const response = await readForPage(
       settings,

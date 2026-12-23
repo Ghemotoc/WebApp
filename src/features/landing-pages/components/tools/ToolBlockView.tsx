@@ -1,0 +1,41 @@
+/**
+ * ToolBlockView: draws one of the product pages' own blocks by its kind (S1-E11-92). It is the
+ * default export of a lazy chunk (LandingBlockView and ToolHero load it only on a page that has
+ * such a block), so none of this code weighs on the other pages.
+ * Who draws it: LandingBlockView and ToolHero, for kinds isToolKind() accepts. What it calls: one
+ * component per kind.
+ */
+import type { ComponentType, ReactNode } from 'react';
+
+import type { LandingBlock, LandingBlockKind, LandingLanguage } from '@/schemas/landingPages';
+
+import { ClosingBlock } from './ClosingBlock';
+import { PictureCardsBlock } from './PictureCardsBlock';
+import { RenameCastBlock } from './RenameCastBlock';
+import { TryPlayBlock } from './TryPlayBlock';
+
+/** What every block needs; only the closing band draws the main button. */
+interface ToolBlockProps {
+  block: LandingBlock;
+  language: LandingLanguage;
+  joinButton?: ReactNode;
+}
+
+/** The component that draws each kind. */
+const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>>> = {
+  picture_cards: PictureCardsBlock,
+  closing: ClosingBlock,
+  try_play: TryPlayBlock,
+  rename_cast: RenameCastBlock,
+};
+
+/**
+ * Renders the block.
+ *
+ * @returns the block, or null for a kind that isn't one of these
+ */
+export default function ToolBlockView(props: ToolBlockProps) {
+  const Block = toolBlocks[props.block.kind];
+  if (Block === undefined) return null;
+  return <Block {...props} />;
+}

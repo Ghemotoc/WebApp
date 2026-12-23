@@ -14,7 +14,7 @@
  * menu's families. LANDING-CTA (boards A10d to A10g) adds the hero's product picture (showcase and
  * its showcase_* words) and direct button, a quote's note, and two blocks a visitor can use before
  * joining: try_editor and first_chapter. PLANS-1 adds Plan cards and Plan table for the Plans page
- * (board A10b).
+ * (board A10b). S1-E11-92 adds the parts the product pages share (Plays is the first).
  */
 import { z } from 'zod';
 
@@ -69,6 +69,12 @@ export const landingBlockKinds = [
   'journey',
   'icon_tiles',
   'help_band',
+  // S1-E11-92 (Plays; the drawing of 23 Dec 2026): the parts the eight product pages share, four
+  // tinted cards and the last band with the yarn, and the two boxes a visitor tries on Plays.
+  'picture_cards',
+  'closing',
+  'try_play',
+  'rename_cast',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -84,11 +90,15 @@ export const landingBlockFamilies = [
     kinds: ['text', 'picture_text', 'quote', 'founder_story', 'mission_values', 'name_meanings'],
   },
   // LANDING-CTA: the two blocks a visitor can use before joining (boards A10d and A10e).
-  { family: 'try', kinds: ['try_editor', 'first_chapter', 'three_ways'] },
+  {
+    family: 'try',
+    kinds: ['try_editor', 'first_chapter', 'three_ways', 'try_play', 'rename_cast'],
+  },
   {
     family: 'lists',
     kinds: [
       'cards',
+      'picture_cards',
       'steps',
       'questions',
       'timeline',
@@ -105,7 +115,7 @@ export const landingBlockFamilies = [
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
   { family: 'stories', kinds: ['featured', 'story_shelves'] },
   { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
-  { family: 'ending', kinds: ['call_to_action', 'remind_me', 'help_band'] },
+  { family: 'ending', kinds: ['call_to_action', 'closing', 'remind_me', 'help_band'] },
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
 export type LandingBlockFamily = (typeof landingBlockFamilies)[number]['family'];
 
@@ -319,6 +329,31 @@ export const landingFieldRules: Record<
     { field: 'ways', longest: 2000, isRequired: true },
     { field: 'button_label', longest: 60, isRequired: false },
   ],
+  // S1-E11-92: the parts of the product pages. The database keeps the same rows in
+  // landing_tool_field_rules(), so a later page adds its kinds there and here only. The line
+  // format of "cards" is in lib/pictureCardLines.ts and in landing_tool_problems().
+  picture_cards: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'cards', longest: 2000, isRequired: true },
+  ],
+  closing: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'second_label', longest: 40, isRequired: false },
+  ],
+  try_play: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'typed_label', longest: 60, isRequired: true },
+    { field: 'readers_label', longest: 60, isRequired: true },
+    { field: 'scene', longest: 600, isRequired: true },
+  ],
+  rename_cast: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'field_label', longest: 60, isRequired: true },
+    { field: 'name', longest: 24, isRequired: true },
+    { field: 'scene', longest: 600, isRequired: true },
+  ],
 };
 
 /**
@@ -334,8 +369,20 @@ export const landingShowcaseKinds = [
   'class_space',
   // ABOUT-3 (About us hero, board v5.8): a wall of real story covers, shuffled on every visit.
   'cover_wall',
+  // S1-E11-92 (product pages): no drawing, the page's own try box works inside the hero band.
+  'tool',
 ] as const;
 export type LandingShowcaseKind = (typeof landingShowcaseKinds)[number];
+
+/**
+ * The tints a band may take, the same list as landing_tool_problems() (S1-E11-92): the hero of a
+ * product page and its bands. Neighbouring bands never share one (Anna's drawing, 23 Dec 2026).
+ */
+export const landingTints = ['lilac', 'sky', 'yellow', 'pink', 'green'] as const;
+export type LandingTint = (typeof landingTints)[number];
+
+/** The blocks drawn on a tinted band whose tint staff pick. The hero has one with a try box. */
+export const landingTintKinds: readonly LandingBlockKind[] = ['closing', 'rename_cast'];
 
 /** The blocks that may carry a picture, and the longest its alt text may be (part a2a). */
 export const landingPictureKinds: readonly LandingBlockKind[] = ['hero', 'text', 'picture_text'];
@@ -344,9 +391,10 @@ export const landingPictureKinds: readonly LandingBlockKind[] = ['hero', 'text',
  * The links a block may carry: one of our pages ("/help/contest-rules", never "//" which a browser
  * reads as another site) or an https address. The same rule as landing_block_extra_problems() in
  * the database (S1-E11-34 break test: a draft's link is drawn in the staff preview before publish
- * checks it, so the page draws only links that pass).
+ * checks it, so the page draws only links that pass). One of our pages may carry its filters
+ * ("/discover/all/classics?category=plays", S1-E11-92); the database allows them on a closing band.
  */
-export const landingLinkPattern = /^(\/([a-z0-9_-][a-z0-9/_-]*)?|https:\/\/\S+)$/;
+export const landingLinkPattern = /^(\/([a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)?)?|https:\/\/\S+)$/;
 
 /**
  * The address to draw for a block's link, or "#" when it isn't one we allow.
@@ -370,6 +418,8 @@ export const landingLinkKinds: readonly LandingBlockKind[] = [
   // ABOUT-3: Meet Robert's LinkedIn button and the UN goals' "About the goals" link.
   'person_facts',
   'goal_cards',
+  // S1-E11-92: where the last band's quiet second button goes; needed only when it has one.
+  'closing',
 ];
 
 /** The blocks made of a list of entries (a title and a few words each), and how many each holds. */
@@ -399,6 +449,8 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   stops: { fewest: 2, most: 10 },
   tiles: { fewest: 2, most: 4 },
   ways: { fewest: 1, most: 4 },
+  // S1-E11-92 (landing_tool_problems()).
+  cards: { fewest: 2, most: 6 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 
@@ -474,10 +526,12 @@ export const landingBlockSchema = z.object({
    */
   button_direct: z.boolean().optional(),
   /**
-   * call_to_action only: the live early-member offer line (Staff › Website › Offer banner) shows
+   * call_to_action and closing: the live early-member offer line (Staff › Website › Offer banner) shows
    * above the button for visitors, and hides itself after its end date (LANDING-FIX-1a).
    */
   offer_line: z.boolean().optional(),
+  /** A hero with a try box, and the blocks in landingTintKinds: the band's tint (S1-E11-92). */
+  tint: z.enum(landingTints).optional(),
 });
 export type LandingBlock = z.infer<typeof landingBlockSchema>;
 
