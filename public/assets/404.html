@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  What Cloudflare Pages answers when a file in /assets/ isn't there (story S1-E1-12).
+
+  Why it exists: without this file Cloudflare answers a missing script with the app's own page
+  (index.html), and dist/_headers tells browsers to keep everything in /assets/ for a year
+  (server/security-headers.ts). Just after a release, one place in Cloudflare's network can still
+  hold the older release and be asked for a new script. It then kept the page under the script's
+  address, and the site didn't start for new visitors (23 Dec 2026).
+
+  With this file the answer is 404, and Cloudflare itself replaces the one-year rule with
+  "no-store" on every 404, so nobody keeps it.
+
+  Keep it in this folder: a 404.html at the top of public/ would switch off the rule that sends
+  every other address to the app. Nobody reads this page, so it has no words to translate.
+  Guard: scripts/repository-setup.test.ts.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>404</title>
+  </head>
+  <body>
+    <p>404</p>
+  </body>
+</html>
