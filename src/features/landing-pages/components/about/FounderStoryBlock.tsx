@@ -3,7 +3,9 @@
  * 19 Dec 2026, 15:21-15:25 UTC): on yellow, his photo beside a pull quote in Literata with
  * raspberry quotation marks, the rest of his story in his own voice, and "Robert · Founder".
  * The quote is the section's heading, so the page keeps one heading order.
- * The photo is the one Robert sent (public/about/robert.webp); staff write its description.
+ * The photo is the one Robert sent (public/about/robert.webp); staff write its description. Under
+ * 1024 px, where it stands above the quote, it sits in the middle of the box (Robert, 23 Dec 2026;
+ * S1-E11-89).
  * Who draws it: AboutBlockView. What it calls: paragraphsOf() and quotationMarksOf() (Romanian
  * opens with „; S1-E11-86).
  */
@@ -35,7 +37,7 @@ export function FounderStoryBlock({
         alt={words('photo_alt')}
         width={760}
         height={1013}
-        className="h-auto w-full max-w-80 rounded-card lg:max-w-none"
+        className="mx-auto h-auto w-full max-w-80 rounded-card lg:mx-0 lg:max-w-none"
       />
       <blockquote className="m-0 flex min-w-0 flex-col">
         <h2 className="m-0 font-heading type-heading text-ink-heading sm:type-title lg:type-display">

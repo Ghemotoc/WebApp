@@ -98,6 +98,7 @@ import { TabBar } from './TabBar';
 import { TopBar } from './TopBar';
 import { useIsNarrowScreen } from './useIsNarrowScreen';
 import { useServerHeadReset } from './useServerHeadReset';
+import { useServerPageAddress } from './useServerPageAddress';
 
 /**
  * The website top bar, for windows from 1024 px (NEWLOOK-2, boards A01 and A02 of the website new
@@ -191,6 +192,8 @@ export function AppLayout() {
   useRememberReadSource();
   // The server's title for the first page goes back to the site's name on the next (S1-E11-37).
   useServerHeadReset();
+  // The canonical link follows the reader to the same page in another language (S1-E14-19).
+  useServerPageAddress();
   // Check again any picture whose check couldn't run when it was uploaded (S1-E10-05).
   usePendingPictureRetry(useSession().userId);
   // Whether the page draws its own narrow-screen bar (the reader's chapter bar, CALM-5).
