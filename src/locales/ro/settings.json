@@ -73,7 +73,7 @@
       },
       "recipe_templates": {
         "label": "Șabloane de rețetă și ghid",
-        "description": "Oferă așezarea Rețetă la capitolele de non-ficțiune. Capitolele care sunt deja Rețetă sau Ghid își păstrează așezarea oricum."
+        "description": "Oferă așezările Rețetă și Ghid la capitolele de non-ficțiune. Capitolele care sunt deja Rețetă sau Ghid își păstrează așezarea oricum."
       }
     }
   },

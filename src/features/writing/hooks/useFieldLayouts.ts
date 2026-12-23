@@ -19,7 +19,6 @@ import {
 } from '../lib/fieldLayoutSwitching';
 
 import { useChapterLayout } from './useChapterLayout';
-import type { FieldsProblem } from './useChapterPublishing';
 import { useHowToFields } from './useHowToFields';
 import { useRecipeFields } from './useRecipeFields';
 
@@ -33,18 +32,12 @@ export interface FieldLayoutLinks {
   showWordsOf: (plainText: string) => void;
 }
 
-/** The problem a refused publish shows for each field layout (editor.json, problems.*). */
-const INCOMPLETE_PROBLEM = {
-  recipe: 'recipeIncomplete',
-  how_to: 'howToIncomplete',
-} as const satisfies Record<string, FieldsProblem>;
-
 /**
  * Starts the Layout and both field layouts from the chapter as loaded.
  *
  * @param chapter - the chapter being edited
  * @param links - how to mark changes, reach the editor and show the word count
- * @returns recipe, howTo, layout, active() and checkBeforeLive() for the publish button
+ * @returns recipe, howTo, layout, active() and isReadyToGoLive() for the publish button
  */
 export function useFieldLayouts(chapter: MyChapter, links: FieldLayoutLinks) {
   // Each change in a box is a change to the draft, and its words count.
@@ -79,12 +72,10 @@ export function useFieldLayouts(chapter: MyChapter, links: FieldLayoutLinks) {
   /**
    * The field layout's own check before going live (COOK-2a, COOK-3a).
    *
-   * @returns null when the chapter may go live, else the problem the publish shows
+   * @returns true when the chapter may go live; false once its boxes say what is missing
    */
-  function checkBeforeLive(): FieldsProblem | null {
-    const current = layout.layout;
-    if (!isFieldLayout(current)) return null;
-    return active()?.checkBeforePublish() === false ? INCOMPLETE_PROBLEM[current] : null;
+  function isReadyToGoLive(): boolean {
+    return active()?.checkBeforePublish() ?? true;
   }
-  return { recipe, howTo, layout, active, checkBeforeLive };
+  return { recipe, howTo, layout, active, isReadyToGoLive };
 }

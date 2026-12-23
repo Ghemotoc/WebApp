@@ -53,6 +53,7 @@ import { useChapterKind, type ChapterKindState } from '../hooks/useChapterKind';
 import { useChapterEditor } from '../hooks/useChapterEditor';
 import { useEditorHistory } from '../hooks/useEditorHistory';
 import { useChapterPublishing } from '../hooks/useChapterPublishing';
+import { useMissingPartsFocus } from '../hooks/useMissingPartsFocus';
 import { useDeviceDraft } from '../hooks/useDeviceDraft';
 import { useFootnoteEditing } from '../hooks/useFootnoteEditing';
 import { useMyStories } from '../hooks/useMyStories';
@@ -802,10 +803,13 @@ function EditorColumns(props: EditorColumnsProps) {
 function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorStart }) {
   const loaded = useLoadedEditor(chapter, start);
   const conflict = useConflictChoices(loaded);
-  // A recipe or a how-to checks its own fields before going live, so a refused publish
-  // lists what is missing beside each field (COOK-2a, COOK-3a).
-  const publishing = useChapterPublishing(chapter, loaded.autosave, loaded.fields.checkBeforeLive);
   const panels = usePanels();
+  // A recipe or a how-to checks its own fields before going live; a refused publish closes the
+  // dialog and lands on the list of what is missing (COOK-2a, COOK-3a, COOK-QA).
+  const publishing = useChapterPublishing(chapter, loaded.autosave, {
+    isReadyToGoLive: loaded.fields.isReadyToGoLive,
+    onIncomplete: useMissingPartsFocus(panels.closePublish),
+  });
   const story = useStoryOfChapter(chapter);
   const editorHistory = useLoadedHistory(chapter, loaded);
   // The story's language, which its words are written in (the reader's default until it loads).

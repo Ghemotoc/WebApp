@@ -1,0 +1,13 @@
+-- COOK-QA: the Recipe and How-to chapter layouts go on for every writer (Robert, 22 Dec 2026,
+-- 20:30 UTC: "You can switch on the cookbook editor and the how-to guide, because now we have the
+-- images turned on."; first decided 18 Dec 2026, 21:34 UTC).
+--
+-- What it changes: one row, the recipe_templates flag, from off to on.
+-- What that opens: set_chapter_layout() takes 'recipe' and 'how_to' on a Non-fiction story, and the
+--   chapter editor offers both under Layout (src/features/writing/hooks/useChapterLayout.ts).
+--   Readers, the cook view, printing, the shelf and search were live already and wait for the
+--   first published recipe.
+-- No table, policy, grant or personal data is added. Staff can still switch it off in
+--   Settings > Feature flags; chapters already set to Recipe or How-to keep their layout.
+-- Tests: supabase/tests/database/578-cookqa-recipe-templates-on.test.sql, e2e/cookbooks.spec.ts.
+update public.feature_flags set is_enabled = true where key = 'recipe_templates';

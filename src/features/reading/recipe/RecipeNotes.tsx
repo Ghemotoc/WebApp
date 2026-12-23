@@ -21,7 +21,7 @@ function RecipeTips({ tips }: { tips: string[] }) {
       <h2 id="recipe-tips" className="m-0 type-heading text-ink-heading">
         {t('tips')}
       </h2>
-      <ul className="m-0 flex flex-col gap-2 pl-6 type-long">
+      <ul className="m-0 flex list-disc flex-col gap-2 pl-6 type-long">
         {tips.map((tip, index) => (
           <li key={index}>{tip}</li>
         ))}
@@ -46,11 +46,14 @@ function RecipeContainsLine({ fields }: { fields: RecipeFields }) {
           <b>{t('contains')}</b> {allergens}
         </span>
       )}
-      {diets.map((diet) => (
+      {diets.map((diet, index) => (
         <b key={diet}>
-          <span aria-hidden="true" className="font-normal text-ink-muted">
-            {'· '}
-          </span>
+          {/* The dot stands between two facts, so the line never starts with one (COOK-QA). */}
+          {(allergens !== '' || index > 0) && (
+            <span aria-hidden="true" className="font-normal text-ink-muted">
+              {'· '}
+            </span>
+          )}
           {diet}
         </b>
       ))}
