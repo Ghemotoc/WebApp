@@ -50,10 +50,15 @@ sealed interface AppRoute {
         override val key: String get() = "$WRITER/$handle"
     }
 
+    /** A writer's public bookshelves. @property handle the writer's username. */
+    data class WriterShelves(val handle: String) : AppRoute {
+        override val key: String get() = "$WRITER_SHELVES/$handle"
+    }
+
     /**
      * One whole list of stories.
      *
-     * @property kind which list; @property listKey the category or the tag, for those lists;
+     * @property kind which list; @property listKey the category, the tag or the writer, for those lists;
      * @property language only this language, or null for the list's own rule.
      */
     data class StoryList(val kind: StoryListKind, val listKey: String? = null, val language: String? = null) : AppRoute {
@@ -87,6 +92,7 @@ sealed interface AppRoute {
         private const val STORY_CONTENTS = "story-contents"
         private const val CHAPTER = "chapter"
         private const val WRITER = "writer"
+        private const val WRITER_SHELVES = "writer-shelves"
         private const val STORY_LIST = "stories"
         private const val BROWSE = "browse"
         private const val CLASSICS = "classics"
@@ -123,6 +129,7 @@ sealed interface AppRoute {
                 kind == STORY_CONTENTS && values.size == 1 -> StoryContents(storySlug = values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
                 kind == WRITER && values.size == 1 -> Writer(handle = values[0])
+                kind == WRITER_SHELVES && values.size == 1 -> WriterShelves(handle = values[0])
                 kind == STORY_LIST && values.size in 2..3 -> storyList(values)
                 else -> plainRoutes.firstOrNull { it.key == key }
             }

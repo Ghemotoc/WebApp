@@ -19,6 +19,8 @@ import tech.ghemotoc.ui.search.SearchScreen
 import tech.ghemotoc.ui.story.AboutStoryScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
+import tech.ghemotoc.ui.writer.WriterScreen
+import tech.ghemotoc.ui.writer.WriterShelvesScreen
 
 /**
  * Draws one pushed screen.
@@ -34,7 +36,8 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
         is AppRoute.StoryAbout -> AboutStoryScreen(route.storySlug, modifier)
         is AppRoute.StoryContents -> ContentsScreen(route.storySlug, modifier)
         is AppRoute.Chapter -> ReaderScreen(route.storySlug, route.chapterCode, modifier)
-        is AppRoute.Writer -> EmptyRouteScreen(modifier)
+        is AppRoute.Writer -> WriterScreen(route.handle, modifier)
+        is AppRoute.WriterShelves -> WriterShelvesScreen(route.handle, modifier)
         is AppRoute.StoryList -> StoryListScreen(route.kind, route.listKey, route.language, modifier)
         AppRoute.Browse -> BrowseScreen(modifier)
         AppRoute.Classics -> ClassicsScreen(modifier)

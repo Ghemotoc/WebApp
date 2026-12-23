@@ -30,6 +30,7 @@ import tech.ghemotoc.ui.resources.discovery__seeAll__ongoing
 import tech.ghemotoc.ui.resources.discovery__sort__newest
 import tech.ghemotoc.ui.resources.discovery__sort__relevance
 import tech.ghemotoc.ui.resources.discovery__sort__title_az
+import tech.ghemotoc.ui.resources.people__overview__stories
 import tech.ghemotoc.ui.resources.reading__storyPage__poemCountFact
 import tech.ghemotoc.ui.resources.search__filters__sort__popular
 import tech.ghemotoc.ui.resources.search__filters__sort__updated
@@ -67,11 +68,18 @@ internal fun ratingName(rating: StoryRating): StringResource = when (rating) {
 }
 
 /** The name of the rating the database sent, or null for one this version doesn't know. */
-private fun ratingName(rating: String?): StringResource? = when (rating) {
+internal fun ratingName(rating: String?): StringResource? = when (rating) {
     "all_ages" -> ratingName(StoryRating.ALL_AGES)
     "13_plus" -> ratingName(StoryRating.V13_PLUS)
     "16_plus" -> ratingName(StoryRating.V16_PLUS)
     "18_plus" -> ratingName(StoryRating.V18_PLUS)
+    else -> null
+}
+
+/** "Ongoing" or "Completed" as the database sent it, or null for a word this version doesn't know. */
+internal fun completionName(completion: String?): StringResource? = when (completion) {
+    "ongoing" -> completionName(CompletionStatus.ONGOING)
+    "completed" -> completionName(CompletionStatus.COMPLETED)
     else -> null
 }
 
@@ -91,6 +99,7 @@ internal fun listTitle(kind: StoryListKind, key: String? = null, language: Strin
     StoryListKind.Classics -> stringResource(classicsName(language))
     StoryListKind.Tag -> stringResource(Res.string.discovery__lists__tag, key.orEmpty())
     StoryListKind.Search -> stringResource(Res.string.discovery__lists__search, key.orEmpty())
+    StoryListKind.Writer -> stringResource(Res.string.people__overview__stories)
     // A category newer than this version still has a page, under its own address.
     StoryListKind.Category -> categoryName(key.orEmpty())?.let { stringResource(it) } ?: key.orEmpty()
 }
@@ -108,13 +117,22 @@ internal fun storyCount(count: Int): String = pluralStringResource(Res.plurals.d
 
 /** "15 chapters" or "15 poems", or null before the first one. */
 @Composable
-internal fun partCount(story: StoryCardAnswer): String? {
-    if (story.chapterCount == 0) return null
-    val words = if (story.isPoetry) Res.plurals.reading__storyPage__poemCountFact else Res.plurals.discovery__card__chapters
-    return pluralStringResource(words, story.chapterCount, story.chapterCount)
+internal fun partCount(story: StoryCardAnswer): String? = partCount(story.chapterCount, story.isPoetry)
+
+/** The same, from the number itself. */
+@Composable
+internal fun partCount(count: Int, isPoetry: Boolean): String? {
+    if (count == 0) return null
+    val words = if (isPoetry) Res.plurals.reading__storyPage__poemCountFact else Res.plurals.discovery__card__chapters
+    return pluralStringResource(words, count, count)
 }
+
+/** "15 chapters · 13+", for a list of one writer's stories. */
+@Composable
+internal fun storyFactsWithoutWriter(story: StoryCardAnswer): String =
+    metaLine(partCount(story), ratingName(story.rating)?.let { stringResource(it) })
 
 /** "inkwolf · 15 chapters · 13+". */
 @Composable
 internal fun storyFacts(story: StoryCardAnswer): String =
-    metaLine(story.writer.shownName, partCount(story), ratingName(story.rating)?.let { stringResource(it) })
+    metaLine(story.writer.shownName, storyFactsWithoutWriter(story))

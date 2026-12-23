@@ -1,7 +1,7 @@
 /*
  * "Block @name?", saying what a block does before anything happens (APPS-HUB-2; the website's
  * BlockDialog, S1-E5-05).
- * Who calls it: the story page, and later the writer's page.
+ * Who calls it: the story page and the writer's page.
  * What it calls next: BlockFlow.
  */
 package tech.ghemotoc.ui.people
@@ -48,7 +48,7 @@ class BlockViewModel(blocks: BlockRepository) : ViewModel() {
  *
  * @param handle the writer's username.
  * @param onClose the member changed their mind.
- * @param onBlocked the writer is blocked: their page can no longer be read, so the screen leaves it.
+ * @param onBlocked the writer is blocked: the screen leaves the page or loads it again.
  */
 @Composable
 fun BlockDialog(handle: String, onClose: () -> Unit, onBlocked: () -> Unit) {

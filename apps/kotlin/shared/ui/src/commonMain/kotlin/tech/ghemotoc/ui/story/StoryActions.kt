@@ -11,6 +11,7 @@ import tech.ghemotoc.ui.home.continueTarget
 /**
  * The actions.
  *
+ * @property openWriter opens the writer's page; a classic's author has none.
  * @property report opens the Report sheet; for a visitor, the website's public form.
  * @property block opens the Block dialog.
  */
@@ -18,6 +19,7 @@ class StoryActions(
     val openChapter: (chapterCode: String) -> Unit,
     val openAbout: () -> Unit,
     val openContents: () -> Unit,
+    val openWriter: () -> Unit,
     val pickShelf: (LibraryShelf?) -> Unit,
     val follow: (Boolean) -> Unit,
     val share: () -> Unit,

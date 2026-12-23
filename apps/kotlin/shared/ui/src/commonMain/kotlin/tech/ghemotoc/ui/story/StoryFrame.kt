@@ -11,21 +11,14 @@ package tech.ghemotoc.ui.story
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,6 +38,7 @@ import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.NoticeLine
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.SectionHeading
 import tech.ghemotoc.ui.components.StatusBarStrip
@@ -133,6 +127,7 @@ private fun storyActions(
         openChapter = { navigator.open(AppRoute.Chapter(storySlug, it)) },
         openAbout = { navigator.open(AppRoute.StoryAbout(storySlug)) },
         openContents = { navigator.open(AppRoute.StoryContents(storySlug)) },
+        openWriter = { content?.let { navigator.open(AppRoute.Writer(it.story.writer.handle)) } },
         pickShelf = story::pickShelf,
         follow = story::follow,
         share = { share("${GhemotocBrand.siteUrl}/s/$storySlug") },
@@ -238,15 +233,7 @@ private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, onClose: 
 @Composable
 private fun StoryNoticeLine(story: StoryPageLoader, modifier: Modifier) {
     val notice by story.notice.collectAsStateWithLifecycle()
-    val host = remember { SnackbarHostState() }
-    val words = notice?.let { stringResource(wordsFor(it)) }
-    LaunchedEffect(words) {
-        if (words != null) {
-            host.showSnackbar(words)
-            story.noticeShown()
-        }
-    }
-    SnackbarHost(host, modifier.windowInsetsPadding(WindowInsets.safeDrawing))
+    NoticeLine(notice?.let { stringResource(wordsFor(it)) }, story::noticeShown, modifier)
 }
 
 /** The line for each notice. */
