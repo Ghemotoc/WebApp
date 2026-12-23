@@ -2,11 +2,13 @@
  * What Search does (APPS-HUB-5; boards A07, A08, X09 and X41): what was typed, what was searched and
  * what came back.
  * Who calls it: SearchViewModel, with its own scope.
- * What it calls next: StoryListRepository and SearchRepository through PagedLoader; RecentSearches.
+ * What it calls next: StoryListRepository and SearchRepository through PagedLoader; MoodsRepository
+ * for the Mood filter (S1-E5-16); RecentSearches.
  */
 package tech.ghemotoc.ui.search
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,6 +16,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.Mood
+import tech.ghemotoc.data.MoodsRepository
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.data.map
@@ -52,15 +57,18 @@ fun searchIn(typed: String): Searched? {
 
 /** Runs searches. Nothing is sent while the reader is still typing. */
 class SearchLoader(
-    scope: CoroutineScope,
+    private val scope: CoroutineScope,
     signInState: Flow<SignInState>,
     private val stories: StoryListRepository,
     private val search: SearchRepository,
+    private val moodList: MoodsRepository,
     val recent: RecentSearches,
 ) {
     private val currentSearch = MutableStateFlow<Searched?>(null)
     private val currentTab = MutableStateFlow(SearchTab.Stories)
     private val currentSuggestion = MutableStateFlow<String?>(null)
+    private val currentMoods = MutableStateFlow<List<Mood>>(emptyList())
+    private var moodsReading: Job? = null
 
     /** What the results are for, or null on the first page. */
     val searched: StateFlow<Searched?> = currentSearch.asStateFlow()
@@ -70,6 +78,9 @@ class SearchLoader(
 
     /** What the reader may have meant, when no story was found. */
     val suggestion: StateFlow<String?> = currentSuggestion.asStateFlow()
+
+    /** The moods the results can be narrowed to; empty until they are read. */
+    val moods: StateFlow<List<Mood>> = currentMoods.asStateFlow()
 
     /** The stories found. */
     val foundStories = PagedLoader<StoryListRequest, StoryCardAnswer>(scope, signInState, idOf = { it.id }) { request, isMember, offset ->
@@ -105,7 +116,17 @@ class SearchLoader(
         foundStories.show(
             StoryListRequest(if (wanted.isTag) StoryListKind.Tag else StoryListKind.Search, key = wanted.words),
         )
+        readMoods()
         return true
+    }
+
+    /** Reads the moods once, beside the results, which never wait for them. A failed try is repeated at the next search. */
+    private fun readMoods() {
+        if (currentMoods.value.isNotEmpty() || moodsReading?.isActive == true) return
+        moodsReading = scope.launch {
+            val answer = moodList.all()
+            if (answer is DataResult.Success) currentMoods.value = answer.value
+        }
     }
 
     /** Opens a tab; the writers are looked for the first time. */

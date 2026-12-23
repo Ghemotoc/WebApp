@@ -54,6 +54,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The rules for joining now, which the Join screen reads first. */
     val joinRules: JoinRulesRepository = JoinRulesRepository(services.tables, services.connection)
 
+    /** The moods Search can filter by. */
+    val moods: MoodsRepository = MoodsRepository(services.tables)
+
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
 
