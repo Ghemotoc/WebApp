@@ -90,6 +90,9 @@ def main():
         for h in held:
             if h['row'].get('id') not in known:
                 f.write(json.dumps(h, ensure_ascii=False) + '\n')
+    # TWINS-1 (23 Dec 2026): the pack is refused if a row's id, source or text is live under another title.
+    from twin_check import refuse_twins
+    refuse_twins([os.path.basename(OUT)[6:-9]])
     pages = sum(1 for w in out if 'own_page' in w)
     labels = sum(1 for w in out if w.get('labels_only'))
     full = sum(1 for w in out if 'replaces_source' in w)

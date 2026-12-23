@@ -384,6 +384,9 @@ def main(work_dir, pack):
         writer = csv.DictWriter(handle, fieldnames=rheader, lineterminator="\n")
         writer.writeheader(); writer.writerows(report_rows)
     json.dump(waiting, open(os.path.join(folder, "_waiting.json"), "w"), ensure_ascii=False, indent=1)
+    # TWINS-1 (23 Dec 2026): refuse the pack if a row would make a second page of a live book.
+    from twin_check import refuse_twins
+    refuse_twins(names)
     print(f"{pack}: {len(packed)} packed in {', '.join('works-' + n for n in names)}; "
           f"{len(dropped)} dropped; {len(waiting)} waiting")
     for row in waiting[:20]:
