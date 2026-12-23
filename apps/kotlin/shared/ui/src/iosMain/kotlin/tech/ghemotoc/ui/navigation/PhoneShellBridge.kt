@@ -22,7 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
+import kotlinx.coroutines.MainScope
 import platform.UIKit.UIViewController
+import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
+import tech.ghemotoc.ui.continuing.StripScreen
+import tech.ghemotoc.ui.continuing.WithContinueStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.data.backendForScreens
 import tech.ghemotoc.ui.theme.GhemotocTheme
@@ -84,14 +88,21 @@ private class PhoneNavigator(
 }
 
 /**
+ * The Continue reading strip's story, one for every tab, so a newly pushed screen has it at once.
+ * Made on first use, after connectPhoneBackend() ran at launch, and kept for the app's life.
+ */
+private val continueReading: ContinueReadingKeeper by lazy { ContinueReadingKeeper(MainScope(), backendForScreens) }
+
+/**
  * Hosts one shared screen with what every hosted screen needs: the theme and the navigator.
  * Each hosted screen is its own Compose tree, so each needs both around it.
  *
  * @param navigator the stack this screen belongs to.
+ * @param place the screen as the Continue reading strip sees it; null leaves the strip out.
  * @param screen the screen itself.
  * @return a UIKit view controller for SwiftUI to place.
  */
-private fun hostedScreen(navigator: AppNavigator, screen: @Composable () -> Unit): UIViewController =
+private fun hostedScreen(navigator: AppNavigator, place: StripScreen?, screen: @Composable () -> Unit): UIViewController =
     ComposeUIViewController {
         // Step 1: the new look's colours and type; day or night follows the phone (GhemotocTheme).
         GhemotocTheme {
@@ -105,7 +116,8 @@ private fun hostedScreen(navigator: AppNavigator, screen: @Composable () -> Unit
                 // Search is a tab of its own (RootTabView.swift).
                 LocalHasSearchTab provides true,
             ) {
-                screen()
+                // Step 3: the Continue reading strip under it, above Apple's tab bar (APPS-HUB-9).
+                if (place == null) screen() else WithContinueStrip(place, continueReading, navigator, screen)
             }
         }
     }
@@ -123,7 +135,7 @@ fun TabRootViewController(
     destination: TopLevelDestination,
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) {
+): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack), StripScreen.Tab(destination)) {
     TabRoot(destination = destination, modifier = Modifier.fillMaxSize())
 }
 
@@ -137,7 +149,7 @@ fun TabRootViewController(
 fun SearchRootViewController(
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) {
+): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack), StripScreen.SearchTab) {
     SearchRoot(modifier = Modifier.fillMaxSize())
 }
 
@@ -155,12 +167,12 @@ fun RouteViewController(
     routeKey: String,
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
-): UIViewController = hostedScreen(PhoneNavigator(openRouteKey, goBack)) {
+): UIViewController {
     // Step 1: turn the key back into a route.
     val route = AppRoute.fromKey(routeKey)
 
     // Step 2: draw it; an unknown key draws nothing rather than crashing.
-    if (route != null) {
-        RouteScreen(route = route, modifier = Modifier.fillMaxSize())
+    return hostedScreen(PhoneNavigator(openRouteKey, goBack), route?.let(StripScreen::Pushed)) {
+        if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
     }
 }

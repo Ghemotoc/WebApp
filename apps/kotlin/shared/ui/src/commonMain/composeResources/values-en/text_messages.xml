@@ -157,8 +157,10 @@
     <string name="messages__emails__intro">Get an email when a message or request arrives. It names the sender, never the text, and waits 5 minutes so none come mid-chat.</string>
     <string name="messages__emails__emailsLabel">Email me when a message arrives</string>
     <string name="messages__emails__quietLabel">Quiet hours: hold these emails until morning</string>
-    <string name="messages__emails__quietHint">Emails wait until quiet hours end. Romanian time.</string>
-    <string name="messages__emails__under18Hint">Under 18, quiet hours stay on. Move them, as long as they cover 22:00 to 07:00. Romanian time.</string>
+    <string name="messages__emails__quietHint">Emails wait until quiet hours end.</string>
+    <string name="messages__emails__under18Hint">Under 18, quiet hours stay on. Move them, as long as they cover 22:00 to 07:00.</string>
+    <string name="messages__emails__localClock">Times follow your device’s clock.</string>
+    <string name="messages__emails__romanianClock">Romanian time.</string>
     <string name="messages__emails__quietFrom">From</string>
     <string name="messages__emails__quietUntil">Until</string>
     <string name="messages__emails__save">Save email choices</string>

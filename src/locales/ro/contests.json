@@ -18,7 +18,7 @@
       "class_only": "Este vizibilă doar pentru clasă.",
       "fan_fiction": "Etichetată fan fiction. Concursurile primesc doar povești originale.",
       "language": "Limba ei nu e acceptată aici.",
-      "rating": "Deschis și autorilor sub 16 ani, deci doar povești pentru toate vârstele sau 13+.",
+      "rating": "Deschis și autorilor sub 16 ani, deci doar povești clasificate Pentru toți.",
       "word_limit": "Capitolele publicate depășesc limita de cuvinte."
     },
     "entrySaved": "Poveste înscrisă. Mult succes!",
@@ -34,7 +34,7 @@
       "class_only": "Împărtășită doar cu clasa.",
       "fan_fiction": "Etichetată fan fiction. Concursurile primesc doar povești originale.",
       "language": "Poveștile în această limbă nu sunt acceptate aici.",
-      "rating": "Doar povești pentru toate vârstele sau 13+.",
+      "rating": "Doar povești clasificate Pentru toți.",
       "word_limit": "Depășește limita de cuvinte.",
       "failed": "Nu a mers. Încearcă din nou."
     }
@@ -176,10 +176,10 @@
         "action": "Acțiune"
       },
       "ratings": {
-        "all_ages": "Toate vârstele",
-        "13_plus": "13+",
-        "16_plus": "16+",
-        "18_plus": "18+"
+        "all_ages": "Pentru toți",
+        "13_plus": "Pentru toți",
+        "16_plus": "Young Adult",
+        "18_plus": "Adulți"
       },
       "fanFiction": "Fan fiction",
       "status": {

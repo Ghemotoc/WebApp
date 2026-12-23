@@ -1,9 +1,7 @@
 /*
  * Log in, step by step (APPS-3f; boards H05 and H05c to H05h, H06 Reset password).
  * Who calls it: SignInScreen.
- * What it calls next: LogInFlow for every press; the shared fields and buttons.
- *
- * Google and Apple aren't here yet: their buttons come with the frames' own sign-in sheets.
+ * What it calls next: LogInFlow for every press; CompanyButtons; the shared fields and buttons.
  */
 package tech.ghemotoc.ui.signin
 
@@ -66,13 +64,17 @@ import tech.ghemotoc.ui.resources.auth__signIn__tooManyAttempts
 import tech.ghemotoc.ui.resources.auth__signIn__unreachable
 import tech.ghemotoc.ui.resources.auth__signIn__wrongDetailsTitle
 
-/** Draws the step [flow] is on. @param onJoin opens Join free. */
+/**
+ * Draws the step [flow] is on.
+ * @param company Continue with Google and Apple.
+ * @param onJoin opens Join free.
+ */
 @Composable
-internal fun LogInPage(flow: LogInFlow, onJoin: () -> Unit) {
+internal fun LogInPage(flow: LogInFlow, company: CompanySignInFlow, onJoin: () -> Unit) {
     val state by flow.state.collectAsStateWithLifecycle()
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         when (state.step) {
-            LogInStep.Form -> LogInForm(state, flow, onJoin)
+            LogInStep.Form -> LogInForm(state, flow, company, onJoin)
             LogInStep.Code -> CodeStep(state, flow)
             LogInStep.Paused -> PausedStep(state, flow)
             LogInStep.Reset -> ResetStep(state, flow)
@@ -81,9 +83,9 @@ internal fun LogInPage(flow: LogInFlow, onJoin: () -> Unit) {
     }
 }
 
-/** Email and password, or a code by email. */
+/** Google and Apple, email and password, or a code by email. */
 @Composable
-private fun LogInForm(state: LogInState, flow: LogInFlow, onJoin: () -> Unit) {
+private fun LogInForm(state: LogInState, flow: LogInFlow, company: CompanySignInFlow, onJoin: () -> Unit) {
     val emailFocus = remember { FocusRequester() }
     val passwordFocus = remember { FocusRequester() }
     // The focus goes to the field the message is about, so a screen reader lands there too.
@@ -95,6 +97,7 @@ private fun LogInForm(state: LogInState, flow: LogInFlow, onJoin: () -> Unit) {
         }
     }
     PageHeading(stringResource(Res.string.auth__signIn__heading))
+    CompanyButtons(company)
     EmailField(
         stringResource(Res.string.auth__signIn__email),
         state.email,

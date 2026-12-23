@@ -57,7 +57,7 @@
     "legalText": "Termenii, Nota de confidențialitate și Regulile comunității, cu versiunile anterioare.",
     "legalLink": "Deschide Centrul legal",
     "noHandle": "Alege mai întâi un nume de utilizator.",
-    "contactLink": "Contact și datele companiei",
+    "contactLink": "Contact și date legale",
     "contactUsLink": "Contactează-ne",
     "groupsLabel": "Secțiunile setărilor",
     "myReportsLink": "Raportări trimise",
@@ -228,6 +228,11 @@
       "openBody": "Răspuns în 5 zile lucrătoare. Doar citit până atunci.",
       "refusedTitle": "Nu am putut confirma vârsta manual.",
       "refusedBody": "Motiv: {{reason}} Începe o verificare nouă cu Didit."
+    },
+    "birthDateNotice": {
+      "heading": "Trimite un document",
+      "body": "Echipa de suport are nevoie de el ca să corecteze data nașterii. Între timp nu se schimbă nimic altceva.",
+      "action": "Trimite documentul"
     }
   },
   "parentConsent": {
@@ -287,7 +292,7 @@
       "guidelineKind": "Fii amabil. Fără bullying, amenințări sau ură.",
       "guidelineOwnWork": "Publică doar ce ai scris. Răspunzi de ce publici.",
       "guidelinePrivate": "Nu spune adresa, școala sau telefonul.",
-      "guidelineRate": "Clasifică fiecare poveste: Toate vârstele, 13+, 16+ sau 18+.",
+      "guidelineRate": "Clasifică fiecare poveste: Pentru toți, Young Adult sau Adulți.",
       "fullGuidelines": "Citește regulile"
     },
     "notice": {

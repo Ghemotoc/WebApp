@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(32);
+select plan(33);
 
 -- A fresh password sign-in, as Supabase's tokens carry it in "amr": staff changes need one.
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
@@ -75,6 +75,12 @@ insert into storage.objects (bucket_id, name, owner_id) values
   ('avatars', '25025025-0250-4250-8250-250250250250.png', '00000000-0000-4000-8000-000000000015'),
   ('covers', '00000000-0000-4000-9000-000000000001/t250c.png', '00000000-0000-4000-8000-000000000001');
 create temporary table named (label text primary key, id uuid);
+-- The evidence of a named picture. Nobody reads the table directly (S1-E10-23), so the tests look it
+-- up as its owner.
+create function pg_temp.evidence_of(wanted text) returns uuid language sql security definer as $$
+  select abuse_image_evidence.id from public.abuse_image_evidence
+  where picture_id = (select id from named where label = wanted);
+$$;
 grant all on named to authenticated;
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
@@ -158,13 +164,15 @@ select is(public.abuse_image_file_may_go('covers', '00000000-0000-4000-9000-0000
 /* ---------- 4. The evidence's read policy ---------- */
 
 select is((select count(*)::integer from public.abuse_image_evidence), 0,
-  'denied: abuse_image_evidence_select_safeguarding: an admin without the safeguarding permission reads none');
+  'denied: abuse_image_evidence_no_client: an admin without the safeguarding permission reads none');
 select is(pg_temp.error_code($$select public.admin_abuse_image_evidence((select id from named where label = 'cover_case'))$$),
   '42501', 'nor sees it on the case page');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
-select is((select count(*)::integer from public.abuse_image_evidence
-           where picture_id in (select id from named)), 2,
-  'allowed: abuse_image_evidence_select_safeguarding: a safeguarding moderator reads both');
+select is((select count(*)::integer from public.abuse_image_evidence), 0,
+  'denied: abuse_image_evidence_no_client: nor does a safeguarding moderator, whose looks must be logged');
+select is((select count(*)::integer from named where label in ('cover_case', 'match_case')
+           and public.admin_abuse_image_evidence(named.id) is not null), 2,
+  'allowed: abuse_image_evidence_no_client: a safeguarding moderator reads both through the function that logs it');
 
 /* ---------- 5. An Arachnid Shield match ---------- */
 
@@ -190,8 +198,7 @@ select is(public.admin_close_account_for_abuse_image((select id from named where
 select is(public.admin_close_account_for_abuse_image((select id from named where label = 'match_case'),
     'Known image.', 'We closed your account for good.'), false,
   'closing it again changes nothing');
-select is(public.admin_describe_abuse_image((select id from public.abuse_image_evidence
-    where picture_id = (select id from named where label = 'match')), 'A photograph of a young child.'), true,
+select is(public.admin_describe_abuse_image(pg_temp.evidence_of('match'), 'A photograph of a young child.'), true,
   'a safeguarding moderator writes the description for a match');
 select is(public.admin_build_evidence_pack((select id from named where label = 'match_case'), 'For the police.')
     #>> '{item,content,abuse_image_evidence,description}', 'A photograph of a young child.',
@@ -199,11 +206,9 @@ select is(public.admin_build_evidence_pack((select id from named where label = '
 
 /* ---------- 6. Legal hold and the clean-ups ---------- */
 
-select is(pg_temp.error_code($$select public.admin_set_evidence_hold((select id from public.abuse_image_evidence
-    where picture_id = (select id from named where label = 'match')), true, ' ')$$), '23514',
+select is(pg_temp.error_code($$select public.admin_set_evidence_hold(pg_temp.evidence_of('match'), true, ' ')$$), '23514',
   'a legal hold needs a reason');
-select is(public.admin_set_evidence_hold((select id from public.abuse_image_evidence
-    where picture_id = (select id from named where label = 'match')), true, 'The police asked on 3 Nov 2031.'), true,
+select is(public.admin_set_evidence_hold(pg_temp.evidence_of('match'), true, 'The police asked on 3 Nov 2031.'), true,
   'a safeguarding moderator puts a legal hold on the evidence');
 reset role;
 update public.abuse_image_evidence set keep_until = now() - interval '1 day' where picture_id in (select id from named);

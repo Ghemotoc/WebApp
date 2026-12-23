@@ -56,20 +56,42 @@ const amountRowSchema = z.object({
 /** A group heading among the ingredients ("For the dough"). */
 const headingRowSchema = z.object({ heading: z.string().min(1).max(80) });
 
-/** A recipe step, with an optional timer. */
-const recipeStepSchema = z.object({
-  text: z.string().min(1).max(2000),
-  timer_minutes: z.number().int().min(1).max(MAXIMUM_RECIPE_MINUTES).optional(),
+/**
+ * One picture (S1-E3-14): the photo of the dish or the finished piece, or a step's picture. The ID
+ * points at the picture's row in picture_checks and the alt text is required. The same picture is
+ * in the chapter's text, which decides who gets the file (get_chapter()'s pictures).
+ * An alt text the writer just emptied is refused when saving, with the message beside its field
+ * (chapterDraftSchema and check_chapter_pictures()), so this schema doesn't refuse it again.
+ */
+const layoutPictureSchema = z.object({
+  id: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+  alt: z.string().max(300),
 });
 
-/** A how-to step, with an optional check line ("the seam should lie flat"). */
+/** A picture inside a recipe or how-to, as the screens hold it. */
+export type LayoutPicture = z.infer<typeof layoutPictureSchema>;
+
+/**
+ * A recipe step, with an optional timer and picture. The words may be empty only beside a picture,
+ * in a draft; publishing asks for them.
+ */
+const recipeStepSchema = z.object({
+  text: z.string().max(2000),
+  timer_minutes: z.number().int().min(1).max(MAXIMUM_RECIPE_MINUTES).optional(),
+  picture: layoutPictureSchema.optional(),
+});
+
+/** A how-to step, with an optional check line ("the seam should lie flat") and picture. */
 const howToStepSchema = z.object({
-  text: z.string().min(1).max(2000),
+  text: z.string().max(2000),
   check: z.string().max(300).optional(),
+  picture: layoutPictureSchema.optional(),
 });
 
 /** A recipe's fields; a draft may leave any of them out. */
 export const recipeFieldsSchema = z.object({
+  /** The photo of the dish. */
+  picture: layoutPictureSchema.optional(),
   serves: z
     .object({
       amount: z.number().min(0.25).max(1000).optional(),
@@ -95,6 +117,8 @@ export type RecipeFields = z.infer<typeof recipeFieldsSchema>;
 
 /** A how-to's fields; a draft may leave any of them out. */
 export const howToFieldsSchema = z.object({
+  /** The photo of the finished piece. */
+  picture: layoutPictureSchema.optional(),
   difficulty: z.enum(DIFFICULTIES).optional(),
   total_minutes: minutesSchema(MAXIMUM_HOW_TO_MINUTES).optional(),
   makes: z.string().max(120).optional(),
@@ -118,6 +142,11 @@ function hasItem(rows: readonly object[]): boolean {
   return rows.some((row) => 'item' in row && typeof row.item === 'string' && row.item !== '');
 }
 
+/** True when a step has words (a step with a picture alone isn't written yet). */
+function hasWrittenStep(steps: readonly { text: string }[]): boolean {
+  return steps.some((step) => step.text !== '');
+}
+
 /** The recipe fields still empty: serves, time (prep or cook), ingredients, steps. */
 function missingRecipeFields(recipe: RecipeFields): string[] {
   const missing: string[] = [];
@@ -125,7 +154,7 @@ function missingRecipeFields(recipe: RecipeFields): string[] {
   const hasTime = recipe.prep_minutes !== undefined || recipe.cook_minutes !== undefined;
   if (!hasTime) missing.push('time');
   if (!hasItem(recipe.ingredients)) missing.push('ingredients');
-  if (recipe.steps.length === 0) missing.push('steps');
+  if (!hasWrittenStep(recipe.steps)) missing.push('steps');
   return missing;
 }
 
@@ -135,7 +164,7 @@ function missingHowToFields(howTo: HowToFields): string[] {
   if (howTo.difficulty === undefined) missing.push('difficulty');
   if (howTo.total_minutes === undefined) missing.push('time');
   if (!hasItem(howTo.materials)) missing.push('materials');
-  if (howTo.steps.length === 0) missing.push('steps');
+  if (!hasWrittenStep(howTo.steps)) missing.push('steps');
   // Sharp or power tools, heat or chemicals: the safety notes box is required (board K02).
   if (howTo.risky_work === true && !howTo.safety_notes) missing.push('safety_notes');
   return missing;

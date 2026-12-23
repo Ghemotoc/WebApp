@@ -22,7 +22,11 @@ import { defineConfig } from 'vitest/config';
 import { pagesFunctionsPlugin } from './server/pages-functions-plugin.ts';
 import { entryPreloadsPlugin } from './server/entry-preloads.ts';
 import { dropRedundantStoryFaces } from './server/script-font-faces.ts';
-import { cloudflareHeadersFile, securityHeaders } from './server/security-headers.ts';
+import {
+  cloudflareHeadersFile,
+  isAdNetworkInUse,
+  securityHeaders,
+} from './server/security-headers.ts';
 import { startFilesPlugin } from './server/start-files.ts';
 import { readBrand } from './src/config/brand.ts';
 
@@ -128,7 +132,11 @@ function preconnectDatabasePlugin(supabaseUrl: string): Plugin {
  * @returns the plugin for Vite's plugin list
  */
 function securityHeadersPlugin(supabaseUrl: string): Plugin {
-  const headers = securityHeaders(supabaseUrl);
+  // Only the preview server can be told to let the ad network in, for the advert tests; the file
+  // Cloudflare reads always follows isAdNetworkInUse (SETTINGS-1, S1-E1-09).
+  const previewAllowsAdNetwork =
+    process.env.PREVIEW_ALLOWS_AD_NETWORK === 'true' || isAdNetworkInUse;
+  const headers = securityHeaders(supabaseUrl, previewAllowsAdNetwork);
   return {
     name: 'security-headers',
     // Step 1: at build time, add _headers next to index.html in dist/.

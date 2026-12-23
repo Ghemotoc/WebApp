@@ -16,6 +16,7 @@ import { formatQuantity } from '@/lib/recipe-amounts';
 import type { HowToFields } from '@/schemas/layoutFields';
 
 import { escapeMarkdownText } from './chapterMarkdown';
+import { numberedStepBlocks, pictureBlock } from './layoutPictureMarkdown';
 
 /** The words the text needs, in the writer's interface language (editor.json, howTo.*). */
 export interface HowToTextLabels {
@@ -78,14 +79,15 @@ function listBlock(heading: string, lines: string[]): string[] {
   return lines.length === 0 ? [] : [`## ${oneLine(heading)}`, lines.join('\n')];
 }
 
-/** The steps as a numbered list, each check line after its step. */
+/** The steps as a numbered list, each check line after its step, then its picture. */
 function stepBlock(fields: HowToFields, labels: HowToTextLabels): string[] {
-  const lines = fields.steps.map((step, index) => {
+  if (fields.steps.length === 0) return [];
+  const steps = fields.steps.map((step) => {
     const words = [step.text];
     if (step.check !== undefined) words.push(`(${labels.check(step.check)})`);
-    return `${index + 1}. ${oneLine(words.join(' '))}`;
+    return { words: oneLine(words.join(' ')), picture: step.picture };
   });
-  return listBlock(labels.steps, lines);
+  return [`## ${oneLine(labels.steps)}`, ...numberedStepBlocks(steps)];
 }
 
 /** A heading and the paragraphs of a longer text, or nothing when it is empty. */
@@ -96,7 +98,8 @@ function textBlock(heading: string, text: string | undefined): string[] {
 }
 
 /**
- * The guide as Markdown, in the order readers meet it (board K02).
+ * The guide as Markdown, in the order readers meet it (board K02), the photo of the finished piece
+ * first (S1-E3-14).
  *
  * @param fields - the tidied fields (howToFieldsFrom())
  * @param labels - the words, in the writer's interface language
@@ -106,6 +109,7 @@ export function howToToMarkdown(fields: HowToFields, labels: HowToTextLabels): s
   const materials = fields.materials.map((row) => materialLine(row, labels.locale));
   const tools = fields.tools.map((tool) => `- ${oneLine(tool)}`);
   const blocks = [
+    ...pictureBlock(fields.picture),
     ...factsLine(fields, labels),
     ...listBlock(labels.materials, materials),
     ...listBlock(labels.tools, tools),

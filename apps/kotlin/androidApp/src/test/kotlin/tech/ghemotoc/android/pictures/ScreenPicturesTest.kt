@@ -1,0 +1,107 @@
+/*
+ * Opens every screen of the app and saves a picture of it (APPS-SHOTS-1), so a person can look at
+ * the app without a phone. A screen that crashes, or asks the database something no answer was
+ * recorded for, fails the test.
+ * Where the pictures go: androidApp/build/screen-pictures/. How to record: src/test/pictures/README.md.
+ */
+package tech.ghemotoc.android.pictures
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.SettingsPage
+import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.stories.StoryListKind
+
+private const val READER = "teacher"
+private const val SHELF = "00000000-0000-4000-9200-000000000001"
+private const val LARGEST_TEXT = 2f
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], application = android.app.Application::class)
+class ScreenPicturesTest {
+    /**
+     * One test for every picture on purpose: Compose keeps its frame clock for the whole run and
+     * Robolectric replaces the clock between tests, so a second test would only ever draw Home.
+     */
+    @Test
+    fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
+        photograph(person = null, visitorShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks())
+    }
+
+    /** What a person without an account can open. */
+    private fun visitorShots(): List<Shot> = listOf(
+        Shot("visitor-home"),
+        Shot("visitor-library", TopLevelDestination.Library),
+        Shot("visitor-write", TopLevelDestination.Write),
+        Shot("visitor-profile", TopLevelDestination.Profile),
+        Shot("visitor-log-in", route = AppRoute.LogIn),
+        Shot("visitor-log-in-night", route = AppRoute.LogIn, device = Device.PhoneNight),
+        Shot("visitor-log-in-ro-large", route = AppRoute.LogIn, language = "ro", textSize = LARGEST_TEXT),
+        Shot("visitor-join", route = AppRoute.Join),
+        Shot("visitor-story", route = AppRoute.Story("sample-1")),
+        Shot("visitor-reader", route = AppRoute.Chapter("sample-1", "smp00101")),
+    )
+
+    /** The main screens at night, on a small phone, on a tablet, in Romanian and with the largest text. */
+    private fun mainScreensInOtherLooks(): List<Shot> =
+        memberShots().filter { it.name in MAIN_SCREENS }.flatMap { shot ->
+            listOf(
+                shot.copy(name = "${shot.name}-night", device = Device.PhoneNight),
+                shot.copy(name = "${shot.name}-small", device = Device.SmallPhone),
+                shot.copy(name = "${shot.name}-tablet", device = Device.Tablet),
+                shot.copy(name = "${shot.name}-ro", language = "ro"),
+                shot.copy(name = "${shot.name}-large", textSize = LARGEST_TEXT),
+            )
+        }
+
+    /** Every screen a member can open. */
+    private fun memberShots(): List<Shot> = listOf(
+        Shot("home"),
+        Shot("library", TopLevelDestination.Library),
+        Shot("write", TopLevelDestination.Write),
+        Shot("profile", TopLevelDestination.Profile),
+        Shot("story", route = AppRoute.Story("sample-1")),
+        Shot("story-about", route = AppRoute.StoryAbout("sample-1")),
+        Shot("story-contents", route = AppRoute.StoryContents("sample-1")),
+        Shot("reader", route = AppRoute.Chapter("sample-1", "smp00101")),
+        Shot("reader-poem", route = AppRoute.Chapter("sample-7", "smp00701")),
+        Shot("reader-play", route = AppRoute.Chapter("sample-9", "smp00901")),
+        Shot("writer", route = AppRoute.Writer("adult_writer")),
+        Shot("writer-shelves", route = AppRoute.WriterShelves("adult_writer")),
+        Shot("list-trending", route = AppRoute.StoryList(StoryListKind.Trending)),
+        Shot("browse", route = AppRoute.Browse),
+        Shot("classics", route = AppRoute.Classics),
+        Shot("search", route = AppRoute.Search),
+        Shot("search-results", route = AppRoute.Search, searchFor = "salt"),
+        Shot("search-results-night", route = AppRoute.Search, searchFor = "salt", device = Device.PhoneNight),
+        Shot("search-results-ro-small", route = AppRoute.Search, searchFor = "salt", language = "ro", device = Device.SmallPhone),
+        Shot("shelf", TopLevelDestination.Library, AppRoute.Shelf(SHELF)),
+        Shot("shelf-edit", TopLevelDestination.Library, AppRoute.EditShelf(SHELF)),
+        Shot("library-reading", TopLevelDestination.Library, AppRoute.LibraryList("reading")),
+        Shot("following", TopLevelDestination.Library, AppRoute.Following),
+        Shot("settings", TopLevelDestination.Profile, AppRoute.Settings),
+    ) + SettingsPage.entries.map { page ->
+        Shot("settings-${page.pageName}", TopLevelDestination.Profile, AppRoute.SettingsPart(page))
+    }
+
+    /** Takes [shots] as [person], and fails when a screen asked for something not recorded. */
+    private fun photograph(person: String?, shots: List<Shot>) {
+        val publicKey = System.getenv("RECORD_WITH_LOCAL_KEY")
+        val live = publicKey?.let { LocalDatabase.open(it, person, System.getenv("RECORD_WITH_PASSWORD")) }
+        val database = SampleDatabase(person ?: "visitor", live)
+        shots.forEach { takePicture(it, database, isSignedIn = person != null) }
+        database.save()
+        assertEquals(emptySet(), database.missing, "Questions without a recorded answer")
+    }
+
+    private companion object {
+        val MAIN_SCREENS = setOf("home", "library", "write", "profile", "story", "reader", "writer", "search", "settings", "shelf")
+    }
+}

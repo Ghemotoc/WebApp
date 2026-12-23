@@ -77,7 +77,7 @@ test('a signed-in person reaches the contact page from Settings in one tap', asy
   await page.goto('/settings#support');
   // The legal contact page, not "Contact us" (the form, S1-E14-04), which sits beside it.
   await page
-    .getByRole('link', { name: /company details|datele companiei/ })
+    .getByRole('link', { name: /legal details|date legale/ })
     .first()
     .click();
   await expect(page).toHaveURL(/\/legal\/contact$/);

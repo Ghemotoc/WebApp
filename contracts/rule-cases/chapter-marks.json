@@ -1,0 +1,136 @@
+{
+  "$comment": "Shared cases for writeStyledWords() and repairOldMarks() in src/features/writing/lib/chapterMarks.ts, and for the apps' editor (S1-E3-17). words: b is bold, i is italic, bi is both. markdown is what is saved: it must read back as the same words with no asterisks.",
+  "write": [
+    {
+      "words": [
+        ["b", "bold "],
+        ["", "x"]
+      ],
+      "markdown": "**bold** x"
+    },
+    {
+      "words": [
+        ["", "x"],
+        ["b", " bold"]
+      ],
+      "markdown": "x **bold**"
+    },
+    {
+      "words": [
+        ["i", " both "],
+        ["", "x"]
+      ],
+      "markdown": " *both* x"
+    },
+    {
+      "words": [
+        ["bi", "both "],
+        ["", "x"]
+      ],
+      "markdown": "***both*** x"
+    },
+    {
+      "words": [
+        ["", "a"],
+        ["b", " "],
+        ["", "b"]
+      ],
+      "markdown": "a b"
+    },
+    {
+      "words": [
+        ["bi", "one"],
+        ["i", "two"]
+      ],
+      "markdown": "***one**two*"
+    },
+    {
+      "words": [
+        ["i", "one"],
+        ["bi", "two"]
+      ],
+      "markdown": "*one**two***"
+    },
+    {
+      "words": [
+        ["bi", "one"],
+        ["b", "two"]
+      ],
+      "markdown": "***one*two**"
+    },
+    {
+      "words": [
+        ["b", "one"],
+        ["bi", "two"],
+        ["b", "three"]
+      ],
+      "markdown": "**one*two*three**"
+    },
+    {
+      "words": [
+        ["b", "one"],
+        ["i", "two"]
+      ],
+      "markdown": "**one***two*"
+    },
+    {
+      "words": [
+        ["b", "one "],
+        ["bi", "two "],
+        ["i", "three"]
+      ],
+      "markdown": "**one *two*** *three*"
+    },
+    {
+      "words": [
+        ["i", "one "],
+        ["bi", "two"],
+        ["b", " three"]
+      ],
+      "markdown": "*one* ***two* three**"
+    },
+    {
+      "words": [
+        ["b", "Stop!"],
+        ["", "x"]
+      ],
+      "markdown": "**Stop**!x"
+    },
+    {
+      "words": [
+        ["b", "Stop!"],
+        ["", " x"]
+      ],
+      "markdown": "**Stop!** x"
+    },
+    {
+      "words": [
+        ["b", "Stop!"],
+        ["", "😀"]
+      ],
+      "markdown": "**Stop**!😀"
+    },
+    {
+      "words": [
+        ["b", "Ghem"],
+        ["", "-ul"]
+      ],
+      "markdown": "**Ghem**-ul"
+    },
+    {
+      "words": [
+        ["b", "strânsă"],
+        ["", "tor"]
+      ],
+      "markdown": "**strânsă**tor"
+    }
+  ],
+  "repair": [
+    { "stored": "**bold **x", "markdown": "**bold** x" },
+    { "stored": "a** bold**", "markdown": "a **bold**" },
+    { "stored": "***one****two*", "markdown": "***one**two*" },
+    { "stored": "**one ***two* and \\*three\\*", "markdown": "**one** *two* and \\*three\\*" },
+    { "stored": "5 * 3 * 2", "markdown": "5 * 3 * 2" },
+    { "stored": "a note* and **bold **x", "markdown": "a note* and **bold **x" }
+  ]
+}

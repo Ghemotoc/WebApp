@@ -5,7 +5,7 @@
  * The story page fills it from its own data; it never holds a user ID. The preview here copies
  * what server/link-preview.ts really sends a chat app for the story's address (S1-E4-04): a
  * plain square in the drawn cover's background colour (plum for an automatic or uploaded cover),
- * the title, "by <pen name>" and the blurb. A 16+ or 18+ story shows only its title and rating,
+ * the title, "by <pen name>" and the blurb. A Young Adult or Adult story shows only its title and rating,
  * on plum, as for chapters (S1-E4-11, criterion 4; Q6).
  * Who uses it: StoryShareButton and StoryShareDialog; the story page builds it (reading/lib/sharedStoryOf.ts).
  */
@@ -24,19 +24,11 @@ export interface SharedStory {
   coverBackground: CoverColourKey | null;
 }
 
-/** The ratings' short labels, the same in both languages (as the link preview prints them). */
-export const ratingLabels: Record<StoryRating, string> = {
-  all_ages: 'All ages',
-  '13_plus': '13+',
-  '16_plus': '16+',
-  '18_plus': '18+',
-};
-
 /**
- * Whether the story's preview may show only its title and rating (16+ and 18+).
+ * Whether the story's preview may show only its title and rating (Young Adult and Adult).
  *
  * @param rating - the story's rating
- * @returns true for 16+ and 18+
+ * @returns true for Young Adult and Adult
  */
 export function showsTitleOnly(rating: StoryRating): boolean {
   return rating === '16_plus' || rating === '18_plus';

@@ -13,8 +13,8 @@
 --   sign-up, and only for a signed-in member (allowed and denied); my_finish_account() says what
 --   is still asked;
 -- - admin_set_birth_date(): a moderator corrects the day with a reason, the audit log keeps the
---   dates, the change record and the member's notice keep none; another year, a member and a
---   missing reason are refused (allowed and denied);
+--   dates, the change record and the member's notice keep none; a day in the future, a
+--   member and a missing reason are refused (allowed and denied; S1-E2-28, test 607);
 -- - a future date is refused by the trigger, and erasing a closed account empties the date;
 -- - the two flags start off and the age_check_countries setting holds GB, AU and BR.
 -- Personas: …01 adult_writer, …07 teacher, …10 moderator.
@@ -232,10 +232,10 @@ select is(
   'allowed: a moderator corrects the day with a reason'
 );
 select throws_ok(
-  $$ select public.admin_set_birth_date('00000000-0000-4000-8000-000000000001', pg_temp.writer_day(20, 1),
-       'Another year') $$,
-  '23514', 'The date of birth must match the year of birth given at sign-up.',
-  'denied: staff can''t move the year (only the age check does)'
+  $$ select public.admin_set_birth_date('00000000-0000-4000-8000-000000000001', public.romania_today() + 1,
+       'A day to come') $$,
+  '23514', null,
+  'denied: a day in the future (another year is test 607)'
 );
 select throws_ok(
   $$ select public.admin_set_birth_date('00000000-0000-4000-8000-000000000001', pg_temp.writer_day(21), '  ') $$,

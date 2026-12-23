@@ -3,8 +3,8 @@
  * English", and for a book of poems "Poetry · English · 0 poems".
  *
  * Order: the category, the genres picked (one fact, joined with commas; poetry has none), the
- * language, the poem count for poetry, then the rating when it limits who can read (13+, 16+,
- * 18+). Before a category is picked the line says only where these will show ("Category and
+ * language, the poem count for poetry, then the rating when it limits who can read (Young
+ * Adult, Adult). Before a category is picked the line says only where these will show ("Category and
  * rating show here", board D16).
  * Who uses it: NewStoryPreview. It calls nothing but the names it is given; it is pure.
  */
@@ -12,6 +12,7 @@ import type { TFunction } from 'i18next';
 
 import type { MetaFact } from '@/components/ui/MetaLine';
 import { languageMenuName } from '@/lib/language-names';
+import { isForEveryone } from '@/schemas/story';
 
 import type { Genre } from '../api/genres';
 import type { StoryAnswers } from '../hooks/storyAnswers';
@@ -46,7 +47,7 @@ export function newStoryPreviewFacts(
   // Step 4: a new book of poems holds no poem yet (board D17 "0 poems").
   if (isPoetry) facts.push({ text: t('newStory.preview.poems', { count: 0 }) });
   // Step 5: the rating, only when it limits who can read (CLAUDE.md rule 18).
-  if (answers.rating !== null && answers.rating !== 'all_ages') {
+  if (answers.rating !== null && !isForEveryone(answers.rating)) {
     facts.push({ text: t(`rating.${answers.rating}`) });
   }
   return facts;

@@ -12,7 +12,7 @@
  * tests put in the local Vault; its emails go to Mailpit too) and
  * POST /api/picture-check (server/picture-check.ts, S1-E10-05: always the stub locally, signed
  * with PICTURE_CHECK_SECRET, the same value the tests put in the local Vault),
- * POST /api/abuse-image (server/abuse-image.ts, S1-E10-18: signed with SIGNUP_CONTEXT_SECRET),
+ * POST and DELETE /api/abuse-image (server/abuse-image.ts, S1-E10-18, S1-E10-27: signed with SIGNUP_CONTEXT_SECRET),
  * GET /api/picture-preview/… (server/picture-preview.ts, IDEAS-2f: a shared picture's preview),
  * POST /api/embed (server/embeds.ts, S1-E3-10: always the oEmbed stand-in locally, so nothing
  * leaves the machine),
@@ -31,6 +31,8 @@
  * person on the waiting list, with the notification worker's key; the emails go to Mailpit),
  * POST /api/confirm-reminders (server/confirm-reminders.ts, CONFIRM-1: the one "confirm your
  * email" reminder, with the same worker key; local Auth sends it to Mailpit),
+ * POST /api/age-check-emails (server/age-check-emails.ts, S1-E2-31: the emails before an account is
+ * deleted for a missing age check, with the same worker key; the emails go to Mailpit),
  * GET /s/… (server/link-preview.ts, S1-E4-04: the shared link's Open Graph tags, read from the
  * local Supabase with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, as on Cloudflare).
  * GET /c/… (server/landing-preview.ts, S1-E11-14: a landing page's Open Graph tags, the same way).
@@ -115,6 +117,7 @@ import { handlePicturePreview } from './picture-preview.ts';
 import { handleNotice } from './notice.ts';
 import { handleWaitlistAlerts } from './waitlist-alerts.ts';
 import { handleConfirmReminders } from './confirm-reminders.ts';
+import { handleAgeCheckEmails } from './age-check-emails.ts';
 import {
   handleNotificationEmails,
   handleUnsubscribe,
@@ -123,6 +126,7 @@ import {
 import { handleParentConsent } from './parent-consent.ts';
 import { handleTeacherCheck } from './teacher-check.ts';
 import { handleAbuseImage } from './abuse-image.ts';
+import { handleAbuseImageFile } from './abuse-image-file.ts';
 import { handlePictureCheck } from './picture-check.ts';
 import { pictureChecker } from './picture-check/index.ts';
 import { overridesFromDatabase } from './send-email.ts';
@@ -177,8 +181,12 @@ async function toWebRequest(nodeRequest: IncomingMessage): Promise<Request> {
 async function sendWebResponse(response: Response, nodeResponse: ServerResponse): Promise<void> {
   nodeResponse.statusCode = response.status;
   response.headers.forEach((value, name) => nodeResponse.setHeader(name, value));
-  // The bytes as they are: a picture (the Canva export, S1-E3-12) must not pass through text.
-  nodeResponse.end(Buffer.from(await response.arrayBuffer()));
+  // The bytes as they are, because a picture (the Canva export, S1-E3-12) must not pass through
+  // text, and as they come, because a page's last lines follow later (start-data.ts, SPEED-2).
+  if (response.body !== null) {
+    for await (const part of response.body) nodeResponse.write(part);
+  }
+  nodeResponse.end();
 }
 
 /** How each server reads the app's index.html: the dev server builds it, preview reads dist/. */
@@ -506,12 +514,15 @@ function abuseImageHandlerFor(
   environment: Record<string, string>,
 ): FunctionHandler | null {
   if (url !== '/api/abuse-image') return null;
+  const options = {
+    supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+    anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+    secret: process.env.SIGNUP_CONTEXT_SECRET,
+  };
   return (request) =>
-    handleAbuseImage(request, {
-      supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
-      anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
-      secret: process.env.SIGNUP_CONTEXT_SECRET,
-    });
+    request.method === 'DELETE'
+      ? handleAbuseImageFile(request, options)
+      : handleAbuseImage(request, options);
 }
 
 /**
@@ -579,7 +590,7 @@ function databaseHandlerFor(
       });
   }
   // The support ticket emails (ADMIN-2h2), shared pictures (IDEAS-2f) and the email workers
-  // (WAITLIST-2, CONFIRM-1) read the database too.
+  // (WAITLIST-2, CONFIRM-1, S1-E2-31) read the database too.
   return (
     abuseImageHandlerFor(url, environment) ??
     picturePreviewHandlerFor(url, environment) ??
@@ -590,7 +601,8 @@ function databaseHandlerFor(
 
 /**
  * The handlers for the email workers that share the notification worker's settings: the waiting
- * list's staff emails (WAITLIST-2) and the confirm reminders (CONFIRM-1). Both send to Mailpit.
+ * list's staff emails (WAITLIST-2), the confirm reminders (CONFIRM-1) and the age check emails
+ * (S1-E2-31). They send to Mailpit.
  *
  * @param url - the request's address
  * @param environment - the VITE_ values
@@ -607,6 +619,10 @@ function emailWorkerHandlerFor(
   // CONFIRM-1: the reminder worker uses the same database, key and address as the alerts.
   if (url === '/api/confirm-reminders') {
     return (request) => handleConfirmReminders(request, notificationEmailOptions(environment));
+  }
+  // S1-E2-31: the warnings before an account is deleted for a missing age check.
+  if (url === '/api/age-check-emails') {
+    return (request) => handleAgeCheckEmails(request, notificationEmailOptions(environment));
   }
   return null;
 }

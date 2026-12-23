@@ -66,6 +66,8 @@ export interface DiscoverShelfProps {
   isShuffled?: boolean;
   /** Six covers in view from 1200 px instead of five (the Classics page, board A18). */
   coversPerRow?: 5 | 6;
+  /** True keeps the row's place from the first moment, so the rows under it don't move. */
+  holdsSpace?: boolean;
 }
 
 /**
@@ -116,6 +118,7 @@ export function DiscoverShelf({
   headerAction,
   coversPerRow,
   isShuffled = false,
+  holdsSpace = false,
 }: DiscoverShelfProps) {
   const { t, i18n } = useDiscoveryTranslation();
   const { shelf } = useStoryShelf(request);
@@ -129,6 +132,7 @@ export function DiscoverShelf({
         title={title}
         toolbar={toolbar}
         toolbarPlacement={toolbarPlacement}
+        holdsSpace={holdsSpace}
       />
     );
   }

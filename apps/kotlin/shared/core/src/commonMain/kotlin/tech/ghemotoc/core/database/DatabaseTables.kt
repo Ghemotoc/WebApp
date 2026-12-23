@@ -197,6 +197,18 @@ data class MarketsRow(
     @SerialName("updated_at") val updatedAt: String,
 )
 
+/** A row of the moods table. */
+@Serializable
+data class MoodsRow(
+    @SerialName("created_at") val createdAt: String,
+    @SerialName("id") val id: String,
+    @SerialName("name_en") val nameEn: String,
+    @SerialName("name_ro") val nameRo: String,
+    @SerialName("position") val position: Double,
+    @SerialName("slug") val slug: String,
+    @SerialName("updated_at") val updatedAt: String,
+)
+
 /** A row of the profiles table. */
 @Serializable
 data class ProfilesRow(
@@ -204,6 +216,10 @@ data class ProfilesRow(
     @SerialName("age_check_method") val ageCheckMethod: AgeCheckMethod? = null,
     @SerialName("age_check_result") val ageCheckResult: AgeCheckResult,
     @SerialName("age_checked_at") val ageCheckedAt: String? = null,
+    @SerialName("age_country_email_due_at") val ageCountryEmailDueAt: String? = null,
+    @SerialName("age_email_claimed_at") val ageEmailClaimedAt: String? = null,
+    @SerialName("age_warning_sent_at") val ageWarningSentAt: String? = null,
+    @SerialName("age_warning_sent_for") val ageWarningSentFor: String? = null,
     @SerialName("appearance_saved_at") val appearanceSavedAt: String? = null,
     @SerialName("avatar_picture_id") val avatarPictureId: String? = null,
     @SerialName("avatar_recipe") val avatarRecipe: JsonElement? = null,
@@ -263,6 +279,7 @@ data class ProfilesRow(
     @SerialName("suggest_me") val suggestMe: Boolean? = null,
     @SerialName("suggests_from_reading") val suggestsFromReading: Boolean? = null,
     @SerialName("teacher_badge_since") val teacherBadgeSince: String? = null,
+    @SerialName("time_zone") val timeZone: String? = null,
     @SerialName("updated_at") val updatedAt: String,
     @SerialName("website_url") val websiteUrl: String? = null,
     @SerialName("age_check_can_ask_manual") val ageCheckCanAskManual: Boolean? = null,
@@ -271,6 +288,7 @@ data class ProfilesRow(
     @SerialName("age_proof_can_send") val ageProofCanSend: Boolean? = null,
     @SerialName("bio_for_caller") val bioForCaller: String? = null,
     @SerialName("checks_personal_details_of") val checksPersonalDetailsOf: Boolean? = null,
+    @SerialName("country_asks_for_age_check") val countryAsksForAgeCheck: Boolean? = null,
     @SerialName("face_check_minimum_age") val faceCheckMinimumAge: Double? = null,
     @SerialName("latest_age_proof") val latestAgeProof: JsonElement? = null,
     @SerialName("message_age_group") val messageAgeGroup: String? = null,

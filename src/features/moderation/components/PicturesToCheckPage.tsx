@@ -2,7 +2,7 @@
  * PicturesToCheckPage: /staff/pictures, Moderation › Pictures to check (bundle ADMIN-2, part e1b;
  * Robert's brief of 2 Nov 2026, sections 2 and 3).
  *
- * Every picture in an All ages or 13+ story, and every picture from someone under 16, waits here
+ * Every picture in an Everyone story, and every picture from someone under 16, waits here
  * once the automatic check passes it; nobody but the uploader and staff sees it until a moderator
  * decides. Oldest first. The same pictures also sit in the moderation queue as picture cases, so a
  * decision on either page closes both. Safeguarding cases never show here (S1-E10-10).

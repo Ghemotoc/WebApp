@@ -77,7 +77,7 @@ test.describe('live sessions (GAPS-12h)', () => {
     const list = section.getByRole('list', { name: 'Sesiuni live, cele mai târzii primele' });
     const item = list.getByRole('listitem').filter({ hasText: added.en });
     await expect(item).toContainText('18:00');
-    await expect(item).toContainText('16+');
+    await expect(item).toContainText('Young Adult');
     await page.context().close();
   });
 
@@ -91,10 +91,10 @@ test.describe('live sessions (GAPS-12h)', () => {
     await expect(rows.nth(0)).toContainText(everyone.ro);
     // Board A03 joins the facts with middots drawn by MetaLine, so each fact is checked alone.
     await expect(rows.nth(0)).toContainText('Română');
-    await expect(rows.nth(0)).toContainText('13+');
+    await expect(rows.nth(0)).toContainText('Pentru toți');
     await expect(rows.nth(0)).toContainText('Camera vocală a forumului');
     await expect(rows.nth(1)).toContainText('Engleză');
-    await expect(rows.nth(1)).toContainText('18+');
+    await expect(rows.nth(1)).toContainText('Adulți');
     // The link staff added opens in a new tab and vouches for nothing.
     const link = rows.nth(1).getByRole('link', { name: /Deschide sesiunea/ });
     await expect(link).toHaveAttribute('href', 'https://example.org/dark-themes');

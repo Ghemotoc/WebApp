@@ -42,8 +42,12 @@ class FakeAuthCalls(
 
     override suspend fun resendConfirmation(email: String) = note("resend $email")
 
-    override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?) =
-        note("company $company")
+    override suspend fun companyPage(company: SignInCompany): String {
+        made.add("page $company")
+        return "https://example.com/$company"
+    }
+
+    override suspend fun signInWithCompanyCode(code: String) = note("company code $code")
 
     override fun signedInEmail(): String? = email
 

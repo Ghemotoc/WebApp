@@ -78,6 +78,31 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
   test.beforeAll(seedStories);
   test.afterAll(cleanUp);
 
+  test('the rows show without waiting for the list of every story, and no list is read twice (S1-E4-14)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'en-GB' });
+    const page = await context.newPage();
+    // Step 1: the list of every story never answers; every other list is counted and goes on.
+    const asked: string[] = [];
+    await page.route('**/rest/v1/rpc/browse_stories', async (route) => {
+      const list = route.request().postDataJSON() as { list_kind: string; language?: string };
+      if (list.list_kind === 'updated' && list.language === undefined) return;
+      asked.push(JSON.stringify(list));
+      await route.continue();
+    });
+    await page.goto('/discover');
+    // Step 2: the rows are there all the same.
+    await expect(
+      page.getByRole('region', { name: 'Popular' }).getByRole('listitem').first(),
+    ).toBeVisible();
+    await expect(page.getByText('That’s every shelf')).toBeVisible();
+    // Step 3: each list was asked for once at most, the ad slots' lists included.
+    expect(asked).toHaveLength(new Set(asked).size);
+    expect(asked.filter((list) => list.includes('"updated"'))).toEqual([]);
+    await context.close();
+  });
+
   test('a visitor finds the shelves from the top bar, without the 16+ story', async ({
     browser,
   }) => {
@@ -164,9 +189,9 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     await page.goto(`/discover/t/${tag}?language=any`);
     await expect(page.getByRole('link', { name: /Noaptea lungă/ })).toBeVisible();
     await page.getByRole('button', { name: 'Filter and sort' }).click();
-    // "Ratings up to 13+" leaves the 16+ story out and goes into the address.
-    await page.getByLabel('Ratings up to').selectOption({ label: '13+' });
-    await expect(page).toHaveURL(/upto=13_plus/);
+    // "Ratings up to: Everyone" leaves the Young Adult story out and goes into the address.
+    await page.getByLabel('Ratings up to').selectOption({ label: 'Everyone' });
+    await expect(page).toHaveURL(/upto=all_ages/);
     await expect(page.getByRole('link', { name: /Noaptea lungă/ })).toHaveCount(0);
     // A "Leave out" chip shows it is pressed by aria-pressed and goes into the address too.
     const drugs = page.getByRole('group', { name: 'Leave out' }).getByRole('button', {
@@ -176,7 +201,7 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     await expect(drugs).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/without=drugs/);
     await page.getByRole('button', { name: 'Done' }).click();
-    await expect(page.getByText(/Up to 13\+ · Leaving out 1 label/)).toBeVisible();
+    await expect(page.getByText(/Everyone · Leaving out 1 label/)).toBeVisible();
     await expect(page.getByRole('link', { name: /Tide Tables/ })).toBeVisible();
   });
 

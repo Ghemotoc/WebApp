@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 import { errorShownByHook } from '@/lib/errorShownByHook';
+import { ratingChoicesFor } from '@/schemas/story';
 
 import {
   sessionLanguages,
@@ -90,7 +91,7 @@ function SessionChoices({
         id={`${idPrefix}-rating`}
         label={t('hubStaff.sessions.ratingLabel')}
         isLabelVisible
-        options={sessionRatings.map((rating) => ({
+        options={ratingChoicesFor(draft.rating).map((rating) => ({
           value: rating,
           label: t(`hub.sessions.rating.${rating}`),
         }))}

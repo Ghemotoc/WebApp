@@ -16,7 +16,7 @@
  * and decisions) go through withLetterLayout(), which reads the same shape from the finished text:
  * paragraphs split on blank lines, the last one the sign-off.
  * Who calls it: the email builders in server/ (parent-consent, data-request-parent,
- * teacher-check, support-emails, waitlist-alerts, decision-emails, contact, notice).
+ * teacher-check, support-emails, waitlist-alerts, age-check-emails, decision-emails, contact, notice).
  * What it calls: renderEmailHtml() in server/email-layout.ts.
  */
 import { brandDefaults } from '../src/config/brand';

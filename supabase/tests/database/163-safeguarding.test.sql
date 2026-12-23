@@ -2,8 +2,8 @@
 -- What it proves:
 -- - a self-harm report opens a safeguarding case only safeguarding staff see (criterion 3), and
 --   a moderator can move another case into that lane;
--- - the case page gets the child helpline for the person's country, Romania's when there is none
---   (criterion 1);
+-- - the case page gets the child helpline for the person's country, the international
+--   directories when there is none (criterion 1; S1-E10-25, test 611);
 -- - safeguarding staff build an evidence pack with the content, the account data and the
 --   timestamps, logged as a sensitive read, and log the referral (criterion 2);
 -- - policy safeguarding_referrals_select_safeguarding: the moderator with the permission allowed,
@@ -84,10 +84,10 @@ select lives_ok($$ select public.admin_mark_safeguarding((select id from moved_c
 select is((select count(*)::integer from public.cases where id = (select id from moved_case)), 0,
   'after which they no longer see it themselves');
 select pg_temp.sign_in_as((select moderator from ids));
-select is(public.admin_case_support_contacts((select id from moved_case)) ->> 'country_code', 'RO',
-  'a country with no contacts gets Romania''s');
+select is(public.admin_case_support_contacts((select id from moved_case)) ->> 'country_code', 'IS',
+  'a country with no contacts keeps its own name');
 select is((public.admin_case_support_contacts((select id from moved_case)) ->> 'is_fallback')::boolean, true,
-  'and says so');
+  'and says that the contacts are the international directories');
 
 /* ---------- 4. The evidence pack and the referral (criterion 2) ---------- */
 

@@ -7,11 +7,15 @@ import {
   howToDraftFrom,
   howToFieldsFrom,
   howToProblems,
-  howToStepsFromText,
+  howToStartFromText,
   isHowToEmpty,
   totalMinutesOf,
 } from './howToDraft';
 import { howToToMarkdown, type HowToTextLabels } from './howToMarkdown';
+
+/** Two pictures of the chapter. */
+const photoId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01';
+const stepPhotoId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b02';
 
 const labels: HowToTextLabels = {
   difficulty: 'Difficulty',
@@ -59,7 +63,7 @@ describe('howToDraftFrom and howToFieldsFrom', () => {
     const draft = howToDraftFrom(null);
     draft.materials = [{ key: 'a', quantity: '', unit: ' ', item: '', note: '' }];
     draft.tools = [{ key: 'b', text: '  ' }];
-    draft.steps = [{ key: 'c', text: '', check: 'x' }];
+    draft.steps = [{ key: 'c', text: '', check: 'x', picture: null }];
     const fields = howToFieldsFrom(draft);
     expect(fields.materials).toEqual([]);
     expect(fields.tools).toEqual([]);
@@ -98,20 +102,28 @@ describe('howToProblems', () => {
 
   it('asks for safety notes once the work is risky, and finds empty steps', () => {
     const draft = howToDraftFrom({ ...saved, safety_notes: undefined });
-    draft.steps.push({ key: 'new', text: ' ', check: '' });
+    draft.steps.push({ key: 'new', text: ' ', check: '', picture: null });
     const problems = howToProblems(draft);
     expect(problems.missing).toEqual(['safety_notes']);
     expect(problems.emptySteps).toEqual([3]);
   });
 });
 
-describe('howToStepsFromText', () => {
+describe('howToStartFromText', () => {
   it('turns each paragraph into a step with no check line', () => {
-    const steps = howToStepsFromText('Mark the wood.\n\nCut it.');
+    const { steps } = howToStartFromText('Mark the wood.\n\nCut it.');
     expect(steps.map((step) => [step.text, step.check])).toEqual([
       ['Mark the wood.', ''],
       ['Cut it.', ''],
     ]);
+  });
+
+  it('keeps the pictures: the first on top, the next on the step before it (S1-E3-14)', () => {
+    const start = howToStartFromText(
+      `![Shelf](picture:${photoId})\n\nCut it.\n\n![Saw](picture:${stepPhotoId})`,
+    );
+    expect(start.picture).toEqual({ id: photoId, alt: 'Shelf' });
+    expect(start.steps).toMatchObject([{ text: 'Cut it.', picture: { id: stepPhotoId } }]);
   });
 });
 
@@ -139,6 +151,22 @@ describe('howToToMarkdown', () => {
       labels,
     );
     expect(text).toContain('\\*glue\\*');
+  });
+
+  it('writes the photo of the finished piece first and a step photo after its step (S1-E3-14)', () => {
+    const guide = {
+      picture: { id: photoId, alt: 'A stool' },
+      steps: [{ text: 'Saw.', picture: { id: stepPhotoId, alt: 'A saw' } }, { text: 'Sand.' }],
+    };
+    expect(howToToMarkdown(howToFieldsFrom(howToDraftFrom(guide)), labels)).toBe(
+      [
+        `![A stool](picture:${photoId})`,
+        '## Steps',
+        '1. Saw.',
+        `![A saw](picture:${stepPhotoId})`,
+        '2. Sand.',
+      ].join('\n\n'),
+    );
   });
 
   it('is empty when nothing is filled in', () => {

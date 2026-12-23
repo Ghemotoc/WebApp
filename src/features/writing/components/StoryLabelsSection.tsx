@@ -9,8 +9,8 @@
  * abuse or coercion" tick boxes and the content note, because a story with that theme must be
  * 16+ or 18+ and carry a note (17 Oct 2026, 10:36; CLAUDE.md rule 18); "Did you use AI?" as a
  * row with a drop-down. Rating and AI are required: on the new story form they start empty. A
- * writer sees only the segments their age allows: All ages and 13+ under 16, and 18+ only from 18
- * (useRatingsIMayGive; Robert, 2 Nov and 22 Dec 2026). A rating the story already has stays
+ * writer picks from three ratings (S1-E3-15) and sees only the ones their age allows: Everyone under
+ * 16, and Adult only from 18 (useRatingsIMayGive; Robert, 2 Nov and 22 Dec 2026). A rating the story already has stays
  * visible while it is chosen.
  * Who uses it: NewStoryPage and StorySettingsPage. The database checks the same rules again
  * (check_story_labels(); architecture 1.1, principle 3). What it calls: SettingsRow,
@@ -24,10 +24,11 @@ import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import {
   aiDisclosures,
+  isForEveryone,
   MAXIMUM_CONTENT_NOTE_LENGTH,
+  ratingChoicesFor,
   ratingMinimumAge,
   ratingsWithReasons,
-  storyRatings,
   type AiDisclosure,
   type StoryRating,
 } from '@/schemas/story';
@@ -127,14 +128,14 @@ function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answe
   if (errors.rating !== undefined) {
     return <span className="text-destructive">{t(errors.rating)}</span>;
   }
-  // The note follows the choice: All ages says anyone can read it; the rest say who is kept out.
+  // The note follows the choice: Everyone says anyone can read it; the rest say who is kept out.
   const chosen = answers.rating;
   let note = t('labels.ratingNoteAllAges');
-  if (chosen !== null && chosen !== 'all_ages') {
+  if (chosen !== null && !isForEveryone(chosen)) {
     note = t('labels.ratingNoteHidden', { age: ratingMinimumAge[chosen] });
   }
-  // A writer under 16 sees only All ages and 13+ (Robert, 2 Nov 2026; bundle ADMIN-2, part e1),
-  // and one under 18 no 18+ (Robert, 22 Dec 2026; ADULT-18a).
+  // A writer under 16 sees only Everyone (Robert, 2 Nov 2026; bundle ADMIN-2, part e1),
+  // and one under 18 no Adult (Robert, 22 Dec 2026; ADULT-18a).
   if (limit === null) return note;
   return `${note} ${t(limit === 'under_16' ? 'labels.ratingUnderSixteen' : 'labels.ratingUnderEighteen')}`;
 }
@@ -145,14 +146,17 @@ function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
   const { ratings: allowedRatings } = useRatingsIMayGive();
   const chosen = answers.rating;
   // The story's rating as it is stays in the row, or nothing would look chosen.
-  const ratings = storyRatings.filter(
+  const ratings = ratingChoicesFor(chosen).filter(
     (rating) => rating === chosen || allowedRatings.includes(rating),
   );
   const note = useRatingNote({ answers, errors });
-  // The "i" explains each rating the writer may pick, then the rule above every rating (16 Oct
-  // 2026; Q17), as board D07's tooltip does.
+  // The "i" says who can read each rating the writer may pick and what it can hold, in the words of
+  // the Community guidelines (S1-E3-15), then the rule above every rating (16 Oct 2026; Q17).
   const tooltipText = [
-    ...ratings.map((rating) => `${t(`rating.${rating}`)}: ${t(`labels.guide.${rating}.who`)}.`),
+    ...ratings.map(
+      (rating) =>
+        `${t(`rating.${rating}`)}: ${t(`labels.guide.${rating}.who`)}. ${t(`labels.guide.${rating}.what`)}`,
+    ),
     t('labels.guideRule'),
   ].join(' ');
   return (

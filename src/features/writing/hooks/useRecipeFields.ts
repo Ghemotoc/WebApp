@@ -19,7 +19,7 @@ import {
   recipeDraftFrom,
   recipeFieldsFrom,
   recipeProblems,
-  stepsFromText,
+  startFromParagraphs,
   type RecipeDraft,
   type RecipeProblems,
 } from '../lib/recipeDraft';
@@ -99,12 +99,18 @@ export function useRecipeFields({ saved, onChange }: RecipeFieldsOptions): Recip
     keep(change(draftRef.current));
   }
 
-  /** Paragraphs become steps, kept in order; the note above the steps says so. */
+  /** Shows a recipe the server already has, so nothing is marked as changed (S1-E3-16). */
+  function load(serverFields: unknown) {
+    draftRef.current = recipeDraftFrom(serverFields);
+    setDraft(draftRef.current);
+  }
+
+  /** Paragraphs become steps, pictures included; the note above the steps says so. */
   function startFromText(text: string) {
-    const steps = stepsFromText(text);
-    if (steps.length === 0) return;
-    setCameFromText(true);
-    keep({ ...draftRef.current, steps });
+    const { picture, steps } = startFromParagraphs(text);
+    if (steps.length === 0 && picture === null) return;
+    setCameFromText(steps.length > 0);
+    keep({ ...draftRef.current, picture, steps });
   }
 
   /** True when the recipe can go live; otherwise the boxes start saying what is missing. */
@@ -126,6 +132,7 @@ export function useRecipeFields({ saved, onChange }: RecipeFieldsOptions): Recip
     readMarkdown: () => recipeToMarkdown(recipeFieldsFrom(draftRef.current), labels()),
     isEmpty: () => isRecipeEmpty(draftRef.current),
     startFromText,
+    load,
     checkBeforePublish,
   };
 }

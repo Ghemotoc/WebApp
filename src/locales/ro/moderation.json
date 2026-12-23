@@ -159,7 +159,9 @@
       "daysChoose": "Alege…",
       "message": "Ce îi spunem persoanei (obligatoriu)",
       "messageHint": "Intră în motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Nu numi raportorul.",
-      "messageMissing": "Scrie ce îi spunem persoanei. Orice decizie în afară de „Fără acțiune” trimite o motivare."
+      "messageMissing": "Scrie ce îi spunem persoanei. Orice decizie în afară de „Fără acțiune” trimite o motivare.",
+      "banMessageHint": "Spune ce a postat sau a făcut persoana și când. Primește aceste cuvinte pe email. Nu spune cine a raportat.",
+      "banMessageMissing": "Scrie întâi motivul pentru persoană."
     },
     "summary": "{{what}}. Raportări: {{count}}, prima primită {{when}}. Raportările despre același lucru sunt grupate aici.",
     "statementsHeading": "Motivarea deciziei",
@@ -190,7 +192,9 @@
     "refused": "Baza de date a refuzat: nota poate fi goală, cazul deja decis sau povestea deja restricționată, ascunsă sau eliminată.",
     "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
     "not_built": "Încă nu este construit.",
-    "hidden_not_recorded": "Imaginea e ascunsă de toată lumea, dar dovada nu s-a salvat, așa că fișierul e păstrat. Încearcă din nou."
+    "hidden_not_recorded": "Imaginea e ascunsă de toată lumea, dar dovada nu s-a salvat, așa că fișierul e păstrat. Încearcă din nou.",
+    "file_not_deleted": "Fișierul e încă acolo. Ține pagina deschisă, așteaptă câteva minute, apoi încearcă din nou. Dacă e tot acolo, anunță un proprietar azi.",
+    "still_under_18": "Data nașterii din cont spune încă sub 18 ani. Corecteaz-o întâi (Utilizatori, Detaliile membrului), apoi decide contestația."
   },
   "reason": {
     "hint": "Ajunge în jurnalul de audit. Doar echipa o poate citi.",
@@ -306,20 +310,24 @@
     "heading": "Protecția copilului",
     "steps": {
       "risk": "Citește raportările și conținutul. Este cineva în pericol chiar acum?",
-      "emergency": "Dacă o viață este în pericol, sună întâi la 112, apoi continuă aici.",
+      "emergency": "Dacă o viață este în pericol, sună întâi la 112 și spune în ce țară e persoana. Apoi continuă aici.",
       "contacts": "Dă-i persoanei linia de ajutor de mai jos în mesajul tău, în limba ei.",
       "evidence": "Pregătește pachetul de probe dacă poliția sau o linie de ajutor va avea nevoie de el.",
-      "refer": "O imagine sexuală cu un copil se sesizează la poliție în aceeași zi: „Sesizează poliția azi” de mai jos spune cum. Notează fiecare sesizare către o autoritate, cu referința ei.",
+      "refer": "O imagine sexuală cu un copil se sesizează în aceeași zi la poliția din țara în cauză. Dacă țara nu e clară, sună la poliția suedeză, 114 14. Pașii sunt mai jos, la „Sesizează poliția azi”. Notează fiecare sesizare către o autoritate, cu referința ei.",
       "decide": "Decide cazul. Decizia și motivarea urmează regulile obișnuite."
     },
     "contactsHeading": "Contacte de sprijin pentru persoană ({{country}})",
-    "contactsFallback": "Nu avem încă contacte pentru țara lor, deci acestea sunt ale României. Lipsa e notată în lista contactelor de siguranță.",
+    "contactsHeadingUnknown": "Contacte de sprijin pentru persoană (țară necunoscută)",
+    "contactsEmergency": "Caută numărul local de urgență pentru mesajul către persoană.",
+    "contactsFallback": "Nu avem încă contacte pentru această țară, deci acestea sunt două directoare internaționale. Lipsa e notată în lista contactelor de siguranță.",
+    "contactsUnknownCountry": "Contul nu are o țară, deci acestea sunt două directoare internaționale.",
     "noContacts": "Nu avem contacte pentru această țară.",
     "kinds": {
       "child_helpline": "Telefonul copilului",
       "emergency": "Număr de urgență",
       "crisis_youth": "Linie de criză pentru tineri",
-      "police_online_child": "Poliție: siguranța copiilor online"
+      "police_online_child": "Poliție: siguranța copiilor online",
+      "csam_hotline": "Linie pentru raportarea imaginilor sexuale cu copii"
     },
     "packHeading": "Pachet de probe",
     "packIntro": "Un fișier cu conținutul, datele contului, raportările și fiecare oră, pentru poliție sau o linie de ajutor. Pregătirea lui este înregistrată ca citire sensibilă. Conține emailul contului: păstrează-l doar cât e nevoie pentru sesizare.",
@@ -492,7 +500,7 @@
       "public_note": "Notă publică",
       "reporting_pause": "Raportări oprite",
       "rating_raised": "Clasificare ridicată",
-      "ai_label_added": "Etichetă IA adăugată",
+      "ai_label_added": "Etichetă AI adăugată",
       "title_hidden": "Titlu ascuns",
       "cover_hidden": "Copertă ascunsă",
       "contest_disqualified": "Înscriere descalificată din concurs"
@@ -521,8 +529,8 @@
   "pictures": {
     "documentTitle": "Imagini de verificat · {{productName}}",
     "heading": "Imagini de verificat",
-    "intro": "Fiecare imagine dintr-o poveste pentru toate vârstele sau 13+ și fiecare imagine de la cineva sub 16 ani așteaptă aici după verificarea automată. Nimeni altcineva nu o vede până nu decizi.",
-    "guidance": "Aprobă orice imagine potrivită pentru ratingul poveștii: desene, ilustrații, grafică vectorială și fotografii cu locuri și obiecte. Respinge o imagine care arată o persoană reală sau o vedetă. Imaginile sexuale sunt permise doar ca desene, în poveștile 18+. Dacă un personaj ar putea părea sub 18 ani, apasă Respinge.",
+    "intro": "Fiecare imagine dintr-o poveste clasificată Pentru toți și fiecare imagine de la cineva sub 16 ani așteaptă aici după verificarea automată. Nimeni altcineva nu o vede până nu decizi.",
+    "guidance": "Aprobă orice imagine potrivită pentru ratingul poveștii: desene, ilustrații, grafică vectorială și fotografii cu locuri și obiecte. Respinge o imagine care arată o persoană reală sau o vedetă. Imaginile sexuale sunt permise doar ca desene, în poveștile clasificate Adulți. Dacă un personaj ar putea părea sub 18 ani, apasă Respinge.",
     "notAllowed": "Doar cei cu permisiunea de verificare a imaginilor pot verifica imagini. Un proprietar sau administrator o acordă în Echipă › Roluri.",
     "loading": "Se încarcă imaginile…",
     "none": "Nicio imagine nu așteaptă.",
@@ -537,16 +545,16 @@
     "raise": "Aprobă și crește ratingul",
     "raiseQuestion": "Ce arată imaginea?",
     "raiseChoices": {
-      "18_plus": "Nuditate, conținut erotic sau explicit desenat, cu adulți: povestea devine 18+",
-      "16_plus": "Sugestiv, fără nuditate: povestea devine cel puțin 16+"
+      "18_plus": "Nuditate, conținut erotic sau explicit desenat, cu adulți: povestea primește clasificarea Adulți",
+      "16_plus": "Sugestiv, fără nuditate: povestea primește cel puțin clasificarea Young Adult"
     },
     "raiseSubmit": "Aprobă și crește",
     "raiseMessage": "O imagine din povestea ta cere un rating mai mare, așa că am crescut povestea la {{rating}}. Când echipa schimbă ratingul, el doar crește.",
     "ratings": {
-      "all_ages": "Toate vârstele",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Pentru toți",
+      "13_plus": "Pentru toți",
+      "16_plus": "Young Adult",
+      "18_plus": "Adulți"
     },
     "reject": "Respinge",
     "rejectQuestion": "Ce arată imaginea?",
@@ -578,7 +586,7 @@
   },
   "abuseEvidence": {
     "heading": "Dovezi despre imagine",
-    "intro": "Imaginea a fost ștearsă și nu se păstrează. Iată ce păstrăm, 5 ani sau mai mult dacă există o păstrare legală. Pachetul de probe le conține pe toate pentru poliție, inclusiv adresa IP amestecată.",
+    "intro": "Imaginea a fost ștearsă și nu se păstrează. Iată ce păstrăm, 5 ani sau mai mult dacă există o păstrare legală. Adresele IP se păstrează 12 luni și mai mult doar dacă poliția le cere în acest timp. Pachetul de probe conține tot ce este aici, pentru poliție.",
     "source": "Găsită de",
     "sources": {
       "moderator": "Un verificator de imagini",
@@ -587,7 +595,7 @@
     "uploadedAt": "Încărcată",
     "reportedAt": "Găsită",
     "hash": "Amprenta fișierului (SHA-256)",
-    "ip": "Adresa IP amestecată",
+    "ip": "Adresa IP a încărcării, amestecată",
     "ipKept": "Păstrată (amestecată cu cheia pentru {{period}})",
     "notRecorded": "Nu s-a înregistrat",
     "description": "Descrierea pentru poliție",
@@ -602,10 +610,24 @@
     "describeLabel": "Descrie imaginea în câteva cuvinte, pentru poliție",
     "setHold": "Pune o păstrare legală",
     "liftHold": "Ridică păstrarea legală",
-    "holdReason": "De ce? De exemplu, cererea poliției și data ei",
+    "holdReason": "De ce?",
     "close": "Închide contul definitiv",
     "closeNote": "Notă pentru echipă",
-    "confirm": "Salvează"
+    "confirm": "Salvează",
+    "noneHeld": "Nu avem niciuna",
+    "heldInCase": "Nu avem niciuna aici. Cazul {{reference}} are o adresă pentru acest cont.",
+    "untilHoldLifted": "Până când se ridică păstrarea legală",
+    "signUpIp": "Adresa IP a înscrierii, amestecată",
+    "sessionIp": "Adresa IP a sesiunii",
+    "sessionIpKept": "{{address}}, folosită ultima dată {{when}}. Poate să nu fie adresa de la care s-a încărcat imaginea.",
+    "addressesUntil": "Adresele IP se păstrează până la",
+    "policeRequest": "Cererea poliției",
+    "policeRequestBy": "{{name}} a cerut pe {{when}} ({{reference}})",
+    "liftReason": "De ce se ridică păstrarea legală?",
+    "policeAsked": "Poliția a cerut acest lucru",
+    "policeAskedHint": "Doar o cerere a poliției făcută în cele 12 luni păstrează mai mult adresele IP.",
+    "policeAskedOn": "Ziua în care au cerut",
+    "addPoliceRequest": "Adaugă cererea poliției"
   },
   "accountLinks": {
     "heading": "Posibil utilizator care revine",
@@ -651,7 +673,9 @@
     "confirm": "Ascunde, salvează dovada și șterge",
     "tryAgain": "Încearcă din nou",
     "done": "Imaginea a dispărut, dovada e salvată, iar contul e închis. Echipa de protecția copilului face acum sesizarea la poliție.",
-    "doneStaff": "Imaginea a dispărut, iar dovada e salvată. Este un cont din echipă, așa că e încă deschis: un proprietar îi scoate rolul în Echipă › Roluri, apoi echipa de protecția copilului îl închide pe pagina cazului. Echipa de protecția copilului face acum sesizarea la poliție."
+    "doneStaff": "Imaginea a dispărut, iar dovada e salvată. Este un cont din echipă, așa că e încă deschis: un proprietar îi scoate rolul în Echipă › Roluri, apoi echipa de protecția copilului îl închide pe pagina cazului. Echipa de protecția copilului face acum sesizarea la poliție.",
+    "fileKept": "Imaginea e ascunsă, dovada e salvată, iar contul e închis, dar fișierul nu e șters încă. Apasă „Încearcă din nou” ca să ștergi fișierul. Ține pagina deschisă până când fișierul e șters. Echipa de protecția copilului face acum sesizarea la poliție.",
+    "fileKeptStaff": "Imaginea e ascunsă, iar dovada e salvată, dar fișierul nu e șters încă. Apasă „Încearcă din nou” ca să ștergi fișierul. Ține pagina deschisă până când fișierul e șters. Este un cont din echipă, așa că e încă deschis: un proprietar îi scoate rolul în Echipă › Roluri, apoi echipa de protecția copilului îl închide pe pagina cazului. Echipa de protecția copilului face acum sesizarea la poliție."
   },
   "policeReport": {
     "heading": "Sesizează poliția azi",

@@ -12,6 +12,8 @@
         <item quantity="other">Too many wrong tries in a row. Try again in %1$s minutes, or reset the password now.</item>
     </plurals>
     <string name="appSignIn__websiteOnly">This account works on the website only.</string>
+    <string name="appSignIn__company__or">or</string>
+    <string name="appSignIn__company__hasAccount">An account already uses this email. Log in with its password, or with a code by email.</string>
     <string name="appSignIn__finish__heading">Almost there</string>
     <string name="appSignIn__finish__cancel">Cancel</string>
     <string name="appSignIn__logInAfter">Link opened? Log in here.</string>

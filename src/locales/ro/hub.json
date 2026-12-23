@@ -219,10 +219,10 @@
         "ro": "Română"
       },
       "rating": {
-        "all_ages": "Toate vârstele",
-        "13_plus": "13+",
-        "16_plus": "16+",
-        "18_plus": "18+"
+        "all_ages": "Pentru toți",
+        "13_plus": "Pentru toți",
+        "16_plus": "Young Adult",
+        "18_plus": "Adulți"
       },
       "remindFailed": "Nu am putut schimba mementoul. Poate sesiunea a început.",
       "loadFailed": "Nu am putut încărca sesiunile live. Încearcă din nou.",

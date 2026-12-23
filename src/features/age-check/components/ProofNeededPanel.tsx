@@ -10,8 +10,10 @@
  * - a refused manual check: the reason staff gave and "Send another document";
  * - otherwise: "Next: one document" and Send proof (the one raspberry button).
  * Under the button, a line says that the account only reads until then. After a refusal it adds that
- * the account never closes for this (Robert, 11 Dec 2026); before any proof it names the 14 days
- * (Terms section 2; S1-E2-29).
+ * a refused document alone doesn't close the account (Terms section 2; S1-E14-13); before any proof
+ * it names the 14 days (Terms section 2; S1-E2-29), but only where the account is deleted without it
+ * (S1-E2-31). An account that isn't read-only, because staff asked for a document to correct a wrong
+ * date of birth, reads that it stays as it is (S1-E2-28).
  * Send proof goes to /age-check/proof (AgeProofPage).
  */
 import { Link } from 'react-router';
@@ -22,11 +24,8 @@ import { Notice } from '@/components/ui/Notice';
 import { formatCalendarDate } from '@/lib/local-time';
 
 import type { AgeProofState, MyAgeCheck } from '../api/ageCheck';
-import { isProofWaiting } from '../lib/proofState';
+import { ageProofPath, isProofWaiting } from '../lib/proofState';
 import { useAgeProofTranslation } from '../registerAgeProofTranslations';
-
-/** Where Send proof leads. */
-export const ageProofPath = '/age-check/proof';
 
 /**
  * "Proof received" with the latest deletion day.
@@ -53,6 +52,18 @@ function ProofReceived({ proof }: { proof: AgeProofState }) {
 }
 
 /**
+ * The line under the button: what happens until proof arrives.
+ *
+ * @returns the locale key
+ */
+function waitingLine(check: MyAgeCheck, isRefused: boolean) {
+  if (!check.needsCheck) return 'needed.staysOpen' as const;
+  if (isRefused) return 'needed.readOnly' as const;
+  const isDeletedWithout = check.proof?.isDeletedWithout ?? true;
+  return isDeletedWithout ? ('needed.readOnlySend' as const) : ('needed.readOnlyUntil' as const);
+}
+
+/**
  * Renders the panel.
  *
  * @param props.check - the person's check (its proof may be sent)
@@ -75,9 +86,7 @@ export function ProofNeededPanel({ check }: { check: MyAgeCheck }) {
       <Link to={ageProofPath} className={buttonClassName({ size: 'hero' }, 'w-full')}>
         {refused === null ? t('needed.send') : t('needed.sendAnother')}
       </Link>
-      <p className="m-0 type-meta text-ink-muted">
-        {refused === null ? t('needed.readOnlySend') : t('needed.readOnly')}
-      </p>
+      <p className="m-0 type-meta text-ink-muted">{t(waitingLine(check, refused !== null))}</p>
     </>
   );
 }

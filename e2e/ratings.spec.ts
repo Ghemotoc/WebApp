@@ -71,20 +71,24 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     await expect(page.getByText('Say whether you used AI.')).toBeVisible();
     expect(runSql(`select count(*) from public.stories where title = '${storyTitle}'`)).toBe('0');
 
-    // Abuse or coercion at 13+ is refused; 16+ with a note is accepted.
+    // Abuse or coercion rated Everyone is refused; Young Adult with a note is accepted.
     await page.getByRole('checkbox', { name: 'Deals with abuse or coercion' }).check();
-    await page.getByRole('radio', { name: '13+', exact: true }).click();
+    await page.getByRole('radio', { name: 'Everyone', exact: true }).click();
     await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
-    await expect(page.getByText('Stories about abuse or coercion need 16+ or 18+.')).toBeVisible();
-    await page.getByRole('radio', { name: '16+', exact: true }).click();
+    await expect(
+      page.getByText('Stories about abuse or coercion need the Young Adult or Adult rating.'),
+    ).toBeVisible();
+    await page.getByRole('radio', { name: 'Young Adult', exact: true }).click();
     await expect(page.getByText('Hidden from anyone under 16', { exact: false })).toBeVisible();
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     await expect(
       page.getByText('Stories about abuse or coercion need a content note.'),
     ).toBeVisible();
     // 16+ also asks why (SPONSORS-f).
-    await expect(page.getByText('Tick at least one reason for 16+ or 18+.')).toBeVisible();
+    await expect(
+      page.getByText('Tick at least one reason for the Young Adult or Adult rating.'),
+    ).toBeVisible();
     await page.getByRole('checkbox', { name: 'Dark themes' }).check();
     await page
       .getByRole('textbox', { name: 'Content note' })
@@ -95,7 +99,7 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     // genres, language and rating, no labels); the database holds the labels after (board D01's
     // row for a story with nothing out names no rating).
     const preview = page.getByRole('complementary');
-    await expect(preview.getByText('16+', { exact: true })).toBeVisible();
+    await expect(preview.getByText('Young Adult', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     // The editor opens on chapter one (S1-E3-02a); the row is on Writing.
     await expect(page).toHaveURL(/\/c\/[a-z0-9]{8}$/);
@@ -125,7 +129,7 @@ test.describe('ratings and labels (S1-E3-06)', () => {
 
     const teenPage = await openAsPersona(browser, 'teen_17', `/s/${slug}`);
     await expect(teenPage.getByRole('heading', { level: 1, name: storyTitle })).toBeVisible();
-    await expect(teenPage.getByText('16+ · hidden from readers under 16')).toBeVisible();
+    await expect(teenPage.getByText('Young Adult · hidden from readers under 16')).toBeVisible();
     await expect(teenPage.getByText('Violență în familie', { exact: false })).toBeVisible();
 
     const kidPage = await openAsPersona(browser, 'kid_14_ok', `/s/${slug}`);
@@ -145,7 +149,7 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     const slug = storySlug();
     const page = await openAsPersona(browser, 'adult_writer', `/write/s/${slug}/settings`);
     await page.getByRole('checkbox', { name: 'Deals with abuse or coercion' }).uncheck();
-    await page.getByRole('radio', { name: '18+', exact: true }).click();
+    await page.getByRole('radio', { name: 'Adult', exact: true }).click();
     await page
       .getByRole('combobox', { name: /Did you use AI\?/ })
       .selectOption('partly_ai_written');
@@ -153,7 +157,7 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
 
     await page.goto(`/s/${slug}`);
-    await expect(page.getByText('18+ · hidden from readers under 18')).toBeVisible();
+    await expect(page.getByText('Adult · hidden from readers under 18')).toBeVisible();
     await expect(page.getByText('Partly AI-written').first()).toBeVisible();
 
     // teen_17 can't open an 18+ story.

@@ -4,7 +4,7 @@
  *
  * Shows who wrote it, the paragraph it was left on, the comment and the story and chapter. It
  * is a comment staff picked and whose reader agreed to show it here; the database decides which
- * one (home_comment_card(): adults only, public stories rated All ages or 13+, never a spoiler)
+ * one (home_comment_card(): adults only, public stories rated Everyone, never a spoiler)
  * and the card stays away when there is none or the read fails.
  * Who shows it: LandingPassagePanel. What it calls: useHomeComment,
  * PersonAvatar and HomeCommentWords (the comment's words, sanitised, never with a link).

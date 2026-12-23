@@ -20,7 +20,7 @@
  * grid: the words across the top, then the columns two by two.
  * Decisions: no company line ("An app by …" was taken out everywhere, Robert, 27 Nov 2026); the
  * full Device / Light / Night choice stays in Settings › Appearance.
- * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, StoreBadges, FooterSocialLinks, FooterLinkColumn,
+ * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, useWebsiteLink, StoreBadges, FooterSocialLinks, FooterLinkColumn,
  * NightModeButton and the end slot AppLayout passes (LanguageMenu).
  */
 import { lazy, type ReactNode, Suspense } from 'react';
@@ -31,6 +31,7 @@ import { type FooterColumn, footerColumns } from '@/app/navigation';
 import { brand } from '@/config/brand';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 import { NightModeButton } from '@/features/theme/components/NightModeButton';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 
 import { StoreBadges } from './StoreBadges';
 
@@ -54,6 +55,8 @@ export interface FooterProps {
  */
 function FooterLinkColumn({ column }: { column: FooterColumn }) {
   const { t } = useTranslation();
+  // On a page at "/ro/…" the links open the Romanian copy, where there is one (S1-E11-86).
+  const linkTo = useWebsiteLink();
   const heading = column.titleKey === '' ? brand.productName : t(column.titleKey);
   return (
     <nav aria-label={heading}>
@@ -64,7 +67,7 @@ function FooterLinkColumn({ column }: { column: FooterColumn }) {
             {/* One link every 30 px, as kit/ag.css .foot .links draws it (24 px lines 6 px apart):
                 each target is 30 px tall, above WCAG 2.2's 24 px; underlined on hover and focus. */}
             <Link
-              to={link.href}
+              to={linkTo(link.href)}
               className="inline-flex min-h-[30px] items-center type-body text-on-footer no-underline hover:underline"
             >
               {t(link.labelKey)}

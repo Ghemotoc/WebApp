@@ -118,11 +118,17 @@
     "subjectAccountUnusedMonth": "Contul {{productName}} se închide peste 30 de zile",
     "subjectAccountUnusedClosed": "Contul {{productName}} s-a închis: descarcă datele în 14 zile",
     "accountUnusedSignIn": "Conectează-te ca să-l păstrezi: {{link}}",
-    "accountUnusedDownload": "Conectează-te ca să descarci datele: {{link}}"
+    "accountUnusedDownload": "Conectează-te ca să descarci datele: {{link}}",
+    "accountClosedDecision": "Contul de pe {{productName}} e închis în urma unei decizii de moderare.",
+    "accountClosedAppeal": "Ca să contești decizia, răspunde la acest email până la {{date}}. Contestația este gratuită. Poți merge și la un organism de soluționare extrajudicială sau în instanță.",
+    "accountClosedTerms": "Citește Termenii: {{link}}",
+    "subjectAccountClosed": "Contul este închis",
+    "accountClosedItemMessage": "Un mesaj privat",
+    "accountClosedItemOther": "Un element"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",
-    "requestBody": "Cineva înscris pe {{productName}} ca @{{handle}} a dat acest email ca părinte sau tutore. Are sub 16 ani, deci are nevoie de acordul tău înainte să publice, comenteze, posteze sau trimită mesaje. Până atunci poate doar citi.",
+    "requestBody": "Cineva înscris pe {{productName}} ca @{{handle}} a dat acest email ca părinte sau tutore. La vârsta lui, are nevoie de acordul tău înainte să publice, comenteze, posteze sau trimită mesaje. Până atunci poate doar citi.",
     "requestAction": "Citește ce păstrăm și cum îi protejăm pe cei sub 18 ani, apoi răspunde: {{link}}",
     "requestDeadline": "Dacă nimeni nu spune da până pe {{deadline}}, ștergem contul și datele lui.",
     "agreedSubject": "Ai fost de acord cu contul lui @{{handle}}",
@@ -134,7 +140,7 @@
     "refusedBody": "Părintele sau tutorele nu a fost de acord, deci am șters contul {{productName}} și datele lui. Te poți înscrie din nou mai târziu și poți cere acordul altui părinte sau tutore.",
     "agreedSpotlight": "Ați fost de acord și să recomandăm contul @{{handle}} și poveștile lui altor cititori, de exemplu în Scriitori noi în ascensiune. Ca să retrageți doar acest acord: {{spotlightLink}}",
     "spotlightRequestSubject": "Putem recomanda contul @{{handle}} altor cititori?",
-    "spotlightRequestBody": "@{{handle}} ar vrea ca {{productName}} să-i recomande contul și poveștile altor cititori, de exemplu în Scriitori noi în ascensiune. Are sub 16 ani, deci doar dacă spuneți da. Un nu nu schimbă nimic altceva.",
+    "spotlightRequestBody": "@{{handle}} ar vrea ca {{productName}} să-i recomande contul și poveștile altor cititori, de exemplu în Scriitori noi în ascensiune. La vârsta lui, o facem doar dacă spui da. Un nu nu schimbă nimic altceva.",
     "spotlightRequestAction": "Citiți ce înseamnă și răspundeți aici: {{link}}",
     "spotlightRequestNoAnswer": "Fără răspuns, nu recomandăm contul. Vă puteți răzgândi oricând, de pe aceeași pagină.",
     "spotlightAgreedSubject": "Ați fost de acord să recomandăm contul @{{handle}}",
@@ -165,6 +171,20 @@
     "guardianAction": "Trimite o fotografie a actului tău de identitate și a certificatului său de naștere, ambele întregi, fără nimic acoperit: {{link}}",
     "guardianPrivacy": "Un om din echipă verifică ambele fișiere; le ștergem după decizie, în cel mult 30 de zile, și păstrăm doar rezultatul.",
     "guardianDeadline": "Linkul merge până pe {{deadline}}. Nu ești părintele sau tutorele? Deschide-l și alege Nu e pentru mine sau ignoră emailul."
+  },
+  "ageCheckEmail": {
+    "countrySubject": "{{productName}} trebuie să-ți verifice vârsta",
+    "countryBody": "Țara contului tău este acum {{country}}. Legea de acolo cere o verificare a vârstei. Până o treci, poți doar citi.",
+    "countryDeadline": "Fă verificarea până pe {{date}}. Dacă nu o faci, ștergem contul și poveștile din el.",
+    "warningSubject": "Confirmă-ți vârsta până pe {{date}} ca să păstrezi contul",
+    "warningCheckBody": "Contul tău {{productName}} are încă nevoie de o verificare a vârstei. Fără ea, ștergem contul și poveștile din el după {{date}}.",
+    "warningProofBody": "Am cerut o dovadă a vârstei pentru contul tău {{productName}} și nu a ajuns. Fără ea, ștergem contul și poveștile din el după {{date}}.",
+    "checkAction": "Fă verificarea vârstei: {{link}}",
+    "checkHelp": "Dacă verificarea nu merge, poți trimite un document din aceeași pagină.",
+    "proofAction": "Trimite dovada vârstei: {{link}}",
+    "proofHelp": "După ce o trimiți, contul rămâne cât timp o verifică un om.",
+    "download": "Ca să păstrezi o copie a poveștilor și a datelor tale, descarc-o din Setări: {{downloadLink}}",
+    "help": "Ai nevoie de ajutor? Răspunde la acest email."
   },
   "supportTickets": {
     "acknowledgementSubject": "Cerere primită [#{{number}}] · {{productName}}",

@@ -11,7 +11,8 @@
  * What a decision does (S1-E10-06): it closes the case and its reports, goes to the audit log and
  * carries the action out at once. Any action but "No action" also sends the person a statement of
  * reasons (S1-E10-04; DSA art. 17): "What we tell the person" holds the facts in plain words, so
- * the form asks for it before sending; the note stays for staff only.
+ * the form asks for it before sending; the note stays for staff only. For a ban the hint says that the
+ * person gets these words by email (S1-E13-14).
  * Who shows it: CasePage and OpenPictureDecision. What it calls: the decide() it is given (useCase).
  */
 import { useState, type FormEvent } from 'react';
@@ -191,21 +192,24 @@ function findProblem(
  * @returns the field and its error line
  */
 function MessageField({
+  action,
   message,
   onChange,
   problem,
 }: {
+  action: ModerationAction;
   message: string;
   onChange: (message: string) => void;
   problem: Problem;
 }) {
   const { t } = useTranslation('moderation');
+  const isBan = action === 'ban';
   return (
     <div className="flex flex-col gap-2">
       <Textarea
         id="decision-message"
         label={t('case.form.message')}
-        hint={t('case.form.messageHint')}
+        hint={t(isBan ? 'case.form.banMessageHint' : 'case.form.messageHint')}
         rows={4}
         maxLength={4000}
         value={message}
@@ -214,7 +218,7 @@ function MessageField({
       />
       {problem === 'message_missing' && (
         <p role="alert" className="m-0 type-body text-destructive">
-          {t('case.form.messageMissing')}
+          {t(isBan ? 'case.form.banMessageMissing' : 'case.form.messageMissing')}
         </p>
       )}
     </div>
@@ -313,7 +317,7 @@ export function DecisionForm({
       {action === 'suspend' && <SuspensionDays days={days} onChange={setDays} problem={problem} />}
       <NoteField note={note} onChange={setNote} problem={problem} />
       {action !== null && action !== 'no_action' && (
-        <MessageField message={message} onChange={setMessage} problem={problem} />
+        <MessageField action={action} message={message} onChange={setMessage} problem={problem} />
       )}
       {failure !== null && <Notice tone="error">{t(`failures.${failure}`)}</Notice>}
       <div>

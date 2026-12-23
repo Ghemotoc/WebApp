@@ -14,8 +14,8 @@
     <!-- %1 = productName -->
     <string name="sharedLink__teaser__appsNote">%1$s is on the web for now. Desktop and phone apps come later.</string>
     <string name="sharedLink__teaser__noPreviewTitle">No preview for this story</string>
-    <string name="sharedLink__teaser__noPreviewBody_16_plus">Rated 16+. Visitors not logged in see the details, not the text.</string>
-    <string name="sharedLink__teaser__noPreviewBody_18_plus">Rated 18+. Visitors not logged in see the details, not the text.</string>
+    <string name="sharedLink__teaser__noPreviewBody_16_plus">Rated Young Adult. Visitors not logged in see the details, not the text.</string>
+    <string name="sharedLink__teaser__noPreviewBody_18_plus">Rated Adult. Visitors not logged in see the details, not the text.</string>
     <string name="sharedLink__teaser__noPreviewLogIn">Log in to see if you can read it</string>
     <!-- %1 = count -->
     <plurals name="sharedLink__teaser__moreChapters">

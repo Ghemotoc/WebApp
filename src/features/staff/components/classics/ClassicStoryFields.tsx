@@ -11,11 +11,9 @@ import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { TextInput } from '@/components/ui/TextInput';
 import { useStoryFormOptions } from '@/features/writing/hooks/useStoryFormOptions';
+import { ratingChoicesFor } from '@/schemas/story';
 
 import type { ClassicDetails } from '../../api/classics';
-
-/** The ratings staff choose from (rule 18: Ion is not All ages, for example). */
-const ratings = ['all_ages', '13_plus', '16_plus', '18_plus'] as const;
 
 /** What the fields need. */
 export interface ClassicFieldsProps {
@@ -61,7 +59,7 @@ function ClassicStorySelects({ details, onChange }: ClassicFieldsProps) {
         placement="form"
         value={details.rating}
         onChange={(value) => onChange('rating', value)}
-        options={ratings.map((rating) => ({
+        options={ratingChoicesFor(details.rating).map((rating) => ({
           value: rating,
           label: t(`rating.${rating}`, { ns: 'writing' }),
         }))}

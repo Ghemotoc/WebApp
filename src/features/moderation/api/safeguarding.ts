@@ -25,8 +25,9 @@ export interface SupportContact {
 
 /** The contacts and whose country they are for. */
 export interface SupportContacts {
-  countryCode: string;
-  /** True when the person's country had none and Romania's are shown. */
+  /** The person's own country, or null when the account has none. */
+  countryCode: string | null;
+  /** True when these are the international directories: no contacts there, or no country known. */
   isFallback: boolean;
   contacts: SupportContact[];
 }
@@ -107,7 +108,7 @@ export async function fetchSupportContacts(
   if (error !== null) throw new ModerationError(failureFromCode(error.code));
   const answer = data !== null && typeof data === 'object' && !Array.isArray(data) ? data : {};
   return {
-    countryCode: text(answer, 'country_code') ?? 'RO',
+    countryCode: text(answer, 'country_code'),
     isFallback: answer.is_fallback === true,
     contacts: listOf(answer.contacts).map((contact) => ({
       kind: text(contact, 'kind') ?? '',

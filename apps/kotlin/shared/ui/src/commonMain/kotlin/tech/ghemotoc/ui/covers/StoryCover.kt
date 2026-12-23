@@ -58,9 +58,9 @@ import tech.ghemotoc.core.rules.CoverTitleLook
 import tech.ghemotoc.core.rules.MINIMUM_COVER_TITLE_SIZE
 import tech.ghemotoc.core.rules.coverTitleFit
 import tech.ghemotoc.core.rules.coverWriterFit
-import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /** From this width the title keeps its 11 px floor; under it the title stands beside the cover. */
@@ -68,6 +68,12 @@ private val FULL_WORDS_WIDTH = 100.dp
 
 /** Under this width a cover draws no words (design books, item 19). */
 private val NO_WORDS_WIDTH = 64.dp
+
+/** The paper label's margin beside its words, as a share of the cover's width. */
+private const val LABEL_EDGE = 4.0
+
+/** The same margin when the title can't shrink any more. */
+private const val TIGHT_LABEL_EDGE = 1.0
 
 /** The smallest size of the writer's name (index.css .cover-words-by). */
 private val SMALLEST_WRITER = 9.dp
@@ -177,13 +183,15 @@ private fun DrawScope.drawArtwork(fill: Path, stroke: Path, strokeWidth: Float, 
 private fun BoxScope.PaperLabel(words: CoverWords) {
     val fit = coverTitleFit(words.title, words.choice.look, words.choice.font)
     val titleSize = words.titleSize(12.0 * fit)
+    // A long word at the smallest size gets the label's margin too, or it would split in two.
+    val isAtSmallestSize = titleSize > words.share(12.0 * fit)
     Column(
         Modifier
             .align(Alignment.TopCenter)
             .padding(top = words.share(12.0 * 1.5))
             .width(words.share(80.8))
             .background(CoverPaper, RoundedCornerShape(GhemotocRadii.tail))
-            .padding(horizontal = words.share(4.0), vertical = words.share(5.0)),
+            .padding(horizontal = words.share(if (isAtSmallestSize) TIGHT_LABEL_EDGE else LABEL_EDGE), vertical = words.share(5.0)),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         CoverTitle(words, titleSize, lineHeight = 1.25f, colour = CoverDarkInk, align = TextAlign.Center)

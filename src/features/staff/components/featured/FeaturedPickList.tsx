@@ -3,7 +3,7 @@
  * reason and Save (story S1-E5-10; criteria 3 and 7).
  *
  * Staff move a story up or down with buttons (no dragging, DoD accessibility) or take it out, then
- * say why and save. When no pick is rated All ages or 13+, a warning says younger readers and
+ * say why and save. When no pick is rated Everyone, a warning says younger readers and
  * signed-out visitors will see an empty band (a warning, not a block). Saving an empty list
  * empties the band, which Discover then hides.
  * Who shows it: FeaturedPage. What it calls: the actions from useFeaturedPicks.
@@ -15,6 +15,7 @@ import { ArrowDownIcon } from '@/components/icons/ArrowDownIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { Textarea } from '@/components/ui/Textarea';
+import { isForEveryone } from '@/schemas/story';
 
 import type { FeaturedCandidate, FeaturedFailure } from '../../api/featured';
 
@@ -84,14 +85,14 @@ function PickRow(props: {
 }
 
 /**
- * Whether any pick is rated All ages or 13+, so a visitor or a 13 to 15-year-old sees the band
+ * Whether any pick is rated Everyone, so a visitor or a 13 to 15-year-old sees the band
  * (criterion 7).
  *
  * @param picked - the picked stories, undefined where a pick is no longer a current story
  * @returns true when at least one of them is
  */
-function hasPickForYoungerReaders(picked: readonly ({ rating: string } | undefined)[]): boolean {
-  return picked.some((story) => story?.rating === 'all_ages' || story?.rating === '13_plus');
+function hasPickForYoungerReaders(picked: readonly (FeaturedCandidate | undefined)[]): boolean {
+  return picked.some((story) => story !== undefined && isForEveryone(story.rating));
 }
 
 /**

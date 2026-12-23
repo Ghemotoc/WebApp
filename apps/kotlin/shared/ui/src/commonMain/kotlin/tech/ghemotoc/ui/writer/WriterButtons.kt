@@ -18,9 +18,9 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.MenuLine
+import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.resources.people__follow__follow
 import tech.ghemotoc.ui.resources.people__follow__followNamed
 import tech.ghemotoc.ui.resources.people__follow__following
@@ -67,7 +67,7 @@ internal fun WriterMenuButtons(content: WriterContent, actions: WriterActions) {
     var isOpen by remember { mutableStateOf(false) }
     val close = { isOpen = false }
     Box {
-        BarButton(GhemotocIcons.More, stringResource(Res.string.appStory__moreOptions), onClick = { isOpen = true })
+        MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
             MenuLine(stringResource(Res.string.reading__storyPage__reportShort), GhemotocIcons.Flag, close, onPick = actions.report)
             // Someone already blocked has Unblock on the page itself.

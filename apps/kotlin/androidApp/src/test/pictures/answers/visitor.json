@@ -1,0 +1,2593 @@
+{
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\"}": {
+        "total": 5,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1923,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000010",
+                "slug": "sample-10",
+                "blurb": "An essay about losing to a nine-year-old, forty-one times.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "On Being Bad at Chess",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000024",
+                "slug": "sample-24",
+                "blurb": "Science fiction about a very punctual cloud.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Rain Has a Schedule",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000027",
+                "slug": "sample-27",
+                "blurb": "It plays the news a day early.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Mam’s Radio",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-13T03:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\"}": {
+        "total": 19,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1923,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1923,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1923,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000002",
+                "slug": "sample-2",
+                "blurb": "The night ferry has one rule: nobody asks where it goes.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ferry to Nowhere in Particular",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000005",
+                "slug": "sample-5",
+                "blurb": "Two neighbours, one broken lift and eleven floors of gossip.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Under the Lift",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000008",
+                "slug": "sample-8",
+                "blurb": "Every apple is painted. Someone has started eating them.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Counterfeit Orchard",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000010",
+                "slug": "sample-10",
+                "blurb": "An essay about losing to a nine-year-old, forty-one times.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "On Being Bad at Chess",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000011",
+                "slug": "sample-11",
+                "blurb": "The power goes out at nine. The stories start at five past.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Block C, 1974",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000012",
+                "slug": "sample-12",
+                "blurb": "Snow covers the map faster than she can draw it.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Cartographer’s Unreasonably Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000021",
+                "slug": "sample-21",
+                "blurb": "They only sing when the town lies.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Clockwork Sparrows",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000022",
+                "slug": "sample-22",
+                "blurb": "A family saga, one lunch at a time.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Seven Sundays",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T00:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000023",
+                "slug": "sample-23",
+                "blurb": "She knows every line, also the ones nobody wrote.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Understudy",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-14T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000024",
+                "slug": "sample-24",
+                "blurb": "Science fiction about a very punctual cloud.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Rain Has a Schedule",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000025",
+                "slug": "sample-25",
+                "blurb": "Boats arrive at night and never cast a shadow.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Glass Harbour",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-13T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000026",
+                "slug": "sample-26",
+                "blurb": "A recipe, a street and everybody who ever sat down.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Soup for Strangers",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-13T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000027",
+                "slug": "sample-27",
+                "blurb": "It plays the news a day early.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Mam’s Radio",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-13T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000028",
+                "slug": "sample-28",
+                "blurb": "A love story with very poor lighting.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Moth Season",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-12T18:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "browse_stories {\"language\":\"ro\",\"list_kind\":\"completed\"}": {
+        "total": 3,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000015",
+                "slug": "sample-15",
+                "blurb": "La etajul șapte nu mai locuiește nimeni din 1988. Atunci cine udă florile?",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Vecina de la șapte",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-17T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000018",
+                "slug": "sample-18",
+                "blurb": "O piesă pentru patru oameni și o cină foarte târzie.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Un proces în bucătărie",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000019",
+                "slug": "sample-19",
+                "blurb": "Un eseu despre patruzeci și una de înfrângeri.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Despre cum pierd la șah",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "browse_stories {\"language\":\"ro\",\"list_kind\":\"trending\"}": {
+        "total": 8,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000013",
+                "slug": "sample-13",
+                "blurb": "Patruzeci de mineri cântă sub pământ în fiecare joi. Într-o săptămână, pereții răspund.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Corul din salină",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000014",
+                "slug": "sample-14",
+                "blurb": "Trenul are un singur vagon și un singur călător care știe unde coboară.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ultimul tren spre Șipotele Sucevei",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T00:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000015",
+                "slug": "sample-15",
+                "blurb": "La etajul șapte nu mai locuiește nimeni din 1988. Atunci cine udă florile?",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Vecina de la șapte",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-17T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000016",
+                "slug": "sample-16",
+                "blurb": "Poezii scurte, cât o stație.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poezii scrise pe bilete de tramvai",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-17T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000017",
+                "slug": "sample-17",
+                "blurb": "Fiecare măr e pictat. Cineva a început să le mănânce.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Livada falsă",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-16T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000018",
+                "slug": "sample-18",
+                "blurb": "O piesă pentru patru oameni și o cină foarte târzie.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Un proces în bucătărie",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000019",
+                "slug": "sample-19",
+                "blurb": "Un eseu despre patruzeci și una de înfrângeri.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Despre cum pierd la șah",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000020",
+                "slug": "sample-20",
+                "blurb": "Zăpada acoperă harta mai repede decât o poate desena.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Iarna nesfârșită a cartografei",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T18:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "country_age_rules?id,country_code,region_code,minimum_age,parental_consent_below,signup_blocked_below": [
+        {
+            "id": "c2102292-1ac5-45a7-9399-0e790cc341e1",
+            "country_code": "ZZ",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "859496cb-9a5f-4a1e-85ff-31ce3761c1c1",
+            "country_code": "AT",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "451f6a47-fb95-4f4e-96d2-e66b21820f65",
+            "country_code": "BE",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "ea4d21c2-fde8-4450-916a-76a68682b9d9",
+            "country_code": "BG",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "b5fb5c9e-9a3c-4f0e-8c98-10813150e74c",
+            "country_code": "HR",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "474aa6af-48fe-4309-9040-c046f648bee0",
+            "country_code": "CY",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "1180cc37-1e43-4650-a8e0-31d9ee8029a7",
+            "country_code": "CZ",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 15,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "8a4bee5c-a761-470c-98ad-d73146f02222",
+            "country_code": "DK",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 15,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "2c8b98d4-9398-4d3e-b632-777ecb8af198",
+            "country_code": "EE",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "78b3931b-3649-47f3-85dd-17c2b523cf79",
+            "country_code": "FI",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "746ee8fb-605c-4943-b745-1a10be5279b8",
+            "country_code": "FR",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 15,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "c813ddba-19f6-4a48-afe6-ee60f191ca88",
+            "country_code": "DE",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "002d7283-c787-4aab-94e4-7a6b0dfb2ee2",
+            "country_code": "GR",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 15,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "616d77c1-484b-453d-bcb5-2d733f13ac66",
+            "country_code": "HU",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "832e7f0c-5e85-4c20-ab7e-099f53f7a169",
+            "country_code": "IE",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "1b095e98-369f-4ba0-af5a-9578c57625ed",
+            "country_code": "IT",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "28bf49c3-267c-425c-a893-746ac3c25aaf",
+            "country_code": "LV",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "dffcdb50-3c46-4b6e-aff6-0b17c68d3557",
+            "country_code": "LT",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "8829426d-c396-4009-9d5d-9be5efe48d30",
+            "country_code": "LU",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "c73e6b8b-fe87-4b4c-859e-892e0bbd971e",
+            "country_code": "MT",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "918e1b78-1013-4f1d-8f41-7241d004b352",
+            "country_code": "NL",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "6a1aba8c-c300-4a5c-9648-80600f64d4e0",
+            "country_code": "PL",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "e5bd8e31-9ce2-434b-9b01-a8f6442a71c6",
+            "country_code": "PT",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "985427e5-1e46-4690-a146-dc421ebb0c84",
+            "country_code": "RO",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "6c673c62-6348-4924-aea3-e3fd934a67bb",
+            "country_code": "SK",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "00be7ab2-c232-442f-8110-84074097a230",
+            "country_code": "SI",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 15,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "61278111-4552-469e-850d-35229d453dad",
+            "country_code": "ES",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "21a95317-8f6b-44e4-a22a-3c1343644d8d",
+            "country_code": "SE",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "b5c51b5d-e93d-4ca0-ac92-9260cef8d1f0",
+            "country_code": "IS",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "3785866d-7532-42cf-986c-5b48bcacea4a",
+            "country_code": "LI",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "499b9aca-8ec6-413a-a2db-7522721144ed",
+            "country_code": "NO",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "32f4751e-67b6-430d-8c4d-e999e8c8c8de",
+            "country_code": "MD",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "54176003-bbb2-4f8c-a682-a8e41b71adf5",
+            "country_code": "GB",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "58ef2787-5ea6-4501-9ae2-6d2e2af6b919",
+            "country_code": "US",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "8f0ed8ee-9df7-42f1-942f-9e10057e139f",
+            "country_code": "US",
+            "region_code": "FL",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": 14
+        },
+        {
+            "id": "48debed8-d9a3-4078-a8fb-15620f79bf84",
+            "country_code": "US",
+            "region_code": "GA",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "210fc6d5-7bb8-458f-89a3-8a4cd529d701",
+            "country_code": "US",
+            "region_code": "MS",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "567c7997-7413-441b-b199-d9dcf39f7771",
+            "country_code": "US",
+            "region_code": "TN",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "80a22b26-b2a8-48d7-8981-2aa92ddd1f75",
+            "country_code": "CA",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "26f01283-82f9-495e-84aa-81c4e058a129",
+            "country_code": "CA",
+            "region_code": "QC",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "b9bae925-420f-4538-a59e-1d13f0a4c0db",
+            "country_code": "AU",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 15,
+            "signup_blocked_below": 16
+        },
+        {
+            "id": "ee2662f7-7cb5-4fd9-bd6c-44532155b9fc",
+            "country_code": "NZ",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "245626dd-38ff-497c-a042-c4d2819c10f4",
+            "country_code": "SG",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 13,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "d4c4ca69-dd71-4f3b-b686-7b017bac69ac",
+            "country_code": "IN",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "f7b25587-2b4a-47d4-8173-2d6e6a635955",
+            "country_code": "NG",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "6b809d70-96ef-4536-a15d-a3a782640ca9",
+            "country_code": "PH",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "69ce7809-24f5-4f98-8979-1a6ebe1bc3ae",
+            "country_code": "ZA",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "d209fe9b-c506-4bd1-abfd-6c02c65c52d1",
+            "country_code": "KE",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "198c9f8f-8773-43ee-b919-ae8f491878e9",
+            "country_code": "MY",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "027c45b2-866b-4bed-b662-3c00d3d79aad",
+            "country_code": "GH",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "6314b7b0-5316-4675-80e2-6e1e259a4d1e",
+            "country_code": "UG",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "67e31fbe-243d-42ce-be41-0e426c297d0f",
+            "country_code": "TZ",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "9d9b6748-f78e-4379-94d1-b425d877b1b5",
+            "country_code": "ZM",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "8c288a8a-382a-4195-8f44-0b3e77fbe258",
+            "country_code": "ZW",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "cddd6426-cca3-478f-860b-3513173f037c",
+            "country_code": "JM",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "1ea4a6fa-0e40-4820-829f-9c82cee5837a",
+            "country_code": "TT",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "5e7896b0-798f-4bab-b0d5-5c585369b585",
+            "country_code": "PK",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "3169f179-0efd-4f14-a921-c934186e9873",
+            "country_code": "BR",
+            "region_code": "",
+            "minimum_age": 13,
+            "parental_consent_below": 16,
+            "signup_blocked_below": null
+        },
+        {
+            "id": "f8c4f165-e82d-4c9b-a706-5e8cdd37717f",
+            "country_code": "US",
+            "region_code": "ZZ",
+            "minimum_age": 13,
+            "parental_consent_below": 18,
+            "signup_blocked_below": 14
+        },
+        {
+            "id": "108cadda-80e4-4f6e-a5ae-eb364a3703d5",
+            "country_code": "CA",
+            "region_code": "ZZ",
+            "minimum_age": 13,
+            "parental_consent_below": 14,
+            "signup_blocked_below": null
+        }
+    ],
+    "feature_flags?key,is_enabled": [
+        {
+            "key": "maintenance_mode",
+            "is_enabled": false
+        },
+        {
+            "key": "media_embeds",
+            "is_enabled": false
+        },
+        {
+            "key": "canva_covers",
+            "is_enabled": false
+        },
+        {
+            "key": "ad_network",
+            "is_enabled": false
+        },
+        {
+            "key": "app_only_stories",
+            "is_enabled": false
+        },
+        {
+            "key": "class_teacher_notes",
+            "is_enabled": true
+        },
+        {
+            "key": "trial_feedback",
+            "is_enabled": false
+        },
+        {
+            "key": "desktop_only",
+            "is_enabled": false
+        },
+        {
+            "key": "members_only",
+            "is_enabled": false
+        },
+        {
+            "key": "invite_only",
+            "is_enabled": false
+        },
+        {
+            "key": "waitlist",
+            "is_enabled": false
+        },
+        {
+            "key": "prompt_picks",
+            "is_enabled": true
+        },
+        {
+            "key": "writing_days",
+            "is_enabled": true
+        },
+        {
+            "key": "writing_milestones",
+            "is_enabled": true
+        },
+        {
+            "key": "reading_goal",
+            "is_enabled": true
+        },
+        {
+            "key": "semantic_search",
+            "is_enabled": false
+        },
+        {
+            "key": "adults_only",
+            "is_enabled": false
+        },
+        {
+            "key": "ads_paused",
+            "is_enabled": false
+        },
+        {
+            "key": "member_tips",
+            "is_enabled": false
+        },
+        {
+            "key": "join_prompt",
+            "is_enabled": false
+        },
+        {
+            "key": "recipe_templates",
+            "is_enabled": true
+        },
+        {
+            "key": "offer_banner",
+            "is_enabled": false
+        },
+        {
+            "key": "social_login",
+            "is_enabled": false
+        },
+        {
+            "key": "passkey_login",
+            "is_enabled": false
+        },
+        {
+            "key": "social_login_discord",
+            "is_enabled": false
+        },
+        {
+            "key": "social_login_google",
+            "is_enabled": false
+        },
+        {
+            "key": "social_login_microsoft",
+            "is_enabled": false
+        },
+        {
+            "key": "social_login_apple",
+            "is_enabled": false
+        },
+        {
+            "key": "didit_live",
+            "is_enabled": false
+        },
+        {
+            "key": "date_of_birth_rules",
+            "is_enabled": true
+        },
+        {
+            "key": "email_code_login",
+            "is_enabled": true
+        },
+        {
+            "key": "picture_uploads",
+            "is_enabled": true
+        }
+    ],
+    "get_chapter {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
+        "id": "f2e34419-b069-486e-aaa2-9abba3558ec1",
+        "body": "The lamps went out at nine, as they did every Thursday, and the singing started.",
+        "code": "smp00101",
+        "kind": "chapter",
+        "story": {
+            "slug": "sample-1",
+            "title": "The Salt Mine Choir",
+            "writer": {
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "language_code": "en",
+            "historical_document": null
+        },
+        "title": "The first Thursday",
+        "total": 6,
+        "embeds": {},
+        "layout": "prose",
+        "number": 1,
+        "edition": null,
+        "is_poem": false,
+        "app_only": false,
+        "editions": [],
+        "is_owner": null,
+        "pictures": {},
+        "edited_at": null,
+        "is_teaser": true,
+        "next_code": "smp00102",
+        "next_kind": "chapter",
+        "play_cast": [],
+        "adult_gate": null,
+        "kind_number": 1,
+        "mature_gate": null,
+        "next_chapter": null,
+        "published_at": "2026-11-13T06:55:43.260085+00:00",
+        "layout_fields": null,
+        "needs_sign_in": true,
+        "previous_code": null,
+        "poem_alignment": "left",
+        "text_continues": true,
+        "minutes_to_read": 7,
+        "last_kind_number": null,
+        "next_kind_number": 2,
+        "show_line_numbers": false,
+        "needs_adult_answer": false,
+        "last_chapter_number": null
+    },
+    "get_story_page {\"story_slug\":\"sample-1\"}": {
+        "id": "00000000-0000-4000-9100-000000000001",
+        "slug": "sample-1",
+        "tags": [],
+        "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+        "cover": {
+            "kind": "automatic",
+            "style": "label",
+            "accent": null,
+            "design": null,
+            "background": null,
+            "title_font": "reading"
+        },
+        "moods": [
+            {
+                "slug": "cosy",
+                "name_en": "Cosy",
+                "name_ro": "Liniștitor"
+            }
+        ],
+        "stats": {
+            "likes": 0,
+            "reads": 1923,
+            "comments": 0
+        },
+        "title": "The Salt Mine Choir",
+        "labels": {
+            "rating": "all_ages",
+            "is_parody": false,
+            "content_note": "",
+            "ai_disclosure": "no_ai",
+            "is_fan_fiction": false,
+            "mature_content": false,
+            "ai_undisclosed_labelled": false,
+            "deals_with_abuse_or_coercion": false
+        },
+        "writer": {
+            "bio": "Scriu povești scurte despre orașe mici și oamenii care le țin minte.",
+            "handle": "adult_writer",
+            "display_name": "Lia Scrie",
+            "classic_author": null
+        },
+        "edition": {
+            "is_classic": false,
+            "is_original": true,
+            "chapters_here": 6,
+            "translator_name": null,
+            "is_first_edition": true,
+            "chapters_in_story": 6,
+            "original_language": "en",
+            "first_edition_slug": "sample-1",
+            "translation_rights": null,
+            "first_edition_language": "en"
+        },
+        "app_only": false,
+        "chapters": [
+            {
+                "code": "smp00101",
+                "kind": "chapter",
+                "title": "The first Thursday",
+                "layout": "prose",
+                "number": 1,
+                "status": "published",
+                "edited_at": null,
+                "word_count": 1337,
+                "kind_number": 1,
+                "published_at": "2026-11-13T06:55:43.260085+00:00",
+                "layout_summary": null
+            },
+            {
+                "code": "smp00102",
+                "kind": "chapter",
+                "title": "What the walls said",
+                "layout": "prose",
+                "number": 2,
+                "status": "published",
+                "edited_at": null,
+                "word_count": 1474,
+                "kind_number": 2,
+                "published_at": "2026-11-14T06:55:43.260085+00:00",
+                "layout_summary": null
+            },
+            {
+                "code": "smp00103",
+                "kind": "chapter",
+                "title": "",
+                "layout": "prose",
+                "number": 3,
+                "status": "published",
+                "edited_at": null,
+                "word_count": 1611,
+                "kind_number": 3,
+                "published_at": "2026-11-15T06:55:43.260085+00:00",
+                "layout_summary": null
+            },
+            {
+                "code": "smp00104",
+                "kind": "chapter",
+                "title": "Forty lamps",
+                "layout": "prose",
+                "number": 4,
+                "status": "published",
+                "edited_at": null,
+                "word_count": 1748,
+                "kind_number": 4,
+                "published_at": "2026-11-16T06:55:43.260085+00:00",
+                "layout_summary": null
+            },
+            {
+                "code": "smp00105",
+                "kind": "chapter",
+                "title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+                "layout": "prose",
+                "number": 5,
+                "status": "published",
+                "edited_at": null,
+                "word_count": 1885,
+                "kind_number": 5,
+                "published_at": "2026-11-17T06:55:43.260085+00:00",
+                "layout_summary": null
+            },
+            {
+                "code": "smp00106",
+                "kind": "chapter",
+                "title": "Echo",
+                "layout": "prose",
+                "number": 6,
+                "status": "published",
+                "edited_at": null,
+                "word_count": 2022,
+                "kind_number": 6,
+                "published_at": "2026-11-18T06:55:43.260085+00:00",
+                "layout_summary": null
+            }
+        ],
+        "editions": [],
+        "is_owner": false,
+        "is_public": true,
+        "mature_gate": null,
+        "next_chapter": null,
+        "category_slug": "fiction",
+        "language_code": "en",
+        "comments_enabled": true,
+        "unavailable_here": false,
+        "completion_status": "ongoing",
+        "first_published_at": "2026-11-12T06:55:43.260085+00:00",
+        "historical_document": null,
+        "last_chapter_number": null,
+        "comments_paused_until": null,
+        "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+    },
+    "legal_document_versions?id,language,published_at,version_label,legal_documents!inner(slug)": [
+        {
+            "id": "72a7feed-b011-4891-99fb-749ac13d18ae",
+            "language": "en",
+            "published_at": "2026-10-17T12:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "79c70d41-473b-4fac-946d-bced779d8200",
+            "language": "ro",
+            "published_at": "2026-10-17T12:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "da11c807-8d7c-447a-a1b3-88b52aa2e1f4",
+            "language": "en",
+            "published_at": "2026-10-17T12:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "2097235b-096c-4b67-bcc6-309c3eea2add",
+            "language": "ro",
+            "published_at": "2026-10-17T12:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "329282e9-6123-467f-bfae-39d1c96ee0e1",
+            "language": "en",
+            "published_at": "2026-10-17T12:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "49a2996b-cf1c-49f6-b4f8-83e80bb3962d",
+            "language": "ro",
+            "published_at": "2026-10-17T12:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "c8a4f119-4b05-4f09-b02e-6cf8ede217a1",
+            "language": "en",
+            "published_at": "2026-10-17T20:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "8eb60c28-75a3-4891-b497-f3147c2a0764",
+            "language": "ro",
+            "published_at": "2026-10-17T20:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "51e09ddf-fcce-4aeb-96c3-c1da0406faa5",
+            "language": "en",
+            "published_at": "2026-10-23T22:00:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "a394c789-797b-421e-b50c-8a532170dcb0",
+            "language": "ro",
+            "published_at": "2026-10-23T22:00:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "db99c57a-87a1-4180-9791-2ab07c6ae8ed",
+            "language": "en",
+            "published_at": "2026-10-30T00:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "f4805b2f-435e-4883-846a-36912ae235eb",
+            "language": "ro",
+            "published_at": "2026-10-30T00:00:00+00:00",
+            "version_label": "0.1",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "a16f099b-f588-45c0-bab3-5b8a73b3f0e5",
+            "language": "en",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "3fac1457-29b2-4c32-8149-2b926730b330",
+            "language": "ro",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "e2bfd78c-50fe-466b-b63d-f25c4339f384",
+            "language": "en",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "aa60f2d6-e4bb-4795-ad5b-744992fac523",
+            "language": "ro",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "39e34900-160c-4076-b42d-18ae5600a7ea",
+            "language": "en",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "00a27cfb-5802-4d6f-8773-64a4960e03fd",
+            "language": "ro",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "6cca738b-ad0f-4872-a59f-2c205aaf964b",
+            "language": "en",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "a845dc3c-7877-4191-876d-cd66640753cf",
+            "language": "ro",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.2",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "d1c34c9f-b109-4848-bf91-c94c5fc5fb12",
+            "language": "en",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "d30964f6-3756-4130-b0bd-14892e885abe",
+            "language": "ro",
+            "published_at": "2026-11-30T20:30:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "a17d5adf-fb60-4cde-9cb0-5c1b8a61abba",
+            "language": "en",
+            "published_at": "2026-12-05T09:00:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "97945114-38ce-44a7-a611-420b546009ab",
+            "language": "ro",
+            "published_at": "2026-12-05T09:00:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "269473de-a77d-4188-af45-873680c0716c",
+            "language": "en",
+            "published_at": "2026-12-05T09:00:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "cf82d757-4de5-4e5c-b2a4-bedf1cce6302",
+            "language": "ro",
+            "published_at": "2026-12-05T09:00:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "66a8a142-d9c5-480c-9a17-65af89a0afa6",
+            "language": "en",
+            "published_at": "2026-12-18T09:00:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "5935bcce-7896-42cd-9e21-cd16f0df5632",
+            "language": "ro",
+            "published_at": "2026-12-18T09:00:00+00:00",
+            "version_label": "0.3",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "79d0f499-b0eb-4b58-9eca-927c220a3765",
+            "language": "en",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "0.4",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "68396906-a9ef-45fa-a640-d0e1e0883a69",
+            "language": "ro",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "0.4",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "58e80a4b-e7a0-4dec-ab1f-1d69cf841945",
+            "language": "en",
+            "published_at": "2026-12-11T21:00:00+00:00",
+            "version_label": "early-1.0",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "0c72bccb-dee0-463b-91a6-1db2847f6442",
+            "language": "ro",
+            "published_at": "2026-12-11T21:00:00+00:00",
+            "version_label": "early-1.0",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "416f2cfe-c1ef-4c17-ab76-a2fd2fde8f57",
+            "language": "en",
+            "published_at": "2026-12-11T21:00:00+00:00",
+            "version_label": "early-1.0",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "734efdf2-8e24-48b9-b469-e3da66cc7a30",
+            "language": "ro",
+            "published_at": "2026-12-11T21:00:00+00:00",
+            "version_label": "early-1.0",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "cca5d727-0102-493a-b415-5eda2c8e478d",
+            "language": "en",
+            "published_at": "2026-12-11T21:00:00+00:00",
+            "version_label": "early-1.0",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "5c818885-fb59-4f5b-ad00-54c0ca5b1a7d",
+            "language": "ro",
+            "published_at": "2026-12-11T21:00:00+00:00",
+            "version_label": "early-1.0",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "4f18fe70-455f-47ef-b437-adfc0be8ccfb",
+            "language": "en",
+            "published_at": "2026-12-12T05:00:00+00:00",
+            "version_label": "early-1.1",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "d2fde0a4-1f46-4795-8510-1917a9bc84dc",
+            "language": "ro",
+            "published_at": "2026-12-12T05:00:00+00:00",
+            "version_label": "early-1.1",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "311c67b8-8aee-46b2-b9b2-fd6fe3620828",
+            "language": "en",
+            "published_at": "2026-12-12T05:00:00+00:00",
+            "version_label": "early-1.1",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "91c0f5ac-a0fb-4afb-aea9-1f168a5eadf7",
+            "language": "ro",
+            "published_at": "2026-12-12T05:00:00+00:00",
+            "version_label": "early-1.1",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "62c5d94b-9b83-4a0f-a6e3-48bee86fd9b4",
+            "language": "en",
+            "published_at": "2026-12-12T05:00:00+00:00",
+            "version_label": "early-1.1",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "767afd17-f3bc-4ae3-9525-9de6a20fcd07",
+            "language": "ro",
+            "published_at": "2026-12-12T05:00:00+00:00",
+            "version_label": "early-1.1",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "13d01fe4-a920-4d98-9783-de02631e89fa",
+            "language": "en",
+            "published_at": "2026-12-12T07:30:00+00:00",
+            "version_label": "early-1.2",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "d3678465-7473-461c-a016-fc0417e4d92f",
+            "language": "ro",
+            "published_at": "2026-12-12T07:30:00+00:00",
+            "version_label": "early-1.2",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "82a0f7e4-d298-47f3-911a-9d573c388010",
+            "language": "en",
+            "published_at": "2026-12-12T07:30:00+00:00",
+            "version_label": "early-1.2",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "6918307f-6ebd-4379-84b1-fa044f7d14c0",
+            "language": "ro",
+            "published_at": "2026-12-12T07:30:00+00:00",
+            "version_label": "early-1.2",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "bf51d667-caa9-42a8-91b8-d4250af7889e",
+            "language": "en",
+            "published_at": "2026-12-12T12:00:00+00:00",
+            "version_label": "early-1.3",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "ee4347e4-e4ee-42c1-8aa0-f6541fc17d5f",
+            "language": "ro",
+            "published_at": "2026-12-12T12:00:00+00:00",
+            "version_label": "early-1.3",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "c3458be2-1376-4bb9-90f9-e3fbb7fb00bb",
+            "language": "en",
+            "published_at": "2026-12-12T12:00:00+00:00",
+            "version_label": "early-1.3",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "4dc4929e-d843-439f-849f-8c8e239262e7",
+            "language": "ro",
+            "published_at": "2026-12-12T12:00:00+00:00",
+            "version_label": "early-1.3",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "079d74c9-83be-42b4-a7ff-6e1fb57c8239",
+            "language": "en",
+            "published_at": "2026-12-15T06:00:00+00:00",
+            "version_label": "early-1.4",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "c60b4dcc-8955-42ae-92cb-9c53e96430f4",
+            "language": "ro",
+            "published_at": "2026-12-15T06:00:00+00:00",
+            "version_label": "early-1.4",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "9d210c10-2e75-469d-bf1d-5af9dcb54a0f",
+            "language": "en",
+            "published_at": "2026-12-15T06:00:00+00:00",
+            "version_label": "early-1.4",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "eab09c80-59d6-481a-8ffb-f793678db1c7",
+            "language": "ro",
+            "published_at": "2026-12-15T06:00:00+00:00",
+            "version_label": "early-1.4",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "5ec278e5-751c-47d2-9cdb-d19b035a7fde",
+            "language": "en",
+            "published_at": "2026-12-18T06:00:00+00:00",
+            "version_label": "early-1.2",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "7112ebcf-8dc7-49b6-a124-6004d87ec126",
+            "language": "ro",
+            "published_at": "2026-12-18T06:00:00+00:00",
+            "version_label": "early-1.2",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "89639573-77b1-4ff2-affc-284c0288c43c",
+            "language": "en",
+            "published_at": "2026-12-18T07:00:00+00:00",
+            "version_label": "early-1.5",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "d118494f-5d1b-472d-a83f-cb654ed377cf",
+            "language": "ro",
+            "published_at": "2026-12-18T07:00:00+00:00",
+            "version_label": "early-1.5",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "c273e7d1-0796-4ac6-bb79-a359400b5c61",
+            "language": "en",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "early-1.6",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "1cd17420-fa57-4d78-859e-d52d028e119e",
+            "language": "ro",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "early-1.6",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "877524ec-b191-4a74-b68c-567ff0ea246a",
+            "language": "en",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "early-1.5",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "43bcb007-c8ee-40d1-8283-c3f709494ec6",
+            "language": "ro",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "early-1.5",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "9985d85e-d52c-4e44-97a5-c7851e9a6e2c",
+            "language": "en",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "early-1.3",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "86fdee4f-eebe-4938-bebb-22ed8c6a277b",
+            "language": "ro",
+            "published_at": "2026-12-18T20:00:00+00:00",
+            "version_label": "early-1.3",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "8f6a0988-7dbb-4e96-b107-5b8c811cbb82",
+            "language": "en",
+            "published_at": "2026-12-22T21:09:00+00:00",
+            "version_label": "early-1.6",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "af5aed67-f54b-48e4-9285-32248dc2bab6",
+            "language": "ro",
+            "published_at": "2026-12-22T21:09:00+00:00",
+            "version_label": "early-1.6",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "d2dcd297-2d2e-4307-99d6-8e8f7ab7e896",
+            "language": "en",
+            "published_at": "2026-12-22T21:13:00+00:00",
+            "version_label": "early-1.7",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "59ea4d74-dda1-4636-8837-fa375bc5a03f",
+            "language": "ro",
+            "published_at": "2026-12-22T21:13:00+00:00",
+            "version_label": "early-1.7",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "f867ef7a-7cc9-44ca-acb4-85def3780e48",
+            "language": "en",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "2917be22-67d4-47b9-a779-3333c8bb3f25",
+            "language": "ro",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "terms"
+            }
+        },
+        {
+            "id": "977a88a3-96e3-4330-8ce3-1c1750995f1f",
+            "language": "en",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "4f578686-74ae-463b-b2d7-25445faa8a4f",
+            "language": "ro",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "d3bd6b8f-a89b-4a4c-a021-a04a28bf3ac8",
+            "language": "en",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "a960acac-6ab7-442b-9562-a51a8de03385",
+            "language": "ro",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "guidelines"
+            }
+        },
+        {
+            "id": "650b5126-1a0a-461b-9966-d65d6e5573ee",
+            "language": "en",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "2397e554-83fd-4d60-ab77-13b358c0f205",
+            "language": "ro",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "contact"
+            }
+        },
+        {
+            "id": "e4c82130-8c06-48fb-bdbd-f137182c5c9d",
+            "language": "en",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "eadaaad4-383a-432d-afe5-b544a4049d5d",
+            "language": "ro",
+            "published_at": "2026-12-22T23:44:00+00:00",
+            "version_label": "1.0",
+            "legal_documents": {
+                "slug": "accessibility"
+            }
+        },
+        {
+            "id": "592fbd08-3cbf-48c6-a74d-097c559728c7",
+            "language": "en",
+            "published_at": "2026-12-22T23:45:00+00:00",
+            "version_label": "1.1",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        },
+        {
+            "id": "a192b3b4-dd08-4176-beb5-88f6ee278533",
+            "language": "ro",
+            "published_at": "2026-12-22T23:45:00+00:00",
+            "version_label": "1.1",
+            "legal_documents": {
+                "slug": "privacy"
+            }
+        }
+    ],
+    "settings?key,value": [
+        {
+            "key": "handle_change_days",
+            "value": 30
+        },
+        {
+            "key": "pen_name_change_days",
+            "value": 30
+        },
+        {
+            "key": "age_check_countries",
+            "value": [
+                "GB",
+                "AU",
+                "BR"
+            ]
+        }
+    ]
+}

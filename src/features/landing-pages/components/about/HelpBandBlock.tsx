@@ -59,10 +59,13 @@ export function HelpBandBlock({
           href={`mailto:${brand.contactEmail}`}
           className={buttonClassName(
             { variant: 'onFooter', size: 'hero' },
-            'w-fit bg-on-footer px-6 text-footer-band',
+            // One line on phones too: full width, and on the narrowest ones smaller words without
+            // the icon, because the address can't wrap (S1-E11-86). type-meta brings the band's white, so the
+            // color and the weight are set again beside it.
+            'w-full bg-on-footer px-3 whitespace-nowrap text-footer-band max-[389px]:type-meta max-[389px]:font-semibold max-[389px]:text-footer-band sm:w-fit sm:px-6',
           )}
         >
-          <AboutIcon name="mail" size={20} className="shrink-0" />
+          <AboutIcon name="mail" size={20} className="shrink-0 max-[389px]:hidden" />
           {buttonLabel}
         </a>
       )}

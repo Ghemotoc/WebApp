@@ -5,6 +5,7 @@
  */
 package tech.ghemotoc.ui.stories
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,20 +15,18 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Text in the story's own language, so screen readers pronounce it right (WCAG 2.2, 3.1.2). */
@@ -82,14 +81,16 @@ fun TitleRow(
     }
 }
 
-/** An arrow that points the way reading goes; decoration, so screen readers skip it. */
+/** The arrow head at the end of a row, pointing the way reading goes; decoration, so screen readers skip it. */
 @Composable
 internal fun ForwardArrow() {
-    val isRightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Icon(
-        GhemotocIcons.ArrowRight,
-        contentDescription = null,
-        modifier = Modifier.size(20.dp).scale(scaleX = if (isRightToLeft) -1f else 1f, scaleY = 1f),
-        tint = GhemotocTokens.colors.meta,
-    )
+    val ink = GhemotocTokens.colors.meta
+    Canvas(Modifier.size(24.dp)) {
+        // The canvas's chevron on its 24 grid, turned round in a right-to-left language.
+        fun across(x: Float) = (if (layoutDirection == LayoutDirection.Rtl) 24f - x else x).dp.toPx()
+        val tip = Offset(across(15f), 12.dp.toPx())
+        val line = 1.75.dp.toPx()
+        drawLine(ink, Offset(across(9f), 6.dp.toPx()), tip, line, StrokeCap.Round)
+        drawLine(ink, Offset(across(9f), 18.dp.toPx()), tip, line, StrokeCap.Round)
+    }
 }

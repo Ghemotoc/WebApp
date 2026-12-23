@@ -25,7 +25,7 @@ describe('a shared story’s preview', () => {
     expect(storyPreviewColour({ ...story, coverBackground: null })).toBe(coverPalette.plum);
   });
 
-  it('shows only the title and rating, on plum, for a 16+ or 18+ story', () => {
+  it('shows only the title and rating, on plum, for a Young Adult or Adult story', () => {
     expect(showsTitleOnly('16_plus')).toBe(true);
     expect(showsTitleOnly('18_plus')).toBe(true);
     expect(showsTitleOnly('13_plus')).toBe(false);

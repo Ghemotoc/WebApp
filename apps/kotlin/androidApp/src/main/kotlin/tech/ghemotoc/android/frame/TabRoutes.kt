@@ -15,6 +15,7 @@
 package tech.ghemotoc.android.frame
 
 import java.net.URLEncoder
+import tech.ghemotoc.ui.continuing.StripScreen
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 
@@ -50,6 +51,18 @@ fun tabForScreen(screenRoute: String?): TopLevelDestination? {
 fun showsBottomBar(screenRoute: String?, routeKey: String? = null): Boolean {
     val pushedScreen = routeKey?.let(AppRoute::fromKey)
     return tabForScreen(screenRoute) != null && pushedScreen?.isFullScreen != true
+}
+
+/**
+ * The open screen as the Continue reading strip sees it (APPS-HUB-9).
+ *
+ * @param openTab the tab the screen belongs to, or null outside the tabs.
+ * @param routeKey the [AppRoute.key] of a pushed screen, or null for a tab's first screen.
+ * @return null when no tab is open. An unknown key shows the tab's first screen, so it counts as that.
+ */
+fun stripScreenFor(openTab: TopLevelDestination?, routeKey: String?): StripScreen? {
+    val route = routeKey?.let(AppRoute::fromKey)
+    return if (openTab != null && route != null) StripScreen.Pushed(route) else openTab?.let(StripScreen::Tab)
 }
 
 /** What a tap on a bottom-bar tab does. */

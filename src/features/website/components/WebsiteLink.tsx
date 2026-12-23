@@ -1,9 +1,9 @@
 /**
  * WebsiteLink: a link that keeps the reader's language (LANG-1).
  *
- * On a website page at "/ro/…", a link to "/help/reporting" goes to "/ro/help/reporting".
- * Links to app pages (Discover, Settings, the Legal centre) and links shown on app pages are left
- * as written; an older website address written there forwards to the reader's place.
+ * On a page at "/ro/…", a link to "/help/reporting" goes to "/ro/help/reporting" and one to
+ * "/contact" to "/ro/contact" (S1-E11-86). Links to pages with one address for every language
+ * (Settings, the Legal centre) and links shown at a plain address are left as written.
  * Who uses it: the help centre and help pages, the home page's bands and footer, and CmsMarkdown
  * for the links staff write in CMS text. What it calls: useWebsiteLink.
  */

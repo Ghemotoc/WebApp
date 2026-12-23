@@ -6,7 +6,7 @@
     <string name="parentConsent__band__lead">A parent or guardian agrees before publishing, comments, posts and messages open. Reading works meanwhile.</string>
     <string name="parentConsent__documentTitle">Ask a parent or guardian</string>
     <string name="parentConsent__heading">Ask a parent or guardian</string>
-    <string name="parentConsent__intro">Under 16: a parent or guardian must agree. We’ll email them a link.</string>
+    <string name="parentConsent__intro">A parent or guardian must agree. We’ll email them a link.</string>
     <string name="parentConsent__emailLabel">Email</string>
     <string name="parentConsent__languageLabel">Language of the email</string>
     <string name="parentConsent__send">Send the email</string>
@@ -46,7 +46,7 @@
     <!-- %1 = productName -->
     <string name="parentConsent__parent__heading">Your child wants to join %1$s</string>
     <!-- %1 = handle, %2 = email, %3 = year -->
-    <string name="parentConsent__parent__intro">@%1$s (%2$s) named you as parent or guardian. They gave %3$s as the birth year and passed an age check. The account stays limited until you answer.</string>
+    <string name="parentConsent__parent__intro">@%1$s (%2$s) named you as parent or guardian. The year of birth they gave is %3$s. The account stays limited until you answer.</string>
     <!-- %1 = productName -->
     <string name="parentConsent__parent__whatHeading">What %1$s is</string>
     <string name="parentConsent__parent__whatBody">Free writing and reading of stories, poems, plays and non-fiction. Writers keep the rights to their work.</string>
@@ -55,7 +55,7 @@
     <string name="parentConsent__parent__protectHeading">How we protect under-18s</string>
     <string name="parentConsent__parent__protectMessages">Adults can never message anyone under 16. At 16 or 17, adult messages stay off unless the member turns them on.</string>
     <string name="parentConsent__parent__protectReports">They can block and report anyone. A person reads every report.</string>
-    <string name="parentConsent__parent__protectRatings">Stories are rated All ages, 13+, 16+ or 18+. Your child sees only stories rated for their age.</string>
+    <string name="parentConsent__parent__protectRatings">Stories are rated Everyone, Young Adult (16 and over) or Adult (18 and over). Your child sees only stories rated for their age.</string>
     <string name="parentConsent__parent__protectAds">Any ads match the page, the same for everyone, never using your child’s profile.</string>
     <string name="parentConsent__parent__legalIntro">Read these before answering.</string>
     <!-- %1 = version -->
@@ -109,7 +109,7 @@
     <string name="parentConsent__spotlight__documentTitle">Suggestions to other readers</string>
     <string name="parentConsent__spotlight__heading">May we suggest your child to other readers?</string>
     <!-- %1 = handle -->
-    <string name="parentConsent__spotlight__intro">@%1$s wants to be suggested to other readers. Under 16, so only with your yes.</string>
+    <string name="parentConsent__spotlight__intro">@%1$s wants to be suggested to other readers. We do it only with your yes.</string>
     <string name="parentConsent__spotlight__whereShown">Where: lists such as New and rising writers and Writers to follow.</string>
     <string name="parentConsent__spotlight__whatShown">What readers see: username or pen name, avatar and published stories.</string>
     <string name="parentConsent__spotlight__whatNot">Never email, age or anything private. A no changes nothing else.</string>

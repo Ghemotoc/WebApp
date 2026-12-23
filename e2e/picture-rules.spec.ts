@@ -65,34 +65,35 @@ async function openNewStoryAs(browser: Browser, persona: SignInPersonaName) {
 test.describe('ratings a writer may give, by age (ADMIN-2e1)', () => {
   test.afterAll(cleanUp);
 
-  test('a 14-year-old writer can only pick All ages or 13+, and is told why', async ({
+  test('a 14-year-old writer can only pick Everyone, and is told why', async ({ browser }) => {
+    const page = await openNewStoryAs(browser, 'kid_14_ok');
+    await expect(page.getByRole('radio', { name: 'Everyone', exact: true })).toHaveCount(1);
+    await expect(page.getByRole('radio', { name: 'Young Adult', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('radio', { name: 'Adult', exact: true })).toHaveCount(0);
+    await expect(page.getByText('Writers under 16 can pick Everyone.')).toBeVisible();
+    await page.context().close();
+  });
+
+  test('a 17-year-old writer can pick everything but Adult, and is told why', async ({
     browser,
   }) => {
-    const page = await openNewStoryAs(browser, 'kid_14_ok');
-    await expect(page.getByRole('radio', { name: '13+', exact: true })).toBeVisible();
-    await expect(page.getByRole('radio', { name: 'All ages', exact: true })).toBeVisible();
-    await expect(page.getByRole('radio', { name: '16+', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('radio', { name: '18+', exact: true })).toHaveCount(0);
-    await expect(page.getByText('Writers under 16 can pick All ages or 13+.')).toBeVisible();
-    await page.context().close();
-  });
-
-  test('a 17-year-old writer can pick everything but 18+, and is told why', async ({ browser }) => {
     const page = await openNewStoryAs(browser, 'teen_17');
-    await expect(page.getByText('Writers under 18 can pick All ages, 13+ or 16+.')).toBeVisible();
-    await expect(page.getByRole('radio', { name: '16+', exact: true })).toBeVisible();
-    await expect(page.getByRole('radio', { name: '18+', exact: true })).toHaveCount(0);
+    await expect(
+      page.getByText('Writers under 18 can pick Everyone or Young Adult.'),
+    ).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Young Adult', exact: true })).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Adult', exact: true })).toHaveCount(0);
     await page.context().close();
   });
 
-  test('an adult writer can pick 18+, with no line about age', async ({ browser }) => {
+  test('an adult writer can pick Adult, with no line about age', async ({ browser }) => {
     const page = await openNewStoryAs(browser, 'adult_writer');
-    await expect(page.getByRole('radio', { name: '18+', exact: true })).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Adult', exact: true })).toBeVisible();
     await expect(page.getByText('Writers under 18 can pick')).toHaveCount(0);
     await page.context().close();
   });
 
-  test('a private 18+ story from before the rule stays, and is refused when made public', async ({
+  test('a private Adult story from before the rule stays, and is refused when made public', async ({
     browser,
   }) => {
     runSql(`alter table public.stories disable trigger user;
@@ -106,12 +107,12 @@ test.describe('ratings a writer may give, by age (ADMIN-2e1)', () => {
       update public.profiles set locale = 'en' where id = '${personaIds.teen_17 ?? ''}';`);
     const page = await openAs(browser, 'teen_17', `/write/s/${oldStorySlug}/settings`);
     // The rating it already has stays in the row.
-    await expect(page.getByRole('radio', { name: '18+', exact: true })).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Adult', exact: true })).toBeVisible();
     await page.getByLabel('Who can read it').selectOption('public');
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(
       page.getByText(
-        'change what makes it 18+, then lower the rating, or keep the story private.',
+        'change what makes it Adult, then lower the rating, or keep the story private.',
         { exact: false },
       ),
     ).toBeVisible();

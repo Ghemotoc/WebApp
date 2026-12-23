@@ -8,13 +8,15 @@
  * quiet Ask for help only, because the article holds the page's main action. These are navigation
  * links, like the footer, so their words are interface text from the locale files rather than CMS
  * text.
- * Who shows it: HelpCentrePage and HelpPageView. What it calls: react-router's Link and
- * buttonClassName.
+ * Who shows it: HelpCentrePage and HelpPageView. What it calls: react-router's Link,
+ * WebsiteLink (Contact us keeps the page's language) and buttonClassName.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
+
+import { WebsiteLink } from './WebsiteLink';
 
 /** What the box needs. */
 export interface HelpStillStuckProps {
@@ -34,9 +36,9 @@ function StillStuckButtons() {
       <Link to="/support/new" className={buttonClassName({ variant: 'primary' }, 'w-full')}>
         {t('website.help.stillStuck.askForHelp')}
       </Link>
-      <Link to="/contact" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
+      <WebsiteLink to="/contact" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
         {t('website.help.stillStuck.contact')}
-      </Link>
+      </WebsiteLink>
       <Link to="/report" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
         {t('website.help.stillStuck.report')}
       </Link>

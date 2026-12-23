@@ -14,16 +14,20 @@ the reason. After that only safeguarding staff see it.
 ## The steps (the checklist on the case page)
 
 1. **Is anyone at risk right now?** Read the reports and the content.
-2. **If a life is at risk, call 112 first.** Then carry on in the app.
+2. **If a life is at risk, call 112 first and say which country the person is in.** Then carry on in
+   the app. Short emergency numbers work only inside their own country, so 112 is the number staff in
+   Europe can dial.
 3. **Support contacts.** The case page lists the children's helpline and the emergency numbers for
-   the person's country (Romania's when we have none for their country). Put the right one in
+   the person's country (two international directories when we have none for that country, or don't know it:
+   then find the local emergency number for the message to the person, S1-E10-25). Put the right one in
    "What we tell the person", in their language.
 4. **Evidence pack.** If the police or a helpline needs it, press **Build the evidence pack** and
    say why. It downloads a file with the content, the account's details (including the email),
    the reports and every timestamp. Building it is logged as a sensitive read. Hand it over
    through the authority's own channel, then **delete your copy**: we never keep it.
-5. **Report a child sexual abuse image to the police first.** They pass it on (for example to
-   DIICOT, the prosecutors for organised crime). **[lawyer to check]**: who we must tell, and
+5. **Report a child sexual abuse image the same day to the police of the country concerned.** If the
+   country is unclear, call the Swedish police on 114 14. If a child is in danger now, call 112
+   first. The police pass it on (in Romania to DIICOT, the prosecutors for organised crime). **[lawyer to check]**: who we must tell, and
    whether a national hotline report is also expected. Then log the referral and tick
    **This is the police report**: only that one lets the uploader's notice leave (S1-E10-18). A
    helpline or another authority can be logged before or after, without the tick.
@@ -52,7 +56,8 @@ three ways:
 
 - **A picture reviewer presses red with "Sexual image of a minor".** The form asks for a few words
   for the police, as on the case page.
-- **Arachnid Shield matches a known image.** The file is deleted at once and the evidence is kept,
+- **Arachnid Shield matches a known image.** This is off now: the picture check has been off since
+  18 December 2026 (PICTURES-LIVE), so nothing is matched on upload. When it is on, the file is deleted at once and the evidence is kept,
   with a stand-in description. The case opens in safeguarding, same day. A person
   decides: **Sexual image of a minor**, or **Close the account for good** in "Evidence about the
   image" on the case page.
@@ -61,6 +66,11 @@ One press hides the picture from everyone at once, saves the record, deletes the
 to safeguarding and closes the uploader's account for good. A staff account stays open and the page says so: an owner
 removes its role first, then safeguarding staff close it on the case page. If the record can't be saved, the page
 says so: the picture stays hidden, the file is kept, and **Try again** finishes the job.
+
+If only the file can't be deleted (the server tries three times), the page says that the file is not
+deleted yet. The picture stays hidden and the record stays saved. **Try again** deletes only the
+file; a file that is already gone counts as done. Stay on the page until it says that the picture is
+gone: the message is not shown again after a reload. The nightly storage sweep is only a fallback.
 
 **Report to the police the same day.** The case page lists the steps. Log the report under "Referrals
 to authorities" and tick **This is the police report**. Until then the uploader hears nothing: their notice says only that the picture was
@@ -78,9 +88,18 @@ cases wait, on Today. Staff › Roles warns while nobody active holds the safegu
 review permission.
 
 The image is never kept, and there is no quarantine bucket. "Evidence about the image" on the case
-page shows what is kept: the times, the file's SHA-256 fingerprint, whether a scrambled IP address
-is kept, the description, and how long it is kept (5 years). Rewrite the description in plain
-words (**Change the description**). If the police ask for the evidence within the 5 years, put a
-**legal hold** on it with their request and its date; the nightly purge then leaves it. The
-evidence pack carries all of it, the scrambled IP address and the month of its key included.
+page shows what is kept: the times, the file's SHA-256 fingerprint, the IP addresses, the
+description, and how long it is kept (5 years). Rewrite the description in plain words (**Change the
+description**). If the police ask for the evidence, put a **legal hold** on it; the nightly purge then
+leaves it. The evidence pack carries all of it, the addresses and the months of their keys included.
+
+**The IP addresses go after 12 months**, also under a legal hold, unless the hold carries a police
+request made within those months (S1-E10-23). So when the police ask, tick **The police asked for it**
+and give who asked, their reference and the day. On a hold without one, press **Add the police
+request**. The session address may not be the address the picture was uploaded from: tell the police.
+The addresses are for the police only: **before a pack goes to anyone other than the police, take the
+addresses out.** "None held" means we had no address when the image was confirmed. When an earlier
+case about the same person holds one, the page and the pack name that case: give the police both
+packs. An owner or admin turns the copying on with the switch `abuse_image_addresses` (Staff ›
+Settings), only once Privacy notice 1.2 and the next story, "Reverse the decision", are live.
 **[lawyer to check]**: the 5 years, the legal hold and handing over the scrambled IP.

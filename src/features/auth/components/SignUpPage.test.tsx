@@ -316,7 +316,7 @@ describe('the date of birth (DOB-1)', () => {
   it('explains why in the "i", linked to each part of the date', () => {
     openSignUp('/join/GOOD');
     expect(screen.getByLabelText('Day')).toHaveAccessibleDescription(
-      'Used only to match stories to age. Nobody sees it.',
+      'Used for the age rules: stories, messages and a parent’s consent. Other members never see it.',
     );
   });
 

@@ -67,7 +67,7 @@ export interface StoryAnswers {
   pictureSharingEnabled: boolean;
   /** The palette colour readers' new quote and picture cards start in (IDEAS-1c); null for our default. */
   cardColour: string | null;
-  /** All ages, 13+, 16+ or 18+ (S1-E3-06); null until the writer picks one (required). */
+  /** Everyone, Young Adult or Adult (S1-E3-06, S1-E3-15); null until the writer picks one (required). */
   rating: StoryRating | null;
   isFanFiction: boolean;
   isParody: boolean;

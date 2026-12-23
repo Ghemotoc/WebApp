@@ -50,4 +50,13 @@ describe('the recipe and how-to fields', () => {
     const risky = howToFieldsSchema.parse({ ...filled, risky_work: true });
     expect(missingLayoutFields('how_to', risky)).toEqual(['safety_notes']);
   });
+
+  it('reads a photo on the recipe and on a step, and a photo alone is not a step (S1-E3-14)', () => {
+    const picture = { id: '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01', alt: 'Dough' };
+    const recipe = recipeFieldsSchema.parse({ picture, steps: [{ text: '', picture }] });
+    expect(recipe.picture).toEqual(picture);
+    expect(recipe.steps[0]?.picture).toEqual(picture);
+    expect(missingLayoutFields('recipe', recipe)).toContain('steps');
+    expect(recipeFieldsSchema.safeParse({ picture: { id: 'x', alt: '' } }).success).toBe(false);
+  });
 });

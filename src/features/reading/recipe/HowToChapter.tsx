@@ -1,6 +1,6 @@
 /**
  * HowToChapter: a How-to chapter in the reader (COOK-3b, board K02), drawn from its fields in
- * place of the Markdown text: the facts row (Difficulty, Time, Makes), Materials and Tools as two
+ * place of the Markdown text: the photo of the finished piece (S1-E3-14), the facts row (Difficulty, Time, Makes), Materials and Tools as two
  * ticked lists side by side, the Safety notes box before the steps, the steps with ticks and
  * check lines, then The story behind it.
  *
@@ -8,8 +8,7 @@
  * read, or hold neither materials nor steps, the chapter's Markdown text shows instead
  * (`fallback`): COOK-3a writes it from the same fields on every save. Ticks stay on this device
  * ("Ticks stay on this device.", with Clear ticks). Right-click, copy, cut and dragging are off
- * as on any writer's text (useCopyProtection). Step pictures stay hidden until uploads open for
- * guides (board K02).
+ * as on any writer's text (useCopyProtection).
  * Who uses it: ReadingPaper's ChapterTextBlock, through React.lazy. What it calls: the parts in
  * this folder and readHowToFields().
  */
@@ -25,6 +24,7 @@ import { HowToLists } from './HowToLists';
 import { readHowToFields } from './howToReading';
 import { HowToSafetyNotes } from './HowToSafetyNotes';
 import { HowToSteps } from './HowToSteps';
+import { LayoutPictureView, type ChapterPictures } from './LayoutPictureView';
 import { useRecipeTicks } from './useRecipeTicks';
 
 /** What the how-to view needs. */
@@ -32,6 +32,8 @@ export interface HowToChapterProps {
   chapterId: string;
   /** get_chapter()'s layout_fields, unread. */
   layoutFields: unknown;
+  /** The chapter's pictures with their check state and address, by ID. */
+  pictures: ChapterPictures;
   /** The writer's pen name or @username, under The story behind it. */
   writerName: string;
   /** What shows when the fields can't be used: the chapter's own text. */
@@ -74,10 +76,11 @@ export default function HowToChapter(props: HowToChapterProps) {
       aria-label={t('howTo.label')}
       className="wrap-anywhere"
     >
+      <LayoutPictureView picture={fields.picture} pictures={props.pictures} place="text" />
       <HowToFactsRow fields={fields} />
       <HowToLists fields={fields} materialTicks={ticks.materials} toolTicks={ticks.tools} />
       <HowToSafetyNotes notes={fields.safety_notes} />
-      <HowToSteps steps={fields.steps} ticks={ticks.steps} />
+      <HowToSteps steps={fields.steps} pictures={props.pictures} ticks={ticks.steps} />
       <p className="m-0 mb-8 flex flex-wrap items-center gap-3 type-meta text-ink-muted">
         {t('ingredients.ticksLine')}
         {ticks.hasTicks && (

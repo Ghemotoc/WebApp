@@ -10,7 +10,7 @@ package tech.ghemotoc.data
 
 import kotlinx.serialization.json.JsonObject
 
-/** The companies whose own sign-in sheet the phone shows (Robert, 1 Dec 2026). */
+/** The companies people can continue with (Robert, 1 Dec 2026), in the order board H05 draws them. */
 enum class SignInCompany { Google, Apple }
 
 /** What the sign-in service answered. */
@@ -53,10 +53,13 @@ interface AuthCalls {
     suspend fun resendConfirmation(email: String): AuthAnswer
 
     /**
-     * Signs in with the token from Google's or Apple's own sheet.
-     * @param nonce the plain nonce the sheet was opened with, or null when it had none.
+     * The address of [company]'s sign-in page. Keeps a fresh secret on the phone, which
+     * [signInWithCompanyCode] needs, so only the last page opened can finish.
      */
-    suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?): AuthAnswer
+    suspend fun companyPage(company: SignInCompany): String
+
+    /** Signs in with the code the company's page came back with (see CompanySignIn.kt). */
+    suspend fun signInWithCompanyCode(code: String): AuthAnswer
 
     /** The signed-in account's email address, or null when nobody is signed in. */
     fun signedInEmail(): String?

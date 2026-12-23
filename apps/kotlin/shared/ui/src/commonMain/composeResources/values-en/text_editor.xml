@@ -52,7 +52,7 @@
     <string name="editor__saving__savedJustNow">Saved now.</string>
     <!-- %1 = time -->
     <string name="editor__saving__savedAt">Saved at %1$s.</string>
-    <string name="editor__saving__conflict">Changed on another device. Saving paused so nothing is lost. Choose a version to keep.</string>
+    <string name="editor__saving__conflict">Changed on another device. Saving paused so nothing is lost. Choose a version to keep. The other stays in History.</string>
     <string name="editor__saving__failed">Not saved yet. Retrying in 10 seconds; the text stays on this device.</string>
     <string name="editor__saving__notActive">This account can’t save chapters yet.</string>
     <string name="editor__saving__offline">Saved on this device. Syncs when back online.</string>
@@ -97,7 +97,7 @@
     <string name="editor__publish__problems__notActive">This account can’t publish yet.</string>
     <string name="editor__publish__problems__originalNotPublished">Publish the original chapter first.</string>
     <string name="editor__publish__problems__notLast">A later chapter is out or scheduled, so this can’t be the last.</string>
-    <string name="editor__publish__problems__adultNeeds18">18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.</string>
+    <string name="editor__publish__problems__adultNeeds18">Adult is for writers of 18 and over. To publish, change what makes it Adult, then lower the rating.</string>
     <string name="editor__publish__problems__failed">Couldn’t do that. Try again.</string>
     <string name="editor__publish__webReadingNote">Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.</string>
     <string name="editor__publish__lastSwitch">This is the last chapter</string>
@@ -144,8 +144,9 @@
     <string name="editor__errors__footnoteTooLong">Footnotes stop at 600 characters.</string>
     <string name="editor__conflict__keepMine">Keep this version</string>
     <string name="editor__conflict__compare">Compare versions</string>
+    <string name="editor__conflict__keepFailed">Couldn’t put the other version in History, so nothing changed. Both are still here. Try again.</string>
     <string name="editor__compare__heading">Compare versions</string>
-    <string name="editor__compare__intro">Pick the version to keep. The other is replaced.</string>
+    <string name="editor__compare__intro">Pick the version to keep. The other stays in History.</string>
     <string name="editor__compare__thisDevice">This device</string>
     <string name="editor__compare__otherDevice">The other device</string>
     <!-- %1 = time -->
@@ -205,6 +206,13 @@
     <string name="editor__picture__note__waiting_for_person">Flagged by the check, so a moderator decides. Until then readers see “Picture being checked”.</string>
     <string name="editor__picture__note__visible">Passed the check. Location data removed.</string>
     <string name="editor__picture__note__removed">Readers see “[Removed by the moderation team]” instead. Take it out of the chapter if you like.</string>
+    <!-- %1 = row -->
+    <string name="editor__layoutPicture__label">Picture: %1$s</string>
+    <string name="editor__layoutPicture__add">Add picture</string>
+    <!-- %1 = row -->
+    <string name="editor__layoutPicture__addRow">Add picture: %1$s</string>
+    <!-- %1 = row -->
+    <string name="editor__layoutPicture__removeRow">Remove picture: %1$s</string>
     <string name="editor__embed__label">Music or video card</string>
     <string name="editor__embed__loading">Loading the card…</string>
     <string name="editor__embed__removed">Removed by the moderation team</string>
@@ -529,6 +537,8 @@
     <string name="editor__history__textFailed">Couldn’t load this version. Try again.</string>
     <string name="editor__history__paperLabel">Chapter text compared</string>
     <string name="editor__recipe__label">Recipe</string>
+    <string name="editor__recipe__photo">Photo of the dish</string>
+    <string name="editor__recipe__photoHint">Optional: shows above the recipe.</string>
     <string name="editor__recipe__facts">Serves and times</string>
     <string name="editor__recipe__servesAmount">Serves</string>
     <string name="editor__recipe__servesUnit">Serving word</string>
@@ -625,6 +635,8 @@
     <string name="editor__recipe__diets__vegan">Vegan</string>
     <string name="editor__recipe__diets__gluten_free">Gluten free</string>
     <string name="editor__howTo__label">How-to</string>
+    <string name="editor__howTo__photo">Photo of the finished piece</string>
+    <string name="editor__howTo__photoHint">Optional: shows above the guide.</string>
     <string name="editor__howTo__facts">Difficulty and time</string>
     <string name="editor__howTo__difficulty">Difficulty</string>
     <string name="editor__howTo__pickDifficulty">Pick one</string>

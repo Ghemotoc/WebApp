@@ -113,7 +113,8 @@ insert into auth.sessions (id, user_id, created_at, updated_at)
 set local role authenticated;
 select pg_temp.sign_in_as((select moderator from ids));
 create temp table ban as
-  select public.admin_apply_sanction((select blocker from ids), 'ban', null, null, 'Hate speech after a suspension') as id;
+  select public.admin_apply_sanction((select blocker from ids), 'ban', null, null, 'Hate speech after a suspension',
+    'The bio attacked an ethnic group.') as id;
 grant select on ban to authenticated;
 reset role;
 select is(public.account_state((select blocker from ids))::text, 'banned', 'a banned account answers banned');

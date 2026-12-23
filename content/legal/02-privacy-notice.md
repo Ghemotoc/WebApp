@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.1, 22 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.2, 23 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -27,7 +27,7 @@ How to reach us about your data: [privacy email], or Contact us in Settings. You
 
 At our size we don’t have to appoint a data protection officer. Questions about your data go to [privacy email].
 
-Class spaces. In a class space, the school is responsible for the information the teacher provides, such as class materials, grades and feedback. Pupils own their work, and we are responsible for everything else on ghemotoc.
+Class spaces. In a class space, the school is responsible for the information the teacher provides, such as class materials, grades and feedback. Students own their work, and we are responsible for everything else on ghemotoc.
 
 This notice may change. If we make an important change, we tell you on ghemotoc before it applies. We keep every earlier version with its date. If you want to read one, ask us.
 
@@ -66,7 +66,8 @@ What we get from others:
 - Your parent or guardian, if you’re under your country’s age for consent: their email address and their answer. We also keep the date and the version of this notice they saw.
 - Google, Microsoft or Discord, if you sign in with them: your email address. If you allow it, we also get your name (from Discord, your username). They don’t tell us your age.
 - Your country: when you sign up, we read it from your internet connection and keep only the country code. In Canada and the United States we also read your province or state. We keep its code only if that place has age rules of its own.
-- Your IP address (the number that identifies your internet connection): when you create an account or upload a picture, we keep the address in a scrambled form, for 30 days, for security. Supabase, which runs our sign-in, also keeps the full address of each sign-in until you sign out on that device. We don’t use the full address and we never show it to anyone. If a banned account used the same scrambled address in the last 30 days, a moderator looks at the new account. We block nobody because of it, since schools and families share connections.
+- Your time zone, such as Europe/Stockholm: we read it from your device when you use ghemotoc. We keep only the latest one. No other member can see it, and our staff pages don’t show it.
+- Your IP address (the number that identifies your internet connection): when you create an account, we keep the address in a scrambled form, for 30 days, for security. Supabase, which runs our sign-in, also keeps the full address of each sign-in until you sign out on that device. We don’t use the full address and we don’t show it to anyone, with one exception. If our staff confirm a suspected sexual image of a child, we keep the IP addresses we have for that account, for the police. If a banned account used the same scrambled address in the last 30 days, a moderator looks at the new account. We block nobody because of it, since schools and families share connections.
 - How the app works for you: we keep a note each time the app asks our servers for something. It says what kind of request it was, whether it worked, its error code and how long it took. It also says which page you were on, the app version and, if you’re signed in, your account’s ID. It never says what you sent or what you saw. Only the owner and administrators can look, and we log each look at one person’s requests. We delete the notes after 30 days.
 - Other people: reports about you or your content, and, in a class space, what your teacher adds.
 - Authorities: orders and requests they send us.
@@ -127,11 +128,15 @@ Legal basis: our legal duty in those countries. For the selfie estimate, it is y
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
+We also ask for proof of age if you tell us that your date of birth is wrong, the date on your account says you are under 18 and the right date makes you older. While we check that, you can use your account as before.
+
 You can send a passport, ID card or birth certificate. Any official document that shows your date of birth will do, because not everyone your age has an ID card. Send the whole document, with no parts covered or cut off, so we can tell it is real.
 
 If you have no document, a parent or guardian can help. You give us their email address and we send them a private link. They send their own ID and your birth certificate. We use both only to confirm your age and that they are your parent or guardian. The deletion rules below apply to their files too.
 
 A person on our team checks it. We look only at your date of birth and whether the document is genuine. We copy nothing else from it, and we use it only to confirm your age. We delete the file as soon as we decide, within 30 days at the latest. We keep only the result, the date and who decided.
+
+If we correct your date of birth, we save the new date on your account. Our staff log keeps the old and the new date for 3 years.
 
 Legal basis: our legal duty to protect minors (GDPR art. 6(1)(c); DSA art. 28) and the contract with you (GDPR art. 6(1)(b)).
 
@@ -148,6 +153,8 @@ Legal basis: your consent and, below your country’s age for consent, your pare
 Keeping people safe. We read reports, moderate, warn, suspend, send statements of reasons and handle appeals. We also check pictures when they’re uploaded, while that check is on. Legal basis: our legal duties under EU platform law. It is also our legitimate interest in keeping ghemotoc safe, especially for young people.
 
 Protecting someone in danger. If someone’s life or safety is at risk, we may share what’s needed with the police or emergency services. Legal basis: our legal duty to report threats to life or safety, and protecting someone’s vital interests.
+
+IP addresses for the police. If our staff confirm a suspected sexual image of a child, we keep the IP addresses we have for that account, so that the police can find who used them. Legal basis: our legitimate interest in protecting children.
 
 Accounts closed by a ban. We hide the account and everything in it from everyone except our staff. We keep it as evidence while the ban stands, even if you ask us to delete it. We also keep a scrambled form of the email address, so that it can’t be used to join again. If we lift the ban, we delete the scrambled address and you can delete the account. Legal basis: our legitimate interest in keeping banned people out and in showing why we closed the account.
 
@@ -182,6 +189,7 @@ Keeping records in case of a dispute. Keeping reports and decisions for a limite
 
 Counting what works. We count these things as totals, without cookies and without tracking anyone:
 
+- published works, chapters and comments;
 - reads and finished chapters;
 - sign-ups, active members and returning readers;
 - minutes spent in the app and reading.
@@ -203,13 +211,15 @@ To keep the account, log in and use the site at any time before then. Downloadin
 
 The story archive. When we delete an unused account, we keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years. We do this so the writer can get them back. Nobody reads the archive, our team included. Nothing is archived when you delete your account yourself.
 
-With the stories we keep what lets us recognise the writer: the year of birth, the pen name and the username. We also keep a scrambled form of the email address (a hash), never the address itself.
+With the stories we keep what lets us recognize the writer: the year of birth, the pen name and the username. We also keep a scrambled form of the email address (a hash), never the address itself.
 
 To get the stories back, open a new account with the same email address and confirm it. Then give the year of birth, plus the pen name, the username or a story’s title. Three wrong tries lock the form for a day.
 
 We delete the archive after 5 years. We delete it earlier if the stories are brought back, if you ask us to, or if ghemotoc closes. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)). You can object at any time.
 
-Suggestions from reading. When you finish a story, it can count towards “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. Discover also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
+Suggestions from reading. When you finish a story, it can count toward “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. Discover also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
+
+Your time zone and your reading days. We use your time zone for quiet hours, reminders, the times in your emails and your reading chart. We use it for nothing else. If we don’t know it, we use the main time zone of your country. If you ask us to count your reading days, with or without a streak, we also keep the minutes you read each day, your daily goal and the time of your reminder. No other member can see them. Legal basis: the contract with you. For the quiet hours that protect members under 18, it is our legitimate interest in letting them rest at night.
 
 Writing right now. Your avatar can appear in the “writing right now” row on the home page if:
 
@@ -318,12 +328,13 @@ We keep data only as long as we need it. Then our systems delete it automaticall
 
 Your account
 
-- Account and profile data: for as long as you have an account. When you delete your account, we switch it off straight away and delete it for good after 14 days, unless you change your mind.
+- Account and profile data: for as long as you have an account. When you delete your account, we switch it off right away and delete it for good after 14 days, unless you change your mind.
 - An account closed by a ban, and the scrambled email address: while the ban stands.
 - The record that you accepted the Terms and this notice, with the version and the date: we keep it after your account is deleted, as proof. We delete it once nobody can bring a legal claim about it.
 - Your user ID is never given to anyone else, even after your account is deleted.
 - Sign-ups that never finish: if you don’t confirm your email, we remind you after 7 days. After 30 days we delete the account and everything in it.
-- If no age check passes within 14 days and you haven’t sent proof of age, we delete the account and everything in it. We do the same if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it straight away.
+- In a country where the law asks for the age check, we delete the account and everything in it if no check passes within 14 days and you haven’t sent proof of age. If you have written something on ghemotoc, we email you first and wait at least 7 days after that email. In other countries, if we ask for proof of age because we think your date of birth is false, you can only read until we decide. We also delete the account and everything in it if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it right away.
+- The 14 days for the age check start when you join. They start again if you move to a country where the law asks for the check, or when we ask you for proof of age. If a parent or guardian is sending the proof, we wait until their link runs out.
 - If you’re below the age to join in your country, we don’t keep anything you typed.
 
 Age check
@@ -353,13 +364,14 @@ Safety
 - Content under an open legal case: kept until the case ends.
 - Evidence kept for the police in a child safety case: as long as the police or a court need it for the case. We then delete it.
 - Notes our staff leave on your account: 3 years from when each note was written. We keep the record of what our staff did for the same time.
-- A suspected sexual image of a child: we delete the image itself at once and never keep it. We keep the evidence for 5 years. The evidence is the case, the account, and when the image was uploaded and found. It also includes the file’s fingerprint (a SHA-256 hash, a code worked out from the file), the scrambled IP address and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time.
+- A suspected sexual image of a child: we delete the image itself at once and never keep it. We keep the evidence for 5 years. The evidence is the case, the account, and when the image was uploaded and found. It also includes the file’s fingerprint (a SHA-256 hash, a code worked out from the file) and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time. IP addresses have their own limit, under “Security” below.
 
 Security
 
 - The record of the app’s requests: 30 days.
-- The full IP address Supabase keeps for a sign-in: until you sign out on that device.
-- Scrambled IP addresses: deleted after 30 days. There is one exception. If a suspected sexual image of a child was uploaded from an address, we keep that scrambled address with the evidence (above).
+- The full IP address Supabase keeps for a sign-in: until you sign out on that device. A suspected sexual image of a child is the exception (below).
+- Scrambled IP addresses: deleted after 30 days. A suspected sexual image of a child is the exception (below).
+- IP addresses kept for the police, when our staff confirm a suspected sexual image of a child: we keep these IP addresses, full and scrambled, for 12 months. We keep them longer only if the police ask for them within that time. Only staff who handle child safety can see them.
 - The list of devices you’re signed in on: a device stays on it until you sign out there or sign out everywhere. The list goes when you delete your account.
 
 Requests and support
@@ -377,6 +389,8 @@ Optional extras
 
 - Teacher badge proof: deleted as soon as we’ve checked it. We keep only how you asked, our decision, the date and who decided.
 - Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided. If a parent or guardian helped, we delete their email address and the link within 30 days after the link is used or runs out.
+- Your time zone: only the latest one, until your account is deleted.
+- Your reading days: the minutes of each day are deleted after 14 days. If you turn the count off, we delete the minutes, the goal and the reminder time right away.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
 - Remind me next term: the school email address is deleted once the reminder is sent. If you don’t confirm the address, we delete it after 30 days.
 - Quotes on our pages: removed within a minute of withdrawing. We keep your yes or no while your account exists.
@@ -450,7 +464,7 @@ What we store on your device. Only what ghemotoc needs to work, because you aske
 - social-sign-up-answers: your sign-up answers, including your date of birth, while you’re at Google, Microsoft or Discord. Deleted when you come back or close the tab.
 - visitor-said-mature and visitor-said-historical: that you agreed to open a story with mature content or a historical document while signed out. Deleted when you close the tab.
 - finish-account-shown-…: that we showed you the Finish account page in this visit. Deleted when you close the tab.
-- recipe-ticks:… and cook-view:…: the ingredients you ticked in a recipe and the step you’re on. The ticks stay until you remove them. We forget the step after 12 hours.
+- recipe-ticks:… and cook-view:…: the ingredients you checked off in a recipe and the step you’re on. The check marks stay until you clear them. We forget the step after 12 hours.
 - canva-trip: which story you’re designing a cover for, while you’re at Canva. Deleted when you close the tab.
 - staleBuildReloadAt: when the page last reloaded to get a newer version of ghemotoc. Deleted when you close the tab.
 - staff-…: how our staff arranged their own pages. Only staff have these.
@@ -461,12 +475,15 @@ Because everything we store is needed for ghemotoc to work, the law doesn’t re
 
 Music and video. Songs and videos from other services load only when you press play. Until then, nothing loads from them. When you press play, that service may use its own cookies. For YouTube we use its privacy-enhanced player.
 
-Ads. When ads are on, Google AdSense shows only non-personalised ads. It uses cookies to limit how often you see the same ad and to stop fraud. It sets them only if you agree in the cookie banner, which Google provides for us. If you say no, you see limited ads, which use no cookies and store nothing on your device. You can change your choice at any time from the link at the bottom of every page. Either way, Google gets the page you’re on and your connection’s IP address. It uses them for a rough location and to stop fraud, under its own privacy policy.
+Ads. When ads are on, Google AdSense shows only non-personalized ads. It uses cookies to limit how often you see the same ad and to stop fraud. It sets them only if you agree in the cookie banner, which Google provides for us. If you say no, you see limited ads, which use no cookies and store nothing on your device. You can change your choice at any time from the link at the bottom of every page. Either way, Google gets the page you’re on and your connection’s IP address. It uses them for a rough location and to stop fraud, under its own privacy policy.
 
 Every new script or stored item is checked before it goes live, so this list stays true.
 
 ## Drafting notes for the lawyer
 
+- American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
+- Time zone and reading streak (Laura with Vera, PRIVACY, 23 December 2026; S1-E7-04 and IDEAS-1b): the streak already kept the time zone, a daily goal, a reminder time and the minutes of 14 days without a line here (GDPR art. 13(1)(c) and 13(2)(a)). The zone for quiet hours and emails is new and is named before it starts. Bases: GDPR art. 6(1)(b) and 6(1)(f). Reading it from the device: ePrivacy Directive art. 5(3), a lawyer question.
+- Version 1.2 (approved by Robert on 23 December 2026 at 06:41 UTC): when staff confirm a suspected sexual image of a child, the IP addresses held for that one account (scrambled sign-up address, full session address) are kept 12 months for the police. A new use of data, so it goes live before or together with the feature. Basis: legitimate interest (GDPR art. 6(1)(f)) in helping the police find the person. Lawyer questions: GDPR art. 10 and the 12 months. The evidence record itself stays 5 years, without the address. The list “Counting what works” also names published works, chapters and comments (Robert, 06:42 UTC): totals only, no new data about anyone. Corrected in the same version (LEGAL, on PRIVACY's and SAFETY's check): uploads save no scrambled IP address while the picture check is off, so the notice names only account creation.
 - Version 1.1 (22 December 2026, approved by Robert at 23:44 UTC): lines corrected to match what the site does, found by the PRIVACY thread and checked in the code (GDPR art. 5(1)(a), 13(1)(e), 13(2)(a)). No new use of data. Named now: the full IP address in Supabase's sessions, a parent's or guardian's ID and email address for proof of age, the kept year and month of birth, the class note of opened chapters, staff access to the user ID, which staff looks are logged, accounts closed by a ban, the kept proof of acceptance, Google Workspace as processor for email, and the missing items on the device. Reported messages stay 3 years after the decision (Robert, 23:44 UTC); the code kept 180 days, so its setting reported_messages_keep_days changes to 1095 in the same release. Lawyer questions: refusing deletion while a ban stands (GDPR art. 17(3)(e)), how long proof of acceptance is kept, and whether joinPrompt.visit is strictly necessary (ePrivacy art. 5(3)).
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). Facts corrected: earlier versions are available on request, they are not on the page; the “under 13” line now follows the country’s joining age.
 - Version 1.0 (10 December 2026): full date of birth instead of year of birth (Robert, 9 Dec 2026), with the reason given for minimisation (GDPR art. 5(1)(c)); Didit only in the UK, Australia and Brazil, its lines hidden until it is live and those countries stay closed until then (Robert, 10 Dec 2026); parent or guardian consent and the under-18 protections shown, because under-18s join from this release (Robert, 10 Dec 2026), with the consent age taken from the member's country (GDPR art. 8) instead of a fixed 16; existing members asked at their next sign-in; Cloudflare Workers AI named as processor for smart search, which stays off until this version is live. Proof of age (Robert, 11 Dec 2026): when an age check doesn't match the date of birth, the member sends proof of age through a support ticket; staff check it and the file is deleted at the decision, 30 days at most (GDPR art. 5(1)(c) and (e)); the old "never any ID document" promise is replaced. Certificates (Robert, 11 Dec 2026): pupils get certificates with their pen name or username only; a teacher may export class certificates with real names. Read here (DESIGN's reading, not Robert's words) as names typed by the teacher at export and never stored, which removes the 17 Oct 2026 exception that stored a pupil's real name for 30 days; if the names are ever stored or generated on our servers, this notice must say so (lawyer question). The whole, unredacted document is asked for (Robert, 11 Dec 2026) so staff can spot a fake; minimisation rests on looking only at the date of birth and authenticity, copying nothing else and deleting the file at the decision (lawyer question on national ID numbers). Update the record of processing, the retention schedule and the DPIA in the same release. Lawyer questions: docs/for-the-lawyer.md, "Terms and Community guidelines 1.0".

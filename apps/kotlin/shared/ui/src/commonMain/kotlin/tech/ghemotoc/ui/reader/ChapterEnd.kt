@@ -47,6 +47,7 @@ import tech.ghemotoc.ui.resources.reading__reader__previousChapter
 import tech.ghemotoc.ui.resources.reading__storyPage__poemCountFact
 import tech.ghemotoc.ui.resources.sharedLink__teaser__promptBody
 import tech.ghemotoc.ui.resources.sharedLink__teaser__promptTitle
+import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
@@ -60,7 +61,7 @@ internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) 
         Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        if (chapter.isTeaser || chapter.textContinues) {
+        if (chapter.isFirstPartOnly) {
             TeaserEnd()
             return@Column
         }
@@ -93,7 +94,7 @@ private fun WhatComesNext(chapter: ChapterAnswer, actions: ReaderActions) {
     }
 }
 
-/** Visitors read the first part; an account opens the rest. */
+/** Visitors read the first part; an account opens the rest, so the two ways in stand right here. */
 @Composable
 private fun TeaserEnd() {
     SectionHeading(stringResource(Res.string.sharedLink__teaser__promptTitle))
@@ -102,6 +103,7 @@ private fun TeaserEnd() {
         style = MaterialTheme.typography.bodyMedium,
         color = GhemotocTokens.colors.body,
     )
+    JoinOrLogIn()
 }
 
 /** One small line. */

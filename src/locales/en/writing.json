@@ -295,11 +295,11 @@
     "storyIdInvalid": "Couldn’t create the story. Reload and try again.",
     "ratingRequired": "Pick a rating.",
     "aiRequired": "Say whether you used AI.",
-    "abuseNeedsRating": "Stories about abuse or coercion need 16+ or 18+.",
+    "abuseNeedsRating": "Stories about abuse or coercion need the Young Adult or Adult rating.",
     "abuseNeedsNote": "Stories about abuse or coercion need a content note.",
     "contentNoteTooLong": "Content notes stop at {{max}} characters.",
     "chapterCreateFailed": "Story saved, but chapter one didn’t open. Open it from Writing.",
-    "ratingReasonsMissing": "Tick at least one reason for 16+ or 18+.",
+    "ratingReasonsMissing": "Tick at least one reason for the Young Adult or Adult rating.",
     "setInInvalid": "Choose a country from the list.",
     "setInTooMany": "Up to 5 countries.",
     "genreInvalid": "Choose a genre from the list.",
@@ -450,33 +450,33 @@
     "parody": "Parody",
     "parodyHint": "Copies another work on purpose to mock or comment on it.",
     "abuse": "Deals with abuse or coercion",
-    "abuseHint": "Abuse, coercion or grooming is a theme. Needs 16+ or 18+ and a content note.",
+    "abuseHint": "Abuse, coercion or grooming is a theme. Needs the Young Adult or Adult rating and a content note.",
     "contentNote": "Content note",
     "contentNoteHint": "A short warning readers see first. {{count}} of {{max}} characters.",
     "rating": "Rating",
     "required": "(required)",
-    "ratingNoteAllAges": "Anyone can find and read it. Pick 13+, 16+ or 18+ to hide it from younger readers.",
+    "ratingNoteAllAges": "Anyone can find and read it. Pick Young Adult or Adult to hide it from younger readers.",
     "ratingNoteHidden": "Hidden from anyone under {{age}} in search, Read and the profile. Readers see the rating first.",
-    "ratingUnderSixteen": "Writers under 16 can pick All ages or 13+.",
-    "ratingUnderEighteen": "Writers under 18 can pick All ages, 13+ or 16+.",
-    "adultNeeds18": "18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating, or keep the story private.",
+    "ratingUnderSixteen": "Writers under 16 can pick Everyone.",
+    "ratingUnderEighteen": "Writers under 18 can pick Everyone or Young Adult.",
+    "adultNeeds18": "Adult is for writers of 18 and over. To publish, change what makes it Adult, then lower the rating, or keep the story private.",
     "adultClosed": "Only you can see this story now.",
     "guide": {
       "all_ages": {
-        "who": "For everyone, children included: written like a children’s book",
-        "what": "Feelings and friendships, a first kiss at most. Nothing frightening shown in detail, no swearing."
+        "who": "For anyone old enough to join, and fine for class",
+        "what": "Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes."
       },
       "13_plus": {
-        "who": "For readers 13 and over",
-        "what": "Crushes, relationships and kisses between characters of any age, 16 and 17-year-olds included, with no sexual content. Mild swearing, fights and scary moments."
+        "who": "For anyone old enough to join, and fine for class",
+        "what": "Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes."
       },
       "16_plus": {
-        "who": "For readers 16 and over",
-        "what": "Darker themes such as abuse, self-harm or war, told with care and a content note. Sex between adult characters can be mentioned, never described."
+        "who": "For readers of 16 and over",
+        "what": "Can include strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed."
       },
       "18_plus": {
-        "who": "For adults only",
-        "what": "Strong violence, strong language and sexual content between adult characters."
+        "who": "For readers of 18 and over",
+        "what": "Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult."
       }
     },
     "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.",
@@ -495,15 +495,15 @@
     "aiHint": "Shows as a label. If one is reported missing, a person on our team decides. We never use AI detectors.",
     "previewBanner": "{{rating}}: hidden from readers under {{age}}",
     "ratingsLink": "What the ratings mean",
-    "abuseWithNeeds": "Deals with abuse or coercion (needs 16+ or 18+ and a content note)",
+    "abuseWithNeeds": "Deals with abuse or coercion (needs the Young Adult or Adult rating and a content note)",
     "ratingExplained": "What the rating means",
     "choose": "Choose"
   },
   "rating": {
-    "all_ages": "All ages",
-    "13_plus": "13+",
-    "16_plus": "16+",
-    "18_plus": "18+"
+    "all_ages": "Everyone",
+    "13_plus": "Everyone",
+    "16_plus": "Young Adult",
+    "18_plus": "Adult"
   },
   "aiDisclosure": {
     "no_ai": "No AI",
@@ -663,7 +663,7 @@
     "full": "{{max}} of {{max}} genres. Remove one to add another.",
     "remove": "Remove {{genre}}",
     "groupLabel": "Genres of the story",
-    "needsAdultRating": "This genre needs 18+. Set it under Labels, rating and AI.",
+    "needsAdultRating": "This genre needs the Adult rating. Set it under Labels, rating and AI.",
     "suggested": "Suggested genres",
     "addSuggested": "Add the genre {{genre}}"
   },

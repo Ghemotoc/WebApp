@@ -2,8 +2,9 @@
  * Member details in the admin site: read a member's username, pen name, bio, avatar, country and
  * language, and change one of them with a reason (bundle ADMIN-EDIT; Robert, 28 Nov 2026: "Yes,
  * admins can edit member details", each change with a reason, a staff log entry and a notice to
- * the member; the year of birth only through the age check). DOB-1 adds the date of birth's day
- * and month, through admin_set_birth_date() (…_dob1_birth_date.sql).
+ * the member). DOB-1 adds the date of birth, through admin_set_birth_date(); since S1-E2-28 staff
+ * correct the year too, and a date that makes the member older needs a document first
+ * (admin_ask_birth_date_proof(), …_s1_e2_28_correct_a_wrong_date_of_birth.sql).
  *
  * Who calls it: hooks/useMemberDetails.ts. What it calls next: admin_member_details() and
  * admin_set_member_detail() (migration 20270205100833_adminedit1_02_member_details.sql). Both
@@ -21,8 +22,7 @@ export const memberDetailNames = [
   'avatar',
   'country',
   'locale',
-  // DOB-1: the day and month of the date of birth (the year only through the age check). The
-  // panel never shows the saved date: staff see the age group only (architecture 1.8.3).
+  // DOB-1 and S1-E2-28: the date of birth, year included. The panel never shows the saved date: staff see the age group only (architecture 1.8.3).
   'birth_date',
 ] as const;
 
@@ -47,7 +47,10 @@ export const memberDetailFailures = [
   'under_country_age',
   'unknown_language',
   'not_a_past_day',
-  'birth_year_fixed',
+  // S1-E2-28: an earlier date needs a document first; one request at a time.
+  'proof_needed',
+  'already_asked',
+  'proof_not_needed',
   'refused',
   'unreachable',
 ] as const;
@@ -144,7 +147,7 @@ export async function changeMemberDetail(
   userId: string,
   change: MemberDetailChange,
 ): Promise<string | null> {
-  // The date of birth has its own function, which also keeps the year as it is (DOB-1).
+  // The date of birth has its own function, which knows when a document is needed (S1-E2-28).
   if (change.detail === 'birth_date') {
     const { data, error } = await client.rpc('admin_set_birth_date', {
       target_user_id: userId,
@@ -162,4 +165,24 @@ export async function changeMemberDetail(
   });
   if (error !== null) throw new MemberDetailError(memberDetailFailureOf(error));
   return data;
+}
+
+/**
+ * Asks a member for one document, so a wrong date of birth can be corrected (S1-E2-28).
+ *
+ * @param client - the shared Supabase client
+ * @param userId - the account
+ * @param reason - why, for the audit log
+ * Errors: throws MemberDetailError (already_asked while the member can already send one).
+ */
+export async function askBirthDateProof(
+  client: AppSupabaseClient,
+  userId: string,
+  reason: string,
+): Promise<void> {
+  const { error } = await client.rpc('admin_ask_birth_date_proof', {
+    target_user_id: userId,
+    reason_given: reason,
+  });
+  if (error !== null) throw new MemberDetailError(memberDetailFailureOf(error));
 }

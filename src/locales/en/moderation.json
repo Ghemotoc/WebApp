@@ -159,7 +159,9 @@
       "daysChoose": "Choose…",
       "message": "What we tell the person (required)",
       "messageHint": "Goes into their statement of reasons: what happened and why, in plain words. Don’t name the reporter.",
-      "messageMissing": "Write what we tell the person. Every decision but “No action” sends a statement of reasons."
+      "messageMissing": "Write what we tell the person. Every decision but “No action” sends a statement of reasons.",
+      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it.",
+      "banMessageMissing": "Write the reason for the person first."
     },
     "summary": "{{what}}. Reports: {{count}}, first received {{when}}. Reports on the same item are grouped here.",
     "statementsHeading": "Statement of reasons",
@@ -190,7 +192,9 @@
     "refused": "The database refused: the note may be empty, the case already decided, or the story already restricted, hidden or removed.",
     "unreachable": "Couldn’t reach our server. Try again.",
     "not_built": "This isn’t built yet.",
-    "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again."
+    "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again.",
+    "file_not_deleted": "The file is still there. Keep this page open, wait a few minutes, then try again. If it is still there after that, tell an owner today.",
+    "still_under_18": "The account’s date of birth still says under 18. Correct it first (Users, Member details), then decide the appeal."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",
@@ -306,20 +310,24 @@
     "heading": "Safeguarding",
     "steps": {
       "risk": "Read the reports and the content. Is anyone at risk right now?",
-      "emergency": "If a life is at risk, call 112 first, then carry on here.",
+      "emergency": "If a life is at risk, call 112 first and say which country the person is in. Then carry on here.",
       "contacts": "Give the person the helpline below in your message, in their language.",
       "evidence": "Build the evidence pack if the police or a helpline will need it.",
-      "refer": "Report a sexual image of a child to the police the same day: “Report to the police today” below says how. Log every referral to an authority, with their reference.",
+      "refer": "Report a sexual image of a child the same day to the police of the country concerned. If the country is unclear, call the Swedish police on 114 14. The steps are below, under “Report to the police today”. Log every referral to an authority, with their reference.",
       "decide": "Decide the case. The decision and the statement of reasons follow the usual rules."
     },
     "contactsHeading": "Support contacts for the person ({{country}})",
-    "contactsFallback": "No contacts for their country yet, so these are Romania’s. The gap is noted for the safety contacts list.",
+    "contactsHeadingUnknown": "Support contacts for the person (country not known)",
+    "contactsEmergency": "Find the local emergency number for the message to the person.",
+    "contactsFallback": "No contacts for this country yet, so these are two international directories. The gap is noted in the safety contacts list.",
+    "contactsUnknownCountry": "The account has no country, so these are two international directories.",
     "noContacts": "No contacts are stored for this country.",
     "kinds": {
       "child_helpline": "Children’s helpline",
       "emergency": "Emergency number",
       "crisis_youth": "Crisis line for young people",
-      "police_online_child": "Police: online child safety"
+      "police_online_child": "Police: online child safety",
+      "csam_hotline": "Hotline for sexual images of children"
     },
     "packHeading": "Evidence pack",
     "packIntro": "A file with the content, the account’s details, the reports and every timestamp, to hand to the police or a helpline. Building it is logged as a sensitive read. It holds the account’s email: keep it only as long as the referral needs it.",
@@ -521,8 +529,8 @@
   "pictures": {
     "documentTitle": "Pictures to check · {{productName}}",
     "heading": "Pictures to check",
-    "intro": "Every picture in an All ages or 13+ story, and every picture from someone under 16, waits here after the automatic check. Nobody else sees it until you decide.",
-    "guidance": "Approve any picture that fits the story’s rating: drawings, illustrations, vectors and photos of places and things. Reject a picture that shows a real person or a celebrity. Sexual pictures are allowed only as drawings in 18+ stories. If a character could look under 18, press Reject.",
+    "intro": "Every picture in a story rated Everyone, and every picture from someone under 16, waits here after the automatic check. Nobody else sees it until you decide.",
+    "guidance": "Approve any picture that fits the story’s rating: drawings, illustrations, vectors and photos of places and things. Reject a picture that shows a real person or a celebrity. Sexual pictures are allowed only as drawings in Adult stories. If a character could look under 18, press Reject.",
     "notAllowed": "Only staff with picture review permission can check pictures. An owner or admin grants it in Staff › Roles.",
     "loading": "Loading the pictures…",
     "none": "No pictures are waiting.",
@@ -537,16 +545,16 @@
     "raise": "Approve and raise the rating",
     "raiseQuestion": "What does the picture show?",
     "raiseChoices": {
-      "18_plus": "Nudity, erotic or explicit drawn content of adults: the story becomes 18+",
-      "16_plus": "Suggestive, no nudity: the story becomes at least 16+"
+      "18_plus": "Nudity, erotic or explicit drawn content of adults: the story becomes Adult",
+      "16_plus": "Suggestive, no nudity: the story becomes at least Young Adult"
     },
     "raiseSubmit": "Approve and raise",
     "raiseMessage": "A picture in your story needs a higher rating, so we raised the story to {{rating}}. Ratings only go up when staff change them.",
     "ratings": {
-      "all_ages": "All ages",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Everyone",
+      "13_plus": "Everyone",
+      "16_plus": "Young Adult",
+      "18_plus": "Adult"
     },
     "reject": "Reject",
     "rejectQuestion": "What does this image show?",
@@ -578,7 +586,7 @@
   },
   "abuseEvidence": {
     "heading": "Evidence about the image",
-    "intro": "The image was deleted and is never kept. This is what we keep, for 5 years, or longer under a legal hold. The evidence pack carries all of it for the police, the scrambled IP address included.",
+    "intro": "The image was deleted and is never kept. This is what we keep, for 5 years, or longer under a legal hold. The IP addresses are kept for 12 months, longer only if the police ask for them in that time. The evidence pack carries everything here for the police.",
     "source": "Found by",
     "sources": {
       "moderator": "A picture reviewer",
@@ -587,7 +595,7 @@
     "uploadedAt": "Uploaded",
     "reportedAt": "Found",
     "hash": "File fingerprint (SHA-256)",
-    "ip": "Scrambled IP address",
+    "ip": "Upload IP address, scrambled",
     "ipKept": "Kept (scrambled with the key for {{period}})",
     "notRecorded": "Not recorded",
     "description": "Description for the police",
@@ -602,10 +610,24 @@
     "describeLabel": "Describe the image in a few words for the police",
     "setHold": "Put a legal hold on it",
     "liftHold": "Lift the legal hold",
-    "holdReason": "Why? For example, the police’s request and its date",
+    "holdReason": "Why?",
     "close": "Close the account for good",
     "closeNote": "Note for the team",
-    "confirm": "Save"
+    "confirm": "Save",
+    "noneHeld": "None held",
+    "heldInCase": "None held here. Case {{reference}} holds an address for this account.",
+    "untilHoldLifted": "Until the legal hold is lifted",
+    "signUpIp": "Sign-up IP address, scrambled",
+    "sessionIp": "Session IP address",
+    "sessionIpKept": "{{address}}, last used {{when}}. It may not be the upload address.",
+    "addressesUntil": "IP addresses kept until",
+    "policeRequest": "Police request",
+    "policeRequestBy": "{{name}} asked on {{when}} ({{reference}})",
+    "liftReason": "Why is the hold lifted?",
+    "policeAsked": "The police asked for it",
+    "policeAskedHint": "Only a police request made within 12 months keeps the IP addresses longer.",
+    "policeAskedOn": "Day they asked",
+    "addPoliceRequest": "Add the police request"
   },
   "accountLinks": {
     "heading": "Possible returning user",
@@ -651,7 +673,9 @@
     "confirm": "Hide, record and delete",
     "tryAgain": "Try again",
     "done": "The picture is gone, the record is saved and the account is closed. Safeguarding staff now report it to the police.",
-    "doneStaff": "The picture is gone and the record is saved. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police."
+    "doneStaff": "The picture is gone and the record is saved. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police.",
+    "fileKept": "The picture is hidden, the record is saved and the account is closed, but the file is not deleted yet. Press “Try again” to delete the file. Keep this page open until the file is gone. Safeguarding staff now report it to the police.",
+    "fileKeptStaff": "The picture is hidden and the record is saved, but the file is not deleted yet. Press “Try again” to delete the file. Keep this page open until the file is gone. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police."
   },
   "policeReport": {
     "heading": "Report to the police today",
