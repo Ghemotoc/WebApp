@@ -1573,13 +1573,13 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('follows_series', 'delete', 1, null),
     ('follows_stories', 'delete', 1, null),
     ('follows_users', 'own_step', 0, 'deleted both ways: whom the person followed and who followed them'),
-    ('forum_post_revisions', 'own_step', 0, 'deleted with the account''s posts, unless a case holds the post'),
-    ('forum_posts', 'own_step', 0, 'words erased unless under an open case; the post keeps its number as a "Post deleted" marker so the thread''s numbering stays'),
+    ('forum_post_revisions', 'own_step', 0, 'earlier versions are deleted with the account, unless a case holds the post'),
+    ('forum_posts', 'own_step', 0, 'kept, shown as "Deleted account" (Robert, 16 Oct 2026, Q47); one the person or staff had already taken down loses its words, unless under an open case'),
     ('forum_read_marks', 'delete', 1, null),
     ('forum_post_votes', 'delete', 1, null),
     ('forum_thread_follows', 'delete', 1, null),
     ('forum_thread_reads', 'delete', 1, null),
-    ('forum_threads', 'own_step', 0, 'deleted when nobody else posted in it; otherwise kept for the other people''s replies, its starter shown as a deleted account'),
+    ('forum_threads', 'own_step', 0, 'kept, its starter shown as "Deleted account" (Q47); one already taken down, with nobody else''s posts, is deleted unless under an open case'),
     ('historical_document_acceptances', 'delete', 1, null),
     ('home_comment_picks', 'delete', 1, null),
     ('identity_link_requests', 'delete', 1, null),
@@ -18191,13 +18191,16 @@ declare
   picture_count integer;
   sign_up_count integer;
 begin
+  -- Step 1: the uploader's scrambled IP on each picture.
   update public.picture_checks set uploader_ip_scrambled = null, uploader_ip_period = null
     where uploader_ip_scrambled is not null
       and created_at < now() - make_interval(days => keep_days);
   get diagnostics picture_count = row_count;
+  -- Step 2: the scrambled IPs sign-ups came from.
   delete from public.sign_up_ips where sign_up_ips.created_at < now() - make_interval(days => keep_days);
   get diagnostics sign_up_count = row_count;
-  return picture_count + sign_up_count;
+  -- Step 3: the tokens that carried them.
+  return picture_count + sign_up_count + public.drop_old_sign_up_ip_tokens();
 end;
 $$;
 
@@ -29087,21 +29090,29 @@ CREATE OR REPLACE FUNCTION "public"."delete_account_forum_posts"("target_user_id
     SET "search_path" TO ''
     AS $$
 begin
-  -- Step 1: threads only this person posted in, unless a case holds the thread or a post in it.
+  -- Step 1: threads the person or staff had already taken down, with nobody else's posts in them,
+  -- unless a case holds the thread or a post in it.
   delete from public.forum_threads
   where forum_threads.user_id = target_user_id
+    and (forum_threads.deleted_at is not null
+         or public.moderated_state_of('forum_thread', forum_threads.id) = 'removed')
     and not exists (select 1 from public.forum_posts
                     where forum_posts.thread_id = forum_threads.id and forum_posts.user_id <> target_user_id)
     and not public.content_is_held_for_moderation('forum_thread', forum_threads.id)
     and not exists (select 1 from public.forum_posts
                     where forum_posts.thread_id = forum_threads.id
                       and public.content_is_held_for_moderation('forum_post', forum_posts.id));
-  -- Step 2: the rest of their posts lose their words and earlier versions, unless held.
+  -- Step 2: the earlier versions of every post, unless held: readers never saw them again after
+  -- the edit, so nothing needs them (docs/retention.md).
   delete from public.forum_post_revisions
   where forum_post_revisions.user_id = target_user_id
     and not public.content_is_held_for_moderation('forum_post', forum_post_revisions.post_id);
+  -- Step 3: posts the person deleted, or staff removed, lose their words now instead of waiting
+  -- for the nightly job, unless held.
   update public.forum_posts set body = '', deleted_at = coalesce(forum_posts.deleted_at, now())
   where forum_posts.user_id = target_user_id
+    and (forum_posts.deleted_at is not null
+         or public.moderated_state_of('forum_post', forum_posts.id) = 'removed')
     and not public.content_is_held_for_moderation('forum_post', forum_posts.id);
 end;
 $$;
@@ -29110,7 +29121,7 @@ $$;
 ALTER FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") IS 'Internal: deletes an account''s forum threads and erases its posts, keeping only what a case holds (S1-E8-02).';
+COMMENT ON FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") IS 'Internal: a deleted account''s forum posts stay under "Deleted account" (Q47); only ones already deleted or removed lose their words, unless a case holds them (S1-E8-02, PRIVACY-FIX-1).';
 
 
 
@@ -29909,13 +29920,37 @@ COMMENT ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_dow
 
 
 
+CREATE OR REPLACE FUNCTION "public"."drop_old_sign_up_ip_tokens"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  keep_days integer := public.keep_setting('scrambled_ip_keep_days', 30);
+  changed_count integer;
+begin
+  update auth.users set raw_user_meta_data = users.raw_user_meta_data - 'signup_ip'
+  where users.raw_user_meta_data ? 'signup_ip'
+    and users.created_at < now() - make_interval(days => keep_days);
+  get diagnostics changed_count = row_count;
+  return changed_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_old_sign_up_ip_tokens"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."drop_old_sign_up_ip_tokens"() IS 'Internal, nightly: takes the scrambled sign-up IP token out of accounts older than scrambled_ip_keep_days (Q48, PRIVACY-FIX-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."drop_sign_up_sketch"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
     AS $$
 begin
-  if new.raw_user_meta_data ?| array['sketch', 'signup_region'] then
-    new.raw_user_meta_data := new.raw_user_meta_data - array['sketch', 'signup_region'];
+  if new.raw_user_meta_data ?| array['sketch', 'signup_region', 'signup_ip'] then
+    new.raw_user_meta_data := new.raw_user_meta_data - array['sketch', 'signup_region', 'signup_ip'];
   end if;
   return new;
 end;
@@ -29925,7 +29960,7 @@ $$;
 ALTER FUNCTION "public"."drop_sign_up_sketch"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch and the region token out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1, REGION-1).';
+COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch, the region token and the scrambled IP token out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1, REGION-1, PRIVACY-FIX-1).';
 
 
 
@@ -34879,16 +34914,6 @@ begin
   where stories.user_id = target_user_id and stories.deleted_at is null;
   update public.comments set deleted_at = now(), deleted_by = 'author'
   where comments.user_id = target_user_id and comments.deleted_at is null;
-  -- Step 3: the forums (S1-E8-02): the person's posts become "Post deleted" markers, and a thread
-  -- nobody else has a live post in goes with them.
-  update public.forum_posts set deleted_at = now()
-  where forum_posts.user_id = target_user_id and forum_posts.deleted_at is null;
-  update public.forum_threads set deleted_at = now()
-  where forum_threads.user_id = target_user_id and forum_threads.deleted_at is null
-    and not exists (select 1 from public.forum_posts
-                    where forum_posts.thread_id = forum_threads.id
-                      and forum_posts.user_id <> target_user_id
-                      and forum_posts.deleted_at is null);
 end;
 $$;
 
@@ -50754,7 +50779,10 @@ CREATE OR REPLACE FUNCTION "public"."rank_of"("person_id" "uuid") RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select writer_ranks.rank::text from public.writer_ranks where writer_ranks.user_id = person_id;
+  select writer_ranks.rank::text
+  from public.writer_ranks
+  join public.profiles on profiles.id = writer_ranks.user_id and profiles.deleted_at is null
+  where writer_ranks.user_id = person_id;
 $$;
 
 
@@ -52066,13 +52094,18 @@ CREATE OR REPLACE FUNCTION "public"."record_sign_up_ips"("new_user_id" "uuid", "
     SET "search_path" TO ''
     AS $$
 begin
+  -- Step 1: the scrambled values of a genuine token.
   insert into public.sign_up_ips (user_id, ip_scrambled, ip_period)
   select new_user_id, verified.ip_scrambled, verified.ip_period
   from public.verified_signup_ips(token) as verified
   on conflict (user_id, ip_period) do nothing;
+  -- Step 2: a moderator's case when they match an account banned lately.
   if found then
     perform public.flag_possible_returning_user(new_user_id);
   end if;
+  -- Step 3: the token has done its job, genuine or not.
+  update auth.users set raw_user_meta_data = users.raw_user_meta_data - 'signup_ip'
+  where users.id = new_user_id and users.raw_user_meta_data ? 'signup_ip';
 end;
 $$;
 
@@ -55836,6 +55869,44 @@ COMMENT ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb")
 
 
 
+CREATE OR REPLACE FUNCTION "public"."restore_closing_accounts_forum_posts"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  post_count integer;
+  thread_count integer;
+begin
+  -- Step 1: the posts. One the nightly clean-up has already emptied has nothing left to show, and
+  -- a live post may not be empty (forum_posts_body_is_written).
+  update public.forum_posts set deleted_at = null
+  from public.account_deletions
+  where account_deletions.user_id = forum_posts.user_id
+    and account_deletions.cancelled_at is null and account_deletions.completed_at is null
+    and forum_posts.deleted_at = account_deletions.requested_at
+    and forum_posts.body <> '';
+  get diagnostics post_count = row_count;
+  -- Step 2: the threads nobody had answered, while they have a post to show.
+  update public.forum_threads set deleted_at = null
+  from public.account_deletions
+  where account_deletions.user_id = forum_threads.user_id
+    and account_deletions.cancelled_at is null and account_deletions.completed_at is null
+    and forum_threads.deleted_at = account_deletions.requested_at
+    and exists (select 1 from public.forum_posts
+                where forum_posts.thread_id = forum_threads.id and forum_posts.deleted_at is null);
+  get diagnostics thread_count = row_count;
+  return post_count + thread_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."restore_closing_accounts_forum_posts"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."restore_closing_accounts_forum_posts"() IS 'Internal, run once by its migration: brings back the forum posts the old rule hid on accounts still closing (Q47, PRIVACY-FIX-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."restore_comment"("comment_id" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -58150,7 +58221,9 @@ begin
     join public.forums on forums.id = forum_threads.forum_id and forums.deleted_at is null
     where (scope_id is null or forums.id in (select public.forum_and_children(scope_id)))
       and (wanted_handle = '' or forum_posts.user_id in
-            (select profiles.id from public.profiles where lower(profiles.handle) = wanted_handle))
+            (select profiles.id from public.profiles where lower(profiles.handle) = wanted_handle
+               -- A deleted account's username never finds the posts it left (Q47).
+               and profiles.deleted_at is null))
       and public.forum_thread_is_shown(forum_threads)
       and public.forum_post_state_for_caller(forum_posts) = 'live'
   ), matched as (
@@ -93206,6 +93279,10 @@ GRANT ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_d
 
 
 
+REVOKE ALL ON FUNCTION "public"."drop_old_sign_up_ip_tokens"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."drop_sign_up_sketch"() FROM PUBLIC;
 
 
@@ -96759,6 +96836,10 @@ GRANT ALL ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "e
 
 REVOKE ALL ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."restore_closing_accounts_forum_posts"() FROM PUBLIC;
 
 
 

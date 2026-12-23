@@ -16797,6 +16797,7 @@ export type Database = {
         Args: { comment_id: string; should_downvote: boolean };
         Returns: boolean;
       };
+      drop_old_sign_up_ip_tokens: { Args: Record<PropertyKey, never>; Returns: number };
       drop_waiting_proof_files: { Args: { check_id: string }; Returns: undefined };
       edit_forum_post: { Args: { body: string; post_id: string; title?: string }; Returns: Json };
       edition_chapter_code: {
@@ -20112,6 +20113,7 @@ export type Database = {
         Returns: Json;
       };
       restore_character_relationship: { Args: { removed: Json }; Returns: Json };
+      restore_closing_accounts_forum_posts: { Args: Record<PropertyKey, never>; Returns: number };
       restore_comment: { Args: { comment_id: string }; Returns: boolean };
       restore_my_story: { Args: { story_slug: string }; Returns: Json };
       restore_story_archives_of: {
