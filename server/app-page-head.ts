@@ -16,8 +16,8 @@
  * English page ("/discover") and "/ro/discover" the Romanian one, each naming itself canonical
  * with hreflang links to the other (server/app-page-language.ts). Staff overrides of interface text
  * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
- * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts, functions/contact.ts and
- * functions/classics.ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
+ * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts, functions/contact.ts,
+ * functions/classics.ts and functions/spaces/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: nothing outside the page; it reuses the tag writers in server/website-head.ts and
  * server/link-preview.ts. It needs no database, so it can't fail on one.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
@@ -25,9 +25,11 @@
 import englishDiscovery from '../src/locales/en/discovery.json';
 import englishForums from '../src/locales/en/forums.json';
 import englishContact from '../src/locales/en/contact.json';
+import englishSpaces from '../src/locales/en/spaces.json';
 import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
 import romanianContact from '../src/locales/ro/contact.json';
+import romanianSpaces from '../src/locales/ro/spaces.json';
 import {
   appPageAddressOf,
   appPageAlternates,
@@ -45,8 +47,9 @@ import {
   type WebsiteHead,
 } from './website-head.ts';
 
-/** The app pages this file writes a head for (contact since SEO-FIX-5, classics since H1-1). */
-export type AppPage = 'discover' | 'forums' | 'contact' | 'classics';
+/** The app pages this file writes a head for (contact since SEO-FIX-5, classics since H1-1, spaces since
+ * S1-E11-58). */
+export type AppPage = 'discover' | 'forums' | 'contact' | 'classics' | 'spaces';
 
 /** Each page's own address: the canonical link always points here, never at a copy with a query. */
 const appPagePaths: Record<AppPage, string> = {
@@ -54,7 +57,11 @@ const appPagePaths: Record<AppPage, string> = {
   forums: '/forums',
   contact: '/contact',
   classics: '/classics',
+  spaces: '/spaces',
 };
+
+/** The pages with an address in English only, so they name no other language (S1-E1-13). */
+const englishOnlyPages: readonly AppPage[] = ['classics', 'spaces'];
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
 export interface AppPageHeadHost {
@@ -66,7 +73,7 @@ export interface AppPageHeadHost {
  * Reads which app page a path is.
  *
  * @param pathname - the request's path, for example "/discover", "/ro/discover" or "/forums/"
- * @returns "discover", "forums" or "contact" for those addresses exactly (in English or under
+ * @returns "discover", "forums", "contact", "classics" or "spaces" for those addresses exactly (in English or under
  *   "/ro", LANG-2), or null for anything else (a forum, a thread, a category list: they keep
  *   their own handling or none)
  */
@@ -80,6 +87,7 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
   if (trimmed === appPagePaths.forums) return 'forums';
   if (trimmed === appPagePaths.contact) return 'contact';
   if (trimmed === appPagePaths.classics) return 'classics';
+  if (trimmed === appPagePaths.spaces) return 'spaces';
   return null;
 }
 
@@ -144,6 +152,11 @@ function appPageWords(
     const { title, intro } = forums;
     return { title, heading: title, intro, more: [] };
   }
+  // S1-E11-58: the spaces list went out with the site's name as its whole title.
+  if (page === 'spaces') {
+    const { title, intro } = isRomanian ? romanianSpaces : englishSpaces;
+    return { title, heading: title, intro, more: [] };
+  }
   // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
   // <h1>. Its heading here is the one ClassicsHero shows without the count, which only the live
   // page knows ("Books free and complete"), and its lead line, in the page's language (English
@@ -200,13 +213,16 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   // Step 2: the tags. The canonical address carries no query (no tracking codes, S1-E4-05).
   const siteName = siteNameOf(html);
   const head = withSiteName(appPageHead(appPage, language), siteName);
-  // LANG-2: canonical in the page's own language, with hreflang links to the other.
+  // LANG-2: canonical in the page's own language, with hreflang links to the other where it has one.
   const path = appPagePaths[appPage];
   const tags = websiteHeadTags(head, {
     url: `${url.origin}${appPagePathIn(language, path)}`,
     siteName,
     origin: url.origin,
-    alternates: appPageAlternates(url.origin, path),
+    // S1-E1-13: a page with no Romanian address must not name one.
+    ...(englishOnlyPages.includes(appPage)
+      ? {}
+      : { alternates: appPageAlternates(url.origin, path) }),
   });
   const titled = withMarkedTitle(
     withLanguage(html, head.language),

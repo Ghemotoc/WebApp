@@ -29,13 +29,14 @@ test('the home page carries its description, canonical link and share tags for s
   expect(html).toMatch(/<h3>[^<]+\?<\/h3><p>[^<]+<\/p>/);
 });
 
-test('a help page carries its own title and first lines, and an unknown one is noindex', async ({
+test('a help page carries its own title and first lines, and an unknown one is a 404 with noindex', async ({
   request,
 }) => {
   const helpPage = await request.get('/ro/help/getting-started');
   expect(await helpPage.text()).toContain('<meta property="og:title" content="Primii pași">');
   expect(helpPage.headers()['x-robots-tag']).toBeUndefined();
   const unknown = await request.get('/help/no-such-page');
+  expect(unknown.status()).toBe(404);
   expect(unknown.headers()['x-robots-tag']).toBe('noindex');
 });
 
@@ -54,6 +55,8 @@ test('the sitemap lists public pages on the site’s own address, and the robots
   const xml = await sitemap.text();
   expect(xml).toMatch(/<loc>http:\/\/[^<]+\/help\/getting-started<\/loc>/);
   expect(xml).not.toContain('/staff');
+  // S1-E11-62: only final addresses, never the older /<country>/<language>/ form that forwards.
+  expect(xml).not.toMatch(/<loc>http:\/\/[^/<]+\/ro\/(en|ro)[/<]/);
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Disallow: /staff');
   expect(robots).toMatch(/Sitemap: http:\/\/[^\n]+\/sitemap\.xml/);
