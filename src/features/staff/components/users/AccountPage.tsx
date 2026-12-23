@@ -142,9 +142,11 @@ function useAccountSections(
   const { t } = useTranslation('staff');
   const { t: moderationText } = useTranslation('moderation');
   const userId = summary.userId;
-  const isBanned = summary.status === 'banned';
-  const dataCopy = useStaffAccountCopy(userId, isBanned);
-  const banAppeal = useBanAppeal(userId, isBanned);
+  // An address that was never confirmed hides a ban in the status (account_state() names it first), and
+  // that person's copy needs a check too (S1-E13-13). The database answers nothing without a ban.
+  const mayBeBanned = summary.status === 'banned' || summary.status === 'email_unconfirmed';
+  const dataCopy = useStaffAccountCopy(userId, mayBeBanned);
+  const banAppeal = useBanAppeal(userId, mayBeBanned);
   const handle = summary.handle ?? t('shell.noHandle');
   const sections: (RecordSection | null)[] = [
     {

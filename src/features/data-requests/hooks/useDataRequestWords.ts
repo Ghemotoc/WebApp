@@ -11,6 +11,9 @@ import type { DataRequest } from '../api/dataRequests';
 import { daysLeft, formatCalendarDate } from '../lib/dataRequestDates';
 import { useDataRequestsTranslation } from '../registerDataRequestsTranslations';
 
+/** What the urgency words need: a request, or a copy that waits for a check (S1-E13-13). */
+export type DueDate = Pick<DataRequest, 'urgency' | 'deadline'>;
+
 /**
  * The word helpers.
  *
@@ -23,7 +26,7 @@ export function useDataRequestWords() {
     channel: (request: DataRequest) => t(`staff.channels.${request.channel}`),
     identity: (request: DataRequest) => identityWords(t, request),
     date: (calendarDate: string) => formatCalendarDate(calendarDate, i18n.language),
-    urgency: (request: DataRequest) => urgencyWords(t, request),
+    urgency: (request: DueDate) => urgencyWords(t, request),
   };
 }
 
@@ -45,12 +48,12 @@ function identityWords(
  * The urgency pill's words: "Overdue", "Due today", "Due in 5 days", "On time" or "Closed".
  *
  * @param t - the "dataRequests" translation function
- * @param request - the request
+ * @param request - the request, or another day that is due
  * @returns the words
  */
 function urgencyWords(
   t: ReturnType<typeof useDataRequestsTranslation>['t'],
-  request: DataRequest,
+  request: DueDate,
 ): string {
   if (
     request.urgency === 'overdue' ||

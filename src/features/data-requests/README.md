@@ -8,6 +8,7 @@ Requests to see, move, correct or delete someone's data: the staff log with its 
 - `api/myDataRequests.ts`: the person's calls (`my_data_requests()`, `answer_data_request()`), with the copy's files.
 - `api/bannedDeletion.ts` with `hooks/useBannedDeletion.ts`: the deletion a banned person asked for (`admin_banned_deletion()`, `admin_plan_banned_deletion()`, `admin_change_banned_deletion()`; S1-E13-11), shown by `DataRequestBannedDeletion` and `DataRequestBannedDeletionActions` in `components/staff/`.
 - `api/bannedContentCount.ts` with `hooks/useBannedContentCount.ts` and `components/staff/BannedContentCount.tsx`: how many banned accounts are past their twelve months, while the nightly job only counts (`admin_banned_content_count()`; S1-E13-12).
+- `api/waitingCopies.ts` with `hooks/useWaitingCopies.ts` and `components/staff/WaitingCopies.tsx`: the banned people's data copies that wait for a staff check, with the day each is due (`admin_banned_copies_waiting()`; S1-E13-13). The moderation queue page shows the same list.
 - `hooks/useStaffDataRequests.ts`, `hooks/usePersonSearch.ts` (finds the person through the Users look-up), `hooks/useDataRequestWords.ts` and `hooks/useMyDataRequests.ts`.
 - `lib/dataRequestDates.ts`: dates in words, days left, the pill colour and the extensions still allowed.
 - `lib/dataRequestCopyRules.ts` (why a copy can't be sent yet) and `lib/runDataRequestCopy.ts` (building and sending it, start to finish), with `hooks/useDataRequestCopy.ts`.

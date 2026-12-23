@@ -36,6 +36,21 @@ export function daysLeft(deadline: string, today: string): number {
   return Math.round(difference / millisecondsInADay);
 }
 
+/**
+ * How close an open day is, with the same limits as data_request_urgency() in the database: a reminder
+ * from 7 days before and an alert from 2 days before (S1-E13-13).
+ *
+ * @param dueOn - the day it is due, as yyyy-mm-dd
+ * @param today - today in Romania, as yyyy-mm-dd
+ * @returns the urgency
+ */
+export function urgencyOf(dueOn: string, today: string): DataRequestUrgency {
+  const days = daysLeft(dueOn, today);
+  if (days < 0) return 'overdue';
+  if (days <= 2) return 'alert';
+  return days <= 7 ? 'reminder' : 'on_time';
+}
+
 /** The pill colour of each urgency: red-like blush only for overdue and the 2-day alert. */
 const urgencyTones: Record<DataRequestUrgency, PillTone> = {
   overdue: 'blush',

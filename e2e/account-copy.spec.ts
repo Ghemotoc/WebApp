@@ -9,6 +9,8 @@
  *   file, the story as a Word file and a PDF, and the chapter's picture inside the Word file;
  * - staff see on the account page that the link was sent and opened, and send a new one with a note; the
  *   first link then stops working;
+ * - a copy that waits for a check is in the staff list with its date; support open the account from it,
+ *   and the row goes once they send the link (S1-E13-13); the list passes axe at every width;
  * - the page (ready, used and gone) passes axe and doesn't scroll sideways at every width.
  * Test data: one throwaway account per run with one story and one picture. The switch is off again
  * afterwards.
@@ -82,6 +84,19 @@ async function seedStoryWithPicture() {
       from public.chapters where id = '${chapterId}';`);
 }
 
+/** Makes the copy wait for a check: the address was never confirmed, and the person asked by email. */
+function makeCopyWait() {
+  const requestId = `00000000-0000-4000-9e25-0000${run}`;
+  runSql(`update auth.users set email_confirmed_at = null where id = '${userId()}';
+    update public.banned_account_copy_links set checked_for = null, checked_at = null,
+      checked_by_user_id = null, sent_at = now() - interval '1 day' where user_id = '${userId()}';
+    insert into public.data_requests (id, user_id, request_type, channel, received_on, due_on,
+        identity, note, created_by_user_id, handled_by_user_id)
+      select '${requestId}', '${userId()}', 'copy', 'email', '2026-01-10', '2026-02-10', 'not_asked',
+        'e2e account copy', id, id from public.profiles where handle = 'support'
+      on conflict (id) do nothing;`);
+}
+
 /** Wakes the email worker, as pg_cron does every five minutes on the live site. */
 async function sendEmails(request: APIRequestContext) {
   const answer = await request.post('/api/notification-emails', {
@@ -117,7 +132,8 @@ test.describe('A banned person’s data copy (S1-E13-10)', () => {
     setSwitch(false);
     // The account stays banned: the staff log names it, and its rows can never be deleted.
     runSql(`delete from public.stories where slug = '${storySlug}';
-      update public.profiles set locale = 'ro' where handle = 'moderator';`);
+      delete from public.data_requests where user_id = '${userId()}';
+      update public.profiles set locale = 'ro' where handle in ('moderator', 'support');`);
   });
 
   test('the ban email holds a link; one press downloads the data, the story and its picture', async ({
@@ -202,4 +218,38 @@ test.describe('A banned person’s data copy (S1-E13-10)', () => {
       await checkScreen(page, view);
     });
   }
+
+  for (const view of everyView(['/staff/data-requests'])) {
+    test(`axe: the copies that wait at ${view.width} px, ${view.theme}, ${view.language}`, async ({
+      page,
+    }) => {
+      makeCopyWait();
+      runSql(`update public.profiles set locale = '${view.language}' where handle = 'support';`);
+      await useSessionInBrowser(page.context(), (await signInPersona('support')).session);
+      await checkScreen(page, view);
+      await expect(page.getByRole('link', { name: `@${handle}` }).first()).toBeVisible();
+    });
+  }
+
+  test('support open the account from the list, and the row goes once the link is sent', async ({
+    page,
+  }) => {
+    makeCopyWait();
+    runSql(`update public.profiles set locale = 'en' where handle = 'support';`);
+    await useSessionInBrowser(page.context(), (await signInPersona('support')).session);
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/staff/data-requests');
+    const list = page.getByRole('region', { name: 'Data copies that wait for a check' });
+    const row = list.getByRole('listitem').filter({ hasText: `@${handle}` });
+    await expect(row).toContainText('10 February 2026');
+    await expect(row).toContainText('Overdue');
+    await row.getByRole('link', { name: `Open the account of @${handle}` }).click();
+    await page.getByRole('button', { name: 'Send a new link' }).click();
+    await page.getByLabel('What was checked').fill('Wrote from the address of the account.');
+    await page.getByRole('button', { name: 'Send the link' }).click();
+    await expect(page.getByText(/An earlier link stops working then/)).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: 'Data requests' })).toBeVisible();
+    await expect(page.getByRole('link', { name: `Open the account of @${handle}` })).toHaveCount(0);
+  });
 });

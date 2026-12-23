@@ -343,5 +343,28 @@
       "soon": "În următoarele {{days}} de zile",
       "nextOn": "Următoarea dată"
     }
+  },
+  "waitingCopies": {
+    "heading": "Copii ale datelor care așteaptă o verificare",
+    "intro": "O persoană cu interdicție primește o copie a datelor. Aceste copii nu pleacă până nu le verifică echipa. Deschide contul, fă verificarea și trimite linkul înainte de ziua din listă.",
+    "loadFailed": "Copiile care așteaptă nu s-au putut încărca. Reîncarcă pagina.",
+    "columns": {
+      "check": "Ce trebuie verificat",
+      "owedFor": "De ce trebuie o copie",
+      "due": "Termen",
+      "status": "Stare"
+    },
+    "openAccount": "Deschide contul @{{handle}}",
+    "checks": {
+      "case_open": "Întâi decizia în cazul despre o imagine sexuală cu un minor",
+      "child_image": "Cazul despre o imagine sexuală cu un minor: ce lipsește din copie și mesajul",
+      "email_not_confirmed": "Adresa nu a fost confirmată niciodată: persoana trebuie să scrie de la ea"
+    },
+    "owedFor": {
+      "ban": "Interdicția",
+      "request": "Cererea de date {{reference}}",
+      "closing": "Persoana și-a închis contul",
+      "twelve_months": "Conținutul se șterge după 12 luni"
+    }
   }
 }
