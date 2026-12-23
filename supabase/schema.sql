@@ -107390,6 +107390,10 @@ GRANT SELECT("created_at") ON TABLE "public"."chapter_revisions" TO "authenticat
 
 
 
+GRANT SELECT("layout_fields") ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapter_shares" TO "service_role";
 GRANT SELECT ON TABLE "public"."chapter_shares" TO "authenticated";
 

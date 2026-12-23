@@ -20,7 +20,7 @@ grant select (id, user_id, space_id, teacher_user_id, programme_name, result, cl
   on public.certificates to authenticated;
 
 revoke select on public.chapter_revisions from authenticated;
-grant select (id, chapter_id, user_id, reason, title, body, created_at)
+grant select (id, chapter_id, user_id, reason, title, body, layout_fields, created_at)
   on public.chapter_revisions to authenticated;
 
 revoke select on public.class_point_gifts from authenticated;
