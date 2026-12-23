@@ -70,6 +70,7 @@ enum class StorySort(val key: String) {
  * @property rating only stories with this rating's name; ALL_AGES stands for Everyone, which is stored
  *   as ALL_AGES or V13_PLUS (S1-E3-15).
  * @property language only this language, or null for the list's own rule.
+ * @property mood the slug of a mood, for Search.
  */
 data class StoryListRequest(
     val kind: StoryListKind,
@@ -79,12 +80,13 @@ data class StoryListRequest(
     val rating: StoryRating? = null,
     val sort: StorySort = kind.ownSort,
     val language: String? = null,
+    val mood: String? = null,
 ) {
     /** True when a filter narrows the list, so an empty one can offer to take it off. */
-    val isFiltered: Boolean get() = category != null || completion != null || rating != null
+    val isFiltered: Boolean get() = listOf(category, completion, rating, mood).any { it != null }
 
     /** The same list without its filters. */
-    fun withoutFilters(): StoryListRequest = copy(category = null, completion = null, rating = null)
+    fun withoutFilters(): StoryListRequest = copy(category = null, completion = null, rating = null, mood = null)
 }
 
 /** Whether this rating is shown as Everyone (S1-E3-15; isForEveryone() on the website). */
@@ -119,6 +121,7 @@ class StoryListRepository(private val calls: DatabaseCalls, private val interfac
             storyRating = request.rating.takeUnless { it.isForEveryone },
             // Everyone is two stored ratings, and "up to 13_plus" finds both, as on the website.
             highestRating = StoryRating.V13_PLUS.takeIf { request.rating.isForEveryone },
+            moodSlug = request.mood,
             sortOrder = request.sort.key,
             language = languages,
             pageSize = size.toDouble(),

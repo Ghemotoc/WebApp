@@ -227,6 +227,8 @@ class LogInFlow(
             SignInResult.Banned -> say(LogInMessage.Banned)
             SignInResult.WebsiteOnly -> say(LogInMessage.WebsiteOnly)
             is SignInResult.Failed -> say(LogInMessage.Unreachable)
+            // Only Google's and Apple's pages end like this (CompanySignInFlow).
+            SignInResult.Cancelled, SignInResult.HasAccountAlready -> Unit
         }
     }
 

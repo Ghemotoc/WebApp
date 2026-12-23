@@ -8,9 +8,16 @@ package tech.ghemotoc.android.pictures
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.text.AnnotatedString
+import androidx.core.view.children
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import java.io.File
@@ -46,7 +53,7 @@ enum class Device(val qualifiers: String) {
     Tablet("w1024dp-h768dp-notnight-hdpi"),
 }
 
-/** One picture to take. */
+/** One picture to take. @property searchFor typed into the screen's field and sent, for Search's results. */
 data class Shot(
     val name: String,
     val tab: TopLevelDestination = TopLevelDestination.Home,
@@ -54,6 +61,7 @@ data class Shot(
     val device: Device = Device.Phone,
     val language: String = "en",
     val textSize: Float = 1f,
+    val searchFor: String? = null,
 )
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
@@ -78,6 +86,11 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     shot.route?.let { navigation.navigate(pushedScreenRoute(shot.tab, it)) }
     letItSettle()
 
+    shot.searchFor?.let { words ->
+        typeAndSend(activity.window.decorView, words)
+        letItSettle()
+    }
+
     // Step 4: the picture. Robolectric measures a new screen only when it is drawn, so the first
     // drawing is thrown away: a page that places itself by the size of its bars needs a second one.
     val view = activity.window.decorView
@@ -92,6 +105,22 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
 
 /** Runs the app's own clock forward, so loading and page changes finish. */
 private fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).idleFor(STEP) }
+
+/** Types [words] into the one text field on screen and presses the keyboard's Search key. */
+private fun typeAndSend(screen: View, words: String) {
+    val field = { everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode).first { SemanticsActions.SetText in it.config } }
+    field().config[SemanticsActions.SetText].action?.invoke(AnnotatedString(words))
+    letItSettle()
+    field().config[SemanticsActions.OnImeAction].action?.invoke()
+}
+
+/** The view Compose draws the app in. */
+private fun composeRoot(view: View): RootForTest =
+    view as? RootForTest ?: (view as ViewGroup).children.firstNotNullOf { child -> runCatching { composeRoot(child) }.getOrNull() }
+
+/** [node] and everything inside it, as a screen reader sees it. */
+private fun everythingIn(node: SemanticsNode): Sequence<SemanticsNode> =
+    sequenceOf(node) + node.children.asSequence().flatMap(::everythingIn)
 
 /** A person who is signed in, or not, for the whole picture. */
 private class FixedSession(isSignedIn: Boolean) : SessionRepository {

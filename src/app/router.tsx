@@ -1397,8 +1397,8 @@ function websiteLanguageRoute(path: string): RouteObject {
  * language puts its code in front ("/ro/help"), one static route per language so no app address
  * is ever read as a language. The older LOCALISE-1 addresses ("/<country>/<language>/…", such as
  * "/se/sv/help") forward to the new ones (OlderAddressForward; the server answers them with a 301
- * first). The Legal centre keeps its one address: its texts are documents, not CMS pages, and the
- * gates that keep it open during maintenance and account closing match on "/legal".
+ * first). The Legal centre's texts are documents, not CMS pages, so it follows the app pages: English
+ * at "/legal/terms", Romanian at "/ro/legal/terms" (S1-E14-10).
  */
 const websiteRoutes: RouteObject[] = [
   websiteLanguageRoute('/'),
@@ -1413,10 +1413,17 @@ const websiteRoutes: RouteObject[] = [
   { path: '/about', element: <Navigate to="/c/about" replace /> },
   // The Legal centre (S1-E14-01): /legal opens the terms; each document has its own address.
   { path: '/legal', element: <Navigate to="/legal/terms" replace /> },
-  lazyPage(
-    '/legal/:documentSlug',
-    async () => (await import('@/features/legal/components/LegalCentrePage')).LegalCentrePage,
-  ),
+  // Cookies have no document of their own: the privacy notice's section 7 is about them.
+  { path: '/legal/cookies', element: <Navigate to="/legal/privacy#section-7" replace /> },
+  {
+    Component: AppPageLanguageLayout,
+    children: inEveryAppPageLanguage([
+      lazyPage(
+        '/legal/:documentSlug',
+        async () => (await import('@/features/legal/components/LegalCentrePage')).LegalCentrePage,
+      ),
+    ]),
+  },
 ];
 
 /**

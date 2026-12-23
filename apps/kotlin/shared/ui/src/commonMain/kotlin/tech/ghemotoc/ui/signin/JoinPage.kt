@@ -98,9 +98,13 @@ internal class JoinFocus {
     fun of(field: JoinField): FocusRequester = requesters.getValue(field)
 }
 
-/** Draws the step [flow] is on. @param onLogIn opens Log in. */
+/**
+ * Draws the step [flow] is on.
+ * @param company Continue with Google and Apple, or null on Almost there, which comes after them.
+ * @param onLogIn opens Log in.
+ */
 @Composable
-internal fun JoinPage(flow: JoinFlow, onLogIn: () -> Unit) {
+internal fun JoinPage(flow: JoinFlow, company: CompanySignInFlow?, onLogIn: () -> Unit) {
     val state by flow.state.collectAsStateWithLifecycle()
     val failedTries = rememberFailedTries(state.rules)
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -112,7 +116,10 @@ internal fun JoinPage(flow: JoinFlow, onLogIn: () -> Unit) {
         val heading = if (flow.isFinishing) Res.string.appSignIn__finish__heading else Res.string.auth__signUp__heading
         PageHeading(stringResource(heading))
         when (val rules = state.rules) {
-            is ScreenState.Ready -> JoinQuestions(state, rules.value, flow, onLogIn)
+            is ScreenState.Ready -> {
+                company?.let { CompanyButtons(it) }
+                JoinQuestions(state, rules.value, flow, onLogIn)
+            }
             is ScreenState.Problem -> CouldNotLoad(rules.problem, failedTries, onTryAgain = flow::loadRules)
             // The repository never answers Empty.
             else -> LoadingPlaceholder(pageName = stringResource(heading)) { JoinSkeleton() }

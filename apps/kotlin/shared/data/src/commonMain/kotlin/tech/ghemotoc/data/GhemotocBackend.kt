@@ -44,12 +44,18 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Signing in: password, emailed code, Google and Apple. */
     val signIn: SignInRepository = SignInRepository(services.auth, calls)
 
+    /** Which of Google and Apple people can continue with now. */
+    val signInCompanies: SignInCompaniesRepository = SignInCompaniesRepository(services.tables)
+
     /** Joining. */
     val signUp: SignUpRepository =
         SignUpRepository(services.auth, calls, services.connection, services.leakedHashes)
 
     /** The rules for joining now, which the Join screen reads first. */
     val joinRules: JoinRulesRepository = JoinRulesRepository(services.tables, services.connection)
+
+    /** The moods Search can filter by. */
+    val moods: MoodsRepository = MoodsRepository(services.tables)
 
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)

@@ -7,7 +7,6 @@
 package tech.ghemotoc.ui.reader
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,7 +23,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
@@ -44,25 +42,15 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** Where the Terms explain why historical documents are published. */
 private const val WHY_ADDRESS = "${GhemotocBrand.siteUrl}/legal/terms#section-16"
 
-/** A chapter title's size beside the text (28 for 20). */
-private const val TITLE_SIZE = 1.4f
-
-/** The title and the credit line. */
+/** Whose story it is and who translated it. The chapter's title is in the bar, so it isn't repeated here (board B02). */
 @Composable
-internal fun ChapterHead(chapter: ChapterAnswer, look: TextLook) {
-    Column(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp), Arrangement.spacedBy(8.dp)) {
-        val title = look.scaled(TITLE_SIZE, FontWeight.SemiBold)
-        Text(
-            titleOf(chapter),
-            Modifier.semantics { heading() },
-            // A title of two lines sits closer than running text does.
-            style = title.copy(lineHeight = title.fontSize * TITLE_LINE, color = GhemotocTokens.colors.heading),
-        )
-        Text(creditLine(chapter), style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
-    }
-}
-
-private const val TITLE_LINE = 1.25f
+internal fun ChapterCredit(chapter: ChapterAnswer) =
+    Text(
+        creditLine(chapter),
+        Modifier.padding(top = 16.dp),
+        style = MaterialTheme.typography.bodySmall,
+        color = GhemotocTokens.colors.meta,
+    )
 
 /** The note above a historical document: in full on the first chapter, one line on the others. */
 @Composable

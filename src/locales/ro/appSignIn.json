@@ -11,6 +11,10 @@
     "body_other": "Prea multe încercări greșite la rând. Încearcă din nou peste {{count}} de minute sau resetează parola acum."
   },
   "websiteOnly": "Contul acesta merge doar pe site.",
+  "company": {
+    "or": "sau",
+    "hasAccount": "Un cont folosește deja acest email. Conectează-te cu parola lui sau cu un cod primit pe email."
+  },
   "finish": {
     "heading": "Mai e puțin",
     "cancel": "Renunță"

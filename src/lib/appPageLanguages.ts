@@ -1,6 +1,6 @@
 /**
- * The languages app pages (Discover and its lists, the forums list, Contact us) are written in
- * (LANG-2; Robert, 17 Dec 2026: English is the default, other languages sit on top). English
+ * The languages app pages (Discover and its lists, the forums list, Contact us, the legal pages) are
+ * written in (LANG-2; Robert, 17 Dec 2026: English is the default, other languages sit on top). English
  * lives at the plain address ("/discover"), Romanian under "/ro" ("/ro/discover"). Only languages
  * whose interface words exist in full in the locale files have app pages of their own.
  *
@@ -31,15 +31,16 @@ export function isAppPageLanguage(language: string): language is AppPageLanguage
 
 /**
  * The app pages that exist in every app page language: Discover, a category, genre, mood (MOODS-3)
- * or tag list ("/discover/g/romance"), the forums list and Contact us.
+ * or tag list ("/discover/g/romance"), the forums list, Contact us and the legal pages (S1-E14-10).
  */
-const appPagePathPattern = /^\/(?:discover(?:\/[cgmt]\/[^/]+)?|forums|contact)\/?$/;
+const appPagePathPattern = /^\/(?:discover(?:\/[cgmt]\/[^/]+)?|forums|contact|legal\/[^/]+)\/?$/;
 
 /**
  * Says whether a plain (English) path is an app page with a copy in every app page language.
  *
  * @param path - a path without a language in front, such as "/discover/g/romance"
- * @returns true for Discover, its category, genre, mood and tag lists, the forums list and Contact us
+ * @returns true for Discover, its category, genre, mood and tag lists, the forums list, Contact us
+ *   and a legal page
  */
 export function isAppPagePath(path: string): boolean {
   return appPagePathPattern.test(path);

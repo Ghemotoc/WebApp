@@ -34,16 +34,16 @@ import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.MenuIcon
 import tech.ghemotoc.ui.components.MenuLine
+import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.resources.appStory__onShelf
 import tech.ghemotoc.ui.resources.appStory__removeFromLibrary
-import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.resources.library__button__addToLibrary
 import tech.ghemotoc.ui.resources.people__follow__followStory
 import tech.ghemotoc.ui.resources.people__follow__followingStory
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
+import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -137,7 +137,7 @@ private fun MoreButton(content: StoryPageContent, actions: StoryActions) {
     var isOpen by remember { mutableStateOf(false) }
     val close = { isOpen = false }
     Box {
-        BarButton(GhemotocIcons.More, stringResource(Res.string.appStory__moreOptions), onClick = { isOpen = true })
+        MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
             if (canFollowStory(content)) {
                 val isFollowing = content.follow?.following == true

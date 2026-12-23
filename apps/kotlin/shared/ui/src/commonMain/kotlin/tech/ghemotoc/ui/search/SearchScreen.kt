@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.Mood
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.StatusBarStrip
@@ -63,6 +64,7 @@ class SearchViewModel(backend: GhemotocBackend, notes: DeviceNotes, language: St
         signInState = backend.session.signInState,
         stories = StoryListRepository(backend.calls, language),
         search = SearchRepository(backend.calls),
+        moodList = backend.moods,
         recent = RecentSearches(notes),
     )
 
@@ -106,6 +108,7 @@ class SearchResults(
     val writers: ScreenState<Listed<FoundWriter>>,
     val suggestion: String?,
     val failedTries: Int,
+    val moods: List<Mood> = emptyList(),
 )
 
 /** Search, connected to the database. @param modifier size and padding from the frame. */
@@ -163,8 +166,9 @@ private fun currentResults(loader: SearchLoader): SearchResults? {
     val stories by loader.foundStories.state.collectAsStateWithLifecycle()
     val writers by loader.foundWriters.state.collectAsStateWithLifecycle()
     val suggestion by loader.suggestion.collectAsStateWithLifecycle()
+    val moods by loader.moods.collectAsStateWithLifecycle()
     val failedTries = rememberFailedTries(if (tab == SearchTab.Stories) stories else writers)
-    return searched?.let { SearchResults(it, tab, request, stories, writers, suggestion, failedTries) }
+    return searched?.let { SearchResults(it, tab, request, stories, writers, suggestion, failedTries, moods) }
 }
 
 /**

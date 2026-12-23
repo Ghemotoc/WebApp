@@ -98,7 +98,7 @@ describe('the answers the server sends along', () => {
     const request = pageRequest('/c/about');
 
     const waiting = startDataFor(request, { ...host, signingSecret: '' }).intoPage(builtPage());
-    await vi.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(1500);
 
     const names = Object.keys((await answersIn(await waiting))?.visitors ?? {});
     expect(names.some((name) => name.startsWith('rpc/landing_classics_count'))).toBe(true);
@@ -118,7 +118,7 @@ describe('the answers the server sends along', () => {
     expect(await nextPart()).toBe('<html><head></head><body>');
 
     const rest = nextPart();
-    await vi.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(1500);
     expect(await rest).toMatch(/^<script .*id="start-data">.*<\/script>\s*<\/body><\/html>$/);
   });
 
@@ -157,6 +157,25 @@ describe('the answers the server sends along', () => {
     expect(targetsOf('/s/a-story')).toContain('rpc/get_story_page');
     expect(targetsOf('/help/')).toContain('rpc/website_places');
     expect(targetsOf('/s/a-story/2')).toEqual([]);
+  });
+
+  it.each([
+    ['a country with members', 'RO', { popular_in: 'RO' }],
+    ['any other country', 'SE', {}],
+  ])("bring Read's Popular row for %s as the app asks for it", async (_, country, extra) => {
+    const popular: unknown[] = [];
+    vi.stubGlobal('fetch', async (address: string, options?: RequestInit) => {
+      if (address.endsWith('countries_with_members')) return Response.json(['RO', 'US']);
+      const body = typeof options?.body === 'string' ? options.body : '{}';
+      if (body.includes('"popular"')) popular.push(JSON.parse(body));
+      return Response.json([]);
+    });
+    const visitor = { ...host, cloudflareCountry: country };
+
+    await startDataFor(pageRequest('/discover'), visitor).intoPage(builtPage()).then(answersIn);
+
+    const row = { list_kind: 'popular', language: 'en', page_size: 21, page_offset: 0 };
+    expect(popular).toEqual([{ ...row, ...extra }]);
   });
 
   it("are read in the address's language, else the browser's, else English", () => {
@@ -218,10 +237,10 @@ describe('the pages that go out without the answers', () => {
       await new Promise((resolve) => setImmediate(resolve));
     };
 
-    // Step 1: the first page waits its second and goes out without answers.
+    // Step 1: the first page waits its second and a half and goes out without answers.
     const first = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
     await untilAskedMoreThan(0);
-    await vi.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(1500);
     expect((await first).status).toBe(200);
     // Step 2: the next page asks nothing.
     const asked = database.mock.calls.length;
@@ -232,7 +251,7 @@ describe('the pages that go out without the answers', () => {
     await vi.advanceTimersByTimeAsync(1_000);
     const later = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
     await untilAskedMoreThan(asked);
-    await vi.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(1500);
     await later;
     expect(database.mock.calls.length).toBeGreaterThan(asked);
   });

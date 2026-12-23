@@ -11,6 +11,10 @@
     "body_other": "Too many wrong tries in a row. Try again in {{count}} minutes, or reset the password now."
   },
   "websiteOnly": "This account works on the website only.",
+  "company": {
+    "or": "or",
+    "hasAccount": "An account already uses this email. Log in with its password, or with a code by email."
+  },
   "finish": {
     "heading": "Almost there",
     "cancel": "Cancel"
