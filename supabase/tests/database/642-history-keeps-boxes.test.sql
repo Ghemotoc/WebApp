@@ -30,9 +30,9 @@ create function pg_temp.recipe(item text, step text, picture_id text default nul
     'steps', jsonb_build_array(jsonb_build_object('text', step)),
     'picture', case when picture_id is not null then jsonb_build_object('id', picture_id, 'alt', 'The dish') end));
 $$;
--- The newest version with these words, as the caller sees it.
-create function pg_temp.version_saying(words text) returns public.chapter_revisions language sql as $$
-  select * from public.chapter_revisions where body = words order by created_at desc limit 1;
+-- The newest version with these words, as the caller sees it: only the columns a writer may read (S1-E10-32).
+create function pg_temp.version_saying(words text, out id uuid, out layout_fields jsonb) language sql as $$
+  select id, layout_fields from public.chapter_revisions where body = words order by created_at desc limit 1;
 $$;
 -- The writer's draft version now, which a save and a restore must name.
 create function pg_temp.draft_version(chapter_code text) returns integer language sql as $$
