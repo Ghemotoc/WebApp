@@ -133,7 +133,12 @@ jobs:
           # The site's name lives in one place, src/config/brand.ts, so it is read from there.
           domain=$(sed -nE "s/^ *siteDomain: '([^']+)',$/\1/p" src/config/brand.ts)
           export SITE_URL="${SITE_ORIGIN:-https://${domain:?No siteDomain found in src/config/brand.ts}}"
+          # SIZE-1 (23 Dec 2026, after the security and privacy leads' yes): the database's size, one
+          # number before the first part and after the last, so the next night's batch can be checked
+          # against the disk. Exactly this query and nothing else.
+          echo "Database size before: $(psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())')"
           bash scripts/classics/run-sql-parts.sh "$RUNNER_TEMP/classics-sql"
+          echo "Database size after: $(psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())')"
 
       # ATLAS (Robert, 12 Dec 2026): the public Story Atlases of classic plays (characters,
       # relationship map, family tree, story world, timeline). build-atlas-sql.py checks each file
