@@ -40,6 +40,8 @@ The database runs a few jobs on a timer with `pg_cron`. Each is a named job, cre
 
 The job only counts at first, because a deletion is final. Staff see the number on `/staff/data-requests`. Ask the founder once, with that number. After the yes, a migration sets `banned_content_deletion` to `"delete"` in `public.settings`. From the next night the letters leave, and the content of each account goes 30 days after its letter at the earliest. Setting it back to `"count_only"` stops new letters; a deletion already planned goes on unless staff stop it.
 
+`count-daily-metrics` runs with a 15-minute time limit (S1-E15-11). If a night fails, run `select public.count_missing_daily_metrics();` to count the missing days of the last 30 again; weekly and monthly active members and retention can only be counted on the night itself.
+
 ## See what ran
 
 The retention clean-ups also leave their own record, readable by owner and admin: `select job_name, rows_removed, ran_at from public.retention_runs order by ran_at desc limit 20;`. A night with no rows means `run-retention-jobs` didn't run.

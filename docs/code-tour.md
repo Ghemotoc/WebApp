@@ -2298,6 +2298,7 @@ Most screens draw their buttons, fields and cards with plain Tailwind classes, s
 
 ```
 pg_cron count-daily-metrics (04:07 UTC) → run_daily_metrics() → compute_daily_metrics(day)
+  (15-minute time limit; both chapter counts narrow to the chapters that matter before chapter_is_readable(); S1-E15-11)
   writers_published_by_market() · signed_up_reader_count() · return_rate_on() · chapter_reads totals
   ▼  daily_metrics (one total per day, metric and market; no user ID; 3 years)
 MarchNumbersPage → hooks/useMarchNumbers → api/marchNumbers.ts → admin_march_numbers(days)

@@ -117,3 +117,12 @@ As the founder, I want every story in this epic tested together end to end so th
 - **Legal and compliance:** minors' journeys are tested with the under-16 (`kid_14_ok`, `kid_14_waiting`) and 16 to 17 (`teen_17`) personas, so the age gate, ratings, blocks and under-18 defaults are proved across stories, not only inside each one. In March only invited adults sign up (`adults_only`, decided 17 Oct 2026, 12:44), so the minor personas are seed data that prove these protections are ready before minors are let in. The test data is the seed personas only, never real user data (CLAUDE.md, Safety while building).
 
 ---
+
+##### S1-E15-11 The nightly count finishes every night
+
+As the owner, I want the nightly count to finish however big the library grows, so that the numbers on Staff › Metrics have no gaps. Must, S, bug.
+
+- Given a library of classics, when the job counts writers published and the return rate, then only chapters that can change the number are checked, and the numbers are the same as before.
+- Given the job, when it runs, then it has a 15-minute time limit.
+- Given days with no numbers in the last 30, when the change goes live, then they are counted again; weekly and monthly active members and retention stay empty for them.
+
