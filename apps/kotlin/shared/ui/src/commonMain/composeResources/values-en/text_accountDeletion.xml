@@ -7,7 +7,7 @@
     <string name="accountDeletion__settings__deleteLabel">Delete the account</string>
     <string name="accountDeletion__settings__deleteHint">Stories, chapters and comments go with it.</string>
     <string name="accountDeletion__settings__staysLabel">What stays</string>
-    <string name="accountDeletion__settings__staysHint">Forum posts, as “Deleted account” with no profile. Reports and moderation decisions, as long as the law requires, without the profile.</string>
+    <string name="accountDeletion__settings__staysHint">Forum posts, as “Deleted account” with no profile. Reports and moderation decisions stay for 3 years after the case closes, without the profile.</string>
     <!-- %1 = count -->
     <plurals name="accountDeletion__settings__intro">
         <item quantity="one">Closes at once, deleted for good %1$s day later. Logging in before then cancels it.</item>
@@ -57,7 +57,7 @@
     <string name="accountDeletion__closing__lead">Account closed. Log in before %1$s to keep it.</string>
     <!-- %1 = date -->
     <string name="accountDeletion__closing__unusedLead">No log-in for 5 years, so the account is closed. Log in before %1$s to keep it.</string>
-    <string name="accountDeletion__closing__notes__daysText">Then everything is deleted for good.</string>
+    <string name="accountDeletion__closing__notes__daysText">Then the account is deleted for good.</string>
     <string name="accountDeletion__closing__notes__mindTitle">Changed the mind?</string>
     <string name="accountDeletion__closing__notes__mindText">Keep the account: nothing is lost.</string>
     <!-- %1 = count -->

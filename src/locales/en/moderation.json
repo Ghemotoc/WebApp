@@ -307,10 +307,10 @@
     "heading": "Safeguarding",
     "steps": {
       "risk": "Read the reports and the content. Is anyone at risk right now?",
-      "emergency": "If a life is at risk, call 112 first, then carry on here.",
+      "emergency": "If a life is at risk, call 112 first and say which country the person is in. Then carry on here.",
       "contacts": "Give the person the helpline below in your message, in their language.",
       "evidence": "Build the evidence pack if the police or a helpline will need it.",
-      "refer": "Report a sexual image of a child to the police the same day: “Report to the police today” below says how. Log every referral to an authority, with their reference.",
+      "refer": "Report a sexual image of a child the same day to the police of the country concerned. If the country is unclear, call the Swedish police on 114 14. The steps are below, under “Report to the police today”. Log every referral to an authority, with their reference.",
       "decide": "Decide the case. The decision and the statement of reasons follow the usual rules."
     },
     "contactsHeading": "Support contacts for the person ({{country}})",

@@ -56,7 +56,7 @@
     <string name="account__settings__legalText">Terms, Privacy notice and Community guidelines, with earlier versions.</string>
     <string name="account__settings__legalLink">Open the Legal centre</string>
     <string name="account__settings__noHandle">Choose a username first.</string>
-    <string name="account__settings__contactLink">Contact and company details</string>
+    <string name="account__settings__contactLink">Contact and legal details</string>
     <string name="account__settings__contactUsLink">Contact us</string>
     <string name="account__settings__groupsLabel">Settings sections</string>
     <string name="account__settings__myReportsLink">Reports sent</string>

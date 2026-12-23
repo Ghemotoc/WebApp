@@ -1,11 +1,12 @@
 /**
  * ClassicsSteps: "How a classic gets here" on the Classics page (NEWLOOK-4e; board A18
  * `.steps3.clsteps`): the lilac box with the heading and three numbered steps (found in a public
- * source, checked word for word, credited), centred. Unlike the landing's "Start in 3 steps"
- * (LandingSteps), it has no button. The hero's "How classics are chosen and checked" jumps here.
+ * source, set for reading, credited), centred. Unlike the landing's "Start in 3 steps"
+ * (LandingSteps), it has no button. The hero's "How classics are chosen" jumps here.
  * The words say what the classics rules are (docs/decisions.md: author died 1955 or earlier,
- * published before 1931; word-for-word check against the source; source and licence credited;
- * hidden in some countries), so they change only with those rules.
+ * published before 1931; source and licence credited; hidden in some countries), so they change
+ * only with those rules. They don't say that every word was checked: the check of every live
+ * classic has not been done yet (S1-E11-88).
  * Who shows it: ClassicsPage. What it calls: nothing outside this file.
  */
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';

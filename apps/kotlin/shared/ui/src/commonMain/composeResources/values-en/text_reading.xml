@@ -478,7 +478,7 @@
     <!-- %1 = chapter, %2 = title, %3 = site -->
     <string name="reading__storyFooter__siteReader">Read %1$s of %2$s free online on %3$s. Change the text size or switch to night mode, comment on any paragraph and continue from the same spot next time.</string>
     <!-- %1 = title, %2 = writer, %3 = site -->
-    <string name="reading__storyFooter__siteClassic">Read %1$s by %2$s free online on %3$s: the full text, with no download. Every classic is matched word for word to its source, named with its licence on the book's page.</string>
+    <string name="reading__storyFooter__siteClassic">Read %1$s by %2$s free online on %3$s: the full text, with no download. The source and license are named on the book's page.</string>
     <string name="reading__storyFooter__matureReaders">For mature readers</string>
     <!-- %1 = title, %2 = writer -->
     <string name="reading__storyFooter__credit">%1$s by %2$s</string>

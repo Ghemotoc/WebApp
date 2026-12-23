@@ -9,6 +9,6 @@
     <!-- %1 = term -->
     <string name="appSearch__searchFor">Caută „%1$s”</string>
     <string name="appSearch__kinds">Feluri de scrieri</string>
-    <string name="appSearch__classicsNote">Gratuite. Opere din domeniul public, verificate cuvânt cu cuvânt după sursele lor.</string>
+    <string name="appSearch__classicsNote">Gratuite. Opere din domeniul public, fiecare cu sursa indicată.</string>
     <string name="appSearch__everyClassic">Toate operele clasice</string>
 </resources>

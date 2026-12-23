@@ -143,7 +143,7 @@
     "settingsHeading": "Language",
     "settingsIntro": "Buttons, menus and emails. Applies on every device.",
     "settingsLegend": "Interface language",
-    "settingsNote": "Logged out, the site opens in the country’s language: Romanian in Romania and Moldova, English elsewhere. Each story keeps the language its writer picked.",
+    "settingsNote": "On a first visit, the site opens in the browser’s language, or in English if the site doesn’t have that language. Each story keeps the language its writer picked.",
     "readingHeading": "Reading languages",
     "readingIntro": "Read and genre pages show stories in these languages. None chosen: {{interface}} and English.",
     "readingIntroEnglish": "Read and genre pages show stories in these languages. None chosen: English.",

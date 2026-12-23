@@ -249,8 +249,8 @@
     "title_few": "{{formatted}} books, free and complete",
     "title_other": "{{formatted}} books, free and complete",
     "titleNoCount": "Books free and complete",
-    "lead": "Free to read in full. Every word checked against its source, with source and licence named.",
-    "howLink": "How classics are chosen and checked",
+    "lead": "Free to read in full, with the source and license named on every one.",
+    "howLink": "How classics are chosen",
     "passageLabel": "A passage from the classics",
     "readFromHere": "Read from here",
     "readFromHereLabel": "Read from here: {{title}}",
@@ -277,12 +277,12 @@
         "body": "Wikisource, Project Gutenberg or a national library; the writer died in 1955 or earlier and the book came out before 1931."
       },
       "checked": {
-        "title": "Checked word for word",
-        "body": "Every line against the source. Only the layout changes."
+        "title": "Set for reading",
+        "body": "The text comes from that source. Only the layout changes."
       },
       "credited": {
         "title": "Credited",
-        "body": "Source and licence linked on each book. A few are hidden where copyright still applies."
+        "body": "Source and license linked on each book. A few are hidden where copyright still applies."
       }
     },
     "endTitle": "That’s every shelf",

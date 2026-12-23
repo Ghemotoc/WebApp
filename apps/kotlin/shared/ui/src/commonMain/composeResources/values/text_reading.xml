@@ -478,7 +478,7 @@
     <!-- %1 = chapter, %2 = title, %3 = site -->
     <string name="reading__storyFooter__siteReader">Citește %1$s din %2$s gratuit online pe %3$s. Schimbă mărimea textului sau trece pe modul de noapte, comentează orice paragraf și continuă data viitoare din același loc.</string>
     <!-- %1 = title, %2 = writer, %3 = site -->
-    <string name="reading__storyFooter__siteClassic">Citește %1$s de %2$s gratuit online pe %3$s: textul complet, fără descărcare. Fiecare clasic este verificat cuvânt cu cuvânt după sursă, numită împreună cu licența pe pagina cărții.</string>
+    <string name="reading__storyFooter__siteClassic">Citește %1$s de %2$s gratuit online pe %3$s: textul complet, fără descărcare. Sursa și licența sunt indicate pe pagina cărții.</string>
     <string name="reading__storyFooter__matureReaders">Pentru cititori maturi</string>
     <!-- %1 = title, %2 = writer -->
     <string name="reading__storyFooter__credit">%1$s de %2$s</string>

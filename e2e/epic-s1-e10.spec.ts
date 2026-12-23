@@ -103,7 +103,7 @@ test.describe('epic S1-E10 journeys', () => {
     const writerPage = await openAs(browser, 'adult_writer', '/legal/contact');
     await expect(writerPage.getByText(/Account suspended until/)).toBeVisible();
     await expect(
-      writerPage.getByRole('heading', { name: 'Contact and company details', level: 2 }),
+      writerPage.getByRole('heading', { name: 'Contact and legal details', level: 2 }),
     ).toBeVisible();
 
     // Step 4: the moderator pauses kid_14_waiting's reporting; their next report is refused.

@@ -307,10 +307,10 @@
     "heading": "Protecția copilului",
     "steps": {
       "risk": "Citește raportările și conținutul. Este cineva în pericol chiar acum?",
-      "emergency": "Dacă o viață este în pericol, sună întâi la 112, apoi continuă aici.",
+      "emergency": "Dacă o viață este în pericol, sună întâi la 112 și spune în ce țară e persoana. Apoi continuă aici.",
       "contacts": "Dă-i persoanei linia de ajutor de mai jos în mesajul tău, în limba ei.",
       "evidence": "Pregătește pachetul de probe dacă poliția sau o linie de ajutor va avea nevoie de el.",
-      "refer": "O imagine sexuală cu un copil se sesizează la poliție în aceeași zi: „Sesizează poliția azi” de mai jos spune cum. Notează fiecare sesizare către o autoritate, cu referința ei.",
+      "refer": "O imagine sexuală cu un copil se sesizează în aceeași zi la poliția din țara în cauză. Dacă țara nu e clară, sună la poliția suedeză, 114 14. Pașii sunt mai jos, la „Sesizează poliția azi”. Notează fiecare sesizare către o autoritate, cu referința ei.",
       "decide": "Decide cazul. Decizia și motivarea urmează regulile obișnuite."
     },
     "contactsHeading": "Contacte de sprijin pentru persoană ({{country}})",
@@ -497,7 +497,7 @@
       "public_note": "Notă publică",
       "reporting_pause": "Raportări oprite",
       "rating_raised": "Clasificare ridicată",
-      "ai_label_added": "Etichetă IA adăugată",
+      "ai_label_added": "Etichetă AI adăugată",
       "title_hidden": "Titlu ascuns",
       "cover_hidden": "Copertă ascunsă",
       "contest_disqualified": "Înscriere descalificată din concurs"
