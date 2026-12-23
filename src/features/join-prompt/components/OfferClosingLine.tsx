@@ -1,6 +1,6 @@
 /**
  * OfferClosingLine: the early-member offer line above the last Join free of a page, for visitors
- * ("Join by 31 January: Pro free for 12 months once plans open."; LANDING-FIX-1a, boards A02,
+ * ("Join by 31 January 2027: Pro free for 12 months once plans open."; LANDING-FIX-1a, boards A02,
  * A10d and A10f, Robert approved 14 Dec 2026, 09:15 UTC).
  *
  * It shows the same staff-written line as the offer banner, so it ends on the same day and staff

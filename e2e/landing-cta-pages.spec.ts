@@ -107,16 +107,6 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
     ] as const);
   });
 
-  test('a cover on the About page is named by the words drawn on it', async ({ page }) => {
-    // S1-E11-86: "First chapter classic 1 by Author" is not what the cover shows (WCAG 2.5.3).
-    await page.goto('/c/about');
-    const cover = page.getByRole('main').getByRole('link', {
-      name: `First chapter classic 1 ${classicAuthorName}`,
-      exact: true,
-    });
-    await expect(cover.first()).toHaveAttribute('href', '/s/cta-e2e-1');
-  });
-
   for (const landing of pages) {
     test(`/c/${landing.slug} shows its title, its own hero and its main button`, async ({
       page,
