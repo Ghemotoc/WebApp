@@ -8,6 +8,7 @@ package tech.ghemotoc.ui.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,6 +48,9 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** From this text size the words need the card's whole width, so they move under the cover. */
 private const val STACKED_FONT_SCALE = 1.5f
 
+/** Narrower than this, the words beside the cover would be a few letters a line; they go under it. */
+private val SideBySideWidth = 270.dp
+
 /**
  * The card.
  *
@@ -71,15 +75,18 @@ fun ContinueReadingCard(
         // they don't hear the same action twice.
         .pointerInput(Unit) { detectTapGestures { currentOpenChapter() } }
         .padding(16.dp)
-    if (LocalDensity.current.fontScale >= STACKED_FONT_SCALE) {
-        Column(card, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            CardCover(story)
-            CardWords(story, target, onContinue = openChapter)
-        }
-    } else {
-        Row(card, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            CardCover(story)
-            CardWords(story, target, onContinue = openChapter, Modifier.weight(1f))
+    val hasLargeText = LocalDensity.current.fontScale >= STACKED_FONT_SCALE
+    BoxWithConstraints(card) {
+        if (hasLargeText || maxWidth < SideBySideWidth) {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                CardCover(story)
+                CardWords(story, target, onContinue = openChapter)
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                CardCover(story)
+                CardWords(story, target, onContinue = openChapter, Modifier.weight(1f))
+            }
         }
     }
 }

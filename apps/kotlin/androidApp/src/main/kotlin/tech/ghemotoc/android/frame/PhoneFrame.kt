@@ -6,7 +6,8 @@
  * screen, with LocalAppNavigator set to this frame's back stack (NavHostAppNavigator).
  *
  * How it behaves (Material 3 and the canvas):
- *   - Four tabs at the bottom: Home, Library, Write, Profile (TopLevelDestination).
+ *   - Four tabs: Home, Library, Write, Profile (TopLevelDestination). At the bottom on a phone; in
+ *     a menu at the side on a tablet or an open foldable, by the window's size (APPS-HUB-7).
  *   - Each tab keeps its own history: leaving a tab and coming back shows the screen left open.
  *   - Tapping the open tab goes back to its first screen.
  *   - A screen a shared screen opens (story, chapter, writer, settings) joins the open tab's history.
@@ -19,14 +20,22 @@
  */
 package tech.ghemotoc.android.frame
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +43,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -45,14 +56,20 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import tech.ghemotoc.ui.components.hasSideMenu
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.RouteScreen
 import tech.ghemotoc.ui.navigation.TabRoot
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.theme.GhemotocRadii
+
+/** The gap at the end and the foot of the page's panel beside the side menu (the tablet boards). */
+private val PanelGap = 16.dp
 
 /**
- * The whole Android phone app: bottom bar plus the screen of the open tab.
+ * The whole Android app: the tabs plus the screen of the open one.
  *
  * @param navController the back stack; tests and previews may pass their own.
  */
@@ -64,27 +81,33 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
     val openTab = tabForScreen(screenRoute)
     val appNavigator = remember(navController) { NavHostAppNavigator(navController) }
 
+    val showsTabs = showsBottomBar(screenRoute, backStackEntry?.arguments?.getString(ROUTE_KEY_ARGUMENT))
+    val showsSideMenu = showsTabs && hasSideMenu(windowSize())
+    val onTabTapped: (TopLevelDestination) -> Unit = { tapped -> navController.openTab(tapped, openTab) }
+
     // Step 2: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
     // the system bars themselves in the lilac bar colour (APPS-ANDROID-3).
     SystemBarBackdrop {
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
-            bottomBar = {
-                if (showsBottomBar(screenRoute, backStackEntry?.arguments?.getString(ROUTE_KEY_ARGUMENT))) {
-                    PhoneBottomBar(openTab = openTab, onTabTapped = { tapped -> navController.openTab(tapped, openTab) })
-                }
-            },
+            // Beside the side menu the page is a panel on the bars' lilac.
+            containerColor = if (showsSideMenu) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.background,
+            bottomBar = { if (showsTabs && !showsSideMenu) PhoneBottomBar(openTab, onTabTapped) },
         ) { innerPadding ->
             // Step 3: the screens, with the space the bars leave and those insets marked as used.
             // Shared screens open others through LocalAppNavigator, never through Android directly.
             CompositionLocalProvider(LocalAppNavigator provides appNavigator) {
-                NavHost(
-                    navController = navController,
-                    startDestination = TopLevelDestination.start.route,
-                    modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
-                ) {
-                    TopLevelDestination.entries.forEach { destination -> tabGraph(destination) }
+                Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
+                    if (showsSideMenu) SideMenu(openTab, onTabTapped)
+                    // Always at this place in the tree, so opening a foldable keeps every screen.
+                    NavHost(
+                        navController = navController,
+                        startDestination = TopLevelDestination.start.route,
+                        modifier = Modifier.weight(1f).fillMaxHeight().panel(showsSideMenu),
+                    ) {
+                        TopLevelDestination.entries.forEach { destination -> tabGraph(destination) }
+                    }
                 }
             }
         }
@@ -114,6 +137,36 @@ private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevel
                 // One line, as Material 3 asks: with very large text a long name ("Bibliotecă")
                 // ends in "…" instead of pushing the bar taller. TalkBack still reads the whole
                 // name, because the item takes its accessible name from the full text.
+                label = { Text(tabLabel(destination), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            )
+        }
+    }
+}
+
+/** The page's rounded panel beside the side menu; on a phone the page fills the screen. */
+private fun Modifier.panel(isBesideMenu: Boolean): Modifier =
+    if (isBesideMenu) padding(end = PanelGap, bottom = PanelGap).clip(RoundedCornerShape(GhemotocRadii.dialog)) else this
+
+/**
+ * The same tabs in Material 3's navigation rail, for a tablet or an open foldable. It scrolls when
+ * large text makes the items taller than the window.
+ *
+ * @param openTab the tab shown as selected, or null on a screen outside the tabs.
+ * @param onTabTapped called with the tab the member tapped.
+ */
+@Composable
+private fun SideMenu(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestination) -> Unit) {
+    // The Scaffold has already kept everything clear of the system bars.
+    NavigationRail(
+        modifier = Modifier.fillMaxHeight().verticalScroll(rememberScrollState()),
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        windowInsets = WindowInsets(0, 0, 0, 0),
+    ) {
+        TopLevelDestination.entries.forEach { destination ->
+            NavigationRailItem(
+                selected = destination == openTab,
+                onClick = { onTabTapped(destination) },
+                icon = { TabIcon(destination) },
                 label = { Text(tabLabel(destination), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }

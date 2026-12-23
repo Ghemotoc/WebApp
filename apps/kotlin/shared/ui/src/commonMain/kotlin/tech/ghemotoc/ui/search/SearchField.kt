@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.plainBarColour
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
@@ -59,7 +60,7 @@ internal fun SearchBar(typed: String, isTooShort: Boolean, actions: SearchFieldA
     Box(
         Modifier
             .fillMaxWidth()
-            .background(GhemotocTokens.colors.navGlass)
+            .background(plainBarColour())
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {

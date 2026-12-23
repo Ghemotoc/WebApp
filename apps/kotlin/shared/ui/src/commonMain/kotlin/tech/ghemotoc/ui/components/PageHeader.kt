@@ -46,7 +46,7 @@ fun StatusBarStrip() {
 }
 
 /**
- * The page's title on the lilac band; screen readers can jump to it.
+ * The page's title on the lilac band (white on a wide window); screen readers can jump to it.
  *
  * @param title the page's name.
  * @param action a button beside the title, such as Library's New shelf.
@@ -61,7 +61,7 @@ fun PageTitle(
     Column(
         Modifier
             .fillMaxWidth()
-            .background(GhemotocTokens.colors.navGlass)
+            .background(plainBarColour())
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
     ) {
         if (buttons != null) {

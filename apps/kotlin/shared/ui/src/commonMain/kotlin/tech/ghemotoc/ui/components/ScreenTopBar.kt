@@ -44,14 +44,15 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  *
  * @param title the screen's name, or null when the page below starts with it.
  * @param subtitle a small line under the title, such as the story it belongs to.
- * @param background the bar's colour; the lilac of the status bar unless the page has its own.
+ * @param background the bar's colour; the lilac of the status bar (white on a wide one) unless the
+ *   page has its own.
  * @param buttons icon buttons at the end of the bar.
  */
 @Composable
 fun ScreenTopBar(
     title: String? = null,
     subtitle: String? = null,
-    background: Color = GhemotocTokens.colors.navGlass,
+    background: Color = plainBarColour(),
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
     val drawsBack = LocalDrawsBackButton.current

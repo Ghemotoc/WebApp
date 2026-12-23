@@ -37,6 +37,7 @@ import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.inbox.InboxButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__fromFollowed
@@ -66,6 +67,10 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** The page for [state], always under its [title], so the title never jumps while content loads. */
 @Composable
 internal fun HomeList(state: ScreenState<HomeContent>, title: String, inboxCount: Int?, actions: HomeActions) {
+    val member = (state as? ScreenState.Ready)?.value as? HomeContent.Member
+    if (member?.continueReading != null && member.newChapters.isNotEmpty()) {
+        return MemberHome(member, member.continueReading, title, inboxCount, actions)
+    }
     val failedTries = rememberFailedTries(state)
     LazyColumn(Modifier.fillMaxSize()) {
         item(key = "title") { HomeTitle(title, inboxCount, actions) }
@@ -100,7 +105,23 @@ private fun HomeTitle(title: String, inboxCount: Int?, actions: HomeActions) {
     }
 }
 
-/** A member's sections: the card, then new chapters or, with none, trending stories. */
+/** The card and the new chapters: one under the other, or side by side on a wide window. */
+@Composable
+private fun MemberHome(
+    content: HomeContent.Member,
+    reading: ContinueReadingAnswer,
+    title: String,
+    inboxCount: Int?,
+    actions: HomeActions,
+) = TwoColumnPage(
+    head = {
+        item(key = "title") { HomeTitle(title, inboxCount, actions) }
+        item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
+    },
+    rest = { newChapters(content.newChapters, actions) },
+)
+
+/** A member's sections when one half is missing: the card or new chapters or, with none, trending stories. */
 private fun LazyListScope.memberSections(content: HomeContent.Member, actions: HomeActions) {
     if (content.continueReading != null) {
         item(key = "continue") {
@@ -109,10 +130,15 @@ private fun LazyListScope.memberSections(content: HomeContent.Member, actions: H
     }
     if (content.newChapters.isEmpty()) {
         content.trending?.let { trendingSection(it, actions) }
-        return
+    } else {
+        newChapters(content.newChapters, actions)
     }
+}
+
+/** The newest chapters of followed writers and stories. */
+private fun LazyListScope.newChapters(stories: List<StoryCardAnswer>, actions: HomeActions) {
     item(key = "new-heading") { NewChaptersHeading() }
-    items(content.newChapters, key = { it.id }) { story ->
+    items(stories, key = { it.id }) { story ->
         PageSection(top = 0) {
             StoryRow(story, meta = newChapterLine(story), onOpen = { actions.openStory(story.slug) })
         }

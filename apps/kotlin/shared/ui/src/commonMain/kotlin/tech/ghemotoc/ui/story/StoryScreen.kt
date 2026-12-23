@@ -33,10 +33,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
-import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.TwoColumnPage
+import tech.ghemotoc.ui.components.headBarColour
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__newestChapters
 import tech.ghemotoc.ui.resources.appStory__newestPoems
@@ -65,7 +66,7 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
         storySlug,
         modifier,
         bar = { content, actions ->
-            ScreenTopBar(background = GhemotocTokens.colors.cardSky) {
+            ScreenTopBar(background = headBarColour(GhemotocTokens.colors.cardSky)) {
                 if (content != null) StoryMenuButtons(content, actions)
             }
         },
@@ -78,14 +79,18 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
     val story = content.story
-    LazyColumn(Modifier.fillMaxSize()) {
-        item(key = "hero") { StoryHero(story, actions.openWriter) }
-        if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
-        item(key = "buttons") { PageSection { StoryButtons(content, actions) } }
-        item(key = "about") { PageSection(top = 8) { AboutRow(story, onOpen = actions.openAbout) } }
-        newestChapters(story, actions)
-        item(key = "foot") { PageFoot() }
-    }
+    TwoColumnPage(
+        headColour = GhemotocTokens.colors.cardSky,
+        head = {
+            item(key = "hero") { StoryHero(story, actions.openWriter) }
+            if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
+            item(key = "buttons") { PageSection { StoryButtons(content, actions) } }
+        },
+        rest = {
+            item(key = "about") { PageSection(top = 8) { AboutRow(story, onOpen = actions.openAbout) } }
+            newestChapters(story, actions)
+        },
+    )
 }
 
 /** The newest chapters, or nothing before the first one is out. */

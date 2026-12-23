@@ -6,12 +6,10 @@
 package tech.ghemotoc.ui.writer
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -28,9 +26,9 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__activity__publicBookshelves
 import tech.ghemotoc.ui.resources.people__bookshelves__publicHeading
@@ -83,23 +81,30 @@ internal fun WriterUnavailable() =
 /** The page of a writer who is there. */
 @Composable
 internal fun WriterPage(content: WriterContent, actions: WriterActions) {
-    LazyColumn(Modifier.fillMaxSize()) {
-        item(key = "head") { WriterHead(content) }
-        if (content.profile.iBlocked) {
-            item(key = "blocked") { BlockedPart(content.profile, actions.unblock) }
-        } else {
-            openProfile(content, actions)
-        }
-        item(key = "foot") { PageFoot() }
-    }
+    val profile = content.profile
+    TwoColumnPage(
+        headColour = GhemotocTokens.colors.cardPink,
+        head = {
+            item(key = "head") { WriterHead(content) }
+            if (content.canFollow) {
+                item(key = "follow") {
+                    PageSection { FollowButton(content.follow.following, profile.displayName, actions.follow) }
+                }
+            }
+        },
+        rest = {
+            if (profile.iBlocked) {
+                item(key = "blocked") { BlockedPart(profile, actions.unblock) }
+            } else {
+                openProfile(content, actions)
+            }
+        },
+    )
 }
 
-/** Follow, the stories and the way to the bookshelves. */
+/** The stories and the way to the bookshelves. */
 private fun LazyListScope.openProfile(content: WriterContent, actions: WriterActions) {
     val profile = content.profile
-    if (content.canFollow) {
-        item(key = "follow") { PageSection { FollowButton(content.follow.following, profile.displayName, actions.follow) } }
-    }
     if (profile.isLimited) {
         item(key = "limited") { PageSection { BodyLine(stringResource(Res.string.people__profile__limitedNote, profile.displayName)) } }
     }
