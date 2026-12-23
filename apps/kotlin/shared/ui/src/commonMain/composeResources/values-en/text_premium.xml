@@ -42,12 +42,8 @@
     <string name="premium__plan__rows__shelves__free">3, ten books each</string>
     <string name="premium__plan__rows__shelves__pro">10</string>
     <string name="premium__plan__rows__shelves__premium">No limit</string>
-    <string name="premium__plan__rows__single__label">Reader or Writer</string>
-    <string name="premium__plan__rows__single__free">–</string>
-    <string name="premium__plan__rows__single__pro">€5.99 a month or €59 a year</string>
-    <string name="premium__plan__rows__single__premium">€9.99 a month or €99 a year</string>
-    <string name="premium__plan__rows__both__label">Reader and Writer</string>
-    <string name="premium__plan__rows__both__free">–</string>
-    <string name="premium__plan__rows__both__pro">€9.99 a month or €99 a year</string>
-    <string name="premium__plan__rows__both__premium">€14.99 a month or €149.99 a year</string>
+    <string name="premium__plan__rows__price__label">Price</string>
+    <string name="premium__plan__rows__price__free">–</string>
+    <string name="premium__plan__rows__price__pro">€8.49 a month or €84.99 a year</string>
+    <string name="premium__plan__rows__price__premium">€12.49 a month or €124.99 a year</string>
 </resources>

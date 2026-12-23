@@ -97,6 +97,21 @@ export async function listTeachers(client: AppSupabaseClient): Promise<Teacher[]
 }
 
 /**
+ * The proof's file name; the database logs the opening first. Storage lets this staff member read
+ * or delete the file for the next five minutes only (S1-E2-25).
+ *
+ * @param client - the shared Supabase client
+ * @param checkId - the request
+ * @returns the file's name in the bucket
+ * Errors: throws TeacherCheckError with the reason.
+ */
+async function proofNameOf(client: AppSupabaseClient, checkId: string): Promise<string> {
+  const { data, error } = await client.rpc('admin_open_teacher_proof', { check_id: checkId });
+  if (error !== null) throw new TeacherCheckError(failureFromCode(error.code));
+  return data;
+}
+
+/**
  * Opens a proof: logs it, then asks Storage for a short signed address.
  *
  * @param client - the shared Supabase client
@@ -108,13 +123,12 @@ export async function openTeacherProof(
   client: AppSupabaseClient,
   checkId: string,
 ): Promise<{ path: string; url: string }> {
-  const opened = await client.rpc('admin_open_teacher_proof', { check_id: checkId });
-  if (opened.error !== null) throw new TeacherCheckError(failureFromCode(opened.error.code));
+  const path = await proofNameOf(client, checkId);
   const signed = await client.storage
     .from('teacher-proofs')
-    .createSignedUrl(opened.data, proofAddressSeconds);
+    .createSignedUrl(path, proofAddressSeconds);
   if (signed.error !== null) throw new TeacherCheckError('unreachable');
-  return { path: opened.data, url: signed.data.signedUrl };
+  return { path, url: signed.data.signedUrl };
 }
 
 /** A decision on one request. */
@@ -137,9 +151,12 @@ export async function decideTeacherCheck(
   client: AppSupabaseClient,
   change: TeacherDecisionChange,
 ): Promise<void> {
-  // Step 1: the proof goes first (criterion 6); the database checks it is gone.
+  // Step 1: the proof goes first (criterion 6); the database checks it is gone. Storage deletes
+  // only a file this person may read right now, so it is logged once more: the decision may come
+  // long after the proof was opened (S1-E2-25).
   if (change.proofPath !== null) {
-    const removed = await client.storage.from('teacher-proofs').remove([change.proofPath]);
+    const proofName = await proofNameOf(client, change.checkId);
+    const removed = await client.storage.from('teacher-proofs').remove([proofName]);
     if (removed.error !== null) throw new TeacherCheckError('unreachable');
   }
   // Step 2: the decision, the audit log and the person's notification, in one call.

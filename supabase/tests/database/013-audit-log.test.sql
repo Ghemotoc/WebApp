@@ -1,22 +1,31 @@
 -- Database tests for the append-only audit log (story S1-E1-02; architecture 1.6, B03).
 -- Policy covered: audit_log_select_admin (allowed and denied, CLAUDE.md rule 1).
--- Also proves: only staff can write through log_staff_action(), and nobody, the table's owner
--- included, can change, delete or empty the log.
+-- Also proves: only the database's own functions write to the log, and only for staff
+-- (S1-E2-25), and nobody, the table's owner included, can change, delete or empty the log.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(9);
+select plan(10);
 
--- A moderator (staff) records an action.
+-- A moderator (staff) can't write to the log directly; a function of the database, which runs
+-- with its owner's rights, writes it for them.
 set local role authenticated;
 set local request.jwt.claims to '{"sub": "00000000-0000-4000-8000-000000000010", "role": "authenticated"}';
+select throws_ok(
+  $$ select public.log_staff_action('profile.viewed', 'profiles') $$,
+  '42501',
+  'permission denied for function log_staff_action',
+  'staff can''t call log_staff_action() themselves'
+);
+reset role;
 select lives_ok(
   $$ select public.log_staff_action(
        'profile.viewed', 'profiles', '00000000-0000-4000-8000-000000000001',
        '00000000-0000-4000-8000-000000000001', 'test reason') $$,
-  'a staff member writes to the audit log through log_staff_action()'
+  'a database function writes to the audit log for a staff member'
 );
+set local role authenticated;
 
 -- A moderator is not owner or admin, so cannot read the log back.
 select is_empty(
@@ -26,12 +35,14 @@ select is_empty(
 
 -- A member without a staff role cannot write.
 set local request.jwt.claims to '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+reset role;
 select throws_ok(
   $$ select public.log_staff_action('profile.viewed', 'profiles') $$,
   '42501',
   'Only staff can write to the audit log.',
-  'a member without a staff role cannot write to the audit log'
+  'nothing is written for a member without a staff role'
 );
+set local role authenticated;
 select throws_ok(
   $$ insert into public.audit_log (user_id, action, target_type)
      values ('00000000-0000-4000-8000-000000000001', 'fake', 'profiles') $$,

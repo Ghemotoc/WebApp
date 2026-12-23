@@ -455,6 +455,7 @@
     "ratingUnderSixteen": "Writers under 16 can pick All ages or 13+.",
     "ratingUnderEighteen": "Writers under 18 can pick All ages, 13+ or 16+.",
     "adultNeeds18": "18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating, or keep the story private.",
+    "adultClosed": "Only you can see this story now.",
     "guide": {
       "all_ages": {
         "who": "For everyone, children included: written like a children’s book",

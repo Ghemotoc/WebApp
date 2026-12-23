@@ -13,8 +13,10 @@
  * when the address names it.
  * Drafting notes stay off the page (AUDIT-1, Robert, 28 Nov 2026: "internal notes in public text,
  * hide them now; the lawyer review is separate"): no "Proposed section" or "After the invited test"
- * label, no "draft for lawyer review" on the fold, and a note without the two parts (the drafts'
+ * label, no "draft for lawyer review" on the fold, and a note without a number (the drafts'
  * "Proposed additional sections" introduction) isn't shown.
+ * A numbered section short enough to need no summary (Terms 1.0, section 13; Community guidelines
+ * 1.0, section 5) shows its whole text at once, without a fold (LEGAL-PLAIN-1, 23 Dec 2026).
  * Who uses it: LegalDocumentView, once per section.
  */
 import { useEffect, useId, useRef } from 'react';
@@ -48,6 +50,40 @@ function LegalShortBox({ section, textLanguage }: LegalSectionCardProps) {
       <p className="m-0 eyebrow">{t('shortVersion')}</p>
       <LegalMarkdown markdown={section.shortMarkdown} language={textLanguage} />
     </div>
+  );
+}
+
+/**
+ * The full text, folded under a small quiet "Full text" button with a chevron.
+ *
+ * @param props.isOpen - true when the address names the section, so it opens by itself
+ * @returns the fold
+ */
+function LegalFullTextFold({
+  section,
+  textLanguage,
+  isOpen,
+}: LegalSectionCardProps & { isOpen: boolean }) {
+  const { t } = useTranslation('legal');
+  return (
+    <details open={isOpen || undefined} className="group flex flex-col">
+      <summary
+        className={buttonClassName(
+          { variant: 'secondary', size: 'small' },
+          'w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden',
+        )}
+      >
+        {t('fullText')}
+        {/* The chevron turns when the text is open. */}
+        <ChevronDownIcon
+          size={18}
+          className="transition-transform group-open:rotate-180 motion-reduce:transition-none"
+        />
+      </summary>
+      <div className="pt-4">
+        <LegalMarkdown markdown={section.fullMarkdown} language={textLanguage} />
+      </div>
+    </details>
   );
 }
 
@@ -86,12 +122,12 @@ function numberedTitle(section: LegalSection): string {
  *   drafting note
  */
 export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProps) {
-  const { t } = useTranslation('legal');
   const titleId = useId();
   const anchor = section.number === null ? null : `section-${section.number}`;
   const { sectionRef, isNamed } = useScrollWhenNamed(anchor);
-  // A note between sections is a drafting note (AUDIT-1): it stays off the page.
-  if (section.shortMarkdown === '') return null;
+  // A note between sections, without a number, is a drafting note (AUDIT-1): it stays off the page.
+  if (section.number === null) return null;
+  const hasShortVersion = section.shortMarkdown !== '';
 
   return (
     <section
@@ -108,26 +144,16 @@ export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProp
       >
         {numberedTitle(section)}
       </h3>
-      {/* Step 2: the short version first, then the full text folded under the quiet button. */}
-      <LegalShortBox section={section} textLanguage={textLanguage} />
-      <details open={isNamed || undefined} className="group flex flex-col">
-        <summary
-          className={buttonClassName(
-            { variant: 'secondary', size: 'small' },
-            'w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden',
-          )}
-        >
-          {t('fullText')}
-          {/* The chevron turns when the text is open. */}
-          <ChevronDownIcon
-            size={18}
-            className="transition-transform group-open:rotate-180 motion-reduce:transition-none"
-          />
-        </summary>
-        <div className="pt-4">
-          <LegalMarkdown markdown={section.fullMarkdown} language={textLanguage} />
-        </div>
-      </details>
+      {/* Step 2: the short version first, then the full text folded under the quiet button; a
+          section without a short version shows its text straight away. */}
+      {hasShortVersion ? (
+        <>
+          <LegalShortBox section={section} textLanguage={textLanguage} />
+          <LegalFullTextFold section={section} textLanguage={textLanguage} isOpen={isNamed} />
+        </>
+      ) : (
+        <LegalMarkdown markdown={section.fullMarkdown} language={textLanguage} />
+      )}
     </section>
   );
 }

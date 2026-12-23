@@ -103,6 +103,13 @@ describe('app database Kotlin', () => {
     );
   });
 
+  it('lets every column a function returns be null, because Postgres never promises more', () => {
+    expect(functions).toContain(
+      '@SerialName("report_reference") val reportReference: String? = null,',
+    );
+    expect(functions).toContain('@SerialName("phone_number") val phoneNumber: String? = null,');
+  });
+
   it('leaves staff columns out of rows and staff functions out altogether', () => {
     expect(tables).toContain('data class ProfilesRow(');
     expect(tables).not.toMatch(/SerialName\("[^"]*staff[^"]*"\)/);

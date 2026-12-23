@@ -7715,6 +7715,31 @@ export type Database = {
           },
         ];
       };
+      public_form_sends: {
+        Row: {
+          address_key: string;
+          created_at: string;
+          form_name: string;
+          id: string;
+          sender_key: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          address_key: string;
+          created_at?: string;
+          form_name: string;
+          id?: string;
+          sender_key?: string | null;
+        };
+        Update: {
+          address_key?: string;
+          created_at?: string;
+          form_name?: string;
+          id?: string;
+          sender_key?: string | null;
+        };
+        Relationships: [];
+      };
       public_notices: {
         Row: {
           authority_name: string | null;
@@ -14762,6 +14787,7 @@ export type Database = {
       admit_waitlist_entry: { Args: { how: string; target_entry_id: string }; Returns: boolean };
       ads_are_barred: { Args: { context: Json }; Returns: boolean };
       adult_check_needed_here: { Args: Record<PropertyKey, never>; Returns: boolean };
+      adult_work_closed_words: { Args: { is_chapter: boolean; language: string }; Returns: string };
       age_band: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['age_band'];
@@ -14832,6 +14858,7 @@ export type Database = {
         Returns: boolean;
       };
       age_proof_delete_by: { Args: { sent_at: string }; Returns: string };
+      age_proof_open_allowed: { Args: { file_name: string }; Returns: boolean };
       age_proof_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       age_rule_for: {
         Args: { country_code: string; region_code?: string };
@@ -16108,6 +16135,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      close_adult_work_of: { Args: { writer_id: string }; Returns: number };
       close_finished_safety_checks: { Args: { target_country: string }; Returns: undefined };
       close_member_hint: { Args: { wanted_key: string }; Returns: undefined };
       close_unused_account: { Args: { target_user_id: string }; Returns: undefined };
@@ -16797,6 +16825,7 @@ export type Database = {
         Args: { comment_id: string; should_downvote: boolean };
         Returns: boolean;
       };
+      drop_old_sign_up_ip_tokens: { Args: Record<PropertyKey, never>; Returns: number };
       drop_waiting_proof_files: { Args: { check_id: string }; Returns: undefined };
       edit_forum_post: { Args: { body: string; post_id: string; title?: string }; Returns: Json };
       edition_chapter_code: {
@@ -17290,6 +17319,7 @@ export type Database = {
       };
       has_html_tag: { Args: { body: string }; Returns: boolean };
       has_invisible_characters: { Args: { name: string }; Returns: boolean };
+      has_other_outside_login: { Args: { account_id: string; domain: string }; Returns: boolean };
       has_parental_consent: { Args: { target_user_id: string }; Returns: boolean };
       has_pro: { Args: Record<PropertyKey, never>; Returns: boolean };
       has_spotlight_consent: { Args: { person_id: string }; Returns: boolean };
@@ -17452,6 +17482,7 @@ export type Database = {
         Returns: boolean;
       };
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
+      is_any_staff_account: { Args: { account_id: string }; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
       is_classics_account: { Args: { person_id: string }; Returns: boolean };
       is_email_banned: { Args: { email: string }; Returns: boolean };
@@ -17485,6 +17516,10 @@ export type Database = {
       is_story_list_kind: { Args: { list_kind: string }; Returns: boolean };
       is_story_restricted: { Args: { target_story_id: string }; Returns: boolean };
       is_under_18_or_unknown: { Args: { person_id: string }; Returns: boolean };
+      is_workspace_login: {
+        Args: { domain: string; login_data: Json; provider_name: string };
+        Returns: boolean;
+      };
       issue_class_certificates: {
         Args: { look?: Json; programme_name: string; results: Json; slug: string };
         Returns: Json;
@@ -18287,6 +18322,7 @@ export type Database = {
         Returns: boolean;
       };
       my_age_check: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_app_access: { Args: Record<PropertyKey, never>; Returns: string };
       my_archive_email_hash: { Args: Record<PropertyKey, never>; Returns: string };
       my_bible_entry: {
         Args: { target_entry_id: string };
@@ -18540,6 +18576,7 @@ export type Database = {
       my_quote_card_picture: { Args: Record<PropertyKey, never>; Returns: Json };
       my_reading_goal: { Args: Record<PropertyKey, never>; Returns: Json };
       my_reading_habit: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_reading_languages: { Args: Record<PropertyKey, never>; Returns: string[] };
       my_reading_lists: { Args: Record<PropertyKey, never>; Returns: Json };
       my_report_detail_requests: {
         Args: Record<PropertyKey, never>;
@@ -18857,6 +18894,10 @@ export type Database = {
           isOneToOne: true;
           isSetofReturn: false;
         };
+      };
+      own_rated_chapter_opens: {
+        Args: { own_rating: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
       };
       owned_space_for_change: {
         Args: { target_slug: string };
@@ -19254,6 +19295,8 @@ export type Database = {
         };
         Returns: Json;
       };
+      public_form_address_key: { Args: { email: string; form_name: string }; Returns: string };
+      public_form_inbox: { Args: { email: string }; Returns: string };
       public_forum_highlights: { Args: { wanted_language?: string }; Returns: Json };
       public_notice_payload_is_signed: {
         Args: { payload: string; signature: string };
@@ -19336,6 +19379,7 @@ export type Database = {
       purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
       purge_sent_emails: { Args: Record<PropertyKey, never>; Returns: number };
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
@@ -19693,6 +19737,10 @@ export type Database = {
           >;
         };
         Returns: string;
+      };
+      record_adult_work_closed: {
+        Args: { before_state: Json; chapter_id: string; story_id: string; writer_id: string };
+        Returns: undefined;
       };
       record_age_check_result: {
         Args: {
@@ -20112,6 +20160,7 @@ export type Database = {
         Returns: Json;
       };
       restore_character_relationship: { Args: { removed: Json }; Returns: Json };
+      restore_closing_accounts_forum_posts: { Args: Record<PropertyKey, never>; Returns: number };
       restore_comment: { Args: { comment_id: string }; Returns: boolean };
       restore_my_story: { Args: { story_slug: string }; Returns: Json };
       restore_story_archives_of: {
@@ -20227,6 +20276,18 @@ export type Database = {
           >;
         };
         Returns: Json;
+      };
+      safety_contacts_for: {
+        Args: { wanted_country?: string };
+        Returns: {
+          country_code: string;
+          kind: Database['public']['Enums']['safety_contact_kind'];
+          label: string;
+          link: string;
+          opening_hours: string;
+          opening_hours_ro: string;
+          phone_number: string;
+        }[];
       };
       sanction_end: {
         Args: { days: number; wanted_kind: Database['public']['Enums']['sanction_kind'] };
@@ -21237,6 +21298,10 @@ export type Database = {
         Returns: Json;
       };
       staff_may: { Args: { target_area: string; wanted_access?: string }; Returns: boolean };
+      staff_opened_recently: {
+        Args: { item_id: string; item_type: string; opening: string };
+        Returns: boolean;
+      };
       staff_recent_record_label: {
         Args: { id_text: string; is_row_id: boolean; record_kind: string };
         Returns: {
@@ -21269,6 +21334,7 @@ export type Database = {
           record_id: string;
         }[];
       };
+      staff_session_is_current: { Args: Record<PropertyKey, never>; Returns: boolean };
       staff_session_started_at: { Args: Record<PropertyKey, never>; Returns: string };
       staff_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
       staff_today: {
@@ -21795,6 +21861,7 @@ export type Database = {
         Args: { payload: string; signature: string };
         Returns: {
           notice_reference: string;
+          receipt_allowed: boolean;
           received_at: string;
         }[];
       };
@@ -21896,6 +21963,10 @@ export type Database = {
         Args: { item_id: string; item_kind: string; new_home_id: string };
         Returns: Json;
       };
+      take_public_form_send: {
+        Args: { email: string; form_name: string; sender_key: string };
+        Returns: boolean;
+      };
       take_rate_limit: { Args: { action: string }; Returns: undefined };
       teacher_check_can_ask: {
         Args: {
@@ -21907,6 +21978,7 @@ export type Database = {
         Returns: boolean;
       };
       teacher_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
+      teacher_proof_open_allowed: { Args: { file_name: string }; Returns: boolean };
       teacher_proof_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       teaser_of: { Args: { chapter_body: string; word_limit: number }; Returns: string };
       tell_class_competition_results: {
@@ -22190,6 +22262,7 @@ export type Database = {
       writer_dashboard_chapters: { Args: { writer_id: string }; Returns: Json };
       writer_follow_state: { Args: { wanted_handle: string }; Returns: Json };
       writer_followers_line: { Args: { range_days: number }; Returns: Json };
+      writer_is_known_under_18: { Args: { writer_id: string }; Returns: boolean };
       writer_latest_comments: { Args: { writer_id: string }; Returns: Json };
       writer_live_works: {
         Args: { writer_id: string };

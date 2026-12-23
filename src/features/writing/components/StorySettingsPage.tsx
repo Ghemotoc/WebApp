@@ -40,6 +40,7 @@ import { useMyStories } from '../hooks/useMyStories';
 import { useStoryFormOptions } from '../hooks/useStoryFormOptions';
 import { useStorySettingsForm } from '../hooks/useStorySettingsForm';
 
+import { AdultClosedNote } from './AdultClosedNote';
 import { ArrivedCoverNote } from './ArrivedCoverNote';
 import { CategoryTagsSection } from './CategoryTagsSection';
 import { CoverLookPicker } from './CoverLookPicker';
@@ -249,7 +250,12 @@ function SettingsBody({
   // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).
   if (!writing.isSignedIn) return <SignInRedirect />;
   if (story === undefined) return <Notice tone="error">{t('settings.notFound')}</Notice>;
-  return <SettingsForm story={story} penName={penName} />;
+  return (
+    <>
+      <AdultClosedNote story={story} />
+      <SettingsForm story={story} penName={penName} />
+    </>
+  );
 }
 
 /**

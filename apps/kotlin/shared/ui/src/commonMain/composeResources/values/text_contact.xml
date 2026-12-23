@@ -31,8 +31,12 @@
     <string name="contact__sent__heading">Mesaj trimis</string>
     <!-- %1 = reference -->
     <string name="contact__sent__body">Vine o confirmare cu referința %1$s. Păstreaz-o pentru mesajele următoare.</string>
+    <!-- %1 = reference -->
+    <string name="contact__sent__bodyWithoutReceipt">Mesajul a ajuns, dar confirmarea nu s-a trimis. Păstrează referința %1$s pentru mesajele următoare.</string>
     <string name="contact__sent__again">Trimite alt mesaj</string>
     <string name="contact__failures__invalid">Mesajul a fost refuzat. Verifică câmpurile și încearcă din nou.</string>
+    <!-- %1 = supportEmail -->
+    <string name="contact__failures__limited">Prea multe mesaje într-un timp scurt. Încearcă din nou peste o oră sau scrie la %1$s.</string>
     <!-- %1 = supportEmail -->
     <string name="contact__failures__unsent">Nu am putut trimite. Încearcă din nou peste câteva minute sau scrie la %1$s.</string>
     <string name="contact__failures__unreachable">Nu am putut ajunge la serverul nostru. Încearcă din nou.</string>

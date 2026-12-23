@@ -1,61 +1,66 @@
 # Accessibility statement
 
-**Draft for lawyer review, 17 October 2026**
+**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
 ## In short
 
-- We aim to meet WCAG 2.2 at level AA.
-- No independent audit yet. Automatic accessibility checks run on every change.
-- Tell us about any barrier and a person will reply.
+- We aim to meet WCAG 2.2 at level AA, the international rules for websites everyone can use.
+- Nobody from outside has checked us yet. Automatic accessibility checks run on every change.
+- Tell us if something is hard to use, and a person will reply.
 - No tracking cookies or outside tracking scripts.
 
 ## 1. Our target
 
 **In short**
 
-- We aim to meet WCAG 2.2 at level AA on the website and web app now, and in the apps when they arrive.
+- We aim to meet WCAG 2.2 at level AA on the website and web app now. The apps will aim for the same when they arrive.
 
 **Full text**
 
-We want everyone to be able to read and write on ghemotoc, including people who use a screen reader, a keyboard, zoom, voice control or other assistive technology.
+We want everyone to be able to read and write on ghemotoc. This includes people who use a screen reader, a keyboard, zoom, voice control or other assistive technology.
 
-Our target is the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This statement covers the ghemotoc website and web app at ghemotoc.tech. The ghemotoc apps come after launch. When they do, they will aim for the same level and this statement will cover them too.
+Our target is the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This statement covers the ghemotoc website and web app at ghemotoc.tech. The ghemotoc apps are not out yet. They will aim for the same level, and this statement will cover them too.
 
 What we do to get there:
 
 - every screen works by keyboard alone, with a visible focus;
-- every button and field has a name screen readers can read, and every picture has alt text (writers must add it when they upload one);
+- every button and field has a name screen readers can read;
+- every picture has alt text (a short description in words), which writers must add when they upload one;
 - text and buttons meet WCAG colour contrast, in light and night mode;
 - text is real text, never a picture of text, including the titles on story covers;
 - every change is checked with automatic accessibility tests before it goes live.
 
-The law. The European Accessibility Act (Directive (EU) 2019/882, in Romania Law 232/2022) has applied since 28 June 2025 to some services sold to consumers, such as online shops and ebooks. In Sweden the same rules are in lag (2023:254) om vissa produkters och tjänsters tillgänglighet. Micro-enterprises that provide services are exempt, and ghemotoc is run by one person today, so the Act’s rules for services don’t apply to us yet. We aim for WCAG 2.2 AA anyway, because many of our readers and writers are young, and everyone should be able to take part.
+The law. The European Accessibility Act is Directive (EU) 2019/882. In Romania it is Law 232/2022. In Sweden it is lag (2023:254) om vissa produkters och tjänsters tillgänglighet. It has applied since 28 June 2025 to some services sold to consumers, such as online shops and ebooks.
 
-This statement was prepared on 31 October 2026 and last reviewed on 30 November 2026.
+Micro-enterprises (very small businesses) that provide services are exempt. One person runs ghemotoc today, so the Act’s rules for services don’t apply to us yet. We aim for WCAG 2.2 AA anyway. Many of our readers and writers are young, and everyone should be able to take part.
+
+We prepared this statement on 31 October 2026 and last reviewed it on 22 December 2026.
 
 ## 2. What we tested
 
 **In short**
 
-- No independent audit yet. Automatic accessibility checks run on every change.
+- Nobody from outside has checked us yet. Automatic accessibility checks run on every change.
 
 **Full text**
 
-We haven’t had an independent accessibility audit yet. Every change is checked with automatic accessibility tests (axe) before it goes live, on the main pages at phone, tablet and desktop widths, in light and night mode, in Romanian and English. We’ll publish the audit results here when we have them.
+We haven’t had an independent accessibility audit yet. An audit is a full check by someone outside our team. We’ll publish the results here when we have them.
+
+Automatic accessibility tests (axe) check every change before it goes live. They check the main pages at phone, tablet and desktop widths, in light and night mode, in Romanian and English.
 
 ## 3. Known gaps
 
 **In short**
 
-- We don’t have a full list yet. Tell us about any barrier and we’ll list it here.
+- We don’t have a full list yet. If something is hard to use, tell us and we’ll list it here.
 
 **Full text**
 
-We don’t have a full list yet. If you find a barrier, tell us and we’ll list it here with a planned fix date.
+We don’t have a full list yet. If you find a barrier, tell us. We’ll list it here with a planned fix date.
 
-Parts we don’t fully control. Some parts of ghemotoc come from other companies, such as signing in with Google, Microsoft or Discord. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
+Parts we don’t fully control. Some parts of ghemotoc come from other companies, such as signing in with Google, Microsoft or Discord. We choose services that take accessibility seriously. We pass on any problem you tell us about.
 
 The Didit age check page, used only where the age check applies, comes from another company too.
 
@@ -70,16 +75,16 @@ Music and video you choose to play come from other services too.
 
 **Full text**
 
-If something on ghemotoc is hard or impossible for you to use, please tell us. We’d rather hear about it than have you struggle.
+If something on ghemotoc is hard or impossible for you to use, tell us.
 
 How to reach us:
 
 - email [accessibility email];
 - or use Contact us in Settings, Help or the footer.
 
-Tell us the page or the task, what happened and, if you like, what device and assistive technology you use. A person reads every message. We reply within 10 working days and tell you what we’ll do and when. If we can’t fix it quickly, we’ll help you get the content or do the task another way.
+Tell us the page or the task, and what happened. If you like, tell us which device and assistive technology you use. A person reads every message. We reply within 10 working days and tell you what we’ll do and when. If we can’t fix it quickly, we’ll help you get the content or do the task another way.
 
-If you’re not happy with our answer, you can complain to the consumer authority where you live, for example Konsumentverket in Sweden or ANPC in Romania.
+If you’re not happy with our answer, you can complain to the consumer authority where you live. In Sweden this is Konsumentverket, and in Romania it is ANPC.
 
 ## 5. No trackers
 
@@ -90,14 +95,15 @@ If you’re not happy with our answer, you can complain to the consumer authorit
 
 **Full text**
 
-We use no tracking cookies and no outside tracking scripts. This matters for accessibility too: fewer scripts mean faster pages and fewer pop-ups getting in the way of screen readers and keyboards.
+We use no tracking cookies and no outside tracking scripts. This helps accessibility too. Fewer scripts mean faster pages and fewer pop-ups in the way of screen readers and keyboards.
 
-There’s no cookie banner, because we only store what ghemotoc needs to work, such as keeping you signed in. Music and video from other services load only when you press play.
+There’s no cookie banner, because we only store what ghemotoc needs to work, such as keeping you signed in.
 
-Every new script, cookie or stored item is checked automatically before it goes live. If it isn’t on our approved list, it doesn’t ship. Details are in our Privacy notice, under “Cookies and storage”.
+Every new script, cookie or stored item is checked automatically before it goes live. If it isn’t on our approved list, it doesn’t go live. Details are in our Privacy notice, under “Cookies and storage”.
 
 ## Drafting notes for the lawyer
 
+- Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). Facts corrected: the apps are not out yet; the music and video line is gone while embeds are off.
 - Review the statement at least once a year and after every big change (proposal).
 - Section 1 (Our target): WCAG 2.2 AA from the first screen (CTO pack principle 8); the Definition of Done accessibility checklist (axe, keyboard, accessible names, contrast 4.5:1 and 3:1, 24 px targets, one screen reader, 200% zoom) is described in plain words.
 - Section 1 (Our target): March 2027 is web only (decided 17 Oct 2026, 34o), so the board line “on the web and in the apps” is out of date for version 0.1; a summary update is suggested.

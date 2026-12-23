@@ -44,9 +44,16 @@ function receiptTime(isoTime: string, language: 'ro' | 'en'): string {
  *
  * @returns the key in notices.json and its values
  */
-function receiptLine(sent: NoticeRequest, answer: NoticeResponse): [string, { email?: string }] {
+function receiptLine(
+  sent: NoticeRequest,
+  answer: NoticeResponse,
+): [string, Record<string, string>] {
   if (sent.notifierEmail === undefined) return ['received.noEmail', {}];
-  if (!answer.acknowledged) return ['received.unsent', {}];
+  if (!answer.acknowledged) {
+    // The email failed, or the address is past its limit (S1-E10-19): the page is the receipt, and
+    // it says how else to reach us (DSA art. 16).
+    return ['received.unsent', { supportEmail: brand.supportEmail }];
+  }
   return ['received.emailed', { email: sent.notifierEmail }];
 }
 

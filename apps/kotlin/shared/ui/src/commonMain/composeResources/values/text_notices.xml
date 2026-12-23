@@ -53,7 +53,8 @@
     <!-- %1 = email -->
     <string name="notices__received__emailed">Confirmare trimisă la %1$s. Un om va citi raportarea și îți va trimite decizia prin email.</string>
     <string name="notices__received__noEmail">Un om va citi raportarea. Fără email, nu putem răspunde.</string>
-    <string name="notices__received__unsent">Raportare salvată, dar confirmarea nu s-a trimis. Păstrează referința de mai sus.</string>
+    <!-- %1 = supportEmail -->
+    <string name="notices__received__unsent">Raportare salvată, dar confirmarea nu s-a trimis. Păstrează referința de mai sus. Pentru completări, scrie la %1$s.</string>
     <!-- %1 = reference, %2 = time -->
     <string name="notices__received__orderBody">Referința %1$s. Primit: %2$s. Persoana de gardă a fost alertată.</string>
     <string name="notices__received__again">Trimite altă raportare</string>

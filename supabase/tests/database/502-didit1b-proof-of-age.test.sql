@@ -17,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(46);
+select plan(47);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -178,8 +178,8 @@ select set_config('storage.allow_delete_query', 'true', true);
 delete from storage.objects where bucket_id = 'age-proofs';
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
-select is((select count(*)::integer from storage.objects where bucket_id = 'age-proofs'), 4,
-  'denied: age_proofs_delete_staff: support''s delete left every file; allowed: age_proofs_select_staff: a moderator reads them');
+select is((select count(*)::integer from storage.objects where bucket_id = 'age-proofs'), 0,
+  'denied: age_proofs_select_staff: a moderator reads no file before its opening is logged');
 select is((select has_proof from public.admin_manual_age_checks()
   where handle = 'failed_check'), true, 'the queue says a proof waits');
 select is((public.admin_manual_age_check((select request_id from public.admin_manual_age_checks()
@@ -188,17 +188,19 @@ select is((public.admin_manual_age_check((select request_id from public.admin_ma
 select is(public.admin_open_age_proof((select (public.admin_manual_age_check(request_id) #>> '{proof,files,0,file_id}')::uuid
   from public.admin_manual_age_checks() where handle = 'failed_check')) ~ '\.(pdf|jpg)$', true,
   'opening a file gives its name for a short view');
+select is((select count(*)::integer from storage.objects where bucket_id = 'age-proofs'), 1,
+  'denied: age_proofs_delete_staff: support''s delete left the files; allowed: age_proofs_select_staff: the moderator reads the one file they logged');
 select throws_ok(
   $$ select public.admin_decide_manual_age_check((select request_id from public.admin_manual_age_checks()
        where handle = 'failed_check'), 'passed_13', 'Birth certificate readable and matches.') $$,
   '23514', 'Delete the proof first.', 'a decision is refused while a file is still in Storage');
 select set_config('storage.allow_delete_query', 'true', true);
 -- The staff screen deletes each file through Storage, by the name admin_open_age_proof() gives
--- (once per file: the materialised list is read once, so each file's opening is logged once).
-with names as materialized (
+-- (two steps, as on the site: Storage reads the log as it stands when the delete starts).
+create temporary table names as
   select public.admin_open_age_proof((file ->> 'file_id')::uuid) as name
   from jsonb_array_elements(public.admin_manual_age_check((select request_id
-    from public.admin_manual_age_checks() where handle = 'failed_check')) #> '{proof,files}') as file)
+    from public.admin_manual_age_checks() where handle = 'failed_check')) #> '{proof,files}') as file;
 delete from storage.objects where bucket_id = 'age-proofs' and name in (select names.name from names);
 select is(public.admin_decide_manual_age_check((select request_id from public.admin_manual_age_checks()
   where handle = 'failed_check'), 'passed_13', 'Birth certificate readable and matches.') ->> 'result',

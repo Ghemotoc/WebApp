@@ -159,6 +159,8 @@ export function cloudflareHeadersFile(supabaseUrl: string): string {
     // changes. Cloudflare's default (four hours, then check again) made Google fetch the same
     // scripts again and again: 85% of its crawl requests were scripts, not pages (Search Console
     // crawl stats, 11 Dec 2026). A year and "immutable" tell browsers and crawlers to keep them.
+    // Only files that exist may be kept: public/assets/404.html makes a missing one a 404, which
+    // Cloudflare sends with "no-store" instead of this rule (S1-E1-12).
     '/assets/*',
     `  Cache-Control: ${HASHED_ASSET_CACHE}`,
     '',

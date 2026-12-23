@@ -5,6 +5,8 @@
 -- the country apply when it can't be read.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
 -- 20270205101315_legal_privacy_1_7_state_or_province.sql.
+-- The versions named here carry the label "early-<number>" since LEGAL-PLAIN-1 (22 Dec 2026), when
+-- the plain-language texts started again at 1.0; the rows are the same.
 begin;
 
 create extension if not exists pgtap with schema extensions;
@@ -15,7 +17,7 @@ select plan(3);
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'privacy' and versions.version_label = '1.7'
+   where documents.slug = 'privacy' and versions.version_label = 'early-1.7'
      and versions.language in ('en', 'ro') and not versions.is_material),
   2,
   'Privacy notice 1.7 is published in English and Romanian and is not material');
@@ -24,7 +26,7 @@ select is(
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'privacy' and versions.version_label = '1.7'
+   where documents.slug = 'privacy' and versions.version_label = 'early-1.7'
      and (versions.body_markdown like '%we read your province or state from your connection%'
        or versions.body_markdown like '%citim provincia sau statul din conexiunea ta%')),
   2,
@@ -34,7 +36,7 @@ select is(
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'privacy' and versions.version_label = '1.7'
+   where documents.slug = 'privacy' and versions.version_label = 'early-1.7'
      and (versions.body_markdown like '%the strictest ages in that country apply%'
        or versions.body_markdown like '%se aplică cele mai stricte vârste din țara respectivă%')),
   2,

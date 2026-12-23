@@ -29,7 +29,8 @@ create function pg_temp.signature(payload text) returns text language sql as $$
 $$;
 create function pg_temp.send(payload jsonb) returns table (notice_reference text, received_at timestamptz)
 language sql as $$
-  select * from public.submit_public_notice(payload::text, pg_temp.signature(payload::text));
+  select notice_reference, received_at
+  from public.submit_public_notice(payload::text, pg_temp.signature(payload::text));
 $$;
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),

@@ -2,6 +2,7 @@
   "loading": "Loading {{page}}",
   "headingPage": "Could not load this page",
   "headingPart": "Could not load this part",
+  "pictureNotLoaded": "Could not load this picture",
   "problems": {
     "offline": "No connection. It loads again once the phone is back online. Nothing typed is lost.",
     "signedOut": "The sign-in ended. Log in again to see this.",
@@ -12,5 +13,6 @@
     "serverError": "The connection dropped or {{productName}} did not answer. Nothing typed is lost."
   },
   "tryAgain": "Try again",
-  "reportBug": "Report a bug"
+  "reportBug": "Report a bug",
+  "ageQuestion": "{{writer}} wrote this for older readers. Are you 18 or over?"
 }

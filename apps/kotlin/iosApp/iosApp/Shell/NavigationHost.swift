@@ -86,6 +86,13 @@ private struct PushedScreen: View {
         .toolbarBackground(Color("ghemotoc.topBar"), for: .navigationBar)
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
+        // The reader takes the whole phone, so its own line of progress sits at the foot (board B02).
+        .toolbar(isFullScreen ? .hidden : .automatic, for: .tabBar)
+    }
+
+    /// True for a screen that has no tab bar under it; Kotlin decides, so both phones agree.
+    private var isFullScreen: Bool {
+        PhoneShellBridgeKt.isFullScreenRouteKey(routeKey: routeKey)
     }
 }
 

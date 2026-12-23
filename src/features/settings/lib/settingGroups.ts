@@ -56,6 +56,10 @@ export const settingGroups: { id: string; keys: string[] }[] = [
       'sign_in_pause_tries',
       'sign_in_pause_minutes',
       'client_errors_per_minute',
+      'public_form_hourly_limit_address',
+      'public_form_daily_limit_address',
+      'public_form_hourly_limit_sender',
+      'public_form_daily_limit_sender',
     ],
   },
   {

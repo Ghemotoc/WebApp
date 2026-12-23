@@ -2,6 +2,7 @@
   "loading": "Se încarcă {{page}}",
   "headingPage": "Pagina nu s-a putut încărca",
   "headingPart": "Partea aceasta nu s-a putut încărca",
+  "pictureNotLoaded": "Imaginea nu s-a putut încărca",
   "problems": {
     "offline": "Nu există conexiune. Se încarcă din nou când telefonul revine online. Nimic din ce ai scris nu se pierde.",
     "signedOut": "Sesiunea s-a încheiat. Conectează-te din nou ca să vezi asta.",
@@ -12,5 +13,6 @@
     "serverError": "Conexiunea s-a întrerupt sau {{productName}} nu a răspuns. Nimic din ce ai scris nu se pierde."
   },
   "tryAgain": "Încearcă din nou",
-  "reportBug": "Raportează o eroare"
+  "reportBug": "Raportează o eroare",
+  "ageQuestion": "{{writer}} a scris pentru cititori mai mari. Ai cel puțin 18 ani?"
 }

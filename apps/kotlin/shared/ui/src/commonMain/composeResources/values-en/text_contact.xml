@@ -31,8 +31,12 @@
     <string name="contact__sent__heading">Message sent</string>
     <!-- %1 = reference -->
     <string name="contact__sent__body">A receipt with reference %1$s is on its way. Keep it for follow-ups.</string>
+    <!-- %1 = reference -->
+    <string name="contact__sent__bodyWithoutReceipt">The message arrived, but no receipt went out. Keep the reference %1$s for follow-ups.</string>
     <string name="contact__sent__again">Send another message</string>
     <string name="contact__failures__invalid">The message was refused. Check the fields and try again.</string>
+    <!-- %1 = supportEmail -->
+    <string name="contact__failures__limited">Too many messages in a short time. Try again in an hour or email %1$s.</string>
     <!-- %1 = supportEmail -->
     <string name="contact__failures__unsent">Couldn’t send. Try again in a few minutes or email %1$s.</string>
     <string name="contact__failures__unreachable">Couldn’t reach our server. Try again.</string>

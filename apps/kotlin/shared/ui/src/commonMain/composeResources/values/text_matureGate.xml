@@ -13,7 +13,7 @@
     <string name="matureGate__matureGate__lawAsks">Acolo unde ești, legea ne cere să verificăm vârsta înainte să se deschidă.</string>
     <string name="matureGate__matureGate__logInFirst">Intră în cont sau înscrie-te ca să verifici vârsta.</string>
     <string name="matureGate__matureGate__checkAge">Verifică vârsta</string>
-    <string name="matureGate__matureGate__checkAgeMeta">Cu Didit, cam un minut: un act de identitate sau o scanare a feței. Păstrăm doar rezultatul, niciodată imaginea.</string>
+    <string name="matureGate__matureGate__checkAgeMeta">Cu Didit, cam un minut: un selfie. Păstrăm doar rezultatul, niciodată imaginea.</string>
     <string name="matureGate__matureGate__logIn">Intră în cont</string>
     <string name="matureGate__matureGate__join">Înscrie-te gratuit</string>
     <string name="matureGate__matureGate__saveFailed">Răspunsul nu a putut fi salvat. Încearcă din nou peste puțin timp.</string>

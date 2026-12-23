@@ -12,7 +12,10 @@ package tech.ghemotoc.data
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationStrategy
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 
 /** Calls database functions (Postgres RPC) as the signed-in member, under row-level security. */
@@ -44,4 +47,28 @@ suspend fun <A, R> DatabaseCalls.call(
     args: A,
     argsSerializer: SerializationStrategy<A>,
     result: KSerializer<R>,
-): DataResult<R> = call(name, DataJson.encodeToJsonElement(argsSerializer, args).jsonObject, result)
+): DataResult<R> {
+    val sent = DataJson.encodeToJsonElement(argsSerializer, args).jsonObject
+    return call(name, JsonObject(sent.mapValues { (_, value) -> value.withWholeNumbers() }), result)
+}
+
+/** The largest whole number a Double holds exactly (2 to the power of 53). */
+private const val LARGEST_EXACT_WHOLE = 9_007_199_254_740_992.0
+
+/**
+ * Writes 20.0 as 20, everywhere in this JSON. The generated Args hold every number as a Double
+ * (the database types can't tell whole numbers apart), and Postgres refuses "20.0" for an integer.
+ */
+internal fun JsonElement.withWholeNumbers(): JsonElement =
+    when (this) {
+        is JsonObject -> JsonObject(mapValues { (_, value) -> value.withWholeNumbers() })
+        is JsonArray -> JsonArray(map { it.withWholeNumbers() })
+        is JsonPrimitive -> wholeNumberOrSame()
+    }
+
+/** This value as a whole number when it is one; text, true, null and fractions stay as they are. */
+private fun JsonPrimitive.wholeNumberOrSame(): JsonPrimitive {
+    val number = if (isString) null else content.toDoubleOrNull()
+    val isWhole = number != null && number % 1.0 == 0.0 && number in -LARGEST_EXACT_WHOLE..LARGEST_EXACT_WHOLE
+    return if (number != null && isWhole) JsonPrimitive(number.toLong()) else this
+}

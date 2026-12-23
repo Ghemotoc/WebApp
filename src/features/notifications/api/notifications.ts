@@ -189,8 +189,9 @@ export interface AppNotification {
   decision: ModerationDecision | null;
   /** What a decision was about and where it is. */
   item: { itemType: string; reference: string; address: string | null } | null;
-  /** A decision's statement of reasons (S1-E10-04): its reference and what was done. */
-  statement: { reference: string; action: string } | null;
+  /** A decision's statement of reasons (S1-E10-04): its reference, what was done and whether the
+   *  site decided it by itself (ADULT-18b). */
+  statement: { reference: string; action: string; isAutomatic: boolean } | null;
   /** A report's outcome and the report's reference, for report_outcome (S1-E10-04). */
   outcome: ReportOutcome | null;
   reportReference: string | null;
@@ -268,7 +269,8 @@ interface NotificationRow {
   comment_id?: string | null;
   decision: ModerationDecision | null;
   item: { item_type: string; reference: string; address: string | null } | null;
-  statement: { reference: string; action: string } | null;
+  /** ADULT-18b: is_automatic is missing from rows read before it. */
+  statement: { reference: string; action: string; is_automatic?: boolean } | null;
   outcome: ReportOutcome | null;
   report_reference: string | null;
   appeal?: {
@@ -417,6 +419,21 @@ function appealOf(row: NotificationRow): NotificationAppeal | null {
 }
 
 /**
+ * A decision's statement of reasons in the page's shape.
+ *
+ * @param row - the notification as the database answered it
+ * @returns the statement, or null when the row isn't about one
+ */
+function statementOf(row: NotificationRow): AppNotification['statement'] {
+  if (row.statement === undefined || row.statement === null) return null;
+  return {
+    reference: row.statement.reference,
+    action: row.statement.action,
+    isAutomatic: row.statement.is_automatic === true,
+  };
+}
+
+/**
  * The three facts about a row's comment: its first words, where it sits and its ID (E11).
  *
  * @param row - the notification as the database answered it
@@ -468,7 +485,7 @@ function toNotification(row: NotificationRow): AppNotification {
             reference: row.item.reference,
             address: row.item.address,
           },
-    statement: row.statement ?? null,
+    statement: statementOf(row),
     outcome: row.outcome ?? null,
     reportReference: row.report_reference ?? null,
     appeal: appealOf(row),

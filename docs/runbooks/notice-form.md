@@ -20,17 +20,25 @@ calling the database directly. Three things are set by hand, once per environmen
 
 `BREVO_API_KEY` is the same key the Contact us form uses (`docs/runbooks/contact-form.md`).
 
-## 2. The rate-limit rule
+## 2. The limits
 
-Cloudflare: the zone → Security → WAF → Rate limiting rules → Create rule:
+Two limits work together, and neither closes the form for everyone at once.
 
-- Rule name: `Report form: 10 per 10 minutes`
-- Expression: `(http.request.uri.path eq "/api/notice" and http.request.method eq "POST")`
-- Characteristics: `IP`. Rate: `10` requests per `10 minutes`. Action: `Block` for `10 minutes`.
-- Deploy.
+**In the database (S1-E10-19).** Every notice and every removal order is saved, whatever the count
+says, and an order always alerts the person on call and the support inbox (DSA art. 16; Regulation
+(EU) 2021/784). Past the limit only the receipt to the typed address stops, so nobody can fill a
+stranger's inbox through this form. The page then shows the reference and the support address. The
+count is the same as for Contact us: by address (5 an hour, 10 in 24 hours) and by connection (20 an
+hour, 60 in 24 hours), changed in Staff → Settings, under Abuse. The connection counts only when
+`IP_SCRAMBLE_SECRET` is set on Cloudflare; the address counts always.
 
-Ten is higher than Contact us so an authority sending several orders is never blocked. The
-function never sees or stores an IP address.
+**At Cloudflare.** One rule is live on the zone `ghemotoc.tech` (Security → WAF → Rate limiting rules):
+
+- Expression: `(http.request.uri.path eq "/api/notice")`, counted per `IP`.
+- Rate: `3` requests in `10 seconds`. Action: `Block` for `10 seconds`.
+
+A person never meets it. Someone who does sees "Couldn't save the report" with the support address,
+and can send again ten seconds later. Neither limit keeps an IP address.
 
 ## 3. Check it worked
 

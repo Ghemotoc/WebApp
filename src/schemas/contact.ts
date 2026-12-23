@@ -75,9 +75,11 @@ export type ContactRequest = z.infer<typeof contactRequestSchema>;
 /**
  * The answer: the reference the person quotes. Since S1-E11-13 it is the support ticket's number
  * (#1042); before the ticket secret is set it is the old reference, made by the function and not
- * stored (Q10c).
+ * stored (Q10c). acknowledged is false when no copy went to the sender: the email failed, or the
+ * message couldn't be counted (S1-E10-19). Staff have the message either way.
  */
 export const contactResponseSchema = z.object({
   reference: z.string().regex(/^(C-\d{4}-\d{4}|#\d+)$/),
+  acknowledged: z.boolean(),
 });
 export type ContactResponse = z.infer<typeof contactResponseSchema>;

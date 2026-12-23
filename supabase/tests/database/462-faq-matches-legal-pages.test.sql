@@ -36,8 +36,8 @@ select is(
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'who-can-join'),
-  'Anyone old enough in their country can join, and the age differs by country. Below it, a parent or guardian agrees first. The UK, Australia and Brazil add an age check.',
-  'the answer to "Who can join?" matches the Terms: the age depends on the country (OFFER-1, halved in LANDING-FIX-1a, full sentences in LEGAL-PLAIN-1)');
+  'Anyone old enough in their country can join, and the age differs by country. Some younger members also need a parent or guardian to agree. The UK, Australia and Brazil add an age check.',
+  'the answer to "Who can join?" matches the Terms: the age depends on the country (OFFER-1, halved in LANDING-FIX-1a, full sentences in LEGAL-PLAIN-1, the parent line in HELP-FIX-1)');
 select ok(
   (select live.content ->> 'answer' like 'You give your full date of birth when you join.%'
      and live.content ->> 'answer' not like '%year of birth%'

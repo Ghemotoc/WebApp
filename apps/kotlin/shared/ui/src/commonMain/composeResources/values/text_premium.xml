@@ -42,12 +42,8 @@
     <string name="premium__plan__rows__shelves__free">3, câte zece cărți</string>
     <string name="premium__plan__rows__shelves__pro">10</string>
     <string name="premium__plan__rows__shelves__premium">Fără limită</string>
-    <string name="premium__plan__rows__single__label">Cititor sau Scriitor</string>
-    <string name="premium__plan__rows__single__free">–</string>
-    <string name="premium__plan__rows__single__pro">5,99 € pe lună sau 59 € pe an</string>
-    <string name="premium__plan__rows__single__premium">9,99 € pe lună sau 99 € pe an</string>
-    <string name="premium__plan__rows__both__label">Cititor și Scriitor</string>
-    <string name="premium__plan__rows__both__free">–</string>
-    <string name="premium__plan__rows__both__pro">9,99 € pe lună sau 99 € pe an</string>
-    <string name="premium__plan__rows__both__premium">14,99 € pe lună sau 149,99 € pe an</string>
+    <string name="premium__plan__rows__price__label">Preț</string>
+    <string name="premium__plan__rows__price__free">–</string>
+    <string name="premium__plan__rows__price__pro">8,49 € pe lună sau 84,99 € pe an</string>
+    <string name="premium__plan__rows__price__premium">12,49 € pe lună sau 124,99 € pe an</string>
 </resources>

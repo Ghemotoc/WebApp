@@ -10,7 +10,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.stories.StoryListKind
 
 class TabRoutesTest {
     @Test
@@ -26,9 +28,9 @@ class TabRoutesTest {
     }
 
     @Test
-    fun searchBelongsToNoTabAndHidesTheBottomBar() {
-        assertNull(tabForScreen(SEARCH_ROUTE))
-        assertFalse(showsBottomBar(SEARCH_ROUTE))
+    fun aScreenOutsideTheTabsHidesTheBottomBar() {
+        assertNull(tabForScreen("elsewhere"))
+        assertFalse(showsBottomBar("elsewhere"))
     }
 
     @Test
@@ -76,11 +78,29 @@ class TabLabelResourceTest {
 /** Shared screens pushed with AppNavigator (APPS-ANDROID-2). */
 class PushedScreenTest {
     private val sampleRoutes = listOf(
-        AppRoute.Story(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001"),
-        AppRoute.Chapter(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001", chapterId = "c-2"),
+        AppRoute.Story(storySlug = "the-salt-mine-choir"),
+        AppRoute.StoryAbout(storySlug = "the-salt-mine-choir"),
+        AppRoute.StoryContents(storySlug = "the-salt-mine-choir"),
+        AppRoute.Chapter(storySlug = "the-salt-mine-choir", chapterCode = "c-2"),
         AppRoute.Writer(handle = "inkwolf"),
+        AppRoute.WriterShelves(handle = "inkwolf"),
+        AppRoute.StoryList(StoryListKind.Writer, "inkwolf"),
+        AppRoute.StoryList(StoryListKind.Trending),
+        AppRoute.StoryList(StoryListKind.Category, "poetry"),
+        AppRoute.StoryList(StoryListKind.Tag, "50% salt/pepper %2F"),
+        AppRoute.StoryList(StoryListKind.Classics, language = "ro"),
+        AppRoute.Browse,
+        AppRoute.Classics,
+        AppRoute.Search,
         AppRoute.Settings,
-    )
+        AppRoute.LogIn,
+        AppRoute.Join,
+        AppRoute.FinishJoining,
+        AppRoute.Shelf(shelfId = "7d0c"),
+        AppRoute.EditShelf(shelfId = "7d0c"),
+        AppRoute.LibraryList(listName = "saved"),
+        AppRoute.Following,
+    ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test
     fun everyRouteComesBackFromItsKey() {
@@ -92,6 +112,13 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("poem/1"))
         assertNull(AppRoute.fromKey("chapter/only-one-part"))
         assertNull(AppRoute.fromKey("story/"))
+        assertNull(AppRoute.fromKey("stories/unknown/-"))
+        assertNull(AppRoute.fromKey("stories/trending"))
+        assertNull(AppRoute.fromKey("browse/1"))
+        assertNull(AppRoute.fromKey("join/now"))
+        assertNull(AppRoute.fromKey("settings/no-such-page"))
+        assertNull(AppRoute.fromKey("shelf"))
+        assertNull(AppRoute.fromKey("shelf/one/two"))
         assertNull(AppRoute.fromKey(""))
     }
 
@@ -101,5 +128,12 @@ class PushedScreenTest {
         assertEquals("library/screen/writer%2Finkwolf", screenRoute)
         assertEquals(TopLevelDestination.Library, tabForScreen(screenRoute))
         assertTrue(showsBottomBar(TopLevelDestination.Library.pushedScreenPattern))
+    }
+
+    @Test
+    fun theReaderTakesTheWholePhoneAndAStoryPageDoesNot() {
+        val pattern = TopLevelDestination.Home.pushedScreenPattern
+        assertFalse(showsBottomBar(pattern, AppRoute.Chapter(storySlug = "salt", chapterCode = "c-2").key))
+        assertTrue(showsBottomBar(pattern, AppRoute.Story(storySlug = "salt").key))
     }
 }

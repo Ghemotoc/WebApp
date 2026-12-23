@@ -13,8 +13,13 @@
  * 4. emails the acknowledgement with the reference and the time of receipt to the notifier (when
  *    they gave an email), and for an order also the support inbox, so a person sees it at once
  *    next to the logged on-call alert (the phone alert is S1-E10-09).
- * Never logged: the notice, names, emails or IP addresses (CLAUDE.md rule 12). Rate limiting is a
- * Cloudflare rule on /api/notice, set by hand (docs/runbooks/notice-form.md), so no IP is stored.
+ * The limit (S1-E10-19, FORM-LIMIT-1): the database counts each notice by the typed address and by
+ * the connection. It saves every notice, so nobody is ever stopped from reporting (DSA art. 16);
+ * past the limit only the receipt to the typed address stops, for an order too, and the page says
+ * so and shows the support address. The support inbox still gets every order.
+ * Never logged: the notice, names, emails or IP addresses (CLAUDE.md rule 12). A Cloudflare rule on
+ * /api/notice also slows bursts (docs/runbooks/notice-form.md). No IP address is stored, only a
+ * scrambled value for up to two days.
  * Who calls it: functions/api/notice.ts on Cloudflare, server/pages-functions-plugin.ts locally.
  */
 import {
@@ -25,6 +30,7 @@ import {
 } from '../src/schemas/notice';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
+import { formSenderKey } from './form-sender';
 import { hmacHex } from './signup-context';
 import { withLetterLayout } from './letter-email';
 
@@ -34,6 +40,8 @@ export interface NoticeOptions {
   anonKey: string;
   /** NOTICE_SECRET; without it nothing can be saved (503). */
   secret: string | undefined;
+  /** IP_SCRAMBLE_SECRET, for counting by connection; without it only the address counts. */
+  ipSecret?: string;
   supportEmail: string;
   productName: string;
   /** VITE_BRAND_COMPANY_NAME and the company's site, for the layout's footer. */
@@ -47,6 +55,8 @@ export interface NoticeOptions {
 interface SavedNotice {
   reference: string;
   receivedAt: string;
+  /** False when the typed address or the connection is past the limit (S1-E10-19). */
+  mayEmailNotifier: boolean;
 }
 
 /** The acknowledgement's words, in the notifier's language. */
@@ -135,14 +145,16 @@ export function databasePayload(request: NoticeRequest): Record<string, unknown>
  *
  * @param request - the checked request
  * @param options - where the database is and the secret
- * @returns the reference and the time of receipt, or 'invalid' when the database refused the
+ * @param senderKey - the connection's scrambled value, signed with the rest, or undefined
+ * @returns the reference, the time of receipt and whether a receipt may leave, or 'invalid' when the database refused the
  *   fields, or 'unavailable' for anything else (no secret, the database down)
  */
 async function saveNotice(
   request: NoticeRequest,
   options: NoticeOptions & { secret: string },
+  senderKey: string | undefined,
 ): Promise<SavedNotice | 'invalid' | 'unavailable'> {
-  const payload = JSON.stringify(databasePayload(request));
+  const payload = JSON.stringify({ ...databasePayload(request), senderKey });
   const response = await fetch(`${options.supabaseUrl}/rest/v1/rpc/submit_public_notice`, {
     method: 'POST',
     headers: {
@@ -156,15 +168,24 @@ async function saveNotice(
   // A check the table refused (a missing field the schema let through): the form says "check".
   if (response.status === 400) return 'invalid';
   if (!response.ok) return 'unavailable';
-  const rows = (await response.json()) as { notice_reference: string; received_at: string }[];
+  const rows = (await response.json()) as {
+    notice_reference: string;
+    received_at: string;
+    receipt_allowed: boolean;
+  }[];
   const row = rows[0];
   if (row === undefined) return 'unavailable';
-  return { reference: row.notice_reference, receivedAt: row.received_at };
+  return {
+    reference: row.notice_reference,
+    receivedAt: row.received_at,
+    // Anything but a clear yes means no copy to the typed address.
+    mayEmailNotifier: row.receipt_allowed === true,
+  };
 }
 
 /**
- * The emails for a saved notice: the acknowledgement to the notifier, and for an order the
- * support inbox too.
+ * The emails for a saved notice: the acknowledgement to the notifier, unless the limit says no
+ * (S1-E10-19), and for an order the support inbox, always.
  *
  * @param request - the checked request
  * @param saved - the reference and the time of receipt
@@ -180,7 +201,7 @@ export function acknowledgementEmails(
   const time = formatReceiptTime(saved.receivedAt, request.language);
   const isOrder = request.kind === 'removal_order';
   const emails: OutgoingEmail[] = [];
-  if (request.notifierEmail !== undefined) {
+  if (request.notifierEmail !== undefined && saved.mayEmailNotifier) {
     emails.push({
       to: request.notifierEmail,
       subject: words.subject(saved.reference, options.productName),
@@ -238,7 +259,8 @@ export async function handleNotice(request: Request, options: NoticeOptions): Pr
   // Step 3: saved and signed; without the secret nothing can be saved.
   if (options.secret === undefined || options.secret === '')
     return json({ error: 'unavailable' }, 503);
-  const saved = await saveNotice(notice, { ...options, secret: options.secret });
+  const senderKey = await formSenderKey(request, options.ipSecret, now);
+  const saved = await saveNotice(notice, { ...options, secret: options.secret }, senderKey);
   if (saved === 'invalid') return json({ error: 'invalid' }, 400);
   if (saved === 'unavailable') return json({ error: 'unavailable' }, 503);
   // Step 4: the acknowledgement; the notice is saved even if an email fails. The notifier's copy
@@ -249,8 +271,9 @@ export async function handleNotice(request: Request, options: NoticeOptions): Pr
       ? withLetterLayout(email, notice.language, { ...options, siteUrl })
       : email,
   );
-  const acknowledged = await sendAcknowledgements(emails, options);
-  return json({ ...saved, acknowledged }, 200);
+  const everyEmailLeft = await sendAcknowledgements(emails, options);
+  const { reference, receivedAt, mayEmailNotifier } = saved;
+  return json({ reference, receivedAt, acknowledged: everyEmailLeft && mayEmailNotifier }, 200);
 }
 
 /**

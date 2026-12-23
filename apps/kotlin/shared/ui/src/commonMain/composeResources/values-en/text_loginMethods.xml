@@ -16,7 +16,7 @@
     <string name="loginMethods__disconnectNamed">Disconnect %1$s</string>
     <string name="loginMethods__lastWay">Connect another way before removing the last one.</string>
     <string name="loginMethods__email__name">Email and password</string>
-    <string name="loginMethods__email__detailOn">Email and password. Change the password with “Forgot your password?” on the log-in page.</string>
+    <string name="loginMethods__email__detailOn">Email and password. Change the password with “Forgot the password?” on the log-in page.</string>
     <string name="loginMethods__email__detailOff">No password. Set one to log in by email too.</string>
     <string name="loginMethods__email__setPassword">Set a password</string>
     <string name="loginMethods__google__name">Google</string>

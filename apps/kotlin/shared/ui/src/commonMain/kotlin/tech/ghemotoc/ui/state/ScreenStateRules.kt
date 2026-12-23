@@ -28,7 +28,8 @@ fun problemLineFor(problem: DataProblem): ProblemLine =
     when (problem) {
         DataProblem.Offline -> ProblemLine.Offline
         DataProblem.SignedOut -> ProblemLine.SignedOut
-        DataProblem.NotAllowed -> ProblemLine.NotAllowed
+        // A pause stops an action, never a page, so a page that meets one says "not allowed".
+        DataProblem.NotAllowed, DataProblem.Paused -> ProblemLine.NotAllowed
         DataProblem.NotFound -> ProblemLine.NotFound
         DataProblem.Refused -> ProblemLine.Refused
         DataProblem.TooMany -> ProblemLine.TooMany
@@ -40,7 +41,7 @@ fun problemLineFor(problem: DataProblem): ProblemLine =
  * it loads, so those two show the reason alone instead of a button that can't work.
  */
 fun offersTryAgain(problem: DataProblem): Boolean =
-    problem != DataProblem.NotFound && problem != DataProblem.NotAllowed
+    problem != DataProblem.NotFound && problem != DataProblem.NotAllowed && problem != DataProblem.Paused
 
 /**
  * Whether Report a bug shows: only after [failedTries] reaches TRIES_BEFORE_REPORT_BUG, and only

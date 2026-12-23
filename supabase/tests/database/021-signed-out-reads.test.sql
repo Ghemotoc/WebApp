@@ -250,6 +250,8 @@ select results_eq(
        ('profiles', 0::bigint),
        -- Prompt picks: contest staff only; members read hub_prompt_picks() (NEWLOOK-3c).
        ('prompt_picks', 0::bigint),
+       -- The public forms' counts: nobody reads them (S1-E10-19).
+       ('public_form_sends', 0::bigint),
        ('public_notices', 0::bigint),
        ('quote_cards', 0::bigint),
        -- A private reading goal is the reader's only (NEWLOOK reading goal).

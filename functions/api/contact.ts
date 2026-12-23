@@ -10,8 +10,9 @@
  * SUPPORT_TICKET_SECRET (set by hand; the same value is in Supabase Vault as
  * support_ticket_secret) and VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY. Without the secret the
  * form still works with the old reference.
- * Abuse: a honeypot field here and a Cloudflare rate-limit rule on this address, set by hand
- * (docs/runbooks/contact-form.md).
+ * Abuse: a honeypot field, and a limit the database counts by address and by connection (S1-E10-19;
+ * IP_SCRAMBLE_SECRET scrambles the connection). Without SUPPORT_TICKET_SECRET nothing can be counted,
+ * so the sender gets no copy (docs/runbooks/contact-form.md).
  */
 import { brandDefaults } from '../../src/config/brand';
 import { handleContact, sendWithBrevo } from '../../server/contact';
@@ -21,6 +22,7 @@ interface PagesContext {
   request: Request;
   env: {
     BREVO_API_KEY?: string;
+    IP_SCRAMBLE_SECRET?: string;
     SUPPORT_TICKET_SECRET?: string;
     VITE_SUPABASE_URL?: string;
     VITE_SUPABASE_ANON_KEY?: string;
@@ -40,6 +42,8 @@ interface PagesContext {
 export const onRequestPost = (context: PagesContext): Promise<Response> => {
   const apiKey = context.env.BREVO_API_KEY ?? '';
   return handleContact(context.request, {
+    // Counts messages by connection without keeping the IP address (S1-E10-19).
+    ipSecret: context.env.IP_SCRAMBLE_SECRET,
     supportEmail: context.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
     productName: context.env.VITE_BRAND_NAME ?? brandDefaults.productName,
     // The branded layout's footer: "An app by" and the company's site (server/letter-email.ts).

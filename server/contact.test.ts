@@ -85,7 +85,7 @@ describe('the staff email', () => {
 });
 
 describe('handleContact', () => {
-  it('sends the staff email and a Romanian acknowledgement with the reference, and answers it', async () => {
+  it('emails only our own inbox when the message can’t be saved, because it can’t be counted either (S1-E10-19)', async () => {
     const mail = recorder();
     const response = await handleContact(postJson(message), {
       supportEmail: 'hello@example.test',
@@ -95,13 +95,8 @@ describe('handleContact', () => {
       now,
     });
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ reference: 'C-2026-0482' });
-    expect(mail.sent).toHaveLength(2);
-    expect(mail.sent[0]?.email.to).toBe('hello@example.test');
-    expect(mail.sent[1]?.email.to).toBe('lia@example.com');
-    expect(mail.sent[1]?.email.subject).toContain('Am primit mesajul tău (C-2026-0482)');
-    expect(mail.sent[1]?.email.text).toContain('în cel mult o lună');
-    expect(mail.sent[1]?.fromName).toBe('Example Stories team');
+    expect(await response.json()).toEqual({ reference: 'C-2026-0482', acknowledged: false });
+    expect(mail.sent.map((one) => one.email.to)).toEqual(['hello@example.test']);
   });
 
   it('refuses a message that fails the schema with 400 and sends nothing', async () => {
@@ -149,11 +144,17 @@ describe('saving the message as a support ticket (S1-E11-13)', () => {
     const fetchMock = vi.fn(async () => new Response('1042', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
     const parsed = { ...message, topic: 'account' as const, language: 'ro' as const };
-    expect(await saveContactTicket(parsed, tickets, now)).toBe('#1042');
+    expect(await saveContactTicket(parsed, tickets, now, 'a'.repeat(64))).toEqual({
+      reference: '#1042',
+    });
     const call = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(call[0]).toBe('http://db.example.test/rest/v1/rpc/submit_contact_ticket');
     const body = JSON.parse(String(call[1].body)) as { payload: string; signature: string };
-    expect(JSON.parse(body.payload)).toMatchObject({ topic: 'account', sentAt: now.toISOString() });
+    expect(JSON.parse(body.payload)).toMatchObject({
+      topic: 'account',
+      sentAt: now.toISOString(),
+      senderKey: 'a'.repeat(64),
+    });
     expect(body.signature).toMatch(/^[0-9a-f]{64}$/);
   });
 
@@ -161,7 +162,7 @@ describe('saving the message as a support ticket (S1-E11-13)', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     const parsed = { ...message, topic: 'account' as const, language: 'ro' as const };
-    expect(await saveContactTicket(parsed, { ...tickets, secret: '' }, now)).toBeNull();
+    expect(await saveContactTicket(parsed, { ...tickets, secret: '' }, now)).toBe('unsaved');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -178,9 +179,47 @@ describe('saving the message as a support ticket (S1-E11-13)', () => {
       tickets,
       now,
     });
-    expect(await response.json()).toEqual({ reference: '#1042' });
+    expect(await response.json()).toEqual({ reference: '#1042', acknowledged: true });
     expect(mail.sent[0]?.email.subject).toBe('[#1042] Account problem');
-    expect(mail.sent[1]?.email.subject).toContain('(#1042)');
+    expect(mail.sent[1]?.email.to).toBe('lia@example.com');
+    expect(mail.sent[1]?.email.subject).toContain('Am primit mesajul tău (#1042)');
+    expect(mail.sent[1]?.email.text).toContain('în cel mult o lună');
+    expect(mail.sent[1]?.fromName).toBe('Example Stories team');
+  });
+
+  it('answers 429 past the limit, and saves and sends nothing (S1-E10-19)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ code: '54000', message: 'Too many' }, { status: 500 })),
+    );
+    const mail = recorder();
+    const response = await handleContact(postJson(message), {
+      supportEmail: 'hello@example.test',
+      productName: 'Example Stories',
+      sendEmail: mail.sendEmail,
+      tickets,
+      now,
+    });
+    expect(response.status).toBe(429);
+    expect(await response.json()).toEqual({ error: 'limited' });
+    expect(mail.sent).toHaveLength(0);
+  });
+
+  it('still answers when only the sender’s copy fails, and says so', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('1042', { status: 200 })),
+    );
+    const response = await handleContact(postJson(message), {
+      supportEmail: 'hello@example.test',
+      productName: 'Example Stories',
+      sendEmail: (email) =>
+        email.to === 'lia@example.com' ? Promise.reject(new Error('down')) : Promise.resolve(),
+      tickets,
+      now,
+    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ reference: '#1042', acknowledged: false });
   });
 
   it('keeps the old reference when the database can’t be reached, so the person is still answered', async () => {
@@ -197,8 +236,9 @@ describe('saving the message as a support ticket (S1-E11-13)', () => {
       randomDigits: digits,
       now,
     });
-    expect(await response.json()).toEqual({ reference: 'C-2026-0482' });
-    expect(mail.sent).toHaveLength(2);
+    expect(await response.json()).toEqual({ reference: 'C-2026-0482', acknowledged: false });
+    // Not counted, so the typed address gets nothing (S1-E10-19).
+    expect(mail.sent.map((one) => one.email.to)).toEqual(['hello@example.test']);
   });
 });
 

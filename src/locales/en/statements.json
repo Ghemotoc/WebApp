@@ -80,7 +80,8 @@
     },
     "howFound": "How we found it",
     "foundByPerson": "Someone reported it or our team saw it. A moderator read it and decided; no automated tools made this decision.",
-    "foundAutomatically": "Our automatic picture check flagged it. A moderator looked and decided; no automated tools made this decision."
+    "foundAutomatically": "Our automatic picture check flagged it. A moderator looked and decided; no automated tools made this decision.",
+    "decidedAutomatically": "The site found and decided this automatically. A person reads every appeal."
   },
   "reports": {
     "heading": "Reports you sent",

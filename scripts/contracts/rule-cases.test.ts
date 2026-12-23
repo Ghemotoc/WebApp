@@ -2,7 +2,9 @@
  * Runs the shared rule cases in contracts/rule-cases/ against the website's own rules (APPS-2d).
  * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
  * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
- * chapter blocks and cover titles. A case that fails here means the website's rule changed:
+ * chapter blocks, chapter pictures, cover titles and contact details in a text. How a chapter's
+ * text looks is checked in src/features/reading/lib/readingLookCases.test.ts: that rule reads
+ * files through "@/", which the scripts can't. A case that fails here means the website's rule changed:
  * change the case file, run npm run apps:rules and port the change to Kotlin.
  */
 import { readFileSync } from 'node:fs';
@@ -16,6 +18,8 @@ import {
   type CalendarDay,
 } from '../../src/lib/birthDate';
 import { blockNumberAt, chapterBlocks, parseSpot, spotFor } from '../../src/lib/chapter-blocks';
+import { pictureIdFromAddress } from '../../src/lib/chapter-pictures';
+import { findPersonalDetails } from '../../src/features/privacy/lib/personalDetails';
 import {
   coverTitleFit,
   coverWriterFit,
@@ -129,6 +133,16 @@ describe('the shared chapter block cases', () => {
   });
 });
 
+type PictureCases = { pictureId: { address: string | null; expected: string | null }[] };
+
+describe('the shared chapter picture cases', () => {
+  const file = cases<PictureCases>('chapter-pictures');
+
+  it.each(file.pictureId)('reads $expected from $address', (testCase) => {
+    expect(pictureIdFromAddress(testCase.address)).toBe(testCase.expected);
+  });
+});
+
 type CoverCases = {
   titleFit: { title: string; look: CoverTitleLook; font: CoverTitleFontKey; expected: number }[];
   writerFit: { name: string; look: CoverTitleLook; expected: number }[];
@@ -143,5 +157,22 @@ describe('the shared cover title cases', () => {
 
   it.each(file.writerFit)('fits "$name" on a $look cover at $expected', (testCase) => {
     expect(coverWriterFit(testCase.name, testCase.look)).toBe(testCase.expected);
+  });
+});
+
+type PersonalDetailCases = {
+  found: { text: string; expected: string[] }[];
+  leftAlone: { text: string }[];
+};
+
+describe('shared contact detail cases', () => {
+  const file = cases<PersonalDetailCases>('personal-details');
+
+  it.each(file.found)('finds $expected in "$text"', ({ text, expected }) => {
+    expect(findPersonalDetails(text)).toEqual(expected);
+  });
+
+  it.each(file.leftAlone)('leaves "$text" alone', ({ text }) => {
+    expect(findPersonalDetails(text)).toEqual([]);
   });
 });

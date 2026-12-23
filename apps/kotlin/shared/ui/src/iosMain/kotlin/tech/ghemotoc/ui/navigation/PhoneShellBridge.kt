@@ -59,6 +59,14 @@ fun isKnownTabRoute(route: String?): Boolean = TopLevelDestination.fromRoute(rou
 fun isKnownRouteKey(routeKey: String): Boolean = AppRoute.fromKey(routeKey) != null
 
 /**
+ * Says whether a pushed screen takes the whole phone, so SwiftUI hides the tab bar under it.
+ *
+ * @param routeKey the screen's [AppRoute.key].
+ * @return true for the reader.
+ */
+fun isFullScreenRouteKey(routeKey: String): Boolean = AppRoute.fromKey(routeKey)?.isFullScreen == true
+
+/**
  * The iPhone's [AppNavigator]: it passes each request to the Swift navigation stack it belongs to.
  *
  * @param openRouteKey pushes the screen for a route key onto this stack (Swift).
@@ -92,6 +100,10 @@ private fun hostedScreen(navigator: AppNavigator, screen: @Composable () -> Unit
             CompositionLocalProvider(
                 LocalAppNavigator provides navigator,
                 LocalGhemotocBackend provides backendForScreens,
+                // Apple's navigation bar has the Back button.
+                LocalDrawsBackButton provides false,
+                // Search is a tab of its own (RootTabView.swift).
+                LocalHasSearchTab provides true,
             ) {
                 screen()
             }

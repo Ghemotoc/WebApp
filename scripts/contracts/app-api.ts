@@ -36,8 +36,9 @@ export const apiSchemaFolder = 'contracts/api-schemas';
 export const apiKotlinFolder =
   'apps/kotlin/shared/core/src/commonMain/kotlin/tech/ghemotoc/core/api';
 
-/** The largest whole number a Kotlin Int holds. */
+/** The largest and smallest whole numbers a Kotlin Int holds. */
 const largestInt = 2147483647;
+const smallestInt = -largestInt - 1;
 
 /** The parts of a JSON Schema the generator reads. */
 export type JsonSchema = {
@@ -45,7 +46,8 @@ export type JsonSchema = {
   type?: string | string[];
   properties?: Record<string, JsonSchema>;
   required?: string[];
-  additionalProperties?: boolean;
+  /** false for a closed object; a schema for a map (z.record), the type of every value. */
+  additionalProperties?: boolean | JsonSchema;
   items?: JsonSchema;
   oneOf?: JsonSchema[];
   anyOf?: JsonSchema[];
@@ -172,7 +174,7 @@ function kotlinString(value: string): string {
 function fitsInt(schema: JsonSchema): boolean {
   const largest = schema.maximum ?? Number.POSITIVE_INFINITY;
   const smallest = schema.minimum ?? schema.exclusiveMinimum ?? Number.NEGATIVE_INFINITY;
-  return largest <= largestInt && smallest >= -largestInt - 1;
+  return largest <= largestInt && smallest >= smallestInt;
 }
 
 /** The plain JSON type of a schema, leaving out "null". */
@@ -278,6 +280,11 @@ function structuredType(
     const item = propertyType(`${name}Item`, schema.items, nested, run);
     return `List<${item.nullable ? `${item.type}?` : item.type}>`;
   }
+  const valueSchema = mapValueSchema(schema);
+  if (valueSchema !== undefined) {
+    const value = propertyType(`${name}Value`, valueSchema, nested, run);
+    return `Map<String, ${value.nullable ? `${value.type}?` : value.type}>`;
+  }
   if (typeName === 'object' && schema.properties !== undefined) {
     addNested(
       nested,
@@ -286,6 +293,19 @@ function structuredType(
         '    ',
       ),
     );
+    return name;
+  }
+  return choiceType(name, schema, nested, run);
+}
+
+/** The Kotlin type of a field zod leaves open or of a choice of shapes. */
+function choiceType(name: string, schema: JsonSchema, nested: string[], run: Generation): string {
+  // A field zod doesn't check (z.unknown()): the screen that needs it reads the raw JSON.
+  if (Object.keys(schema).length === 0) return 'JsonElement';
+  if (schema.anyOf?.every((choice) => choice.properties !== undefined) === true) {
+    const merged = mergedChoices(schema.anyOf);
+    const summary = `${name} in ${run.currentClass}: one of a few shapes, so a field the shape lacks is null.`;
+    addNested(nested, indentLines(objectClassLines(name, merged, run, { summary }), '    '));
     return name;
   }
   if (schema.oneOf !== undefined) {
@@ -300,6 +320,31 @@ function structuredType(
   );
 }
 
+/** For a map (z.record: an object whose keys aren't known), the schema of its values. */
+function mapValueSchema(schema: JsonSchema): JsonSchema | undefined {
+  const values = schema.additionalProperties;
+  return typeof values === 'object' && schema.properties === undefined ? values : undefined;
+}
+
+/**
+ * Joins a choice of shapes that no field tells apart (a recipe's heading row or ingredient row)
+ * into one object where every field may be missing: the reader looks at which fields are there.
+ *
+ * @throws Error when two shapes give the same field different types.
+ */
+export function mergedChoices(choices: JsonSchema[]): JsonSchema {
+  const properties: Record<string, JsonSchema> = {};
+  for (const choice of choices) {
+    for (const [key, schema] of Object.entries(choice.properties ?? {})) {
+      const earlier = properties[key];
+      if (earlier !== undefined && shapeKey(earlier) !== shapeKey(schema))
+        throw new Error(`Two shapes give ${key} different types.`);
+      properties[key] = schema;
+    }
+  }
+  return { type: 'object', properties };
+}
+
 /** Adds a nested declaration, with a blank line between it and the one before. */
 function addNested(nested: string[], lines: string[]): void {
   if (nested.length > 0) nested.push('');
@@ -311,8 +356,14 @@ function indentLines(lines: string[], indent: string): string[] {
   return lines.map((line) => (line.length > 0 ? `${indent}${line}` : line));
 }
 
+/** True for `[]` and `{}`, the only list and map defaults the schemas use. */
+function isEmpty(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && Object.keys(value).length === 0;
+}
+
 /** Writes the Kotlin literal of a default value. */
 function defaultLiteral(value: unknown, type: PropertyType): string {
+  if (isEmpty(value)) return type.type.startsWith('Map<') ? 'emptyMap()' : 'emptyList()';
   if (type.enumName !== undefined && typeof value === 'string')
     return `${type.enumName}.${enumEntryName(value)}`;
   if (typeof value === 'string') return kotlinString(value);
@@ -353,6 +404,17 @@ function counted(count: number, word: string): string {
   return count === 1 ? `1 ${word}` : `${count} ${word}s`;
 }
 
+/** The limits of a number; the bounds of a 32-bit number say nothing a screen could use. */
+function numberLimits(schema: JsonSchema): string[] {
+  const limits: string[] = [];
+  if (schema.minimum !== undefined && schema.minimum !== smallestInt)
+    limits.push(`at least ${schema.minimum}`);
+  if (schema.exclusiveMinimum !== undefined) limits.push(`more than ${schema.exclusiveMinimum}`);
+  if (schema.maximum !== undefined && schema.maximum !== largestInt)
+    limits.push(`at most ${schema.maximum}`);
+  return limits;
+}
+
 /** Says, in a few words, what limits a property has, or nothing when it has none. */
 export function limitsOf(schema: JsonSchema): string {
   const limits: string[] = [];
@@ -360,9 +422,7 @@ export function limitsOf(schema: JsonSchema): string {
     limits.push(`at least ${counted(schema.minLength, 'character')}`);
   if (schema.maxLength !== undefined)
     limits.push(`at most ${counted(schema.maxLength, 'character')}`);
-  if (schema.minimum !== undefined) limits.push(`at least ${schema.minimum}`);
-  if (schema.exclusiveMinimum !== undefined) limits.push(`more than ${schema.exclusiveMinimum}`);
-  if (schema.maximum !== undefined) limits.push(`at most ${schema.maximum}`);
+  limits.push(...numberLimits(schema));
   if (schema.minItems !== undefined) limits.push(`at least ${counted(schema.minItems, 'item')}`);
   if (schema.maxItems !== undefined) limits.push(`at most ${counted(schema.maxItems, 'item')}`);
   if (schema.format !== undefined) limits.push(`format ${schema.format}`);
@@ -518,6 +578,7 @@ function importsFor(body: string): string[] {
   if (body.includes('@Serializable')) imports.push('kotlinx.serialization.Serializable');
   if (body.includes('@JsonClassDiscriminator'))
     imports.push('kotlinx.serialization.json.JsonClassDiscriminator');
+  if (body.includes(': JsonElement')) imports.push('kotlinx.serialization.json.JsonElement');
   return imports;
 }
 

@@ -47,17 +47,11 @@
         "pro": "10",
         "premium": "No limit"
       },
-      "single": {
-        "label": "Reader or Writer",
+      "price": {
+        "label": "Price",
         "free": "–",
-        "pro": "€5.99 a month or €59 a year",
-        "premium": "€9.99 a month or €99 a year"
-      },
-      "both": {
-        "label": "Reader and Writer",
-        "free": "–",
-        "pro": "€9.99 a month or €99 a year",
-        "premium": "€14.99 a month or €149.99 a year"
+        "pro": "€8.49 a month or €84.99 a year",
+        "premium": "€12.49 a month or €124.99 a year"
       }
     }
   }

@@ -51,7 +51,7 @@ export function useContactForm() {
     send: (message: ContactRequest) => send.mutateAsync(message),
     isSending: send.isPending,
     failure: failureOf(send.isError, send.error),
-    reference: send.data?.reference ?? null,
+    sent: send.data ?? null,
     reset: () => send.reset(),
   };
 }
