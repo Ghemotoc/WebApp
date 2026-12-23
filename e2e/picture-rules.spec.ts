@@ -6,8 +6,9 @@
  * What it proves:
  * - a writer under 16 (kid_14_ok) sees only the All ages and 13+ ratings on a new story, with
  *   a line saying why;
- * - a writer aged 16 or 17 (teen_17) sees every rating, 18+ included, and no such line.
- * The database refuses a higher rating from an under-16 as well (test 247); this spec covers the
+ * - a writer aged 16 or 17 (teen_17) sees every rating but 18+, with a line saying why, and an
+ *   adult (adult_writer) sees 18+ and no such line (ADULT-18a; Robert, 22 Dec 2026).
+ * The database refuses a higher rating as well (tests 247 and 590); this spec covers the
  * screen. The "Drawings and illustrations only" note is covered by chapter-pictures.spec.ts and
  * chapter-drawings.spec.ts.
  * Test data: none is saved; the personas' language is put back.
@@ -21,6 +22,7 @@ import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 
 const personaIds: Partial<Record<SignInPersonaName, string>> = {
+  adult_writer: '00000000-0000-4000-8000-000000000001',
   teen_17: '00000000-0000-4000-8000-000000000002',
   kid_14_ok: '00000000-0000-4000-8000-000000000003',
 };
@@ -28,7 +30,7 @@ const personaIds: Partial<Record<SignInPersonaName, string>> = {
 /** Puts the personas' language back to Romanian, the seed's value. */
 function cleanUp() {
   runSql(
-    `update public.profiles set locale = 'ro' where id in ('${personaIds.teen_17}', '${personaIds.kid_14_ok}');`,
+    `update public.profiles set locale = 'ro' where id in ('${Object.values(personaIds).join("', '")}');`,
   );
 }
 
@@ -61,11 +63,18 @@ test.describe('ratings a writer may give, by age (ADMIN-2e1)', () => {
     await page.context().close();
   });
 
-  test('a 17-year-old writer can pick every rating, 18+ included', async ({ browser }) => {
+  test('a 17-year-old writer can pick everything but 18+, and is told why', async ({ browser }) => {
     const page = await openNewStoryAs(browser, 'teen_17');
-    await expect(page.getByRole('radio', { name: '18+', exact: true })).toBeVisible();
+    await expect(page.getByText('Writers under 18 can pick All ages, 13+ or 16+.')).toBeVisible();
     await expect(page.getByRole('radio', { name: '16+', exact: true })).toBeVisible();
-    await expect(page.getByText('Writers under 16 can pick All ages or 13+.')).toHaveCount(0);
+    await expect(page.getByRole('radio', { name: '18+', exact: true })).toHaveCount(0);
+    await page.context().close();
+  });
+
+  test('an adult writer can pick 18+, with no line about age', async ({ browser }) => {
+    const page = await openNewStoryAs(browser, 'adult_writer');
+    await expect(page.getByRole('radio', { name: '18+', exact: true })).toBeVisible();
+    await expect(page.getByText('Writers under 18 can pick')).toHaveCount(0);
     await page.context().close();
   });
 });

@@ -117,6 +117,7 @@
       "originalNotPublished": "Publică întâi capitolul original. Traducerea e salvată ca ciornă.",
       "empty": "Tradu cel puțin un paragraf ca să publici.",
       "notActive": "Acest cont nu poate publica încă.",
+      "adultNeeds18": "18+ este pentru scriitorii de la 18 ani. Alege o clasificare mai mică pentru a publica.",
       "tooLong": "Prea lung pentru a fi salvat.",
       "failed": "Nu s-a salvat. Încearcă din nou."
     },

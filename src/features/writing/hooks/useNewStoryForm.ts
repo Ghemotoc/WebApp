@@ -135,6 +135,12 @@ async function saveExtrasSafely(storySlug: string, input: NewStoryInput): Promis
   }
 }
 
+/** Why the story wasn't made: a key under the form's foot (NewStoryFormFoot). */
+export type NewStoryFormError = 'notActive' | 'adultNeeds18' | 'createFailed';
+
+/** The form's reason for each refusal the database answers (createStory()). */
+const formErrorFor = { not_active: 'notActive', adult_needs_18: 'adultNeeds18' } as const;
+
 /**
  * Makes chapter one: from the kept home page sketch when the writer came from its card (KEEPIT-1),
  * else empty. A sketch that is already gone (deleted on another device) gives an empty chapter.
@@ -211,7 +217,7 @@ function answersToSend(answers: StoryAnswers): StoryAnswers {
 /**
  * Keeps the answers, checks them and creates the story.
  *
- * @returns answers, set (changes one field), errors, formError ('notActive' | 'createFailed'
+ * @returns answers, set (changes one field), errors, formError ('notActive' | 'adultNeeds18' | 'createFailed'
  *   | null), submit, isSubmitting
  */
 export function useNewStoryForm() {
@@ -221,7 +227,7 @@ export function useNewStoryForm() {
     emptyAnswers(startingStoryLanguage(i18n.resolvedLanguage ?? i18n.language)),
   );
   const [errors, setErrors] = useState<StoryFieldErrors>({});
-  const [formError, setFormError] = useState<'notActive' | 'createFailed' | null>(null);
+  const [formError, setFormError] = useState<NewStoryFormError | null>(null);
   const { userId } = useSession();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -238,10 +244,7 @@ export function useNewStoryForm() {
     mutationFn: async (input: NewStoryInput) => createStory(await requireClient(), input),
     onSuccess: async (result, input) => {
       // Step 3: a read-only account gets the plain message; a new story goes to the list.
-      if (result.outcome === 'not_active') {
-        setFormError('notActive');
-        return;
-      }
+      if (result.outcome !== 'ok') return setFormError(formErrorFor[result.outcome]);
       await queryClient.invalidateQueries({ queryKey: myStoriesKey(userId) });
       // Step 3b (CALM-9): who can read it and "Set in". The story exists already, so if this
       // fails the writer goes to its settings, where both show as saved and can be set again.

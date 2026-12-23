@@ -68,7 +68,14 @@ export interface TranslationSource {
 
 /** What publishing a translated chapter answers. */
 export type PublishTranslationOutcome =
-  'ok' | 'not_active' | 'not_found' | 'empty' | 'wrong_state' | 'original_not_published';
+  | 'ok'
+  | 'not_active'
+  | 'not_found'
+  | 'empty'
+  | 'wrong_state'
+  | 'original_not_published'
+  // An 18+ chapter by a writer under 18 (ADULT-18a).
+  | 'adult_needs_18';
 
 /** The JSON story_languages() answers. */
 interface StoryLanguagesRow {

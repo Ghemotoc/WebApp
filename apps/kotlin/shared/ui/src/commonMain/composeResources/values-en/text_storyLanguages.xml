@@ -119,6 +119,7 @@
     <string name="storyLanguages__editor__outcomes__originalNotPublished">Publish the original chapter first. The translation is saved as a draft.</string>
     <string name="storyLanguages__editor__outcomes__empty">Translate at least one paragraph to publish.</string>
     <string name="storyLanguages__editor__outcomes__notActive">This account can’t publish yet.</string>
+    <string name="storyLanguages__editor__outcomes__adultNeeds18">18+ is for writers of 18 and over. Lower the rating to publish.</string>
     <string name="storyLanguages__editor__outcomes__tooLong">Too long to save.</string>
     <string name="storyLanguages__editor__outcomes__failed">Not saved. Try again.</string>
     <string name="storyLanguages__editor__originalHead">Original</string>

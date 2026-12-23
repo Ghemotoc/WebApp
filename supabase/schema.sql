@@ -35118,6 +35118,26 @@ COMMENT ON FUNCTION "public"."is_active_member"() IS 'True only when the signed-
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.stories
+    where stories.id = chapter.story_id
+      and stories.visibility <> 'private'
+      and (stories.rating = '18_plus' or chapter.own_rating = '18_plus')
+      and not public.writer_may_give_rating(stories.user_id, '18_plus'));
+$$;
+
+
+ALTER FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") IS 'Internal: true for an 18+ chapter of a story that isn''t private by a writer not known to be 18 and over (ADULT-18a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."is_age_check_country_closed"("country_code" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -48005,7 +48025,7 @@ begin
       join public.profiles as followed on followed.id = follows_users.followed_user_id
       where follows_users.user_id = writer.id and followed.deleted_at is null),
     'public_bookshelves', (select count(*) from public.reading_lists
-      where reading_lists.user_id = writer.id and reading_lists.is_public
+      where reading_lists.user_id = writer.id and public.reading_list_is_public(reading_lists)
         and public.reading_list_is_visible(reading_lists)),
     'post_count', (select count(*) from public.forum_posts
       join public.forum_threads on forum_threads.id = forum_posts.thread_id
@@ -48130,7 +48150,7 @@ begin
     select coalesce(jsonb_agg(public.reading_list_json(reading_lists)
       order by reading_lists.updated_at desc, reading_lists.id), '[]'::jsonb)
     from public.reading_lists
-    where reading_lists.user_id = writer.id and reading_lists.is_public
+    where reading_lists.user_id = writer.id and public.reading_list_is_public(reading_lists)
       and public.reading_list_is_visible(reading_lists));
 end;
 $$;
@@ -48907,6 +48927,10 @@ begin
   if btrim(chapter.draft_body) = '' then
     return jsonb_build_object('outcome', 'empty');
   end if;
+  -- ADULT-18a: an 18+ chapter goes out only for a writer of 18 and over, unless the story is private.
+  if public.is_adult_chapter_refused(chapter) then
+    return jsonb_build_object('outcome', 'adult_needs_18');
+  end if;
   -- TRANSLATE-1a: a translation goes out only after the chapter it translates.
   if chapter.translation_of_chapter_id is not null and not exists (
       select 1 from public.chapters as originals
@@ -48936,7 +48960,7 @@ $$;
 ALTER FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) IS 'Puts the caller''s own chapter live now, as the last when as_last, telling followers unless tell_followers is false: {outcome: ok | not_active | not_found | empty | wrong_state | original_not_published | not_last} (S1-E3-03, CALM-6, board D06).';
+COMMENT ON FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) IS 'Puts the caller''s own chapter live now, as the last when as_last, telling followers unless tell_followers is false: {outcome: ok | not_active | not_found | empty | wrong_state | adult_needs_18 | original_not_published | not_last} (S1-E3-03, CALM-6, board D06, ADULT-18a).';
 
 
 
@@ -49047,6 +49071,8 @@ begin
       and chapters.deleted_at is null
       and stories.deleted_at is null
       and public.account_state(chapters.user_id) = 'active'
+      -- ADULT-18a: one scheduled before the rule waits until its writer may publish it.
+      and not public.is_adult_chapter_refused(chapters)
     order by chapters.scheduled_for
     for update of chapters skip locked
   loop
@@ -50673,28 +50699,6 @@ COMMENT ON FUNCTION "public"."reading_list"("list_id" "uuid") IS 'One reading li
 
 
 
-CREATE OR REPLACE FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select coalesce((
-    select reading_lists.is_public and reading_lists.deleted_at is null
-      and not public.is_moderated_away('reading_list', reading_lists.id)
-      and public.profile_is_searchable(reading_lists.user_id)
-      and exists (select 1 from public.reading_list_stories
-                  where reading_list_stories.list_id = reading_lists.id
-                    and public.story_is_searchable(reading_list_stories.story_id))
-    from public.reading_lists where reading_lists.id = target_list_id), false);
-$$;
-
-
-ALTER FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") IS 'Internal: a public reading list of an adult with a listed story, which search engines may list (GROWTH-3).';
-
-
-
 CREATE TABLE IF NOT EXISTS "public"."reading_lists" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -50715,6 +50719,43 @@ A list of stories a reader makes and names in their Library; private until they 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select target.is_public and public.age_band_of(target.user_id) = '18_plus';
+$$;
+
+
+ALTER FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") IS 'Internal: a bookshelf its owner made public, and only while the owner is known to be 18 or over (SHELF-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce((
+    select public.reading_list_is_public(reading_lists) and reading_lists.deleted_at is null
+      and not public.is_moderated_away('reading_list', reading_lists.id)
+      and public.profile_is_searchable(reading_lists.user_id)
+      and exists (select 1 from public.reading_list_stories
+                  where reading_list_stories.list_id = reading_lists.id
+                    and public.story_is_searchable(reading_list_stories.story_id))
+    from public.reading_lists where reading_lists.id = target_list_id), false);
+$$;
+
+
+ALTER FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") IS 'Internal: a public reading list of an adult with a listed story, which search engines may list (GROWTH-3).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."reading_list_is_visible"("target" "public"."reading_lists") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50722,7 +50763,7 @@ CREATE OR REPLACE FUNCTION "public"."reading_list_is_visible"("target" "public".
   select target.deleted_at is null
     and (
       target.user_id = (select auth.uid())
-      or (target.is_public
+      or (public.reading_list_is_public(target)
           and not public.is_moderated_away('reading_list', target.id)
           and not public.is_blocked_with(target.user_id))
     );
@@ -57236,6 +57277,10 @@ begin
   if btrim(chapter.draft_body) = '' then
     return jsonb_build_object('outcome', 'empty');
   end if;
+  -- ADULT-18a: an 18+ chapter goes out only for a writer of 18 and over, unless the story is private.
+  if public.is_adult_chapter_refused(chapter) then
+    return jsonb_build_object('outcome', 'adult_needs_18');
+  end if;
   if publish_at is null or publish_at <= now() or publish_at > now() + interval '1 year' then
     return jsonb_build_object('outcome', 'bad_time');
   end if;
@@ -57267,7 +57312,7 @@ $$;
 ALTER FUNCTION "public"."schedule_chapter"("chapter_code" "text", "publish_at" timestamp with time zone, "as_last" boolean, "tell_followers" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."schedule_chapter"("chapter_code" "text", "publish_at" timestamp with time zone, "as_last" boolean, "tell_followers" boolean) IS 'Schedules the caller''s own draft chapter, as the last when as_last, keeping the Tell followers choice: {outcome: ok | not_active | not_found | empty | wrong_state | bad_time | original_not_published | not_last} (S1-E3-03, CALM-6, board D06).';
+COMMENT ON FUNCTION "public"."schedule_chapter"("chapter_code" "text", "publish_at" timestamp with time zone, "as_last" boolean, "tell_followers" boolean) IS 'Schedules the caller''s own draft chapter, as the last when as_last, keeping the Tell followers choice: {outcome: ok | not_active | not_found | empty | wrong_state | adult_needs_18 | bad_time | original_not_published | not_last} (S1-E3-03, CALM-6, board D06, ADULT-18a).';
 
 
 
@@ -59216,6 +59261,10 @@ begin
   if new_rating is not null and new_rating < book_rating then
     return 'below_book';
   end if;
+  -- Step 3 (ADULT-18a): the same limits by age as a whole story, unless it only goes back to the book's.
+  if new_rating > book_rating and not public.writer_may_give_rating(caller_id, new_rating) then
+    return 'too_high_for_age';
+  end if;
   update public.chapters
   set own_rating = case when new_rating is null or new_rating = book_rating then null else new_rating end,
       updated_at = now()
@@ -59228,7 +59277,7 @@ $$;
 ALTER FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") IS 'Sets the caller''s own chapter''s rating, the same as its book''s (null) or higher: ok | below_book | not_found (board D15, NEWLOOK-7b).';
+COMMENT ON FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") IS 'Gives the caller''s own chapter its own rating, the book''s or higher and never above what the writer''s age allows: ok | not_found | below_book | too_high_for_age (board D15, ADULT-18a).';
 
 
 
@@ -68184,10 +68233,22 @@ CREATE OR REPLACE FUNCTION "public"."story_rating_fits_writer"() RETURNS "trigge
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
     AS $$
+declare
+  is_new_choice boolean := true;
 begin
-  if new.rating in ('16_plus', '18_plus')
-     and public.age_band_of(new.user_id) in ('under_13', '13_to_15') then
+  -- Step 1: under 16, never 16+ (Robert, 2 Nov 2026, 08:50).
+  if new.rating = '16_plus' and not public.writer_may_give_rating(new.user_id, '16_plus') then
     raise exception 'A writer under 16 can rate a story All ages or 13+ only.'
+      using errcode = 'check_violation', hint = 'rating_too_high_for_age';
+  end if;
+  -- Step 2: for 18+, only a new choice counts: a new story, a raised rating or more readers
+  -- (the enum runs from public to private, so a smaller value means more readers).
+  if tg_op = 'UPDATE' then
+    is_new_choice := new.rating is distinct from old.rating or new.visibility < old.visibility;
+  end if;
+  if new.rating = '18_plus' and is_new_choice
+     and not public.writer_may_give_rating(new.user_id, '18_plus') then
+    raise exception 'Only a writer of 18 and over can publish an 18+ story.'
       using errcode = 'check_violation', hint = 'rating_too_high_for_age';
   end if;
   return new;
@@ -68198,7 +68259,7 @@ $$;
 ALTER FUNCTION "public"."story_rating_fits_writer"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_rating_fits_writer"() IS 'Trigger: a writer under 16 rates a story All ages or 13+ only (Robert, 2 Nov 2026, 08:50).';
+COMMENT ON FUNCTION "public"."story_rating_fits_writer"() IS 'Trigger: 16+ from 16, 18+ from 18, and no opening an 18+ story to more readers under 18 (Robert, 2 Nov and 22 Dec 2026).';
 
 
 
@@ -71385,7 +71446,12 @@ begin
     raise exception 'Your account can''t make a list public right now.'
       using errcode = 'insufficient_privilege', hint = 'not_active';
   end if;
-  -- Step 4: save.
+  -- Step 4 (SHELF-18): only a member of 18 and over makes a bookshelf public.
+  if make_public is true and public.age_band_of(caller_id) <> '18_plus' then
+    raise exception 'Bookshelves can be public from 18.'
+      using errcode = 'check_violation', hint = 'public_needs_18';
+  end if;
+  -- Step 5: save.
   update public.reading_lists set name = clean_name, is_public = will_be_public where id = target.id;
   return jsonb_build_object('outcome', 'ok', 'name', clean_name, 'is_public', will_be_public);
 end;
@@ -73924,6 +73990,30 @@ ALTER FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "writer
 
 
 COMMENT ON FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "writer_id" "uuid") IS 'Internal: a chapter''s five most shared and commented paragraphs, "fewer than 5" below five (IDEAS-1d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when wanted in ('all_ages', '13_plus') then true
+    -- The classics account publishes public-domain works and has no age.
+    when exists (
+      select 1 from public.profiles
+      where profiles.id = writer_id
+        and profiles.handle = (public.setting_value('classics_account_handle') #>> '{}')) then true
+    when wanted = '16_plus' then public.age_band_of(writer_id) not in ('under_13', '13_to_15')
+    else public.age_band_of(writer_id) = '18_plus'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") IS 'Internal: whether a writer''s age allows a rating; 18+ needs 18 and over, unknown is no (ADULT-18a).';
 
 
 
@@ -83535,7 +83625,7 @@ CREATE OR REPLACE TRIGGER "stories_make_plan" AFTER INSERT ON "public"."stories"
 
 
 
-CREATE OR REPLACE TRIGGER "stories_rating_fits_writer" BEFORE INSERT OR UPDATE OF "rating" ON "public"."stories" FOR EACH ROW EXECUTE FUNCTION "public"."story_rating_fits_writer"();
+CREATE OR REPLACE TRIGGER "stories_rating_fits_writer" BEFORE INSERT OR UPDATE OF "rating", "visibility" ON "public"."stories" FOR EACH ROW EXECUTE FUNCTION "public"."story_rating_fits_writer"();
 
 
 
@@ -93126,6 +93216,10 @@ REVOKE ALL ON FUNCTION "public"."is_account_closed_email"("queued" "public"."ema
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text") TO "authenticated";
@@ -95381,12 +95475,16 @@ GRANT ALL ON FUNCTION "public"."reading_list"("list_id" "uuid") TO "authenticate
 
 
 
-REVOKE ALL ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") FROM PUBLIC;
-
-
-
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."reading_lists" TO "service_role";
 GRANT SELECT ON TABLE "public"."reading_lists" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") FROM PUBLIC;
 
 
 
@@ -98270,6 +98368,10 @@ REVOKE ALL ON FUNCTION "public"."writer_live_works"("writer_id" "uuid") FROM PUB
 
 
 REVOKE ALL ON FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") FROM PUBLIC;
 
 
 

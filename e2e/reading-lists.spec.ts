@@ -195,6 +195,26 @@ test.describe('reading lists (GAPS-6)', () => {
     for (const page of [other, visitor, owner]) await page.context().close();
   });
 
+  test('under 18 a bookshelf stays private: its owner has no choice of who sees it (SHELF-18)', async ({
+    browser,
+  }) => {
+    const teenId = '00000000-0000-4000-8000-000000000002';
+    const removeTeenList = `delete from public.reading_lists where user_id = '${teenId}' and name = 'Teen shelf';`;
+    runSql(`${removeTeenList}
+      insert into public.reading_lists (user_id, name) values ('${teenId}', 'Teen shelf');`);
+    const teenListId = runSql(
+      `select id from public.reading_lists where user_id = '${teenId}' and name = 'Teen shelf';`,
+    ).trim();
+    const teen = await openAs(browser, 'teen_17', `/library/lists/${teenListId}`);
+    // The other tools are there; "Who sees it" isn't, once the member's age has been read.
+    await expect(teen.getByRole('button', { name: 'Rename' })).toBeVisible();
+    await teen.waitForLoadState('networkidle');
+    await expect(teen.getByLabel('Who sees it')).toHaveCount(0);
+    await teen.context().close();
+    runSql(`${removeTeenList}
+      update public.profiles set locale = 'ro' where id = '${teenId}';`);
+  });
+
   test('a name is used once; the owner takes a story out and deletes the list', async ({
     browser,
   }) => {

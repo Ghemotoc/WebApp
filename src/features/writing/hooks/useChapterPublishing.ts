@@ -63,6 +63,8 @@ export type PublishProblem =
   | 'notActive'
   | 'originalNotPublished'
   | 'notLast'
+  // An 18+ chapter by a writer under 18 (ADULT-18a).
+  | 'adultNeeds18'
   // A recipe or a how-to with a required part missing or a step left empty (COOK-2a, COOK-3a).
   | FieldsProblem
   | 'failed';
@@ -109,6 +111,7 @@ function problemFor(outcome: ChapterActionOutcome): PublishProblem {
   if (outcome === 'original_not_published') return 'originalNotPublished';
   // CALM-6: a later chapter is already out or scheduled.
   if (outcome === 'not_last') return 'notLast';
+  if (outcome === 'adult_needs_18') return 'adultNeeds18';
   return 'failed';
 }
 
