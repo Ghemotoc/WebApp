@@ -13,8 +13,12 @@ import {
   recipeDraftFrom,
   recipeFieldsFrom,
   recipeProblems,
-  stepsFromText,
+  startFromParagraphs,
 } from './recipeDraft';
+
+/** Two pictures of the chapter. */
+const photoId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01';
+const stepPhotoId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b02';
 
 /** A filled recipe as the database holds it. */
 const savedSoup = {
@@ -76,7 +80,7 @@ describe('recipeProblems', () => {
   it('has nothing missing in a filled recipe, and names an empty step by its number', () => {
     const draft = recipeDraftFrom(savedSoup);
     expect(recipeProblems(draft)).toEqual({ missing: [], emptySteps: [] });
-    draft.steps.splice(1, 0, { key: 'blank', text: ' ', timer: '' });
+    draft.steps.splice(1, 0, { key: 'blank', text: ' ', timer: '', picture: null });
     expect(recipeProblems(draft).emptySteps).toEqual([2]);
   });
 });
@@ -99,16 +103,16 @@ describe('moveRow', () => {
   });
 });
 
-describe('stepsFromText', () => {
+describe('startFromParagraphs', () => {
   it('makes one step a paragraph and skips blank ones', () => {
-    const steps = stepsFromText('Chop the onion.\n\n\n  Fry it   gently.\n\n');
+    const { steps } = startFromParagraphs('Chop the onion.\n\n\n  Fry it   gently.\n\n');
     expect(steps.map((step) => step.text)).toEqual(['Chop the onion.', 'Fry it gently.']);
   });
 
   it('splits a paragraph longer than a step holds at a space', () => {
     const word = 'stir ';
     const long = word.repeat(Math.ceil((MAXIMUM_STEP_LENGTH * 1.5) / word.length)).trim();
-    const steps = stepsFromText(long);
+    const { steps } = startFromParagraphs(long);
     expect(steps).toHaveLength(2);
     expect(steps.every((step) => step.text.length <= MAXIMUM_STEP_LENGTH)).toBe(true);
     expect(steps.map((step) => step.text).join(' ')).toBe(long);
@@ -118,6 +122,53 @@ describe('stepsFromText', () => {
     const text = Array.from({ length: MAXIMUM_RECIPE_STEPS + 5 }, (_, i) => `Step ${i}`).join(
       '\n\n',
     );
-    expect(stepsFromText(text)).toHaveLength(MAXIMUM_RECIPE_STEPS);
+    expect(startFromParagraphs(text).steps).toHaveLength(MAXIMUM_RECIPE_STEPS);
+  });
+  it('a picture before the first words becomes the photo of the dish, the next goes on its step', () => {
+    const text = [
+      `![Bread](picture:${photoId})`,
+      'Mix the flour.',
+      `![Dough](picture:${stepPhotoId})`,
+      'Bake.',
+    ].join('\n\n');
+    const start = startFromParagraphs(text);
+    expect(start.picture).toEqual({ id: photoId, alt: 'Bread' });
+    expect(start.steps.map((step) => [step.text, step.picture])).toEqual([
+      ['Mix the flour.', { id: stepPhotoId, alt: 'Dough' }],
+      ['Bake.', null],
+    ]);
+  });
+
+  it('a second picture after one step gets a step of its own, so none is lost', () => {
+    const text = `Mix.\n\n![One](picture:${photoId})\n\n![Two](picture:${stepPhotoId})`;
+    const start = startFromParagraphs(text);
+    expect(start.picture).toBeNull();
+    expect(start.steps.map((step) => [step.text, step.picture?.alt])).toEqual([
+      ['Mix.', 'One'],
+      ['', 'Two'],
+    ]);
+  });
+});
+
+describe('photos of a recipe (S1-E3-14)', () => {
+  it('the photo of the dish and of a step come back unchanged after a save', () => {
+    const picture = { id: photoId, alt: 'A bowl of soup' };
+    const withPhotos = {
+      ...savedSoup,
+      picture,
+      steps: [{ text: 'Boil.', picture: { id: stepPhotoId, alt: 'Bubbles' } }],
+    };
+    const fields = recipeFieldsFrom(recipeDraftFrom(withPhotos));
+    expect(fields.picture).toEqual(picture);
+    expect(fields.steps[0]?.picture).toEqual({ id: stepPhotoId, alt: 'Bubbles' });
+  });
+
+  it('a step with a photo and no words yet is saved, and publishing still asks for its words', () => {
+    const draft = recipeDraftFrom(null);
+    draft.steps = [{ key: 'a', text: '', timer: '', picture: { id: photoId, alt: 'Dough' } }];
+    expect(recipeFieldsFrom(draft).steps).toHaveLength(1);
+    expect(isRecipeEmpty(draft)).toBe(false);
+    expect(recipeProblems(draft).emptySteps).toEqual([1]);
+    expect(recipeProblems(draft).missing).toContain('steps');
   });
 });

@@ -306,16 +306,24 @@ function mediaToMarkdown(node: EditorNode): string | null {
   return null;
 }
 
-/**
- * A chapter picture back to Markdown: `![alt text](picture:<ID>)` on its own line, the alt text
- * on one line with its Markdown characters escaped (S1-E3-09).
- *
- * @returns the line, or null for a picture without a well-formed ID (it is dropped)
- */
+/** The editor's picture block back to Markdown, or null for one without a well-formed ID. */
 function pictureToMarkdown(node: EditorNode): string | null {
   const pictureId = typeof node.attrs?.pictureId === 'string' ? node.attrs.pictureId : '';
-  if (pictureIdFromAddress(pictureAddress(pictureId)) === null) return null;
   const alt = typeof node.attrs?.alt === 'string' ? node.attrs.alt : '';
+  return chapterPictureMarkdown(pictureId, alt);
+}
+
+/**
+ * A chapter picture as the text stores it: `![alt text](picture:<ID>)` on its own line, the alt
+ * text on one line with its Markdown characters escaped (S1-E3-09). Also written for the pictures
+ * of a recipe or how-to (layoutPictureMarkdown.ts, S1-E3-14).
+ *
+ * @param pictureId - the picture's ID
+ * @param alt - its alt text, as typed
+ * @returns the line, or null for a picture without a well-formed ID (it is dropped)
+ */
+export function chapterPictureMarkdown(pictureId: string, alt: string): string | null {
+  if (pictureIdFromAddress(pictureAddress(pictureId)) === null) return null;
   const oneLineAlt = alt.replace(/\s+/g, ' ').trim();
   return `![${escapeMarkdownText(oneLineAlt)}](${pictureAddress(pictureId)})`;
 }

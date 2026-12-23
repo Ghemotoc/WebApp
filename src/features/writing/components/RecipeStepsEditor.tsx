@@ -1,6 +1,7 @@
 /**
  * RecipeStepsEditor: the Steps box of a Recipe chapter (COOK-2a, board K04): numbered steps, each
- * a text box with an optional timer in minutes, and "Add step" under the list.
+ * a text box with an optional timer in minutes and an optional photo (S1-E3-14), and "Add step"
+ * under the list.
  *
  * Readers see the steps as a numbered list and, in the cook view, one step at a time with its
  * timer (COOK-4, board K03). A step left empty is dropped when saved, but publishing is refused
@@ -8,7 +9,7 @@
  * it." beside it (board K04). Switching a written chapter to Recipe turns its paragraphs into
  * steps, and a note above the list says so.
  * Who uses it: RecipeFieldsEditor. What it calls: Textarea, TextInput, Button, Notice,
- * RecipeRowButtons and moveRow().
+ * LayoutPictureField, RecipeRowButtons and moveRow().
  */
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
@@ -29,9 +30,10 @@ import {
 } from '../lib/recipeDraft';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
+import { LayoutPictureField } from './LayoutPictureField';
 import { RecipeRowButtons } from './RecipeRowButtons';
 
-/** One step: its words, its timer and its buttons. */
+/** One step: its words, its timer, its photo and its buttons. */
 function StepRow(props: { step: StepDraft; index: number; recipe: RecipeFieldsState }) {
   const { t } = useEditorTranslation();
   const { step, index, recipe } = props;
@@ -66,6 +68,12 @@ function StepRow(props: { step: StepDraft; index: number; recipe: RecipeFieldsSt
         autoComplete="off"
         className="w-24"
         onChange={(event) => change({ timer: event.target.value })}
+      />
+      <LayoutPictureField
+        id={`recipe-step-${step.key}-picture`}
+        rowName={rowName}
+        picture={step.picture}
+        onChange={(picture) => change({ picture })}
       />
       <RecipeRowButtons
         rowName={rowName}
@@ -106,7 +114,7 @@ export function RecipeStepsEditor({ recipe }: { recipe: RecipeFieldsState }) {
     const key = newRowKey();
     recipe.update((current) => ({
       ...current,
-      steps: [...current.steps, { key, text: '', timer: '' }],
+      steps: [...current.steps, { key, text: '', timer: '', picture: null }],
     }));
     focusSoon(`recipe-step-${key}`);
   }

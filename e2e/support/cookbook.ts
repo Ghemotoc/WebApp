@@ -86,9 +86,45 @@ const codesSql = [recipeCode, howToCode, recipeDraftCode, howToDraftCode]
   .map((code) => `'${code}'`)
   .join(', ');
 
+/** SQL on picture_checks: the pictures added to the book's chapters. */
+export const cookbookPicturesSql = `chapter_id in
+  (select id from public.chapters where code in (${codesSql}))`;
+
+/** The statements that take the book's pictures away, with their checks, cases and notices. */
+const removePicturesSql = `
+    delete from public.notifications where case_id in
+      (select case_id from public.picture_checks where ${cookbookPicturesSql});
+    delete from public.case_actions where case_id in
+      (select case_id from public.picture_checks where ${cookbookPicturesSql});
+    with removed as
+      (delete from public.picture_checks where ${cookbookPicturesSql} returning case_id)
+    delete from public.cases where id in (select case_id from removed);
+    delete from public.rate_limit_events where user_id = ${memberIdSql(cookbookWriterEmail)};
+    -- Publishing queues a job for its chapter; left behind it would break the next spec that
+    -- runs the queue (QA-3).
+    delete from public.jobs where payload ->> 'chapter_id' in
+      (select id::text from public.chapters where code in (${codesSql}));`;
+
+/**
+ * Lets the local server store picture check results, or takes that away again.
+ *
+ * The local server signs its results with PICTURE_CHECK_SECRET (playwright.config.ts) and the
+ * database checks them against the same made-up value in its Vault: never a real secret.
+ *
+ * @param state - 'on' before the spec, 'off' after it, as e2e/chapter-pictures.spec.ts leaves it
+ */
+export function switchPictureUploads(state: 'on' | 'off'): void {
+  runSql(`update public.feature_flags set is_enabled = ${String(state === 'on')}
+      where key = 'picture_uploads';
+    delete from vault.secrets where name = 'picture_check_secret';`);
+  if (state === 'off') return;
+  runSql(`select vault.create_secret('local-e2e-picture-secret', 'picture_check_secret');`);
+}
+
 /** Removes the book and what hangs off it; the two accounts stay for the next run. */
 export function removeCookbook(): void {
-  runSql(`delete from public.library_entries
+  runSql(`${removePicturesSql}
+    delete from public.library_entries
       where user_id = ${memberIdSql(cookbookReaderEmail)};
     delete from public.chapters where code in (${codesSql});
     delete from public.stories where slug = '${cookbookSlug}';`);

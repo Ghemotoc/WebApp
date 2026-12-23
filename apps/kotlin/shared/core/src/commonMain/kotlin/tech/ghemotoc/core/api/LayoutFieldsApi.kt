@@ -23,6 +23,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class RecipeFields(
+    val picture: Picture? = null,
     val serves: Serves? = null,
     @SerialName("prep_minutes") val prepMinutes: Int? = null,
     @SerialName("cook_minutes") val cookMinutes: Int? = null,
@@ -34,6 +35,18 @@ data class RecipeFields(
     val allergens: List<AllergensItem> = emptyList(),
     val diet: List<DietItem> = emptyList(),
 ) {
+    /**
+     * Picture in RecipeFields.
+     *
+     * @property id pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$.
+     * @property alt at most 300 characters.
+     */
+    @Serializable
+    data class Picture(
+        val id: String,
+        val alt: String,
+    )
+
     /**
      * Serves in RecipeFields.
      *
@@ -67,14 +80,27 @@ data class RecipeFields(
     /**
      * StepsItem in RecipeFields.
      *
-     * @property text at least 1 character, at most 2000 characters.
+     * @property text at most 2000 characters.
      * @property timerMinutes at least 1, at most 43200.
      */
     @Serializable
     data class StepsItem(
         val text: String,
         @SerialName("timer_minutes") val timerMinutes: Int? = null,
-    )
+        val picture: Picture? = null,
+    ) {
+        /**
+         * Picture in RecipeFields.
+         *
+         * @property id pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$.
+         * @property alt at most 300 characters.
+         */
+        @Serializable
+        data class Picture(
+            val id: String,
+            val alt: String,
+        )
+    }
 
     /** The values AllergensItem takes. */
     @Serializable
@@ -118,6 +144,7 @@ data class RecipeFields(
  */
 @Serializable
 data class HowToFields(
+    val picture: Picture? = null,
     val difficulty: Difficulty? = null,
     @SerialName("total_minutes") val totalMinutes: Int? = null,
     val makes: String? = null,
@@ -129,6 +156,18 @@ data class HowToFields(
     val steps: List<StepsItem> = emptyList(),
     @SerialName("story_behind") val storyBehind: String? = null,
 ) {
+    /**
+     * Picture in HowToFields.
+     *
+     * @property id pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$.
+     * @property alt at most 300 characters.
+     */
+    @Serializable
+    data class Picture(
+        val id: String,
+        val alt: String,
+    )
+
     /** The values Difficulty takes. */
     @Serializable
     enum class Difficulty {
@@ -156,12 +195,25 @@ data class HowToFields(
     /**
      * StepsItem in HowToFields.
      *
-     * @property text at least 1 character, at most 2000 characters.
+     * @property text at most 2000 characters.
      * @property check at most 300 characters.
      */
     @Serializable
     data class StepsItem(
         val text: String,
         val check: String? = null,
-    )
+        val picture: Picture? = null,
+    ) {
+        /**
+         * Picture in HowToFields.
+         *
+         * @property id pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$.
+         * @property alt at most 300 characters.
+         */
+        @Serializable
+        data class Picture(
+            val id: String,
+            val alt: String,
+        )
+    }
 }

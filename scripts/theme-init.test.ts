@@ -1,6 +1,6 @@
 /**
  * Tests public/theme-init.js, the script that marks <html> before the page draws, as written and
- * as the build shrinks it (vite.config.ts, shrinkThemeInitPlugin; bundle CONTRAST-1), and the
+ * as the build shrinks it (vite.config.ts, shrinkFirstScriptsPlugin; bundle CONTRAST-1), and the
  * colour it gives a phone browser's own bars (bundle CALM-1).
  *
  * Why here: the file is plain JavaScript outside src/, loaded by index.html, so nothing imports

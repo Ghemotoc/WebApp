@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProviders } from '@/app/AppProviders';
 import { createI18n } from '@/lib/i18n';
 
+import type { ChapterPictures } from './LayoutPictureView';
 import RecipeChapter from './RecipeChapter';
 
 /** A small recipe like board K01's sample. */
@@ -32,8 +33,9 @@ const soup = {
  * Draws the recipe reader in English.
  *
  * @param layoutFields - the stored fields (the soup unless a test gives others)
+ * @param pictures - the chapter's pictures by ID
  */
-function renderRecipe(layoutFields: unknown = soup) {
+function renderRecipe(layoutFields: unknown = soup, pictures: ChapterPictures = {}) {
   render(
     <AppProviders i18n={createI18n('en')}>
       <RecipeChapter
@@ -41,6 +43,7 @@ function renderRecipe(layoutFields: unknown = soup) {
         chapterTitle="Beef soup"
         book={{ title: 'The Sunday Kitchen', writerHandle: 'mara.cooks', chapterNumber: 7 }}
         layoutFields={layoutFields}
+        pictures={pictures}
         writerName="@lia.writes"
         fallback={<p>The chapter text</p>}
       />
@@ -144,5 +147,39 @@ describe('RecipeChapter', () => {
       window.dispatchEvent(new Event('afterprint'));
     });
     expect(document.querySelector('.recipe-print-sheet')).toBeNull();
+  });
+
+  it('shows the photo of the dish above the facts and a step photo under its step (S1-E3-14)', async () => {
+    const dishId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01';
+    const stepId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b02';
+    renderRecipe(
+      {
+        ...soup,
+        picture: { id: dishId, alt: 'A bowl of soup' },
+        steps: [{ text: 'Brown the beef.', picture: { id: stepId, alt: 'Brown beef' } }],
+      },
+      {
+        [dishId]: { state: 'visible', url: 'https://pictures.test/dish.webp' },
+        [stepId]: { state: 'visible', url: 'https://pictures.test/step.webp' },
+      },
+    );
+    const dish = await screen.findByRole('img', { name: 'A bowl of soup' });
+    // The dish comes before the facts row in reading order.
+    expect(dish.compareDocumentPosition(screen.getByText('Prep'))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    const step = screen.getByRole('img', { name: 'Brown beef' }).closest('li');
+    expect(step).toHaveTextContent('Brown the beef.');
+    expect(screen.getAllByRole('button', { name: /Report/ })).toHaveLength(2);
+  });
+
+  it('a photo still in its check shows the quiet box, never the photo', async () => {
+    const dishId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01';
+    renderRecipe(
+      { ...soup, picture: { id: dishId, alt: 'A bowl of soup' } },
+      { [dishId]: { state: 'checking', url: null } },
+    );
+    expect(await screen.findByText('Picture being checked')).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'A bowl of soup' })).toBeNull();
   });
 });

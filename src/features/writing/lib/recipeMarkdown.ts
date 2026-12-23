@@ -15,6 +15,7 @@ import { formatQuantity } from '@/lib/recipe-amounts';
 import type { RecipeFields } from '@/schemas/layoutFields';
 
 import { escapeMarkdownText } from './chapterMarkdown';
+import { numberedStepBlocks, pictureBlock } from './layoutPictureMarkdown';
 
 /** The words the text needs, in the writer's interface language (editor.json, recipe.*). */
 export interface RecipeTextLabels {
@@ -93,15 +94,15 @@ function ingredientBlock(fields: RecipeFields, labels: RecipeTextLabels): string
   return blocks;
 }
 
-/** The steps as a numbered list, each timer after its step: "1. Simmer. (12 min)". */
+/** The steps as a numbered list, each timer after its step ("1. Simmer. (12 min)"), then its picture. */
 function stepBlock(fields: RecipeFields, labels: RecipeTextLabels): string[] {
   if (fields.steps.length === 0) return [];
-  const lines = fields.steps.map((step, index) => {
+  const steps = fields.steps.map((step) => {
     const words = [step.text];
     if (step.timer_minutes !== undefined) words.push(`(${labels.minutes(step.timer_minutes)})`);
-    return `${index + 1}. ${oneLine(words.join(' '))}`;
+    return { words: oneLine(words.join(' ')), picture: step.picture };
   });
-  return [`## ${oneLine(labels.steps)}`, lines.join('\n')];
+  return [`## ${oneLine(labels.steps)}`, ...numberedStepBlocks(steps)];
 }
 
 /** The tips as a bulleted list. */
@@ -131,7 +132,8 @@ function ticksLine(fields: RecipeFields, labels: RecipeTextLabels): string[] {
 }
 
 /**
- * The recipe as Markdown, in the order readers meet it (board K01): facts, ingredients, steps,
+ * The recipe as Markdown, in the order readers meet it (board K01): the photo of the dish
+ * (S1-E3-14), facts, ingredients, steps,
  * tips, the story behind it, then the allergens and diet.
  *
  * @param fields - the tidied fields (recipeFieldsFrom())
@@ -141,6 +143,7 @@ function ticksLine(fields: RecipeFields, labels: RecipeTextLabels): string[] {
 export function recipeToMarkdown(fields: RecipeFields, labels: RecipeTextLabels): string {
   const facts = factsLine(fields, labels);
   const blocks = [
+    ...pictureBlock(fields.picture),
     ...(facts === null ? [] : [facts]),
     ...ingredientBlock(fields, labels),
     ...stepBlock(fields, labels),

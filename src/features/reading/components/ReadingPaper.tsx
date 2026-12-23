@@ -172,6 +172,7 @@ function RecipeOrText({ chapter, children }: { chapter: ReaderChapter; children:
   const shared = {
     chapterId: chapter.id,
     layoutFields: chapter.layoutFields,
+    pictures: chapter.pictures,
     writerName: chapter.story.writer.displayName,
     fallback: children,
   };
