@@ -91,7 +91,15 @@ export default function RecipeChapter(props: RecipeChapterProps) {
   useCopyProtection(boxRef, false);
   if (fields === null) return <>{props.fallback}</>;
   return (
-    <div ref={boxRef} data-protected-text="" role="group" aria-label={t('label')}>
+    // wrap-anywhere (inherited by every box inside, the cook view included): one very long word
+    // a writer typed breaks instead of pushing a phone's page sideways (COOK-QA).
+    <div
+      ref={boxRef}
+      data-protected-text=""
+      role="group"
+      aria-label={t('label')}
+      className="wrap-anywhere"
+    >
       <RecipeFactsRow fields={fields} />
       <RecipeIngredients
         chapterId={props.chapterId}

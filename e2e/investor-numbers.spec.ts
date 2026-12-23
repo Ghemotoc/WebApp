@@ -22,7 +22,15 @@ const adultWriterId = '00000000-0000-4000-8000-000000000001';
 
 test.describe('investor numbers (S1-E15-04)', () => {
   test.describe.configure({ mode: 'serial' });
+  // The seed's test accounts don't count as members (GROWTH-STATS-1), so adult_writer stands in for
+  // a real one while this file runs.
+  test.beforeAll(() => {
+    runSql(`update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona'
+      where id = '${adultWriterId}';`);
+  });
   test.afterAll(() => {
+    runSql(`update auth.users set raw_app_meta_data = raw_app_meta_data || '{"seed_persona": true}'
+      where id = '${adultWriterId}';`);
     runSql(`update public.profiles set locale = 'ro' where handle = 'owner';`);
   });
 

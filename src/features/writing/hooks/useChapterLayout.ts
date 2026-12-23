@@ -38,6 +38,12 @@ export interface ChapterLayoutState {
   hasFailed: boolean;
 }
 
+/**
+ * The most layouts shown side by side where room is short (the paper on a phone, the bar on a
+ * small laptop). Any more, as Recipe and How-to make on Non-fiction, become a drop-down (COOK-QA).
+ */
+export const MAXIMUM_SIDE_BY_SIDE_LAYOUTS = 3;
+
 /** What the page hears about a switch. */
 export interface ChapterLayoutOptions {
   /** Called the moment the writer switches, before the save. */

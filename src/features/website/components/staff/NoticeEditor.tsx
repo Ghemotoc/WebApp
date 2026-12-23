@@ -41,7 +41,7 @@ function noticeOf(version: ContentVersion | null): NoticeContent {
   const parsed = noticeContentSchema.safeParse(version?.content);
   return parsed.success
     ? parsed.data
-    : { texts: {}, link: null, noticeType: 'news', showOn: 'all' };
+    : { texts: {}, link: null, noticeType: 'news', showOn: 'all', audience: 'everyone' };
 }
 
 /**

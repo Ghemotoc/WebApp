@@ -65,7 +65,15 @@ export default function HowToChapter(props: HowToChapterProps) {
   const fields = readHowToFields(props.layoutFields);
   if (fields === null) return <>{props.fallback}</>;
   return (
-    <div ref={boxRef} data-protected-text="" role="group" aria-label={t('howTo.label')}>
+    // wrap-anywhere (inherited by every box inside, the cook view included): one very long word
+    // a writer typed breaks instead of pushing a phone's page sideways (COOK-QA).
+    <div
+      ref={boxRef}
+      data-protected-text=""
+      role="group"
+      aria-label={t('howTo.label')}
+      className="wrap-anywhere"
+    >
       <HowToFactsRow fields={fields} />
       <HowToLists fields={fields} materialTicks={ticks.materials} toolTicks={ticks.tools} />
       <HowToSafetyNotes notes={fields.safety_notes} />

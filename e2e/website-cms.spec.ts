@@ -10,6 +10,7 @@
  * - an empty field stops the publish with the field named (criterion 5);
  * - an admin publishes a notice; it shows on every page, and closing it hides it for the visit
  *   (S1-E11-10);
+ * - a notice for members shows to a signed-in member only, across the whole page (NOTICE-1);
  * - Help lists the seeded pages and opens one (S1-E11-12);
  * - a moderator who types the address is told the page isn't theirs;
  * - the home page, Help and Staff › Website pass axe at 390, 768 and 1440 px.
@@ -124,6 +125,58 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await visitor.goto('/contact');
     await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(visitor.getByRole('region', { name: 'Notice', exact: true })).toHaveCount(0);
+  });
+
+  test('a notice for members shows to a member only, across the whole page', async ({
+    browser,
+  }) => {
+    // Step 1: the earlier test's notice would show to visitors; take it down first.
+    runSql(
+      `delete from public.cms_versions where content_kind = 'notice' and user_id is not null;`,
+    );
+    // Step 2: an admin publishes a long notice for signed-in members only.
+    const words =
+      'Am actualizat Nota de confidențialitate. Putem arăta acum câți membri are o țară, doar pentru țările cu minimum cinci.';
+    const page = await openAs(browser, 'admin', '/staff/website/notices');
+    await page.getByRole('button', { name: 'New notice' }).click();
+    await page.getByRole('textbox', { name: 'Text in Română' }).fill(words);
+    await page.getByRole('textbox', { name: 'Text in English' }).fill('A notice for members.');
+    await page.getByRole('textbox', { name: 'Link (optional)' }).fill('/legal/privacy');
+    await page.getByLabel('Shown to').selectOption({ label: 'Signed-in members only' });
+    await page.getByRole('button', { name: 'Publish' }).click();
+    await expect(page.getByText(/Published\. It goes live on/)).toBeVisible();
+
+    // Step 3: a visitor's page has read the notices and shows none.
+    const visitorContext = await browser.newContext({ locale: 'ro-RO' });
+    const visitor = await visitorContext.newPage();
+    const noticesRead = visitor.waitForResponse(
+      (response) =>
+        response.url().includes('/rpc/website_content') &&
+        (response.request().postData() ?? '').includes('"notice"'),
+    );
+    await visitor.goto('/ro/help');
+    expect(await (await noticesRead).text()).toContain('"members"');
+    await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(visitor.getByRole('region', { name: 'Anunț', exact: true })).toHaveCount(0);
+
+    // Step 4: a member sees it at every width: centred, the close button at the right edge.
+    const member = await openAs(browser, 'adult_writer', '/ro/help', 'ro');
+    const notice = member.getByRole('region', { name: 'Anunț', exact: true });
+    for (const width of [390, 768, 1440]) {
+      await member.setViewportSize({ width, height: 900 });
+      await expect(notice.getByText(words)).toBeVisible();
+      const [strip, text, close] = await Promise.all([
+        notice.boundingBox(),
+        notice.getByText(words).boundingBox(),
+        notice.getByRole('button').boundingBox(),
+      ]);
+      if (strip === null || text === null || close === null) throw new Error('Nothing is drawn');
+      expect(strip.width).toBe(width);
+      expect(width - (close.x + close.width)).toBeLessThanOrEqual(24);
+      expect(text.x + text.width).toBeLessThanOrEqual(close.x);
+      // From a desktop width the words fit on one line; the 66 character limit made them two.
+      if (width === 1440) expect(text.height).toBeLessThan(30);
+    }
   });
 
   test('Help lists the help pages and opens one', async ({ browser }) => {

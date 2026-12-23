@@ -31,7 +31,6 @@ describe('badgeLinkName', () => {
   const inboxKeys = {
     none: 'nav.inbox',
     some: 'nav.inboxUnread',
-    many: 'nav.inboxManyUnread',
   };
 
   it('says the plain name when nothing is new', () => {
@@ -39,20 +38,18 @@ describe('badgeLinkName', () => {
     expect(badgeLinkName(t, inboxKeys, 0)).toBe('Inbox');
   });
 
-  it('says the same number the badge shows up to 9', () => {
+  it('says how many are new', () => {
     const t = createI18n('en').getFixedT('en');
     expect(badgeLinkName(t, inboxKeys, 3)).toBe('Inbox, 3 new');
     expect(badgeLinkName(t, inboxKeys, 1)).toBe('Inbox, 1 new');
   });
 
-  it('says 9+ in English once the badge does, so the name holds the visible text', () => {
-    const t = createI18n('en').getFixedT('en');
-    expect(badgeLinkName(t, inboxKeys, 11)).toBe('Inbox, 9+ new');
-  });
-
-  it('says 9+ in Romanian once the badge does', () => {
-    const t = createI18n('ro').getFixedT('ro');
-    expect(badgeLinkName(t, inboxKeys, 2)).toBe('Inbox, 2 noi');
-    expect(badgeLinkName(t, inboxKeys, 12)).toBe('Inbox, 9+ noi');
+  it('says the exact number in both languages, also once the badge says 9+', () => {
+    const english = createI18n('en').getFixedT('en');
+    expect(badgeLinkName(english, inboxKeys, 11)).toBe('Inbox, 11 new');
+    expect(badgeLinkName(english, inboxKeys, 250)).toBe('Inbox, 250 new');
+    const romanian = createI18n('ro').getFixedT('ro');
+    expect(badgeLinkName(romanian, inboxKeys, 2)).toBe('Inbox, 2 noi');
+    expect(badgeLinkName(romanian, inboxKeys, 23)).toBe('Inbox, 23 de noi');
   });
 });

@@ -10,6 +10,8 @@
  * button and the bell (one Inbox button since NEWLOOK-9a) and the account avatar while signed in,
  * in the top bar's order, or "Log in" and "Join for free" for a
  * visitor. Each control is 44 px, the handoff's touch size (WCAG 2.5.8 asks for 24 px at least).
+ * On the getting-in pages (Log in, Join, password reset and so on) it holds the logo alone: a
+ * "Log in" button on the log-in page would lead nowhere (Robert, 22 Dec 2026).
  * Who uses it: AppLayout. What it calls: BrandMark, InboxHeaderLink (the chats button and the
  * bell until NEWLOOK-9a) and AccountLinks.
  */
@@ -22,12 +24,18 @@ import { BrandMark } from '@/features/branding/components/BrandMark';
 import { InboxHeaderLink } from '@/features/inbox/components/InboxHeaderLink';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 
+/** What header B takes. */
+interface PhoneHeaderProps {
+  /** True on the getting-in pages: the logo alone, without the account tools. */
+  isLogoOnly?: boolean;
+}
+
 /**
  * Renders header B.
  *
- * @returns the header with the logo pill and the account pill
+ * @returns the header with the logo pill and, unless it is logo only, the account pill
  */
-export function PhoneHeader() {
+export function PhoneHeader({ isLogoOnly = false }: PhoneHeaderProps) {
   const { t } = useTranslation();
   // The logo opens Home at "/": the member's Home signed in, the public home page signed out (1.1).
   const homeAddress = useHomeAddress();
@@ -50,15 +58,17 @@ export function PhoneHeader() {
       {/* The account pill. A group with a name, so a screen reader hears what the round buttons
           are for before it reaches them. It wraps rather than pushing the page sideways when
           its contents are long (CLAUDE.md rule 21). */}
-      <div
-        role="group"
-        aria-label={t('shell.accountTools')}
-        className="flex min-h-13 flex-wrap items-center justify-end gap-1 p-1"
-      >
-        {/* The Inbox, then the account, in the top bar's order (NEWLOOK-9a). */}
-        <InboxHeaderLink />
-        <AccountLinks />
-      </div>
+      {!isLogoOnly && (
+        <div
+          role="group"
+          aria-label={t('shell.accountTools')}
+          className="flex min-h-13 flex-wrap items-center justify-end gap-1 p-1"
+        >
+          {/* The Inbox, then the account, in the top bar's order (NEWLOOK-9a). */}
+          <InboxHeaderLink />
+          <AccountLinks />
+        </div>
+      )}
     </header>
   );
 }

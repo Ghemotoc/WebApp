@@ -24,6 +24,9 @@ create temporary table today on commit drop as
 select (now() at time zone 'Europe/Bucharest')::date as day;
 grant select on today to anon, authenticated;
 
+-- The seed's test accounts don't count as members (GROWTH-STATS-1); here they stand in for real ones.
+update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona';
+
 -- A published chapter by adult_writer (…01) in a completed story, for the finish tests.
 insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)

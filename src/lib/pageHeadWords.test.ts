@@ -27,7 +27,7 @@ describe('searchPageHeadWords', () => {
   });
 
   it('speaks Romanian for a Romanian page', () => {
-    expect(searchPageHeadWords('ro', 'Brand').title).toContain('Caută povești');
+    expect(searchPageHeadWords('ro', 'Brand').title).toContain('Caută gratuit povești');
   });
 });
 

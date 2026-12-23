@@ -8,6 +8,8 @@
  * - new followers, a comment on the reader's chapter and a moderation decision reach the reader
  *   through the real triggers and the notification job (criteria 1 and 4);
  * - in night mode the Inbox button's count is raspberry with white figures (NEWLOOK-9a, A01);
+ * - the count sits in the middle of its circle, shows 9+ from 10 and keeps the exact number in the
+ *   button's name, on phones and desktops, by day and at night (Robert, 22 Dec 2026);
  * - the Inbox button counts the unread ones, the filter buttons narrow the list, and "Mark
  *   everything as read" clears the count (criteria 2 and 3; user story 4.1, board E11); Inbox
  *   settings link to Settings › Notifications (board E15);
@@ -24,6 +26,7 @@ import { THEME_STORAGE_KEY } from '../src/lib/theme';
 import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
 import { inboxButton, inboxButtonWithCount } from './support/inboxButton';
+import { figuresOffCentre } from './support/figuresOffCentre';
 import { expectNoDoodles } from './support/noDoodles';
 import { makeTestClient, useSessionInBrowser } from './support/personas';
 import { createTestAccount, removeTestAccount } from './support/testAccounts';
@@ -76,13 +79,13 @@ function seedNotifications() {
       decided_by_user_id = '${moderatorId}' where user_id = ${accountId};`);
 }
 
-/** A browser signed in as the throwaway account, in English. */
-async function openSignedIn(browser: Browser): Promise<Page> {
+/** A browser signed in as the throwaway account, in English, at the given pixel density. */
+async function openSignedIn(browser: Browser, deviceScaleFactor = 1): Promise<Page> {
   const client = makeTestClient();
   const { data, error } = await client.auth.signInWithPassword({ email: account.email, password });
   if (error !== null || data.session === null)
     throw new Error(`Could not sign in: ${error?.message}`);
-  const context = await browser.newContext();
+  const context = await browser.newContext({ deviceScaleFactor });
   await useSessionInBrowser(context, data.session);
   return context.newPage();
 }
@@ -115,6 +118,49 @@ test.describe('in-app notifications (S1-E7-01)', () => {
     await expect(badge).toHaveCSS('color', 'rgb(255, 255, 255)');
     await page.context().close();
   });
+
+  for (const theme of ['light', 'night'] as const) {
+    test(`the count sits in the middle of its circle and is capped at 9+, ${theme}`, async ({
+      browser,
+    }) => {
+      // Four device pixels to each CSS pixel, so half a pixel off centre can be measured.
+      const page = await openSignedIn(browser, 4);
+      await page
+        .context()
+        .addInitScript(([key, look]) => localStorage.setItem(key, look), [
+          THEME_STORAGE_KEY,
+          theme,
+        ] as const);
+      let unread = 0;
+      await page.route('**/rpc/my_unread_notification_count', (route) =>
+        route.fulfill({ json: unread }),
+      );
+      await page.route('**/rpc/unread_message_count', (route) => route.fulfill({ json: 0 }));
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        // One figure (the narrow 1 too), the last exact number, then capped counts.
+        for (const [count, shown] of [
+          [1, '1'],
+          [4, '4'],
+          [9, '9'],
+          [10, '9+'],
+          [123, '9+'],
+        ] as const) {
+          unread = count;
+          await page.goto('/discover');
+          const badge = page
+            .getByRole('link', { name: `Inbox, ${count} new`, exact: true })
+            .locator('[data-count-badge]');
+          await expect(badge).toHaveAttribute('data-glyph', shown);
+          await page.evaluate(() => document.fonts.ready);
+          const offset = await figuresOffCentre(badge);
+          expect(Math.abs(offset.across), `${shown} across at ${width} px`).toBeLessThan(0.8);
+          expect(Math.abs(offset.down), `${shown} down at ${width} px`).toBeLessThan(0.8);
+        }
+      }
+      await page.context().close();
+    });
+  }
 
   test('the Inbox button counts what is new, the page lists it and "Mark as read" clears it', async ({
     browser,

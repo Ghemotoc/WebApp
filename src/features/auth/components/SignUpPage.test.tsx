@@ -78,6 +78,8 @@ const ageRules = [
   ageRule('RO', '', 16, null),
   ageRule('CA', '', 13, null),
   ageRule('CA', 'QC', 14, null),
+  ageRule('US', '', 13, null),
+  ageRule('US', 'ZZ', 18, 14),
   ageRule('AU', '', 15, 16),
 ];
 
@@ -238,8 +240,10 @@ describe('the sign-up form', () => {
       locale: 'en',
       // No Pages Function in unit tests: the country is unknown, which the invited test admits.
       signupToken: null,
+      signupRegionToken: null,
       signupIpToken: null,
       country: null,
+      region: null,
       ageRules,
       isWaitlistOn: false,
       ageCheckCountries: [],
@@ -412,6 +416,23 @@ describe('the country, from the connection only (AUD-2)', () => {
     bornYearsAgo(15);
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(await screen.findByText(/isn’t open to under-16s in Australia yet/)).toBeInTheDocument();
+    expect(signUp).not.toHaveBeenCalled();
+  });
+
+  it('refuses a 13-year-old connecting from a US state that can’t be read (REGION-1)', async () => {
+    vi.mocked(useFeatureFlags).mockReturnValue({
+      isOn: (key: string) => key === 'invite_only',
+      isLoaded: true,
+      hasFailed: false,
+    });
+    // The answer names the country and no region, so the strictest US ages apply.
+    connectionCountry('US');
+    openSignUp('/join/GOOD');
+    await connectionCountryKnown();
+    fillForm();
+    bornYearsAgo(13);
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
+    expect(await screen.findByText(/isn’t open to under-14s/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
 });

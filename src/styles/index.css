@@ -2052,7 +2052,10 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   font-family: var(--font-story);
   font-size: 48px;
   font-weight: 600;
-  line-height: 52px;
+  /* A browser cuts an input's letters at its line, and Literata's g and p hang below 52 px, so the
+     line is taller and the margin gives the extra height back: the page keeps its spacing. */
+  line-height: 68px;
+  margin-block: -8px;
   letter-spacing: -0.02em;
 }
 @media (max-width: 599px) {
@@ -2063,6 +2066,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   .tmc-editor-title {
     font-size: 24px;
     line-height: 32px;
+    margin-block: 0;
   }
 }
 

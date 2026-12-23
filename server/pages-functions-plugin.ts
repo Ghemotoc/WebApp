@@ -772,6 +772,8 @@ function handlerFor(
       return handleSignupContext(request, {
         cloudflareCountry:
           request.headers.get('X-Fake-Country') ?? process.env.LOCAL_FAKE_COUNTRY ?? 'RO',
+        // A test can stand in for a province or state too (REGION-1); none by default.
+        cloudflareRegionCode: request.headers.get('X-Fake-Region'),
         secret: process.env.SIGNUP_CONTEXT_SECRET,
         now,
         ipToken,

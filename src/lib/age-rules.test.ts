@@ -4,7 +4,15 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { ageRuleOutcome, joiningAge, ruleFor, ruleNeedsReview, type AgeRule } from './age-rules';
+import {
+  ageRuleOutcome,
+  joiningAge,
+  placeName,
+  ruleFor,
+  ruleNeedsReview,
+  unknownRegion,
+  type AgeRule,
+} from './age-rules';
 
 /**
  * A rule with the fields the tests don't care about filled in.
@@ -42,6 +50,7 @@ const rules: AgeRule[] = [
   rule('GB', '', [13, 13]),
   rule('CA', '', [13, 13]),
   rule('CA', 'QC', [13, 14]),
+  rule('CA', 'ZZ', [13, 14]),
   rule('AU', '', [13, 15, 16]),
 ];
 /** The rules the tests below pick out by name, so each one is a defined value. */
@@ -88,5 +97,21 @@ describe('the age rules by country', () => {
     expect(ruleNeedsReview(romania, now)).toBe(false);
     expect(ruleNeedsReview({ ...romania, confidence: 'low' }, now)).toBe(true);
     expect(ruleNeedsReview({ ...romania, dateChecked: '2026-04-01' }, now)).toBe(true);
+  });
+});
+
+describe('a province or state that isn’t known (REGION-1)', () => {
+  const names = { anyOtherCountry: 'Any other country', unknownRegion: 'province not known' };
+
+  it('takes the country’s strictest rule in Canada, and the country’s own rule elsewhere', () => {
+    expect(ruleFor(rules, 'CA', unknownRegion)?.parentalConsentBelow).toBe(14);
+    expect(ruleFor(rules, 'CA', '')?.parentalConsentBelow).toBe(13);
+    expect(ruleFor(rules, 'GB', unknownRegion)?.regionCode).toBe('');
+  });
+
+  it('is named in words beside its country', () => {
+    expect(placeName(rule('CA', 'ZZ', [13, 14]), 'en', names)).toBe('Canada: province not known');
+    expect(placeName(rule('CA', 'QC', [13, 14]), 'en', names)).toBe('Canada: QC');
+    expect(placeName(rule('ZZ', '', [13, 16]), 'en', names)).toBe('Any other country');
   });
 });

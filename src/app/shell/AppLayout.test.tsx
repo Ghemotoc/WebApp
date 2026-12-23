@@ -244,24 +244,39 @@ describe('the shell on a narrow window (bundle G4 SHELL)', () => {
     expect(screen.queryByRole('search', { name: 'Search' })).not.toBeInTheDocument();
   });
 
-  it('gives a place where a person types header A: Back and a title, and no tab bar', () => {
+  it('gives a place where a person reads header A: Back and a title, and no tab bar', () => {
+    useNarrowWindow();
+    renderApp('/s/rivers/2');
+
+    expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument();
+    expect(screen.getByText('Reading', { selector: 'header p' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument();
+  });
+
+  it('gives the log-in page the logo alone: no Back, no second "Log in" and no tab bar', () => {
     useNarrowWindow();
     renderApp('/sign-in');
 
-    expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument();
-    expect(screen.getByText('Log in', { selector: 'header p' })).toBeInTheDocument();
+    const banner = screen.getByRole('banner');
+    expect(
+      within(banner).getByRole('link', { name: `${brand.productName}, Home` }),
+    ).toHaveAttribute('href', '/');
+    expect(within(banner).queryByText('Log in')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument();
   });
 
   it('sends Back to the parent page when the person arrived straight from a link', async () => {
     useNarrowWindow();
-    const router = renderApp('/sign-in');
+    const router = renderApp('/s/rivers/2');
 
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
 
-    // The home page is a lazy route, so the router changes the address only
+    // The story page is a lazy route, so the router changes the address only
     // once its code has loaded; on a busy CI runner that can take longer than
     // waitFor's one-second default (it failed at 1,080 ms on PR #932).
-    await waitFor(() => expect(router.state.location.pathname).toBe('/'), { timeout: 5000 });
+    await waitFor(() => expect(router.state.location.pathname).toBe('/s/rivers'), {
+      timeout: 5000,
+    });
   });
 });
