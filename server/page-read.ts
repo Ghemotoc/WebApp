@@ -15,11 +15,12 @@
  */
 import type { DatabaseSettings } from './link-preview.ts';
 
-/** How long a page may wait for the database in total. A normal page waits well under a second. */
-export const PAGE_READ_LIMIT_MILLISECONDS = 2500;
-
-/** How long one read may take when the host set no total (local development, the unit tests). */
-export const SINGLE_READ_LIMIT_MILLISECONDS = 5000;
+/**
+ * How long a page may wait for the database in total. On 23 Dec 2026, with a healthy database, story
+ * pages took 1.8 to 2.5 seconds, so a shorter wait would often send search engines a page without
+ * its words (Quinn). It can come down once the lists are faster (S1-E4-12).
+ */
+export const PAGE_READ_LIMIT_MILLISECONDS = 6000;
 
 /** How long one read of a file for search engines may take: those lists are long. */
 export const CRAWLER_FILE_LIMIT_MILLISECONDS = 20_000;
@@ -37,7 +38,8 @@ export function pageReadLimit(): AbortSignal {
 /**
  * Sends one database read for a page a visitor is waiting for.
  *
- * @param settings - the database settings, with the page's waiting time when the host set one
+ * @param settings - the database settings, with the page's waiting time; a host that set none
+ *   (local development, the unit tests) gives each read a time of its own
  * @param address - the database's REST address
  * @param options - the request's method, headers and body, as fetch takes them
  * @returns the database's answer
@@ -49,7 +51,7 @@ export function readForPage(
   address: string,
   options: RequestInit = {},
 ): Promise<Response> {
-  const signal = settings.giveUp ?? AbortSignal.timeout(SINGLE_READ_LIMIT_MILLISECONDS);
+  const signal = settings.giveUp ?? pageReadLimit();
   return fetch(address, { ...options, signal });
 }
 
