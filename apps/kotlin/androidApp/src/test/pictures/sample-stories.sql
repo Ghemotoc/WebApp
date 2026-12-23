@@ -87,4 +87,7 @@ insert into public.reading_list_stories (list_id, user_id, story_id)
 select '00000000-0000-4000-9200-000000000001', '00000000-0000-4000-8000-000000000007', id
 from public.stories where slug in ('sample-5', 'sample-8', 'sample-11', 'sample-12');
 
+-- The skipped triggers also fill what Search looks in, so it is filled here.
+select public.rebuild_story_search_documents();
+
 commit;

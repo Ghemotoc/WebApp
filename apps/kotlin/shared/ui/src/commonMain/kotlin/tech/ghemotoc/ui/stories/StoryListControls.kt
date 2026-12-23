@@ -43,10 +43,14 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.CompletionStatus
 import tech.ghemotoc.core.database.StoryRating
+import tech.ghemotoc.data.Mood
 import tech.ghemotoc.ui.components.MenuIcon
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.discovery__seeAll__sortBy
+import tech.ghemotoc.ui.resources.search__filters__anyMood
+import tech.ghemotoc.ui.resources.search__filters__mood
 import tech.ghemotoc.ui.resources.writing__categories__poetry
+import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -57,13 +61,29 @@ private const val POETRY = "poetry"
 /** The ratings offered. A list never holds a story above the reader's age, so the rest say nothing. */
 private val offeredRatings = listOf(StoryRating.ALL_AGES, StoryRating.V13_PLUS)
 
-/** The filters and, under them, the order. */
+/**
+ * The filters and, under them, the mood and the order.
+ *
+ * @param moods the moods to offer; only Search passes them (S1-E5-16).
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun StoryListControls(request: StoryListRequest, onChange: (StoryListRequest) -> Unit) {
+internal fun StoryListControls(
+    request: StoryListRequest,
+    onChange: (StoryListRequest) -> Unit,
+    moods: List<Mood> = emptyList(),
+) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // One writer's stories are few: the order is enough (board C05).
         if (request.kind != StoryListKind.Writer) StoryFilters(request, onChange)
-        SortMenu(request, onChange)
+        // Side by side where the words leave room, one under the other where they don't.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (moods.isNotEmpty()) MoodMenu(request, moods, onChange)
+            SortMenu(request, onChange)
+        }
     }
 }
 
@@ -118,12 +138,30 @@ private fun FilterButton(words: String, isOn: Boolean, onTap: () -> Unit) {
     )
 }
 
-/** "Sort by", then the order in use; it opens the others. As wide as its words (DoD, drop-downs). */
+/** "Mood", then the one picked or "Any mood"; it opens the list. Twelve chips would hide the results. */
+@Composable
+private fun MoodMenu(request: StoryListRequest, moods: List<Mood>, onChange: (StoryListRequest) -> Unit) {
+    val language = interfaceLanguage()
+    val anyMood = Choice<String?>(null, stringResource(Res.string.search__filters__anyMood))
+    val choices = listOf(anyMood) + moods.map { Choice<String?>(it.slug, it.nameIn(language)) }
+    ChoiceMenu(stringResource(Res.string.search__filters__mood), choices, request.mood) { onChange(request.copy(mood = it)) }
+}
+
+/** "Sort by", then the order in use; it opens the others. */
 @Composable
 internal fun SortMenu(request: StoryListRequest, onChange: (StoryListRequest) -> Unit) {
+    val choices = sortsFor(request.kind).map { Choice(it, stringResource(sortName(it))) }
+    ChoiceMenu(stringResource(Res.string.discovery__seeAll__sortBy), choices, request.sort) { onChange(request.copy(sort = it)) }
+}
+
+/** One line of a drop-down. @property name what the reader sees. */
+private class Choice<Value>(val value: Value, val name: String)
+
+/** A label and its drop-down, as wide as its words (DoD, drop-downs). @param picked the choice in use. */
+@Composable
+private fun <Value> ChoiceMenu(label: String, choices: List<Choice<Value>>, picked: Value, onPick: (Value) -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
-    val label = stringResource(Res.string.discovery__seeAll__sortBy)
-    val current = stringResource(sortName(request.sort))
+    val current = choices.first { it.value == picked }.name
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         // Screen readers get the label with the button, so the word alone isn't read twice.
         Text(
@@ -133,12 +171,12 @@ internal fun SortMenu(request: StoryListRequest, onChange: (StoryListRequest) ->
             color = GhemotocTokens.colors.meta,
         )
         Box {
-            SortButton(current, spokenName = "$label: $current", onOpen = { isOpen = true })
+            MenuButton(current, spokenName = "$label: $current", onOpen = { isOpen = true })
             DropdownMenu(isOpen, onDismissRequest = { isOpen = false }, containerColor = GhemotocTokens.colors.paper) {
-                sortsFor(request.kind).forEach { choice ->
-                    SortLine(choice, isCurrent = choice == request.sort) {
+                choices.forEach { choice ->
+                    MenuLine(choice.name, isCurrent = choice.value == picked) {
                         isOpen = false
-                        onChange(request.copy(sort = choice))
+                        onPick(choice.value)
                     }
                 }
             }
@@ -148,7 +186,7 @@ internal fun SortMenu(request: StoryListRequest, onChange: (StoryListRequest) ->
 
 /** The closed drop-down. */
 @Composable
-private fun SortButton(current: String, spokenName: String, onOpen: () -> Unit) {
+private fun MenuButton(current: String, spokenName: String, onOpen: () -> Unit) {
     val colors = GhemotocTokens.colors
     OutlinedButton(
         onClick = onOpen,
@@ -178,11 +216,11 @@ private fun DownChevron() {
     }
 }
 
-/** One order in the menu, ticked when it is the one in use. */
+/** One choice in the menu, ticked when it is the one in use. */
 @Composable
-private fun SortLine(sort: StorySort, isCurrent: Boolean, onPick: () -> Unit) {
+private fun MenuLine(name: String, isCurrent: Boolean, onPick: () -> Unit) {
     DropdownMenuItem(
-        text = { Text(stringResource(sortName(sort)), style = MaterialTheme.typography.bodyMedium) },
+        text = { Text(name, style = MaterialTheme.typography.bodyMedium) },
         onClick = onPick,
         modifier = Modifier.semantics { selected = isCurrent },
         trailingIcon = { if (isCurrent) MenuIcon(GhemotocIcons.Check) },

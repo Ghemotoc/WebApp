@@ -12,6 +12,7 @@
     "legal_document_versions",
     "live_sessions",
     "markets",
+    "moods",
     "profiles",
     "reading_settings",
     "regions",

@@ -44,7 +44,8 @@ import { useStopHint } from '@/features/tips/hooks/useStopHint';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
-import { everyLanguage, type ListKind } from '../api/storyLists';
+import { everyLanguage, type ListKind, type ListRequest } from '../api/storyLists';
+import { useWithPopularIn } from '../hooks/usePopularIn';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { discoverListKinds, plainList } from '../lib/listAddresses';
 import { secondAdPlace } from '../lib/secondAdPlace';
@@ -63,6 +64,12 @@ import { RisingWritersCards } from './RisingWritersCards';
  * board A04's order since NEWLOOK-4). "categories" stands for one shelf per category.
  */
 const defaultShelfOrder = ['following', 'popular', 'classics', 'writers', 'categories'] as const;
+
+/**
+ * Recently updated in every language: every story a reader may see. It tells whether there is
+ * anything at all, and it is read once for the whole page.
+ */
+const everyStory: ListRequest = { ...plainList('updated'), languageCode: everyLanguage };
 
 /**
  * Turns one word of the setting into a list, if it names one.
@@ -165,6 +172,22 @@ function ShelfFromSetting({ word, isSignedIn }: { word: string; isSignedIn: bool
 }
 
 /**
+ * The list one word's row shows, for an ad slot that waits for that row. The slot must ask for
+ * exactly the row's own list, or it costs the page one more read (S1-E4-14: both slots did).
+ *
+ * @param word - one word of discover_shelves
+ * @returns shelf, null while the row loads
+ */
+function useRowOfWord(word: string) {
+  // "categories" and "writers" aren't story lists: the page's own list of every story stands in.
+  const kind = shelfKindFrom(word);
+  // Popular starts on the reader's country, like its row; null while that isn't known.
+  const request = useWithPopularIn(kind === null ? everyStory : plainList(kind));
+  const { shelf } = useStoryShelf(request ?? everyStory);
+  return { shelf: request === null ? null : shelf };
+}
+
+/**
  * The wide ad slot after the first shelf (S1-E12-01), drawn only once that shelf has loaded, so
  * the ad never sits just under the heading for a moment and then jumps down (or gets counted as
  * seen before the reader has met any stories). It reads the same cached list as the shelf, so it
@@ -174,8 +197,7 @@ function ShelfFromSetting({ word, isSignedIn }: { word: string; isSignedIn: bool
  * @returns the slot, or nothing while the first shelf loads
  */
 function FirstShelfAd({ word }: { word: string }) {
-  // "categories" and "writers" aren't story lists; Recently updated has loaded by now for them.
-  const { shelf } = useStoryShelf(plainList(shelfKindFrom(word) ?? 'updated'));
+  const { shelf } = useRowOfWord(word);
   if (shelf === null) return null;
   return <PageAdSlot pageKey="discover" position={1} />;
 }
@@ -191,8 +213,8 @@ function FirstShelfAd({ word }: { word: string }) {
  * @returns the slot, or nothing while those rows load or when both are empty
  */
 function LowerRowAd({ wordsBetween }: { wordsBetween: readonly [string, string] }) {
-  const second = useStoryShelf(plainList(shelfKindFrom(wordsBetween[0]) ?? 'updated'));
-  const third = useStoryShelf(plainList(shelfKindFrom(wordsBetween[1]) ?? 'updated'));
+  const second = useRowOfWord(wordsBetween[0]);
+  const third = useRowOfWord(wordsBetween[1]);
   if (second.shelf === null || third.shelf === null) return null;
   const storiesBetween = second.shelf.stories.length + third.shelf.stories.length;
   if (storiesBetween === 0) return null;
@@ -249,24 +271,24 @@ function ShelfRows({ words, isSignedIn }: { words: string[]; isSignedIn: boolean
 }
 
 /**
- * The shelves, once the first one says there is something to show; grey cover shapes before.
+ * The rows, or the empty state when there is no story at all.
  *
- * @returns the shelves, the waiting rows, the empty state or the error
+ * The rows start at once and each keeps its own grey shapes while it loads. They used to wait for
+ * the list of every story, one whole trip to the database, before the first row could even ask for
+ * its own (S1-E4-14: about 0.8 seconds on every visit to the live site).
+ *
+ * @returns the rows, the waiting shapes, the empty state or the error
  */
 function DiscoverShelves() {
   const { t } = useDiscoveryTranslation();
   const { userId } = useSession();
-  const { wordsOf } = usePublicSettings();
-  // Recently updated in every language holds every story a reader may see, so it tells whether
-  // there is anything at all; the shelves below then follow the reader's languages (MARKETS-2c).
-  const { shelf, loadFailed } = useStoryShelf({
-    ...plainList('updated'),
-    languageCode: everyLanguage,
-  });
+  const { wordsOf, isSettled } = usePublicSettings();
+  // Every story a reader may see; the rows below follow the reader's languages (MARKETS-2c).
+  const { shelf, loadFailed } = useStoryShelf(everyStory);
   if (loadFailed) return <Notice tone="error">{t('discover.loadFailed')}</Notice>;
-  // While the first read runs, two rows of grey cover shapes after 300 ms (design books item 15).
-  // The space is kept from the start, so the footer never shows first and then jumps (SPEED-2).
-  if (shelf === null) {
+  // The rows' order is a setting: until it is here, two rows of grey cover shapes keep the place,
+  // so the rows never change places and the footer never shows first and then jumps (SPEED-2).
+  if (!isSettled) {
     return (
       <div className="flex min-h-dvh flex-col gap-10">
         <PlaceholderShelf />
@@ -274,7 +296,7 @@ function DiscoverShelves() {
       </div>
     );
   }
-  if (shelf.total === 0) {
+  if (shelf?.total === 0) {
     return (
       <EmptyState
         title={t('seeAll.empty')}
@@ -289,7 +311,11 @@ function DiscoverShelves() {
   const words = [...new Set(wordsOf('discover_shelves', defaultShelfOrder))].filter((word) =>
     shelfCanShow(word, isSignedIn),
   );
-  return <ShelfRows words={words} isSignedIn={isSignedIn} />;
+  return (
+    <div className="min-h-dvh">
+      <ShelfRows words={words} isSignedIn={isSignedIn} />
+    </div>
+  );
 }
 
 /**

@@ -25,7 +25,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -54,7 +54,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "Letters I Wrote on the Tram",
                 "rating": "all_ages",
                 "writer": {
@@ -83,7 +83,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "A Kitchen Trial",
                 "rating": "all_ages",
                 "writer": {
@@ -611,7 +611,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -640,7 +640,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "Letters I Wrote on the Tram",
                 "rating": "all_ages",
                 "writer": {
@@ -669,7 +669,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "A Kitchen Trial",
                 "rating": "all_ages",
                 "writer": {
@@ -1197,7 +1197,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -1226,7 +1226,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "Letters I Wrote on the Tram",
                 "rating": "all_ages",
                 "writer": {
@@ -1255,7 +1255,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "A Kitchen Trial",
                 "rating": "all_ages",
                 "writer": {
@@ -1475,7 +1475,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -1553,6 +1553,41 @@
         ],
         "popular_in": null
     },
+    "browse_stories {\"list_key\":\"salt\",\"list_kind\":\"search\",\"page_offset\":0,\"page_size\":24,\"sort_order\":\"relevance\"}": {
+        "total": 1,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
     "browse_stories {\"list_kind\":\"classics\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "total": 0,
         "stories": [],
@@ -1573,7 +1608,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -1718,7 +1753,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "Letters I Wrote on the Tram",
                 "rating": "all_ages",
                 "writer": {
@@ -1776,7 +1811,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1919,
+                "reads": 1924,
                 "title": "A Kitchen Trial",
                 "rating": "all_ages",
                 "writer": {
@@ -2354,7 +2389,7 @@
         ],
         "stats": {
             "likes": 0,
-            "reads": 1919,
+            "reads": 1924,
             "comments": 0
         },
         "title": "The Salt Mine Choir",
@@ -2487,7 +2522,7 @@
         "bio": "Scriu povești scurte despre orașe mici și oamenii care le țin minte.",
         "is_me": false,
         "counts": {
-            "reads": 43977,
+            "reads": 43992,
             "stories": 23,
             "chapters": 138
         },
@@ -3063,6 +3098,80 @@
         "library_audience": "only_me",
         "is_founding_member": false
     },
+    "moods?slug,name_en,name_ro,position": [
+        {
+            "slug": "feel_good",
+            "name_en": "Feel-good",
+            "name_ro": "Bună dispoziție",
+            "position": 1
+        },
+        {
+            "slug": "sad",
+            "name_en": "Sad",
+            "name_ro": "Trist",
+            "position": 2
+        },
+        {
+            "slug": "scary",
+            "name_en": "Scary",
+            "name_ro": "Înfricoșător",
+            "position": 3
+        },
+        {
+            "slug": "raw",
+            "name_en": "Raw",
+            "name_ro": "Crud",
+            "position": 4
+        },
+        {
+            "slug": "twisty",
+            "name_en": "Twisty",
+            "name_ro": "Cu răsturnări de situație",
+            "position": 5
+        },
+        {
+            "slug": "dark",
+            "name_en": "Dark",
+            "name_ro": "Întunecat",
+            "position": 6
+        },
+        {
+            "slug": "hopeful",
+            "name_en": "Hopeful",
+            "name_ro": "Plin de speranță",
+            "position": 7
+        },
+        {
+            "slug": "cosy",
+            "name_en": "Cosy",
+            "name_ro": "Liniștitor",
+            "position": 8
+        },
+        {
+            "slug": "funny",
+            "name_en": "Funny",
+            "name_ro": "Amuzant",
+            "position": 9
+        },
+        {
+            "slug": "romantic",
+            "name_en": "Romantic",
+            "name_ro": "Romantic",
+            "position": 10
+        },
+        {
+            "slug": "tense",
+            "name_en": "Tense",
+            "name_ro": "Tensionat",
+            "position": 11
+        },
+        {
+            "slug": "nostalgic",
+            "name_en": "Nostalgic",
+            "name_ro": "Nostalgic",
+            "position": 12
+        }
+    ],
     "my_account_deletion {}": {
         "state": "open",
         "deletion_days": 14,

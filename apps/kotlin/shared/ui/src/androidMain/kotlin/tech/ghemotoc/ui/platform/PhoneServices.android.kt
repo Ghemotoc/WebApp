@@ -30,3 +30,6 @@ actual fun languageName(languageCode: String, inLanguage: String): String =
 
 /** Compose's blur needs Android 12. */
 actual val canBlurPages: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+/** This isn't one. */
+actual val isApplePhone: Boolean = false
