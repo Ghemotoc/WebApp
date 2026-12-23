@@ -18002,7 +18002,7 @@ export type Database = {
       landing_page_problems: { Args: { content: Json; page_type: string }; Returns: string[] };
       landing_page_slug_problem: { Args: { wanted_slug: string }; Returns: string };
       landing_paragraphs: {
-        Args: { chapter_body: string };
+        Args: { chapter_body: string; keeps_every_line: boolean };
         Returns: {
           passage: string;
           place: number;
@@ -19303,7 +19303,10 @@ export type Database = {
         Args: { block_number?: number; chapter_code: string; story_slug: string };
         Returns: Json;
       };
-      paragraph_excerpt: { Args: { block_text: string }; Returns: string };
+      paragraph_excerpt: {
+        Args: { block_text: string; keeps_every_line: boolean };
+        Returns: string;
+      };
       paragraph_key_of: { Args: { block_text: string }; Returns: string };
       paragraph_now: { Args: { body: string; key: string; number: number }; Returns: number };
       parental_consent_agree: {
@@ -19360,6 +19363,7 @@ export type Database = {
         Args: { body: string; first_block: number; last_block: number };
         Returns: string;
       };
+      passage_with_lines: { Args: { keeps_every_line: boolean; words: string }; Returns: string };
       person_age: {
         Args: { birth_date: string; birth_month: number; birth_year: number; on_date: string };
         Returns: number;
@@ -19770,6 +19774,16 @@ export type Database = {
         Returns: boolean;
       };
       quote_words: { Args: { value: string }; Returns: string };
+      quoted_passage_with_lines: {
+        Args: {
+          chapter_body: string;
+          first_block: number;
+          keeps_every_line: boolean;
+          last_block: number;
+          quoted: string;
+        };
+        Returns: string;
+      };
       raise_rating_for_picture: {
         Args: {
           new_rating: Database['public']['Enums']['story_rating'];

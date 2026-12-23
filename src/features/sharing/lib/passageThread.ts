@@ -22,9 +22,24 @@ export interface PassageThreadDraft {
 }
 
 /**
+ * A passage as a Markdown quote. A poem keeps its shape (S1-E5-20): two spaces end each line, and an
+ * empty line between stanzas stays inside the quote.
+ *
+ * @param passage - the passage
+ * @returns the quote, every line starting with ">"
+ */
+function quoteInMarkdown(passage: string): string {
+  return passage
+    .trim()
+    .split(/\n{2,}/)
+    .map((stanza) => `> ${stanza.split('\n').join('  \n> ')}`)
+    .join('\n>\n');
+}
+
+/**
  * Builds the first post's words.
  *
- * @param passage - the selected passage, its spaces already made single
+ * @param passage - the selected passage, its spaces already made single; a poem with its lines
  * @param linkText - the link's words, already translated ("From chapter 3 of “Ploaia”")
  * @param link - where it points: the chapter's address and the passage's blocks
  * @param link.address - the chapter
@@ -38,7 +53,7 @@ export function passageThreadBody(
 ): string {
   // Square brackets would end the link's words early, so they become round ones.
   const safeLinkText = linkText.replace(/\[/g, '(').replace(/\]/g, ')');
-  return `> ${passage.trim()}\n\n[${safeLinkText}](${passageShareLink(link.address, link.blocks)})\n\n`;
+  return `${quoteInMarkdown(passage)}\n\n[${safeLinkText}](${passageShareLink(link.address, link.blocks)})\n\n`;
 }
 
 /**

@@ -1,7 +1,8 @@
 /**
  * A classic's opening line for its card (canvas Version 49, NEWLOOK-13b; Robert, 11 Dec 2026):
  * the first sentence of its first chapter, cut at a word under about 60 characters, as the big
- * quote on the deep plum card ("Marley was dead: to begin with.").
+ * quote on the deep plum card ("Marley was dead: to begin with."). A poem gives its first line, never
+ * two lines run together (S1-E5-20, Robert, 23 Dec 2026).
  *
  * Who calls it: classicCard() and cardAltText() in drawings.ts. What it calls: nothing; the
  * start of the chapter comes from link_card_story_details() (its `opening`, at most 1,200 letters
@@ -10,6 +11,9 @@
 
 /** The longest quote the card draws big, the board's "under about 60 characters". */
 export const OPENING_LINE_LENGTH = 60;
+
+/** A line break the writer set, as Markdown stores it: two spaces or a backslash before it. */
+const SET_LINE_BREAK = /(?: {2,}|\\)\n/;
 
 /** A paragraph with fewer words than this is a heading ("STAVE I.", "Marley's Ghost"), not prose. */
 const FEWEST_WORDS = 4;
@@ -54,7 +58,11 @@ function cutForQuote(sentence: string): string {
 export function openingLine(chapterStart: string | null | undefined): string | null {
   if (chapterStart === null || chapterStart === undefined) return null;
   // Step 1: the first paragraph that reads as prose, skipping headings and short title lines.
-  const paragraphs = chapterStart.split(/\n\s*\n/).map(plainParagraph);
+  // A stanza is read line by line, so its number ("I") is skipped and its first line stands alone.
+  const paragraphs = chapterStart
+    .split(/\n\s*\n/)
+    .flatMap((paragraph) => paragraph.split(SET_LINE_BREAK))
+    .map(plainParagraph);
   const prose = paragraphs.find((paragraph) => paragraph.split(' ').length >= FEWEST_WORDS);
   if (prose === undefined) return null;
   // Step 2: its first sentence (the whole paragraph when it has no full stop yet).

@@ -39306,13 +39306,18 @@ COMMENT ON FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text") I
 
 
 
-CREATE OR REPLACE FUNCTION "public"."landing_paragraphs"("chapter_body" "text") RETURNS TABLE("place" bigint, "passage" "text")
+CREATE OR REPLACE FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) RETURNS TABLE("place" bigint, "passage" "text")
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select pieces.place, btrim(regexp_replace(regexp_replace(pieces.piece, '[*_]+', '', 'g'), '\s+', ' ', 'g'))
+  -- Step 3: a stanza may start with a line that holds only its number ("I", "XIV.", "3"). The
+  -- number isn't part of the poem, so the passage starts at the first line of words.
+  select pieces.place,
+    regexp_replace(
+      public.passage_with_lines(regexp_replace(pieces.piece, '[*_]+', '', 'g'), keeps_every_line),
+      '^\(?([IVXLCDM]+|[0-9]+)[.):]*\n+', '')
   from regexp_split_to_table(coalesce(chapter_body, ''), '\n\s*\n') with ordinality as pieces (piece, place)
-  -- Step 1: plain prose only: no Markdown block that starts with a sign, and no link or picture.
+  -- Step 1: words only: no Markdown block that starts with a sign, and no link or picture.
   where btrim(pieces.piece) !~ '^[#>|!\[\-*+0-9]'
     and pieces.piece !~ '\]\('
     -- Step 2: long enough to say something, short enough to read in a breath.
@@ -39320,10 +39325,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_paragraphs"("chapter_body" "text") 
 $$;
 
 
-ALTER FUNCTION "public"."landing_paragraphs"("chapter_body" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") IS 'Internal: the paragraphs of a chapter that read well alone, 12 to 60 words of plain prose (NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) IS 'Internal: the paragraphs and stanzas of a chapter that read well alone, 12 to 60 words, a stanza with its lines (NEWLOOK-3b, S1-E5-20).';
 
 
 
@@ -39357,7 +39362,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
     from candidates
     cross join lateral (
       select chapters.id, chapters.code, chapters.published_title, chapters.published_body,
-        chapters.own_rating
+        chapters.own_rating,
+        chapters.layout in ('poem', 'play') as keeps_every_line
       from public.chapters
       where chapters.story_id = candidates.id and chapters.status = 'published'
         and chapters.deleted_at is null
@@ -39367,7 +39373,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
     ) as first_chapter
     cross join lateral (
       select paragraphs.passage
-      from (select * from public.landing_paragraphs(first_chapter.published_body) limit 10) as paragraphs
+      from (select * from public.landing_paragraphs(first_chapter.published_body,
+                                                    first_chapter.keeps_every_line) limit 10) as paragraphs
       order by random()
       limit 1
     ) as picked
@@ -49254,20 +49261,32 @@ COMMENT ON FUNCTION "public"."paragraph_comments"("story_slug" "text", "chapter_
 
 
 
-CREATE OR REPLACE FUNCTION "public"."paragraph_excerpt"("block_text" "text") RETURNS "text"
+CREATE OR REPLACE FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
-    AS $$
-  select left(btrim(regexp_replace(regexp_replace(
-    regexp_replace(coalesce(block_text, ''), '!\[([^\]]*)\]\([^)]*\)', '[\1]', 'g'),
-    '[*_>#`]+', '', 'g'), '\s+', ' ', 'g')), 160);
-$$;
+    AS $_$
+  with plain as (
+    -- Step 1: the words without their Markdown marks, with the lines the writer set.
+    select public.passage_with_lines(regexp_replace(
+      regexp_replace(coalesce(block_text, ''), '!\[([^\]]*)\]\([^)]*\)', '[\1]', 'g'),
+      '[*_>#`]+', '', 'g'), keeps_every_line) as words
+  )
+  -- Step 2: at most 160 characters. The 161st character is read too: when it is a line break, the
+  -- line before it is whole and stays.
+  select case
+    when char_length(plain.words) <= 160 then plain.words
+    when strpos(left(plain.words, 161), E'\n') > 0 then
+      btrim(regexp_replace(left(plain.words, 161), '\n[^\n]*$', ''), E' \n')
+    else left(plain.words, 160)
+  end
+  from plain;
+$_$;
 
 
-ALTER FUNCTION "public"."paragraph_excerpt"("block_text" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."paragraph_excerpt"("block_text" "text") IS 'Internal: a paragraph''s first words for the dashboard (IDEAS-1d).';
+COMMENT ON FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) IS 'Internal: a paragraph''s first words for the dashboard, a stanza with its lines (IDEAS-1d, S1-E5-20).';
 
 
 
@@ -49519,6 +49538,38 @@ ALTER FUNCTION "public"."passage_text"("body" "text", "first_block" integer, "la
 
 
 COMMENT ON FUNCTION "public"."passage_text"("body" "text", "first_block" integer, "last_block" integer) IS 'Internal: a run of a chapter''s paragraphs as one text, or null when one is missing (READER-SELECT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  with marked as (
+    -- Step 1: a line break the writer set (two spaces or a backslash before it) gets a mark that no
+    -- text holds; in a poem or a play every line break gets it.
+    select regexp_replace(coalesce(words, ''),
+      case when keeps_every_line then '( {2,}|\\)?\n' else '( {2,}|\\)\n' end, chr(1), 'g') as text
+  ),
+  tidied as (
+    -- Step 2: every other run of spaces and line breaks is one space, as in prose. Non-breaking
+    -- spaces are left out of the run (\s would take them too), because they hold a line's indent.
+    -- Step 3: the marks become line breaks again; two empty lines in a row count as one.
+    select btrim(regexp_replace(
+        regexp_replace(regexp_replace(marked.text, '[ \t\r\n\f\v]+', ' ', 'g'), ' *' || chr(1) || ' *', E'\n', 'g'),
+        '\n{3,}', E'\n\n', 'g'), E' \n') as text
+    from marked
+  )
+  -- Step 4: prose has no indent, so it starts at its first word.
+  select case when strpos(tidied.text, E'\n') > 0 then tidied.text else btrim(tidied.text, E' \u00a0') end
+  from tidied;
+$$;
+
+
+ALTER FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) IS 'Internal: a passage with single spaces and the line breaks its writer set (S1-E5-20).';
 
 
 
@@ -52754,6 +52805,38 @@ ALTER FUNCTION "public"."quote_words"("value" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."quote_words"("value" "text") IS 'Internal: a text''s words only, for matching chosen words against a chapter (READER-SELECT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  with source as (
+    -- Step 1: the blocks as a reader sees them: Markdown marks out, lines kept, an empty line
+    -- between two blocks.
+    select string_agg(public.passage_with_lines(regexp_replace(blocks.block_text, '[*_>#`]+', '', 'g'),
+      keeps_every_line), E'\n\n' order by blocks.block_number) as words
+    from public.chapter_blocks(chapter_body) as blocks
+    where blocks.block_number between first_block and last_block
+  ),
+  found as (
+    -- Step 2: the quoted words in the same order, with any space or line break between them. Every
+    -- sign in the quote is escaped, so it can only match itself.
+    select substring(source.words from
+      '(' || regexp_replace(regexp_replace(btrim(quoted), '([^[:alnum:][:space:]])', '\\\1', 'g'),
+                            '\s+', '[\\s\u00a0]+', 'g') || ')') as words
+    from source
+  )
+  -- Step 3: a line break inside a stanza makes it verse; an empty line alone is only a new paragraph.
+  select found.words from found where found.words ~ '[^\n]\n[^\n]';
+$$;
+
+
+ALTER FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) IS 'Internal: a quoted passage found in its chapter again, with the poem''s line breaks (S1-E5-20).';
 
 
 
@@ -77477,12 +77560,13 @@ CREATE OR REPLACE FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uu
     SET "search_path" TO ''
     AS $$
   with paragraphs as (
-    select blocks.block_number, blocks.block_text, public.paragraph_key_of(blocks.block_text) as paragraph_key
+    select blocks.block_number, blocks.block_text, public.paragraph_key_of(blocks.block_text) as paragraph_key,
+      chapters.layout in ('poem', 'play') as keeps_every_line
     from public.chapters, lateral public.chapter_blocks(chapters.published_body) as blocks
     where chapters.id = target_chapter_id
   ),
   counted as (
-    select paragraphs.block_number, paragraphs.block_text,
+    select paragraphs.block_number, paragraphs.block_text, paragraphs.keeps_every_line,
       (select coalesce(sum(paragraph_shares.total), 0) from public.paragraph_shares
         where paragraph_shares.chapter_id = target_chapter_id
           and paragraph_shares.paragraph_key = paragraphs.paragraph_key) as shares,
@@ -77500,7 +77584,7 @@ CREATE OR REPLACE FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uu
   )
   select coalesce(jsonb_agg(jsonb_build_object(
     'number', top_five.block_number,
-    'excerpt', public.paragraph_excerpt(top_five.block_text),
+    'excerpt', public.paragraph_excerpt(top_five.block_text, top_five.keeps_every_line),
     'shares', public.shown_count(top_five.shares),
     'comments', public.shown_count(top_five.comments),
     'total', public.shown_count(top_five.shares + top_five.comments)
@@ -97474,7 +97558,7 @@ REVOKE ALL ON FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text"
 
 
 
-REVOKE ALL ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text", "keeps_every_line" boolean) FROM PUBLIC;
 
 
 
@@ -98869,7 +98953,7 @@ GRANT ALL ON FUNCTION "public"."paragraph_comments"("story_slug" "text", "chapte
 
 
 
-REVOKE ALL ON FUNCTION "public"."paragraph_excerpt"("block_text" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."paragraph_excerpt"("block_text" "text", "keeps_every_line" boolean) FROM PUBLIC;
 
 
 
@@ -98916,6 +99000,10 @@ REVOKE ALL ON FUNCTION "public"."pass_picture_without_check"() FROM PUBLIC;
 REVOKE ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) FROM PUBLIC;
 
 
 
@@ -99396,6 +99484,10 @@ GRANT ALL ON FUNCTION "public"."quote_card_picture_file_may_go"("object_name" "t
 REVOKE ALL ON FUNCTION "public"."quote_card_state"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."quote_card_state"("story_slug" "text", "chapter_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."quote_card_state"("story_slug" "text", "chapter_code" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."quoted_passage_with_lines"("quoted" "text", "chapter_body" "text", "first_block" integer, "last_block" integer, "keeps_every_line" boolean) FROM PUBLIC;
 
 
 

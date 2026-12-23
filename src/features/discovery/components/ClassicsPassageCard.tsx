@@ -12,6 +12,7 @@
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { PassageLines } from '@/components/ui/PassageLines';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useLandingPassage } from '@/features/website/hooks/useLandingPassage';
 
@@ -41,7 +42,7 @@ export function ClassicsPassageCard({ language }: { language: string }) {
         className="absolute top-0 right-8 h-[43px] w-4 bg-link [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-7px),0_100%)]"
       />
       <blockquote className="m-0 pr-10 font-story type-reading text-story-ink">
-        <p className="m-0">{passage.passage}</p>
+        <PassageLines passage={passage.passage} />
       </blockquote>
       <p className="m-0 type-meta text-ink-muted">
         {passage.author} · {passage.storyTitle}
