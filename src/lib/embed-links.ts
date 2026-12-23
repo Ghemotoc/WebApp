@@ -2,22 +2,19 @@
  * Music and video links from other services: which links are allowed, and the player address each
  * one plays from (story S1-E3-10; ADR 0008, click to load).
  *
- * The allowed list is Spotify and Apple Music for music, YouTube, Vimeo and Loom for video (S1-E3-10
- * criterion 1; "Lumo" is Loom, Q22). A link is turned into two parts: the service and the
- * "media path", the few characters that name the song or video on that service (a YouTube video ID,
- * "track/<ID>" on Spotify). The player host is fixed here for each service, so a stored media path
- * can only ever play from that service's own player, never from an address someone typed.
+ * The allowed list (src/lib/embed-services.ts) is Spotify and Apple Music for music, YouTube, Vimeo
+ * and Loom for video (S1-E3-10 criterion 1; "Lumo" is Loom, Q22). A link is turned into two parts:
+ * the service and the "media path", the few characters that name the song or video on that service
+ * (a YouTube video ID, "track/<ID>" on Spotify). The player host is fixed here for each service, so
+ * a stored media path can only ever play from that service's own player, never from an address
+ * someone typed.
  * The database checks the same shapes again (chapter_embeds_media_path_shape, …_s1_e3_10_…sql).
  * Who uses it: server/embeds.ts (the /api/embed function, before it fetches the oEmbed data),
  * the Add music or video dialog (to say early that a link isn't allowed) and ChapterEmbed (the
  * reader's player, only once the reader presses play).
  */
 
-/** The services a writer may add from (S1-E3-10 criterion 1). */
-export const EMBED_SERVICES = ['youtube', 'vimeo', 'loom', 'spotify', 'apple_music'] as const;
-
-/** One allowed service. */
-export type EmbedService = (typeof EMBED_SERVICES)[number];
+import type { EmbedService } from './embed-services';
 
 /** A link the writer pasted, understood. */
 export interface ParsedEmbedLink {
@@ -211,14 +208,4 @@ export function playerAddressFor(service: EmbedService, mediaPath: string): stri
     case 'apple_music':
       return `https://embed.music.apple.com/${mediaPath}`;
   }
-}
-
-/**
- * Whether a stored value is one of the allowed services.
- *
- * @param value - a service name from the database
- * @returns true for youtube, vimeo, loom, spotify or apple_music
- */
-export function isEmbedService(value: unknown): value is EmbedService {
-  return typeof value === 'string' && (EMBED_SERVICES as readonly string[]).includes(value);
 }

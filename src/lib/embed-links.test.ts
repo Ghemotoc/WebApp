@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { embedKindOf, isEmbedService, parseEmbedLink, playerAddressFor } from './embed-links';
+import { embedKindOf, parseEmbedLink, playerAddressFor } from './embed-links';
+import { isEmbedService } from './embed-services';
 
 describe('parseEmbedLink', () => {
   it('reads YouTube links in every common shape and drops tracking parameters', () => {
