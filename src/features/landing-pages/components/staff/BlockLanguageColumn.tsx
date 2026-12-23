@@ -86,6 +86,9 @@ const lineFormatFields = new Set([
   'act_chapters',
   'idea_lines',
   'shared_cast',
+  // S1-E11-94 (lib/readingSample.ts).
+  'passage_lines',
+  'classic_lines',
 ]);
 
 /** What the column needs. */

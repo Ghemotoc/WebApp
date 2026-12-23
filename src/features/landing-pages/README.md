@@ -62,6 +62,9 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/tools/TryAtlasBlock.tsx`, `PlanShareBlock.tsx`, `PictureCardPlanNotes.tsx`, `plan/` and
   `lib/planSample.ts`: the Story Atlas page, with the planner's own map, faces and chapter cards in
   one lazy chunk (S1-E11-97).
+- `components/tools/TryReaderBlock.tsx`, `TryReaderSample.tsx`, `ClassicsLanguagesBlock.tsx`,
+  `PictureCardReadNotes.tsx` and `lib/readingSample.ts`: the Read page, with the reader's own paper,
+  typeface and size controls in a lazy chunk (S1-E11-94).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

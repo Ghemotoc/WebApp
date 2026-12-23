@@ -14,8 +14,10 @@
  *   link       a sentence with [[a name]] in it, then how it was typed (S1-E11-97)
  *   search     what was typed, then each result and where it is (S1-E11-97)
  *   series     up to three covers, the items as their titles (S1-E11-97)
+ *   tags       short words side by side, such as moods (S1-E11-94)
+ *   clock      a time, then the words under it, beside a moon (S1-E11-94)
  * landing_tool_problems() checks the same format before publishing.
- * Who calls it: PictureCardsBlock and PictureCardPlanNotes. What it calls: planLines(), so every block reads lines the same way.
+ * Who calls it: PictureCardsBlock and the picture cards' notes. What it calls: planLines(), so every block reads lines the same way.
  */
 import { landingTints, type LandingTint } from '../../../schemas/landingPages';
 
@@ -34,6 +36,8 @@ export const pictureCardKinds = [
   'link',
   'search',
   'series',
+  'tags',
+  'clock',
 ] as const;
 export type PictureCardKind = (typeof pictureCardKinds)[number];
 

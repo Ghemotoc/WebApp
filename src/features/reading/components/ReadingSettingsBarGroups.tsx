@@ -9,7 +9,8 @@
  * the site's own night switch, the same one as the footer's button. Every change shows on the
  * chapter at once and is remembered (useReadingSettings): on the account when signed in, in the
  * browser when not.
- * Who uses it: ReadingSettingsBar and ReadingSettingsMoreRow (BarGroup, BarSwitch).
+ * Who uses it: ReadingSettingsBar, ReadingSettingsMoreRow (BarGroup, BarSwitch) and the Read page's
+ * try box (TryReaderSample, S1-E11-94), which keeps its picks to itself.
  * What it calls: CompactSegments, Switch, useChapterPaper and useNightMode.
  */
 import type { ReactNode } from 'react';
@@ -164,23 +165,15 @@ export function TypefaceGroup({ settings, change }: BarGroupProps) {
 }
 
 /**
- * Paper: White, Sepia, Grey or Black, each with its swatch. While Night by the clock has turned
- * the chapter Black, a pick counts for this chapter only, so the usual paper stays as it was.
+ * The four papers, each with its swatch, and the pick reported upwards.
  *
  * @returns the Paper group
  */
-export function PaperGroup({
-  settings,
-  change,
-  chapterCode,
-}: BarGroupProps & { chapterCode: string }) {
+export function PaperChoice(props: {
+  value: ReadingPaper;
+  onChange: (paper: ReadingPaper) => void;
+}) {
   const { t } = useReadingSettingsTranslation();
-  const { paper, isClockNight } = useChapterPaper(settings, chapterCode);
-  const pick = (picked: ReadingPaper) => {
-    // While the clock decides, the pick wins until the next chapter; otherwise it is the usual paper.
-    if (isClockNight) pickPaperForChapter(chapterCode, picked);
-    else change({ paper: picked });
-  };
   const options = papers.map((value) => ({
     value,
     label: t(`settings.papers.${value}`),
@@ -193,11 +186,31 @@ export function PaperGroup({
         legend={t('settings.paper')}
         name="reading-paper"
         options={options}
-        value={paper}
-        onChange={pick}
+        value={props.value}
+        onChange={props.onChange}
       />
     </BarGroup>
   );
+}
+
+/**
+ * Paper: White, Sepia, Grey or Black. While Night by the clock has turned
+ * the chapter Black, a pick counts for this chapter only, so the usual paper stays as it was.
+ *
+ * @returns the Paper group
+ */
+export function PaperGroup({
+  settings,
+  change,
+  chapterCode,
+}: BarGroupProps & { chapterCode: string }) {
+  const { paper, isClockNight } = useChapterPaper(settings, chapterCode);
+  const pick = (picked: ReadingPaper) => {
+    // While the clock decides, the pick wins until the next chapter; otherwise it is the usual paper.
+    if (isClockNight) pickPaperForChapter(chapterCode, picked);
+    else change({ paper: picked });
+  };
+  return <PaperChoice value={paper} onChange={pick} />;
 }
 
 /**

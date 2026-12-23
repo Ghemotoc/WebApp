@@ -88,6 +88,12 @@ export const landingBlockKinds = [
   // of a shared plan.
   'try_atlas',
   'plan_share',
+  // S1-E11-94 (Read): a passage with the reader's own paper, letters and bookmark, the first words
+  // of classics in their own languages, and the two rows of real stories apart from each other.
+  'try_reader',
+  'classics_languages',
+  'trending_row',
+  'completed_row',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -116,6 +122,7 @@ export const landingBlockFamilies = [
       'cook_view',
       'try_atlas',
       'plan_share',
+      'try_reader',
     ],
   },
   {
@@ -138,7 +145,10 @@ export const landingBlockFamilies = [
     ],
   },
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
-  { family: 'stories', kinds: ['featured', 'story_shelves'] },
+  {
+    family: 'stories',
+    kinds: ['featured', 'story_shelves', 'trending_row', 'completed_row', 'classics_languages'],
+  },
   { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
   {
     family: 'ending',
@@ -444,6 +454,22 @@ export const landingFieldRules: Record<
     { field: 'story_name', longest: 80, isRequired: true },
     { field: 'shared_cast', longest: 800, isRequired: true },
   ],
+  // S1-E11-94: the line formats are in lib/readingSample.ts and landing_reading_sample_problems().
+  try_reader: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'passage_lines', longest: 800, isRequired: true },
+    { field: 'note', longest: 120, isRequired: true },
+    { field: 'link_label', longest: 40, isRequired: true },
+    { field: 'chapter_path', longest: 200, isRequired: true },
+  ],
+  classics_languages: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'link_label', longest: 40, isRequired: true },
+    { field: 'classic_lines', longest: 1600, isRequired: true },
+  ],
+  trending_row: [{ field: 'heading', longest: 80, isRequired: true }],
+  completed_row: [{ field: 'heading', longest: 80, isRequired: true }],
 };
 
 /**
@@ -481,6 +507,8 @@ export const landingTintKinds: readonly LandingBlockKind[] = [
   'guide_card',
   // S1-E11-97.
   'plan_share',
+  // S1-E11-94.
+  'classics_languages',
 ];
 
 /**
@@ -528,6 +556,8 @@ export const landingLinkKinds: readonly LandingBlockKind[] = [
   'closing',
   // S1-E11-93: where "See the Story Atlas" goes.
   'atlas_map',
+  // S1-E11-94: where "Explore classics" goes.
+  'classics_languages',
 ];
 
 /** The blocks made of a list of entries (a title and a few words each), and how many each holds. */
@@ -575,6 +605,9 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   act_chapters: { fewest: 1, most: 12 },
   idea_lines: { fewest: 1, most: 8 },
   shared_cast: { fewest: 2, most: 8 },
+  // S1-E11-94 (landing_reading_sample_problems()).
+  passage_lines: { fewest: 3, most: 8 },
+  classic_lines: { fewest: 2, most: 6 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 

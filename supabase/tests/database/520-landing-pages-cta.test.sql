@@ -82,11 +82,11 @@ select is(
 select is(public.landing_page('write')->'content'->'blocks'->0->'en'->>'title',
   'Write stories online, one chapter at a time', 'the Write page opens with its English title');
 select is(public.landing_page('read')->'content'->'blocks'->0->'ro'->>'title',
-  'Citește povești online, gratuit.', 'the Read page has its Romanian title');
+  'Citește povești online, gratuit. Pentru drumul dus și drumul întors.', 'the Read page has its Romanian title');
 select is(public.landing_page('write')->'content'->'blocks'->1->>'kind', 'try_editor',
   'the Write page lets a visitor try the editor');
-select is(public.landing_page('read')->'content'->'blocks'->1->>'kind', 'first_chapter',
-  'the Read page offers a first chapter to read now');
+select is(public.landing_page('read')->'content'->'blocks'->1->>'kind', 'try_reader',
+  'the Read page lets a visitor try the reader (S1-E11-94)');
 
 -- 4. The Classes page speaks to teachers and ends in "Write to us" at Contact us.
 select is(public.landing_page('teachers')->'content'->'blocks'->-1->>'link', '/contact',

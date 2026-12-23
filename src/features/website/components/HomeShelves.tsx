@@ -11,7 +11,7 @@
  * content (S1-E5-01) and end with "View more" (S1-E5-09, CLAUDE.md rule 20). The chips are one
  * radio group: "Every genre" or one category (the copy rule allows no "All"); the row keeps its
  * stories while the next ones load, so the chips never move. Titles are interface text.
- * Who shows it: WebsiteHomePage and MemberHomePage. What it calls: DiscoverShelf, ChoiceChips.
+ * Who shows it: WebsiteHomePage, MemberHomePage and the landing pages' story rows (SignatureBlocks). What it calls: DiscoverShelf, ChoiceChips.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -48,9 +48,16 @@ function shelfRequest(kind: ListRequest['kind'], categorySlug: string | null = n
  * classics; with none yet it says so instead of vanishing.
  *
  * @param props.withGenreChips - true on a member's Home (board A01), false on the landing
+ * @param props.title - the row's title when the page has its own (S1-E11-94)
  * @returns the shelf
  */
-export function TrendingShelf({ withGenreChips = false }: { withGenreChips?: boolean }) {
+export function TrendingShelf({
+  withGenreChips = false,
+  title,
+}: {
+  withGenreChips?: boolean;
+  title?: string;
+}) {
   const { t } = useTranslation();
   const { categories } = useStoryCategories();
   const [genre, setGenre] = useState(allGenres);
@@ -67,7 +74,7 @@ export function TrendingShelf({ withGenreChips = false }: { withGenreChips?: boo
   return (
     <DiscoverShelf
       anchorId="trending"
-      title={t('website.trending')}
+      title={title ?? t('website.trending')}
       request={shelfRequest('trending', genre === allGenres ? null : genre)}
       emptyNote={t(genre === allGenres ? 'website.noTrendingYet' : 'website.noTrending')}
       toolbarPlacement="below"
@@ -88,14 +95,15 @@ export function TrendingShelf({ withGenreChips = false }: { withGenreChips?: boo
 /**
  * Completed stories.
  *
+ * @param props.title - the row's title when the page has its own (S1-E11-94)
  * @returns the shelf
  */
-export function CompletedShelf() {
+export function CompletedShelf({ title }: { title?: string }) {
   const { t } = useTranslation();
   return (
     <DiscoverShelf
       anchorId="completed"
-      title={t('website.completed')}
+      title={title ?? t('website.completed')}
       request={shelfRequest('completed')}
       // A new mix on every page load (Robert's decision card, 12 Dec 2026); Trending stays ranked.
       isShuffled

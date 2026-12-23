@@ -3,7 +3,8 @@
  * (S1-E11-92; S1-E11-93 made it a file of its own and added the cover, the message, the devices
  * and the byline). Every word in it comes from the card's line in the CMS.
  * Who shows it: PictureCardsBlock. What it calls: DrawnCover (the site's own story cover),
- * DeviceIcon and ActionIcon; the Story Atlas page's notes are in PictureCardPlanNotes (S1-E11-97).
+ * DeviceIcon and ActionIcon; the Story Atlas page's notes are in PictureCardPlanNotes (S1-E11-97),
+ * the Read page's in PictureCardReadNotes (S1-E11-94).
  */
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -13,6 +14,7 @@ import type { PictureCard } from '../../lib/pictureCardLines';
 
 import { noteClass, type NoteProps } from './pictureCardNoteStyles';
 import { LinkNote, SearchNote, SeriesNote } from './PictureCardPlanNotes';
+import { ClockNote, TagsNote } from './PictureCardReadNotes';
 
 /** The devices in the order a card's items name them. */
 const devices: readonly DeviceName[] = ['phone', 'tablet', 'laptop'];
@@ -118,6 +120,8 @@ const notes = {
   link: LinkNote,
   search: SearchNote,
   series: SeriesNote,
+  tags: TagsNote,
+  clock: ClockNote,
 };
 
 /**

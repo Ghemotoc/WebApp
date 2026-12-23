@@ -2,21 +2,22 @@
 -- Covers: on /c/read the "Made for a short ride" cards no longer repeat their titles, and the
 -- classics block says where each classic comes from, in English and Romanian.
 -- Who runs it: CI's database job. What it checks: the version written by
--- 20270205101256_copy_skills_1_public_copy.sql, with the classics line of S1-E11-87.
+-- 20270205101256_copy_skills_1_public_copy.sql, with the classics line of
+-- S1-E11-87 and the page of S1-E11-94.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
 select plan(3);
 
--- Step 1: the first card's body says what happens tomorrow, in English.
+-- Step 1: the page says what happens tomorrow, in English (the hero's words since S1-E11-94).
 select is(
-  (select live.content #>> '{blocks}' like '%Open it tomorrow at that line.%'
+  (select live.content #>> '{blocks}' like '%Stop at any line. Pick up there tomorrow.%'
    from public.landing_pages pages
    cross join lateral public.landing_page_live_version(pages.id) as live
    where pages.slug = 'read'),
   true,
-  'the first card on /c/read says the chapter opens at the same line tomorrow');
+  '/c/read says the chapter opens at the same line tomorrow');
 
 -- Step 2: the old repeating bodies are gone in both languages.
 select is(

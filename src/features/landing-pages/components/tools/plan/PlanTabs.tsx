@@ -6,13 +6,20 @@
  * The WAI-ARIA tabs pattern (WCAG 2.2, 4.1.2 and 2.1.1): one tab in the Tab order; the arrow keys,
  * Home and End move between tabs and open them. The shared Tabs component has no counts and no
  * column, so this one is its own.
- * Who shows it: TryAtlasBlock. What it calls: nothing; the caller draws the panel.
+ * S1-E11-94 also uses it for the languages of the Read page's classics: no counts, always a line,
+ * and each name in its own language.
+ * Who shows it: TryAtlasBlock and ClassicsLanguagesBlock. What it calls: nothing; the caller draws the panel.
  */
 import { useRef, type KeyboardEvent } from 'react';
 
 import { cn } from '@/lib/utils';
 
-import type { AtlasArea } from '../../../lib/atlasSample';
+/** One tab: its name, how many things it holds, and the name's language when it isn't the page's. */
+interface PlanTab {
+  name: string;
+  count?: string;
+  lang?: string;
+}
 
 /** What the tabs need. */
 interface PlanTabsProps {
@@ -20,10 +27,12 @@ interface PlanTabsProps {
   label: string;
   /** Joins the ids of the tabs and the panel, so each tab names its panel. */
   idPrefix: string;
-  areas: readonly AtlasArea[];
+  areas: readonly PlanTab[];
   /** The open part's place, from 0. */
   open: number;
   onOpen: (place: number) => void;
+  /** True keeps the tabs in a line on a wide screen too. */
+  isAlwaysRow?: boolean;
 }
 
 /**
@@ -40,12 +49,29 @@ function nextPlace(key: string, open: number, count: number): number | null {
   return null;
 }
 
+/** How many things the part holds, in small quiet figures; nothing for a tab without a count. */
+function TabCount({ count, isOpen }: { count: string | undefined; isOpen: boolean }) {
+  if (count === undefined) return null;
+  return (
+    <span className={cn('type-meta', isOpen ? 'text-chip-on-text' : 'text-ink-muted')}>
+      {count}
+    </span>
+  );
+}
+
 /**
  * Renders the tabs.
  *
  * @returns the tab list; the open one is filled and in bold, never told by colour alone
  */
-export function PlanTabs({ label, idPrefix, areas, open, onOpen }: PlanTabsProps) {
+export function PlanTabs({
+  label,
+  idPrefix,
+  areas,
+  open,
+  onOpen,
+  isAlwaysRow = false,
+}: PlanTabsProps) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   /** Opens another tab and moves the focus onto it, which also scrolls it into sight. */
@@ -61,7 +87,10 @@ export function PlanTabs({ label, idPrefix, areas, open, onOpen }: PlanTabsProps
     <div
       role="tablist"
       aria-label={label}
-      className="flex min-w-0 gap-1 overflow-x-auto rounded-field p-1 lg:flex-col"
+      className={cn(
+        'flex min-w-0 gap-1 overflow-x-auto rounded-field p-1',
+        !isAlwaysRow && 'lg:flex-col',
+      )}
     >
       {areas.map((area, place) => {
         const isOpen = place === open;
@@ -73,6 +102,7 @@ export function PlanTabs({ label, idPrefix, areas, open, onOpen }: PlanTabsProps
             }}
             type="button"
             role="tab"
+            lang={area.lang}
             id={`${idPrefix}-tab-${String(place)}`}
             aria-selected={isOpen}
             aria-controls={`${idPrefix}-panel`}
@@ -87,9 +117,7 @@ export function PlanTabs({ label, idPrefix, areas, open, onOpen }: PlanTabsProps
             )}
           >
             {area.name}
-            <span className={cn('type-meta', isOpen ? 'text-chip-on-text' : 'text-ink-muted')}>
-              {area.count}
-            </span>
+            <TabCount count={area.count} isOpen={isOpen} />
           </button>
         );
       })}

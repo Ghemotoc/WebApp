@@ -21,6 +21,7 @@ import {
   parsePlanSheet,
   parseSharedPeople,
 } from '../src/features/landing-pages/lib/planSample.ts';
+import { parseClassicOpenings } from '../src/features/landing-pages/lib/readingSample.ts';
 import {
   parseGuideParts,
   parseSampleIngredients,
@@ -173,6 +174,12 @@ function blockParts(words: StoredWords): LandingTextPart[] {
     ...recipeParts(words),
     // Step 8: the sample plan and what a reader sees of it.
     ...planParts(words),
+    // Step 9: the passage to try the reader with, and the classics behind every language tab.
+    ...planLines(textOf(words.passage_lines)).flatMap((line) => part('p', line)),
+    ...parseClassicOpenings(textOf(words.classic_lines)).flatMap((opening) => [
+      ...part('p', opening.words),
+      ...part('p', opening.book),
+    ]),
   ];
 }
 
