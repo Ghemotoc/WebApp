@@ -20,7 +20,8 @@
     <string name="legal__status__version">Version %1$s</string>
     <!-- %1 = date -->
     <string name="legal__status__updated">Last updated %1$s</string>
-    <string name="legal__status__bothLanguages">In Romanian and English</string>
+    <!-- %1 = languages -->
+    <string name="legal__status__inLanguages">In %1$s</string>
     <string name="legal__fallbackLanguage">Not translated yet, so shown in English.</string>
     <string name="legal__summaryHeading">In short</string>
     <string name="legal__shortVersion">In short</string>

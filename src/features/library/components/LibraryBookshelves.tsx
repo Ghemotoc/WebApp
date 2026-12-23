@@ -6,9 +6,8 @@
  * As drawn on C01 and C07: one BookshelfBand per bookshelf, 16 px apart, then "New bookshelf". No
  * plan limit shows anywhere (V86; board E44: every member has Premium until payments exist, and
  * plans are explained only in Settings › Plan, the Plans page and Help).
- * As drawn on C08, for a reader with no bookshelf yet: "No bookshelves yet", "Group stories that
- * belong together. Stories you start show in History.", then "Find a story" (the view's one main
- * button) and "Make a bookshelf". There is no ready-made first bookshelf.
+ * As drawn on C08, for a reader with no bookshelf yet: "No bookshelves yet", "Add stories to a
+ * shelf." (S1-E16-20), then "Find a story" (the view's one main button) and "Make a bookshelf". There is no ready-made first bookshelf.
  * Making a bookshelf opens the shared NewReadingListForm under the buttons, and a new bookshelf
  * opens its own page (as before, GAPS-6).
  * Who uses it: LibraryPage (the Shelves tab). What it calls: useReadingLists → my_reading_lists(),

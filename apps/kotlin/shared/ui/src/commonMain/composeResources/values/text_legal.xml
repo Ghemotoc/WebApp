@@ -20,7 +20,8 @@
     <string name="legal__status__version">Versiunea %1$s</string>
     <!-- %1 = date -->
     <string name="legal__status__updated">Actualizat la %1$s</string>
-    <string name="legal__status__bothLanguages">În română și engleză</string>
+    <!-- %1 = languages -->
+    <string name="legal__status__inLanguages">În %1$s</string>
     <string name="legal__fallbackLanguage">Încă netradus, așa că apare în engleză.</string>
     <string name="legal__summaryHeading">Pe scurt</string>
     <string name="legal__shortVersion">Pe scurt</string>

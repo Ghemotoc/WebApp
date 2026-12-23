@@ -12,7 +12,7 @@ Decisions with dates and sources are in docs/decisions.md. Stories are in docs/s
 ## Stack
 - React + Vite + TypeScript (strict) + Tailwind + shadcn/ui + React Router + TanStack Query
 - Supabase (EU region): Postgres with row-level security, Auth, Storage, Edge Functions (Deno), pg_cron
-- i18next with locales in src/locales/ro and src/locales/en (first visit: the browser's language, LANG-3)
+- i18next with locales in src/locales/ro and src/locales/en (first visit: the browser's language, LANG-3). Eight more languages (sv, nb, da, de, fr, es, it, pt) are ready and closed until staff open them: a translation is a file in src/locales/<code>/, a missing text reads in English, and staff pages stay in English and Romanian (S1-E18-01)
 - Apps: every app (iPhone, iPad, Android phones and tablets; Mac, Windows and Linux later) is Kotlin Multiplatform with Compose Multiplatform in `apps/kotlin/`, with Apple's own tab bar and navigation on iPhone and iPad (Robert, 1 Dec 2026; ADR 0017; replaces Tauri and Capacitor). The website stays React at the repository root. Building started 16 Dec 2026. See "Apps" below.
 - Web hosting: Cloudflare Pages (decided 17 Oct 2026, 12:57), project `ghemotoc`, connected to this repository through Cloudflare's GitHub app: it builds `main` (`npm run build`, output `dist`) and gives every pull request a preview link. No GitHub Actions deploy job. The visitor's country comes from `CF-IPCountry` / `request.cf.country` in a Pages Function.
 - Node.js 24 LTS everywhere: `.nvmrc`, `engines` in package.json, CI and Cloudflare (decided 17 Oct 2026, 13:18).

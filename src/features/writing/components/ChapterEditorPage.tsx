@@ -76,6 +76,7 @@ import { EditorChaptersColumn } from './EditorChaptersColumn';
 import { EditorPaper } from './EditorPaper';
 import { EditorSettingsColumn } from './EditorSettingsColumn';
 import { EditorToolbarDock } from './EditorToolbarDock';
+import { HistoryButton } from './HistoryButton';
 import { LinkDialog } from './LinkDialog';
 import { PlayCastPanel } from './PlayCastPanel';
 import { PoemPanel } from './PoemPanel';
@@ -152,8 +153,8 @@ interface ReplacingText {
   body: string;
   wordCount: number;
   version: number;
-  /** The boxes of a Recipe or a How-to; left out by History, whose versions hold words only. */
-  layoutFields?: unknown;
+  /** The boxes of a Recipe or a How-to; null in a written chapter. */
+  layoutFields: unknown;
 }
 
 /**
@@ -258,7 +259,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   function replaceText(saved: ReplacingText) {
     setTitle(saved.title);
     editing.loadBody(saved.body);
-    if (saved.layoutFields !== undefined) fields.active()?.load(saved.layoutFields);
+    fields.active()?.load(saved.layoutFields);
     counts.setWordCount(saved.wordCount);
     autosave.acceptOther(saved.version);
   }
@@ -325,7 +326,10 @@ function useLoadedConflict(chapterCode: string, loaded: ReturnType<typeof useLoa
   return useConflictChoices({
     chapterCode,
     saveState: loaded.autosave.state,
-    readDraft: loaded.readDraft,
+    readDraft: () => ({
+      ...loaded.readDraft(),
+      layoutFields: loaded.fields.active()?.readFields() ?? null,
+    }),
     keepMine: loaded.autosave.keepMine,
     replaceText: loaded.replaceText,
   });
@@ -491,6 +495,18 @@ function PaperToolbar(props: {
   );
 }
 
+/**
+ * The top of a recipe's or a how-to's paper: only the History button, in the place it keeps while
+ * History is open (ChapterHistoryPaper), because plain boxes have no formatting (S1-E3-18).
+ */
+function BoxesToolbar({ onOpenHistory }: { onOpenHistory: () => void }) {
+  return (
+    <div className="flex items-center justify-center gap-1 p-2 lg:border-b lg:border-hairline">
+      <HistoryButton isPressed={false} isAlone onClick={onOpenHistory} />
+    </div>
+  );
+}
+
 /** The middle column: what needs the writer, the paper with its bar, and the lines under it. */
 function PaperColumn(props: {
   chapter: MyChapter;
@@ -526,16 +542,19 @@ function PaperColumn(props: {
         kind={loaded.kind}
         poemAlignment={loaded.poemAlignment.alignment}
         wordCount={loaded.wordCount}
-        // A recipe or a how-to has no formatting bar: its boxes are plain fields (COOK-2a, COOK-3a).
+        // A recipe or a how-to has no formatting bar, only History: its boxes are plain fields
+        // (COOK-2a, COOK-3a, S1-E3-18).
         recipeEditor={loaded.fields.active() === null ? null : <FieldBoxes loaded={loaded} />}
         toolbar={
-          loaded.fields.active() === null && (
+          loaded.fields.active() === null ? (
             <PaperToolbar
               chapter={chapter}
               loaded={loaded}
               onOpenPlan={props.onOpenPlan}
               onOpenHistory={props.onOpenHistory}
             />
+          ) : (
+            <BoxesToolbar onOpenHistory={props.onOpenHistory} />
           )
         }
         hasChoices={!isWide}
@@ -757,7 +776,7 @@ function SideColumns(props: {
 function useLoadedHistory(chapter: MyChapter, loaded: ReturnType<typeof useLoadedEditor>) {
   return useEditorHistory({
     chapterCode: chapter.code,
-    readBody: loaded.editing.readBody,
+    readBody: () => loaded.readDraft().body,
     saveNow: loaded.autosave.saveNow,
     isAllSaved: loaded.autosave.isAllSaved,
     readVersion: loaded.autosave.readVersion,
@@ -797,6 +816,7 @@ function EditorColumns(props: EditorColumnsProps) {
           nowText={editorHistory.nowText}
           wordCount={loaded.wordCount}
           language={props.language}
+          layout={loaded.layout.layout}
           isPublished={props.publishing.state.status === 'published'}
           isRestoring={editorHistory.restoring.isRestoring}
           restoreProblem={editorHistory.restoring.problem}

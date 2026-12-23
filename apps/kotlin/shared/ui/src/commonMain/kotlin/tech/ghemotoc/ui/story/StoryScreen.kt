@@ -148,7 +148,7 @@ private fun AboutRow(story: StoryPageAnswer, onOpen: () -> Unit) {
     }
 }
 
-/** "Newest chapters" beside the link to all of them. */
+/** "Chapters" (or "Poems") beside the link to all of them. */
 @Composable
 private fun ChaptersHeading(isPoetry: Boolean, onOpenContents: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

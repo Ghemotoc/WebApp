@@ -5,7 +5,8 @@
  * prompt; Aa steps the text size; the eight tools are there in the board's order with no Picture
  * (Robert, 13 Dec 2026), Bold formats the text and shows pressed, Link refuses an address the
  * platform doesn't allow, and Join free keeps the formatted text as chapter Markdown; a poem
- * and a play get their own bars, and Centre sets a poem in the centre.
+ * and a play get their own bars, and Centre sets a poem in the centre; Recipe and How-to show
+ * boxes to fill in, count their words and are kept as chapter Markdown (S1-E11-85).
  * Who runs it: `npm test` (Vitest).
  */
 import type { Editor } from '@tiptap/core';
@@ -52,14 +53,14 @@ describe('LandingWriteSketch', () => {
     expect(storyFrame(storyField)).toHaveAttribute('data-layout', 'poem');
     expect(storyFrame(storyField)).toHaveClass('tmc-poem');
     expect(titleField).toHaveAttribute('placeholder', 'Poem title');
-    expect(screen.getByText(/Enter for the next/)).toBeInTheDocument();
+    expect(screen.getByText(/Enter starts a new line/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('radio', { name: 'Play' }));
     expect(storyFrame(storyField)).toHaveAttribute('data-layout', 'play');
     expect(storyFrame(storyField)).toHaveClass('tmc-play');
     expect(storyFrame(storyField)).not.toHaveClass('tmc-poem');
-    expect(titleField).toHaveAttribute('placeholder', 'Play title');
-    expect(screen.getByText(/a character’s name/)).toBeInTheDocument();
+    expect(titleField).toHaveAttribute('placeholder', 'Act 1, scene 1');
+    expect(screen.getByText(/^Character names, lines/)).toBeInTheDocument();
   });
 
   it('steps the story text size with the Aa button, whose name says the size now', async () => {
@@ -166,5 +167,33 @@ describe('LandingWriteSketch', () => {
     expect(kept.title).toBe('Under the Lift');
     expect(kept.body).toBe('**Floor seven smelled of oranges.**');
     expect(kept.layout).toBe('prose');
+  });
+
+  it('shows boxes for a recipe, counts their words and keeps them as chapter Markdown', async () => {
+    await drawSketch();
+    fireEvent.click(screen.getByRole('radio', { name: 'Recipe' }));
+    // The story field steps aside, and the text tools with it.
+    expect(screen.queryByRole('textbox', { name: 'Story text' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Formatting' })).toBeNull();
+    const titleField = screen.getByRole('textbox', { name: 'Chapter title' });
+    expect(titleField).toHaveAttribute('placeholder', 'Dish name');
+    fireEvent.change(titleField, { target: { value: 'Plum dumplings' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Ingredients' }), {
+      target: { value: 'plums\nflour' },
+    });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Steps' }), {
+      target: { value: 'Boil the potatoes' },
+    });
+    expect(screen.getByText('5 words')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'Join free to keep it' }));
+    const kept = JSON.parse(window.localStorage.getItem(KEPT_SKETCH_KEY) ?? '{}') as {
+      title?: string;
+      body?: string;
+      layout?: string;
+    };
+    expect(kept.title).toBe('Plum dumplings');
+    expect(kept.layout).toBe('prose');
+    expect(kept.body).toContain('- plums');
+    expect(kept.body).toContain('1. Boil the potatoes');
   });
 });

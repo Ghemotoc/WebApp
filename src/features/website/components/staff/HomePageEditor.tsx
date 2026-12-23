@@ -67,14 +67,15 @@ function useHomeFieldLabel() {
   const { t } = useTranslation('websiteAdmin');
   return (path: string) => {
     const { labelKey, number } = labelPartsOf(path);
+    const place = number ?? 1;
     // A part's field ("storyParts.together.note") shares one label with the part's name in it.
     const [first, second, ...rest] = labelKey.split('.');
     const isPart = first === 'storyParts' && storyPartNames.some((name) => name === second);
     if (isPart) {
       const part = t(`home.fields.partNames.${second ?? ''}`);
-      return t(`home.fields.part.${rest.join('.')}`, { part });
+      return t(`home.fields.part.${rest.join('.')}`, { part, number: place });
     }
-    return t(`home.fields.${labelKey}`, { number: number ?? 1 });
+    return t(`home.fields.${labelKey}`, { number: place });
   };
 }
 

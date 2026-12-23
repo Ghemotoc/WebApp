@@ -5,8 +5,8 @@
 --   "{{classicsCount}} classics" says a real number;
 -- - the home page's line above the title may be empty (Robert, 09:17 UTC: no eyebrows unless they
 --   add something), but a line over 50 characters is still too long;
--- - the live home page has no line above the title, the new facts line and the Write tab sentence
---   with "today" (Robert, 09:19 UTC);
+-- - the live home page has no line above the title, the new facts line and the Write tab words of
+--   the new home page (S1-E11-85, 23 Dec 2026; they replace the sentence with "today");
 -- - /c/write, /c/read, /c/together, /c/teachers and /c/plans are live without kickers or invented
 --   activity counts, and pass the publish checks;
 -- - the calls to action on Write and Together carry the offer line; Plans has a version from
@@ -75,9 +75,9 @@ select is(
   'the home page shows the new facts line');
 select is(
   (select array_agg(content #>> '{storyParts,write,body}' order by language_code) from live_home),
-  array['Got a story sitting in a notes app? Give it a cover and post chapter one today.',
-        'Ai o poveste în aplicația de notițe? Pune-i o copertă și publică primul capitol azi.'],
-  'the Write tab keeps its full sentence, with "today" (Robert, 14 Dec 2026, 09:19 UTC)');
+  array['Got a story sitting in a notes app? Give it a cover and post chapter one. Or share your grandma’s secret recipe.',
+        'Ai o poveste uitată în notițele din telefon? Pune-i o copertă și publică primul capitol. Sau dă mai departe rețeta secretă a bunicii.'],
+  'the Write tab has the words of the new home page (S1-E11-85)');
 
 /* ---------- 4. The landing pages ---------- */
 

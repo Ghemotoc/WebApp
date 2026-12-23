@@ -262,9 +262,7 @@ test.describe('library and continue reading (S1-E4-03)', () => {
     // support keeps no library: nothing shelved, no bookshelf, nobody followed (board C08).
     const page = await openAs(browser, 'support', '/library');
     await expect(page.getByRole('heading', { level: 2, name: 'No bookshelves yet' })).toBeVisible();
-    await expect(
-      page.getByText('Group stories that belong together. Stories you start show in History.'),
-    ).toBeVisible();
+    await expect(page.getByText('Add stories to a shelf.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Find a story' })).toHaveAttribute(
       'href',
       '/discover',

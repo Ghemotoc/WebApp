@@ -33,7 +33,7 @@ export function RegionSelect({ id, regions, value, onChange }: RegionSelectProps
     { value: '', label: t('onboarding.name.regionNone') },
     ...regions.map((region) => ({
       value: region.code,
-      label: i18n.language === 'en' ? region.nameEn : region.nameRo,
+      label: i18n.language === 'ro' ? region.nameRo : region.nameEn,
     })),
   ];
   return (

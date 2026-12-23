@@ -293,7 +293,13 @@ export function likelyLanguageOf(request: Request): string {
  * The reads both the page's head and the app's first screen make. Their answers depend only on
  * what is asked, never on who asks or on the request's headers, so one answer serves both.
  */
-const sharedReads = ['rpc/website_places', 'rpc/website_content', 'rpc/landing_page'];
+const sharedReads = [
+  'rpc/website_places',
+  'rpc/website_content',
+  'rpc/landing_page',
+  // The home page's first HTML writes the live number too (S1-E11-85).
+  'rpc/landing_classics_count',
+];
 
 /**
  * A fetch that sends each shared question to the database once, however many parts of the page

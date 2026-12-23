@@ -4,13 +4,13 @@
   "headingPart": "Could not load this part",
   "pictureNotLoaded": "Could not load this picture",
   "problems": {
-    "offline": "No connection. It loads again once the phone is back online. Nothing typed is lost.",
+    "offline": "No connection. Nothing typed is lost.",
     "signedOut": "The sign-in ended. Log in again to see this.",
     "notAllowed": "This isn’t open to this account.",
     "notFound": "It moved, or it’s now private.",
     "refused": "{{productName}} turned the request down. Try again in a moment.",
     "tooMany": "Too many tries in a short time. Wait a minute, then try again.",
-    "serverError": "The connection dropped or {{productName}} did not answer. Nothing typed is lost."
+    "serverError": "{{productName}} didn’t answer. Check the connection and try again."
   },
   "tryAgain": "Try again",
   "reportBug": "Report a bug",

@@ -11,7 +11,7 @@
  */
 import englishEmail from '../../src/locales/en/email.json';
 import romanianEmail from '../../src/locales/ro/email.json';
-import type { ConsentLanguage } from '../../src/schemas/parentConsent';
+import type { WrittenLanguage } from '../../src/schemas/interfaceLanguages';
 import type { OutgoingEmail } from '../contact';
 import { letterBrand, letterEmail } from '../letter-email';
 import { textOf } from '../send-email';
@@ -20,7 +20,7 @@ import { textOf } from '../send-email';
 type EmailTexts = Record<string, string | Record<string, string>>;
 
 /** The bundled default texts. */
-const defaultTexts: Record<ConsentLanguage, EmailTexts> = { ro: romanianEmail, en: englishEmail };
+const defaultTexts: Record<WrittenLanguage, EmailTexts> = { ro: romanianEmail, en: englishEmail };
 
 /** Which email, and the values its placeholders take. */
 export type ConsentEmailKind =
@@ -59,7 +59,8 @@ const subjectOf: Record<ConsentEmailKind, string> = {
 
 /** What every email needs to be written. */
 export interface ConsentEmailContext {
-  language: ConsentLanguage;
+  /** The language the email is written in. */
+  language: WrittenLanguage;
   overrides: Map<string, string>;
   productName: string;
   companyName: string;
@@ -86,10 +87,11 @@ function fill(text: string, values: Record<string, string>): string {
  * A day in Romania's time, written for the reader ("30 October 2026", "30 octombrie 2026").
  *
  * @param moment - an ISO time
- * @param language - the reader's language
+ * @param language - the reader's language; the emails are Romanian or English, so any other
+ *   language gets the English date (S1-E18-01)
  * @returns the date
  */
-export function consentDate(moment: string, language: ConsentLanguage): string {
+export function consentDate(moment: string, language: string): string {
   return new Intl.DateTimeFormat(language === 'ro' ? 'ro-RO' : 'en-GB', {
     day: 'numeric',
     month: 'long',

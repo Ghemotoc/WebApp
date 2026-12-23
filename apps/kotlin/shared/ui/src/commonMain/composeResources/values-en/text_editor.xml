@@ -52,7 +52,7 @@
     <string name="editor__saving__savedJustNow">Saved now.</string>
     <!-- %1 = time -->
     <string name="editor__saving__savedAt">Saved at %1$s.</string>
-    <string name="editor__saving__conflict">Changed on another device. Saving paused so nothing is lost. Choose a version to keep. The other stays in History.</string>
+    <string name="editor__saving__conflict">Changed on another device. Choose a version to keep. The other stays in History.</string>
     <string name="editor__saving__failed">Not saved yet. Retrying in 10 seconds; the text stays on this device.</string>
     <string name="editor__saving__notActive">This account can’t save chapters yet.</string>
     <string name="editor__saving__offline">Saved on this device. Syncs when back online.</string>
@@ -415,7 +415,7 @@
     <string name="editor__poem__rating">Rating</string>
     <!-- %1 = rating -->
     <string name="editor__poem__ratingSame">Same as the book · %1$s</string>
-    <string name="editor__poem__ratingNote">A poem’s rating can match the book’s or go higher, never lower.</string>
+    <string name="editor__poem__ratingNote">A poem can be rated higher than the book, not lower.</string>
     <string name="editor__poem__ratingFailed">Couldn’t change the rating. Try again.</string>
     <string name="editor__poem__keysLabel">Keys</string>
     <string name="editor__poem__keys__enter">new line</string>
@@ -523,6 +523,7 @@
     <string name="editor__history__problems__notActive">This account can’t save chapters yet.</string>
     <string name="editor__history__problems__notFound">Version gone. Versions are kept 90 days.</string>
     <string name="editor__history__problems__notSaved">Not saved yet. Try again once the draft says Saved.</string>
+    <string name="editor__history__problems__noBoxes">This version has no boxes for this layout, so it can’t be restored here. Copy its text instead.</string>
     <string name="editor__history__problems__failed">Couldn’t restore the version. Try again.</string>
     <!-- %1 = heading, %2 = moment -->
     <string name="editor__history__barMeta">%1$s · comparing with %2$s</string>

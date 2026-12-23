@@ -8,7 +8,7 @@
     <string name="appProfile__onWebsite">Pe %1$s</string>
     <string name="appProfile__opensInBrowser">Se deschide în browser</string>
     <string name="appProfile__contactDetailsHint">Înainte să trimiți o descriere, un comentariu, o postare sau un mesaj, aplicația caută un număr de telefon, un e-mail, o adresă sau numele unei școli și întreabă întâi. Nu se salvează și nu se trimite nimic.</string>
-    <string name="appProfile__contactDetailsHintUnder18">Pornit pentru oricine are sub 18 ani. Înainte să trimiți ceva, aplicația caută date de contact și întreabă întâi. Nu se salvează și nu se trimite nimic.</string>
+    <string name="appProfile__contactDetailsHintUnder18">Mereu pornit sub 18 ani. Caută date de contact înainte să trimiți ceva.</string>
     <!-- %1 = siteDomain -->
     <string name="appProfile__askParentOnWebsite">Trebuie să fie de acord și un părinte sau tutore. Întreabă-l din Setări, pe %1$s.</string>
     <string name="appProfile__contactDetailsQuestion">Par a fi date de contact. Salvezi oricum?</string>

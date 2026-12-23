@@ -1,18 +1,21 @@
 /**
- * LandingHero: the top of the landing page for visitors (NEWLOOK-3b; board A02, "the two-colour
- * title beside the sky panel with its paper passage and bookmark"; 56 px since LANDING-FIX-1a).
+ * LandingHero: the top of the home page for visitors (NEWLOOK-3b; redrawn in S1-E11-85, the
+ * drawing Robert approved on 23 Dec 2026: "three lines at every width, one sentence each").
  *
- * On the left: the small line above the title (only when staff write one, LANDING-FIX-1a), the
- * title on two lines (the second in raspberry, #FF6B9A at night), the line under it, Join free and Start reading, and the note under the
- * buttons. On the right: the passage panel. Under 1024 px the panel moves under the words. Every
- * word comes from the published CMS version (never the locale files, decided 17 Oct 2026, 19:14);
- * the `lang` attribute is the copy's language, which can differ from the interface after a
+ * One lilac band. On the left the title, one sentence a line with the last in raspberry (#FF6B9A
+ * at night), the line under it, Start writing and Start reading and the note under the buttons. On
+ * the right a passage of a classic on paper. Under 1024 px the passage moves under the words.
+ * Every word comes from the published CMS version (never the locale files, decided 17 Oct 2026,
+ * 19:14); the `lang` attribute is the copy's language, which can differ from the interface after a
  * fallback (WCAG 2.2, 3.1.2).
- * Who uses it: WebsiteHomePage. What it calls: HeadlineLines and LandingPassagePanel.
+ * Who uses it: WebsiteHomePage. What it calls: HeadlineLines and LandingPassagePanel; the title's
+ * size is in LandingStyles.
  */
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { sentencesOf } from '@/lib/sentences';
 import { languageAttributes } from '@/lib/text-direction';
 import type { HomePageContent } from '@/schemas/websiteContent';
 
@@ -28,19 +31,43 @@ interface LandingHeroProps {
 }
 
 /**
- * The two buttons: Join free (the page's one main button) and Start reading.
+ * The two buttons: the page's one main button to the sign-up, and Start reading.
  *
  * @returns the button row
  */
 function HeroButtons({ page }: { page: HomePageContent }) {
   return (
     <div className="flex flex-wrap gap-3">
-      <Link to="/sign-up" className={buttonClassName({ size: 'hero' })}>
+      <Link to="/sign-up" className={buttonClassName({ size: 'hero' }, 'px-6')}>
         {withBrand(page.primaryButton)}
       </Link>
-      <Link to="/discover" className={buttonClassName({ variant: 'secondary', size: 'hero' })}>
+      <Link
+        to="/discover"
+        className={buttonClassName({ variant: 'secondary', size: 'hero' }, 'px-6')}
+      >
         {withBrand(page.secondaryButton)}
       </Link>
+    </div>
+  );
+}
+
+/**
+ * The title, sized so that its longest sentence fits its column on one line.
+ *
+ * @returns the page's one h1
+ */
+function HeroHeadline({ page }: { page: HomePageContent }) {
+  const first = withBrand(page.headlineFirst);
+  const second = withBrand(page.headlineSecond);
+  // The longest sentence decides the size (the rule is in LandingStyles).
+  const lengths = [...sentencesOf(first).map((sentence) => sentence.text.length), second.length];
+  const size = { '--headline-letters': Math.max(1, ...lengths) } as CSSProperties;
+  return (
+    // The size follows the column, so it is no fixed step of the type scale (data-look-exempt).
+    <div className="landing-headline" style={size} data-look-exempt>
+      <h1 className="m-0 font-story font-semibold break-words text-ink-heading">
+        <HeadlineLines first={first} second={second} />
+      </h1>
     </div>
   );
 }
@@ -52,29 +79,22 @@ function HeroButtons({ page }: { page: HomePageContent }) {
  */
 export function LandingHero({ page, language }: LandingHeroProps) {
   return (
-    // From 1024 px the words take two fifths and the classic passage three fifths, so the passage
-    // has room to run longer (Robert, 12 Dec 2026, 16:14 UTC: "more like 40/60").
-    <header className="grid items-center gap-12 pt-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:pt-20">
-      {/* Step 1: the words, on the left (or on top under 1024 px). */}
-      <div {...languageAttributes(language)} className="flex min-w-0 flex-col gap-6">
+    <header className="mt-4 grid gap-y-4 rounded-card bg-tint px-3 pt-8 pb-3 sm:mt-8 sm:gap-y-10 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:p-16">
+      <div {...languageAttributes(language)} className="flex min-w-0 flex-col gap-4">
         {/* The small line above the title, only when staff write one: no eyebrows unless they add
             something (Robert, 14 Dec 2026, 09:17 UTC; LANDING-FIX-1a). */}
         {page.eyebrow.trim() !== '' && <p className="eyebrow m-0">{withBrand(page.eyebrow)}</p>}
-        {/* 56 px from 1024 px, one step under the old 72, so Join free stays in the first screen
-            of an 800 px tall window (LANDING-FIX-1a, finding F8). */}
-        <h1 className="m-0 type-display lg:type-display-2 break-words text-ink-heading">
-          <HeadlineLines
-            first={withBrand(page.headlineFirst)}
-            second={withBrand(page.headlineSecond)}
-          />
-        </h1>
-        <p className="m-0 max-w-[500px] type-lead text-ink">{withBrand(page.lede)}</p>
+        <HeroHeadline page={page} />
+      </div>
+      <div {...languageAttributes(language)} className="flex min-w-0 flex-col">
+        <p className="landing-lead m-0 mb-6 text-ink sm:mb-8" data-look-exempt>
+          {withBrand(page.lede)}
+        </p>
         <HeroButtons page={page} />
         {page.heroNote.trim() !== '' && (
-          <p className="m-0 type-meta text-ink-muted">{withBrand(page.heroNote)}</p>
+          <p className="m-0 mt-4 type-meta text-ink-muted">{withBrand(page.heroNote)}</p>
         )}
       </div>
-      {/* Step 2: the passage panel, on the right (or underneath). */}
       <LandingPassagePanel />
     </header>
   );

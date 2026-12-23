@@ -5,7 +5,7 @@
  *
  * Who calls it: LanguageSelect (the footer), LanguageSettingsSection (Settings) and NameStep
  * (onboarding), so the three menus can't drift apart. What it calls: useOpenInterfaceLanguages()
- * and the names in common.json (language.en, language.ro, language.sv, language.da, language.nb).
+ * and the names in common.json (language.en, language.ro and so on).
  */
 import { useTranslation } from 'react-i18next';
 

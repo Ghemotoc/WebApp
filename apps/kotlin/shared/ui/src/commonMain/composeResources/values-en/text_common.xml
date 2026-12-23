@@ -138,8 +138,13 @@
     <string name="common__language__en">English</string>
     <string name="common__language__ro">Română</string>
     <string name="common__language__sv">Svenska</string>
-    <string name="common__language__da">Dansk</string>
     <string name="common__language__nb">Norsk bokmål</string>
+    <string name="common__language__da">Dansk</string>
+    <string name="common__language__de">Deutsch</string>
+    <string name="common__language__fr">Français</string>
+    <string name="common__language__es">Español</string>
+    <string name="common__language__it">Italiano</string>
+    <string name="common__language__pt">Português</string>
     <string name="common__language__savedToAccount">Language saved to the account.</string>
     <string name="common__language__keptOnDevice">Saved on this device only. Try again to save it to the account.</string>
     <string name="common__language__settingsHeading">Language</string>
@@ -309,6 +314,7 @@
     <string name="common__website__landing__guessRight">Right: it is &lt;b&gt;%1$s&lt;/b&gt; by %2$s.</string>
     <!-- %1 = title, %2 = author -->
     <string name="common__website__landing__guessWrong">Not this one. It is &lt;b&gt;%1$s&lt;/b&gt; by %2$s.</string>
+    <string name="common__website__landing__quoteMark">“</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">
         <item quantity="one">%1$s person writing right now</item>

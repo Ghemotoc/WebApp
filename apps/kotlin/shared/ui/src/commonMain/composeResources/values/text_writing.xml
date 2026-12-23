@@ -51,9 +51,9 @@
     <string name="writing__newStory__title">Titlu</string>
     <string name="writing__newStory__blurb">Descriere scurtă</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__blurbHint">Una sau două propoziții: despre cine e și ce se întâmplă. %1$s din %2$s caractere.</string>
+    <string name="writing__newStory__blurbHint">%1$s din %2$s caractere.</string>
     <string name="writing__newStory__language">Limba poveștii</string>
-    <string name="writing__newStory__languageHint">Limba în care e scrisă. Alte limbi se adaugă mai târziu, ca ediții.</string>
+    <string name="writing__newStory__languageHint">Alte limbi se adaugă mai târziu, ca ediții.</string>
     <string name="writing__newStory__languageSearch">Caută o limbă</string>
     <!-- %1 = text -->
     <string name="writing__newStory__languageNoMatch">Nicio limbă nu se potrivește cu „%1$s”.</string>
@@ -113,7 +113,7 @@
     <string name="writing__newStory__poetry__title">Titlul cărții</string>
     <string name="writing__newStory__poetry__blurb">Despre poezii</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__poetry__blurbHint">Una sau două propoziții. %1$s din %2$s caractere.</string>
+    <string name="writing__newStory__poetry__blurbHint">%1$s din %2$s caractere.</string>
     <string name="writing__newStory__poetry__note">Fiecare parte e o poezie, în așezarea pentru poezie.</string>
     <string name="writing__newStory__preview__kicker">Previzualizare</string>
     <string name="writing__newStory__preview__untitled">Poveste fără titlu</string>
@@ -148,11 +148,16 @@
     <string name="writing__categories__poetry">Poezie</string>
     <string name="writing__categories__nonfiction_essays">Non-ficțiune</string>
     <string name="writing__categories__plays">Teatru</string>
-    <string name="writing__languages__ro">Română</string>
     <string name="writing__languages__en">English</string>
+    <string name="writing__languages__ro">Română</string>
     <string name="writing__languages__sv">Svenska</string>
-    <string name="writing__languages__da">Dansk</string>
     <string name="writing__languages__nb">Norsk bokmål</string>
+    <string name="writing__languages__da">Dansk</string>
+    <string name="writing__languages__de">Deutsch</string>
+    <string name="writing__languages__fr">Français</string>
+    <string name="writing__languages__es">Español</string>
+    <string name="writing__languages__it">Italiano</string>
+    <string name="writing__languages__pt">Português</string>
     <string name="writing__cover__heading">Copertă</string>
     <string name="writing__cover__kindLabel">Tipul copertei</string>
     <string name="writing__cover__draw">Desenează o copertă</string>

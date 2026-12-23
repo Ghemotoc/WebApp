@@ -88,10 +88,6 @@
       "unavailable": "Not sent. Try again shortly."
     }
   },
-  "languages": {
-    "en": "English",
-    "ro": "Română"
-  },
   "sent": {
     "documentTitle": "Proof received",
     "title1": "Thank",

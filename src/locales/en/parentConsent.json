@@ -9,10 +9,6 @@
   "intro": "A parent or guardian must agree. We’ll email them a link.",
   "emailLabel": "Email",
   "languageLabel": "Language of the email",
-  "languages": {
-    "ro": "Română",
-    "en": "English"
-  },
   "send": "Send the email",
   "sending": "Sending…",
   "sentHeading": "We emailed your parent or guardian",

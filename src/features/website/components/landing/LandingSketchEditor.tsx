@@ -94,7 +94,8 @@ export function LandingSketchEditor(props: LandingSketchEditorProps) {
         'aria-label': label,
         'aria-multiline': 'true',
         role: 'textbox',
-        class: 'min-h-[204px] outline-none',
+        // "!" wins over the chapter editor's own 20rem, so the field doesn't grow when it loads.
+        class: 'min-h-[140px]! outline-none',
       },
       // Text pasted from Word, Google Docs or a web page keeps only the allowed formatting.
       transformPastedHTML: (html) => cleanPastedHtml(html),

@@ -2,9 +2,10 @@
  * Tests for the landing page's blocks (NEWLOOK-3b; board A02).
  * Proves: "Everything a story needs" opens on Write with the small editor, whose word count
  * follows the typing; the arrow keys, Home and End move between the four tabs and each tab shows
- * its own words, link and picture; "Start in 3 steps" numbers its three steps and ends with Join
+ * its own words, link and picture; the words of the closed tabs are in the page from the start
+ * (S1-E11-85); "Start in 3 steps" numbers its three steps and ends with Join
  * free; "Why readers and writers stay" draws three cards with their links, the note and answer,
- * and the class points figure. The covers are stubbed: their lists are covered by e2e specs.
+ * and the class points figure; the last band has its heading, text and two links. The covers are stubbed: their lists are covered by e2e specs.
  * Who runs it: `npm test` (Vitest).
  */
 import type { Editor } from '@tiptap/core';
@@ -13,9 +14,10 @@ import type { ReactElement } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { HomeStay, HomeSteps, HomeStoryParts } from '@/schemas/websiteContent';
+import type { HomeClosing, HomeStay, HomeSteps, HomeStoryParts } from '@/schemas/websiteContent';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
+import { LandingClosing } from './LandingClosing';
 import { LandingStay } from './LandingStay';
 import { LandingSteps } from './LandingSteps';
 import { LandingStoryParts } from './LandingStoryParts';
@@ -46,6 +48,8 @@ const parts: HomeStoryParts = {
     link: 'See Together',
     note: 'Who is the forty-first?',
     answer: 'Keep counting.',
+    line: 'The last letter was addressed to her.',
+    lineRest: 'She had read the others in order.',
   },
   classes: {
     tab: 'Classes',
@@ -54,6 +58,7 @@ const parts: HomeStoryParts = {
     link: 'For teachers',
     figure: '10',
     figureLabel: 'class points to give each week',
+    points: ['Tasks', 'Competitions', 'Certificates'],
   },
 };
 
@@ -76,6 +81,13 @@ const stay: HomeStay = {
   ],
   note: 'This line made me stop.',
   answer: 'Thank you!',
+};
+
+const closing: HomeClosing = {
+  heading: 'Every story starts tangled.',
+  body: 'The free writing guides show how to start a story.',
+  primaryButton: 'Start writing',
+  secondaryButton: 'Read the writing guides',
 };
 
 /** Draws one block inside a router, since its links need one. */
@@ -101,6 +113,19 @@ describe('LandingStoryParts', () => {
     );
   });
 
+  it('holds the words of the closed tabs from the start, hidden, without their pictures', () => {
+    draw(<LandingStoryParts parts={parts} language="en" />);
+    expect(screen.getByText('Teachers set assignments.')).not.toBeVisible();
+    expect(screen.getByText('Notes sit beside the paragraph.')).not.toBeVisible();
+    expect(screen.queryByText('covers')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'Read' }));
+    expect(screen.getByText('covers')).toBeVisible();
+    // The words typed in Write wait behind their tab.
+    expect(
+      screen.getByRole('link', { name: 'Keep it: join free', hidden: true }),
+    ).not.toBeVisible();
+  });
+
   it('moves between the tabs with the arrow keys, Home and End', () => {
     draw(<LandingStoryParts parts={parts} language="en" />);
     fireEvent.keyDown(screen.getByRole('tab', { name: 'Write' }), { key: 'ArrowRight' });
@@ -109,6 +134,7 @@ describe('LandingStoryParts', () => {
     fireEvent.keyDown(screen.getByRole('tab', { name: 'Read' }), { key: 'End' });
     expect(screen.getByRole('heading', { name: 'A private space for each class' })).toBeTruthy();
     expect(screen.getByText('10')).toBeTruthy();
+    for (const tool of parts.classes.points ?? []) expect(screen.getByText(tool)).toBeVisible();
     expect(screen.getByRole('link', { name: /For teachers/ })).toHaveAttribute(
       'href',
       '/c/teachers',
@@ -144,5 +170,18 @@ describe('LandingStay', () => {
     expect(screen.getByRole('link', { name: /How notes work/ })).toHaveAttribute('href', '/help');
     expect(screen.getByText('This line made me stop.')).toBeTruthy();
     expect(screen.getByText('class points to give each week')).toBeTruthy();
+  });
+});
+
+describe('LandingClosing', () => {
+  it('shows the heading, the text and the ways to start writing and to the guides', () => {
+    draw(<LandingClosing closing={closing} language="en" />);
+    expect(screen.getByRole('heading', { level: 2, name: closing.heading })).toBeVisible();
+    expect(screen.getByText(closing.body)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Start writing' })).toHaveAttribute('href', '/sign-up');
+    expect(screen.getByRole('link', { name: 'Read the writing guides' })).toHaveAttribute(
+      'href',
+      '/guides',
+    );
   });
 });

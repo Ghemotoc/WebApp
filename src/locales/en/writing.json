@@ -49,9 +49,9 @@
     "basics": "The basics",
     "title": "Title",
     "blurb": "Blurb",
-    "blurbHint": "One or two sentences: who it’s about and what happens. {{count}} of {{max}} characters.",
+    "blurbHint": "{{count}} of {{max}} characters.",
     "language": "Language of the story",
-    "languageHint": "The language it’s written in. Add other languages later as editions.",
+    "languageHint": "Add other languages later as editions.",
     "languageSearch": "Find a language",
     "languageMatches_one": "{{count}} language",
     "languageMatches_few": "{{count}} languages",
@@ -114,7 +114,7 @@
     "poetry": {
       "title": "Title of the book",
       "blurb": "About the poems",
-      "blurbHint": "One or two sentences. {{count}} of {{max}} characters.",
+      "blurbHint": "{{count}} of {{max}} characters.",
       "note": "Every part is a poem, in the poem layout."
     },
     "preview": {
@@ -140,11 +140,16 @@
     "plays": "Plays"
   },
   "languages": {
-    "ro": "Română",
     "en": "English",
+    "ro": "Română",
     "sv": "Svenska",
+    "nb": "Norsk bokmål",
     "da": "Dansk",
-    "nb": "Norsk bokmål"
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
   },
   "cover": {
     "heading": "Cover",

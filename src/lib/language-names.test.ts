@@ -8,6 +8,7 @@ import {
   languageMatchesSearch,
   languageMenuName,
   languageNameIn,
+  languageNamesIn,
   languageOwnName,
   languagesToList,
 } from './language-names';
@@ -16,6 +17,12 @@ describe('language names', () => {
   it('names a language in the language of the sentence', () => {
     expect(languageNameIn('ro', 'en')).toBe('Romanian');
     expect(languageNameIn('en', 'ro')).toBe('engleză');
+  });
+
+  it('names several languages in a row, one more with each that opens (S1-E18-01)', () => {
+    expect(languageNamesIn(['en', 'ro'], 'en')).toBe('English and Romanian');
+    expect(languageNamesIn(['en', 'ro'], 'ro')).toBe('engleză și română');
+    expect(languageNamesIn(['en', 'ro', 'sv'], 'en')).toBe('English, Romanian and Swedish');
   });
 
   it('names a language in its own words, with a capital, for menus', () => {

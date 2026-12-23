@@ -62,7 +62,7 @@ select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select lives_ok($$ select public.admin_save_cms_draft('help_page', 'one-page-test', '', 'sv',
     '{"title": "Hjälp", "section": "", "body": "", "isLegal": false}'::jsonb) $$,
   'allowed: an admin writes the shared page in Swedish, an interface language');
-select is(pg_temp.hint_of($$ select public.admin_save_cms_draft('help_page', 'one-page-test', '', 'de', '{}'::jsonb) $$),
+select is(pg_temp.hint_of($$ select public.admin_save_cms_draft('help_page', 'one-page-test', '', 'nl', '{}'::jsonb) $$),
   'unknown_language', 'a language the interface doesn''t have is refused for the shared page');
 select is(pg_temp.hint_of($$ select public.admin_save_cms_draft('help_page', 'one-page-test', 'SE', 'ro', '{}'::jsonb) $$),
   'unknown_language', 'a country''s own wording takes that country''s languages only');

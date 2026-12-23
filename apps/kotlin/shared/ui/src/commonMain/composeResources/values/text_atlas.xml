@@ -763,7 +763,7 @@
         <item quantity="other">%1$s de capitole</item>
     </plurals>
     <string name="atlas__storyline__timeline__heading">Cronologie</string>
-    <string name="atlas__storyline__timeline__hint">Evenimente și capitole cu dată, cele mai vechi primele. Capitolele se așază după data și valoarea de sortare din plan.</string>
+    <string name="atlas__storyline__timeline__hint">Cele mai vechi primele. Capitolele se așază după data și valoarea de sortare din plan.</string>
     <string name="atlas__storyline__timeline__listLabel">Evenimente și capitole în ordinea poveștii</string>
     <string name="atlas__storyline__timeline__event">Eveniment</string>
     <string name="atlas__storyline__timeline__chapter">Capitol</string>

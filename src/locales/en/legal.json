@@ -29,7 +29,7 @@
     "label": "Document status",
     "version": "Version {{version}}",
     "updated": "Last updated {{date}}",
-    "bothLanguages": "In Romanian and English"
+    "inLanguages": "In {{languages}}"
   },
   "fallbackLanguage": "Not translated yet, so shown in English.",
   "summaryHeading": "In short",

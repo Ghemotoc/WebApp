@@ -24,5 +24,18 @@
     "years_one": "acum {{count}} an",
     "years_few": "acum {{count}} ani",
     "years_other": "acum {{count}} de ani"
+  },
+  "agoShort": {
+    "now": "acum",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days": "{{count}} z",
+    "weeks": "{{count}} săpt.",
+    "months_one": "{{count}} lună",
+    "months_few": "{{count}} luni",
+    "months_other": "{{count}} luni",
+    "years_one": "{{count}} an",
+    "years_few": "{{count}} ani",
+    "years_other": "{{count}} ani"
   }
 }

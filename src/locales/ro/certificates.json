@@ -8,7 +8,7 @@
   "my": {
     "documentTitle": "Diplome",
     "title": "Diplome",
-    "intro": "Diplomele primite, cele mai noi primele. Oricine verifică una după cod.",
+    "intro": "Oricine poate verifica o diplomă după cod.",
     "empty": "Nicio diplomă încă. Le dau profesorii și concursurile {{productName}}.",
     "loadFailed": "Nu am putut încărca diplomele. Încearcă din nou.",
     "revoked": "Retrasă",

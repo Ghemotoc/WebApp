@@ -24,8 +24,16 @@ data class GuardianLinkRequest(
     /** The values Language takes. */
     @Serializable
     enum class Language {
-        @SerialName("ro") RO,
         @SerialName("en") EN,
+        @SerialName("ro") RO,
+        @SerialName("sv") SV,
+        @SerialName("nb") NB,
+        @SerialName("da") DA,
+        @SerialName("de") DE,
+        @SerialName("fr") FR,
+        @SerialName("es") ES,
+        @SerialName("it") IT,
+        @SerialName("pt") PT,
     }
 }
 

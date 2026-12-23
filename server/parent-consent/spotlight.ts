@@ -17,7 +17,7 @@
  * Who calls it: handleParentConsent() in server/parent-consent.ts. What it calls: the two
  * database functions above and the shared consent email (./emails.ts).
  */
-import { spotlightAnswerSchema, type ConsentLanguage } from '../../src/schemas/parentConsent';
+import { spotlightAnswerSchema } from '../../src/schemas/parentConsent';
 import { bearerToken } from '../picture-check';
 import { hmacHex } from '../signup-context';
 
@@ -50,15 +50,6 @@ interface StoredSpotlightAnswer {
 }
 
 /**
- * The language a parent's email goes out in: the one they used on the consent page.
- *
- * @returns ro or en
- */
-function languageOf(language: string | undefined): ConsentLanguage {
-  return writtenLanguageFor(language);
-}
-
-/**
  * POST spotlight-request: emails the parent the "may we suggest your child?" link.
  *
  * @returns { sent: true }, or { error } with its status (signed_out, not_needed, too_soon,
@@ -85,7 +76,8 @@ export async function requestSpotlight(request: Request, options: ReadyOptions):
   // Step 3: the email, in the parent's language; the token goes after "#".
   const link = `${new URL(request.url).origin}/parent-consent/spotlight#${token}`;
   const isSent = await sendConsentEmail(options, 'spotlightRequest', stored.data.parent_email, {
-    language: languageOf(stored.data.language),
+    // The language the parent used on the consent page.
+    language: writtenLanguageFor(stored.data.language),
     values: { handle: stored.data.handle ?? '', link },
     siteUrl: new URL(request.url).origin,
   });

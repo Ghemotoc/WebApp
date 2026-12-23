@@ -1,15 +1,15 @@
 /**
- * LandingStay: "Why readers and writers stay" on the landing page (NEWLOOK-3b; board A02): three
- * cards, each with a coloured top and its words and link under it. Classics, free and complete
- * shows three classic covers on pink; Kind notes, by the paragraph a reader's note and the
- * writer's answer on sky; Made for classes the class points figure on yellow (the same figure as
- * the Classes tab above). Every word comes from the CMS (stay, and storyParts for the figure);
- * the block stays away while staff leave it empty. Since LANDING-FIX-1a the heading reads "What
- * you get, free" and a card's words may hold {{classicsCount}}, filled with the real number.
- * Who shows it: WebsiteHomePage. What it calls: LandingCovers and useLandingClassicsCount.
+ * LandingStay: "What you get, free" on the home page (NEWLOOK-3b; redrawn in S1-E11-85, the
+ * drawing Robert approved on 23 Dec 2026): three cards, each in one color, with its picture, its
+ * words and its link. Three classic covers on pink, a reader's note and the writer's answer on
+ * sky, and the class points figure on yellow (the same figure as the Classes tab above). Every
+ * word comes from the CMS (stay, and storyParts for the figure); the block stays away while staff
+ * leave it empty. A card's words may hold {{classicsCount}}, filled with the real number
+ * (LANDING-FIX-1a).
+ * Who shows it: WebsiteHomePage. What it calls: LandingCovers, TalkBubbles, LandingMoreLink and
+ * useLandingClassicsCount.
  */
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
 
 import { useLandingClassicsCount } from '@/features/landing-pages/hooks/useLandingClassicsCount';
 import { fillClassicsCount } from '@/features/landing-pages/lib/classicsCount';
@@ -19,12 +19,14 @@ import type { HomeStay, HomeStoryParts } from '@/schemas/websiteContent';
 import { withBrand } from '../../lib/brandText';
 
 import { LandingCovers } from './LandingCovers';
+import { LandingMoreLink } from './LandingMoreLink';
+import { TalkBubbles } from './LandingPartPicture';
 
-/** Each card's top colour, how its picture sits and where its link goes (the board's links). */
+/** Each card's color and where its link goes (the board's links). */
 const cardLooks = [
-  { top: 'bg-card-pink items-end', address: '/classics' },
-  { top: 'bg-card-sky items-center', address: '/help' },
-  { top: 'bg-card-yellow items-center', address: '/class' },
+  { band: 'bg-card-pink', address: '/classics' },
+  { band: 'bg-card-sky', address: '/help' },
+  { band: 'bg-card-yellow', address: '/class' },
 ] as const;
 
 /**
@@ -42,24 +44,15 @@ function CardTop({
   stay: HomeStay;
   figure: { value: string; label: string } | null;
 }): ReactNode {
-  if (place === 0) return <LandingCovers kind="classics" coverClassName="w-24 sm:w-28" />;
+  if (place === 0) return <LandingCovers kind="classics" className="max-w-[420px] lg:max-w-none" />;
   if (place === 1) {
-    return (
-      <div className="flex w-full flex-col gap-3">
-        <p className="m-0 max-w-[85%] self-start rounded-card bg-paper px-4 py-3 text-left text-ink-heading">
-          {withBrand(stay.note)}
-        </p>
-        <p className="m-0 max-w-[85%] self-end rounded-card bg-primary px-4 py-3 text-left text-on-primary">
-          {withBrand(stay.answer)}
-        </p>
-      </div>
-    );
+    return <TalkBubbles note={stay.note} answer={stay.answer} noteClassName="bg-paper" />;
   }
   if (figure === null) return null;
   return (
-    <p className="m-0 flex flex-col items-center text-on-card">
-      <span className="font-story type-display-1">{figure.value}</span>
-      <span className="type-meta">{withBrand(figure.label)}</span>
+    <p className="m-0 flex flex-col text-on-card">
+      <span className="font-story type-figure font-semibold">{figure.value}</span>
+      <span>{withBrand(figure.label)}</span>
     </p>
   );
 }
@@ -91,11 +84,11 @@ export function LandingStay({
     <section
       aria-labelledby="landing-stay-heading"
       {...languageAttributes(language)}
-      className="flex flex-col gap-8"
+      className="flex flex-col gap-10"
     >
       <h2
         id="landing-stay-heading"
-        className="m-0 text-center type-title lg:type-display text-ink-heading"
+        className="m-0 text-center type-h2 text-balance text-ink-heading sm:type-title lg:type-display"
       >
         {withBrand(stay.heading)}
       </h2>
@@ -105,20 +98,18 @@ export function LandingStay({
           return (
             <li
               key={card.title}
-              className="flex flex-col overflow-hidden rounded-card border border-hairline"
+              className={`flex flex-col rounded-card px-5 py-6 text-on-card sm:p-8 ${look.band}`}
             >
-              <div className={`flex h-56 justify-center p-6 ${look.top}`}>
+              <div className="mb-8 flex min-h-[150px] flex-col justify-center gap-3 lg:h-[210px]">
                 <CardTop place={place} stay={stay} figure={figure} />
               </div>
-              <div className="flex flex-1 flex-col gap-2 p-6">
-                <h3 className="m-0 type-subheading text-ink-heading">{withBrand(card.title)}</h3>
-                <p className="m-0 flex-1 text-ink">
-                  {fillClassicsCount(withBrand(card.body), classicsCount, language)}
-                </p>
-                <Link to={look.address} className="mt-2 font-semibold text-link">
-                  {withBrand(card.link)} <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+              <h3 className="m-0 mb-2 type-heading text-balance text-on-card">
+                {withBrand(card.title)}
+              </h3>
+              <p className="m-0 mb-5 flex-1">
+                {fillClassicsCount(withBrand(card.body), classicsCount, language)}
+              </p>
+              <LandingMoreLink to={look.address} words={withBrand(card.link)} />
             </li>
           );
         })}

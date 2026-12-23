@@ -4,8 +4,9 @@
  * What it shows, top to bottom, in Robert's order for the landing (4 Dec 2026, 12:52 UTC): the
  * title and passage (LandingHero), the faces strip and the facts line (LandingFacts; HERO-2), "Everything a story needs"
  * (LandingStoryParts), Trending this week, "Start in 3 steps" (LandingSteps), Completed stories,
- * "Why readers and writers stay" (LandingStay) and "Before you join" (the questions, one open at
- * a time, with FAQPage data for search engines), then the footer. No adverts anywhere on this
+ * "What you get, free" (LandingStay), "Before you join" (the questions, one open at a time, with
+ * FAQPage data for search engines) and the closing band (LandingClosing, S1-E11-85), then the
+ * footer. No adverts anywhere on this
  * page (Robert, same message). Every word of the page comes only from the published CMS content
  * for the visitor's market and language (S1-E11-06, S1-E11-12; decided 17 Oct 2026, 19:14); a
  * block whose words are empty is left out. Shelf titles, the links under "Before you join" and the
@@ -27,6 +28,8 @@ import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { useLandingClassicsCount } from '@/features/landing-pages/hooks/useLandingClassicsCount';
+import { fillClassicsCount } from '@/features/landing-pages/lib/classicsCount';
 import {
   homePageContentSchema,
   questionContentSchema,
@@ -38,11 +41,13 @@ import { useWebsiteContent, type ParsedEntry } from '../hooks/useWebsiteContent'
 import { withBrand } from '../lib/brandText';
 
 import { CompletedShelf, HomeShelves, TrendingShelf } from './HomeShelves';
+import { LandingClosing } from './landing/LandingClosing';
 import { LandingFacts } from './landing/LandingFacts';
 import { LandingHero } from './landing/LandingHero';
 import { LandingStay } from './landing/LandingStay';
 import { LandingSteps } from './landing/LandingSteps';
 import { LandingStoryParts } from './landing/LandingStoryParts';
+import { LandingStyles } from './landing/LandingStyles';
 import { QuestionList } from './QuestionList';
 import { QuestionsStructuredData } from './QuestionsStructuredData';
 
@@ -50,13 +55,23 @@ import { QuestionsStructuredData } from './QuestionsStructuredData';
 const homeQuestionsAnchor = 'questions';
 
 /**
- * The questions marked for the home page (S1-E11-12), for "Before you join".
+ * The questions marked for the home page (S1-E11-12), for "Before you join". An answer may hold
+ * {{classicsCount}}, which shows the live number of classics (S1-E11-85).
  *
  * @returns the questions, in their order; empty while loading or when none is marked
  */
 function useHomeQuestions(): ParsedEntry<QuestionContent>[] {
   const { entries } = useWebsiteContent('question', questionContentSchema);
-  return entries.filter((entry) => entry.content.showOn !== 'help');
+  const classicsCount = useLandingClassicsCount();
+  return entries
+    .filter((entry) => entry.content.showOn !== 'help')
+    .map((entry) => ({
+      ...entry,
+      content: {
+        ...entry.content,
+        answer: fillClassicsCount(entry.content.answer, classicsCount, entry.languageCode),
+      },
+    }));
 }
 
 /** The two links under "Before you join", after the line with the address (board A02). */
@@ -78,7 +93,10 @@ function MoreHelpLinks() {
     <nav aria-label={t('website.moreHelp.label')} className="flex flex-col gap-2">
       <p className="m-0 text-ink">
         {t('website.moreHelp.anythingElse')}{' '}
-        <a href={`mailto:${brand.contactEmail}`} className="font-semibold text-link">
+        <a
+          href={`mailto:${brand.contactEmail}`}
+          className="font-semibold text-link underline underline-offset-4"
+        >
           {brand.contactEmail}
         </a>
       </p>
@@ -87,7 +105,7 @@ function MoreHelpLinks() {
           <li key={link.href}>
             <Link
               to={link.href}
-              className="inline-flex min-h-11 items-center font-semibold text-link underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4"
             >
               {t(link.labelKey)}
             </Link>
@@ -119,7 +137,10 @@ function HomeQuestions({
     >
       {/* The heading and where else to ask on one side, the questions on the other (board). */}
       <div className="flex flex-col gap-4">
-        <h2 id="questions-heading" className="m-0 type-title text-ink-heading">
+        <h2
+          id="questions-heading"
+          className="m-0 type-h2 text-ink-heading sm:type-title lg:type-display"
+        >
           {/* Beside the questions: at most three words a line (SPLIT-HEADINGS; Robert, 14 Dec 2026). */}
           <SplitHeadingWords heading={withBrand(page.questionsHeading)} />
         </h2>
@@ -152,8 +173,10 @@ function HomeSections({ entry }: { entry: ParsedEntry<HomePageContent> }) {
   // A block whose heading is empty is left out, so a half-written page never shows a gap.
   const steps = page.steps?.heading.trim() === '' ? undefined : page.steps;
   const stay = page.stay?.heading.trim() === '' ? undefined : page.stay;
+  const closing = page.closing?.heading.trim() === '' ? undefined : page.closing;
   return (
     <>
+      <LandingStyles />
       <LandingHero page={page} language={languageCode} />
       <LandingFacts />
       <StoryPartsBlock page={page} language={languageCode} />
@@ -164,6 +187,7 @@ function HomeSections({ entry }: { entry: ParsedEntry<HomePageContent> }) {
         <LandingStay stay={stay} parts={page.storyParts} language={languageCode} />
       )}
       <HomeQuestions page={page} questions={questions} />
+      {closing !== undefined && <LandingClosing closing={closing} language={languageCode} />}
     </>
   );
 }
@@ -221,7 +245,7 @@ function PublicHomePage() {
   // Grey blocks at the page's height until the words arrive (SPEED-2).
   if (!isLoaded && !readFailed) return <PagePlaceholder />;
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-16 pb-16">
+    <PageContainer className="tmc-rise flex flex-col gap-16 pb-16 lg:gap-24 lg:pb-24">
       <HomeSearchTitle content={homePage?.content} />
       {homePage !== undefined && <HomeSections entry={homePage} />}
       {homePage === undefined && readFailed && (

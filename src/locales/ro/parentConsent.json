@@ -9,10 +9,6 @@
   "intro": "Un părinte sau tutore trebuie să fie de acord. Îi trimitem un link pe email.",
   "emailLabel": "Email",
   "languageLabel": "Limba emailului",
-  "languages": {
-    "ro": "Română",
-    "en": "English"
-  },
   "send": "Trimite emailul",
   "sending": "Se trimite…",
   "sentHeading": "I-am scris părintelui sau tutorelui tău",

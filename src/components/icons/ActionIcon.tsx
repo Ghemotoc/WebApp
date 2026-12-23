@@ -25,7 +25,8 @@
  * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b); and Story Atlas's "Make a
  * series" (folder, board E20, NEWLOOK-8a; the "Free while we test" note's gift went in V87); the
  * premium note (gem, board E44, NEWLOOK-8b); and the Home box of tips for new members (openBook, comment,
- * chart, board A16).
+ * chart, board A16); and the home page's passage buttons and Classes part (shuffle, clipboard,
+ * trophy, S1-E11-85).
  */
 import type { SVGProps } from 'react';
 
@@ -491,6 +492,30 @@ const drawings = {
   folder: <path d="M3 6h7l2 2h9v11H3z" />,
   // Gem: the premium note, once premium closes (NEWLOOK-8b, board E44).
   gem: <path d="M6 3h12l4 6-10 12L2 9zM2 9h20M10 3 8 9l4 12 4-12-2-6" />,
+  // Shuffle: two crossing arrows, on the home page's "Another passage" (S1-E11-85).
+  shuffle: (
+    <>
+      <path d="m18 14 4 4-4 4M18 2l4 4-4 4" />
+      <path d="M2 18h2a4 4 0 0 0 3.3-1.7l5.4-8.6A4 4 0 0 1 16 6h6" />
+      <path d="M2 6h2a4 4 0 0 1 3.6 2.2M22 18h-6a4 4 0 0 1-3.3-1.8l-.4-.5" />
+    </>
+  ),
+  // Tasks: a clipboard with a tick, in the home page's Classes part (S1-E11-85).
+  clipboard: (
+    <>
+      <rect x="8" y="2" width="8" height="4" rx="1" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <path d="m9 14 2 2 4-4" />
+    </>
+  ),
+  // Competitions: a cup, in the home page's Classes part (S1-E11-85).
+  trophy: (
+    <>
+      <path d="M6 2h12v7a6 6 0 0 1-12 0zM4 22h16" />
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M10 14.7V17c0 .6-.5 1-1 1.2-1.1.5-2 2-2 3.8M14 14.7V17c0 .6.5 1 1 1.2 1.1.5 2 2 2 3.8" />
+    </>
+  ),
 } as const;
 
 /** The icons there are. */

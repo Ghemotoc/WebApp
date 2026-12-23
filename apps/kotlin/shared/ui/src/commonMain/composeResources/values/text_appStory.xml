@@ -3,8 +3,8 @@
 <resources>
     <string name="appStory__back">Înapoi</string>
     <string name="appStory__moreOptions">Mai multe opțiuni</string>
-    <string name="appStory__newestChapters">Cele mai noi capitole</string>
-    <string name="appStory__newestPoems">Cele mai noi poezii</string>
+    <string name="appStory__newestChapters">Capitole</string>
+    <string name="appStory__newestPoems">Poezii</string>
     <!-- %1 = shelf -->
     <string name="appStory__onShelf">În bibliotecă: %1$s</string>
     <string name="appStory__removeFromLibrary">Scoate din bibliotecă</string>

@@ -763,7 +763,7 @@
         <item quantity="other">%1$s chapters</item>
     </plurals>
     <string name="atlas__storyline__timeline__heading">Timeline</string>
-    <string name="atlas__storyline__timeline__hint">Events and dated chapters, earliest first. Chapters place by the date and sort value in their plan.</string>
+    <string name="atlas__storyline__timeline__hint">Earliest first. Chapters place by the date and sort value in their plan.</string>
     <string name="atlas__storyline__timeline__listLabel">Events and chapters in story order</string>
     <string name="atlas__storyline__timeline__event">Event</string>
     <string name="atlas__storyline__timeline__chapter">Chapter</string>

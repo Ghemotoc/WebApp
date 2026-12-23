@@ -6,7 +6,8 @@
 --   in Romanian, and the old "Write stories." / "Get read." lines are gone;
 -- - the note under the buttons names no age and never says "No card needed" (public copy rule,
 --   Robert, 10 Dec 2026, 10:41 UTC);
--- - the search description starts with the new headline in both languages;
+-- - the search description says what people can do on the site, in both languages (the SEO
+--   thread's words since S1-E11-85, 23 Dec 2026; before, it started with the headline);
 -- - step 3 in Romanian agrees with its title ("primul capitol" takes "unul"; 23 Dec 2026).
 -- No personas: it reads the seeded rows only. Rolled back.
 begin;
@@ -39,10 +40,10 @@ select is(
   0, 'no seeded home page keeps the old "Write stories." headline');
 select is(pg_temp.home('en') ->> 'heroNote', 'Free to read and write.',
   'the English note under the buttons names no age and no card');
-select ok(pg_temp.home('en') #>> '{search,description}' like 'Read more. Write more. Talk about it.%',
-  'the English search description starts with the headline');
-select ok(pg_temp.home('ro') #>> '{search,description}' like 'Citește mai mult. Scrie mai mult. Discută cu lumea.%',
-  'the Romanian search description starts with the headline');
+select ok(pg_temp.home('en') #>> '{search,description}' like 'Read free stories, poems and classic books online.%',
+  'the English search description says what people can do (S1-E11-85)');
+select ok(pg_temp.home('ro') #>> '{search,description}' like 'Citește gratuit online povești, poezii și cărți clasice.%',
+  'the Romanian search description says what people can do (S1-E11-85)');
 select is(pg_temp.home('ro') #>> '{steps,items,2,body}',
   'Citește unul sau începe unul. Publici când e gata.',
   'step 3 on the Romanian home page agrees with its title');

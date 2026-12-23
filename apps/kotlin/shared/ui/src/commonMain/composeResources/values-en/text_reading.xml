@@ -247,7 +247,7 @@
     <string name="reading__reader__readNext_poem">Next: poem %1$s</string>
     <!-- %1 = kind -->
     <string name="reading__reader__readNextNamed">Next: %1$s</string>
-    <string name="reading__reader__latestChapter">That’s the latest chapter.</string>
+    <string name="reading__reader__latestChapter">Latest chapter</string>
     <!-- %1 = name -->
     <string name="reading__reader__moreBy">More by %1$s</string>
     <string name="reading__reader__whatNext">What next</string>

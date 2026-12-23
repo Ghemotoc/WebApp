@@ -17,14 +17,19 @@ interface SearchTitleProps {
   kind?: SearchTitleKind;
   /** The page's own extra words, before the kind's (a chapter's writer). */
   extraParts?: readonly string[];
+  /**
+   * The language of the page's own text; leave out when it is the interface's. The kind's words
+   * follow it, so a title is in one language (S1-E11-61).
+   */
+  language?: string;
 }
 
 /**
  * Renders the <title>.
  *
- * @param props - the title, the kind of page and any extra words
+ * @param props - the title, the kind of page, any extra words and the page's language
  * @returns the title element
  */
-export function SearchTitle({ title, kind, extraParts = [] }: SearchTitleProps) {
-  return <title>{useSearchTitle(title, kind ?? null, extraParts)}</title>;
+export function SearchTitle({ title, kind, extraParts = [], language }: SearchTitleProps) {
+  return <title>{useSearchTitle(title, kind ?? null, extraParts, language)}</title>;
 }

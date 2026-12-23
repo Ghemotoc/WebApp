@@ -16,6 +16,7 @@
  *   the parent's or guardian's files, since they have no account.
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
+import { isInterfaceLanguage, type InterfaceLanguage } from '@/schemas/interfaceLanguages';
 import {
   endingForPreparedType,
   PicturePreparationError,
@@ -165,7 +166,7 @@ export interface GuardianProofRequest {
   state: GuardianLinkState;
   /** The pen name the member chose, or else @username; never a real name (Robert, 11 Dec 2026). */
   displayName: string | null;
-  language: 'en' | 'ro' | null;
+  language: InterfaceLanguage | null;
   expiresAt: string | null;
 }
 
@@ -204,7 +205,7 @@ export async function fetchGuardianProofRequest(
   const { data, error } = await client.rpc('guardian_age_proof_request', { token });
   if (error !== null) throw new Error(`Could not read the link: ${error.message}`);
   const row = data as unknown as GuardianRequestRow;
-  const language = row.language === 'en' || row.language === 'ro' ? row.language : null;
+  const language = isInterfaceLanguage(row.language) ? row.language : null;
   return {
     state: stateOf(row.outcome),
     displayName: row.display_name ?? null,

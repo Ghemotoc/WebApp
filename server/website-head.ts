@@ -34,8 +34,8 @@
  * Who calls it: functions/index.ts, functions/help/[[path]].ts, functions/guides/[[path]].ts and
  * each market's functions/<country>/[[path]].ts on Cloudflare Pages, and
  * server/pages-functions-plugin.ts locally (npm run dev, npm run preview and the end-to-end tests).
- * What it calls: the Supabase REST endpoints /rest/v1/rpc/website_content and website_link_card
- * with the public anon key,
+ * What it calls: the Supabase REST endpoints /rest/v1/rpc/website_content, website_link_card and
+ * landing_classics_count with the public anon key,
  * the shared helpers in server/link-preview.ts, and src/lib/searchWords.ts for the words (shared
  * with Staff › Website › Search and sharing, S1-E11-39).
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).
@@ -54,6 +54,7 @@ import { missingPageAnswer } from './missing-page.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import { countryOfConnection } from './signup-context.ts';
 import { brandSocialProfiles } from '../src/config/socialProfiles';
+import { fillClassicsCount } from '../src/features/landing-pages/lib/classicsCount';
 import {
   fetchGuideHead,
   guideStructuredDataTag,
@@ -271,7 +272,7 @@ export function websiteHeadFrom(
 /**
  * The page's own words for the first HTML (GROWTH-1): the home page's headline, the line under it
  * and the headings and lines of its blocks (NEWLOOK-3b: the note under the buttons, "Everything a
- * story needs", "Start in 3 steps" and "Why readers and writers stay"), or a help page's title and
+ * story needs", "Start in 3 steps", "What you get, free" and the closing band), or a help page's title and
  * its body as plain words. Only what the live page already shows; staff's search fields never
  * appear as page text, and the fields the new landing no longer draws (points, reasons) are left
  * out.
@@ -296,6 +297,7 @@ export function visibleWordsOf(
   const parts = recordOf(content.storyParts);
   const steps = recordOf(content.steps);
   const stay = recordOf(content.stay);
+  const closing = recordOf(content.closing);
   const paragraphs = [
     textOf(content.lede),
     textOf(content.heroNote),
@@ -309,6 +311,8 @@ export function visibleWordsOf(
     ...listOf(steps.items).map(titledLineOf),
     textOf(stay.heading),
     ...listOf(stay.cards).map(titledLineOf),
+    textOf(closing.heading),
+    textOf(closing.body),
   ];
   return { heading, paragraphs: paragraphs.filter((paragraph) => paragraph !== '') };
 }
@@ -328,10 +332,19 @@ function recordOf(value: unknown): Record<string, unknown> {
 /** The four tabs of "Everything a story needs", in the order the page shows them. */
 const storyPartNames = ['write', 'read', 'together', 'classes'] as const;
 
-/** One tab of "Everything a story needs" as one sentence pair: its heading, then its words. */
+/**
+ * One tab of "Everything a story needs" as one line: its heading and words, then what its picture
+ * says (S1-E11-85): Together's line of a story, and the class points and tools of Classes.
+ */
 function storyPartLineOf(part: unknown): string {
-  const { heading, body } = recordOf(part);
-  return [textOf(heading), textOf(body)].filter((piece) => piece !== '').join('. ');
+  const { heading, body, line, lineRest, figure, figureLabel, points } = recordOf(part);
+  const story = [textOf(line), textOf(lineRest)].join(' ').trim();
+  const classPoints = `${textOf(figure)} ${textOf(figureLabel)}`.trim();
+  const tools = listOf(points).map(textOf).filter(Boolean).join(', ');
+  return [textOf(heading), textOf(body), story, classPoints, tools]
+    .filter((piece) => piece !== '')
+    .join('. ')
+    .replace(/([.!?])\./g, '$1');
 }
 
 /**
@@ -527,8 +540,9 @@ async function fetchPageHead(
 }
 
 /**
- * Adds what only the home page's head has: the verification codes and the questions. Both are
- * read at once, so the page waits for one trip, not two (SPEED-2).
+ * Adds what only the home page's head has: the verification codes, the questions and the live
+ * number of classics in its words (S1-E11-85). All are read at once, so the page waits for one
+ * trip, not three (SPEED-2); the number is one of the page's own start reads (start-data.ts).
  *
  * @param head - the home page's head, changed in place
  * @param from.settings - the Supabase address and public anon key
@@ -539,14 +553,74 @@ async function addHomeExtras(
   head: WebsiteHead,
   from: { settings: DatabaseSettings; place: WebsitePlace; heading: string },
 ): Promise<void> {
-  const [codes, questions] = await Promise.all([
+  const [codes, questions, classicsCount] = await Promise.all([
     fetchVerificationCodes(from.settings),
     head.visible === undefined
       ? undefined
       : fetchHomeQuestions(from.settings, from.place, from.heading),
+    head.visible === undefined ? null : fetchClassicsCount(from.settings),
   ]);
   head.homeExtras = codes;
-  if (head.visible !== undefined) head.visible.questions = questions;
+  if (head.visible === undefined) return;
+  head.visible = withClassicsCount({ ...head.visible, questions }, classicsCount, head.language);
+}
+
+/**
+ * The page's words with {{classicsCount}} filled in, as the page itself fills it.
+ *
+ * @param words - the home page's words and questions
+ * @param count - the number, or null when it couldn't be read ("thousands of" stands in)
+ * @param language - the words' language
+ * @returns the words with the number in place of each token
+ */
+export function withClassicsCount(
+  words: VisibleWords,
+  count: number | null,
+  language: string,
+): VisibleWords {
+  const filled = (text: string) => fillClassicsCount(text, count, language);
+  return {
+    ...words,
+    paragraphs: words.paragraphs.map(filled),
+    ...(words.questions === undefined
+      ? {}
+      : {
+          questions: {
+            ...words.questions,
+            items: words.questions.items.map((item) => ({ ...item, answer: filled(item.answer) })),
+          },
+        }),
+  };
+}
+
+/**
+ * Reads how many classics a visitor can open.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @returns the number, or null when it can't be read (a nicety, never a reason to fail)
+ */
+async function fetchClassicsCount(settings: DatabaseSettings): Promise<number | null> {
+  try {
+    const response = await readForPage(
+      settings,
+      `${settings.supabaseUrl}/rest/v1/rpc/landing_classics_count`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: settings.anonKey,
+          Authorization: `Bearer ${settings.anonKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: '{}',
+      },
+    );
+    if (!response.ok) throw new Error(`landing_classics_count answered ${response.status}`);
+    const count: unknown = await response.json();
+    return typeof count === 'number' ? count : null;
+  } catch {
+    console.warn('Website head: the number of classics could not be read.');
+    return null;
+  }
 }
 
 /**
@@ -956,7 +1030,7 @@ async function readPage(request: Request, address: WebsiteAddress, host: Website
   // The language comes only from the address (LANG-1): English when it names none. A language
   // no market offers has no page.
   const language = address.place?.language ?? plainAddressLanguage;
-  // A language a market offers but doesn't list yet (a closed Nordic language) still opens in
+  // A language a market offers but doesn't list yet (a closed language) still opens in
   // the app, but is not for search engines until staff list it (LANG-1: hreflang names listed
   // languages only), so it is read as no place here too.
   const isForSearch =

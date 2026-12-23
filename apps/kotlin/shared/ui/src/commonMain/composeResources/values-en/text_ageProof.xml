@@ -72,8 +72,6 @@
     <string name="ageProof__guardianLink__failures__not_available">Proof of age isn’t needed now.</string>
     <string name="ageProof__guardianLink__failures__too_soon">Wait a minute before sending again.</string>
     <string name="ageProof__guardianLink__failures__unavailable">Not sent. Try again shortly.</string>
-    <string name="ageProof__languages__en">English</string>
-    <string name="ageProof__languages__ro">Română</string>
     <string name="ageProof__sent__documentTitle">Proof received</string>
     <string name="ageProof__sent__title1">Thank</string>
     <string name="ageProof__sent__title2">you.</string>

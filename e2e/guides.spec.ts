@@ -84,6 +84,17 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await expect(page.getByRole('heading', { name: 'This guide isn’t here' })).toBeVisible();
   });
 
+  test('an English guide area read at /ro keeps its whole tab title in English (S1-E11-61)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'ro-RO' });
+    const page = await context.newPage();
+    await page.goto('/ro/guides/characters');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page).toHaveTitle(/^Characters · Writing guides/);
+    await context.close();
+  });
+
   test('a first-story help page’s old address forwards with a 301 to its Start guide', async ({
     page,
     request,

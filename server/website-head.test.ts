@@ -15,6 +15,7 @@ import {
   plainWordsOf,
   visibleWordsHtml,
   visibleWordsOf,
+  withClassicsCount,
   websiteHeadFrom,
   withoutTokens,
   type WebsiteAddress,
@@ -238,6 +239,52 @@ describe('the home page’s first HTML (SEO-FIX-4)', () => {
       'Write in a calm editor. Chapters save as you type.',
       'Read anywhere',
       'A private space for each class.',
+    ]);
+  });
+
+  it('carries what the pictures say and the last band (S1-E11-85)', () => {
+    const words = visibleWordsOf('home_page', {
+      headlineFirst: 'Read more.',
+      storyParts: {
+        together: {
+          heading: 'Share your thoughts',
+          body: 'Tell writers what you liked.',
+          line: 'The last letter was addressed to her.',
+          lineRest: 'She had read the others.',
+        },
+        classes: {
+          heading: 'A private space',
+          body: 'For schools.',
+          figure: '10',
+          figureLabel: 'class points a week',
+          points: ['Tasks', 'Competitions', 'Certificates'],
+        },
+      },
+      closing: { heading: 'Every story starts tangled.', body: 'The guides are free.' },
+    });
+    expect(words?.paragraphs).toEqual([
+      'Share your thoughts. Tell writers what you liked. The last letter was addressed to her. She had read the others.',
+      'A private space. For schools. 10 class points a week. Tasks, Competitions, Certificates',
+      'Every story starts tangled.',
+      'The guides are free.',
+    ]);
+  });
+
+  it('writes the live number of classics into the words and the answers', () => {
+    const words = {
+      heading: 'Read more.',
+      paragraphs: ['{{classicsCount}} classics, free.'],
+      questions: {
+        heading: 'Before you join',
+        items: [{ question: 'What is it?', answer: 'A site with {{classicsCount}} classics.' }],
+      },
+    };
+    const filled = withClassicsCount(words, 4475, 'en');
+    expect(filled.paragraphs).toEqual(['4,475 classics, free.']);
+    expect(filled.questions?.items[0]?.answer).toBe('A site with 4,475 classics.');
+    // The number can't be read: words stand in, never a raw token.
+    expect(withClassicsCount(words, null, 'en').paragraphs).toEqual([
+      'Thousands of classics, free.',
     ]);
   });
 

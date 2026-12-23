@@ -724,7 +724,7 @@
     },
     "timeline": {
       "heading": "Cronologie",
-      "hint": "Evenimente și capitole cu dată, cele mai vechi primele. Capitolele se așază după data și valoarea de sortare din plan.",
+      "hint": "Cele mai vechi primele. Capitolele se așază după data și valoarea de sortare din plan.",
       "listLabel": "Evenimente și capitole în ordinea poveștii",
       "event": "Eveniment",
       "chapter": "Capitol",

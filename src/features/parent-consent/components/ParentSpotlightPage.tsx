@@ -25,7 +25,7 @@ import type { SpotlightRequestDetails } from '../api/parentConsent';
 import { useSpotlightRequest } from '../hooks/useSpotlightRequest';
 
 import { ContactLine } from './ContactLine';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import { interfaceLanguageOf } from '@/schemas/interfaceLanguages';
 import { useParentConsentTranslation } from '../registerParentConsentTranslations';
 
 /** useSpotlightRequest's result, passed down once. */
@@ -59,7 +59,7 @@ function SpotlightQuestion({
   request: SpotlightRequestDetails;
 }) {
   const { t, i18n } = useParentConsentTranslation();
-  const language = writtenLanguageFor(i18n.language);
+  const language = interfaceLanguageOf(i18n.language);
   const decision = request.isAgreed ? 'withdraw' : 'agree';
   return (
     <>

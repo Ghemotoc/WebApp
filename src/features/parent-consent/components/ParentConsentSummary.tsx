@@ -11,6 +11,7 @@
 
 import { useMyParentConsent } from '../hooks/useMyParentConsent';
 import { useParentConsentTranslation } from '../registerParentConsentTranslations';
+import { dateLocaleFor } from '@/lib/romania-time';
 
 /** What the yes covers, in the order a teen reads it. */
 const coversKeys = ['coversWrite', 'coversMessages', 'coversData', 'coversWithdraw'];
@@ -30,7 +31,7 @@ const wordsByStatus = {
  * @returns "4 November 2026" or "4 noiembrie 2026"
  */
 function dateInWords(value: string, language: string): string {
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'ro', {
+  return new Intl.DateTimeFormat(dateLocaleFor(language), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

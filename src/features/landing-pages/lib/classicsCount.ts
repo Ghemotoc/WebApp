@@ -4,7 +4,8 @@
  * copy says a real number instead of "thousands" (LANDING-FIX-1a; Robert approved the landing
  * proposals, 14 Dec 2026, 09:15 UTC).
  *
- * Who calls it: lib/brandWords.ts (landing pages) and LandingStay (the home page's cards).
+ * Who calls it: lib/brandWords.ts (landing pages), LandingStay and WebsiteHomePage (the home
+ * page's cards and answers) and server/website-head.ts (the home page's first HTML).
  * What it calls: nothing; the number comes from landing_classics_count() through
  * api/landingPages.ts or hooks/useClassicsCount.ts.
  */

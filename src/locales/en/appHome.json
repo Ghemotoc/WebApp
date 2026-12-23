@@ -24,5 +24,18 @@
     "years_one": "{{count}} year ago",
     "years_few": "{{count}} years ago",
     "years_other": "{{count}} years ago"
+  },
+  "agoShort": {
+    "now": "now",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days": "{{count}} d",
+    "weeks": "{{count}} w",
+    "months_one": "{{count}} mo",
+    "months_few": "{{count}} mo",
+    "months_other": "{{count}} mo",
+    "years_one": "{{count}} y",
+    "years_few": "{{count}} y",
+    "years_other": "{{count}} y"
   }
 }

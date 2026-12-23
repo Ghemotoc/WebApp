@@ -41,12 +41,13 @@ const markdownCharacters = /[\\`*_[\]<>#~|!]/g;
 export const playSpeechLine = /^([^\s:][^:]{0,39}):\s+(\S.*)$/;
 
 /**
- * Escapes one piece of plain text so Markdown reads it as plain text.
+ * Escapes one piece of plain text so Markdown reads it as plain text. The home page's Recipe and
+ * How-to boxes use it too (sketchFields.ts).
  *
  * @param text - the piece
  * @returns the escaped piece
  */
-function escapeMarkdown(text: string): string {
+export function escapeMarkdown(text: string): string {
   return text.replace(markdownCharacters, (character) => `\\${character}`);
 }
 

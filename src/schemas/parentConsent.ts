@@ -8,10 +8,13 @@
  */
 import { z } from 'zod';
 
-import { writtenLanguages } from './interfaceLanguages';
+import { interfaceLanguages } from './interfaceLanguages';
 
-/** The two languages a parent's email and page can be in. */
-export const consentLanguages = writtenLanguages;
+/**
+ * The languages a parent's email and page can be in. The form offers the open ones, and the
+ * database refuses a closed one (S1-E18-01).
+ */
+export const consentLanguages = interfaceLanguages;
 export type ConsentLanguage = (typeof consentLanguages)[number];
 
 /** The writer asks: a parent's or guardian's email and the email's language (board 2.4). */

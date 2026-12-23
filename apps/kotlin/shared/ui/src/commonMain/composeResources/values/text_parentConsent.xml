@@ -9,8 +9,6 @@
     <string name="parentConsent__intro">Un părinte sau tutore trebuie să fie de acord. Îi trimitem un link pe email.</string>
     <string name="parentConsent__emailLabel">Email</string>
     <string name="parentConsent__languageLabel">Limba emailului</string>
-    <string name="parentConsent__languages__ro">Română</string>
-    <string name="parentConsent__languages__en">English</string>
     <string name="parentConsent__send">Trimite emailul</string>
     <string name="parentConsent__sending">Se trimite…</string>
     <string name="parentConsent__sentHeading">I-am scris părintelui sau tutorelui tău</string>

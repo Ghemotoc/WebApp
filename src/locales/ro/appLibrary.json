@@ -13,7 +13,7 @@
   "shelfCount_few": "{{count}} rafturi",
   "shelfCount_other": "{{count}} de rafturi",
   "onlyYouSeeThem": "Doar tu le vezi",
-  "listsNote": "Listele se umplu pe măsură ce citești, păstrezi și urmărești.",
+  "listsNote": "Doar tu vezi aceste liste.",
   "readLately": "Citite recent",
   "readLatelyNote": "Unde s-a oprit fiecare poveste și pe ce dispozitiv",
   "poemNumber": "Poezia {{number}}",
@@ -43,7 +43,7 @@
     "sun": "Dum"
   },
   "nameLabel": "Nume",
-  "newShelfHint": "Cel mult 60 de caractere. Doar tu vezi un raft nou.",
+  "newShelfHint": "Cel mult 60 de caractere. Doar tu îl vezi.",
   "tooManyShelves": "Nu mai e loc pentru încă un raft. Șterge unul mai întâi.",
   "openStory": "Deschide povestea",
   "moveToAnother": "Mută pe alt raft",
@@ -55,5 +55,5 @@
   "stories": "Povești",
   "deleteShelf": "Șterge raftul",
   "deleteQuestion": "Ștergi „{{name}}”?",
-  "deleteBody": "Poveștile rămân unde sunt. Un raft șters nu se mai poate recupera."
+  "deleteBody": "Poveștile se păstrează. Ștergerea nu se poate anula."
 }

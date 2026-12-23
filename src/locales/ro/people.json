@@ -105,7 +105,7 @@
     "unblock": "Deblochează",
     "unblockLabel": "Deblochează @{{handle}}",
     "headlineLabel": "Titlu",
-    "headlineHint": "Un rând public sub nume, cel mult {{max}} de caractere.",
+    "headlineHint": "Public. Cel mult {{max}} de caractere.",
     "headlineTooLong": "Titlu: cel mult {{max}} de caractere.",
     "headlineSave": "Salvează titlul și site-ul",
     "headlineFailed": "Nu am putut salva titlul și site-ul. Încearcă din nou.",

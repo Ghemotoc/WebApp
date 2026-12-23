@@ -8,7 +8,7 @@
  *   real HTML paragraphs in the story's language;
  *   "Next: chapter 2" at the chapter's end, the chapter navigation's "‹ Chapter 1" (named for its
  *   chapter) and the chapter bar's Back move between chapters and back to the story (CALM-5); a
- *   draft between them is skipped; the last chapter ends with "That's the latest chapter so far.";
+ *   draft between them is skipped; the last chapter ends with "Latest chapter";
  * - Contents in the chapter bar lists the published chapters with this one marked, takes turns
  *   with Aa and gives focus back on Escape (user story 2.2, board B02);
  * - one read is counted per chapter per tab (a reload doesn't add one), never the writer's own;
@@ -149,7 +149,7 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(page.locator('header').getByText('Chapter 2', { exact: true })).toBeVisible();
     // WIDE-6: no "End of chapter" line, only the row of Like, Comment and the way on.
     await expect(page.getByText(/^End of chapter/)).toHaveCount(0);
-    await expect(page.getByText('That’s the latest chapter.')).toBeVisible();
+    await expect(page.getByText('Latest chapter', { exact: true })).toBeVisible();
     // The latest chapter so far: the navigation's right side says "Latest" (board B02).
     await expect(chapterNav(page).getByText('Latest', { exact: true })).toBeVisible();
     await expect(chapterNav(page).getByRole('link')).toHaveCount(1);

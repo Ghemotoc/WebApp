@@ -72,8 +72,6 @@
     <string name="ageProof__guardianLink__failures__not_available">Acum nu e nevoie de dovada vârstei.</string>
     <string name="ageProof__guardianLink__failures__too_soon">Așteaptă un minut înainte să trimiți din nou.</string>
     <string name="ageProof__guardianLink__failures__unavailable">Nu s-a trimis. Încearcă din nou curând.</string>
-    <string name="ageProof__languages__en">English</string>
-    <string name="ageProof__languages__ro">Română</string>
     <string name="ageProof__sent__documentTitle">Dovada a ajuns</string>
     <string name="ageProof__sent__title1">Mulțumim.</string>
     <string name="ageProof__sent__title2"></string>

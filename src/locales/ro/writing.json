@@ -49,9 +49,9 @@
     "basics": "Lucrurile de bază",
     "title": "Titlu",
     "blurb": "Descriere scurtă",
-    "blurbHint": "Una sau două propoziții: despre cine e și ce se întâmplă. {{count}} din {{max}} caractere.",
+    "blurbHint": "{{count}} din {{max}} caractere.",
     "language": "Limba poveștii",
-    "languageHint": "Limba în care e scrisă. Alte limbi se adaugă mai târziu, ca ediții.",
+    "languageHint": "Alte limbi se adaugă mai târziu, ca ediții.",
     "languageSearch": "Caută o limbă",
     "languageMatches_one": "{{count}} limbă",
     "languageMatches_few": "{{count}} limbi",
@@ -114,7 +114,7 @@
     "poetry": {
       "title": "Titlul cărții",
       "blurb": "Despre poezii",
-      "blurbHint": "Una sau două propoziții. {{count}} din {{max}} caractere.",
+      "blurbHint": "{{count}} din {{max}} caractere.",
       "note": "Fiecare parte e o poezie, în așezarea pentru poezie."
     },
     "preview": {
@@ -140,11 +140,16 @@
     "plays": "Teatru"
   },
   "languages": {
-    "ro": "Română",
     "en": "English",
+    "ro": "Română",
     "sv": "Svenska",
+    "nb": "Norsk bokmål",
     "da": "Dansk",
-    "nb": "Norsk bokmål"
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
   },
   "cover": {
     "heading": "Copertă",

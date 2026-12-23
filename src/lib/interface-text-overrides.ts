@@ -74,8 +74,12 @@ function applyOverrides(
     const place = splitTextKey(override.textKey);
     if (place === null) continue;
     if (namespace !== null && place.namespace !== namespace) continue;
-    // Only keys the file has: the files decide which keys exist (S1-E11-18 criterion 10).
-    if (typeof instance.getResource(locale, place.namespace, place.path) !== 'string') continue;
+    // Only keys the files have: they decide which keys exist (S1-E11-18 criterion 10). A key that
+    // isn't translated yet reads in English, and staff can write it here first (S1-E18-01).
+    const isKnown = [locale, 'en'].some(
+      (code) => typeof instance.getResource(code, place.namespace, place.path) === 'string',
+    );
+    if (!isKnown) continue;
     // Silent, so this write doesn't announce itself as a new namespace being added.
     instance.addResource(locale, place.namespace, place.path, override.text, { silent: true });
     written += 1;

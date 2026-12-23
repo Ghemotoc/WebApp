@@ -39,7 +39,7 @@ function KeyRow({
   onOpen: () => void;
 }) {
   const { t } = useTranslation('websiteAdmin');
-  const shown = entry.fileTexts[language] ?? entry.fileTexts.ro ?? '';
+  const shown = entry.fileTexts[language] ?? entry.fileTexts.en ?? '';
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-2">
       <span className="flex min-w-0 flex-1 flex-col">

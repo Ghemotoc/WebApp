@@ -11,6 +11,7 @@ import { Link } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { usePublicSettings } from '@/features/flags/hooks/usePublicSettings';
+import { dateLocaleFor } from '@/lib/romania-time';
 
 import type { SignInMessage as Message } from '../hooks/useSignInForm';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
@@ -38,7 +39,7 @@ function ResetLink() {
 function PausedMessage({ until }: { until: Date }) {
   const { t, i18n } = useAuthTranslation();
   const settings = usePublicSettings();
-  const time = new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-GB' : 'ro', {
+  const time = new Intl.DateTimeFormat(dateLocaleFor(i18n.language), {
     timeStyle: 'short',
   }).format(until);
   return (

@@ -5,7 +5,7 @@
     <string name="appSearch__recent">Recente</string>
     <string name="appSearch__browse">Răsfoiește</string>
     <string name="appSearch__tag">Etichetă</string>
-    <string name="appSearch__checkSpelling">Verifică ortografia sau încearcă mai puține cuvinte.</string>
+    <string name="appSearch__checkSpelling">Verifică ortografia sau încearcă un scriitor ori o #etichetă.</string>
     <!-- %1 = term -->
     <string name="appSearch__searchFor">Caută „%1$s”</string>
     <string name="appSearch__kinds">Feluri de scrieri</string>

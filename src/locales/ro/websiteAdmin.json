@@ -34,11 +34,16 @@
     "marketHint": "O pagină apare în fiecare țară. Alege o țară doar pentru textul de care are nevoie doar ea."
   },
   "languages": {
-    "ro": "Română",
     "en": "English",
+    "ro": "Română",
     "sv": "Svenska",
+    "nb": "Norsk bokmål",
     "da": "Dansk",
-    "nb": "Norsk bokmål"
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
   },
   "showFrom": "Se afișează de la",
   "showFromHint": "Azi apare într-un minut; o dată ulterioară la 00:00, ora României, în acea zi, iar versiunea actuală rămâne până atunci. Salvarea ciornei nu schimbă nimic pe site.",
@@ -111,7 +116,7 @@
     "preview": "Previzualizare",
     "heroLegend": "Partea de sus",
     "partsLegend": "Tot ce îi trebuie unei povești (las-o goală ca să o ascunzi)",
-    "lowerLegend": "Începe în 3 pași, de ce rămân oamenii și întrebările",
+    "lowerLegend": "Începe în 3 pași, ce primesc oamenii, întrebările și ultima bandă",
     "fields": {
       "eyebrow": "Rândul de deasupra titlului",
       "headlineFirst": "Titlul, primul rând",
@@ -134,7 +139,10 @@
         "note": "{{part}}: notița cititorului",
         "answer": "{{part}}: răspunsul scriitorului",
         "figure": "{{part}}: cifra",
-        "figureLabel": "{{part}}: cuvintele de lângă cifră"
+        "figureLabel": "{{part}}: cuvintele de lângă cifră",
+        "line": "{{part}}: rândul marcat de cititor",
+        "lineRest": "{{part}}: cuvintele de după el",
+        "points": "{{part}}: unealta de clasă {{number}}"
       },
       "partNames": {
         "write": "Scrie",
@@ -161,6 +169,12 @@
         "answer": "Cardul 2: răspunsul scriitorului"
       },
       "questionsHeading": "Întrebări: titlu",
+      "closing": {
+        "heading": "Ultima bandă: titlu (lasă-l gol ca s-o ascunzi)",
+        "body": "Ultima bandă: text",
+        "primaryButton": "Ultima bandă: primul buton",
+        "secondaryButton": "Ultima bandă: al doilea buton"
+      },
       "search": {
         "title": "Titlu pentru căutare",
         "description": "Descriere pentru căutare",
@@ -258,7 +272,9 @@
     "search": "Caută un text",
     "searchHint": "Caută după cuvintele de pe ecran, în oricare limbă, sau după cheie.",
     "count": "Se văd {{shown}} din {{total}}",
-    "more": "Arată încă 50"
+    "more": "Arată încă 50",
+    "otherLanguage": "Altă limbă",
+    "noOtherLanguage": "Niciuna"
   },
   "branding": {
     "heading": "Logo și emblemă",

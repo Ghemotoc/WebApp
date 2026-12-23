@@ -9,8 +9,6 @@
     <string name="parentConsent__intro">A parent or guardian must agree. We’ll email them a link.</string>
     <string name="parentConsent__emailLabel">Email</string>
     <string name="parentConsent__languageLabel">Language of the email</string>
-    <string name="parentConsent__languages__ro">Română</string>
-    <string name="parentConsent__languages__en">English</string>
     <string name="parentConsent__send">Send the email</string>
     <string name="parentConsent__sending">Sending…</string>
     <string name="parentConsent__sentHeading">We emailed your parent or guardian</string>

@@ -24,6 +24,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { signOutHere } from '@/features/auth/api/signIn';
+import { dateLocaleFor } from '@/lib/romania-time';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import type { WaitlistInterest } from '../api/waitlist';
@@ -102,7 +103,7 @@ function HoldingIntro({ joinedAt, nextLine }: { joinedAt: string; nextLine: stri
   const { t, i18n } = useTranslation('account');
   // The day in the reader's language, on the reader's own calendar, like every date in the app
   // (Robert, 20 Nov 2026, 18:36 UTC).
-  const joinedDay = new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-GB' : 'ro', {
+  const joinedDay = new Intl.DateTimeFormat(dateLocaleFor(i18n.language), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

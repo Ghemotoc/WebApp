@@ -18738,7 +18738,8 @@ begin
   if not public.age_proof_can_send(person) then
     raise exception 'Proof of age isn''t needed now.' using errcode = 'check_violation', hint = 'not_available';
   end if;
-  if begin_guardian_age_proof.language is null or begin_guardian_age_proof.language not in ('en', 'ro') then
+  -- S1-E18-01: any language that is open, where it was English or Romanian.
+  if not public.is_open_interface_language(begin_guardian_age_proof.language) then
     raise exception 'Unknown language.' using errcode = 'check_violation', hint = 'unknown_language';
   end if;
   if char_length(wanted_email) not between 6 and 254 or wanted_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
@@ -18792,6 +18793,10 @@ begin
       'consent|' || me || '|' || wanted_email || '|' || begin_parental_consent.language || '|'
         || begin_parental_consent.token_hash, signature) then
     raise exception 'This request wasn''t signed by our server.' using errcode = 'insufficient_privilege';
+  end if;
+  -- S1-E18-01: the form offers only the languages that are open; a closed one is refused here too.
+  if not public.is_open_interface_language(begin_parental_consent.language) then
+    raise exception 'Unknown language.' using errcode = 'check_violation', hint = 'unknown_language';
   end if;
   -- Step 2: only while consent is needed and nobody withdrew it.
   if not coalesce((public.my_parental_consent() ->> 'can_send')::boolean, false) then
@@ -19130,6 +19135,37 @@ ALTER FUNCTION "public"."block_space_member"("slug" "text", "handle" "text", "re
 
 
 COMMENT ON FUNCTION "public"."block_space_member"("slug" "text", "handle" "text", "reason" "text") IS 'Takes someone out of an open space and keeps them from asking again; logged (BOOKS-7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept_body text := body;
+  lost_picture_id uuid;
+begin
+  for lost_picture_id in
+    select distinct used.picture_id from public.chapter_picture_references(body) as used
+    where not public.writer_has_picture(used.picture_id, writer_id)
+  loop
+    -- The blank line before the picture goes with it; at the start of the text, the one after it.
+    kept_body := regexp_replace(kept_body,
+      '(^|\n\n)!\[(?:[^]\\]|\\.)*\]\(picture:' || lost_picture_id || '\)', '', 'g');
+  end loop;
+  if kept_body is distinct from body then
+    kept_body := ltrim(kept_body, E'\n');
+  end if;
+  return kept_body;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") IS 'Internal: a version''s words without the pictures deleted since then (S1-E3-18).';
 
 
 
@@ -19672,6 +19708,57 @@ ALTER FUNCTION "public"."bootstrap_first_owner"("target_user_id" "uuid") OWNER T
 
 
 COMMENT ON FUNCTION "public"."bootstrap_first_owner"("target_user_id" "uuid") IS 'Makes the first owner, once, from the SQL editor only; logged (S1-E2-07a, Q14b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when chapter_layout = 'recipe' and fields ? 'ingredients' then fields
+    when chapter_layout = 'how_to' and fields ? 'materials' then fields
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") IS 'Internal: saved recipe or how-to boxes when they belong to this chapter layout, else null (S1-E3-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept_fields jsonb := fields;
+begin
+  -- Step 1: the photo of the dish or the finished piece.
+  if fields ? 'picture' and not public.writer_has_picture((fields #>> '{picture,id}')::uuid, writer_id) then
+    kept_fields := kept_fields - 'picture';
+  end if;
+  -- Step 2: each step's photo, the steps in their order.
+  if jsonb_array_length(coalesce(fields -> 'steps', '[]'::jsonb)) > 0 then
+    kept_fields := jsonb_set(kept_fields, '{steps}', (
+      select jsonb_agg(
+        case when step.value ? 'picture'
+               and not public.writer_has_picture((step.value #>> '{picture,id}')::uuid, writer_id)
+             then step.value - 'picture' else step.value end
+        order by step.ordinality)
+      from jsonb_array_elements(fields -> 'steps') with ordinality as step(value, ordinality)));
+  end if;
+  return kept_fields;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") IS 'Internal: a version''s recipe or how-to boxes without the photos deleted since then (S1-E3-18).';
 
 
 
@@ -20440,6 +20527,21 @@ ALTER FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", 
 
 
 COMMENT ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", "reported_handle" "text", "reason_filter" "public"."report_reason", "claimed_filter" "text", "search_text" "text") IS 'Internal: the queue''s reason, claimed and search filters (S1-E10-03b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."case_restriction_reason"("case_reference" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 'Decided in case ' || case_reference || '. The note is on the case.';
+$$;
+
+
+ALTER FUNCTION "public"."case_restriction_reason"("case_reference" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_restriction_reason"("case_reference" "text") IS 'Internal: the reason on a story restriction that a decided case made (S1-E10-31).';
 
 
 
@@ -21582,8 +21684,9 @@ begin
   if exists (select 1 from public.chapters where chapters.id = chapter.id and chapters.is_last) then
     update public.stories set completion_status = 'completed' where stories.id = chapter.story_id;
   end if;
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (chapter.id, chapter.user_id, chapter.user_id, 'published', chapter.draft_title, chapter.draft_body);
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+  values (chapter.id, chapter.user_id, chapter.user_id, 'published', chapter.draft_title, chapter.draft_body,
+    public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout));
   -- Board D06: the job says whether followers are told.
   insert into public.jobs (kind, payload) values ('chapter_published',
     jsonb_build_object('chapter_id', chapter.id, 'story_id', chapter.story_id,
@@ -23067,6 +23170,32 @@ ALTER FUNCTION "public"."check_story_labels"("labels" "jsonb") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."check_story_labels"("labels" "jsonb") IS 'Internal: refuses labels the rules don''t allow, with a plain message (S1-E3-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean_fields jsonb := public.clean_layout_fields(chapter_layout, fields);
+begin
+  if exists (
+    select 1 from public.layout_picture_ids(clean_fields) as used(picture_id)
+    where not public.writer_has_picture(used.picture_id, writer_id)
+  ) then
+    raise exception 'That picture isn''t one of yours (S1-E3-14).'
+      using errcode = 'check_violation', hint = 'picture_unknown';
+  end if;
+  return clean_fields;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") IS 'Internal: a recipe''s or how-to''s boxes, tidied, under the rules of a save, with only the writer''s own photos (S1-E3-18).';
 
 
 
@@ -26329,6 +26458,39 @@ COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Int
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_home_added_problems"("page" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select
+    -- Together: the sentence a reader marked and the words after it.
+    public.cms_optional_group_problems(
+      array[page #>> '{storyParts,together,line}', page #>> '{storyParts,together,lineRest}'],
+      array['storyParts.together.line', 'storyParts.together.lineRest'],
+      array[80, 160])
+    -- Classes: the three class tools beside the figure.
+    || public.cms_optional_group_problems(
+      array[page #>> '{storyParts,classes,points,0}', page #>> '{storyParts,classes,points,1}',
+        page #>> '{storyParts,classes,points,2}'],
+      array['storyParts.classes.points.0', 'storyParts.classes.points.1',
+        'storyParts.classes.points.2'],
+      array[30, 30, 30])
+    -- The last band: a heading, its text and two buttons.
+    || public.cms_optional_group_problems(
+      array[page #>> '{closing,heading}', page #>> '{closing,body}',
+        page #>> '{closing,primaryButton}', page #>> '{closing,secondaryButton}'],
+      array['closing.heading', 'closing.body', 'closing.primaryButton', 'closing.secondaryButton'],
+      array[60, 260, 30, 30]);
+$$;
+
+
+ALTER FUNCTION "public"."cms_home_added_problems"("page" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_home_added_problems"("page" "jsonb") IS 'Internal: the checks for the home page''s marked line, class tools and last band (S1-E11-85).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_home_page_problems"("page" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -26350,10 +26512,11 @@ begin
   -- Step 2: the note under the buttons and the facts line, each optional.
   if char_length(coalesce(page ->> 'heroNote', '')) > 160 then problems := problems || 'heroNote:too_long'::text; end if;
   if char_length(coalesce(page ->> 'factsLine', '')) > 160 then problems := problems || 'factsLine:too_long'::text; end if;
-  -- Step 3: the optional blocks, in the page's order.
+  -- Step 3: the optional blocks, in the page's order, then the fields S1-E11-85 added to them.
   problems := problems
     || public.cms_landing_parts_problems(coalesce(page -> 'storyParts', '{}'::jsonb))
-    || public.cms_landing_lists_problems(page);
+    || public.cms_landing_lists_problems(page)
+    || public.cms_home_added_problems(page);
   -- Step 4: the questions heading.
   problems := problems || public.cms_text_problem(page ->> 'questionsHeading', 'questionsHeading', 60);
   -- Step 5: the parts the new landing no longer draws, while a page still holds them.
@@ -26366,7 +26529,7 @@ $$;
 ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06) for the landing in the new look: the hero (its line above the title optional since LANDING-FIX-1a), the optional note and facts line, the tabs, three steps and why people stay (NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06): the hero, the tabs, three steps, what people get and the last band (NEWLOOK-3b, S1-E11-85).';
 
 
 
@@ -29656,7 +29819,7 @@ CREATE TABLE IF NOT EXISTS "public"."parental_consents" (
     "spotlight_token_hash" "text",
     "spotlight_requested_at" timestamp with time zone,
     CONSTRAINT "parental_consents_email_looks_right" CHECK (((("length"("parent_email") >= 6) AND ("length"("parent_email") <= 254)) AND ("parent_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text"))),
-    CONSTRAINT "parental_consents_language_is_known" CHECK (("language" = ANY (ARRAY['ro'::"text", 'en'::"text"]))),
+    CONSTRAINT "parental_consents_language_is_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "parental_consents_status_is_known" CHECK (("status" = ANY (ARRAY['waiting'::"text", 'agreed'::"text", 'refused'::"text", 'withdrawn'::"text", 'replaced'::"text"]))),
     CONSTRAINT "parental_consents_withdrawn_by_is_known" CHECK ((("withdrawn_by" IS NULL) OR ("withdrawn_by" = ANY (ARRAY['parent'::"text", 'staff'::"text"]))))
 );
@@ -29901,10 +30064,10 @@ begin
     perform public.moderate_item(target.item_type, target.item_id, target.user_id,
       case chosen_action when 'hide' then 'hidden' else 'removed' end::public.moderated_state, target.id, note_text);
   elsif chosen_action = 'restrict' then
-    -- A restricted story still opens from a link but leaves every list (S1-E11-08); the case
-    -- note is the reason staff see on the story's admin page (the column allows 1,000 characters).
+    -- A restricted story still opens from a link but leaves every list (S1-E11-08). The reason names the
+    -- case, where staff read the note; the note is in one place only (S1-E10-31).
     insert into public.story_restrictions (user_id, story_id, restricted_by_user_id, reason)
-    values (target.user_id, target.item_id, (select auth.uid()), left(btrim(note_text), 1000));
+    values (target.user_id, target.item_id, (select auth.uid()), public.case_restriction_reason(target.reference));
   elsif chosen_action = 'public_note' then
     perform public.add_copied_work_note(target);
   end if;
@@ -32076,9 +32239,12 @@ CREATE OR REPLACE FUNCTION "public"."export_held_about_of"("owner_id" "uuid") RE
         'after_values', case when held.change_kind = 'passage' then null else held.after_values end,
         'created_at', held.created_at) order by held.created_at)
       from public.story_revisions as held where held.user_id = owner_id), '[]'::jsonb),
-    -- Stories staff left out of Discover, shelves and search.
+    -- Stories staff left out of Discover, shelves and search. After a decided case the reason is in the
+    -- statement of reasons, which the export has too, so this one stays empty (S1-E10-31).
     'story_restrictions', coalesce((select jsonb_agg(jsonb_build_object(
-        'story_id', held.story_id, 'reason', held.reason, 'lifted_at', held.lifted_at,
+        'story_id', held.story_id,
+        'reason', case when held.reason like public.case_restriction_reason('%') then null else held.reason end,
+        'lifted_at', held.lifted_at,
         'created_at', held.created_at) order by held.created_at)
       from public.story_restrictions as held where held.user_id = owner_id), '[]'::jsonb),
     -- The public "copies a published work" notes on their stories.
@@ -32178,6 +32344,32 @@ ALTER FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") 
 
 
 COMMENT ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") IS 'True when the request carries the token of the parent''s link that opens this copy (S1-E11-09, STORAGE-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."export_pictures_of"("owner_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', owned.id, 'user_id', owned.user_id, 'bucket', owned.bucket, 'path', owned.path, 'kind', owned.kind,
+      'story_id', owned.story_id, 'chapter_id', owned.chapter_id, 'status', owned.status,
+      'rights_confirmed_at', owned.rights_confirmed_at, 'created_at', owned.created_at,
+      'updated_at', owned.updated_at, 'deleted_at', owned.deleted_at,
+      'uploader_ip_scrambled', case when address.is_kept then owned.uploader_ip_scrambled end,
+      'uploader_ip_period', case when address.is_kept then owned.uploader_ip_period end)
+      order by owned.created_at), '[]'::jsonb)
+  from public.picture_checks as owned
+  cross join lateral (select owned.created_at >= now()
+    - make_interval(days => public.keep_setting('scrambled_ip_keep_days', 30)) as is_kept) as address
+  where owned.user_id = owner_id;
+$$;
+
+
+ALTER FUNCTION "public"."export_pictures_of"("owner_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."export_pictures_of"("owner_id" "uuid") IS 'Internal: the pictures a person uploaded, with the same named fields for each, for their data export (S1-E10-31).';
 
 
 
@@ -32327,14 +32519,17 @@ declare
 begin
   -- Step 1: every included table of data_export_tables(), the person's own rows.
   for entry in select listed.table_name from public.data_export_tables() as listed
-               where listed.is_included order by listed.table_name loop
+               where listed.is_included and listed.table_name <> 'picture_checks'
+               order by listed.table_name loop
     execute format(
       'select coalesce(jsonb_agg(public.export_row_for_owner(to_jsonb(owned)) order by owned.created_at), ''[]''::jsonb)
        from public.%I as owned where owned.user_id = $1', entry.table_name)
       into table_rows using owner_id;
     result := result || jsonb_build_object(entry.table_name, table_rows);
   end loop;
-  -- Step 2: the support tickets, then what staff tables hold about them (QA-7).
+  -- Step 2: their pictures, with the fields listed in export_pictures_of() (S1-E10-31).
+  result := result || jsonb_build_object('picture_checks', public.export_pictures_of(owner_id));
+  -- Step 3: the support tickets, then what staff tables hold about them (QA-7).
   result := result || jsonb_build_object('support_tickets', public.export_support_tickets_of(owner_id));
   return result || jsonb_build_object('held_about_you', public.export_held_about_of(owner_id));
 end;
@@ -35701,7 +35896,7 @@ CREATE TABLE IF NOT EXISTS "public"."age_proof_guardian_links" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "age_proof_guardian_links_email_shape" CHECK (((("char_length"("guardian_email") >= 6) AND ("char_length"("guardian_email") <= 254)) AND ("guardian_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text"))),
-    CONSTRAINT "age_proof_guardian_links_language_known" CHECK (("language" = ANY (ARRAY['en'::"text", 'ro'::"text"]))),
+    CONSTRAINT "age_proof_guardian_links_language_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "age_proof_guardian_links_status_known" CHECK (("status" = ANY (ARRAY['sent'::"text", 'used'::"text", 'declined'::"text", 'replaced'::"text"]))),
     CONSTRAINT "age_proof_guardian_links_two_names" CHECK (("cardinality"("issued_names") = ANY (ARRAY[0, 2])))
 );
@@ -36496,14 +36691,14 @@ CREATE OR REPLACE FUNCTION "public"."interface_language_codes"() RETURNS "text"[
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select array['en', 'ro', 'sv', 'da', 'nb']::text[];
+  select array['en', 'ro', 'sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt']::text[];
 $$;
 
 
 ALTER FUNCTION "public"."interface_language_codes"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."interface_language_codes"() IS 'Every interface language the app knows, open or not: en, ro, sv, da, nb (MARKETS-2a). The twin of src/schemas/interfaceLanguages.ts.';
+COMMENT ON FUNCTION "public"."interface_language_codes"() IS 'Every interface language the app knows, open or not: en, ro, sv, nb, da, de, fr, es, it, pt (S1-E18-01). The twin of src/schemas/interfaceLanguages.ts.';
 
 
 
@@ -38155,8 +38350,10 @@ begin
   ) then
     return new;
   end if;
-  -- Step 5: keep the words as they stood until now, once.
-  perform public.keep_chapter_words(new.id, new.user_id, old.draft_title, old.draft_body);
+  -- Step 5: keep the words and the boxes as they stood until now, once. The editor saves the
+  -- words first and the boxes right after, so `old` still holds the boxes of the old words.
+  perform public.keep_chapter_words(new.id, new.user_id, old.draft_title, old.draft_body,
+    public.boxes_of_layout(old.draft_layout_fields, old.layout));
   return new;
 end;
 $$;
@@ -38169,14 +38366,14 @@ COMMENT ON FUNCTION "public"."keep_chapter_autosave"() IS 'Trigger: keeps the wo
 
 
 
-CREATE OR REPLACE FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   same_words public.chapter_revisions;
 begin
-  -- Step 1: look for the same words among the versions History lists.
+  -- Step 1: look for the same words and boxes among the versions History lists.
   select listed.* into same_words
   from (
     select * from public.chapter_revisions
@@ -38186,12 +38383,13 @@ begin
     limit 50
   ) as listed
   where listed.title = kept_title and listed.body = kept_body
+    and listed.layout_fields is not distinct from kept_fields
   order by listed.created_at desc
   limit 1;
   -- Step 2: new words become a new version.
   if same_words.id is null then
-    insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-    values (target_chapter_id, writer_id, writer_id, 'autosave', kept_title, kept_body);
+    insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+    values (target_chapter_id, writer_id, writer_id, 'autosave', kept_title, kept_body, kept_fields);
     return true;
   end if;
   -- Step 3: the same words again: an automatic version starts its 90 days anew.
@@ -38203,10 +38401,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") IS 'Puts a chapter''s words in History as an automatic version, never twice; true when a version was added. Called by keep_chapter_autosave() and keep_unpicked_chapter_version() (S1-E3-16).';
+COMMENT ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") IS 'Internal: puts a chapter''s words and boxes in History once; true when a new version was added (S1-E3-16, S1-E3-18).';
 
 
 
@@ -38369,16 +38567,18 @@ COMMENT ON FUNCTION "public"."keep_story_genres_within_rating"() IS 'Trigger: an
 
 
 
-CREATE OR REPLACE FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text" DEFAULT NULL::"text", "unpicked_body" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text" DEFAULT NULL::"text", "unpicked_body" "text" DEFAULT NULL::"text", "unpicked_fields" "jsonb" DEFAULT NULL::"jsonb") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   caller_id uuid := (select auth.uid());
   chapter public.chapters;
-  keeps_saved_draft boolean := unpicked_title is null and unpicked_body is null;
+  keeps_saved_draft boolean := unpicked_title is null and unpicked_body is null
+    and unpicked_fields is null;
   kept_title text;
   kept_body text;
+  kept_fields jsonb;
 begin
   -- Step 1: a signed-in writer who may write (is_active_member, S1-E1-02).
   if caller_id is null then
@@ -38398,6 +38598,7 @@ begin
   if keeps_saved_draft then
     kept_title := chapter.draft_title;
     kept_body := chapter.draft_body;
+    kept_fields := public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout);
   else
     kept_title := public.normalise_romanian_letters(
       regexp_replace(btrim(coalesce(unpicked_title, '')), '\s+', ' ', 'g'));
@@ -38407,18 +38608,23 @@ begin
     kept_body := public.check_chapter_text(coalesce(unpicked_body, ''));
     perform public.check_chapter_pictures(kept_body, caller_id);
     perform public.check_chapter_embeds(kept_body, caller_id);
+    -- The boxes only of a recipe or a guide: a written chapter has none (S1-E3-18).
+    if unpicked_fields is not null and chapter.layout in ('recipe', 'how_to') then
+      kept_fields := public.checked_layout_fields(chapter.layout, unpicked_fields, caller_id);
+    end if;
   end if;
   -- Step 4: nothing to keep, or the draft already says the same.
   if btrim(coalesce(kept_title, '')) = '' and btrim(coalesce(kept_body, '')) = '' then
     return jsonb_build_object('status', 'nothing_to_keep');
   end if;
-  if not keeps_saved_draft and kept_title = chapter.draft_title and kept_body = chapter.draft_body then
+  if not keeps_saved_draft and kept_title = chapter.draft_title and kept_body = chapter.draft_body
+    and kept_fields is not distinct from public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout) then
     return jsonb_build_object('status', 'already_kept');
   end if;
   -- Step 5: the hourly limit, so nobody can fill History with it (S1-E10-12).
   perform public.take_rate_limit('chapter_pick');
   -- Step 6: into History, once.
-  if public.keep_chapter_words(chapter.id, caller_id, kept_title, kept_body) then
+  if public.keep_chapter_words(chapter.id, caller_id, kept_title, kept_body, kept_fields) then
     return jsonb_build_object('status', 'kept');
   end if;
   return jsonb_build_object('status', 'already_kept');
@@ -38426,10 +38632,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") IS 'Keeps the version a writer didn''t pick in the chapter''s History, before the pick is applied: the saved draft when title and body are left out, else the given words: {status: kept | already_kept | nothing_to_keep | not_active | not_found} (S1-E3-16).';
+COMMENT ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") IS 'Before a writer''s pick between two versions is applied, puts the other one in History, boxes included: the saved draft, or this device''s text when it is sent: {status: kept | already_kept | nothing_to_keep | not_active | not_found} (S1-E3-16, S1-E3-18).';
 
 
 
@@ -39792,9 +39998,10 @@ CREATE OR REPLACE FUNCTION "public"."latest_legal_version"("document_slug" "text
     AS $$
   select versions.id from public.legal_document_versions as versions
   join public.legal_documents as documents on documents.id = versions.document_id
-  where documents.slug = document_slug and versions.language = wanted_language
-    and versions.published_at <= now()
-  order by versions.published_at desc limit 1;
+  where documents.slug = document_slug and versions.published_at <= now()
+    and versions.language in (wanted_language, 'en')
+  order by (versions.language = wanted_language) desc, versions.published_at desc
+  limit 1;
 $$;
 
 
@@ -58014,6 +58221,8 @@ declare
   chosen public.chapter_revisions;
   chapter public.chapters;
   saved_time timestamptz := now();
+  restored_body text;
+  restored_fields jsonb;
 begin
   if caller_id is null then
     raise exception 'Sign in to restore a version.' using errcode = 'insufficient_privilege';
@@ -58039,19 +58248,34 @@ begin
     return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version,
       'saved_at', chapter.draft_saved_at);
   end if;
-  -- Step 4: "Now stays as a version, so nothing is lost" (board D20).
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (chapter.id, chapter.user_id, caller_id, 'autosave', chapter.draft_title, chapter.draft_body);
-  -- Step 5: the draft takes the chosen words; the published text stays as it is.
+  -- Step 4: a recipe or a guide is its boxes, and the next save writes its words from them. A
+  -- version without boxes for this layout would be lost again at once, so nothing changes.
+  if chapter.layout in ('recipe', 'how_to')
+    and public.boxes_of_layout(chosen.layout_fields, chapter.layout) is null then
+    return jsonb_build_object('status', 'no_boxes');
+  end if;
+  -- Step 5: a photo deleted since then leaves its place empty; everything else comes back.
+  restored_body := public.body_without_lost_pictures(chosen.body, caller_id);
+  restored_fields := case when chapter.layout in ('recipe', 'how_to')
+    then public.boxes_without_lost_pictures(chosen.layout_fields, caller_id) else chapter.draft_layout_fields end;
+  -- Step 6: "Now stays as a version, so nothing is lost" (board D20), boxes included.
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+  values (chapter.id, chapter.user_id, caller_id, 'autosave', chapter.draft_title, chapter.draft_body,
+    public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout));
+  -- Step 7: the draft takes the chosen words and boxes; the published text stays as it is.
   update public.chapters set
     draft_title = chosen.title,
-    draft_body = chosen.body,
+    draft_body = restored_body,
+    draft_layout_fields = restored_fields,
     draft_version = chapter.draft_version + 1,
     draft_saved_at = saved_time,
-    word_count = public.count_words(chosen.body)
+    word_count = public.count_words(restored_body)
   where chapters.id = chapter.id;
   return jsonb_build_object('status', 'saved', 'version', chapter.draft_version + 1,
-    'saved_at', saved_time, 'word_count', public.count_words(chosen.body));
+    'saved_at', saved_time, 'word_count', public.count_words(restored_body),
+    -- What the screen shows now, which can differ from the version by a deleted photo.
+    'body', restored_body,
+    'layout_fields', case when chapter.layout in ('recipe', 'how_to') then restored_fields end);
 end;
 $$;
 
@@ -58059,7 +58283,7 @@ $$;
 ALTER FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) IS 'History''s Restore this version (board D20): keeps the draft as a version, then puts the chosen version''s words in the draft: {status: saved, version, saved_at, word_count} | conflict | not_active | not_found (NEWLOOK-7b).';
+COMMENT ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) IS 'History (board D20): puts one of the caller''s own versions back in the draft, a recipe''s or guide''s boxes included, after keeping the draft as a version: {status: saved, version, saved_at, word_count, body, layout_fields} | conflict | not_active | not_found | no_boxes (NEWLOOK-7b, S1-E3-18).';
 
 
 
@@ -59424,17 +59648,7 @@ begin
     return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version, 'saved_at', chapter.draft_saved_at);
   end if;
   -- Step 4: the rules, then save and move the version on.
-  clean_fields := public.clean_layout_fields(chapter.layout, fields);
-  if exists (
-    select 1 from public.layout_picture_ids(clean_fields) as used(picture_id)
-    where not exists (select 1 from public.picture_checks
-                      where picture_checks.id = used.picture_id and picture_checks.user_id = caller_id
-                        and picture_checks.kind in ('chapter_picture', 'drawing')
-                        and picture_checks.deleted_at is null)
-  ) then
-    raise exception 'That picture isn''t one of yours (S1-E3-14).'
-      using errcode = 'check_violation', hint = 'picture_unknown';
-  end if;
+  clean_fields := public.checked_layout_fields(chapter.layout, fields, caller_id);
   update public.chapters set
     draft_layout_fields = clean_fields,
     draft_version = chapter.draft_version + 1,
@@ -74666,8 +74880,9 @@ begin
     published_word_count = chapter.word_count,
     edited_at = now()
   where chapters.id = chapter.id;
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (chapter.id, chapter.user_id, chapter.user_id, 'edited', chapter.draft_title, chapter.draft_body);
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields)
+  values (chapter.id, chapter.user_id, chapter.user_id, 'edited', chapter.draft_title, chapter.draft_body,
+    public.boxes_of_layout(chapter.draft_layout_fields, chapter.layout));
   return jsonb_build_object('outcome', 'ok', 'edited_at', now());
 end;
 $$;
@@ -77319,6 +77534,26 @@ COMMENT ON FUNCTION "public"."writer_followers_line"("range_days" integer) IS 'T
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.picture_checks
+    where picture_checks.id = wanted_picture_id and picture_checks.user_id = writer_id
+      and picture_checks.kind in ('chapter_picture', 'drawing')
+      and picture_checks.deleted_at is null
+  );
+$$;
+
+
+ALTER FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") IS 'Internal: true while a chapter picture or drawing is this writer''s own and not deleted (S1-E3-18).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writer_is_known_under_18"("writer_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -78119,7 +78354,7 @@ $$;
 ALTER FUNCTION "public"."written_language_for"("code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'ro or en: the language an email or statement is written in for a person''s language; sv, da and nb read in English (MARKETS-2a).';
+COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'ro or en: the language an email or statement is written in for a person''s language; every other interface language reads in English (MARKETS-2a, S1-E18-01).';
 
 
 
@@ -78882,7 +79117,9 @@ CREATE TABLE IF NOT EXISTS "public"."chapter_revisions" (
     "reason" "public"."revision_reason" NOT NULL,
     "title" "text" NOT NULL,
     "body" "text" NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "layout_fields" "jsonb",
+    CONSTRAINT "chapter_revisions_layout_fields_are_objects" CHECK ((("layout_fields" IS NULL) OR ("jsonb_typeof"("layout_fields") = 'object'::"text")))
 );
 
 
@@ -78891,6 +79128,10 @@ ALTER TABLE "public"."chapter_revisions" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."chapter_revisions" IS 'kind: user_content; reportable: chapter
 Snapshots of a chapter''s text when it is published, edited or restored; written by S1-E3-03 and S1-E11-08 (S1-E3-02a).';
+
+
+
+COMMENT ON COLUMN "public"."chapter_revisions"."layout_fields" IS 'A recipe''s or how-to''s boxes as they stood with these words; null for a written chapter and for versions kept before S1-E3-18.';
 
 
 
@@ -94712,6 +94953,10 @@ GRANT ALL ON FUNCTION "public"."block_space_member"("slug" "text", "handle" "tex
 
 
 
+REVOKE ALL ON FUNCTION "public"."body_without_lost_pictures"("body" "text", "writer_id" "uuid") FROM PUBLIC;
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_bible_entries" TO "service_role";
 GRANT SELECT ON TABLE "public"."story_bible_entries" TO "authenticated";
 
@@ -94778,6 +95023,14 @@ REVOKE ALL ON FUNCTION "public"."booked_sponsor_ad_for_slot"("wanted_slot_key" "
 
 
 REVOKE ALL ON FUNCTION "public"."bootstrap_first_owner"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."boxes_of_layout"("fields" "jsonb", "chapter_layout" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."boxes_without_lost_pictures"("fields" "jsonb", "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -94869,6 +95122,10 @@ REVOKE ALL ON FUNCTION "public"."case_item_content"("target" "public"."cases") F
 
 
 REVOKE ALL ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", "reported_handle" "text", "reason_filter" "public"."report_reason", "claimed_filter" "text", "search_text" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."case_restriction_reason"("case_reference" "text") FROM PUBLIC;
 
 
 
@@ -95000,7 +95257,54 @@ REVOKE ALL ON FUNCTION "public"."chapter_paragraphs"("body" "text") FROM PUBLIC;
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."picture_checks" TO "service_role";
-GRANT SELECT ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("bucket") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("path") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("kind") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("deleted_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("chapter_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("rights_confirmed_at") ON TABLE "public"."picture_checks" TO "authenticated";
 
 
 
@@ -95229,6 +95533,10 @@ REVOKE ALL ON FUNCTION "public"."check_story_cover"("cover" "jsonb") FROM PUBLIC
 
 
 REVOKE ALL ON FUNCTION "public"."check_story_labels"("labels" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."checked_layout_fields"("chapter_layout" "text", "fields" "jsonb", "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -95665,6 +95973,10 @@ REVOKE ALL ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") FROM PUBLIC
 
 
 REVOKE ALL ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_home_added_problems"("page" "jsonb") FROM PUBLIC;
 
 
 
@@ -96467,6 +96779,10 @@ GRANT ALL ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."export_pictures_of"("owner_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."export_row_for_owner"("stored_row" "jsonb") FROM PUBLIC;
 
 
@@ -97265,7 +97581,7 @@ REVOKE ALL ON FUNCTION "public"."keep_chapter_autosave"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text", "kept_fields" "jsonb") FROM PUBLIC;
 
 
 
@@ -97285,8 +97601,8 @@ REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") TO "authenticated";
 
 
 
@@ -102389,6 +102705,10 @@ GRANT ALL ON FUNCTION "public"."writer_followers_line"("range_days" integer) TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."writer_has_picture"("wanted_picture_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."writer_is_known_under_18"("writer_id" "uuid") FROM PUBLIC;
 
 
@@ -102558,7 +102878,46 @@ GRANT UPDATE ON SEQUENCE "public"."appeal_reference_seq" TO "service_role";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."appeals" TO "service_role";
-GRANT SELECT ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("reference") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("statement_id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("explanation") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("message_to_person") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("decided_at") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."appeals" TO "authenticated";
 
 
 
@@ -103328,7 +103687,30 @@ GRANT SELECT ON TABLE "public"."story_rank_snapshots" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_restrictions" TO "service_role";
-GRANT SELECT ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("lifted_at") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."story_restrictions" TO "authenticated";
 
 
 

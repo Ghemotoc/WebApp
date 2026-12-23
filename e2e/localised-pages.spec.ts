@@ -205,7 +205,7 @@ test.describe('Website pages by language (LANG-1)', () => {
     await expect(visitor.getByRole('heading', { level: 1 })).not.toContainText(
       'Skriv berättelser.',
     );
-    await expect(visitor.getByText(/Post your stories/)).toBeVisible();
+    await expect(visitor.getByText(/Write and publish stories/)).toBeVisible();
     await expect(visitor).toHaveURL(/\/sv$/);
   });
 

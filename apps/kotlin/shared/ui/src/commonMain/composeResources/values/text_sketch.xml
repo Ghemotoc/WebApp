@@ -3,10 +3,12 @@
 <resources>
     <string name="sketch__prose">Proză</string>
     <string name="sketch__poem">Poezie</string>
-    <string name="sketch__play">Piesă</string>
+    <string name="sketch__play">Teatru</string>
+    <string name="sketch__recipe">Rețetă</string>
+    <string name="sketch__howTo">Ghid</string>
     <string name="sketch__layoutLabel">Așezare</string>
-    <string name="sketch__poemPlaceholder">Scrie un vers, apoi Enter pentru următorul. Înscrie-te ca să-l păstrezi.</string>
-    <string name="sketch__playPlaceholder">MARA: numele personajului, apoi replica. Înscrie-te ca să o păstrezi.</string>
+    <string name="sketch__poemPlaceholder">Enter începe un vers nou. Apasă de două ori pentru o strofă nouă.</string>
+    <string name="sketch__playPlaceholder">Numele personajelor, replicile și indicațiile de scenă au fiecare locul lor.</string>
     <!-- %1 = size -->
     <string name="sketch__textSize">Mărimea textului: %1$s</string>
     <string name="sketch__sizes__small">Mică</string>
@@ -15,9 +17,16 @@
     <string name="sketch__titleLabel">Titlul capitolului</string>
     <string name="sketch__titlePlaceholder">Titlul capitolului</string>
     <string name="sketch__poemTitlePlaceholder">Titlul poeziei</string>
-    <string name="sketch__playTitlePlaceholder">Titlul piesei</string>
+    <string name="sketch__playTitlePlaceholder">Actul 1, scena 1</string>
+    <string name="sketch__recipeTitlePlaceholder">Numele preparatului</string>
+    <string name="sketch__howToTitlePlaceholder">Numele proiectului</string>
     <string name="sketch__textLabel">Textul poveștii</string>
     <string name="sketch__textPlaceholder">Începe să scrii aici. Înscrie-te ca să-l păstrezi.</string>
+    <string name="sketch__fields__serves">Porții</string>
+    <string name="sketch__fields__ingredients">Ingrediente</string>
+    <string name="sketch__fields__materials">Materiale</string>
+    <string name="sketch__fields__tools">Unelte</string>
+    <string name="sketch__fields__steps">Pași</string>
     <string name="sketch__toolbarLabel">Formatare</string>
     <string name="sketch__more">Mai multă formatare</string>
     <string name="sketch__tools__bold">Aldin</string>
