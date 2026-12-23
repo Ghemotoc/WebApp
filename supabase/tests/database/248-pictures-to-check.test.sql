@@ -45,7 +45,8 @@ $$;
 create function pg_temp.status_of(picture_id text) returns text language sql as $$
   select status::text from public.picture_checks where id = picture_id::uuid;
 $$;
-create function pg_temp.case_of(picture_id text) returns uuid language sql as $$
+-- Read with the test's own rights: staff read a picture's case through functions (S1-E10-31).
+create function pg_temp.case_of(picture_id text) returns uuid language sql security definer as $$
   select case_id from public.picture_checks where id = picture_id::uuid;
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;

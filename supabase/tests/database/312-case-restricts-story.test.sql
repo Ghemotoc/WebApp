@@ -2,7 +2,7 @@
 -- "A moderation case that is upheld can restrict a story"; CLAUDE.md rule 1).
 -- What it proves:
 -- - support can't decide the case (insufficient_privilege), a moderator can;
--- - deciding "restrict" adds a live story_restrictions row with the case note as its reason, so
+-- - deciding "restrict" adds a live story_restrictions row that names the case (S1-E10-31), so
 --   is_story_restricted() is true, and the statement of reasons says "restrict";
 -- - "restrict" is refused on a case about anything but a story, on a story that is already
 --   restricted and on a story a moderator hid;
@@ -61,8 +61,9 @@ select ok(public.is_story_restricted((select id from named where label = 'story'
   'the story is restricted, so it leaves every list');
 select is((select reason || ' / ' || restricted_by_user_id::text from public.story_restrictions
            where story_id = (select id from named where label = 'story') and lifted_at is null),
-  'Reposted many times to fill the lists. / 00000000-0000-4000-8000-000000000010',
-  'the case note is the restriction''s reason, and the moderator is who restricted it');
+  (select 'Decided in case ' || cases.reference || '. The note is on the case.' from public.cases
+   where id = (select id from named where label = 'case')) || ' / 00000000-0000-4000-8000-000000000010',
+  'the restriction names the case, and the moderator is who restricted it');
 select is((select action::text from public.statements_of_reasons where case_id = (select id from named where label = 'case')),
   'restrict', 'the writer gets a statement of reasons that says "restrict" (DSA art. 17)');
 select is((select status::text || ' / ' || decision::text from public.cases where id = (select id from named where label = 'case')),

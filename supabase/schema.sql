@@ -20530,6 +20530,21 @@ COMMENT ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."cas
 
 
 
+CREATE OR REPLACE FUNCTION "public"."case_restriction_reason"("case_reference" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 'Decided in case ' || case_reference || '. The note is on the case.';
+$$;
+
+
+ALTER FUNCTION "public"."case_restriction_reason"("case_reference" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_restriction_reason"("case_reference" "text") IS 'Internal: the reason on a story restriction that a decided case made (S1-E10-31).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cases_by_tier"("window_days" integer) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -30015,10 +30030,10 @@ begin
     perform public.moderate_item(target.item_type, target.item_id, target.user_id,
       case chosen_action when 'hide' then 'hidden' else 'removed' end::public.moderated_state, target.id, note_text);
   elsif chosen_action = 'restrict' then
-    -- A restricted story still opens from a link but leaves every list (S1-E11-08); the case
-    -- note is the reason staff see on the story's admin page (the column allows 1,000 characters).
+    -- A restricted story still opens from a link but leaves every list (S1-E11-08). The reason names the
+    -- case, where staff read the note; the note is in one place only (S1-E10-31).
     insert into public.story_restrictions (user_id, story_id, restricted_by_user_id, reason)
-    values (target.user_id, target.item_id, (select auth.uid()), left(btrim(note_text), 1000));
+    values (target.user_id, target.item_id, (select auth.uid()), public.case_restriction_reason(target.reference));
   elsif chosen_action = 'public_note' then
     perform public.add_copied_work_note(target);
   end if;
@@ -32190,9 +32205,12 @@ CREATE OR REPLACE FUNCTION "public"."export_held_about_of"("owner_id" "uuid") RE
         'after_values', case when held.change_kind = 'passage' then null else held.after_values end,
         'created_at', held.created_at) order by held.created_at)
       from public.story_revisions as held where held.user_id = owner_id), '[]'::jsonb),
-    -- Stories staff left out of Discover, shelves and search.
+    -- Stories staff left out of Discover, shelves and search. After a decided case the reason is in the
+    -- statement of reasons, which the export has too, so this one stays empty (S1-E10-31).
     'story_restrictions', coalesce((select jsonb_agg(jsonb_build_object(
-        'story_id', held.story_id, 'reason', held.reason, 'lifted_at', held.lifted_at,
+        'story_id', held.story_id,
+        'reason', case when held.reason like public.case_restriction_reason('%') then null else held.reason end,
+        'lifted_at', held.lifted_at,
         'created_at', held.created_at) order by held.created_at)
       from public.story_restrictions as held where held.user_id = owner_id), '[]'::jsonb),
     -- The public "copies a published work" notes on their stories.
@@ -32292,6 +32310,32 @@ ALTER FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") 
 
 
 COMMENT ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") IS 'True when the request carries the token of the parent''s link that opens this copy (S1-E11-09, STORAGE-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."export_pictures_of"("owner_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', owned.id, 'user_id', owned.user_id, 'bucket', owned.bucket, 'path', owned.path, 'kind', owned.kind,
+      'story_id', owned.story_id, 'chapter_id', owned.chapter_id, 'status', owned.status,
+      'rights_confirmed_at', owned.rights_confirmed_at, 'created_at', owned.created_at,
+      'updated_at', owned.updated_at, 'deleted_at', owned.deleted_at,
+      'uploader_ip_scrambled', case when address.is_kept then owned.uploader_ip_scrambled end,
+      'uploader_ip_period', case when address.is_kept then owned.uploader_ip_period end)
+      order by owned.created_at), '[]'::jsonb)
+  from public.picture_checks as owned
+  cross join lateral (select owned.created_at >= now()
+    - make_interval(days => public.keep_setting('scrambled_ip_keep_days', 30)) as is_kept) as address
+  where owned.user_id = owner_id;
+$$;
+
+
+ALTER FUNCTION "public"."export_pictures_of"("owner_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."export_pictures_of"("owner_id" "uuid") IS 'Internal: the pictures a person uploaded, with the same named fields for each, for their data export (S1-E10-31).';
 
 
 
@@ -32441,14 +32485,17 @@ declare
 begin
   -- Step 1: every included table of data_export_tables(), the person's own rows.
   for entry in select listed.table_name from public.data_export_tables() as listed
-               where listed.is_included order by listed.table_name loop
+               where listed.is_included and listed.table_name <> 'picture_checks'
+               order by listed.table_name loop
     execute format(
       'select coalesce(jsonb_agg(public.export_row_for_owner(to_jsonb(owned)) order by owned.created_at), ''[]''::jsonb)
        from public.%I as owned where owned.user_id = $1', entry.table_name)
       into table_rows using owner_id;
     result := result || jsonb_build_object(entry.table_name, table_rows);
   end loop;
-  -- Step 2: the support tickets, then what staff tables hold about them (QA-7).
+  -- Step 2: their pictures, with the fields listed in export_pictures_of() (S1-E10-31).
+  result := result || jsonb_build_object('picture_checks', public.export_pictures_of(owner_id));
+  -- Step 3: the support tickets, then what staff tables hold about them (QA-7).
   result := result || jsonb_build_object('support_tickets', public.export_support_tickets_of(owner_id));
   return result || jsonb_build_object('held_about_you', public.export_held_about_of(owner_id));
 end;
@@ -95044,6 +95091,10 @@ REVOKE ALL ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."
 
 
 
+REVOKE ALL ON FUNCTION "public"."case_restriction_reason"("case_reference" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cases_by_tier"("window_days" integer) FROM PUBLIC;
 
 
@@ -95172,7 +95223,54 @@ REVOKE ALL ON FUNCTION "public"."chapter_paragraphs"("body" "text") FROM PUBLIC;
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."picture_checks" TO "service_role";
-GRANT SELECT ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("bucket") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("path") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("kind") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("deleted_at") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("chapter_id") ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+GRANT SELECT("rights_confirmed_at") ON TABLE "public"."picture_checks" TO "authenticated";
 
 
 
@@ -96640,6 +96738,10 @@ REVOKE ALL ON FUNCTION "public"."export_library_of"("owner_id" "uuid") FROM PUBL
 REVOKE ALL ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."export_pictures_of"("owner_id" "uuid") FROM PUBLIC;
 
 
 
@@ -102738,7 +102840,46 @@ GRANT UPDATE ON SEQUENCE "public"."appeal_reference_seq" TO "service_role";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."appeals" TO "service_role";
-GRANT SELECT ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("reference") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("statement_id") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("explanation") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("message_to_person") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("decided_at") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."appeals" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."appeals" TO "authenticated";
 
 
 
@@ -103508,7 +103649,30 @@ GRANT SELECT ON TABLE "public"."story_rank_snapshots" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_restrictions" TO "service_role";
-GRANT SELECT ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("lifted_at") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."story_restrictions" TO "authenticated";
 
 
 

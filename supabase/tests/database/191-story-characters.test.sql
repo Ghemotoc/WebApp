@@ -46,6 +46,10 @@ exception when others then
   return sqlstate || coalesce(':' || nullif(error_hint, ''), '');
 end;
 $$;
+-- A picture's staff fields, read with the test's own rights: members and staff read them through functions (S1-E10-31).
+create function pg_temp.case_of(picture_id text) returns uuid language sql security definer as $$
+  select case_id from public.picture_checks where id = picture_id::uuid;
+$$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
 -- Uploads on, the signing secret in Vault, and one chapter to appear in.
@@ -162,8 +166,7 @@ select lives_ok($$ select public.record_picture_check((select body from payloads
 -- The seed story is All ages, so the portrait also waits for a moderator (ADMIN-2e1b), who
 -- approves it on Pictures to check.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
-select public.admin_approve_picture((select case_id from public.picture_checks
-  where id = (select id from named where label = 'portrait')), 'Drawn portrait.');
+select public.admin_approve_picture(pg_temp.case_of((select id from named where label = 'portrait')::text), 'Drawn portrait.');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.story_cast('statia-meteo-seed01') #>> '{characters,0,picture,state}', 'visible',
   'once it passed, it shows on the sheet');

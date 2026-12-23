@@ -15682,6 +15682,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      case_restriction_reason: { Args: { case_reference: string }; Returns: string };
       cases_by_tier: { Args: { window_days: number }; Returns: Json };
       certificate_class_for_teacher: {
         Args: { slug: string };
@@ -17211,6 +17212,7 @@ export type Database = {
       export_held_about_of: { Args: { owner_id: string }; Returns: Json };
       export_library_of: { Args: { owner_id: string }; Returns: Json };
       export_parent_link_open_allowed: { Args: { object_name: string }; Returns: boolean };
+      export_pictures_of: { Args: { owner_id: string }; Returns: Json };
       export_row_for_owner: { Args: { stored_row: Json }; Returns: Json };
       export_staff_open_allowed: { Args: { object_name: string }; Returns: boolean };
       export_staff_upload_allowed: { Args: { object_name: string }; Returns: boolean };
