@@ -3,7 +3,7 @@
  * Who calls it: the Android and iPhone frames, once at start-up:
  *   val backend = GhemotocBackend.connect(BackendConfig.of(url, publicKey))
  * and the view models, which take the repositories they need from it.
- * What it calls next: supabase-kt (Auth and Postgrest) with the JSON settings in DataJson.
+ * What it calls next: supabase-kt (Auth, Postgrest and Storage) with the JSON settings in DataJson.
  *
  * One client for the whole app: it holds the session, refreshes it and stores it on the device.
  * Logging is off, so no email, token or user text reaches a log (CLAUDE.md rule 12).
@@ -15,19 +15,81 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.logging.LogLevel
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.serializer.KotlinXSerializer
+import io.github.jan.supabase.storage.Storage
+
+/** The services the repositories reach, real or stand-ins. */
+internal class BackendServices(
+    val session: SessionRepository,
+    val calls: DatabaseCalls,
+    val auth: AuthCalls,
+    val files: FileAddresses,
+    val connection: ConnectionSource,
+    val leakedHashes: LeakedHashSource,
+    val tables: TableReads,
+    val visitor: VisitorAnswers = VisitorAnswers(),
+    val device: DeviceStore = MemoryDeviceStore(),
+)
 
 /** The repositories every screen reads from, over one Supabase client. */
-class GhemotocBackend private constructor(
-    /** Sign in, sign out and the sign-in state. */
-    val session: SessionRepository,
+class GhemotocBackend private constructor(services: BackendServices) {
+    /** The sign-in state, and signing out. */
+    val session: SessionRepository = services.session
+
+    /** What a visitor answered on age and historical-document questions, while the app runs. */
+    val visitor: VisitorAnswers = services.visitor
+
     /** Database functions, for repositories area builders add. */
-    val calls: DatabaseCalls,
-) {
+    val calls: DatabaseCalls = services.calls
+
+    /** Signing in: password, emailed code, Google and Apple. */
+    val signIn: SignInRepository = SignInRepository(services.auth, calls)
+
+    /** Joining. */
+    val signUp: SignUpRepository =
+        SignUpRepository(services.auth, calls, services.connection, services.leakedHashes)
+
+    /** The rules for joining now, which the Join screen reads first. */
+    val joinRules: JoinRulesRepository = JoinRulesRepository(services.tables, services.connection)
+
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
 
+    /** The files behind the pictures in a chapter. */
+    val pictures: PictureRepository = PictureRepository(services.files)
+
+    /** Covers writers uploaded. */
+    val covers: CoverRepository = CoverRepository(calls, pictures)
+
+    /** The story languages a member reads. */
+    val readingLanguages: ReadingLanguagesRepository = ReadingLanguagesRepository(calls)
+
+    /**
+     * How chapter text looks, shared by the reader and Settings › Reading. Made on first use,
+     * because it follows the sign-in state from then on.
+     */
+    val readingSettings: ReadingSettingsKeeper by lazy {
+        ReadingSettingsKeeper(ReadingSettingsRepository(calls, services.tables), services.device, session)
+    }
+
     /** Reports. */
     val reports: ReportRepository = ReportRepository(calls)
+
+    /** The emergency number and helplines a report shows. */
+    val safetyContacts: SafetyContactRepository = SafetyContactRepository(calls, services.connection)
+
+    /** The member's own names, words and stories. */
+    val myProfile: MyProfileRepository = MyProfileRepository(calls, services.tables)
+
+    /** The member's privacy, message and email settings. */
+    val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls)
+
+    /**
+     * Whether the account is closing, for every screen. Made on first use, because it follows the
+     * sign-in state from then on.
+     */
+    val accountDeletion: AccountDeletionKeeper by lazy {
+        AccountDeletionKeeper(AccountDeletionRepository(calls), session)
+    }
 
     /** Blocks. */
     val blocks: BlockRepository = BlockRepository(calls)
@@ -40,8 +102,22 @@ class GhemotocBackend private constructor(
                 defaultLogLevel = LogLevel.NONE
                 install(Auth)
                 install(Postgrest)
+                install(Storage)
             }
-            return GhemotocBackend(SupabaseSessionRepository(client), SupabaseDatabaseCalls(client))
+            // One set of answers: the reader's questions write it and every database call reads it.
+            val visitor = VisitorAnswers()
+            val services = BackendServices(
+                session = SupabaseSessionRepository(client),
+                calls = SupabaseDatabaseCalls(client, visitor),
+                auth = SupabaseAuthCalls(client),
+                files = SupabaseFileAddresses(client),
+                connection = WebsiteConnectionSource(),
+                leakedHashes = WebsiteLeakedHashSource(),
+                tables = SupabaseTableReads(client),
+                visitor = visitor,
+                device = PhoneDeviceStore(),
+            )
+            return GhemotocBackend(services)
         }
 
         /**
@@ -49,10 +125,26 @@ class GhemotocBackend private constructor(
          * refused: every call answers DataProblem.ServerError, so each screen shows "could not
          * load" instead of the app crashing.
          */
-        fun unavailable(): GhemotocBackend = GhemotocBackend(UnavailableSessionRepository, UnavailableDatabaseCalls)
+        fun unavailable(): GhemotocBackend = forTesting(UnavailableSessionRepository, UnavailableDatabaseCalls)
 
-        /** A backend over test doubles, for previews and tests. */
-        fun forTesting(session: SessionRepository, calls: DatabaseCalls): GhemotocBackend =
-            GhemotocBackend(session, calls)
+        /** A backend over test doubles, for previews and tests; what isn't given can't be reached. */
+        fun forTesting(
+            session: SessionRepository,
+            calls: DatabaseCalls,
+            auth: AuthCalls = UnavailableAuthCalls,
+            files: FileAddresses = UnavailableFileAddresses,
+            tables: TableReads = UnavailableTableReads,
+        ): GhemotocBackend {
+            val services = BackendServices(
+                session = session,
+                calls = calls,
+                auth = auth,
+                files = files,
+                connection = { SignUpConnection() },
+                leakedHashes = { null },
+                tables = tables,
+            )
+            return GhemotocBackend(services)
+        }
     }
 }

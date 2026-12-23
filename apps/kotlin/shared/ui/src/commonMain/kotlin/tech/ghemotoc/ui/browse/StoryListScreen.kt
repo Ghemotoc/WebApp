@@ -1,0 +1,231 @@
+/*
+ * One whole list of stories: Trending, a category, a tag, every classic (APPS-HUB-5; boards A05, A06
+ * and C05).
+ * Who calls it: RouteScreen, for AppRoute.StoryList.
+ * What it calls next: StoryListViewModel; the story page through LocalAppNavigator.
+ */
+package tech.ghemotoc.ui.browse
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.components.PageEdge
+import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.StatusBarStrip
+import tech.ghemotoc.ui.covers.coversForRow
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.discovery__seeAll__clearFilters
+import tech.ghemotoc.ui.resources.discovery__seeAll__empty
+import tech.ghemotoc.ui.resources.discovery__seeAll__nothingMatches
+import tech.ghemotoc.ui.state.CouldNotLoad
+import tech.ghemotoc.ui.state.Listed
+import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.state.MoreFoot
+import tech.ghemotoc.ui.state.PagedLoader
+import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.stories.CoverColumns
+import tech.ghemotoc.ui.stories.CoverGap
+import tech.ghemotoc.ui.stories.ListEmpty
+import tech.ghemotoc.ui.stories.StoryCardAnswer
+import tech.ghemotoc.ui.stories.StoryListControls
+import tech.ghemotoc.ui.stories.StoryListKind
+import tech.ghemotoc.ui.stories.StoryListRepository
+import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.stories.StoryRow
+import tech.ghemotoc.ui.stories.listTitle
+import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.stories.storyCount
+import tech.ghemotoc.ui.stories.storyFactsWithoutWriter
+import tech.ghemotoc.ui.stories.storyGrid
+import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/** Keeps a list, its filters and its pages while a story is open on top. */
+class StoryListViewModel(backend: GhemotocBackend, language: String, first: StoryListRequest) : ViewModel() {
+    private val repository = StoryListRepository(backend.calls, language)
+
+    /** Loads the list a page at a time. */
+    val loader = PagedLoader<StoryListRequest, StoryCardAnswer>(
+        viewModelScope,
+        backend.session.signInState,
+        first,
+        idOf = { it.id },
+    ) { request, isMember, offset ->
+        repository.page(request, isMember, offset).map { Listed(it.total, it.stories) }
+    }
+}
+
+/** What a tap on a list can do. */
+class StoryListActions(
+    val change: (StoryListRequest) -> Unit,
+    val tryAgain: () -> Unit,
+    val more: () -> Unit,
+    val openStory: (storySlug: String) -> Unit,
+)
+
+/**
+ * A list, connected to the database.
+ *
+ * @param kind which list.
+ * @param listKey the category, the tag or the writer, for those lists.
+ * @param onlyIn the one language to list, or null for the list's own rule.
+ */
+@Composable
+fun StoryListScreen(kind: StoryListKind, listKey: String?, onlyIn: String?, modifier: Modifier = Modifier) {
+    val backend = LocalGhemotocBackend.current
+    val navigator = LocalAppNavigator.current
+    val language = interfaceLanguage()
+    val first = StoryListRequest(kind, listKey, language = onlyIn)
+    val loader = viewModel(key = "list-$language-$first") { StoryListViewModel(backend, language, first) }.loader
+    val request by loader.request.collectAsStateWithLifecycle()
+    val state by loader.state.collectAsStateWithLifecycle()
+    val actions = StoryListActions(
+        change = loader::show,
+        tryAgain = loader::tryAgain,
+        more = loader::loadMore,
+        openStory = { navigator.open(AppRoute.Story(it)) },
+    )
+    StoryListPage(request ?: first, state, actions, modifier)
+}
+
+/** The page for a given [state], with no database: what previews and tests draw. */
+@Composable
+fun StoryListPage(
+    request: StoryListRequest,
+    state: ScreenState<Listed<StoryCardAnswer>>,
+    actions: StoryListActions,
+    modifier: Modifier = Modifier,
+) {
+    val listed = (state as? ScreenState.Ready)?.value
+    val title = listTitle(request)
+    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
+        StatusBarStrip()
+        ScreenTopBar(title, subtitle = listed?.let { listSubtitle(request, it) })
+        // Other filters are another list, so it starts at the top.
+        key(request) { StoryListGrid(request, title, state, actions) }
+    }
+}
+
+/** The filters, then the covers in the state they are in. */
+@Composable
+private fun StoryListGrid(
+    request: StoryListRequest,
+    title: String,
+    state: ScreenState<Listed<StoryCardAnswer>>,
+    actions: StoryListActions,
+) {
+    val failedTries = rememberFailedTries(state)
+    val listed = (state as? ScreenState.Ready)?.value
+    val stories = listed?.items.orEmpty()
+    val covers = remember(stories) { coversForRow(stories.map { it.coverSource }) }
+    LazyVerticalGrid(
+        columns = CoverColumns,
+        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+        contentPadding = PaddingValues(horizontal = PageEdge),
+        horizontalArrangement = Arrangement.spacedBy(CoverGap),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        wholeLine("controls") {
+            Column(Modifier.padding(top = 12.dp)) { StoryListControls(request, actions.change) }
+        }
+        when (state) {
+            ScreenState.Loading, ScreenState.Empty -> wholeLine("loading") {
+                LoadingPlaceholder(pageName = title) { CoversSkeleton() }
+            }
+            is ScreenState.Problem -> wholeLine("problem") { CouldNotLoad(state.problem, failedTries, actions.tryAgain) }
+            is ScreenState.Ready -> {
+                if (stories.isEmpty()) wholeLine("none") { NothingListed(request, actions.change) }
+                if (request.kind == StoryListKind.Writer) {
+                    storyRows(stories, actions.openStory)
+                } else {
+                    storyGrid(stories, covers, onOpen = { actions.openStory(it.slug) })
+                }
+                if (state.value.hasMore) wholeLine("more") { MoreFoot(state.value.items.size, state.value.hasMoreFailed, actions.more) }
+            }
+        }
+        wholeLine("foot") { PageFoot() }
+    }
+}
+
+/** "312 stories", and for one writer's list their name before it. */
+@Composable
+private fun listSubtitle(request: StoryListRequest, listed: Listed<StoryCardAnswer>): String {
+    val count = storyCount(listed.total)
+    if (request.kind != StoryListKind.Writer) return count
+    return metaLine(listed.items.firstOrNull()?.writer?.shownName ?: "@${request.key.orEmpty()}", count)
+}
+
+/** One writer's stories as rows; their covers would all name the same writer (board C05). */
+private fun LazyGridScope.storyRows(stories: List<StoryCardAnswer>, onOpen: (String) -> Unit) =
+    items(stories, key = { it.id }, span = { GridItemSpan(maxLineSpan) }) { story ->
+        StoryRow(story, storyFactsWithoutWriter(story), onOpen = { onOpen(story.slug) })
+    }
+
+/** An item as wide as the grid. */
+private fun LazyGridScope.wholeLine(name: String, content: @Composable () -> Unit) =
+    item(key = name, span = { GridItemSpan(maxLineSpan) }) { content() }
+
+/** An empty list; with filters on, the way to take them off. */
+@Composable
+private fun NothingListed(request: StoryListRequest, onChange: (StoryListRequest) -> Unit) {
+    if (!request.isFiltered) {
+        ListEmpty(stringResource(Res.string.discovery__seeAll__empty), line = null) {}
+        return
+    }
+    ListEmpty(stringResource(Res.string.discovery__seeAll__nothingMatches), line = null) {
+        QuietButton(
+            stringResource(Res.string.discovery__seeAll__clearFilters),
+            onClick = { onChange(request.withoutFilters()) },
+        )
+    }
+}
+
+/** Grey covers in two lines of three. */
+@Composable
+private fun ColumnScope.CoversSkeleton() {
+    repeat(2) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(CoverGap)) {
+            repeat(3) {
+                SkeletonBlock(Modifier.weight(1f).aspectRatio(2f / 3f), RoundedCornerShape(GhemotocRadii.cover))
+            }
+        }
+    }
+}

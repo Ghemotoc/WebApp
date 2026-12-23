@@ -20,10 +20,10 @@
 import { movedHelpPageForward } from './guide-forwards.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { withSecurityHeaders } from './security-headers.ts';
+import { cloudflareStartData } from './start-data.ts';
 import { olderAddressForward } from '../src/lib/websitePlace';
 import { parseWebsiteAddress } from './website-head.ts';
 import { websitePageAnswer, type WebsitePagesContext } from './website-head-function.ts';
-import { pageReadLimit } from './page-read.ts';
 
 /**
  * Builds the answer for one address under a language (or an older country address).
@@ -48,15 +48,13 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
   if (forward !== null) return forward;
   // Step 2: a landing page has a link preview of its own (S1-E11-14).
   if (parseLandingAddress(pathname) !== null) {
-    const settings = {
-      supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-      anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-      giveUp: pageReadLimit(),
-    };
-    return handleLandingLink(context.request, {
+    // SPEED-2: the first screen's reads start now and go out with the page.
+    const { settings, intoPage } = cloudflareStartData(context);
+    const answer = handleLandingLink(context.request, {
       fetchIndexHtml,
       findPreview: (slug, language) => fetchLandingPreview(settings, slug, language),
     });
+    return intoPage(answer);
   }
   // Step 3: the home page, help pages and the writing guides get their search and share tags
   // (S1-E11-37; GUIDES-2).

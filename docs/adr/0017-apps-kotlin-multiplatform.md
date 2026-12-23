@@ -16,5 +16,5 @@ March 2027 became the full public launch, with the iPhone, iPad and Android apps
 - The rules about who can see or change what stay in Postgres row-level security, so the apps need no second copy of them; the few rules kept in TypeScript get Kotlin ports tested against shared JSON cases.
 - Two languages to maintain (TypeScript and Kotlin), offset by generating every type, text and colour.
 - CI gains a Kotlin job, and an iOS build on a macOS runner (not required until it is stable).
-- Store accounts are opened in Robert's own name and moved to Ghemotoc AB later; the apps are built unsigned until then.
+- Store accounts are opened in Robert's own name and moved to a company account later, if a company is opened; the apps are built unsigned until then.
 - Stories: APPS-0 to APPS-2f (the conversion), then APPS-3 to APPS-9 (milestone 1), in the doc "Apps: Kotlin Multiplatform or React Native".

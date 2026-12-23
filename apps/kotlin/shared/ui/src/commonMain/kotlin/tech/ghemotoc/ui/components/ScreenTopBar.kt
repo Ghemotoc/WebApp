@@ -1,0 +1,100 @@
+/*
+ * The bar at the top of a pushed screen: Back, the title and the screen's buttons (APPS-HUB-2; the
+ * canvas's .tb bar, boards B01 and B26b).
+ * Who calls it: the story screens, and later every screen opened on top of a tab.
+ * What it calls next: LocalAppNavigator for Back; on iPhone Apple's bar has Back already.
+ */
+package tech.ghemotoc.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appStory__back
+import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/**
+ * The bar.
+ *
+ * @param title the screen's name, or null when the page below starts with it.
+ * @param subtitle a small line under the title, such as the story it belongs to.
+ * @param background the bar's colour; the lilac of the status bar (white on a wide one) unless the
+ *   page has its own.
+ * @param buttons icon buttons at the end of the bar.
+ */
+@Composable
+fun ScreenTopBar(
+    title: String? = null,
+    subtitle: String? = null,
+    background: Color = plainBarColour(),
+    buttons: @Composable RowScope.() -> Unit = {},
+) {
+    val drawsBack = LocalDrawsBackButton.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(background)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (drawsBack) {
+            val navigator = LocalAppNavigator.current
+            BarButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
+        }
+        // With no Back button in front, the title starts on the page's own margin.
+        Column(Modifier.weight(1f).padding(start = if (drawsBack) 4.dp else 12.dp, top = 8.dp, bottom = 8.dp)) {
+            if (title != null) BarTitle(title, subtitle)
+        }
+        buttons()
+    }
+}
+
+/** The title and the line under it; both wrap at large text instead of being cut. */
+@Composable
+private fun BarTitle(title: String, subtitle: String?) {
+    Text(
+        title,
+        modifier = Modifier.semantics { heading() },
+        style = MaterialTheme.typography.titleLarge,
+        color = GhemotocTokens.colors.heading,
+    )
+    if (subtitle != null) {
+        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+    }
+}
+
+/** One icon button of the bar, 48 dp, named for screen readers. */
+@Composable
+fun BarButton(icon: ImageVector, spokenName: String, onClick: () -> Unit, tint: Color = GhemotocTokens.colors.onCard) {
+    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
+        Icon(icon, contentDescription = spokenName, modifier = Modifier.size(24.dp), tint = tint)
+    }
+}

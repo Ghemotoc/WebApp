@@ -5,7 +5,8 @@
  * which runs `npm run build` and publishes the `dist` folder (decided 17 Oct 2026, 12:57).
  * What it does next: compiles src/main.tsx and everything it imports into dist/, fills the page
  * title in index.html from src/config/brand.ts, adds a preload link for the Supabase library, writes dist/_headers (server/security-headers.ts,
- * QA-1c), shrinks dist/theme-init.js (CONTRAST-1), and serves our Cloudflare Pages Functions
+ * QA-1c), writes dist/start-files.js (the first page's own files; server/start-files.ts, SPEED-2)
+ * and shrinks dist/theme-init.js (CONTRAST-1), and serves our Cloudflare Pages Functions
  * (functions/) during development and preview (server/pages-functions-plugin.ts, S1-E2-01). Drops the
  * Noto story fonts' Latin copies from the stylesheet (server/script-font-faces.ts, FONTS-SCRIPTS).
  */
@@ -19,8 +20,10 @@ import { loadEnv, minifySync, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 import { pagesFunctionsPlugin } from './server/pages-functions-plugin.ts';
+import { entryPreloadsPlugin } from './server/entry-preloads.ts';
 import { dropRedundantStoryFaces } from './server/script-font-faces.ts';
 import { cloudflareHeadersFile, securityHeaders } from './server/security-headers.ts';
+import { startFilesPlugin } from './server/start-files.ts';
 import { readBrand } from './src/config/brand.ts';
 
 /**
@@ -91,6 +94,32 @@ function preloadSupabasePlugin(): Plugin {
 }
 
 /**
+ * A small Vite plugin that opens the connection to the database while the first files download
+ * (SPEED-2): finding the address and agreeing on encryption takes about 0.1 to 0.3 seconds, and the
+ * first read used to wait for it.
+ *
+ * @param supabaseUrl - VITE_SUPABASE_URL for this build
+ * @returns the plugin for Vite's plugin list
+ */
+function preconnectDatabasePlugin(supabaseUrl: string): Plugin {
+  return {
+    name: 'preconnect-database',
+    apply: 'build',
+    // A build without the database's address (a preview without its settings) gets no link.
+    transformIndexHtml: () =>
+      supabaseUrl === ''
+        ? []
+        : [
+            {
+              tag: 'link',
+              attrs: { rel: 'preconnect', crossorigin: true, href: new URL(supabaseUrl).origin },
+              injectTo: 'head-prepend',
+            },
+          ],
+  };
+}
+
+/**
  * A small Vite plugin for the security headers (QA-1c, finding X1): it writes dist/_headers, which
  * Cloudflare Pages sends with every page, and sends the same headers from `vite preview`, so the
  * end-to-end tests (which run against the preview) catch anything the policy would block.
@@ -155,6 +184,37 @@ function shrinkThemeInitPlugin(): Plugin {
   };
 }
 
+/**
+ * Lets the grey start-up page draw at once (SPEED-2; Robert, 22 Dec 2026: "The site is very slow").
+ * index.html's placeholder carries its own style so that it can show on the very first paint, but
+ * a style sheet in the <head> holds back every paint until it has downloaded. So the built page
+ * asks for the style sheet in the <head> (a preload, so it arrives just as early) and applies it
+ * at the end of <body>, after the placeholder. The app still never draws unstyled: the browser
+ * runs no module script while a style sheet before it is loading.
+ *
+ * @returns the plugin; build only
+ */
+function styleSheetAfterPlaceholderPlugin(): Plugin {
+  return {
+    name: 'style-sheet-after-placeholder',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html) => {
+        // Step 1: the app's one style sheet, as Vite writes it into the head.
+        const [link, address] =
+          /<link rel="stylesheet" crossorigin href="([^"]+)">/.exec(html) ?? [];
+        if (link === undefined || address === undefined) {
+          throw new Error('The built index.html has no style sheet link to move.');
+        }
+        // Step 2: a preload in its place, and the style sheet itself after the placeholder.
+        const preload = `<link rel="preload" as="style" crossorigin href="${address}">`;
+        return html.replace(link, preload).replace('</body>', `  ${link}\n  </body>`);
+      },
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // Read the VITE_ variables for this mode (from .env files and the shell), as the app will see them.
   const environment = loadEnv(mode, process.cwd(), 'VITE_');
@@ -170,9 +230,16 @@ export default defineConfig(({ mode }) => {
       brandTitlePlugin(brand.productName),
       // Starts the Supabase library's download with the first scripts (the reader speed fix).
       preloadSupabasePlugin(),
+      // The grey start-up page draws before the style sheet has arrived (SPEED-2).
+      styleSheetAfterPlaceholderPlugin(),
+      preconnectDatabasePlugin(environment.VITE_SUPABASE_URL ?? ''),
       // Before the functions plugin, so its answers (the /s/ link previews) get the headers too.
       securityHeadersPlugin(environment.VITE_SUPABASE_URL ?? ''),
       pagesFunctionsPlugin(),
+      // Tells the browser at once which files the first page needs (SPEED-2).
+      startFilesPlugin(),
+      // Leaves the files every page already has out of each page's own list (SPEED-3).
+      entryPreloadsPlugin(),
       shrinkThemeInitPlugin(),
     ],
     // The Noto story fonts keep only their own script's faces; Literata draws the Latin letters

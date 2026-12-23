@@ -16,7 +16,7 @@
  * About us page's nine sections (about/AboutBlockView.tsx, a lazy chunk).
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
-import { lazy, Suspense, type ReactNode } from 'react';
+import { lazy, type ReactNode } from 'react';
 
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { formatCalendarDate } from '@/lib/local-time';
@@ -208,14 +208,9 @@ function familyBlockView(props: LandingBlockViewProps): ReactNode {
   if (isSignatureKind(block.kind)) {
     return <SignatureBlockView block={block} language={language} isPreview={props.isPreview} />;
   }
-  // The About us page's own sections (ABOUT-3) live in about/; nothing shows while they load.
-  if (isAboutKind(block.kind)) {
-    return (
-      <Suspense fallback={null}>
-        <AboutBlockView block={block} language={language} />
-      </Suspense>
-    );
-  }
+  // The About us page's own sections (ABOUT-3) live in about/. While they load, the whole page
+  // waits in LandingPageView's one waiting place, so no block shows first and then jumps (SPEED-2).
+  if (isAboutKind(block.kind)) return <AboutBlockView block={block} language={language} />;
   return null;
 }
 

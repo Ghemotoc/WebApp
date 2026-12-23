@@ -1,0 +1,178 @@
+/*
+ * One picture inside a chapter (APPS-PIC-1; the website's
+ * src/features/pictures/components/ChapterPicture.tsx, story S1-E3-09).
+ * Who calls it: the reader, where the chapter's text holds `![alt](picture:<ID>)`, with that ID's
+ * entry in ChapterAnswer.pictures. pictureIdFromAddress() in :shared:core reads the ID.
+ * What it calls next: PictureRepository for the file's address and LoadedPicture for the file.
+ */
+package tech.ghemotoc.ui.pictures
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.api.PictureStateAnswer
+import tech.ghemotoc.data.PictureView
+import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appStates__pictureNotLoaded
+import tech.ghemotoc.ui.resources.appStates__tryAgain
+import tech.ghemotoc.ui.resources.common__actions__report
+import tech.ghemotoc.ui.resources.common__pictures__chapter__beingChecked
+import tech.ghemotoc.ui.resources.common__pictures__chapter__beingCheckedNote
+import tech.ghemotoc.ui.resources.common__pictures__chapter__figureLabel
+import tech.ghemotoc.ui.resources.common__pictures__chapter__removed
+import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/** The height a box keeps before its picture is there, the website's min-h-40. */
+private val BOX_HEIGHT = 160.dp
+
+/**
+ * The picture, or the box that stands in its place.
+ *
+ * @param picture its entry in ChapterAnswer.pictures; null when the answer left it out.
+ * @param alt the writer's alt text.
+ * @param onReport opens the report sheet for it (CLAUDE.md rule 6). Null only in a writer's own
+ *   preview, where there is nothing to report. It is offered only under a picture that shows.
+ */
+@Composable
+fun ChapterPicture(
+    picture: PictureStateAnswer?,
+    alt: String,
+    onReport: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    val pictures = LocalGhemotocBackend.current.pictures
+    // Try again counts up: a new count asks for the address and downloads the file afresh.
+    var tries by remember(picture) { mutableIntStateOf(0) }
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        key(picture, tries) {
+            when (val answer = rememberPictureAnswer(picture to tries) { pictures.view(picture) }) {
+                PictureAnswer.Asking -> LoadingBox()
+                PictureAnswer.Failed -> NotLoadedBox(alt, onTryAgain = { tries += 1 })
+                is PictureAnswer.Known -> KnownPicture(answer.view, alt, onReport, onTryAgain = { tries += 1 })
+            }
+        }
+    }
+}
+
+/** What the database said about the picture. */
+@Composable
+private fun KnownPicture(view: PictureView?, alt: String, onReport: (() -> Unit)?, onTryAgain: () -> Unit) {
+    when (view) {
+        is PictureView.Shown -> ShownPicture(view, alt, onReport, onTryAgain)
+        PictureView.Removed -> WordsBox(stringResource(Res.string.common__pictures__chapter__removed))
+        PictureView.BeingChecked, null -> WordsBox(
+            title = stringResource(Res.string.common__pictures__chapter__beingChecked),
+            note = stringResource(Res.string.common__pictures__chapter__beingCheckedNote),
+        )
+    }
+}
+
+/** The picture with Report under it. */
+@Composable
+private fun ShownPicture(
+    view: PictureView.Shown,
+    alt: String,
+    onReport: (() -> Unit)?,
+    onTryAgain: () -> Unit,
+) {
+    var size by remember { mutableStateOf<Size?>(null) }
+    var hasFailed by remember { mutableStateOf(false) }
+    if (hasFailed) {
+        NotLoadedBox(alt, onTryAgain)
+        return
+    }
+    val colors = GhemotocTokens.colors
+    val shape = RoundedCornerShape(GhemotocRadii.card)
+    // A quiet box holds the place until the picture is there, so the text jumps once at most.
+    val place = if (size == null) Modifier.heightIn(min = BOX_HEIGHT).background(colors.skeleton, shape) else Modifier
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        LoadedPicture(
+            picture = view,
+            description = alt,
+            contentScale = ContentScale.FillWidth,
+            onLoaded = { size = it },
+            // A repeat that fails keeps the picture that is already there.
+            onFailed = { if (size == null) hasFailed = true },
+            modifier = Modifier.widthIn(max = widestFor(size)).fillMaxWidth().then(place).clip(shape),
+        )
+        if (onReport != null && size != null) {
+            LinkButton(stringResource(Res.string.common__actions__report), onReport, Modifier.align(Alignment.End))
+        }
+    }
+}
+
+/** A picture fills the line but never grows past its own size, one dp a pixel, as on the website. */
+fun widestFor(size: Size?): Dp =
+    if (size == null || !size.isSpecified || size.width <= 0f) Dp.Infinity else size.width.dp
+
+/** The place of a picture that is on its way. */
+@Composable
+private fun LoadingBox() {
+    val label = stringResource(Res.string.common__pictures__chapter__figureLabel)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = BOX_HEIGHT)
+            .background(GhemotocTokens.colors.skeleton, RoundedCornerShape(GhemotocRadii.card))
+            .semantics { contentDescription = label },
+    )
+}
+
+/** The picture didn't arrive: its alt text still says what it shows. */
+@Composable
+private fun NotLoadedBox(alt: String, onTryAgain: () -> Unit) {
+    WordsBox(stringResource(Res.string.appStates__pictureNotLoaded), alt) {
+        LinkButton(stringResource(Res.string.appStates__tryAgain), onTryAgain)
+    }
+}
+
+/** A quiet box with a line, a note under it and maybe a button. */
+@Composable
+private fun WordsBox(title: String, note: String? = null, button: (@Composable () -> Unit)? = null) {
+    val colors = GhemotocTokens.colors
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = BOX_HEIGHT)
+            .background(colors.surface, RoundedCornerShape(GhemotocRadii.card))
+            .padding(horizontal = 24.dp, vertical = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(title, style = MaterialTheme.typography.labelLarge, color = colors.heading, textAlign = TextAlign.Center)
+        if (!note.isNullOrBlank()) {
+            Text(note, style = MaterialTheme.typography.bodyMedium, color = colors.meta, textAlign = TextAlign.Center)
+        }
+        if (button != null) button()
+    }
+}

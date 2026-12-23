@@ -6,7 +6,8 @@
  * button) are their own files, fetched only when the reader nears them, so the reader stays
  * inside its 40 KB script budget (e2e/reader-performance.spec.ts, S1-E4-01b). A browser without
  * IntersectionObserver gets them at once.
- * Who calls it: ChapterComments and ShareButtonWhenNear.
+ * Who calls it: ChapterComments, ShareButtonWhenNear and the home page's try-it editor
+ * (LandingWriteSketch, SPEED-2).
  */
 import { useEffect, useState, type RefObject } from 'react';
 

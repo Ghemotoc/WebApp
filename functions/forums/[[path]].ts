@@ -17,6 +17,7 @@ import { fetchSpaceHead, handleSpacePage } from '../../server/space-head';
 import { withPageSearchOverride } from '../../server/page-search-override';
 import { withSecurityHeaders } from '../../server/security-headers';
 import { pageReadLimit } from '../../server/page-read';
+import { cloudflareStartData } from '../../server/start-data';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -42,16 +43,11 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     context.env.ASSETS.fetch(new Request(new URL('/', context.request.url)));
   // Step 1: the forums' list has search and share tags of its own (SEO-FIX-2).
   if (parseAppPageAddress(new URL(context.request.url).pathname) !== null) {
+    // SPEED-2: the first screen's reads start now and go out with the page.
+    const { settings, intoPage } = cloudflareStartData(context);
     // SEO-META-1: staff's own search words over the automatic ones, read at the same time.
-    const listAnswer = await withPageSearchOverride(
-      context.request,
-      {
-        supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-        anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-        giveUp: pageReadLimit(),
-      },
-      handleAppPage(context.request, { fetchIndexHtml }),
-    );
+    const page = handleAppPage(context.request, { fetchIndexHtml });
+    const listAnswer = await intoPage(withPageSearchOverride(context.request, settings, page));
     return withSecurityHeaders(listAnswer, context.env.VITE_SUPABASE_URL ?? '');
   }
   // Step 2: a space's page or thread, noindex unless the space is fully public (GROWTH-4).

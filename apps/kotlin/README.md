@@ -8,7 +8,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
 | `shared/data/` | The data layer (APPS-3): `GhemotocBackend` (one Supabase client), the repositories, `ScreenState` and the view models | APPS Core |
-| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`); the shared Loading and Could not load states in `state/` (`ScreenStateContent()`, `LoadingPlaceholder()`, `SkeletonBlock()`, `CouldNotLoad()`) | area builders |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`); the shared Loading and Could not load states in `state/` (`ScreenStateContent()`, `LoadingPlaceholder()`, `SkeletonBlock()`, `CouldNotLoad()`); Home in `home/`, story covers in `covers/`, story rows, shelves and lists in `stories/`, Search in `search/`, Browse and Classics in `browse/`, a writer's page and public bookshelves in `writer/` and shared pieces in `components/` (APPS-HUB-1) | area builders |
 | `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`; bottom bar clear of the camera cut-out sideways; a double tap opens a screen once; no Google backup or phone-to-phone copy of app data, `res/xml/data_extraction_rules.xml`) | APPS Android |
 | `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s; `Shell/AppDatabase.swift` builds the one `GhemotocBackend` at launch (APPS-IOS-8) | APPS Apple |
 
@@ -28,7 +28,7 @@ with APPS-2 and the builders.
 
 - `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
 - `./gradlew :shared:data:jvmTest` runs the data layer's tests (no network: a fake stands in for the database).
-- `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests.
+- `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests and the shared screens' rules (covers, Home).
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
 
@@ -58,8 +58,10 @@ website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emb
   tokens Material has no role for are `GhemotocTokens.colors.<name>`.
 - `GhemotocTypeScale` (APPS-2g): every website `type-*` style in sp, so text follows the phone's
   text size setting; `GhemotocTypography.kt` maps them to Material roles. Use
-  `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size. Fonts
-  are the system serif and sans until Literata and Inter are bundled.
+  `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size.
+- Fonts (APPS-2h, hand-written `GhemotocFonts.kt`): Literata, Inter, Funnel Display, Playwrite Cuba,
+  OpenDyslexic and Atkinson Hyperlegible (the last two only for chapter text) are bundled in `composeResources/font`, with their licences in `composeResources/files/font-licences`.
+  Text styles pick them on their own; a cover title reads `GhemotocTokens.fonts.<name>`.
 - The app name under the icon, from `brand.ts`: Android `@string/ghemotoc_app_name`
   (`values/ghemotoc_brand.xml`), iPhone `APP_DISPLAY_NAME` (`Configuration/Brand.xcconfig`).
 - `GhemotocRadii` (corners in dp) and `GhemotocIcons` (one ImageVector per website icon, such as
@@ -104,13 +106,18 @@ fails when they drift.
 `npm run apps:api` writes `shared/core/.../tech/ghemotoc/core/api/` from the zod schemas in
 `src/schemas/` that `contracts/app-api-allowlist.json` names: the bodies and answers of the
 website's `/api` calls (contact, embeds, picture check, age check) and the JSON kept in the
-database (a story's cover and settings, an avatar recipe, a play's cast). It also writes each one
-as JSON Schema in `contracts/api-schemas/`.
+database (a story's cover and settings, an avatar recipe, a play's cast, a recipe's fields) and,
+since APPS-3b, the answers of `get_story_page()` and `get_chapter()` (`ReadingAnswersApi.kt`, from
+`src/schemas/readingAnswers.ts`). `StoryRepository` returns them typed: `storyPage()` gives a
+`StoryPageAnswer`, `chapter()` a `ChapterReading` (`Open` or `NotTranslatedYet`), and
+`ChapterAnswer.readLayoutFields()` a recipe's or how-to's fields. It also writes each one as JSON Schema in `contracts/api-schemas/`.
 
 - One `<File>Api.kt` per schema file, such as `ContactApi.kt`, with one class per schema, such as
   `ContactRequest`. Property names are the JSON names; a field that takes a few values is a
   nested enum (`ContactRequest.Topic.BUG_REPORT`).
 - A choice of shapes is a sealed interface told apart by its `kind`, such as `StoryCover.Drawn`.
+- A choice of shapes no field tells apart (a recipe's heading row or ingredient row) is one class
+  whose missing fields are null.
 - A field that must hold one value (an avatar's `style`) is filled in and always sent; a field
   with a default may be left out; an optional field is null and left out.
 - Lengths, patterns and ranges are in each class's doc comment (`@property title at most 200
@@ -168,7 +175,7 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   (plain http only for the local database).
 - A repository calls a database function through `DatabaseCalls` with its generated `…Rpc` object and
   returns `DataResult`: `Success(value)` or `Failure(DataProblem)`, where the problem is one of Offline,
-  SignedOut, NotAllowed, NotFound, Refused, TooMany, ServerError or Unknown. It never throws.
+  SignedOut, NotAllowed, NotFound, Refused, TooMany, Paused, ServerError or Unknown. It never throws.
 - Screens reach the backend through `LocalGhemotocBackend` (`shared/ui/.../data/`), which each frame provides once
   around its screens, as it does `LocalAppNavigator`. A build without database settings (or with refused ones)
   provides `GhemotocBackend.unavailable()`: every call answers ServerError, so screens show "could not load".
@@ -180,9 +187,22 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   readers); Problem is `CouldNotLoad()` in place of the failed part (board X40: Try again where it
   can help, Report a bug from the third failed try); the screen supplies Empty and Ready. The rules
   are in `ScreenStateRules.kt`, tested in `androidApp/src/test/.../state/`.
-- Ready today: `session` (sign in with email and password, sign out, the sign-in state), `stories`
-  (story page, chapter), `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
+- Ready today: `session` (the sign-in state, sign out), `signIn` and `signUp` (below), `stories`
+  (story page, chapter), `covers` (a signed address for an uploaded cover, good for 30 minutes),
+  `readingLanguages`, `reports` (`report_item`), `safetyContacts` (the emergency lines above a report's reasons) and `blocks` (`set_block`). Add a repository next to
   them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
+- Signing in (APPS-3c): `signIn.withPassword()`, `sendCode()` then `withCode()`, `sendResetLink()` (the
+  new password is set on the website) and `withCompany()` with the token from Google's or Apple's own
+  sheet, which each frame opens. Every one ends in a `SignInResult`; draw words for each. Wrong tries
+  count together with the website's. `NeedsToJoin` opens Join, then `signUp.finishWithCompany()`.
+- Staff never use an app (APPS-2f): every sign-in asks `my_app_access()` and signs a staff account out
+  (`SignInResult.WebsiteOnly`). Each frame also calls `signIn.checkAccess()` at start with a saved
+  session; offline changes nothing.
+- Joining (APPS-3c): `signUp.withPassword()` or `withCode()` with `JoinAnswers`. The country comes signed
+  from the website's `/api/signup-context`, never from the phone. The rules are the database's.
+  `withPassword()` first checks for a leaked password as the website does (APPS-3e, `PasswordLeak.kt`):
+  only 5 characters of the password's hash leave the phone, and `JoinResult.LeakedPassword` asks for
+  another password. The website's Join form uses a password and an emailed link, so follow that.
 - iPhone (APPS-IOS-8): `iosApp/Configuration/Config.xcconfig` has `DATABASE_HOST` (the host without
   `https://`, because `//` starts an xcconfig comment) and `DATABASE_PUBLIC_KEY`, both empty in the repository.
   Copy `Database.example.xcconfig` to `Database.xcconfig` (git-ignored) to fill them in. At launch

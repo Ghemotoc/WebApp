@@ -7,11 +7,10 @@
  * them too. Who calls it: every component in this folder, through useAdsTranslation().
  */
 import { createNamespaceTranslations } from '@/lib/namespace-translations';
-import romanianAds from '@/locales/ro/ads.json';
 
-// The English text is left out here: the chapter reader shows this namespace, so its English
-// loads with the rest of the English text (readerFeatureNamespaces in src/lib/i18n-loading.ts).
-const adsTranslations = createNamespaceTranslations('ads', romanianAds);
+// No text is given here: the chapter reader shows this namespace, so its text loads with the rest
+// of the reader's language (firstTextNamespaces in src/lib/i18n-loading.ts; SPEED-3).
+const adsTranslations = createNamespaceTranslations('ads');
 
 /**
  * Registers the texts once; calling it again does nothing.

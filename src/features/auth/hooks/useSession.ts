@@ -13,7 +13,7 @@
 import { useEffect, useState } from 'react';
 
 import { getSupabaseClient } from '@/lib/supabase';
-import { storedSessionUserId } from '@/lib/storedSessionUser';
+import { isSurelySignedOut, storedSessionUserId } from '@/lib/storedSessionUser';
 
 /** What the hook answers. */
 export interface SessionState {
@@ -25,14 +25,15 @@ export interface SessionState {
 
 /**
  * The state before Supabase's first event: the stored session's user when there is one (reader
- * speed, src/lib/storedSessionUser.ts), otherwise "not known yet". With nothing stored it still
- * waits, because a sign-in link that has just opened the page brings its session in the address.
+ * speed, src/lib/storedSessionUser.ts), or "signed out" when nothing is stored (SPEED-2). It is
+ * "not known yet" only when a sign-in link that has just opened the page brings its session in the
+ * address, or when the browser blocks storage.
  *
  * @returns the first state
  */
 function firstSessionGuess(): SessionState {
   const userId = storedSessionUserId();
-  return userId === null ? { userId: null, isKnown: false } : { userId, isKnown: true };
+  return { userId, isKnown: userId !== null || isSurelySignedOut() };
 }
 
 /**

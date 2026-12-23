@@ -38,8 +38,8 @@ export function pageReadLimit(): AbortSignal {
 /**
  * Sends one database read for a page a visitor is waiting for.
  *
- * @param settings - the database settings, with the page's waiting time; a host that set none
- *   (local development, the unit tests) gives each read a time of its own
+ * @param settings - the database settings, with the page's waiting time and the fetch it shares; a
+ *   host that set no time (the unit tests) gives each read a time of its own
  * @param address - the database's REST address
  * @param options - the request's method, headers and body, as fetch takes them
  * @returns the database's answer
@@ -47,12 +47,13 @@ export function pageReadLimit(): AbortSignal {
  *   throws too once the time is up. Every page handler catches it.
  */
 export function readForPage(
-  settings: Pick<DatabaseSettings, 'giveUp'>,
+  settings: Pick<DatabaseSettings, 'giveUp' | 'fetch'>,
   address: string,
   options: RequestInit = {},
 ): Promise<Response> {
   const signal = settings.giveUp ?? pageReadLimit();
-  return fetch(address, { ...options, signal });
+  // The page's shared fetch, when its first screen asks the same questions (start-data.ts, SPEED-2).
+  return (settings.fetch ?? fetch)(address, { ...options, signal });
 }
 
 /**

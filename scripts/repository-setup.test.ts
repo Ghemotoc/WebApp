@@ -2,7 +2,7 @@
  * Checks the repository settings that hosting and CI depend on (story S1-E1-01).
  * Each test names the decision it protects, so a change that breaks one is easy to trace.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
@@ -64,6 +64,14 @@ describe('repository setup', () => {
     // address above it (such as /about, bundle ABOUT-1) still works, and every other address
     // still reaches the app.
     expect(rules.at(-1)).toBe('/* /index.html 200');
+  });
+
+  it('answers 404 for a missing script or style, never the app’s own page (S1-E1-12)', () => {
+    // Cloudflare Pages uses the nearest 404.html: this one covers only /assets/, whose files
+    // browsers keep for a year. Cloudflare sends every 404 with "no-store".
+    expect(readRepositoryFile('public/assets/404.html')).toContain('<title>404</title>');
+    // One at the top would answer 404 for every address of the app, such as /library.
+    expect(existsSync(new URL('../public/404.html', import.meta.url))).toBe(false);
   });
 
   it('has no GitHub Actions job that deploys staging or pushes migrations (Cloudflare and Supabase integrations do that)', () => {

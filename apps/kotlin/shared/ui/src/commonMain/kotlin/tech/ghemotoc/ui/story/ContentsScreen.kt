@@ -1,0 +1,84 @@
+/*
+ * A story's contents: every chapter, opening at the one being read (APPS-HUB-2; board B22).
+ * Who calls it: RouteScreen, for AppRoute.StoryContents.
+ * What it calls next: StoryFrame for the story; the reader through a row.
+ */
+package tech.ghemotoc.ui.story
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.PageSection
+import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.reading__contents__title
+import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/** How many grey rows fill a phone. */
+private const val SKELETON_ROWS = 6
+
+/** Contents, with the story's title under its own. */
+@Composable
+fun ContentsScreen(storySlug: String, modifier: Modifier = Modifier) {
+    val title = stringResource(Res.string.reading__contents__title)
+    StoryFrame(
+        storySlug,
+        modifier,
+        bar = { content, _ -> ScreenTopBar(title, subtitle = content?.story?.title) },
+        loading = {
+            LoadingPlaceholder(pageName = title) {
+                repeat(SKELETON_ROWS) { SkeletonBlock(Modifier.fillMaxWidth().padding(top = 16.dp).height(48.dp)) }
+            }
+        },
+        page = { content, actions -> ContentsPage(content, onOpen = actions.openChapter) },
+    )
+}
+
+/**
+ * Where the list opens: the row before the chapter being read, so the reader sees what came just
+ * before it; the top for a story they haven't started.
+ *
+ * @return an index in the list, whose first item is the line of facts.
+ */
+fun firstRowFor(content: StoryPageContent): Int {
+    val current = content.story.chapters.indexOfFirst { it.code == content.currentChapterCode }
+    return current.coerceAtLeast(0)
+}
+
+/** The facts, then every chapter in reading order. */
+@Composable
+internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: String) -> Unit) {
+    val story = content.story
+    val list = rememberLazyListState(initialFirstVisibleItemIndex = firstRowFor(content))
+    LazyColumn(Modifier.fillMaxSize(), state = list) {
+        item(key = "facts") {
+            PageSection {
+                Text(
+                    metaLine(chapterCountLine(story), wordCountLine(story), stringResource(statusName(story.completionStatus))),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = GhemotocTokens.colors.meta,
+                )
+            }
+        }
+        items(story.chapters, key = { it.code }) { chapter ->
+            PageSection(top = 0) {
+                ChapterRow(chapter, story, chapter.code == content.currentChapterCode, onOpen = { onOpen(chapter.code) })
+            }
+        }
+        item(key = "foot") { PageFoot() }
+    }
+}

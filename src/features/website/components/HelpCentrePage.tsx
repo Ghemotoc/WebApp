@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { SearchInput } from '@/components/ui/SearchInput';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 import {
@@ -116,6 +117,7 @@ export function HelpCentrePage() {
   // Step 1: narrow both lists to what matches the search (everything while it is blank).
   const shownPages = matchingHelpPages(helpPages, query);
   const shownQuestions = matchingQuestions(helpQuestions, query);
+  const isWaiting = [pages, questions].some((list) => !list.isLoaded && !list.readFailed);
   const isSearching = query.trim() !== '';
   const matchCount = shownPages.length + shownQuestions.length;
   return (
@@ -134,14 +136,21 @@ export function HelpCentrePage() {
         >
           {isSearching ? t('website.help.searchResults', { count: matchCount }) : ''}
         </p>
-        <HelpTopicTiles pages={shownPages} />
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_400px]">
-          <PopularQuestions questions={shownQuestions} />
-          <div className="flex min-w-0 flex-col gap-6">
-            <HelpStillStuck />
-            <HelpPlansBox />
-          </div>
-        </div>
+        {/* Grey blocks until both lists are in, so the page is drawn once and stays still (SPEED-2). */}
+        {isWaiting ? (
+          <PagePlaceholder />
+        ) : (
+          <>
+            <HelpTopicTiles pages={shownPages} />
+            <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_400px]">
+              <PopularQuestions questions={shownQuestions} />
+              <div className="flex min-w-0 flex-col gap-6">
+                <HelpStillStuck />
+                <HelpPlansBox />
+              </div>
+            </div>
+          </>
+        )}
       </PageContainer>
     </>
   );

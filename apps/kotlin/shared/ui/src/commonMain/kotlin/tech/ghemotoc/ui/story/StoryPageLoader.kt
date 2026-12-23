@@ -1,0 +1,121 @@
+/*
+ * Loads a story and does what the reader asks on its page (APPS-HUB-2).
+ * Who calls it: StoryScreenViewModel, one per screen, so leaving the screen stops the calls.
+ * What it calls next: PageLoader for loading, StoryPageRepository for the calls.
+ */
+package tech.ghemotoc.ui.story
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import tech.ghemotoc.core.database.LibraryShelf
+import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.state.PageLoader
+
+/** Something that didn't work, said in one line at the foot of the page. */
+enum class StoryNotice { ShelfNotSaved, FollowNotSaved, FollowNotAllowed }
+
+/** Where the answer to the question in front of a work has got to. */
+enum class GateStep { Asking, Saving, Failed }
+
+/**
+ * One story's page.
+ *
+ * @param scope runs the calls.
+ * @param signInState from SessionRepository.
+ * @param storySlug the story's address.
+ */
+class StoryPageLoader(
+    private val scope: CoroutineScope,
+    signInState: Flow<SignInState>,
+    private val repository: StoryPageRepository,
+    private val storySlug: String,
+) {
+    /** The page's loading rules and state. */
+    val loader = PageLoader(scope, signInState) { isMember -> repository.page(storySlug, isMember) }
+
+    private val currentNotice = MutableStateFlow<StoryNotice?>(null)
+    private val currentGateStep = MutableStateFlow(GateStep.Asking)
+    private var isSaving = false
+
+    /** The line to show, or null. */
+    val notice: StateFlow<StoryNotice?> = currentNotice.asStateFlow()
+
+    /** How far the reader's answer has got. */
+    val gateStep: StateFlow<GateStep> = currentGateStep.asStateFlow()
+
+    /** The line was shown. */
+    fun noticeShown() {
+        currentNotice.value = null
+    }
+
+    /** Puts the story on [shelf], or takes it off the library with null. */
+    fun pickShelf(shelf: LibraryShelf?) = save {
+        when (val answer = repository.setShelf(storySlug, shelf)) {
+            is DataResult.Failure -> currentNotice.value = StoryNotice.ShelfNotSaved
+            is DataResult.Success -> loader.change { page ->
+                page.copy(library = (page.library ?: StoryLibrary()).copy(shelf = answer.value))
+            }
+        }
+    }
+
+    /** Follows the story, or stops following it. */
+    fun follow(shouldFollow: Boolean) = save {
+        when (val answer = repository.setFollow(storySlug, shouldFollow)) {
+            is DataResult.Success -> loader.change { it.copy(follow = answer.value) }
+            is DataResult.Failure -> {
+                val isRefused = answer.problem == DataProblem.NotAllowed
+                currentNotice.value = if (isRefused) StoryNotice.FollowNotAllowed else StoryNotice.FollowNotSaved
+            }
+        }
+    }
+
+    /** Runs one change at a time, so a double tap saves once. */
+    private fun save(change: suspend () -> Unit) {
+        if (isSaving) return
+        isSaving = true
+        scope.launch {
+            change()
+            isSaving = false
+        }
+    }
+
+    /**
+     * The reader answered the question in front of the work.
+     *
+     * @param acceptance the words they accepted, for a historical document.
+     */
+    fun openWork(acceptance: HistoricalAcceptance?) {
+        val page = loader.page ?: return
+        if (currentGateStep.value == GateStep.Saving) return
+        currentGateStep.value = GateStep.Saving
+        scope.launch {
+            when (repository.answerGate(page.isMember, acceptance)) {
+                is DataResult.Failure -> currentGateStep.value = GateStep.Failed
+                is DataResult.Success -> {
+                    currentGateStep.value = GateStep.Asking
+                    loader.change { it.copy(gate = null) }
+                }
+            }
+        }
+    }
+}
+
+/** Keeps a story's page while the phone turns. */
+class StoryScreenViewModel(backend: GhemotocBackend, storySlug: String) : ViewModel() {
+    /** The page. */
+    val story = StoryPageLoader(
+        scope = viewModelScope,
+        signInState = backend.session.signInState,
+        repository = StoryPageRepository(backend.calls, VisitAnswers.current),
+        storySlug = storySlug,
+    )
+}

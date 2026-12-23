@@ -26,6 +26,7 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 
 import { NotFoundPage } from '@/app/shell/NotFoundPage';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useOpenInterfaceLanguagesState } from '@/features/language/hooks/useOpenInterfaceLanguages';
 import { hasDeviceLanguage } from '@/lib/language-preference';
@@ -172,6 +173,7 @@ export function LocalisedWebsiteLayout() {
   // language it spells first ("ro") is a country, so the interface must not take it on arrival.
   const isOlderAddress = olderAddressForward(pathname) !== null;
   useSameLanguage(markets, isKnown && isReal && !isOlderAddress ? place : null);
-  if (!isKnown) return null;
+  // Grey blocks at the page's height, so the footer never shows first and then jumps (SPEED-2).
+  if (!isKnown) return <PagePlaceholder />;
   return isReal ? <Outlet /> : <NotFoundPage />;
 }

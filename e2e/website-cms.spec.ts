@@ -146,16 +146,19 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await page.getByRole('button', { name: 'Publish' }).click();
     await expect(page.getByText(/Published\. It goes live on/)).toBeVisible();
 
-    // Step 3: a visitor's page has read the notices and shows none.
+    // Step 3: a visitor's page has read the notices and shows none. The notices come inside the page
+    // (S1-E4-12) or, when the server left them out, in the page's own request: either one counts.
     const visitorContext = await browser.newContext({ locale: 'ro-RO' });
     const visitor = await visitorContext.newPage();
-    const noticesRead = visitor.waitForResponse(
-      (response) =>
-        response.url().includes('/rpc/website_content') &&
-        (response.request().postData() ?? '').includes('"notice"'),
-    );
-    await visitor.goto('/ro/help');
-    expect(await (await noticesRead).text()).toContain('"members"');
+    const noticeAnswers: string[] = [];
+    visitor.on('response', async (response) => {
+      const asksNotices = (response.request().postData() ?? '').includes('"notice"');
+      if (!response.url().includes('/rpc/website_content') || !asksNotices) return;
+      noticeAnswers.push(await response.text());
+    });
+    const helpPage = await visitor.goto('/ro/help');
+    noticeAnswers.push((await helpPage?.text()) ?? '');
+    await expect.poll(() => noticeAnswers.join('\n')).toContain('Am actualizat Nota');
     await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(visitor.getByRole('region', { name: 'Anunț', exact: true })).toHaveCount(0);
 

@@ -1,0 +1,33 @@
+{
+  "welcome": {
+    "readMore": "Citește mai mult.",
+    "writeMore": "Scrie mai mult.",
+    "talk": "Discută cu lumea."
+  },
+  "paused": {
+    "heading": "Conectarea e oprită",
+    "body_one": "Prea multe încercări greșite la rând. Încearcă din nou peste {{count}} minut sau resetează parola acum.",
+    "body_few": "Prea multe încercări greșite la rând. Încearcă din nou peste {{count}} minute sau resetează parola acum.",
+    "body_other": "Prea multe încercări greșite la rând. Încearcă din nou peste {{count}} de minute sau resetează parola acum."
+  },
+  "websiteOnly": "Contul acesta merge doar pe site.",
+  "finish": {
+    "heading": "Mai e puțin",
+    "cancel": "Renunță"
+  },
+  "logInAfter": "Ai deschis linkul? Conectează-te aici.",
+  "months": {
+    "january": "ianuarie",
+    "february": "februarie",
+    "march": "martie",
+    "april": "aprilie",
+    "may": "mai",
+    "june": "iunie",
+    "july": "iulie",
+    "august": "august",
+    "september": "septembrie",
+    "october": "octombrie",
+    "november": "noiembrie",
+    "december": "decembrie"
+  }
+}

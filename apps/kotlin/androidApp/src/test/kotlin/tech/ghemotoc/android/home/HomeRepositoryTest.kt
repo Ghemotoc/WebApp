@@ -1,0 +1,98 @@
+/* What Home reads for a member and for a visitor, and which chapter Continue opens (APPS-HUB-1). */
+package tech.ghemotoc.android.home
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlinx.coroutines.runBlocking
+import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.ui.home.ContinueTarget
+import tech.ghemotoc.ui.home.HomeContent
+import tech.ghemotoc.ui.home.HomeRepository
+import tech.ghemotoc.ui.home.ReadingPlaceAnswer
+import tech.ghemotoc.ui.home.continueTarget
+
+class HomeRepositoryTest {
+    @Test
+    fun `a member sees their unfinished story and the followed writers, without trending`() {
+        val database = memberDatabase()
+        val home = memberHome(database)
+        assertEquals("salt", home.continueReading?.story?.slug)
+        assertEquals(listOf("salt", "poppy"), home.newChapters.map { it.slug })
+        assertNull(home.trending)
+        assertNull(database.languages["following"], "followed writers show in every language")
+    }
+
+    @Test
+    fun `a member who follows nobody and reads nothing sees trending stories`() {
+        val database = memberDatabase()
+        database.answers["my_discover_cards"] = """{"continue_reading":null,"draft":null,"may_write":true}"""
+        database.answers["following"] = listJson()
+        val home = memberHome(database)
+        assertNull(home.continueReading)
+        assertEquals(listOf("ferry"), home.trending?.stories?.map { it.slug })
+        assertEquals("ro,en", database.languages["trending"])
+    }
+
+    @Test
+    fun `trending stories come in the languages the member picked`() {
+        val database = memberDatabase()
+        database.answers["following"] = listJson()
+        database.answers["my_reading_languages"] = """["sv","en"]"""
+        memberHome(database)
+        assertEquals("sv,en", database.languages["trending"])
+    }
+
+    @Test
+    fun `one failed list is a problem, not a page with a part missing`() {
+        for (failing in listOf("my_discover_cards", "following")) {
+            val database = memberDatabase()
+            database.problems[failing] = DataProblem.Offline
+            val answer = runBlocking { HomeRepository(database).memberHome("en") }
+            assertEquals(DataResult.Failure(DataProblem.Offline), answer)
+        }
+    }
+
+    @Test
+    fun `a visitor sees trending and completed stories in the app's language only`() {
+        val database = memberDatabase()
+        val answer = runBlocking { HomeRepository(database).visitorHome("ro") }
+        val home = assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(answer).value)
+        assertEquals(listOf("ferry"), home.trending?.stories?.map { it.slug })
+        assertEquals(listOf("ward"), home.completed.stories.map { it.slug })
+        assertEquals(setOf("trending", "completed"), database.asked.toSet())
+        assertEquals("ro", database.languages["trending"])
+    }
+
+    @Test
+    fun `a list never holds more than 20 stories`() {
+        val database = memberDatabase()
+        database.answers["following"] = listJson(*Array(21) { "story-$it" })
+        assertEquals(20, memberHome(database).newChapters.size)
+    }
+
+    @Test
+    fun `continue opens the next chapter once this one is read`() {
+        val read = ReadingPlaceAnswer(
+            chapterCode = "c-14", percent = 97.0, kindNumber = 14, nextCode = "c-15", nextKind = "epilogue",
+        )
+        assertEquals(ContinueTarget("c-15", "epilogue", null, null), continueTarget(read))
+        // Half read, or read with nothing after it: the same chapter.
+        assertEquals("c-14", continueTarget(read.copy(percent = 50.0)).chapterCode)
+        assertEquals("c-14", continueTarget(read.copy(nextCode = null)).chapterCode)
+    }
+
+    @Test
+    fun `a chapter only just opened shows no percentage`() {
+        assertNull(continueTarget(ReadingPlaceAnswer(chapterCode = "c-1", percent = 0.4)).percentRead)
+        assertEquals(60, continueTarget(ReadingPlaceAnswer(chapterCode = "c-1", percent = 60.9)).percentRead)
+    }
+
+    /** Reads a member's Home in Romanian. */
+    private fun memberHome(database: FakeHomeDatabase): HomeContent.Member {
+        val answer = runBlocking { HomeRepository(database).memberHome("ro") }
+        return assertIs<HomeContent.Member>(assertIs<DataResult.Success<HomeContent>>(answer).value)
+    }
+}

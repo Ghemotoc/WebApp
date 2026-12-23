@@ -39,6 +39,13 @@ kotlin {
             implementation(project.dependencies.platform(libs.supabase.bom))
             implementation(libs.supabase.auth)
             implementation(libs.supabase.postgrest)
+            implementation(libs.supabase.storage)
+            // The requests to the website when joining, and the hashes for the wrong-try count and leak check.
+            implementation(libs.ktor.client.core)
+            implementation(libs.okio)
+            // A visitor's reading settings on the device, and the device's clock for night hours.
+            implementation(libs.multiplatform.settings)
+            implementation(libs.kotlinx.datetime)
         }
         // Each platform brings its own HTTP engine for Ktor.
         androidMain.dependencies {

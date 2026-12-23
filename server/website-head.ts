@@ -427,9 +427,16 @@ export async function fetchWebsiteHead(
   address: WebsiteAddress,
   place: WebsitePlace,
 ): Promise<WebsiteHead | null> {
-  const head = await fetchPageHead(settings, address, place);
-  // NEWLOOK-13b: the drawn card joins the head; a card that can't be read leaves the share picture.
-  if (head !== null) head.card = await websiteLinkCardOrNull(settings, address, head.language);
+  // Step 1: the page and its drawn card at once, so the page waits for one trip (SPEED-2).
+  const [head, card] = await Promise.all([
+    fetchPageHead(settings, address, place),
+    websiteLinkCardOrNull(settings, address, place.language),
+  ]);
+  // Step 2 (NEWLOOK-13b): the card joins the head; a card that can't be read leaves the share
+  // picture. A page not yet written in this language answers in English, and so does its card.
+  if (head === null) return null;
+  const isSameLanguage = head.language === place.language;
+  head.card = isSameLanguage ? card : await websiteLinkCardOrNull(settings, address, head.language);
   return head;
 }
 
@@ -483,13 +490,32 @@ async function fetchPageHead(
   // Step 3: the home page also carries the search engines' verification codes (S1-E11-38) and,
   // in its first HTML, the questions under "Before you join" (SEO-FIX-4).
   if (head.homeExtras !== null) {
-    head.homeExtras = await fetchVerificationCodes(settings);
-    if (head.visible !== undefined) {
-      const heading = textOf(row.content.questionsHeading);
-      head.visible.questions = await fetchHomeQuestions(settings, place, heading);
-    }
+    await addHomeExtras(head, { settings, place, heading: textOf(row.content.questionsHeading) });
   }
   return head;
+}
+
+/**
+ * Adds what only the home page's head has: the verification codes and the questions. Both are
+ * read at once, so the page waits for one trip, not two (SPEED-2).
+ *
+ * @param head - the home page's head, changed in place
+ * @param from.settings - the Supabase address and public anon key
+ * @param from.place - the country and language the home page is read at
+ * @param from.heading - the home page's questions heading
+ */
+async function addHomeExtras(
+  head: WebsiteHead,
+  from: { settings: DatabaseSettings; place: WebsitePlace; heading: string },
+): Promise<void> {
+  const [codes, questions] = await Promise.all([
+    fetchVerificationCodes(from.settings),
+    head.visible === undefined
+      ? undefined
+      : fetchHomeQuestions(from.settings, from.place, from.heading),
+  ]);
+  head.homeExtras = codes;
+  if (head.visible !== undefined) head.visible.questions = questions;
 }
 
 /**
