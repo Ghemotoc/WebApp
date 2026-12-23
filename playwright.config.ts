@@ -110,6 +110,10 @@ export default defineConfig({
       // src/lib/pseudo-locale.ts; NEWLOOK-QA, e2e/size-and-fit.spec.ts). Staging and production
       // builds never set it, so no real reader can switch it on.
       VITE_PSEUDO_LOCALE: 'true',
+      // The preview server's security policy lets the ad network's servers in, so the advert tests
+      // can run (e2e/ad-network.spec.ts). The live site's policy doesn't while adverts are paused
+      // (isAdNetworkInUse in server/security-headers.ts; SETTINGS-1).
+      PREVIEW_ALLOWS_AD_NETWORK: 'true',
       // The leaked-password check answers from a fixed list, not the internet (S1-E2-01).
       PASSWORD_CHECK_STUB: '1',
       // The sign-up country token's secret for local tests only (S1-E2-10); e2e/country.spec.ts

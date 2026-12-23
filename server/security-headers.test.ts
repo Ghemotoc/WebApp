@@ -54,6 +54,18 @@ describe('security headers', () => {
     expect(directives.get('img-src')).toContain('https://abc.supabase.co');
   });
 
+  it('names no advert server while adverts are paused (SETTINGS-1, S1-E1-09)', () => {
+    const advertServers = /googlesyndication|doubleclick|google\.com|gstatic|adtrafficquality/;
+    expect(contentSecurityPolicy('https://abc.supabase.co')).not.toMatch(advertServers);
+    expect(cloudflareHeadersFile('https://abc.supabase.co')).not.toMatch(advertServers);
+  });
+
+  it('lets the advert servers in for scripts and frames once adverts are in use', () => {
+    const directives = directivesOf(contentSecurityPolicy('', true));
+    expect(directives.get('script-src')).toContain('https://pagead2.googlesyndication.com');
+    expect(directives.get('frame-src')).toContain('https://*.doubleclick.net');
+  });
+
   it('allows the reviewed music and video players in frames (ADR 0008)', () => {
     const frames = directivesOf(contentSecurityPolicy('')).get('frame-src') ?? [];
     expect(frames).toContain('https://www.youtube-nocookie.com');

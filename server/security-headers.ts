@@ -12,8 +12,8 @@
  * - the Supabase project (VITE_SUPABASE_URL) for data, sign-in, Realtime (wss) and signed
  *   picture addresses;
  * - the music and video players, in an iframe only after the reader presses play (ADR 0008);
- * - Google AdSense, loaded only while the ad_network flag is on (S1-E12-04, ADR 0014); its hosts
- *   are the ones Google lists for AdSense and must be checked again when the flag goes on.
+ * - Google AdSense (S1-E12-04, ADR 0014), only while isAdNetworkInUse is true: adverts are paused,
+ *   so today the policy names no advert server (SETTINGS-1, S1-E1-09).
  * Inline styles stay allowed ('unsafe-inline' in style-src only): React's style attributes and the
  * editor need them, and a style can't run code. Inline scripts are not allowed.
  */
@@ -27,7 +27,15 @@ const embedPlayerOrigins = [
   'https://embed.music.apple.com',
 ];
 
-/** The hosts AdSense loads from (ADR 0014). Only used while the ad_network flag is on. */
+/**
+ * Whether the live site's policy lets the ad network's servers in. False while adverts are paused
+ * (Robert, Dec 2026). Before the ad_network flag goes on, check the list below against Google's
+ * and set this to true in the same release (ADR 0014, GO-LIVE steps); until then the browser
+ * refuses the network's script and the slot shows our own advert instead.
+ */
+export const isAdNetworkInUse = false;
+
+/** The hosts AdSense loads from (ADR 0014). Only named while the ad network is in use. */
 const adNetworkOrigins = [
   'https://pagead2.googlesyndication.com',
   'https://*.googlesyndication.com',
@@ -60,23 +68,29 @@ export function supabaseOrigins(supabaseUrl: string): string[] {
  * The Content-Security-Policy value.
  *
  * @param supabaseUrl - VITE_SUPABASE_URL the app is built with
+ * @param allowsAdNetwork - whether to name the ad network's servers; only the end-to-end tests of
+ *   the adverts pass a value of their own
  * @returns one header value, directives separated by "; "
  */
-export function contentSecurityPolicy(supabaseUrl: string): string {
+export function contentSecurityPolicy(
+  supabaseUrl: string,
+  allowsAdNetwork: boolean = isAdNetworkInUse,
+): string {
   const supabase = supabaseOrigins(supabaseUrl);
+  const adNetwork = allowsAdNetwork ? adNetworkOrigins : [];
   const directives: Record<string, string[]> = {
     // Everything not listed below: our own site only.
     'default-src': ["'self'"],
-    // Scripts: our bundle, and AdSense while it is on. No inline script, no eval.
-    'script-src': ["'self'", ...adNetworkOrigins],
+    // Scripts: our bundle, and AdSense while it is in use. No inline script, no eval.
+    'script-src': ["'self'", ...adNetwork],
     'style-src': ["'self'", "'unsafe-inline'"],
     // Pictures: ours, Supabase's signed addresses, drawn avatars (data:) and previews (blob:).
-    'img-src': ["'self'", 'data:', 'blob:', ...supabase, ...adNetworkOrigins],
+    'img-src': ["'self'", 'data:', 'blob:', ...supabase, ...adNetwork],
     'font-src': ["'self'", 'data:'],
     // Calls: our /api functions, Supabase (REST, Auth, Storage, Realtime) and AdSense's reports.
-    'connect-src': ["'self'", ...supabase, ...adNetworkOrigins],
+    'connect-src': ["'self'", ...supabase, ...adNetwork],
     // Iframes: the players after play, and AdSense's ad frames.
-    'frame-src': [...embedPlayerOrigins, ...adNetworkOrigins],
+    'frame-src': [...embedPlayerOrigins, ...adNetwork],
     // Word, PDF and EPUB files are built in the browser, some in a worker.
     'worker-src': ["'self'", 'blob:'],
     'media-src': ["'self'", 'blob:', ...supabase],
@@ -95,11 +109,15 @@ export function contentSecurityPolicy(supabaseUrl: string): string {
  * Every security header, by name.
  *
  * @param supabaseUrl - VITE_SUPABASE_URL the app is built with
+ * @param allowsAdNetwork - as in contentSecurityPolicy()
  * @returns header name to value
  */
-export function securityHeaders(supabaseUrl: string): Record<string, string> {
+export function securityHeaders(
+  supabaseUrl: string,
+  allowsAdNetwork: boolean = isAdNetworkInUse,
+): Record<string, string> {
   return {
-    'Content-Security-Policy': contentSecurityPolicy(supabaseUrl),
+    'Content-Security-Policy': contentSecurityPolicy(supabaseUrl, allowsAdNetwork),
     // The browser must not guess a file's type (an uploaded "picture" run as a script).
     'X-Content-Type-Options': 'nosniff',
     // Older browsers that don't read frame-ancestors.
