@@ -1,6 +1,6 @@
 # Community guidelines
 
-**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -166,8 +166,6 @@ Closed at once. These close the account straight away, with no warning:
 - using someone else’s account or identity;
 - buying or selling accounts.
 
-If we must check something first, for example a translation, we suspend the account until we have checked it.
-
 We may tell the police.
 
 Warnings first. For the rest of these guidelines we first try to understand what happened. We look at how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing.
@@ -177,7 +175,7 @@ If it breaks the rules, we may add a label or a note, raise the rating or limit 
 1. First strike: a warning, and we explain what to change.
 1. Second strike: a warning and a limit for 7 days, for example no comments or messages.
 1. Third strike: a warning and a suspension for 30 days. You can still sign in, read, appeal and download your data, but can’t post, comment or message.
-1. After three strikes, the next breach closes the account. You may not open another one while the ban lasts. Section 15 of the Terms says how long.
+1. After three strikes, the next breach closes the account. You may not open another one.
 
 A serious breach can skip steps.
 
@@ -185,7 +183,6 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 
 ## Drafting notes for the lawyer
 
-- Version 1.1 (23 December 2026, decided by Laura, LEGAL, under Robert's words of 06:52 UTC: "Whatever she thinks is right, she should set it live"): the ban now has an end, set in section 15 of the Terms. It goes live together with Terms 1.1, Privacy notice 1.4 and the feature.
 - Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) keeps every rule in version 0.3 and adds a values opening, a test for dark themes in fiction, what each rating allows, real-person fiction, AI-made content, platform manipulation, reporter anonymity and a step-by-step enforcement ladder. Ratings use the names Everyone, Young Adult and Adult (Robert, 3 Dec 2026); the age rules behind them don't change. The ratings are a list, not a table, because the Legal centre shows no tables.
