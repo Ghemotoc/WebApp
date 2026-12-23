@@ -1,6 +1,6 @@
 # Declarație de accesibilitate
 
-**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 > Acesta este un prim proiect pe care un avocat din România îl verifică înainte de lansare. Nu este final și nu este consultanță juridică.
 
