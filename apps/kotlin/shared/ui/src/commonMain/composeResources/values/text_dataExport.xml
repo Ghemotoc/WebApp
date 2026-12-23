@@ -200,7 +200,9 @@
     <string name="dataExport__guide__fileName">CITEȘTE ÎNTÂI.txt</string>
     <string name="dataExport__guide__title">Datele, pe înțeles</string>
     <!-- %1 = productName, %2 = date -->
-    <string name="dataExport__guide__intro">Tot ce păstrează %1$s despre tine, copiat pe %2$s. Mai jos: ce conține fiecare fișier și dosar.</string>
+    <string name="dataExport__guide__intro">Datele pe care %1$s le păstrează despre tine, copiate pe %2$s. Mai jos: ce conține fiecare fișier și dosar.</string>
+    <!-- %1 = contactEmail -->
+    <string name="dataExport__guide__leftOut">Nu sunt în acest fișier: detalii despre alte persoane, note interne și unele date de securitate și siguranță. Ca să întrebi despre ele, scrie la %1$s. Secțiunea 6 din Nota de confidențialitate spune cum te poți plânge la o autoritate.</string>
     <string name="dataExport__guide__filesHeading">Fișierele și dosarele</string>
     <string name="dataExport__guide__files__data">data.json: tot contul, într-un format citit de alte aplicații. Se deschide în orice editor de text.</string>
     <string name="dataExport__guide__files__stories">stories/: fiecare poveste ca Word (.docx) și PDF.</string>

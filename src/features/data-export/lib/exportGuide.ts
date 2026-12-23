@@ -20,6 +20,12 @@ export interface ExportGuideWords {
   title: string;
   /** The opening paragraph, with the date the copy was made already filled in. */
   intro: string;
+  /**
+   * What a copy never holds, where to ask and where to complain (GDPR art. 12(4) and 15(4); Vera, PRIVACY,
+   * and Laura, LEGAL, 23 Dec 2026; S1-E10-32). The same words in every copy: they never depend on what was
+   * left out, because a line that shows for some people only would tell them something.
+   */
+  leftOut: string;
   filesHeading: string;
   files: { data: string; stories: string; plans: string; library: string };
   partsHeading: string;
@@ -93,8 +99,8 @@ function tableLines(contents: ExportGuideContents, words: ExportGuideWords): str
 export function exportGuideFile(contents: ExportGuideContents, words: ExportGuideWords): GuideFile {
   const parts = words.parts;
   const sections = [
-    // Step 1: the title and what the copy is.
-    [words.title, '', words.intro],
+    // Step 1: the title, what the copy is and what no copy holds.
+    [words.title, '', words.intro, '', words.leftOut],
     // Step 2: the files and folders that are in this ZIP.
     [words.filesHeading, '', ...fileLines(contents, words)],
     // Step 3: the parts of data.json.

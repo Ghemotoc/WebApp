@@ -124,6 +124,7 @@ const guideWords = (madeAt: string) => ({
   fileName: 'READ ME FIRST.txt',
   title: 'Data, explained',
   intro: `Made on ${madeAt.slice(0, 10)}.`,
+  leftOut: 'Not in this file: some data.',
   filesHeading: 'The files',
   files: { data: 'data.json', stories: 'stories/', plans: 'plans', library: 'library.csv' },
   partsHeading: 'Inside data.json',

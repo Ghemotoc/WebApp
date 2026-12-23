@@ -27,8 +27,9 @@ begin
     order by 1
   loop
     table_name := public_table.name;
-    -- Without a select grant, the API refuses the whole table: nothing is visible.
-    if not has_table_privilege('anon', format('public.%I', public_table.name), 'SELECT') then
+    -- Without a select grant, on the table or on named columns (S1-E10-32), the API refuses the whole
+    -- table: nothing is visible.
+    if not has_any_column_privilege('anon', format('public.%I', public_table.name), 'SELECT') then
       visible_rows := 0;
       return next;
       continue;

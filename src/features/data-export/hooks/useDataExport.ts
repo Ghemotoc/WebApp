@@ -151,6 +151,7 @@ export function useExportGuideWords(language?: string): ExportGuideWordsFor {
     fileName: t('guide.fileName'),
     title: t('guide.title'),
     intro: t('guide.intro', { date: formatLocalDate(new Date(madeAt), dateLanguage) }),
+    leftOut: t('guide.leftOut', { contactEmail: brand.contactEmail }),
     filesHeading: t('guide.filesHeading'),
     files: {
       data: t('guide.files.data'),
