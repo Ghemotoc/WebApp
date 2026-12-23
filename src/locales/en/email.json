@@ -166,6 +166,20 @@
     "guardianPrivacy": "A person on our team checks both files; we delete them once we decide, within 30 days at most, and keep only the result.",
     "guardianDeadline": "The link works until {{deadline}}. Not their parent or guardian? Open it and choose Not for me, or ignore this email."
   },
+  "ageCheckEmail": {
+    "countrySubject": "{{productName}} needs to check your age",
+    "countryBody": "The country of your account is now {{country}}. The law there asks for an age check. Until you pass it, you can only read.",
+    "countryDeadline": "Do the check by {{date}}. If you don’t, we delete the account and its stories.",
+    "warningSubject": "Confirm your age by {{date}} to keep your account",
+    "warningCheckBody": "Your {{productName}} account still needs an age check. Without it, we delete the account and its stories after {{date}}.",
+    "warningProofBody": "We asked for proof of age for your {{productName}} account and it hasn’t arrived. Without it, we delete the account and its stories after {{date}}.",
+    "checkAction": "Do the age check: {{link}}",
+    "checkHelp": "If the check doesn’t work, you can send a document from the same page.",
+    "proofAction": "Send proof of age: {{link}}",
+    "proofHelp": "Once you send it, the account stays while a person checks it.",
+    "download": "To keep a copy of your stories and data, download it in Settings: {{downloadLink}}",
+    "help": "Need help? Reply to this email."
+  },
   "supportTickets": {
     "acknowledgementSubject": "Request received [#{{number}}] · {{productName}}",
     "acknowledgementBody": "Thanks for writing. Your request is #{{number}}: “{{subject}}”.\n\nA person reads every request. We usually answer within one working day, always within a month.\n\nTo add something, reply and keep [#{{number}}] in the subject.",

@@ -11,7 +11,7 @@
  * - otherwise: "Next: one document" and Send proof (the one raspberry button).
  * Under the button, a line says that the account only reads until then. After a refusal it adds that
  * the account never closes for this (Robert, 11 Dec 2026); before any proof it names the 14 days
- * (Terms section 2; S1-E2-29).
+ * (Terms section 2; S1-E2-29), but only where the account is deleted without it (S1-E2-31).
  * Send proof goes to /age-check/proof (AgeProofPage).
  */
 import { Link } from 'react-router';
@@ -53,6 +53,16 @@ function ProofReceived({ proof }: { proof: AgeProofState }) {
 }
 
 /**
+ * The line under the button: what happens until proof arrives.
+ *
+ * @returns the locale key
+ */
+function waitingLine(isRefused: boolean, isDeletedWithout: boolean) {
+  if (isRefused) return 'needed.readOnly' as const;
+  return isDeletedWithout ? ('needed.readOnlySend' as const) : ('needed.readOnlyUntil' as const);
+}
+
+/**
  * Renders the panel.
  *
  * @param props.check - the person's check (its proof may be sent)
@@ -76,7 +86,7 @@ export function ProofNeededPanel({ check }: { check: MyAgeCheck }) {
         {refused === null ? t('needed.send') : t('needed.sendAnother')}
       </Link>
       <p className="m-0 type-meta text-ink-muted">
-        {refused === null ? t('needed.readOnlySend') : t('needed.readOnly')}
+        {t(waitingLine(refused !== null, proof?.isDeletedWithout ?? true))}
       </p>
     </>
   );

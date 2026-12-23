@@ -31,6 +31,8 @@
  * person on the waiting list, with the notification worker's key; the emails go to Mailpit),
  * POST /api/confirm-reminders (server/confirm-reminders.ts, CONFIRM-1: the one "confirm your
  * email" reminder, with the same worker key; local Auth sends it to Mailpit),
+ * POST /api/age-check-emails (server/age-check-emails.ts, S1-E2-31: the emails before an account is
+ * deleted for a missing age check, with the same worker key; the emails go to Mailpit),
  * GET /s/… (server/link-preview.ts, S1-E4-04: the shared link's Open Graph tags, read from the
  * local Supabase with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, as on Cloudflare).
  * GET /c/… (server/landing-preview.ts, S1-E11-14: a landing page's Open Graph tags, the same way).
@@ -115,6 +117,7 @@ import { handlePicturePreview } from './picture-preview.ts';
 import { handleNotice } from './notice.ts';
 import { handleWaitlistAlerts } from './waitlist-alerts.ts';
 import { handleConfirmReminders } from './confirm-reminders.ts';
+import { handleAgeCheckEmails } from './age-check-emails.ts';
 import {
   handleNotificationEmails,
   handleUnsubscribe,
@@ -586,7 +589,7 @@ function databaseHandlerFor(
       });
   }
   // The support ticket emails (ADMIN-2h2), shared pictures (IDEAS-2f) and the email workers
-  // (WAITLIST-2, CONFIRM-1) read the database too.
+  // (WAITLIST-2, CONFIRM-1, S1-E2-31) read the database too.
   return (
     abuseImageHandlerFor(url, environment) ??
     picturePreviewHandlerFor(url, environment) ??
@@ -597,7 +600,8 @@ function databaseHandlerFor(
 
 /**
  * The handlers for the email workers that share the notification worker's settings: the waiting
- * list's staff emails (WAITLIST-2) and the confirm reminders (CONFIRM-1). Both send to Mailpit.
+ * list's staff emails (WAITLIST-2), the confirm reminders (CONFIRM-1) and the age check emails
+ * (S1-E2-31). They send to Mailpit.
  *
  * @param url - the request's address
  * @param environment - the VITE_ values
@@ -614,6 +618,10 @@ function emailWorkerHandlerFor(
   // CONFIRM-1: the reminder worker uses the same database, key and address as the alerts.
   if (url === '/api/confirm-reminders') {
     return (request) => handleConfirmReminders(request, notificationEmailOptions(environment));
+  }
+  // S1-E2-31: the warnings before an account is deleted for a missing age check.
+  if (url === '/api/age-check-emails') {
+    return (request) => handleAgeCheckEmails(request, notificationEmailOptions(environment));
   }
   return null;
 }

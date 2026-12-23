@@ -7468,6 +7468,10 @@ export type Database = {
           age_check_method: Database['public']['Enums']['age_check_method'] | null;
           age_check_result: Database['public']['Enums']['age_check_result'];
           age_checked_at: string | null;
+          age_country_email_due_at: string | null;
+          age_email_claimed_at: string | null;
+          age_warning_sent_at: string | null;
+          age_warning_sent_for: string | null;
           appearance_saved_at: string | null;
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
@@ -7536,6 +7540,7 @@ export type Database = {
           age_proof_can_send: boolean | null;
           bio_for_caller: string | null;
           checks_personal_details_of: boolean | null;
+          country_asks_for_age_check: boolean | null;
           face_check_minimum_age: number | null;
           latest_age_proof: Json | null;
           message_age_group: string | null;
@@ -7552,6 +7557,7 @@ export type Database = {
           | 'age_proof_can_send'
           | 'bio_for_caller'
           | 'checks_personal_details_of'
+          | 'country_asks_for_age_check'
           | 'face_check_minimum_age'
           | 'latest_age_proof'
           | 'message_age_group'
@@ -7565,6 +7571,10 @@ export type Database = {
           age_check_method?: Database['public']['Enums']['age_check_method'] | null;
           age_check_result?: Database['public']['Enums']['age_check_result'];
           age_checked_at?: string | null;
+          age_country_email_due_at?: string | null;
+          age_email_claimed_at?: string | null;
+          age_warning_sent_at?: string | null;
+          age_warning_sent_for?: string | null;
           appearance_saved_at?: string | null;
           avatar_picture_id?: string | null;
           avatar_recipe?: Json | null;
@@ -7633,6 +7643,10 @@ export type Database = {
           age_check_method?: Database['public']['Enums']['age_check_method'] | null;
           age_check_result?: Database['public']['Enums']['age_check_result'];
           age_checked_at?: string | null;
+          age_country_email_due_at?: string | null;
+          age_email_claimed_at?: string | null;
+          age_warning_sent_at?: string | null;
+          age_warning_sent_for?: string | null;
           appearance_saved_at?: string | null;
           avatar_picture_id?: string | null;
           avatar_recipe?: Json | null;
@@ -14950,7 +14964,15 @@ export type Database = {
         Returns: boolean;
       };
       age_check_deadline: { Args: { target_user_id: string }; Returns: string };
+      age_check_email_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
+      age_check_email_due: { Args: { target_user_id: string }; Returns: string };
+      age_check_email_mark_sent: {
+        Args: { kind: string; target_user_id: string; worker_key: string };
+        Returns: boolean;
+      };
+      age_check_erasure_due_at: { Args: { target_user_id: string }; Returns: string };
       age_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
+      age_check_last_day: { Args: { deadline: string }; Returns: string };
       age_check_numbers: { Args: Record<PropertyKey, never>; Returns: Json };
       age_check_result_value: {
         Args: {
@@ -14969,6 +14991,7 @@ export type Database = {
         };
         Returns: number;
       };
+      age_check_warning_end: { Args: { sent_at: string }; Returns: string };
       age_on: { Args: { birth_date: string; on_date: string }; Returns: number };
       age_proof_can_send: {
         Args: {
@@ -15405,6 +15428,10 @@ export type Database = {
           age_check_method: Database['public']['Enums']['age_check_method'] | null;
           age_check_result: Database['public']['Enums']['age_check_result'];
           age_checked_at: string | null;
+          age_country_email_due_at: string | null;
+          age_email_claimed_at: string | null;
+          age_warning_sent_at: string | null;
+          age_warning_sent_for: string | null;
           appearance_saved_at: string | null;
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
@@ -16652,6 +16679,15 @@ export type Database = {
           member_id: string;
         }[];
       };
+      country_asks_for_age_check: {
+        Args: {
+          person: Omit<
+            Database['public']['Tables']['profiles']['Row'],
+            Database['public']['Tables']['profiles']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       country_has_ranking: { Args: { country: string }; Returns: boolean };
       counts_for_metrics: { Args: { person_id: string }; Returns: boolean };
       cover_upload_allowed: { Args: { object_name: string }; Returns: boolean };
@@ -17447,6 +17483,7 @@ export type Database = {
       has_html_tag: { Args: { body: string }; Returns: boolean };
       has_invisible_characters: { Args: { name: string }; Returns: boolean };
       has_other_outside_login: { Args: { account_id: string; domain: string }; Returns: boolean };
+      has_own_writing: { Args: { target_user_id: string }; Returns: boolean };
       has_parental_consent: { Args: { target_user_id: string }; Returns: boolean };
       has_pro: { Args: Record<PropertyKey, never>; Returns: boolean };
       has_spotlight_consent: { Args: { person_id: string }; Returns: boolean };
@@ -18366,6 +18403,10 @@ export type Database = {
           age_check_method: Database['public']['Enums']['age_check_method'] | null;
           age_check_result: Database['public']['Enums']['age_check_result'];
           age_checked_at: string | null;
+          age_country_email_due_at: string | null;
+          age_email_claimed_at: string | null;
+          age_warning_sent_at: string | null;
+          age_warning_sent_for: string | null;
           appearance_saved_at: string | null;
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
@@ -19330,6 +19371,10 @@ export type Database = {
           age_check_method: Database['public']['Enums']['age_check_method'] | null;
           age_check_result: Database['public']['Enums']['age_check_result'];
           age_checked_at: string | null;
+          age_country_email_due_at: string | null;
+          age_email_claimed_at: string | null;
+          age_warning_sent_at: string | null;
+          age_warning_sent_for: string | null;
           appearance_saved_at: string | null;
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
@@ -20385,6 +20430,7 @@ export type Database = {
       rising_writers: { Args: { page_size?: number }; Returns: Json };
       rolling_retention: { Args: { after_days: number; joined_on: string }; Returns: number };
       romania_today: { Args: Record<PropertyKey, never>; Returns: string };
+      run_age_check_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_confirm_reminder_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
       run_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
