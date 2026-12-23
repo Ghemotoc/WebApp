@@ -14059,6 +14059,7 @@ export type Database = {
       };
       admin_picture_reject_reasons: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_pictures_to_check: { Args: Record<PropertyKey, never>; Returns: Json[] };
+      admin_posting_numbers: { Args: { weeks?: number }; Returns: Json };
       admin_prompt_picks_state: { Args: { prompt_id: string }; Returns: Json };
       admin_publish_classic: { Args: { target_story_id: string }; Returns: Json };
       admin_publish_cms_version: { Args: { version_id: string }; Returns: string };
@@ -16438,6 +16439,7 @@ export type Database = {
       compliance_times_problem: { Args: { completed: string; received: string }; Returns: string };
       compute_daily_metrics: { Args: { for_day?: string }; Returns: number };
       compute_investor_metrics: { Args: { for_day: string }; Returns: number };
+      compute_posting_metrics: { Args: { for_day: string }; Returns: number };
       compute_story_country_scores: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_pairs: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_scores: { Args: Record<PropertyKey, never>; Returns: number };
@@ -17125,6 +17127,10 @@ export type Database = {
           leaving_story_id: string;
           target_series_id: string;
         };
+        Returns: string;
+      };
+      first_outside_comment_at: {
+        Args: { target_chapter: string; writer_id: string };
         Returns: string;
       };
       flag_class_point_pairs: { Args: { run_at?: string }; Returns: number };
@@ -18292,6 +18298,17 @@ export type Database = {
         Returns: string;
       };
       member_hint_key_is_known: { Args: { wanted_key: string }; Returns: boolean };
+      member_pieces: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          chapter_id: string;
+          member_id: string;
+          place: number;
+          published_at: string;
+          published_on: string;
+          story_id: string;
+        }[];
+      };
       message_age_group: {
         Args: {
           person: Omit<
@@ -19279,6 +19296,13 @@ export type Database = {
           story_slug: string;
         };
         Returns: Json;
+      };
+      posting_totals: {
+        Args: { for_day: string };
+        Returns: {
+          metric: string;
+          value: number;
+        }[];
       };
       preview_story_plan: { Args: { story_slug: string }; Returns: Json };
       profile_activity: { Args: { wanted_handle: string; wanted_language: string }; Returns: Json };

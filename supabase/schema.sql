@@ -9274,6 +9274,49 @@ COMMENT ON FUNCTION "public"."admin_pictures_to_check"() IS 'Staff: the pictures
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_posting_numbers"("weeks" integer DEFAULT 26) RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  this_week date := date_trunc('week', now() at time zone 'Europe/Bucharest')::date;
+  first_week date := this_week - 7 * (least(greatest(coalesce(weeks, 26), 1), 104) - 1);
+begin
+  -- Step 1: owner and admins only (architecture 1.8.3), as the page's other numbers.
+  if not public.may_see_march_numbers() then
+    raise exception 'Only the owner and admins can see the posting numbers.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: each week's last counted night, then that night's counts as one object.
+  return (
+    with nights as (
+      select date_trunc('week', metric_date::timestamp)::date as starts_on, max(metric_date) as counted_on
+      from public.daily_metrics
+      where metric = 'regular_posters' and metric_date >= first_week
+      group by 1
+    ),
+    listed as (
+      select nights.starts_on, nights.counted_on, jsonb_object_agg(daily_metrics.metric, daily_metrics.value) as counts
+      from nights
+      join public.daily_metrics on daily_metrics.metric_date = nights.counted_on
+        and daily_metrics.metric in ('regular_posters', 'weekly_posters', 'newcomers', 'newcomers_published',
+          'first_pieces', 'second_pieces', 'first_pieces_due', 'first_pieces_answered')
+      group by nights.starts_on, nights.counted_on
+    )
+    select coalesce(jsonb_agg(
+      jsonb_build_object('starts_on', starts_on, 'counted_on', counted_on) || counts order by starts_on), '[]'::jsonb)
+    from listed);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_posting_numbers"("weeks" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_posting_numbers"("weeks" integer) IS 'The staff Metrics page''s posting numbers week by week, totals only, for the owner and admins (S1-E15-07).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -26401,7 +26444,10 @@ begin
   -- Step 5 (S1-E15-04): the investor numbers.
   perform public.compute_investor_metrics(counted_day);
 
-  -- Step 6: aggregated numbers are kept three years (decided 17 Oct 2026, 12:34).
+  -- Step 6 (S1-E15-07): how regularly members post.
+  perform public.compute_posting_metrics(counted_day);
+
+  -- Step 7: aggregated numbers are kept three years (decided 17 Oct 2026, 12:34).
   delete from public.daily_metrics
   where metric_date < (now() at time zone 'Europe/Bucharest')::date - make_interval(years => keep_years);
 
@@ -26414,7 +26460,7 @@ $$;
 ALTER FUNCTION "public"."compute_daily_metrics"("for_day" "date") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."compute_daily_metrics"("for_day" "date") IS 'Counts one day''s March test and investor numbers and deletes those older than 3 years (S1-E15-02, S1-E15-04).';
+COMMENT ON FUNCTION "public"."compute_daily_metrics"("for_day" "date") IS 'Counts one day''s March test, investor and posting numbers and deletes those older than 3 years (S1-E15-02, S1-E15-04, S1-E15-07).';
 
 
 
@@ -26467,6 +26513,29 @@ ALTER FUNCTION "public"."compute_investor_metrics"("for_day" "date") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."compute_investor_metrics"("for_day" "date") IS 'Internal: stores one day''s investor numbers and deletes old last-day rows and totals (S1-E15-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."compute_posting_metrics"("for_day" "date") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  stored integer;
+begin
+  insert into public.daily_metrics (metric_date, metric, value)
+  select for_day, totals.metric, totals.value from public.posting_totals(for_day) as totals
+  on conflict (metric_date, metric, market) do update set value = excluded.value;
+  get diagnostics stored = row_count;
+  return stored;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."compute_posting_metrics"("for_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."compute_posting_metrics"("for_day" "date") IS 'Internal: stores one day''s posting counts (S1-E15-07).';
 
 
 
@@ -32031,6 +32100,26 @@ ALTER FUNCTION "public"."first_other_book"("target_series_id" "uuid", "leaving_s
 
 
 COMMENT ON FUNCTION "public"."first_other_book"("target_series_id" "uuid", "leaving_story_id" "uuid", "item_kind" "text", "item_id" "uuid") IS 'Internal: the first other book of a series that uses an item, in the series'' order (PREMIUM-2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_outside_comment_at"("target_chapter" "uuid", "writer_id" "uuid") RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select min(comments.created_at) from public.comments
+  where comments.chapter_id = target_chapter
+    and comments.user_id <> writer_id
+    and comments.deleted_at is null
+    and not public.is_moderated_away('comment', comments.id)
+    and public.counts_for_metrics(comments.user_id);
+$$;
+
+
+ALTER FUNCTION "public"."first_outside_comment_at"("target_chapter" "uuid", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_outside_comment_at"("target_chapter" "uuid", "writer_id" "uuid") IS 'Internal: when another member first commented on a chapter, or null (S1-E15-07).';
 
 
 
@@ -42181,6 +42270,31 @@ COMMENT ON FUNCTION "public"."member_hint_key_is_known"("wanted_key" "text") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."member_pieces"() RETURNS TABLE("chapter_id" "uuid", "story_id" "uuid", "member_id" "uuid", "published_at" timestamp with time zone, "published_on" "date", "place" bigint)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select chapters.id, chapters.story_id, stories.user_id, chapters.first_published_at,
+    (chapters.first_published_at at time zone 'Europe/Bucharest')::date,
+    row_number() over (partition by stories.user_id
+                       order by chapters.first_published_at, chapters.position, chapters.id)
+  from public.counted_member_works() as works
+  join public.stories on stories.id = works.story_id
+  join public.chapters on chapters.story_id = works.story_id
+  where chapters.status = 'published'
+    and chapters.deleted_at is null
+    and chapters.first_published_at is not null
+    and not public.is_moderated_away('chapter', chapters.id);
+$$;
+
+
+ALTER FUNCTION "public"."member_pieces"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."member_pieces"() IS 'Internal: members'' published chapters anyone can open, in each member''s own order (S1-E15-07).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."message_age_group"("person" "public"."profiles") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -48905,6 +49019,56 @@ ALTER FUNCTION "public"."post_passage_comment"("story_slug" "text", "chapter_cod
 
 
 COMMENT ON FUNCTION "public"."post_passage_comment"("story_slug" "text", "chapter_code" "text", "start_block" integer, "start_offset" integer, "end_block" integer, "end_offset" integer, "quote" "text", "body" "text", "is_spoiler" boolean) IS 'Posts a comment on words a reader chose in a chapter, through the account gate and the limit (READER-SELECT, board B12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."posting_totals"("for_day" "date") RETURNS TABLE("metric" "text", "value" bigint)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the pieces and the members, read once.
+  with pieces as materialized (select * from public.member_pieces() where published_on <= for_day),
+  members as materialized (select * from public.counted_members()),
+  -- Step 2: in how many of the last four seven-day blocks each member published.
+  recent as (
+    select member_id, count(distinct (for_day - published_on) / 7) as weeks_with_a_piece,
+      bool_or(published_on > for_day - 7) as posted_this_week
+    from pieces where published_on > for_day - 28 group by member_id
+  ),
+  -- Step 3: the members old enough to have had their 14 days, and whether they published in them.
+  newcomers as (
+    select exists (select 1 from pieces where pieces.member_id = members.member_id
+                     and pieces.published_on <= members.joined_on + 14) as has_published
+    from members where members.joined_on between for_day - 41 and for_day - 14
+  ),
+  -- Step 4: first pieces with 14 days behind them, and whether a second followed in time.
+  first_pieces as (
+    select exists (select 1 from pieces as later where later.member_id = pieces.member_id
+                     and later.place > 1 and later.published_on <= pieces.published_on + 14) as has_second
+    from pieces where place = 1 and published_on between for_day - 41 and for_day - 14
+  ),
+  -- Step 5: first pieces with a full day behind them, and whether a comment came within it.
+  due as (
+    select public.first_outside_comment_at(chapter_id, member_id)
+             <= published_at + interval '24 hours' as was_answered
+    from pieces where place = 1 and published_on between for_day - 28 and for_day - 1
+  )
+  -- Step 6: the counts.
+  select 'regular_posters', count(*) from recent where weeks_with_a_piece >= 3
+  union all select 'weekly_posters', count(*) from recent where posted_this_week
+  union all select 'newcomers', count(*) from newcomers
+  union all select 'newcomers_published', count(*) from newcomers where has_published
+  union all select 'first_pieces', count(*) from first_pieces
+  union all select 'second_pieces', count(*) from first_pieces where has_second
+  union all select 'first_pieces_due', count(*) from due
+  union all select 'first_pieces_answered', count(*) from due where was_answered;
+$$;
+
+
+ALTER FUNCTION "public"."posting_totals"("for_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."posting_totals"("for_day" "date") IS 'Internal: the counts behind the posting numbers at the end of a day, totals only (S1-E15-07).';
 
 
 
@@ -77757,7 +77921,7 @@ CREATE TABLE IF NOT EXISTS "public"."daily_metrics" (
     "value" numeric NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "daily_metrics_known_metric" CHECK (("metric" = ANY (ARRAY['writers_published'::"text", 'signed_up_readers'::"text", 'chapter_reads'::"text", 'return_rate'::"text", 'active_members'::"text", 'weekly_active_members'::"text", 'monthly_active_members'::"text", 'sign_ups'::"text", 'stories_read'::"text", 'chapters_finished'::"text", 'minutes_in_app'::"text", 'minutes_reading'::"text", 'writers_publishing'::"text", 'retention_day_1'::"text", 'retention_day_7'::"text", 'retention_day_30'::"text"]))),
+    CONSTRAINT "daily_metrics_known_metric" CHECK (("metric" = ANY (ARRAY['writers_published'::"text", 'signed_up_readers'::"text", 'chapter_reads'::"text", 'return_rate'::"text", 'active_members'::"text", 'weekly_active_members'::"text", 'monthly_active_members'::"text", 'sign_ups'::"text", 'stories_read'::"text", 'chapters_finished'::"text", 'minutes_in_app'::"text", 'minutes_reading'::"text", 'writers_publishing'::"text", 'retention_day_1'::"text", 'retention_day_7'::"text", 'retention_day_30'::"text", 'regular_posters'::"text", 'weekly_posters'::"text", 'newcomers'::"text", 'newcomers_published'::"text", 'first_pieces'::"text", 'second_pieces'::"text", 'first_pieces_due'::"text", 'first_pieces_answered'::"text"]))),
     CONSTRAINT "daily_metrics_market_shape" CHECK ((("market" = ANY (ARRAY['all'::"text", 'other'::"text"])) OR ("market" ~ '^[A-Z]{2}$'::"text"))),
     CONSTRAINT "daily_metrics_value_not_negative" CHECK (("value" >= (0)::numeric))
 );
@@ -91702,6 +91866,11 @@ GRANT ALL ON FUNCTION "public"."admin_pictures_to_check"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_posting_numbers"("weeks" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_posting_numbers"("weeks" integer) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") TO "authenticated";
 
@@ -93896,6 +94065,10 @@ REVOKE ALL ON FUNCTION "public"."compute_investor_metrics"("for_day" "date") FRO
 
 
 
+REVOKE ALL ON FUNCTION "public"."compute_posting_metrics"("for_day" "date") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."compute_story_country_scores"() FROM PUBLIC;
 
 
@@ -94665,6 +94838,10 @@ REVOKE ALL ON FUNCTION "public"."finishes_story"("target_chapter" "public"."chap
 
 
 REVOKE ALL ON FUNCTION "public"."first_other_book"("target_series_id" "uuid", "leaving_story_id" "uuid", "item_kind" "text", "item_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."first_outside_comment_at"("target_chapter" "uuid", "writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -96053,6 +96230,10 @@ GRANT ALL ON FUNCTION "public"."member_hint_key_is_known"("wanted_key" "text") T
 
 
 
+REVOKE ALL ON FUNCTION "public"."member_pieces"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."message_age_group"("person" "public"."profiles") FROM PUBLIC;
 
 
@@ -96997,6 +97178,10 @@ GRANT ALL ON FUNCTION "public"."post_paragraph_comment"("story_slug" "text", "ch
 
 REVOKE ALL ON FUNCTION "public"."post_passage_comment"("story_slug" "text", "chapter_code" "text", "start_block" integer, "start_offset" integer, "end_block" integer, "end_offset" integer, "quote" "text", "body" "text", "is_spoiler" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."post_passage_comment"("story_slug" "text", "chapter_code" "text", "start_block" integer, "start_offset" integer, "end_block" integer, "end_offset" integer, "quote" "text", "body" "text", "is_spoiler" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."posting_totals"("for_day" "date") FROM PUBLIC;
 
 
 

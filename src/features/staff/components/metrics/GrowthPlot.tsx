@@ -5,8 +5,8 @@
  * A 2 px line with a light wash for a running total, or bars for what is counted per day, week or
  * month. One y axis from 0, four hairline gridlines, three or four dates. Pointer, tap and the
  * arrow keys pick a point and show its number; the drawing is hidden from screen readers because
- * GrowthTable carries the same numbers.
- * Who uses it: GrowthChart. What it calls: lib/growthCharts, the followers line's geometry and
+ * GrowthTable or PostingTable carries the same numbers.
+ * Who uses it: GrowthChart and PostingChart (S1-E15-07). What it calls: lib/growthCharts, the followers line's geometry and
  * usePointPicker.
  */
 import type { PointerEvent } from 'react';
@@ -26,7 +26,7 @@ import {
 } from '@/features/writing/lib/followersLineGeometry';
 import { dateLocaleFor } from '@/lib/romania-time';
 
-import type { GrowthPoint, GrowthStep } from '../../api/growthNumbers';
+import type { GrowthStep } from '../../api/growthNumbers';
 import {
   barPath,
   barWidth,
@@ -34,6 +34,7 @@ import {
   type GrowthMark,
   type PlacedMark,
   placeMarks,
+  type PlotPoint,
 } from '../../lib/growthCharts';
 
 /** The drawing's box: wider than the plot at the left, so "30,000" fits beside the axis. */
@@ -57,12 +58,17 @@ function placeOver(x: number, y: number): { left: string; top: string } {
 interface GrowthPlotProps {
   /** The plot's name for screen readers. */
   name: string;
-  points: GrowthPoint[];
+  points: PlotPoint[];
   /** Each point's value, or null when nothing was counted. */
   values: (number | null)[];
   step: GrowthStep;
   mark: GrowthMark;
+  /** "%" for a share, drawn on an axis from 0 to 100%; empty for a count. */
+  unit?: '' | '%';
 }
+
+/** The axis of a share: always 0 to 100%, so two shares can be compared by eye. */
+const shareAxis: YAxis = { top: 100, gridValues: [0, 50, 100] };
 
 /** The gridlines. */
 function GridLines({ values, top }: { values: number[]; top: number }) {
@@ -91,7 +97,8 @@ function AxisWords({
   step,
   mark,
   axis,
-}: Pick<GrowthPlotProps, 'points' | 'step' | 'mark'> & { axis: YAxis }) {
+  unit,
+}: Pick<GrowthPlotProps, 'points' | 'step' | 'mark' | 'unit'> & { axis: YAxis }) {
   const { i18n } = useTranslation('staff');
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 type-meta text-ink">
@@ -102,6 +109,7 @@ function AxisWords({
           style={placeOver(chartBox.left - 8, yOf(value, axis.top))}
         >
           {value.toLocaleString(dateLocaleFor(i18n.language))}
+          {unit}
         </span>
       ))}
       {labelIndexes(points.length).map((index) => (
@@ -159,7 +167,11 @@ function BarMarks({ marks, count }: { marks: PlacedMark[]; count: number }) {
 }
 
 /** The chosen point's number and date, with a hairline down to the axis. */
-function PointTip({ mark, step }: { mark: PlacedMark; step: GrowthStep }) {
+function PointTip({
+  mark,
+  step,
+  unit,
+}: { mark: PlacedMark } & Pick<GrowthPlotProps, 'step' | 'unit'>) {
   const { t, i18n } = useTranslation('staff');
   const { left, top } = placeOver(mark.x, mark.y);
   return (
@@ -171,6 +183,7 @@ function PointTip({ mark, step }: { mark: PlacedMark; step: GrowthStep }) {
       >
         <b className="font-semibold text-ink-heading">
           {mark.value.toLocaleString(dateLocaleFor(i18n.language))}
+          {unit}
         </b>
         <br />
         {t(`metrics.growth.when.${step}`, {
@@ -186,9 +199,9 @@ function PointTip({ mark, step }: { mark: PlacedMark; step: GrowthStep }) {
  *
  * @returns the focusable, named drawing
  */
-export function GrowthPlot({ name, points, values, step, mark }: GrowthPlotProps) {
+export function GrowthPlot({ name, points, values, step, mark, unit = '' }: GrowthPlotProps) {
   // Step 1: the axis and where each mark sits.
-  const axis = yAxisFor(values.filter((value) => value !== null));
+  const axis = unit === '%' ? shareAxis : yAxisFor(values.filter((value) => value !== null));
   const marks = placeMarks(points, values, mark, axis.top);
   const picker = usePointPicker(marks.length);
   const chosen = picker.chosen === null ? undefined : marks[picker.chosen];
@@ -228,8 +241,8 @@ export function GrowthPlot({ name, points, values, step, mark }: GrowthPlotProps
           <BarMarks marks={marks} count={points.length} />
         )}
       </svg>
-      <AxisWords points={points} step={step} mark={mark} axis={axis} />
-      {chosen !== undefined && <PointTip mark={chosen} step={step} />}
+      <AxisWords points={points} step={step} mark={mark} axis={axis} unit={unit} />
+      {chosen !== undefined && <PointTip mark={chosen} step={step} unit={unit} />}
     </div>
   );
 }

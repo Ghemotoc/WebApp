@@ -2207,6 +2207,23 @@ GrowthSection → GrowthChart × 6 → GrowthPlot (lib/growthCharts.ts + the fol
 - **No new data:** the graphs read dates and nightly totals that were already kept.
 - **Tests:** `570-growth-numbers.test.sql`, `lib/growthCharts.test.ts`, `e2e/staff-metrics.spec.ts`. A test that needs a seed persona to count as a member takes `seed_persona` out of its `raw_app_meta_data` first.
 
+## How regularly members post (GROWTH-STATS-2, S1-E15-07)
+
+Under the growth graphs on `/staff/metrics`, for the owner and admins: regular posters (published in 3 of the last 4 weeks), members who posted this week, new members who publish, second pieces and first pieces answered, week by week.
+
+```
+Every night: count-daily-metrics → compute_daily_metrics() → compute_posting_metrics(day)
+  → posting_totals(day)  eight counts, so each share keeps both its numbers
+      → member_pieces() → counted_member_works()  public works by members who count
+      → first_outside_comment_at(chapter, writer)  another member's first comment
+  → daily_metrics (3 years, totals only)
+On screen: PostingSection → hooks/usePostingNumbers → api/postingNumbers.ts → admin_posting_numbers(26)
+  → one point a week, from its last counted night → PostingChart × 5 → GrowthPlot · PostingTable
+```
+
+- A piece is a published chapter, poem or essay in a public work; its day is `chapters.first_published_at`, so an edit never counts. Everyone in a share has had the full 14 days or 24 hours, and a share of nobody shows "No number yet", never 0% (`postingValue()`).
+- Tests: `603-posting-numbers.test.sql`, `src/features/staff/lib/postingNumbers.test.ts`, `e2e/staff-metrics.spec.ts`.
+
 ## Live numbers and the compliance log (S1-E11-04)
 
 The same `/staff/metrics` page, below the March numbers (board AdminMetrics):

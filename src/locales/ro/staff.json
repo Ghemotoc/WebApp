@@ -1139,6 +1139,27 @@
         "writers": "Scriitori care au publicat"
       },
       "countriesHeading": "Membri, pe țări"
+    },
+    "posting": {
+      "heading": "Cât de regulat publică membrii",
+      "intro": "Un text este un capitol, o poezie sau un eseu dintr-o lucrare publică, numărat în ziua în care a apărut prima dată. Conturile echipei, cele de test și cele închise pentru încălcări nu se numără. Numărătoarea se face o dată pe noapte.",
+      "measures": {
+        "regular": "Membri care publică regulat",
+        "weekly": "Membri care au publicat săptămâna aceasta",
+        "newcomers": "Membri noi care publică",
+        "secondPiece": "Al doilea text",
+        "firstAnswered": "Primele texte cu răspuns"
+      },
+      "details": {
+        "regular": "Membri care au publicat în cel puțin 3 din ultimele 4 săptămâni",
+        "weekly": "Membri care au publicat în ultimele 7 zile",
+        "newcomers": "S-au înscris acum 15-42 de zile și au publicat în 14 zile",
+        "secondPiece": "Primul text a apărut acum 15-42 de zile, iar altul a urmat în 14 zile",
+        "firstAnswered": "Primul text a apărut acum 2-29 de zile, iar alt membru a comentat în 24 de ore"
+      },
+      "outOf": "{{part}} din {{whole}}",
+      "noNumberYet": "Încă nu există un număr",
+      "tableCaption": "Publicarea pe săptămâni, în cifre"
     }
   },
   "classics": {
