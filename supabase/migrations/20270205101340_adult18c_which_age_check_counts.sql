@@ -114,4 +114,7 @@ where link_cards.subject_kind = 'story'
     where stories.classic_author_id is not null
       and (stories.rating = '18_plus'
            or exists (select 1 from public.chapters
-                      where chapters.story_id = stories.id and chapters.own_rating = '18_plus')));
+                      where chapters.story_id = stories.id and chapters.own_rating = '18_plus'
+                        -- Published chapters only: a link picture never shows another, and the
+                        -- index on published chapters answers it.
+                        and chapters.status = 'published' and chapters.deleted_at is null)));
