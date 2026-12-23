@@ -18665,6 +18665,7 @@ export type Database = {
           longest: number;
         }[];
       };
+      landing_class_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_classics_count: { Args: Record<PropertyKey, never>; Returns: number };
       landing_entries_open_on: { Args: { content: Json }; Returns: string };
       landing_entry_text_ok: { Args: { longest: number; value: Json }; Returns: boolean };
@@ -18730,6 +18731,7 @@ export type Database = {
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
       landing_signature_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
+      landing_space_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_text_problem: {
         Args: {
           block: Json;
@@ -18741,6 +18743,7 @@ export type Database = {
         };
         Returns: string;
       };
+      landing_together_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_tool_field_rules: {
         Args: Record<PropertyKey, never>;
         Returns: {

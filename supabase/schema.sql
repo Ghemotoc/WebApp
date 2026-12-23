@@ -41896,6 +41896,45 @@ COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the tex
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_class_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := '{}';
+  language_code text;
+  points_given integer;
+begin
+  -- Step 1: the students.
+  if block ->> 'kind' = 'class_room' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'student_lines',
+      2, 6, '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*$');
+  end if;
+  -- Step 2: the chapters and the points they start with.
+  if block ->> 'kind' = 'class_points' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'point_lines',
+      2, 5, '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *[0-3] *$');
+    foreach language_code in array array['ro', 'en'] loop
+      select coalesce(sum(matches.digits[1]::integer), 0) into points_given
+      from regexp_matches(coalesce(block #>> array[language_code, 'point_lines'], ''),
+        '\| *([0-3]) *$', 'gn') as matches (digits);
+      if points_given > 10 then
+        problems := problems || (block_path || '.' || language_code || '.point_lines:bad_line');
+      end if;
+    end loop;
+  end if;
+  return problems;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_class_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_class_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line formats of the Classes page''s blocks, class_room and class_points (S1-E11-96).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_classics_count"() RETURNS bigint
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -42847,6 +42886,26 @@ COMMENT ON FUNCTION "public"."landing_signature_problems"("block" "jsonb", "bloc
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_space_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case when block ->> 'kind' = 'try_space' then
+    public.landing_about_lines_problems(block, block_path, 'thread_lines', 1, 5,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\|[^|]*$')
+    || public.landing_about_lines_problems(block, block_path, 'space_rules', 1, 6,
+      '^[^|]*[^| ][^|]*$')
+  else '{}'::text[] end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_space_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_space_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line formats of the Book clubs page''s block, try_space (S1-E11-98).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_text_problem"("block" "jsonb", "language_code" "text", "field_name" "text", "field_path" "text", "longest" integer, "is_required" boolean) RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -42866,6 +42925,52 @@ ALTER FUNCTION "public"."landing_text_problem"("block" "jsonb", "language_code" 
 
 
 COMMENT ON FUNCTION "public"."landing_text_problem"("block" "jsonb", "language_code" "text", "field_name" "text", "field_path" "text", "longest" integer, "is_required" boolean) IS 'Internal: one landing page text field''s problem, or null; text only (S1-E11-14, S1-E11-34).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_together_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := '{}';
+  language_code text;
+  list_side text;
+begin
+  -- Step 1: the story's lines and their comments.
+  if block ->> 'kind' = 'try_comments' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'talk_lines', 2, 24,
+      '^ *(#[^|]*[^| #][^|]*(\| *open *)?|[^|#]*[^| #>][^|#]*\|[^|]*[^| ][^|]*)$');
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'talk_lines'], '')) not like '#%' then
+        problems := problems || (block_path || '.' || language_code || '.talk_lines.0:bad_line');
+      end if;
+    end loop;
+  end if;
+  -- Step 2: the two lists and their links.
+  if block ->> 'kind' = 'two_lists' then
+    foreach list_side in array array['left', 'right'] loop
+      problems := problems
+        || public.landing_about_lines_problems(block, block_path, list_side || '_lines', 2, 6,
+          '^[^|]*[^| ][^|]*(\|[^|]*)?$');
+      foreach language_code in array array['ro', 'en'] loop
+        if coalesce(block #>> array[language_code, list_side || '_link'], '')
+           !~ '^[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]* *$' then
+          problems := problems
+            || (block_path || '.' || language_code || '.' || list_side || '_link:bad_line');
+        end if;
+      end loop;
+    end loop;
+  end if;
+  return problems;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_together_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_together_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line formats of the Together page''s blocks, try_comments and two_lists (S1-E11-95).';
 
 
 
@@ -42914,7 +43019,30 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     ('try_reader', 'chapter_path', 200, true),
     ('classics_languages', 'heading', 80, true), ('classics_languages', 'body', 300, false),
     ('classics_languages', 'link_label', 40, true), ('classics_languages', 'classic_lines', 1600, true),
-    ('trending_row', 'heading', 80, true), ('completed_row', 'heading', 80, true);
+    ('trending_row', 'heading', 80, true), ('completed_row', 'heading', 80, true),
+    -- S1-E11-95: a story's lines with their comments, and two lists side by side.
+    ('try_comments', 'heading', 80, true), ('try_comments', 'talk_lines', 1600, true),
+    ('try_comments', 'note', 80, true),
+    ('two_lists', 'heading', 80, true), ('two_lists', 'body', 300, false),
+    ('two_lists', 'left_title', 80, true), ('two_lists', 'left_intro', 120, false),
+    ('two_lists', 'left_lines', 800, true), ('two_lists', 'left_link', 120, true),
+    ('two_lists', 'right_title', 80, true), ('two_lists', 'right_intro', 120, false),
+    ('two_lists', 'right_lines', 800, true), ('two_lists', 'right_link', 120, true),
+    -- S1-E11-96: a class space, class points and a certificate to change, and the closing band's
+    -- own main button.
+    ('class_room', 'heading', 80, true), ('class_room', 'room_meta', 80, false),
+    ('class_room', 'task_title', 80, true), ('class_room', 'task_due', 60, true),
+    ('class_room', 'task_reminder', 80, false), ('class_room', 'student_lines', 400, true),
+    ('class_points', 'heading', 80, true), ('class_points', 'body', 300, true),
+    ('class_points', 'point_lines', 400, true),
+    ('try_certificate', 'heading', 80, true), ('try_certificate', 'body', 300, true),
+    ('try_certificate', 'person_name', 40, true), ('try_certificate', 'programme_name', 80, true),
+    ('try_certificate', 'class_name', 60, true), ('try_certificate', 'teacher_name', 60, true),
+    ('closing', 'button_label', 40, false),
+    -- S1-E11-98: a space to name and color.
+    ('try_space', 'heading', 60, true), ('try_space', 'owner_name', 40, true),
+    ('try_space', 'body', 300, true), ('try_space', 'thread_lines', 600, true),
+    ('try_space', 'space_rules', 400, true);
 $$;
 
 
@@ -42940,7 +43068,7 @@ begin
   -- Step 1: the cards' lines.
   if block ->> 'kind' = 'picture_cards' then
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
-      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline|link|search|series|tags|clock) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline|link|search|series|tags|clock|lock|flag) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
   -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
@@ -42989,6 +43117,16 @@ begin
   problems := problems || public.landing_plan_sample_problems(block, block_path);
   -- Step 1f (S1-E11-94): the passage to try the reader with, and the classics in their languages.
   problems := problems || public.landing_reading_sample_problems(block, block_path);
+  -- Step 1g (S1-E11-95): a story's lines with their comments, and the two lists.
+  problems := problems || public.landing_together_problems(block, block_path);
+  -- Step 1h (S1-E11-96): the class and its points, and the link of the closing band's own button.
+  problems := problems || public.landing_class_problems(block, block_path);
+  if block ->> 'kind' = 'closing' and coalesce(block #>> '{en,button_label}', '') <> ''
+     and coalesce(block ->> 'link', '') = '' then
+    problems := problems || (block_path || '.link:empty');
+  end if;
+  -- Step 1i (S1-E11-98): the threads and the rules of a space.
+  problems := problems || public.landing_space_problems(block, block_path);
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
     problems := problems || (block_path || '.tint:unknown');
@@ -102748,6 +102886,10 @@ REVOKE ALL ON FUNCTION "public"."landing_block_field_rules"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_class_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_classics_count"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."landing_classics_count"() TO "anon";
 GRANT ALL ON FUNCTION "public"."landing_classics_count"() TO "authenticated";
@@ -102875,7 +103017,15 @@ REVOKE ALL ON FUNCTION "public"."landing_signature_problems"("block" "jsonb", "b
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_space_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_text_problem"("block" "jsonb", "language_code" "text", "field_name" "text", "field_path" "text", "longest" integer, "is_required" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_together_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 
