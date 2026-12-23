@@ -180,6 +180,7 @@ Păstrarea evidențelor în caz de dispută. Păstrarea raportărilor și decizi
 
 Numărarea a ce funcționează. Numărăm aceste lucruri ca totaluri, fără cookie-uri și fără să urmărim pe nimeni:
 
+- operele și capitolele publicate și comentariile;
 - citirile și capitolele terminate;
 - înscrierile, membrii activi și cititorii care revin;
 - minutele petrecute în aplicație și citind.
