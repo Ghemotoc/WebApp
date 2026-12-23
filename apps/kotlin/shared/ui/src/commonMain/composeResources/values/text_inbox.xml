@@ -110,7 +110,7 @@
     <string name="inbox__settings__off">Oprit</string>
     <!-- %1 = label -->
     <string name="inbox__settings__emailFor">Email pentru %1$s</string>
-    <string name="inbox__settings__everyOther">Orele de liniște și celelalte emailuri:</string>
+    <string name="inbox__settings__everyOther">Orele de liniște sunt în Setări › Mesaje. Celelalte emailuri:</string>
     <string name="inbox__settings__notificationsLink">Setări › Notificări</string>
     <string name="inbox__settings__loadFailed">Nu am putut încărca setările. Încearcă din nou.</string>
     <string name="inbox__settings__saveFailed">Nu s-a putut salva. Încearcă din nou.</string>

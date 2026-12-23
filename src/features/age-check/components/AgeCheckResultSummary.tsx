@@ -35,7 +35,7 @@ export function AgeCheckResultSummary({ check }: { check: MyAgeCheck }) {
           {t('ageCheck.confirmedMeta', { date, method })}
         </p>
       ) : null}
-      {/* Yoti deletes the selfie after the check; we never had it. */}
+      {/* Didit deletes the selfie after the check; we never had it. */}
       {check.method === 'facial_estimation' ? (
         <p className="m-0 text-ink-muted">{t('ageCheck.photoDeleted')}</p>
       ) : null}

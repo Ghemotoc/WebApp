@@ -8,7 +8,7 @@ import type { MyAgeCheck } from '../api/ageCheck';
 
 import { returnOutcome } from './returnOutcome';
 
-/** A check with no result yet, waiting for Yoti. */
+/** A check with no result yet, waiting for Didit. */
 const waiting: MyAgeCheck = {
   result: 'pending',
   checkedAt: null,
@@ -33,7 +33,7 @@ describe('the return page', () => {
     ).toBe('adult');
   });
 
-  it('offers the ID document route to an adult year with only "13 or over"', () => {
+  it('tells an adult date of birth apart when the result is only "13 or over"', () => {
     expect(
       returnOutcome({ ...waiting, result: '13_or_over', isChecking: false }, false, false),
     ).toBe('teen_with_adult_year');

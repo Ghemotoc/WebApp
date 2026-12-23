@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.6, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -13,7 +13,7 @@
 
 ## Ce credem
 
-Scrisul aparține celor care scriu. ghemotoc există ca oricine să poată scrie, să fie citit și să vorbească despre povești fără să-și cedeze munca, fără să fie urmărit și fără să se simtă în nesiguranță. Acești termeni sunt felul în care ne ținem promisiunea: spun ce facem, ce nu facem niciodată și ce îți cerem.
+Scriitorii dețin ce scriu. Pe ghemotoc, oricine poate să scrie, să fie citit și să vorbească despre povești. Nimeni nu trebuie să-și cedeze munca, să fie urmărit sau să se simtă în nesiguranță. Acești termeni spun ce facem, ce nu facem niciodată și ce îți cerem.
 
 ## 1. Acest acord
 
@@ -24,9 +24,9 @@ Scrisul aparține celor care scriu. ghemotoc există ca oricine să poată scrie
 
 **Text complet**
 
-Acești termeni sunt acordul dintre tine și Robert Marian Stănescu („noi”), care administrează ghemotoc ca persoană fizică până când preia compania care se înființează pentru el. Îți spunem înainte să se întâmple asta, iar acordul trece la companie în aceleași condiții. Datele noastre de contact sunt pe pagina Contact și datele companiei.
+Acești termeni sunt acordul dintre tine și Robert Marian Stănescu („noi”), care administrează ghemotoc ca persoană fizică. Dacă o companie preia ghemotoc mai târziu, îți spunem înainte. Acordul trece atunci la companie, în aceleași condiții. Datele noastre de contact sunt pe pagina Contact și datele companiei.
 
-Nota de confidențialitate și Regulile comunității fac parte din acest acord. Când o funcție are regulile ei (de exemplu un concurs sau un spațiu de clasă), ți le arătăm înainte s-o folosești. Ele se adaugă acestor termeni fără să-ți ia vreun drept pe care ți-l dau acești termeni.
+Nota de confidențialitate și Regulile comunității fac parte din acest acord. Unele funcții au regulile lor, de exemplu un concurs sau un spațiu de clasă. Îți arătăm acele reguli înainte să folosești funcția. Ele se adaugă acestor termeni. Nu îți iau niciodată un drept pe care ți-l dau acești termeni.
 
 Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și ție.
 
@@ -36,27 +36,51 @@ Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și �
 
 - Vârsta minimă de înscriere depinde de țara în care locuiești. Lista „Vârste pe țări” de sub acești termeni o arată.
 - Îți cerem data completă a nașterii. Trebuie să fie adevărată. Nimeni altcineva de pe ghemotoc nu o vede.
-- În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii. Noi primim doar rezultatul.
+- În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii. Noi păstrăm doar rezultatul.
 - Dacă data nașterii se dovedește falsă, închidem contul.
 - Dacă ai sub vârsta de acord din țara ta (16 ani în România), e nevoie și de acordul unui părinte sau tutore.
 
 **Text complet**
 
-Vârsta. Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, arată fiecare regulă pe care o aplicăm. Dacă ești sub vârsta de înscriere, nu te poți înscrie; nu păstrăm nimic din ce ai scris și poți încerca din nou când ai vârsta potrivită.
+Vârsta. Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, arată fiecare regulă pe care o aplicăm. Dacă ești sub vârsta de înscriere, nu te poți înscrie și nu păstrăm nimic din ce ai scris. Poți încerca din nou când ai vârsta potrivită.
 
-Țara ta. Nu te întrebăm în ce țară locuiești. O luăm din locul în care ești când îți creezi contul, din conexiunea ta, și aplicăm contului tău regulile acelei țări. Nu ascunde unde ești când îți creezi contul, de exemplu cu un VPN. Dacă o faci, regulile pe care le aplicăm pot să nu fie cele din țara în care locuiești, iar asta e responsabilitatea ta, nu a noastră. Dacă aflăm că ai folosit un VPN sau alt mod de a ascunde unde erai când ți-ai creat contul, îți putem închide contul. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
+Țara ta. Nu te întrebăm în ce țară locuiești. O citim din conexiunea ta când îți creezi contul. Apoi aplicăm contului tău regulile acelei țări. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
+
+Nu ascunde unde ești când îți creezi contul, de exemplu cu un VPN. Dacă o faci, putem aplica regulile altei țări decât a ta. Asta e responsabilitatea ta, nu a noastră. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Îți putem închide contul dacă aflăm că ai ascuns unde erai, cu un VPN sau în alt fel.
 
 În afara Regatului Unit, Australiei și Braziliei, data nașterii este felul în care îți știm vârsta. Protecțiile pentru cei sub 18 ani din acești termeni și din Regulile comunității se aplică pornind de la data pe care o dai.
 
-Data nașterii. Când te înscrii, îți cerem data completă a nașterii. O folosim ca să aplicăm regulile de vârstă în ziua potrivită: ce povești poți vedea, protecțiile pentru cei sub 18 ani și pasul cu părintele sau tutorele acolo unde țara ta îl cere. Nimeni altcineva de pe ghemotoc nu îți poate vedea data nașterii, vârsta sau vreun rezultat al verificării. Nu îți poți schimba singur data nașterii; dacă ai greșit, scrie-ne și o corectăm după ce ne convingem că noua dată e corectă.
+Data nașterii. Când te înscrii, îți cerem data completă a nașterii. O folosim ca să aplicăm regulile de vârstă în ziua potrivită. Aceste reguli hotărăsc:
 
-Data nașterii trebuie să fie adevărată. O dată a nașterii falsă încalcă acești termeni. Dacă avem motive serioase să credem că o dată a nașterii e falsă, de exemplu din cauza unei raportări, a ceva ce ai publicat sau a ceva ce ne-ai spus, îți putem cere să-ți confirmi vârsta cu Didit sau cu un om din echipa noastră. Cât timp verificăm, contul tău poate doar să citească. Dacă data nașterii era falsă sau nu îți confirmi vârsta în 14 zile, închidem contul și se aplică regulile de închidere din secțiunea 15. Dacă ești părinte sau tutore și crezi că copilul tău s-a înscris cu o dată a nașterii falsă, scrie-ne și ne ocupăm.
+- ce povești poți vedea;
+- când se aplică protecțiile pentru cei sub 18 ani;
+- dacă trebuie să fie de acord un părinte sau tutore, acolo unde țara ta o cere.
 
-Verificarea vârstei în Regatul Unit, Australia și Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie, așa că, dacă te înscrii din una dintre ele, Didit îți verifică vârsta ca parte a înscrierii. Tu alegi cum: un selfie rapid care îți estimează vârsta sau un act de identitate. Didit ne spune doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia sau actul. Până trece o verificare, contul tău poate doar să citească. Dacă estimarea nu se potrivește cu data nașterii pe care ai dat-o, nu închidem niciodată contul doar pe baza estimării: deschidem un tichet de asistență și îți cerem o dovadă a vârstei (documentul întreg, nu o copie acoperită sau tăiată), pe care o verifică un om din echipa noastră (Nota de confidențialitate, „Dovada vârstei”). Dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei, ștergem contul. Putem adăuga verificarea și în alte țări când legea lor o cere și le spunem întâi membrilor de acolo.
+Nimeni altcineva de pe ghemotoc nu îți poate vedea data nașterii, vârsta sau vreun rezultat al verificării. Nu îți poți schimba singur data nașterii. Dacă ai greșit, scrie-ne. O corectăm după ce ne convingem că noua dată e corectă.
 
-Dacă ai sub vârsta de acord din țara ta. Locul în care trăiești stabilește vârsta sub care e nevoie și de acordul unui părinte sau tutore: 16 ani în România, 13 în Regatul Unit, 14 în Quebec și 16 în orice țară care nu e în tabelul nostru. Ne dai adresa lui de email și îi trimitem un link. Până când este de acord, contul tău poate doar să citească. Dacă spune nu sau nu răspunde în 14 zile, ștergem contul și datele lui și îți spunem. Părintele sau tutorele tău acceptă acești termeni împreună cu tine.
+Data nașterii trebuie să fie adevărată. O dată a nașterii falsă încalcă acești termeni. Uneori avem motive serioase să credem că o dată e falsă, de exemplu din cauza:
 
-Membrii înscriși înainte de 1.0. Data viitoare când te conectezi, îți cerem să-ți confirmi adresa de email, dacă nu ai făcut-o, și să ne dai data completă a nașterii. Între timp poți citi în continuare, dar nu poți publica, comenta sau trimite mesaje până nu le faci pe amândouă.
+- unei raportări;
+- a ceva ce ai publicat;
+- a ceva ce ne-ai spus.
+
+Atunci îți putem cere o dovadă a vârstei, pe care o verifică un om din echipa noastră. Cât timp verificăm, poți doar să citești. Închidem contul dacă data era falsă sau dacă nu trimiți dovada vârstei în 14 zile. Se aplică atunci regulile de închidere din secțiunea 15.
+
+Ești părinte sau tutore? Dacă crezi că copilul tău s-a înscris cu o dată a nașterii falsă, scrie-ne și ne ocupăm.
+
+Verificarea vârstei în Regatul Unit, Australia și Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie. De aceea, dacă te înscrii din una dintre ele, Didit îți verifică vârsta la înscriere. Îți faci un selfie rapid pe pagina Didit. Didit îți estimează vârsta din el.
+
+Păstrăm doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia. Până trece o verificare, poți doar să citești.
+
+Uneori estimarea nu se potrivește cu data nașterii pe care ai dat-o. Nu închidem niciodată un cont doar din cauza estimării. Deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Trimite documentul întreg, nu o copie acoperită sau tăiată. Un om din echipa noastră îl verifică. Nota de confidențialitate explică asta la „Dovada vârstei”.
+
+Ștergem contul dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Putem adăuga verificarea și în alte țări, când legea lor o cere. Le spunem întâi membrilor de acolo.
+
+Dacă ai sub vârsta de acord din țara ta. În fiecare țară există o vârstă sub care trebuie să spună da și un părinte sau tutore. Este 16 ani în România, 13 în Regatul Unit și 14 în Quebec. Este 16 ani în orice țară care nu e în tabelul nostru.
+
+Ne dai adresa de email a părintelui sau tutorelui tău și îi trimitem un link. Până când este de acord, poți doar să citești. Dacă spune nu sau nu răspunde în 14 zile, ștergem contul și datele lui și îți spunem. Părintele sau tutorele tău acceptă acești termeni împreună cu tine.
+
+Membrii înscriși înainte de 12 decembrie 2026. Data viitoare când te conectezi, îți cerem data completă a nașterii. Îți cerem și să-ți confirmi adresa de email, dacă nu ai făcut-o. Până le faci pe amândouă, poți citi, dar nu poți publica, comenta sau trimite mesaje.
 
 Conectarea cu Google, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
 
@@ -72,7 +96,7 @@ Profesori. Adulții pot cere o insignă de Profesor confirmând o adresă de ema
 
 **Text complet**
 
-Contul este doar al tău. Nu îl împărți, nu îl vinde și nu lăsa pe altcineva să-l folosească. Folosește o adresă de email la care ai acces: prin ea îți păstrăm contul în siguranță, iar dacă o pierzi s-ar putea să nu-ți putem da contul înapoi.
+Contul este doar al tău. Nu îl împărți, nu îl vinde și nu lăsa pe altcineva să-l folosească. Folosește o adresă de email la care ai acces, pentru că prin ea îți păstrăm contul în siguranță. Dacă pierzi adresa, s-ar putea să nu-ți putem da contul înapoi.
 
 Păstrează-ți parola în siguranță și folosește una diferită de cele de la alte conturi. Dacă crezi că a intrat altcineva, schimbă-ți parola, deconectează-te de peste tot din Setări și spune-ne. Nu te facem răspunzător pentru ce a făcut cineva după ce ne-ai spus că a intrat în cont.
 
@@ -86,25 +110,29 @@ Poți avea un singur cont. Dacă ți-am închis un cont pentru încălcarea regu
 
 - Păstrezi toate drepturile pentru ce scrii.
 - Ne dai o permisiune restrânsă și gratuită să păstrăm textele și să le arătăm cititorilor pe care îi permit setările tale. Se încheie când ștergi textul.
-- Nu îți vindem niciodată textele, nu le adaptăm și nu le folosim, nici nu lăsăm pe altcineva să le folosească, ca să antreneze IA.
+- Nu îți vindem și nu îți adaptăm niciodată textele. Nu le folosim niciodată ca să antrenăm IA și nu lăsăm pe altcineva să o facă.
 
 **Text complet**
 
-Ce scrii este al tău. Păstrezi drepturile de autor pentru poveștile, poeziile, piesele de teatru, eseurile, comentariile, postările și imaginile tale, precum și drepturile morale de autor: să fii numit cum alegi și ca opera ta să rămână întreagă.
+Ce scrii este al tău. Păstrezi drepturile de autor pentru poveștile, poeziile, piesele de teatru, eseurile, comentariile, postările și imaginile tale. Păstrezi și drepturile morale de autor. Tu alegi numele care apare pe opera ta, iar opera rămâne întreagă.
 
 Permisiunea pe care ne-o dai. Când salvezi sau publici ceva pe ghemotoc, ne dai o licență în aceste condiții:
 
-- Ce acoperă: păstrarea textelor tale; copierea lor doar cât e nevoie ca ghemotoc să funcționeze (baza noastră de date, copiile de siguranță și memoriile cache de scurtă durată); și afișarea lor cititorilor pe care îi permit setările tale, pe site-ul ghemotoc și, când vor exista, în aplicațiile ghemotoc.
-- Versiunile tehnice de care e nevoie pentru asta: redimensionarea imaginilor; potrivirea textului pe ecrane diferite; afișarea cardului poveștii (copertă, titlu, descriere și pseudonim) pe rafturi, în liste și în previzualizările linkurilor; lăsarea motoarelor de căutare să vadă ce permit setările și vârsta ta; și includerea textelor în fișierele de export pe care le ceri.
-- Ce nu acoperă niciodată: vânzarea textelor tale; tipărirea lor sau transformarea în carte electronică; traducerea, adaptarea sau editarea lor; folosirea lor în reclame în afara ghemotoc; darea lor cuiva ca să le folosească în scopurile lui; sau folosirea lor, ori lăsarea altcuiva să le folosească, ca să antreneze sau să îmbunătățească IA. Dacă vom vrea vreodată oricare dintre acestea, te întrebăm întâi, separat și în scris.
-- Neexclusivă, mondială și gratuită: îți poți publica textele oriunde altundeva, cititorii le pot vedea oriunde e deschis ghemotoc și niciunul dintre noi nu plătește licența.
-- Companiile care ne ajută: companiile care găzduiesc și administrează ghemotoc pentru noi, enumerate în Nota de confidențialitate, se pot ocupa de textele tale doar ca să facă acea treabă pentru noi.
-- Cât durează: până ștergi textul sau până e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar când legea o cere sau când e nevoie pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități, și doar cât durează acestea.
-- Cine o deține: operatorul numit pe pagina Contact și datele companiei. Trece la companie când aceasta preia, în aceleași condiții.
+- Ce acoperă. Îți putem păstra textele și le putem arăta cititorilor pe care îi permit setările tale. Le putem arăta pe site-ul ghemotoc și, când vor exista, în aplicațiile ghemotoc. Le putem copia doar cât e nevoie ca ghemotoc să funcționeze. Asta înseamnă baza noastră de date, copiile de siguranță și memoriile cache de scurtă durată. Memoriile cache sunt copii temporare care ajută paginile să se încarce mai repede.
+- Versiunile tehnice de care e nevoie pentru asta. Putem redimensiona imaginile și potrivi textul pe ecrane diferite. Putem arăta cardul poveștii (copertă, titlu, descriere și pseudonim) pe rafturi, în liste și în previzualizările linkurilor. Putem lăsa motoarele de căutare să vadă ce permit setările și vârsta ta. Putem include textele în fișierele de export pe care le ceri.
+- Ce nu acoperă niciodată. Nu avem voie să vindem textele tale, să le tipărim sau să facem din ele o carte electronică. Nu avem voie să le traducem, să le adaptăm sau să le edităm. Nu avem voie să le folosim în reclame în afara ghemotoc. Nu avem voie să le dăm cuiva ca să le folosească în scopurile lui. Nu avem voie să le folosim, nici să lăsăm pe altcineva să le folosească, ca să antreneze sau să îmbunătățească IA. Dacă vom vrea vreodată oricare dintre acestea, te întrebăm întâi, separat și în scris.
+- Neexclusivă, mondială și gratuită. Neexclusivă înseamnă că îți poți publica textele oriunde altundeva. Mondială înseamnă că cititorii le pot vedea oriunde e deschis ghemotoc. Gratuită înseamnă că niciunul dintre noi nu plătește licența.
+- Companiile care ne ajută. Unele companii găzduiesc și administrează ghemotoc pentru noi, iar Nota de confidențialitate le enumeră. Se pot ocupa de textele tale doar ca să facă acea treabă pentru noi.
+- Cât durează. Se încheie când ștergi textul sau când textul e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar în două cazuri. Fie legea o cere, fie avem nevoie de ea pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități. O păstrăm atunci doar cât durează acestea.
+- Cine o deține: operatorul numit pe pagina Contact și datele companiei. Dacă o companie preia ghemotoc mai târziu, licența trece la ea, în aceleași condiții.
 
-IA și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor împotriva extragerii de text și date, în forma care poate fi citită automat și pe care o recunoaște legea UE. Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor de IA pe care le cunoaștem și nu este folosit niciodată pentru a antrena IA. Pagina de prezentare a unei povești (titlul, pseudonimul scriitorului, descrierea și etichetele) și profilurile membrilor adulți sunt deschise motoarelor de căutare și instrumentelor de IA, ca oamenii să le poată găsi. Clasicii din domeniul public sunt deschiși tuturor. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena IA.
+IA și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor împotriva extragerii de text și date. Extragerea de text și date înseamnă folosirea unui program ca să analizeze cantități mari de text. Spunem asta în forma pe care legea UE o recunoaște și care poate fi citită automat, ca să o poată citi și programele.
 
-Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Utilizator șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
+Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor de IA pe care le cunoaștem. Nu este folosit niciodată pentru a antrena IA. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena IA.
+
+Motoarele de căutare și instrumentele de IA pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Clasicii din domeniul public sunt deschiși tuturor.
+
+Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Cont șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
 
 Copia ta. Îți poți descărca oricând poveștile ca fișiere Word din Setări. Păstrează-ți propria copie a tot ce contează pentru tine.
 
@@ -125,15 +153,26 @@ Răspunzi pentru tot ce publici, postezi, comentezi, încarci sau trimiți.
 
 Textele tale. Publică doar ce ai scris tu sau ce ai dreptul să împarți. Operele din domeniul public sunt în regulă dacă spui asta. Citatele scurte sunt în regulă pentru recenzie, critică, comentariu sau parodie, dacă numești autorul și sursa. Să copiezi scrisul altcuiva și să-l dai drept al tău este plagiat și îl ștergem.
 
-Fan fiction. Fan fiction-ul, parodia și alte texte construite pe lumea altcuiva sunt binevenite cât timp sunt scrise de tine, nu sunt vândute și nu copiază pasaje lungi din original. Marchează-le când publici. Dacă un deținător de drepturi ne spune că un text de fan fiction îi încalcă drepturile, urmăm secțiunea 7.
+Fan fiction. Poți publica fan fiction, parodie și alte texte construite pe lumea altcuiva dacă respecți aceste reguli:
 
-Oameni reali. Poți scrie ficțiune despre persoane publice reale, marcată clar ca ficțiune. Nu poți scrie conținut sexual despre nicio persoană reală, nu poți pune într-o poveste informațiile private ale unor oameni reali și nu poți folosi ficțiunea ca să hărțuiești, să ameninți sau să ridiculizezi o persoană privată.
+- textul e scris de tine;
+- nu e vândut;
+- nu copiază pasaje lungi din original;
+- îl marchezi când îl publici.
 
-Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, după partea ei cea mai puternică. „i”-ul de lângă fiecare clasificare și Regulile comunității spun pentru cine este fiecare. Cititorii mai tineri decât o clasificare nu pot găsi și nu pot deschide povestea. Dacă credem că o clasificare e prea mică, o ridicăm și îți spunem de ce; nu coborâm niciodată o clasificare aleasă de tine. O clasificare nu face niciodată permis ceva ce Regulile comunității interzic.
+Dacă un deținător de drepturi ne spune că un text de fan fiction îi încalcă drepturile, urmăm secțiunea 7.
 
-Scrisul cu IA. Când publici, alege „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”. Dacă mai mulți cititori raportează o poveste ca fiind scrisă cu IA fără să spună asta și moderatorii noștri confirmă, povestea primește eticheta „Scris cu IA, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de IA ca să decidem, pentru că greșesc des.
+Oameni reali. Poți scrie ficțiune despre persoane publice reale dacă o marchezi clar ca ficțiune. Nu ai voie:
 
-Imagini. Orice imagine e în regulă, cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți. Putem verifica imaginile când sunt încărcate, iar un om se uită la fiecare imagine raportată. O imagine sexuală cu cineva sub 18 ani e ștearsă pe loc, contul e închis definitiv și o raportăm acolo unde legea o cere.
+- să scrii conținut sexual despre vreo persoană reală;
+- să pui într-o poveste informațiile private ale unor oameni reali;
+- să folosești ficțiunea ca să hărțuiești, să ameninți sau să ridiculizezi o persoană privată.
+
+Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, după partea ei cea mai puternică. „i”-ul de lângă fiecare clasificare spune pentru cine este, la fel ca Regulile comunității. Cititorii mai tineri decât o clasificare nu pot găsi și nu pot deschide povestea, iar scriitorii mai tineri decât ea nu pot publica la acea clasificare. Așadar, doar membrii de la 18 ani în sus pot citi sau publica povești pentru Adulți. Dacă credem că o clasificare e prea mică, o ridicăm și îți spunem de ce. Nu coborâm niciodată o clasificare aleasă de tine. O clasificare nu permite niciodată ceva ce Regulile comunității interzic.
+
+Scrisul cu IA. Când publici, alege „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”. Uneori mai mulți cititori raportează că o poveste e scrisă cu IA, iar scriitorul nu a spus asta. Dacă moderatorii noștri confirmă, povestea primește eticheta „Scris cu IA, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de IA ca să decidem, pentru că greșesc des.
+
+Imagini. Poți încărca orice imagine care nu arată o persoană reală și nu e niciodată nudă sau sexuală. Asta se aplică și poveștilor pentru Adulți. Putem verifica imaginile când sunt încărcate, iar un om se uită la fiecare imagine raportată. Dacă o imagine arată pe cineva sub 18 ani în mod sexual, o ștergem pe loc și închidem contul definitiv. O și raportăm acolo unde legea o cere.
 
 ## 6. Ce nu are voie nimeni să facă pe ghemotoc
 
@@ -151,10 +190,15 @@ Fie că ai cont, fie că nu, nu ai voie:
 - să te dai drept altcineva, inclusiv drept echipa noastră;
 - să trimiți spam, mesaje în lanț sau urmăriri în masă ori să faci reclamă în afara locurilor în care o permitem;
 - să umfli citirile, aprecierile, urmăritorii sau clasamentele cu roboți, conturi în plus sau schimburi;
-- să copiezi, să extragi, să parcurgi sau să descarci prin mijloace automate conținut de pe ghemotoc ori să-l folosești ca să construiești un set de date sau să antrenezi IA, cu excepția indexării de către motoarele de căutare pe care o permit setările noastre;
-- să ocolești regulile noastre de vârstă, funcțiile de siguranță, blocările, limitele sau o suspendare ori să deschizi un cont nou după ce ți l-am închis pe al tău;
-- să strici, să supraîncarci, să testezi sau să ataci ghemotoc ori să încerci să ajungi la date pe care nu ai voie să le vezi (dacă găsești o problemă de securitate, spune-ne la adresa de contact și îți mulțumim);
-- să faci raportări despre care știi că sunt false sau să raportezi același lucru iar și iar ca să hărțuiești pe cineva. Dacă faci asta, putem să nu mai tratăm o vreme raportările tale și îți spunem de ce.
+- să copiezi, să extragi, să parcurgi sau să descarci conținut de pe ghemotoc prin mijloace automate (motoarele de căutare pot parcurge ce permit setările noastre);
+- să folosești conținut de pe ghemotoc ca să construiești un set de date sau să antrenezi IA;
+- să ocolești regulile noastre de vârstă, funcțiile de siguranță, blocările, limitele sau o suspendare;
+- să deschizi un cont nou după ce ți l-am închis pe al tău;
+- să strici, să supraîncarci, să testezi sau să ataci ghemotoc;
+- să încerci să ajungi la date pe care nu ai voie să le vezi;
+- să faci raportări despre care știi că sunt false sau să raportezi același lucru iar și iar ca să hărțuiești pe cineva.
+
+Dacă faci raportări false sau repetate, putem să nu mai tratăm o vreme raportările tale. Îți spunem de ce. Dacă găsești o problemă de securitate, spune-ne la adresa de contact.
 
 ## 7. Notificări privind drepturile de autor și plagiatul
 
@@ -166,9 +210,16 @@ Fie că ai cont, fie că nu, nu ai voie:
 
 **Text complet**
 
-Dacă crezi că ceva de pe ghemotoc îți încalcă drepturile de autor sau un alt drept, folosește formularul de raportare și alege „Copiat dintr-o operă publicată” sau „Drepturile mele”. Spune-ne cine ești, care operă e a ta, unde e copia pe ghemotoc și de ce crezi că îți încalcă drepturile. Îți putem cere dovezi.
+Dacă crezi că ceva de pe ghemotoc îți încalcă drepturile de autor sau un alt drept, folosește formularul de raportare. Alege „Copiat dintr-o operă publicată” sau „Drepturile mele”. Spune-ne:
 
-Îi spunem autorului ce s-a raportat și poate răspunde. Dacă notificarea e clară și întemeiată, ștergem sau ascundem copia și îi trimitem autorului o expunere a motivelor. Dacă autorul arată că notificarea era greșită, punem textul înapoi și vă spunem amândurora.
+- cine ești;
+- care operă e a ta;
+- unde e copia pe ghemotoc;
+- de ce crezi că îți încalcă drepturile.
+
+Îți putem cere dovezi.
+
+Îi spunem autorului ce s-a raportat și poate răspunde. Dacă notificarea e clară și întemeiată, ștergem sau ascundem copia. Îi trimitem autorului o expunere a motivelor, adică un mesaj care spune ce am făcut și de ce (secțiunea 8). Dacă autorul arată că notificarea era greșită, punem textul înapoi și vă spunem amândurora.
 
 Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O abatere durează 12 luni. Un cont cu trei abateri în vigoare este închis. Un singur caz grav, de exemplu încărcarea unei cărți publicate întregi, poate închide un cont pe loc. O abatere se șterge dacă reușește o contranotificare sau o contestație.
 
@@ -183,23 +234,35 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 
 **Text complet**
 
-ghemotoc este moderat de echipa noastră, în română și engleză. Nu folosim companii de moderare din afară și nu îți scanăm automat scrisul: acționăm pe baza raportărilor. Oricine poate raporta o poveste, un capitol, un comentariu, un profil, un spațiu, o discuție, o postare, o imagine sau un mesaj, cu sau fără cont. Tot ce poate pune un copil în pericol e tratat primul. Politica de notificare și acțiune explică fiecare pas.
+Echipa noastră moderează ghemotoc, în română și engleză. Nu folosim companii de moderare din afară. Nu îți scanăm automat scrisul. Acționăm pe baza raportărilor. Oricine poate raporta, cu sau fără cont. Se pot raporta povești, capitole, comentarii, profiluri, spații, discuții, postări, imagini și mesaje. Ne ocupăm întâi de tot ce poate pune un copil în pericol.
 
 Ce putem face. Dacă ceva încalcă legea, acești termeni sau Regulile comunității, putem:
 
 - să ascundem o poveste, un capitol sau o postare ori să limităm cine o poate vedea;
 - să-i schimbăm setările: unde poate fi citită, dacă sunt pornite comentariile, clasificarea (doar în sus) și etichetele;
 - să-i corectăm detaliile: categoria, etichetele sau limba;
-- să tăiem o parte ilegală sau informațiile personale ale cuiva, scoțând exact acel pasaj și lăsând un marcaj vizibil „[Șters de echipa de moderare]”;
+- să tăiem o parte ilegală sau informațiile personale ale cuiva. Scoatem exact acel pasaj și lăsăm un marcaj vizibil „[Șters de echipa de moderare]”;
 - să ascundem o copertă (apare în schimb o copertă automată) sau să ascundem un titlu pe ecranele publice până îl schimbi;
 - să adăugăm o notă la o poveste despre care am confirmat că e copiată sau s-o ștergem;
 - să te avertizăm, să-ți limităm o vreme ce poți face, să-ți suspendăm contul sau să-l închidem.
 
 Cum alegem. Dacă încalci acești termeni sau Regulile comunității, contul tău poate fi închis imediat, fără un avertisment înainte. Ce facem de obicei depinde de tipul regulii încălcate.
 
-Închis pe loc. Dacă încalci legea sau regulile care țin ghemotoc legal și sigur, închidem contul imediat, fără avertisment. Asta înseamnă: răul făcut unui copil sau grooming-ul, conținutul terorist, amenințările reale cu violență, distribuirea imaginilor intime ale cuiva, o dată a nașterii falsă, ascunderea locului în care ești când te înscrii (de exemplu cu un VPN), ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții, folosirea contului sau a identității altcuiva și cumpărarea sau vânzarea de conturi. Putem anunța și poliția.
+Închis pe loc. Unele reguli țin ghemotoc legal și sigur. Dacă încalci legea sau una dintre aceste reguli, închidem contul imediat, fără avertisment. Asta înseamnă:
 
-Întâi avertismente. Pentru Regulile comunității (cum ne purtăm unii cu alții, clasificări și etichete, spam și joc corect), încercăm întâi să înțelegem ce s-a întâmplat și de obicei mergem pas cu pas. Fiecare pas e un avertisment care rămâne pe cont 12 luni:
+- răul făcut unui copil sau grooming-ul;
+- conținutul terorist;
+- amenințările reale cu violență;
+- distribuirea imaginilor intime ale cuiva;
+- o dată a nașterii falsă;
+- ascunderea locului în care ești când te înscrii, de exemplu cu un VPN;
+- ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții;
+- folosirea contului sau a identității altcuiva;
+- cumpărarea sau vânzarea de conturi.
+
+Putem anunța și poliția.
+
+Întâi avertismente. Regulile comunității spun cum ne purtăm unii cu alții și cum folosim clasificările și etichetele. Ele acoperă și spamul și jocul corect. Dacă încalci una dintre ele, încercăm întâi să înțelegem ce s-a întâmplat. De obicei mergem pas cu pas. Fiecare pas e un avertisment care rămâne pe cont 12 luni:
 
 1. Primul avertisment: îți explicăm ce să schimbi.
 1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
@@ -210,9 +273,17 @@ O încălcare gravă poate sări peste pași.
 
 Ce nu facem niciodată. Echipa noastră nu îți editează niciodată cuvintele, nici dacă ne ceri. Nu îți scriem niciodată un titlu nou.
 
-Afli mereu de la noi. Fiecare pas este înregistrat și poate fi anulat. Dacă ștergem sau limităm ceva ori îți limităm contul, primești o expunere a motivelor: ce am făcut, faptele, dacă a fost implicat un instrument automat, regula sau legea pe care ne-am bazat și cum poți contesta. Putem amâna să-ți spunem doar când legea o cere, de exemplu în timpul unei anchete a poliției.
+Afli mereu de la noi. Înregistrăm fiecare pas. Putem anula orice pas, cu o singură excepție: când ștergem o imagine care arată abuzuri asupra copiilor, ea dispare definitiv. Dacă ștergem sau limităm ceva ori îți limităm contul, primești o expunere a motivelor. Ea îți spune:
 
-Mesajele private nu sunt criptate end-to-end, ca mesajele raportate să poată fi verificate. Echipa citește un mesaj privat doar când face parte dintr-o raportare sau când legea o cere.
+- ce am făcut;
+- faptele;
+- dacă a fost implicat un instrument automat;
+- regula sau legea pe care ne-am bazat;
+- cum poți contesta decizia.
+
+Putem amâna să-ți spunem doar când legea o cere, de exemplu în timpul unei anchete a poliției.
+
+Mesajele private nu sunt criptate end-to-end, adică tehnic le putem citi. Avem nevoie de asta ca să verificăm mesajele raportate. Echipa citește un mesaj privat doar când face parte dintr-o raportare sau când legea o cere.
 
 Spații. Proprietarii spațiilor și moderatorii pe care îi aleg au grijă de propriul spațiu, iar profesorii își moderează spațiile de clasă. Moderatorii noștri pot acționa în orice spațiu, iar decizia lor are întâietate.
 
@@ -227,7 +298,7 @@ Autorități. Acționăm în cel mult o oră la un ordin de ștergere a unui con
 
 **Text complet**
 
-Poți contesta orice decizie despre conținutul sau contul tău, iar oricine a raportat ceva poate contesta decizia noastră despre raportarea lui, în cel mult șase luni, din linkul din mesajul nostru sau din Setări. Când se poate, se uită la ea un moderator care nu a luat prima decizie. Îți spunem rezultatul și de ce, iar dacă am greșit, anulăm pasul.
+Poți contesta orice decizie despre conținutul sau contul tău. Oricine a raportat ceva poate contesta și decizia noastră despre raportarea lui. Ai la dispoziție șase luni. Folosește linkul din mesajul nostru sau Setările. Când se poate, se uită la ea un moderator care nu a luat prima decizie. Îți spunem rezultatul și de ce. Dacă am greșit, anulăm pasul.
 
 Dacă ești în UE, poți duce disputa și la un organism de soluționare extrajudiciară a litigiilor certificat conform Regulamentului privind serviciile digitale. Participăm cu bună-credință. Poți merge oricând în instanță.
 
@@ -240,7 +311,7 @@ Dacă ești în UE, poți duce disputa și la un organism de soluționare extraj
 
 **Text complet**
 
-Descoperă amestecă rafturi precum Populare, Noi, Terminate și Noi în ascensiune, ca scriitorii noi să fie văzuți la fel ca cei populari. Locul unei povești în Populare vine din citiri, aprecieri, comentarii, distribuiri și din câți cititori îi termină capitolele, iar activitatea recentă contează mai mult. Voturile negative private nu sunt folosite niciodată. Recomandarea săptămânii este aleasă de echipa noastră.
+Descoperă amestecă rafturi precum Populare, Noi, Terminate și Noi în ascensiune, ca cititorii să găsească și scriitori noi, nu doar pe cei populari. Locul unei povești în Populare vine din citiri, aprecieri, comentarii, distribuiri și din câți cititori îi termină capitolele. Activitatea recentă contează mai mult. Nu folosim niciodată voturile negative private. Echipa noastră alege Recomandarea săptămânii.
 
 Niciun raft nu folosește istoricul tău de citire sau un profil al tău. Categoriile și etichetele pe care le alegi decid ce rafturi vezi primele și le poți schimba în Setări. Vezi doar povești clasificate pentru vârsta ta. Pagina „Cum funcționează clasamentul” enumeră fiecare semnal pe înțelesul tuturor.
 
@@ -249,11 +320,19 @@ Niciun raft nu folosește istoricul tău de citire sau un profil al tău. Catego
 **Pe scurt**
 
 - Azi nu există reclame pe ghemotoc.
-- Dacă le adăugăm, vor fi marcate, nu vor fi niciodată personalizate și nu vor apărea niciodată în interiorul unei povești, iar înainte actualizăm acești termeni.
+- Dacă le adăugăm, le marcăm și nu le personalizăm niciodată. Nu vor apărea niciodată în interiorul unei povești. Înainte actualizăm acești termeni.
 
 **Text complet**
 
-Azi nu există reclame sau conținut sponsorizat pe ghemotoc. Dacă adăugăm reclame, vor fi marcate „Reclamă”, alese doar după pagina de pe ecran și niciodată după ceva despre tine și nu vor apărea niciodată în textul unei povești, în spațiile de clasă sau pe paginile de înscriere, siguranță, juridice și de ajutor. Înainte să înceapă, actualizăm acești termeni și îți spunem. Sponsorii nu vor avea niciodată un cuvânt de spus despre ce publicăm, cum ordonăm sau ce ștergem.
+Azi nu există reclame sau conținut sponsorizat pe ghemotoc. Dacă adăugăm reclame:
+
+- le marcăm „Reclamă”;
+- le alegem doar după pagina de pe ecran, niciodată după ceva despre tine;
+- nu le arătăm niciodată în textul unei povești sau în spațiile de clasă;
+- nu le arătăm niciodată pe paginile de înscriere, siguranță, juridice și de ajutor;
+- actualizăm acești termeni și îți spunem înainte să înceapă.
+
+Sponsorii nu vor avea niciodată un cuvânt de spus despre ce publicăm, cum ordonăm sau ce ștergem.
 
 ## 12. Planuri și Pro gratuit
 
@@ -265,13 +344,19 @@ Azi nu există reclame sau conținut sponsorizat pe ghemotoc. Dacă adăugăm re
 
 **Text complet**
 
-Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit 24 de luni din ziua în care te-ai înscris. Dacă te înscrii până la 31 ianuarie 2027 (ora României), primești Pro gratuit 12 luni. Dacă se aplică amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată de la sine un plan plătit: când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe ghemotoc ce include Pro și îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
+Cât timp ai Pro gratuit depinde de cum te-ai înscris:
 
-Azi nu primim plăți. Până atunci, fiecare membru primește gratuit toate funcțiile Premium, așa cum e descris Premium pe ghemotoc la acel moment. Înainte să primim plăți, adăugăm termenii pentru planurile plătite, inclusiv dreptul tău de a renunța în 14 zile acolo unde legea ți-l dă, și îți spunem întâi.
+- dacă te-ai înscris printr-un link de invitație, 24 de luni din ziua în care te-ai înscris;
+- dacă te înscrii până la 31 ianuarie 2027 (ora României), 12 luni;
+- dacă se aplică amândouă, perioada mai lungă.
+
+Pro gratuit nu costă nimic și nu îți cerem niciodată cardul. Nu devine niciodată de la sine un plan plătit. Când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe ghemotoc ce include Pro. Îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
+
+Azi nu primim plăți. Cât timp nu primim plăți, fiecare membru primește gratuit toate funcțiile Premium. Premium înseamnă ce descrie ghemotoc ca Premium la acel moment. Înainte să primim plăți, adăugăm termenii pentru planurile plătite și îți spunem întâi. Ei vor include dreptul tău de a renunța în 14 zile, acolo unde legea ți-l dă.
 
 ## 13. Alte servicii și linkuri
 
-Unele lucruri de pe ghemotoc vin de la alte servicii, cum ar fi muzica și videoclipurile pe care alegi să le pornești sau conectarea cu Google, Microsoft ori Discord. Când le folosești, se aplică termenii și regulile lor de vârstă și nu răspundem pentru ce fac ele.
+Unele lucruri de pe ghemotoc vin de la alte servicii. De exemplu, muzica și videoclipurile pe care alegi să le pornești sau conectarea cu Google, Microsoft sau Discord. Când le folosești, se aplică termenii și regulile lor de vârstă. Nu răspundem pentru ce fac ele.
 
 Linkurile din povești și postări duc la site-uri pe care nu le controlăm.
 
@@ -284,7 +369,17 @@ Linkurile din povești și postări duc la site-uri pe care nu le controlăm.
 
 **Text complet**
 
-Schimbăm acești termeni doar pentru un motiv întemeiat: o schimbare a legii sau un ordin al unei autorități, o funcție nouă sau scoasă, o schimbare în felul în care administrăm ghemotoc (de exemplu preluarea de către companie), ca să ne ocupăm de abuzuri sau de un risc pentru siguranță ori ca să-i facem mai clari. Pentru o schimbare importantă îți spunem pe ghemotoc și pe email ce s-a schimbat și de ce și îți dăm un preaviz de cel puțin 30 de zile, în afară de cazul în care legea sau un risc pentru siguranță o cere mai devreme. Poți citi în continuare, dar accepți noua versiune înainte să publici din nou. Dacă nu vrei s-o accepți, îți poți descărca datele și îți poți șterge contul. O schimbare nu se aplică niciodată lucrurilor petrecute înainte de ea. Corectarea unei greșeli de scriere sau o formulare mai clară care nu schimbă sensul se aplică din momentul în care o publicăm.
+Schimbăm acești termeni doar pentru un motiv întemeiat:
+
+- o schimbare a legii sau un ordin al unei autorități;
+- o funcție nouă sau scoasă;
+- o schimbare în felul în care administrăm ghemotoc, de exemplu dacă îl preia o companie;
+- un abuz sau un risc pentru siguranță de care trebuie să ne ocupăm;
+- ca să facem termenii mai clari.
+
+Pentru o schimbare importantă, îți spunem pe ghemotoc și pe email ce s-a schimbat și de ce. Îți dăm un preaviz de cel puțin 30 de zile. Preavizul poate fi mai scurt doar dacă o cere legea sau un risc pentru siguranță. Poți citi în continuare, dar accepți noua versiune înainte să publici din nou. Dacă nu vrei s-o accepți, îți poți descărca datele și îți poți șterge contul.
+
+O schimbare nu se aplică niciodată lucrurilor petrecute înainte de ea. Corectarea unei greșeli de scriere sau o formulare mai clară care nu schimbă sensul se aplică din momentul în care o publicăm.
 
 Acești termeni există în română și engleză și ambele versiuni au aceeași valoare. Dacă vreodată diferă, se aplică versiunea mai favorabilă ție. Dacă versiunea scurtă și textul complet par să nu se potrivească, se aplică textul complet și corectăm versiunea scurtă.
 
@@ -298,13 +393,15 @@ Acești termeni există în română și engleză și ambele versiuni au aceeaș
 
 **Text complet**
 
-Plecarea. Îți poți șterge contul oricând din Setări. Îl oprim imediat și îl ștergem definitiv după 14 zile, dacă nu te răzgândești înainte. Copiile de siguranță care încă îl conțin sunt suprascrise în cel mult 30 de zile după aceea. Poveștile, capitolele și comentariile tale sunt șterse odată cu el; postările de pe forum rămân sub „Utilizator șters”. Descarcă-ți întâi datele și poveștile dacă le vrei.
+Plecarea. Îți poți șterge contul oricând din Setări. Îl oprim imediat și îl ștergem definitiv după 14 zile. Până atunci te poți răzgândi. Copiile de siguranță care încă îl conțin sunt suprascrise în cel mult 30 de zile după aceea. Ștergem poveștile, capitolele și comentariile tale odată cu contul. Postările de pe forum rămân sub „Cont șters”. Descarcă-ți întâi datele și poveștile dacă le vrei.
 
-Suspendarea. Cât timp contul tău e suspendat, te poți conecta în continuare, poți citi, contesta și descărca datele, dar nu poți publica, comenta sau trimite mesaje. Îți spunem cât durează.
+Suspendarea. Cât timp contul tău e suspendat, te poți conecta în continuare, poți citi, contesta și descărca datele. Nu poți publica, comenta sau trimite mesaje. Îți spunem cât durează.
 
-Închiderea. Dacă îți închidem contul pentru încălcarea regulilor, rămâne închis și nu poți deschide altul. Blocăm adresa de email pe care ai folosit-o și putem închide orice cont nou despre care credem în mod rezonabil că e al tău. Înainte să închidem un cont, te anunțăm și îți dăm ocazia să răspunzi, în afară de cazul în care răul e grav sau legea ne oprește. Poți cere în continuare datele tale și îți poți descărca poveștile, în afară de cazul în care ele au fost motivul închiderii.
+Închiderea. Dacă îți închidem contul pentru încălcarea regulilor, rămâne închis și nu poți deschide altul. Blocăm adresa de email pe care ai folosit-o. Putem închide orice cont nou despre care credem în mod rezonabil că e al tău. Înainte să închidem un cont, te anunțăm și îți dăm ocazia să răspunzi. Nu facem asta când răul e grav sau legea ne oprește.
 
-Conturile pe care nu le folosește nimeni. Dacă nimeni nu se conectează la un cont timp de 5 ani, îl închidem și îl ștergem după emailurile descrise în Nota de confidențialitate. Îi păstrăm poveștile, capitolele și Story Atlas (fără imagini) într-o arhivă privată încă 5 ani, pe care nu o citește nimeni. Ca să le recuperezi, deschide un cont nou cu aceeași adresă de email și dovedește că vechiul cont era al tău. Ștergerea propriului cont nu arhivează nimic.
+Poți cere în continuare datele tale. Îți poți descărca și poveștile, în afară de cazul în care ele au fost motivul închiderii.
+
+Conturile pe care nu le folosește nimeni. Dacă nimeni nu se conectează la un cont timp de 5 ani, îl închidem și îl ștergem. Trimitem întâi emailurile descrise în Nota de confidențialitate. Îi păstrăm apoi poveștile, capitolele și Story Atlas (fără imagini) într-o arhivă privată încă 5 ani. Nimeni nu citește arhiva. Ca să recuperezi poveștile, deschide un cont nou cu aceeași adresă de email și dovedește că vechiul cont era al tău. Dacă îți ștergi singur contul, nu arhivăm nimic.
 
 Dacă închidem ghemotoc, îți spunem cu cel puțin 60 de zile înainte, ca să-ți poți descărca datele și poveștile.
 
@@ -322,16 +419,24 @@ Ce rămâne după încheiere. Secțiunile 4 (pentru postările de pe forum care 
 
 **Text complet**
 
-Muncim ca ghemotoc să fie sigur, privat și funcțional și să respectăm acești termeni. Nu putem promite că va fi mereu disponibil sau fără greșeli și putem schimba sau scoate funcții; dacă scoatem una pe care te bazezi, îți spunem din timp. Păstrezi garanția legală pe care legea o dă consumatorilor pentru serviciile digitale: dacă ghemotoc nu funcționează cum descriu acești termeni, îl reparăm, iar tu ai remediile prevăzute de lege.
+Muncim ca ghemotoc să fie sigur, privat și funcțional și să respectăm acești termeni. Nu putem promite că va fi mereu disponibil sau fără greșeli. Putem schimba sau scoate funcții. Dacă scoatem una pe care te bazezi, îți spunem din timp.
 
-Răspundem pentru răul previzibil pe care îl provocăm încălcând acești termeni sau legea. Nimic din acești termeni nu ne limitează răspunderea pentru deces sau vătămare corporală, pentru răul făcut intenționat sau din neglijență gravă și nici vreun drept pe care îl ai ca consumator și pe care legea nu ne lasă să-l limităm. Nu răspundem pentru ce publică alți oameni, dar acționăm la raportări cum explică acești termeni.
+Legea le dă consumatorilor o garanție legală pentru serviciile digitale, iar tu o păstrezi. Dacă ghemotoc nu funcționează cum descriu acești termeni, îl reparăm. Ai și remediile prevăzute de lege.
 
-Documente istorice în bibliotecă. Unii clasici din bibliotecă sunt documente istorice care exprimă opinii pe care le respingem, de exemplu scrieri politice extremiste de extremă dreaptă sau de extremă stângă. Îi găzduim doar ca oamenii să poată studia și înțelege istoria. Faptul că îi găzduim nu înseamnă că suntem de acord cu ei sau că îi recomandăm.
+Răspundem pentru răul previzibil pe care îl provocăm încălcând acești termeni sau legea. Nimic din acești termeni nu limitează:
+
+- răspunderea noastră pentru deces sau vătămare corporală;
+- răspunderea noastră pentru răul făcut intenționat sau din neglijență gravă;
+- vreun drept pe care îl ai ca consumator și pe care legea nu ne lasă să-l limităm.
+
+Nu răspundem pentru ce publică alți oameni. Acționăm însă la raportări, cum explică acești termeni.
+
+Documente istorice în bibliotecă. Unii clasici din bibliotecă sunt documente istorice care exprimă opinii pe care le respingem. Un exemplu sunt scrierile politice extremiste de extremă dreaptă sau de extremă stângă. Îi găzduim doar ca oamenii să poată studia și înțelege istoria. Faptul că îi găzduim nu înseamnă că suntem de acord cu ei sau că îi recomandăm.
 
 - Clasificarea Adulți: aceste opere sunt clasificate Adulți.
 - Confirmare obligatorie: trebuie să confirmi o notă înainte să le citești.
 - Limite legale: sunt ascunse în țările unde legea le interzice.
-- Răspunderea ta: citirea lor e alegerea ta și tu răspunzi pentru ce faci cu ce citești. În măsura în care legea permite, nu răspundem pentru opiniile, alegerile sau faptele niciunui cititor. Asta nu limitează nicio răspundere din paragraful de mai sus pe care legea nu ne lasă să o limităm.
+- Răspunderea ta: citirea lor e alegerea ta și tu răspunzi pentru ce faci cu ce citești. În măsura în care legea permite, nu răspundem pentru opiniile, alegerile sau faptele niciunui cititor. Păstrăm orice răspundere pe care legea nu ne lasă să o limităm (vezi mai sus).
 
 ## 17. Reclamații, legea și instanțele
 
@@ -342,8 +447,14 @@ Documente istorice în bibliotecă. Unii clasici din bibliotecă sunt documente 
 
 **Text complet**
 
-Dacă ceva nu merge bine, spune-ne întâi prin Contactează-ne sau la adresa de contact. Pentru deciziile despre conținut sau conturi, folosește căile de contestare din secțiunea 9. Dacă nu ești mulțumit de felul în care am tratat o reclamație, o poți duce la Allmänna reklamationsnämnden (ARN, comisia suedeză pentru litigiile cu consumatorii) sau la organismul pentru consumatori din țara ta. Poți contacta Konsumentverket sau autoritatea pentru protecția consumatorilor din țara ta, de exemplu ANPC în România, și poți face o plângere la Post- och telestyrelsen (PTS) sau la Coordonatorul serviciilor digitale din țara ta din UE, de exemplu ANCOM în România.
+Dacă ceva nu merge bine, spune-ne întâi prin Contactează-ne sau la adresa de contact. Pentru deciziile despre conținut sau conturi, folosește căile de contestare din secțiunea 9.
 
-Acești termeni sunt guvernați de legea suedeză. Dacă locuiești în UE sau în altă parte, păstrezi protecția legilor obligatorii pentru consumatori din țara ta și poți merge în instanță acolo. Nu le cerem niciodată consumatorilor să renunțe la dreptul de a merge în instanță sau de a se alătura unei acțiuni colective.
+Dacă nu ești mulțumit de felul în care am tratat o reclamație, poți merge la:
+
+- Allmänna reklamationsnämnden (ARN, comisia suedeză pentru litigiile cu consumatorii) sau organismul pentru consumatori din țara ta;
+- Konsumentverket (autoritatea suedeză pentru consumatori) sau autoritatea pentru protecția consumatorilor din țara ta, de exemplu ANPC în România;
+- Post- och telestyrelsen (PTS, autoritatea suedeză care supraveghează platformele online) sau Coordonatorul serviciilor digitale din țara ta din UE, de exemplu ANCOM în România.
+
+Acești termeni sunt guvernați de legea suedeză. Oriunde locuiești, în UE sau în altă parte, păstrezi protecția legilor obligatorii pentru consumatori din țara ta. Poți merge în instanță acolo. Nu le cerem niciodată consumatorilor să renunțe la dreptul de a merge în instanță sau de a se alătura unei acțiuni colective.
 
 Dacă o instanță găsește nevalidă o parte din acești termeni, restul se aplică în continuare. Dacă nu aplicăm imediat o prevedere, o putem aplica mai târziu.

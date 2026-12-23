@@ -136,9 +136,9 @@ update public.cases set status = 'decided', decision = 'no_action', decided_at =
   decided_by_user_id = '00000000-0000-4000-8000-000000000010'
   where item_type = 'message' and item_id = (select id from reported);
 select is(public.purge_deleted_chats(), 0, 'ten days after the decision they are still kept');
-update public.cases set decided_at = now() - interval '181 days'
+update public.cases set decided_at = now() - interval '1096 days'
   where item_type = 'message' and item_id = (select id from reported);
-select is(public.purge_deleted_chats(), 21, 'after reported_messages_keep_days (180) they are deleted');
+select is(public.purge_deleted_chats(), 21, 'after reported_messages_keep_days (1095, 3 years) they are deleted');
 
 -- A declined request both deleted, with no messages left: kept, so its sender still can't write.
 insert into public.conversations (id, user_id, recipient_user_id, status, last_message_at)

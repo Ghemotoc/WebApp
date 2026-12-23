@@ -110,7 +110,7 @@
     <string name="inbox__settings__off">Off</string>
     <!-- %1 = label -->
     <string name="inbox__settings__emailFor">Email for %1$s</string>
-    <string name="inbox__settings__everyOther">Quiet hours and every other email:</string>
+    <string name="inbox__settings__everyOther">Quiet hours are in Settings › Messages. Every other email:</string>
     <string name="inbox__settings__notificationsLink">Settings › Notifications</string>
     <string name="inbox__settings__loadFailed">Couldn’t load settings. Try again.</string>
     <string name="inbox__settings__saveFailed">That couldn't be saved. Try again.</string>

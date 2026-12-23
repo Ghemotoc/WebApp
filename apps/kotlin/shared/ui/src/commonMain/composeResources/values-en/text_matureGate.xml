@@ -13,7 +13,7 @@
     <string name="matureGate__matureGate__lawAsks">Where you are, the law asks us to check your age before it opens.</string>
     <string name="matureGate__matureGate__logInFirst">Log in or join to check your age.</string>
     <string name="matureGate__matureGate__checkAge">Check age</string>
-    <string name="matureGate__matureGate__checkAgeMeta">With Didit, about a minute: an ID or a face scan. We keep only the result, never the picture.</string>
+    <string name="matureGate__matureGate__checkAgeMeta">With Didit, about a minute: a selfie. We keep only the result, never the picture.</string>
     <string name="matureGate__matureGate__logIn">Log in</string>
     <string name="matureGate__matureGate__join">Join free</string>
     <string name="matureGate__matureGate__saveFailed">The answer couldn’t be saved. Try again in a moment.</string>

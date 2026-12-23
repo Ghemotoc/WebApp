@@ -218,7 +218,7 @@
     <string name="dataExport__guide__tables__age_check_attempts">Fiecare verificare a vârstei: rezultatul și data, niciodată o fotografie.</string>
     <string name="dataExport__guide__tables__appeals">Contestații la deciziile moderatorilor.</string>
     <string name="dataExport__guide__tables__blocks">Conturile pe care le-ai blocat.</string>
-    <string name="dataExport__guide__tables__certificates">Certificate de scriere.</string>
+    <string name="dataExport__guide__tables__certificates">Diplome de scriere.</string>
     <string name="dataExport__guide__tables__class_chapter_opens">Capitolele colegilor deschise într-o clasă cu puncte, ca punctele să urmeze lectura.</string>
     <string name="dataExport__guide__tables__class_point_gifts">Punctele date capitolelor colegilor, cu notițe.</string>
     <string name="dataExport__guide__tables__class_teacher_points">Punctele și notițele private date ca profesor.</string>

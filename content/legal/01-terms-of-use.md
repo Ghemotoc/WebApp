@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.6, 18 December 2026. A lawyer reviews it before launch.**
+**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -15,7 +15,7 @@
 
 ## What we believe
 
-Writing belongs to the people who write it. ghemotoc exists so anyone can write, be read and talk about stories without giving their work away, being tracked or being made to feel unsafe. These terms are how we keep that promise: they say what we do, what we never do, and what we ask of you.
+Writers own what they write. On ghemotoc, anyone can write, be read and talk about stories. Nobody has to give up their work, be tracked or feel unsafe to do it. These terms say what we do, what we never do and what we ask of you.
 
 ## 1. This agreement
 
@@ -26,9 +26,9 @@ Writing belongs to the people who write it. ghemotoc exists so anyone can write,
 
 **Full text**
 
-These terms are the agreement between you and Robert Marian Stănescu (“we”, “us”), who runs ghemotoc as a private person until the company being set up for it takes over. We will tell you before that happens, and the agreement moves to the company on the same terms. Our contact details are on the Contact and company details page.
+These terms are the agreement between you and Robert Marian Stănescu (“we”, “us”), who runs ghemotoc as a private person. If a company takes over ghemotoc later, we will tell you before it does. The agreement then moves to the company on the same terms. Our contact details are on the Contact and company details page.
 
-The Privacy notice and the Community guidelines are part of this agreement. Where a feature has its own rules (for example a contest or a class space), we show them before you use it, and they add to these terms without taking away any right these terms give you.
+The Privacy notice and the Community guidelines are part of this agreement. Some features have their own rules, for example a contest or a class space. We show you those rules before you use the feature. They add to these terms. They never take away a right these terms give you.
 
 If you read ghemotoc without an account, sections 6, 7, 8 and 16 apply to you too.
 
@@ -38,27 +38,51 @@ If you read ghemotoc without an account, sections 6, 7, 8 and 16 apply to you to
 
 - The minimum age to join depends on the country you live in. The “Ages by country” list under these terms shows it.
 - We ask for your full date of birth. It must be true. Nobody else on ghemotoc sees it.
-- In the UK, Australia and Brazil, Didit also checks your age when you join. We only get the result.
+- In the UK, Australia and Brazil, Didit also checks your age when you join. We only keep the result.
 - If your date of birth turns out to be false, we close the account.
 - If you’re under your country’s age for consent (16 in Romania), a parent or guardian also has to say yes.
 
 **Full text**
 
-Age. The minimum age to join depends on the country you live in. “Ages by country”, under these terms, lists every rule we apply. If you’re below the age to join, you can’t sign up; we keep nothing you typed, and you can try again once you’re old enough.
+Age. The minimum age to join depends on the country you live in. “Ages by country”, under these terms, lists every rule we apply. If you’re below the age to join, you can’t sign up, and we keep nothing you typed. You can try again once you’re old enough.
 
-Your country. We don’t ask which country you live in. We take it from where you are when you create your account, from your connection, and apply that country’s rules to your account. Don’t hide where you are when you create your account, for example with a VPN. If you do, the rules we apply may not be the ones where you live, and that is your responsibility, not ours. If we find that you used a VPN or another way of hiding where you were when you created your account, we may close your account. You must still follow the age rules of the country you live in. If you move or we got your country wrong, tell us through Contact us.
+Your country. We don’t ask which country you live in. We read it from your connection when you create your account. We then apply that country’s rules to your account. If you move, or we got your country wrong, tell us through Contact us.
+
+Don’t hide where you are when you create your account, for example with a VPN. If you do, we may apply the rules of the wrong country. That is your responsibility, not ours. You must still follow the age rules of the country you live in. We may close your account if we find that you hid where you were, with a VPN or in another way.
 
 Outside the UK, Australia and Brazil, your date of birth is how we know your age. The protections for under-18s in these terms and the Community guidelines apply from the date you give.
 
-Your date of birth. When you join, we ask for your full date of birth. We use it to apply the age rules on the right day: which stories you can see, the protections for under-18s and the parent or guardian step where your country needs one. Nobody else on ghemotoc can see your date of birth, your age or any check result. You can’t change your date of birth yourself; if you made a mistake, write to us and we’ll correct it once we’re satisfied the new date is right.
+Your date of birth. When you join, we ask for your full date of birth. We use it to apply the age rules on the right day. These rules decide:
 
-Your date of birth must be true. Giving a false date of birth breaks these terms. If we have good reason to think a date of birth is false, for example because of a report, something you posted or something you told us, we may ask you to confirm your age with Didit or with a person on our team. While we check, your account is read-only. If the date of birth was false, or you don’t confirm your age within 14 days, we close the account, and the closing rules in section 15 apply. If you’re a parent or guardian and you think your child joined with a false date of birth, write to us and we’ll act on it.
+- which stories you can see;
+- when the protections for under-18s apply;
+- whether a parent or guardian has to agree, where your country needs it.
 
-The age check in the UK, Australia and Brazil. The law in these countries asks platforms to check age properly, so if you join from one of them, Didit checks your age as part of sign-up. You choose how: a quick selfie that estimates your age, or an ID document. Didit tells us only the result (for example “18 or over”), how the check was done and when. We never get the photo or the document. Until a check passes, your account is read-only. If the estimate doesn’t match the date of birth you gave, we never close the account on the estimate alone: we open a support ticket and ask you for proof of age (the whole document, not a covered or cropped copy), and a person on our team checks it (Privacy notice, “Proof of age”). If no check passes within 14 days and you haven’t sent proof of age, we delete the account. We may add the check in more countries when their law requires it, and we will tell members there first.
+Nobody else on ghemotoc can see your date of birth, your age or any check result. You can’t change your date of birth yourself. If you made a mistake, write to us. We correct it once we’re satisfied the new date is right.
 
-If you’re below your country’s age for consent. Where you live sets the age below which a parent or guardian also has to say yes: 16 in Romania, 13 in the UK, 14 in Quebec, and 16 in any country our table doesn’t list. You give us their email address and we send them a link. Until they agree, your account stays read-only. If they say no or don’t answer within 14 days, we delete the account and its data, and we tell you. Your parent or guardian agrees to these terms together with you.
+Your date of birth must be true. A false date of birth breaks these terms. Sometimes we have good reason to think a date is false, for example because of:
 
-Members who joined before 1.0. The next time you sign in, we ask you to confirm your email address if you haven’t, and to give your full date of birth. You can keep reading meanwhile, but you can’t post, comment or message until both are done.
+- a report;
+- something you posted;
+- something you told us.
+
+We may then ask you for proof of age, and a person on our team checks it. While we check, you can only read. We close the account if the date was false, or if you don’t send proof of age within 14 days. The closing rules in section 15 then apply.
+
+Are you a parent or guardian? If you think your child joined with a false date of birth, write to us and we’ll act on it.
+
+The age check in the UK, Australia and Brazil. The law in these countries asks platforms to check age properly. So if you join from one of them, Didit checks your age when you sign up. You take a quick selfie on Didit’s page. Didit estimates your age from it.
+
+We keep only the result (for example “18 or over”), how the check was done and when. We never get the photo. Until a check passes, you can only read.
+
+Sometimes the estimate doesn’t match the date of birth you gave. We never close an account because of the estimate alone. We open a support ticket and ask you for proof of age. Send the whole document, not a covered or cropped copy. A person on our team checks it. The Privacy notice explains this under “Proof of age”.
+
+We delete the account if no check passes within 14 days and you haven’t sent proof of age. We may add the check in more countries when their law requires it. We will tell members there first.
+
+If you’re below your country’s age for consent. In every country there is an age below which a parent or guardian also has to say yes. It is 16 in Romania, 13 in the UK and 14 in Quebec. It is 16 in any country our table doesn’t list.
+
+You give us your parent’s or guardian’s email address and we send them a link. Until they agree, you can only read. If they say no, or don’t answer within 14 days, we delete the account and its data, and we tell you. Your parent or guardian agrees to these terms together with you.
+
+Members who joined before 12 December 2026. The next time you sign in, we ask for your full date of birth. We also ask you to confirm your email address if you haven’t. Until both are done, you can read but you can’t post, comment or message.
 
 Signing in with Google, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
 
@@ -74,7 +98,7 @@ Teachers. Adults can ask for a Teacher badge by confirming a school email addres
 
 **Full text**
 
-Your account is for you alone. Don’t share it, sell it or let anyone else use it. Use an email address you can get into: we use it to keep your account safe, and if you lose it we may not be able to give the account back.
+Your account is for you alone. Don’t share it, sell it or let anyone else use it. Use an email address you can get into, because we use it to keep your account safe. If you lose that address, we may not be able to give the account back.
 
 Keep your password safe and use a different one from your other accounts. If you think someone else got in, change your password, sign out everywhere from Settings and tell us. We won’t hold you responsible for what someone did after you told us they got in.
 
@@ -88,25 +112,29 @@ You may have one account. If we closed an account of yours for breaking the rule
 
 - You keep every right in what you write.
 - You give us a narrow, free permission to store and show it to the readers your settings allow. It ends when you delete the work.
-- We never sell your work, never adapt it and never use it, or let anyone use it, to train AI.
+- We never sell or adapt your work. We never use it to train AI, and we never let anyone else do it.
 
 **Full text**
 
-You own what you write. You keep the copyright in your stories, poems, plays, essays, comments, posts and pictures, and your rights as an author: to be named the way you choose and to have your work kept whole.
+You own what you write. You keep the copyright in your stories, poems, plays, essays, comments, posts and pictures. You also keep your rights as an author. You choose the name your work carries, and your work stays whole.
 
 The permission you give us. When you save or publish anything on ghemotoc, you give us a licence on these terms:
 
-- What it covers: storing your work; copying it only as far as running ghemotoc needs (our database, backups and short-lived caches); and showing it to the readers your settings allow, on the ghemotoc website and, once they exist, the ghemotoc apps.
-- The technical versions this needs: resizing pictures; fitting text to different screens; showing your story’s card (cover, title, blurb and pen name) on shelves, in lists and in link previews; letting search engines see what your settings and age allow; and putting your work in the export files you ask for.
-- What it never covers: selling your work; printing it or making an ebook; translating, adapting or editing it; using it in advertising outside ghemotoc; giving it to anyone to use for their own purposes; or using it, or letting anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
-- Not exclusive, worldwide and free: you can publish your work anywhere else, readers can see it wherever ghemotoc is open, and neither of us pays the other for the licence.
-- Companies that help us: the companies that host and run ghemotoc for us, listed in the Privacy notice, may handle your work only to do that job for us.
-- How long it lasts: until you delete the work, or it is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only where the law requires it or where it is needed for an open report, a legal case or an order from an authority, and only for as long as that lasts.
-- Who holds it: the operator named on the Contact and company details page. It passes to the company when it takes over, on the same terms.
+- What it covers. We may store your work and show it to the readers your settings allow. We may show it on the ghemotoc website and, once they exist, in the ghemotoc apps. We may copy it only as far as running ghemotoc needs. That means our database, our backups and short-lived caches (temporary copies that help pages load faster).
+- The technical versions this needs. We may resize pictures and fit text to different screens. We may show your story’s card (cover, title, blurb and pen name) on shelves, in lists and in link previews. We may let search engines see what your settings and age allow. We may put your work in the export files you ask for.
+- What it never covers. We may not sell your work, print it or make an ebook of it. We may not translate, adapt or edit it. We may not use it in advertising outside ghemotoc. We may not give it to anyone to use for their own purposes. We may not use it, or let anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
+- Not exclusive, worldwide and free. Not exclusive means you can publish your work anywhere else. Worldwide means readers can see it wherever ghemotoc is open. Free means neither of us pays the other for the licence.
+- Companies that help us. Some companies host and run ghemotoc for us, and the Privacy notice lists them. They may handle your work only to do that job for us.
+- How long it lasts. It ends when you delete the work, or when the work is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only in two cases. Either the law requires it, or we need it for an open report, a legal case or an authority’s order. We then keep it only for as long as that lasts.
+- Who holds it: the operator named on the Contact and company details page. If a company takes over ghemotoc later, the licence passes to it on the same terms.
 
-AI and scraping. We reserve the rights in members' writing against text and data mining, in the machine-readable form EU law recognises. The text of members' stories (their chapters) is closed to every AI crawler we know and is never used to train AI. A story's front page (its title, the writer's pen name, its blurb and tags) and adult members' profiles are open to search engines and AI tools, so people can find them. Public-domain classics are open to everyone. Every company that handles your work for us is bound by contract not to use it to train AI.
+AI and scraping. We reserve the rights in members’ writing against text and data mining. Text and data mining means using software to analyse large amounts of text. We state this in the machine-readable form that EU law recognises, so that software can read it too.
 
-Forum posts. When you delete your account, your forum posts stay so that conversations still make sense, shown under “Deleted user”. The licence for those posts lasts as long as they stay up. Delete a post before you leave if you want it gone, or ask us to remove your personal information from it.
+The text of members’ stories (their chapters) is closed to every AI crawler we know. It is never used to train AI. Every company that handles your work for us is bound by contract not to use it to train AI.
+
+Search engines and AI tools can open a story’s front page and the profiles of adult members, so that people can find them. The front page shows the title, the writer’s pen name, the blurb and the tags. Public-domain classics are open to everyone.
+
+Forum posts. When you delete your account, your forum posts stay so that conversations still make sense, shown under “Deleted account”. The licence for those posts lasts as long as they stay up. Delete a post before you leave if you want it gone, or ask us to remove your personal information from it.
 
 Your copy. You can download your stories as Word files from Settings at any time. Keep your own copy of anything that matters to you.
 
@@ -127,15 +155,26 @@ You’re responsible for everything you publish, post, comment, upload or send.
 
 Your own work. Post only work you wrote, or work you have the right to share. Public-domain work is fine if you say so. Short quotes are fine for review, criticism, comment or parody, if you name the author and the source. Copying someone else’s writing and passing it off as yours is plagiarism, and we remove it.
 
-Fan fiction. Fan fiction, parody and other work built on someone else’s world are welcome as long as they are your own writing, aren’t sold and don’t copy long passages of the original. Label them when you publish. If a rights holder tells us a fan work breaks their rights, we follow section 7.
+Fan fiction. You can post fan fiction, parody and other work built on someone else’s world if you follow these rules:
 
-Real people. You may write fiction about real public figures, clearly marked as fiction. You may not write sexual content about any real person, put real people’s private information in a story, or use fiction to harass, threaten or mock a private person.
+- it is your own writing;
+- it isn’t sold;
+- it doesn’t copy long passages of the original;
+- you label it when you publish.
 
-Ratings. Rate every story Everyone, Young Adult or Adult, by its strongest part. The “i” next to each rating, and the Community guidelines, say who each is for. Readers younger than a rating can’t find or open the story. If we think a rating is too low, we raise it and tell you why; we never lower a rating you chose. A rating never makes something the Community guidelines ban allowed.
+If a rights holder tells us a fan work breaks their rights, we follow section 7.
 
-Writing with AI. When you publish, choose “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”. If several readers report a story as AI-written without saying so and our moderators confirm it, the story gets an “AI-written, not disclosed” label and you get a warning. We never use AI-detector scores to decide, because they are often wrong.
+Real people. You may write fiction about real public figures if you clearly mark it as fiction. You may not:
 
-Pictures. Any picture is fine, as long as it never shows a real person and is never nude or sexual, Adult stories included. We may check pictures when they’re uploaded, and a person looks at every picture that’s reported. A sexual picture of anyone under 18 is removed at once, the account is closed for good and we report it where the law requires.
+- write sexual content about any real person;
+- put real people’s private information in a story;
+- use fiction to harass, threaten or mock a private person.
+
+Ratings. Rate every story Everyone, Young Adult or Adult, by its strongest part. The “i” next to each rating says who it is for, and so do the Community guidelines. Readers younger than a rating can’t find or open the story, and writers younger than a rating can’t publish at it. So only members of 18 and over can read or publish Adult stories. If we think a rating is too low, we raise it and tell you why. We never lower a rating you chose. A rating never allows something the Community guidelines ban.
+
+Writing with AI. When you publish, choose “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”. Sometimes several readers report that AI wrote a story and the writer didn’t say so. If our moderators confirm it, the story gets an “AI-written, not disclosed” label and you get a warning. We never use AI-detector scores to decide, because they are often wrong.
+
+Pictures. You can upload any picture that shows no real person and is never nude or sexual. This applies to Adult stories too. We may check pictures when they’re uploaded, and a person looks at every picture that’s reported. If a picture shows anyone under 18 in a sexual way, we remove it at once and close the account for good. We also report it where the law requires.
 
 ## 6. Things nobody may do on ghemotoc
 
@@ -153,10 +192,15 @@ Whether or not you have an account, you may not:
 - pretend to be someone else, including our staff;
 - send spam, chain messages or bulk follows, or advertise outside the places we allow;
 - inflate reads, likes, follows or ranks with bots, extra accounts or swaps;
-- copy, scrape, crawl or download content from ghemotoc by automated means, or use it to build a dataset or train AI, except search engine crawling that our settings allow;
-- get round our age rules, safety features, blocks, rate limits or a suspension, or open a new account after we closed yours;
-- break, overload, probe or attack ghemotoc, or try to reach data you aren’t allowed to see (if you find a security problem, tell us at the contact address and we’ll thank you);
-- make reports you know are false, or report the same thing again and again to harass someone. If you do, we may stop dealing with your reports for a while and tell you why.
+- copy, scrape, crawl or download content from ghemotoc by automated means (search engines may crawl what our settings allow);
+- use content from ghemotoc to build a dataset or train AI;
+- get round our age rules, safety features, blocks, rate limits or a suspension;
+- open a new account after we closed yours;
+- break, overload, probe or attack ghemotoc;
+- try to reach data you aren’t allowed to see;
+- make reports you know are false, or report the same thing again and again to harass someone.
+
+If you make false or repeated reports, we may stop dealing with your reports for a while. We tell you why. If you find a security problem, tell us at the contact address.
 
 ## 7. Copyright and plagiarism notices
 
@@ -168,9 +212,16 @@ Whether or not you have an account, you may not:
 
 **Full text**
 
-If you think something on ghemotoc breaks your copyright or another right, use the report form and choose “Copied from a published work” or “My rights”. Tell us who you are, which work is yours, where the copy is on ghemotoc and why you think it breaks your rights. We may ask for proof.
+If you think something on ghemotoc breaks your copyright or another right, use the report form. Choose “Copied from a published work” or “My rights”. Tell us:
 
-We tell the writer what was reported and they can answer. If the notice is clear and well founded, we remove or hide the copy and send the writer a statement of reasons. If the writer shows the notice was wrong, we put the work back and tell you both.
+- who you are;
+- which work is yours;
+- where the copy is on ghemotoc;
+- why you think it breaks your rights.
+
+We may ask for proof.
+
+We tell the writer what was reported and they can answer. If the notice is clear and well founded, we remove or hide the copy. We send the writer a statement of reasons, which is a message that says what we did and why (section 8). If the writer shows the notice was wrong, we put the work back and tell you both.
 
 Each confirmed copyright breach is a strike. A strike lasts 12 months. An account with three live strikes is closed. One serious case, such as uploading a whole published book, can close an account at once. A strike is removed if a counter-notice or an appeal succeeds.
 
@@ -185,23 +236,35 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 
 **Full text**
 
-Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies and we don’t scan your writing automatically: we act on reports. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. Anything that may put a child at risk is dealt with first. The Notice and action policy explains every step.
+Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
 
 What we may do. If something breaks the law, these terms or the Community guidelines, we may:
 
 - hide a story, chapter or post, or limit who can see it;
 - change its settings: where it can be read, whether comments are on, its rating (raise only) and its labels;
 - fix its details: category, tags or language;
-- remove an unlawful part, or someone’s personal information, by cutting out that exact passage and leaving a visible “[Removed by the moderation team]” marker;
+- remove an unlawful part, or someone’s personal information. We cut out that exact passage and leave a visible “[Removed by the moderation team]” marker;
 - hide a cover (an automatic cover shows instead) or hide a title on public screens until you change it;
 - add a note to a story we confirmed was copied, or remove it;
 - warn you, limit what you can do for a while, suspend your account or close it.
 
 How we choose. Breaking these terms or the Community guidelines can get your account closed straight away, without a warning first. What we usually do depends on the kind of rule you broke.
 
-Closed at once. If you break the law, or the rules that keep ghemotoc lawful and safe, we close the account straight away, with no warning. This covers: harm to a child or grooming, terrorist content, real threats of violence, sharing someone’s intimate images, giving a false date of birth, hiding where you are when you join (for example with a VPN), getting round an age check, a parent’s or guardian’s consent or a ban, using someone else’s account or identity, and buying or selling accounts. We may also tell the police.
+Closed at once. Some rules keep ghemotoc lawful and safe. If you break the law or one of those rules, we close the account straight away, with no warning. This covers:
 
-Warnings first. For the Community guidelines (how we treat each other, ratings and labels, spam and playing fair), we first try to understand what happened, and we usually go step by step. Each step is a strike, and a strike stays on the account for 12 months:
+- harm to a child, or grooming;
+- terrorist content;
+- real threats of violence;
+- sharing someone’s intimate images;
+- giving a false date of birth;
+- hiding where you are when you join, for example with a VPN;
+- getting round an age check, a parent’s or guardian’s consent or a ban;
+- using someone else’s account or identity;
+- buying or selling accounts.
+
+We may also tell the police.
+
+Warnings first. The Community guidelines cover how we treat each other, ratings and labels, spam and playing fair. If you break one of them, we first try to understand what happened. We usually go step by step. Each step is a strike, and a strike stays on the account for 12 months:
 
 1. First strike: a warning, and we explain what to change.
 1. Second strike: a warning and a limit for 7 days, for example no comments or messages.
@@ -212,9 +275,17 @@ A serious breach can skip steps.
 
 What we never do. Our staff never edit your words, not even if you ask. We never write a new title for you.
 
-You always hear from us. Every step is recorded and can be undone. If we remove or limit anything, or limit your account, you get a statement of reasons: what we did, the facts, whether an automatic tool was involved, the rule or law we relied on and how to challenge it. We may delay telling you only where the law requires it, for example during a police investigation.
+You always hear from us. We record every step. We can undo every step except one: when we delete a picture that shows child abuse, it is gone for good. If we remove or limit anything, or limit your account, you get a statement of reasons. It tells you:
 
-Private messages aren’t end-to-end encrypted, so that reported messages can be checked. Staff read a private message only when it is part of a report or the law requires it.
+- what we did;
+- the facts;
+- whether an automatic tool was involved;
+- the rule or law we relied on;
+- how to challenge the decision.
+
+We may delay telling you only where the law requires it, for example during a police investigation.
+
+Private messages aren’t end-to-end encrypted, which means we can technically read them. We need this to check reported messages. Staff read a private message only when it is part of a report or the law requires it.
 
 Spaces. Space owners and the moderators they pick look after their own space, and teachers moderate their class spaces. Our moderators can act in any space, and their decision comes first.
 
@@ -229,7 +300,7 @@ Authorities. We act on an order to remove terrorist content within one hour. If 
 
 **Full text**
 
-You can appeal any decision about your content or your account, and anyone who reported something can appeal our decision on their report, within six months, from the link in our message or from Settings. Where possible, a moderator who didn’t make the first decision looks at it. We tell you the result and why, and we undo the step if we got it wrong.
+You can appeal any decision about your content or your account. Anyone who reported something can also appeal our decision on their report. You have six months. Use the link in our message, or Settings. Where possible, a moderator who didn’t make the first decision looks at it. We tell you the result and why. If we got it wrong, we undo the step.
 
 If you’re in the EU, you can also take the dispute to an out-of-court dispute settlement body certified under the Digital Services Act. We take part in good faith. You can go to court at any time.
 
@@ -242,7 +313,7 @@ If you’re in the EU, you can also take the dispute to an out-of-court dispute 
 
 **Full text**
 
-Discover mixes shelves such as Popular, New, Completed and New and rising, so new writers get seen as well as popular ones. A story’s place on Popular comes from reads, likes, comments, shares and how many readers finish its chapters, with recent activity counting more. Private downvotes are never used. Featured this week is picked by our team.
+Discover mixes shelves such as Popular, New, Completed and New and rising, so readers find new writers as well as popular ones. A story’s place on Popular comes from reads, likes, comments, shares and how many readers finish its chapters. Recent activity counts more. We never use private downvotes. Our team picks Featured this week.
 
 No shelf uses your reading history or a profile of you. The categories and tags you pick decide which shelves you see first, and you can change them in Settings. You only see stories rated for your age. The “How ranking works” page lists every signal in plain words.
 
@@ -251,11 +322,19 @@ No shelf uses your reading history or a profile of you. The categories and tags 
 **In short**
 
 - There are no ads on ghemotoc today.
-- If we add them, they will be labelled, never personalised and never inside a story, and we’ll update these terms first.
+- If we add them, we will label them and never personalise them. They will never appear inside a story. We’ll update these terms first.
 
 **Full text**
 
-There are no ads or sponsored items on ghemotoc today. If we add ads, they will be labelled “Ad”, chosen only from the page on screen and never from anything about you, never shown inside a story’s text, in class spaces or on sign-up, safety, legal and help pages, and we will update these terms and tell you before they start. Sponsors will never have a say over what we publish, rank or remove.
+There are no ads or sponsored items on ghemotoc today. If we add ads:
+
+- we label them “Ad”;
+- we choose them only from the page on screen, never from anything about you;
+- we never show them inside a story’s text or in class spaces;
+- we never show them on sign-up, safety, legal and help pages;
+- we update these terms and tell you before they start.
+
+Sponsors will never have a say over what we publish, rank or remove.
 
 ## 12. Plans and free Pro
 
@@ -267,13 +346,19 @@ There are no ads or sponsored items on ghemotoc today. If we add ads, they will 
 
 **Full text**
 
-If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 January 2027 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. We show on ghemotoc what Pro includes, and we tell you at least 30 days before your free Pro ends.
+How long you get Pro free depends on how you joined:
 
-We don’t take payments today. Until we do, every member gets every Premium feature free, as Premium is described on ghemotoc at the time. Before we take payments, we will add the terms for paid plans, including your right to cancel within 14 days where the law gives it, and tell you first.
+- if you joined through an invitation link, 24 months from the day you joined;
+- if you join by 31 January 2027 (Romanian time), 12 months;
+- if both apply, the longer one.
+
+Free Pro costs nothing and we never ask for your card. It never turns into a paid plan by itself. When it ends, your account goes back to the free plan, unless you choose a paid plan yourself. We show on ghemotoc what Pro includes. We tell you at least 30 days before your free Pro ends.
+
+We don’t take payments today. Until we do, every member gets every Premium feature free. Premium means what ghemotoc describes as Premium at the time. Before we take payments, we will add the terms for paid plans and tell you first. They will include your right to cancel within 14 days where the law gives it.
 
 ## 13. Other services and links
 
-Some things on ghemotoc come from other services, such as music and video you choose to play, or signing in with Google, Microsoft or Discord. Their own terms and age rules apply when you use them, and we aren’t responsible for what they do.
+Some things on ghemotoc come from other services. Examples are music and video you choose to play, or signing in with Google, Microsoft or Discord. Their own terms and age rules apply when you use them. We aren’t responsible for what they do.
 
 Links in stories and posts lead to sites we don’t control.
 
@@ -286,7 +371,17 @@ Links in stories and posts lead to sites we don’t control.
 
 **Full text**
 
-We change these terms only for a good reason: a change in the law or an order from an authority, a new or removed feature, a change in how we run ghemotoc (for example the company taking over), to deal with misuse or a safety risk, or to make them clearer. For an important change we tell you on ghemotoc and by email, say what changed and why, and give you at least 30 days’ notice, unless the law or a safety risk needs it sooner. You can keep reading, but you accept the new version before you post again. If you don’t want to accept it, you can download your data and delete your account. A change never applies to things that happened before it. A typo fix or clearer wording that changes no meaning takes effect when we publish it.
+We change these terms only for a good reason:
+
+- a change in the law, or an order from an authority;
+- a new or removed feature;
+- a change in how we run ghemotoc, for example if a company takes over;
+- misuse or a safety risk we need to deal with;
+- to make the terms clearer.
+
+For an important change, we tell you on ghemotoc and by email what changed and why. We give you at least 30 days’ notice, unless the law or a safety risk needs it sooner. You can keep reading, but you accept the new version before you post again. If you don’t want to accept it, you can download your data and delete your account.
+
+A change never applies to things that happened before it. A typo fix or clearer wording that changes no meaning takes effect when we publish it.
 
 These terms are in Romanian and English, and both are equally valid. If they ever differ, the one more favourable to you applies. If a short version and the full text seem to disagree, the full text applies and we fix the short version.
 
@@ -300,13 +395,15 @@ These terms are in Romanian and English, and both are equally valid. If they eve
 
 **Full text**
 
-Leaving. You can delete your account at any time from Settings. We switch it off straight away and delete it for good after 14 days, unless you change your mind before then. Backups that still hold it are overwritten within 30 days after that. Your stories, chapters and comments are deleted with it; your forum posts stay under “Deleted user”. Download your data and stories first if you want them.
+Leaving. You can delete your account at any time from Settings. We switch it off straight away and delete it for good after 14 days. You can change your mind before then. Backups that still hold it are overwritten within 30 days after that. We delete your stories, chapters and comments with the account. Your forum posts stay under “Deleted account”. Download your data and stories first if you want them.
 
-Suspension. While your account is suspended you can still sign in, read, appeal and download your data, but you can’t post, comment or message. We tell you how long it lasts.
+Suspension. While your account is suspended you can still sign in, read, appeal and download your data. You can’t post, comment or message. We tell you how long it lasts.
 
-Closure. If we close your account for breaking the rules, it stays closed, and you may not open another one. We block the email address you used and may close any new account we reasonably believe is yours. Before we close an account we give you notice and the chance to answer, except where the harm is serious or the law stops us. You can still ask for your data, and download your stories unless they were the reason for closure.
+Closure. If we close your account for breaking the rules, it stays closed, and you may not open another one. We block the email address you used. We may close any new account we reasonably believe is yours. Before we close an account, we tell you and give you the chance to answer. We don’t do this where the harm is serious or the law stops us.
 
-Accounts nobody uses. If nobody signs in to an account for 5 years, we close it and delete it after the emails described in the Privacy notice. We keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years, which nobody reads; to get them back, open a new account with the same email address and prove the old one was yours. Deleting your own account archives nothing.
+You can still ask for your data. You can also download your stories, unless they were the reason we closed the account.
+
+Accounts nobody uses. If nobody signs in to an account for 5 years, we close it and delete it. We send the emails described in the Privacy notice first. We then keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years. Nobody reads the archive. To get the stories back, open a new account with the same email address and prove the old one was yours. If you delete your own account, we archive nothing.
 
 If we close ghemotoc, we tell you at least 60 days before, so you can download your data and stories.
 
@@ -324,16 +421,24 @@ What stays after the end. Sections 4 (for forum posts that stay up), 7, 9, 16 an
 
 **Full text**
 
-We work to keep ghemotoc safe, private and running and to follow these terms. We can’t promise it will always be available or free of mistakes, and we may change or remove features; if we remove one you rely on, we tell you in good time. You keep the legal guarantee the law gives consumers for digital services: if ghemotoc doesn’t work as these terms describe, we fix it, and you have the remedies the law provides.
+We work to keep ghemotoc safe, private and running and to follow these terms. We can’t promise it will always be available or free of mistakes. We may change or remove features. If we remove one you rely on, we tell you in good time.
 
-We’re responsible for foreseeable harm we cause by breaking these terms or the law. Nothing in these terms limits our responsibility for death or personal injury, for harm caused on purpose or through gross negligence, or any right you have as a consumer that the law doesn’t let us limit. We aren’t responsible for what other people post, but we act on reports as these terms explain.
+The law gives consumers a legal guarantee for digital services, and you keep it. If ghemotoc doesn’t work as these terms describe, we fix it. You also have the remedies the law provides.
 
-Historical documents in the library. Some classics in the library are historical documents that express views we reject, such as extremist political writing from the far right or far left. We host them only so people can study and understand history. Hosting them doesn’t mean we agree with or recommend them.
+We’re responsible for foreseeable harm we cause by breaking these terms or the law. Nothing in these terms limits:
+
+- our responsibility for death or personal injury;
+- our responsibility for harm caused on purpose or through gross negligence;
+- any right you have as a consumer that the law doesn’t let us limit.
+
+We aren’t responsible for what other people post. We do act on reports, as these terms explain.
+
+Historical documents in the library. Some classics in the library are historical documents that express views we reject. One example is extremist political writing from the far right or far left. We host them only so people can study and understand history. Hosting them doesn’t mean we agree with or recommend them.
 
 - Adult rating: these works are rated Adult.
 - Confirmation required: you must confirm a notice before reading them.
 - Legal limits: they are hidden in countries where the law bans them.
-- Your responsibility: reading them is your choice, and you’re responsible for what you do with what you read. As far as the law allows, we aren’t responsible for any reader’s views, choices or actions. This doesn’t limit any responsibility in the paragraph above that the law doesn’t let us limit.
+- Your responsibility: reading them is your choice, and you’re responsible for what you do with what you read. As far as the law allows, we aren’t responsible for any reader’s views, choices or actions. We keep every responsibility that the law doesn’t let us limit (see above).
 
 ## 17. Complaints, the law and courts
 
@@ -344,14 +449,22 @@ Historical documents in the library. Some classics in the library are historical
 
 **Full text**
 
-If something goes wrong, tell us first through Contact us or at the contact address. For decisions about content or accounts, use the appeal routes in section 9. If you’re not happy with how we handled a complaint, you can take it to Allmänna reklamationsnämnden (ARN, the Swedish board for consumer disputes) or the consumer body where you live, contact Konsumentverket or the consumer authority where you live, for example ANPC in Romania, and you can complain to Post- och telestyrelsen (PTS) or the Digital Services Coordinator in your own EU country, for example ANCOM in Romania.
+If something goes wrong, tell us first through Contact us or at the contact address. For decisions about content or accounts, use the appeal routes in section 9.
 
-These terms are governed by Swedish law. If you live in the EU or elsewhere, you keep the protection of the mandatory consumer laws of your country, and you can go to court there. We never ask consumers to give up the right to go to court or to join a group claim.
+If you’re not happy with how we handled a complaint, you can go to:
+
+- Allmänna reklamationsnämnden (ARN, the Swedish board for consumer disputes), or the consumer body where you live;
+- Konsumentverket (the Swedish consumer authority), or the consumer authority where you live, for example ANPC in Romania;
+- Post- och telestyrelsen (PTS, the Swedish authority that supervises online platforms), or the Digital Services Coordinator in your own EU country, for example ANCOM in Romania.
+
+Swedish law governs these terms. Wherever you live, in the EU or elsewhere, you keep the protection of your country’s mandatory consumer laws. You can go to court there. We never ask consumers to give up the right to go to court or to join a group claim.
 
 If a court finds part of these terms invalid, the rest still applies. If we don’t enforce a term straight away, we can still enforce it later.
 
 ## Drafting notes for the lawyer
 
+- Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.
+- Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) rewrites the whole text. Robert asked on 9 December 2026 for best-in-class terms built on 22 platforms' terms (20 were read; Reddit and one Instagram page could not be opened). It is an important change (section 14): build it with --material, 30 days' notice and acceptance before posting again.
 - Version 1.6 (18 December 2026): the "can't join from the UK, Australia or Brazil yet" short line and the "Joining from the UK, Australia or Brazil" paragraph are deleted, because the Didit age check went live on 12 Dec 2026 (migration 20270205101109) and sign-up there is open; they should have gone with version 1.3, as the Section 2 note below says. Apple is taken out of the sign-in lists because Apple sign-in isn't live (social_login_apple off; it needs an Apple developer account); it comes back in the version that switches it on. Picture uploads go live with no picture check (Robert, 18 Dec 2026, 21:34 UTC; PR 940): section 3 now says we may check pictures when they're uploaded and a person looks at every reported picture, which holds whether the picture_check flag is on or off. Plain-language pass (18 Dec 2026, skill plain-cause-and-effect): short versions only, colons and semicolons turned into plain sentences, duplicate lines merged; the full text and its meaning are unchanged. Not an important change.
 - Version 1.5 (18 December 2026), section 16 "Historical documents in the library": Robert asked on 18 Dec 2026 (07:07 UTC) for a waiver of our accountability for what results from reading extremist classics, which load 18+ behind the B25 gate with a context note and country hiding (decision 07:01 to 07:03 UTC). The clause goes as far as the law allows. Limits for the lawyer: a reader's acceptance can't remove criminal or regulatory liability for distributing banned material (Romania OUG 31/2002 art. 4 and 5, with the art. 6 exception for art, science, research, education and historical debate; Germany StGB § 86, § 86a and § 130; Austria Verbotsgesetz § 3d and § 3g); exclusion clauses in consumer terms are judged under Directive 93/13/EEC (annex point 1(a) and (b)), Swedish Avtalslagen 36 § and Lag (1994:1512) om avtalsvillkor i konsumentförhållanden, and Romanian Law 193/2000; DSA art. 6 hosting protection doesn't cover content we choose to publish ourselves, so the classics are our own editorial publication. The clause is a statement of position and of the reader's own responsibility, not a guarantee against claims. Proposed as not an important change (section 14): it adds no duty for members and limits no right they had. Lawyer question: Platform rules table.

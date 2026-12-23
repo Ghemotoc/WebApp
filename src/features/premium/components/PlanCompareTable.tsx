@@ -1,6 +1,7 @@
 /**
  * PlanCompareTable: Free, Pro and Premium side by side (NEWLOOK-12a, board J27), with the prices
- * Robert set on 2 Dec 2026. The about-€2 ad-free add-on line was taken off while ads are paused
+ * Robert set on 19 Dec 2026: one price for Pro and one for Premium, because each paid plan holds
+ * reading and writing together (Robert, 12 Dec 2026). The about-€2 ad-free add-on line was taken off while ads are paused
  * (Robert, 12 Dec 2026, ADFREE-OFF); it comes back only if ads do.
  *
  * Who shows it: PlanSettingsSection, once Compare plans is pressed.
@@ -11,7 +12,7 @@
 import { usePremiumTranslation } from '../registerPremiumTranslations';
 
 /** The table's rows, in the board's order; each key names its row in plan.rows. */
-const rowKeys = ['adverts', 'shelves', 'single', 'both'] as const;
+const rowKeys = ['adverts', 'shelves', 'price'] as const;
 
 /** The three plans, in the board's order. */
 const planKeys = ['free', 'pro', 'premium'] as const;

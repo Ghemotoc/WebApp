@@ -25,7 +25,7 @@ select is(
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'ro') as live
    where live.entry_key = 'who-can-join' and live.language_code = 'ro'),
-  'Se poate înscrie oricine are vârsta potrivită în țara sa, iar vârsta diferă de la o țară la alta. Sub ea, un părinte sau tutore își dă acordul întâi. Regatul Unit, Australia și Brazilia adaugă o verificare a vârstei.',
+  'Se poate înscrie oricine are vârsta potrivită în țara sa, iar vârsta diferă de la o țară la alta. Unii membri mai tineri au nevoie și de acordul unui părinte sau tutore. Regatul Unit, Australia și Brazilia adaugă o verificare a vârstei.',
   '"Cine se poate înscrie?" says the minimum age depends on the country');
 
 -- 3. The help page about downloading data starts without "from 13".

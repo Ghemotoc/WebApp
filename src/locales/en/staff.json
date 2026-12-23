@@ -1365,7 +1365,7 @@
     "result": "Age check now",
     "asked": "Asked",
     "answerBy": "Answer by",
-    "attempts": "Checks with Yoti",
+    "attempts": "Checks with Didit",
     "noAttempts": "None recorded",
     "attempt": "{{when}}: {{line}} line, {{outcome}}, {{method}}",
     "outcomes": {
