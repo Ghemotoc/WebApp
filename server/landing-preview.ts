@@ -38,6 +38,7 @@ import {
   type LinkCard,
 } from './link-preview.ts';
 import { linkPreviewPalette } from './link-preview-palette.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import {
   landingBlocksOf,
   landingPageWords,
@@ -236,7 +237,7 @@ export async function fetchLandingPreview(
   language: LandingLanguage = 'ro',
 ): Promise<LandingPreview | null> {
   // Step 1: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/landing_page`, {
+  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/rpc/landing_page`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,
@@ -270,15 +271,19 @@ export async function landingLinkCardOrNull(
   language: LandingLanguage,
 ): Promise<LinkCard | null> {
   try {
-    const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/landing_link_card`, {
-      method: 'POST',
-      headers: {
-        apikey: settings.anonKey,
-        Authorization: `Bearer ${settings.anonKey}`,
-        'Content-Type': 'application/json',
+    const response = await readForPage(
+      settings,
+      `${settings.supabaseUrl}/rest/v1/rpc/landing_link_card`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: settings.anonKey,
+          Authorization: `Bearer ${settings.anonKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ page_slug: slug, wanted_language: language }),
       },
-      body: JSON.stringify({ page_slug: slug, wanted_language: language }),
-    });
+    );
     if (!response.ok) throw new Error(`landing_link_card answered ${response.status}`);
     const card = (await response.json()) as { path: string; alt: string } | null;
     return linkCardFrom(settings.supabaseUrl, card);
@@ -375,7 +380,7 @@ export async function handleLandingLink(
     console.warn(
       'Landing preview: the database could not be reached; the page went out without tags.',
     );
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: no live page: no preview, and not indexable.
   if (preview === null) {

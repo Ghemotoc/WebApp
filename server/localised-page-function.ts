@@ -23,6 +23,7 @@ import { withSecurityHeaders } from './security-headers.ts';
 import { olderAddressForward } from '../src/lib/websitePlace';
 import { parseWebsiteAddress } from './website-head.ts';
 import { websitePageAnswer, type WebsitePagesContext } from './website-head-function.ts';
+import { pageReadLimit } from './page-read.ts';
 
 /**
  * Builds the answer for one address under a language (or an older country address).
@@ -50,6 +51,7 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
     const settings = {
       supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
       anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
+      giveUp: pageReadLimit(),
     };
     return handleLandingLink(context.request, {
       fetchIndexHtml,
