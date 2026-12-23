@@ -1,0 +1,57 @@
+/*
+ * The story the Continue reading strip offers, kept once for the whole app (APPS-HUB-9).
+ * Who calls it: each phone's frame makes one, and ContinueStripPlace draws what it knows.
+ * What it calls next: my_discover_cards(), the same answer as Home's Continue reading card, so the
+ * two never offer different stories. It leaves out stories the reader may not open.
+ */
+package tech.ghemotoc.ui.continuing
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import tech.ghemotoc.core.database.MyDiscoverCardsRpc
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.DatabaseCalls
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.data.call
+import tech.ghemotoc.data.map
+import tech.ghemotoc.ui.home.ContinueReadingAnswer
+import tech.ghemotoc.ui.home.DiscoverCardsAnswer
+import tech.ghemotoc.ui.state.PageLoader
+
+/** The reader saves the place as it closes; asked at once, the database could still give the old one. */
+private const val TIME_TO_SAVE_THE_PLACE = 1_000L
+
+/**
+ * Follows the sign-in state: a visitor has no story to continue, and signing out forgets it at once.
+ *
+ * @param scope lives as long as the app's frame.
+ */
+class ContinueReadingKeeper(
+    private val scope: CoroutineScope,
+    signInState: Flow<SignInState>,
+    calls: DatabaseCalls,
+) : PageLoader<ContinueReadingAnswer?>(
+    scope,
+    signInState,
+    { isMember ->
+        if (isMember) {
+            calls.call(MyDiscoverCardsRpc.NAME, null, DiscoverCardsAnswer.serializer()).map { it.continueReading }
+        } else {
+            DataResult.Success(null)
+        }
+    },
+) {
+    /** The keeper for the app's one backend. */
+    constructor(scope: CoroutineScope, backend: GhemotocBackend) : this(scope, backend.session.signInState, backend.calls)
+
+    /** A chapter was closed: the strip moves on to the new place. */
+    fun readingEnded() {
+        scope.launch {
+            delay(TIME_TO_SAVE_THE_PLACE)
+            refreshQuietly()
+        }
+    }
+}
