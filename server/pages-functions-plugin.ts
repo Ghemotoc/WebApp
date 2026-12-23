@@ -70,7 +70,7 @@ import { resolve } from 'node:path';
 
 import { loadEnv, type Connect, type Plugin } from 'vite';
 
-import { brandDefaults } from '../src/config/brand.ts';
+import { brandDefaults, readBrand, type BrandEnvironment } from '../src/config/brand.ts';
 
 import { handleAgeCheck } from './age-check.ts';
 import { handleAgeProof } from './age-proof.ts';
@@ -357,7 +357,8 @@ function appOrListOrLegalAnswer(
   if (parseLegalAddress(pathname) !== null) {
     return handleLegalPage(request, {
       fetchIndexHtml,
-      findHead: (slug) => fetchLegalHead(settings, slug),
+      findHead: (slug, language) => fetchLegalHead(settings, slug, language),
+      brand: readBrand(process.env as BrandEnvironment),
     });
   }
   return null;

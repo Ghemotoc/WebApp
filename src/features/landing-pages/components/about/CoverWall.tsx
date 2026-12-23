@@ -48,13 +48,14 @@ function columnsOf(stories: readonly ListedStory[]): ListedStory[][] {
 }
 
 /**
- * One cover: a link to the story, named "Title by writer". The second copy opens the story for a
- * mouse or a finger, and the keyboard skips it (its wrapper hides it from screen readers).
+ * One cover: a link to the story, named by the words drawn on it, the title and the writer, in the
+ * same order, so a voice user can say what they see (WCAG 2.5.3; S1-E11-86, as LandingCovers).
+ * The second copy opens the story for a mouse or a finger, and the keyboard skips it (its wrapper
+ * hides it from screen readers).
  *
  * @returns the cover
  */
 function WallCover({ story, isCopy }: { story: ListedStory; isCopy: boolean }) {
-  const { t } = useLandingPageTranslation();
   const picture = (
     <StoryCoverArt
       story={story}
@@ -74,7 +75,7 @@ function WallCover({ story, isCopy }: { story: ListedStory; isCopy: boolean }) {
   return (
     <Link
       to={`/s/${story.slug}`}
-      aria-label={t('about.coverName', { title: story.title, writer: story.writer.displayName })}
+      aria-label={`${story.title} ${coverWriterName(story.writer)}`.trim()}
       tabIndex={isCopy ? -1 : undefined}
       className="block rounded-cover shadow-cover"
     >

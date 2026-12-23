@@ -610,7 +610,6 @@
   "about": {
     "pause": "Pauză",
     "play": "Pornește",
-    "coverName": "{{title}} de {{writer}}",
     "meaningsLabel": "Ce înseamnă numele",
     "waysLabel": "Moduri de a ajuta",
     "sources": "Surse"

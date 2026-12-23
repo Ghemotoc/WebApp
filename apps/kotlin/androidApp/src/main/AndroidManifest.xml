@@ -8,6 +8,9 @@
   lists the app's languages for Android 13's per-app language setting (res/xml/locales_config.xml).
   The icon is the adaptive emblem icon (res/mipmap-anydpi) and Theme.Ghemotoc paints the page
   colour and the opening screen while the app starts (res/values*/themes.xml; APPS-ANDROID-4).
+  CompanyReturnActivity is where the browser hands over after Google's or Apple's sign-in page
+  (APPS-SOCIAL-1). Its address starts with the app's own ID, and its host is the one in
+  COMPANY_RETURN_ADDRESS (CompanySignIn.kt); CompanyReturnActivityTest keeps the two the same.
   allowBackup="false" with dataExtractionRules keeps the app's data out of Google backups and
   phone-to-phone transfers on every Android version (res/xml/data_extraction_rules.xml).
 -->
@@ -32,6 +35,20 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".signin.CompanyReturnActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="sign-in"
+                    android:scheme="${applicationId}" />
             </intent-filter>
         </activity>
     </application>

@@ -52,6 +52,12 @@ sealed interface SignInResult {
     /** This account works on the website only, and is signed out again. */
     data object WebsiteOnly : SignInResult
 
+    /** Google's or Apple's page was closed: nothing changed, and nothing needs saying. */
+    data object Cancelled : SignInResult
+
+    /** The Google or Apple email address has an account already, which logs in its own way. */
+    data object HasAccountAlready : SignInResult
+
     /** The email address and password, or the code, don't match. */
     data object WrongDetails : SignInResult
 
@@ -134,16 +140,26 @@ class SignInRepository(private val auth: AuthCalls, private val calls: DatabaseC
     suspend fun sendResetLink(email: String): SendEmailResult =
         sendEmailResultOf(auth.sendResetLink(email.trim(), GhemotocBrand.siteUrl + RESET_PASSWORD_PATH))
 
+    /** The address of [company]'s sign-in page, for the phone's browser sheet. */
+    suspend fun companyPage(company: SignInCompany): String = auth.companyPage(company)
+
     /**
-     * Signs in with the token Google's or Apple's own sheet gave the phone.
-     * @param nonce the plain nonce the sheet was opened with, or null when it had none.
+     * Signs in with what the company's page came back with.
+     * @param returnAddress the whole address, or null when the sheet was closed.
      */
-    suspend fun withCompany(company: SignInCompany, idToken: String, nonce: String?): SignInResult =
-        when (val answer = auth.signInWithCompany(company, idToken, nonce)) {
-            AuthAnswer.Done -> resultForAccess()
-            is AuthAnswer.Refused -> resultForRefusal(answer)
-            is AuthAnswer.Failed -> SignInResult.Failed(answer.problem)
+    suspend fun withCompanyReturn(returnAddress: String?): SignInResult {
+        val companyReturn = returnAddress?.let(::companyReturnFrom) ?: CompanyReturn.Cancelled
+        return when (companyReturn) {
+            CompanyReturn.Cancelled -> SignInResult.Cancelled
+            CompanyReturn.HasAccount -> SignInResult.HasAccountAlready
+            CompanyReturn.Failed -> SignInResult.Failed(DataProblem.Unknown)
+            is CompanyReturn.Code -> when (val answer = auth.signInWithCompanyCode(companyReturn.code)) {
+                AuthAnswer.Done -> resultForAccess()
+                is AuthAnswer.Refused -> resultForRefusal(answer)
+                is AuthAnswer.Failed -> SignInResult.Failed(answer.problem)
+            }
         }
+    }
 
     /**
      * Asks what the signed-in account may do here, and signs a website-only account out.

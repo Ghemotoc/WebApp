@@ -2,7 +2,7 @@
  * Log in and Join free, one pushed screen that changes page inside itself, so going back once
  * always returns to where the reader was (APPS-3f).
  * Who calls it: RouteScreen, for the routes LogIn, Join and FinishJoining.
- * What it calls next: SignInViewModel, then LogInPage or JoinPage. It closes itself once a member
+ * What it calls next: SignInViewModel, then LogInPage or JoinPage, and CompanyPage for Google and Apple. It closes itself once a member
  * is in; every screen under it follows the sign-in state on its own.
  */
 package tech.ghemotoc.ui.signin
@@ -37,6 +37,7 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.home.interfaceLanguageFor
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.platform.CompanyPage
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A form wider than this is hard to scan. */
@@ -58,13 +59,17 @@ fun SignInScreen(firstPage: SignInPage, modifier: Modifier = Modifier) {
     val isDone by model.isDone.collectAsStateWithLifecycle()
     LaunchedEffect(isDone) { if (isDone) navigator.back() }
 
+    // Outside the pages, because it has to be there when the person comes back from the browser.
+    val company by model.company.state.collectAsStateWithLifecycle()
+    CompanyPage(company.pageToOpen, model.company)
+
     // Each page starts at its top.
     key(page) {
         ScrollingForm(modifier) {
             when (page) {
-                SignInPage.LogIn -> LogInPage(model.logIn, onJoin = model::openJoin)
-                SignInPage.Join -> JoinPage(model.join, onLogIn = model::openLogIn)
-                SignInPage.Finish -> JoinPage(model.finish, onLogIn = model::openLogIn)
+                SignInPage.LogIn -> LogInPage(model.logIn, model.company, onJoin = model::openJoin)
+                SignInPage.Join -> JoinPage(model.join, model.company, onLogIn = model::openLogIn)
+                SignInPage.Finish -> JoinPage(model.finish, company = null, onLogIn = model::openLogIn)
             }
         }
     }

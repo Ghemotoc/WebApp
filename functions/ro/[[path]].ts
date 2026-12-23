@@ -3,8 +3,8 @@
  *
  * - The Romanian app pages (LANG-2; Robert, 17 Dec 2026): "/ro/discover", a category, genre, mood
  *   (MOODS-3) or tag list ("/ro/discover/g/romance"), a saved search ("/ro/discover/poetry/sad", SAVED-1),
- *   "/ro/forums" and "/ro/contact" go to the same functions
- *   as their English pages at the plain address; those read the language from the address.
+ *   "/ro/forums", "/ro/contact" and a legal page ("/ro/legal/terms", S1-E14-10) go to the same
+ *   functions as their English pages at the plain address; those read the language from the address.
  * - Everything else: the Romanian website pages, such as "/ro/help" (LANG-1), and the older
  *   "/ro/<language>/…" addresses, which forward for good (server/localised-page-function.ts,
  *   shared by every language's and country's file).
@@ -20,6 +20,7 @@ import { onRequestGet as savedSearchTriplePage } from '../discover/[first]/[seco
 import { onRequestGet as moodPage } from '../discover/m/[mood]';
 import { onRequestGet as tagPage } from '../discover/t/[tag]';
 import { onRequestGet as forumsPage } from '../forums/[[path]]';
+import { onRequestGet as legalPage } from '../legal/[document]';
 import { onRequestGet as websitePage } from '../../server/localised-page-function';
 
 /** What every function here needs from Cloudflare: the request and the site's settings. */
@@ -44,6 +45,7 @@ const romanianAppPages: RomanianAppPage[] = [
   { pattern: /^\/discover\/[^/]+\/[^/]+\/[^/]+\/?$/, answer: savedSearchTriplePage },
   { pattern: /^\/forums\/?$/, answer: forumsPage },
   { pattern: /^\/contact\/?$/, answer: contactPage },
+  { pattern: /^\/legal\/[^/]+\/?$/, answer: legalPage },
 ];
 
 /**

@@ -14,7 +14,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1918,
+                "reads": 1923,
                 "title": "A Kitchen Trial",
                 "rating": "all_ages",
                 "writer": {
@@ -165,7 +165,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1918,
+                "reads": 1923,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -194,7 +194,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1918,
+                "reads": 1923,
                 "title": "Letters I Wrote on the Tram",
                 "rating": "all_ages",
                 "writer": {
@@ -223,7 +223,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1918,
+                "reads": 1923,
                 "title": "A Kitchen Trial",
                 "rating": "all_ages",
                 "writer": {
@@ -703,6 +703,337 @@
                 "language_code": "en",
                 "completion_status": "ongoing",
                 "last_chapter_published_at": "2026-12-12T18:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "browse_stories {\"language\":\"ro\",\"list_kind\":\"completed\"}": {
+        "total": 3,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000015",
+                "slug": "sample-15",
+                "blurb": "La etajul șapte nu mai locuiește nimeni din 1988. Atunci cine udă florile?",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Vecina de la șapte",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-17T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000018",
+                "slug": "sample-18",
+                "blurb": "O piesă pentru patru oameni și o cină foarte târzie.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Un proces în bucătărie",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000019",
+                "slug": "sample-19",
+                "blurb": "Un eseu despre patruzeci și una de înfrângeri.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Despre cum pierd la șah",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "browse_stories {\"language\":\"ro\",\"list_kind\":\"trending\"}": {
+        "total": 8,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000013",
+                "slug": "sample-13",
+                "blurb": "Patruzeci de mineri cântă sub pământ în fiecare joi. Într-o săptămână, pereții răspund.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Corul din salină",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000014",
+                "slug": "sample-14",
+                "blurb": "Trenul are un singur vagon și un singur călător care știe unde coboară.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ultimul tren spre Șipotele Sucevei",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T00:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000015",
+                "slug": "sample-15",
+                "blurb": "La etajul șapte nu mai locuiește nimeni din 1988. Atunci cine udă florile?",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Vecina de la șapte",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-17T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000016",
+                "slug": "sample-16",
+                "blurb": "Poezii scurte, cât o stație.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poezii scrise pe bilete de tramvai",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-17T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000017",
+                "slug": "sample-17",
+                "blurb": "Fiecare măr e pictat. Cineva a început să le mănânce.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Livada falsă",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-16T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000018",
+                "slug": "sample-18",
+                "blurb": "O piesă pentru patru oameni și o cină foarte târzie.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Un proces în bucătărie",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000019",
+                "slug": "sample-19",
+                "blurb": "Un eseu despre patruzeci și una de înfrângeri.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Despre cum pierd la șah",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000020",
+                "slug": "sample-20",
+                "blurb": "Zăpada acoperă harta mai repede decât o poate desena.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Iarna nesfârșită a cartografei",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T18:55:43.260085+00:00"
             }
         ],
         "popular_in": null
@@ -1390,7 +1721,7 @@
         ],
         "stats": {
             "likes": 0,
-            "reads": 1918,
+            "reads": 1923,
             "comments": 0
         },
         "title": "The Salt Mine Choir",

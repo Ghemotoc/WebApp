@@ -5,6 +5,7 @@
  * Calls: LandingJoinButton through renderWithProviders, with useSession mocked.
  */
 import { screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -33,13 +34,35 @@ function heroWith(isDirect: boolean): LandingBlock {
   };
 }
 
+/**
+ * Draws the button on a page at the given address.
+ *
+ * @param hero - the hero block
+ * @param address - the page's address, English unless a test asks for another
+ */
+function drawButton(hero: LandingBlock, address = '/c/read') {
+  const language = address.startsWith('/ro/') ? 'ro' : 'en';
+  renderWithProviders(
+    <MemoryRouter initialEntries={[address]}>
+      <LandingJoinButton hero={hero} language={language} hasEnded={false} />
+    </MemoryRouter>,
+    language,
+  );
+}
+
 describe('LandingJoinButton', () => {
+  it('opens the Romanian page from the Romanian landing page', () => {
+    vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
+    drawButton(heroWith(true), '/ro/c/read');
+    expect(screen.getByRole('link', { name: 'Start reading' })).toHaveAttribute(
+      'href',
+      '/ro/discover',
+    );
+  });
+
   it('sends a visitor to Sign up first, with the link remembered', () => {
     vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
-    renderWithProviders(
-      <LandingJoinButton hero={heroWith(false)} language="en" hasEnded={false} />,
-      'en',
-    );
+    drawButton(heroWith(false));
     expect(screen.getByRole('link', { name: 'Start reading' })).toHaveAttribute(
       'href',
       '/sign-up?next=%2Fdiscover',
@@ -48,10 +71,7 @@ describe('LandingJoinButton', () => {
 
   it('opens the link straight away for a visitor when the button is direct', () => {
     vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
-    renderWithProviders(
-      <LandingJoinButton hero={heroWith(true)} language="en" hasEnded={false} />,
-      'en',
-    );
+    drawButton(heroWith(true));
     expect(screen.getByRole('link', { name: 'Start reading' })).toHaveAttribute(
       'href',
       '/discover',
@@ -60,10 +80,7 @@ describe('LandingJoinButton', () => {
 
   it('opens the link for a member', () => {
     vi.mocked(useSession).mockReturnValue({ userId: 'member-1', isKnown: true });
-    renderWithProviders(
-      <LandingJoinButton hero={heroWith(false)} language="en" hasEnded={false} />,
-      'en',
-    );
+    drawButton(heroWith(false));
     expect(screen.getByRole('link', { name: 'Start reading' })).toHaveAttribute(
       'href',
       '/discover',

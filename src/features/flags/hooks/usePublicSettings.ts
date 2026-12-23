@@ -19,7 +19,7 @@ const settingFreshMilliseconds = 60 * 1000;
 /**
  * Loads the settings.
  *
- * @returns numberOf(settingKey, fallback) and wordsOf(settingKey, fallback)
+ * @returns numberOf(settingKey, fallback), wordsOf(settingKey, fallback) and isSettled
  */
 export function usePublicSettings() {
   const settings = useQuery<PublicSettings>({
@@ -34,6 +34,8 @@ export function usePublicSettings() {
   });
 
   return {
+    /** False only until the first read has ended, well or badly (the Read page's rows, S1-E4-14). */
+    isSettled: !settings.isPending,
     /**
      * A number setting.
      *

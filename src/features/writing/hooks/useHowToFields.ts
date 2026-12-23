@@ -101,6 +101,12 @@ export function useHowToFields({ saved, onChange }: HowToFieldsOptions): HowToFi
     onChange();
   }
 
+  /** Shows a guide the server already has, so nothing is marked as changed (S1-E3-16). */
+  function load(serverFields: unknown) {
+    draftRef.current = howToDraftFrom(serverFields);
+    setDraft(draftRef.current);
+  }
+
   /** Paragraphs become steps, pictures included; the note above the steps says so. */
   function startFromText(text: string) {
     const { picture, steps } = howToStartFromText(text);
@@ -129,6 +135,7 @@ export function useHowToFields({ saved, onChange }: HowToFieldsOptions): HowToFi
     readMarkdown: () => howToToMarkdown(howToFieldsFrom(draftRef.current), labels()),
     isEmpty: () => isHowToEmpty(draftRef.current),
     startFromText,
+    load,
     checkBeforePublish,
   };
 }

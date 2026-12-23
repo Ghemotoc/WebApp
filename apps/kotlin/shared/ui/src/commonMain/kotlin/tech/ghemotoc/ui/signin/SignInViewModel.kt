@@ -1,7 +1,7 @@
 /*
  * Keeps Log in and Join free while the phone turns (APPS-3f).
  * Who calls it: SignInScreen, one per opened screen.
- * What it calls next: LogInFlow and JoinFlow, which hold the rules.
+ * What it calls next: LogInFlow, JoinFlow and CompanySignInFlow, which hold the rules.
  *
  * What was typed lives in memory only: a password is never written to the phone's saved state.
  */
@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.ui.platform.isApplePhone
 import kotlin.time.Clock
 
 /** The three pages of one screen, so finishing any of them closes just one screen. */
@@ -43,6 +44,15 @@ class SignInViewModel(
         scope = viewModelScope,
         signIn = backend.signIn,
         now = { Clock.System.now() },
+        onSignedIn = { currentlyDone.value = true },
+        onNeedsToJoin = { currentPage.value = SignInPage.Finish },
+    )
+
+    /** Continue with Google or Apple, on Log in and Join free alike (APPS-SOCIAL-1). */
+    val company = CompanySignInFlow(
+        scope = viewModelScope,
+        signIn = backend.signIn,
+        readCompanies = { companiesToShow(backend.signInCompanies.switchedOn(), isApplePhone) },
         onSignedIn = { currentlyDone.value = true },
         onNeedsToJoin = { currentPage.value = SignInPage.Finish },
     )

@@ -7,6 +7,7 @@
 package tech.ghemotoc.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -26,16 +27,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__back
+import tech.ghemotoc.ui.resources.appStory__moreOptions
+import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -44,6 +49,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  *
  * @param title the screen's name, or null when the page below starts with it.
  * @param subtitle a small line under the title, such as the story it belongs to.
+ * @param titleLanguage the language [title] is in, or null for the app's own.
  * @param background the bar's colour; the lilac of the status bar (white on a wide one) unless the
  *   page has its own.
  * @param buttons icon buttons at the end of the bar.
@@ -52,6 +58,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 fun ScreenTopBar(
     title: String? = null,
     subtitle: String? = null,
+    titleLanguage: String? = null,
     background: Color = plainBarColour(),
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
@@ -71,23 +78,49 @@ fun ScreenTopBar(
         }
         // With no Back button in front, the title starts on the page's own margin.
         Column(Modifier.weight(1f).padding(start = if (drawsBack) 4.dp else 12.dp, top = 8.dp, bottom = 8.dp)) {
-            if (title != null) BarTitle(title, subtitle)
+            if (title != null) BarTitle(title, subtitle, titleLanguage)
         }
         buttons()
     }
 }
 
-/** The title and the line under it; both wrap at large text instead of being cut. */
+/**
+ * The title and the line under it. A title with a line under it is a step smaller, as on the
+ * boards. At the largest text a long one ends in "…", so the bar never fills the screen; screen
+ * readers still read the whole of it.
+ */
 @Composable
-private fun BarTitle(title: String, subtitle: String?) {
+private fun BarTitle(title: String, subtitle: String?, language: String?) {
+    val typography = MaterialTheme.typography
     Text(
         title,
         modifier = Modifier.semantics { heading() },
-        style = MaterialTheme.typography.titleLarge,
+        style = (if (subtitle == null) typography.titleLarge else typography.titleMedium).inLanguage(language),
         color = GhemotocTokens.colors.heading,
+        maxLines = TITLE_LINES,
+        overflow = TextOverflow.Ellipsis,
     )
     if (subtitle != null) {
-        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+        Text(
+            subtitle,
+            style = typography.bodySmall,
+            color = GhemotocTokens.colors.meta,
+            maxLines = TITLE_LINES,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** The most lines the title and the line under it take each. */
+private const val TITLE_LINES = 2
+
+/** The button that opens a screen's menu: three dots, upright on Android and in a line on iPhone. */
+@Composable
+fun MoreOptionsButton(onClick: () -> Unit) {
+    // Only Android's screens draw their own Back button, so that tells the two apart.
+    val turn = if (LocalDrawsBackButton.current) 90f else 0f
+    Box(Modifier.rotate(turn)) {
+        BarButton(GhemotocIcons.More, stringResource(Res.string.appStory__moreOptions), onClick)
     }
 }
 
