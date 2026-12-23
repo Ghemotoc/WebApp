@@ -15,12 +15,18 @@ import { expect, test } from './support/test';
  * @param page - the browser's page
  * @param pattern - which files, by address
  * @param missingTimes - how many times the file is missing before it is there
+ * @param address - the page that gets opened
  * @returns a function that says how many times the page itself was loaded
  */
-async function missAFile(page: Page, pattern: RegExp, missingTimes: number): Promise<() => number> {
+async function missAFile(
+  page: Page,
+  pattern: RegExp,
+  missingTimes: number,
+  address = '/help',
+): Promise<() => number> {
   let pageLoads = 0;
   // Count each load of the page itself, so the file is missing for whole loads, not single asks.
-  await page.route('**/help', async (route) => {
+  await page.route(`**${address}`, async (route) => {
     pageLoads += 1;
     await route.continue();
   });
@@ -73,5 +79,23 @@ test('a page with every file loads once', async ({ page }) => {
   await expectStartedAfter(page, pageLoads, 1);
   // Longer than the guard's first wait, so a needless second load would show.
   await page.waitForTimeout(2500);
+  expect(pageLoads()).toBe(1);
+});
+
+test('words typed on the Join page stay when only the style sheet was missing', async ({
+  page,
+}) => {
+  // Act as if the page had already loaded again twice, so the guard waits ten seconds: enough time
+  // to type on a slow computer too.
+  await page.addInitScript(() =>
+    sessionStorage.setItem('releaseGuardTries', JSON.stringify([Date.now(), Date.now()])),
+  );
+  const pageLoads = await missAFile(page, /\/assets\/index-[^/]+\.css$/, 1, '/sign-up');
+  await page.goto('/sign-up');
+  const email = page.getByLabel('Email', { exact: true });
+  await email.pressSequentially('writer@example.test');
+  // Longer than the wait, so a reload would have happened by now.
+  await page.waitForTimeout(12_000);
+  await expect(email).toHaveValue('writer@example.test');
   expect(pageLoads()).toBe(1);
 });

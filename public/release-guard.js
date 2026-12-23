@@ -10,7 +10,8 @@
  * What it does not cover: a file that is missing once the app has drawn, for example after a click.
  * src/features/errors/lib/staleBuild.ts does that part.
  * What it calls next: window.location.reload(), at most four times in five minutes, each time
- * after a longer wait, so a page that is really broken never loads again for ever.
+ * after a longer wait, so a page that is really broken never loads again for ever. It never does it
+ * once somebody has typed on the page.
  */
 (function loadAgainWhenAFileIsMissing() {
   // How long each new try waits, in milliseconds: together a little longer than a release takes.
@@ -20,6 +21,8 @@
   // Where this tab remembers when it loaded the page again.
   const triesKey = 'releaseGuardTries';
   let isWaiting = false;
+  // Whether somebody has typed since the page opened; loading again would delete their words.
+  let hasTyped = false;
 
   // The times of the recent tries, or null when this tab can't remember anything.
   function recentTries() {
@@ -46,9 +49,13 @@
     // Step 2: without a memory a loop can't be ruled out, and after the last try we stop.
     const tries = recentTries();
     if (tries === null || tries.length >= waits.length) return;
-    // Step 3: wait, note the try, load the page again.
+    // Step 3: wait. When only the style sheet is missing the app starts meanwhile, so look again
+    // afterwards: a page somebody types in stays, and so does one that has lost its connection.
+    // Then note the try and load the page again.
     isWaiting = true;
     window.setTimeout(() => {
+      isWaiting = false;
+      if (hasTyped || !navigator.onLine) return;
       try {
         window.sessionStorage.setItem(triesKey, JSON.stringify([...tries, Date.now()]));
       } catch {
@@ -62,6 +69,15 @@
   function isStillStarting() {
     return document.getElementById('boot-skeleton') !== null;
   }
+
+  // The first letter in any field or editor, noticed on the way down so no page can hide it.
+  window.addEventListener(
+    'input',
+    () => {
+      hasTyped = true;
+    },
+    { capture: true, once: true },
+  );
 
   // A file that can't load tells only its own element, so the window listens on the way down
   // ("capture"). A script also fails here when a file that it imports is missing.

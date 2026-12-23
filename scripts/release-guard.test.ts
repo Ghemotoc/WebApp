@@ -29,6 +29,7 @@ class PretendElement {
 }
 
 const appScript = new PretendElement('SCRIPT', { type: 'module' });
+const styleSheet = new PretendElement('LINK', { rel: 'stylesheet' });
 
 /** What a pretend tab is like; the memory is passed in to act out the same tab loading again. */
 interface PretendTab {
@@ -42,10 +43,12 @@ interface PretendTab {
  * Loads the script in a pretend tab.
  *
  * @param tab - what the tab is like
- * @returns the reload counter and a way to make a file fail
+ * @returns the reload counter and ways to act out what happens in the tab
  */
 function openPage(tab: PretendTab = {}) {
   const { memory = new Map<string, string>(), isOnline = true, hasAppStarted = false } = tab;
+  const state = { hasAppStarted };
+  const pretendNavigator = { onLine: isOnline };
   const listeners = new Map<string, (event: { target?: unknown }) => void>();
   const reload = vi.fn();
   const pretendWindow = {
@@ -61,17 +64,20 @@ function openPage(tab: PretendTab = {}) {
       setItem: (key: string, value: string) => memory.set(key, value),
     },
   };
-  const pretendDocument = { getElementById: () => (hasAppStarted ? null : {}) };
+  const pretendDocument = { getElementById: () => (state.hasAppStarted ? null : {}) };
   new Function('window', 'document', 'navigator', 'Element', script)(
     pretendWindow,
     pretendDocument,
-    { onLine: isOnline },
+    pretendNavigator,
     PretendElement,
   );
   return {
     reload,
     failFile: (target: unknown) => listeners.get('error')?.({ target }),
     failLaterFile: () => listeners.get('vite:preloadError')?.({}),
+    drawApp: () => void (state.hasAppStarted = true),
+    typeSomething: () => listeners.get('input')?.({}),
+    loseConnection: () => void (pretendNavigator.onLine = false),
   };
 }
 
@@ -90,7 +96,7 @@ describe('public/release-guard.js', () => {
 
   it('does the same for the style sheet and for a file the starting app asks for', () => {
     const styled = openPage();
-    styled.failFile(new PretendElement('LINK', { rel: 'stylesheet' }));
+    styled.failFile(styleSheet);
     const started = openPage();
     started.failLaterFile();
     vi.runAllTimers();
@@ -118,6 +124,43 @@ describe('public/release-guard.js', () => {
     fifth.failFile(appScript);
     vi.advanceTimersByTime(60_000);
     expect(fifth.reload).not.toHaveBeenCalled();
+  });
+
+  it('keeps the page when somebody types while it waits, and notes no try', () => {
+    const memory = new Map<string, string>();
+    const page = openPage({ memory });
+    page.failFile(styleSheet);
+    page.drawApp();
+    page.typeSomething();
+    vi.runAllTimers();
+    expect(page.reload).not.toHaveBeenCalled();
+    expect(memory.size).toBe(0);
+  });
+
+  it('keeps the page when somebody typed before the file failed', () => {
+    const page = openPage();
+    page.typeSomething();
+    page.failFile(styleSheet);
+    vi.runAllTimers();
+    expect(page.reload).not.toHaveBeenCalled();
+  });
+
+  it('loads once when the app draws without its style sheet and nobody types', () => {
+    const page = openPage();
+    page.failFile(styleSheet);
+    page.drawApp();
+    vi.runAllTimers();
+    expect(page.reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the page when the connection drops while it waits, and notes no try', () => {
+    const memory = new Map<string, string>();
+    const page = openPage({ memory });
+    page.failFile(appScript);
+    page.loseConnection();
+    vi.runAllTimers();
+    expect(page.reload).not.toHaveBeenCalled();
+    expect(memory.size).toBe(0);
   });
 
   it.each([
