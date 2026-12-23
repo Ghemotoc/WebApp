@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.3, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.4, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -147,7 +147,11 @@ Siguranța oamenilor. Citim raportări, moderăm, avertizăm, suspendăm, trimit
 
 Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în pericol, putem împărtăși ce este necesar cu poliția sau serviciile de urgență. Temei legal: obligația noastră legală de a raporta amenințările la adresa vieții sau siguranței și protejarea intereselor vitale ale cuiva.
 
-Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă cât timp interdicția este în vigoare, chiar dacă ne ceri să îl ștergem. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere. Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Temei legal: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
+Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă cât timp interdicția este în vigoare. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere.
+
+Dacă ne ceri, îți ștergem poveștile, mesajele și profilul. Mai întâi îți dăm o copie a poveștilor tale. Nu putem da înapoi nimic din ce este ilegal de distribuit. Păstrăm doar interdicția, cazul despre ea și adresa de email amestecată, timp de 3 ani după ce ne ceri. Dacă legea ne obligă să păstrăm ceva mai mult timp, păstrăm doar acel lucru.
+
+Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Temei legal: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
 
 Ordine ale autorităților. Respectarea ordinelor de eliminare și a altor ordine și păstrarea conținutului eliminat cum cere legea. Temei legal: obligație legală.
 
@@ -318,7 +322,7 @@ Păstrăm datele doar cât timp avem nevoie de ele. Apoi sistemele noastre le ș
 Contul tău
 
 - Datele contului și ale profilului: cât timp ai un cont. Când îți ștergi contul, îl oprim imediat și îl ștergem definitiv după 14 zile, dacă nu te răzgândești.
-- Un cont închis printr-o interdicție și adresa de email amestecată: cât timp interdicția este în vigoare.
+- Un cont închis printr-o interdicție și adresa de email amestecată: cât timp interdicția este în vigoare. Dacă ne ceri să ștergem contul, păstrăm doar interdicția, cazul despre ea și adresa de email amestecată, timp de 3 ani după ce ne ceri.
 - Dovada că ai acceptat Termenii și această notă, cu versiunea și data: o păstrăm după ștergerea contului, ca dovadă. O ștergem când nimeni nu mai poate face o cerere în justiție despre ea.
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
