@@ -25,6 +25,7 @@ import tech.ghemotoc.ui.components.MessagePage
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.SmallLine
+import tech.ghemotoc.ui.components.onOwnLine
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__discord
 import tech.ghemotoc.ui.resources.appSignIn__linkHour
@@ -138,7 +139,7 @@ private fun EmailAndPassword(state: LogInState, flow: LogInFlow) {
 /** The six digits from the email. An expired code never works again, so the button sends a new one. */
 @Composable
 private fun CodeStep(state: LogInState, flow: LogInFlow, modifier: Modifier) {
-    val sentTo = stringResource(Res.string.auth__signIn__codeCard__sentTo, state.email.trim())
+    val sentTo = onOwnLine(state.email.trim(), stringResource(Res.string.auth__signIn__codeCard__sentTo, state.email.trim()))
     FormPage(stringResource(Res.string.auth__signIn__codeCard__heading), modifier, line = sentTo, onBack = flow::backToForm) {
         CodeField(
             stringResource(Res.string.auth__signIn__codeCard__label),

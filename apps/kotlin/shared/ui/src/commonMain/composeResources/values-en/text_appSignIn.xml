@@ -30,6 +30,7 @@
     <string name="appSignIn__ageCheck__stillHeading">The check is still running</string>
     <string name="appSignIn__ageCheck__stillBody">The result can take a few minutes.</string>
     <string name="appSignIn__ageCheck__checkAgain">Check again</string>
+    <string name="appSignIn__ageCheck__manualReply">A person replies within 5 working days and may ask for proof of age.</string>
     <string name="appSignIn__months__january">January</string>
     <string name="appSignIn__months__february">February</string>
     <string name="appSignIn__months__march">March</string>

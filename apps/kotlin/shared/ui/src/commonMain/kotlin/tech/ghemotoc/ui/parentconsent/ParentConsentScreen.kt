@@ -31,6 +31,7 @@ import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.SmallLine
 import tech.ghemotoc.ui.components.longDate
+import tech.ghemotoc.ui.components.onOwnLine
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
@@ -150,7 +151,8 @@ private fun AskParentPage(
 /** The email is on its way; the member can send it once more or to someone else. */
 @Composable
 private fun SentPage(consent: ParentConsent, state: ParentConsentState, flow: ParentConsentFlow, modifier: Modifier) {
-    val sentTo = stringResource(Res.string.parentConsent__sentBody, consent.parentEmail.orEmpty())
+    val address = consent.parentEmail.orEmpty()
+    val sentTo = onOwnLine(address, stringResource(Res.string.parentConsent__sentBody, address))
     MessagePage(
         stringResource(Res.string.parentConsent__sentHeading),
         modifier,

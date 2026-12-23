@@ -22,6 +22,7 @@ import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MessagePage
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SmallLine
+import tech.ghemotoc.ui.components.onOwnLine
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__changeEmail
 import tech.ghemotoc.ui.resources.appSignIn__confirmHelp
@@ -75,7 +76,7 @@ private fun EmailSentStep(email: String, state: JoinState, flow: JoinFlow, modif
     MessagePage(
         stringResource(Res.string.auth__signUp__sent__heading),
         modifier,
-        line = stringResource(Res.string.auth__signUp__sent__body, email),
+        line = onOwnLine(email, stringResource(Res.string.auth__signUp__sent__body, email)),
         note = stringResource(Res.string.appSignIn__confirmHelp),
     ) {
         EmailOnItsWayButtons(

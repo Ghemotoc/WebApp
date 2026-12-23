@@ -30,7 +30,8 @@ fun ButtonGroup(modifier: Modifier = Modifier, isStacked: Boolean = false, butto
     val roomAround = (GhemotocSize.touch - GhemotocSize.button).coerceAtLeast(GhemotocSpace.none)
     val gapBetweenLines = GhemotocSpace.medium - roomAround
     val gapBeside = GhemotocSpace.medium
-    val usualWidth = GhemotocSize.buttonWidest
+    // Large text needs the whole width of a phone, like the fields above the buttons.
+    val usualWidth = if (hasLargeText()) GhemotocSize.widestForm else GhemotocSize.buttonWidest
     Layout(
         content = { CompositionLocalProvider(LocalIsInButtonGroup provides true, buttons) },
         modifier = modifier.fillMaxWidth(),

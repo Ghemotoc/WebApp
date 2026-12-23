@@ -32,7 +32,8 @@
   "ageCheck": {
     "stillHeading": "The check is still running",
     "stillBody": "The result can take a few minutes.",
-    "checkAgain": "Check again"
+    "checkAgain": "Check again",
+    "manualReply": "A person replies within 5 working days and may ask for proof of age."
   },
   "months": {
     "january": "January",

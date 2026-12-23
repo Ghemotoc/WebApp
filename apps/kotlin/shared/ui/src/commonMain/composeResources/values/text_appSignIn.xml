@@ -30,6 +30,7 @@
     <string name="appSignIn__ageCheck__stillHeading">Verificarea e încă în curs</string>
     <string name="appSignIn__ageCheck__stillBody">Rezultatul poate dura câteva minute.</string>
     <string name="appSignIn__ageCheck__checkAgain">Verifică din nou</string>
+    <string name="appSignIn__ageCheck__manualReply">Un om răspunde în 5 zile lucrătoare și poate cere o dovadă a vârstei.</string>
     <string name="appSignIn__months__january">ianuarie</string>
     <string name="appSignIn__months__february">februarie</string>
     <string name="appSignIn__months__march">martie</string>

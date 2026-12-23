@@ -32,7 +32,8 @@
   "ageCheck": {
     "stillHeading": "Verificarea e încă în curs",
     "stillBody": "Rezultatul poate dura câteva minute.",
-    "checkAgain": "Verifică din nou"
+    "checkAgain": "Verifică din nou",
+    "manualReply": "Un om răspunde în 5 zile lucrătoare și poate cere o dovadă a vârstei."
   },
   "months": {
     "january": "ianuarie",

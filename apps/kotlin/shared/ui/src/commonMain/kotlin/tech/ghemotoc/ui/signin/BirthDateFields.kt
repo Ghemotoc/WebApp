@@ -88,7 +88,7 @@ internal fun BirthDateFields(form: JoinForm, focus: JoinFocus, problem: String?,
     val day: @Composable (Modifier) -> Unit = {
         NumberBox(JoinField.Day, Res.string.auth__signUp__birthDate__day, form.day, focus, problem, onChange, it)
     }
-    val month: @Composable (Modifier) -> Unit = { MonthBox(form.month, focus, onChange, it) }
+    val month: @Composable (Modifier) -> Unit = { MonthBox(form.month, focus, problem, onChange, it) }
     val year: @Composable (Modifier) -> Unit = {
         NumberBox(JoinField.Year, Res.string.auth__signUp__birthDate__year, form.year, focus, problem, onChange, it)
     }
@@ -134,7 +134,13 @@ private fun NumberBox(
 
 /** The month, picked by name from a menu. */
 @Composable
-private fun MonthBox(month: String, focus: JoinFocus, onChange: (JoinField, String) -> Unit, modifier: Modifier) {
+private fun MonthBox(
+    month: String,
+    focus: JoinFocus,
+    problem: String?,
+    onChange: (JoinField, String) -> Unit,
+    modifier: Modifier,
+) {
     var isOpen by remember { mutableStateOf(false) }
     val name = stringResource(Res.string.auth__signUp__birthDate__month)
     val chosen = month.toIntOrNull()?.takeIf { it in 1..monthNames.size }
@@ -142,7 +148,13 @@ private fun MonthBox(month: String, focus: JoinFocus, onChange: (JoinField, Stri
     Box(modifier) {
         // "Month" before a choice, "Month, March" after it.
         val spoken = if (chosen == null) name else "$name, $shown"
-        PickField(shown, isChosen = chosen != null, spoken, Modifier.focusRequester(focus.of(JoinField.Month))) { isOpen = true }
+        PickField(
+            shown,
+            isChosen = chosen != null,
+            spoken,
+            Modifier.focusRequester(focus.of(JoinField.Month)),
+            problem,
+        ) { isOpen = true }
         val choices = monthNames.mapIndexed { index, monthName -> PickChoice(index + 1, stringResource(monthName)) }
         PickMenu(isOpen, choices, chosen, { onChange(JoinField.Month, "$it") }, onClose = { isOpen = false })
     }

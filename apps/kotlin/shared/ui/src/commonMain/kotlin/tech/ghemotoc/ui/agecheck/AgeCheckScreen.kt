@@ -47,7 +47,7 @@ import tech.ghemotoc.ui.resources.account__ageCheck__heading
 import tech.ghemotoc.ui.resources.account__ageCheck__keptBody
 import tech.ghemotoc.ui.resources.account__ageCheck__keptLabel
 import tech.ghemotoc.ui.resources.account__ageCheck__manual__ask
-import tech.ghemotoc.ui.resources.account__ageCheck__manual__askLine
+import tech.ghemotoc.ui.resources.appSignIn__ageCheck__manualReply
 import tech.ghemotoc.ui.resources.account__ageCheck__manual__openBody
 import tech.ghemotoc.ui.resources.account__ageCheck__manual__openTitle
 import tech.ghemotoc.ui.resources.account__ageCheck__nothingToDo
@@ -207,7 +207,7 @@ private fun FailedPage(step: AgeCheckStep.Failed, state: AgeCheckState, flow: Ag
         stringResource(Res.string.account__ageCheck__return__failedHeading),
         modifier,
         stringResource(Res.string.account__ageCheck__return__failedBody),
-        note = if (step.canAskPerson) stringResource(Res.string.account__ageCheck__manual__askLine) else null,
+        note = if (step.canAskPerson) stringResource(Res.string.appSignIn__ageCheck__manualReply) else null,
     ) {
         StartButton(Res.string.account__ageCheck__return__tryAgain, state, flow::start)
         if (step.canAskPerson) {
