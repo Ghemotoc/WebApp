@@ -59,6 +59,43 @@ begin
 end;
 $repair$;
 
+-- pg_temp.publish_classic_chapter(chapter): puts a loaded classic chapter live, exactly as
+-- public.chapter_publish_now() does, but without the "published" version (SPACE-1, 23 Dec 2026: saved
+-- versions took 1.72 of the live database's 5.83 GB). A classic's words never come from a writer's
+-- draft: they come from the pack, so a copy in chapter_revisions only fills the disk. The record of a
+-- classic's original text is its pack in git (content/classics/bulk-2026-11/works-<pack>.jsonl.gz, the
+-- row named by the work's "id"); a staff typo fix keeps only the corrected text on the site, so undoing
+-- one means reading the original from that pack, never from chapter_revisions.
+-- A staff typo fix and a repair still keep their own "edited" version. Keep this step for step in
+-- line with chapter_publish_now(); scripts/classics/classic-versions.check.sql compares the two.
+create or replace function pg_temp.publish_classic_chapter(chapter public.chapters) returns void
+language plpgsql as $publish$
+declare
+  published_time timestamptz := now();
+begin
+  update public.chapters set
+    status = 'published',
+    published_title = chapter.draft_title,
+    published_body = chapter.draft_body,
+    published_word_count = chapter.word_count,
+    first_published_at = coalesce(chapter.first_published_at, published_time),
+    last_published_at = published_time,
+    scheduled_for = null,
+    unpublished_at = null
+  where chapters.id = chapter.id;
+  update public.stories set
+    first_published_at = coalesce(stories.first_published_at, published_time),
+    last_chapter_published_at = published_time
+  where stories.id = chapter.story_id;
+  if exists (select 1 from public.chapters where chapters.id = chapter.id and chapters.is_last) then
+    update public.stories set completion_status = 'completed' where stories.id = chapter.story_id;
+  end if;
+  insert into public.jobs (kind, payload) values ('chapter_published',
+    jsonb_build_object('chapter_id', chapter.id, 'story_id', chapter.story_id,
+      'tell_followers', (select chapters.tell_followers from public.chapters where chapters.id = chapter.id)));
+end;
+$publish$;
+
 -- pg_temp.find_classic(work, titles): the live classic this work already is, or null.
 -- A work is found by its author, title, language and translator (Robert, 19 Dec 2026): by title and
 -- author alone, the French Hamlet replaced the text of the English one. "language" must be the
@@ -592,7 +629,7 @@ begin
       where chapters.story_id = saved_story_id and chapters.deleted_at is null and chapters.status <> 'published'
       order by chapters.position
     loop
-      perform public.chapter_publish_now(live_chapter);
+      perform pg_temp.publish_classic_chapter(live_chapter);
       published := published + 1;
     end loop;
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id)

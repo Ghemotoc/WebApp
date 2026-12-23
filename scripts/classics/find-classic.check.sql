@@ -46,6 +46,10 @@ create function public.set_classic_cover_colour(i uuid, colour text) returns boo
 
 set check_function_bodies = off;
 \ir load-classic.sql
+-- These stand-in tables have none of the publish dates, so the loader's publish step
+-- (pg_temp.publish_classic_chapter, SPACE-1) goes through the stand-in chapter_publish_now above.
+create or replace function pg_temp.publish_classic_chapter(chapter public.chapters) returns void language sql as
+  'select public.chapter_publish_now(chapter)';
 
 -- One edition of a play, with the parts of it that tell editions apart.
 create function pg_temp.edition(title text, language text, translator text, body text) returns jsonb language sql as $$
