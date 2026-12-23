@@ -56,8 +56,9 @@ test.describe('Landing page link previews (S1-E11-14)', () => {
     expect(html).toContain('<h1>Poetry week</h1>');
   });
 
-  test('an unknown landing page address is noindex', async ({ request }) => {
+  test('an unknown landing page address is a 404 with noindex', async ({ request }) => {
     const response = await request.get('/c/nothing-here-e2e');
+    expect(response.status()).toBe(404);
     expect(await response.text()).toContain('<meta name="robots" content="noindex">');
     expect(response.headers()['x-robots-tag']).toBe('noindex');
   });

@@ -179,6 +179,8 @@ describe('handleListPage', () => {
       new Request('https://example.test/ro/discover/t/nimic'),
       hostWith(null),
     );
+    // S1-E1-13: there is no such page, so the answer is a real 404.
+    expect(response.status).toBe(404);
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
   });
 
