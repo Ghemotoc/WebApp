@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.3, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.4, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -19,7 +19,7 @@
 
 **Text complet**
 
-ghemotoc este administrat de fondatorul lui, Robert Marian Stănescu, ca persoană fizică. Dacă o companie îl preia mai târziu, îți spunem înainte. Adresa noastră poștală este pe pagina Contact și datele companiei. Noi suntem „operatorul” datelor tale personale. Asta înseamnă că noi decidem cum și de ce sunt folosite și că răspundem de grija lor.
+ghemotoc este administrat de fondatorul lui, Robert Marian Stănescu, ca persoană fizică. Dacă o companie îl preia mai târziu, îți spunem înainte. Adresa noastră poștală este pe pagina Contact. Noi suntem „operatorul” datelor tale personale. Asta înseamnă că noi decidem cum și de ce sunt folosite și că răspundem de grija lor.
 
 Cum ne contactezi despre datele tale: [emailul pentru confidențialitate] sau Contactează-ne din Setări. Poți scrie în română sau engleză.
 
@@ -150,7 +150,13 @@ Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în p
 
 Adrese IP pentru poliție. Dacă echipa noastră confirmă o imagine sexuală suspectă cu un copil, păstrăm adresele IP pe care le avem pentru acel cont, ca poliția să poată afla cine le-a folosit. Temei legal: interesul nostru legitim de a proteja copiii.
 
-Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă cât timp interdicția este în vigoare, chiar dacă ne ceri să îl ștergem. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere. Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Temei legal: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
+Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă 12 luni, ca să putem răspunde la o contestație. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere cât timp durează interdicția.
+
+Când îți închidem contul, îți trimitem pe email un link către o copie a datelor tale, cu poveștile tale în ea. Nu trebuie să o ceri. Lăsăm deoparte doar ce este ilegal de distribuit și îți spunem ce am lăsat deoparte și de ce. Dacă legea sau un caz al poliției ne obligă să așteptăm, trimitem copia mai târziu. Linkul funcționează cel mult 7 zile. Dacă nu mai funcționează, cere-ne unul nou. Temei legal pentru copie: contractul nostru cu tine, adică Termenii.
+
+Îți ștergem poveștile, comentariile, postările de pe forum, mesajele și profilul la 12 luni după interdicție. Îți trimitem un email cu 30 de zile înainte. Secțiunea 5 numește două cazuri în care le ștergem după 30 de zile. Dacă ne ceri să le ștergem mai devreme, îți trimitem mai întâi copia și le ștergem în cel mult o lună de la cererea ta. După ce le ștergem, nu le mai putem aduce înapoi, nici dacă îți câștigi contestația. Păstrăm mai mult timp interdicția, cazul despre ea și adresa de email amestecată. Păstrăm și evidențele pe care secțiunea 5 le enumeră cu propriul termen. Dacă legea ne obligă să păstrăm ceva mai mult timp, păstrăm doar acel lucru.
+
+Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Te poți opune la ce păstrăm. Un om se uită atunci la motivele tale și îți răspunde. Temei legal pentru ce păstrăm: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
 
 Ordine ale autorităților. Respectarea ordinelor de eliminare și a altor ordine și păstrarea conținutului eliminat cum cere legea. Temei legal: obligație legală.
 
@@ -323,11 +329,13 @@ Păstrăm datele doar cât timp avem nevoie de ele. Apoi sistemele noastre le ș
 Contul tău
 
 - Datele contului și ale profilului: cât timp ai un cont. Când îți ștergi contul, îl oprim imediat și îl ștergem definitiv după 14 zile, dacă nu te răzgândești.
-- Un cont închis printr-o interdicție și adresa de email amestecată: cât timp interdicția este în vigoare.
+- Conținutul și profilul unui cont închis printr-o interdicție: 12 luni după interdicție (30 de zile în cele două cazuri de mai jos) sau cel mult o lună dacă ne ceri să le ștergem. Cât timp o contestație, un caz sau un ordin al unei autorități este deschis, așteptăm cu lucrurile la care se referă. Dacă interdicția este mai veche decât această versiune a notei, cele 12 luni încep în ziua în care versiunea intră în vigoare.
+- Interdicția, cazul despre ea și adresa de email amestecată: 3 ani după interdicție sau după ce decidem contestația ta, dacă asta se întâmplă mai târziu. Dacă am confirmat o imagine sexuală cu un copil, 5 ani. Dacă am închis contul doar pentru că nu ai trimis dovada vârstei, 12 luni. Apoi le ștergem.
 - Dovada că ai acceptat Termenii și această notă, cu versiunea și data: o păstrăm după ștergerea contului, ca dovadă. O ștergem când nimeni nu mai poate face o cerere în justiție despre ea.
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
-- Într-o țară unde legea cere verificarea vârstei, ștergem contul și tot ce conține dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Dacă ai scris ceva pe ghemotoc, îți trimitem întâi un email și așteptăm cel puțin 7 zile după el. În alte țări, dacă îți cerem o dovadă a vârstei, poți doar să citești până luăm o decizie. Ștergem contul și tot ce conține și dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Într-o țară unde legea cere verificarea vârstei, ștergem contul și tot ce conține dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Dacă ai scris ceva pe ghemotoc, îți trimitem întâi un email și așteptăm cel puțin 7 zile după el. În alte țări, dacă îți cerem o dovadă a vârstei și nu o trimiți în 14 zile, închidem contul. Îl ștergem după 12 luni, împreună cu interdicția și adresa de email amestecată. Ștergem contul și tot ce conține și dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Ștergem conținutul și profilul la 30 de zile după ce închidem un cont în două cazuri. Fie avem motive serioase să credem că ești sub vârsta de înscriere din țara ta, fie un părinte sau tutore trebuie să fie de acord și nu a fost. Îți trimitem mai întâi copia.
 - Cele 14 zile pentru verificarea vârstei încep când te înscrii. Încep din nou dacă te muți într-o țară unde legea cere verificarea sau când îți cerem o dovadă a vârstei. Dacă un părinte sau tutore trimite dovada, așteptăm până expiră linkul lui.
 - Dacă ești sub vârsta de înscriere din țara ta, nu păstrăm nimic din ce ai scris.
 
@@ -358,7 +366,7 @@ Siguranță
 - Conținutul dintr-un proces în desfășurare: păstrat până se termină procesul.
 - Dovezile păstrate pentru poliție într-un caz de siguranță a unui copil: cât timp au nevoie de ele poliția sau o instanță pentru caz. Apoi le ștergem.
 - Notițele echipei noastre pe contul tău: 3 ani de la scrierea fiecărei notițe. La fel de mult păstrăm și evidența a ceea ce a făcut echipa.
-- O imagine sexuală suspectă cu un copil: ștergem imediat imaginea în sine și nu o păstrăm niciodată. Păstrăm dovezile 5 ani. Dovezile sunt cazul, contul și momentul în care imaginea a fost încărcată și găsită. Ele includ și amprenta fișierului (un hash SHA-256, adică un cod calculat din fișier) și o scurtă descriere a unui moderator pentru poliție. Le păstrăm mai mult doar dacă poliția ni le cere în acest timp. Adresele IP au propria limită, la „Securitate”, mai jos.
+- O imagine sexuală suspectă cu un copil: ștergem imediat imaginea în sine și nu o păstrăm niciodată. Păstrăm dovezile 5 ani. Dovezile sunt cazul, contul și momentul în care imaginea a fost încărcată și găsită. Ele includ și amprenta fișierului (un hash SHA-256, adică un cod calculat din fișier) și o scurtă descriere a unui moderator pentru poliție. Le păstrăm mai mult doar dacă poliția ni le cere în acest timp. Adresele IP au propria limită, la „Securitate”, mai jos. Dacă aflăm mai târziu că imaginea nu arăta așa ceva, ștergem imediat dovezile, împreună cu adresele IP. Le păstrăm doar dacă poliția ni le-a cerut. Dacă am anunțat deja poliția, îi spunem și că decizia noastră a fost greșită.
 
 Securitate
 

@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -97,7 +97,7 @@ Autovătămarea și sinuciderea. Poveștile le pot explora cu grijă și cu clas
 
 **Text complet**
 
-Publică ce ai scris tu. Nu copia textele sau imaginile altora ca să le dai drept ale tale. Citatele scurte sunt în regulă dacă numești autorul și sursa. Dacă o poveste copiază o operă publicată, cititorii o pot raporta ca „Copiat dintr-o operă publicată”. Dacă se confirmă, adăugăm o notă sau ștergem povestea.
+Publică ce ai scris tu. Nu copia textele sau imaginile altora ca să le dai drept ale tale. Citatele scurte sunt în regulă dacă numești autorul și sursa. Dacă o poveste copiază o operă publicată, cititorii o pot raporta ca „Copiat dintr-o lucrare publicată”. Dacă se confirmă, adăugăm o notă sau ștergem povestea.
 
 Fan fiction-ul și parodia sunt binevenite când sunt scrise de tine, nu sunt vândute și nu copiază pasaje lungi din original. Marchează-le și nu pretinde că sunt oficiale.
 
@@ -105,7 +105,7 @@ Ficțiunea despre persoane publice reale e permisă când e marcată clar ca fic
 
 IA. Spune dacă te-a ajutat IA: „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”.
 
-Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta.
+Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta. Pe site vezi patru clasificări. Toate vârstele și 13+ intră la Pentru toți, 16+ este Young Adult și 18+ este Adulți.
 
 - **Pentru toți.** Cine o poate citi: oricine are vârsta de înscriere; potrivită pentru clasă. Poate include: violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.
 - **Young Adult.** Cine o poate citi și publica: 16 ani și peste. Poate include: înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.
@@ -164,6 +164,8 @@ Dacă crezi că cineva a încălcat regulile, raportează. Nu îl numi public, n
 - folosirea contului sau a identității altcuiva;
 - cumpărarea sau vânzarea de conturi.
 
+Dacă trebuie să verificăm întâi ceva, de exemplu o traducere, suspendăm contul până terminăm verificarea.
+
 Putem anunța poliția.
 
 Întâi avertismente. Pentru restul acestor reguli încercăm întâi să înțelegem ce s-a întâmplat. Ne uităm cât de grav e, dacă s-a mai întâmplat, ce rău a făcut și dacă pare intenționat. Dacă conținutul e în regulă, nu facem nimic.
@@ -173,7 +175,7 @@ Dacă încalcă regulile, putem adăuga o etichetă sau o notă, putem ridica cl
 1. Primul avertisment: îți explicăm ce să schimbi.
 1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
 1. Al treilea avertisment: și o suspendare de 30 de zile. Te poți conecta, poți citi, contesta și descărca datele, dar nu poți publica, comenta sau trimite mesaje.
-1. După trei avertismente, următoarea încălcare închide contul. Nu poți deschide altul.
+1. După trei avertismente, următoarea încălcare închide contul. Nu poți deschide altul cât timp durează interdicția. Secțiunea 15 din Termeni spune cât.
 
 O încălcare gravă poate sări peste pași.
 
