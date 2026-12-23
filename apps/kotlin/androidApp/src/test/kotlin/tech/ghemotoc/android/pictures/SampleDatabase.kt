@@ -15,6 +15,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import tech.ghemotoc.core.database.SaveReadingPositionRpc
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
@@ -37,8 +38,11 @@ class SampleDatabase(private val person: String, private val live: LocalDatabase
     /** What a screen asked for that no file answers: the test says so by name. */
     val missing = mutableSetOf<String>()
 
-    override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> =
-        answer("$name ${args ?: "{}"}", result) { it.callFunction(name, args) }
+    override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
+        // The place in a chapter changes with every pixel of the page, and nothing on screen shows the answer.
+        if (name == SaveReadingPositionRpc.NAME) return DataResult.Failure(DataProblem.Offline)
+        return answer("$name ${args ?: "{}"}", result) { it.callFunction(name, args) }
+    }
 
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
         answer("$table?$columns", kotlinx.serialization.builtins.ListSerializer(row)) { it.readTable(table, columns) }

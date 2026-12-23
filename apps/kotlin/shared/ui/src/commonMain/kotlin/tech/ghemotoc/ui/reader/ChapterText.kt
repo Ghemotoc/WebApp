@@ -43,6 +43,8 @@ fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer, look: TextLook) {
             onReport = look.onReportPicture?.let { report -> { report(part) } },
         )
         is ChapterPart.Card -> CardView(part, chapter.embeds[part.cardId])
+        // ReaderText draws these itself, because they need the ticks and the timers.
+        is LayoutRow -> Unit
     }
 }
 

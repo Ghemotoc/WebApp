@@ -94,6 +94,7 @@ internal fun ReaderPage(
     var barHeight by remember { mutableIntStateOf(0) }
     var footHeight by remember { mutableIntStateOf(0) }
     ReportMoves(list, text, onMoved)
+    text.cook?.let { Cooking(it, text, look, list) }
     Box(Modifier.fillMaxSize()) {
         // The bars lie over the text and the text keeps clear of them, so hiding them moves no line.
         val room = with(LocalDensity.current) { PaddingValues(top = barHeight.toDp(), bottom = footHeight.toDp() + GhemotocSpace.small) }
@@ -104,7 +105,7 @@ internal fun ReaderPage(
                 isTraversalGroup = true
                 traversalIndex = -1f
             }
-            Box(readFirst.onSizeChanged { barHeight = it.height }) { ReaderBar(content.answer, pageColour, actions) }
+            Box(readFirst.onSizeChanged { barHeight = it.height }) { ReaderBar(content.answer, pageColour, actions, hasOwnHead = text.cook != null) }
         }
         ReaderFoot(
             content.answer,
@@ -114,6 +115,19 @@ internal fun ReaderPage(
             isWhole = areBarsShown || timeLeft == TimeLeftPlace.Page,
             Modifier.align(Alignment.BottomCenter).onSizeChanged { footHeight = maxOf(footHeight, it.height) },
         )
+    }
+}
+
+/** Runs a recipe's timers, shows Cook view over the page and, once it closes, the step it was on. */
+@Composable
+private fun Cooking(cook: CookState, text: ReaderText, look: TextLook, list: LazyListState) {
+    RunTimers(cook)
+    if (cook.isCooking && text.steps.isNotEmpty()) CookView(cook, text.steps, look)
+    val step = cook.stepToShow ?: return
+    LaunchedEffect(cook, step) {
+        val index = text.indexOfStep(step)
+        if (index >= 0) list.scrollToItem(index + ITEMS_ABOVE)
+        cook.stepShown()
     }
 }
 
@@ -164,7 +178,7 @@ private fun ChapterList(
 /** One item for each part of the text. */
 private fun LazyListScope.textItems(text: ReaderText, look: TextLook) {
     items(text.parts.size, key = { "part-$it" }) { index ->
-        TextWidth(look.column) { text.Part(index, look) }
+        TextWidth(look.column, text.hasGapUnder(index)) { text.Part(index, look) }
     }
 }
 
@@ -180,13 +194,14 @@ private fun HeadItems(content: ReaderContent.Chapter, isOfferOpen: Boolean, onGo
     }
 }
 
-/** Keeps an item inside the margins, clear of a camera at the side, with the gap under it. */
+/** Keeps an item inside the margins, clear of a camera at the side, with a paragraph's space under it when it [hasGap]. */
 @Composable
-private fun TextWidth(widest: Dp, content: @Composable () -> Unit) {
+private fun TextWidth(widest: Dp, hasGap: Boolean = true, content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = GhemotocSpace.readerMargin, end = GhemotocSpace.readerMargin, bottom = GhemotocSpace.paragraphs),
+            .padding(horizontal = GhemotocSpace.readerMargin)
+            .then(if (hasGap) Modifier.padding(bottom = GhemotocSpace.paragraphs) else Modifier),
         contentAlignment = Alignment.TopCenter,
     ) {
         Box(Modifier.widthIn(max = widest).fillMaxWidth()) { content() }

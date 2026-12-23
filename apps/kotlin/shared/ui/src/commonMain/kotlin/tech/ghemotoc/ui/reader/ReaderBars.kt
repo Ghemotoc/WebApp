@@ -65,10 +65,16 @@ class ReaderActions(
 /** The button's two letters. They are a drawing of text sizes, not a word, so they stay the same in every language. */
 private const val TEXT_SIGN = "Aa"
 
-/** Back, the chapter's name, the text settings and the menu. */
+/**
+ * Back, the chapter's name, the text settings and the menu.
+ *
+ * @param hasOwnHead true for a recipe and a guide, whose name stands over the text: the bar then
+ * says where it is in the book.
+ */
 @Composable
-internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions) {
-    ScreenTopBar(titleOf(chapter), titleLanguage = chapter.story.languageCode, background = pageColour) {
+internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions, hasOwnHead: Boolean = false) {
+    val title = if (hasOwnHead) placeInBook(chapter) else titleOf(chapter)
+    ScreenTopBar(title, titleLanguage = chapter.story.languageCode, background = pageColour) {
         val spokenName = stringResource(Res.string.appReader__textButton)
         IconButtonBox(actions.openText, Modifier.semantics { contentDescription = spokenName }) {
             Text(

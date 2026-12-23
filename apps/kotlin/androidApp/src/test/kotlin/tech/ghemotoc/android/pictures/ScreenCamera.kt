@@ -5,6 +5,7 @@
  */
 package tech.ghemotoc.android.pictures
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
@@ -44,6 +45,9 @@ import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /** Where the pictures go; git doesn't keep them. */
 private const val PICTURES_FOLDER = "build/screen-pictures"
+
+/** The file of PreferenceNotes, where the app keeps ticks, timers and the last searches. */
+private const val DEVICE_NOTES = "device-notes"
 
 /** How often and how long the screen gets to load, move and settle. */
 private const val STEPS = 25
@@ -96,6 +100,8 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database)
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
     val activity = controller.get()
+    // Each picture is of a phone that remembers nothing, whatever the pictures before it did.
+    activity.getSharedPreferences(DEVICE_NOTES, Context.MODE_PRIVATE).edit().clear().commit()
     lateinit var navigation: NavHostController
     activity.setContent {
         navigation = rememberNavController()

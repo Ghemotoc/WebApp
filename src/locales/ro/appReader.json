@@ -6,5 +6,9 @@
   "endOfChapter": "Sfârșitul capitolului {{number}}",
   "font": "Font",
   "joinToRead": "Înscrie-te gratuit ca să citești mai departe",
-  "readItIn": "Citește în {{language}}"
+  "readItIn": "Citește în {{language}}",
+  "placeInBook": "{{number}} din {{total}}",
+  "recipeDone": "Rețetă gata",
+  "guideDone": "Ghid gata",
+  "cookView": "Mod de gătit"
 }

@@ -2,27 +2,28 @@
  * Picks how a chapter's text is laid out: prose, a play, a poem, a recipe or a how-to (APPS-HUB-3;
  * the website's S1-E3-16 layouts).
  * Who calls it: ReaderPage, once per chapter, then once for each part on screen.
- * What it calls next: ChapterPartView, PlayPartView or PoemPartView.
+ * What it calls next: ChapterPartView, PlayPartView, PoemPartView or LayoutRowView.
  */
 package tech.ghemotoc.ui.reader
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import kotlin.time.Clock
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.data.ChapterLayoutFields
 import tech.ghemotoc.data.readLayoutFields
-import tech.ghemotoc.ui.covers.coverWriterName
+import tech.ghemotoc.ui.platform.rememberDeviceNotes
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__newerApp
-import tech.ghemotoc.ui.story.interfaceLanguage
 
 /**
  * A chapter's text, ready to draw one part at a time.
  *
  * @property parts the parts in order; their number is the number of items in the list.
+ * @property cook the ticks, servings and timers of a recipe or a guide; null for any other chapter.
  */
-class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart>) {
+class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart>, val cook: CookState? = null) {
     /** What each part weighs, for the progress line. */
     val length = ChapterLength(parts)
     private val play = if (chapter.layout == "play") playParts(parts) else null
@@ -32,10 +33,21 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
         null
     }
 
+    /** The recipe's steps, one page each in Cook view. */
+    val steps: List<LayoutRow.RecipeStep> = parts.filterIsInstance<LayoutRow.RecipeStep>()
+
+    /** Whether a paragraph's space goes under the part at [index]; the rows of a recipe and a guide keep their own. */
+    fun hasGapUnder(index: Int): Boolean = parts[index] !is LayoutRow
+
+    /** Where the step at [place] stands among the parts. */
+    fun indexOfStep(place: Int): Int = parts.indexOfFirst { it is LayoutRow.RecipeStep && it.place == place }
+
     /** The part at [index], drawn. */
     @Composable
     fun Part(index: Int, look: TextLook) {
+        val part = parts[index]
         when {
+            part is LayoutRow && cook != null -> LayoutRowView(part, chapter, cook, look)
             play != null -> PlayPartView(play[index], chapter, look)
             poem != null -> PoemPartView(poem[index], chapter, look)
             else -> ChapterPartView(parts[index], chapter, look)
@@ -48,17 +60,28 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
 fun readerText(content: ReaderContent.Chapter): ReaderText {
     val chapter = content.answer
     val fields = remember(chapter) { chapter.readLayoutFields() }
-    val writer = chapter.story.writer
-    val writerName = coverWriterName(writer.handle, writer.displayName)
-    val language = interfaceLanguage()
+    val rows = remember(fields) { rowsOf(fields) }
+    val notes = rememberDeviceNotes()
+    val cook = remember(chapter.id, rows != null) {
+        if (rows == null) null else CookState(chapter.id, servesOf(fields), notes) { Clock.System.now().toEpochMilliseconds() }
+    }
     val parts = when {
-        fields is ChapterLayoutFields.Recipe && (fields.fields.ingredients.isNotEmpty() || fields.fields.steps.isNotEmpty()) ->
-            recipeParts(fields.fields, writerName, language)
-        fields is ChapterLayoutFields.HowTo && fields.fields.steps.isNotEmpty() ->
-            howToParts(fields.fields, writerName, language)
+        rows != null -> rows
         fields is ChapterLayoutFields.NeedsNewerApp ->
             listOf(ChapterPart.Paragraph(listOf(TextRun.Words(stringResource(Res.string.appReader__newerApp))))) + content.parts
         else -> content.parts
     }
-    return remember(chapter, parts) { ReaderText(chapter, parts) }
+    return remember(chapter, parts, cook) { ReaderText(chapter, parts, cook) }
 }
+
+/** The rows of a recipe or a guide, or null when its body is all there is, as on the website. */
+private fun rowsOf(fields: ChapterLayoutFields?): List<LayoutRow>? = when (fields) {
+    is ChapterLayoutFields.Recipe ->
+        fields.fields.takeIf { it.ingredients.isNotEmpty() || it.steps.isNotEmpty() }?.let(::recipeRows)
+    is ChapterLayoutFields.HowTo ->
+        fields.fields.takeIf { it.materials.isNotEmpty() || it.steps.isNotEmpty() }?.let(::guideRows)
+    else -> null
+}
+
+/** How many a recipe is written for; 0 for a guide, which has no servings. */
+private fun servesOf(fields: ChapterLayoutFields?): Double = (fields as? ChapterLayoutFields.Recipe)?.fields?.writtenServes ?: 0.0

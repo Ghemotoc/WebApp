@@ -21,6 +21,9 @@ private const val READER = "teacher"
 private const val SHELF = "00000000-0000-4000-9200-000000000001"
 private const val LARGEST_TEXT = 2f
 
+/** The button that goes to a saved place. */
+private const val GO_THERE = "Go back there"
+
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], application = android.app.Application::class)
@@ -34,7 +37,7 @@ class ScreenPicturesTest {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
         photograph("story-pages", storyPageShots())
-        photograph("reader-pages", readerShots())
+        photograph("reader-pages", readerShots() + cookingShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
     }
 
@@ -102,6 +105,31 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
+        )
+    }
+
+    /** A recipe, a guide and Cook view, whose timer starts with a tap. */
+    private fun cookingShots(): List<Shot> {
+        fun chapterOf(story: String) = AppRoute.Chapter(story, "rdr1")
+        val recipe = Shot("recipe", route = chapterOf("recipe"))
+        val steps = Shot("recipe-steps", route = chapterOf("recipe-steps"), taps = listOf(GO_THERE))
+        val guide = Shot("guide", route = chapterOf("guide"))
+        val cook = Shot("cook-view", route = chapterOf("recipe-cook"), taps = listOf(GO_THERE, "Cook view", "Next step"))
+        return listOf(
+            recipe,
+            recipe.copy(name = "recipe-night", device = Device.PhoneNight),
+            recipe.copy(name = "recipe-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            recipe.copy(name = "recipe-more-servings", taps = listOf("More servings", "More servings")),
+            steps,
+            Shot("recipe-end", route = chapterOf("recipe-end"), taps = listOf(GO_THERE)),
+            guide,
+            guide.copy(name = "guide-large", textSize = LARGEST_TEXT),
+            Shot("guide-steps", route = chapterOf("guide-steps"), taps = listOf(GO_THERE)),
+            cook,
+            cook.copy(name = "cook-view-timer", taps = cook.taps + "Start 5\u00a0min"),
+            cook.copy(name = "cook-view-other-timer", taps = cook.taps + listOf("Start 5\u00a0min", "Next step")),
+            cook.copy(name = "cook-view-night", device = Device.PhoneNight),
+            cook.copy(name = "cook-view-large", textSize = LARGEST_TEXT, device = Device.SmallPhone),
         )
     }
 

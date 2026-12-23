@@ -6,5 +6,9 @@
   "endOfChapter": "End of chapter {{number}}",
   "font": "Font",
   "joinToRead": "Join free to read on",
-  "readItIn": "Read it in {{language}}"
+  "readItIn": "Read it in {{language}}",
+  "placeInBook": "{{number}} of {{total}}",
+  "recipeDone": "Recipe done",
+  "guideDone": "Guide done",
+  "cookView": "Cook view"
 }
