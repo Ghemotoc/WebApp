@@ -6,6 +6,7 @@
     <string name="matureGate__matureGate__work">&lt;work&gt;%1$s&lt;/work&gt; by %2$s.</string>
     <string name="matureGate__matureGate__adultsOnly">It is for adults only.</string>
     <string name="matureGate__matureGate__confirm">I’m 18 or over, open it</string>
+    <string name="matureGate__matureGate__decline">No, go back</string>
     <string name="matureGate__matureGate__goBack">Go back</string>
     <string name="matureGate__matureGate__askedOnce">We ask once on this account.</string>
     <string name="matureGate__matureGate__askedEachVisit">We ask again on each visit.</string>

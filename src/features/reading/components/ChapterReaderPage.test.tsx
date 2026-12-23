@@ -46,7 +46,7 @@ const publishedChapter: ReaderChapter = {
   needsSignIn: false,
   isTeaser: false,
   appOnly: false,
-  needsAdultAnswer: false,
+  adultGate: null,
   matureGate: null,
   isPoem: false,
   layout: 'prose',

@@ -30,7 +30,12 @@ values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-0000000
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.publish_chapter('matur396') ->> 'outcome', 'ok', 'adult_writer publishes a chapter');
 reset role;
-update public.stories set rating = '18_plus' where id = '00000000-0000-4000-9000-000000000001';
+-- S1-E10-15 (Robert, 22 Dec 2026): the question opens an Adult classic only; a member's Adult story
+-- asks for an account instead (602-visitors-and-adult-work.test.sql). So the story is a classic here.
+insert into public.classic_authors (id, name, died_year)
+values ('39600000-0000-4000-8000-000000000001', 'Autor Clasic', 1890);
+update public.stories set rating = '18_plus', classic_author_id = '39600000-0000-4000-8000-000000000001'
+where id = '00000000-0000-4000-9000-000000000001';
 
 -- 1. A visitor who hasn't answered yet.
 select pg_temp.visitor(false);
@@ -45,8 +50,8 @@ select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'body', '',
 select pg_temp.visitor(true);
 select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'needs_adult_answer', 'false',
   'after the answer the reader doesn''t ask again');
-select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'body', 'Primul rând…',
-  'and sends the teaser as for any story (at most half the chapter, TRIAL-WALL)');
+select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'body', 'Primul rând al poveștii.',
+  'and sends the whole chapter, as for any classic');
 select is(public.rating_allows('18_plus'), false,
   'lists still leave 18+ out for visitors: their rating filter (rating_allows) is unchanged');
 
@@ -54,7 +59,7 @@ select is(public.rating_allows('18_plus'), false,
 -- search engines can index it. A visitor counts as under 16, so its text waits for the same
 -- "I'm 18 or over" answer as an 18+ story's.
 reset role;
-update public.stories set rating = '16_plus' where id = '00000000-0000-4000-9000-000000000001';
+update public.stories set rating = '16_plus', classic_author_id = null where id = '00000000-0000-4000-9000-000000000001';
 select pg_temp.visitor(false);
 select isnt(public.get_story_page('statia-meteo-seed01'), null, 'a visitor opens a 16+ story''s page');
 select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'needs_adult_answer', 'true',

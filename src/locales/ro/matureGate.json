@@ -4,6 +4,7 @@
     "work": "<work>{{title}}</work> de {{author}}.",
     "adultsOnly": "Este doar pentru adulți.",
     "confirm": "Am 18 ani sau mai mult, deschide",
+    "decline": "Nu, înapoi",
     "goBack": "Înapoi",
     "askedOnce": "Întrebăm o singură dată pe acest cont.",
     "askedEachVisit": "Întrebăm la fiecare vizită.",

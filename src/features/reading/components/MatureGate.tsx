@@ -6,8 +6,8 @@
  * A native modal <dialog> over the page. The page behind it stays, frosted by the dialog's
  * backdrop (`.tmc-mature-gate::backdrop` in index.css, the one blur the new look keeps) so none
  * of it can be read, and the page can't scroll while it is open (showModal makes the rest inert).
- * There is no close cross: "Go back" returns to the page the reader came from, and Escape does
- * the same. What the box asks depends on `gate`:
+ * There is no close cross: "Go back" ("No, go back" under the question) returns to the page the
+ * reader came from, and Escape does the same. What the box asks depends on `gate`:
  *   - 'answer' (B23): "I'm 18 or over, open it". A member's answer is kept once for the account
  *     (confirm_mature_content()); a visitor's is kept for this visit only (visitorMature.ts),
  *     together with the 18 or over answer the 18+ rating asks of visitors (visitorAdult.ts).
@@ -113,8 +113,14 @@ function useOpenWork(isMember: boolean) {
   });
 }
 
-/** The quiet "Go back" button every ask ends with. */
-function GoBackButton({ onGoBack }: { onGoBack: () => void }) {
+/**
+ * The quiet button every ask ends with: "Go back", or the question's own no.
+ *
+ * @param props.onGoBack - leaves the work
+ * @param props.label - the words, when they aren't "Go back"
+ * @returns the button
+ */
+function GoBackButton({ onGoBack, label }: { onGoBack: () => void; label?: string }) {
   const { t } = useMatureGateTranslation();
   return (
     <button
@@ -122,13 +128,14 @@ function GoBackButton({ onGoBack }: { onGoBack: () => void }) {
       onClick={onGoBack}
       className={buttonClassName({ variant: 'secondary', size: 'lg' })}
     >
-      {t('matureGate.goBack')}
+      {label ?? t('matureGate.goBack')}
     </button>
   );
 }
 
 /**
- * B23: "I'm 18 or over, open it", "Go back", and how long the answer lasts.
+ * B23: "I'm 18 or over, open it", "No, go back" (a clear yes and no: Robert, 22 Dec 2026, 23:46
+ * UTC; S1-E10-15) and how long the answer lasts.
  *
  * @param props.onGoBack - "Go back"
  * @returns the buttons, a plain error when the answer couldn't be saved, and the meta line
@@ -149,7 +156,7 @@ function AnswerActions({ onGoBack }: { onGoBack: () => void }) {
         >
           {t('matureGate.confirm')}
         </button>
-        <GoBackButton onGoBack={onGoBack} />
+        <GoBackButton onGoBack={onGoBack} label={t('matureGate.decline')} />
       </div>
       {openWork.isError ? <Notice tone="error">{t('matureGate.saveFailed')}</Notice> : null}
       <p className="m-0 type-meta text-ink-muted">
