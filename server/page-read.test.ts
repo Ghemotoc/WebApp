@@ -92,6 +92,8 @@ describe('a database that never answers', () => {
   });
 
   it('lets the home page go out too when its first screen shares those reads (SPEED-2)', async () => {
+    // The page sets its own waiting time here; the test makes it short.
+    vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => realTimeout(80));
     const { supabaseUrl, anonKey } = silentDatabase();
     const request = new Request('http://localhost/');
     const { settings, intoPage } = startDataFor(request, { supabaseUrl, anonKey });

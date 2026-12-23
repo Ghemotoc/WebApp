@@ -20,6 +20,7 @@ import { loadEnv, minifySync, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 import { pagesFunctionsPlugin } from './server/pages-functions-plugin.ts';
+import { entryPreloadsPlugin } from './server/entry-preloads.ts';
 import { dropRedundantStoryFaces } from './server/script-font-faces.ts';
 import { cloudflareHeadersFile, securityHeaders } from './server/security-headers.ts';
 import { startFilesPlugin } from './server/start-files.ts';
@@ -237,6 +238,8 @@ export default defineConfig(({ mode }) => {
       pagesFunctionsPlugin(),
       // Tells the browser at once which files the first page needs (SPEED-2).
       startFilesPlugin(),
+      // Leaves the files every page already has out of each page's own list (SPEED-3).
+      entryPreloadsPlugin(),
       shrinkThemeInitPlugin(),
     ],
     // The Noto story fonts keep only their own script's faces; Literata draws the Latin letters

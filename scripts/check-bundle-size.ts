@@ -9,6 +9,8 @@
  *   - the chapter reader's first download (that, plus the reader's own code and what it imports),
  *     which e2e/reader-performance.spec.ts expects to show the first paragraph within 2 seconds
  *     on a throttled phone (S1-E4-01b).
+ *   Both include the interface text of one language, the larger one, because every visit
+ *   downloads exactly one before its first screen (SPEED-3, S1-E4-13).
  * Why: before QA-6 the website, help, landing pages, the Legal centre and the sign-up and log-in
  * pages sat in the first download of every page: 54 files, 360 KB compressed. A page imported
  * eagerly in src/app/router.tsx quietly brings it back; this fails the build instead.
@@ -86,6 +88,12 @@ import { gzipSync } from 'node:zlib';
  * (lib/cookbookChips.ts, CookbookShelf.tsx, its own icon file instead of ActionIcon). The
  * first-load budget goes to 285; the trims to make next are unchanged: the zod schemas chunk
  * (with the generated enum Constants it pulls in, about 2.7 KB) and the bundled Romanian text.
+ * SPEED-3 (S1-E4-13), 23 Dec 2026: Romanian is no longer bundled; every visit downloads one
+ * language's text. Until now this check counted the bundled Romanian but not the English that an
+ * English reader downloaded on top, so 285 and 360 were really about 316 and 391. It now counts the
+ * larger language. The people and library texts load with their own components, and each page's
+ * list no longer names the files every page has (server/entry-preloads.ts), so it measures 282 and
+ * 353 and the budgets stay as they were. The trim to make next is the zod schemas chunk.
  */
 export const budgetsInKilobytes = { firstLoad: 285, chapterReader: 360 };
 
@@ -153,6 +161,39 @@ export function readerFiles(entryText: string): string[] {
 }
 
 /**
+ * Finds the built file that holds one language's interface text: src/lib/i18n-loading.ts asks for
+ * it with `import("./romanianFirstText-1.js")`.
+ *
+ * @param builtText - the text of the first files, where that import() ends up
+ * @param language - the language's name, as src/lib/first-text/ writes it
+ * @returns its name in dist/assets/
+ * @throws when there is none, so a renamed file can't quietly drop the text from the count
+ */
+export function textFileOf(builtText: string, language: 'romanian' | 'english'): string {
+  const fileName = new RegExp(`import\\(["'\`]\\./(${language}FirstText-[^"'\`]+\\.js)`).exec(
+    builtText,
+  )?.[1];
+  if (fileName === undefined) throw new Error(`No ${language} text was found in the build.`);
+  return fileName;
+}
+
+/**
+ * The gzip size of a download with the larger of the two languages' texts.
+ *
+ * @param assetsFolder - dist/assets
+ * @param fileNames - the files every language downloads
+ * @param builtText - the text of the first files, for textFileOf()
+ * @returns the size in kilobytes
+ */
+function sizeWithText(assetsFolder: string, fileNames: Set<string>, builtText: string): number {
+  const sizes = (['romanian', 'english'] as const).map((language) => {
+    const texts = staticClosure(assetsFolder, [textFileOf(builtText, language)]);
+    return gzipKilobytes(assetsFolder, new Set([...fileNames, ...texts]));
+  });
+  return Math.max(...sizes);
+}
+
+/**
  * Measures the two downloads.
  *
  * @param distFolder - the build output
@@ -173,9 +214,13 @@ export function measureDownloads(distFolder: string): { firstLoad: number; chapt
     .map((fileName) => readFileSync(join(assetsFolder, fileName), 'utf8'))
     .join('\n');
   const readerLoad = new Set([...firstLoad, ...readerFiles(entryText)]);
+  // Step 3: both with one language's text, whose import() sits in one of the first files.
+  const builtText = [...firstLoad]
+    .map((fileName) => readFileSync(join(assetsFolder, fileName), 'utf8'))
+    .join('\n');
   return {
-    firstLoad: gzipKilobytes(assetsFolder, firstLoad),
-    chapterReader: gzipKilobytes(assetsFolder, readerLoad),
+    firstLoad: sizeWithText(assetsFolder, firstLoad, builtText),
+    chapterReader: sizeWithText(assetsFolder, readerLoad, builtText),
   };
 }
 

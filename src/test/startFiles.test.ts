@@ -17,17 +17,17 @@ const scriptSource = readFileSync(resolve(process.cwd(), 'server/start-files.bro
 
 /** A small list in the shape startFilesListOf() makes (server/start-files.ts). */
 const list = {
-  files: ['english.js', 'help.js', 'member.js', 'touch.js', 'visitor.js'],
+  sets: ['english', 'help words', 'member', 'touch', 'visitor', 'romanian'],
   languages: ['en', 'ro', 'sv'],
-  english: [0],
-  everyPage: [{ who: 'touch', files: [3] }],
+  texts: { ro: [5], en: [0] },
+  everyPage: [{ who: 'touch', sets: [3] }],
   pages: [
     {
       address: '^/help/?$',
       groups: [
-        { who: 'always', files: [1, 1] },
-        { who: 'member', files: [2] },
-        { who: 'visitor', files: [4] },
+        { who: 'always', sets: [1, 1] },
+        { who: 'member', sets: [2] },
+        { who: 'visitor', sets: [4] },
       ],
     },
   ],
@@ -70,21 +70,27 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('the script that asks early for the first page', () => {
   it("asks for the page's files once each, with the English texts", () => {
-    expect(filesAskedFor({})).toEqual(['/english.js', '/help.js', '/visitor.js']);
+    expect(filesAskedFor({})).toEqual([
+      '/assets/english.js',
+      '/assets/help.js',
+      '/assets/words.js',
+      '/assets/visitor.js',
+    ]);
   });
 
   it("asks for a member's files when a session is kept, and for the phone side on a phone", () => {
     const kept = { [AUTH_SESSION_STORAGE_KEY]: '{}' };
     expect(filesAskedFor({ kept, isTouchOnly: true })).toEqual([
-      '/english.js',
-      '/touch.js',
-      '/help.js',
-      '/member.js',
+      '/assets/english.js',
+      '/assets/touch.js',
+      '/assets/help.js',
+      '/assets/words.js',
+      '/assets/member.js',
     ]);
   });
 
   it('asks only for the texts on a page it has no list for', () => {
-    expect(filesAskedFor({ path: '/settings' })).toEqual(['/english.js']);
+    expect(filesAskedFor({ path: '/settings' })).toEqual(['/assets/english.js']);
   });
 
   it.each<FakeVisit>([
@@ -101,8 +107,8 @@ describe('the script that asks early for the first page', () => {
       localStorage: { getItem: (key: string) => visit.kept?.[key] ?? null },
     });
     const language = startingLanguageOf(visit.path ?? '', visit.browserLanguages ?? ['en-GB']);
-    const asksForEnglish = filesAskedFor(visit).includes('/english.js');
-    // Romanian texts travel with the app, so only the others need the English files.
-    expect(asksForEnglish).toBe(language !== 'ro');
+    // Exactly one language's texts, never both (SPEED-3).
+    const texts = filesAskedFor(visit).filter((file) => /english|romanian/.test(file));
+    expect(texts).toEqual([language === 'ro' ? '/assets/romanian.js' : '/assets/english.js']);
   });
 });

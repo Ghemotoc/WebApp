@@ -5,8 +5,8 @@
  * What it does, at the end of `vite build`:
  * 1. For every page in startPages, finds the built files its code ended up in, and everything those
  *    files import, leaving out what index.html already asks for.
- * 2. Finds the English texts every page needs (src/lib/i18n-loading.ts loads them before the first
- *    screen).
+ * 2. Finds the Romanian and the English texts every page needs (src/lib/i18n-loading.ts loads the
+ *    visitor's own before the first screen).
  * 3. Writes that list into server/start-files.browser.js and publishes it as /start-files.js, which
  *    index.html loads with "async", so it never holds up the first paint. That script picks this
  *    visit's files.
@@ -50,19 +50,24 @@ export interface BuiltFile {
   imports?: string[];
 }
 
-/** What the browser script reads: file names once, and numbers into that list everywhere else. */
+/**
+ * What the browser script reads. Every visit downloads it, so it is kept short: files that always
+ * go together share one set, and pages and texts name their sets by number.
+ */
 export interface StartFilesList {
-  files: string[];
+  /** File names without "assets/" and ".js", with a space between them. */
+  sets: string[];
   languages: readonly string[];
-  english: number[];
+  /** The text of each language that has files. */
+  texts: { ro: number[]; en: number[] };
   everyPage: StartGroup[];
   pages: { address: string; groups: StartGroup[] }[];
 }
 
-/** Files for one kind of visitor, as numbers into the list's files. */
+/** Files for one kind of visitor, as numbers into the list's sets. */
 interface StartGroup {
   who: StartFileReader;
-  files: number[];
+  sets: number[];
 }
 
 /**
@@ -79,7 +84,7 @@ function forEveryone(source: string): StartModule {
 const websiteFrame = forEveryone('src/features/website/components/LocalisedWebsiteLayout.tsx');
 
 /** What every page needs on some devices: the phone side of DesktopOnlyGate. */
-const everyPageModules: StartModule[] = [
+export const everyPageModules: StartModule[] = [
   { who: 'touch', source: 'src/features/trial/components/TouchDeviceGate.tsx' },
 ];
 
@@ -87,7 +92,7 @@ const everyPageModules: StartModule[] = [
  * The pages people arrive on from a search result, a shared link or a bookmark, in the order they
  * are tried (the first that fits wins). Any other page still works; it asks for its files later.
  */
-const startPages: StartPage[] = [
+export const startPages: StartPage[] = [
   {
     address: '^/$',
     modules: [
@@ -180,8 +185,11 @@ const startPages: StartPage[] = [
   },
 ];
 
-/** The English texts src/lib/i18n-loading.ts loads before the first screen, as source files. */
-const englishTextPattern = /\/src\/locales\/en\/[A-Za-z]+\.json$/;
+/** The text src/lib/i18n-loading.ts loads before the first screen, one source file a language. */
+export const firstTextSources = {
+  ro: 'src/lib/first-text/romanianFirstText.ts',
+  en: 'src/lib/first-text/englishFirstText.ts',
+};
 
 /**
  * Every built file a file needs before it can run: itself and all it imports, however deep.
@@ -202,13 +210,42 @@ function withItsImports(start: string, builtFiles: Map<string, BuiltFile>): Set<
   return found;
 }
 
+/** The folder and the ending every built script has; the browser script adds them back. */
+const scriptAddress = /^assets\/(.+)\.js$/;
+
+/**
+ * Sorts files into sets that always go together, so each name is written only once.
+ *
+ * @param uses - for each use (a page's module, a language's text), the files it needs
+ * @returns the sets, and for each use the numbers of its sets
+ * Errors: throws for a file outside assets/, which the browser script could not find.
+ */
+function inSets(uses: string[][]): { sets: string[]; setsOfUse: number[][] } {
+  // Step 1: for each file, which uses need it. Files with the same answer belong together.
+  const together = new Map<string, string[]>();
+  for (const file of new Set(uses.flat())) {
+    const name = scriptAddress.exec(file)?.[1];
+    if (name === undefined) throw new Error(`${file} is not a script in assets/.`);
+    const neededBy = uses.flatMap((files, use) => (files.includes(file) ? [use] : [])).join(' ');
+    together.set(neededBy, [...(together.get(neededBy) ?? []), name]);
+  }
+  // Step 2: each use names its sets by their place in the list.
+  const neededByOfSets = [...together.keys()].map((neededBy) => neededBy.split(' ').map(Number));
+  return {
+    sets: [...together.values()].map((names) => names.join(' ')),
+    setsOfUse: uses.map((_files, use) =>
+      neededByOfSets.flatMap((neededBy, set) => (neededBy.includes(use) ? [set] : [])),
+    ),
+  };
+}
+
 /**
  * Works out which built files each page starts with.
  *
  * @param bundle - the build's output files
  * @param indexHtml - the built index.html, whose own scripts and preloads are left out
  * @returns the list the browser script reads
- * Errors: throws, naming the source file, when a listed page has no built file of its own.
+ * Errors: throws, naming the source file, when a listed page or text has no built file.
  */
 export function startFilesListOf(bundle: BuiltFile[], indexHtml: string): StartFilesList {
   const scripts = bundle.filter((file) => file.type === 'chunk');
@@ -220,33 +257,31 @@ export function startFilesListOf(bundle: BuiltFile[], indexHtml: string): StartF
     if (!isPreloaded && file.isEntry !== true) continue;
     for (const name of withItsImports(file.fileName, builtFiles)) alreadyAsked.add(name);
   }
-  // Step 2: numbers instead of names, because pages share most of their files.
-  const files: string[] = [];
-  const numberOf = (name: string): number => {
-    if (!files.includes(name)) files.push(name);
-    return files.indexOf(name);
-  };
-  const numbersFor = (file: BuiltFile): number[] =>
-    [...withItsImports(file.fileName, builtFiles)]
-      .filter((name) => !alreadyAsked.has(name))
-      .map(numberOf);
-  const groupFor = ({ who, source }: StartModule): StartGroup => {
+  // Step 2: the files of one source file, those every page has anyway left out.
+  const filesOfSource = (source: string): string[] => {
     const built = scripts.find((file) => file.facadeModuleId?.endsWith(`/${source}`));
     if (built === undefined) {
-      throw new Error(`${source} has no built file: update startPages in server/start-files.ts.`);
+      throw new Error(`${source} has no built file: update the lists in server/start-files.ts.`);
     }
-    return { who, files: numbersFor(built) };
+    return [...withItsImports(built.fileName, builtFiles)].filter(
+      (name) => !alreadyAsked.has(name),
+    );
   };
-  // Step 3: the English texts, each a built file of its own that index's code loads on demand.
-  const english = scripts
-    .filter((file) => englishTextPattern.test(file.facadeModuleId ?? ''))
-    .flatMap(numbersFor);
+  // Step 3: every page's modules and each language's text, a built file of its own, in sets.
+  const sources = [
+    ...everyPageModules.map(({ source }) => source),
+    ...startPages.flatMap(({ modules }) => modules.map(({ source }) => source)),
+    ...Object.values(firstTextSources),
+  ];
+  const { sets, setsOfUse } = inSets(sources.map(filesOfSource));
+  const setsOf = (source: string): number[] => setsOfUse[sources.indexOf(source)] ?? [];
+  const groupFor = ({ who, source }: StartModule): StartGroup => ({ who, sets: setsOf(source) });
   return {
-    english: [...new Set(english)],
     everyPage: everyPageModules.map(groupFor),
     pages: startPages.map(({ address, modules }) => ({ address, groups: modules.map(groupFor) })),
+    texts: { ro: setsOf(firstTextSources.ro), en: setsOf(firstTextSources.en) },
     languages: interfaceLanguages,
-    files,
+    sets,
   };
 }
 

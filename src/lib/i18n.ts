@@ -8,8 +8,9 @@
  * starts this instance in it. The language drop-downs and saving the choice to the account live in
  * src/features/language/ (S1-E1-04).
  *
- * Romanian is bundled; English downloads only when someone reads in English, or in a Nordic language
- * whose missing keys fall back to it (src/lib/i18n-loading.ts; the reader speed fix, 21 Nov 2026).
+ * Neither language is bundled: only the one someone reads in downloads, before the first screen
+ * (src/lib/i18n-loading.ts; the reader speed fix, 21 Nov 2026, and SPEED-3, 23 Dec 2026). A Nordic
+ * language needs English, because its missing keys fall back to it.
  * Where things come in from: src/locales/<language>/common.json, legal.json (the Legal centre,
  * S1-E14-01), account.json (setup and Settings, S1-E2-04), writing.json (the writer screens, S1-E3-01), reading.json (the story page and reader, S1-E3-05); editor.json (the chapter editor, S1-E3-02a) loads with the editor instead (src/features/writing/registerEditorTranslations.ts), and auth.json (sign-up and sign-in, S1-E2-01) with the auth screens (src/features/auth/registerAuthTranslations.ts, NEWLOOK-5b); email.json is for the emails only (Auth, S1-E11-19, and notifications, S1-E7-02)
  * (scripts/build-auth-email-templates.ts) (the /design page adds its own
@@ -37,18 +38,12 @@ import {
   isInterfaceLanguage,
   type InterfaceLanguage,
 } from '@/schemas/interfaceLanguages';
-import { loadEnglishBeforeSwitching, preloadedResources } from '@/lib/i18n-loading';
+import { loadTextBeforeSwitching, preloadedResources } from '@/lib/i18n-loading';
 import {
   isPseudoLocaleOn,
   PSEUDO_LOCALE_PROCESSOR_NAME,
   pseudoLocalePostProcessor,
 } from '@/lib/pseudo-locale';
-import romanianAccount from '@/locales/ro/account.json';
-import romanianCommon from '@/locales/ro/common.json';
-import romanianLegal from '@/locales/ro/legal.json';
-// Lane A: writing and reading (S1-E3, S1-E4).
-import romanianReading from '@/locales/ro/reading.json';
-import romanianWriting from '@/locales/ro/writing.json';
 
 /**
  * The languages the interface knows (the one list in src/schemas/interfaceLanguages.ts). Open or
@@ -60,8 +55,9 @@ export const supportedLanguages = interfaceLanguages;
 export type SupportedLanguage = InterfaceLanguage;
 
 /**
- * The bundled language and the last fallback for a missing key. Not the first-visit language any
- * more: that is the browser's (LANG-3, startingLanguageOf in src/lib/language-preference.ts).
+ * The language an instance starts in when none is named, and the last fallback for a missing key
+ * when its text is here. Not the first-visit language: that is the browser's (LANG-3,
+ * startingLanguageOf in src/lib/language-preference.ts).
  */
 export const defaultLanguage: SupportedLanguage = 'ro';
 
@@ -101,26 +97,13 @@ function nordicTranslations(): Record<string, Record<string, Record<string, unkn
 }
 
 /**
- * The Romanian text, bundled with the app: everyone's first language and the fallback for a missing
- * key (decided 17 Oct 2026, 11:48). English is not here: it downloads only when someone reads in
- * English (src/lib/i18n-loading.ts; the reader speed fix, 21 Nov 2026).
- */
-const romanianTranslations = {
-  common: romanianCommon,
-  legal: romanianLegal,
-  account: romanianAccount,
-  writing: romanianWriting,
-  reading: romanianReading,
-};
-
-/**
  * Creates and starts a translation instance.
  *
  * @param language - the language to start in; defaults to Romanian
- * @returns a ready instance. Romanian is bundled and English is in already when main.tsx (or a test)
- *   loaded it first, so initialisation finishes synchronously and the first render already has the
- *   right text (no flash of translation keys). Switching to English later downloads its files
- *   first, and changeLanguage() finishes once they are in (loadEnglishBeforeSwitching).
+ * @returns a ready instance. main.tsx (or a test) loaded the language's text first, so
+ *   initialisation finishes synchronously and the first render already has the right text (no flash
+ *   of translation keys). Switching later downloads the other language's files first, and
+ *   changeLanguage() finishes once they are in (loadTextBeforeSwitching).
  * Errors: none expected; i18next logs a warning for a missing key rather than throwing.
  */
 export function createI18n(language: SupportedLanguage = defaultLanguage): I18nInstance {
@@ -135,19 +118,19 @@ export function createI18n(language: SupportedLanguage = defaultLanguage): I18nI
   const usePseudoLocale = isPseudoLocaleBuild && isPseudoLocaleOn();
   if (usePseudoLocale) instance.use(pseudoLocalePostProcessor);
 
-  // Connect it to React and start it with what is here already: the Nordic files, Romanian, and
-  // English if it was loaded before.
+  // Connect it to React and start it with what is here already: the Nordic files and every
+  // language loaded before.
   void instance.use(initReactI18next).init({
     postProcess: usePseudoLocale ? [PSEUDO_LOCALE_PROCESSOR_NAME] : false,
     // Each language gets a fresh top level per instance, so a feature's text added to one instance
     // (namespace-translations adds ro and en together) never makes another skip it.
     resources: {
       ...nordicTranslations(),
-      ro: { ...romanianTranslations },
       ...preloadedResources(),
     },
     lng: language,
-    // Romanian and English fall back to Romanian, as before; a Nordic key not translated yet reads
+    // English falls back to Romanian when Romanian is here (npm run i18n:check keeps both complete,
+    // so it never has to); a Nordic key not translated yet reads
     // in English (MARKETS-2a), then Romanian as the last resort.
     fallbackLng: { sv: ['en'], da: ['en'], nb: ['en'], default: [defaultLanguage] },
     supportedLngs: [...supportedLanguages],
@@ -162,8 +145,8 @@ export function createI18n(language: SupportedLanguage = defaultLanguage): I18nI
     },
   });
 
-  // A later switch to English (or a Nordic language) downloads the English text first.
-  loadEnglishBeforeSwitching(instance);
+  // A later switch downloads the new language's text first.
+  loadTextBeforeSwitching(instance);
   return instance;
 }
 

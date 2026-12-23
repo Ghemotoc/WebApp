@@ -3,7 +3,7 @@
  * Robert, 22 Dec 2026: "The site is very slow").
  *
  * Why: the app only learns which page it is on once its own files have downloaded and run. Until
- * then the browser didn't know it would also need the page's code and the English texts, so they
+ * then the browser didn't know it would also need the page's code and its texts, so they
  * came in a second and a third round: on the live home page, about 0.7 seconds of waiting. The
  * address, the language and the kind of device are known at once, so this asks for all of them
  * side by side with the app's own files.
@@ -33,7 +33,7 @@
 
   // Step 1: the language the app will start in, by the rule in src/lib/language-preference.ts:
   // the choice kept in this browser, else the address ("/ro/help"), else the browser's own
-  // language, else English. Only "Romanian or not" matters: Romanian text travels with the app.
+  // language, else English. Only "Romanian or not" matters: every other language reads English.
   function startsInRomanian(path) {
     const chosen = storedValue('interface-language');
     if (list.languages.includes(chosen)) return chosen === 'ro';
@@ -67,22 +67,24 @@
     return new RegExp(candidate.address).test(pagePath);
   });
 
-  // Step 4: gather the files, each once.
-  const wanted = new Set(startsInRomanian(path) ? [] : list.english);
+  // Step 4: gather the sets of files, each once.
+  const wanted = new Set(startsInRomanian(path) ? list.texts.ro : list.texts.en);
   const groups = page === undefined ? [] : page.groups;
   list.everyPage.concat(groups).forEach(function addGroup(group) {
     if (!isWanted[group.who]) return;
-    group.files.forEach(function addFile(file) {
-      wanted.add(file);
+    group.sets.forEach(function addSet(set) {
+      wanted.add(set);
     });
   });
 
   // Step 5: ask for them. The app's own files are asked for by index.html itself.
-  wanted.forEach(function startDownload(fileNumber) {
-    const link = document.createElement('link');
-    link.rel = 'modulepreload';
-    link.crossOrigin = '';
-    link.href = '/' + list.files[fileNumber];
-    document.head.appendChild(link);
+  wanted.forEach(function startDownloadingSet(set) {
+    list.sets[set].split(' ').forEach(function startDownload(name) {
+      const link = document.createElement('link');
+      link.rel = 'modulepreload';
+      link.crossOrigin = '';
+      link.href = '/assets/' + name + '.js';
+      document.head.appendChild(link);
+    });
   });
 })();
