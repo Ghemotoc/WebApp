@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -401,9 +401,7 @@ Suspension. While your account is suspended you can still sign in, read, appeal 
 
 Closure. If we close your account for breaking the rules, it stays closed, and you may not open another one. We block the email address you used. We may close any new account we reasonably believe is yours. Before we close an account, we tell you and give you the chance to answer. We don’t do this where the harm is serious or the law stops us.
 
-When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share. If the law makes us wait, we send the copy later. The link works for 7 days. After that, you can ask us for a new one.
-
-You can also ask us to delete your stories. We send you the copy first. After we delete them, we can’t bring them back, even if you win an appeal.
+You can still ask for your data. You can also download your stories, unless they were the reason we closed the account.
 
 Accounts nobody uses. If nobody signs in to an account for 5 years, we close it and delete it. We send the emails described in the Privacy notice first. We then keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years. Nobody reads the archive. To get the stories back, open a new account with the same email address and prove the old one was yours. If you delete your own account, we archive nothing.
 
@@ -465,7 +463,6 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 
 ## Drafting notes for the lawyer
 
-- Version 1.1 (Robert, 23 December 2026, 06:42 UTC: "We delete a banned person's stories, but only after we give them a copy."): section 15 gives every banned person the copy with the notice, without asking (Robert, 06:45 UTC), also when the stories were the reason for the closure, except items that are illegal to share. More favourable to members. It goes live together with Privacy notice 1.4 and the feature.
 - Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) rewrites the whole text. Robert asked on 9 December 2026 for best-in-class terms built on 22 platforms' terms (20 were read; Reddit and one Instagram page could not be opened). It is an important change (section 14): build it with --material, 30 days' notice and acceptance before posting again.
