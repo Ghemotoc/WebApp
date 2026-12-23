@@ -73,6 +73,15 @@ $repair$;
 -- book and makes no second copy. "was_translator_name" is a credit an earlier
 -- load wrote that the pack now completes ("Andrew Lang" -> "Andrew Lang, Walter Leaf and Ernest Myers"). The same function stands in load-classic.sql, tag-classic.sql and
 -- load-classic-atlas.sql, because each runs on its own; classic-finder.test.ts keeps them equal.
+-- pg_temp.same_source(a, b): false only when both sources are given and differ once the scheme,
+-- "www.", a trailing slash and letter case are set aside (Step 3l, 23 Dec 2026). Null when one is empty.
+create or replace function pg_temp.same_source(a text, b text) returns boolean
+language sql immutable as $same$
+  select case when nullif(btrim(coalesce(a, '')), '') is null or nullif(btrim(coalesce(b, '')), '') is null then null
+    else regexp_replace(regexp_replace(lower(btrim(a)), '^https?://(www\.)?', ''), '/+$', '')
+       = regexp_replace(regexp_replace(lower(btrim(b)), '^https?://(www\.)?', ''), '/+$', '') end;
+$same$;
+
 create or replace function pg_temp.find_classic(work jsonb, titles text[],
   chinese text[] default array['zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn']) returns uuid
 language sql stable as $finder$
@@ -147,6 +156,7 @@ declare
   classics_id uuid := public.classics_account_id();
   author_id uuid;
   saved_story_id uuid;
+  live_source text;
   -- CLASSICS-ALPHABET (Robert, 12 Dec 2026): the ş/ţ swap only for Romanian; other alphabets keep
   -- their own letters, so the text stays a word-for-word copy of its source.
   clean_title text := public.normalise_letters_for(btrim(work ->> 'title'), work ->> 'language');
@@ -251,6 +261,26 @@ begin
   -- The first classics (the demo top-up of 24 Oct 2026) were published before Staff › Classics
   -- and have no classic_works row, so the row is not required here; Step 3c adds it.
   saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
+  -- Step 3l, the source guard (23 Dec 2026): until LABELS-1 a book was found by author and title
+  -- alone, so a second book with the same title was written over the first one's page. A work with
+  -- text is now refused when the live page it found was loaded from another source, unless it names
+  -- that source in "replaces_source" (a source swap staff chose). Nothing on the page changes and the
+  -- run goes on; the answer says "NOT loaded". "same_source_as" lists older addresses of its own
+  -- source (a moved page) that count as the same.
+  if saved_story_id is not null and jsonb_typeof(work -> 'chapters') = 'array'
+     and jsonb_array_length(work -> 'chapters') > 0
+     and not coalesce((work ->> 'details_only')::boolean, false)
+     and not coalesce((work ->> 'labels_only')::boolean, false) then
+    select classic_works.source_url into live_source from public.classic_works
+    where classic_works.story_id = saved_story_id;
+    if pg_temp.same_source(live_source, work ->> 'source_url') is false
+       and not coalesce(work -> 'replaces_source' ? live_source, false)
+       and not coalesce(work -> 'same_source_as' ? live_source, false) then
+      raise notice 'source_guard: % (%) NOT loaded, the live page % holds another source: %',
+        clean_title, work ->> 'id', (select coalesce(to_jsonb(stories) ->> 'slug', stories.id::text) from public.stories where stories.id = saved_story_id), live_source;
+      return clean_title || ': NOT loaded, the live page holds a book from another source (' || live_source || ')';
+    end if;
+  end if;
   -- A work sent only for its details is never created here (Step 3d keeps its text alone).
   if saved_story_id is null and (coalesce((work ->> 'details_only')::boolean, false)
                                  or coalesce((work ->> 'labels_only')::boolean, false)) then

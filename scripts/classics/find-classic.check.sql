@@ -75,15 +75,18 @@ select pg_temp.load_classic(pg_temp.edition('Hamlet', 'fr', 'Another Translator'
 select pg_temp.expect('two French translators both survive', pg_temp.live('Hamlet'), 'en/english fr/François-Victor Hugo/french fr/Another Translator/other');
 select pg_temp.load_classic(pg_temp.edition('Macbeth', 'en', null, 'german by mistake'));
 select pg_temp.load_classic(pg_temp.edition('Macbeth', 'de', 'Dorothea Tieck', 'german')), pg_temp.load_classic(pg_temp.edition('Macbeth', 'en', null, 'english'));
-select pg_temp.expect('an overwritten English play gets its text back beside the German', pg_temp.live('Macbeth'), 'en/english de/Dorothea Tieck/german');
+-- Step 3l (23 Dec 2026): the English line comes from another source than the page it finds, so the
+-- source guard refuses it and the page keeps its text until a line names the source it replaces.
+select pg_temp.expect('the source guard refuses an English line over a page from another source', pg_temp.live('Macbeth'), 'en/german by mistake de/Dorothea Tieck/german');
 update public.classic_works set source_url = 'https://german', translator_name = 'Dorothea Tieck' where source_url = 'https://german by mistake';
 select pg_temp.load_classic(pg_temp.edition('Macbeth', 'en', null, 'english') || '{"replaces_source":["https://german"]}');
+select pg_temp.expect('a line that names the source it replaces gets the English text back beside the German', pg_temp.live('Macbeth'), 'en/english de/Dorothea Tieck/german');
 select pg_temp.expect('the English play gets its own source and loses the German credit, the German keeps both',
   (select string_agg(concat_ws(' ', s.language_code, w.source_url, w.translator_name), ', ' order by s.created_at) from public.stories s
    join public.classic_works w on w.story_id = s.id where s.title = 'Macbeth'), 'en https://english, de https://german Dorothea Tieck');
-select pg_temp.load_classic(pg_temp.edition('史記', 'zh', null, 'old')), pg_temp.load_classic(pg_temp.edition('史記', 'lzh', null, 'new'));
+select pg_temp.load_classic(pg_temp.edition('史記', 'zh', null, 'old')), pg_temp.load_classic(pg_temp.edition('史記', 'lzh', null, 'new') || '{"same_source_as":["https://old"]}');
 select pg_temp.expect('a book retagged from zh to lzh is still the same book', pg_temp.live('史記'), 'lzh/new');
-select pg_temp.load_classic(pg_temp.edition('Biblia', 'ron', null, 'old')), pg_temp.load_classic(pg_temp.edition('Biblia', 'ro', null, 'new'));
+select pg_temp.load_classic(pg_temp.edition('Biblia', 'ron', null, 'old')), pg_temp.load_classic(pg_temp.edition('Biblia', 'ro', null, 'new') || '{"same_source_as":["https://old"]}');
 select pg_temp.expect('a book loaded as ron is still the same book', pg_temp.live('Biblia'), 'ro/new');
 select pg_temp.load_classic(pg_temp.edition('Hamlet', 'fr', 'Another Translator', 'other') || '{"withdraw":"test","chapters":[]}');
 select pg_temp.expect('a withdrawal takes down only the edition it names',
