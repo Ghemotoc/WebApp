@@ -8,7 +8,8 @@
  * (src/lib/safe-links.ts). Headings start at h2, because the page has its own h1 (S1-E11-12:
  * one h1 and real headings). The product name placeholder is filled from the brand config. Each
  * h2 carries an id from its words (lib/cmsHeadings.ts), so the "In this page" box beside a help
- * page can link to it (NEWLOOK-12b, board J26).
+ * page can link to it (NEWLOOK-12b, board J26). A quoted scene or poem is set in, in the story
+ * font (S1-E11-66).
  */
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import Markdown, { type Components } from 'react-markdown';
@@ -73,6 +74,28 @@ function SectionHeading({ children }: { children?: ReactNode }) {
   );
 }
 
+/** What a quoted passage needs: its paragraphs and the gap between them. */
+interface QuotedPassageProps {
+  children?: ReactNode;
+  /** The same gap class as the text around it, so a quoted scene keeps the page's rhythm. */
+  gapClass: string;
+}
+
+/**
+ * A quoted scene, letter or poem in a guide or on a Help page (S1-E11-66): set in by 24 px, in the
+ * story font and the story text colour. No line, edge or box (Robert, 19 Dec 2026). The lines of a
+ * poem come from Markdown's own line breaks, and its stanzas are paragraphs.
+ *
+ * @returns the passage as a real blockquote, which screen readers announce
+ */
+function QuotedPassage({ children, gapClass }: QuotedPassageProps) {
+  return (
+    <blockquote className={`m-0 flex flex-col pl-6 font-story text-story-ink ${gapClass}`}>
+      {children}
+    </blockquote>
+  );
+}
+
 /** How each Markdown element looks; h1 becomes h2 so the page keeps one h1. */
 const cmsComponents: Components = {
   h1: ({ children }) => <SectionHeading>{children}</SectionHeading>,
@@ -86,6 +109,13 @@ const cmsComponents: Components = {
   li: ({ children }) => <li>{children}</li>,
   a: ({ href, children }) => <CmsLink href={href}>{children}</CmsLink>,
   img: () => null,
+  blockquote: ({ children }) => <QuotedPassage gapClass="gap-3">{children}</QuotedPassage>,
+};
+
+/** The same in a guide's article text, whose paragraphs stand 20 px apart. */
+const articleComponents: Components = {
+  ...cmsComponents,
+  blockquote: ({ children }) => <QuotedPassage gapClass="gap-5">{children}</QuotedPassage>,
 };
 
 /**
@@ -99,7 +129,7 @@ export function CmsMarkdown({ markdown, language, isArticle = false }: CmsMarkdo
   const textClass = isArticle ? 'gap-5 type-lead text-ink' : 'gap-3 type-long text-ink-muted';
   return (
     <div {...languageAttributes(language)} className={`flex flex-col ${textClass}`}>
-      <Markdown components={cmsComponents} skipHtml>
+      <Markdown components={isArticle ? articleComponents : cmsComponents} skipHtml>
         {fillBrandTokens(markdown, brand)}
       </Markdown>
     </div>
