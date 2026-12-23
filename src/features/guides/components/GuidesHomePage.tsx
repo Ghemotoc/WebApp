@@ -82,7 +82,11 @@ export function GuidesHomePage() {
       )}
     >
       {/* SEO-FIX-4: the search title with the words for the guides and the site's name. */}
-      <SearchTitle title={home?.content.search?.title.trim() || title} kind="guides_home" />
+      <SearchTitle
+        title={home?.content.search?.title.trim() || title}
+        kind="guides_home"
+        language={home?.languageCode}
+      />
       <div className="flex min-w-0 flex-col gap-10">
         <GuidesHomeHeader home={home} title={title} />
         {readFailed && <Notice tone="error">{tCommon('website.readFailed')}</Notice>}

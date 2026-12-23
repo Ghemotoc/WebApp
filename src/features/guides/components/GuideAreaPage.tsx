@@ -135,7 +135,11 @@ function AreaContent(props: {
   return (
     <>
       {/* SEO-FIX-4: the search title with "Writing guides" and the site's name where they fit. */}
-      <SearchTitle title={area.content.search?.title.trim() || title} kind="guide_area" />
+      <SearchTitle
+        title={area.content.search?.title.trim() || title}
+        kind="guide_area"
+        language={area.languageCode}
+      />
       <div className="flex min-w-0 flex-col gap-10">
         <header {...languageAttributes(area.languageCode)} className="flex flex-col gap-3">
           <GuidesBreadcrumb steps={[{ label: title }]} isFromHub />
