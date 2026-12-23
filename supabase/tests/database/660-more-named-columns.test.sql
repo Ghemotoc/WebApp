@@ -28,7 +28,9 @@ insert into closed_columns values
   ('home_comment_picks', 'picked_by_user_id'), ('report_detail_requests', 'requested_by_user_id'),
   ('writer_spotlights', 'updated_by_user_id'), ('learning_path_steps', 'updated_by_user_id'),
   ('tags', 'decided_by_user_id'), ('tags', 'decision_reason'), ('tag_names', 'named_by_user_id'),
-  ('safety_contacts', 'last_checked_by_user_id');
+  ('safety_contacts', 'last_checked_by_user_id'),
+  -- The inside notes of the contacts (S1-E10-35, database test 665).
+  ('safety_contacts', 'note'), ('safety_contacts', 'confidence'), ('safety_contacts', 'checked_by');
 
 -- The columns of these tables that a role can't read.
 create function pg_temp.closed_for(reader text) returns table (table_name text, column_name text) language sql as $$

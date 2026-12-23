@@ -4,8 +4,8 @@
  * 7.3: "create a task for the support team every month to check the numbers are up to date").
  *
  * Who calls it: hooks/useStaffSafetyContacts.ts and hooks/useSafetyContactWarnings.ts.
- * What it calls next: the safety_contacts table (readable by everyone) and admin_save_safety_contact(),
- * admin_confirm_safety_contact(), admin_remove_safety_contact(), admin_safety_contact_checks() and
+ * What it calls next: admin_safety_contact_list() (the notes, the confidence and who checked are
+ * staff only, S1-E10-35), admin_save_safety_contact(), admin_confirm_safety_contact(), admin_remove_safety_contact(), admin_safety_contact_checks() and
  * admin_safety_contact_warnings() (…_s1_e10_13b_safety_contacts_admin.sql). The database checks
  * the staff area and writes the audit log; this file only shapes the answers.
  */
@@ -98,19 +98,13 @@ export interface SafetyContactWarning {
  *
  * @param client - the shared Supabase client
  * @returns the contacts
- * Errors: throws SafetyAdminError when the read fails.
+ * Errors: throws SafetyAdminError ('not_allowed' for anyone without the area).
  */
 export async function fetchAllSafetyContacts(
   client: AppSupabaseClient,
 ): Promise<StaffSafetyContact[]> {
-  const { data, error } = await client
-    .from('safety_contacts')
-    .select(
-      'id, country_code, kind, position, label, phone_number, link, opening_hours, opening_hours_ro, note, confidence, last_checked_on, checked_by',
-    )
-    .order('country_code')
-    .order('kind')
-    .order('position');
+  // The database gives them in the page's order.
+  const { data, error } = await client.rpc('admin_safety_contact_list');
   if (error !== null) throw adminErrorFrom(error);
   return data.map((row) => ({
     id: row.id,
