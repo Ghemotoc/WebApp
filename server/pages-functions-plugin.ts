@@ -12,7 +12,7 @@
  * tests put in the local Vault; its emails go to Mailpit too) and
  * POST /api/picture-check (server/picture-check.ts, S1-E10-05: always the stub locally, signed
  * with PICTURE_CHECK_SECRET, the same value the tests put in the local Vault),
- * POST /api/abuse-image (server/abuse-image.ts, S1-E10-18: signed with SIGNUP_CONTEXT_SECRET),
+ * POST and DELETE /api/abuse-image (server/abuse-image.ts, S1-E10-18, S1-E10-27: signed with SIGNUP_CONTEXT_SECRET),
  * GET /api/picture-preview/… (server/picture-preview.ts, IDEAS-2f: a shared picture's preview),
  * POST /api/embed (server/embeds.ts, S1-E3-10: always the oEmbed stand-in locally, so nothing
  * leaves the machine),
@@ -123,6 +123,7 @@ import {
 import { handleParentConsent } from './parent-consent.ts';
 import { handleTeacherCheck } from './teacher-check.ts';
 import { handleAbuseImage } from './abuse-image.ts';
+import { handleAbuseImageFile } from './abuse-image-file.ts';
 import { handlePictureCheck } from './picture-check.ts';
 import { pictureChecker } from './picture-check/index.ts';
 import { overridesFromDatabase } from './send-email.ts';
@@ -510,12 +511,15 @@ function abuseImageHandlerFor(
   environment: Record<string, string>,
 ): FunctionHandler | null {
   if (url !== '/api/abuse-image') return null;
+  const options = {
+    supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+    anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+    secret: process.env.SIGNUP_CONTEXT_SECRET,
+  };
   return (request) =>
-    handleAbuseImage(request, {
-      supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
-      anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
-      secret: process.env.SIGNUP_CONTEXT_SECRET,
-    });
+    request.method === 'DELETE'
+      ? handleAbuseImageFile(request, options)
+      : handleAbuseImage(request, options);
 }
 
 /**

@@ -21,7 +21,7 @@ Unsold wide banner slots can show an ad from Google AdSense, under these rules.
 1. Open the AdSense account in the company's name and switch on limited ads for it. Before relying on it, check Google's current documentation: does limited-ads mode really set no cookie and read no device storage?
 2. Copy every category from Staff › Sponsors › "Never advertised" into AdSense's blocking controls: gambling, tobacco and nicotine, alcohol, politics, dating, weight loss and anything staff add. AdSense can't read our list, so it has to be kept in step by hand.
 3. Add Google to the processor list and the privacy notice, with its data processing terms and the transfer mechanism. Ask the lawyer about DSA art. 26 and 28(2).
-4. Set `ad_network_publisher_id` and `ad_network_slot_id` in Staff › Settings, then turn on `ad_network`.
+4. Set `ad_network_publisher_id` and `ad_network_slot_id` in Staff › Settings. Check `adNetworkOrigins` in `server/security-headers.ts` against Google's current list and set `isAdNetworkInUse` to true in a release; until then the pages' security policy names no advert server and the browser refuses the script (SETTINGS-1, S1-E1-09). Then turn on `ad_network`.
 5. Run the third-party check in the browser (S1-E14-03) on a page with a network ad and confirm that no cookie is set. If one is, turn the flag off again.
 
 - `scripts/check-third-party.ts` lists `pagead2.googlesyndication.com` as reviewed.

@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -36,8 +37,11 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** How often the count is asked for while the page is in view, as on the website. */
 private const val REFRESH_EVERY_MILLIS = 60_000L
 
-/** The badge's size at the usual text size; it grows with larger text. */
+/** The badge's size. */
 private val BadgeSize = 20.dp
+
+/** The most the number grows with large text; bigger, it would hide the icon it sits on. */
+private const val LARGEST_BADGE_TEXT = 1.3f
 
 /** Counts on every return to the page and once a minute while it stays in view. */
 @Composable
@@ -75,9 +79,11 @@ fun InboxButton(count: Int, onClick: () -> Unit) {
                 .clearAndSetSemantics { },
             contentAlignment = Alignment.Center,
         ) {
+            val scale = LocalDensity.current.fontScale
+            val limit = minOf(scale, LARGEST_BADGE_TEXT) / scale
             Text(
                 words,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp * limit, lineHeight = 16.sp * limit),
                 fontWeight = FontWeight.SemiBold,
                 color = GhemotocTokens.colors.onPlum,
                 maxLines = 1,

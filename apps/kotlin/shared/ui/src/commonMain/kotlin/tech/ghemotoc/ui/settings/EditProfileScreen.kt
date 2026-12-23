@@ -88,7 +88,6 @@ import tech.ghemotoc.ui.resources.people__settings__websiteLabel
 import tech.ghemotoc.ui.resources.privacy__personalDetails__explain
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.signin.JoinOrLogIn
-import tech.ghemotoc.ui.signin.PageHeading
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -104,15 +103,15 @@ internal fun EditProfileScreen(modifier: Modifier) {
     val form by model.state.collectAsStateWithLifecycle()
     val title = stringResource(Res.string.common__nav__editProfile)
     LaunchedEffect(form.isClosed) { if (form.isClosed) navigator.back() }
-    PushedPage(modifier) {
+    PushedPage(
+        modifier,
+        title,
+        buttons = { if (content is ScreenState.Ready) SaveButton(form.isBusy, model::save) },
+    ) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) { PageHeading(title) }
-                if (content is ScreenState.Ready) SaveButton(form.isBusy, model::save)
-            }
             LibraryPage(
                 content,
                 title,
@@ -125,7 +124,7 @@ internal fun EditProfileScreen(modifier: Modifier) {
     if (form.isAsking) ContactDetailsQuestion(model::saveAnyway, model::backToEditing)
 }
 
-/** Save, beside the title so the keyboard never hides it. */
+/** Save, in the bar so neither scrolling nor the keyboard hides it. */
 @Composable
 private fun SaveButton(isBusy: Boolean, onSave: () -> Unit) {
     val words = if (isBusy) Res.string.account__settings__saving else Res.string.account__settings__save

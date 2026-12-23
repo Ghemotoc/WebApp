@@ -167,6 +167,16 @@ test.describe('from a report about a picture to the decision (S1-E10-18)', () =>
   test('a moderator opens the case and removes the picture in one press', async ({ browser }) => {
     const caseId = chapterCase();
     const page = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId}`);
+    // The real step runs, but its answer says that the file stayed (S1-E10-27), so "Try again" below
+    // asks the real server about a file that is already gone.
+    await page.route('**/api/abuse-image', async (route) => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      const response = await route.fetch();
+      const [bucket, path] = runSql(`select bucket || ' ' || path from public.picture_checks
+        where chapter_id = '${chapterId}'`).split(' ');
+      const outcome = (await response.json()) as object;
+      await route.fulfill({ response, json: { ...outcome, undeletedFile: { bucket, path } } });
+    });
     const step = page.getByRole('region', { name: 'Sexual image of a minor' });
     await step.getByRole('button', { name: 'Sexual image of a minor' }).click();
     // Both boxes say what is missing.
@@ -177,6 +187,8 @@ test.describe('from a report about a picture to the decision (S1-E10-18)', () =>
       .fill('A drawing of a child.');
     await step.getByRole('textbox', { name: 'Note for the team' }).fill('Clear case.');
     await step.getByRole('button', { name: 'Hide, record and delete' }).click();
+    await expect(page.getByText(/the file is not deleted yet/)).toBeVisible();
+    await page.getByRole('button', { name: 'Try again' }).click();
     await expect(page.getByText(/The picture is gone, the record is saved/)).toBeVisible();
     await expect(page.getByText('Report to the police today').first()).toBeVisible();
     await page.context().close();

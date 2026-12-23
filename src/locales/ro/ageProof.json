@@ -12,6 +12,7 @@
     "nextText": "O persoană îl verifică, de obicei în 2 zile lucrătoare.",
     "send": "Trimite dovada",
     "readOnly": "Doar citit până atunci. Contul nu se închide pentru asta.",
+    "readOnlySend": "Doar citit până atunci. Trimite-l în 14 zile, altfel ștergem contul.",
     "refusedTitle": "Neconfirmată",
     "sendAnother": "Trimite alt document"
   },

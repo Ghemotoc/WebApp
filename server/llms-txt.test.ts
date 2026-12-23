@@ -51,13 +51,13 @@ describe('buildLlmsTxt', () => {
     expect(text).toContain('### Is it free?\n\nYes, joining is free.');
   });
 
-  it('says how AI tools may use the site: no writers’ chapters, classics open to all', () => {
+  it('says how AI tools may use the site: no writers’ chapters, classics open to search and AI assistants', () => {
     expect(text).toContain('## Use by AI tools');
     expect(text).toContain(
       "The text of members' stories (their chapters) is never given to AI tools",
     );
     expect(text).toContain(
-      'Public-domain classics, every chapter included, are open to every crawler.',
+      'Public-domain classics, every chapter included, are open to search engines, AI assistants and AI search. Crawlers that only collect text to train AI may read what /robots.txt opens to them.',
     );
   });
 

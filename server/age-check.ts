@@ -11,8 +11,8 @@
  *   estimate from Didit through record_face_age_check(), which compares it with the date of birth
  *   on file and decides (DIDIT-1), anything else through record_age_check_result(); an unsigned
  *   call is refused before anything else;
- * - GET stub/check and stub/finish: the stand-in's own page and its choice, only while YOTI isn't
- *   "real" (server/age-check/stub.ts).
+ * - GET stub/check and stub/finish: the stand-in's own page and its choice, only while YOTI is
+ *   "stub" (server/age-check/stub.ts).
  * No service key is used (CLAUDE.md rule 2): the start acts as the person, the webhook as a
  * visitor whose write only counts when signed. Nothing about the person or the check is logged
  * (rule 12). No picture or document ever reaches our server, and Didit's age estimate passes
@@ -266,8 +266,8 @@ async function route(
  *
  * @param request - the request
  * @param options - the database, the secret and the service's settings
- * @returns the answer; 404 for an unknown address or a stand-in page in real mode; 503 without
- *   the secret or, in real mode, without the service's credentials
+ * @returns the answer; 404 for an unknown address or a stand-in page while the stand-in is off;
+ *   503 without the secret, a named service or that service's credentials (SETTINGS-1)
  * Errors: none thrown; nothing is logged.
  */
 export async function handleAgeCheck(

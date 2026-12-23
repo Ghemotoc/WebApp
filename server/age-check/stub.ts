@@ -1,5 +1,5 @@
 /**
- * The Yoti stand-in (story S1-E2-08, part 08a; ADR 0010; docs/mocks.md: YOTI unset or "stub").
+ * The Yoti stand-in (story S1-E2-08, part 08a; ADR 0010; docs/mocks.md: YOTI is "stub").
  *
  * It plays Yoti's part without leaving our server, so the whole road (start, the check page, the
  * signed notification, the stored result and the return page) runs locally, in the tests and on
@@ -9,9 +9,9 @@
  * - a choice goes to /api/age-check/stub/finish, which sends our webhook a notification signed
  *   with the stand-in's fixed key and then sends the person back to /age-check/return;
  * - the "result" is what that signed notification says.
- * The stand-in lets anyone pass, so it must never be on where minors can join: GO-LIVE sets
- * YOTI to "real" (docs/mocks.md). Its pages answer 404 in real mode, and the real service never
- * accepts its notifications.
+ * The stand-in lets anyone pass, so it must never be on where minors can join: it runs only when
+ * YOTI is "stub" (SETTINGS-1). Its pages answer 404 otherwise, and the real service never accepts
+ * its notifications.
  * Who calls it: server/age-check/index.ts (the service) and server/age-check.ts (the pages).
  */
 import { ageCheckResultSchema, type AgeCheckResult } from '../../src/schemas/ageCheck';

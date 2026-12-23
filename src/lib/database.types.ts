@@ -14949,6 +14949,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      age_check_deadline: { Args: { target_user_id: string }; Returns: string };
       age_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
       age_check_numbers: { Args: Record<PropertyKey, never>; Returns: Json };
       age_check_result_value: {

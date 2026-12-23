@@ -50,6 +50,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { missingPageAnswer } from './missing-page.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import { countryOfConnection } from './signup-context.ts';
 import { brandSocialProfiles } from '../src/config/socialProfiles';
@@ -411,6 +412,36 @@ export function withoutTokens(text: string, siteName: string): string {
     .replaceAll('{{productName}}', siteName)
     .replace(/\{\{\w+\}\}\s?/g, '')
     .trim();
+}
+
+/**
+ * A page's head with the tokens in its words filled in (S1-E11-62): a guide's line may name the
+ * site ("What {{productName}} may do with a story"), and search results must show the name.
+ *
+ * @param head - the head as staff wrote it
+ * @param siteName - the site's name from index.html
+ * @returns the head with plain words in its titles, description and structured data (the visible
+ *   words are filled in by visibleWordsHtml)
+ */
+function withFilledWords(head: WebsiteHead, siteName: string): WebsiteHead {
+  const filled = (text: string) => withoutTokens(text, siteName);
+  // Step 1: the words of the search and share tags.
+  const words = {
+    title: filled(head.title),
+    tabTitle: filled(head.tabTitle),
+    description: filled(head.description),
+  };
+  if (head.article === undefined) return { ...head, ...words };
+  // Step 2: a guide's structured data repeats them.
+  const { author, crumbs } = head.article;
+  const article: GuideArticleData = {
+    ...head.article,
+    headline: filled(head.article.headline),
+    description: filled(head.article.description),
+    author: author === null ? null : { ...author, name: filled(author.name) },
+    crumbs: crumbs.map((crumb) => ({ ...crumb, name: filled(crumb.name) })),
+  };
+  return { ...head, ...words, article };
 }
 
 /**
@@ -911,19 +942,6 @@ export function withLanguage(html: string, language: string): string {
 }
 
 /**
- * The page a request would be without any tags, marked as not for search engines.
- *
- * @returns the answer
- */
-function notIndexable(html: string, status: number, headers: Headers): Response {
-  headers.set('X-Robots-Tag', 'noindex');
-  return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
-    status,
-    headers,
-  });
-}
-
-/**
  * Finds the place a request is read at and the page's head there.
  *
  * @param request - the request
@@ -997,33 +1015,34 @@ export async function handleWebsitePage(
     return standInPage(html, page.status, headers);
   }
   // Step 3: no such place, or no live page here (an unknown help or guide address, or no home
-  // page yet): not indexable. A home page (or the Guides home) with no content yet at a real
+  // page yet): 404 and not indexable (S1-E1-13). A home page (or the Guides home) with no content yet at a real
   // place goes out as it is.
-  if (read.place === null) return notIndexable(html, page.status, headers);
+  if (read.place === null) return missingPageAnswer(html, headers);
   if (read.head === null) {
     // The Guides home works without its own CMS words too (the app falls back to its title).
     const isHomeOfItsKind = address.kind === 'home_page' || address.kind === 'guides_home';
     if (isHomeOfItsKind) return new Response(html, { status: page.status, headers });
-    return notIndexable(html, page.status, headers);
+    return missingPageAnswer(html, headers);
   }
   // Step 4: the tags. The canonical address names only the language and carries no query (no
   // tracking codes, S1-E4-05).
   const ownPath = pathWithoutPlace(url.pathname.replace(/\/+$/, '')) || '/';
   const siteName = siteNameOf(html);
-  const tags = websiteHeadTags(read.head, {
+  const head = withFilledWords(read.head, siteName);
+  const tags = websiteHeadTags(head, {
     url: `${url.origin}${pathAtPlace(read.place, ownPath)}`,
     siteName,
     origin: url.origin,
     alternates: pageAlternates(read.markets, url.origin, ownPath),
   });
-  if (read.head.isHidden) headers.set('X-Robots-Tag', 'noindex');
+  if (head.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const titled = withMarkedTitle(
-    withLanguage(html, read.head.language),
-    documentTitleOf(read.head, siteName, titleExtrasOf(address, read.head.language)),
+    withLanguage(html, head.language),
+    documentTitleOf(head, siteName, titleExtrasOf(address, head.language)),
     siteName,
   );
   const changed = injectIntoHead(titled, null, tags);
   // Step 5: the page's own words as real text in the first HTML (GROWTH-1).
-  const withWords = injectIntoRoot(changed, visibleWordsHtml(read.head.visible, siteName));
+  const withWords = injectIntoRoot(changed, visibleWordsHtml(head.visible, siteName));
   return new Response(withWords, { status: page.status, headers });
 }

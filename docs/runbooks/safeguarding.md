@@ -62,6 +62,11 @@ to safeguarding and closes the uploader's account for good. A staff account stay
 removes its role first, then safeguarding staff close it on the case page. If the record can't be saved, the page
 says so: the picture stays hidden, the file is kept, and **Try again** finishes the job.
 
+If only the file can't be deleted (the server tries three times), the page says that the file is not
+deleted yet. The picture stays hidden and the record stays saved. **Try again** deletes only the
+file; a file that is already gone counts as done. Stay on the page until it says that the picture is
+gone: the message is not shown again after a reload. The nightly storage sweep is only a fallback.
+
 **Report to the police the same day.** The case page lists the steps. Log the report under "Referrals
 to authorities" and tick **This is the police report**. Until then the uploader hears nothing: their notice says only that the picture was
 removed because it may show someone under 18 in a sexual way, that the account is closed and how to

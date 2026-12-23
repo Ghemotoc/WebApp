@@ -13,7 +13,8 @@
 #   - "apps-ios" on an Apple-silicon Mac: the shared rules' tests on the iPhone simulator, then the
 #     iPhone app built with Xcode, unsigned (Robert's Apple developer account comes later). On a
 #     pull request that changes no app code it reports as skipped; on main it always runs (CI-5).
-# What it never does: sign, upload or publish an app, or read a secret.
+# It also keeps a picture of every Android screen for a week, to look at (APPS-SHOTS-1).
+# What it never does: sign or publish an app, or read a secret.
 name: Apps
 
 on:
@@ -49,6 +50,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Shared rules tests (JVM), Android frame tests, debug build and unsigned Play bundle
         run: ./gradlew --stacktrace :shared:core:jvmTest :shared:data:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug :androidApp:bundleRelease
+      # A person looks at these; the test itself only fails when a screen crashes (APPS-SHOTS-1).
+      - name: Keep the pictures of every screen
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-screen-pictures
+          path: apps/kotlin/androidApp/build/screen-pictures/
+          if-no-files-found: ignore
+          retention-days: 7
       # The app compiles even when its texts and fonts are left out, and then stops at the first text.
       - name: The app holds its texts and fonts
         run: |

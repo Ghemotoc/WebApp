@@ -235,6 +235,8 @@ test.describe('fixes from the staging check (17 Oct 2026)', () => {
     await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(
       'This page isn’t here',
     );
+    // S1-E1-13: search engines leave such an address out.
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
     // The card's search field opens Search with the words typed (board J29, NEWLOOK-12b).
     const search = page.getByRole('main').getByRole('searchbox', { name: /^Search / });
     await search.fill('lighthouse');

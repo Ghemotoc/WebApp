@@ -83,6 +83,8 @@ const exactPages: Readonly<Record<string, FooterPageKey>> = {
   '/c/write': 'write',
   '/c/together': 'together',
   '/c/classes': 'classes',
+  // The live Classes page is at /c/teachers (S1-E11-58).
+  '/c/teachers': 'classes',
   '/c/plans': 'plans',
   '/c/about': 'about',
   '/about': 'about',

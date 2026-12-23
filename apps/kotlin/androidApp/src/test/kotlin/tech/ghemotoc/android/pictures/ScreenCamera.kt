@@ -1,0 +1,101 @@
+/*
+ * Draws the real app, frame and all, and saves what it looks like (APPS-SHOTS-1).
+ * Who calls it: ScreenPicturesTest.
+ * What it calls next: PhoneFrame over a SampleDatabase, on Robolectric's Android.
+ */
+package tech.ghemotoc.android.pictures
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import java.io.File
+import java.time.Duration
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import org.robolectric.Robolectric
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import tech.ghemotoc.android.frame.PhoneFrame
+import tech.ghemotoc.android.frame.pushedScreenRoute
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.SessionRepository
+import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.theme.GhemotocTheme
+
+/** Where the pictures go; git doesn't keep them. */
+private const val PICTURES_FOLDER = "build/screen-pictures"
+
+/** How often and how long the screen gets to load, move and settle. */
+private const val STEPS = 25
+private val STEP: Duration = Duration.ofMillis(100)
+
+/** A phone or tablet. @property qualifiers its size and look, in Android's resource words. */
+enum class Device(val qualifiers: String) {
+    Phone("w390dp-h844dp-notnight-xhdpi"),
+    PhoneNight("w390dp-h844dp-night-xhdpi"),
+    SmallPhone("w320dp-h640dp-notnight-xhdpi"),
+    Tablet("w1024dp-h768dp-notnight-hdpi"),
+}
+
+/** One picture to take. */
+data class Shot(
+    val name: String,
+    val tab: TopLevelDestination = TopLevelDestination.Home,
+    val route: AppRoute? = null,
+    val device: Device = Device.Phone,
+    val language: String = "en",
+    val textSize: Float = 1f,
+)
+
+/** Opens the app on [shot]'s screen as this person and saves the picture. */
+fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
+    // Step 1: the device, before the app starts.
+    RuntimeEnvironment.setQualifiers("${shot.language}-${shot.device.qualifiers}")
+    RuntimeEnvironment.setFontScale(shot.textSize)
+
+    // Step 2: the app, as MainActivity starts it, over the recorded answers.
+    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database)
+    val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+    val activity = controller.get()
+    lateinit var navigation: NavHostController
+    activity.setContent {
+        navigation = rememberNavController()
+        CompositionLocalProvider(LocalGhemotocBackend provides backend) { GhemotocTheme { PhoneFrame(navigation) } }
+    }
+    letItSettle()
+
+    // Step 3: the tab, then the screen on top of it.
+    if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
+    shot.route?.let { navigation.navigate(pushedScreenRoute(shot.tab, it)) }
+    letItSettle()
+
+    // Step 4: the picture. Robolectric measures a new screen only when it is drawn, so the first
+    // drawing is thrown away: a page that places itself by the size of its bars needs a second one.
+    val view = activity.window.decorView
+    val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+    view.draw(Canvas(picture))
+    letItSettle()
+    view.draw(Canvas(picture))
+    val file = File(PICTURES_FOLDER, "${shot.name}.png").apply { parentFile.mkdirs() }
+    file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    controller.pause().stop().destroy()
+}
+
+/** Runs the app's own clock forward, so loading and page changes finish. */
+private fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).idleFor(STEP) }
+
+/** A person who is signed in, or not, for the whole picture. */
+private class FixedSession(isSignedIn: Boolean) : SessionRepository {
+    override val signInState: Flow<SignInState> = flowOf(if (isSignedIn) SignInState.SignedIn else SignInState.SignedOut)
+
+    override suspend fun signOut(): DataResult<Unit> = DataResult.Success(Unit)
+}

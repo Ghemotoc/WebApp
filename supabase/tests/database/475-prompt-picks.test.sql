@@ -38,6 +38,9 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 
 -- The teen persona is active only once the March flags are off.
 update public.feature_flags set is_enabled = false where key in ('adults_only', 'parental_consent');
+-- Members give their full date of birth, as on the live site; Adult work needs it (S1-E10-16).
+update public.profiles set birth_date = make_date(birth_year, 1, 1)
+where id = '00000000-0000-4000-8000-000000000001';
 
 -- Two prompts: last week's (the one picked from) and an older one.
 insert into public.writing_prompts (id, prompt_ro, prompt_en, starts_on)

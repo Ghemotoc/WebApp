@@ -12,16 +12,18 @@
  * What it does: an older "/<country>/<language>/…" address forwards with a 301 to its new address;
  * a help page that became a writing guide forwards there with a 301 (GUIDES-6); a landing page
  * ("/ro/c/<name>") gets its link preview; the home page, a help page and the guides get their
- * search and share tags; any other address goes out as the app's page, unchanged.
+ * search and share tags; an app page with no address in this language forwards to its plain one,
+ * and any other address is a 404 with the app's page (S1-E1-13).
  * Who calls it: functions/<language or country>/[[path]].ts. What it calls:
- * src/lib/websitePlace.ts, server/guide-forwards.ts, server/landing-preview.ts and
+ * src/lib/websitePlace.ts, server/guide-forwards.ts, server/landing-preview.ts, server/missing-page.ts and
  * server/website-head-function.ts.
  */
 import { movedHelpPageForward } from './guide-forwards.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { withSecurityHeaders } from './security-headers.ts';
 import { cloudflareStartData } from './start-data.ts';
-import { olderAddressForward } from '../src/lib/websitePlace';
+import { englishAddressForward, olderAddressForward } from '../src/lib/websitePlace';
+import { missingPageAnswer, plainPageForward } from './missing-page.ts';
 import { parseWebsiteAddress } from './website-head.ts';
 import { websitePageAnswer, type WebsitePagesContext } from './website-head-function.ts';
 
@@ -38,7 +40,8 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
     context.env.ASSETS.fetch(new Request(new URL('/', context.request.url)));
   // Step 1: an older "/<country>/<language>/…" address forwards for good to the address that
   // names only its language (LANG-1), keeping the query, so nothing already indexed is lost.
-  const newerPath = olderAddressForward(pathname);
+  // "/en/guides" forwards to "/guides" the same way, because English has no prefix (S1-E11-62).
+  const newerPath = olderAddressForward(pathname) ?? englishAddressForward(pathname);
   if (newerPath !== null) {
     const { search } = new URL(context.request.url);
     return new Response(null, { status: 301, headers: { Location: `${newerPath}${search}` } });
@@ -59,8 +62,32 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
   // Step 3: the home page, help pages and the writing guides get their search and share tags
   // (S1-E11-37; GUIDES-2).
   if (parseWebsiteAddress(pathname) !== null) return websitePageAnswer(context);
-  // Step 4: anything else (the help centre, an unknown address) is the app's page as it is.
-  return fetchIndexHtml();
+  // Step 4: a page of the app that has no address in this language ("/ro/classics") forwards to its
+  // plain address (S1-E1-13). For now, not for good (302): browsers keep a 301, and such a page
+  // may get a Romanian address of its own later.
+  const plainPath = plainPageForward(pathname);
+  if (plainPath !== null) {
+    const { search } = new URL(context.request.url);
+    return new Response(null, { status: 302, headers: { Location: `${plainPath}${search}` } });
+  }
+  // Step 5: no page at all: the app with a 404, so search engines leave the address out.
+  return unknownAddressAnswer(await fetchIndexHtml());
+}
+
+/**
+ * The app's page for an address nothing lives at, as a 404 (S1-E1-13).
+ *
+ * @param page - index.html as Cloudflare serves it
+ * @returns the 404 answer; the page as it is when it didn't load
+ */
+async function unknownAddressAnswer(page: Response): Promise<Response> {
+  if (!page.ok) return page;
+  const headers = new Headers(page.headers);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  // The page's text changes, so the static file's length and version tag no longer apply.
+  headers.delete('Content-Length');
+  headers.delete('ETag');
+  return missingPageAnswer(await page.text(), headers);
 }
 
 /**

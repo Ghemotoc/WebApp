@@ -7,8 +7,11 @@ package tech.ghemotoc.ui.library
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
@@ -48,10 +51,12 @@ internal fun PartPicker(picked: LibraryPart, onPick: (LibraryPart) -> Unit) {
             .fillMaxWidth()
             .background(GhemotocTokens.colors.surfaceBox, track)
             .padding(2.dp)
+            // The three stay equally tall when large text wraps one of them.
+            .height(IntrinsicSize.Max)
             .selectableGroup(),
     ) {
         LibraryPart.entries.forEach { part ->
-            PartChoice(part, isPicked = part == picked, onPick = { onPick(part) }, Modifier.weight(1f))
+            PartChoice(part, isPicked = part == picked, onPick = { onPick(part) }, Modifier.weight(1f).fillMaxHeight())
         }
     }
 }
