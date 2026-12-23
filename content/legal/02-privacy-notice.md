@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.4, 24 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.5, 24 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -125,7 +125,7 @@ Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to p
 
 Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries there is no selfie. We use the date of birth you give. If we have good reason to think it is false, we ask you for proof of age (Terms, section 2).
 
-Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent on Didit’s screen (GDPR art. 9(2)(a)).
+Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent, which we ask for before the selfie (GDPR art. 9(2)(a)). You can say no. You can then send us proof of age instead, and a person on our team checks it.
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
@@ -496,6 +496,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
+- Version 1.5 (approved by Robert on 22 December 2026 at 23:56 UTC): members in the UK, Australia and Brazil can say no to the selfie and send proof of age instead (GDPR art. 7(4) and 9(2)(a)). It goes live only together with that feature.
 - Version 1.4, lines that disagreed (Laura, 23 December 2026, Vera to confirm): "Suggesting writers" starts on for adults, so its legal basis is legitimate interest and not consent (GDPR art. 4(11), 6(1)(f), 21); "Because you read" is named; Didit is the one processor with a purpose of its own; the 30 days are about accounts we close, not about the 14 days for a parent's answer; the date for unused accounts is a second date.
 - Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
