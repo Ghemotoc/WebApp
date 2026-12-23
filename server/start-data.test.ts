@@ -1,12 +1,13 @@
 /**
  * Tests for the answers the server sends along with a page (SPEED-2): what goes in, what is left
- * out, and that the page always goes out whatever the database does.
+ * out, who gets none, and that the page always goes out whatever the database does.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { startRequestKey, type StartData } from '../src/lib/startDataFormat';
 
 import { likelyLanguageOf, startDataFor, startReadsFor } from './start-data';
+import { resetReadsAheadForTests } from './start-data-gate';
 
 const host = {
   supabaseUrl: 'https://database.example',
@@ -14,6 +15,17 @@ const host = {
   cloudflareCountry: 'RO',
   signingSecret: 'test-secret',
 };
+
+/** What a person's browser sends when it opens a page. */
+const browserHeaders = {
+  'User-Agent': 'Mozilla/5.0 (Macintosh) Version/19.0 Safari/605.1.15',
+  'Sec-Fetch-Dest': 'document',
+};
+
+/** A browser's request for one address of the site. */
+function pageRequest(path: string, headers: Record<string, string> = browserHeaders): Request {
+  return new Request(`https://site.example${path}`, { headers });
+}
 
 /** A page as the site's own handler builds it. */
 function builtPage(): Promise<Response> {
@@ -33,13 +45,14 @@ async function answersIn(page: Response): Promise<StartData | null> {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
+  resetReadsAheadForTests();
 });
 
 describe('the answers the server sends along', () => {
   it("hold the first screen's reads, asked as a visitor with the signed country", async () => {
     const database = vi.fn<typeof fetch>(async () => Response.json(['</script>']));
     vi.stubGlobal('fetch', database);
-    const request = new Request('https://site.example/c/about');
+    const request = pageRequest('/c/about');
 
     const page = await startDataFor(request, host).intoPage(builtPage());
 
@@ -67,9 +80,7 @@ describe('the answers the server sends along', () => {
     );
     const canada = { ...host, cloudflareCountry: 'CA', cloudflareRegionCode: 'QC' };
 
-    const page = await startDataFor(new Request('https://site.example/c/about'), canada).intoPage(
-      builtPage(),
-    );
+    const page = await startDataFor(pageRequest('/c/about'), canada).intoPage(builtPage());
 
     const data = await answersIn(page);
     expect(data?.country?.region).toBe('QC');
@@ -84,7 +95,7 @@ describe('the answers the server sends along', () => {
         return Promise.resolve(Response.json({}, { status: 500 }));
       return Promise.resolve(Response.json(['fine']));
     });
-    const request = new Request('https://site.example/c/about');
+    const request = pageRequest('/c/about');
 
     const waiting = startDataFor(request, { ...host, signingSecret: '' }).intoPage(builtPage());
     await vi.advanceTimersByTimeAsync(600);
@@ -98,7 +109,7 @@ describe('the answers the server sends along', () => {
   it('send a question the page and the app both ask only once', async () => {
     const database = vi.fn(async () => Response.json([]));
     vi.stubGlobal('fetch', database);
-    const run = startDataFor(new Request('https://site.example/c/write'), host);
+    const run = startDataFor(pageRequest('/c/write'), host);
 
     const readAgain = run.settings.fetch?.('https://database.example/rest/v1/rpc/landing_page', {
       method: 'POST',
@@ -112,17 +123,15 @@ describe('the answers the server sends along', () => {
 
   it('leave every other page, a missing page and a site without a database as they are', async () => {
     vi.stubGlobal('fetch', vi.fn());
-    const other = startDataFor(new Request('https://site.example/legal/terms'), host);
+    const other = startDataFor(pageRequest('/legal/terms'), host);
     expect(await answersIn(await other.intoPage(builtPage()))).toBeNull();
     const missing = Promise.resolve(
       new Response('<head></head>', { status: 404, headers: { 'Content-Type': 'text/html' } }),
     );
-    const story = startDataFor(new Request('https://site.example/s/gone'), host);
+    const story = startDataFor(pageRequest('/s/gone'), host);
     expect(await answersIn(await story.intoPage(missing))).toBeNull();
     const unset = { supabaseUrl: '', anonKey: '' };
-    const page = await startDataFor(new Request('https://site.example/'), unset).intoPage(
-      builtPage(),
-    );
+    const page = await startDataFor(pageRequest('/'), unset).intoPage(builtPage());
     expect(await answersIn(page)).toBeNull();
   });
 
@@ -143,5 +152,61 @@ describe('the answers the server sends along', () => {
     expect(languageOf('/help', 'ro-RO,ro;q=0.9,en;q=0.8')).toBe('ro');
     expect(languageOf('/help', 'fr-FR,en;q=0.8')).toBe('en');
     expect(languageOf('/help', '')).toBe('en');
+  });
+});
+
+describe('the pages that go out without the answers', () => {
+  const noDocument = { 'User-Agent': browserHeaders['User-Agent'] };
+  const noName = { 'Sec-Fetch-Dest': 'document' };
+  const named = (name: string) => ({ ...browserHeaders, 'User-Agent': name });
+
+  it.each([
+    ['a search robot', named('Mozilla/5.0 (compatible; Googlebot/2.1)')],
+    ['an assistant that opens a link', named('Mozilla/5.0; compatible; ChatGPT-User/1.0')],
+    ['a link preview', named('WhatsApp/2.24')],
+    ['a request without a name', noName],
+    ['a request that is not a browser opening a page', noDocument],
+  ])('%s gets the page as it was built, with no extra read', async (_who, headers) => {
+    const database = vi.fn(async () => Response.json([]));
+    vi.stubGlobal('fetch', database);
+    const built = await builtPage();
+
+    const run = startDataFor(pageRequest('/s/a-story', headers), host);
+
+    // The very same answer: its words, its headers and nothing added.
+    expect(await run.intoPage(Promise.resolve(built))).toBe(built);
+    expect(database).not.toHaveBeenCalled();
+    // The page's own title and words still come from the database.
+    await run.settings.fetch?.('https://database.example/rest/v1/rpc/get_link_preview');
+    expect(database).toHaveBeenCalledTimes(1);
+  });
+
+  it('a page speed test gets what a person gets', async () => {
+    vi.stubGlobal('fetch', async () => Response.json([]));
+    const lighthouse = named(`${browserHeaders['User-Agent']} Chrome-Lighthouse`);
+    const page = await startDataFor(pageRequest('/', lighthouse), host).intoPage(builtPage());
+    expect(await answersIn(page)).not.toBeNull();
+  });
+
+  it('everyone, for a minute after a database that did not answer', async () => {
+    vi.useFakeTimers();
+    const database = vi.fn(() => new Promise<Response>(() => undefined));
+    vi.stubGlobal('fetch', database);
+
+    // Step 1: the first page waits its 0.6 seconds and goes out without answers.
+    const first = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
+    await vi.advanceTimersByTimeAsync(600);
+    expect((await first).status).toBe(200);
+    // Step 2: the next page asks nothing.
+    const asked = database.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(59_000);
+    await startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
+    expect(database.mock.calls.length).toBe(asked);
+    // Step 3: after the minute the server tries again.
+    await vi.advanceTimersByTimeAsync(1_000);
+    const later = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
+    await vi.advanceTimersByTimeAsync(600);
+    await later;
+    expect(database.mock.calls.length).toBeGreaterThan(asked);
   });
 });

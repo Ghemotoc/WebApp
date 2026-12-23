@@ -13,6 +13,8 @@
  * 3. intoPage() writes the answers that are in into a <script type="application/json"> element,
  *    which src/lib/startData.ts reads. It never waits long: an answer that is late is left out and
  *    the browser asks for it itself, as before.
+ * Who gets them: only a browser opening a page, never a robot, and nobody for a minute after the
+ * database was slow (start-data-gate.ts). Everyone else gets the same page without the answers.
  * Security: every read is made as a visitor, with the public key and the visitor's own signed
  * country, so row-level security answers exactly what this visitor's browser would get. The page
  * then holds this visitor's country, so it is marked private and no shared cache may keep it.
@@ -21,7 +23,8 @@
  * does no harm (the browser asks for it), and e2e/start-data.spec.ts says which one it is.
  * Who calls it: the page functions in functions/ (through cloudflareStartData()) and
  * server/pages-functions-plugin.ts locally.
- * What it calls: the database's REST endpoint, signup-context.ts and signup-ip.ts.
+ * What it calls: the database's REST endpoint, start-data-gate.ts, signup-context.ts and
+ * signup-ip.ts.
  */
 import {
   START_DATA_ELEMENT_ID,
@@ -35,6 +38,7 @@ import type { DatabaseSettings } from './link-preview.ts';
 import { pageReadLimit, readForPage } from './page-read.ts';
 import { countryOfConnection, signupContextOf } from './signup-context.ts';
 import { makeSignupIpToken } from './signup-ip.ts';
+import { noteReadsAhead, shouldReadAhead } from './start-data-gate.ts';
 
 /** The longest the page waits for these reads, counted from its request. */
 const LONGEST_WAIT_MILLISECONDS = 600;
@@ -314,13 +318,14 @@ async function countryFor(request: Request, host: StartDataHost): Promise<StartC
  * @param read - the question
  * @param data - where the answer goes
  * @param settings - the database, with the page's shared fetch and its waiting time
+ * @returns true when the answer was kept
  * Errors: none; a read that fails or is refused is left out, and the browser asks for it itself.
  */
 async function keepAnswer(
   read: StartRead,
   data: StartData,
   settings: DatabaseSettings,
-): Promise<void> {
+): Promise<boolean> {
   const address = `${settings.supabaseUrl}/rest/v1/${read.target}`;
   const body = read.body === undefined ? undefined : JSON.stringify(read.body);
   // Step 1: the same headers as the browser's own request (src/lib/supabase.ts).
@@ -339,12 +344,14 @@ async function keepAnswer(
       headers,
       body,
     });
-    if (response.status !== 200) return;
+    if (response.status !== 200) return false;
     // Step 2: kept for everyone, or for visitors only.
     const answers = read.isForEveryone === true ? data.everyone : data.visitors;
     answers[startRequestKey(address, body)] = await response.json();
+    return true;
   } catch {
     console.warn(`Start data: ${read.target.split('?')[0]} could not be read.`);
+    return false;
   }
 }
 
@@ -372,6 +379,53 @@ async function pageWithData(page: Response, data: StartData): Promise<Response> 
   return new Response(html, { status: page.status, headers });
 }
 
+/** One page's reads while they run. */
+interface ReadsUnderWay {
+  /** The answers that have arrived so far. */
+  data: StartData;
+  /** How many reads the page makes; 0 for a page not listed in startReadsFor(). */
+  asked: number;
+  /** How many were answered so far. */
+  answered: number;
+  /** Ends when every read has ended, or when the page has waited long enough. */
+  finished: Promise<unknown>;
+}
+
+/**
+ * Begins every read the page's first screen makes.
+ *
+ * @param request - the page's request
+ * @param host - the database, the secrets and Cloudflare's country
+ * @param settings - the database, with the page's shared fetch and its waiting time
+ * @returns the reads under way
+ */
+function beginReads(
+  request: Request,
+  host: StartDataHost,
+  settings: DatabaseSettings,
+): ReadsUnderWay {
+  const language = likelyLanguageOf(request);
+  const path = pathWithoutPlace(new URL(request.url).pathname);
+  const country = countryOfConnection(request, host.cloudflareCountry);
+  const reads = startReadsFor({ path, language, country });
+  const data: StartData = { language, country: null, everyone: {}, visitors: {} };
+  const underWay = { data, asked: reads.length, answered: 0 };
+  // The signed country first (worked out here, no trip), then every read at once.
+  const allReads = (async () => {
+    if (reads.length === 0) return;
+    data.country = await countryFor(request, host);
+    await Promise.all(
+      reads.map(async (read) => {
+        if (await keepAnswer(read, data, settings)) underWay.answered += 1;
+      }),
+    );
+  })();
+  const longestWait = new Promise((resolve) => {
+    setTimeout(resolve, LONGEST_WAIT_MILLISECONDS);
+  });
+  return Object.assign(underWay, { finished: Promise.race([allReads, longestWait]) });
+}
+
 /**
  * Starts the reads for one page (see the file header).
  *
@@ -387,26 +441,16 @@ export function startDataFor(request: Request, host: StartDataHost): StartDataRu
   }
   // One shared fetch and one waiting time for the page's head and for these answers together.
   const settings = { supabaseUrl, anonKey, fetch: sharedFetch(), giveUp: pageReadLimit() };
-  const language = likelyLanguageOf(request);
-  const data: StartData = { language, country: null, everyone: {}, visitors: {} };
-  const path = pathWithoutPlace(new URL(request.url).pathname);
-  // Step 2: the country first (worked out here, no trip), then every read at once.
-  const allReads = (async () => {
-    data.country = await countryFor(request, host);
-    const country = countryOfConnection(request, host.cloudflareCountry);
-    const reads = startReadsFor({ path, language, country });
-    await Promise.all(reads.map((read) => keepAnswer(read, data, settings)));
-    return reads.length > 0;
-  })();
-  const longestWait = new Promise<boolean>((resolve) => {
-    setTimeout(() => resolve(true), LONGEST_WAIT_MILLISECONDS);
-  });
+  // Step 2: a robot, or anyone while the database is slow, gets the page without the answers.
+  if (!shouldReadAhead(request)) return { settings, intoPage: (answer) => answer };
+  const reads = beginReads(request, host, settings);
   return {
     settings,
     // Step 3: once the page is built, whatever has arrived by then goes in.
     intoPage: async (answer) => {
-      const [page, hasReads] = await Promise.all([answer, Promise.race([allReads, longestWait])]);
-      return hasReads ? pageWithData(page, data) : page;
+      const [page] = await Promise.all([answer, reads.finished]);
+      noteReadsAhead(reads.asked, reads.answered);
+      return reads.asked === 0 ? page : pageWithData(page, reads.data);
     },
   };
 }

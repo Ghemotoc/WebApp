@@ -95,7 +95,10 @@ describe('a database that never answers', () => {
     // The page sets its own waiting time here; the test makes it short.
     vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => realTimeout(80));
     const { supabaseUrl, anonKey } = silentDatabase();
-    const request = new Request('http://localhost/');
+    // A browser opening the page: a robot's page makes no first reads (start-data-gate.ts).
+    const request = new Request('http://localhost/', {
+      headers: { 'User-Agent': 'Mozilla/5.0 Safari/605.1.15', 'Sec-Fetch-Dest': 'document' },
+    });
     const { settings, intoPage } = startDataFor(request, { supabaseUrl, anonKey });
     const answer = await intoPage(
       handleWebsitePage(request, {
