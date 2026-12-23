@@ -49,6 +49,10 @@ create function pg_temp.prompt_of(wanted_slug text) returns uuid language sql se
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
+-- The weekly prompts loaded for January to March 2027 (S1-E11-101) step aside, so that the start days
+-- below are free on every date.
+update public.writing_prompts set deleted_at = now() where deleted_at is null;
+
 /* ---------- 1. Who may write prompts ---------- */
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
