@@ -1,6 +1,6 @@
 # Contact și datele companiei
 
-**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 > Aceasta este traducerea în română a primei ciorne în engleză. Nu a fost verificată de un avocat și nu este finală. Robert o citește înainte de lansare, iar un avocat român verifică ambele versiuni.
 
@@ -39,7 +39,7 @@ Limbi: română și engleză.
 **Pe scurt**
 
 - Punct de contact pentru autoritățile naționale, Comisia Europeană și Comitetul european pentru servicii digitale: [emailul pentru autorități].
-- Limbi: română și engleză.
+- Limbi: română, engleză și suedeză.
 
 **Text complet**
 
@@ -54,7 +54,7 @@ La aceeași adresă puteți trimite două feluri de ordine:
 
 Confirmăm primirea și vă spunem ce am făcut și când.
 
-Limbi: română și engleză.
+Limbi: română, engleză și suedeză.
 
 Cine administrează ghemotoc și adresa noastră poștală sunt la „Cine administrează ghemotoc”, pe această pagină.
 
@@ -64,7 +64,7 @@ Cine administrează ghemotoc și adresa noastră poștală sunt la „Cine admin
 
 - Trimiteți ordinele de eliminare prin formularul nostru de raportare. Alegeți „Ordin de eliminare de la o autoritate”.
 - Acționăm în cel mult o oră de la primirea unui ordin de eliminare.
-- Limbi: română și engleză.
+- Limbi: română, engleză și suedeză.
 
 **Text complet**
 
@@ -76,7 +76,7 @@ Cum trimiteți un ordin: folosiți formularul nostru de raportare și alegeți �
 
 După eliminare, păstrăm conținutul eliminat și datele legate de el timp de șase luni, cum cere Regulamentul. O anunțăm pe persoana care l-a publicat, cu excepția cazului în care ne cereți să nu o facem.
 
-Limbi: română și engleză.
+Limbi: română, engleză și suedeză.
 
 ## 4. Datele tale personale
 
