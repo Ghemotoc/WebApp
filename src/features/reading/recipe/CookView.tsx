@@ -3,7 +3,7 @@
  * a Recipe chapter's steps. One step fills the screen in big type, readable from a metre away
  * with floury hands; the step count and Exit cook view are always on screen; the step's timer is
  * the big main button; Previous and Next step are large, and ← and → move too. Space starts or
- * pauses the step's timer and Escape leaves. The screen stays on where the browser allows it.
+ * pauses the step's timer and Escape leaves. The step's photo shows under its words (S1-E3-14). The screen stays on where the browser allows it.
  *
  * It is a native <dialog> opened with showModal() over the whole page, so the chapter, ads and
  * comments sit behind it and focus stays inside: the view is a tool (board K03). Timers started
@@ -21,6 +21,7 @@ import type { RecipeFields } from '@/schemas/layoutFields';
 
 import { useRecipeTranslation } from '../registerRecipeTranslations';
 
+import type { ChapterPictures } from './LayoutPictureView';
 import { RecipeStepTimer } from './RecipeStepTimer';
 import { useScreenWakeLock } from './useScreenWakeLock';
 
@@ -29,6 +30,8 @@ export interface CookViewProps {
   /** The chapter's title, in the bar. */
   title: string;
   steps: RecipeFields['steps'];
+  /** The chapter's pictures by ID, for the steps' photos. */
+  pictures: ChapterPictures;
   /** True while the view is open. */
   isOpen: boolean;
   /** The step on screen, 0 for the first. */
@@ -158,6 +161,27 @@ function CookBar(props: {
   );
 }
 
+/**
+ * The photo of the step on screen, small enough to keep the buttons in sight. The view is a tool,
+ * so a photo that can't be shown leaves no box here, and Report stays in the chapter behind it.
+ */
+function CookPicture(props: {
+  step: RecipeFields['steps'][number] | undefined;
+  pictures: ChapterPictures;
+}) {
+  const picture = props.step?.picture;
+  const view = picture === undefined ? undefined : props.pictures[picture.id];
+  if (picture === undefined || view?.state !== 'visible' || view.url === null) return null;
+  return (
+    <img
+      src={view.url}
+      alt={picture.alt}
+      decoding="async"
+      className="block h-auto max-h-80 w-auto max-w-full rounded-card"
+    />
+  );
+}
+
 /** Previous and Next step, large; each is aria-disabled at its end of the recipe. */
 function CookNav(props: { isFirst: boolean; isLast: boolean; move: (by: number) => void }) {
   const { t } = useRecipeTranslation();
@@ -231,6 +255,7 @@ export function CookView(props: CookViewProps) {
               <StepDots count={count} current={step} />
               <p className="m-0 max-w-none type-title text-ink">{props.steps[step]?.text}</p>
             </div>
+            <CookPicture step={props.steps[step]} pictures={props.pictures} />
             {timers}
             <CookNav isFirst={step === 0} isLast={step === count - 1} move={move} />
           </div>

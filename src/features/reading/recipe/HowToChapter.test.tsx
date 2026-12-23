@@ -11,6 +11,7 @@ import { createI18n } from '@/lib/i18n';
 
 import HowToChapter from './HowToChapter';
 import { materialAmountText, readHowToFields } from './howToReading';
+import type { ChapterPictures } from './LayoutPictureView';
 
 /** A small guide like board K02's sample. */
 const stool = {
@@ -35,13 +36,15 @@ const stool = {
  * Draws the how-to reader in English.
  *
  * @param layoutFields - the stored fields (the stool unless a test gives others)
+ * @param pictures - the chapter's pictures by ID
  */
-function renderGuide(layoutFields: unknown = stool) {
+function renderGuide(layoutFields: unknown = stool, pictures: ChapterPictures = {}) {
   render(
     <AppProviders i18n={createI18n('en')}>
       <HowToChapter
         chapterId="chapter-2"
         layoutFields={layoutFields}
+        pictures={pictures}
         writerName="@tudor.makes"
         fallback={<p>The chapter text</p>}
       />
@@ -54,6 +57,24 @@ afterEach(() => {
 });
 
 describe('HowToChapter', () => {
+  it('shows the photo of the finished piece and a step photo under its step (S1-E3-14)', async () => {
+    const pieceId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01';
+    const stepId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b02';
+    renderGuide(
+      {
+        ...stool,
+        picture: { id: pieceId, alt: 'The finished stool' },
+        steps: [{ text: 'Saw.', picture: { id: stepId, alt: 'The saw' } }],
+      },
+      {
+        [pieceId]: { state: 'visible', url: 'https://pictures.test/stool.webp' },
+        [stepId]: { state: 'visible', url: 'https://pictures.test/saw.webp' },
+      },
+    );
+    expect(await screen.findByRole('img', { name: 'The finished stool' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'The saw' }).closest('li')).toHaveTextContent('Saw.');
+  });
+
   it('shows the facts, both lists, the safety notes, the steps and the story', async () => {
     renderGuide();
     expect(await screen.findByRole('group', { name: 'How-to' })).toBeInTheDocument();

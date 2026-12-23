@@ -75,6 +75,19 @@ export function pictureReferencesIn(markdown: string): PictureReference[] {
   return references;
 }
 
+/** A paragraph that is one picture and nothing else. */
+const onlyPicturePattern = new RegExp(`^${pictureReferencePattern.source}$`);
+
+/**
+ * Whether a paragraph is one picture reference and nothing else.
+ *
+ * @param paragraph - one paragraph of a stored text, trimmed
+ * @returns true for `![alt](picture:<ID>)` alone
+ */
+export function isOnlyPicture(paragraph: string): boolean {
+  return onlyPicturePattern.test(paragraph);
+}
+
 /**
  * Every picture ID in a stored text, in order, each once.
  *

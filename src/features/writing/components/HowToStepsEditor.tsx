@@ -1,13 +1,14 @@
 /**
  * HowToStepsEditor: the Steps box of a How-to chapter (COOK-3a, board K02): numbered steps, each
- * a text box with an optional check line ("the seam lies flat"), and "Add step" under the list.
+ * a text box with an optional check line ("the seam lies flat") and an optional photo (S1-E3-14),
+ * and "Add step" under the list.
  *
  * Readers tick each step as they go (COOK-3b), and the check line tells them the step is done. A
  * step left empty is dropped when saved, but publishing is refused while one is empty: once the
  * writer tries, the step says "Step 3 is empty. Write it or remove it." beside it. Switching a
  * written chapter to How-to turns its paragraphs into steps, and a note above the list says so.
  * Who uses it: HowToFieldsEditor. What it calls: Textarea, TextInput, Button, Notice,
- * FieldProblem, RecipeRowButtons and moveRow().
+ * FieldProblem, LayoutPictureField, RecipeRowButtons and moveRow().
  */
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
@@ -23,12 +24,13 @@ import { MAXIMUM_HOW_TO_STEPS, type HowToStepDraft } from '../lib/howToDraft';
 import { MAXIMUM_STEP_LENGTH, moveRow, newRowKey } from '../lib/recipeDraft';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
+import { LayoutPictureField } from './LayoutPictureField';
 import { RecipeRowButtons } from './RecipeRowButtons';
 
 /** The most characters a check line takes (the schema's 300). */
 const MAXIMUM_CHECK_LENGTH = 300;
 
-/** One step: its words, its check line and its buttons. */
+/** One step: its words, its check line, its photo and its buttons. */
 function StepRow(props: { step: HowToStepDraft; index: number; howTo: HowToFieldsState }) {
   const { t } = useEditorTranslation();
   const { step, index, howTo } = props;
@@ -61,6 +63,12 @@ function StepRow(props: { step: HowToStepDraft; index: number; howTo: HowToField
         maxLength={MAXIMUM_CHECK_LENGTH}
         autoComplete="off"
         onChange={(event) => change({ check: event.target.value })}
+      />
+      <LayoutPictureField
+        id={`how-to-step-${step.key}-picture`}
+        rowName={rowName}
+        picture={step.picture}
+        onChange={(picture) => change({ picture })}
       />
       <RecipeRowButtons
         rowName={rowName}
@@ -101,7 +109,7 @@ export function HowToStepsEditor({ howTo }: { howTo: HowToFieldsState }) {
     const key = newRowKey();
     howTo.update((current) => ({
       ...current,
-      steps: [...current.steps, { key, text: '', check: '' }],
+      steps: [...current.steps, { key, text: '', check: '', picture: null }],
     }));
     focusSoon(`how-to-step-${key}`);
   }

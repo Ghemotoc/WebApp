@@ -237,7 +237,8 @@ function PaperText(props: EditorPaperProps) {
     <div className="flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:pt-12 xl:px-24">
       {props.hasChoices && <PaperChoices {...props} />}
       <ChapterTitleField {...props} />
-      {recipeEditor}
+      {/* A recipe's photos belong to the chapter too (S1-E3-14). */}
+      <EditingChapterContext value={props.chapterId}>{recipeEditor}</EditingChapterContext>
       <div
         ref={textAreaRef}
         hidden={recipeEditor !== null}

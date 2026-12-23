@@ -15,9 +15,10 @@ import {
   missingLayoutFields,
   type DIFFICULTIES,
   type HowToFields,
+  type LayoutPicture,
 } from '@/schemas/layoutFields';
 
-import { newRowKey, parseMinutes, stepsFromText } from './recipeDraft';
+import { hasWordsOrPicture, newRowKey, parseMinutes, startFromParagraphs } from './recipeDraft';
 
 /** Easy, Some practice or Hard (board K02); "" while the writer hasn't picked one. */
 export type Difficulty = (typeof DIFFICULTIES)[number];
@@ -37,15 +38,18 @@ export interface ToolDraft {
   text: string;
 }
 
-/** A step as typed, with its optional check line ("the seam should lie flat"). */
+/** A step as typed, with its optional check line ("the seam should lie flat") and its picture. */
 export interface HowToStepDraft {
   key: string;
   text: string;
   check: string;
+  picture: LayoutPicture | null;
 }
 
 /** The whole guide as the editor holds it. */
 export interface HowToDraft {
+  /** The photo of the finished piece, or null (S1-E3-14). */
+  picture: LayoutPicture | null;
   difficulty: Difficulty | '';
   /** The time split into hours and minutes for typing; saved as total_minutes. */
   hours: string;
@@ -115,6 +119,7 @@ export function howToDraftFrom(saved: unknown): HowToDraft {
   const fields = parsed.success ? parsed.data : howToFieldsSchema.parse({});
   // Step 2: the total time splits into hours and minutes ("2 h 30 min" is easier to type).
   return {
+    picture: fields.picture ?? null,
     difficulty: fields.difficulty ?? '',
     ...hoursAndMinutesOf(fields.total_minutes),
     makes: fields.makes ?? '',
@@ -133,6 +138,7 @@ export function howToDraftFrom(saved: unknown): HowToDraft {
       key: newRowKey(),
       text: step.text,
       check: step.check ?? '',
+      picture: step.picture ?? null,
     })),
     storyBehind: fields.story_behind ?? '',
   };
@@ -175,6 +181,7 @@ function savedMaterials(rows: MaterialDraft[]): HowToFields['materials'] {
  */
 export function howToFieldsFrom(draft: HowToDraft): HowToFields {
   return {
+    picture: draft.picture ?? undefined,
     difficulty: draft.difficulty === '' ? undefined : draft.difficulty,
     total_minutes: totalMinutesOf(draft),
     makes: textOrNothing(draft.makes),
@@ -183,9 +190,11 @@ export function howToFieldsFrom(draft: HowToDraft): HowToFields {
     materials: savedMaterials(draft.materials),
     tools: draft.tools.map((tool) => tool.text.trim()).filter((tool) => tool !== ''),
     safety_notes: textOrNothing(draft.safetyNotes),
-    steps: draft.steps
-      .filter((step) => step.text.trim() !== '')
-      .map((step) => ({ text: step.text.trim(), check: textOrNothing(step.check) })),
+    steps: draft.steps.filter(hasWordsOrPicture).map((step) => ({
+      text: step.text.trim(),
+      check: textOrNothing(step.check),
+      picture: step.picture ?? undefined,
+    })),
     story_behind: textOrNothing(draft.storyBehind),
   };
 }
@@ -213,6 +222,7 @@ export function howToProblems(draft: HowToDraft): HowToProblems {
 export function isHowToEmpty(draft: HowToDraft): boolean {
   const fields = howToFieldsFrom(draft);
   return (
+    fields.picture === undefined &&
     fields.difficulty === undefined &&
     fields.total_minutes === undefined &&
     fields.makes === undefined &&
@@ -226,11 +236,21 @@ export function isHowToEmpty(draft: HowToDraft): boolean {
 
 /**
  * Steps from text a chapter already had, one step a paragraph, when a writer switches a chapter
- * to How-to, so every word stays (the same rule as a recipe, recipeDraft's stepsFromText()).
+ * to How-to, so every word and picture stays (the same rule as a recipe, recipeDraft's
+ * startFromParagraphs()).
  *
  * @param text - the chapter's text, paragraphs separated by blank lines
- * @returns the steps, at most 100, with no check lines
+ * @returns the photo at the top, if any, and the steps, at most 100, with no check lines
  */
-export function howToStepsFromText(text: string): HowToStepDraft[] {
-  return stepsFromText(text).map((step) => ({ key: step.key, text: step.text, check: '' }));
+export function howToStartFromText(text: string): Pick<HowToDraft, 'picture' | 'steps'> {
+  const { picture, steps } = startFromParagraphs(text);
+  return {
+    picture,
+    steps: steps.map((step) => ({
+      key: step.key,
+      text: step.text,
+      check: '',
+      picture: step.picture,
+    })),
+  };
 }

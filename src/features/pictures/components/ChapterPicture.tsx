@@ -8,7 +8,8 @@
  *   nobody sees an unchecked picture and nothing says why (criterion 3);
  * - removed by a moderator: "[Removed by the moderation team]" (architecture 1.7.11).
  * No doodles: the chapter reader never has them (DoD design rules).
- * Who uses it: ChapterText (the reader, the teaser and the writer's preview).
+ * Who uses it: ChapterText (the reader, the teaser and the writer's preview) and
+ * LayoutPictureView (the photos of a recipe or how-to guide, S1-E3-14).
  * What it calls: the shared ReportButton (S1-E10-01), with the picture's ID.
  */
 import { useTranslation } from 'react-i18next';
@@ -25,7 +26,21 @@ export interface ChapterPictureProps {
   view: PictureView | undefined;
   /** False in the writer's preview, where there is nothing to report. */
   canReport: boolean;
+  /** `step`: under a recipe's or guide's step, at the text's left edge and less tall. */
+  place?: 'text' | 'step';
 }
+
+/** The figure's own classes in each place. */
+const figureClass = {
+  text: 'my-6 items-center',
+  step: 'mt-4 mb-0 items-start',
+};
+
+/** The picture's own classes in each place. */
+const imageClass = {
+  text: 'h-auto',
+  step: 'h-auto max-h-96 w-auto',
+};
 
 /** The box shown instead of a picture that isn't visible (yet). */
 function PicturePlaceholder({ title, note }: { title: string; note: string | null }) {
@@ -42,7 +57,8 @@ function PicturePlaceholder({ title, note }: { title: string; note: string | nul
  *
  * @returns a figure, never touching the text around it
  */
-export function ChapterPicture({ pictureId, alt, view, canReport }: ChapterPictureProps) {
+export function ChapterPicture(props: ChapterPictureProps) {
+  const { pictureId, alt, view, canReport, place = 'text' } = props;
   const { t } = useTranslation();
   // A picture the answer left out, or one without an address, is treated as still in its check.
   const isVisible = view?.state === 'visible' && view.url !== null;
@@ -61,7 +77,7 @@ export function ChapterPicture({ pictureId, alt, view, canReport }: ChapterPictu
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="block h-auto max-w-full rounded-card"
+        className={`block max-w-full rounded-card ${imageClass[place]}`}
       />
     );
   }
@@ -69,7 +85,7 @@ export function ChapterPicture({ pictureId, alt, view, canReport }: ChapterPictu
     <figure
       aria-label={t('pictures.chapter.figureLabel')}
       data-chapter-picture={pictureId}
-      className="my-6 flex flex-col items-center gap-2"
+      className={`flex flex-col gap-2 ${figureClass[place]}`}
     >
       {content}
       {isVisible && canReport && (

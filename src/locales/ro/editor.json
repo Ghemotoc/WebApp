@@ -223,6 +223,12 @@
       "removed": "Cititorii văd „[Eliminat de echipa de moderare]” în locul ei. O poți scoate din capitol."
     }
   },
+  "layoutPicture": {
+    "label": "Imagine: {{row}}",
+    "add": "Adaugă imagine",
+    "addRow": "Adaugă imagine: {{row}}",
+    "removeRow": "Scoate imaginea: {{row}}"
+  },
   "embed": {
     "label": "Card cu muzică sau video",
     "loading": "Se încarcă cardul…",
@@ -574,6 +580,8 @@
   },
   "recipe": {
     "label": "Rețetă",
+    "photo": "Fotografia preparatului",
+    "photoHint": "Opțional: apare deasupra rețetei.",
     "facts": "Porții și timpi",
     "servesAmount": "Porții",
     "servesUnit": "Cuvântul pentru porție",
@@ -672,6 +680,8 @@
   },
   "howTo": {
     "label": "Ghid",
+    "photo": "Fotografia lucrării finite",
+    "photoHint": "Opțional: apare deasupra ghidului.",
     "facts": "Dificultate și timp",
     "difficulty": "Dificultate",
     "pickDifficulty": "Alege",

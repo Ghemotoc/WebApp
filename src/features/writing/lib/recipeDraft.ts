@@ -10,12 +10,14 @@
  * What it calls: the zod schema in src/schemas/layoutFields.ts and parseQuantity()
  * (src/lib/recipe-amounts.ts).
  */
+import { isOnlyPicture, pictureReferencesIn } from '@/lib/chapter-pictures';
 import { parseQuantity } from '@/lib/recipe-amounts';
 import {
   missingLayoutFields,
   recipeFieldsSchema,
   type ALLERGENS,
   type DIETS,
+  type LayoutPicture,
   type RecipeFields,
 } from '@/schemas/layoutFields';
 
@@ -45,11 +47,12 @@ export interface IngredientHeadingDraft {
 /** One row of the ingredients list. */
 export type IngredientDraft = IngredientItemDraft | IngredientHeadingDraft;
 
-/** A step as typed, with its optional timer in minutes. */
+/** A step as typed, with its optional timer in minutes and its picture (S1-E3-14). */
 export interface StepDraft {
   key: string;
   text: string;
   timer: string;
+  picture: LayoutPicture | null;
 }
 
 /** A tip as typed. */
@@ -60,6 +63,8 @@ export interface TipDraft {
 
 /** The whole recipe as the editor holds it. */
 export interface RecipeDraft {
+  /** The photo of the dish, or null. */
+  picture: LayoutPicture | null;
   servesAmount: string;
   servesUnit: string;
   prepMinutes: string;
@@ -136,6 +141,7 @@ export function recipeDraftFrom(saved: unknown): RecipeDraft {
   const fields = parsed.success ? parsed.data : recipeFieldsSchema.parse({});
   // Step 2: every number becomes text, every row gets a key.
   return {
+    picture: fields.picture ?? null,
     servesAmount: numberText(fields.serves?.amount),
     servesUnit: fields.serves?.unit ?? '',
     prepMinutes: numberText(fields.prep_minutes),
@@ -146,6 +152,7 @@ export function recipeDraftFrom(saved: unknown): RecipeDraft {
       key: newRowKey(),
       text: step.text,
       timer: numberText(step.timer_minutes),
+      picture: step.picture ?? null,
     })),
     tips: fields.tips.map((text) => ({ key: newRowKey(), text })),
     storyBehind: fields.story_behind ?? '',
@@ -208,6 +215,7 @@ export function recipeFieldsFrom(draft: RecipeDraft): RecipeFields {
   const servesAmount = parseQuantity(draft.servesAmount);
   const servesUnit = textOrNothing(draft.servesUnit);
   return {
+    picture: draft.picture ?? undefined,
     serves:
       servesAmount === undefined && servesUnit === undefined
         ? undefined
@@ -216,14 +224,27 @@ export function recipeFieldsFrom(draft: RecipeDraft): RecipeFields {
     cook_minutes: parseMinutes(draft.cookMinutes),
     rest_minutes: parseMinutes(draft.restMinutes),
     ingredients: savedIngredients(draft.ingredients),
-    steps: draft.steps
-      .filter((step) => step.text.trim() !== '')
-      .map((step) => ({ text: step.text.trim(), timer_minutes: positiveMinutes(step.timer) })),
+    steps: draft.steps.filter(hasWordsOrPicture).map((step) => ({
+      text: step.text.trim(),
+      timer_minutes: positiveMinutes(step.timer),
+      picture: step.picture ?? undefined,
+    })),
     tips: draft.tips.map((tip) => tip.text.trim()).filter((tip) => tip !== ''),
     story_behind: textOrNothing(draft.storyBehind),
     allergens: [...draft.allergens],
     diet: [...draft.diet],
   };
+}
+
+/**
+ * True for a step worth saving: a step with a picture and no words yet is kept, so the picture
+ * isn't lost while the writer thinks of the words; publishing still asks for them.
+ *
+ * @param step - a recipe's or a guide's step as typed
+ * @returns false for a step with nothing in it
+ */
+export function hasWordsOrPicture(step: { text: string; picture: LayoutPicture | null }): boolean {
+  return step.text.trim() !== '' || step.picture !== null;
 }
 
 /** A step's timer: whole minutes above zero, or undefined. */
@@ -255,6 +276,7 @@ export function recipeProblems(draft: RecipeDraft): RecipeProblems {
 export function isRecipeEmpty(draft: RecipeDraft): boolean {
   const fields = recipeFieldsFrom(draft);
   return (
+    fields.picture === undefined &&
     fields.serves === undefined &&
     fields.prep_minutes === undefined &&
     fields.cook_minutes === undefined &&
@@ -284,23 +306,61 @@ export function moveRow<Row>(rows: readonly Row[], index: number, step: -1 | 1):
   return moved;
 }
 
+/** What a written chapter becomes: the photo at the top, if its text started with one, and the steps. */
+export interface StartFromText {
+  picture: LayoutPicture | null;
+  steps: StepDraft[];
+}
+
 /**
  * Steps from text a chapter already had, one step a paragraph, when a writer switches a written
  * chapter to the Recipe layout: every word stays (board K04 keeps words when switching back, so
  * the switch there keeps them too). A paragraph longer than a step's limit is split.
+ * Its pictures stay too (S1-E3-14): one before the first words becomes the photo of the dish, and
+ * any other goes with the step it follows, or on a step of its own when that one has a picture.
  *
- * @param text - the chapter's text, paragraphs separated by blank lines
- * @returns the steps, at most 100
+ * @param text - the chapter's text, paragraphs separated by blank lines, each picture as its own
+ *   paragraph in the stored form (![alt](picture:<ID>))
+ * @returns the photo and the steps, at most 100
  */
-export function stepsFromText(text: string): StepDraft[] {
+export function startFromParagraphs(text: string): StartFromText {
+  const start: StartFromText = { picture: null, steps: [] };
   const paragraphs = text
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.replace(/\s+/g, ' ').trim())
     .filter((paragraph) => paragraph !== '');
-  const pieces = paragraphs.flatMap((paragraph) => splitLongText(paragraph, MAXIMUM_STEP_LENGTH));
-  // Past 100 steps the rest join the last one, so nothing is dropped (up to its own limit).
-  const kept = pieces.slice(0, MAXIMUM_RECIPE_STEPS);
-  return kept.map((piece) => ({ key: newRowKey(), text: piece, timer: '' }));
+  for (const paragraph of paragraphs) {
+    const picture = onlyPictureIn(paragraph);
+    if (picture !== null) addPicture(start, picture);
+    else start.steps.push(...wordSteps(paragraph));
+  }
+  // Past 100 steps the rest is left out, as the recipe holds no more.
+  return { picture: start.picture, steps: start.steps.slice(0, MAXIMUM_RECIPE_STEPS) };
+}
+
+/** The picture a paragraph is, or null for a paragraph of words. */
+function onlyPictureIn(paragraph: string): LayoutPicture | null {
+  const reference = pictureReferencesIn(paragraph)[0];
+  if (reference === undefined || !isOnlyPicture(paragraph)) return null;
+  return { id: reference.pictureId, alt: reference.alt };
+}
+
+/** Puts a picture where it belongs: at the top, on the step before it, or on a new step. */
+function addPicture(start: StartFromText, picture: LayoutPicture): void {
+  const last = start.steps.at(-1);
+  if (last === undefined && start.picture === null) start.picture = picture;
+  else if (last !== undefined && last.picture === null) last.picture = picture;
+  else start.steps.push({ key: newRowKey(), text: '', timer: '', picture });
+}
+
+/** The steps one paragraph of words becomes: one, or more when it is longer than a step holds. */
+function wordSteps(paragraph: string): StepDraft[] {
+  return splitLongText(paragraph, MAXIMUM_STEP_LENGTH).map((text) => ({
+    key: newRowKey(),
+    text,
+    timer: '',
+    picture: null,
+  }));
 }
 
 /** A paragraph cut into pieces of at most `limit` characters, at spaces where it can be. */

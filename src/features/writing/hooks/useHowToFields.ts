@@ -18,7 +18,7 @@ import {
   howToDraftFrom,
   howToFieldsFrom,
   howToProblems,
-  howToStepsFromText,
+  howToStartFromText,
   isHowToEmpty,
   type HowToDraft,
   type HowToProblems,
@@ -101,12 +101,12 @@ export function useHowToFields({ saved, onChange }: HowToFieldsOptions): HowToFi
     onChange();
   }
 
-  /** Paragraphs become steps, kept in order; the note above the steps says so. */
+  /** Paragraphs become steps, pictures included; the note above the steps says so. */
   function startFromText(text: string) {
-    const steps = howToStepsFromText(text);
-    if (steps.length === 0) return;
-    setCameFromText(true);
-    keep({ ...draftRef.current, steps });
+    const { picture, steps } = howToStartFromText(text);
+    if (steps.length === 0 && picture === null) return;
+    setCameFromText(steps.length > 0);
+    keep({ ...draftRef.current, picture, steps });
   }
 
   /** True when the guide can go live; otherwise the boxes start saying what is missing. */
