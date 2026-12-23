@@ -15,6 +15,9 @@ import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
+import tech.ghemotoc.ui.inbox.ChatScreen
+import tech.ghemotoc.ui.inbox.InboxScreen
+import tech.ghemotoc.ui.inbox.RequestsScreen
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
@@ -73,6 +76,9 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.EditShelf -> EditShelfScreen(route.shelfId, modifier)
         is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)
         AppRoute.Following -> FollowingScreen(modifier)
+        AppRoute.Inbox -> InboxScreen(modifier)
+        AppRoute.MessageRequests -> RequestsScreen(modifier)
+        is AppRoute.Chat -> ChatScreen(route.handle, modifier)
     }
 }
 

@@ -12,10 +12,11 @@
  *
  * What counts as staff, file by file:
  * - Code (Kotlin, Swift, Gradle, JSON, plists, Xcode files): every name with "staff" or "admin" in
- *   it, comments left out. Three kinds are allowed: a generated text name whose keys pass
+ *   it, comments left out. Four kinds are allowed: a generated text name whose keys pass
  *   `isStaffPath()` (a member's notice that staff changed their story), a database enum value
- *   naming a staff action on a member's things (`story_changed_by_staff`), and the one answer that
- *   turns down a member's username (`looks_like_staff`, APPS-3f).
+ *   naming a staff action on a member's things (`story_changed_by_staff`), the one answer that
+ *   turns down a member's username (`looks_like_staff`, APPS-3f), and the one part of a member's
+ *   own notice that says what changed about their story (`staff_change`, S1-E16-23).
  * - Compose text files: each text's name must pass `isStaffPath()`, a staff locale file must have
  *   no text file at all, and no page title may end in the staff site's "· Staff" or "· Admin".
  */
@@ -66,6 +67,9 @@ const memberNoticeOfStaffAction = /^[a-z0-9_]+_by_staff$/i;
 /** What check_handle() answers when a member picks a username that would pass for one of ours. */
 const memberUsernameAnswer = 'looks_like_staff';
 
+/** The part of my_notifications() that tells a writer what changed about their story, and why. */
+const memberNoticeDetail = 'staff_change';
+
 /** A name with staff or admin in it. */
 const staffLikeName = /[A-Za-z0-9_]*(?:staff|admin)[A-Za-z0-9_]*/gi;
 
@@ -99,14 +103,15 @@ export function withoutComments(code: string): string {
 }
 
 /**
- * Says whether a staff-like name in code is one of the three allowed kinds.
+ * Says whether a staff-like name in code is one of the four allowed kinds.
  *
  * @param name the name found.
- * @returns true for a member text name that passes `isStaffPath()`, a `…_by_staff` value and
- *   the username answer.
+ * @returns true for a member text name that passes `isStaffPath()`, a `…_by_staff` value,
+ *   the username answer and the detail of a member's notice.
  */
 export function isAllowedName(name: string): boolean {
-  if (memberNoticeOfStaffAction.test(name) || name === memberUsernameAnswer) return true;
+  if (memberNoticeOfStaffAction.test(name)) return true;
+  if (name === memberUsernameAnswer || name === memberNoticeDetail) return true;
   // Generated text names join the file name and keys with two underscores.
   const parts = name.split('__');
   if (parts.length < 2) return false;

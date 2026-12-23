@@ -138,6 +138,9 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     shot.taps.forEach { words ->
         tapOn(words)
         letItSettle()
+        // What the tap brought is measured, and asks for its answers, only once it is drawn.
+        view.draw(Canvas(picture))
+        letItSettle()
     }
 
     // Step 4: the picture, drawn over the first one: a page that places itself by the size of its bars

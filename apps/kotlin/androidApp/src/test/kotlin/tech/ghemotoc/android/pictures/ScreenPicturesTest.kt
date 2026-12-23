@@ -40,6 +40,7 @@ class ScreenPicturesTest {
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots() + cookingShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
+        photograph("inbox", inboxShots())
     }
 
     /** What a person without an account can open. */
@@ -223,6 +224,32 @@ class ScreenPicturesTest {
             shelf.copy(name = "window-new-shelf-tablet", device = Device.Tablet),
             Shot("window-delete-shelf", TopLevelDestination.Library, AppRoute.EditShelf(SHELF), taps = listOf("Delete shelf")),
         )
+    }
+
+    /** The Inbox: notifications, chats, requests and each way a chat can stand (S1-E16-23). */
+    private fun inboxShots(): List<Shot> {
+        val notes = Shot("inbox", route = AppRoute.Inbox)
+        val chats = Shot("inbox-chats", route = AppRoute.Inbox, taps = listOf("Messages"))
+        val requests = Shot("inbox-requests", route = AppRoute.MessageRequests)
+        val chat = Shot("chat", route = AppRoute.Chat("inkwolf"))
+        // An open menu is a window that the pictures don't show.
+        return listOf(
+            notes,
+            notes.copy(name = "inbox-night", device = Device.PhoneNight),
+            notes.copy(name = "inbox-ro-small", language = "ro", device = Device.SmallPhone),
+            notes.copy(name = "inbox-large", textSize = LARGEST_TEXT),
+            chats,
+            chats.copy(name = "inbox-chats-large", textSize = LARGEST_TEXT),
+            chats.copy(name = "inbox-new-chat", taps = listOf("Messages", "New chat")),
+            requests,
+            requests.copy(name = "inbox-requests-large", textSize = LARGEST_TEXT),
+            chat,
+            chat.copy(name = "chat-night", device = Device.PhoneNight),
+            chat.copy(name = "chat-large", textSize = LARGEST_TEXT),
+            chat.copy(name = "chat-delete", taps = listOf("More options", "Delete chat")),
+        ) + listOf("mircea.p", "poppy", "moth", "mira", "adult_writer", "nobody").map {
+            Shot("chat-with-$it", route = AppRoute.Chat(it))
+        }
     }
 
     /** Takes [shots] as [person], and fails when a screen asked for something not recorded. */

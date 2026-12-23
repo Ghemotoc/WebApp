@@ -50,6 +50,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param leading an icon or a button before the words.
  * @param trailing the same after them.
  * @param minLines more than one for a longer text, which then grows with what is typed.
+ * @param maxLines how far it grows before the text scrolls inside it.
  * @param isLocked nobody can change the text now.
  */
 @Composable
@@ -64,6 +65,7 @@ fun FieldBox(
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     minLines: Int = 1,
+    maxLines: Int = if (minLines == 1) 1 else Int.MAX_VALUE,
     isLocked: Boolean = false,
 ) {
     val colors = GhemotocTokens.colors
@@ -81,8 +83,9 @@ fun FieldBox(
         textStyle = GhemotocText.body.copy(color = if (isLocked) colors.meta else colors.ink),
         keyboardOptions = typing.keyboard,
         keyboardActions = typing.onKeyboardDone?.let { done -> KeyboardActions { done() } } ?: KeyboardActions.Default,
-        singleLine = minLines == 1,
+        singleLine = maxLines == 1,
         minLines = minLines,
+        maxLines = maxLines,
         visualTransformation = typing.look,
         interactionSource = touches,
         cursorBrush = SolidColor(if (problem == null) colors.link else colors.destructive),

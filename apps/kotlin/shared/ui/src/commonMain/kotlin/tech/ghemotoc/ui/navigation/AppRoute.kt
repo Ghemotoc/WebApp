@@ -22,8 +22,8 @@ import tech.ghemotoc.ui.stories.StoryListKind
 sealed interface AppRoute {
     val key: String
 
-    /** True for a screen that takes the whole phone: the frame hides its tab bar (board B02). */
-    val isFullScreen: Boolean get() = this is Chapter
+    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02 and E13). */
+    val isFullScreen: Boolean get() = this is Chapter || this is Chat
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
@@ -121,6 +121,21 @@ sealed interface AppRoute {
         override val key: String get() = FOLLOWING
     }
 
+    /** The Inbox: notifications and chats. */
+    data object Inbox : AppRoute {
+        override val key: String get() = INBOX
+    }
+
+    /** First messages from people the member doesn't follow. */
+    data object MessageRequests : AppRoute {
+        override val key: String get() = MESSAGE_REQUESTS
+    }
+
+    /** One chat. @property handle the other person's username. */
+    data class Chat(val handle: String) : AppRoute {
+        override val key: String get() = "$CHAT/$handle"
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
@@ -139,10 +154,14 @@ sealed interface AppRoute {
         private const val EDIT_SHELF = "edit-shelf"
         private const val LIBRARY_LIST = "library-list"
         private const val FOLLOWING = "following"
+        private const val INBOX = "inbox"
+        private const val MESSAGE_REQUESTS = "message-requests"
+        private const val CHAT = "chat"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
-            listOf(Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following).associateBy { it.key }
+            listOf(Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following, Inbox, MessageRequests)
+                .associateBy { it.key }
         }
 
         /** Stands where a list's language would, when it has none. */
@@ -187,6 +206,7 @@ sealed interface AppRoute {
             SHELF -> Shelf(shelfId = value)
             EDIT_SHELF -> EditShelf(shelfId = value)
             LIBRARY_LIST -> LibraryList(listName = value)
+            CHAT -> Chat(handle = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }

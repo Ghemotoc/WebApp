@@ -9,9 +9,9 @@
 package tech.ghemotoc.data
 
 import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.annotations.SupabaseExperimental
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
-import io.github.jan.supabase.annotations.SupabaseExperimental
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.request.RpcRequestBuilder
@@ -68,7 +68,7 @@ internal suspend fun <T> runCatchingData(block: suspend () -> T): DataResult<T> 
     }
 
 /**
- * The hint our own functions raise with a refusal, or null. Only a refusal's hint is ours: Postgres
+ * The hint our own functions raise with a refusal, or null. Only the hint of a refusal or a limit is ours: Postgres
  * and PostgREST write advice for developers in the same field of other errors.
  */
 internal fun hintFrom(failure: Throwable): String? =
@@ -78,8 +78,11 @@ internal fun hintFrom(failure: Throwable): String? =
 internal fun hintFor(problem: DataProblem, hint: String?): String? =
     hint?.takeIf { problem in problemsWithHints && it.isNotBlank() }
 
-/** The problems a function of ours explains with a hint: a broken rule, or an account that may not. */
-private val problemsWithHints = setOf(DataProblem.Refused, DataProblem.NotAllowed)
+/**
+ * The problems a function of ours explains with a hint: a broken rule, an account that may not, or
+ * a limit, which says how long to wait.
+ */
+private val problemsWithHints = setOf(DataProblem.Refused, DataProblem.NotAllowed, DataProblem.TooMany)
 
 /** The problem for something supabase-kt or the JSON reader threw. */
 internal fun problemForThrowable(failure: Throwable): DataProblem =

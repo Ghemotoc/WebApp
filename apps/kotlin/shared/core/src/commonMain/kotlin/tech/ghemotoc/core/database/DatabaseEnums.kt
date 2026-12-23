@@ -59,6 +59,14 @@ enum class CompletionStatus {
     @SerialName("completed") COMPLETED,
 }
 
+/** The database enum conversation_status. */
+@Serializable
+enum class ConversationStatus {
+    @SerialName("request") REQUEST,
+    @SerialName("accepted") ACCEPTED,
+    @SerialName("declined") DECLINED,
+}
+
 /** The database enum cover_kind. */
 @Serializable
 enum class CoverKind {

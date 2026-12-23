@@ -23,6 +23,7 @@ private const val POETRY = "poetry"
  * @property displayName the pen name, or the username without one.
  * @property isLimited the writer shares the rest of the profile with fewer people.
  * @property iBlocked the reader blocks this person, so there are no stories to show.
+ * @property canMessage the reader can start a chat; the database decides and never says why not.
  * @property stories every story this reader may see, the one with the newest chapter first.
  */
 @Serializable
@@ -35,6 +36,7 @@ data class WriterProfileAnswer(
     @SerialName("is_limited") val isLimited: Boolean = false,
     @SerialName("is_me") val isMe: Boolean = false,
     @SerialName("i_blocked") val iBlocked: Boolean = false,
+    @SerialName("can_message") val canMessage: Boolean? = null,
     val stories: List<WriterStoryAnswer> = emptyList(),
 )
 

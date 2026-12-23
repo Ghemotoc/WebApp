@@ -16,9 +16,10 @@ class DataProblemsTest {
     }
 
     @Test
-    fun onlyARefusalKeepsItsHint() {
+    fun onlyARefusalOrALimitKeepsItsHint() {
         assertEquals("name_taken", hintFor(DataProblem.Refused, "name_taken"))
         assertEquals("not_active", hintFor(DataProblem.NotAllowed, "not_active"))
+        assertEquals("wait_minutes:12", hintFor(DataProblem.TooMany, "wait_minutes:12"))
         // PostgREST's own advice to a developer, and a refusal without a reason.
         assertEquals(null, hintFor(DataProblem.NotFound, "Perhaps you meant to call another function"))
         assertEquals(null, hintFor(DataProblem.Refused, " "))

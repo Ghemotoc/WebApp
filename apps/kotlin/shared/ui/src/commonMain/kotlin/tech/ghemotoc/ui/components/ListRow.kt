@@ -27,8 +27,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.messages__list__new
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -56,19 +64,27 @@ internal fun LastRow(row: @Composable () -> Unit) = CompositionLocalProvider(Loc
  *
  * @property line the text under the title.
  * @property linesUnder how many lines that text may take.
+ * @property titleLines the same for the title; with large text it always takes what it needs.
  */
-internal class RowLook(val title: TextStyle, val color: Color, val line: TextStyle, val linesUnder: Int = Int.MAX_VALUE)
+internal class RowLook(
+    val title: TextStyle,
+    val color: Color,
+    val line: TextStyle,
+    val linesUnder: Int = Int.MAX_VALUE,
+    val titleLines: Int = TITLE_LINES,
+)
 
 /** A story, a chapter or a person: the title in the heading font and color. */
 @Composable
-internal fun titleLook(title: TextStyle = GhemotocText.titleRow) =
-    RowLook(title, GhemotocTokens.colors.heading, GhemotocText.meta)
+internal fun titleLook(title: TextStyle = GhemotocText.titleRow, linesUnder: Int = Int.MAX_VALUE, titleLines: Int = TITLE_LINES) =
+    RowLook(title, GhemotocTokens.colors.heading, GhemotocText.meta, linesUnder, titleLines)
 
 /**
  * The row, with a fine line under it unless it is a list's last (LocalHasLineUnder).
  *
  * @param line the facts under the title, or null for a row of one line.
  * @param onOpen what a tap on the row does, or null for a row that opens nothing.
+ * @param isNew puts a bold "New" before the line, for something the reader hasn't opened.
  * @param before stands in front of the words, such as a person's circle.
  * @param after stands at the very end, such as a button or the arrow.
  */
@@ -80,12 +96,13 @@ internal fun ListRow(
     onOpen: (() -> Unit)?,
     modifier: Modifier = Modifier,
     end: RowEnd? = null,
+    isNew: Boolean = false,
     before: @Composable () -> Unit = {},
     after: @Composable () -> Unit = {},
 ) {
     val isLarge = hasLargeText()
     val tap = if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen)
-    val height = if (line.isNullOrBlank()) GhemotocSize.rowShort else GhemotocSize.row
+    val height = if (line.isNullOrBlank() && !isNew) GhemotocSize.rowShort else GhemotocSize.row
     Column(modifier.fillMaxWidth().then(tap)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = height).padding(vertical = GhemotocSpace.rowEnds),
@@ -94,7 +111,7 @@ internal fun ListRow(
         ) {
             before()
             Column(Modifier.weight(1f)) {
-                RowWords(title, line, look, isLarge)
+                RowWords(title, line, look, isLarge, isNew)
                 if (isLarge && end != null) EndFact(end)
             }
             if (!isLarge && end != null) EndFact(end)
@@ -106,17 +123,29 @@ internal fun ListRow(
 
 /** The title and the line under it. */
 @Composable
-private fun RowWords(title: String, line: String?, look: RowLook, isLarge: Boolean) {
+private fun RowWords(title: String, line: String?, look: RowLook, isLarge: Boolean, isNew: Boolean) {
     Text(
         title,
         style = look.title,
         color = look.color,
         // Cut text keeps its whole wording for screen readers.
-        maxLines = if (isLarge) Int.MAX_VALUE else TITLE_LINES,
+        maxLines = if (isLarge) Int.MAX_VALUE else look.titleLines,
         overflow = TextOverflow.Ellipsis,
     )
-    if (line.isNullOrBlank()) return
-    FactsText(line, style = look.line, color = GhemotocTokens.colors.meta, maxLines = look.linesUnder)
+    if (line.isNullOrBlank() && !isNew) return
+    val facts = if (isNew) newLine(line) else AnnotatedString(line.orEmpty())
+    FactsText(facts, style = look.line, color = GhemotocTokens.colors.meta, maxLines = look.linesUnder)
+}
+
+/** "New · The Salt Mine Choir", with "New" in bold. */
+@Composable
+private fun newLine(line: String?): AnnotatedString {
+    val new = stringResource(Res.string.messages__list__new)
+    val look = SpanStyle(color = GhemotocTokens.colors.ink, fontWeight = FontWeight.SemiBold)
+    return buildAnnotatedString {
+        withStyle(look) { append(new) }
+        if (!line.isNullOrBlank()) append(FACT_DOT + line)
+    }
 }
 
 /** The fact; a screen reader hears its full words. */
