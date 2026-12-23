@@ -51,6 +51,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,6 +86,7 @@ import tech.ghemotoc.ui.home.ContinueReadingAnswer
 import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalWholeScreen
 import tech.ghemotoc.ui.navigation.RouteScreen
 import tech.ghemotoc.ui.navigation.TabRoot
 import tech.ghemotoc.ui.navigation.TopLevelDestination
@@ -111,7 +114,12 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
     val appNavigator = remember(navController) { NavHostAppNavigator(navController) }
 
     val routeKey = backStackEntry?.arguments?.getString(ROUTE_KEY_ARGUMENT)
-    val showsTabs = showsBottomBar(screenRoute, routeKey)
+    // The screen that hides the bar for a while, such as a new series. Leaving it shows the bar at once.
+    var wholeScreenKey by remember { mutableStateOf<String?>(null) }
+    val onWholeScreen = remember<(AppRoute, Boolean) -> Unit> {
+        { route, takesIt -> if (takesIt) wholeScreenKey = route.key else if (wholeScreenKey == route.key) wholeScreenKey = null }
+    }
+    val showsTabs = showsBottomBar(screenRoute, routeKey, wholeScreenKey)
     val showsSideMenu = showsTabs && hasSideMenu(windowSize())
     val onTabTapped: (TopLevelDestination) -> Unit = { tapped -> navController.openTab(tapped, openTab) }
 
@@ -137,7 +145,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
         ) { innerPadding ->
             // Step 3: the screens, with the space the bars leave and those insets marked as used.
             // Shared screens open others through LocalAppNavigator, never through Android directly.
-            CompositionLocalProvider(LocalAppNavigator provides appNavigator) {
+            CompositionLocalProvider(LocalAppNavigator provides appNavigator, LocalWholeScreen provides onWholeScreen) {
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                     if (showsSideMenu) SideMenu(openTab, onTabTapped)
                     Column(Modifier.weight(1f).fillMaxHeight().panel(showsSideMenu)) {

@@ -45,7 +45,9 @@ import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.navigation.TakesWholeScreen
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__series__bookRow
 import tech.ghemotoc.ui.resources.appAtlas__series__changeFailed
@@ -78,6 +80,9 @@ internal fun SeriesScreen(storySlug: String, modifier: Modifier) {
     val page by model.loader.state.collectAsStateWithLifecycle()
     val state by model.state.collectAsStateWithLifecycle()
     val join = state.joining.firstOrNull()
+    val content = (page as? ScreenState.Ready)?.value
+    // The series page keeps the tab bar; making a series and adding a book have a button at the foot instead.
+    if (join != null || (content != null && content.series == null)) TakesWholeScreen(AppRoute.StorySeries(storySlug))
     if (join != null) {
         // The next book starts with fresh answers.
         key(join.book.slug) { JoinPages(join, state, model, modifier) }
@@ -85,7 +90,6 @@ internal fun SeriesScreen(storySlug: String, modifier: Modifier) {
     }
     var name by rememberSaveable { mutableStateOf("") }
     var isAdding by rememberSaveable { mutableStateOf(false) }
-    val content = (page as? ScreenState.Ready)?.value
     val series = content?.series
     val fallback = stringResource(Res.string.appAtlas__series__title)
     val title = if (content != null && series == null) stringResource(Res.string.appAtlas__series__new) else series?.name

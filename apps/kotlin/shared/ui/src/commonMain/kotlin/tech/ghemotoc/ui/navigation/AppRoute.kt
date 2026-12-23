@@ -25,9 +25,9 @@ sealed interface AppRoute {
 
     /**
      * True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, D05 and
-     * H01 to H11).
+     * H01 to H11). A screen that does so only for a while calls TakesWholeScreen().
      */
-    val isFullScreen: Boolean get() = this is Chapter || this is ChapterEditor || this is StorySeries || this in formRoutes
+    val isFullScreen: Boolean get() = this is Chapter || this is ChapterEditor || this in formRoutes
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {

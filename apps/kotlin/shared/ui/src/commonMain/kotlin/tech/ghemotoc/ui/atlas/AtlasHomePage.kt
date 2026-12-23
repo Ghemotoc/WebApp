@@ -16,7 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -39,6 +38,7 @@ import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
+import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -116,7 +116,7 @@ internal fun AtlasHomePage(storySlug: String, modifier: Modifier) {
 /** Which story this is, under the bar. */
 @Composable
 private fun StoryName(title: String) {
-    Text(title, Modifier.fillMaxWidth(), style = GhemotocText.meta, color = GhemotocTokens.colors.meta, textAlign = TextAlign.Center)
+    Text(title, Modifier.fillMaxWidth(), style = GhemotocText.meta.centered(), color = GhemotocTokens.colors.meta)
 }
 
 /** The themes of a book of poems, each with its own page. */

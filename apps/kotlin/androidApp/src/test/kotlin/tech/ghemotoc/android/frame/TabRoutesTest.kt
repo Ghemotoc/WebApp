@@ -151,6 +151,16 @@ class PushedScreenTest {
     }
 
     @Test
+    fun `a screen that takes the whole phone for a while hides the bar only under itself`() {
+        val pattern = TopLevelDestination.Write.pushedScreenPattern
+        val series = AppRoute.StorySeries(storySlug = "salt").key
+        assertTrue(showsBottomBar(pattern, series))
+        assertFalse(showsBottomBar(pattern, series, wholeScreenKey = series))
+        assertTrue(showsBottomBar(pattern, AppRoute.Atlas("salt").key, wholeScreenKey = series))
+        assertTrue(showsBottomBar(TopLevelDestination.Write.rootRoute, routeKey = null, wholeScreenKey = series))
+    }
+
+    @Test
     fun theFormsAroundAnAccountTakeTheWholePhone() {
         val pattern = TopLevelDestination.Profile.pushedScreenPattern
         listOf(AppRoute.LogIn, AppRoute.Join, AppRoute.FinishJoining, AppRoute.AgeCheck, AppRoute.AskParent).forEach { form ->

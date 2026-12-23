@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataProblem
@@ -37,6 +38,7 @@ import tech.ghemotoc.ui.resources.appStates__problems__signedOut
 import tech.ghemotoc.ui.resources.appStates__problems__tooMany
 import tech.ghemotoc.ui.resources.appStates__reportBug
 import tech.ghemotoc.ui.resources.appStates__tryAgain
+import tech.ghemotoc.ui.resources.common__notFound__heading
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
@@ -61,9 +63,8 @@ fun CouldNotLoad(
     wholePage: Boolean = true,
     onReportBug: (() -> Unit)? = null,
 ) {
-    val heading = if (wholePage) Res.string.appStates__headingPage else Res.string.appStates__headingPart
     StartMessage(
-        stringResource(heading),
+        stringResource(headingFor(problem, wholePage)),
         problemText(problem),
         modifier.padding(top = GhemotocSpace.section),
         isWholePage = wholePage,
@@ -71,6 +72,13 @@ fun CouldNotLoad(
         // The actions that can help with this problem.
         StateActions(problem, failedTries, onTryAgain, onReportBug)
     }
+}
+
+/** The heading: a page that is private or gone didn't fail, so it says that it isn't here, as on the website. */
+private fun headingFor(problem: DataProblem, wholePage: Boolean): StringResource = when {
+    !wholePage -> Res.string.appStates__headingPart
+    problemLineFor(problem) == ProblemLine.NotFound -> Res.string.common__notFound__heading
+    else -> Res.string.appStates__headingPage
 }
 
 /** Try again (main) and, after three failed tries, Report a bug (quiet), wrapping at large text. */

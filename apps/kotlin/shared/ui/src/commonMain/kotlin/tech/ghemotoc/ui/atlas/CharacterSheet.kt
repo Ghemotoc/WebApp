@@ -18,7 +18,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -32,6 +31,7 @@ import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.components.centered
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.MetaText
 import tech.ghemotoc.ui.profile.PersonCircle
@@ -127,9 +127,8 @@ internal fun CharacterHead(character: AtlasCharacter, firstChapter: Int?) {
             Text(
                 line,
                 Modifier.padding(top = GhemotocSpace.small),
-                style = GhemotocText.body,
+                style = GhemotocText.body.centered(),
                 color = GhemotocTokens.colors.heading,
-                textAlign = TextAlign.Center,
             )
         }
         if (firstChapter != null) MetaText(stringResource(Res.string.atlas__readers__characters__fromChapter, firstChapter))
