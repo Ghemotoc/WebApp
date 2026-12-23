@@ -15,7 +15,10 @@ DROP_SELECTORS = ["#interProject", ".interProject", ".ws-noexport", ".wst-header
     "link", "sup.reference", ".reference", "ol.references", ".mw-references-wrap", "#textquality",
     ".noprint", ".mw-editsection", "#ws-data", ".ws-pagenum", ".pagenum", ".PageNumber", ".numeropagina", "figure", "img", ".mw-empty-elt",
     ".thumb", ".gallery", ".navbox", ".metadata", ".licenseContainer", ".licence", ".mw-heading .mw-editsection",
-    "script", ".catlinks", "#toc", ".toc", ".ws-summary", ".prp-pages-output > .pagetext-link", ".mw-cite-backlink"]
+    "script", ".catlinks", "#toc", ".toc", ".ws-summary", ".prp-pages-output > .pagetext-link", ".mw-cite-backlink",
+    # Russian Wikisource's typo-fix template keeps the misprint in a tooltip ("Исправлена опечатка: …"):
+    # the corrected word is the text (18 Dec 2026).
+    ".errortiptext"]
 NOTE_HEADINGS = re.compile(r"^(note|note de subsol|referințe|referinte|bibliografie|notes|references|footnotes|"
                            r"fodnoter|noter|anmärkningar|noter och kommentarer|kilder|källor|vezi și|примечания|комментарии|сноски|"
                            r"przypisy|uwagi|altri progetti|voci correlate|autres projets|articles connexes|andere projekte|otros proyectos|outros projetos|andere projecten|anmerkungen|fußnoten|fussnoten|einzelnachweise|notas|nota|noten|voetnoten|"
@@ -28,7 +31,7 @@ CAST_LIST = re.compile(r"^(personaj|persoane|persoanele|personajele|personer|per
 HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"]
 
 # Tables that are the site's own furniture, never the work's text.
-FURNITURE_TABLE = re.compile(r"nav|header|infobox|metadata|toc|footer|ws-|prettytable|wikitable|sisterproject", re.I)
+FURNITURE_TABLE = re.compile(r"nav|header|infobox|metadata|toc(?!colours)|footer|ws-|prettytable|wikitable|sisterproject", re.I)
 
 
 def is_layout_table(table):
@@ -301,6 +304,35 @@ def flush_run(run, items):
         if text and not (len(text) <= NAVIGATION_LINE_MAX and NAVIGATION_LINE.match(text)): items.append(("block", text))
     run.clear()
 
+def roman(number):
+    out = ""
+    for value, sign in ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"),
+                        (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while number >= value: out += sign; number -= value
+    return out
+
+def list_marks(listing):
+    """The numbers a reader sees before the items of a numbered list ("1\\. "), or "" for each item.
+
+    Until 19 Dec 2026 they were lost: the number is not in the text, the browser draws it.
+    Lists of footnotes and one-item lists (a stray "#" in the wiki text) get none.
+    """
+    points = listing.find_all("li", recursive=False)
+    style = (listing.get("style") or "") + " " + " ".join(listing.get("class", []))
+    if listing.name != "ol" or "references" in style or len(points) < 2 or re.search(r"list-style(-type)?:\s*none", style):
+        return [""] * len(points)
+    kind = listing.get("type") or {"lower-alpha": "a", "lower-latin": "a", "upper-alpha": "A", "upper-latin": "A",
+        "lower-roman": "i", "upper-roman": "I"}.get((re.search(r"(?:lower|upper)-(?:alpha|latin|roman)", style) or [""])[0], "1")
+    number = int(listing["start"]) if re.fullmatch(r"-?\d+", listing.get("start") or "") else 1
+    marks = []
+    for li in points:
+        if re.fullmatch(r"\d+", li.get("value") or ""): number = int(li["value"])
+        if kind in "aA" and 0 < number < 27: mark = chr((97 if kind == "a" else 65) + number - 1)
+        elif kind in "iI" and number > 0: mark = roman(number).lower() if kind == "i" else roman(number)
+        else: mark = str(number)
+        marks.append(mark + "\\. "); number += 1
+    return marks
+
 def walk(node, items):
     """Flatten the content into ('heading', level, text) and ('block', markdown) items in order."""
     run = []
@@ -324,9 +356,10 @@ def walk(node, items):
         elif name == "hr":
             items.append(("block", "* * *"))
         elif name in ("ul", "ol"):
-            for li in child.find_all("li", recursive=False):
+            marks = list_marks(child)
+            for li, mark in zip(child.find_all("li", recursive=False), marks):
                 text = tidy_paragraph(inline(li))
-                if text: items.append(("block", text))
+                if text: items.append(("block", mark + text if mark and not re.match(r"[\W_]*\d", text) else text))
         elif name in ("dl",):
             definition_list_blocks(child, items)
         else:
@@ -407,6 +440,11 @@ def without_second_copy(items):
 def page_items(html, author_notes=False):
     soup = clean(html)
     root = soup.select_one(".mw-parser-output") or soup.body
+    # A page re-rendered in pieces (repair_ws.py) can close its first block early in the parser:
+    # then the block holds a sliver of the page (Juliette vol. 4, 1,700 of 70,000 words, 17 Dec 2026).
+    if root is not soup.body and soup.body is not None and \
+            len(root.get_text(" ").split()) < 0.5 * len(soup.body.get_text(" ").split()):
+        root = soup.body
     items = without_second_copy(split_marked_paragraphs(merge_loose(walk(root, []))))
     # German Wikisource opens a work with its editors' introduction and editing notes, then a
     # heading "Text" where the author's words begin (Emilia Galotti, 1 Dec 2026): everything

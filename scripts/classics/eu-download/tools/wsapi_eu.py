@@ -14,9 +14,10 @@ from bs4 import BeautifulSoup
 from wsfetch_eu import choose, MAX_PAGES
 from wsview import link_target
 
-USER_AGENT = "GhemotocBot/0.1 (hello@ghemotoc.tech)"
+USER_AGENT = "classics-text-checker/1.0"  # generic on purpose: no project name or address goes out
 CONTEXT = ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE") or None)
-PLACEHOLDER = "Ghemotoc batch"
+PLACEHOLDER = "Text batch"
+OLD_PLACEHOLDER = "Ghemotoc batch"  # in pages stored before 19 Dec 2026; never sent any more
 BATCH = 10
 
 def api(host, params):
@@ -35,6 +36,13 @@ def api(host, params):
                 wait = min(300, int(error.headers.get("retry-after") or 5) + 10 * attempt)
                 print(f"  {error.code}, waiting {wait}s", file=sys.stderr, flush=True); time.sleep(wait); continue
             raise
+        except json.JSONDecodeError as error:
+            # Not JSON: usually a server error page for a render too large or too slow. Retrying the
+            # same call for hours never helps (16 Dec 2026), so give up after three tries.
+            print(f"  error {error}", file=sys.stderr, flush=True)
+            bad_json = locals().get("bad_json", 0) + 1
+            if bad_json >= 3: raise RuntimeError("the API did not answer with JSON three times")
+            time.sleep(10 * bad_json)
         except Exception as error:
             print(f"  error {error}", file=sys.stderr, flush=True); time.sleep(10 * (attempt + 1))
     raise RuntimeError("gave up")
@@ -48,8 +56,13 @@ def parse_page(host, title):
 
 def remap(html, page_title, placeholder):
     """Point links made relative to the placeholder back at the page that holds them."""
+    target = "/wiki/" + urllib.parse.quote(page_title.replace(" ", "_")) + "/"
     for form in (urllib.parse.quote(placeholder.replace(" ", "_")), placeholder.replace(" ", "_")):
-        html = html.replace(f"/wiki/{form}/", "/wiki/" + urllib.parse.quote(page_title.replace(" ", "_")) + "/")
+        html = html.replace(f"/wiki/{form}/", target)
+        # A relative link to a subpage that "does not exist" under the placeholder is a red link:
+        # point it at the real subpage (16 Dec 2026: these subpages were being missed).
+        html = re.sub(r'/w/index\.php\?title=' + re.escape(form) + r'/([^"&]+)&amp;action=edit&amp;redlink=1',
+                      lambda m: target + m.group(1), html)
     return html
 
 def parse_batch(host, titles, placeholder=None):

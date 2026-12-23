@@ -9,7 +9,7 @@ Input: id<TAB>host<TAB>title. Output: OUT/<id>.json = {title, revid, html, subpa
 import json, os, re, sys, time, urllib.parse, urllib.request, ssl
 from bs4 import BeautifulSoup
 
-USER_AGENT = "GhemotocBot/0.1 (hello@ghemotoc.tech)"
+USER_AGENT = "classics-text-checker/1.0"  # generic on purpose: no project name or address goes out
 ssl_context = ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE") or None)
 
 def view(host, title):

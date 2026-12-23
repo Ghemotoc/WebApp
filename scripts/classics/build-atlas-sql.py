@@ -56,7 +56,9 @@ def pack_works():
         for line in gzip.open(path, "rt", encoding="utf-8"):
             if line.strip():
                 work = json.loads(line)
-                works[work["id"]] = work
+                # Lines that only correct an author, or fill its page, have no id.
+                if work.get("id") and work.get("chapters"):
+                    works[work["id"]] = work
     return works
 
 
@@ -143,6 +145,8 @@ def main(arguments):
             failed += 1
             continue
         atlas, problems = check_and_fill(atlas, work)
+        # The loader finds the play by title, author and language (a German Macbeth beside the English).
+        atlas["language"] = work["language"]
         for problem in problems:
             print(f"{os.path.basename(path)}: {problem}")
         failed += bool(problems)

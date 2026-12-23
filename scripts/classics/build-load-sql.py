@@ -16,11 +16,16 @@ null for a living or unknown author (LIVING-1). An anthem adds "anthem_kind" (na
 regional, town or historic) and "flag_country" (ISO 3166); only an official national anthem
 shows its flag (ANTHEM-FLAGS-1). A work may carry "cover_colour", one of the twelve new-look
 cover colours ("ink" for scripture), which replaces the colour its ID gives its Label cover
-(CLASSIC-COLOUR-1). A line {"author_fix": {name, died_year, rename_to, merge_into}}
+(CLASSIC-COLOUR-1). A line {"author_details": {name, ...}} fills an
+author page, and a line {"author_fix": {name, died_year, rename_to, merge_into}}
 is not a work: it corrects an author (pg_temp.fix_classic_author). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
+A work with "delete": "<reason>" and "keep": {title, author, chapters} is a second copy that goes,
+once the kept book is found whole; it carries no chapters.
+With "hidden": true in place of "keep" it is an incomplete book without a full source that goes only
+while none of its chapters is live.
 A collection we only partly have may also carry contents: [{title, missing}] in the work's order;
 the parts marked missing are listed greyed out in their place (boards B21 and B22; Robert,
 1 Dec 2026), and the chapters are the parts that aren't missing, in the same order.
@@ -29,6 +34,7 @@ import glob
 import gzip
 import json
 import os
+import re
 import secrets
 import sys
 
@@ -94,12 +100,31 @@ def missing_parts(contents):
     return placed
 
 
+def story_languages():
+    """Every language code a story may have: two letters where there is one, else three (RTL-2)."""
+    table = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/lib/world-language-table.ts")
+    with open(table, encoding="utf-8") as lines:
+        return set(re.findall(r"^(?:export const worldLanguageTable = `)?([a-z]{2,3})\t", lines.read(), re.M))
+
+
+STORY_LANGUAGES = story_languages()
+
+
+def check_language(work):
+    """Refuse a code the database refuses, or keeps but no reader can pick ("eng", "en; la")."""
+    # 19 Dec 2026: "zh-TW" stopped a load hours in, and "eng" Bibles would have missed the English list.
+    code = work.get("language")
+    if code and not (code.split("-")[0] in STORY_LANGUAGES and re.fullmatch(r"[a-z]{2,3}(-[A-Z]{2})?", code)):
+        raise ValueError(f"{work.get('id') or work.get('title')}: no story can have the language {code!r}")
+
+
 def pieces(work):
     """Cut one work into payloads that each fit in a part; a chapter is never cut here.
 
     Input: one work dict. Yields: the work's details plus some of its numbered chapters, with
     chapter_total so the loader knows when every chapter has arrived and the work can go live.
     """
+    check_language(work)
     header = {key: value for key, value in work.items() if key not in ("chapters", "id", "contents")}
     header["chapter_total"] = len(work["chapters"])
     # B21, B22: every piece carries the missing parts; the loader adds each only once.
@@ -108,11 +133,20 @@ def pieces(work):
     # A work being taken down has no chapters; it still needs its one call so the loader
     # unpublishes it (load-classic.sql, the "withdraw" step).
     # A work that only needs its details (its source; Robert, 12 Dec 2026) has no chapters either.
-    if work.get("withdraw") or work.get("details_only"):
+    # A second copy being deleted (Robert, 19 Dec 2026) has none either, and must name what stays.
+    # A hidden incomplete book being deleted has no copy to name; the loader checks that it isn't live.
+    if work.get("delete") and work.get("hidden") is not True and not all((work.get("keep") or {}).get(key) for key in ("title", "author", "chapters")):
+        raise ValueError(f"{work.get('id') or work.get('title')}: a delete must name the entry to keep")
+    if work.get("withdraw") or work.get("delete") or work.get("details_only"):
         yield dict(header, chapters=[])
         return
     current, size = [], 0
     for position, chapter in enumerate(work["chapters"], 1):
+        # The database refuses a chapter past 100,000 characters (check_chapter_text, S1-E3-02a)
+        # and the load stops there, hours in (18 Dec 2026); refuse it here instead.
+        if len(chapter.get("body") or "") > 100_000:
+            raise ValueError(f"{work.get('id') or work.get('title')}: chapter {position} has "
+                             f"{len(chapter['body'])} characters; the database allows 100,000")
         numbered = dict(position=position, **chapter)
         chapter_size = len(json.dumps(numbered, ensure_ascii=False).encode())
         # Start a new piece when this chapter would push the current one past the limit.
@@ -190,6 +224,15 @@ def main(arguments):
             payload = json.dumps(work["author_fix"], ensure_ascii=False)
             calls.append((work["author_fix"].get("name", "author fix"),
                           f"select pg_temp.fix_classic_author({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # An author's page fields ({"author_details": {"name": ..., "bio_views": ...}}) go through the
+        # platform's own helper, which never overwrites a field staff changed (AUTHOR-1a).
+        if "author_details" in work:
+            details = dict(work["author_details"])
+            name = details.pop("name")
+            payload = json.dumps(details, ensure_ascii=False)
+            calls.append((name, f"select public.fill_classic_author_details({dollar_quote(name)}, "
+                                f"{dollar_quote(payload)}::jsonb);\n"))
             continue
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)

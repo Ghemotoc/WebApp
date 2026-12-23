@@ -10,6 +10,13 @@ What this folder holds:
 
 The rule behind every title: in Romania copyright lasts for the author's life plus 70 years, counted from 1 January after the death (Law 8/1996 art. 28(1) and 34), so in 2026 authors who died in 1955 or earlier are free. A newer edition, translation or editor's notes can carry their own copyright, so the text we take must be the free original (S1-E5-06).
 
+## One work, many editions
+
+- The loader matches a book by **title, author, language and translator**. A French and an English Hamlet are two texts, and loading one never touches the other. `scripts/classics/classic-finder.test.ts` keeps the search the same in all three loaders (texts, tags, atlases) and runs in CI; `scripts/classics/find-classic.check.sql` runs the real loader in a throwaway database.
+- **The aim:** every translation of a work is an edition of that one work (`stories.edition_of_story_id`), so a reader sees one entry and picks the language and the translator.
+- **What the database allows today (19 December 2026):** one edition per language, none in the original's own language, every chapter tied to one chapter of the original, and the link only at the moment a book is created. A book that is already live can't become an edition. The change this needs is in `plan-2026-12/editions-brief.md`.
+- **Until that change is in,** a translation loads as its own book under its own title, and its pair goes into `plan-2026-12/editions-map.csv` so it can be linked afterwards without loading or deleting anything. Once it is in, the pack check refuses a translation whose original is in the library but isn't linked. A translation whose original we don't hold stays a book of its own.
+
 ## Sources and terms
 
 Decided 24 Oct 2026 by the CTO, from a check of each site's terms. Only the sources in the first table may be used, each under its own rules. The environment allows these hosts: `*.wikisource.org`, `wikisource.org`, `upload.wikimedia.org`, `www.gutenberg.org`, `gutenberg.org`, `standardebooks.org`, `deutschestextarchiv.de`, `liberliber.it`, `gutenberg.net.au` and `fadedpage.com`.
@@ -34,5 +41,7 @@ Decided 24 Oct 2026 by the CTO, from a check of each site's terms. Only the sour
 | MEK (Magyar Elektronikus Könyvtár) | Commercial reuse barred |
 | BCU Cluj digital library | Rights reserved |
 | Wolne Lektury | Its terms bar platforms that restrict readers' copying, and our reader makes copying harder (S1-E4-06a) |
+
+**Exception (Robert, 16 Dec 2026, 18:06 UTC, decision card):** Gallica, DBNL and the Biblioteca Virtual Miguel de Cervantes may be used for the works listed only there (the "Only on Gallica DBNL Cervantes" rows of `plan-2026-12/to-load.csv`, about 95 works). Robert accepted the risk of their reuse terms. Take the public-domain text only, never their notes, layout or images, and credit "Source edition: [year]" with the library's page as the source link. The rest of the table still applies.
 
 The demo top-up (24 Oct 2026) uses Wikisource (14 Romanian texts) and Project Gutenberg (6 English texts) only; the other sources are for later Classics work (S1-E5-06, S1-E11-16).

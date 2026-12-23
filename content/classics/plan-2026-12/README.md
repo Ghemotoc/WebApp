@@ -1,0 +1,44 @@
+# Classics to load, December 2026
+
+What it is: the work list for the December 2026 bulk load of classics, exported from the Claude
+Sheet "Classics: works to load" (the one source of truth for every classic, Robert, 16 Dec 2026).
+
+- `to-load.csv`: every row with status "To add" (20,567 works: 18,318 free worldwide and 2,249
+  free only in the US, hidden elsewhere). Columns: Status, Group, Language, Title, Author,
+  Author died, Kind, First published, Source, Hidden in, Id, Note. Source is a Wikisource or
+  archive.org URL, or "Catalogue <ids>" for the plain-text catalogue (never name that catalogue
+  in a credit: credit "Source edition: <year>").
+- `removed-not-found.csv`: 4,696 rows taken off the list because no free text or no proof that
+  the author died by 1955 was found (Robert, 16 Dec 2026, 19:01 UTC: "If you don't find, remove
+  and say so").
+
+Rules every pack follows (content/classics/README.md and the classics memory):
+- Word for word: only formatting may change. Each work is compared with its source before it is
+  packed; a work that fails is fixed, not skipped.
+- Only the author's own notes; never an editor's or translator's.
+- Author (and translator) died by 1955, or an open licence. Free somewhere means it loads, with
+  `hidden_in_countries` where it is still protected (the Hidden in column).
+- A religious book's writer is the tradition's name; anthologies are edited by Robert Stănescu.
+- Sade's two works and other Adult works load as Adult only with the 18+ box; hidden in CA and AU.
+
+How it was built: `scripts/classics/list-2026-12/` (build_library.py, resolve.py, build_tabs.py,
+build_dashboard.py). The inputs live outside the repository; these copies are a record.
+
+## Anthology contents
+
+- `anthology-members-ro.csv`: every piece in the 151 Romanian anthologies (6,824 pieces), one row each, with its ro Wikisource page.
+- `anthology-members-regions.csv`: every piece in the 648 regional "selected works" anthologies (Asia, Latin America, Caribbean, Arabic and Persian, Sub-Saharan Africa), with its source page and Wikidata id.
+- `carol-members.csv`: the carols that make up the 14 "Under the Same Star" volumes, one volume per language.
+- Each `anthology` value matches a `Title` in `to-load.csv`.
+
+## Anthems to re-check (16 Dec 2026)
+
+`anthems-recheck.csv`: the 393 anthems outside Brazil that were removed for "no free text". Status A (lyricist died by 1955) and B (anonymous, published by 1955) are free: find the words in the original language (the Wikipedia pages listed, then any Wikisource) and load them. Take the original-language text only, never an English translation unless the translator died by 1955. C and D wait for Robert's decision on modern anthems.
+
+## Modern anthems: load everywhere (Robert, 16 Dec 2026, 19:38 UTC, decision card)
+
+Anthems with a living or recent lyricist load and show worldwide (no hidden countries); if a lyricist or heirs claim, the anthem comes down. This covers status C and D in `anthems-recheck.csv` and the 3,865 Brazilian town and state anthems in `anthems-modern-pt.csv` (each with its pt Wikisource page). Leave out songs of micronations and private groups (not a country, region, town or institution), and anthems of banned regimes (Horst-Wessel-Lied stays out).
+
+## Spain (16 Dec 2026, Robert: "Spanish works are still a bit low")
+
+`spain.csv`: 664 rows of works from Spanish authors (born in Spain or Spanish citizens) who died by 1955, from Spanish Wikisource via Wikidata, not already live or listed. Authors with more than 10 pieces become "<author>: obras escogidas" (53 anthologies, members in `anthology-members-spain.csv`, 3,293 pieces). Hidden in: MX for deaths 1926 and later; ES and CO for deaths 1946 and later. One author label came back as a Wikidata id (Q185085): look up the name before packing.
