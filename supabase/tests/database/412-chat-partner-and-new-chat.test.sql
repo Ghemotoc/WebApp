@@ -42,6 +42,9 @@ $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
 update public.feature_flags set is_enabled = false where key = 'adults_only';
+-- Members give their full date of birth, as on the live site; Adult work needs it (S1-E10-16).
+update public.profiles set birth_date = make_date(birth_year, 1, 1)
+where id = '00000000-0000-4000-8000-000000000007';
 update public.profiles set messages_from = null, adults_may_message = false
   where id in ('00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000007',
                '00000000-0000-4000-8000-000000000015');

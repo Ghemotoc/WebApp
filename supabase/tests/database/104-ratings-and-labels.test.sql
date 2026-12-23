@@ -106,16 +106,20 @@ select results_eq($$ select pg_temp.sees('a000'), pg_temp.sees('a013'), pg_temp.
   $$ values (true, true, true, true) $$, 'a signed-out visitor opens every story page: All ages, 13+, 16+ and 18+ (INDEX-16)');
 select is(public.rating_allows('16_plus'), false, 'rating_allows() still says no to 16+ for a visitor, so lists leave it out');
 
--- 6. pending_check: 18 by year, no Yoti result. March: yes. After March (flag off): no 18+.
+-- 6. pending_check: 18 by year, no date of birth and no age check. While adults_only is on: yes. With
+-- the flag off, as on the live site: no 18+ until the date is given (S1-E10-16; every other case is
+-- in 597-which-age-check-counts.test.sql).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000005');
 select is(pg_temp.sees('a018'), true, 'while adults_only is on, 18 by birth year is enough for 18+ (proposal, 23 Oct 2026)');
 reset role;
 update public.feature_flags set is_enabled = false where key = 'adults_only';
+-- The teacher gives the full date, as every member does on the Finish account page (DOB-1).
+update public.profiles set birth_date = make_date(birth_year, 1, 1) where id = '00000000-0000-4000-8000-000000000007';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000005');
-select is(public.rating_allows('18_plus'), false, 'once adults_only is off, 18+ needs the Yoti "18 or over" result');
+select is(public.rating_allows('18_plus'), false, 'once adults_only is off, an account with only a year of birth stays out of 18+');
 select is(public.rating_allows('16_plus'), true, 'but 16+ still only needs the age by year');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
-select is(public.rating_allows('18_plus'), true, 'an adult with the Yoti result still sees 18+ once the flag is off');
+select is(public.rating_allows('18_plus'), true, 'an adult with a date of birth and the "18 or over" result sees 18+ once the flag is off');
 reset role;
 update public.feature_flags set is_enabled = true where key = 'adults_only';
 

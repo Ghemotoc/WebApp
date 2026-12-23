@@ -15609,14 +15609,19 @@ CREATE OR REPLACE FUNCTION "public"."adult_check_needed_here"() RETURNS boolean
     SET "search_path" TO ''
     AS $$
   select coalesce(public.setting_value('age_check_countries'), '[]'::jsonb)
-    ? upper(coalesce(public.viewer_country(), ''));
+    ?| array[
+      -- The country of the connection (the member's own when the site sent none).
+      upper(coalesce(public.viewer_country(), '')),
+      -- The country of the account; a visitor has none.
+      upper(coalesce((select profiles.country_code from public.profiles
+                      where profiles.id = (select auth.uid())), ''))];
 $$;
 
 
 ALTER FUNCTION "public"."adult_check_needed_here"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."adult_check_needed_here"() IS 'Internal: true in the age_check_countries (GB, AU, BR); false when the country is unknown (S1-E10-15).';
+COMMENT ON FUNCTION "public"."adult_check_needed_here"() IS 'Internal: true when the connection or the account is in the age_check_countries (GB, AU, BR); false when neither is known (S1-E10-15, S1-E10-16).';
 
 
 
@@ -51573,7 +51578,7 @@ CREATE OR REPLACE FUNCTION "public"."rating_allows"("story_rating" "public"."sto
     AS $$
 declare
   band public.age_band := public.age_band();
-  check_result public.age_check_result;
+  member record;
 begin
   -- Step 1: the two ratings every signed-in person and every visitor may see.
   if story_rating = 'all_ages' then
@@ -51586,16 +51591,27 @@ begin
   if story_rating = '16_plus' then
     return band in ('16_to_17', '18_plus');
   end if;
-  -- Step 3: 18+ needs 18 and over by year, and the Yoti result once the March flag is off.
+  -- Step 3: 18+ needs 18 and over. While only invited adults join (adults_only), that is enough.
   if band <> '18_plus' then
     return false;
   end if;
   if public.is_feature_enabled('adults_only') then
     return true;
   end if;
-  select profiles.age_check_result into check_result
+  -- A staff account has no date of birth. It reads everything on the site and counts as 18 and over
+  -- (Robert, 1 Dec 2026).
+  if public.is_staff_account((select auth.uid())) then
+    return true;
+  end if;
+  -- Step 4: a check that says less than 18, or that failed, wins over the date of birth, and an
+  -- account with only a year gives its date first (Robert, 22 Dec 2026, 23:47 UTC; S1-E10-16).
+  select profiles.birth_date, profiles.age_check_result into member
   from public.profiles where profiles.id = (select auth.uid());
-  return check_result = '18_or_over';
+  if member.birth_date is null or member.age_check_result in ('13_or_over', 'failed') then
+    return false;
+  end if;
+  -- Step 5: the date is enough, except where the law asks for the age check.
+  return member.age_check_result = '18_or_over' or not public.adult_check_needed_here();
 end;
 $$;
 
@@ -51603,7 +51619,7 @@ $$;
 ALTER FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") IS 'May the caller see a story with this rating; the one rule every reader path uses (S1-E3-06, rule 18).';
+COMMENT ON FUNCTION "public"."rating_allows"("story_rating" "public"."story_rating") IS 'May the caller see a story with this rating; the one rule every reader path uses. 18+ needs a date of birth of 18 or over, and the age check in the age_check_countries (S1-E3-06, S1-E10-16, rule 18).';
 
 
 
