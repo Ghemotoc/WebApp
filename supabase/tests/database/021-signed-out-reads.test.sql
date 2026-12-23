@@ -254,6 +254,9 @@ select results_eq(
        ('paragraph_shares', 0::bigint),
        ('parental_consents', 0::bigint),
        ('picture_checks', 0::bigint),
+       -- Totals behind a key: visitors get them only through platform_totals() (S1-E1-17).
+       ('platform_total_answers', 0::bigint),
+       ('platform_total_calls', 0::bigint),
        -- Staff changes to a member's details: staff with the Users area only (ADMIN-EDIT).
        ('profile_staff_changes', 0::bigint),
        ('profiles', 0::bigint),

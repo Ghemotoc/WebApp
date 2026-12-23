@@ -132,7 +132,7 @@ insert into public.banned_account_copy_links (user_id, sanction_id, token_hash, 
   select sanctions.user_id, sanctions.id, repeat('a', 64), now() - interval '12 months', now() - interval '11 months', now() - interval '12 months'
   from public.sanctions where sanctions.user_id = pg_temp.member('01') and sanctions.kind = 'ban';
 select is(pg_temp.waiting_for('10') @> array['adult_writer:twelve_months:child_image:'
-    || (now() - interval '13 months' + interval '12 months')::date], true,
+    || ((now() - interval '13 months' + interval '12 months') at time zone 'Europe/Bucharest')::date], true,
   'a copy that must go before the content is deleted waits too, even when an earlier one was opened');
 update public.settings set value = '"count"' where key = 'banned_content_deletion';
 select is(cardinality(pg_temp.waiting_for('10')), 1, 'while the job only counts, that copy isn''t owed yet');

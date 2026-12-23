@@ -91,6 +91,23 @@ As the founder, I want the app moved from Lovable's managed database to our own 
   - Given the move is done, when it is checked, then the Lovable database is emptied and closed and the processor list is updated.
 - **Legal and compliance:** proposal: move before the first real user, so no minors' data ever sits with Lovable and no transfer of real data is needed. If real data moves, Lovable needs a data processing agreement for the time it held it and the move goes in the record of processing. When to move was **OPEN** (section 5, question 9); closed on 17 Oct 2026 by the own-Supabase-from-day-one decision.
 
+##### S1-E1-17 A short list of totals, read with a key
+
+As a member of the team, I want to ask for a total from a fixed list, so that nobody has to run SQL by hand for it. Should, S (Quinn and Oscar, 23 Dec 2026).
+
+- **Acceptance criteria:**
+  - Given the key in its header, when a name from the list is asked, then the answer holds only totals, dates, yes or no, and names of our own tables and jobs, with the moment it was counted.
+  - Given no key, a wrong key or the switch off, when a call comes, then it gets the same refusal, nothing is worked out and nothing is stored.
+  - Given a name outside the list, when it is asked with the key, then it is refused.
+  - Given 1 to 4 people or works of people, when the total is counted, then "fewer than 5" is stored and given; 0 stays 0.
+  - Given two calls on one day, when both ask for people or works, then both answers are the same.
+  - Given 200 calls on a day, when one more comes, then it is refused until the next day.
+  - Given `constant_writers_count` is off, when the night job runs, then no count of writers is made or kept.
+- **Legal and compliance:** no abuse images, safety, proof of age, consent, messages or single member's row, ever. A new question is a migration that SECURITY and PRIVACY read first. The nightly job also deletes writing days older than 400 days for a writer who stopped.
+- **Tests:** `662-platform-totals.test.sql`. How to use it: `docs/runbooks/platform-totals.md`.
+
+---
+
 ##### S1-E1-QA Epic check: Foundations and delivery pipeline
 
 As the founder, I want every story in this epic tested together end to end so that the pieces work with each other, not just alone.

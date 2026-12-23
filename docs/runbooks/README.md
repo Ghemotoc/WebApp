@@ -22,3 +22,4 @@ Step-by-step instructions for things that go wrong or happen rarely. Created by 
 | `data-requests-by-email.md` | Answering access, correction and deletion requests by hand within a month during the March test | decided 17 Oct 2026, 12:44 |
 | `account-transfer.md` | Moving every account from Robert's name to the company in week 1 after registration | architecture.md 1.11 (Q34), `docs/accounts.md` |
 | `renaming-the-product.md` | Changing the name and domain: `src/config/brand.ts` or the `VITE_BRAND_*` variables, the locale files, the `settings` table and Edge Function secrets | S1-E1-01 follow-up, before the name is bought |
+| `platform-totals.md` | Reading a short list of totals with a key: the questions, switching it on, asking, closing it | S1-E1-17 |

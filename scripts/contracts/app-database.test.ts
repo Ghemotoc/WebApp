@@ -86,6 +86,11 @@ describe('app database allowlist', () => {
     };
     expect([...list.tables, ...list.functions].filter(isStaffName)).toEqual([]);
   });
+
+  it("leaves the team's totals out of the real allowlist (S1-E1-17)", () => {
+    // They are read with a key that no app may ever hold (SECURITY thread, 23 Dec 2026).
+    expect(readFileSync(`${root}/${allowlistFile}`, 'utf8')).not.toContain('platform_total');
+  });
 });
 
 describe('app database Kotlin', () => {
