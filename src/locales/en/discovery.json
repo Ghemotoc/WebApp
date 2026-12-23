@@ -141,7 +141,7 @@
       "long": "10 chapters or more"
     },
     "leaveOut": "Leave out",
-    "leaveOutHint": "Hides 16+ and 18+ stories rated for these reasons.",
+    "leaveOutHint": "Hides Young Adult and Adult stories rated for these reasons.",
     "leavingOut_one": "Leaving out {{count}} label",
     "leavingOut_few": "Leaving out {{count}} labels",
     "leavingOut_other": "Leaving out {{count}} labels",

@@ -87,7 +87,8 @@ select is(pg_temp.found(story_status => 'hidden'), 1, 'the status filter finds t
 select is(pg_temp.found(story_status => 'draft'), 2, 'the status filter finds the drafts');
 select is(pg_temp.found(category_slug => 'poetry'), 1, 'the category filter narrows the list');
 select is(pg_temp.found(language_code => 'en'), 1, 'the language filter narrows the list');
-select is(pg_temp.found(wanted_rating => '13_plus'), 1, 'the rating filter narrows the list');
+-- The three seed stories are saved as all_ages or 13_plus, so all are Everyone (S1-E3-15).
+select is(pg_temp.found(wanted_rating => '16_plus'), 0, 'the rating filter narrows the list');
 select is(pg_temp.found(readable_by => 'everyone'), 3, '"Where it can be read: everyone" keeps public stories');
 select is(pg_temp.found(readable_by => 'class'), 0, '"Where it can be read: one class" leaves public stories out');
 select is(pg_temp.found(only_open_reports => true), 1, '"Open reports" keeps only the reported story');

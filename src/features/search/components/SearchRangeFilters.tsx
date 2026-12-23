@@ -2,7 +2,8 @@
  * SearchRangeFilters: the Rating and Length filters of the search results (user story 1.8,
  * board A08-SearchResults), under Sort, Status and Language.
  *
- * Rating keeps one rating (or any); Length keeps stories under 10 readable chapters or with 10
+ * Rating keeps one rating (or any), and Everyone finds the stories saved as all_ages and as
+ * 13_plus together (S1-E3-15; api/storyLists.ts asks for both); Length keeps stories under 10 readable chapters or with 10
  * or more (or any). The database does the filtering (browse_stories(), story_rating and
  * story_length), so the count and the pages stay right. A rating above the reader's age never
  * shows whatever is picked (CLAUDE.md rule 18), which the hint under Rating says.
@@ -14,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { FactTip } from '@/components/ui/FactTip';
 import { storyLengths } from '@/features/discovery/api/storyLists';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
-import { storyRatings } from '@/schemas/story';
+import { isForEveryone, ratingChoices } from '@/schemas/story';
 
 import { useSearchTranslation } from '../registerSearchTranslations';
 
@@ -39,18 +40,24 @@ export interface SearchRangeFiltersProps {
 export function SearchRangeFilters({ request, onChange }: SearchRangeFiltersProps) {
   const { t } = useSearchTranslation();
   const { t: tWriting } = useTranslation('writing');
+  // An old address with the 13_plus filter shows Everyone, which finds the same stories.
+  const wanted = request.storyRating ?? null;
+  const shownRating = wanted !== null && isForEveryone(wanted) ? 'all_ages' : (wanted ?? anyValue);
   return (
     <>
       <FilterRadios
         legend={t('filters.rating')}
         choices={[
           { value: anyValue, label: t('filters.anyRating') },
-          ...storyRatings.map((rating) => ({ value: rating, label: tWriting(`rating.${rating}`) })),
+          ...ratingChoices.map((rating) => ({
+            value: rating,
+            label: tWriting(`rating.${rating}`),
+          })),
         ]}
-        value={request.storyRating ?? anyValue}
+        value={shownRating}
         onChoose={(picked) => {
           // Only a known rating becomes a filter; "Any rating" clears it.
-          const storyRating = storyRatings.find((rating) => rating === picked) ?? null;
+          const storyRating = ratingChoices.find((rating) => rating === picked) ?? null;
           onChange({ ...request, storyRating });
         }}
       />

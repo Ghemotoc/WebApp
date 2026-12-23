@@ -121,10 +121,10 @@
     "factsLabel": "About this story",
     "ratingTipLabel": "What {{rating}} means",
     "ratingTip": {
-      "all_ages": "All ages: anyone can read it.",
-      "13_plus": "13+: peril and strong feelings, no explicit scenes.",
-      "16_plus": "16+: stronger themes, explained in the content note.",
-      "18_plus": "18+: adults only. Hidden from anyone under 18."
+      "all_ages": "Everyone: for anyone old enough to join, and fine for class. Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.",
+      "13_plus": "Everyone: for anyone old enough to join, and fine for class. Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.",
+      "16_plus": "Young Adult: for readers of 16 and over. Can include strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.",
+      "18_plus": "Adult: for readers of 18 and over. Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult."
     },
     "chapterRead": "Read",
     "placePercent": "{{percent}}%",

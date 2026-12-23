@@ -259,7 +259,7 @@
     <string name="account__onboarding__safety__guidelineKind">Be kind. No bullying, threats or hate.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Post only your own work. You answer for it.</string>
     <string name="account__onboarding__safety__guidelinePrivate">Keep address, school and phone number private.</string>
-    <string name="account__onboarding__safety__guidelineRate">Rate each story: All ages, 13+, 16+ or 18+.</string>
+    <string name="account__onboarding__safety__guidelineRate">Rate each story: Everyone, Young Adult or Adult.</string>
     <string name="account__onboarding__safety__fullGuidelines">Read the guidelines</string>
     <string name="account__onboarding__notice__heading">Finish setting up your profile</string>
     <string name="account__onboarding__notice__body">Pick a language and favourite genres for a better Read page. One minute, every step optional.</string>

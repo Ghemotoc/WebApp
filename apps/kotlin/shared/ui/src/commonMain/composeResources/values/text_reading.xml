@@ -106,10 +106,10 @@
     <string name="reading__storyPage__factsLabel">Despre poveste</string>
     <!-- %1 = rating -->
     <string name="reading__storyPage__ratingTipLabel">Ce înseamnă %1$s</string>
-    <string name="reading__storyPage__ratingTip__all_ages">Toate vârstele: o poate citi oricine.</string>
-    <string name="reading__storyPage__ratingTip__13_plus">13+: pericol și emoții puternice, fără scene explicite.</string>
-    <string name="reading__storyPage__ratingTip__16_plus">16+: teme mai grele, explicate în nota despre conținut.</string>
-    <string name="reading__storyPage__ratingTip__18_plus">18+: doar adulți. Ascunsă de oricine are sub 18 ani.</string>
+    <string name="reading__storyPage__ratingTip__all_ages">Pentru toți: pentru oricine are vârsta de înscriere; potrivită pentru clasă. Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.</string>
+    <string name="reading__storyPage__ratingTip__13_plus">Pentru toți: pentru oricine are vârsta de înscriere; potrivită pentru clasă. Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.</string>
+    <string name="reading__storyPage__ratingTip__16_plus">Young Adult: pentru cititori de 16 ani și peste. Poate include înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.</string>
+    <string name="reading__storyPage__ratingTip__18_plus">Adulți: pentru cititori de 18 ani și peste. Poate include sex explicit între adulți, violență explicită și genul Erotica, care setează mereu Adulți.</string>
     <string name="reading__storyPage__chapterRead">Citit</string>
     <!-- %1 = percent -->
     <string name="reading__storyPage__placePercent">%1$s%</string>

@@ -168,7 +168,7 @@ test('a sketch kept on the home page is a draft in the new account on another de
     await expect(second.getByText('The home page draft becomes chapter 1.')).toBeVisible();
     await startNewStory(second, { title: 'Weather' });
     await goToNewStoryStep(second, 'Labels, rating and AI');
-    await second.getByRole('radio', { name: 'All ages', exact: true }).click();
+    await second.getByRole('radio', { name: 'Everyone', exact: true }).click();
     await second.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await second.getByRole('button', { name: 'Create and write chapter one' }).click();
     await expect(second).toHaveURL(/\/write\/s\/[a-z0-9-]+\/c\/[a-z0-9]{8}$/);

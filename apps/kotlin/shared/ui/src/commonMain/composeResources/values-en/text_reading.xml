@@ -106,10 +106,10 @@
     <string name="reading__storyPage__factsLabel">About this story</string>
     <!-- %1 = rating -->
     <string name="reading__storyPage__ratingTipLabel">What %1$s means</string>
-    <string name="reading__storyPage__ratingTip__all_ages">All ages: anyone can read it.</string>
-    <string name="reading__storyPage__ratingTip__13_plus">13+: peril and strong feelings, no explicit scenes.</string>
-    <string name="reading__storyPage__ratingTip__16_plus">16+: stronger themes, explained in the content note.</string>
-    <string name="reading__storyPage__ratingTip__18_plus">18+: adults only. Hidden from anyone under 18.</string>
+    <string name="reading__storyPage__ratingTip__all_ages">Everyone: for anyone old enough to join, and fine for class. Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.</string>
+    <string name="reading__storyPage__ratingTip__13_plus">Everyone: for anyone old enough to join, and fine for class. Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.</string>
+    <string name="reading__storyPage__ratingTip__16_plus">Young Adult: for readers of 16 and over. Can include strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.</string>
+    <string name="reading__storyPage__ratingTip__18_plus">Adult: for readers of 18 and over. Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult.</string>
     <string name="reading__storyPage__chapterRead">Read</string>
     <!-- %1 = percent -->
     <string name="reading__storyPage__placePercent">%1$s%</string>

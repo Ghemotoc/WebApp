@@ -141,7 +141,7 @@
       "long": "10 capitole sau mai multe"
     },
     "leaveOut": "Lasă deoparte",
-    "leaveOutHint": "Ascunde poveștile 16+ și 18+ clasificate pentru aceste motive.",
+    "leaveOutHint": "Ascunde poveștile clasificate Young Adult sau Adulți din aceste motive.",
     "leavingOut_one": "Fără {{count}} etichetă",
     "leavingOut_few": "Fără {{count}} etichete",
     "leavingOut_other": "Fără {{count}} de etichete",

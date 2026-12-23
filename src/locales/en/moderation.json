@@ -526,8 +526,8 @@
   "pictures": {
     "documentTitle": "Pictures to check · {{productName}}",
     "heading": "Pictures to check",
-    "intro": "Every picture in an All ages or 13+ story, and every picture from someone under 16, waits here after the automatic check. Nobody else sees it until you decide.",
-    "guidance": "Approve any picture that fits the story’s rating: drawings, illustrations, vectors and photos of places and things. Reject a picture that shows a real person or a celebrity. Sexual pictures are allowed only as drawings in 18+ stories. If a character could look under 18, press Reject.",
+    "intro": "Every picture in a story rated Everyone, and every picture from someone under 16, waits here after the automatic check. Nobody else sees it until you decide.",
+    "guidance": "Approve any picture that fits the story’s rating: drawings, illustrations, vectors and photos of places and things. Reject a picture that shows a real person or a celebrity. Sexual pictures are allowed only as drawings in Adult stories. If a character could look under 18, press Reject.",
     "notAllowed": "Only staff with picture review permission can check pictures. An owner or admin grants it in Staff › Roles.",
     "loading": "Loading the pictures…",
     "none": "No pictures are waiting.",
@@ -542,16 +542,16 @@
     "raise": "Approve and raise the rating",
     "raiseQuestion": "What does the picture show?",
     "raiseChoices": {
-      "18_plus": "Nudity, erotic or explicit drawn content of adults: the story becomes 18+",
-      "16_plus": "Suggestive, no nudity: the story becomes at least 16+"
+      "18_plus": "Nudity, erotic or explicit drawn content of adults: the story becomes Adult",
+      "16_plus": "Suggestive, no nudity: the story becomes at least Young Adult"
     },
     "raiseSubmit": "Approve and raise",
     "raiseMessage": "A picture in your story needs a higher rating, so we raised the story to {{rating}}. Ratings only go up when staff change them.",
     "ratings": {
-      "all_ages": "All ages",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Everyone",
+      "13_plus": "Everyone",
+      "16_plus": "Young Adult",
+      "18_plus": "Adult"
     },
     "reject": "Reject",
     "rejectQuestion": "What does this image show?",

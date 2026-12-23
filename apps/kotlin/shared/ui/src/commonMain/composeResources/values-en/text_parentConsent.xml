@@ -57,7 +57,7 @@
     <string name="parentConsent__parent__protectHeading">How we protect under-18s</string>
     <string name="parentConsent__parent__protectMessages">Adults can never message anyone under 16. At 16 or 17, adult messages stay off unless the member turns them on.</string>
     <string name="parentConsent__parent__protectReports">They can block and report anyone. A person reads every report.</string>
-    <string name="parentConsent__parent__protectRatings">Stories are rated All ages, 13+, 16+ or 18+. Your child sees only stories rated for their age.</string>
+    <string name="parentConsent__parent__protectRatings">Stories are rated Everyone, Young Adult (16 and over) or Adult (18 and over). Your child sees only stories rated for their age.</string>
     <string name="parentConsent__parent__protectAds">Any ads match the page, the same for everyone, never using your child’s profile.</string>
     <string name="parentConsent__parent__legalIntro">Read these before answering.</string>
     <!-- %1 = version -->

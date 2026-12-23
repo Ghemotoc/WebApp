@@ -1135,10 +1135,10 @@
       "completed": "Terminată"
     },
     "rating": {
-      "all_ages": "Toate vârstele",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Pentru toți",
+      "13_plus": "Pentru toți",
+      "16_plus": "Young Adult",
+      "18_plus": "Adulți"
     },
     "bookNumber": "Cartea {{number}}",
     "chapters_one": "{{count}} capitol",
@@ -1249,10 +1249,10 @@
       "factsLabel": "Despre serie",
       "ratingTipLabel": "Ce înseamnă {{rating}}",
       "ratingTip": {
-        "all_ages": "Toate vârstele: o poate citi oricine.",
-        "13_plus": "13+: cititori de la 13 ani. Pericol și emoții puternice, nimic explicit.",
-        "16_plus": "16+: cititori de la 16 ani. Teme mai grele, explicate în nota despre conținut.",
-        "18_plus": "18+: doar adulți. Ascunsă de oricine are sub 18 ani."
+        "all_ages": "Pentru toți: pentru oricine are vârsta de înscriere; potrivită pentru clasă. Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.",
+        "13_plus": "Pentru toți: pentru oricine are vârsta de înscriere; potrivită pentru clasă. Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.",
+        "16_plus": "Young Adult: pentru cititori de 16 ani și peste. Poate include înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.",
+        "18_plus": "Adulți: pentru cititori de 18 ani și peste. Poate include sex explicit între adulți, violență explicită și genul Erotica, care setează mereu Adulți."
       },
       "startReading": "Începe să citești",
       "startBook": "Începe cartea {{book}}",

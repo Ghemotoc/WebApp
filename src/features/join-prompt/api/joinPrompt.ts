@@ -5,7 +5,7 @@
  *
  * Who calls it: components/JoinPromptDialog.tsx, as the dialog opens.
  * What it calls next: join_prompt_now() in …_newlook_a19_join_prompt.sql, which picks the covers
- * from classics and staff picks rated All ages by writers aged 18 or over, never a story hidden
+ * from classics and staff picks saved as all_ages by writers aged 18 or over, never a story hidden
  * in the visitor's country. The answer holds nothing private: a visitor reads it signed out.
  */
 import { z } from 'zod';

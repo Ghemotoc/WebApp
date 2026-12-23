@@ -156,7 +156,7 @@
     <string name="discovery__seeAll__lengths__short">Under 10 chapters</string>
     <string name="discovery__seeAll__lengths__long">10 chapters or more</string>
     <string name="discovery__seeAll__leaveOut">Leave out</string>
-    <string name="discovery__seeAll__leaveOutHint">Hides 16+ and 18+ stories rated for these reasons.</string>
+    <string name="discovery__seeAll__leaveOutHint">Hides Young Adult and Adult stories rated for these reasons.</string>
     <string name="discovery__seeAll__ratingSentence">Ratings above the reader’s age never show.</string>
     <string name="discovery__seeAll__otherLists">Other lists</string>
     <string name="discovery__seeAll__sideLabel">More lists</string>

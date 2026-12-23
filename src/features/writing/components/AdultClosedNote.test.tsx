@@ -26,11 +26,11 @@ function noteFor(ageBand: AgeBand | null, story: Pick<MyStory, 'rating' | 'visib
 }
 
 describe('AdultClosedNote', () => {
-  it('a writer of 17 with a private 18+ story reads why nobody else sees it', () => {
+  it('a writer of 17 with a private Adult story reads why nobody else sees it', () => {
     expect(noteFor('16_to_17', { rating: '18_plus', visibility: 'private' })).toBeInTheDocument();
   });
 
-  it('an adult with a private 18+ story sees no note', () => {
+  it('an adult with a private Adult story sees no note', () => {
     expect(noteFor('18_plus', { rating: '18_plus', visibility: 'private' })).toBeNull();
   });
 

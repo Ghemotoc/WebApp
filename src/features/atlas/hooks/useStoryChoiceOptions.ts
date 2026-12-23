@@ -6,20 +6,21 @@
  * Story settings (S1-E3-01 and S1-E3-06), so both sides offer the same choices.
  * Who calls it: StoryDetailsSection (the Marketing page no longer asks for them: user stories
  * bundle 6, story 6.13, board E32). What it calls: useStoryCategories
- * for the categories; storyRatings for the ratings.
+ * for the categories; ratingChoicesFor() for the ratings.
  */
 import { useTranslation } from 'react-i18next';
 
 import type { SelectOption } from '@/components/ui/Select';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
-import { storyRatings } from '@/schemas/story';
+import { ratingChoicesFor, type StoryRating } from '@/schemas/story';
 
 /**
  * Builds the two lists.
  *
+ * @param storedRating - the rating the field holds now, or null
  * @returns genreOptions (empty until the categories load) and audienceOptions
  */
-export function useStoryChoiceOptions(): {
+export function useStoryChoiceOptions(storedRating: StoryRating | null): {
   genreOptions: SelectOption[];
   audienceOptions: SelectOption[];
 } {
@@ -30,8 +31,8 @@ export function useStoryChoiceOptions(): {
     value: category.slug,
     label: tWriting(`categories.${category.slug}`, { defaultValue: category.slug }),
   }));
-  // The four ratings, worded as in Story settings.
-  const audienceOptions = storyRatings.map((rating) => ({
+  // The three ratings (S1-E3-15), worded as in Story settings.
+  const audienceOptions = ratingChoicesFor(storedRating).map((rating) => ({
     value: rating,
     label: tWriting(`rating.${rating}`),
   }));

@@ -11,8 +11,8 @@
     "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join free.",
     "appsNote": "{{productName}} is on the web for now. Desktop and phone apps come later.",
     "noPreviewTitle": "No preview for this story",
-    "noPreviewBody_16_plus": "Rated 16+. Visitors not logged in see the details, not the text.",
-    "noPreviewBody_18_plus": "Rated 18+. Visitors not logged in see the details, not the text.",
+    "noPreviewBody_16_plus": "Rated Young Adult. Visitors not logged in see the details, not the text.",
+    "noPreviewBody_18_plus": "Rated Adult. Visitors not logged in see the details, not the text.",
     "noPreviewLogIn": "Log in to see if you can read it"
   },
   "linkPreview": {

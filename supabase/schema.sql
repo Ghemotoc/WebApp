@@ -6867,7 +6867,9 @@ begin
     where (admin_featured_candidates.category_slug is null
            or candidate_rows.category_slug = admin_featured_candidates.category_slug)
       and (admin_featured_candidates.rating is null
-           or candidate_rows.rating = admin_featured_candidates.rating)
+           or candidate_rows.rating = admin_featured_candidates.rating
+           -- Everyone is two stored ratings: asking for either finds both (S1-E3-15).
+           or (admin_featured_candidates.rating <= '13_plus' and candidate_rows.rating <= '13_plus'))
       and (view <> 'rising' or coalesce(candidate_rows.rank_change, 0) > 0)
       and (view <> 'new_writers' or candidate_rows.is_new_writer)
       and (view <> 'promising'
@@ -12513,7 +12515,9 @@ begin
       and (story_status is null or public.admin_story_status(stories) = story_status)
       and (admin_search_stories.category_slug is null or categories.slug = admin_search_stories.category_slug)
       and (admin_search_stories.language_code is null or stories.language_code = admin_search_stories.language_code)
-      and (wanted_rating is null or stories.rating = wanted_rating)
+      -- Everyone is two stored ratings, all_ages and 13_plus: asking for either finds both (S1-E3-15).
+      and (wanted_rating is null or stories.rating = wanted_rating
+           or (wanted_rating <= '13_plus' and stories.rating <= '13_plus'))
       and (not only_open_reports
            or (public.admin_story_report_counts(stories.id) ->> 'open')::integer > 0)
       and (not only_minor_writers or public.admin_story_owner_is_minor(stories.user_id))

@@ -5,7 +5,7 @@
  *
  * Who calls it: hooks/useAboutCoverWall.ts, as the About us page opens.
  * What it calls next: about_cover_wall() in …about3_about_us_rebuild.sql, which picks up to 18
- * stories rated All ages: members' stories by writers aged 18 or over first, then classics, never
+ * stories saved as all_ages: members' stories by writers aged 18 or over first, then classics, never
  * one hidden in the visitor's country or held back by moderation. The answer holds nothing
  * private: a visitor reads it signed out.
  */

@@ -97,7 +97,7 @@
     <string name="editor__publish__problems__notActive">Contul nu poate publica încă.</string>
     <string name="editor__publish__problems__originalNotPublished">Publică mai întâi capitolul original.</string>
     <string name="editor__publish__problems__notLast">Un capitol de după e publicat sau programat, deci acesta nu poate fi ultimul.</string>
-    <string name="editor__publish__problems__adultNeeds18">18+ este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o face 18+, apoi alege o clasificare mai mică.</string>
+    <string name="editor__publish__problems__adultNeeds18">Clasificarea Adulți este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o cere, apoi alege o clasificare mai mică.</string>
     <string name="editor__publish__problems__failed">Nu am putut face asta. Încearcă din nou.</string>
     <string name="editor__publish__webReadingNote">Cititorii conectați îl citesc în browser până apar aplicațiile. Copierea e mai grea; capturile de ecran merg.</string>
     <string name="editor__publish__lastSwitch">Acesta e ultimul capitol</string>

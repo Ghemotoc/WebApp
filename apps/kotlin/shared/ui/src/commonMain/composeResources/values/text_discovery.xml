@@ -156,7 +156,7 @@
     <string name="discovery__seeAll__lengths__short">Sub 10 capitole</string>
     <string name="discovery__seeAll__lengths__long">10 capitole sau mai multe</string>
     <string name="discovery__seeAll__leaveOut">Lasă deoparte</string>
-    <string name="discovery__seeAll__leaveOutHint">Ascunde poveștile 16+ și 18+ clasificate pentru aceste motive.</string>
+    <string name="discovery__seeAll__leaveOutHint">Ascunde poveștile clasificate Young Adult sau Adulți din aceste motive.</string>
     <string name="discovery__seeAll__ratingSentence">Clasificările peste vârsta cititorului nu apar niciodată.</string>
     <string name="discovery__seeAll__otherLists">Alte liste</string>
     <string name="discovery__seeAll__sideLabel">Mai multe liste</string>

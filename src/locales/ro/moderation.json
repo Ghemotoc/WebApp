@@ -526,8 +526,8 @@
   "pictures": {
     "documentTitle": "Imagini de verificat · {{productName}}",
     "heading": "Imagini de verificat",
-    "intro": "Fiecare imagine dintr-o poveste pentru toate vârstele sau 13+ și fiecare imagine de la cineva sub 16 ani așteaptă aici după verificarea automată. Nimeni altcineva nu o vede până nu decizi.",
-    "guidance": "Aprobă orice imagine potrivită pentru ratingul poveștii: desene, ilustrații, grafică vectorială și fotografii cu locuri și obiecte. Respinge o imagine care arată o persoană reală sau o vedetă. Imaginile sexuale sunt permise doar ca desene, în poveștile 18+. Dacă un personaj ar putea părea sub 18 ani, apasă Respinge.",
+    "intro": "Fiecare imagine dintr-o poveste clasificată Pentru toți și fiecare imagine de la cineva sub 16 ani așteaptă aici după verificarea automată. Nimeni altcineva nu o vede până nu decizi.",
+    "guidance": "Aprobă orice imagine potrivită pentru ratingul poveștii: desene, ilustrații, grafică vectorială și fotografii cu locuri și obiecte. Respinge o imagine care arată o persoană reală sau o vedetă. Imaginile sexuale sunt permise doar ca desene, în poveștile clasificate Adulți. Dacă un personaj ar putea părea sub 18 ani, apasă Respinge.",
     "notAllowed": "Doar cei cu permisiunea de verificare a imaginilor pot verifica imagini. Un proprietar sau administrator o acordă în Echipă › Roluri.",
     "loading": "Se încarcă imaginile…",
     "none": "Nicio imagine nu așteaptă.",
@@ -542,16 +542,16 @@
     "raise": "Aprobă și crește ratingul",
     "raiseQuestion": "Ce arată imaginea?",
     "raiseChoices": {
-      "18_plus": "Nuditate, conținut erotic sau explicit desenat, cu adulți: povestea devine 18+",
-      "16_plus": "Sugestiv, fără nuditate: povestea devine cel puțin 16+"
+      "18_plus": "Nuditate, conținut erotic sau explicit desenat, cu adulți: povestea primește clasificarea Adulți",
+      "16_plus": "Sugestiv, fără nuditate: povestea primește cel puțin clasificarea Young Adult"
     },
     "raiseSubmit": "Aprobă și crește",
     "raiseMessage": "O imagine din povestea ta cere un rating mai mare, așa că am crescut povestea la {{rating}}. Când echipa schimbă ratingul, el doar crește.",
     "ratings": {
-      "all_ages": "Toate vârstele",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Pentru toți",
+      "13_plus": "Pentru toți",
+      "16_plus": "Young Adult",
+      "18_plus": "Adulți"
     },
     "reject": "Respinge",
     "rejectQuestion": "Ce arată imaginea?",
