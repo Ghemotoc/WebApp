@@ -6,7 +6,8 @@
  *
  * Who shows it: the router, inside StaffLayout; the list links here. The database refuses anyone
  * but owner, admin and support (admin_data_request()), and the page says so.
- * What it calls: useStaffDataRequest → api/dataRequests.ts. Plain components, no doodles.
+ * What it calls: useStaffDataRequest → api/dataRequests.ts, and for a banned person's deletion
+ * useBannedDeletion → api/bannedDeletion.ts (S1-E13-11). Plain components, no doodles.
  */
 import { Link, useParams } from 'react-router';
 
@@ -14,9 +15,11 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
 import type { DataRequest, DataRequestDetail } from '../../api/dataRequests';
+import { useBannedDeletion } from '../../hooks/useBannedDeletion';
 import { useStaffDataRequest } from '../../hooks/useStaffDataRequests';
 import { useDataRequestsTranslation } from '../../registerDataRequestsTranslations';
 
+import { DataRequestBannedDeletion } from './DataRequestBannedDeletion';
 import { DataRequestCloseForm } from './DataRequestCloseForm';
 import { DataRequestCopyPanel } from './DataRequestCopyPanel';
 import { DataRequestDetails } from './DataRequestDetails';
@@ -38,20 +41,34 @@ function asksForACopy(request: DataRequest): boolean {
   return request.requestType === 'copy' || request.requestType === 'move';
 }
 
+/** What the panels of an open request need. */
+interface OpenRequestActionsProps {
+  one: OneRequest;
+  request: DataRequestDetail;
+  /** The deletion a banned person asked for; empty for every other request (S1-E13-11). */
+  banned: ReturnType<typeof useBannedDeletion>;
+}
+
 /**
- * The panels for an open request: the identity check, the copy, more time and closing.
+ * The panels for an open request: the identity check, the copy or a banned person's deletion, more
+ * time and closing.
  *
  * @returns the panels
  */
-function OpenRequestActions({ one, request }: { one: OneRequest; request: DataRequestDetail }) {
+function OpenRequestActions({ one, request, banned }: OpenRequestActionsProps) {
+  // A banned person can't log in to confirm, so their own letter is the check (S1-E13-11). A parent
+  // still answers by email.
+  const needsIdentityPanel = request.goesToParent || banned.deletion === null;
   return (
     <>
-      <DataRequestIdentityPanel
-        request={request}
-        isActing={one.isActing}
-        onAsk={() => void one.act({ kind: 'ask' }).catch(errorShownByHook)}
-        onAskParent={() => void one.act({ kind: 'askParent' }).catch(errorShownByHook)}
-      />
+      {needsIdentityPanel && !banned.isLoading && (
+        <DataRequestIdentityPanel
+          request={request}
+          isActing={one.isActing}
+          onAsk={() => void one.act({ kind: 'ask' }).catch(errorShownByHook)}
+          onAskParent={() => void one.act({ kind: 'askParent' }).catch(errorShownByHook)}
+        />
+      )}
       {asksForACopy(request) && <DataRequestCopyPanel request={request} />}
       <DataRequestExtendForm
         request={request}
@@ -67,12 +84,28 @@ function OpenRequestActions({ one, request }: { one: OneRequest; request: DataRe
 }
 
 /**
+ * A closed request: that it can't be changed, and the copy's files while they last.
+ *
+ * @returns the note and the files
+ */
+function ClosedRequest({ request }: { request: DataRequestDetail }) {
+  const { t } = useDataRequestsTranslation();
+  return (
+    <>
+      <p className="m-0 text-ink-muted">{t('page.closedNote')}</p>
+      {asksForACopy(request) && <DataRequestCopyPanel request={request} />}
+    </>
+  );
+}
+
+/**
  * The request and its panels, or why it can't be shown.
  *
  * @returns the page's body
  */
 function RequestBody({ one }: { one: OneRequest }) {
   const { t } = useDataRequestsTranslation();
+  const banned = useBannedDeletion(one.request?.id ?? '', one.request?.requestType === 'delete');
   if (one.loadFailure === 'not_allowed') {
     return <p className="m-0 text-ink-muted">{t('staff.notAllowed')}</p>;
   }
@@ -90,13 +123,12 @@ function RequestBody({ one }: { one: OneRequest }) {
       <DataRequestSection id="data-request-details" heading={t('page.detailsHeading')}>
         <DataRequestDetails request={request} />
       </DataRequestSection>
+      {/* Also on a closed request: a planned deletion can still be stopped. */}
+      <DataRequestBannedDeletion state={banned} />
       {request.isOpen ? (
-        <OpenRequestActions one={one} request={request} />
+        <OpenRequestActions one={one} request={request} banned={banned} />
       ) : (
-        <>
-          <p className="m-0 text-ink-muted">{t('page.closedNote')}</p>
-          {asksForACopy(request) && <DataRequestCopyPanel request={request} />}
-        </>
+        <ClosedRequest request={request} />
       )}
     </>
   );

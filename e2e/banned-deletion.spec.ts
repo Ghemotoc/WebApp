@@ -1,0 +1,150 @@
+/**
+ * A banned person asks for deletion, in a real browser (S1-E13-11; Laura, LEGAL, and Vera, PRIVACY,
+ * 23 Dec 2026; GDPR art. 17).
+ *
+ * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase with Mailpit started first).
+ * Local pg_cron never calls out, so the test wakes the email worker and the nightly job itself.
+ * What it proves:
+ * - support plan the deletion on the request's page with a note; the person's letter names the day and
+ *   holds the link to the copy;
+ * - support can let it happen the next night only after the copy was opened; then the job deletes the
+ *   story and the profile, and the page says so;
+ * - the ban still works: nobody can sign up again with the same address;
+ * - the request's page passes axe and doesn't scroll sideways at every width.
+ * Test data: one throwaway account per run with one story. The switch is off again afterwards.
+ */
+import { type APIRequestContext, type Browser } from '@playwright/test';
+
+import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { runSql } from './support/database';
+import { waitForEmail } from './support/mailpit';
+import { signInPersona, useSessionInBrowser } from './support/personas';
+import { createTestAccount } from './support/testAccounts';
+import { expect, test } from './support/test';
+
+const workerKey = 'local-only-email-worker-key-not-for-staging';
+const supportId = '00000000-0000-4000-8000-000000000011';
+const run = String(Date.now() % 100_000_000).padStart(8, '0');
+const email = `banned-deletion-${run}@example.com`;
+const handle = `del_${run}`;
+const storySlug = `banned-deletion-${run}`;
+const requestId = `00000000-0000-4000-9e24-0000${run}`;
+
+/** The throwaway account's user ID, read before the deletion replaces its address. */
+let userId = '';
+
+/** Turns the switch on or off. */
+function setSwitch(isOn: boolean) {
+  runSql(
+    `update public.feature_flags set is_enabled = ${isOn} where key = 'banned_account_rights';`,
+  );
+}
+
+/** Wakes the email worker, as pg_cron does every five minutes on the live site. */
+async function sendEmails(request: APIRequestContext) {
+  const answer = await request.post('/api/notification-emails', {
+    headers: { Authorization: `Bearer ${workerKey}` },
+  });
+  expect(answer.ok()).toBe(true);
+}
+
+/** Bans the account as a moderator, and logs the request that came by email. */
+async function banAndAsk() {
+  const { client } = await signInPersona('moderator');
+  const { error } = await client.rpc('admin_apply_sanction', {
+    target_user_id: userId,
+    wanted_kind: 'ban',
+    note_text: 'e2e banned deletion',
+    message_to_person: 'The account broke the rules many times.',
+  });
+  expect(error).toBeNull();
+  runSql(`insert into public.data_requests (id, user_id, request_type, channel, received_on, due_on,
+      identity, note, created_by_user_id, handled_by_user_id)
+    values ('${requestId}', '${userId}', 'delete', 'email', current_date,
+      (current_date + interval '1 month')::date, 'not_asked', 'e2e banned deletion', '${supportId}',
+      '${supportId}');`);
+}
+
+/** Opens the request's page as support, in English. */
+async function openRequest(browser: Browser) {
+  runSql(`update public.profiles set locale = 'en' where handle = 'support';`);
+  const context = await browser.newContext();
+  await useSessionInBrowser(context, (await signInPersona('support')).session);
+  await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+  const page = await context.newPage();
+  await page.goto(`/staff/data-requests/${requestId}`);
+  return page;
+}
+
+test.describe('The deletion a banned person asks for (S1-E13-11)', () => {
+  test.describe.configure({ mode: 'serial' });
+  test.beforeAll(async () => {
+    setSwitch(true);
+    createTestAccount(email, 'Banned-Deletion-2026!', handle);
+    userId = runSql(`select id from auth.users where email = '${email}'`).trim();
+    runSql(`insert into public.stories (user_id, slug, title, language_code, category_id,
+        completion_status, rating)
+      values ('${userId}', '${storySlug}', 'The Harbor', 'en',
+        (select id from public.categories where slug = 'fiction'), 'ongoing', 'all_ages');`);
+    await banAndAsk();
+  });
+  test.afterAll(() => {
+    setSwitch(false);
+    // The account stays banned: the staff log names it, and its rows can never be deleted.
+    runSql(`delete from public.stories where slug = '${storySlug}';
+      update public.profiles set locale = 'ro' where handle = 'support';`);
+  });
+
+  for (const view of everyView([`/staff/data-requests/${requestId}`])) {
+    test(`axe: a banned person's request at ${view.width} px, ${view.theme}, ${view.language}`, async ({
+      page,
+    }) => {
+      runSql(`update public.profiles set locale = '${view.language}' where handle = 'support';`);
+      await useSessionInBrowser(page.context(), (await signInPersona('support')).session);
+      await checkScreen(page, view);
+    });
+  }
+
+  test('support plan it, the letter names the day, and the content goes once the copy is safe', async ({
+    browser,
+    request,
+  }) => {
+    test.setTimeout(90_000);
+    // Step 1: support plan it. There is no "Ask them to confirm", because the person can't log in.
+    await sendEmails(request);
+    const staff = await openRequest(browser);
+    const panel = staff.getByRole('region', { name: 'Deletion of a banned account' });
+    await expect(panel).toBeVisible();
+    await expect(staff.getByRole('button', { name: 'Ask them to confirm' })).toHaveCount(0);
+    await panel.getByRole('button', { name: 'Plan the deletion' }).click();
+    await panel.getByLabel('What was checked').fill('Wrote from the address of the account.');
+    await panel.getByRole('button', { name: 'Plan it and send the letter' }).click();
+    await expect(panel.getByText('Deletion on')).toBeVisible();
+    await expect(panel.getByRole('button', { name: 'Delete tonight' })).toHaveCount(0);
+    // Step 2: the letter names the day and holds the copy.
+    await sendEmails(request);
+    const letter = await waitForEmail(email, 15_000, 'deleted');
+    expect(letter.Subject).toMatch(/^The data in the account will be deleted on \d+ \w+ \d{4}$/);
+    expect(letter.Text).toMatch(/\/account-copy#[A-Za-z0-9_-]+/);
+    expect(letter.Text).toContain('data protection authority');
+    // Step 3: the copy was opened and its hour is over, and the person writes that it is safe.
+    runSql(`update public.banned_account_copy_links set opened_at = now() - interval '2 hours'
+      where user_id = '${userId}';`);
+    await staff.reload();
+    await panel.getByRole('button', { name: 'Delete tonight' }).click();
+    await panel.getByLabel('How the person said that the copy is safe').fill('Replied by email.');
+    await panel.getByRole('button', { name: 'Delete tonight' }).click();
+    await expect(panel.getByRole('button', { name: 'Delete tonight' })).toBeVisible();
+    // Step 4: the nightly job.
+    runSql(`update public.account_deletions set requested_at = now() - interval '1 hour',
+        delete_after = now() - interval '1 minute' where user_id = '${userId}';
+      select public.delete_banned_accounts();`);
+    await staff.reload();
+    await expect(panel.getByText(/^Deleted\. Only the ban/)).toBeVisible();
+    expect(runSql(`select count(*) from public.stories where slug = '${storySlug}'`).trim()).toBe(
+      '0',
+    );
+    // Step 5: the ban still refuses the address.
+    expect(runSql(`select public.is_email_banned('${email}')`).trim()).toBe('t');
+  });
+});

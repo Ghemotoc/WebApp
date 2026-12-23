@@ -272,5 +272,65 @@
     "expired": "Fișierele nu mai sunt: rămân șapte zile. Mai ai nevoie de ele? Scrie-ne.",
     "questions": "Întrebări?",
     "contactUs": "Scrie-ne"
+  },
+  "deletion": {
+    "heading": "Ștergerea unui cont interzis",
+    "intro": "Scrisoarea pleacă doar la adresa contului, cu un link către o copie a datelor. Aceasta e verificarea identității, pentru că persoana nu se poate conecta. Conținutul se șterge în ziua din scrisoare. Interdicția, cazul ei și adresa de email amestecată rămân.",
+    "loadFailed": "Ștergerea nu s-a putut încărca. Reîncarcă pagina.",
+    "notYet": "Încă nu",
+    "rows": {
+      "day": "Ștergere pe",
+      "letterSent": "Scrisoare trimisă",
+      "copyOpened": "Copie deschisă",
+      "contentDeleted": "Conținut șters"
+    },
+    "checks": {
+      "case_open": "Un caz despre o imagine sexuală cu un copil e deschis. Decide întâi cazul.",
+      "child_image": "Contul are un caz despre o imagine sexuală cu un copil. Verifică pe pagina contului dacă lista elementelor care lipsesc din copie e completă și dacă scrisoarea nu avertizează pe nimeni.",
+      "email_not_confirmed": "Adresa de email nu a fost confirmată niciodată. Cererea trebuie să vină de la această adresă. Dacă a venit de la alta, nu programa ștergerea.",
+      "safeguarding": "Alt membru al echipei se ocupă de această ștergere."
+    },
+    "waitsHeading": "Se păstrează deocamdată",
+    "waits": {
+      "appeal": "O contestație e deschisă. Conținutul la care se referă rămâne până la decizie.",
+      "case": "Un caz e deschis. Conținutul la care se referă rămâne până la decizie.",
+      "order": "Ordinul unei autorități păstrează un element.",
+      "notice": "O sesizare către autorități nu a plecat încă, deci adresa de email a contului rămâne.",
+      "evidence": "Se păstrează dovezi pentru poliție, deci adresa de email a contului rămâne cu ele.",
+      "email": "Un email către această persoană e pe drum. Ștergerea îl așteaptă.",
+      "safeguarding": "Alt membru al echipei vede ce se păstrează."
+    },
+    "actions": {
+      "plan": "Programează ștergerea",
+      "stop": "Oprește ștergerea",
+      "hurry": "Șterge la noapte"
+    },
+    "notes": {
+      "plan": "Ce s-a verificat",
+      "stop": "De ce se oprește ștergerea",
+      "hurry": "Cum a spus persoana că are copia"
+    },
+    "confirm": {
+      "plan": "Programează și trimite scrisoarea",
+      "stop": "Oprește ștergerea",
+      "hurry": "Șterge la noapte"
+    },
+    "done": "Șters. Au rămas doar interdicția, cazul ei, adresa de email amestecată și înregistrările cu termenul lor.",
+    "failures": {
+      "note": "Scrie o notă pentru jurnalul echipei.",
+      "not_banned": "Contul nu mai e interzis, deci persoana îl poate șterge din Setări.",
+      "safeguarding": "Rolul acesta nu poate face asta.",
+      "case_open": "Decide întâi cazul deschis.",
+      "identity_denied": "Persoana spune că cererea nu e a sa.",
+      "identity_not_checked": "Așteaptă ca părintele sau tutorele să confirme cererea.",
+      "already_planned": "Ștergerea e deja programată.",
+      "not_planned": "Nicio ștergere nu e programată.",
+      "already_deleted": "Conținutul e deja șters.",
+      "copy_not_opened": "Copia nu a fost deschisă, deci ștergerea își așteaptă ziua.",
+      "request_closed": "Cererea e închisă și nu mai poate fi schimbată.",
+      "not_allowed": "Rolul acesta nu poate programa o ștergere.",
+      "unreachable": "Nu a mers. Încearcă din nou."
+    },
+    "keepOpen": "Lasă cererea deschisă până se șterge conținutul."
   }
 }

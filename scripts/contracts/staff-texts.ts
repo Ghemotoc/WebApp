@@ -33,6 +33,7 @@ export const staffKeyPaths: readonly string[] = [
   'common.maintenance.staffSignIn',
   'dataRequests.copy',
   'dataRequests.failures',
+  'dataRequests.deletion',
   'dataRequests.new',
   'dataRequests.page',
   'email.waitlistAlert',

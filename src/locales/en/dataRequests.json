@@ -272,5 +272,65 @@
     "expired": "Files gone: they last seven days. Still need them? Contact us.",
     "questions": "Questions?",
     "contactUs": "Contact us"
+  },
+  "deletion": {
+    "heading": "Deletion of a banned account",
+    "intro": "The letter goes only to the address of the account, with a link to a copy of the data. That is the identity check, because this person can’t log in. The content is deleted on the day in the letter. The ban, its case and the scrambled email address stay.",
+    "loadFailed": "Couldn’t load the deletion. Reload the page.",
+    "notYet": "Not yet",
+    "rows": {
+      "day": "Deletion on",
+      "letterSent": "Letter sent",
+      "copyOpened": "Copy opened",
+      "contentDeleted": "Content deleted"
+    },
+    "checks": {
+      "case_open": "A case about a sexual image of a child is open. Decide it first.",
+      "child_image": "This account has a case about a sexual image of a child. Check on the account page that the list of items left out of the copy is complete, and that the letter warns nobody.",
+      "email_not_confirmed": "The email address was never confirmed. The request must come from that address. If it came from another one, don’t plan the deletion.",
+      "safeguarding": "Another staff member handles this deletion."
+    },
+    "waitsHeading": "Kept for now",
+    "waits": {
+      "appeal": "An appeal is open. What it is about stays until the decision.",
+      "case": "A case is open. What it is about stays until the decision.",
+      "order": "An authority’s order keeps an item.",
+      "notice": "A notice to the authorities hasn’t left yet, so the email address of the account stays.",
+      "evidence": "Evidence for the police is kept, so the email address of the account stays with it.",
+      "email": "An email to this person is on its way. The deletion waits for it.",
+      "safeguarding": "Another staff member can see what is kept."
+    },
+    "actions": {
+      "plan": "Plan the deletion",
+      "stop": "Stop the deletion",
+      "hurry": "Delete tonight"
+    },
+    "notes": {
+      "plan": "What was checked",
+      "stop": "Why the deletion stops",
+      "hurry": "How the person said that the copy is safe"
+    },
+    "confirm": {
+      "plan": "Plan it and send the letter",
+      "stop": "Stop the deletion",
+      "hurry": "Delete tonight"
+    },
+    "done": "Deleted. Only the ban, its case, the scrambled email address and records with their own time limit are left.",
+    "failures": {
+      "note": "Write a note for the staff log.",
+      "not_banned": "This account isn’t banned any more, so the person can delete it in Settings.",
+      "safeguarding": "This role cannot do this.",
+      "case_open": "Decide the open case first.",
+      "identity_denied": "The person says this request wasn’t theirs.",
+      "identity_not_checked": "Wait for the parent or guardian to confirm the request.",
+      "already_planned": "The deletion is already planned.",
+      "not_planned": "No deletion is planned.",
+      "already_deleted": "The content is already deleted.",
+      "copy_not_opened": "The copy was never opened, so the deletion waits for its day.",
+      "request_closed": "This request is closed and can’t be changed.",
+      "not_allowed": "This role can’t plan a deletion.",
+      "unreachable": "That didn’t work. Try again."
+    },
+    "keepOpen": "Keep the request open until the content is deleted."
   }
 }

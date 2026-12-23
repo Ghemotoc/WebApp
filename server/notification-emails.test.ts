@@ -648,6 +648,86 @@ describe('the email about a closed account, with a copy of the data (S1-E13-10)'
   });
 });
 
+describe('the letter before the data of a banned account is deleted (S1-E13-11)', () => {
+  const nobody = { actors: [], actor_count: 0, story: null, chapter: null, comment_excerpt: null };
+  const deletion = {
+    delete_on: '2027-01-06',
+    reference: 'D-000042',
+    keep_years: 3,
+    waits: false,
+    keeps_evidence: false,
+    username: null,
+  };
+  const noItems: LeftOutItem[] = [];
+  const copy = { token: 'copy-token', days: 7, hours: 1, left_out: noItems };
+
+  /** Writes the letter and returns it. */
+  async function letter(
+    changes: Partial<EmailNotificationItem['account_deletion']>,
+    language: 'ro' | 'en',
+    hasCopy = true,
+  ) {
+    const item: EmailNotificationItem = {
+      ...nobody,
+      kind: 'account_deletion',
+      account_deletion: { ...deletion, ...changes },
+      ...(hasCopy ? { account_copy: copy } : {}),
+    };
+    const [email] = await sendOnce([
+      claimed({ language, delivery: 'required', unsubscribe_key: null, items: [item] }),
+    ]);
+    return email;
+  }
+
+  it('says what goes and when, what stays and why, and how to stop it, object or complain', async () => {
+    const email = await letter({}, 'en');
+    expect(email?.subject).toBe('The data in the account will be deleted on 6 January 2027');
+    for (const words of [
+      '(D-000042)',
+      'On 6 January 2027 we delete the stories, chapters, comments, forum posts, messages, pictures and profile',
+      'even if an appeal is won',
+      'https://site.test/account-copy#copy-token',
+      'for 3 years after the ban',
+      'Section 5 of the Privacy notice',
+      'stop the deletion',
+      'object to what we keep',
+      'right away',
+      'data protection authority',
+    ]) {
+      expect(email?.text).toContain(words);
+    }
+    // Nothing is open and there is no evidence, so neither is mentioned.
+    expect(email?.text).not.toContain('open case');
+    expect(email?.text).not.toContain('police');
+  });
+
+  it('says what waits for an open appeal and that the evidence stays, and never names the police', async () => {
+    const email = await letter({ waits: true, keeps_evidence: true, keep_years: 5 }, 'en');
+    expect(email?.text).toContain('kept until it ends');
+    expect(email?.text).toContain('evidence in this case');
+    expect(email?.text).not.toContain('police');
+    expect(email?.text).toContain('for 5 years');
+  });
+
+  it('is in Romanian for a Romanian account, and names no request when there was none', async () => {
+    const email = await letter({ reference: null }, 'ro');
+    expect(email?.subject).toBe('Datele din cont se șterg pe 6 ianuarie 2027');
+    expect(email?.text).toContain('Pe 6 ianuarie 2027 ștergem');
+    expect(email?.text).not.toContain('Am primit cererea');
+  });
+
+  it('goes to a parent with the username and without the copy or how to hurry it', async () => {
+    const email = await letter({ username: 'inkwolf', keep_years: null }, 'en', false);
+    expect(email?.text).toContain('The account “inkwolf”');
+    expect(email?.text).toContain('https://site.test/legal/privacy');
+    expect(email?.text).not.toContain('account-copy');
+    expect(email?.text).not.toContain('right away');
+    // No number of years: five would tell the parent about a child image case.
+    expect(email?.text).toContain('Section 5 of the Privacy notice says for how long');
+    expect(email?.text).not.toMatch(/\d+ years/);
+  });
+});
+
 describe('the one-click unsubscribe', () => {
   /** A fake database that knows one key. */
   function fakeKeys() {

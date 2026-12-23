@@ -46,6 +46,10 @@ import {
   accountCopyParagraphs,
   type AccountCopyLink,
 } from './notification-emails/account-copy';
+import {
+  accountDeletionParagraphs,
+  type AccountDeletion,
+} from './notification-emails/account-deletion';
 import { banReasonsParagraphs, type BanReasons } from './notification-emails/ban-reasons';
 import { emailBrandOf, statementTextOf, textOf } from './send-email';
 import { ACCOUNT_CLOSING_PATH } from '../src/lib/account-closing-path';
@@ -83,6 +87,7 @@ export interface EmailNotificationItem {
     | 'account_unused_month'
     | 'account_unused_closed'
     | 'account_copy'
+    | 'account_deletion'
     | 'new_message';
   actors: { handle: string; display_name: string }[];
   actor_count: number;
@@ -99,6 +104,8 @@ export interface EmailNotificationItem {
   ban_reasons?: BanReasons;
   /** On a ban, and in a letter of its own: the link to a copy of the data (S1-E13-10). */
   account_copy?: AccountCopyLink;
+  /** The planned deletion of a banned account, to the person or a parent (S1-E13-11). */
+  account_deletion?: AccountDeletion;
 }
 
 /** One claimed email, as email_worker_claim() answers it. */
@@ -155,6 +162,7 @@ const lineKeys: Record<EmailNotificationItem['kind'], string> = {
   account_unused_month: 'accountUnusedMonth',
   account_unused_closed: 'accountUnusedClosed',
   account_copy: 'accountCopyReady',
+  account_deletion: 'accountDeletionWhat',
   new_message: 'newMessage',
 };
 
@@ -177,6 +185,7 @@ const accountKinds = new Set<EmailNotificationItem['kind']>([
   'account_unused_month',
   'account_unused_closed',
   'account_copy',
+  'account_deletion',
 ]);
 
 /** The subject of each kind that is always sent (delivery 'required'), by its email.json key. */
@@ -381,6 +390,17 @@ function accountCopyOf(claimed: ClaimedEmail): AccountCopyLink | null {
 }
 
 /**
+ * The planned deletion, when the email is the letter about it (S1-E13-11).
+ *
+ * @returns the deletion, or null
+ */
+function accountDeletionOf(claimed: ClaimedEmail): AccountDeletion | null {
+  return (
+    claimed.items.find((item) => item.account_deletion !== undefined)?.account_deletion ?? null
+  );
+}
+
+/**
  * Whether an email is about a closed account: it holds the reasons, the data copy or both.
  *
  * @returns true for such an email
@@ -392,12 +412,18 @@ function isAboutClosedAccount(claimed: ClaimedEmail): boolean {
 }
 
 /**
- * One notification's paragraphs: its line, or for a closed account the reasons and the data copy.
+ * One notification's paragraphs: its line, or for a closed account the reasons, the data copy or the
+ * planned deletion.
  *
  * @returns one string for each paragraph
  */
 function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: string): string[] {
-  const { ban_reasons: reasons, account_copy: copy } = item;
+  const { ban_reasons: reasons, account_copy: copy, account_deletion: deletion } = item;
+  // The letter before a deletion has its own order: what goes, the copy, what stays (S1-E13-11).
+  if (deletion !== undefined) {
+    const date = dateInWords(deletion.delete_on, language);
+    return accountDeletionParagraphs(deletion, copy, read, date);
+  }
   if (reasons === undefined && copy === undefined) return [notificationLine(item, read, language)];
   const isDecision = item.kind === 'moderation_decision' || reasons !== undefined;
   return [
@@ -408,15 +434,31 @@ function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: str
 }
 
 /**
+ * The subject of an email about a closed account.
+ *
+ * @returns the subject, or null for every other email
+ */
+function closedAccountSubjectOf(claimed: ClaimedEmail, read: ReadText): string | null {
+  // The letter before a deletion (S1-E13-11) says the day, so it is seen in the inbox.
+  const deletion = accountDeletionOf(claimed);
+  if (deletion !== null) {
+    const date = dateInWords(deletion.delete_on, claimed.language);
+    return read('notificationEmails.subjectAccountDeletion', { date });
+  }
+  // A closed account with a copy of the data (S1-E13-10) says both in the subject.
+  if (accountCopyOf(claimed) !== null) return read('notificationEmails.subjectAccountCopy');
+  return isAboutClosedAccount(claimed) ? read('notificationEmails.subjectAccountClosed') : null;
+}
+
+/**
  * The subject: the line itself for one instant email, otherwise the digest's, or for an email that
  * is always sent, the subject of its kind (a decision, or a change to the ways to log in).
  *
  * @returns the subject
  */
 function subjectOf(claimed: ClaimedEmail, lines: string[], read: ReadText): string {
-  // A closed account with a copy of the data (S1-E13-10) says both in the subject.
-  if (accountCopyOf(claimed) !== null) return read('notificationEmails.subjectAccountCopy');
-  if (isAboutClosedAccount(claimed)) return read('notificationEmails.subjectAccountClosed');
+  const closedAccountSubject = closedAccountSubjectOf(claimed, read);
+  if (closedAccountSubject !== null) return closedAccountSubject;
   if (claimed.delivery === 'required') {
     const firstKind = claimed.items[0]?.kind ?? 'moderation_decision';
     const subjectKey = requiredSubjectKeys[firstKind] ?? 'subjectDecision';
@@ -465,7 +507,7 @@ function unusedAccountLinkOf(
 
 /**
  * The link in an email about a closed account (S1-E13-10): the page where the data copy is
- * downloaded, or without a copy the Terms, because every other page needs a sign-in.
+ * downloaded, or without a copy the Terms (the Privacy notice for a deletion), because every other page needs a sign-in.
  *
  * @returns the line and its link, or null for every other email
  */
@@ -476,6 +518,10 @@ function closedAccountLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLi
       path: 'notificationEmails.accountCopyOpen',
       link: accountCopyAddress(accountCopy, siteUrl),
     };
+  }
+  // A parent's letter about a deletion has no copy, so it opens the page that explains what is kept.
+  if (accountDeletionOf(claimed) !== null) {
+    return { path: 'notificationEmails.accountDeletionPrivacy', link: `${siteUrl}/legal/privacy` };
   }
   if (!isAboutClosedAccount(claimed)) return null;
   return { path: 'notificationEmails.accountClosedTerms', link: `${siteUrl}/legal/terms` };
