@@ -55,6 +55,7 @@ enum class LogInMessage {
  * Everything Log in shows.
  * @property isBusy true while an answer is awaited; the buttons rest meanwhile.
  * @property pausedMinutes minutes left of a pause, rounded up.
+ * @property messageRound goes up with each message, so the focus moves again for the same one.
  * @property canSendAgainAt when another email can be sent, or null when it can be now.
  */
 data class LogInState(
@@ -63,6 +64,7 @@ data class LogInState(
     val password: String = "",
     val code: String = "",
     val message: LogInMessage? = null,
+    val messageRound: Int = 0,
     val isBusy: Boolean = false,
     val pausedMinutes: Int = 0,
     val canSendAgainAt: Instant? = null,
@@ -181,7 +183,9 @@ class LogInFlow(
     private fun isWaiting(): Boolean = current.value.canSendAgainAt?.let { now() < it } ?: false
 
     /** Shows one message. */
-    private fun say(message: LogInMessage) = current.update { it.copy(message = message) }
+    private fun say(message: LogInMessage) = current.update {
+        it.copy(message = message, messageRound = it.messageRound + 1)
+    }
 
     /** Runs [work] with the buttons resting. */
     private fun whileBusy(work: suspend () -> Unit) {

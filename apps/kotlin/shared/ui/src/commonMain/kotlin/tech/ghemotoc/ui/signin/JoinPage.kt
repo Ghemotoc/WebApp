@@ -151,6 +151,7 @@ private fun AccountFields(state: JoinState, focus: JoinFocus, onChange: (JoinFie
         stringResource(Res.string.auth__signUp__email__label),
         state.form.email,
         { onChange(JoinField.Email, it) },
+        ContentType.NewUsername + ContentType.EmailAddress,
         Modifier.focusRequester(focus.of(JoinField.Email)),
         problem = problemWords(state, JoinField.Email),
     )
@@ -189,7 +190,6 @@ private fun UsernameField(state: JoinState, focus: JoinFocus, onChange: (JoinFie
                 keyboardType = KeyboardType.Ascii,
                 imeAction = ImeAction.Next,
             ),
-            autofill = ContentType.NewUsername,
         ),
         problem = answer?.let { usernameProblem(it) }?.let { stringResource(it) },
         hint = hint,

@@ -116,7 +116,8 @@ class SignUpRepositoryTest {
         assertEquals(DataResult.Success(UsernameAnswer.Taken), repository.checkUsername(" lia "))
         assertEquals("lia", calls.sentArgs.getValue("check_handle")!!.getValue("candidate").jsonPrimitive.content)
 
-        val newer = SignUpRepository(FakeAuthCalls(), DatabaseByName(mapOf("check_handle" to "\"new_word\"")), { SignUpConnection() }, { null })
+        val newerDatabase = DatabaseByName(mapOf("check_handle" to "\"new_word\""))
+        val newer = SignUpRepository(FakeAuthCalls(), newerDatabase, { SignUpConnection() }, { null })
         assertEquals(DataResult.Failure(DataProblem.Unknown), newer.checkUsername("lia"))
     }
 }

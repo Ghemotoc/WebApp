@@ -46,7 +46,7 @@ fun JoinOrLogIn(modifier: Modifier = Modifier) {
     }
 }
 
-/** The session saved from last time, checked once while the app is open. */
+/** The session saved from last time, checked once while the app is open (again after no answer). */
 internal class SavedSessionCheck {
     private var isDone = false
 
@@ -59,11 +59,16 @@ internal class SavedSessionCheck {
         if (isDone) return false
         // Step 1: wait until the phone has read what it saved. Nobody signed in: nothing to check,
         // and signing in later checks for itself.
-        isDone = true
         val saved = backend.session.signInState.first { it != SignInState.Checking }
-        if (saved != SignInState.SignedIn) return false
-        // Step 2: ask. Without an answer (a train, a tunnel) nothing changes.
-        return backend.signIn.checkAccess() == DataResult.Success(AppAccess.NotJoined)
+        if (saved != SignInState.SignedIn) {
+            isDone = true
+            return false
+        }
+        // Step 2: ask. Without an answer (a train, a tunnel) nothing changes, and the next time
+        // this tab opens asks again.
+        val access = backend.signIn.checkAccess()
+        isDone = access is DataResult.Success
+        return access == DataResult.Success(AppAccess.NotJoined)
     }
 }
 

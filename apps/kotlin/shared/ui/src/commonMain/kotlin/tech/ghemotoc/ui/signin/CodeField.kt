@@ -64,7 +64,14 @@ internal fun CodeField(label: String, code: String, onChange: (String) -> Unit, 
     LaunchedEffect(Unit) { focus.requestFocus() }
     if (LocalDensity.current.fontScale >= LARGE_TEXT) {
         val typing = FieldTyping(codeKeyboard, onDone, ContentType.SmsOtpCode)
-        LabelledField(label, code, onChange, fieldModifier = Modifier.focusRequester(focus), typing = typing, problem = problem)
+        LabelledField(
+            label,
+            code,
+            onChange,
+            fieldModifier = Modifier.focusRequester(focus),
+            typing = typing,
+            problem = problem,
+        )
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

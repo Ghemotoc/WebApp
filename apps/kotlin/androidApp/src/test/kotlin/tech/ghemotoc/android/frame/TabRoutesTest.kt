@@ -80,6 +80,9 @@ class PushedScreenTest {
         AppRoute.Chapter(storySlug = "the-salt-mine-choir", chapterCode = "c-2"),
         AppRoute.Writer(handle = "inkwolf"),
         AppRoute.Settings,
+        AppRoute.LogIn,
+        AppRoute.Join,
+        AppRoute.FinishJoining,
     )
 
     @Test
@@ -92,6 +95,7 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("poem/1"))
         assertNull(AppRoute.fromKey("chapter/only-one-part"))
         assertNull(AppRoute.fromKey("story/"))
+        assertNull(AppRoute.fromKey("join/now"))
         assertNull(AppRoute.fromKey(""))
     }
 

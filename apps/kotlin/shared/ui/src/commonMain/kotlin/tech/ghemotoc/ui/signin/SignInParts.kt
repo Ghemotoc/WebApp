@@ -64,12 +64,18 @@ internal fun PageText(text: String) {
     Text(text, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.body)
 }
 
-/** The email field, which the phone's password manager can fill in. */
+/**
+ * The email field.
+ *
+ * @param autofill what the phone's password manager fills in or saves here: the address is what
+ *   people log in with, so on Join free it is saved as the account's name.
+ */
 @Composable
 internal fun EmailField(
     label: String,
     value: String,
     onChange: (String) -> Unit,
+    autofill: ContentType,
     fieldModifier: Modifier = Modifier,
     problem: String? = null,
     onDone: (() -> Unit)? = null,
@@ -84,7 +90,7 @@ internal fun EmailField(
         value,
         onChange,
         fieldModifier = fieldModifier,
-        typing = FieldTyping(keyboard, onDone, ContentType.EmailAddress),
+        typing = FieldTyping(keyboard, onDone, autofill),
         problem = problem,
     )
 }

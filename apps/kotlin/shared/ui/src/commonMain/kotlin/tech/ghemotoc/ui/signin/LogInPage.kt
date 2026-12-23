@@ -87,7 +87,7 @@ private fun LogInForm(state: LogInState, flow: LogInFlow, onJoin: () -> Unit) {
     val emailFocus = remember { FocusRequester() }
     val passwordFocus = remember { FocusRequester() }
     // The focus goes to the field the message is about, so a screen reader lands there too.
-    LaunchedEffect(state.message) {
+    LaunchedEffect(state.messageRound) {
         when (state.message) {
             LogInMessage.EmailMissing -> emailFocus.requestFocus()
             LogInMessage.PasswordMissing -> passwordFocus.requestFocus()
@@ -99,6 +99,7 @@ private fun LogInForm(state: LogInState, flow: LogInFlow, onJoin: () -> Unit) {
         stringResource(Res.string.auth__signIn__email),
         state.email,
         flow::changeEmail,
+        ContentType.Username + ContentType.EmailAddress,
         Modifier.focusRequester(emailFocus),
         problem = wordsFor(state.message, LogInMessage.EmailMissing),
     )
@@ -164,6 +165,7 @@ private fun ResetStep(state: LogInState, flow: LogInFlow) {
         stringResource(Res.string.auth__forgot__email),
         state.email,
         flow::changeEmail,
+        ContentType.EmailAddress,
         problem = wordsFor(state.message, LogInMessage.EmailMissing),
         onDone = flow::sendResetLink,
     )

@@ -19,7 +19,8 @@ private class FakeTables(private val answers: Map<String, String>) : TableReads 
 }
 
 private fun legal(id: String, slug: String, language: String, label: String, day: String) =
-    """{"id":"$id","language":"$language","published_at":"2026-$day","version_label":"$label","legal_documents":{"slug":"$slug"}}"""
+    """{"id":"$id","language":"$language","published_at":"2026-$day","version_label":"$label",
+    "legal_documents":{"slug":"$slug"}}"""
 
 private val legalTexts = listOf(
     legal("terms-old-ro", "terms", "ro", "0.9", "11-01"),
@@ -31,7 +32,8 @@ private val legalTexts = listOf(
 private const val FLAGS =
     """[{"key":"adults_only","is_enabled":false},{"key":"date_of_birth_rules","is_enabled":true}]"""
 private const val AGES =
-    """[{"id":"1","country_code":"AU","region_code":"","minimum_age":13,"parental_consent_below":16,"signup_blocked_below":16},
+    """[{"id":"1","country_code":"AU","region_code":"","minimum_age":13,
+      "parental_consent_below":16,"signup_blocked_below":16},
     {"id":"2","country_code":"ZZ","region_code":"","minimum_age":13,"parental_consent_below":16}]"""
 
 class JoinRulesRepositoryTest {
