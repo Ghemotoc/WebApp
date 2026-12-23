@@ -4,10 +4,12 @@ package tech.ghemotoc.android.browse
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import tech.ghemotoc.android.home.listJson
 import tech.ghemotoc.android.search.FakeListDatabase
+import tech.ghemotoc.core.database.StoryRating
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.browse.BrowseRepository
 import tech.ghemotoc.ui.stories.StoryListKind
@@ -77,5 +79,15 @@ class BrowseRepositoryTest {
         assertEquals("ro,en", database.questions.last()["language"])
         StoryListRepository(database, "en").page(StoryListRequest(StoryListKind.Trending), isMember = true)
         assertEquals("en", database.questions.last()["language"])
+    }
+
+    @Test
+    fun `Everyone finds both ratings stored under that name, the others find their own`() = runBlocking<Unit> {
+        lists.page(StoryListRequest(StoryListKind.Trending, rating = StoryRating.ALL_AGES), isMember = false)
+        assertEquals("13_plus", database.questions.last()["highest_rating"])
+        assertNull(database.questions.last()["story_rating"])
+        lists.page(StoryListRequest(StoryListKind.Trending, rating = StoryRating.V16_PLUS), isMember = false)
+        assertEquals("16_plus", database.questions.last()["story_rating"])
+        assertNull(database.questions.last()["highest_rating"])
     }
 }
