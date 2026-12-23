@@ -9,6 +9,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.stories.StoryCardAnswer
+import tech.ghemotoc.ui.stories.StoryShelfContent
 
 /** From this share a chapter counts as read (the website's finished rule, NEWLOOK-6). */
 private const val FINISHED_PERCENT = 95
@@ -71,18 +72,18 @@ sealed interface HomeContent {
      * A signed-in member (A01).
      *
      * @property newChapters stories of followed writers, newest chapter first.
-     * @property trending shown only while [newChapters] is empty, so a new member finds
-     *   something to read.
+     * @property trending only while [newChapters] is empty, so a new member finds something to
+     *   read; null otherwise.
      */
     data class Member(
         val continueReading: ContinueReadingAnswer?,
         val newChapters: List<StoryCardAnswer>,
-        val trending: List<StoryCardAnswer>,
+        val trending: StoryShelfContent?,
     ) : HomeContent
 
     /** Someone looking around before joining (X06). */
     data class Visitor(
-        val trending: List<StoryCardAnswer>,
-        val completed: List<StoryCardAnswer>,
+        val trending: StoryShelfContent,
+        val completed: StoryShelfContent,
     ) : HomeContent
 }

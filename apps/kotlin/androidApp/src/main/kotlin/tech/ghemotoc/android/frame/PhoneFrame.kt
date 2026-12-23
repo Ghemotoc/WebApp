@@ -2,7 +2,7 @@
  * The Android phone frame: the Material 3 bottom bar, one back stack per tab, predictive back
  * and edge-to-edge drawing (APPS-ANDROID-1; Android design canvas, 4 Dec 2026).
  * Who calls it: MainActivity.
- * What it calls next: TabRoot(), RouteScreen() and SearchRoot() in :shared:ui, which draw each
+ * What it calls next: TabRoot() and RouteScreen() in :shared:ui, which draw each
  * screen, with LocalAppNavigator set to this frame's back stack (NavHostAppNavigator).
  *
  * How it behaves (Material 3 and the canvas):
@@ -48,7 +48,6 @@ import androidx.navigation.compose.rememberNavController
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.RouteScreen
-import tech.ghemotoc.ui.navigation.SearchRoot
 import tech.ghemotoc.ui.navigation.TabRoot
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 
@@ -86,7 +85,6 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
                     modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
                 ) {
                     TopLevelDestination.entries.forEach { destination -> tabGraph(destination) }
-                    composable(SEARCH_ROUTE) { SearchRoot() }
                 }
             }
         }

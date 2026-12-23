@@ -5,8 +5,8 @@
  * What it calls next: HomeViewModel for the content; InboxCountViewModel for the Inbox count;
  * the story page and the reader through LocalAppNavigator.
  *
- * Not drawn yet, because nothing would answer the tap: the Search button, Join free, the
- * visitor's passage from a classic and the See all pages.
+ * Not drawn yet, because nothing would answer the tap: Join free and the visitor's passage from a
+ * classic.
  */
 package tech.ghemotoc.ui.home
 
@@ -32,16 +32,20 @@ import tech.ghemotoc.ui.inbox.InboxCountViewModel
 import tech.ghemotoc.ui.inbox.KeepInboxCounted
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalHasSearchTab
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__visitorTitle
 import tech.ghemotoc.ui.resources.common__nav__home
+import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** What a tap on Home can do. */
+/** What a tap on Home can do. @property openSearch null where Search has its own tab. */
 class HomeActions(
     val openStory: (storySlug: String) -> Unit,
     val openChapter: (storySlug: String, chapterCode: String) -> Unit,
     val openInbox: () -> Unit,
+    val openSearch: (() -> Unit)?,
+    val openList: (StoryListRequest) -> Unit,
     val tryAgain: () -> Unit,
 )
 
@@ -78,6 +82,9 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         openChapter = { slug, code -> navigator.open(AppRoute.Chapter(slug, code)) },
         // The Inbox is on the website until the app has its own; the count is asked for again on return.
         openInbox = { browser.openUri("${GhemotocBrand.siteUrl}/inbox") },
+        // The iPhone's Search tab is always in sight; Android has the button.
+        openSearch = if (LocalHasSearchTab.current) null else ({ navigator.open(AppRoute.Search) }),
+        openList = { navigator.open(AppRoute.StoryList(it.kind, it.key, it.language)) },
         tryAgain = loader::tryAgain,
     )
     HomePage(state, isRefreshing, inboxCount, onRefresh = loader::refresh, actions, modifier)

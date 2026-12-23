@@ -8,17 +8,15 @@
  * ("home"), whose first screen is "<tab>/root" ("home/root"). Area builders add more screens
  * inside a tab as "<tab>/<screen>" ("library/shelf"). A shared screen opened with AppNavigator
  * (a story, a chapter, a writer) is "<tab>/screen/<encoded AppRoute key>", pushed on the open
- * tab's own history (APPS-ANDROID-2). Screens outside every tab, such as Search, have a route with
- * no tab prefix and show without the bottom bar.
+ * tab's own history (APPS-ANDROID-2). Search is one of those: Home's
+ * search button opens it (APPS-HUB-5). A screen outside every tab would have a route with no tab
+ * prefix and show without the bottom bar.
  */
 package tech.ghemotoc.android.frame
 
 import java.net.URLEncoder
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.TopLevelDestination
-
-/** The route of Search, which sits apart from the four tabs (opened from Home's search button). */
-const val SEARCH_ROUTE: String = "search"
 
 /** The route of a tab's first screen, for example "home/root". */
 val TopLevelDestination.rootRoute: String
@@ -29,7 +27,7 @@ val TopLevelDestination.rootRoute: String
  *
  * @param screenRoute the route of the screen on top of the back stack, or null before the first
  *   screen is shown.
- * @return the tab whose graph holds the screen, or null for a screen outside the tabs (Search).
+ * @return the tab whose graph holds the screen, or null for a screen outside the tabs.
  */
 fun tabForScreen(screenRoute: String?): TopLevelDestination? {
     // Step 1: no screen yet, so no tab is selected.
@@ -42,7 +40,7 @@ fun tabForScreen(screenRoute: String?): TopLevelDestination? {
 
 /**
  * Says whether the bottom bar shows over a screen. It shows on every screen inside a tab and
- * hides on screens outside them (Search) and on the reader, which takes the whole phone as on the
+ * hides on screens outside them and on the reader, which takes the whole phone as on the
  * Android design canvas (board B02).
  *
  * @param screenRoute the route of the screen on top of the back stack.

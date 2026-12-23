@@ -29,9 +29,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.PageEdge
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
@@ -45,8 +45,7 @@ import tech.ghemotoc.ui.resources.appHome__newChapters
 import tech.ghemotoc.ui.resources.common__website__completed
 import tech.ghemotoc.ui.resources.common__website__noTrendingYet
 import tech.ghemotoc.ui.resources.common__website__trending
-import tech.ghemotoc.ui.resources.discovery__card__chapters
-import tech.ghemotoc.ui.resources.reading__storyPage__poemCountFact
+import tech.ghemotoc.ui.resources.search__page__heading
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
@@ -54,8 +53,12 @@ import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.StoryShelf
+import tech.ghemotoc.ui.stories.StoryShelfContent
+import tech.ghemotoc.ui.stories.ViewMore
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.stories.partCount
 import tech.ghemotoc.ui.stories.timeAgo
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -83,10 +86,17 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, inboxCount
     }
 }
 
-/** The title, with the Inbox above it for a member (board K09). */
+/** The title, with Search on Android and, for a member, the Inbox above it (boards A01 and K09). */
 @Composable
 private fun HomeTitle(title: String, inboxCount: Int?, actions: HomeActions) {
-    if (inboxCount == null) PageTitle(title) else PageTitle(title) { InboxButton(inboxCount, actions.openInbox) }
+    val openSearch = actions.openSearch
+    if (openSearch == null && inboxCount == null) return PageTitle(title)
+    PageTitle(title) {
+        if (openSearch != null) {
+            BarButton(GhemotocIcons.Search, stringResource(Res.string.search__page__heading), onClick = openSearch)
+        }
+        if (inboxCount != null) InboxButton(inboxCount, actions.openInbox)
+    }
 }
 
 /** A member's sections: the card, then new chapters or, with none, trending stories. */
@@ -97,7 +107,7 @@ private fun LazyListScope.memberSections(content: HomeContent.Member, actions: H
         }
     }
     if (content.newChapters.isEmpty()) {
-        trendingSection(content.trending, actions)
+        content.trending?.let { trendingSection(it, actions) }
         return
     }
     item(key = "new-heading") { NewChaptersHeading() }
@@ -111,7 +121,7 @@ private fun LazyListScope.memberSections(content: HomeContent.Member, actions: H
 /** A visitor's sections: trending, completed, and what joining adds. */
 private fun LazyListScope.visitorSections(content: HomeContent.Visitor, actions: HomeActions) {
     trendingSection(content.trending, actions)
-    if (content.completed.isNotEmpty()) {
+    if (content.completed.stories.isNotEmpty()) {
         item(key = "completed") {
             Shelf(stringResource(Res.string.common__website__completed), content.completed, actions)
         }
@@ -128,19 +138,20 @@ private fun LazyListScope.visitorSections(content: HomeContent.Visitor, actions:
 }
 
 /** The Trending shelf, or one line saying there is nothing yet. */
-private fun LazyListScope.trendingSection(stories: List<StoryCardAnswer>, actions: HomeActions) {
+private fun LazyListScope.trendingSection(trending: StoryShelfContent, actions: HomeActions) {
     item(key = "trending") {
-        if (stories.isEmpty()) {
+        if (trending.stories.isEmpty()) {
             NothingTrending()
         } else {
-            Shelf(stringResource(Res.string.common__website__trending), stories, actions)
+            Shelf(stringResource(Res.string.common__website__trending), trending, actions)
         }
     }
 }
 
 /** A heading and its shelf; the covers scroll to the screen's edge. */
 @Composable
-private fun Shelf(title: String, stories: List<StoryCardAnswer>, actions: HomeActions) {
+private fun Shelf(title: String, content: StoryShelfContent, actions: HomeActions) {
+    val viewMore = ViewMore(title, content.total) { actions.openList(content.request) }
     Column(
         Modifier
             .fillMaxWidth()
@@ -149,7 +160,12 @@ private fun Shelf(title: String, stories: List<StoryCardAnswer>, actions: HomeAc
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SectionHeading(title, Modifier.padding(horizontal = PageEdge))
-        StoryShelf(stories, edge = PageEdge, onOpen = { actions.openStory(it.slug) })
+        StoryShelf(
+            content.stories,
+            edge = PageEdge,
+            onOpen = { actions.openStory(it.slug) },
+            viewMore = viewMore.takeIf { content.hasMore },
+        )
     }
 }
 
@@ -182,12 +198,8 @@ private fun NothingTrending() {
 
 /** "inkwolf · 15 chapters · 2 hours ago". */
 @Composable
-private fun newChapterLine(story: StoryCardAnswer): String {
-    val countText =
-        if (story.isPoetry) Res.plurals.reading__storyPage__poemCountFact else Res.plurals.discovery__card__chapters
-    val count = pluralStringResource(countText, story.chapterCount, story.chapterCount)
-    return metaLine(story.writer.shownName, count, timeAgo(story.lastChapterPublishedAt))
-}
+private fun newChapterLine(story: StoryCardAnswer): String =
+    metaLine(story.writer.shownName, partCount(story), timeAgo(story.lastChapterPublishedAt))
 
 /** Grey blocks in the shape of the card and three rows (board X39). */
 @Composable

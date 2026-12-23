@@ -1,0 +1,190 @@
+/*
+ * Search (APPS-HUB-5; boards A07 first page, A08 results, X09 a tag and X41 nothing found).
+ * Who calls it: SearchRoot, the iPhone's Search tab, and RouteScreen on Android, where Home's search
+ * button opens it.
+ * What it calls next: SearchViewModel; the story, writer, list and Browse pages through
+ * LocalAppNavigator.
+ *
+ * Not drawn yet: the Forums tab (the app has no forums) and the Continue strip at the foot.
+ */
+package tech.ghemotoc.ui.search
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.StatusBarStrip
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppNavigator
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.platform.DeviceNotes
+import tech.ghemotoc.ui.platform.rememberDeviceNotes
+import tech.ghemotoc.ui.state.Listed
+import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.stories.StoryCardAnswer
+import tech.ghemotoc.ui.stories.StoryListKind
+import tech.ghemotoc.ui.stories.StoryListRepository
+import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/** Keeps the search and its results while a story is open on top or the phone turns. */
+class SearchViewModel(backend: GhemotocBackend, notes: DeviceNotes, language: String) : ViewModel() {
+    /** What is in the field. */
+    var typed by mutableStateOf("")
+
+    /** True after a search for a single letter, until the field changes. */
+    var isTooShort by mutableStateOf(false)
+
+    /** Runs the searches. */
+    val loader = SearchLoader(
+        scope = viewModelScope,
+        signInState = backend.session.signInState,
+        stories = StoryListRepository(backend.calls, language),
+        search = SearchRepository(backend.calls),
+        recent = RecentSearches(notes),
+    )
+
+    /** The reader changed the field. An empty one brings the first page back. */
+    fun type(text: String) {
+        typed = text
+        isTooShort = false
+        if (text.isEmpty()) loader.clear()
+    }
+
+    /** Searches for [text], and shows it in the field. @return true when a search started. */
+    fun search(text: String): Boolean {
+        typed = text
+        isTooShort = !loader.submit(text)
+        return !isTooShort
+    }
+}
+
+/** What a tap on the page can do. */
+class SearchActions(
+    val searchFor: (String) -> Unit,
+    val removeRecent: (String) -> Unit,
+    val openTab: (SearchTab) -> Unit,
+    val changeStories: (StoryListRequest) -> Unit,
+    val tryStoriesAgain: () -> Unit,
+    val moreStories: () -> Unit,
+    val tryWritersAgain: () -> Unit,
+    val moreWriters: () -> Unit,
+    val openStory: (storySlug: String) -> Unit,
+    val openWriter: (handle: String) -> Unit,
+    val openList: (StoryListKind, key: String?) -> Unit,
+    val browse: () -> Unit,
+)
+
+/** Everything the results page draws. */
+class SearchResults(
+    val searched: Searched,
+    val tab: SearchTab,
+    val request: StoryListRequest?,
+    val stories: ScreenState<Listed<StoryCardAnswer>>,
+    val writers: ScreenState<Listed<FoundWriter>>,
+    val suggestion: String?,
+    val failedTries: Int,
+)
+
+/** Search, connected to the database. @param modifier size and padding from the frame. */
+@Composable
+fun SearchScreen(modifier: Modifier = Modifier) {
+    val backend = LocalGhemotocBackend.current
+    val notes = rememberDeviceNotes()
+    val language = interfaceLanguage()
+    val model = viewModel(key = "search-$language") { SearchViewModel(backend, notes, language) }
+    val focus = LocalFocusManager.current
+    // The keyboard goes once a search starts, so the results have the whole page.
+    val search = { text: String -> if (model.search(text)) focus.clearFocus() }
+    val actions = searchActions(model.loader, LocalAppNavigator.current, search)
+    val fieldActions = SearchFieldActions(type = model::type, search = { search(model.typed) }, clear = { model.type("") })
+    val recent by model.loader.recent.terms.collectAsStateWithLifecycle()
+
+    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
+        StatusBarStrip()
+        SearchBar(model.typed, model.isTooShort, fieldActions, focusOnOpening(isFirstPage = model.typed.isEmpty()))
+        SearchPage(currentResults(model.loader), recent, actions)
+    }
+}
+
+/** On Android the page opens with the keyboard up (board A07); an iPhone tab waits for a tap. */
+@Composable
+private fun focusOnOpening(isFirstPage: Boolean): Modifier {
+    val requester = remember { FocusRequester() }
+    val opensKeyboard = LocalDrawsBackButton.current
+    LaunchedEffect(Unit) { if (opensKeyboard && isFirstPage) requester.requestFocus() }
+    return Modifier.focusRequester(requester)
+}
+
+/** The loader's calls as the page's actions. */
+private fun searchActions(loader: SearchLoader, navigator: AppNavigator, search: (String) -> Unit) = SearchActions(
+    searchFor = search,
+    removeRecent = loader.recent::remove,
+    openTab = loader::openTab,
+    changeStories = loader.foundStories::show,
+    tryStoriesAgain = loader.foundStories::tryAgain,
+    moreStories = loader.foundStories::loadMore,
+    tryWritersAgain = loader.foundWriters::tryAgain,
+    moreWriters = loader.foundWriters::loadMore,
+    openStory = { navigator.open(AppRoute.Story(it)) },
+    openWriter = { navigator.open(AppRoute.Writer(it)) },
+    openList = { kind, key -> navigator.open(AppRoute.StoryList(kind, key)) },
+    browse = { navigator.open(AppRoute.Browse) },
+)
+
+/** What the loader holds now, or null before a search. */
+@Composable
+private fun currentResults(loader: SearchLoader): SearchResults? {
+    val searched by loader.searched.collectAsStateWithLifecycle()
+    val tab by loader.tab.collectAsStateWithLifecycle()
+    val request by loader.foundStories.request.collectAsStateWithLifecycle()
+    val stories by loader.foundStories.state.collectAsStateWithLifecycle()
+    val writers by loader.foundWriters.state.collectAsStateWithLifecycle()
+    val suggestion by loader.suggestion.collectAsStateWithLifecycle()
+    val failedTries = rememberFailedTries(if (tab == SearchTab.Stories) stories else writers)
+    return searched?.let { SearchResults(it, tab, request, stories, writers, suggestion, failedTries) }
+}
+
+/**
+ * The page under the field, with no database: what previews and tests draw.
+ *
+ * @param results what was found, or null for the first page.
+ * @param recent the last searches, newest first.
+ */
+@Composable
+fun SearchPage(results: SearchResults?, recent: List<String>, actions: SearchActions) {
+    val list = rememberLazyListState()
+    // Another search, tab, filter or order starts at the top; coming back from a story doesn't.
+    var shownBefore by remember { mutableStateOf(listOf(results?.searched, results?.tab, results?.request)) }
+    val shownNow = listOf(results?.searched, results?.tab, results?.request)
+    LaunchedEffect(shownNow) {
+        if (shownNow != shownBefore) list.scrollToItem(0)
+        shownBefore = shownNow
+    }
+    LazyColumn(Modifier.fillMaxSize().imePadding(), state = list) {
+        if (results == null) searchStart(recent, actions) else searchResults(results, actions)
+        item(key = "foot") { PageFoot() }
+    }
+}

@@ -1,5 +1,5 @@
 /*
- * The screens a member can open on top of a tab: a story, a chapter, a writer, settings
+ * The screens a member can open on top of a tab: a story, a chapter, a writer, a list, settings
  * (APPS-ANDROID-2; agreed with APPS Apple, 17 Dec 2026).
  * Who calls it: screens, through LocalAppNavigator.current.open(AppRoute...); the Android frame
  * (PhoneFrame) and the iPhone bridge, which push the route on their own native back stack.
@@ -10,6 +10,8 @@
  * (CLAUDE.md rule 15).
  */
 package tech.ghemotoc.ui.navigation
+
+import tech.ghemotoc.ui.stories.StoryListKind
 
 /**
  * One screen that opens on top of a tab.
@@ -48,6 +50,32 @@ sealed interface AppRoute {
         override val key: String get() = "$WRITER/$handle"
     }
 
+    /**
+     * One whole list of stories.
+     *
+     * @property kind which list; @property listKey the category or the tag, for those lists;
+     * @property language only this language, or null for the list's own rule.
+     */
+    data class StoryList(val kind: StoryListKind, val listKey: String? = null, val language: String? = null) : AppRoute {
+        override val key: String
+            get() = listOfNotNull(STORY_LIST, kind.key, language ?: NO_LANGUAGE, listKey?.let(::escaped)).joinToString("/")
+    }
+
+    /** Browse: picks, kinds of writing and trending stories. */
+    data object Browse : AppRoute {
+        override val key: String get() = BROWSE
+    }
+
+    /** The classics, shelf by shelf. */
+    data object Classics : AppRoute {
+        override val key: String get() = CLASSICS
+    }
+
+    /** Search. Android opens it from Home; on iPhone it is a tab of its own. */
+    data object Search : AppRoute {
+        override val key: String get() = SEARCH
+    }
+
     /** The member's settings. */
     data object Settings : AppRoute {
         override val key: String get() = SETTINGS
@@ -59,7 +87,20 @@ sealed interface AppRoute {
         private const val STORY_CONTENTS = "story-contents"
         private const val CHAPTER = "chapter"
         private const val WRITER = "writer"
+        private const val STORY_LIST = "stories"
+        private const val BROWSE = "browse"
+        private const val CLASSICS = "classics"
+        private const val SEARCH = "search"
         private const val SETTINGS = "settings"
+
+        /** Stands where a list's language would, when it has none. */
+        private const val NO_LANGUAGE = "-"
+
+        /** A tag can hold a "/", which would split the key in the wrong place. */
+        private fun escaped(text: String): String = text.replace("%", "%25").replace("/", "%2F")
+
+        /** The text [escaped] was given. */
+        private fun unescaped(text: String): String = text.replace("%2F", "/").replace("%25", "%")
 
         /**
          * Rebuilds a route from its [AppRoute.key].
@@ -82,9 +123,18 @@ sealed interface AppRoute {
                 kind == STORY_CONTENTS && values.size == 1 -> StoryContents(storySlug = values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
                 kind == WRITER && values.size == 1 -> Writer(handle = values[0])
-                kind == SETTINGS && values.isEmpty() -> Settings
-                else -> null
+                kind == STORY_LIST && values.size in 2..3 -> storyList(values)
+                else -> plainRoutes.firstOrNull { it.key == key }
             }
+        }
+
+        /** The screens without parts. */
+        private val plainRoutes: List<AppRoute> get() = listOf(Browse, Classics, Search, Settings)
+
+        /** The list with its [values]: kind, language and, for some, a key. */
+        private fun storyList(values: List<String>): AppRoute? {
+            val kind = StoryListKind.fromKey(values[0]) ?: return null
+            return StoryList(kind, values.getOrNull(2)?.let(::unescaped), values[1].takeUnless { it == NO_LANGUAGE })
         }
     }
 }

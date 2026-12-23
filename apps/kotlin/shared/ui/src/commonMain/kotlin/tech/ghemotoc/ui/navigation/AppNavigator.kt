@@ -35,3 +35,9 @@ val LocalAppNavigator = staticCompositionLocalOf<AppNavigator> {
  * bar already has one above the screen, so the bridge says false.
  */
 val LocalDrawsBackButton = staticCompositionLocalOf { true }
+
+/**
+ * Whether the frame has a Search tab. The iPhone's does, so its bridge says true; elsewhere Home
+ * has a search button.
+ */
+val LocalHasSearchTab = staticCompositionLocalOf { false }

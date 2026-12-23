@@ -102,6 +102,8 @@ private fun hostedScreen(navigator: AppNavigator, screen: @Composable () -> Unit
                 LocalGhemotocBackend provides backendForScreens,
                 // Apple's navigation bar has the Back button.
                 LocalDrawsBackButton provides false,
+                // Search is a tab of its own (RootTabView.swift).
+                LocalHasSearchTab provides true,
             ) {
                 screen()
             }

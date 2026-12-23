@@ -11,6 +11,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.stories.StoryListKind
 
 class TabRoutesTest {
     @Test
@@ -26,9 +27,9 @@ class TabRoutesTest {
     }
 
     @Test
-    fun searchBelongsToNoTabAndHidesTheBottomBar() {
-        assertNull(tabForScreen(SEARCH_ROUTE))
-        assertFalse(showsBottomBar(SEARCH_ROUTE))
+    fun aScreenOutsideTheTabsHidesTheBottomBar() {
+        assertNull(tabForScreen("elsewhere"))
+        assertFalse(showsBottomBar("elsewhere"))
     }
 
     @Test
@@ -81,6 +82,13 @@ class PushedScreenTest {
         AppRoute.StoryContents(storySlug = "the-salt-mine-choir"),
         AppRoute.Chapter(storySlug = "the-salt-mine-choir", chapterCode = "c-2"),
         AppRoute.Writer(handle = "inkwolf"),
+        AppRoute.StoryList(StoryListKind.Trending),
+        AppRoute.StoryList(StoryListKind.Category, "poetry"),
+        AppRoute.StoryList(StoryListKind.Tag, "50% salt/pepper %2F"),
+        AppRoute.StoryList(StoryListKind.Classics, language = "ro"),
+        AppRoute.Browse,
+        AppRoute.Classics,
+        AppRoute.Search,
         AppRoute.Settings,
     )
 
@@ -94,6 +102,9 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("poem/1"))
         assertNull(AppRoute.fromKey("chapter/only-one-part"))
         assertNull(AppRoute.fromKey("story/"))
+        assertNull(AppRoute.fromKey("stories/unknown/-"))
+        assertNull(AppRoute.fromKey("stories/trending"))
+        assertNull(AppRoute.fromKey("browse/1"))
         assertNull(AppRoute.fromKey(""))
     }
 

@@ -21,7 +21,7 @@ class HomeRepositoryTest {
         val home = memberHome(database)
         assertEquals("salt", home.continueReading?.story?.slug)
         assertEquals(listOf("salt", "poppy"), home.newChapters.map { it.slug })
-        assertEquals(emptyList(), home.trending)
+        assertNull(home.trending)
         assertNull(database.languages["following"], "followed writers show in every language")
     }
 
@@ -32,7 +32,7 @@ class HomeRepositoryTest {
         database.answers["following"] = listJson()
         val home = memberHome(database)
         assertNull(home.continueReading)
-        assertEquals(listOf("ferry"), home.trending.map { it.slug })
+        assertEquals(listOf("ferry"), home.trending?.stories?.map { it.slug })
         assertEquals("ro,en", database.languages["trending"])
     }
 
@@ -60,8 +60,8 @@ class HomeRepositoryTest {
         val database = memberDatabase()
         val answer = runBlocking { HomeRepository(database).visitorHome("ro") }
         val home = assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(answer).value)
-        assertEquals(listOf("ferry"), home.trending.map { it.slug })
-        assertEquals(listOf("ward"), home.completed.map { it.slug })
+        assertEquals(listOf("ferry"), home.trending?.stories?.map { it.slug })
+        assertEquals(listOf("ward"), home.completed.stories.map { it.slug })
         assertEquals(setOf("trending", "completed"), database.asked.toSet())
         assertEquals("ro", database.languages["trending"])
     }

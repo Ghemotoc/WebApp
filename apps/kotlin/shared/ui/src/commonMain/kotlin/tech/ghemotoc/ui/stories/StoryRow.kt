@@ -1,6 +1,6 @@
 /*
  * One story as a row: title, a line of facts and an arrow (APPS-HUB-1; the canvas's .row).
- * Who calls it: Home's New chapters list, and later Search and the writer pages.
+ * Who calls it: Home's New chapters list, Search and Browse, and later the writer pages.
  * What it calls next: whatever the screen passes as onOpen.
  */
 package tech.ghemotoc.ui.stories
@@ -45,7 +45,22 @@ fun metaLine(vararg facts: String?): String = facts.filterNot { it.isNullOrBlank
  * @param onOpen opens the story page.
  */
 @Composable
-fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier: Modifier = Modifier) =
+    TitleRow(story.title, meta, onOpen, modifier, story.languageCode)
+
+/**
+ * The same row for anything with a name, such as a writer.
+ *
+ * @param languageCode the language [title] is in, or null for the app's own.
+ */
+@Composable
+fun TitleRow(
+    title: String,
+    meta: String,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    languageCode: String? = null,
+) {
     val colors = GhemotocTokens.colors
     Column(modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
         Row(
@@ -55,8 +70,8 @@ fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier:
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    story.title,
-                    style = MaterialTheme.typography.titleMedium.inLanguage(story.languageCode),
+                    title,
+                    style = MaterialTheme.typography.titleMedium.inLanguage(languageCode),
                     color = colors.heading,
                 )
                 Text(meta, style = MaterialTheme.typography.bodySmall, color = colors.meta)

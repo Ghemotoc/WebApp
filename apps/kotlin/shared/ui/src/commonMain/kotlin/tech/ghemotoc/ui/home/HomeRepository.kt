@@ -16,14 +16,12 @@ import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.ReadingLanguagesRepository
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
-import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryListAnswer
-
-/** A shelf holds at most 20 stories (DoD, design rules). */
-private const val SHELF_SIZE = 20
-
-private const val ROMANIAN = "ro"
-private const val ENGLISH = "en"
+import tech.ghemotoc.ui.stories.StoryListKind
+import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.stories.StoryShelfContent
+import tech.ghemotoc.ui.stories.defaultLanguages
+import tech.ghemotoc.ui.stories.shelfOf
 
 /** Reads Home's lists. */
 class HomeRepository(private val calls: DatabaseCalls) {
@@ -39,19 +37,19 @@ class HomeRepository(private val calls: DatabaseCalls) {
     suspend fun memberHome(interfaceLanguage: String): DataResult<HomeContent> = coroutineScope {
         // Step 1: the Continue reading card and the followed writers' stories, side by side.
         val cards = async { calls.call(MyDiscoverCardsRpc.NAME, null, DiscoverCardsAnswer.serializer()) }
-        val followed = async { stories(kind = "following", languages = null) }
+        val followed = async { stories(StoryListKind.Following, languages = null) }
         val cardsAnswer = cards.await()
         val followedAnswer = followed.await()
         if (cardsAnswer is DataResult.Failure) return@coroutineScope cardsAnswer
         if (followedAnswer is DataResult.Failure) return@coroutineScope followedAnswer
         val continueReading = (cardsAnswer as DataResult.Success).value.continueReading
-        val newChapters = (followedAnswer as DataResult.Success).value
+        val newChapters = (followedAnswer as DataResult.Success).value.stories
 
         // Step 2: trending stories only when no followed writer has anything to read.
         if (newChapters.isNotEmpty()) {
-            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, emptyList()))
+            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, trending = null))
         }
-        stories(kind = "trending", languages = languagesToRead(interfaceLanguage))
+        stories(StoryListKind.Trending, languages = languagesToRead(interfaceLanguage))
             .map { trending -> HomeContent.Member(continueReading, emptyList(), trending) }
     }
 
@@ -67,8 +65,8 @@ class HomeRepository(private val calls: DatabaseCalls) {
 
     /** Home for someone who isn't signed in: trending and completed stories in the app's language. */
     suspend fun visitorHome(interfaceLanguage: String): DataResult<HomeContent> = coroutineScope {
-        val trending = async { stories(kind = "trending", languages = interfaceLanguage) }
-        val completed = async { stories(kind = "completed", languages = interfaceLanguage) }
+        val trending = async { stories(StoryListKind.Trending, languages = interfaceLanguage) }
+        val completed = async { stories(StoryListKind.Completed, languages = interfaceLanguage) }
         val trendingAnswer = trending.await()
         val completedAnswer = completed.await()
         if (trendingAnswer is DataResult.Failure) return@coroutineScope trendingAnswer
@@ -78,19 +76,11 @@ class HomeRepository(private val calls: DatabaseCalls) {
     }
 
     /** One list of stories; [languages] is a comma-separated filter, or null for every language. */
-    private suspend fun stories(kind: String, languages: String?): DataResult<List<StoryCardAnswer>> {
-        // No page size: the generated number would go out as 20.0, which the database refuses for a
-        // whole number. Its own default is 21, so the shelf keeps the first 20.
-        val args = BrowseStoriesRpc.Args(listKind = kind, language = languages)
+    private suspend fun stories(kind: StoryListKind, languages: String?): DataResult<StoryShelfContent> {
+        // No page size: the database's own is 21, so the shelf keeps the first 20.
+        val args = BrowseStoriesRpc.Args(listKind = kind.key, language = languages)
         return calls
             .call(BrowseStoriesRpc.NAME, args, BrowseStoriesRpc.Args.serializer(), StoryListAnswer.serializer())
-            .map { it.stories.take(SHELF_SIZE) }
+            .map { shelfOf(StoryListRequest(kind), it) }
     }
 }
-
-/**
- * The languages for a member who picked none: a Romanian interface adds English, as on the
- * website (src/features/language/api/readingLanguages.ts).
- */
-internal fun defaultLanguages(interfaceLanguage: String): String =
-    if (interfaceLanguage == ROMANIAN) "$ROMANIAN,$ENGLISH" else interfaceLanguage
