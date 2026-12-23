@@ -812,12 +812,16 @@ nightly run-retention-jobs → run_retention_jobs()                     supabase
   → purge_expired_exports(), purge_deleted_pictures(), purge_old_staff_records()
   → purge_old_audit_log() (the one delete refuse_audit_log_change() lets through: rows older than 3 years)
   → fold_old_daily_totals() (chapter_reads and chapter_shares older than 3 years → one row per chapter)
+  → purge_abuse_image_evidence(), then purge_old_moderation_records()   (S1-E13-07)
+      → purge_old_cases(): case_record_ends_at(), case_is_still_needed() → delete_removed_pictures(), delete_moderation_case()
+      → purge_records_without_case(): warnings, reports, cut-out words, pictures and held reading lists without a case
+  → purge_old_data_requests() (3 years after closing, S1-E13-07)
   → record_retention_run() → retention_runs (one row per clean-up, owner and admin read it)
 nightly run-storage-sweep → run_storage_sweep() → pg_net → supabase/functions/storage-sweep/index.ts
   → sweep.ts: storage_files_to_sweep() (service role) → Storage API delete, 100 names a call
 ```
 
-The schedule itself is `docs/retention.md`; every keep time is a setting (`*_keep_*`, `unconfirmed_account_days`). Deleting a row never deletes its file, so a table that points at Storage files must also be read by `storage_files_to_sweep()`. This is the first Supabase Edge Function: the logic is in `sweep.ts` (plain TypeScript, tested by Vitest), and `index.ts` only hands it Deno's settings. Tests: `212`, `supabase/functions/storage-sweep/sweep.test.ts`.
+The schedule itself is `docs/retention.md`; every keep time is a setting (`*_keep_*`, `unconfirmed_account_days`). Deleting a row never deletes its file, so a table that points at Storage files must also be read by `storage_files_to_sweep()`. This is the first Supabase Edge Function: the logic is in `sweep.ts` (plain TypeScript, tested by Vitest), and `index.ts` only hands it Deno's settings. Tests: `212`, `613`, `supabase/functions/storage-sweep/sweep.test.ts`.
 
 **Link preview cards (NEWLOOK-13b; boards P02 to P05, P07).** A shared story, chapter, adult writer's profile, public space, thread, website page (home, help, guide), landing page, the sign-up page or an invite link shows a drawn 1200 × 630 card in chat apps and on social sites. The cards are drawn ahead of time, on each change, and kept as files, so a shared link never waits for a drawing:
 
