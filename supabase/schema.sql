@@ -26458,6 +26458,39 @@ COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Int
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cms_home_added_problems"("page" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select
+    -- Together: the sentence a reader marked and the words after it.
+    public.cms_optional_group_problems(
+      array[page #>> '{storyParts,together,line}', page #>> '{storyParts,together,lineRest}'],
+      array['storyParts.together.line', 'storyParts.together.lineRest'],
+      array[80, 160])
+    -- Classes: the three class tools beside the figure.
+    || public.cms_optional_group_problems(
+      array[page #>> '{storyParts,classes,points,0}', page #>> '{storyParts,classes,points,1}',
+        page #>> '{storyParts,classes,points,2}'],
+      array['storyParts.classes.points.0', 'storyParts.classes.points.1',
+        'storyParts.classes.points.2'],
+      array[30, 30, 30])
+    -- The last band: a heading, its text and two buttons.
+    || public.cms_optional_group_problems(
+      array[page #>> '{closing,heading}', page #>> '{closing,body}',
+        page #>> '{closing,primaryButton}', page #>> '{closing,secondaryButton}'],
+      array['closing.heading', 'closing.body', 'closing.primaryButton', 'closing.secondaryButton'],
+      array[60, 260, 30, 30]);
+$$;
+
+
+ALTER FUNCTION "public"."cms_home_added_problems"("page" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_home_added_problems"("page" "jsonb") IS 'Internal: the checks for the home page''s marked line, class tools and last band (S1-E11-85).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_home_page_problems"("page" "jsonb") RETURNS "text"[]
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -26479,10 +26512,11 @@ begin
   -- Step 2: the note under the buttons and the facts line, each optional.
   if char_length(coalesce(page ->> 'heroNote', '')) > 160 then problems := problems || 'heroNote:too_long'::text; end if;
   if char_length(coalesce(page ->> 'factsLine', '')) > 160 then problems := problems || 'factsLine:too_long'::text; end if;
-  -- Step 3: the optional blocks, in the page's order.
+  -- Step 3: the optional blocks, in the page's order, then the fields S1-E11-85 added to them.
   problems := problems
     || public.cms_landing_parts_problems(coalesce(page -> 'storyParts', '{}'::jsonb))
-    || public.cms_landing_lists_problems(page);
+    || public.cms_landing_lists_problems(page)
+    || public.cms_home_added_problems(page);
   -- Step 4: the questions heading.
   problems := problems || public.cms_text_problem(page ->> 'questionsHeading', 'questionsHeading', 60);
   -- Step 5: the parts the new landing no longer draws, while a page still holds them.
@@ -26495,7 +26529,7 @@ $$;
 ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06) for the landing in the new look: the hero (its line above the title optional since LANDING-FIX-1a), the optional note and facts line, the tabs, three steps and why people stay (NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06): the hero, the tabs, three steps, what people get and the last band (NEWLOOK-3b, S1-E11-85).';
 
 
 
@@ -95939,6 +95973,10 @@ REVOKE ALL ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") FROM PUBLIC
 
 
 REVOKE ALL ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_home_added_problems"("page" "jsonb") FROM PUBLIC;
 
 
 

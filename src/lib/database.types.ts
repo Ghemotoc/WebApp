@@ -16465,6 +16465,7 @@ export type Database = {
       cms_guide_kind_problems: { Args: { body: Json; content_kind: string }; Returns: string[] };
       cms_guide_problems: { Args: { body: Json }; Returns: string[] };
       cms_guide_steps_problems: { Args: { steps: Json }; Returns: string[] };
+      cms_home_added_problems: { Args: { page: Json }; Returns: string[] };
       cms_home_page_problems: { Args: { page: Json }; Returns: string[] };
       cms_home_retired_problems: { Args: { page: Json }; Returns: string[] };
       cms_is_fully_translated: {

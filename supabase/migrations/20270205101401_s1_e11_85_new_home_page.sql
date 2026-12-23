@@ -18,6 +18,7 @@
 --   4. The questions               a new first question, "What is {{productName}}?", on the home
 --                                  page only, and American spelling in two English answers
 --                                  (Robert, 23 Dec 2026, 07:38 UTC).
+--   5. /c/write (S1-E11-90)        the answer to "Who can read it?" says what the site does today.
 -- Who reads it: website_content(), so the home page (src/features/website/components/) and its
 -- first HTML (server/website-head.ts); staff change it in Staff › Website › Home page.
 -- Personal data: none. RLS and grants: unchanged (no new table).
@@ -268,3 +269,126 @@ join (values
   ('class-space', 'Pupils join with a code', 'Students join with a code')
 ) as changes (entry_key, old_words, new_words) on changes.entry_key = live.entry_key
 where live.language_code = 'en' and position(changes.old_words in live.content ->> 'answer') > 0;
+
+/* ---------- 5. Who can read a story, on /c/write (S1-E11-90) ---------- */
+
+/*
+ * pg_temp.lay_out_page: publishes, from today, a new version of one landing page made from its
+ * live version with a few changes, so staff edits stay. The same temporary function as in
+ * 20270205101257 (COPY-SKILLS-2), gone at the end of this file.
+ * Inputs: the page's address after /c/ and the changes; this file uses only
+ *   {"merge": "<block id>", "fields": {…}}   lays the words of "en" and "ro" over the block
+ * It does nothing when the page has no live version, and running it twice adds nothing.
+ * Errors: raises check_violation when the new content would not pass Publish in the editor.
+ */
+create function pg_temp.lay_out_page(page_slug text, changes jsonb)
+returns void
+language plpgsql
+as $$
+declare
+  found_page_id uuid;
+  page_content jsonb;
+  blocks jsonb;
+  change jsonb;
+  target_id text;
+  place integer;
+  content_problems text[];
+begin
+  -- Step 1: the page and its live version; nothing to do without them.
+  select pages.id, live.content into found_page_id, page_content
+  from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  where pages.slug = page_slug and live.id is not null;
+  if found_page_id is null then
+    return;
+  end if;
+  blocks := page_content -> 'blocks';
+  -- Step 2: each change in order, finding its block by id (positions start at 0).
+  for change in select value from jsonb_array_elements(changes) loop
+    -- A block the page already holds, word for word, is not added again (a second run).
+    if change ? 'block' and blocks @> jsonb_build_array(change -> 'block') then
+      continue;
+    end if;
+    target_id := coalesce(change ->> 'after', change ->> 'replace', change ->> 'drop', change ->> 'merge');
+    select (each_block.place - 1)::integer into place
+    from jsonb_array_elements(blocks) with ordinality as each_block (value, place)
+    where each_block.value ->> 'id' = target_id;
+    if change ? 'after' or change ? 'replace' then
+      -- A block staff removed: the new one goes before the page's last block (its call to action).
+      if place is null then
+        blocks := jsonb_insert(blocks, array[(jsonb_array_length(blocks) - 1)::text], change -> 'block');
+      elsif change ? 'after' then
+        blocks := jsonb_insert(blocks, array[place::text], change -> 'block', true);
+      else
+        blocks := jsonb_set(blocks, array[place::text], change -> 'block');
+      end if;
+    elsif place is not null and change ? 'drop' then
+      blocks := blocks - place;
+    elsif place is not null and change ? 'merge' then
+      blocks := jsonb_set(blocks, array[place::text],
+        (blocks -> place) || ((change -> 'fields') - 'en' - 'ro')
+        || jsonb_build_object(
+             'en', coalesce(blocks -> place -> 'en', '{}'::jsonb) || coalesce(change #> '{fields,en}', '{}'::jsonb),
+             'ro', coalesce(blocks -> place -> 'ro', '{}'::jsonb) || coalesce(change #> '{fields,ro}', '{}'::jsonb)));
+    end if;
+  end loop;
+  page_content := jsonb_set(page_content, '{blocks}', blocks);
+  -- Step 3: the same checks as Publish in the editor; nothing goes live with a problem.
+  content_problems := public.landing_page_problems('information', page_content);
+  if cardinality(content_problems) > 0 then
+    raise exception 'The % page has problems: %', page_slug, content_problems
+      using errcode = 'check_violation';
+  end if;
+  -- Step 4: one published version from today, unless it is already there.
+  insert into public.landing_page_versions (page_id, content, status, show_from, published_at)
+  select found_page_id, page_content, 'published', public.romania_today(), clock_timestamp()
+  where not exists (
+    select 1 from public.landing_page_versions as versions
+    where versions.page_id = found_page_id and versions.show_from = public.romania_today()
+      and versions.content = page_content);
+end;
+$$;
+
+
+-- The first two answers are the live ones, word for word; a merge replaces the whole list.
+select pg_temp.lay_out_page('write', $json$[
+ {
+  "merge": "write-questions",
+  "fields": {
+   "en": {
+    "items": [
+     {
+      "question": "Is writing free?",
+      "answer": "Yes, writing on {{productName}} is free. Until plans start, every member also gets Premium free. [See plans](/c/plans)"
+     },
+     {
+      "question": "Who owns the story?",
+      "answer": "The writer owns the story. {{productName}} may only show it, and only until the writer deletes it. [Terms of use](/legal/terms)"
+     },
+     {
+      "question": "Who can read it?",
+      "answer": "Anyone old enough for the story’s rating. Without an account, they see the start of each chapter. Adult stories are closed to members under 18."
+     }
+    ]
+   },
+   "ro": {
+    "items": [
+     {
+      "question": "Scrisul e gratuit?",
+      "answer": "Da, scrisul pe {{productName}} e gratuit. Până pornesc planurile, fiecare membru are și Premium gratuit. [Vezi planurile](/c/plans)"
+     },
+     {
+      "question": "Al cui e povestea?",
+      "answer": "Povestea îi aparține scriitorului. {{productName}} doar o arată, și doar până când scriitorul o șterge. [Termenii de utilizare](/legal/terms)"
+     },
+     {
+      "question": "Cine o poate citi?",
+      "answer": "Oricine are vârsta cerută de clasificarea poveștii. Fără cont, se vede doar începutul fiecărui capitol. Membrii sub 18 ani nu pot deschide poveștile pentru adulți."
+     }
+    ]
+   }
+  }
+ }
+]$json$);
+
+drop function pg_temp.lay_out_page(text, jsonb);

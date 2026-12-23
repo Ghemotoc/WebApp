@@ -11,7 +11,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './support/test';
 
-
 /** The three widths every screen is checked at, with a typical height for each. */
 const screenSizes = [
   { name: 'phone', width: 390, height: 844 },

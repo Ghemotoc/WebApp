@@ -8,13 +8,15 @@
 --   that is filled in halfway or too long is refused by name;
 -- - "What is {{productName}}?" is the first question, on the home page only, in both languages, and
 --   counts the classics with the live number;
--- - a visitor can't call the checks.
+-- - a visitor can't call the checks;
+-- - /c/write says who can read a story as the site works today (S1-E11-90), and keeps its other
+--   answers.
 -- Personas: none; it reads the seeded rows. Rolled back.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(13);
+select plan(15);
 
 create temporary table live_home on commit drop as
   select live.language_code, live.content
@@ -97,6 +99,27 @@ select is(
 select throws_ok($$ select public.cms_home_added_problems('{}'::jsonb) $$, '42501', null,
   'a visitor can''t call the checks');
 reset role;
+
+/* ---------- Who can read a story, on /c/write (S1-E11-90) ---------- */
+
+create temporary table write_questions on commit drop as
+  select block.value as words
+  from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  cross join lateral jsonb_array_elements(live.content -> 'blocks') as block (value)
+  where pages.slug = 'write' and block.value ->> 'id' = 'write-questions';
+
+select ok(
+  (select words #>> '{en,items,2,answer}' like '%they see the start of each chapter. Adult stories are closed to members under 18.'
+      and words #>> '{ro,items,2,answer}' like '%se vede doar începutul fiecărui capitol. Membrii sub 18 ani nu pot deschide%'
+   from write_questions),
+  'the /c/write answer says what visitors and members under 18 can open, in both languages');
+select ok(
+  (select jsonb_array_length(words #> '{en,items}') = 3 and jsonb_array_length(words #> '{ro,items}') = 3
+      and words #>> '{en,items,1,question}' = 'Who owns the story?'
+      and words::text not like '%never reach readers%'
+   from write_questions),
+  'the other two /c/write answers stay, and the old promise is gone');
 
 select * from finish();
 rollback;

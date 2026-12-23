@@ -60,8 +60,9 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     );
     // The note under the buttons comes from the CMS too; the safety lines it replaced are no
     // longer drawn on the landing (NEWLOOK-3b, board A02). HEADLINE-1 (…101044) made it
-    // "Gratuit la citit și scris." (since S1-E11-85 "Cititul și scrisul sunt gratuite.") and AGEFREE-2 (…101045) made the "Start in 3 steps" first step
-    // say the minimum age differs by country, since public copy names no fixed age.
+    // "Gratuit la citit și scris." and S1-E11-85 "Cititul și scrisul sunt gratuite.". AGEFREE-2
+    // (…101045) made the "Start in 3 steps" first step say the minimum age differs by country,
+    // since public copy names no fixed age.
     await expect(page.getByText('Cititul și scrisul sunt gratuite.').first()).toBeVisible();
     await expect(
       page.getByText('Vârsta minimă diferă de la o țară la alta.', { exact: false }).first(),
