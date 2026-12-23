@@ -11,6 +11,7 @@
     <string name="ageProof__needed__nextText">O persoană îl verifică, de obicei în 2 zile lucrătoare.</string>
     <string name="ageProof__needed__send">Trimite dovada</string>
     <string name="ageProof__needed__readOnly">Doar citit până atunci. Contul nu se închide pentru asta.</string>
+    <string name="ageProof__needed__readOnlySend">Doar citit până atunci. Trimite-l în 14 zile, altfel ștergem contul.</string>
     <string name="ageProof__needed__refusedTitle">Neconfirmată</string>
     <string name="ageProof__needed__sendAnother">Trimite alt document</string>
     <string name="ageProof__page__documentTitle">Trimite dovada vârstei</string>

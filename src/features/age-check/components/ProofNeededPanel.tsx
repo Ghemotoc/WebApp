@@ -8,8 +8,10 @@
  * - proof sent and still kept: "Proof received" and the latest day the file is deleted, with
  *   "Send another document" (a second one replaces the first);
  * - a refused manual check: the reason staff gave and "Send another document";
- * - otherwise: "Next: one document", Send proof (the one raspberry button) and the line that the
- *   account reads but doesn't post, and is never closed for this (Robert, 11 Dec 2026).
+ * - otherwise: "Next: one document" and Send proof (the one raspberry button).
+ * Under the button, a line says that the account only reads until then. After a refusal it adds that
+ * the account never closes for this (Robert, 11 Dec 2026); before any proof it names the 14 days
+ * (Terms section 2; S1-E2-29).
  * Send proof goes to /age-check/proof (AgeProofPage).
  */
 import { Link } from 'react-router';
@@ -73,7 +75,9 @@ export function ProofNeededPanel({ check }: { check: MyAgeCheck }) {
       <Link to={ageProofPath} className={buttonClassName({ size: 'hero' }, 'w-full')}>
         {refused === null ? t('needed.send') : t('needed.sendAnother')}
       </Link>
-      <p className="m-0 type-meta text-ink-muted">{t('needed.readOnly')}</p>
+      <p className="m-0 type-meta text-ink-muted">
+        {refused === null ? t('needed.readOnlySend') : t('needed.readOnly')}
+      </p>
     </>
   );
 }
