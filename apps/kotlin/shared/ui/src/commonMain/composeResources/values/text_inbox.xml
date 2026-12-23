@@ -3,7 +3,7 @@
 <resources>
     <string name="inbox__title">Inbox</string>
     <!-- %1 = productName -->
-    <string name="inbox__documentTitle">Mesaje · %1$s</string>
+    <string name="inbox__documentTitle">Inbox · %1$s</string>
     <string name="inbox__signedOut">Conectează-te ca să vezi Inbox-ul.</string>
     <string name="inbox__logIn">Conectează-te</string>
     <string name="inbox__loadFailed">Nu am putut încărca Inbox-ul. Încearcă din nou.</string>
