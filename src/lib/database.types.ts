@@ -17908,6 +17908,20 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      listed_story_ids: {
+        Args: {
+          category_slug: string;
+          completion: Database['public']['Enums']['completion_status'];
+          language: string;
+          list_key: string;
+          list_kind: string;
+          meaning_story_ids?: string[];
+          only_story_ids?: string[];
+        };
+        Returns: {
+          story_id: string;
+        }[];
+      };
       llms_landing_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       locked_sponsor_campaign: {
         Args: {
@@ -19466,6 +19480,12 @@ export type Database = {
           isOneToOne: false;
           isSetofReturn: true;
         };
+      };
+      readable_chapter_ids: {
+        Args: { target_story_id: string };
+        Returns: {
+          chapter_id: string;
+        }[];
       };
       readable_chapters_for_ranking: {
         Args: Record<PropertyKey, never>;
@@ -21623,15 +21643,6 @@ export type Database = {
         Returns: boolean;
       };
       story_marketing: { Args: { story_slug: string }; Returns: Json };
-      story_matches_list_filters: {
-        Args: {
-          story_row_id: string;
-          story_row_rating: Database['public']['Enums']['story_rating'];
-          wanted_length: string;
-          wanted_rating: Database['public']['Enums']['story_rating'];
-        };
-        Returns: boolean;
-      };
       story_matches_search: {
         Args: {
           target: Omit<
