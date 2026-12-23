@@ -75,8 +75,8 @@ deleted yet. The picture stays hidden and the record stays saved. **Try again** 
 file; a file that is already gone counts as done. Until the file is gone, the case page and Today keep
 saying so (S1-E10-28). Any picture reviewer can press **Try again** there, also one without the
 safeguarding permission: they see the case's number, never the picture or the file's name. The staff log
-says who tried and who deleted it. A picture that staff restored, or approved after
-an appeal, is not listed, so nobody deletes it by mistake. The nightly storage sweep is only a fallback.
+says who tried and who deleted it. A picture that turned out to be fine
+(see "When the decision was wrong") is not listed, so nobody deletes it by mistake. The nightly storage sweep is only a fallback.
 
 **Report to the police the same day.** The case page lists the steps. Log the report under "Referrals
 to authorities" and tick **This is the police report**. Until then the uploader hears nothing: their notice says only that the picture was
@@ -107,5 +107,38 @@ The addresses are for the police only: **before a pack goes to anyone other than
 addresses out.** "None held" means we had no address when the image was confirmed. When an earlier
 case about the same person holds one, the page and the pack name that case: give the police both
 packs. An owner or admin turns the copying on with the switch `abuse_image_addresses` (Staff ›
-Settings), only once Privacy notice 1.2 and the next story, "Reverse the decision", are live.
+Settings), only once Privacy notice 1.2 and "Reverse the decision" (S1-E10-29) are live.
 **[lawyer to check]**: the 5 years, the legal hold and handing over the scrambled IP.
+
+### When the decision was wrong
+
+Safeguarding staff press **Reverse the decision** on the case page (S1-E10-29). It is the only way back:
+restoring the picture, lifting the ban or accepting the appeal in the usual places is refused, and the
+answer links here. Staff without the permission read only that another staff member decides it.
+Everything changes together, or nothing does.
+
+1. **Choose what was wrong.**
+   - **It was not a sexual image of a child:** the record, its addresses, the description and the file's
+     fingerprint are deleted at once, and the account opens. The picture shows again only if its file
+     still exists; else the member can upload it again. If the police asked us to keep the record, it
+     stays until staff lift the legal hold, and is deleted then. This answer never waits for the police.
+     If they asked us to wait, call them before you press the button; the case page keeps their request.
+   - **It was one, but someone else used the account:** the account opens and the member is asked to
+     change the password. The picture stays removed. The record stays for the police, with its usual
+     time limits, because a crime did happen. **Report the image to the police first**: until that
+     report is logged, and while the police ask us to wait, the page refuses this answer, also when the
+     second person confirms. The person who uploaded the picture may still read the account, and the
+     member's answer would warn them.
+2. **Write why.** For the team only: don't describe the image and don't name anyone.
+3. **A second person confirms** when you made the first decision. They find it on Today. Nothing changes
+   until then, and you can withdraw the request. If nobody else active has the permission, you decide
+   alone, and the case page and the staff log say so.
+4. **If the police know the case, tell them the same day** that the decision changed, with the
+   reference of the first report. Write the day on the case page. Today shows it until you do.
+
+The account stays closed while another record about it stands, also a match by the picture check that
+nobody has decided yet: reverse that one too, if it is wrong as well. A ban for something else stays.
+
+The member gets one answer, in the appeal or as a message from the moderation team. It never mentions the
+police, so don't mention them either when the member writes back. The staff log keeps who, when and which
+case, never the reason or the description.

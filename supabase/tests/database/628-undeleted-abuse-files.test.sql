@@ -5,7 +5,7 @@
 -- - another reviewer than the one who saved the record may delete the file, only after the audit log
 --   says that they started, only that file and only for 10 minutes;
 -- - the log says who deleted it, once, and only when the file is gone; the record stays;
--- - a picture whose decision was taken back (restored, or approved) is not listed and can't be deleted;
+-- - a picture whose decision was reversed (S1-E10-29) is not listed and can't be deleted;
 --   a match from the picture check without any removal is;
 -- - the press says whether the account is closed now, also when the person may not close accounts.
 begin;
@@ -187,13 +187,13 @@ select is((select count(*)::integer from public.admin_undeleted_abuse_images(pg_
   'a picture whose removal is in force is listed');
 select isnt(public.admin_start_abuse_file_delete(pg_temp.record_of('3')), null, 'a reviewer may start on it');
 select is(public.abuse_image_file_may_go('avatars', 'r628/3.png'), true, 'which opens the file');
-select public.admin_restore_item((select id from public.moderated_items where item_type = 'picture'
-  and item_id = pg_temp.id_of('p3') and restored_at is null), 'It is a photo of a dog.');
+insert into named select 'e3', pg_temp.record_of('3');
+select public.admin_reverse_abuse_image_decision(pg_temp.id_of('c3'), 'not_abuse_image', 'It is a photo of a dog.');
 select is((select count(*)::integer from public.admin_undeleted_abuse_images(pg_temp.id_of('c3'))), 0,
-  'once staff restore the picture, it is not listed any more');
+  'once staff reverse the decision, it is not listed any more');
 select is(public.abuse_image_file_may_go('avatars', 'r628/3.png'), false, 'an earlier start doesn''t open the file any more');
-select is(public.admin_start_abuse_file_delete(pg_temp.record_of('3')), null, 'nobody can start again');
-select is(public.admin_log_abuse_file_deleted(pg_temp.record_of('3')), false, 'and nobody can log a file that is still there as deleted');
+select is(public.admin_start_abuse_file_delete(pg_temp.id_of('e3')), null, 'nobody can start again');
+select is(public.admin_log_abuse_file_deleted(pg_temp.id_of('e3')), false, 'and nobody can log a file that is still there as deleted');
 reset role;
 
 -- Picture 4 (teacher) is a match from the picture check: held, with a record but no removal.
@@ -210,12 +210,10 @@ select public.record_abuse_image_evidence(picture, cases, 'known_image_match', '
 select pg_temp.sign_in('10');
 select is((select count(*)::integer from public.admin_undeleted_abuse_images(pg_temp.id_of('c4'))), 1,
   'a match without any removal is listed');
-reset role;
--- What an appeal, or a person who looked at the match, does to the picture.
-update public.picture_checks set status = 'approved' where path = 'r628/4.png';
-select pg_temp.sign_in('10');
+-- A person looked at the match, and it is something else.
+select public.admin_reverse_abuse_image_decision(pg_temp.id_of('c4'), 'not_abuse_image', 'It is a photo of a cat.');
 select is((select count(*)::integer from public.admin_undeleted_abuse_images(pg_temp.id_of('c4'))), 0,
-  'once the picture is approved, it is not listed any more');
+  'once that decision is reversed, it is not listed any more');
 reset role;
 
 select * from finish();

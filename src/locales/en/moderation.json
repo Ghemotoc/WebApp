@@ -194,7 +194,11 @@
     "not_built": "This isn’t built yet.",
     "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again.",
     "file_not_deleted": "The file is still there. Wait a few minutes, then try again. If it is still there after that, tell an owner today.",
-    "still_under_18": "The account’s date of birth still says under 18. Correct it first (Users, Member details), then decide the appeal."
+    "still_under_18": "The account’s date of birth still says under 18. Correct it first (Users, Member details), then decide the appeal.",
+    "reversal_needed": "This is part of a decision about a suspected sexual image of a child. Reverse the whole decision on its case.",
+    "handled_by_other": "Another staff member decides this.",
+    "reversal_changed": "Something changed in the meantime, or an answer is missing. Read this part again, then try again.",
+    "police_first": "The police come first. Report the image to them, or wait until the day they asked for. Then reverse the decision."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",
@@ -639,7 +643,7 @@
     "closeNote": "Note for the team",
     "confirm": "Save",
     "noneHeld": "None held",
-    "heldInCase": "None held here. Case {{reference}} holds an address for this account.",
+    "heldInCase": "This record lacks an address. Case {{reference}} holds one for this account.",
     "untilHoldLifted": "Until the legal hold is lifted",
     "signUpIp": "Sign-up IP address, scrambled",
     "sessionIp": "Session IP address",
@@ -763,5 +767,65 @@
     "case": "Case {{reference}}",
     "tryAgainFor": "Try again, case {{reference}}",
     "deleted": "The file is deleted."
+  },
+  "reversal": {
+    "heading": "Reverse the decision",
+    "intro": "Use this when the decision about the picture was wrong. The picture, the account, the record and an open appeal change together. The member gets one answer.",
+    "start": "Reverse the decision",
+    "open": "Open “Reverse the decision”",
+    "openFailed": "Couldn’t check for reversed decisions that wait. Load the page again.",
+    "outcomeLabel": "What was wrong?",
+    "outcomeMissing": "Choose what was wrong first.",
+    "outcomes": {
+      "not_abuse_image": "It was not a sexual image of a child",
+      "other_uploader": "It was one, but someone else used the account"
+    },
+    "results": {
+      "not_abuse_image": "The record, the addresses and the fingerprint are deleted, and the account works again. If the police asked us to keep the record, it stays until the legal hold ends. The picture comes back only if its file still exists.",
+      "other_uploader": "The account works again and the member is asked to change the password. The picture stays removed and the record stays for the police."
+    },
+    "reasonLabel": "Why was the decision wrong?",
+    "reasonHint": "For the team only. Don’t describe the image and don’t name anyone.",
+    "reasonMissing": "Write why first.",
+    "otherCases": "The account has another decision that stands: {{references}}. It stays closed until that one is reversed too.",
+    "needsOtherPerson": "You made the first decision, so another person with the safeguarding permission confirms this. Nothing changes until then.",
+    "ask": "Send for confirmation",
+    "confirmNow": "Reverse the decision now",
+    "waiting": "{{name}} asked for this on {{when}}. Another person with the safeguarding permission confirms it. Nothing has changed yet.",
+    "reasonGiven": "Reason: {{reason}}",
+    "confirm": "Confirm and reverse the decision",
+    "withdraw": "Withdraw the request",
+    "done": "The decision was reversed on {{when}} by {{name}}.",
+    "doneAlone": "Nobody else had the safeguarding permission, so one person decided alone.",
+    "picture": {
+      "returned": "The picture shows again.",
+      "gone": "The picture stays removed."
+    },
+    "account": {
+      "opened": "The account works again.",
+      "closed": "The account stays closed because of another decision."
+    },
+    "keptForPolice": "The record stays until the legal hold for the police ends. Then it is deleted.",
+    "police": {
+      "tell": "Tell the police today that the decision changed.",
+      "tellHow": "Use the reference of the first report. Then write the day here.",
+      "day": "Day the police were told",
+      "dayMissing": "Choose the day first. It can’t be in the future.",
+      "save": "Save the day",
+      "told": "The police were told on {{when}} that the decision changed.",
+      "waited": "The police had asked us to wait until {{date}}: {{name}}, reference {{reference}}."
+    },
+    "today": {
+      "confirm": "Case {{reference}}: confirm that the decision is reversed",
+      "wait": "Case {{reference}}: the reversed decision waits for another person",
+      "police": "Case {{reference}}: tell the police today that the decision changed"
+    },
+    "policeFirst": {
+      "report": "Report the image to the police first. Then reverse the decision.",
+      "wait": {
+        "other_uploader": "The police asked us to wait until {{date}}. The decision can be reversed after that.",
+        "not_abuse_image": "The police asked us to wait until {{date}}. Call them before you do this."
+      }
+    }
   }
 }

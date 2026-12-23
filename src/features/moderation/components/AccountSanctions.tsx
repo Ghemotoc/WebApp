@@ -12,19 +12,19 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { InfoPill } from '@/components/ui/InfoPill';
-import { Notice } from '@/components/ui/Notice';
 
 import type { AccountSanction } from '../api/sanctions';
 import type { useSanctions } from '../hooks/useSanctions';
 
 import { EarlyBanEnd } from './EarlyBanEnd';
 import { ReasonForm } from './ReasonForm';
+import { RefusalNotice } from './RefusalNotice';
 import { dateLocaleFor } from '../../../lib/romania-time';
 
 /** The part of useSanctions's result the panel uses; useAccountActions gives the same shape. */
 type Sanctions = Pick<
   ReturnType<typeof useSanctions>,
-  'sanctions' | 'lift' | 'liftFailure' | 'isBusy'
+  'sanctions' | 'lift' | 'liftFailure' | 'liftRefusedCaseId' | 'isBusy'
 >;
 
 /**
@@ -137,9 +137,7 @@ export function AccountSanctions({
       >
         {heading ?? t('sanctions.heading')}
       </h2>
-      {sanctions.liftFailure !== null && (
-        <Notice tone="error">{t(`failures.${sanctions.liftFailure}`)}</Notice>
-      )}
+      <RefusalNotice failure={sanctions.liftFailure} caseId={sanctions.liftRefusedCaseId} />
       {sanctions.sanctions.length === 0 && (
         <p className="m-0 text-ink-muted">{t('sanctions.none')}</p>
       )}

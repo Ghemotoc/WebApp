@@ -9,7 +9,7 @@
 --   that carries no address;
 -- - after 12 months they go, with the scrambled upload address, unless a legal hold carries a police
 --   request made in that time;
--- - a restored picture or a lifted ban deletes them;
+-- - a reversed decision deletes them, or the end of a police request does (S1-E10-29);
 -- - a session without a date never stops the record.
 begin;
 
@@ -161,7 +161,7 @@ select is(pg_temp.evidence('5') ->> 'addressesInCase', pg_temp.reference_of('2')
   'a second case about the same person names the case that holds the addresses');
 select is(public.admin_build_evidence_pack(pg_temp.id_of('c5'), 'For the police.')
     #>> '{item,content,abuse_image_evidence,addresses_note}',
-  'None held here. Case ' || pg_temp.reference_of('2') || ' holds an address for this account.',
+  'This record lacks an address. Case ' || pg_temp.reference_of('2') || ' holds one for this account.',
   'and so does its evidence pack');
 select is(pg_temp.evidence('2') ->> 'addressesInCase', null, 'the first case needs no such line');
 
@@ -221,16 +221,17 @@ select is(public.purge_abuse_image_addresses(), 1, 'a police request after the 1
 update public.abuse_image_evidence set reported_at = now() where id = pg_temp.record_of('2');
 select public.keep_abuse_image_addresses(pg_temp.record_of('2'));
 select is(pg_temp.kept('2') + pg_temp.kept('4'), 2, 'two records hold a row');
-select pg_temp.sign_in('10');
-select public.admin_restore_item((select id from public.moderated_items where item_id = pg_temp.id_of('p2')
-  and restored_at is null), 'Reversed.');
-select is(pg_temp.kept('2'), 0, 'a restored picture deletes its record''s addresses');
-select public.admin_lift_sanction((select id from public.sanctions where case_id = pg_temp.id_of('c4') and kind = 'ban'),
-  'Reversed.');
-select is(pg_temp.kept('4'), 0, 'and so does a lifted ban');
+-- Someone else than the first decider reverses, so nothing has to be confirmed. The police have the report
+-- first, because the uploader may still read the account (S1-E10-29).
+select pg_temp.sign_in('08');
+select public.admin_log_referral(pg_temp.id_of('c4'), 'Police', is_police_report => true);
+select public.admin_reverse_abuse_image_decision(pg_temp.id_of('c4'), 'other_uploader', 'Someone else.');
+select is(pg_temp.kept('4'), 1, 'when someone else uploaded it the addresses stay, because they lead to that person');
+select public.admin_reverse_abuse_image_decision(pg_temp.id_of('c2'), 'not_abuse_image', 'A drawing.');
+select is(pg_temp.kept('2'), 1, 'a police request keeps them, also after the decision changed');
+select public.admin_set_evidence_hold(pg_temp.record_of('2'), false, 'The police have finished.');
+select is(pg_temp.kept('2'), 0, 'and they go when that hold is lifted');
 reset role;
-select is((select count(*)::integer from public.abuse_image_evidence where id in (pg_temp.record_of('2'), pg_temp.record_of('4'))), 2,
-  'the rest of each record stays');
 
 select * from finish();
 rollback;

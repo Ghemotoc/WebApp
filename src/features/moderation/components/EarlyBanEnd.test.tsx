@@ -37,7 +37,13 @@ function draw(changes: Partial<AccountSanction>) {
     ageReason: null,
     ...changes,
   };
-  const sanctions = { sanctions: [sanction], lift: vi.fn(), liftFailure: null, isBusy: false };
+  const sanctions = {
+    sanctions: [sanction],
+    lift: vi.fn(),
+    liftFailure: null,
+    liftRefusedCaseId: null,
+    isBusy: false,
+  };
   const i18n = createI18n('en');
   registerModerationTranslations(i18n);
   render(

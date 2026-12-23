@@ -15,7 +15,7 @@
 import type { Enums } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import { failureFromCode, ModerationError } from './moderationQueue';
+import { failureFromCode, ModerationError, refusalFrom } from './moderationQueue';
 
 /** An appeal's state. */
 export type AppealStatus = Enums<'appeal_status'>;
@@ -136,7 +136,7 @@ export async function decideAppeal(
   });
   if (error === null) return;
   const isStillUnder18 = error.code === '23514' && error.hint === 'still_under_18';
-  throw new ModerationError(isStillUnder18 ? 'still_under_18' : failureFromCode(error.code));
+  throw isStillUnder18 ? new ModerationError('still_under_18') : refusalFrom(error);
 }
 
 /**

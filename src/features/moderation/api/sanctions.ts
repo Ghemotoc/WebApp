@@ -12,7 +12,7 @@
 import type { Enums } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import { ModerationError, type ModerationFailure } from './moderationQueue';
+import { ModerationError, refusalFrom, type ModerationFailure } from './moderationQueue';
 
 /** The kinds as the database lists them. */
 export type SanctionKind = Enums<'sanction_kind'>;
@@ -108,7 +108,7 @@ export async function liftSanction(
     target_sanction_id: sanctionId,
     reason_given: reason,
   });
-  if (error !== null) throw new ModerationError(failureFromCode(error.code));
+  if (error !== null) throw refusalFrom(error);
 }
 
 /**
@@ -195,5 +195,5 @@ export async function restoreItem(
     target_item_id: itemId,
     reason_given: reason,
   });
-  if (error !== null) throw new ModerationError(failureFromCode(error.code));
+  if (error !== null) throw refusalFrom(error);
 }

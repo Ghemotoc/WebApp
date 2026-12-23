@@ -17,7 +17,7 @@ import {
   pauseReporting,
   restoreItem,
 } from '../api/sanctions';
-
+import { refusedCaseOf } from '../api/moderationQueue';
 import { moderationFailureOf } from './useModerationQueue';
 
 /**
@@ -62,11 +62,13 @@ export function useSanctions(caseId: string, reportedUserId: string | null) {
     moderatedItem: moderatedItem.data ?? null,
     lift: (sanctionId: string, reason: string) => lift.mutateAsync({ sanctionId, reason }),
     liftFailure: moderationFailureOf(lift.isError, lift.error),
+    liftRefusedCaseId: refusedCaseOf(lift.error),
     pause: (reporterHandle: string, note: string) => pause.mutateAsync({ reporterHandle, note }),
     pauseFailure: moderationFailureOf(pause.isError, pause.error),
     hasPaused: pause.isSuccess,
     restore: (itemId: string, reason: string) => restore.mutateAsync({ itemId, reason }),
     restoreFailure: moderationFailureOf(restore.isError, restore.error),
+    restoreRefusedCaseId: refusedCaseOf(restore.error),
     isBusy: lift.isPending || pause.isPending || restore.isPending,
   };
 }

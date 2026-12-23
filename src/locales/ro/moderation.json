@@ -194,7 +194,11 @@
     "not_built": "Încă nu este construit.",
     "hidden_not_recorded": "Imaginea e ascunsă de toată lumea, dar dovada nu s-a salvat, așa că fișierul e păstrat. Încearcă din nou.",
     "file_not_deleted": "Fișierul e încă acolo. Așteaptă câteva minute, apoi încearcă din nou. Dacă e tot acolo, anunță un proprietar azi.",
-    "still_under_18": "Data nașterii din cont spune încă sub 18 ani. Corecteaz-o întâi (Utilizatori, Detaliile membrului), apoi decide contestația."
+    "still_under_18": "Data nașterii din cont spune încă sub 18 ani. Corecteaz-o întâi (Utilizatori, Detaliile membrului), apoi decide contestația.",
+    "reversal_needed": "Asta face parte dintr-o decizie despre o posibilă imagine sexuală cu un copil. Anulează toată decizia, pe cazul ei.",
+    "handled_by_other": "Decide altcineva din echipă.",
+    "reversal_changed": "S-a schimbat ceva între timp sau lipsește un răspuns. Recitește partea aceasta, apoi încearcă din nou.",
+    "police_first": "Întâi poliția. Sesizează poliția despre imagine sau așteaptă până la data cerută de ea. Apoi anulează decizia."
   },
   "reason": {
     "hint": "Ajunge în jurnalul de audit. Doar echipa o poate citi.",
@@ -639,7 +643,7 @@
     "closeNote": "Notă pentru echipă",
     "confirm": "Salvează",
     "noneHeld": "Nu avem niciuna",
-    "heldInCase": "Nu avem niciuna aici. Cazul {{reference}} are o adresă pentru acest cont.",
+    "heldInCase": "Lipsește o adresă din această dovadă. Cazul {{reference}} are una pentru acest cont.",
     "untilHoldLifted": "Până când se ridică păstrarea legală",
     "signUpIp": "Adresa IP a înscrierii, amestecată",
     "sessionIp": "Adresa IP a sesiunii",
@@ -763,5 +767,65 @@
     "case": "Cazul {{reference}}",
     "tryAgainFor": "Încearcă din nou, cazul {{reference}}",
     "deleted": "Fișierul e șters."
+  },
+  "reversal": {
+    "heading": "Anulează decizia",
+    "intro": "Folosește asta când decizia despre imagine a fost greșită. Imaginea, contul, dovada și o contestație deschisă se schimbă împreună. Membrul primește un singur răspuns.",
+    "start": "Anulează decizia",
+    "open": "Deschide „Anulează decizia”",
+    "openFailed": "Nu am putut verifica dacă există decizii anulate care așteaptă. Încarcă pagina din nou.",
+    "outcomeLabel": "Ce a fost greșit?",
+    "outcomeMissing": "Alege întâi ce a fost greșit.",
+    "outcomes": {
+      "not_abuse_image": "Nu era o imagine sexuală cu un copil",
+      "other_uploader": "Era, dar altcineva a folosit contul"
+    },
+    "results": {
+      "not_abuse_image": "Dovada, adresele și amprenta se șterg, iar contul funcționează din nou. Dacă poliția ne-a cerut să păstrăm dovada, ea rămâne până la sfârșitul păstrării legale. Imaginea revine doar dacă fișierul ei mai există.",
+      "other_uploader": "Contul funcționează din nou, iar membrului i se cere să schimbe parola. Imaginea rămâne eliminată, iar dovada rămâne pentru poliție."
+    },
+    "reasonLabel": "De ce a fost greșită decizia?",
+    "reasonHint": "Doar pentru echipă. Nu descrie imaginea și nu numi pe nimeni.",
+    "reasonMissing": "Scrie întâi de ce.",
+    "otherCases": "Contul are și altă decizie în vigoare: {{references}}. Rămâne închis până când e anulată și aceea.",
+    "needsOtherPerson": "Tu ai luat prima decizie, așa că altcineva cu permisiunea de protecție confirmă. Până atunci nu se schimbă nimic.",
+    "ask": "Trimite spre confirmare",
+    "confirmNow": "Anulează decizia acum",
+    "waiting": "{{name}} a cerut asta la {{when}}. Confirmă altcineva cu permisiunea de protecție. Încă nu s-a schimbat nimic.",
+    "reasonGiven": "Motiv: {{reason}}",
+    "confirm": "Confirmă și anulează decizia",
+    "withdraw": "Retrage cererea",
+    "done": "Decizia a fost anulată la {{when}} de {{name}}.",
+    "doneAlone": "Nimeni altcineva nu avea permisiunea de protecție, așa că a decis o singură persoană.",
+    "picture": {
+      "returned": "Imaginea se vede din nou.",
+      "gone": "Imaginea rămâne eliminată."
+    },
+    "account": {
+      "opened": "Contul funcționează din nou.",
+      "closed": "Contul rămâne închis din cauza altei decizii."
+    },
+    "keptForPolice": "Dovada rămâne până la sfârșitul păstrării legale pentru poliție. Apoi se șterge.",
+    "police": {
+      "tell": "Anunță poliția azi că decizia s-a schimbat.",
+      "tellHow": "Folosește referința primei sesizări. Apoi scrie ziua aici.",
+      "day": "Ziua în care a fost anunțată poliția",
+      "dayMissing": "Alege întâi ziua. Nu poate fi în viitor.",
+      "save": "Salvează ziua",
+      "told": "Poliția a fost anunțată la {{when}} că decizia s-a schimbat.",
+      "waited": "Poliția ne ceruse să așteptăm până la {{date}}: {{name}}, referința {{reference}}."
+    },
+    "today": {
+      "confirm": "Cazul {{reference}}: confirmă anularea deciziei",
+      "wait": "Cazul {{reference}}: decizia anulată așteaptă confirmarea altcuiva",
+      "police": "Cazul {{reference}}: anunță poliția azi că decizia s-a schimbat"
+    },
+    "policeFirst": {
+      "report": "Sesizează întâi poliția despre imagine. Apoi anulează decizia.",
+      "wait": {
+        "other_uploader": "Poliția ne-a cerut să așteptăm până la {{date}}. Decizia poate fi anulată după aceea.",
+        "not_abuse_image": "Poliția ne-a cerut să așteptăm până la {{date}}. Sun-o înainte să faci asta."
+      }
+    }
   }
 }
