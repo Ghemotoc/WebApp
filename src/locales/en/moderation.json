@@ -193,7 +193,7 @@
     "unreachable": "Couldn’t reach our server. Try again.",
     "not_built": "This isn’t built yet.",
     "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again.",
-    "file_not_deleted": "The file is still there. Keep this page open, wait a few minutes, then try again. If it is still there after that, tell an owner today.",
+    "file_not_deleted": "The file is still there. Wait a few minutes, then try again. If it is still there after that, tell an owner today.",
     "still_under_18": "The account’s date of birth still says under 18. Correct it first (Users, Member details), then decide the appeal."
   },
   "reason": {
@@ -674,8 +674,10 @@
     "tryAgain": "Try again",
     "done": "The picture is gone, the record is saved and the account is closed. Safeguarding staff now report it to the police.",
     "doneStaff": "The picture is gone and the record is saved. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police.",
-    "fileKept": "The picture is hidden, the record is saved and the account is closed, but the file is not deleted yet. Press “Try again” to delete the file. Keep this page open until the file is gone. Safeguarding staff now report it to the police.",
-    "fileKeptStaff": "The picture is hidden and the record is saved, but the file is not deleted yet. Press “Try again” to delete the file. Keep this page open until the file is gone. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police."
+    "fileKept": "The picture is hidden, the record is saved and the account is closed, but the file is not deleted yet. Press “Try again” to delete the file. Until the file is gone, Today and the case page say so, and any picture reviewer can try again. Safeguarding staff now report it to the police.",
+    "fileKeptStaff": "The picture is hidden and the record is saved, but the file is not deleted yet. Press “Try again” to delete the file. Until the file is gone, Today and the case page say so, and any picture reviewer can try again. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police.",
+    "doneOpen": "The picture is gone and the record is saved. The account is still open, because you have no right to close accounts. Safeguarding staff close it on the case page and report the picture to the police.",
+    "fileKeptOpen": "The picture is hidden and the record is saved, but the file is not deleted yet. Press “Try again” to delete the file. Until the file is gone, Today and the case page say so, and any picture reviewer can try again. The account is still open, because you have no right to close accounts. Safeguarding staff close it on the case page and report the picture to the police."
   },
   "policeReport": {
     "heading": "Report to the police today",
@@ -698,5 +700,13 @@
     "holdUntil": "Last day to wait",
     "holdSave": "Save the request",
     "fieldMissing": "Fill this in first."
+  },
+  "undeletedFiles": {
+    "waiting_one": "The file of a suspected sexual image of a minor is not deleted yet. The picture is hidden and the record is saved. Press “Try again” to delete the file.",
+    "waiting_few": "The files of {{count}} suspected sexual images of minors are not deleted yet. The pictures are hidden and the records are saved. Press “Try again” to delete each file.",
+    "waiting_other": "The files of {{count}} suspected sexual images of minors are not deleted yet. The pictures are hidden and the records are saved. Press “Try again” to delete each file.",
+    "case": "Case {{reference}}",
+    "tryAgainFor": "Try again, case {{reference}}",
+    "deleted": "The file is deleted."
   }
 }

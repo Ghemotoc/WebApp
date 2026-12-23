@@ -193,7 +193,7 @@
     "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
     "not_built": "Încă nu este construit.",
     "hidden_not_recorded": "Imaginea e ascunsă de toată lumea, dar dovada nu s-a salvat, așa că fișierul e păstrat. Încearcă din nou.",
-    "file_not_deleted": "Fișierul e încă acolo. Ține pagina deschisă, așteaptă câteva minute, apoi încearcă din nou. Dacă e tot acolo, anunță un proprietar azi.",
+    "file_not_deleted": "Fișierul e încă acolo. Așteaptă câteva minute, apoi încearcă din nou. Dacă e tot acolo, anunță un proprietar azi.",
     "still_under_18": "Data nașterii din cont spune încă sub 18 ani. Corecteaz-o întâi (Utilizatori, Detaliile membrului), apoi decide contestația."
   },
   "reason": {
@@ -674,8 +674,10 @@
     "tryAgain": "Încearcă din nou",
     "done": "Imaginea a dispărut, dovada e salvată, iar contul e închis. Echipa de protecția copilului face acum sesizarea la poliție.",
     "doneStaff": "Imaginea a dispărut, iar dovada e salvată. Este un cont din echipă, așa că e încă deschis: un proprietar îi scoate rolul în Echipă › Roluri, apoi echipa de protecția copilului îl închide pe pagina cazului. Echipa de protecția copilului face acum sesizarea la poliție.",
-    "fileKept": "Imaginea e ascunsă, dovada e salvată, iar contul e închis, dar fișierul nu e șters încă. Apasă „Încearcă din nou” ca să ștergi fișierul. Ține pagina deschisă până când fișierul e șters. Echipa de protecția copilului face acum sesizarea la poliție.",
-    "fileKeptStaff": "Imaginea e ascunsă, iar dovada e salvată, dar fișierul nu e șters încă. Apasă „Încearcă din nou” ca să ștergi fișierul. Ține pagina deschisă până când fișierul e șters. Este un cont din echipă, așa că e încă deschis: un proprietar îi scoate rolul în Echipă › Roluri, apoi echipa de protecția copilului îl închide pe pagina cazului. Echipa de protecția copilului face acum sesizarea la poliție."
+    "fileKept": "Imaginea e ascunsă, dovada e salvată, iar contul e închis, dar fișierul nu e șters încă. Apasă „Încearcă din nou” ca să ștergi fișierul. Până când fișierul e șters, pagina Azi și pagina cazului arată asta, iar oricine verifică imagini poate încerca din nou. Echipa de protecția copilului face acum sesizarea la poliție.",
+    "fileKeptStaff": "Imaginea e ascunsă, iar dovada e salvată, dar fișierul nu e șters încă. Apasă „Încearcă din nou” ca să ștergi fișierul. Până când fișierul e șters, pagina Azi și pagina cazului arată asta, iar oricine verifică imagini poate încerca din nou. Este un cont din echipă, așa că e încă deschis: un proprietar îi scoate rolul în Echipă › Roluri, apoi echipa de protecția copilului îl închide pe pagina cazului. Echipa de protecția copilului face acum sesizarea la poliție.",
+    "doneOpen": "Imaginea a dispărut, iar dovada e salvată. Contul e încă deschis, pentru că nu ai dreptul să închizi conturi. Echipa de protecția copilului îl închide pe pagina cazului și face sesizarea la poliție.",
+    "fileKeptOpen": "Imaginea e ascunsă, iar dovada e salvată, dar fișierul nu e șters încă. Apasă „Încearcă din nou” ca să ștergi fișierul. Până când fișierul e șters, pagina Azi și pagina cazului arată asta, iar oricine verifică imagini poate încerca din nou. Contul e încă deschis, pentru că nu ai dreptul să închizi conturi. Echipa de protecția copilului îl închide pe pagina cazului și face sesizarea la poliție."
   },
   "policeReport": {
     "heading": "Sesizează poliția azi",
@@ -698,5 +700,13 @@
     "holdUntil": "Ultima zi de așteptare",
     "holdSave": "Salvează cererea",
     "fieldMissing": "Completează întâi aici."
+  },
+  "undeletedFiles": {
+    "waiting_one": "Fișierul unei posibile imagini sexuale cu un minor nu e șters încă. Imaginea e ascunsă, iar dovada e salvată. Apasă „Încearcă din nou” ca să ștergi fișierul.",
+    "waiting_few": "Fișierele a {{count}} posibile imagini sexuale cu minori nu sunt șterse încă. Imaginile sunt ascunse, iar dovezile sunt salvate. Apasă „Încearcă din nou” ca să ștergi fiecare fișier.",
+    "waiting_other": "Fișierele a {{count}} de posibile imagini sexuale cu minori nu sunt șterse încă. Imaginile sunt ascunse, iar dovezile sunt salvate. Apasă „Încearcă din nou” ca să ștergi fiecare fișier.",
+    "case": "Cazul {{reference}}",
+    "tryAgainFor": "Încearcă din nou, cazul {{reference}}",
+    "deleted": "Fișierul e șters."
   }
 }

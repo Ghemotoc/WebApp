@@ -62,6 +62,9 @@ three ways:
   decides: **Sexual image of a minor**, or **Close the account for good** in "Evidence about the
   image" on the case page.
 
+If the page says that the account is still open because you have no right to close accounts, safeguarding
+staff close it on the case page.
+
 One press hides the picture from everyone at once, saves the record, deletes the file, moves the case
 to safeguarding and closes the uploader's account for good. A staff account stays open and the page says so: an owner
 removes its role first, then safeguarding staff close it on the case page. If the record can't be saved, the page
@@ -69,8 +72,11 @@ says so: the picture stays hidden, the file is kept, and **Try again** finishes 
 
 If only the file can't be deleted (the server tries three times), the page says that the file is not
 deleted yet. The picture stays hidden and the record stays saved. **Try again** deletes only the
-file; a file that is already gone counts as done. Stay on the page until it says that the picture is
-gone: the message is not shown again after a reload. The nightly storage sweep is only a fallback.
+file; a file that is already gone counts as done. Until the file is gone, the case page and Today keep
+saying so (S1-E10-28). Any picture reviewer can press **Try again** there, also one without the
+safeguarding permission: they see the case's number, never the picture or the file's name. The staff log
+says who tried and who deleted it. A picture that staff restored, or approved after
+an appeal, is not listed, so nobody deletes it by mistake. The nightly storage sweep is only a fallback.
 
 **Report to the police the same day.** The case page lists the steps. Log the report under "Referrals
 to authorities" and tick **This is the police report**. Until then the uploader hears nothing: their notice says only that the picture was

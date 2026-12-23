@@ -7381,6 +7381,7 @@ export type Database = {
           uploader_ip_period: string | null;
           uploader_ip_scrambled: string | null;
           user_id: string;
+          abuse_image_is_cleared: boolean | null;
           chapter_picture_may_show: boolean | null;
           open_picture_review_case: string | null;
           picture_needs_person: boolean | null;
@@ -7389,6 +7390,7 @@ export type Database = {
           show_passed_avatar: undefined | null;
         };
         ComputedFields:
+          | 'abuse_image_is_cleared'
           | 'chapter_picture_may_show'
           | 'open_picture_review_case'
           | 'picture_needs_person'
@@ -13107,6 +13109,15 @@ export type Database = {
         };
       };
       abuse_image_file_may_go: { Args: { bucket: string; path: string }; Returns: boolean };
+      abuse_image_is_cleared: {
+        Args: {
+          picture: Omit<
+            Database['public']['Tables']['picture_checks']['Row'],
+            Database['public']['Tables']['picture_checks']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       accept_current_legal_versions: {
         Args: { document_slugs: string[]; reading_language?: string };
         Returns: number;
@@ -13978,6 +13989,7 @@ export type Database = {
         Args: { reason: string; thread_number: number };
         Returns: undefined;
       };
+      admin_log_abuse_file_deleted: { Args: { target_evidence_id: string }; Returns: boolean };
       admin_log_compliance_entry: {
         Args: {
           action?: string;
@@ -14730,6 +14742,7 @@ export type Database = {
           record_id: string;
         }[];
       };
+      admin_start_abuse_file_delete: { Args: { target_evidence_id: string }; Returns: Json };
       admin_story_change_target: {
         Args: { reason_code: string; reason_text: string; target_story_id: string };
         Returns: {
@@ -14916,6 +14929,15 @@ export type Database = {
         }[];
       };
       admin_ticket_links: { Args: { ticket_number: number }; Returns: Json };
+      admin_undeleted_abuse_images: {
+        Args: { only_case_id?: string };
+        Returns: {
+          case_id: string;
+          case_reference: string;
+          evidence_id: string;
+          may_open_case: boolean;
+        }[];
+      };
       admin_unlink_returning_user: {
         Args: { link_id: string; reason_given: string };
         Returns: boolean;
@@ -21820,6 +21842,7 @@ export type Database = {
         Args: { prompt_id: string; story_slug: string };
         Returns: boolean;
       };
+      started_abuse_file_delete: { Args: { target_evidence_id: string }; Returns: boolean };
       statement_ground_for_case: {
         Args: {
           target: Omit<
@@ -22479,6 +22502,17 @@ export type Database = {
       };
       trending_tags: { Args: { how_many?: number }; Returns: Json };
       unblock_space_member: { Args: { handle: string; slug: string }; Returns: Json };
+      undeleted_abuse_images: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          bucket: string;
+          case_id: string;
+          case_reference: string;
+          evidence_id: string;
+          path: string;
+          user_id: string;
+        }[];
+      };
       understand_search: { Args: { term: string }; Returns: Json };
       undo_decision_for_appeal: {
         Args: {

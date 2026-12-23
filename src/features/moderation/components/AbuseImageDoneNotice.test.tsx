@@ -49,6 +49,12 @@ describe('the notice after "Sexual image of a minor"', () => {
     expect(screen.queryByText(english.abuseStep.done)).not.toBeInTheDocument();
   });
 
+  it('says a member’s account is still open when this person may not close it', () => {
+    showNotice({ accountClosed: false, uploaderIsStaff: false, undeletedFile: null });
+    expect(screen.getByRole('status')).toHaveTextContent(english.abuseStep.doneOpen);
+    expect(screen.queryByText(english.abuseStep.done)).not.toBeInTheDocument();
+  });
+
   it('shows nothing before the step is done', () => {
     showNotice(null);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();

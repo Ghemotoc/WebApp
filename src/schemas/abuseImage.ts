@@ -32,6 +32,15 @@ export const abuseImageFileSchema = z.object({
     .refine((path) => path.split('/').every((part) => !['', '.', '..'].includes(part))),
 });
 
+/**
+ * What "Try again" sends: the file the step just answered with, or the record of one still waiting on
+ * Today or the case page (S1-E10-28), so those pages never learn where the file is.
+ */
+export const abuseImageRetrySchema = z.union([
+  abuseImageFileSchema,
+  z.object({ evidenceId: z.string().uuid() }),
+]);
+
 /** One such file. */
 export type AbuseImageFile = z.infer<typeof abuseImageFileSchema>;
 
@@ -40,7 +49,10 @@ export type AbuseImageFile = z.infer<typeof abuseImageFileSchema>;
  * be closed here, so the page must say that it is still open (Nora, SAFETY, 23 Dec 2026).
  */
 export const abuseImageRecordSchema = z.object({
-  /** True when this press closed the account; false when it was closed before, or is a staff account. */
+  /**
+   * True when the account is closed now, by this press or before it; false for a staff account and
+   * when this person has no right to close accounts (S1-E10-28).
+   */
   accountClosed: z.boolean(),
   uploaderIsStaff: z.boolean(),
 });
