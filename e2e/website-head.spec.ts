@@ -55,6 +55,8 @@ test('the sitemap lists public pages on the site’s own address, and the robots
   const xml = await sitemap.text();
   expect(xml).toMatch(/<loc>http:\/\/[^<]+\/help\/getting-started<\/loc>/);
   expect(xml).not.toContain('/staff');
+  // S1-E11-62: only final addresses, never the older /<country>/<language>/ form that forwards.
+  expect(xml).not.toMatch(/<loc>http:\/\/[^/<]+\/ro\/(en|ro)[/<]/);
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Disallow: /staff');
   expect(robots).toMatch(/Sitemap: http:\/\/[^\n]+\/sitemap\.xml/);

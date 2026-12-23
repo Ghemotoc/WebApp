@@ -4,6 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { forwardOfMovedHelpPage } from '../src/features/guides/lib/movedHelpPages';
+import { englishAddressForward, olderAddressForward } from '../src/lib/websitePlace';
 import {
   aiCrawlerNames,
   aiTrainingCrawlerNames,
@@ -48,6 +50,40 @@ describe('sitemapXml', () => {
     expect(xml).toContain('<loc>https://example.test/ro/discover/g/romance</loc>');
     // A story page has one address; it gets no copy.
     expect(xml).not.toContain('/ro/s/statia-meteo');
+  });
+
+  it('lists the final address of each website page, once, never one that forwards (S1-E11-62)', () => {
+    const xml = sitemapXml(
+      [
+        { path: '/', changed_on: '2026-11-11' },
+        { path: '/ro/en', changed_on: '2026-12-23' },
+        { path: '/ro/ro', changed_on: '2026-12-23' },
+        { path: '/ro/en/guides/start', changed_on: null },
+        { path: '/ro/ro/guides/start', changed_on: null },
+        { path: '/ro/en/help/first-story-1-first-chapter', changed_on: null },
+      ],
+      'https://example.test',
+    );
+    const paths = [...xml.matchAll(/<loc>https:\/\/example\.test([^<]*)<\/loc>/g)].map(
+      (match) => match[1] ?? '',
+    );
+    expect(paths).toEqual([
+      '/',
+      '/ro',
+      '/guides/start',
+      '/ro/guides/start',
+      '/guides/start/your-first-chapter',
+    ]);
+    // The home page keeps the later of its two days.
+    expect(xml).toContain('<loc>https://example.test/</loc><lastmod>2026-12-23</lastmod>');
+    // None of them would send a search engine on to another address.
+    const forwards = paths.filter(
+      (path) =>
+        (olderAddressForward(path) ??
+          englishAddressForward(path) ??
+          forwardOfMovedHelpPage(path)) !== null,
+    );
+    expect(forwards).toEqual([]);
   });
 
   it('escapes what XML can’t hold as it is', () => {

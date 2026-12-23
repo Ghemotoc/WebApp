@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  englishAddressForward,
   fallbackPlace,
   isKnownPlace,
   isWebsitePagePath,
@@ -110,5 +111,23 @@ describe('olderAddressForward', () => {
     expect(olderAddressForward('/ro/help')).toBeNull();
     expect(olderAddressForward('/sv')).toBeNull();
     expect(olderAddressForward('/discover')).toBeNull();
+  });
+});
+
+describe('englishAddressForward (S1-E11-62)', () => {
+  it('takes /en off the front, because English lives at the plain address', () => {
+    expect(englishAddressForward('/en/guides/start')).toBe('/guides/start');
+    expect(englishAddressForward('/en')).toBe('/');
+    expect(englishAddressForward('/en/')).toBe('/');
+  });
+
+  it('never leads to another site', () => {
+    expect(englishAddressForward('/en//example.com')).toBe('/example.com');
+  });
+
+  it('leaves every other address alone', () => {
+    expect(englishAddressForward('/guides')).toBeNull();
+    expect(englishAddressForward('/ro/guides')).toBeNull();
+    expect(englishAddressForward('/end')).toBeNull();
   });
 });

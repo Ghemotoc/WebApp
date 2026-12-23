@@ -27,7 +27,9 @@
  * limit of 1,000 rows per answer never cuts the list short.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
+import { forwardOfMovedHelpPage } from '../src/features/guides/lib/movedHelpPages.ts';
 import { isAppPagePath, prefixedAppPageLanguages } from '../src/lib/appPageLanguages.ts';
+import { olderAddressForward } from '../src/lib/websitePlace.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
 import { readForCrawlerFile } from './page-read.ts';
 
@@ -235,6 +237,28 @@ export function withAppPageLanguageCopies(entries: readonly SitemapEntry[]): Sit
 }
 
 /**
+ * Turns every listed address into its final one (S1-E11-62). The database still writes the
+ * website's pages with a country in front ("/ro/en/guides"), an older form that forwards since
+ * LANG-1. A search engine should get the address the page lives at ("/guides").
+ *
+ * @param entries - the addresses the database listed
+ * @returns the final addresses in the same order, each once, with the latest day it changed
+ */
+export function withFinalAddresses(entries: readonly SitemapEntry[]): SitemapEntry[] {
+  const byPath = new Map<string, SitemapEntry>();
+  for (const entry of entries) {
+    // Step 1: the address without its country, then the guide a moved help page became.
+    const current = olderAddressForward(entry.path) ?? entry.path;
+    const path = forwardOfMovedHelpPage(current) ?? current;
+    // Step 2: two old addresses can lead to one page; it is listed once, with the later day.
+    const listed = byPath.get(path);
+    const isNewer = (entry.changed_on ?? '') > (listed?.changed_on ?? '');
+    if (listed === undefined || isNewer) byPath.set(path, { ...entry, path });
+  }
+  return [...byPath.values()];
+}
+
+/**
  * Writes the sitemap file (the sitemaps.org format search engines read).
  *
  * @param entries - the addresses
@@ -242,7 +266,7 @@ export function withAppPageLanguageCopies(entries: readonly SitemapEntry[]): Sit
  * @returns the XML text
  */
 export function sitemapXml(entries: readonly SitemapEntry[], origin: string): string {
-  const urls = withAppPageLanguageCopies(entries).map((entry) => {
+  const urls = withAppPageLanguageCopies(withFinalAddresses(entries)).map((entry) => {
     // Every address is escaped: a path is checked by the database, but an "&" must still be
     // written "&amp;" in XML.
     const lastModified =

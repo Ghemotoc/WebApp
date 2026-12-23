@@ -57,6 +57,14 @@ describe('an address under a language with no page', () => {
   });
 });
 
+describe('an address that spells out English (S1-E11-62)', () => {
+  it('forwards for good to the plain address, with its query', async () => {
+    const response = await open('/en/guides/start?ref=mail');
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe('/guides/start?ref=mail');
+  });
+});
+
 describe('missingPageAnswer', () => {
   it('keeps the headers it is given', () => {
     const answer = missingPageAnswer(indexHtml, new Headers({ 'X-Test': 'kept' }));

@@ -415,6 +415,36 @@ export function withoutTokens(text: string, siteName: string): string {
 }
 
 /**
+ * A page's head with the tokens in its words filled in (S1-E11-62): a guide's line may name the
+ * site ("What {{productName}} may do with a story"), and search results must show the name.
+ *
+ * @param head - the head as staff wrote it
+ * @param siteName - the site's name from index.html
+ * @returns the head with plain words in its titles, description and structured data (the visible
+ *   words are filled in by visibleWordsHtml)
+ */
+function withFilledWords(head: WebsiteHead, siteName: string): WebsiteHead {
+  const filled = (text: string) => withoutTokens(text, siteName);
+  // Step 1: the words of the search and share tags.
+  const words = {
+    title: filled(head.title),
+    tabTitle: filled(head.tabTitle),
+    description: filled(head.description),
+  };
+  if (head.article === undefined) return { ...head, ...words };
+  // Step 2: a guide's structured data repeats them.
+  const { author, crumbs } = head.article;
+  const article: GuideArticleData = {
+    ...head.article,
+    headline: filled(head.article.headline),
+    description: filled(head.article.description),
+    author: author === null ? null : { ...author, name: filled(author.name) },
+    crumbs: crumbs.map((crumb) => ({ ...crumb, name: filled(crumb.name) })),
+  };
+  return { ...head, ...words, article };
+}
+
+/**
  * Asks the database for a website page's head.
  *
  * @param settings - the Supabase address and public anon key
@@ -998,20 +1028,21 @@ export async function handleWebsitePage(
   // tracking codes, S1-E4-05).
   const ownPath = pathWithoutPlace(url.pathname.replace(/\/+$/, '')) || '/';
   const siteName = siteNameOf(html);
-  const tags = websiteHeadTags(read.head, {
+  const head = withFilledWords(read.head, siteName);
+  const tags = websiteHeadTags(head, {
     url: `${url.origin}${pathAtPlace(read.place, ownPath)}`,
     siteName,
     origin: url.origin,
     alternates: pageAlternates(read.markets, url.origin, ownPath),
   });
-  if (read.head.isHidden) headers.set('X-Robots-Tag', 'noindex');
+  if (head.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const titled = withMarkedTitle(
-    withLanguage(html, read.head.language),
-    documentTitleOf(read.head, siteName, titleExtrasOf(address, read.head.language)),
+    withLanguage(html, head.language),
+    documentTitleOf(head, siteName, titleExtrasOf(address, head.language)),
     siteName,
   );
   const changed = injectIntoHead(titled, null, tags);
   // Step 5: the page's own words as real text in the first HTML (GROWTH-1).
-  const withWords = injectIntoRoot(changed, visibleWordsHtml(read.head.visible, siteName));
+  const withWords = injectIntoRoot(changed, visibleWordsHtml(head.visible, siteName));
   return new Response(withWords, { status: page.status, headers });
 }

@@ -22,7 +22,7 @@ import { movedHelpPageForward } from './guide-forwards.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { withSecurityHeaders } from './security-headers.ts';
 import { cloudflareStartData } from './start-data.ts';
-import { olderAddressForward } from '../src/lib/websitePlace';
+import { englishAddressForward, olderAddressForward } from '../src/lib/websitePlace';
 import { missingPageAnswer, plainPageForward } from './missing-page.ts';
 import { parseWebsiteAddress } from './website-head.ts';
 import { websitePageAnswer, type WebsitePagesContext } from './website-head-function.ts';
@@ -40,7 +40,8 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
     context.env.ASSETS.fetch(new Request(new URL('/', context.request.url)));
   // Step 1: an older "/<country>/<language>/…" address forwards for good to the address that
   // names only its language (LANG-1), keeping the query, so nothing already indexed is lost.
-  const newerPath = olderAddressForward(pathname);
+  // "/en/guides" forwards to "/guides" the same way, because English has no prefix (S1-E11-62).
+  const newerPath = olderAddressForward(pathname) ?? englishAddressForward(pathname);
   if (newerPath !== null) {
     const { search } = new URL(context.request.url);
     return new Response(null, { status: 301, headers: { Location: `${newerPath}${search}` } });

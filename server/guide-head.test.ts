@@ -244,6 +244,33 @@ describe('a guide page’s first HTML', () => {
     expect(html).toContain('<meta property="og:type" content="website">');
   });
 
+  it('shows the site’s name, never a raw token, in every tag (S1-E11-62)', async () => {
+    // Every live text names the site, as staff may write it in the CMS.
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => {
+      const { wanted_kind: kind } = JSON.parse(String(init?.body ?? '{}')) as {
+        wanted_kind: string;
+      };
+      const rows = JSON.stringify(liveRows[kind] ?? []).replace(
+        /"(title|summary|subtitle|name|bio)":"/g,
+        '"$1":"{{productName}} ',
+      );
+      return new Response(rows, { status: 200 });
+    });
+    for (const path of [
+      '/guides/start/how-to-start-a-story',
+      '/guides/start',
+      '/guides/authors/robert',
+    ]) {
+      const response = await handleWebsitePage(
+        new Request(`https://example.test${path}`),
+        guideHost(),
+      );
+      const html = await response.text();
+      expect(html, path).toMatch(/<meta name="description" content="Brand /);
+      expect(html, path).not.toContain('{{');
+    }
+  });
+
   it('sends the Guides home as it is when staff haven’t written its words yet', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('[]', { status: 200 }));
     const response = await handleWebsitePage(
