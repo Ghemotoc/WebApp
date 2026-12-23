@@ -66,7 +66,7 @@
     <!-- %1 = title -->
     <string name="notifications__what__tagRejected">a scos o etichetă nouă de la „%1$s”: nu a fost aprobată.</string>
     <string name="notifications__what__ageCheckDecided">ți-a verificat vârsta manual. Vezi rezultatul și motivul.</string>
-    <string name="notifications__what__ageCheck18Invite">după data nașterii ai acum cel puțin 18 ani. Confirmă cu un act de identitate pentru setările de adult.</string>
+    <string name="notifications__what__ageCheck18Invite">după data nașterii ai acum cel puțin 18 ani. Confirmă cu o verificare a vârstei pentru setările de adult.</string>
     <string name="notifications__what__parentConsentAgreed">a fost de acord. Contul e gata să publice, să comenteze, să posteze și să trimită mesaje.</string>
     <string name="notifications__what__parentConsentWithdrawn">și-a retras acordul. Contul e doar pentru citit deocamdată.</string>
     <string name="notifications__what__loginMethodAdded">a fost conectat un nou mod de autentificare. Nu ai fost tu? Schimbă parola și scrie-ne.</string>
@@ -266,6 +266,7 @@
     <string name="notifications__statementDecisions__title_hidden">un moderator a ascuns titlul poveștii tale.</string>
     <string name="notifications__statementDecisions__cover_hidden">un moderator a ascuns coperta poveștii tale.</string>
     <string name="notifications__statementDecisions__contest_disqualified">echipa a descalificat înscrierea ta în concurs.</string>
+    <string name="notifications__automaticDecisions__hide">doar tu mai vezi ceva ce ai postat.</string>
     <!-- %1 = reference -->
     <string name="notifications__reportOutcomes__removed">am verificat raportarea %1$s și am eliminat ce ai raportat.</string>
     <!-- %1 = reference -->

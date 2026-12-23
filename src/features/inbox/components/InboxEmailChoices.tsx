@@ -4,8 +4,8 @@
  *
  * As the board draws it: the heading with an "i" (decisions and account, safety and legal emails
  * always go out; no marketing emails under 18), then one row per kind of email with a drop-down at
- * the right, then "Quiet hours and every other email: Settings › Notifications". Each change saves
- * at once, so there is no Save button. The rows are the same settings as Settings › Messages and
+ * the right, then "Quiet hours are in Settings › Messages. Every other email: Settings ›
+ * Notifications". Each change saves at once, so there is no Save button. The rows are the same settings as Settings › Messages and
  * Settings › Notifications (J09, J02), so a change in one place shows in the other:
  * - New messages: by email or off (my_message_settings().email.emailsOn; quiet hours stay as set);
  * - one row per notification kind: Instant, Daily digest or Off (my_notification_email_settings()).

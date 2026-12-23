@@ -344,13 +344,6 @@
     "body": "{{writer}} publishes this in the {{productName}} app only: more privacy, more control, chapters harder to copy.",
     "backToStory": "Back to the story"
   },
-  "adultQuestion": {
-    "title": "For mature readers",
-    "body": "{{writer}} wrote this for older readers. Confirm you’re 18 or over to read it. The answer stays in this browser.",
-    "confirm": "I’m 18 or over, show it",
-    "logIn": "Log in instead",
-    "backToStory": "Back to the story"
-  },
   "poem": {
     "stanza": "Stanza {{number}}",
     "layout": "a poem"

@@ -444,12 +444,6 @@
     <!-- %1 = writer, %2 = productName -->
     <string name="reading__appOnly__body">%1$s publishes this in the %2$s app only: more privacy, more control, chapters harder to copy.</string>
     <string name="reading__appOnly__backToStory">Back to the story</string>
-    <string name="reading__adultQuestion__title">For mature readers</string>
-    <!-- %1 = writer -->
-    <string name="reading__adultQuestion__body">%1$s wrote this for older readers. Confirm you’re 18 or over to read it. The answer stays in this browser.</string>
-    <string name="reading__adultQuestion__confirm">I’m 18 or over, show it</string>
-    <string name="reading__adultQuestion__logIn">Log in instead</string>
-    <string name="reading__adultQuestion__backToStory">Back to the story</string>
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Stanza %1$s</string>
     <string name="reading__poem__layout">a poem</string>

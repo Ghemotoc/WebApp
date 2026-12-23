@@ -5,6 +5,8 @@
 -- and Brazil (the age check is live there), and the five FAQ answers read as full sentences.
 -- Who runs it: CI's database job. What it checks: the rows written by
 -- 20270205101251_legal_terms_1_6_plain_language.sql to 20270205101255_legal_accessibility_0_4_no_apple.sql.
+-- The versions named here carry the label "early-<number>" since LEGAL-PLAIN-1 (22 Dec 2026), when
+-- the plain-language texts started again at 1.0; the rows are the same.
 begin;
 
 create extension if not exists pgtap with schema extensions;
@@ -15,7 +17,7 @@ select plan(7);
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where (documents.slug, versions.version_label) in (('terms', '1.6'), ('privacy', '1.5'), ('guidelines', '1.3'))
+   where (documents.slug, versions.version_label) in (('terms', 'early-1.6'), ('privacy', 'early-1.5'), ('guidelines', 'early-1.3'))
      and versions.language in ('en', 'ro')),
   6,
   'Terms 1.6, Privacy 1.5 and Guidelines 1.3 are published in English and Romanian');
@@ -24,7 +26,7 @@ select is(
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where (documents.slug, versions.version_label) in (('terms', '1.6'), ('privacy', '1.5'), ('guidelines', '1.3'))
+   where (documents.slug, versions.version_label) in (('terms', 'early-1.6'), ('privacy', 'early-1.5'), ('guidelines', 'early-1.3'))
      and versions.is_material),
   0,
   'the plain-language versions are not material, so nobody accepts the terms again');
@@ -33,7 +35,7 @@ select is(
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'terms' and versions.version_label = '1.6'
+   where documents.slug = 'terms' and versions.version_label = 'early-1.6'
      and (versions.body_markdown like '%can’t join from these countries%'
        or versions.body_markdown like '%nu te poți înscrie din aceste țări%')),
   0,
@@ -44,7 +46,7 @@ select is(
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where (documents.slug, versions.version_label) in (('terms', '1.6'), ('privacy', '1.5'), ('accessibility', '0.4'))
+   where (documents.slug, versions.version_label) in (('terms', 'early-1.6'), ('privacy', 'early-1.5'), ('accessibility', '0.4'))
      and (versions.body_markdown like '%Google, Apple%' or versions.body_markdown like '%Apple, Microsoft%')),
   0,
   'no new legal version lists Apple among the sign-in services');

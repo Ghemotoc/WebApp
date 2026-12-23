@@ -1365,7 +1365,7 @@
     "result": "Verificarea vârstei acum",
     "asked": "Cerută",
     "answerBy": "Răspuns până la",
-    "attempts": "Verificări cu Yoti",
+    "attempts": "Verificări cu Didit",
     "noAttempts": "Niciuna înregistrată",
     "attempt": "{{when}}: pragul de {{line}} ani, {{outcome}}, {{method}}",
     "outcomes": {

@@ -3,7 +3,7 @@
  * board 3.8, "Join for free to read on").
  *
  * March wording: the March test is for invited adults only (decided 17 Oct 2026, 12:44), so the
- * board's public-launch copy (sign up with Google, Apple or Microsoft, the Yoti age check, parents
+ * board's public-launch copy (sign up with Google, Apple or Microsoft, the age check, parents
  * for under-16s) is replaced by "log in, or join with the link in your invitation"
  * (docs/board-fixes.md). The board's "Join for free" button needs an invitation link, so the card
  * offers "Log in" and "Back to the story". The apps line stays: the web comes first, the apps

@@ -13,7 +13,7 @@
     "requestsCount": "Cereri · {{number}}",
     "empty": "Nicio conversație încă. Alege Mesaj pe un profil sau începe o conversație nouă.",
     "requestsEmpty": "Nicio cerere de mesaj.",
-    "requestsHint": "Primele mesaje de la cei care nu te urmăresc așteaptă aici până accepți.",
+    "requestsHint": "Primele mesaje de la cei pe care nu îi urmărești așteaptă aici până accepți.",
     "you": "Tu: {{text}}",
     "removed": "[Eliminat de echipa de moderare]",
     "waiting": "Așteaptă să accepte",

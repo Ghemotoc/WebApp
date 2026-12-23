@@ -35,7 +35,7 @@ export interface ParsedLegalDocument {
 
 /** The lines that start the short version and the full text, in each language of the drafts. */
 const shortVersionStarts = ['**In short**', '**Pe scurt**'];
-const fullTextStarts = ['**Full text**', '**Text complet**'];
+const fullTextStarts = ['**Full text**', '**Text complet**', '**Textul complet**'];
 
 /**
  * Cuts the body into blocks, one per "## " heading.

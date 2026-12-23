@@ -2,6 +2,9 @@
 
 > Source: CTO pack, fact-checked 17 Oct 2026. The master plan's Decisions made tab wins if they differ.
 
+The current list of questions is in the master plan, tab "Legal and safety: questions for the lawyer"
+(LEGAL thread, 23 Dec 2026). This page is kept as a record.
+
 ## 6. For the lawyer before March
 
 Added 16 Oct 2026 (late evening). Robert: "We will have a lawyer look over everything before March. Until March, we just need to have an MVP." So legal points are not re-argued in the stories; they are collected here for one review by a Romanian avocat (with a CECCAR accountant for anything tax). One line each: the point, why it matters and the stories it touches. My readings are a first opinion, not legal advice.
@@ -10,7 +13,7 @@ Added 16 Oct 2026 (late evening). Robert: "We will have a lawyer look over every
 | --- | --- | --- | --- |
 | L1 | **Consent as the legal basis** for all processing (GDPR Art 6(1)(a)), instead of contract | Consent can be withdrawn at any time and must be as easy to withdraw as to give (Art 7(3)); we need to know what happens to an account, its stories and its posts when it is withdrawn, and whether some processing (security logs, moderation, legal holds) needs another basis | S1-E2-01, S1-E2-03, S1-E14-01, S1-E13-04 |
 | L2 | **Parental consent under 16** (GDPR Art 8; Romania has kept 16) and "parent or guardian" | Art 8(2) asks for reasonable efforts to verify the person is the parent; email alone may not be enough; withdrawal by a parent; the pending digital majority bill (PL-x 356/2025) | S1-E2-03, S1-E2-08, S1-E11-09 |
-| L3 | **Age by year, plus the month at 13 and 16, then Yoti** | Whether this is proportionate age assurance under DSA Art 28 and the Commission guidelines; the DPIA (ANSPDCP Decision 174/2018); Yoti as processor | S1-E2-02, S1-E2-08 |
+| L3 | **Full date of birth, then Didit's selfie check in the UK, Australia and Brazil** (live since 12 Dec 2026) | Whether this is proportionate age assurance under DSA Art 28 and the Commission guidelines; the DPIA (ANSPDCP Decision 174/2018); Didit as processor | S1-E2-02, S1-E2-08 |
 | L4 | **Picture check and child sexual abuse material duties** | Lawful basis for scanning every upload; what we must do with an Arachnid Shield match (preserve, report, to which Romanian authority, within what time); DPAs and transfers for Sightengine and Arachnid Shield; UK Online Safety Act expectations (Ofcom's codes expect hash matching for known CSAM on some services, a children's risk assessment and highly effective age assurance) since the UK opens at launch | S1-E10-05, S1-E10-10, S1-E11-05 |
 | L5 | **Australia's under-16 social media minimum age** | Whether the law covers Ghemotoc at all; we keep Australia closed to under-16s until you say otherwise | S1-E2-10, S1-E11-05 |
 | L6 | **TCO one-hour removal and the contact point** (Regulation (EU) 2021/784, art. 3(3), 15(1)) | Which Romanian authority issues removal orders and how they arrive; whether one web form plus a monitored email address meets the contact point duty; the 12 hours' notice before a first order; the on-call rota | S1-E10-02, S1-E10-09, S1-E14-02 |

@@ -73,6 +73,23 @@ describe('parseLegalDocument', () => {
       fullMarkdown: 'Long.',
     });
   });
+
+  it('also reads "Textul complet", which the live Romanian accessibility page uses', () => {
+    const body = [
+      '## Pe scurt',
+      '- Tot.',
+      '## 1. Ce funcționează',
+      '**Pe scurt**',
+      '- Scurt.',
+      '**Textul complet**',
+      'Lung.',
+    ];
+    expect(parseLegalDocument(body.join('\n')).sections[0]).toMatchObject({
+      number: 1,
+      shortMarkdown: '- Scurt.',
+      fullMarkdown: 'Lung.',
+    });
+  });
 });
 
 describe('fillBrandTokens', () => {

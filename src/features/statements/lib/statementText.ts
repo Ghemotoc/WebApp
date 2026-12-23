@@ -59,13 +59,15 @@ export function ruleText(statement: StatementOfReasons, t: TFunction<'statements
 }
 
 /**
- * "How we found it": a person or the automatic picture check found it; a person always decided.
+ * "How we found it": a person or the automatic picture check found it and a person decided, or the
+ * site did both by itself (18+ work of a writer under 18, ADULT-18b; DSA art. 17(3)(c)).
  *
  * @param statement - the statement
  * @param t - the statements translator
  * @returns the sentence
  */
 export function howFoundText(statement: StatementOfReasons, t: TFunction<'statements'>): string {
+  if (statement.automatedDecision) return t('decisions.decidedAutomatically');
   return t(
     statement.automatedDetection ? 'decisions.foundAutomatically' : 'decisions.foundByPerson',
   );

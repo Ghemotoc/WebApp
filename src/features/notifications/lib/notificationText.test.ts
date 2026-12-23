@@ -193,7 +193,7 @@ describe('notificationText', () => {
       actorCount: 0,
       decision: 'remove',
       item: { itemType: 'comment', reference: 'R-000001', address: '/s/salt-mine-choir/abc123' },
-      statement: { reference: 'S-000007', action: 'remove' },
+      statement: { reference: 'S-000007', action: 'remove', isAutomatic: false },
       isRequired: true,
     };
     const text = notificationText(englishT(), decision, null);
@@ -210,12 +210,28 @@ describe('notificationText', () => {
       actorCount: 0,
       story: null,
       chapter: null,
-      statement: { reference: 'S-000008', action: 'suspend' },
+      statement: { reference: 'S-000008', action: 'suspend', isAutomatic: false },
       isRequired: true,
     };
     expect(notificationText(englishT(), decision, null).what).toBe(
       'a moderator paused the account for a while.',
     );
+  });
+
+  it('a step the site took by itself names the site, not a moderator', () => {
+    const decision: AppNotification = {
+      ...newChapter,
+      kind: 'moderation_decision',
+      category: 'staff',
+      actors: [],
+      actorCount: 0,
+      statement: { reference: 'S-000009', action: 'hide', isAutomatic: true },
+      isRequired: true,
+    };
+    const text = notificationText(englishT(), decision, null);
+    expect(text.who).not.toContain('Moderation team');
+    expect(text.what).toBe('something you posted is now visible only to you.');
+    expect(text.href).toBe('/my-reports#S-000009');
   });
 
   it('a reporter hears what came of the report, never a sanction', () => {

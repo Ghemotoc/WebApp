@@ -81,6 +81,7 @@
     <string name="statements__decisions__howFound">Cum am aflat</string>
     <string name="statements__decisions__foundByPerson">Cineva a raportat-o sau a văzut-o echipa. Un moderator a citit-o și a decis; niciun instrument automat nu a luat decizia.</string>
     <string name="statements__decisions__foundAutomatically">Verificarea automată a imaginilor a semnalat-o. Un moderator s-a uitat și a decis; niciun instrument automat nu a luat decizia.</string>
+    <string name="statements__decisions__decidedAutomatically">Site-ul a găsit și a decis asta automat. Un om citește fiecare contestație.</string>
     <string name="statements__reports__heading">Raportările trimise de tine</string>
     <string name="statements__reports__empty">Nu ai trimis nicio raportare.</string>
     <string name="statements__reports__status__waiting">Așteaptă un moderator</string>

@@ -115,6 +115,8 @@ function chapterOfStory(t: TFunction, notification: AppNotification): string {
  * @returns the sentence
  */
 function decisionWhat(t: TFunction, notification: AppNotification): string {
+  // ADULT-18b: the site closed 18+ work of a writer under 18 by itself, so no moderator is named.
+  if (notification.statement?.isAutomatic === true) return t('automaticDecisions.hide');
   if (notification.decision === null && notification.statement !== null) {
     return t(`statementDecisions.${notification.statement.action}`);
   }
@@ -136,7 +138,7 @@ function decisionText(t: TFunction, notification: AppNotification): Notification
   const what = decisionWhat(t, notification);
   if (notification.statement !== null) {
     return {
-      who: t('who.moderationTeam'),
+      who: t(notification.statement.isAutomatic ? 'who.yourAccount' : 'who.moderationTeam'),
       what,
       quote: null,
       grouped: null,

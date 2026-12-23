@@ -132,7 +132,8 @@ describe('the mature-content gate', () => {
   it('goes back to the page the reader came from', async () => {
     const router = renderGate('answer');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Go back' }));
+    // S1-E10-15: under the question, the way back is a clear no.
+    fireEvent.click(screen.getByRole('button', { name: 'No, go back' }));
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/discover'));
   });

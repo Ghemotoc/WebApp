@@ -1573,13 +1573,13 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('follows_series', 'delete', 1, null),
     ('follows_stories', 'delete', 1, null),
     ('follows_users', 'own_step', 0, 'deleted both ways: whom the person followed and who followed them'),
-    ('forum_post_revisions', 'own_step', 0, 'deleted with the account''s posts, unless a case holds the post'),
-    ('forum_posts', 'own_step', 0, 'words erased unless under an open case; the post keeps its number as a "Post deleted" marker so the thread''s numbering stays'),
+    ('forum_post_revisions', 'own_step', 0, 'earlier versions are deleted with the account, unless a case holds the post'),
+    ('forum_posts', 'own_step', 0, 'kept, shown as "Deleted account" (Robert, 16 Oct 2026, Q47); one the person or staff had already taken down loses its words, unless under an open case'),
     ('forum_read_marks', 'delete', 1, null),
     ('forum_post_votes', 'delete', 1, null),
     ('forum_thread_follows', 'delete', 1, null),
     ('forum_thread_reads', 'delete', 1, null),
-    ('forum_threads', 'own_step', 0, 'deleted when nobody else posted in it; otherwise kept for the other people''s replies, its starter shown as a deleted account'),
+    ('forum_threads', 'own_step', 0, 'kept, its starter shown as "Deleted account" (Q47); one already taken down, with nobody else''s posts, is deleted unless under an open case'),
     ('historical_document_acceptances', 'delete', 1, null),
     ('home_comment_picks', 'delete', 1, null),
     ('identity_link_requests', 'delete', 1, null),
@@ -15292,6 +15292,46 @@ COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: n
 
 
 
+CREATE OR REPLACE FUNCTION "public"."adult_check_needed_here"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(public.setting_value('age_check_countries'), '[]'::jsonb)
+    ? upper(coalesce(public.viewer_country(), ''));
+$$;
+
+
+ALTER FUNCTION "public"."adult_check_needed_here"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."adult_check_needed_here"() IS 'Internal: true in the age_check_countries (GB, AU, BR); false when the country is unknown (S1-E10-15).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."adult_work_closed_words"("language" "text", "is_chapter" boolean) RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when language = 'ro' and is_chapter then
+      'Doar tu mai vezi capitolul acesta. E clasificat 18+ (Adulți), iar astfel de capitole pot publica doar membrii de la 18 ani în sus (Termeni, Clasificări). Site-ul a făcut asta automat, după data nașterii sau verificarea vârstei din cont. Nu s-a șters nimic. Ca să-l distribui din nou, schimbă ce îl face pentru Adulți, apoi clasificarea. Dacă e o greșeală, poți contesta timp de șase luni.'
+    when language = 'ro' then
+      'Doar tu mai vezi povestea aceasta. E clasificată 18+ (Adulți), iar astfel de povești pot publica doar membrii de la 18 ani în sus (Termeni, Clasificări). Site-ul a făcut asta automat, după data nașterii sau verificarea vârstei din cont. Nu s-a șters nimic. Ca s-o distribui din nou, schimbă ce o face pentru Adulți, apoi clasificarea. Dacă e o greșeală, poți contesta timp de șase luni.'
+    when is_chapter then
+      'Only you can see this chapter now. It is rated 18+ (Adult), and only members of 18 and over can publish Adult chapters (Terms, Ratings). The site did this automatically, from the date of birth or the age check on the account. Nothing was deleted. To share the chapter again, change what makes it Adult and then its rating. If this is wrong, you can appeal for six months.'
+    else
+      'Only you can see this story now. It is rated 18+ (Adult), and only members of 18 and over can publish Adult stories (Terms, Ratings). The site did this automatically, from the date of birth or the age check on the account. Nothing was deleted. To share the story again, change what makes it Adult and then its rating. If this is wrong, you can appeal for six months.'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."adult_work_closed_words"("language" "text", "is_chapter" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."adult_work_closed_words"("language" "text", "is_chapter" boolean) IS 'Internal: the words of the statement of reasons for Adult work closed under 18 (ADULT-18b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."age_band"() RETURNS "public"."age_band"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -18175,13 +18215,16 @@ declare
   picture_count integer;
   sign_up_count integer;
 begin
+  -- Step 1: the uploader's scrambled IP on each picture.
   update public.picture_checks set uploader_ip_scrambled = null, uploader_ip_period = null
     where uploader_ip_scrambled is not null
       and created_at < now() - make_interval(days => keep_days);
   get diagnostics picture_count = row_count;
+  -- Step 2: the scrambled IPs sign-ups came from.
   delete from public.sign_up_ips where sign_up_ips.created_at < now() - make_interval(days => keep_days);
   get diagnostics sign_up_count = row_count;
-  return picture_count + sign_up_count;
+  -- Step 3: the tokens that carried them.
+  return picture_count + sign_up_count + public.drop_old_sign_up_ip_tokens();
 end;
 $$;
 
@@ -18970,8 +19013,8 @@ begin
               and moderated_items.restored_at is null)
           and (chapters.translation_of_chapter_id is null
                or public.chapter_is_readable(chapters.translation_of_chapter_id))
-          and (chapters.own_rating is null or chapters.user_id = (select auth.uid())
-               or public.visitor_may_open_rating(chapters.own_rating)))))
+          and (chapters.own_rating is null
+               or public.own_rated_chapter_opens(chapters.own_rating, chapters.user_id)))))
       -- S1-E3-01 (Robert, 26 Nov 2026): one genre, through the GIN index on genre_slugs.
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
       -- MOODS-2 (Robert, 17 Dec 2026): one mood, through the GIN index on mood_slugs.
@@ -20174,9 +20217,9 @@ CREATE OR REPLACE FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") R
       and (chapters.translation_of_chapter_id is null
            or public.chapter_is_readable(chapters.translation_of_chapter_id))
       -- NEWLOOK-7b (board D15): a poem rated above its book, only for readers its rating suits.
+      -- ADULT-18b: an 18+ one by a writer under 18 opens only for its writer.
       and (chapters.own_rating is null
-           or chapters.user_id = (select auth.uid())
-           or public.visitor_may_open_rating(chapters.own_rating))
+           or public.own_rated_chapter_opens(chapters.own_rating, chapters.user_id))
   );
 $$;
 
@@ -20703,6 +20746,22 @@ COMMENT ON FUNCTION "public"."chapter_publish_now"("chapter" "public"."chapters"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") RETURNS "public"."story_rating"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- greatest() leaves out a null, so a chapter without a rating of its own has its story's.
+  select greatest(story.rating, public.chapter_own_rating_shown(chapter));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") IS 'Internal: the highest rating of a story, one of its chapters and the chapter that one translates (S1-E10-15).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id" "uuid") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -20755,6 +20814,7 @@ CREATE OR REPLACE FUNCTION "public"."chapter_shows_picture"("target_chapter_id" 
       and position('picture:' || target_picture_id::text in chapters.published_body) > 0
       and public.chapter_is_readable(chapters.id)
       and public.rating_allows(stories.rating)
+      and public.visitor_adult_gate(stories, chapters) is null
       and not public.is_blocked_with(stories.user_id));
 $$;
 
@@ -24622,6 +24682,60 @@ ALTER FUNCTION "public"."close_account_for_abuse_image"("found_case" "public"."c
 
 
 COMMENT ON FUNCTION "public"."close_account_for_abuse_image"("found_case" "public"."cases", "note_text" "text", "account_message" "text") IS 'Internal: bans the uploader of a suspected abuse image, with its statement of reasons (ADMIN-2e2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."close_adult_work_of"("writer_id" "uuid") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  open_story record;
+  open_chapter record;
+  closed_count integer := 0;
+begin
+  if not public.writer_is_known_under_18(writer_id) then
+    return 0;
+  end if;
+  -- Step 1: each whole story rated 18+. Its other languages follow it (stories_editions_follow_first).
+  for open_story in
+    select stories.id, stories.visibility from public.stories
+    where stories.user_id = writer_id and stories.rating = '18_plus' and stories.visibility <> 'private'
+      and stories.edition_of_story_id is null and stories.classic_author_id is null
+      and stories.deleted_at is null
+    order by stories.created_at
+  loop
+    update public.stories set visibility = 'private' where stories.id = open_story.id;
+    perform public.record_adult_work_closed(writer_id, open_story.id, null,
+      jsonb_build_object('visibility', open_story.visibility));
+    closed_count := closed_count + 1;
+  end loop;
+  -- Step 2: each chapter that is out and 18+ by itself, in a story others still read. Nothing on
+  -- the chapter changes: chapter_is_readable() keeps it closed. Told once.
+  for open_chapter in
+    select chapters.id, chapters.story_id from public.chapters
+    join public.stories on stories.id = chapters.story_id
+    where stories.user_id = writer_id and stories.visibility <> 'private'
+      and stories.classic_author_id is null and stories.deleted_at is null
+      and chapters.own_rating = '18_plus' and chapters.status = 'published' and chapters.deleted_at is null
+      and not exists (select 1 from public.audit_log
+                      where audit_log.action = 'chapter.adult_closed_under_18'
+                        and audit_log.target_id = chapters.id::text)
+    order by chapters.created_at
+  loop
+    perform public.record_adult_work_closed(writer_id, open_chapter.story_id, open_chapter.id,
+      jsonb_build_object('opens_for', 'readers'));
+    closed_count := closed_count + 1;
+  end loop;
+  return closed_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."close_adult_work_of"("writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."close_adult_work_of"("writer_id" "uuid") IS 'Internal: closes the 18+ stories and chapters of a writer known to be under 18 to everyone else, and tells the writer why (ADULT-18b).';
 
 
 
@@ -29054,21 +29168,29 @@ CREATE OR REPLACE FUNCTION "public"."delete_account_forum_posts"("target_user_id
     SET "search_path" TO ''
     AS $$
 begin
-  -- Step 1: threads only this person posted in, unless a case holds the thread or a post in it.
+  -- Step 1: threads the person or staff had already taken down, with nobody else's posts in them,
+  -- unless a case holds the thread or a post in it.
   delete from public.forum_threads
   where forum_threads.user_id = target_user_id
+    and (forum_threads.deleted_at is not null
+         or public.moderated_state_of('forum_thread', forum_threads.id) = 'removed')
     and not exists (select 1 from public.forum_posts
                     where forum_posts.thread_id = forum_threads.id and forum_posts.user_id <> target_user_id)
     and not public.content_is_held_for_moderation('forum_thread', forum_threads.id)
     and not exists (select 1 from public.forum_posts
                     where forum_posts.thread_id = forum_threads.id
                       and public.content_is_held_for_moderation('forum_post', forum_posts.id));
-  -- Step 2: the rest of their posts lose their words and earlier versions, unless held.
+  -- Step 2: the earlier versions of every post, unless held: readers never saw them again after
+  -- the edit, so nothing needs them (docs/retention.md).
   delete from public.forum_post_revisions
   where forum_post_revisions.user_id = target_user_id
     and not public.content_is_held_for_moderation('forum_post', forum_post_revisions.post_id);
+  -- Step 3: posts the person deleted, or staff removed, lose their words now instead of waiting
+  -- for the nightly job, unless held.
   update public.forum_posts set body = '', deleted_at = coalesce(forum_posts.deleted_at, now())
   where forum_posts.user_id = target_user_id
+    and (forum_posts.deleted_at is not null
+         or public.moderated_state_of('forum_post', forum_posts.id) = 'removed')
     and not public.content_is_held_for_moderation('forum_post', forum_posts.id);
 end;
 $$;
@@ -29077,7 +29199,7 @@ $$;
 ALTER FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") IS 'Internal: deletes an account''s forum threads and erases its posts, keeping only what a case holds (S1-E8-02).';
+COMMENT ON FUNCTION "public"."delete_account_forum_posts"("target_user_id" "uuid") IS 'Internal: a deleted account''s forum posts stay under "Deleted account" (Q47); only ones already deleted or removed lose their words, unless a case holds them (S1-E8-02, PRIVACY-FIX-1).';
 
 
 
@@ -29876,13 +29998,37 @@ COMMENT ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_dow
 
 
 
+CREATE OR REPLACE FUNCTION "public"."drop_old_sign_up_ip_tokens"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  keep_days integer := public.keep_setting('scrambled_ip_keep_days', 30);
+  changed_count integer;
+begin
+  update auth.users set raw_user_meta_data = users.raw_user_meta_data - 'signup_ip'
+  where users.raw_user_meta_data ? 'signup_ip'
+    and users.created_at < now() - make_interval(days => keep_days);
+  get diagnostics changed_count = row_count;
+  return changed_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_old_sign_up_ip_tokens"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."drop_old_sign_up_ip_tokens"() IS 'Internal, nightly: takes the scrambled sign-up IP token out of accounts older than scrambled_ip_keep_days (Q48, PRIVACY-FIX-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."drop_sign_up_sketch"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
     AS $$
 begin
-  if new.raw_user_meta_data ?| array['sketch', 'signup_region'] then
-    new.raw_user_meta_data := new.raw_user_meta_data - array['sketch', 'signup_region'];
+  if new.raw_user_meta_data ?| array['sketch', 'signup_region', 'signup_ip'] then
+    new.raw_user_meta_data := new.raw_user_meta_data - array['sketch', 'signup_region', 'signup_ip'];
   end if;
   return new;
 end;
@@ -29892,7 +30038,7 @@ $$;
 ALTER FUNCTION "public"."drop_sign_up_sketch"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch and the region token out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1, REGION-1).';
+COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch, the region token and the scrambled IP token out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1, REGION-1, PRIVACY-FIX-1).';
 
 
 
@@ -33511,7 +33657,7 @@ declare
   teaser_words integer;
   app_only boolean;
   open_to_visitors boolean;
-  awaits_adult_answer boolean;
+  adult_gate text;
   mature_gate text;
 begin
   -- Step 1: the story, if this caller may read it (age, blocks, deleted, moderated).
@@ -33623,20 +33769,19 @@ begin
   -- writer; otherwise all of it for a signed-in reader and the teaser for a signed-out visitor.
   app_only := public.story_app_only_applies(story.is_app_only)
     and story.user_id is distinct from caller_id;
-  -- CALM-9m (Robert, 23 Nov 2026, 09:04 UTC): a visitor opens an 18+ story's page, but its text
-  -- only once they have said in this browser that they are 18 or over.
-  -- NEWLOOK-7b (board D15): a poem rated above its book counts with its own rating.
-  awaits_adult_answer := caller_id is null
-    and greatest(story.rating, coalesce(chapter.own_rating, story.rating)) in ('16_plus', '18_plus')
-    and not public.visitor_said_adult();
+  -- S1-E10-15 (Robert, 22 Dec 2026, 23:46 UTC): a visitor gets no text of a member's Adult work, and
+  -- an Adult classic only after the question, or after logging in where the law asks for a check.
+  adult_gate := public.visitor_adult_gate(story, chapter);
   -- GROWTH-2 (Robert, 26 Nov 2026, 15:11 UTC): a public-domain classic is read whole by
   -- visitors too, so search engines can list its chapters; a writer's own story keeps the teaser.
   -- MATURE-1 (boards B23, B23b; Robert, 16 Dec 2026, 18:15 UTC): an Adult work staff flagged
   -- as mature content sends no text until the reader answers the mature question (once a
   -- signed-in account, each visit a visitor), or passes the age check where the law asks for it.
-  mature_gate := public.mature_gate_for(story);
+  -- One ask at a time: the mature question can't open what needs an account.
+  mature_gate := case when adult_gate in ('log_in', 'check_log_in') then null
+    else public.mature_gate_for(story) end;
   open_to_visitors := story.classic_author_id is not null;
-  if app_only or awaits_adult_answer or mature_gate is not null then
+  if app_only or adult_gate is not null or mature_gate is not null then
     text_to_send := '';
   elsif caller_id is not null or open_to_visitors then
     text_to_send := chapter.published_body;
@@ -33644,6 +33789,13 @@ begin
     select coalesce((settings.value #>> '{}')::integer, 600) into teaser_words
     from public.settings where settings.key = 'teaser_length';
     text_to_send := public.teaser_of(chapter.published_body, coalesce(teaser_words, 600));
+  end if;
+
+  -- An Adult classic that opens for a visitor whose country we don't know: counted in the log, with
+  -- no address and no name of the work (S1-E10-15; CLAUDE.md rule 12).
+  if caller_id is null and open_to_visitors and text_to_send <> '' and story.rating = '18_plus'
+     and public.viewer_country() is null then
+    raise log 'adult_classic_opened_country_unknown';
   end if;
 
   -- Step 6: the answer, with the pictures and cards in the text that is sent.
@@ -33681,12 +33833,15 @@ begin
     'edited_at', chapter.edited_at,
     'minutes_to_read', greatest(1, ceil(coalesce(chapter.published_word_count, 0) / 200.0))::integer,
     'is_owner', story.user_id = caller_id,
-    'needs_sign_in', caller_id is null and not app_only and not open_to_visitors,
-    'is_teaser', caller_id is null and not app_only and not awaits_adult_answer
+    'needs_sign_in', caller_id is null and not app_only
+      and (not open_to_visitors or adult_gate is not distinct from 'check_log_in'),
+    'is_teaser', caller_id is null and not app_only and adult_gate is null
       and mature_gate is null and not open_to_visitors,
     'app_only', app_only,
+    -- S1-E10-15: null, or what a visitor is asked before the text: answer, log_in or check_log_in.
+    'adult_gate', adult_gate,
     -- CALM-9m: true while a visitor hasn't yet said they are 18 or over (no text is sent).
-    'needs_adult_answer', awaits_adult_answer,
+    'needs_adult_answer', adult_gate is not distinct from 'answer',
     -- MATURE-1: null, or what the mature gate asks first: answer, age_check or log_in.
     'mature_gate', mature_gate,
     -- MUST-2: a poem's lines and stanzas are drawn as written.
@@ -33694,7 +33849,7 @@ begin
     -- LAYOUTS-3: how the chapter is drawn (prose, play or poem), and for a play the story's list
     -- of characters, shown at the start of the chapter and behind the Characters button.
     'layout', chapter.layout,
-    'play_cast', case when chapter.layout = 'play' then story.play_cast else '[]'::jsonb end,
+    'play_cast', case when chapter.layout = 'play' and adult_gate is null then story.play_cast else '[]'::jsonb end,
     -- LAYOUTS-4: a poem's alignment, left or centre (board D15's "This poem" panel).
     'poem_alignment', chapter.poem_alignment,
     -- NEWLOOK-7b (board D15): readers see a poem's line numbers only when its writer turned them on.
@@ -33703,7 +33858,7 @@ begin
     -- whole text: a visitor's teaser and a gated chapter carry none.
     'layout_fields', case when chapter.layout in ('recipe', 'how_to') and text_to_send = chapter.published_body
                           and text_to_send <> '' then chapter.published_layout_fields end,
-    'text_continues', not app_only and not awaits_adult_answer and mature_gate is null
+    'text_continues', not app_only and adult_gate is null and mature_gate is null
       and public.word_total(text_to_send) < public.word_total(chapter.published_body),
     'body', text_to_send,
     'pictures', public.chapter_picture_states(text_to_send, story.user_id),
@@ -33759,9 +33914,9 @@ begin
   return jsonb_build_object(
     'slug', story.slug,
     'title', story.title,
-    'rating', story.rating,
+    'rating', public.chapter_rating_shown(story, chapter),
     'language_code', story.language_code,
-    'hides_text', story.rating in ('16_plus', '18_plus'),
+    'hides_text', public.chapter_rating_shown(story, chapter) in ('16_plus', '18_plus'),
     -- Only a public story is for search engines; an unlisted one is shared by its link only.
     -- INDEX-16: and only when the writer's switch allows it, never under 16 (Robert, 3 and 16 Dec 2026).
     'is_listed', story.visibility = 'public'
@@ -33847,7 +34002,7 @@ begin
   end if;
   select * into story from public.stories where stories.slug = story_slug and stories.deleted_at is null;
   select * into chapter from public.chapters where chapters.story_id = story.id and chapters.code = chapter_code;
-  if not public.story_shares_content(story.rating) then
+  if not public.story_shares_content(public.chapter_rating_shown(story, chapter)) then
     return null;
   end if;
   -- GAPS-15 (S1-E3-08): no chapter text in a link preview while "In the app only" applies.
@@ -34842,16 +34997,6 @@ begin
   where stories.user_id = target_user_id and stories.deleted_at is null;
   update public.comments set deleted_at = now(), deleted_by = 'author'
   where comments.user_id = target_user_id and comments.deleted_at is null;
-  -- Step 3: the forums (S1-E8-02): the person's posts become "Post deleted" markers, and a thread
-  -- nobody else has a live post in goes with them.
-  update public.forum_posts set deleted_at = now()
-  where forum_posts.user_id = target_user_id and forum_posts.deleted_at is null;
-  update public.forum_threads set deleted_at = now()
-  where forum_threads.user_id = target_user_id and forum_threads.deleted_at is null
-    and not exists (select 1 from public.forum_posts
-                    where forum_posts.thread_id = forum_threads.id
-                      and forum_posts.user_id <> target_user_id
-                      and forum_posts.deleted_at is null);
 end;
 $$;
 
@@ -34926,7 +35071,7 @@ CREATE OR REPLACE FUNCTION "public"."home_comment_can_show"("target_comment" "uu
       and stories.deleted_at is null
       and stories.visibility = 'public'
       and not stories.class_only
-      and stories.rating in ('all_ages', '13_plus')
+      and public.chapter_rating_shown(stories, chapters) in ('all_ages', '13_plus')
       and stories.title_hidden_at is null
       -- The card names the story, so its writer must be one who may be put on show too.
       and public.may_spotlight_writer(stories.user_id)
@@ -36097,7 +36242,7 @@ declare
 begin
   -- Step 1: the stored copy, with a summary of the item made now.
   insert into public.statements_of_reasons (reference, user_id, case_id, sanction_id, story_id, action,
-    item_type, item_summary, facts, ground, ground_key, automated_detection, restriction_ends_at,
+    item_type, item_summary, facts, ground, ground_key, automated_detection, automated_decision, restriction_ends_at,
     language, appeal_until)
   values (
     'S-' || lpad(nextval('public.statement_reference_seq')::text, 6, '0'),
@@ -36106,6 +36251,7 @@ begin
     case when item_type is not null and item_id is not null then public.reportable_item_summary(item_type, item_id) end,
     nullif(btrim(coalesce(facts, '')), ''), ground, ground_key,
     coalesce((about ->> 'automated_detection')::boolean, false),
+    coalesce((about ->> 'automated_decision')::boolean, false),
     (about ->> 'restriction_ends_at')::timestamptz,
     coalesce((select public.written_language_for(profiles.locale)
               from public.profiles where profiles.id = recipient_id), 'ro'),
@@ -37741,7 +37887,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
       picked.passage
     from candidates
     cross join lateral (
-      select chapters.id, chapters.code, chapters.published_title, chapters.published_body
+      select chapters.id, chapters.code, chapters.published_title, chapters.published_body,
+        chapters.own_rating
       from public.chapters
       where chapters.story_id = candidates.id and chapters.status = 'published'
         and chapters.deleted_at is null
@@ -37756,6 +37903,7 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
       limit 1
     ) as picked
     where candidates.slug is distinct from skip_slug
+      and coalesce(first_chapter.own_rating, 'all_ages') = 'all_ages'
     order by candidates.is_wanted desc
     limit 1
   ),
@@ -39673,9 +39821,13 @@ begin
     'historical_document', story.context_note is not null,
     -- Canvas Version 49 (Robert, 11 Dec 2026): a classic's card quotes its opening line, so the
     -- start of its first published chapter goes along; the drawing finds the first sentence.
-    -- HISTDOC-1 (board B25): a historical document's card quotes nothing.
-    'opening', case when story.classic_author_id is not null and story.context_note is null then
-      (select left(chapters.published_body, 1200) from public.chapters
+    -- HISTDOC-1 (board B25): a historical document's card quotes nothing; nor does an Adult classic's,
+    -- nor one whose first chapter is 18+ by itself (ADULT-18b).
+    'opening', case when story.classic_author_id is not null and story.context_note is null
+                         and story.rating <> '18_plus' then
+      (select case when public.chapter_rating_shown(story, chapters) <> '18_plus'
+                   then left(chapters.published_body, 1200) end
+       from public.chapters
        where chapters.story_id = story.id and chapters.status = 'published' and chapters.deleted_at is null
          and not public.is_moderated_away('chapter', chapters.id)
        order by chapters.position limit 1) end,
@@ -41267,7 +41419,8 @@ CREATE OR REPLACE FUNCTION "public"."mature_check_needed_here"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select coalesce(public.setting_value('mature_check_countries'), '[]'::jsonb)
+  select public.adult_check_needed_here()
+    or coalesce(public.setting_value('mature_check_countries'), '[]'::jsonb)
     ? upper(coalesce(public.viewer_country(), ''));
 $$;
 
@@ -46122,7 +46275,8 @@ CREATE OR REPLACE FUNCTION "public"."notification_json"("target" "public"."notif
     'decision', case when target.kind = 'moderation_decision' then target.decision end,
     'outcome', case when target.kind = 'report_outcome' then public.report_outcome_of(target.decision) end,
     'statement', (select jsonb_build_object('reference', statements_of_reasons.reference,
-                    'action', statements_of_reasons.action)
+                    'action', statements_of_reasons.action,
+                    'is_automatic', statements_of_reasons.automated_decision)
                   from public.statements_of_reasons where statements_of_reasons.id = target.statement_id),
     'item', case when target.case_id is not null and target.kind = 'moderation_decision'
                  then public.notification_item_json(target.case_id) end,
@@ -47087,6 +47241,23 @@ ALTER FUNCTION "public"."own_forum_post_for_change"("post_id" "uuid") OWNER TO "
 
 
 COMMENT ON FUNCTION "public"."own_forum_post_for_change"("post_id" "uuid") IS 'Internal: the caller''s own live post, locked (S1-E8-02).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."own_rated_chapter_opens"("own_rating" "public"."story_rating", "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select writer_id is not distinct from (select auth.uid())
+    or (public.visitor_may_open_rating(own_rating)
+        and (own_rating <> '18_plus' or not public.writer_is_known_under_18(writer_id)));
+$$;
+
+
+ALTER FUNCTION "public"."own_rated_chapter_opens"("own_rating" "public"."story_rating", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."own_rated_chapter_opens"("own_rating" "public"."story_rating", "writer_id" "uuid") IS 'Internal: whether a chapter with its own rating opens for the caller; an 18+ one by a writer under 18 only for its writer (ADULT-18b).';
 
 
 
@@ -48912,6 +49083,24 @@ ALTER FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boo
 
 
 COMMENT ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) IS 'Internal: the stories a reader may see on a profile (S1-E5-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."profiles_close_adult_work"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.close_adult_work_of(new.id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."profiles_close_adult_work"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."profiles_close_adult_work"() IS 'Trigger: closes 18+ work when a member''s age turns out to be under 18 (ADULT-18b).';
 
 
 
@@ -50773,7 +50962,10 @@ CREATE OR REPLACE FUNCTION "public"."rank_of"("person_id" "uuid") RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select writer_ranks.rank::text from public.writer_ranks where writer_ranks.user_id = person_id;
+  select writer_ranks.rank::text
+  from public.writer_ranks
+  join public.profiles on profiles.id = writer_ranks.user_id and profiles.deleted_at is null
+  where writer_ranks.user_id = person_id;
 $$;
 
 
@@ -50931,7 +51123,8 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter"("story_slug" "text", "cha
   select chapters.* from public.chapters
   join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code
-    and public.chapter_is_readable(chapters.id);
+    and public.chapter_is_readable(chapters.id)
+    and public.visitor_adult_gate(story, chapters) is null;
 $$;
 
 
@@ -50989,8 +51182,7 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter_ids"("target_story_id" "uu
     and (chapters.translation_of_chapter_id is null
          or public.chapter_is_readable(chapters.translation_of_chapter_id))
     and (chapters.own_rating is null
-         or chapters.user_id = (select auth.uid())
-         or public.visitor_may_open_rating(chapters.own_rating));
+         or public.own_rated_chapter_opens(chapters.own_rating, chapters.user_id));
 $$;
 
 
@@ -51505,6 +51697,43 @@ ALTER FUNCTION "public"."record_abuse_image_evidence"("picture" "public"."pictur
 
 
 COMMENT ON FUNCTION "public"."record_abuse_image_evidence"("picture" "public"."picture_checks", "found_case" "public"."cases", "found_by" "text", "description_text" "text", "described_by" "uuid") IS 'Internal: keeps the evidence about a suspected child sexual abuse image and starts deleting its file (ADMIN-2e2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."record_adult_work_closed"("writer_id" "uuid", "story_id" "uuid", "chapter_id" "uuid", "before_state" "jsonb") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  is_chapter boolean := chapter_id is not null;
+  writer_language text;
+begin
+  -- Step 1: the record, in the site's own name: no person took this step.
+  insert into public.audit_log (actor, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+  values ('system',
+    case when is_chapter then 'chapter.adult_closed_under_18' else 'story.adult_closed_under_18' end,
+    case when is_chapter then 'chapters' else 'stories' end,
+    coalesce(chapter_id, story_id)::text, writer_id,
+    'ADULT-18b: only members of 18 and over publish Adult work (Robert, 22 Dec 2026).',
+    before_state, case when is_chapter then jsonb_build_object('opens_for', 'writer')
+                       else jsonb_build_object('visibility', 'private') end);
+  -- Step 2: the statement, in the language the writer's other statements use, with its notification.
+  select coalesce(public.written_language_for(profiles.locale), 'ro') into writer_language
+  from public.profiles where profiles.id = writer_id;
+  perform public.issue_statement_of_reasons(writer_id, 'hide', 'terms', 'rating_rules',
+    public.adult_work_closed_words(writer_language, is_chapter),
+    jsonb_build_object('story_id', story_id,
+      'item_type', case when is_chapter then 'chapter' else 'story' end,
+      'item_id', coalesce(chapter_id, story_id),
+      'automated_detection', true, 'automated_decision', true));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."record_adult_work_closed"("writer_id" "uuid", "story_id" "uuid", "chapter_id" "uuid", "before_state" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."record_adult_work_closed"("writer_id" "uuid", "story_id" "uuid", "chapter_id" "uuid", "before_state" "jsonb") IS 'Internal: the audit row and the statement of reasons for one Adult story or chapter closed under 18 (ADULT-18b).';
 
 
 
@@ -52084,13 +52313,18 @@ CREATE OR REPLACE FUNCTION "public"."record_sign_up_ips"("new_user_id" "uuid", "
     SET "search_path" TO ''
     AS $$
 begin
+  -- Step 1: the scrambled values of a genuine token.
   insert into public.sign_up_ips (user_id, ip_scrambled, ip_period)
   select new_user_id, verified.ip_scrambled, verified.ip_period
   from public.verified_signup_ips(token) as verified
   on conflict (user_id, ip_period) do nothing;
+  -- Step 2: a moderator's case when they match an account banned lately.
   if found then
     perform public.flag_possible_returning_user(new_user_id);
   end if;
+  -- Step 3: the token has done its job, genuine or not.
+  update auth.users set raw_user_meta_data = users.raw_user_meta_data - 'signup_ip'
+  where users.id = new_user_id and users.raw_user_meta_data ? 'signup_ip';
 end;
 $$;
 
@@ -55854,6 +56088,44 @@ COMMENT ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb")
 
 
 
+CREATE OR REPLACE FUNCTION "public"."restore_closing_accounts_forum_posts"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  post_count integer;
+  thread_count integer;
+begin
+  -- Step 1: the posts. One the nightly clean-up has already emptied has nothing left to show, and
+  -- a live post may not be empty (forum_posts_body_is_written).
+  update public.forum_posts set deleted_at = null
+  from public.account_deletions
+  where account_deletions.user_id = forum_posts.user_id
+    and account_deletions.cancelled_at is null and account_deletions.completed_at is null
+    and forum_posts.deleted_at = account_deletions.requested_at
+    and forum_posts.body <> '';
+  get diagnostics post_count = row_count;
+  -- Step 2: the threads nobody had answered, while they have a post to show.
+  update public.forum_threads set deleted_at = null
+  from public.account_deletions
+  where account_deletions.user_id = forum_threads.user_id
+    and account_deletions.cancelled_at is null and account_deletions.completed_at is null
+    and forum_threads.deleted_at = account_deletions.requested_at
+    and exists (select 1 from public.forum_posts
+                where forum_posts.thread_id = forum_threads.id and forum_posts.deleted_at is null);
+  get diagnostics thread_count = row_count;
+  return post_count + thread_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."restore_closing_accounts_forum_posts"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."restore_closing_accounts_forum_posts"() IS 'Internal, run once by its migration: brings back the forum posts the old rule hid on accounts still closing (Q47, PRIVACY-FIX-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."restore_comment"("comment_id" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -58215,7 +58487,9 @@ begin
     join public.forums on forums.id = forum_threads.forum_id and forums.deleted_at is null
     where (scope_id is null or forums.id in (select public.forum_and_children(scope_id)))
       and (wanted_handle = '' or forum_posts.user_id in
-            (select profiles.id from public.profiles where lower(profiles.handle) = wanted_handle))
+            (select profiles.id from public.profiles where lower(profiles.handle) = wanted_handle
+               -- A deleted account's username never finds the posts it left (Q47).
+               and profiles.deleted_at is null))
       and public.forum_thread_is_shown(forum_threads)
       and public.forum_post_state_for_caller(forum_posts) = 'live'
   ), matched as (
@@ -62391,6 +62665,7 @@ CREATE OR REPLACE FUNCTION "public"."share_options"("story_slug" "text", "chapte
 declare
   shared record;
   story public.stories;
+  chapter public.chapters;
   cover_kind public.cover_kind;
 begin
   -- Step 1: a signed-in reader and a chapter they may read, or nothing at all.
@@ -62399,15 +62674,14 @@ begin
     return jsonb_build_object('passages', false, 'pictures', false, 'card_colour', null, 'cover', null);
   end if;
   -- Step 2: the story, for the writer's switches, their card colour and the cover.
-  select stories.* into story
-  from public.chapters join public.stories on stories.id = chapters.story_id
-  where chapters.id = shared.chapter_id;
+  select chapters.* into chapter from public.chapters where chapters.id = shared.chapter_id;
+  select stories.* into story from public.stories where stories.id = chapter.story_id;
   -- Step 3: a cover staff hid shows as the automatic one (S1-E11-08).
   cover_kind := case when story.cover_hidden_at is null then story.cover_kind else 'automatic' end;
   return jsonb_build_object(
     'passages', shared.quote_cards_enabled,
     -- The writer's picture switch, never for 16+ or 18+ (S1-E4-11, criterion 4).
-    'pictures', coalesce(story.picture_sharing_enabled and public.story_shares_content(story.rating), false),
+    'pictures', coalesce(story.picture_sharing_enabled and public.story_shares_content(public.chapter_rating_shown(story, chapter)), false),
     'card_colour', story.card_colour,
     'cover', jsonb_build_object(
       'kind', cover_kind,
@@ -62435,7 +62709,7 @@ CREATE OR REPLACE FUNCTION "public"."shareable_chapter"("story_slug" "text", "ch
     SET "search_path" TO ''
     AS $$
   select chapters.id, story.user_id,
-    story.quote_cards_enabled and public.story_shares_content(story.rating)
+    story.quote_cards_enabled and public.story_shares_content(public.chapter_rating_shown(story, chapters))
   from public.reader_visible_story(story_slug) as story
   join public.chapters on chapters.story_id = story.id and chapters.code = chapter_code
   where public.chapter_is_readable(chapters.id);
@@ -72883,6 +73157,43 @@ COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'In
 
 
 
+CREATE OR REPLACE FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  shown_rating public.story_rating;
+begin
+  -- Step 1: only a visitor, and only 16+ and 18+.
+  if (select auth.uid()) is not null then
+    return null;
+  end if;
+  shown_rating := public.chapter_rating_shown(story, chapter);
+  if shown_rating not in ('16_plus', '18_plus') then
+    return null;
+  end if;
+  -- Step 2: 18+. A member's work needs an account; so does a classic where an age check is due.
+  if shown_rating = '18_plus' then
+    if story.classic_author_id is null then
+      return 'log_in';
+    end if;
+    if public.adult_check_needed_here() then
+      return 'check_log_in';
+    end if;
+  end if;
+  -- Step 3: an Adult classic elsewhere, and any 16+ work: one question, asked until it is a yes.
+  return case when public.visitor_said_adult() then null else 'answer' end;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") IS 'Internal: null, answer, log_in or check_log_in: what a visitor is asked before a 16+ or 18+ chapter (Robert, 22 Dec 2026, S1-E10-15).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."visitor_may_open_rating"("story_rating" "public"."story_rating") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -74561,6 +74872,23 @@ ALTER FUNCTION "public"."writer_followers_line"("range_days" integer) OWNER TO "
 
 
 COMMENT ON FUNCTION "public"."writer_followers_line"("range_days" integer) IS 'The signed-in writer''s followers over the last 7, 30, 90 or 365 days, counts only, each rounded by shown_count() (CALM-7b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writer_is_known_under_18"("writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.age_band_of(writer_id) in ('under_13', '13_to_15', '16_to_17')
+    -- The classics account and any other owner the rule doesn't cover (ADULT-18a).
+    and not public.writer_may_give_rating(writer_id, '18_plus');
+$$;
+
+
+ALTER FUNCTION "public"."writer_is_known_under_18"("writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_is_known_under_18"("writer_id" "uuid") IS 'Internal: whether the site knows a member is under 18; an unknown age is false (ADULT-18b).';
 
 
 
@@ -83999,6 +84327,10 @@ CREATE OR REPLACE TRIGGER "profiles_birth_year_never_changes" BEFORE UPDATE OF "
 
 
 
+CREATE OR REPLACE TRIGGER "profiles_close_adult_work" AFTER UPDATE OF "birth_date", "birth_year", "birth_month", "age_check_result" ON "public"."profiles" FOR EACH ROW WHEN ((((("old"."birth_date" IS DISTINCT FROM "new"."birth_date") OR ("old"."birth_year" IS DISTINCT FROM "new"."birth_year")) OR ("old"."birth_month" IS DISTINCT FROM "new"."birth_month")) OR ("old"."age_check_result" IS DISTINCT FROM "new"."age_check_result"))) EXECUTE FUNCTION "public"."profiles_close_adult_work"();
+
+
+
 CREATE OR REPLACE TRIGGER "profiles_close_signature_requests" AFTER UPDATE OF "signature", "signature_picture_id" ON "public"."profiles" FOR EACH ROW WHEN ((("old"."signature" IS DISTINCT FROM "new"."signature") OR ("old"."signature_picture_id" IS DISTINCT FROM "new"."signature_picture_id"))) EXECUTE FUNCTION "public"."close_customisation_requests_on_change"();
 
 
@@ -91316,6 +91648,14 @@ REVOKE ALL ON FUNCTION "public"."ads_are_barred"("context" "jsonb") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."adult_check_needed_here"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."adult_work_closed_words"("language" "text", "is_chapter" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."age_band_of"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -92004,6 +92344,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_publish_now"("chapter" "public"."chapte
 
 
 
+REVOKE ALL ON FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id" "uuid") FROM PUBLIC;
 
 
@@ -92543,6 +92887,10 @@ GRANT ALL ON FUNCTION "public"."clear_my_sign_in_failures"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."close_account_for_abuse_image"("found_case" "public"."cases", "note_text" "text", "account_message" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."close_adult_work_of"("writer_id" "uuid") FROM PUBLIC;
 
 
 
@@ -93223,6 +93571,10 @@ GRANT ALL ON FUNCTION "public"."dismiss_space_welcome"("slug" "text") TO "authen
 
 REVOKE ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."drop_old_sign_up_ip_tokens"() FROM PUBLIC;
 
 
 
@@ -95595,6 +95947,10 @@ REVOKE ALL ON FUNCTION "public"."own_forum_post_for_change"("post_id" "uuid") FR
 
 
 
+REVOKE ALL ON FUNCTION "public"."own_rated_chapter_opens"("own_rating" "public"."story_rating", "writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."owned_space_for_change"("target_slug" "text") FROM PUBLIC;
 
 
@@ -95887,6 +96243,10 @@ GRANT ALL ON FUNCTION "public"."profile_signature"("wanted_handle" "text") TO "a
 
 
 REVOKE ALL ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."profiles_close_adult_work"() FROM PUBLIC;
 
 
 
@@ -96256,6 +96616,10 @@ REVOKE ALL ON FUNCTION "public"."recently_banned_ip_matches"("new_user_id" "uuid
 
 
 REVOKE ALL ON FUNCTION "public"."record_abuse_image_evidence"("picture" "public"."picture_checks", "found_case" "public"."cases", "found_by" "text", "description_text" "text", "described_by" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."record_adult_work_closed"("writer_id" "uuid", "story_id" "uuid", "chapter_id" "uuid", "before_state" "jsonb") FROM PUBLIC;
 
 
 
@@ -96789,6 +97153,10 @@ GRANT ALL ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "e
 
 REVOKE ALL ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."restore_closing_accounts_forum_posts"() FROM PUBLIC;
 
 
 
@@ -98986,6 +99354,10 @@ REVOKE ALL ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") FRO
 
 
 
+REVOKE ALL ON FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."visitor_may_open_rating"("story_rating" "public"."story_rating") FROM PUBLIC;
 
 
@@ -99129,6 +99501,10 @@ GRANT ALL ON FUNCTION "public"."writer_follow_state"("wanted_handle" "text") TO 
 
 REVOKE ALL ON FUNCTION "public"."writer_followers_line"("range_days" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."writer_followers_line"("range_days" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."writer_is_known_under_18"("writer_id" "uuid") FROM PUBLIC;
 
 
 

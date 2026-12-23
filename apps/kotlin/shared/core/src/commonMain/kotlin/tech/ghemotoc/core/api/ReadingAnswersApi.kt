@@ -316,6 +316,7 @@ data class ChapterAnswer(
     @SerialName("is_teaser") val isTeaser: Boolean,
     @SerialName("text_continues") val textContinues: Boolean,
     @SerialName("app_only") val appOnly: Boolean? = null,
+    @SerialName("adult_gate") val adultGate: String? = null,
     @SerialName("needs_adult_answer") val needsAdultAnswer: Boolean? = null,
     @SerialName("mature_gate") val matureGate: String? = null,
     @SerialName("is_poem") val isPoem: Boolean? = null,

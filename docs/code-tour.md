@@ -515,7 +515,7 @@ Our server talks to Yoti; the browser only follows links, and the database keeps
 
 ```
 /age-check (AgeCheckPage, useMyAgeCheck → my_age_check(): the line to check, 13 or 18)
-  → "Continue with Yoti" (StartAgeCheckButton) → POST /api/age-check/start
+  → "Continue with Didit" (StartAgeCheckButton) → POST /api/age-check/start
       (server/age-check.ts; functions/api/age-check/[[path]].ts) with the person's sign-in
   → a Yoti session (server/age-check/yoti.ts) → begin_age_check(), signed → age_check_sessions
   → Yoti's hosted page: a selfie or an ID document
@@ -738,7 +738,7 @@ Nothing is uploaded or kept: the file is made in the tab and saved straight away
 /settings#delete-account → DeleteAccountSection → "Delete account"            src/features/account-deletion/
   → DeleteAccountDialog (type the username to confirm, NEWLOOK-12b) → ConfirmLogIn while the log-in is old (password, passkey or a provider with mode=confirm, back with ?delete=confirm)
   → useRequestAccountDeletion → request_account_deletion() (account_signed_in_recently())
-      hide_closing_account(): profile, stories, comments and forum posts marked deleted at once
+      hide_closing_account(): profile, stories and comments marked deleted at once; forum posts stay, under "Deleted account"
       → account_deletions row (delete_after, reason 'requested')
   → AccountClosingGate (in AppLayout) → ClosingAccountPage (JoinBand, J18): "Keep the account" → cancel_account_deletion()
 nightly purge-closed-accounts → purge_closed_accounts() → delete_account_data()
@@ -1335,7 +1335,9 @@ Story settings › Cover / Settings › Profile picture (only while the picture_
     PICTURES-1, 7 Nov 2026). Ratings: useRatingsIMayGive (from useMyAgeBand) offers under-16s only All ages and
     13+ and nobody under 18 the 18+ rating; writer_may_give_rating() refuses more in the database:
     a story's rating, a chapter's rating and publishing 18+ work (ADMIN-2e1a, ADULT-18a). A private
-    18+ story from before the rule stays with its writer.
+    18+ story from before the rule stays with its writer; close_adult_work_of() makes the ones that were
+    out private, with a statement of reasons, now and when an age under 18 is known later (the trigger
+    profiles_close_adult_work, ADULT-18b). AdultClosedNote says so on Story settings.
     4. passed → the cover or avatar shows (StoryCoverArt, AvatarImage, signed short-lived URLs)
        held → a moderation case with the picture blurred (CasePicturePanel); a known abuse
               match is never shown, opens a safeguarding case and is kept 6 months
@@ -1360,7 +1362,7 @@ Story settings › Cover / Settings › Profile picture (only while the picture_
 
 **Closed for good, and keeping banned people out (ADMIN-2f1).** A ban (`admin_apply_sanction()` with `ban`, or `close_account_for_abuse_image()`) fires the `sanctions_close_for_good` trigger: `hide_banned_account()` hides the profile, stories, comments, forum posts and the threads only that account posted in, as `moderated_items` rows linked by `sanction_id`, so every public read that asks `is_moderated_away()` leaves them out. Nothing is deleted, and `purge_closed_accounts()` skips an account under a live ban. Lifting the ban (`admin_lift_sanction()`) restores exactly those rows. `banned_email_hash()` hashes `normalised_email()` (lower case, no +tag, no Gmail dots), so a variant of a banned address is refused at sign-up. Throwaway domains: `content/disposable-email-domains/` is loaded into `disposable_email_domains`; the sign-up form asks `email_domain_allowed()` before sending (`src/features/auth/api/signUp.ts`), and `handle_new_auth_user()` refuses them too; the setting `disposable_email_allow` lets a domain through.
 
-**Possible returning users (ADMIN-2f2).** `/api/signup-context` (`functions/api/signup-context.ts`, locally `server/pages-functions-plugin.ts`) adds `ipToken` from `server/signup-ip.ts`: the visitor's IP scrambled under this month's and last month's key (`IP_SCRAMBLE_SECRET`), signed with `SIGNUP_CONTEXT_SECRET`. The sign-up form passes it as `signup_ip` (`src/features/auth/api/signUp.ts`); `create_profile_from_sign_up()` step 7 calls `record_sign_up_ips()`, which checks it with `verified_signup_ips()`, keeps the values in `sign_up_ips` and, through `recently_banned_ip_matches()`, calls `flag_possible_returning_user()`: a `returning_user` case on the new profile and `case_account_links` rows. Never a block. The case page shows them in `CaseAccountLinks` (`src/features/moderation/components/`, with `LinkAccountForm`), through `useCaseAccountLinks` and `admin_case_account_links()`, `admin_link_returning_user()` and `admin_unlink_returning_user()`, which write the audit log.
+**Possible returning users (ADMIN-2f2).** `/api/signup-context` (`functions/api/signup-context.ts`, locally `server/pages-functions-plugin.ts`) adds `ipToken` from `server/signup-ip.ts`: the visitor's IP scrambled under this month's and last month's key (`IP_SCRAMBLE_SECRET`), signed with `SIGNUP_CONTEXT_SECRET`. The sign-up form passes it as `signup_ip` (`src/features/auth/api/signUp.ts`); `create_profile_from_sign_up()` step 7 calls `record_sign_up_ips()` (which then takes the token out of the login's sign-up data, PRIVACY-FIX-1), which checks it with `verified_signup_ips()`, keeps the values in `sign_up_ips` and, through `recently_banned_ip_matches()`, calls `flag_possible_returning_user()`: a `returning_user` case on the new profile and `case_account_links` rows. Never a block. The case page shows them in `CaseAccountLinks` (`src/features/moderation/components/`, with `LinkAccountForm`), through `useCaseAccountLinks` and `admin_case_account_links()`, `admin_link_returning_user()` and `admin_unlink_returning_user()`, which write the audit log.
 
 **Drawn avatars (ADMIN-2g).** Settings › Profile shows `AvatarBuilderSection` (`src/features/avatars/`): a live preview, three tabs of picture tiles and colour swatches with the background colour under them whichever tab is open (`AvatarEditorTabs`, on the shared `src/components/ui/Tabs.tsx`; parts, tabs, `avatarPartsUnderTabs` and `avatarPartsNotOffered` from `lib/avatarOptions.ts`; no drop-downs since AVATAR-1, no clothes since 7 Nov 2026), Surprise me, Undo, Save and "Use my initials instead". Save calls `set_my_avatar_recipe()`, which checks the recipe with `avatar_recipe_valid()` and keeps it in `profiles.avatar_recipe`. Every round avatar (`ProfileAvatar`, `PersonAvatar`) asks `profile_avatar_look()` (the recipe and the initials colour in one read, G11a) through `AvatarImage` and draws it with `lib/drawAvatar.ts` (DiceBear's Micah art, head and shoulders so the clothes show, loaded on first use; credited under the editor; ADR 0016). Profile picture uploads are gone: no insert policy on the `avatars` bucket any more.
 
@@ -1695,7 +1697,7 @@ create_story(…, labels) / update_my_story(slug, {labels}) → check_story_labe
   ai_disclosure, ai_undisclosed_labelled_at (staff only)
   ▼
 get_story_page(slug): readers get null unless rating_allows(rating) (the owner is exempt)
-  rating_allows(): age_band() from the year of birth; 18+ also needs the Yoti "18 or over"
+  rating_allows(): age_band() from the year of birth; 18+ also needs the "18 or over"
   result once adults_only is off (proposal, 23 Oct 2026); a visitor counts as under 16 (L14)
   ▼
 the story page's fact chips and at-a-glance numbers (NEWLOOK-5a), and StoryLabels
@@ -1913,9 +1915,13 @@ Someone pastes `/s/<story>/<chapter>` into WhatsApp. Two things read it:
    ChapterReaderPage → get_chapter() → is_teaser? → TeaserPage
        TeaserStoryCard (get_story_page()) · the teaser (teaser_of(): whole paragraphs up to
        40 words and at most half the chapter, cut in the database; TRIAL-WALL) · SignUpPrompt · CopyNotice
-     → needs_adult_answer (an 18+ story, CALM-9m)? → AdultQuestionNotice: "I'm 18 or over,
-       show it" keeps the answer in this browser (src/lib/visitorAdult.ts), every request then
-       carries X-Visitor-Adult: yes, visitor_said_adult() reads it and the teaser comes as usual
+     → adult_gate (16+ or 18+, S1-E10-15)? → AdultQuestionNotice. visitor_adult_gate() decides:
+       'answer' (any 16+ work, an Adult classic): a yes and a no; the yes stays in this browser
+       (src/lib/visitorAdult.ts), every request then carries X-Visitor-Adult: yes,
+       visitor_said_adult() reads it and the text comes (a classic whole, else the teaser).
+       'log_in' (a member's Adult work): log in or join free. 'check_log_in' (an Adult classic in
+       age_check_countries): the same, because the age check needs an account.
+       Passages, link previews, pictures and quotes ask the same function. Tests: 602, 396
      → nothing (a 16+ story)? → useStoryPreview → get_link_preview() → NoPreviewNotice
    StoryPage and ChapterReaderPage → mature_gate (MATURE-1) set? → MatureGate, a modal <dialog>
        over the frosted page: 'answer' → confirm_mature_content() for a member, or
@@ -2713,7 +2719,7 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - How a post is written: `NewThreadPage` (`start_forum_thread()`), `ReplyForm` (`reply_to_forum_thread()`), `PostEditForm` (`edit_forum_post()`), `PostActions` (`delete_forum_post()`). Each goes through `require_forum_writer()` (the account gate and the post limit) and `check_forum_post_text()` (no HTML, no script links: rule 8). Refusals come back as hints ("body:html", "wait_minutes:12") that `lib/forumFailures.ts` turns into words under the right field.
 - Safe display: `ForumPostText` draws only bold, italic, links, quotes and lists (react-markdown with `skipHtml`); links get `rel="nofollow ugc noopener"`.
 - Reporting: `forum_thread` and `forum_post` are reportable types with their branches in the four shared functions; `ReportButton` sits on the thread and on every post.
-- Account deletion and retention: closing an account turns its posts into "Post deleted" markers; `delete_account_forum_posts()` and the nightly `purge-deleted-forum-posts` erase the words 30 days on, keeping only what a case holds.
+- Account deletion and retention: a closed account's posts and threads stay, words included, under "Deleted account" with no link, picture, signature or rank (Q47; PRIVACY-FIX-1): the profile is closed, so `forum_person_json()`, `signature_json()` and `rank_of()` answer nothing, and the search's username filter skips it. `delete_account_forum_posts()` erases the earlier versions and the words of posts already deleted or removed. A post its author deletes loses its words 30 days on (nightly `purge-deleted-forum-posts`). Whatever a case holds is kept.
 - Tests: `supabase/tests/database/222-forum-threads-and-posts.test.sql`, `src/features/forums/**/*.test.ts(x)`, `e2e/forum-threads.spec.ts`.
 
 ## Forum quotes and the quick reply (S1-E8-03; FORUMS-1c)

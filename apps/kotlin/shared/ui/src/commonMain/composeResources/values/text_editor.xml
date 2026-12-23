@@ -179,7 +179,7 @@
     <string name="editor__pictureDialog__checkNote">Orice imagine, în afară de o persoană reală, niciodată nud sau sexual. Cititorii o pot raporta.</string>
     <string name="editor__pictureDialog__add">Adaugă imaginea</string>
     <string name="editor__pictureDialog__cancel">Renunță</string>
-    <string name="editor__pictureDialog__uploading">Încărcăm și verificăm imaginea…</string>
+    <string name="editor__pictureDialog__uploading">Încărcăm imaginea…</string>
     <string name="editor__pictureDialog__missingFile">Alege o imagine.</string>
     <string name="editor__pictureDialog__missingAlt">Scrie un text alternativ pentru imagine.</string>
     <string name="editor__picture__label">Imagine din acest capitol</string>

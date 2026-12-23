@@ -83,6 +83,9 @@ export function nextChapterFrom(row: NextChapterAnswer | null | undefined): Next
   };
 }
 
+/** What a visitor meets before a 16+ or 18+ chapter's text (visitor_adult_gate(), S1-E10-15). */
+export type AdultGateAsk = 'answer' | 'log_in' | 'check_log_in';
+
 /** One chapter as the reader shows it. */
 export interface ReaderChapter {
   story: {
@@ -151,10 +154,10 @@ export interface ReaderChapter {
    */
   appOnly: boolean;
   /**
-   * True for a visitor on an 18+ story who hasn't yet said they are 18 or over (CALM-9m): the
-   * body is empty and the reader asks the question instead (AdultQuestionNotice).
+   * What a visitor is asked before a 16+ or 18+ chapter's text opens (S1-E10-15; CALM-9m before
+   * it); while it isn't null the body is empty and AdultQuestionNotice shows. Null when nothing is.
    */
-  needsAdultAnswer: boolean;
+  adultGate: AdultGateAsk | null;
   /**
    * MATURE-1 (boards B23, B23b): what the frosted mature gate asks first, for an Adult work staff
    * flagged as mature content; while it isn't null the body is empty. Null when nothing is asked.
@@ -282,7 +285,7 @@ function missingChapterFrom(row: MissingTranslationAnswer): ReaderChapter {
     isTeaser: false,
     textContinues: false,
     appOnly: false,
-    needsAdultAnswer: false,
+    adultGate: null,
     matureGate: null,
     isPoem: false,
     layout: 'prose',
@@ -330,6 +333,19 @@ export async function fetchChapter(
   if (error !== null) throw new Error(`Could not read the chapter: ${error.message}`);
   // Step 2: turn the answer into the reader's shape.
   return chapterFromAnswer(data, () => Promise.resolve(client));
+}
+
+/**
+ * Reads what a visitor is asked first, from today's answers and from older cached ones.
+ *
+ * @param row - get_chapter()'s answer
+ * @returns one of the three asks, or null when the text is there
+ */
+function adultGateOf(row: ChapterAnswer): AdultGateAsk | null {
+  const asked = row.adult_gate;
+  if (asked === 'answer' || asked === 'log_in' || asked === 'check_log_in') return asked;
+  // An answer saved before S1-E10-15 knows only the question.
+  return row.needs_adult_answer === true ? 'answer' : null;
 }
 
 /**
@@ -388,7 +404,7 @@ function chapterFactsFrom(
     needsSignIn: row.needs_sign_in,
     isTeaser: row.is_teaser,
     appOnly: row.app_only === true,
-    needsAdultAnswer: row.needs_adult_answer === true,
+    adultGate: adultGateOf(row),
     matureGate: matureGateOf(row.mature_gate),
     isPoem: row.is_poem === true,
     layout: chapterLayoutOf(row.layout),

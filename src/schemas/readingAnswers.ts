@@ -257,6 +257,8 @@ export const chapterAnswerSchema = z.object({
   is_teaser: z.boolean(),
   text_continues: z.boolean(),
   app_only: z.boolean().optional(),
+  /** What a visitor is asked before a 16+ or 18+ text: answer, log_in or check_log_in (S1-E10-15). */
+  adult_gate: z.string().nullable().optional(),
   needs_adult_answer: z.boolean().optional(),
   mature_gate: z.string().nullable().optional(),
   is_poem: z.boolean().optional(),

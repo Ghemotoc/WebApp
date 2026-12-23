@@ -149,6 +149,7 @@
     "is_teaser": { "type": "boolean" },
     "text_continues": { "type": "boolean" },
     "app_only": { "type": "boolean" },
+    "adult_gate": { "type": ["string", "null"] },
     "needs_adult_answer": { "type": "boolean" },
     "mature_gate": { "type": ["string", "null"] },
     "is_poem": { "type": "boolean" },

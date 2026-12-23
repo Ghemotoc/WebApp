@@ -3,8 +3,8 @@
  * AgeCheck.dc.html).
  *
  * Who shows it: the router, at /age-check. AgeCheckNotice and the return page link here.
- * What it shows: the line being checked (13 or 18, from my_age_check()), the two methods, what we
- * keep and "Continue with Yoti" (AgeCheckStartPanel) in the card of the lilac joining band (board
+ * What it shows: the line being checked (13 or 18, from my_age_check()), the selfie, what we
+ * keep and "Continue with Didit" (AgeCheckStartPanel) in the card of the lilac joining band (board
  * H09, NEWLOOK-11), with "One quick check." and the three steps at the left. A check
  * already done shows its result instead; with nothing to check it says so. Signed out, it asks
  * the person to log in. After a check that didn't work, ManualCheckPanel offers a manual check
@@ -99,7 +99,7 @@ export function AgeCheckPage() {
   const cardIntro = check?.threshold === 18 ? t('ageCheck.intro18') : t('ageCheck.intro13');
 
   // Board H09 (NEWLOOK-11): the lilac band, "One quick check." and the lead at the left with
-  // the three steps under them, and the card with the methods at the right.
+  // the three steps under them, and the card with the selfie at the right.
   const intro = (
     <>
       <JoinBandTitle
@@ -116,7 +116,7 @@ export function AgeCheckPage() {
         <p className="m-0 type-body text-ink-muted">{cardIntro}</p>
       </div>
       <AgeCheckCardBody />
-      <p className="m-0 type-body text-ink-muted">{t('ageCheck.byYoti')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('ageCheck.byDidit')}</p>
     </>
   );
   return (

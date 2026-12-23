@@ -1,0 +1,14 @@
+{
+  "adultGate": {
+    "title": "For mature readers",
+    "body": "{{writer}} wrote this for older readers. Are you 18 or over? The answer stays in this browser.",
+    "confirm": "I’m 18 or over, show it",
+    "decline": "I’m under 18",
+    "declined": "This text is for older readers, so it stays closed.",
+    "membersOnly": "This story is for members of 18 and over. Log in or join free to read it.",
+    "logIn": "Log in",
+    "join": "Join free",
+    "logInInstead": "Log in instead",
+    "backToStory": "Back to the story"
+  }
+}

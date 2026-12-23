@@ -216,7 +216,7 @@
     <string name="common__pictures__beingChecked">Picture being checked</string>
     <string name="common__pictures__waitingForCheck">Waiting for a check</string>
     <string name="common__pictures__waitingForPerson">Waiting for a person</string>
-    <string name="common__pictures__uploading">Uploading and checking the picture…</string>
+    <string name="common__pictures__uploading">Uploading the picture…</string>
     <string name="common__pictures__passed">The picture passed the check.</string>
     <string name="common__pictures__held">A moderator checks this picture before others see it. We’ll let you know.</string>
     <string name="common__pictures__pending">Uploaded. Only you see it until the check is done.</string>
