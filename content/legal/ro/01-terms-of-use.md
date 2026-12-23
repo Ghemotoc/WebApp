@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -76,8 +76,6 @@ Uneori estimarea nu se potrivește cu data nașterii pe care ai dat-o. Nu închi
 
 Ștergem contul dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Putem adăuga verificarea și în alte țări, când legea lor o cere. Le spunem întâi membrilor de acolo.
 
-Cele 14 zile pentru verificarea vârstei încep când te înscrii. Încep din nou dacă te muți într-o țară unde legea cere verificarea sau când îți cerem o dovadă a vârstei. Dacă un părinte sau tutore trimite dovada, așteptăm până expiră linkul lui.
-
 Dacă ai sub vârsta de acord din țara ta. În fiecare țară există o vârstă sub care trebuie să spună da și un părinte sau tutore. Este 16 ani în România, 13 în Regatul Unit și 14 în Quebec. Este 16 ani în orice țară care nu e în tabelul nostru.
 
 Ne dai adresa de email a părintelui sau tutorelui tău și îi trimitem un link. Până când este de acord, poți doar să citești. Dacă spune nu sau nu răspunde în 14 zile, ștergem contul și datele lui și îți spunem. Părintele sau tutorele tău acceptă acești termeni împreună cu tine.
@@ -104,7 +102,7 @@ Păstrează-ți parola în siguranță și folosește una diferită de cele de l
 
 Îți alegi un nume de utilizator și poți adăuga un pseudonim. Amândouă trebuie să respecte Regulile comunității și să nu se dea drept altcineva, inclusiv drept echipa noastră. Numele de utilizator care se termină în _ghemotoc aparțin echipei noastre. Îți poți schimba pseudonimul o dată la 30 de zile.
 
-Poți avea un singur cont. Dacă ți-am închis un cont pentru încălcarea regulilor, nu poți deschide altul cât timp durează interdicția, decât dacă suntem de acord în scris. Secțiunea 15 spune cât durează o interdicție.
+Poți avea un singur cont. Dacă ți-am închis un cont pentru încălcarea regulilor, nu poți deschide altul fără permisiunea noastră scrisă.
 
 ## 4. Ce scrii rămâne al tău
 
@@ -132,7 +130,7 @@ IA și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor �
 
 Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor de IA pe care le cunoaștem. Nu este folosit niciodată pentru a antrena IA. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena IA.
 
-Motoarele de căutare și instrumentele de IA pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Motoarele de căutare și instrumentele de căutare cu IA pot citi și textul celor mai mulți clasici din domeniul public.
+Motoarele de căutare și instrumentele de IA pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Clasicii din domeniul public sunt deschiși tuturor.
 
 Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Cont șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
 
@@ -195,7 +193,7 @@ Fie că ai cont, fie că nu, nu ai voie:
 - să copiezi, să extragi, să parcurgi sau să descarci conținut de pe ghemotoc prin mijloace automate (motoarele de căutare pot parcurge ce permit setările noastre);
 - să folosești conținut de pe ghemotoc ca să construiești un set de date sau să antrenezi IA;
 - să ocolești regulile noastre de vârstă, funcțiile de siguranță, blocările, limitele sau o suspendare;
-- să deschizi un cont nou cât timp ai o interdicție;
+- să deschizi un cont nou după ce ți l-am închis pe al tău;
 - să strici, să supraîncarci, să testezi sau să ataci ghemotoc;
 - să încerci să ajungi la date pe care nu ai voie să le vezi;
 - să faci raportări despre care știi că sunt false sau să raportezi același lucru iar și iar ca să hărțuiești pe cineva.
@@ -261,8 +259,6 @@ Cum alegem. Dacă încalci acești termeni sau Regulile comunității, contul t�
 - ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții;
 - folosirea contului sau a identității altcuiva;
 - cumpărarea sau vânzarea de conturi.
-
-Dacă trebuie să verificăm întâi ceva, de exemplu o traducere, suspendăm contul până terminăm verificarea.
 
 Putem anunța și poliția.
 
@@ -401,13 +397,9 @@ Plecarea. Îți poți șterge contul oricând din Setări. Îl oprim imediat și
 
 Suspendarea. Cât timp contul tău e suspendat, te poți conecta în continuare, poți citi, contesta și descărca datele. Nu poți publica, comenta sau trimite mesaje. Îți spunem cât durează.
 
-Închiderea. Dacă îți închidem contul pentru încălcarea regulilor, rămâne închis. Nu poți deschide altul cât timp durează interdicția. Blocăm adresa de email pe care ai folosit-o. Putem închide orice cont nou despre care credem în mod rezonabil că e al tău. Înainte să închidem un cont, te anunțăm și îți dăm ocazia să răspunzi. Nu facem asta când răul e grav sau legea ne oprește.
+Închiderea. Dacă îți închidem contul pentru încălcarea regulilor, rămâne închis și nu poți deschide altul. Blocăm adresa de email pe care ai folosit-o. Putem închide orice cont nou despre care credem în mod rezonabil că e al tău. Înainte să închidem un cont, te anunțăm și îți dăm ocazia să răspunzi. Nu facem asta când răul e grav sau legea ne oprește.
 
-Cât durează o interdicție. O interdicție durează 3 ani. Cei 3 ani încep în ziua în care închidem contul. Dacă faci contestație, încep în ziua în care decidem contestația. Dacă am închis contul din cauza unei imagini sexuale cu un copil, nu mai poți deschide niciodată altul. Dacă aveai sub 18 ani când ți-am dat interdicția, ne poți cere să o ridicăm mai devreme. Un om decide și îți spune de ce.
-
-O copie a datelor tale. Când îți închidem contul, îți trimitem pe email un link către o copie a datelor tale, cu poveștile tale în ea. Nu trebuie să o ceri. Lăsăm deoparte doar ce este ilegal de distribuit și îți spunem ce am lăsat deoparte și de ce. Dacă legea sau un caz al poliției ne obligă să așteptăm, trimitem copia mai târziu. Linkul funcționează cel mult 7 zile. Dacă nu mai funcționează, cere-ne unul nou.
-
-Ce ștergem. Ștergem poveștile și tot ce mai este în contul închis la 12 luni după interdicție. Îți trimitem un email cu 30 de zile înainte. Ne poți cere să le ștergem mai devreme. Îți trimitem atunci mai întâi copia și le ștergem în cel mult o lună de la cererea ta. Cât timp o contestație, un caz sau un ordin al unei autorități este deschis, așteptăm cu lucrurile la care se referă. După ce ștergem ceva, nu îl mai putem aduce înapoi, nici dacă îți câștigi contestația. Nota de confidențialitate spune ce păstrăm.
+Poți cere în continuare datele tale. Îți poți descărca și poveștile, în afară de cazul în care ele au fost motivul închiderii.
 
 Conturile pe care nu le folosește nimeni. Dacă nimeni nu se conectează la un cont timp de 5 ani, îl închidem și îl ștergem. Trimitem întâi emailurile descrise în Nota de confidențialitate. Îi păstrăm apoi poveștile, capitolele și Story Atlas (fără imagini) într-o arhivă privată încă 5 ani. Nimeni nu citește arhiva. Ca să recuperezi poveștile, deschide un cont nou cu aceeași adresă de email și dovedește că vechiul cont era al tău. Dacă îți ștergi singur contul, nu arhivăm nimic.
 

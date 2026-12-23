@@ -30,7 +30,7 @@ Signed in? Use Contact us in Settings, Help or the footer. We email you to confi
 
 A person answers. Our team reads and answers messages, not only an automatic system. We reply within one month, usually much sooner.
 
-Reporting content? Use the Report button or the public report form, because these reach our moderators straight away.
+Reporting content? Use the Report button or the public report form, because these reach our moderators right away.
 
 Languages: Romanian and English.
 
@@ -70,7 +70,7 @@ Who runs ghemotoc, and our postal address, are under “Who runs ghemotoc” on 
 
 This is our contact point for removal orders under Regulation (EU) 2021/784, article 15. That Regulation is about addressing the dissemination of terrorist content online.
 
-How to send an order: use our report form and choose “Removal order from an authority”. No account is needed. The form confirms receipt straight away, with the time we received it. If the form is unavailable, email [authorities email].
+How to send an order: use our report form and choose “Removal order from an authority”. No account is needed. The form confirms receipt right away, with the time we received it. If the form is unavailable, email [authorities email].
 
 Within one hour. We remove the content within one hour of receiving a removal order, or we disable access to it in every EU country. Someone from our team is on call at all times to do this.
 
@@ -135,6 +135,7 @@ No company runs ghemotoc today. If one takes over later, we will tell you before
 
 ## Drafting notes for the lawyer
 
+- American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.1 (approved by Robert on 23 December 2026 at 06:42 UTC): Swedish added for authorities and removal orders only (DSA art. 11(3): a language of the Member State of main establishment; Robert runs ghemotoc from Sweden). Members are still answered in Romanian and English.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Points of contact must be easily accessible and kept up to date (DSA art. 11(2), 12(2)); the app needs the same page one tap from Settings (S1-E14-02).
