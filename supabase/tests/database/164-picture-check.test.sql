@@ -14,6 +14,8 @@
 -- - policies picture_checks_select_own, picture_checks_select_moderation, avatars_insert_own,
 --   pictures_select_visible and pictures_select_uploader_and_staff: allowed and denied.
 begin;
+-- Files are read as Storage reads one named file (STORAGE-1: the public read rules need it).
+set local storage.operation = 'storage.object.get_authenticated';
 
 create extension if not exists pgtap with schema extensions;
 

@@ -97,9 +97,8 @@
     <string name="editor__publish__problems__notActive">This account can’t publish yet.</string>
     <string name="editor__publish__problems__originalNotPublished">Publish the original chapter first.</string>
     <string name="editor__publish__problems__notLast">A later chapter is out or scheduled, so this can’t be the last.</string>
+    <string name="editor__publish__problems__adultNeeds18">18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.</string>
     <string name="editor__publish__problems__failed">Couldn’t do that. Try again.</string>
-    <string name="editor__publish__problems__recipeIncomplete">Finish the recipe first: the list at its top says what’s missing.</string>
-    <string name="editor__publish__problems__howToIncomplete">Finish the guide first: the list at its top says what’s missing.</string>
     <string name="editor__publish__webReadingNote">Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.</string>
     <string name="editor__publish__lastSwitch">This is the last chapter</string>
     <!-- %1 = number -->

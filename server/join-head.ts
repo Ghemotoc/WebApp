@@ -42,6 +42,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { readForPage } from './page-read.ts';
 import { sharePictureTags, withMarkedTitle } from './website-head.ts';
 
 /** The pages this file writes a head for. */
@@ -152,7 +153,7 @@ async function callPublicFunction(
   name: string,
   body: Record<string, unknown>,
 ): Promise<unknown> {
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/${name}`, {
+  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/rpc/${name}`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,

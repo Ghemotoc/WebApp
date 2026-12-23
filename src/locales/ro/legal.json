@@ -74,6 +74,7 @@
     "agesHeading": "Vârste pe țări",
     "agesIntro": "Vârsta de înscriere și vârsta sub care un părinte sau tutore își dă întâi acordul, pe țări. O regiune cu lege proprie are rândul ei. Țările nelistate urmează regula cea mai strictă.",
     "defaultName": "Orice altă țară",
+    "unknownRegion": "provincie sau stat necunoscut",
     "never": "Niciodată",
     "columns": {
       "place": "Țara sau regiunea",

@@ -21,6 +21,7 @@
  */
 import { sampleAtlasPageHeadWords } from '../src/lib/pageHeadWords';
 import type { DatabaseSettings } from './link-preview.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import {
   pageNotIndexed,
   pageWithHead,
@@ -131,15 +132,19 @@ export async function fetchSampleAtlasHead(
   storySlug: string,
 ): Promise<SampleAtlasFacts | null> {
   // Step 1: the same read the readers' page makes, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/get_public_story_plan`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/get_public_story_plan`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ story_slug: storySlug }),
     },
-    body: JSON.stringify({ story_slug: storySlug }),
-  });
+  );
   if (!response.ok) throw new Error(`get_public_story_plan answered ${response.status}`);
   // Step 2: "not_found", or a plan with no title, has no head.
   const row = (await response.json()) as PublicPlanRow | null;
@@ -211,7 +216,7 @@ export async function handleSampleAtlasPage(
     facts = await host.findHead(address.storySlug);
   } catch {
     console.warn('Atlas head: the database could not be reached; the page went out unchanged.');
-    return new Response(read.html, answer);
+    return standInPage(read.html, answer.status, answer.headers);
   }
   // Step 3: no plan, or an area the writer keeps private: not indexable, as the screen says.
   const area = areaFromPath(address.areaPath);

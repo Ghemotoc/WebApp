@@ -1,7 +1,7 @@
 /**
  * MemberDetailForm: the small form under one detail's Change button in the "Member details" panel
- * (bundle ADMIN-EDIT): the new value (a text field, the bio box, a drop-down for the country
- * and the language, a date box for the date of birth, DOB-1; nothing for the avatar, which goes
+ * (bundle ADMIN-EDIT): the new value (a text field, the bio box, drop-downs for the country
+ * (with its province or state, REGION-1) and the language, a date box for the date of birth, DOB-1; nothing for the avatar, which goes
  * back to the initials), then the reason and
  * the confirm and Cancel buttons.
  *
@@ -17,11 +17,11 @@ import { Select, type SelectOption } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { TextInput } from '@/components/ui/TextInput';
 import { ReasonForm } from '@/features/moderation/components/ReasonForm';
-import { countryName } from '@/features/safety/lib/countries';
-import { countryCodes } from '@/lib/country-codes';
 import { interfaceLanguages } from '@/schemas/interfaceLanguages';
 
 import type { MemberDetailChange, MemberDetailName } from '../../api/memberDetails';
+
+import { MemberCountryField } from './MemberCountryField';
 
 /** What the form needs. */
 export interface MemberDetailFormProps {
@@ -31,19 +31,6 @@ export interface MemberDetailFormProps {
   isBusy: boolean;
   onSave: (change: MemberDetailChange) => Promise<unknown>;
   onCancel: () => void;
-}
-
-/**
- * The countries, named and sorted in the page's language.
- *
- * @param language - the page's language
- * @returns the options
- */
-function countryOptions(language: string): SelectOption[] {
-  const collator = new Intl.Collator(language);
-  return countryCodes
-    .map((code) => ({ value: code, label: countryName(code, language) }))
-    .sort((first, second) => collator.compare(first.label, second.label));
 }
 
 /**
@@ -59,21 +46,20 @@ function languageOptions(): SelectOption[] {
   }));
 }
 
+/** What the value field needs. */
+interface ValueFieldProps {
+  detail: MemberDetailName;
+  value: string;
+  onChange: (value: string) => void;
+}
+
 /**
  * The field for the new value, by detail.
  *
  * @returns the field, or null for the avatar
  */
-function ValueField({
-  detail,
-  value,
-  onChange,
-}: {
-  detail: MemberDetailName;
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  const { t, i18n } = useTranslation('staff');
+function ValueField({ detail, value, onChange }: ValueFieldProps) {
+  const { t } = useTranslation('staff');
   const id = `member-detail-${detail}`;
   const label = t('users.details.newValue');
   if (detail === 'avatar') return null;
@@ -101,8 +87,10 @@ function ValueField({
       />
     );
   }
-  if (detail === 'country' || detail === 'locale') {
-    const options = detail === 'country' ? countryOptions(i18n.language) : languageOptions();
+  if (detail === 'country') {
+    return <MemberCountryField id={id} label={label} value={value} onChange={onChange} />;
+  }
+  if (detail === 'locale') {
     return (
       <Select
         id={id}
@@ -111,7 +99,7 @@ function ValueField({
         placement="form"
         value={value}
         onChange={onChange}
-        options={options}
+        options={languageOptions()}
       />
     );
   }

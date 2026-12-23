@@ -6913,6 +6913,50 @@ COMMENT ON FUNCTION "public"."admin_grant_role"("target_user_id" "uuid", "grante
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_growth_numbers"("range_days" integer DEFAULT NULL::integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+  first_day date;
+  step text;
+begin
+  -- Step 1: owner and admins only (architecture 1.8.3), as the page's other numbers.
+  if not public.may_see_march_numbers() then
+    raise exception 'Only the owner and admins can see the growth numbers.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  if range_days is not null and range_days not in (30, 90, 365) then
+    raise exception 'Unknown time range.' using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 2: the first day: the range's, but never before the first member joined or work came out,
+  -- so a young site's graph doesn't open with months of nothing.
+  select least(
+    (select min(joined_on) from public.counted_members()),
+    (select min(published_on) from public.counted_member_works()), today) into first_day;
+  if range_days is not null then
+    first_day := greatest(first_day, today - (range_days - 1));
+  end if;
+  -- Step 3: how long one point is, so a graph never has too many to read.
+  step := case when today - first_day <= 31 then 'day'
+               when today - first_day <= 190 then 'week' else 'month' end;
+  return jsonb_build_object(
+    'step', step,
+    'first_day', first_day,
+    'points', public.growth_points(first_day, step),
+    'members_by_country', public.growth_members_by_country());
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_growth_numbers"("range_days" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) IS 'The staff Metrics page''s growth graphs: members, works, classics, reads, active members and writers over time, totals only, for the owner and admins (GROWTH-STATS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_home_comment_candidates"() RETURNS TABLE("comment_id" "uuid", "handle" "text", "display_name" "text", "body" "text", "story_title" "text", "chapter_position" integer, "written_at" timestamp with time zone)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -8266,7 +8310,7 @@ COMMENT ON FUNCTION "public"."admin_mark_support_spam"("ticket_number" bigint, "
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_member_details"("target_user_id" "uuid") RETURNS TABLE("handle" "text", "pen_name" "text", "bio" "text", "country_code" "text", "locale" "text", "has_own_avatar" boolean)
+CREATE OR REPLACE FUNCTION "public"."admin_member_details"("target_user_id" "uuid") RETURNS TABLE("handle" "text", "pen_name" "text", "bio" "text", "country_code" "text", "legal_region_code" "text", "locale" "text", "has_own_avatar" boolean)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -8278,7 +8322,8 @@ begin
   end if;
   -- Step 2: the live account's details.
   return query
-    select profiles.handle, profiles.pen_name, profiles.bio, profiles.country_code, profiles.locale,
+    select profiles.handle, profiles.pen_name, profiles.bio, profiles.country_code,
+           profiles.legal_region_code, profiles.locale,
            (profiles.avatar_picture_id is not null or profiles.avatar_recipe is not null)
     from public.profiles
     where profiles.id = target_user_id and profiles.deleted_at is null;
@@ -8292,7 +8337,7 @@ $$;
 ALTER FUNCTION "public"."admin_member_details"("target_user_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") IS 'The account details staff may see and change, never the year of birth (ADMIN-EDIT).';
+COMMENT ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") IS 'The account details staff may see and change, never the year of birth (ADMIN-EDIT; the region since REGION-1).';
 
 
 
@@ -18895,18 +18940,47 @@ begin
   -- overlap. A story the job hasn't scored yet counts as 0.
   -- User story 1.8 (board A08): the Rating and Length filters narrow the list before it is
   -- numbered, so the total, the pages and the order all agree.
-  with listed as (
-    select listed_rows.* from public.listed_stories(list_kind, list_key, category_slug, completion, language,
-                                              meaning_ids) as listed_rows
-    where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
+  with list_rows as materialized (
+    -- SPEED-1: only the columns the order and the filters need, straight from the story; the title
+    -- as this reader may see it, because two orders and the search score read it. Worked out first
+    -- ("materialized"), so the filters below look at this list's stories, never at every story.
+    select rows_of_list.id, rows_of_list.user_id, rows_of_list.slug, rows_of_list.language_code,
+      rows_of_list.edition_of_story_id, rows_of_list.first_published_at,
+      rows_of_list.last_chapter_published_at, rows_of_list.rating, rows_of_list.rating_reasons,
+      rows_of_list.genre_slugs, rows_of_list.mood_slugs,
+      case when rows_of_list.title_hidden_at is null then rows_of_list.title
+        else (select shown.title from public.story_as_shown(rows_of_list) as shown) end as title
+    from public.listed_story_ids(list_kind, list_key, category_slug, completion, language,
+                                 meaning_ids) as listed_ids
+    join public.stories as rows_of_list on rows_of_list.id = listed_ids.story_id
+  ),
+  listed as (
+    select listed_rows.* from list_rows as listed_rows
+    -- SPEED-1: story_matches_list_filters() with the rating and the length as tests on the whole
+    -- list. Under 10 readable chapters is short, 10 or more is long (board A08). The list has
+    -- already checked the story, so only the chapter's own rules are left (readable_chapter_ids()).
+    where (story_rating is null or listed_rows.rating = story_rating)
+      and (story_length is null or (story_length = 'short') = (10 > (
+        select count(*) from public.chapters
+        where chapters.story_id = listed_rows.id
+          and chapters.status = 'published' and chapters.deleted_at is null
+          and not exists (
+            select 1 from public.moderated_items
+            where moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id
+              and moderated_items.restored_at is null)
+          and (chapters.translation_of_chapter_id is null
+               or public.chapter_is_readable(chapters.translation_of_chapter_id))
+          and (chapters.own_rating is null or chapters.user_id = (select auth.uid())
+               or public.visitor_may_open_rating(chapters.own_rating)))))
       -- S1-E3-01 (Robert, 26 Nov 2026): one genre, through the GIN index on genre_slugs.
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
       -- MOODS-2 (Robert, 17 Dec 2026): one mood, through the GIN index on mood_slugs.
       and (mood_slug is null or listed_rows.mood_slugs @> array[mood_slug])
       -- User story 1.5 (board A05): a rating no higher than the one picked, and none of the labels
       -- the reader leaves out.
-      and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
-                                             highest_rating, left_out_labels)
+      and ((highest_rating is null and coalesce(cardinality(left_out_labels), 0) = 0)
+           or public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
+                                                 highest_rating, left_out_labels))
   ),
   -- Step 2a: a search's word score, read from the kept search row instead of building it again
   -- for every story, and (SEARCH-2d) whether the words matched at all.
@@ -18983,16 +19057,14 @@ begin
          max(page_rows.list_total)
     into page, total
   from page_rows;
-  -- Step 4: a page past the end has no rows to carry the total, so count it (rare).
-  if total is null then
-    select count(*) into total
-    from public.listed_stories(list_kind, list_key, category_slug, completion, language,
-                                              meaning_ids) as listed_rows
-    where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
-      and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
-      and (mood_slug is null or listed_rows.mood_slugs @> array[mood_slug])
-      and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
-                                             highest_rating, left_out_labels);
+  -- Step 4: no rows means no total either. On the first page the list is empty; on a page past the
+  -- end (rare) the first page is asked for the total (SPEED-1: it used to repeat every filter).
+  if total is null and coalesce(page_offset, 0) = 0 then
+    total := 0;
+  elsif total is null then
+    total := (public.browse_stories(list_kind, list_key, category_slug, completion, language,
+      sort_order, 1, 0, popular_in, story_rating, story_length, genre_slug, languages_first,
+      highest_rating, left_out_labels, query_meaning, mood_slug) ->> 'total')::integer;
   end if;
   return jsonb_build_object('total', total, 'stories', page, 'popular_in', ranked_country);
 end;
@@ -20085,12 +20157,19 @@ CREATE OR REPLACE FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") R
       and chapters.status = 'published'
       and chapters.deleted_at is null
       and stories.deleted_at is null
-      and not public.is_moderated_away('chapter', chapters.id)
-      and not public.is_moderated_away('story', stories.id)
+      -- is_moderated_away() for the chapter and its story, as one look at the index (SPEED-1).
+      and not exists (
+        select 1 from public.moderated_items
+        where moderated_items.restored_at is null
+          and ((moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id)
+               or (moderated_items.item_type = 'story' and moderated_items.item_id = stories.id)))
       -- S1-E8-11: a story shared only with a class opens only for its writer and that class.
-      and public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id)
+      -- SPEED-1: most stories are for everyone, so the function is asked only about the others.
+      and (not stories.class_only
+           or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
       -- NEW-1: a private story opens only for its writer.
-      and public.story_visibility_allows(stories.visibility, stories.user_id)
+      and (stories.visibility = 'public'
+           or public.story_visibility_allows(stories.visibility, stories.user_id))
       -- TRANSLATE-1a: a translated chapter can be read only while the chapter it translates can.
       and (chapters.translation_of_chapter_id is null
            or public.chapter_is_readable(chapters.translation_of_chapter_id))
@@ -20323,6 +20402,24 @@ COMMENT ON FUNCTION "public"."chapter_of_story"("target_story_id" "uuid", "chapt
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") RETURNS "public"."story_rating"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- greatest() leaves out a null, so one rating is enough.
+  select greatest(chapter.own_rating, (
+    select originals.own_rating from public.chapters as originals
+    where originals.id = chapter.translation_of_chapter_id));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") IS 'Internal: a chapter''s own rating, or that of the chapter it translates when higher; null when neither has one (ADULT-18a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."chapter_paragraphs"("body" "text") RETURNS TABLE("block_number" integer, "paragraph_key" "text")
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -20336,6 +20433,84 @@ ALTER FUNCTION "public"."chapter_paragraphs"("body" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."chapter_paragraphs"("body" "text") IS 'Internal: a chapter body''s blocks with their fingerprints (S1-E6-06).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."picture_checks" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "bucket" "text" NOT NULL,
+    "path" "text" NOT NULL,
+    "kind" "public"."picture_kind" NOT NULL,
+    "story_id" "uuid",
+    "status" "public"."picture_status" DEFAULT 'pending'::"public"."picture_status" NOT NULL,
+    "flags" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "provider" "text",
+    "attempts" integer DEFAULT 0 NOT NULL,
+    "checked_at" timestamp with time zone,
+    "case_id" "uuid",
+    "preserve_until" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "chapter_id" "uuid",
+    "rights_confirmed_at" timestamp with time zone,
+    "file_sha256" "text",
+    "uploader_ip_scrambled" "text",
+    "uploader_ip_period" "text",
+    CONSTRAINT "picture_checks_bucket_is_known" CHECK (("bucket" = ANY (ARRAY['covers'::"text", 'avatars'::"text", 'chapter-images'::"text", 'atlas-images'::"text", 'space-banners'::"text", 'signature-pictures'::"text", 'landing-pictures'::"text", 'sponsor-creatives'::"text", 'brand-assets'::"text", 'quote-card-pictures'::"text"]))),
+    CONSTRAINT "picture_checks_file_sha256_shape" CHECK ((("file_sha256" IS NULL) OR ("file_sha256" ~ '^[0-9a-f]{64}$'::"text"))),
+    CONSTRAINT "picture_checks_ip_period_shape" CHECK ((("uploader_ip_period" IS NULL) OR ("uploader_ip_period" ~ '^[0-9]{4}-[0-9]{2}$'::"text"))),
+    CONSTRAINT "picture_checks_ip_shape" CHECK ((("uploader_ip_scrambled" IS NULL) OR ("uploader_ip_scrambled" ~ '^[0-9a-f]{64}$'::"text"))),
+    CONSTRAINT "picture_checks_kind_matches_bucket" CHECK (((("kind" = 'cover'::"public"."picture_kind") AND ("bucket" = 'covers'::"text")) OR (("kind" = 'avatar'::"public"."picture_kind") AND ("bucket" = 'avatars'::"text")) OR (("kind" = ANY (ARRAY['chapter_picture'::"public"."picture_kind", 'drawing'::"public"."picture_kind"])) AND ("bucket" = 'chapter-images'::"text")) OR (("kind" = 'atlas_image'::"public"."picture_kind") AND ("bucket" = 'atlas-images'::"text")) OR (("kind" = ANY (ARRAY['space_banner'::"public"."picture_kind", 'space_logo'::"public"."picture_kind", 'certificate_crest'::"public"."picture_kind"])) AND ("bucket" = 'space-banners'::"text")) OR (("kind" = 'signature_picture'::"public"."picture_kind") AND ("bucket" = 'signature-pictures'::"text")) OR (("kind" = 'landing_picture'::"public"."picture_kind") AND ("bucket" = 'landing-pictures'::"text")) OR (("kind" = 'sponsor_creative'::"public"."picture_kind") AND ("bucket" = 'sponsor-creatives'::"text")) OR (("kind" = 'brand_asset'::"public"."picture_kind") AND ("bucket" = 'brand-assets'::"text")) OR (("kind" = 'quote_card'::"public"."picture_kind") AND ("bucket" = 'quote-card-pictures'::"text"))))
+);
+
+
+ALTER TABLE "public"."picture_checks" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."picture_checks" IS 'kind: user_content; reportable: picture
+Every uploaded picture and its check: pending, passed, held, approved or removed (S1-E10-05).';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."chapter_id" IS 'The chapter a chapter picture was uploaded for (S1-E3-09).';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."rights_confirmed_at" IS 'When the writer ticked "I have the right to use this picture" (S1-E3-09); null for pictures added after the tick box was removed (Robert, 2 Nov 2026).';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."file_sha256" IS 'SHA-256 of the file as the picture check read it (ADMIN-2e2b); copied into abuse_image_evidence when needed.';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."uploader_ip_scrambled" IS 'The uploader''s IP address, scrambled with a monthly key; blanked after 30 days (Q48, ADMIN-2e2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.staff_may('moderation', 'view')
+    -- The chapter it was uploaded in comes first: nearly every picture is there, so the writer's
+    -- other chapters are rarely searched.
+    or public.chapter_shows_picture(picture.chapter_id, picture.id)
+    or exists (
+      select 1 from public.chapters
+      where chapters.user_id = picture.user_id
+        and chapters.status = 'published'
+        and chapters.id is distinct from picture.chapter_id
+        and public.chapter_shows_picture(chapters.id, picture.id));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") IS 'Internal: true when a published chapter the caller can read shows the picture, or for moderation staff (STORAGE-1).';
 
 
 
@@ -20564,6 +20739,30 @@ ALTER FUNCTION "public"."chapter_scenes_json"("target_chapter_id" "uuid") OWNER 
 
 
 COMMENT ON FUNCTION "public"."chapter_scenes_json"("target_chapter_id" "uuid") IS 'Internal: a chapter''s scenes in order (S1-E17-25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.chapters
+    join public.stories on stories.id = chapters.story_id
+    where chapters.id = target_chapter_id
+      and chapters.status = 'published'
+      -- The text names a picture as "picture:<ID>" (chapter_picture_references()).
+      and position('picture:' || target_picture_id::text in chapters.published_body) > 0
+      and public.chapter_is_readable(chapters.id)
+      and public.rating_allows(stories.rating)
+      and not public.is_blocked_with(stories.user_id));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") IS 'Internal: true when the caller can read this published chapter and it shows the picture (STORAGE-1).';
 
 
 
@@ -27250,6 +27449,49 @@ COMMENT ON FUNCTION "public"."count_writing_day"() IS 'Trigger on chapters: adds
 
 
 
+CREATE OR REPLACE FUNCTION "public"."counted_member_works"() RETURNS TABLE("story_id" "uuid", "published_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select stories.id, (stories.first_published_at at time zone 'Europe/Bucharest')::date
+  from public.stories
+  join public.counted_members() as members on members.member_id = stories.user_id
+  where stories.classic_author_id is null
+    and stories.first_published_at is not null
+    and stories.deleted_at is null
+    and stories.visibility = 'public'
+    and not stories.class_only
+    and not public.is_moderated_away('story', stories.id)
+    and exists (select 1 from public.chapters
+                where chapters.story_id = stories.id and chapters.status = 'published'
+                  and chapters.deleted_at is null);
+$$;
+
+
+ALTER FUNCTION "public"."counted_member_works"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."counted_member_works"() IS 'Internal: members'' works anyone can open, with the day each was first published; the one definition for the staff graphs and the About page (GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."counted_members"() RETURNS TABLE("member_id" "uuid", "joined_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select profiles.id, (profiles.created_at at time zone 'Europe/Bucharest')::date
+  from public.profiles
+  where public.counts_for_metrics(profiles.id);
+$$;
+
+
+ALTER FUNCTION "public"."counted_members"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."counted_members"() IS 'Internal: the members who count, with the day they joined; the one definition for the staff graphs and the About page (GROWTH-STATS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."country_has_ranking"("country" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -27272,16 +27514,21 @@ CREATE OR REPLACE FUNCTION "public"."counts_for_metrics"("person_id" "uuid") RET
     AS $$
   select exists (
     select 1 from public.profiles
+    join auth.users on users.id = profiles.id
     where profiles.id = person_id and profiles.deleted_at is null
+      and users.email_confirmed_at is not null
+      and coalesce(users.raw_app_meta_data ->> 'seed_persona', 'false') <> 'true'
       and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}'))
-    and not exists (select 1 from public.staff_roles where staff_roles.user_id = person_id);
+    and not exists (select 1 from public.staff_roles where staff_roles.user_id = person_id)
+    and not public.is_staff_domain_account(person_id)
+    and (public.active_sanction(person_id, 'ban')).id is null;
 $$;
 
 
 ALTER FUNCTION "public"."counts_for_metrics"("person_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."counts_for_metrics"("person_id" "uuid") IS 'Internal: whether a member counts in the investor numbers: live, not staff, not the classics account (S1-E15-04).';
+COMMENT ON FUNCTION "public"."counts_for_metrics"("person_id" "uuid") IS 'Internal: whether an account counts as a member: live, confirmed, not staff, not the classics account, not banned, not a test account (S1-E15-04, GROWTH-STATS-1).';
 
 
 
@@ -27511,6 +27758,7 @@ declare
   place jsonb := public.sign_up_country(sign_up_data);
   birth record;
   country text;
+  region text;
   chosen_handle text;
   outcome text;
   waits_for_market boolean := false;
@@ -27532,14 +27780,18 @@ begin
   -- isn't open yet; the country's own age rule still applies. Otherwise (MARKETS-2b) a closed or
   -- unknown market waits on the list while it is on.
   country := coalesce(place ->> 'country', public.verified_signup_country(sign_up_data ->> 'signup_context'));
+  -- REGION-1: the province or state of the connection, so a region's own ages apply (Quebec,
+  -- Florida); 'ZZ', the strictest ages of the country, when it can't be read there.
+  region := coalesce(nullif(place ->> 'region', ''),
+    public.sign_up_region(country, sign_up_data ->> 'signup_region'));
   if public.is_age_check_country_closed(country) then
     raise exception 'Sign-up refused by the market rules: age_check_country_closed.'
       using errcode = 'check_violation';
   end if;
-  outcome := public.sign_up_market_outcome_for_age(country, birth.age, place ->> 'region');
+  outcome := public.sign_up_market_outcome_for_age(country, birth.age, region);
   if outcome = 'market_closed' and public.invite_opens_closed_market(sign_up_data ->> 'invite_code') then
     invite_skips_market := true;
-    outcome := public.closed_market_age_outcome_for_age(country, birth.age, place ->> 'region');
+    outcome := public.closed_market_age_outcome_for_age(country, birth.age, region);
   end if;
   if outcome = 'market_closed' and public.is_feature_enabled('waitlist') then
     waits_for_market := true;
@@ -27562,7 +27814,7 @@ begin
     -- MARKETS-2a: any open interface language (sv, da, nb once staff open them), else Romanian.
     case when public.is_open_interface_language(chosen_locale) then chosen_locale else 'ro' end,
     country,
-    place ->> 'region',
+    region,
     case when place ->> 'country' is not null then now() end,
     chosen_handle
   );
@@ -27595,6 +27847,12 @@ begin
   -- Step 7: the scrambled IP, and a moderator's case if it matches an account banned in the
   -- last 30 days (part f2). Never a refusal: schools share addresses, so a person decides.
   perform public.record_sign_up_ips(new_user_id, sign_up_data ->> 'signup_ip');
+
+  -- Step 8: the region token leaves the login's sign-up data (GDPR art. 5(1)(c)): a province or
+  -- state without its own ages is never kept (REGION-1). auth_users_drop_sign_up_sketch cleans
+  -- the copy Supabase Auth writes back.
+  update auth.users set raw_user_meta_data = users.raw_user_meta_data - 'signup_region'
+  where users.id = new_user_id and users.raw_user_meta_data ? 'signup_region';
 end;
 $$;
 
@@ -27864,6 +28122,7 @@ CREATE OR REPLACE FUNCTION "public"."current_member_detail"("profile_row" "publi
     when 'pen_name' then profile_row.pen_name
     when 'bio' then profile_row.bio
     when 'country' then profile_row.country_code
+      || case when profile_row.legal_region_code = '' then '' else '-' || profile_row.legal_region_code end
     when 'locale' then profile_row.locale
     when 'avatar' then case when profile_row.avatar_picture_id is not null then 'picture'
                             when profile_row.avatar_recipe is not null then 'drawn' end
@@ -29622,8 +29881,8 @@ CREATE OR REPLACE FUNCTION "public"."drop_sign_up_sketch"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 begin
-  if new.raw_user_meta_data ? 'sketch' then
-    new.raw_user_meta_data := new.raw_user_meta_data - 'sketch';
+  if new.raw_user_meta_data ?| array['sketch', 'signup_region'] then
+    new.raw_user_meta_data := new.raw_user_meta_data - array['sketch', 'signup_region'];
   end if;
   return new;
 end;
@@ -29633,7 +29892,7 @@ $$;
 ALTER FUNCTION "public"."drop_sign_up_sketch"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1).';
+COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch and the region token out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1, REGION-1).';
 
 
 
@@ -30374,6 +30633,7 @@ begin
   set deleted_at = coalesce(profiles.deleted_at, now()), birth_date = null, birth_year = null, birth_month = null,
       age_checked_at = null, age_check_method = null, pen_name = null, pen_name_changed_at = null,
       bio = '', headline = '', website_url = null, birthday_month = null, region_code = null, country_code = null,
+      legal_region_code = '',
       shows_online_status = false, last_active_at = null, marketing_email_opt_in = false,
       teacher_badge_since = null, messages_from = null, profile_visible_to = null
   where profiles.id = target_user_id;
@@ -30700,14 +30960,16 @@ CREATE OR REPLACE FUNCTION "public"."export_parent_link_open_allowed"("object_na
       and exports.state = 'ready'
       and exports.expires_at > now()
       and data_requests.goes_to_parent
-      and data_requests.parent_copy_opened_at > now() - interval '1 hour');
+      and data_requests.parent_copy_opened_at > now() - interval '1 hour'
+      and data_requests.parent_copy_token_hash = encode(extensions.digest(
+        nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-parent-copy-token', 'sha256'), 'hex'));
 $$;
 
 
 ALTER FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") IS 'True for a parent''s data request file within the hour after the one-time link was opened (S1-E11-09).';
+COMMENT ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") IS 'True when the request carries the token of the parent''s link that opens this copy (S1-E11-09, STORAGE-1).';
 
 
 
@@ -33996,6 +34258,119 @@ COMMENT ON FUNCTION "public"."greeting_for"("birthday_month" integer, "joined_at
 
 
 
+CREATE OR REPLACE FUNCTION "public"."growth_days"() RETURNS TABLE("measure" "text", "on_day" "date", "total" bigint)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select 'members', members.joined_on, count(*)
+  from public.counted_members() as members group by members.joined_on
+  union all
+  select 'works', works.published_on, count(*)
+  from public.counted_member_works() as works group by works.published_on
+  union all
+  select 'classics', (stories.first_published_at at time zone 'Europe/Bucharest')::date, count(*)
+  from public.stories
+  where stories.classic_author_id is not null
+    and stories.deleted_at is null
+    and stories.visibility = 'public'
+    and stories.first_published_at is not null
+    and not public.is_moderated_away('story', stories.id)
+  group by (stories.first_published_at at time zone 'Europe/Bucharest')::date;
+$$;
+
+
+ALTER FUNCTION "public"."growth_days"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."growth_days"() IS 'Internal: new members, member works and classics per day, totals only (GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."growth_members_by_country"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('market', market, 'count', total)
+                            order by total desc, market), '[]'::jsonb)
+  from (
+    select coalesce(profiles.country_code, 'other') as market, count(*) as total
+    from public.counted_members() as members
+    join public.profiles on profiles.id = members.member_id
+    group by coalesce(profiles.country_code, 'other')
+  ) as countries;
+$$;
+
+
+ALTER FUNCTION "public"."growth_members_by_country"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."growth_members_by_country"() IS 'Internal: members who count per country, totals only (GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."growth_points"("first_day" "date", "step" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the periods, from the one holding the first day to the one holding today.
+  with periods as (
+    select period_start::date as starts_on, (period_start + ('1 ' || step)::interval)::date as ends_before
+    from generate_series(date_trunc(step, first_day::timestamp),
+      date_trunc(step, (now() at time zone 'Europe/Bucharest')::date::timestamp),
+      ('1 ' || step)::interval) as period_start
+  ),
+  -- Step 2: the new ones per day, read once for every period.
+  days as materialized (select * from public.growth_days()),
+  -- The days each member who counts published a chapter on, classics left out.
+  writing_days as materialized (
+    select distinct stories.user_id,
+      (chapters.first_published_at at time zone 'Europe/Bucharest')::date as on_day
+    from public.counted_members() as members
+    join public.stories on stories.user_id = members.member_id and stories.classic_author_id is null
+    join public.chapters on chapters.story_id = stories.id
+    where chapters.status = 'published' and chapters.deleted_at is null
+  ),
+  counted as (
+    select periods.starts_on, periods.ends_before,
+      coalesce(sum(days.total) filter (where measure = 'members'), 0) as members,
+      coalesce(sum(days.total) filter (where measure = 'members' and on_day >= starts_on), 0) as new_members,
+      coalesce(sum(days.total) filter (where measure = 'works'), 0) as works,
+      coalesce(sum(days.total) filter (where measure = 'works' and on_day >= starts_on), 0) as new_works,
+      coalesce(sum(days.total) filter (where measure = 'classics'), 0) as classics,
+      coalesce(sum(days.total) filter (where measure = 'classics' and on_day >= starts_on), 0) as new_classics
+    from periods left join days on days.on_day < periods.ends_before
+    group by periods.starts_on, periods.ends_before
+  )
+  -- Step 3: each period's nightly totals and writers beside them.
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'starts_on', counted.starts_on,
+    'members', counted.members, 'new_members', counted.new_members,
+    'works', counted.works, 'new_works', counted.new_works,
+    'classics', counted.classics, 'new_classics', counted.new_classics,
+    'reads', (select sum(value) from public.daily_metrics
+              where metric = 'chapter_reads' and market = 'all'
+                and metric_date >= counted.starts_on and metric_date < counted.ends_before),
+    'active', (select value from public.daily_metrics
+               where metric = case step when 'day' then 'active_members'
+                                        when 'week' then 'weekly_active_members'
+                                        else 'monthly_active_members' end
+                 and metric_date >= counted.starts_on and metric_date < counted.ends_before
+               order by metric_date desc limit 1),
+    'writers', (select count(distinct writing_days.user_id) from writing_days
+                where writing_days.on_day >= counted.starts_on
+                  and writing_days.on_day < counted.ends_before)
+    ) order by counted.starts_on), '[]'::jsonb)
+  from counted;
+$$;
+
+
+ALTER FUNCTION "public"."growth_points"("first_day" "date", "step" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."growth_points"("first_day" "date", "step" "text") IS 'Internal: the staff growth graphs'' points, totals only (GROWTH-STATS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."guard_identity_link"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -35120,6 +35495,26 @@ ALTER FUNCTION "public"."is_active_member"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."is_active_member"() IS 'True only when the signed-in user may write; every write policy calls it (architecture 1.7.8).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.stories
+    where stories.id = chapter.story_id
+      and stories.visibility <> 'private'
+      and greatest(stories.rating, public.chapter_own_rating_shown(chapter)) = '18_plus'
+      and not public.writer_may_give_rating(stories.user_id, '18_plus'));
+$$;
+
+
+ALTER FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") IS 'Internal: true for an 18+ chapter of a story that isn''t private by a writer not known to be 18 and over (ADULT-18a).';
 
 
 
@@ -36902,7 +37297,11 @@ CREATE OR REPLACE FUNCTION "public"."landing_classics_count"() RETURNS bigint
     and stories.deleted_at is null
     and stories.visibility = 'public'
     and stories.first_published_at is not null
-    and not public.is_moderated_away('story', stories.id);
+    -- is_moderated_away('story', ...), as one test on the whole set (SPEED-1).
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
+        and moderated_items.restored_at is null);
 $$;
 
 
@@ -39746,8 +40145,30 @@ COMMENT ON FUNCTION "public"."list_page_target"("list_kind" "text", "list_key" "
 
 
 CREATE OR REPLACE FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS SETOF "public"."stories"
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
+    AS $$
+  -- story_as_shown() sits in FROM, so it runs once per story: written as
+  -- "(story_as_shown(stories)).*" it ran once per column, about forty times per story.
+  select shown.*
+  from public.listed_story_ids(list_kind, list_key, category_slug, completion, language,
+                               meaning_story_ids) as listed
+  join public.stories on stories.id = listed.story_id
+  cross join lateral public.story_as_shown(stories) as shown;
+$$;
+
+
+ALTER FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) IS 'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[] DEFAULT NULL::"uuid"[], "only_story_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS TABLE("story_id" "uuid")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER ROWS 5000
+    SET "search_path" TO ''
+    SET "plan_cache_mode" TO 'force_custom_plan'
     AS $_$
 declare
   caller_id uuid := (select auth.uid());
@@ -39771,6 +40192,18 @@ declare
   wanted_languages text[] := case when language is not null then string_to_array(language, ',') end;
   -- COUNTRY-1: where the reader is, read once for the whole list (null when unknown).
   reader_country text := public.viewer_country();
+  -- SPEED-1: what the list's key stands for, looked up once instead of once for each story.
+  wanted_tag_id uuid := case when list_kind = 'tag' then public.tag_for_name(list_key) end;
+  wanted_writer_id uuid := case when list_kind = 'writer'
+    then (select profile.id from public.profile_for_handle(list_key) as profile) end;
+  -- A key that isn't an author's ID stays null, so the list is empty (list_holds_story()).
+  wanted_author_id uuid := case
+    when list_kind = 'classic_author'
+      and list_key ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(:[a-z_]+)?$'
+    then split_part(list_key, ':', 1)::uuid end;
+  -- Rising: a writer whose first story came out after this moment.
+  rising_since timestamptz := now() - make_interval(
+    days => coalesce(public.setting_value('rising_writer_days') #>> '{}', '90')::integer);
   search_terms tsquery;
   search_pattern text;
 begin
@@ -39784,14 +40217,13 @@ begin
   end if;
 
   -- Step 2: the list, with each rule as a join or a test on the whole set.
-  -- story_as_shown() sits in FROM, so it runs once per story: written as
-  -- "(story_as_shown(stories)).*" it ran once per column, about forty times per story.
   return query
-  select shown.*
+  select stories.id
   from public.stories
   join public.categories on categories.id = stories.category_id
-  cross join lateral public.story_as_shown(stories) as shown
   where stories.deleted_at is null
+    -- SPEED-1: only these stories, when the caller named them.
+    and (only_story_ids is null or stories.id = any (only_story_ids))
     -- At least one published chapter that moderators haven't removed (story_has_readable_chapter()).
     and exists (
       select 1 from public.chapters
@@ -39849,10 +40281,42 @@ begin
                where editions.edition_of_story_id = stories.id and editions.deleted_at is null))
          or stories.id = public.best_edition_id(
               coalesce(stories.edition_of_story_id, stories.id), wanted_languages))
-    -- The list's own rule: the three open lists hold every story; search uses the indexes; the
-    -- rest ask list_holds_story().
+    -- The list's own rule. list_holds_story() is the rule in words; the lists below that can be
+    -- long say the same as a join or a test on the whole set (SPEED-1), and pgTAP 565 checks that
+    -- both agree. The rest still ask list_holds_story(), after a cheap test where there is one.
     and (
       list_kind in ('updated', 'new', 'popular')
+      or (list_kind = 'completed' and stories.completion_status = 'completed')
+      or (list_kind = 'classics' and stories.classic_author_id is not null)
+      or (list_kind = 'category' and categories.slug = list_key)
+      or (list_kind = 'trending' and stories.id in (
+            select scored.story_id from public.story_scores as scored where scored.score > 0))
+      or (list_kind = 'rising' and stories.user_id in (
+            select earlier.user_id from public.stories as earlier
+            where earlier.deleted_at is null
+            group by earlier.user_id
+            having min(earlier.first_published_at) >= rising_since))
+      or (list_kind = 'tag' and stories.id in (
+            select tagged.story_id from public.story_tags as tagged where tagged.tag_id = wanted_tag_id))
+      or (list_kind = 'writer' and stories.user_id = wanted_writer_id)
+      or (list_kind = 'following' and stories.user_id in (
+            select follows.followed_user_id from public.follows_users as follows
+            where follows.user_id = caller_id))
+      or (list_kind = 'library' and stories.id in (
+            select entries.story_id from public.library_entries as entries
+            where entries.user_id = caller_id and entries.shelf::text = list_key))
+      or (list_kind = 'classic_author' and stories.classic_author_id = wanted_author_id
+          and public.list_holds_story(stories, list_kind, list_key))
+      or (list_kind = 'cookbooks' and stories.id in (
+            select cookery.story_id from public.chapters as cookery
+            where cookery.layout in ('recipe', 'how_to') and cookery.status = 'published'
+              and cookery.deleted_at is null)
+          and public.list_holds_story(stories, list_kind, list_key))
+      or (list_kind = 'shared' and stories.id in (
+            select shared.story_id from public.chapter_shares
+            join public.chapters as shared on shared.id = chapter_shares.chapter_id
+            where chapter_shares.shared_on > (now() at time zone 'Europe/Bucharest')::date - 7)
+          and public.list_holds_story(stories, list_kind, list_key))
       -- TRANSLATE-1a: a match in any edition finds the story, whichever edition is shown.
       or (is_search and stories.id in (
             select related.id
@@ -39866,16 +40330,16 @@ begin
               -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the
               -- search too; every rule above still decides whether this reader sees them.
               or documents.story_id = any (meaning_story_ids)))
-      or (list_kind not in ('updated', 'new', 'popular', 'search')
+      or (list_kind in ('picked', 'reader_library', 'reading_list')
           and public.list_holds_story(stories, list_kind, list_key)));
 end;
 $_$;
 
 
-ALTER FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) OWNER TO "postgres";
+ALTER FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[], "only_story_ids" "uuid"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) IS 'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
+COMMENT ON FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[], "only_story_ids" "uuid"[]) IS 'Internal: the IDs of the stories in a list this reader may see, after the filters; only_story_ids narrows it to a few stories (SPEED-1).';
 
 
 
@@ -41125,24 +41589,29 @@ COMMENT ON FUNCTION "public"."member_country_codes"() IS 'Internal: every countr
 CREATE OR REPLACE FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
 declare
-  place jsonb := public.sign_up_country(jsonb_build_object('country', candidate, 'legal_region', ''));
+  typed_region text := split_part(candidate, '-', 2);
+  place jsonb := public.sign_up_country(
+    jsonb_build_object('country', split_part(candidate, '-', 1), 'legal_region', typed_region));
   profile_row public.profiles;
 begin
-  -- Step 1: a real code.
-  if place ->> 'country' is null then
+  -- Step 1: a real country code, and a region only when it has a rule of its own.
+  if place ->> 'country' is null or candidate !~ '^[A-Z]{2}(-[A-Z0-9]{1,3})?$'
+    or place ->> 'region' is distinct from typed_region then
     return 'unknown_country';
   end if;
-  -- Step 2: the country's age rule for this member (S1-E2-10).
+  -- Step 2: the age rule of that place for this member (S1-E2-10).
   select * into profile_row from public.profiles where profiles.id = target_user_id;
-  if public.age_rule_outcome(profile_row.birth_year, profile_row.birth_month,
+  if public.age_rule_outcome_for_age(
+       public.person_age(profile_row.birth_date, profile_row.birth_year, profile_row.birth_month,
+         (now() at time zone 'Europe/Bucharest')::date),
        place ->> 'country', place ->> 'region') in ('blocked', 'under_minimum') then
     return 'under_country_age';
   end if;
   return null;
 end;
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") OWNER TO "postgres";
@@ -41633,23 +42102,30 @@ CREATE OR REPLACE FUNCTION "public"."more_by_writer"("story_slug" "text") RETURN
     from public.visible_story_by_slug(story_slug) as visible
     join public.stories on stories.id = visible.story_id
   ),
-  -- Step 2: the other listed stories with the same byline, most popular first.
+  -- Step 2: the other stories with the same byline (SPEED-1: found through the author's or the
+  -- writer's index, so the rest of the library stays unread).
+  same_byline as (
+    -- A classic: the same real author, whichever account published it.
+    select other_story.id
+    from shown_beside
+    join public.stories as other_story on other_story.classic_author_id = shown_beside.classic_author_id
+    where other_story.id <> shown_beside.story_id
+    union all
+    -- A writer's own story: the same writer's own stories, never a classic.
+    select other_story.id
+    from shown_beside
+    join public.stories as other_story on other_story.user_id = shown_beside.writer_id
+    where shown_beside.classic_author_id is null and other_story.classic_author_id is null
+      and other_story.id <> shown_beside.story_id
+  ),
+  -- Step 2b: those the caller may see, most popular first.
   others as (
-    select listed.id, coalesce(scores.score, 0) as score, listed.first_published_at
-    from public.listed_stories('popular', null, null, null, null) as listed
-    join public.stories as other_story on other_story.id = listed.id
-    join shown_beside on listed.id <> shown_beside.story_id
-      and (
-        -- A classic: the same real author, whichever account published it.
-        (shown_beside.classic_author_id is not null
-          and other_story.classic_author_id = shown_beside.classic_author_id)
-        -- A writer's own story: the same writer's own stories, never a classic.
-        or (shown_beside.classic_author_id is null
-          and other_story.classic_author_id is null
-          and listed.user_id = shown_beside.writer_id)
-      )
-    left join public.story_scores as scores on scores.story_id = listed.id
-    order by score desc, listed.first_published_at desc nulls last
+    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at
+    from public.listed_story_ids('popular', null, null, null, null, null,
+           array(select same_byline.id from same_byline)) as listed
+    join public.stories on stories.id = listed.story_id
+    left join public.story_scores as scores on scores.story_id = stories.id
+    order by score desc, stories.first_published_at desc nulls last
     limit public.suggestion_row_size()
   )
   -- Step 3: the cards, in the same order.
@@ -46478,60 +46954,6 @@ COMMENT ON FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "uuid
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."picture_checks" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "bucket" "text" NOT NULL,
-    "path" "text" NOT NULL,
-    "kind" "public"."picture_kind" NOT NULL,
-    "story_id" "uuid",
-    "status" "public"."picture_status" DEFAULT 'pending'::"public"."picture_status" NOT NULL,
-    "flags" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
-    "provider" "text",
-    "attempts" integer DEFAULT 0 NOT NULL,
-    "checked_at" timestamp with time zone,
-    "case_id" "uuid",
-    "preserve_until" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "deleted_at" timestamp with time zone,
-    "chapter_id" "uuid",
-    "rights_confirmed_at" timestamp with time zone,
-    "file_sha256" "text",
-    "uploader_ip_scrambled" "text",
-    "uploader_ip_period" "text",
-    CONSTRAINT "picture_checks_bucket_is_known" CHECK (("bucket" = ANY (ARRAY['covers'::"text", 'avatars'::"text", 'chapter-images'::"text", 'atlas-images'::"text", 'space-banners'::"text", 'signature-pictures'::"text", 'landing-pictures'::"text", 'sponsor-creatives'::"text", 'brand-assets'::"text", 'quote-card-pictures'::"text"]))),
-    CONSTRAINT "picture_checks_file_sha256_shape" CHECK ((("file_sha256" IS NULL) OR ("file_sha256" ~ '^[0-9a-f]{64}$'::"text"))),
-    CONSTRAINT "picture_checks_ip_period_shape" CHECK ((("uploader_ip_period" IS NULL) OR ("uploader_ip_period" ~ '^[0-9]{4}-[0-9]{2}$'::"text"))),
-    CONSTRAINT "picture_checks_ip_shape" CHECK ((("uploader_ip_scrambled" IS NULL) OR ("uploader_ip_scrambled" ~ '^[0-9a-f]{64}$'::"text"))),
-    CONSTRAINT "picture_checks_kind_matches_bucket" CHECK (((("kind" = 'cover'::"public"."picture_kind") AND ("bucket" = 'covers'::"text")) OR (("kind" = 'avatar'::"public"."picture_kind") AND ("bucket" = 'avatars'::"text")) OR (("kind" = ANY (ARRAY['chapter_picture'::"public"."picture_kind", 'drawing'::"public"."picture_kind"])) AND ("bucket" = 'chapter-images'::"text")) OR (("kind" = 'atlas_image'::"public"."picture_kind") AND ("bucket" = 'atlas-images'::"text")) OR (("kind" = ANY (ARRAY['space_banner'::"public"."picture_kind", 'space_logo'::"public"."picture_kind", 'certificate_crest'::"public"."picture_kind"])) AND ("bucket" = 'space-banners'::"text")) OR (("kind" = 'signature_picture'::"public"."picture_kind") AND ("bucket" = 'signature-pictures'::"text")) OR (("kind" = 'landing_picture'::"public"."picture_kind") AND ("bucket" = 'landing-pictures'::"text")) OR (("kind" = 'sponsor_creative'::"public"."picture_kind") AND ("bucket" = 'sponsor-creatives'::"text")) OR (("kind" = 'brand_asset'::"public"."picture_kind") AND ("bucket" = 'brand-assets'::"text")) OR (("kind" = 'quote_card'::"public"."picture_kind") AND ("bucket" = 'quote-card-pictures'::"text"))))
-);
-
-
-ALTER TABLE "public"."picture_checks" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."picture_checks" IS 'kind: user_content; reportable: picture
-Every uploaded picture and its check: pending, passed, held, approved or removed (S1-E10-05).';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."chapter_id" IS 'The chapter a chapter picture was uploaded for (S1-E3-09).';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."rights_confirmed_at" IS 'When the writer ticked "I have the right to use this picture" (S1-E3-09); null for pictures added after the tick box was removed (Robert, 2 Nov 2026).';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."file_sha256" IS 'SHA-256 of the file as the picture check read it (ADMIN-2e2b); copied into abuse_image_evidence when needed.';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."uploader_ip_scrambled" IS 'The uploader''s IP address, scrambled with a monthly key; blanked after 30 days (Q48, ADMIN-2e2b).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."open_picture_case"("picture" "public"."picture_checks", "is_match" boolean) RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -46809,12 +47231,16 @@ CREATE OR REPLACE FUNCTION "public"."paired_cards"("source_story_id" "uuid", "le
     SET "search_path" TO ''
     AS $$
   with paired as (
-    select listed.id, pairs.readers, coalesce(scores.score, 0) as score
+    select listed.story_id as id, pairs.readers, coalesce(scores.score, 0) as score
     from public.story_pairs as pairs
-    join public.listed_stories('popular', null, null, null, null) as listed on listed.id = pairs.paired_story_id
-    left join public.story_scores as scores on scores.story_id = listed.id
+    -- SPEED-1: the list's rules for this story's pairs alone.
+    join public.listed_story_ids('popular', null, null, null, null, null,
+           array(select own_pairs.paired_story_id from public.story_pairs as own_pairs
+                 where own_pairs.story_id = source_story_id)) as listed
+      on listed.story_id = pairs.paired_story_id
+    left join public.story_scores as scores on scores.story_id = listed.story_id
     where pairs.story_id = source_story_id
-      and not (listed.id = any (coalesce(left_out, '{}'::uuid[])))
+      and not (listed.story_id = any (coalesce(left_out, '{}'::uuid[])))
     order by pairs.readers desc, score desc
     limit public.suggestion_row_size()
   )
@@ -47317,13 +47743,8 @@ CREATE OR REPLACE FUNCTION "public"."picture_is_visible"("bucket" "text", "path"
       and picture_checks.status in ('passed', 'approved')
       and picture_checks.deleted_at is null
       and not public.is_moderated_away('picture', picture_checks.id)
-      -- Step 2: a story's picture follows the story's rating and blocks (CLAUDE.md rule 18,
-      -- rule 6), exactly as the story itself does.
-      and (picture_checks.story_id is null or exists (
-        select 1 from public.stories
-        where stories.id = picture_checks.story_id
-          and public.rating_allows(stories.rating)
-          and not public.is_blocked_with(stories.user_id))))
+      -- Step 2: the caller may open the story, chapter or space it is on.
+      and public.picture_page_may_show(picture_checks))
     -- Step 3: a cover staff hid shows the automatic cover instead (ADMIN2-b3).
     and not exists (
       select 1 from public.stories
@@ -47336,7 +47757,7 @@ $$;
 ALTER FUNCTION "public"."picture_is_visible"("bucket" "text", "path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."picture_is_visible"("bucket" "text", "path" "text") IS 'True when a picture passed its check or was approved, and isn''t deleted or hidden (S1-E10-05).';
+COMMENT ON FUNCTION "public"."picture_is_visible"("bucket" "text", "path" "text") IS 'True when a picture passed its check or was approved, isn''t deleted or hidden, and the caller may open the page it is on (S1-E10-05, STORAGE-1).';
 
 
 
@@ -47398,6 +47819,26 @@ ALTER FUNCTION "public"."picture_open_alert_recipients"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."picture_open_alert_recipients"() IS 'Internal: every owner plus the usernames in picture_open_alert_handles (ADMIN-2e2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case picture.bucket
+    when 'covers' then public.story_cover_may_show(picture.story_id)
+    when 'chapter-images' then public.chapter_picture_may_show(picture)
+    when 'space-banners' then public.space_picture_may_show(picture.id)
+    else picture.story_id is null or public.story_cover_may_show(picture.story_id)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") IS 'Internal: true when the caller may open the story, chapter or space the picture belongs to (STORAGE-1).';
 
 
 
@@ -48068,7 +48509,7 @@ begin
       join public.profiles as followed on followed.id = follows_users.followed_user_id
       where follows_users.user_id = writer.id and followed.deleted_at is null),
     'public_bookshelves', (select count(*) from public.reading_lists
-      where reading_lists.user_id = writer.id and reading_lists.is_public
+      where reading_lists.user_id = writer.id and public.reading_list_is_public(reading_lists)
         and public.reading_list_is_visible(reading_lists)),
     'post_count', (select count(*) from public.forum_posts
       join public.forum_threads on forum_threads.id = forum_posts.thread_id
@@ -48193,7 +48634,7 @@ begin
     select coalesce(jsonb_agg(public.reading_list_json(reading_lists)
       order by reading_lists.updated_at desc, reading_lists.id), '[]'::jsonb)
     from public.reading_lists
-    where reading_lists.user_id = writer.id and reading_lists.is_public
+    where reading_lists.user_id = writer.id and public.reading_list_is_public(reading_lists)
       and public.reading_list_is_visible(reading_lists));
 end;
 $$;
@@ -48970,6 +49411,10 @@ begin
   if btrim(chapter.draft_body) = '' then
     return jsonb_build_object('outcome', 'empty');
   end if;
+  -- ADULT-18a: an 18+ chapter goes out only for a writer of 18 and over, unless the story is private.
+  if public.is_adult_chapter_refused(chapter) then
+    return jsonb_build_object('outcome', 'adult_needs_18');
+  end if;
   -- TRANSLATE-1a: a translation goes out only after the chapter it translates.
   if chapter.translation_of_chapter_id is not null and not exists (
       select 1 from public.chapters as originals
@@ -48999,7 +49444,7 @@ $$;
 ALTER FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) IS 'Puts the caller''s own chapter live now, as the last when as_last, telling followers unless tell_followers is false: {outcome: ok | not_active | not_found | empty | wrong_state | original_not_published | not_last} (S1-E3-03, CALM-6, board D06).';
+COMMENT ON FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) IS 'Puts the caller''s own chapter live now, as the last when as_last, telling followers unless tell_followers is false: {outcome: ok | not_active | not_found | empty | wrong_state | adult_needs_18 | original_not_published | not_last} (S1-E3-03, CALM-6, board D06, ADULT-18a).';
 
 
 
@@ -49110,6 +49555,8 @@ begin
       and chapters.deleted_at is null
       and stories.deleted_at is null
       and public.account_state(chapters.user_id) = 'active'
+      -- ADULT-18a: one scheduled before the rule waits until its writer may publish it.
+      and not public.is_adult_chapter_refused(chapters)
     order by chapters.scheduled_for
     for update of chapters skip locked
   loop
@@ -50512,6 +50959,48 @@ COMMENT ON FUNCTION "public"."readable_chapter_for"("story_slug" "text", "chapte
 
 
 
+CREATE OR REPLACE FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") RETURNS TABLE("chapter_id" "uuid")
+    LANGUAGE "sql" STABLE SECURITY DEFINER ROWS 12
+    SET "search_path" TO ''
+    AS $$
+  select chapters.id
+  from public.stories
+  join public.chapters on chapters.story_id = stories.id
+  where stories.id = target_story_id
+    -- Step 1: the story: not deleted or moderated, and open to this caller.
+    and stories.deleted_at is null
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
+        and moderated_items.restored_at is null)
+    and (not stories.class_only
+         or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
+    and (stories.visibility = 'public'
+         or public.story_visibility_allows(stories.visibility, stories.user_id))
+    -- Step 2: each chapter: published, not deleted or moderated.
+    and chapters.status = 'published'
+    and chapters.deleted_at is null
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id
+        and moderated_items.restored_at is null)
+    -- Step 3: a translated chapter only while its original can be read; a chapter with its own
+    -- rating only for readers it suits.
+    and (chapters.translation_of_chapter_id is null
+         or public.chapter_is_readable(chapters.translation_of_chapter_id))
+    and (chapters.own_rating is null
+         or chapters.user_id = (select auth.uid())
+         or public.visitor_may_open_rating(chapters.own_rating));
+$$;
+
+
+ALTER FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") IS 'Internal: the chapters of one story this caller may read, the rule of chapter_is_readable() (SPEED-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."readable_chapters_for_ranking"() RETURNS TABLE("id" "uuid", "story_id" "uuid", "user_id" "uuid", "chapter_position" integer)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50736,28 +51225,6 @@ COMMENT ON FUNCTION "public"."reading_list"("list_id" "uuid") IS 'One reading li
 
 
 
-CREATE OR REPLACE FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select coalesce((
-    select reading_lists.is_public and reading_lists.deleted_at is null
-      and not public.is_moderated_away('reading_list', reading_lists.id)
-      and public.profile_is_searchable(reading_lists.user_id)
-      and exists (select 1 from public.reading_list_stories
-                  where reading_list_stories.list_id = reading_lists.id
-                    and public.story_is_searchable(reading_list_stories.story_id))
-    from public.reading_lists where reading_lists.id = target_list_id), false);
-$$;
-
-
-ALTER FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") IS 'Internal: a public reading list of an adult with a listed story, which search engines may list (GROWTH-3).';
-
-
-
 CREATE TABLE IF NOT EXISTS "public"."reading_lists" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -50778,6 +51245,43 @@ A list of stories a reader makes and names in their Library; private until they 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select target.is_public and public.age_band_of(target.user_id) = '18_plus';
+$$;
+
+
+ALTER FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") IS 'Internal: a bookshelf its owner made public, and only while the owner is known to be 18 or over (SHELF-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce((
+    select public.reading_list_is_public(reading_lists) and reading_lists.deleted_at is null
+      and not public.is_moderated_away('reading_list', reading_lists.id)
+      and public.profile_is_searchable(reading_lists.user_id)
+      and exists (select 1 from public.reading_list_stories
+                  where reading_list_stories.list_id = reading_lists.id
+                    and public.story_is_searchable(reading_list_stories.story_id))
+    from public.reading_lists where reading_lists.id = target_list_id), false);
+$$;
+
+
+ALTER FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") IS 'Internal: a public reading list of an adult with a listed story, which search engines may list (GROWTH-3).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."reading_list_is_visible"("target" "public"."reading_lists") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50785,7 +51289,7 @@ CREATE OR REPLACE FUNCTION "public"."reading_list_is_visible"("target" "public".
   select target.deleted_at is null
     and (
       target.user_id = (select auth.uid())
-      or (target.is_public
+      or (public.reading_list_is_public(target)
           and not public.is_moderated_away('reading_list', target.id)
           and not public.is_blocked_with(target.user_id))
     );
@@ -57346,6 +57850,10 @@ begin
   if btrim(chapter.draft_body) = '' then
     return jsonb_build_object('outcome', 'empty');
   end if;
+  -- ADULT-18a: an 18+ chapter goes out only for a writer of 18 and over, unless the story is private.
+  if public.is_adult_chapter_refused(chapter) then
+    return jsonb_build_object('outcome', 'adult_needs_18');
+  end if;
   if publish_at is null or publish_at <= now() or publish_at > now() + interval '1 year' then
     return jsonb_build_object('outcome', 'bad_time');
   end if;
@@ -57377,7 +57885,7 @@ $$;
 ALTER FUNCTION "public"."schedule_chapter"("chapter_code" "text", "publish_at" timestamp with time zone, "as_last" boolean, "tell_followers" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."schedule_chapter"("chapter_code" "text", "publish_at" timestamp with time zone, "as_last" boolean, "tell_followers" boolean) IS 'Schedules the caller''s own draft chapter, as the last when as_last, keeping the Tell followers choice: {outcome: ok | not_active | not_found | empty | wrong_state | bad_time | original_not_published | not_last} (S1-E3-03, CALM-6, board D06).';
+COMMENT ON FUNCTION "public"."schedule_chapter"("chapter_code" "text", "publish_at" timestamp with time zone, "as_last" boolean, "tell_followers" boolean) IS 'Schedules the caller''s own draft chapter, as the last when as_last, keeping the Tell followers choice: {outcome: ok | not_active | not_found | empty | wrong_state | adult_needs_18 | bad_time | original_not_published | not_last} (S1-E3-03, CALM-6, board D06, ADULT-18a).';
 
 
 
@@ -59326,6 +59834,10 @@ begin
   if new_rating is not null and new_rating < book_rating then
     return 'below_book';
   end if;
+  -- Step 3 (ADULT-18a): the same limits by age as a whole story, unless it only goes back to the book's.
+  if new_rating > book_rating and not public.writer_may_give_rating(caller_id, new_rating) then
+    return 'too_high_for_age';
+  end if;
   update public.chapters
   set own_rating = case when new_rating is null or new_rating = book_rating then null else new_rating end,
       updated_at = now()
@@ -59338,7 +59850,7 @@ $$;
 ALTER FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") IS 'Sets the caller''s own chapter''s rating, the same as its book''s (null) or higher: ok | below_book | not_found (board D15, NEWLOOK-7b).';
+COMMENT ON FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") IS 'Gives the caller''s own chapter its own rating, the book''s or higher and never above what the writer''s age allows: ok | not_found | below_book | too_high_for_age (board D15, ADULT-18a).';
 
 
 
@@ -62372,6 +62884,30 @@ COMMENT ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  region text := coalesce(public.verified_signup_region(region_token, country_code), 'ZZ');
+begin
+  -- Only a region with a rule of its own is kept, the "not known" one included.
+  if exists (select 1 from public.country_age_rules as rules
+             where rules.country_code = sign_up_region.country_code and rules.region_code = region) then
+    return region;
+  end if;
+  return '';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") IS 'Internal: the region a new account keeps: one with its own age rule, ZZ (strictest) when it can''t be read, else empty (REGION-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."sign_up_rule_of"("message" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -62419,12 +62955,8 @@ CREATE OR REPLACE FUNCTION "public"."sign_ups_by_age_group"() RETURNS "jsonb"
   with members as (
     select public.age_band_from_birth(profiles.birth_year, profiles.birth_month,
       profiles.age_check_result, (now() at time zone 'Europe/Bucharest')::date) as band
-    from public.profiles
-    join auth.users on users.id = profiles.id
-    where profiles.deleted_at is null
-      and users.email_confirmed_at is not null
-      and not exists (select 1 from public.staff_roles where staff_roles.user_id = profiles.id)
-      and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}')
+    from public.counted_members() as counted
+    join public.profiles on profiles.id = counted.member_id
   )
   select jsonb_build_object(
     '13_to_15', count(*) filter (where band = '13_to_15'),
@@ -62489,21 +63021,15 @@ CREATE OR REPLACE FUNCTION "public"."signed_up_reader_count"("for_day" "date") R
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select count(*)::integer
-  from public.profiles
-  join auth.users on users.id = profiles.id
-  where profiles.deleted_at is null
-    and users.email_confirmed_at is not null
-    and (profiles.created_at at time zone 'Europe/Bucharest')::date <= for_day
-    and not exists (select 1 from public.staff_roles where staff_roles.user_id = profiles.id)
-    and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}');
+  select count(*)::integer from public.counted_members() as members
+  where members.joined_on <= for_day;
 $$;
 
 
 ALTER FUNCTION "public"."signed_up_reader_count"("for_day" "date") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") IS 'Internal: confirmed, live, non-staff accounts by the end of a day (S1-E15-02).';
+COMMENT ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") IS 'Internal: members who count by the end of a day (S1-E15-02, GROWTH-STATS-1).';
 
 
 
@@ -63849,6 +64375,28 @@ ALTER FUNCTION "public"."space_page"("slug" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."space_page"("slug" "text") IS 'One space for its page, by the age rules; null when hidden (S1-E8-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+      select 1 from public.spaces
+      where target_picture_id in (spaces.banner_picture_id, spaces.logo_picture_id, spaces.crest_picture_id)
+        and public.space_card_visible(spaces))
+    or exists (
+      select 1 from public.certificates
+      where certificates.crest_picture_id = target_picture_id
+        and (select auth.uid()) in (certificates.user_id, certificates.teacher_user_id));
+$$;
+
+
+ALTER FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") IS 'Internal: true when the caller sees the space or holds the certificate that shows the picture (STORAGE-1).';
 
 
 
@@ -65825,6 +66373,22 @@ COMMENT ON FUNCTION "public"."storage_files_to_sweep"("max_files" integer) IS 'L
 
 
 
+CREATE OR REPLACE FUNCTION "public"."storage_reads_one_file"() RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select regexp_replace(coalesce(current_setting('storage.operation', true), ''), '^storage\.', '')
+    in ('object.get_authenticated', 'object.get_authenticated_info', 'object.sign');
+$$;
+
+
+ALTER FUNCTION "public"."storage_reads_one_file"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."storage_reads_one_file"() IS 'True while Storage reads or signs one named file; the public read rules need it (STORAGE-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."stories_classic_cover"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -66411,12 +66975,7 @@ CREATE OR REPLACE FUNCTION "public"."story_card_json"("target_story_id" "uuid") 
       'background', stories.cover_background, 'accent', stories.cover_accent,
         -- CALM-4: how the cover is drawn and the title's font.
         'style', stories.cover_style, 'title_font', stories.cover_title_font),
-    -- QA-2a: only published, undeleted chapters can be readable, and saying so lets Postgres
-    -- read just this story's chapters through chapters_published_idx.
-    'chapter_count', (select count(*) from public.chapters
-      where chapters.story_id = target_story_id
-        and chapters.status = 'published' and chapters.deleted_at is null
-        and public.chapter_is_readable(chapters.id)),
+    'chapter_count', (select count(*) from public.readable_chapter_ids(target_story_id)),
     'last_chapter_published_at', stories.last_chapter_published_at,
     -- GAPS-15: the "In the app only" cover label, only once the apps exist.
     'app_only', public.story_app_only_applies(stories.is_app_only),
@@ -66757,6 +67316,22 @@ COMMENT ON FUNCTION "public"."story_country_signals"() IS 'Internal: each story'
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select target_story_id is not null
+    and (public.plan_story_readable(target_story_id) or public.staff_may('stories', 'view'));
+$$;
+
+
+ALTER FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") IS 'Internal: true when the caller can read the story a cover belongs to, or is staff for stories (STORAGE-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_cover_picture"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -66854,7 +67429,7 @@ COMMENT ON FUNCTION "public"."story_editions_json"("story" "public"."stories", "
 
 
 CREATE OR REPLACE FUNCTION "public"."story_family_ids"("target_story_id" "uuid") RETURNS SETOF "uuid"
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "sql" STABLE SECURITY DEFINER ROWS 2
     SET "search_path" TO ''
     AS $$
   select family.id
@@ -66979,6 +67554,26 @@ ALTER FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_lang
 
 
 COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") IS 'CALM-9s, STORYLABELS-1, TAGLINKS-1: a story''s first genre in its language, else its first tag''s linked genre, else its first approved recommended tag.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.chapters
+    where chapters.story_id = target_story_id
+      and chapters.status = 'published'
+      and chapters.deleted_at is null
+      and public.chapter_own_rating_shown(chapters) = '18_plus');
+$$;
+
+
+ALTER FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") IS 'Internal: whether a story has a published chapter that is 18+ by itself (ADULT-18a).';
 
 
 
@@ -67515,9 +68110,11 @@ begin
   )
   select candidates.category_slug, candidates.genre_slug, candidates.mood_slug
   from candidates
-  where coalesce((public.saved_search_head(
-          concat_ws('/', candidates.category_slug, candidates.genre_slug, candidates.mood_slug))
-          ->> 'is_listed')::boolean, false)
+  -- SPEED-1: a page is listed when its address names real filters and at least one searchable story
+  -- fits them (saved_search_head()). This story fits its own form, genre and moods and Step 1 found
+  -- it searchable, so only the address is left to check.
+  where exists (select 1 from public.saved_search_parts(
+          concat_ws('/', candidates.category_slug, candidates.genre_slug, candidates.mood_slug)))
   order by candidates.place;
 end;
 $$;
@@ -67726,43 +68323,6 @@ ALTER FUNCTION "public"."story_marketing"("story_slug" "text") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."story_marketing"("story_slug" "text") IS 'The caller''s marketing notes on one story (S1-E17-29).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") RETURNS boolean
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  readable_chapters integer;
-begin
-  -- Step 1: the rating, when one was picked.
-  if wanted_rating is not null and story_row_rating is distinct from wanted_rating then
-    return false;
-  end if;
-  -- Step 2: no length picked, so nothing more to count.
-  if wanted_length is null then
-    return true;
-  end if;
-  -- Step 3: the readable chapters, counted as the story card counts them.
-  select count(*) into readable_chapters
-  from public.chapters
-  where chapters.story_id = story_row_id
-    and chapters.status = 'published' and chapters.deleted_at is null
-    and public.chapter_is_readable(chapters.id);
-  -- Step 4: under 10 chapters is short, 10 or more is long (board A08).
-  if wanted_length = 'short' then
-    return readable_chapters < 10;
-  end if;
-  return readable_chapters >= 10;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") IS 'Internal: whether a story passes the Rating and Length filters of a story list (user story 1.8).';
 
 
 
@@ -68273,7 +68833,11 @@ begin
   where others.category_id = story.category_id and others.deleted_at is null
     and story_scores.score > own_score
     and not others.class_only and others.visibility = 'public'
-    and not public.is_moderated_away('story', others.id);
+    -- is_moderated_away('story', ...), as one test on the whole set (SPEED-1).
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'story' and moderated_items.item_id = others.id
+        and moderated_items.restored_at is null);
   if place > public.ranking_setting('ranking_place_show_up_to', 100) then
     return null;
   end if;
@@ -68294,10 +68858,30 @@ CREATE OR REPLACE FUNCTION "public"."story_rating_fits_writer"() RETURNS "trigge
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
     AS $$
+declare
+  is_new_choice boolean := true;
 begin
-  if new.rating in ('16_plus', '18_plus')
-     and public.age_band_of(new.user_id) in ('under_13', '13_to_15') then
+  -- Step 1: under 16, never 16+ (Robert, 2 Nov 2026, 08:50).
+  if new.rating = '16_plus' and not public.writer_may_give_rating(new.user_id, '16_plus') then
     raise exception 'A writer under 16 can rate a story All ages or 13+ only.'
+      using errcode = 'check_violation', hint = 'rating_too_high_for_age';
+  end if;
+  -- Step 2: for 18+, only a new choice counts: a new story, a raised rating or more readers
+  -- (the enum runs from public to private, so a smaller value means more readers).
+  if tg_op = 'UPDATE' then
+    is_new_choice := new.rating is distinct from old.rating or new.visibility < old.visibility;
+  end if;
+  if new.rating = '18_plus' and is_new_choice
+     and not public.writer_may_give_rating(new.user_id, '18_plus') then
+    raise exception 'Only a writer of 18 and over can publish an 18+ story.'
+      using errcode = 'check_violation', hint = 'rating_too_high_for_age';
+  end if;
+  -- Step 3: a story with a lower rating can hold one 18+ chapter that is already out, so opening it
+  -- to more readers is refused too. A draft or scheduled one is stopped when it would go out.
+  if tg_op = 'UPDATE' and new.visibility < old.visibility
+     and public.story_has_adult_chapter_out(new.id)
+     and not public.writer_may_give_rating(new.user_id, '18_plus') then
+    raise exception 'Only a writer of 18 and over can publish an 18+ chapter.'
       using errcode = 'check_violation', hint = 'rating_too_high_for_age';
   end if;
   return new;
@@ -68308,7 +68892,7 @@ $$;
 ALTER FUNCTION "public"."story_rating_fits_writer"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_rating_fits_writer"() IS 'Trigger: a writer under 16 rates a story All ages or 13+ only (Robert, 2 Nov 2026, 08:50).';
+COMMENT ON FUNCTION "public"."story_rating_fits_writer"() IS 'Trigger: 16+ from 16, 18+ from 18, and no opening an 18+ story, or one with an 18+ chapter out, to more readers under 18 (Robert, 2 Nov and 22 Dec 2026).';
 
 
 
@@ -68359,10 +68943,10 @@ CREATE OR REPLACE FUNCTION "public"."story_read_total"("target_story_id" "uuid")
     SET "search_path" TO ''
     AS $$
   select coalesce(sum(chapter_reads.total), 0)::integer
-  from public.chapter_reads
-  join public.chapters on chapters.id = chapter_reads.chapter_id
-  where chapters.story_id in (select public.story_family_ids(target_story_id))
-    and public.chapter_is_readable(chapters.id);
+  -- SPEED-1: every language of the story, then its readable chapters, then their daily totals.
+  from public.story_family_ids(target_story_id) as family(story_id)
+  cross join lateral public.readable_chapter_ids(family.story_id) as readable
+  join public.chapter_reads on chapter_reads.chapter_id = readable.chapter_id;
 $$;
 
 
@@ -71495,7 +72079,12 @@ begin
     raise exception 'Your account can''t make a list public right now.'
       using errcode = 'insufficient_privilege', hint = 'not_active';
   end if;
-  -- Step 4: save.
+  -- Step 4 (SHELF-18): only a member of 18 and over makes a bookshelf public.
+  if make_public is true and public.age_band_of(caller_id) <> '18_plus' then
+    raise exception 'Bookshelves can be public from 18.'
+      using errcode = 'check_violation', hint = 'public_needs_18';
+  end if;
+  -- Step 5: save.
   update public.reading_lists set name = clean_name, is_public = will_be_public where id = target.id;
   return jsonb_build_object('outcome', 'ok', 'name', clean_name, 'is_public', will_be_public);
 end;
@@ -72170,6 +72759,48 @@ COMMENT ON FUNCTION "public"."verified_signup_ips"("token" "text") IS 'Internal:
 
 
 
+CREATE OR REPLACE FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  parts text[] := string_to_array(coalesce(token, ''), '.');
+  secret text;
+  issued_at bigint;
+  now_seconds bigint := extract(epoch from now())::bigint;
+begin
+  -- Step 1: the shape: version, country, region, time in seconds, 64-character signature.
+  if array_length(parts, 1) is distinct from 5 or parts[1] <> 'r1'
+    or parts[2] is distinct from verified_signup_region.country_code
+    or parts[3] !~ '^[A-Z0-9]{1,3}$' or parts[3] = 'ZZ'
+    or parts[4] !~ '^\d{1,12}$' or parts[5] !~ '^[0-9a-f]{64}$' then
+    return null;
+  end if;
+  -- Step 2: at most 10 minutes old, like the country token (S1-E2-10).
+  issued_at := parts[4]::bigint;
+  if issued_at < now_seconds - 600 or issued_at > now_seconds + 60 then
+    return null;
+  end if;
+  -- Step 3: the signature, with the secret from Vault; without the secret nothing is trusted.
+  select decrypted_secret into secret from vault.decrypted_secrets where name = 'signup_context_secret';
+  if secret is null or secret = '' then
+    return null;
+  end if;
+  if encode(extensions.hmac(array_to_string(parts[1:4], '.'), secret, 'sha256'), 'hex') <> parts[5] then
+    return null;
+  end if;
+  return parts[3];
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") IS 'Internal: the province or state in a genuine region token at most 10 minutes old, for that country, else null (REGION-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."verify_certificate"("code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -72235,9 +72866,13 @@ CREATE OR REPLACE FUNCTION "public"."visible_story_by_slug"("story_slug" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select listed.id, listed.user_id
-  from public.listed_stories('popular', null, null, null, null) as listed
-  where listed.slug = story_slug;
+  -- SPEED-1: the one story with this address, then the list's rules for that story alone.
+  select stories.id, stories.user_id
+  from public.stories
+  join public.listed_story_ids('popular', null, null, null, null, null,
+         array(select addressed.id from public.stories as addressed where addressed.slug = story_slug))
+    as listed on listed.story_id = stories.id
+  where stories.slug = story_slug;
 $$;
 
 
@@ -73594,9 +74229,10 @@ begin
   elsif detail_name = 'avatar' then
     update public.profiles set avatar_picture_id = null, avatar_recipe = null where profiles.id = target_user_id;
   elsif detail_name = 'country' then
-    -- A consent the old country didn't ask for starts the 14 days' grace (S1-E2-10, as set_my_country()).
+    -- A consent the old place didn't ask for starts the 14 days' grace (S1-E2-10, as set_my_country()).
     needed_before := coalesce(public.needs_country_consent(target_user_id), false);
-    update public.profiles set country_code = new_value, legal_region_code = '', country_chosen_at = now()
+    update public.profiles set country_code = split_part(new_value, '-', 1),
+      legal_region_code = split_part(new_value, '-', 2), country_chosen_at = now()
       where profiles.id = target_user_id;
     if public.needs_country_consent(target_user_id) and not needed_before then
       update public.profiles set consent_grace_until = now() + interval '14 days' where profiles.id = target_user_id;
@@ -74037,6 +74673,30 @@ COMMENT ON FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "w
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when wanted in ('all_ages', '13_plus') then true
+    -- The classics account publishes public-domain works and has no age.
+    when exists (
+      select 1 from public.profiles
+      where profiles.id = writer_id
+        and profiles.handle = (public.setting_value('classics_account_handle') #>> '{}')) then true
+    when wanted = '16_plus' then public.age_band_of(writer_id) not in ('under_13', '13_to_15')
+    else public.age_band_of(writer_id) = '18_plus'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") IS 'Internal: whether a writer''s age allows a rating; 18+ needs 18 and over, unknown is no (ADULT-18a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writer_reader_stops"("target_chapter_id" "uuid", "writer_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -74351,9 +75011,9 @@ CREATE OR REPLACE FUNCTION "public"."writers_published_by_market"("for_day" "dat
     join public.profiles on profiles.id = stories.user_id
     left join public.markets on markets.country_code = profiles.country_code
     where public.chapter_is_readable(chapters.id)
+      and stories.classic_author_id is null
       and (chapters.first_published_at at time zone 'Europe/Bucharest')::date <= for_day
-      and profiles.deleted_at is null
-      and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}')
+      and public.counts_for_metrics(stories.user_id)
   )
   select 'all', count(distinct user_id)::integer from writers
   union all
@@ -74501,7 +75161,9 @@ CREATE OR REPLACE FUNCTION "public"."writing_right_now"() RETURNS "jsonb"
     where chapters.deleted_at is null
       and chapters.first_published_at >= now() - interval '7 days'
   ),
-  recent as (
+  -- SPEED-1: worked out first and kept ("materialized"), so the checks in `writers` run once for
+  -- each member. Without it Postgres ran them for every chapter of the week.
+  recent as materialized (
     select activity.user_id, max(activity.written_at) as saved_at
     from activity
     where (select feature_flags.is_enabled from public.feature_flags
@@ -81121,11 +81783,15 @@ CREATE INDEX "chapter_scenes_user_id_fk_idx" ON "public"."chapter_scenes" USING 
 
 
 
-CREATE INDEX "chapters_draft_saved_at_index" ON "public"."chapters" USING "btree" ("draft_saved_at") WHERE (("deleted_at" IS NULL) AND ("draft_saved_at" IS NOT NULL));
+CREATE INDEX "chapters_cookbook_idx" ON "public"."chapters" USING "btree" ("story_id") WHERE (("layout" = ANY (ARRAY['recipe'::"text", 'how_to'::"text"])) AND ("status" = 'published'::"public"."chapter_status") AND ("deleted_at" IS NULL));
 
 
 
-CREATE INDEX "chapters_first_published_at_index" ON "public"."chapters" USING "btree" ("first_published_at") WHERE (("deleted_at" IS NULL) AND ("first_published_at" IS NOT NULL));
+CREATE INDEX "chapters_draft_saved_at_index" ON "public"."chapters" USING "btree" ("draft_saved_at") INCLUDE ("user_id") WHERE (("deleted_at" IS NULL) AND ("draft_saved_at" IS NOT NULL));
+
+
+
+CREATE INDEX "chapters_first_published_at_index" ON "public"."chapters" USING "btree" ("first_published_at") INCLUDE ("user_id") WHERE (("deleted_at" IS NULL) AND ("first_published_at" IS NOT NULL));
 
 
 
@@ -81137,7 +81803,7 @@ CREATE UNIQUE INDEX "chapters_one_translation_per_edition" ON "public"."chapters
 
 
 
-CREATE INDEX "chapters_published_idx" ON "public"."chapters" USING "btree" ("story_id", "position") WHERE (("status" = 'published'::"public"."chapter_status") AND ("deleted_at" IS NULL));
+CREATE INDEX "chapters_published_idx" ON "public"."chapters" USING "btree" ("story_id", "position") INCLUDE ("id", "translation_of_chapter_id", "own_rating", "user_id") WHERE (("status" = 'published'::"public"."chapter_status") AND ("deleted_at" IS NULL));
 
 
 
@@ -83645,7 +84311,7 @@ CREATE OR REPLACE TRIGGER "stories_make_plan" AFTER INSERT ON "public"."stories"
 
 
 
-CREATE OR REPLACE TRIGGER "stories_rating_fits_writer" BEFORE INSERT OR UPDATE OF "rating" ON "public"."stories" FOR EACH ROW EXECUTE FUNCTION "public"."story_rating_fits_writer"();
+CREATE OR REPLACE TRIGGER "stories_rating_fits_writer" BEFORE INSERT OR UPDATE OF "rating", "visibility" ON "public"."stories" FOR EACH ROW EXECUTE FUNCTION "public"."story_rating_fits_writer"();
 
 
 
@@ -89590,6 +90256,11 @@ GRANT ALL ON FUNCTION "public"."admin_grant_role"("target_user_id" "uuid", "gran
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_home_comment_candidates"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_home_comment_candidates"() TO "authenticated";
 
@@ -91286,7 +91957,20 @@ REVOKE ALL ON FUNCTION "public"."chapter_of_story"("target_story_id" "uuid", "ch
 
 
 
+REVOKE ALL ON FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."chapter_paragraphs"("body" "text") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."picture_checks" TO "service_role";
+GRANT SELECT ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") FROM PUBLIC;
 
 
 
@@ -91325,6 +92009,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id
 
 
 REVOKE ALL ON FUNCTION "public"."chapter_scenes_json"("target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") FROM PUBLIC;
 
 
 
@@ -92214,6 +92902,14 @@ REVOKE ALL ON FUNCTION "public"."count_writing_day"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."counted_member_works"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."counted_members"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."country_has_ranking"("country" "text") FROM PUBLIC;
 
 
@@ -93078,6 +93774,18 @@ REVOKE ALL ON FUNCTION "public"."greeting_for"("birthday_month" integer, "joined
 
 
 
+REVOKE ALL ON FUNCTION "public"."growth_days"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."growth_members_by_country"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."growth_points"("first_day" "date", "step" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."guard_identity_link"() FROM PUBLIC;
 
 
@@ -93233,6 +93941,10 @@ REVOKE ALL ON FUNCTION "public"."invite_opens_closed_market"("code" "text") FROM
 
 
 REVOKE ALL ON FUNCTION "public"."is_account_closed_email"("queued" "public"."email_outbox") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_adult_chapter_refused"("chapter" "public"."chapters") FROM PUBLIC;
 
 
 
@@ -93908,6 +94620,10 @@ REVOKE ALL ON FUNCTION "public"."list_page_target"("list_kind" "text", "list_key
 
 
 REVOKE ALL ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[], "only_story_ids" "uuid"[]) FROM PUBLIC;
 
 
 
@@ -94858,11 +95574,6 @@ REVOKE ALL ON FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "u
 
 
 
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."picture_checks" TO "service_role";
-GRANT SELECT ON TABLE "public"."picture_checks" TO "authenticated";
-
-
-
 REVOKE ALL ON FUNCTION "public"."open_picture_case"("picture" "public"."picture_checks", "is_match" boolean) FROM PUBLIC;
 
 
@@ -95001,6 +95712,10 @@ REVOKE ALL ON FUNCTION "public"."picture_needs_person"("picture" "public"."pictu
 
 
 REVOKE ALL ON FUNCTION "public"."picture_open_alert_recipients"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") FROM PUBLIC;
 
 
 
@@ -95465,6 +96180,10 @@ REVOKE ALL ON FUNCTION "public"."readable_chapter_for"("story_slug" "text", "cha
 
 
 
+REVOKE ALL ON FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."readable_chapters_for_ranking"() FROM PUBLIC;
 
 
@@ -95501,12 +96220,16 @@ GRANT ALL ON FUNCTION "public"."reading_list"("list_id" "uuid") TO "authenticate
 
 
 
-REVOKE ALL ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") FROM PUBLIC;
-
-
-
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."reading_lists" TO "service_role";
 GRANT SELECT ON TABLE "public"."reading_lists" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."reading_list_is_public"("target" "public"."reading_lists") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reading_list_is_searchable"("target_list_id" "uuid") FROM PUBLIC;
 
 
 
@@ -96936,6 +97659,10 @@ GRANT ALL ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."sign_up_rule_of"("message" "text") FROM PUBLIC;
 
 
@@ -97178,6 +97905,10 @@ GRANT ALL ON FUNCTION "public"."space_page"("slug" "text") TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."space_post_for_moderation"("post_id" "uuid", "reason" "text") FROM PUBLIC;
 
 
@@ -97408,6 +98139,12 @@ GRANT ALL ON FUNCTION "public"."storage_files_to_sweep"("max_files" integer) TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."storage_reads_one_file"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."storage_reads_one_file"() TO "anon";
+GRANT ALL ON FUNCTION "public"."storage_reads_one_file"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."stories_classic_cover"() FROM PUBLIC;
 
 
@@ -97516,6 +98253,10 @@ REVOKE ALL ON FUNCTION "public"."story_country_signals"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 GRANT ALL ON FUNCTION "public"."story_cover_picture"("story_slug" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."story_cover_picture"("story_slug" "text") TO "authenticated";
 
@@ -97547,6 +98288,10 @@ REVOKE ALL ON FUNCTION "public"."story_follower_count_of"("target_story_id" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") FROM PUBLIC;
 
 
 
@@ -97663,10 +98408,6 @@ REVOKE ALL ON FUNCTION "public"."story_listing_allows"("target" "public"."storie
 
 REVOKE ALL ON FUNCTION "public"."story_marketing"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."story_marketing"("story_slug" "text") TO "authenticated";
-
-
-
-REVOKE ALL ON FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") FROM PUBLIC;
 
 
 
@@ -98227,6 +98968,10 @@ REVOKE ALL ON FUNCTION "public"."verified_signup_ips"("token" "text") FROM PUBLI
 
 
 
+REVOKE ALL ON FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."verify_certificate"("code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."verify_certificate"("code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."verify_certificate"("code" "text") TO "authenticated";
@@ -98396,6 +99141,10 @@ REVOKE ALL ON FUNCTION "public"."writer_live_works"("writer_id" "uuid") FROM PUB
 
 
 REVOKE ALL ON FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writer_may_give_rating"("writer_id" "uuid", "wanted" "public"."story_rating") FROM PUBLIC;
 
 
 

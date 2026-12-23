@@ -65,6 +65,13 @@ select pg_temp.time_once('Discover Popular, page 1, visitor',
 select pg_temp.time_once('New, page 50, adult',
   $$select length(public.browse_stories('new', null, null, null, null, 'newest', 21, 1029)::text)::text$$,
   '10000000-0000-4000-8000-000000000005', 1000);
+-- SPEED-1: three reads that once took seconds for everyone who opened Discover or a landing page.
+select pg_temp.time_once('Length filter, page 1, visitor',
+  $$select length(public.browse_stories('popular', story_length => 'short')::text)::text$$, null, 1000);
+select pg_temp.time_once('Writing right now, visitor',
+  $$select length(public.writing_right_now()::text)::text$$, null, 500);
+select pg_temp.time_once('Number of classics, visitor',
+  $$select public.landing_classics_count()::text$$, null, 500);
 select pg_temp.time_once('Search "vânt", adult',
   $$select (public.browse_stories('search', 'vânt', null, null, null, 'relevance', 21, 0)) ->> 'total'$$,
   '10000000-0000-4000-8000-000000000005', 1000);

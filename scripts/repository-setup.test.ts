@@ -88,11 +88,19 @@ describe('repository setup', () => {
     const gate = 'needs: [checks]\n';
     const condition = "if: '!cancelled()'";
 
-    expect(ciWorkflow).toContain('types: [opened, synchronize, reopened, ready_for_review]');
+    // NOTICE-1: marking a draft ready doesn't repeat the checks its commit already had.
+    expect(ciWorkflow).toContain('types: [opened, synchronize, reopened]\n');
     expect(ciWorkflow.split(gate)).toHaveLength(3);
     expect(ciWorkflow.split(condition)).toHaveLength(3);
     expect(ciWorkflow).not.toContain('github.event_name');
     expect(ciWorkflow).not.toContain('only-docs-changed');
+  });
+
+  it("lets the checks on main finish, and cancels only a pull request's older run (NOTICE-1)", () => {
+    for (const workflow of ['ci.yml', 'apps.yml']) {
+      const text = readRepositoryFile(`.github/workflows/${workflow}`);
+      expect(text).toContain("cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}");
+    }
   });
 
   it('fails the quick checks on a high or critical package hole and keeps packages updated weekly (architecture 1.9)', () => {

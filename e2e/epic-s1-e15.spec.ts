@@ -93,7 +93,7 @@ test.describe('epic check S1-E15 (S1-E15-QA)', () => {
     runSql(`select public.compute_daily_metrics(${today});`);
 
     const owner = await openAs(browser, 'owner', '/staff/metrics');
-    await expect(owner.getByRole('heading', { name: 'Chapter reads per day' })).toBeVisible();
+    await expect(owner.getByRole('heading', { name: 'Metrics', exact: true })).toBeVisible();
     const todayLabel = await owner.evaluate(() =>
       new Intl.DateTimeFormat('en-GB', {
         day: 'numeric',

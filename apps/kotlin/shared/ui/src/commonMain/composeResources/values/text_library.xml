@@ -169,6 +169,7 @@
     <string name="library__lists__errors__nameHtml">Doar text simplu, fără HTML.</string>
     <string name="library__lists__errors__nameTaken">Alt raft are acest nume. Alege altul.</string>
     <string name="library__lists__errors__tooManyStories">Raft plin. Scoate o poveste ca să faci loc.</string>
+    <string name="library__lists__errors__publicNeeds18">Rafturile pot fi publice de la 18 ani.</string>
     <string name="library__lists__errors__notActive">Contul nu poate face rafturi publice acum.</string>
     <string name="library__lists__errors__saveFailed">Nu s-a salvat. Încearcă din nou.</string>
     <!-- %1 = name, %2 = productName -->

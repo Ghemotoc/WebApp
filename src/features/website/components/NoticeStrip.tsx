@@ -3,17 +3,23 @@
  *
  * Which notice: the live notices for the visitor's market (with the fallbacks of
  * website_content()), those for every page plus, on "/", those for the home page; when several
- * fit, the one with the latest "show from" date (criterion 4). The text is in the visitor's
+ * fit, the one with the latest "show from" date (criterion 4). A notice for members only shows to
+ * signed-in people, and only once the session is known, so a visitor never sees it flash
+ * (NOTICE-1; Robert, 22 Dec 2026). The text is in the visitor's
  * language from the notice's texts. Its colours come from the info-pill tokens per type, it is a
  * labelled region, it never moves focus and never animates (criterion 5). Closing it hides it for
  * this visit only, in session storage, so no consent is needed (criterion 6). Notices carry no
  * sponsor names or logos: text and one link to our own pages only.
- * Who shows it: AppLayout, above <main>. What it calls: useWebsiteContent('notice').
+ * Layout (NOTICE-1): like the offer strip above the header (OfferBanner), the words and the link
+ * are centred across the whole page and the × sits at the far edge.
+ * Who shows it: AppLayout, above <main>. What it calls: useWebsiteContent('notice'), useSession.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 
+import { CrossIcon } from '@/components/icons/CrossIcon';
+import { useSession } from '@/features/auth/hooks/useSession';
 import { pathWithoutPlace } from '@/lib/websitePlace';
 import { noticeContentSchema, type NoticeContent, type NoticeType } from '@/schemas/websiteContent';
 
@@ -34,10 +40,20 @@ const toneClasses: Record<NoticeType, string> = {
  *
  * @param notices - the live notices
  * @param isHomePage - whether this is the home page ("/se/sv", LOCALISE-1)
+ * @param isMember - whether someone is signed in; false while that isn't known yet
  * @returns the latest one that fits, or undefined
  */
-function noticeForPage(notices: ParsedEntry<NoticeContent>[], isHomePage: boolean) {
-  const fitting = notices.filter((notice) => notice.content.showOn === 'all' || isHomePage);
+function noticeForPage(
+  notices: ParsedEntry<NoticeContent>[],
+  isHomePage: boolean,
+  isMember: boolean,
+) {
+  // Step 1: the notices for this page that this person may see.
+  const fitting = notices.filter(
+    ({ content }) =>
+      (content.showOn === 'all' || isHomePage) && (content.audience === 'everyone' || isMember),
+  );
+  // Step 2: the newest of them.
   return fitting.sort((first, second) => second.showFrom.localeCompare(first.showFrom))[0];
 }
 
@@ -50,8 +66,13 @@ export function NoticeStrip() {
   const { t } = useTranslation();
   const location = useLocation();
   const { entries } = useWebsiteContent('notice', noticeContentSchema);
+  const { userId, isKnown } = useSession();
   const [closedNow, setClosedNow] = useState<string | null>(null);
-  const notice = noticeForPage(entries, pathWithoutPlace(location.pathname) === '/');
+  const notice = noticeForPage(
+    entries,
+    pathWithoutPlace(location.pathname) === '/',
+    isKnown && userId !== null,
+  );
   if (notice === undefined) return null;
   const closeKey = `${notice.marketCode}:${notice.entryKey}:${notice.showFrom}`;
   if (closedNow === closeKey || isNoticeClosed(closeKey)) return null;
@@ -68,29 +89,26 @@ export function NoticeStrip() {
     <section
       aria-label={t('website.noticeLabel')}
       {...languageAttributes(notice.languageCode)}
-      className={`border-b ${toneClasses[notice.content.noticeType]}`}
+      className={`relative flex min-h-12 flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b py-2 ps-4 pe-12 text-center type-body sm:px-16 ${toneClasses[notice.content.noticeType]}`}
     >
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 type-body md:px-8">
-        <p className="m-0 min-w-0 flex-1">{withBrand(text)}</p>
-        {notice.content.link !== null && notice.content.link !== '' && (
-          <Link
-            to={notice.content.link}
-            className="inline-flex min-h-6 items-center font-semibold underline"
-          >
-            {t('website.noticeMore')}
-          </Link>
-        )}
-        <button
-          type="button"
-          onClick={close}
-          aria-label={t('website.noticeClose')}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-surface"
+      {/* The base paragraph rule stops a line at 66 characters; a notice runs the full width. */}
+      <p className="m-0 max-w-none min-w-0 break-words">{withBrand(text)}</p>
+      {notice.content.link !== null && notice.content.link !== '' && (
+        <Link
+          to={notice.content.link}
+          className="inline-flex min-h-6 items-center font-semibold underline"
         >
-          <span aria-hidden="true" className="type-long leading-none">
-            ×
-          </span>
-        </button>
-      </div>
+          {t('website.noticeMore')}
+        </Link>
+      )}
+      <button
+        type="button"
+        onClick={close}
+        aria-label={t('website.noticeClose')}
+        className="absolute end-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-field hover:bg-surface sm:end-6"
+      >
+        <CrossIcon size={16} />
+      </button>
     </section>
   );
 }

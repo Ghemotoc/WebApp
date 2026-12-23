@@ -41,9 +41,11 @@ update public.stories set rating = '16_plus', cover_kind = 'upload', cover_desig
   cover_tall_path = '00000000-0000-4000-9000-000000000001/qa293-tall.webp',
   cover_square_path = '00000000-0000-4000-9000-000000000001/qa293-square.webp'
 where id = '00000000-0000-4000-9000-000000000001';
-insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count)
+-- Both stories have a published chapter, and story 1's shows the picture (STORAGE-1).
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count, status,
+  published_title, published_body, published_word_count, first_published_at)
 values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-000000000001', 'qa293ch1', 1,
-  'Unu', 'Prima frază.', 2);
+  'Unu', 'x', 2, 'published', 'Unu', '![Un far](picture:29300000-0000-4000-8000-0000000000a1)', 2, now());
 insert into public.picture_checks (user_id, bucket, path, kind, story_id, chapter_id, status)
 values
   ('00000000-0000-4000-8000-000000000001', 'covers',
@@ -57,10 +59,15 @@ values
 insert into public.stories (id, user_id, title, slug, rating, language_code, category_id)
 values ('00000000-0000-4000-9000-000000000293', '00000000-0000-4000-8000-000000000016',
   'Blocked writer', 'blocked-writer-qa293', 'all_ages', 'ro', (select id from public.categories limit 1));
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count, status,
+  published_title, published_body, published_word_count, first_published_at)
+values ('00000000-0000-4000-9000-000000000293', '00000000-0000-4000-8000-000000000016', 'qa293ch2', 1,
+  'Unu', 'x', 2, 'published', 'Unu', 'Prima frază.', 2, now());
 insert into public.picture_checks (user_id, bucket, path, kind, story_id, status)
 values ('00000000-0000-4000-8000-000000000016', 'covers',
   '00000000-0000-4000-9000-000000000293/qa293-cover.webp', 'cover',
   '00000000-0000-4000-9000-000000000293', 'passed');
+update public.picture_checks set id = '29300000-0000-4000-8000-0000000000a1' where path = 'qa293/picture.webp';
 -- Notifications about story 1 for the 14-year-old, the adult reader and the writer.
 insert into public.notifications (user_id, kind, story_id)
 values ('00000000-0000-4000-8000-000000000003', 'story_finished', '00000000-0000-4000-9000-000000000001'),

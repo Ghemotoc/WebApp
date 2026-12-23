@@ -21,6 +21,7 @@
  */
 import { chapterBlocks } from '../src/lib/chapter-blocks.ts';
 import type { DatabaseSettings } from './link-preview.ts';
+import { readForPage } from './page-read.ts';
 
 /** The parts of get_chapter()'s answer this file reads. */
 interface ChapterTextRow {
@@ -48,7 +49,7 @@ export async function fetchChapterBody(
   address: { storySlug: string; chapterCode: string },
 ): Promise<string | null> {
   // Step 1: the same read the reader makes, through Supabase's REST endpoint with the anon key.
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/get_chapter`, {
+  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/rpc/get_chapter`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,

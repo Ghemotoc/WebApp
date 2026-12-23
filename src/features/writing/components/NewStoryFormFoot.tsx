@@ -18,17 +18,27 @@ import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 
+import type { NewStoryFormError } from '../hooks/useNewStoryForm';
+
 /** What the row needs. */
 export interface NewStoryFormFootProps {
   isFirstStep: boolean;
   isLastStep: boolean;
   isPoetry: boolean;
   isSubmitting: boolean;
-  formError: 'notActive' | 'createFailed' | null;
+  formError: NewStoryFormError | null;
   /** The titles of the steps that still hold a mistake, after a press of Create. */
   missingSteps: string[];
   onBack: () => void;
 }
+
+/** The message and tone for each reason the story wasn't made. */
+const formErrorNotices = {
+  notActive: { tone: 'warning', key: 'newStory.notActive' },
+  // 18+ needs a writer of 18 and over (ADULT-18a).
+  adultNeeds18: { tone: 'warning', key: 'labels.adultNeeds18' },
+  createFailed: { tone: 'error', key: 'newStory.createFailed' },
+} as const;
 
 /** The notices above the row: what is missing, and a failed save. */
 function FootNotices({
@@ -42,8 +52,8 @@ function FootNotices({
         <Notice tone="warning">{t('newStory.missing', { steps: missingSteps.join(', ') })}</Notice>
       )}
       {formError !== null && (
-        <Notice tone={formError === 'notActive' ? 'warning' : 'error'}>
-          {t(formError === 'notActive' ? 'newStory.notActive' : 'newStory.createFailed')}
+        <Notice tone={formErrorNotices[formError].tone}>
+          {t(formErrorNotices[formError].key)}
         </Notice>
       )}
     </>

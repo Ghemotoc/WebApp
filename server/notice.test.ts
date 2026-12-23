@@ -7,6 +7,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { onRequestGet } from '../functions/api/notice';
 import type { OutgoingEmail } from './contact';
 import { acknowledgementEmails, formatReceiptTime, handleNotice, looksLikeABot } from './notice';
 import { hmacHex } from './signup-context';
@@ -195,5 +196,13 @@ describe('the pieces', () => {
       { supportEmail: 'help@example.test', productName: 'Example' },
     );
     expect(emails[0]?.subject).toContain('Am primit raportarea ta');
+  });
+});
+
+describe('GET /api/notice (NOTICE-1)', () => {
+  it('is refused with a 405, so the uptime check knows the form is running', () => {
+    const response = onRequestGet();
+    expect(response.status).toBe(405);
+    expect(response.headers.get('Allow')).toBe('POST');
   });
 });

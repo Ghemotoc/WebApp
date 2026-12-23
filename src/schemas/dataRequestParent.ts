@@ -13,6 +13,12 @@ export const parentLinkRequestSchema = z.object({ requestId: z.string().uuid() }
 /** A checked request. */
 export type ParentLinkRequest = z.infer<typeof parentLinkRequestSchema>;
 
+/** A parent asks for one file of the copy: the link's token and the file's random name (STORAGE-1). */
+export const parentCopyFileRequestSchema = z.object({
+  token: z.string().regex(/^[A-Za-z0-9_-]{1,200}$/),
+  fileName: z.string().regex(/^[0-9a-f-]{36}\.[a-z0-9]{2,5}$/),
+});
+
 /** Why asking or sending failed: the database's hints, then our server's own. */
 export const parentLinkFailures = [
   'signed_out',

@@ -9,7 +9,6 @@
  * Who uses it: ChapterEditorPage (passed to EditorPaper as `recipeEditor`). What it calls:
  * HowToFactsEditor, MaterialRowsEditor, ToolRowsEditor, HowToSafetyEditor and HowToStepsEditor.
  */
-import { Notice } from '@/components/ui/Notice';
 import { Textarea } from '@/components/ui/Textarea';
 
 import type { HowToFieldsState } from '../hooks/useHowToFields';
@@ -19,27 +18,25 @@ import { HowToFactsEditor } from './HowToFactsEditor';
 import { HowToSafetyEditor } from './HowToSafetyEditor';
 import { HowToStepsEditor } from './HowToStepsEditor';
 import { MaterialRowsEditor } from './MaterialRowsEditor';
+import { MissingPartsList } from './MissingPartsList';
 import { ToolRowsEditor } from './ToolRowsEditor';
 
 /** The most characters in "The story behind it" (the schema's 4,000). */
 const MAXIMUM_STORY_BEHIND_LENGTH = 4000;
 
 /** After a refused publish: what still has to be filled in, as a list at the top. */
-function MissingList({ howTo }: { howTo: HowToFieldsState }) {
+function MissingHowToParts({ howTo }: { howTo: HowToFieldsState }) {
   const { t } = useEditorTranslation();
   const { missing, emptySteps } = howTo.problems;
-  if (!howTo.isShowingProblems || (missing.length === 0 && emptySteps.length === 0)) return null;
+  if (!howTo.isShowingProblems) return null;
   return (
-    <Notice tone="error" title={t('howTo.missingTitle')}>
-      <ul className="m-0 mt-2 pl-6">
-        {missing.map((part) => (
-          <li key={part}>{t(`howTo.missing.${part}`)}</li>
-        ))}
-        {emptySteps.map((number) => (
-          <li key={`step-${number}`}>{t('howTo.stepEmpty', { number })}</li>
-        ))}
-      </ul>
-    </Notice>
+    <MissingPartsList
+      title={t('howTo.missingTitle')}
+      parts={[
+        ...missing.map((part) => t(`howTo.missing.${part}`)),
+        ...emptySteps.map((number) => t('howTo.stepEmpty', { number })),
+      ]}
+    />
   );
 }
 
@@ -53,7 +50,7 @@ export function HowToFieldsEditor({ howTo }: { howTo: HowToFieldsState }) {
   const { t } = useEditorTranslation();
   return (
     <div className="mt-6 flex flex-col gap-8" aria-label={t('howTo.label')} role="group">
-      <MissingList howTo={howTo} />
+      <MissingHowToParts howTo={howTo} />
       <HowToFactsEditor howTo={howTo} />
       <MaterialRowsEditor howTo={howTo} />
       <ToolRowsEditor howTo={howTo} />

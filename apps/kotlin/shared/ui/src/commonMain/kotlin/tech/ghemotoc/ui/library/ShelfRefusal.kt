@@ -13,6 +13,7 @@ import tech.ghemotoc.ui.resources.library__lists__errors__nameHtml
 import tech.ghemotoc.ui.resources.library__lists__errors__nameLength
 import tech.ghemotoc.ui.resources.library__lists__errors__nameTaken
 import tech.ghemotoc.ui.resources.library__lists__errors__notActive
+import tech.ghemotoc.ui.resources.library__lists__errors__publicNeeds18
 import tech.ghemotoc.ui.resources.library__lists__errors__saveFailed
 import tech.ghemotoc.ui.resources.library__lists__errors__tooManyStories
 
@@ -30,7 +31,7 @@ enum class ShelfRefusal(val hint: String?, val words: StringResource, val isAbou
     NotActive("not_active", Res.string.library__lists__errors__notActive),
 
     /** Public is for members of 18 and over (SHELF-18); the choice is hidden from the others. */
-    PublicNeeds18("public_needs_18", Res.string.library__lists__errors__notActive),
+    PublicNeeds18("public_needs_18", Res.string.library__lists__errors__publicNeeds18),
 
     /** No answer, a shelf that is gone, or a reason this version doesn't know. */
     NotSaved(null, Res.string.library__lists__errors__saveFailed),

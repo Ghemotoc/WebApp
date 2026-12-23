@@ -29,7 +29,6 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__nav__inbox
-import tech.ghemotoc.ui.resources.common__nav__inboxManyUnread
 import tech.ghemotoc.ui.resources.common__nav__inboxUnread
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -87,13 +86,11 @@ fun InboxButton(count: Int, onClick: () -> Unit) {
     }
 }
 
-/** "Inbox", "Inbox, 3 new" or "Inbox, 9+ new": the name holds what the badge shows. */
+/** "Inbox" or "Inbox, 23 new": the exact number, also when the badge stops at 9+ (Robert, 22 Dec 2026). */
 @Composable
-private fun inboxName(count: Int): String {
-    val words = badgeText(count) ?: return stringResource(Res.string.common__nav__inbox)
-    return if (count > BADGE_COUNT_CAP) {
-        stringResource(Res.string.common__nav__inboxManyUnread, words)
+private fun inboxName(count: Int): String =
+    if (count <= 0) {
+        stringResource(Res.string.common__nav__inbox)
     } else {
-        pluralStringResource(Res.plurals.common__nav__inboxUnread, count, words)
+        pluralStringResource(Res.plurals.common__nav__inboxUnread, count, count)
     }
-}

@@ -65,6 +65,7 @@
     "notActive": "Confirmă adresa de e-mail și alege un nume de utilizator ca să schimbi capitolele.",
     "empty": "Scrie ceva întâi; capitolele goale nu se pot publica.",
     "outOfDate": "Schimbat în altă filă sau pe alt dispozitiv. Lista e la zi; încearcă din nou.",
+    "adultNeeds18": "18+ este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o face 18+, apoi alege o clasificare mai mică.",
     "failed": "Nu a mers. Încearcă din nou."
   },
   "drag": {

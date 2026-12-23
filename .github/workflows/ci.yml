@@ -1,7 +1,8 @@
 # Continuous integration: the checks every pull request must pass before it can merge (story S1-E1-01).
 #
-# Who starts it: GitHub, when a pull request is opened, reopened, pushed to or marked ready for
-# review, and on every push to main.
+# Who starts it: GitHub, when a pull request is opened (as a draft too), reopened or pushed to, and
+# on every push to main. Marking a draft ready doesn't start it again: the same commit was already
+# checked as a draft, and the repeat held up five machines for an hour (NOTICE-1, 22 Dec 2026).
 # What it runs: lint, type check, unit tests, the i18n key check, the migration version check,
 # the build and the bundle secret scan (job "checks");
 # database tests with pgTAP and the generated-types check against a local Supabase (job "database");
@@ -27,14 +28,16 @@ name: CI
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
 
-# A newer push to the same pull request cancels the run that is still going.
+# A newer push to the same pull request cancels the run that is still going. On main the running
+# check always finishes, and only the newest merge waits behind it, so quick merges one after the
+# other can't keep cancelling main's own check (NOTICE-1).
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Read-only: CI only needs to read the code.
 permissions:

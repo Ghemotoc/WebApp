@@ -18,13 +18,6 @@ export interface MarketWriters {
   count: number;
 }
 
-/** One day's chapter reads. */
-export interface DayReads {
-  /** The day, "YYYY-MM-DD", by the Romanian date. */
-  day: string;
-  reads: number;
-}
-
 /** What the page shows. A number is null until the job has counted it. */
 export interface MarchNumbers {
   /** The latest day counted, "YYYY-MM-DD", or null before the first nightly count. */
@@ -35,7 +28,6 @@ export interface MarchNumbers {
   returnRate: number | null;
   targets: { writers: number; readers: number; returnRate: number };
   writersByMarket: MarketWriters[];
-  readsPerDay: DayReads[];
 }
 
 /** Why a read failed: not the owner or an admin, or the database couldn't be reached. */
@@ -103,10 +95,6 @@ export function marchNumbersFromAnswer(answer: Json): MarchNumbers {
     writersByMarket: listOf(fields.writers_by_market).map((row) => ({
       market: typeof row.market === 'string' ? row.market : 'other',
       count: numberOrNull(row.count) ?? 0,
-    })),
-    readsPerDay: listOf(fields.reads_per_day).map((row) => ({
-      day: typeof row.day === 'string' ? row.day : '',
-      reads: numberOrNull(row.reads) ?? 0,
     })),
   };
 }

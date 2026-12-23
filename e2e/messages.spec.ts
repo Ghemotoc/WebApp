@@ -132,7 +132,7 @@ test.describe('private messages (S1-E9-01)', () => {
     await expect(
       teacher.getByRole('button', { name: /^More for the message from Lia Scrie/ }),
     ).toHaveCount(2);
-    if (countBefore < 10) await expect.poll(() => inboxCount(teacher)).toBe(countBefore - 1);
+    await expect.poll(() => inboxCount(teacher)).toBe(countBefore - 1);
   });
 
   test('a first message to someone who doesn’t follow you is a request until they accept', async ({

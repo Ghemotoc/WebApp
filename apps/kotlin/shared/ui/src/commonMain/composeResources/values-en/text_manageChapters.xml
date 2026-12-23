@@ -83,6 +83,7 @@
     <string name="manageChapters__problems__notActive">Confirm the email and choose a username to change chapters.</string>
     <string name="manageChapters__problems__empty">Write something first; empty chapters can’t be published.</string>
     <string name="manageChapters__problems__outOfDate">Changed in another tab or device. The list is updated; try again.</string>
+    <string name="manageChapters__problems__adultNeeds18">18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.</string>
     <string name="manageChapters__problems__failed">That didn’t work. Try again.</string>
     <!-- %1 = position, %2 = title -->
     <string name="manageChapters__drag__pickedUp">Picked up chapter %1$s, %2$s.</string>

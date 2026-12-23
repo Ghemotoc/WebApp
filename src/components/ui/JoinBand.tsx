@@ -35,9 +35,21 @@ export interface JoinBandProps {
 const spreadGridClasses =
   'grid min-h-[600px] grid-cols-1 items-center gap-12 py-12 min-[1024px]:grid-cols-[minmax(0,1fr)_400px] min-[1024px]:gap-16 min-[1024px]:pt-18 min-[1024px]:pb-20 min-[1200px]:grid-cols-[minmax(0,1fr)_520px]';
 
-/** Join and Log in (brief: padding 56 px 64 px 96 px, gap 64 px, both columns at the top). */
+/**
+ * Join and Log in (brief: padding 56 px 64 px 96 px, gap 64 px, both columns at the top). Under
+ * 600 px, where the words are hidden, the card starts 24 px below the header (Robert, 22 Dec 2026).
+ */
 const centredGridClasses =
-  'grid grid-cols-1 items-start gap-12 py-12 min-[1024px]:grid-cols-[minmax(0,auto)_480px] min-[1024px]:justify-center min-[1024px]:gap-16 min-[1024px]:pt-14 min-[1024px]:pb-24';
+  'grid grid-cols-1 items-start gap-12 py-12 max-[599px]:gap-6 max-[599px]:py-6 min-[1024px]:grid-cols-[minmax(0,auto)_480px] min-[1024px]:justify-center min-[1024px]:gap-16 min-[1024px]:pt-14 min-[1024px]:pb-24';
+
+/** The words' column. */
+const spreadIntroClasses = 'flex min-w-0 flex-col gap-6';
+
+/**
+ * The Join and Log in words' column. Under 600 px it draws no box of its own, so words kept only
+ * for screen readers leave no empty row and gap above the card.
+ */
+const centredIntroClasses = `${spreadIntroClasses} max-[599px]:contents`;
 
 /** The usual card: the hero line, 20 px between its parts. */
 const spreadCardClasses =
@@ -58,7 +70,7 @@ export function JoinBand({ intro, card, cardLabel, below, isCentred = false }: J
     // -mb-24 takes back the footer's 96 px top margin, so the lilac meets the footer.
     <div className="-mb-24 bg-hero">
       <PageContainer className={isCentred ? centredGridClasses : spreadGridClasses}>
-        <div className="flex min-w-0 flex-col gap-6">{intro}</div>
+        <div className={isCentred ? centredIntroClasses : spreadIntroClasses}>{intro}</div>
         <section
           aria-label={cardLabel}
           className={isCentred ? centredCardClasses : spreadCardClasses}

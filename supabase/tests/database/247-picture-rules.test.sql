@@ -4,7 +4,7 @@
 -- - the allowed kinds of picture are a public setting, so every upload screen can list them;
 -- - the chapter picture's rights tick box is gone: register_chapter_picture() takes the file only;
 -- - a writer under 16 rates a story All ages or 13+ only, whoever sets the rating, staff included;
---   a writer aged 16 or 17 may rate up to 18+, and so may an adult.
+--   a writer aged 16 or 17 may rate up to 16+ (ADULT-18a; test 590), and an adult up to 18+.
 begin;
 
 create extension if not exists pgtap with schema extensions;
@@ -47,7 +47,7 @@ values
   ('00000000-0000-4000-9000-000000002471', '00000000-0000-4000-8000-000000000003', 'kid-story-t247', 'Caietul',
    'ro', (select id from public.categories where slug = 'fiction'), '13_plus', 'Ceartă în familie.'),
   ('00000000-0000-4000-9000-000000002472', '00000000-0000-4000-8000-000000000002', 'teen-story-t247', 'Night shift',
-   'en', (select id from public.categories where slug = 'fiction'), '18_plus', 'Violence.');
+   'en', (select id from public.categories where slug = 'fiction'), '16_plus', 'Violence.');
 select is((select rating::text from public.stories where id = '00000000-0000-4000-9000-000000002471'), '13_plus',
   'a 14-year-old writer rates a story 13+');
 select is(pg_temp.error_hint($$ update public.stories set rating = '16_plus'
@@ -56,8 +56,8 @@ select is(pg_temp.error_hint($$ update public.stories set rating = '16_plus'
 select is(pg_temp.error_hint($$ update public.stories set rating = '18_plus'
     where id = '00000000-0000-4000-9000-000000002471' $$), 'rating_too_high_for_age',
   'nor 18+');
-select is((select rating::text from public.stories where id = '00000000-0000-4000-9000-000000002472'), '18_plus',
-  'a 17-year-old writer may rate a story 18+ (only readers of 18 and over read it)');
+select is((select rating::text from public.stories where id = '00000000-0000-4000-9000-000000002472'), '16_plus',
+  'a 17-year-old writer may rate a story 16+');
 select lives_ok($$ update public.stories set rating = '18_plus' where id = '00000000-0000-4000-9000-000000000001' $$,
   'an adult may rate a story 18+');
 

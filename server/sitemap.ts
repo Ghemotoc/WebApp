@@ -29,6 +29,7 @@
  */
 import { isAppPagePath, prefixedAppPageLanguages } from '../src/lib/appPageLanguages.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
+import { readForCrawlerFile } from './page-read.ts';
 
 /** One address in the sitemap, as sitemap_file() answers it. */
 export interface SitemapEntry {
@@ -181,7 +182,7 @@ async function callSitemapFunction(
   functionName: string,
   body: Record<string, unknown>,
 ): Promise<unknown> {
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/${functionName}`, {
+  const response = await readForCrawlerFile(`${settings.supabaseUrl}/rest/v1/rpc/${functionName}`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,

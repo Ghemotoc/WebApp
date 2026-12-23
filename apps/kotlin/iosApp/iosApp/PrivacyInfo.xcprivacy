@@ -13,9 +13,11 @@
   - Collected data (APPS-3f, sign-in and joining): the email address, the user ID (which covers the
     username) and, as "other data types", the date of birth and the country. They are linked to the
     account, used only to make the app work and never for tracking. The password is not listed: it is
-    checked and never kept by us as text. When reading progress or crash reports arrive, the builder
-    who adds them lists the data types here in the same pull request, and the App Store privacy label
-    must match (Definition of Done, App store compliance).
+    checked and never kept by us as text. The reader's
+    place, reads, likes, follows and bookshelves are "product interaction"; the pen name, bio and
+    words of a report are "other user content" (APPS-HUB-3, APPS-LIB-1, APPS-ME-1). When crash
+    reports or writing arrive, the builder who adds them lists the data types here in the same pull
+    request, and the App Store privacy label must match (Definition of Done, App store compliance).
 -->
 <plist version="1.0">
 <dict>
@@ -52,6 +54,30 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeOtherDataTypes</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

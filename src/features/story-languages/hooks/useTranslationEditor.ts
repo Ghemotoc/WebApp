@@ -38,6 +38,7 @@ export type TranslationOutcome =
   | 'originalNotPublished'
   | 'empty'
   | 'notActive'
+  | 'adultNeeds18'
   | 'tooLong'
   | 'failed';
 
@@ -87,6 +88,7 @@ function refusalFor(outcome: string): TranslationOutcome {
   if (outcome === 'original_not_published') return 'originalNotPublished';
   if (outcome === 'empty') return 'empty';
   if (outcome === 'not_active') return 'notActive';
+  if (outcome === 'adult_needs_18') return 'adultNeeds18';
   return 'failed';
 }
 

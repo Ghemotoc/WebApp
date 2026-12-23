@@ -63,12 +63,9 @@ export type PublishProblem =
   | 'notActive'
   | 'originalNotPublished'
   | 'notLast'
-  // A recipe or a how-to with a required part missing or a step left empty (COOK-2a, COOK-3a).
-  | FieldsProblem
+  // An 18+ chapter by a writer under 18 (ADULT-18a).
+  | 'adultNeeds18'
   | 'failed';
-
-/** A field layout's refusal: a recipe's (board K04) or a how-to's (board K02). */
-export type FieldsProblem = 'recipeIncomplete' | 'howToIncomplete';
 
 /** What the hook needs from the autosave. */
 export interface AutosaveForPublishing {
@@ -77,11 +74,15 @@ export interface AutosaveForPublishing {
 }
 
 /**
- * A check the layout runs before text goes live (COOK-2a and COOK-3a: a recipe's or a how-to's
- * required parts and empty steps). It returns the problem to show, after turning on its own
- * problems in the boxes, or null when the chapter can go live.
+ * The layout's own say before text goes live (COOK-2a and COOK-3a: a recipe's or a how-to's
+ * required parts and empty steps).
  */
-export type CheckBeforeLive = () => FieldsProblem | null;
+export interface FieldsCheck {
+  /** True when the chapter can go live; false after its boxes started saying what is missing. */
+  isReadyToGoLive: () => boolean;
+  /** Runs after a refusal: takes the writer from the Publish dialog to that list (COOK-QA). */
+  onIncomplete: () => void;
+}
 
 /** The status after an action went through. */
 function stateAfter(action: PublishAction, current: PublishingState): PublishingState {
@@ -109,7 +110,14 @@ function problemFor(outcome: ChapterActionOutcome): PublishProblem {
   if (outcome === 'original_not_published') return 'originalNotPublished';
   // CALM-6: a later chapter is already out or scheduled.
   if (outcome === 'not_last') return 'notLast';
+  if (outcome === 'adult_needs_18') return 'adultNeeds18';
   return 'failed';
+}
+
+/** Counts a chapter going out. No properties: never which chapter (docs/analytics-events.md). */
+function trackAction(action: PublishAction): void {
+  if (action.kind === 'publish') trackEvent('chapter_published', {});
+  if (action.kind === 'schedule') trackEvent('chapter_scheduled', {});
 }
 
 /** Sends one action to the database. */
@@ -138,14 +146,14 @@ async function send(code: string, action: PublishAction): Promise<ChapterActionO
  *
  * @param chapter - the chapter as the editor loaded it
  * @param autosave - saveNow and isAllSaved from useAutosave
- * @param checkBeforeLive - the layout's own check (a recipe's or a how-to's), or nothing
+ * @param fieldsCheck - the layout's own check (a recipe's or a how-to's), or nothing
  * @returns state, lastState (the mark, CALM-6; null while it loads), followersToTell (board D06;
  *   null while it loads), problem (or null), isBusy and run(action)
  */
 export function useChapterPublishing(
   chapter: MyChapter,
   autosave: AutosaveForPublishing,
-  checkBeforeLive?: CheckBeforeLive,
+  fieldsCheck?: FieldsCheck,
 ) {
   const [state, setState] = useState<PublishingState>(() => ({
     status: chapter.status,
@@ -171,11 +179,9 @@ export function useChapterPublishing(
     mutationFn: async (action: PublishAction) => {
       // Step 1: anything that puts text live first saves it, and stops if it couldn't.
       if (action.kind === 'publish' || action.kind === 'schedule' || action.kind === 'update') {
-        // A recipe or a how-to missing a required part or with an empty step stops here,
-        // before the database refuses it, and its boxes say what is missing (COOK-2a, COOK-3a).
-        const fieldsProblem = checkBeforeLive?.() ?? null;
-        if (fieldsProblem !== null) {
-          return { action, outcome: 'fields_incomplete' as const, fieldsProblem };
+        // An unfinished recipe or guide stops here, before the database refuses it (COOK-2a, 3a).
+        if (fieldsCheck !== undefined && !fieldsCheck.isReadyToGoLive()) {
+          return { action, outcome: 'fields_incomplete' as const };
         }
         await autosave.saveNow();
         if (!autosave.isAllSaved()) return { action, outcome: 'not_saved' as const };
@@ -183,16 +189,18 @@ export function useChapterPublishing(
       // Step 2: the database does the rest and says how it went.
       return { action, outcome: await send(chapter.code, action) };
     },
-    onSuccess: async (result) => {
-      if (result.outcome === 'fields_incomplete') return setProblem(result.fieldsProblem);
-      const { action, outcome } = result;
+    onSuccess: async ({ action, outcome }) => {
+      if (outcome === 'fields_incomplete') {
+        // The chapter itself lists what is missing, so the panel keeps no message of its own:
+        // it would still be there when the writer opens Publish again with everything filled in.
+        setProblem(null);
+        return fieldsCheck?.onIncomplete();
+      }
       if (outcome === 'not_saved') return setProblem('notSaved');
       if (outcome !== 'ok') return setProblem(problemFor(outcome));
       setProblem(null);
       setState((current) => stateAfter(action, current));
-      // No properties: never which chapter (docs/analytics-events.md).
-      if (action.kind === 'publish') trackEvent('chapter_published', {});
-      if (action.kind === 'schedule') trackEvent('chapter_scheduled', {});
+      trackAction(action);
       // Your writing shows the chapter's status and "Only you can see this story" from this.
       await queryClient.invalidateQueries({ queryKey: myStoriesKey(userId) });
       await queryClient.invalidateQueries({ queryKey: lastStateKey });

@@ -65,6 +65,12 @@ describe('RecipeChapter', () => {
     expect(screen.getByText('Cooking for others?')).toBeInTheDocument();
   });
 
+  it('puts a dot between two diets but never before the first', async () => {
+    renderRecipe({ ...soup, allergens: [], diet: ['vegan', 'gluten_free'] });
+    const line = (await screen.findByText('Vegan')).closest('p');
+    expect(line).toHaveTextContent(/^Vegan\s*· Gluten free$/);
+  });
+
   it('scales the amounts with the servings and resets to the recipe', async () => {
     renderRecipe();
     await screen.findByRole('group', { name: 'Recipe' });
