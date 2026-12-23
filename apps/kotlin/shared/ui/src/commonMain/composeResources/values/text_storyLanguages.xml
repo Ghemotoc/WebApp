@@ -119,7 +119,7 @@
     <string name="storyLanguages__editor__outcomes__originalNotPublished">Publică întâi capitolul original. Traducerea e salvată ca ciornă.</string>
     <string name="storyLanguages__editor__outcomes__empty">Tradu cel puțin un paragraf ca să publici.</string>
     <string name="storyLanguages__editor__outcomes__notActive">Acest cont nu poate publica încă.</string>
-    <string name="storyLanguages__editor__outcomes__adultNeeds18">18+ este pentru scriitorii de la 18 ani. Alege o clasificare mai mică pentru a publica.</string>
+    <string name="storyLanguages__editor__outcomes__adultNeeds18">18+ este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o face 18+, apoi alege o clasificare mai mică.</string>
     <string name="storyLanguages__editor__outcomes__tooLong">Prea lung pentru a fi salvat.</string>
     <string name="storyLanguages__editor__outcomes__failed">Nu s-a salvat. Încearcă din nou.</string>
     <string name="storyLanguages__editor__originalHead">Original</string>

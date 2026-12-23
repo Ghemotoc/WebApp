@@ -110,7 +110,10 @@ test.describe('ratings a writer may give, by age (ADMIN-2e1)', () => {
     await page.getByLabel('Who can read it').selectOption('public');
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(
-      page.getByText('Pick a lower rating or keep the story private.', { exact: false }),
+      page.getByText(
+        'change what makes it 18+, then lower the rating, or keep the story private.',
+        { exact: false },
+      ),
     ).toBeVisible();
     expect(
       runSql(`select visibility from public.stories where slug = '${oldStorySlug}';`).trim(),
