@@ -32,7 +32,7 @@ test('the contact page lists every contact point, the languages and who runs the
     .click();
   await expect(page).toHaveURL(/\/legal\/contact$/);
   await expect(
-    page.getByRole('heading', { name: 'Contact and legal details', level: 2 }),
+    page.getByRole('heading', { name: 'Contact and company details', level: 2 }),
   ).toBeVisible();
 
   // Every contact point, each with the languages accepted. Section headings carry their number
@@ -77,7 +77,7 @@ test('a signed-in person reaches the contact page from Settings in one tap', asy
   await page.goto('/settings#support');
   // The legal contact page, not "Contact us" (the form, S1-E14-04), which sits beside it.
   await page
-    .getByRole('link', { name: /company details|datele companiei/ })
+    .getByRole('link', { name: /legal details|date legale/ })
     .first()
     .click();
   await expect(page).toHaveURL(/\/legal\/contact$/);
