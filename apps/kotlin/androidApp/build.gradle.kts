@@ -100,6 +100,9 @@ android {
         }
     }
 
+    // The pictures of the screens (APPS-SHOTS-1) draw the real app, so they need its texts and fonts.
+    testOptions.unitTests.isIncludeAndroidResources = true
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -119,4 +122,6 @@ dependencies {
     // Plain JVM tests of the frame's rules (which tab a route belongs to, what a tab tap does).
     // kotlin-test with its JUnit 4 binding, so kotlin.test.Test runs under the Android unit-test runner.
     testImplementation(kotlin("test-junit"))
+    // Runs Android on the computer, to draw every screen as a picture (APPS-SHOTS-1).
+    testImplementation(libs.robolectric)
 }

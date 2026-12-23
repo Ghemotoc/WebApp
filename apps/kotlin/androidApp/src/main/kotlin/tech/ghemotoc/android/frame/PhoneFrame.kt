@@ -34,8 +34,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -116,7 +118,8 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
 
 /**
  * The Material 3 bottom bar with one item per tab. Each item has a written label, which TalkBack
- * reads with its "selected" state.
+ * reads with its "selected" state. The open tab's label takes the page's text colour: Material's
+ * own choice, the violet of a selected chip at night, is too dark to read on the bar.
  *
  * The bar keeps its items clear of the system navigation bar and of the camera cut-out: turned
  * sideways, a phone's cut-out sits at the left or right edge, where Material's default insets
@@ -138,6 +141,7 @@ private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevel
                 // ends in "…" instead of pushing the bar taller. TalkBack still reads the whole
                 // name, because the item takes its accessible name from the full text.
                 label = { Text(tabLabel(destination), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                colors = NavigationBarItemDefaults.colors(selectedTextColor = MaterialTheme.colorScheme.onSurface),
             )
         }
     }
@@ -168,6 +172,7 @@ private fun SideMenu(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestin
                 onClick = { onTabTapped(destination) },
                 icon = { TabIcon(destination) },
                 label = { Text(tabLabel(destination), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                colors = NavigationRailItemDefaults.colors(selectedTextColor = MaterialTheme.colorScheme.onSurface),
             )
         }
     }

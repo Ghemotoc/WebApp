@@ -25,6 +25,7 @@ import tech.ghemotoc.ui.resources.reading__reader__readNextNamed
 import tech.ghemotoc.ui.resources.reading__reader__readNext_poem
 import tech.ghemotoc.ui.resources.reading__reader__reportLabel
 import tech.ghemotoc.ui.resources.reading__reader__reportLabelNamed
+import tech.ghemotoc.ui.resources.sharedLink__teaser__firstPart
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.stories.metaLine
@@ -42,6 +43,9 @@ internal val ChapterAnswer.isStoryEnd: Boolean get() = nextCode == null && lastC
 
 /** True for a poem, which is called a poem in every line around it. */
 internal val ChapterAnswer.isAPoem: Boolean get() = isPoem == true
+
+/** True when a visitor got the start of the text and an account opens the rest. */
+internal val ChapterAnswer.isFirstPartOnly: Boolean get() = isTeaser || textContinues
 
 /** "15. The lamp room", "Chapter 15", "Poem 3" or "Prologue". */
 @Composable
@@ -70,11 +74,12 @@ internal fun creditLine(chapter: ChapterAnswer): String {
     return metaLine(by, translated)
 }
 
-/** "9 min left", and what is done once the end is on screen. */
+/** "9 min left", what is done once the end is on screen, or that this is only the first part. */
 @Composable
 internal fun progressWords(chapter: ChapterAnswer, percent: Int): String {
     val minutes = minutesLeft(chapter.minutesToRead, percent.toDouble())
     return when {
+        chapter.isFirstPartOnly -> stringResource(Res.string.sharedLink__teaser__firstPart)
         minutes != null -> pluralStringResource(Res.plurals.reading__reader__minutesLeft, minutes, minutes)
         chapter.isStoryEnd -> stringResource(Res.string.appReader__storyDone)
         chapter.isAPoem -> stringResource(Res.string.appReader__poemDone)

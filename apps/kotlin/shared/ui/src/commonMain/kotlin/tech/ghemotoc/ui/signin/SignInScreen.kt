@@ -77,7 +77,8 @@ private fun ScrollingForm(modifier: Modifier, content: @Composable () -> Unit) {
     val belowTheBar = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
     Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         StatusBarStrip()
-        if (LocalDrawsBackButton.current) ScreenTopBar()
+        // The heading changes with each step, so it stands on the page and the bar takes the page's colour.
+        if (LocalDrawsBackButton.current) ScreenTopBar(background = GhemotocTokens.colors.paper)
         Column(
             Modifier
                 .weight(1f)

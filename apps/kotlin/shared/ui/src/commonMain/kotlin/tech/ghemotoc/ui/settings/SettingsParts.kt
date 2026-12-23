@@ -39,12 +39,13 @@ internal fun SettingsFrame(
     hasBack: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    PushedPage(modifier, hasBack) {
+    PushedPage(modifier, title, hasBack) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            PageHeading(title)
+            // With no bar above it, the page says its own name.
+            if (!hasBack) PageHeading(title)
             content()
         }
     }
