@@ -7,6 +7,9 @@ import { fireEvent, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { brand } from '@/config/brand';
+import { fitSearchTitle } from '@/lib/searchTitle';
+import { searchTitleExtras } from '@/lib/searchTitleWords';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { LegalVersion } from '../api/legalDocuments';
@@ -78,8 +81,8 @@ describe('LegalCentrePage', () => {
   it('shows the terms with their sections, the version line and the questions, and no draft label or version history', () => {
     loadedVersions([version('en'), version('ro')]);
     openLegalCentre('/legal/terms');
-    expect(screen.getByRole('heading', { level: 2, name: 'Terms of use' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: '1. Who can join' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Terms of use' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: '1. Who can join' })).toBeInTheDocument();
     expect(screen.getByText('In Romanian and English')).toBeInTheDocument();
     // Robert, 9 Dec 2026: nothing public says "draft", and the version history is gone.
     expect(screen.queryByText(/Draft/)).not.toBeInTheDocument();
@@ -118,7 +121,7 @@ describe('LegalCentrePage', () => {
   it('shows the Romanian text in Romanian, marks its language and calls it no draft', () => {
     loadedVersions([version('en'), version('ro')]);
     openLegalCentre('/legal/terms', 'ro');
-    const title = screen.getByRole('heading', { level: 2, name: 'Termeni de utilizare' });
+    const title = screen.getByRole('heading', { level: 1, name: 'Termeni de utilizare' });
     expect(title).toHaveAttribute('lang', 'ro');
     expect(screen.queryByText(/ciornă/i)).not.toBeInTheDocument();
   });
@@ -126,11 +129,32 @@ describe('LegalCentrePage', () => {
   it('shows the English text, and says so, when there is no text in the reader’s language', () => {
     loadedVersions([version('en')]);
     openLegalCentre('/legal/terms', 'ro');
-    expect(screen.getByRole('heading', { level: 2, name: 'Terms of use' })).toHaveAttribute(
+    expect(screen.getByRole('heading', { level: 1, name: 'Terms of use' })).toHaveAttribute(
       'lang',
       'en',
     );
     expect(screen.getByText(/apare în engleză/)).toBeInTheDocument();
+  });
+
+  it('has one main heading, the document’s own name, and the same name in the tab (S1-E14-19)', () => {
+    loadedVersions([version('en')]);
+    openLegalCentre('/legal/terms');
+    const mainHeadings = screen.getAllByRole('heading', { level: 1 });
+    expect(mainHeadings.map((heading) => heading.textContent)).toEqual(['Terms of use']);
+    // The same rule the server writes the first HTML's title by (server/legal-head.ts).
+    const { productName } = brand;
+    const extras = searchTitleExtras('legal', 'en');
+    expect(document.title).toBe(fitSearchTitle('Terms of use', extras, productName));
+  });
+
+  it('leaves the server’s title alone while the document loads (S1-E14-19)', () => {
+    document.title = 'The server’s title';
+    vi.mocked(useLegalVersions).mockReturnValue({
+      isPending: true,
+      isError: false,
+    } as unknown as ReturnType<typeof useLegalVersions>);
+    openLegalCentre('/legal/terms');
+    expect(document.title).toBe('The server’s title');
   });
 
   it('marks the open document in the row of documents', () => {
@@ -169,6 +193,7 @@ describe('LegalCentrePage', () => {
     expect(
       screen.getByRole('heading', { name: 'There’s no document at this address' }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Legal centre' })).toBeInTheDocument();
   });
 });
 
