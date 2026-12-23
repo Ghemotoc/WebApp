@@ -46,9 +46,10 @@ import { noteReadsAhead, shouldReadAhead } from './start-data-gate.ts';
 
 /**
  * The longest the page's last lines wait for these reads, counted from its request. A shelf takes
- * 0.6 to 0.9 seconds on the live site, and a first visit downloads the app for about as long.
+ * 0.6 to 1.2 seconds on the live site. It was one second, and a row that missed it by a moment was
+ * asked for again by the browser and came more than a second later (S1-E4-14).
  */
-const LONGEST_WAIT_MILLISECONDS = 1000;
+const LONGEST_WAIT_MILLISECONDS = 1500;
 
 /** One read of the first screen: a database function with its arguments, or a table's address. */
 interface StartRead {
@@ -58,6 +59,11 @@ interface StartRead {
   body?: Record<string, unknown>;
   /** True when a member gets the same answer as a visitor. */
   isForEveryone?: boolean;
+  /**
+   * The Popular row's country, added as `popular_in` only when it is one of the countries with
+   * members, as the app does (usePopularIn.ts); the database refuses any other country.
+   */
+  popularIn?: string;
 }
 
 /** What a page's reads depend on. */
@@ -134,6 +140,12 @@ function frameReads(page: StartPage): StartRead[] {
 /** The markets and their languages, which the frame of every website page waits for. */
 const websitePlaces: StartRead = { target: 'rpc/website_places', body: {}, isForEveryone: true };
 
+/** The countries of the Popular row's drop-down. */
+const countriesWithMembers: StartRead = {
+  target: 'rpc/popular_in_countries_with_members',
+  body: {},
+};
+
 /** Staff's own search words, read by Read, Together and the help centre (SEO-META-1). */
 const searchWords: StartRead = { target: 'rpc/public_page_search_overrides', body: {} };
 
@@ -183,9 +195,16 @@ function discoverReads(page: StartPage): StartRead[] {
     { target: 'rpc/featured_stories_now', body: {} },
     { target: 'rpc/writers_to_follow_now', body: {} },
     // The Popular row waits for these countries before it can ask for its stories.
-    { target: 'rpc/popular_in_countries_with_members', body: {} },
+    countriesWithMembers,
+    // The ad place after the first row, asked for as soon as that row shows.
+    { target: 'rpc/page_ads', body: { page_key: 'discover', context: {} } },
+    // The first row (S1-E4-14), for the reader's own country when it has members.
+    {
+      ...shelf({ list_kind: 'popular', language: page.language }),
+      ...(page.country === null ? {} : { popularIn: page.country }),
+    },
+    // The classics count in the lead line, and the second row.
     shelf({ list_kind: 'classics', languages_first: page.language }),
-    shelf({ list_kind: 'updated' }),
   ];
 }
 
@@ -321,6 +340,26 @@ async function countryFor(request: Request, host: StartDataHost): Promise<StartC
     now,
     ipToken,
   });
+}
+
+/**
+ * A read's arguments, with the Popular row's country in them when that country has members.
+ *
+ * @param read - the question
+ * @param data - the answers so far; the list of countries is waited for here
+ * @param countriesAreIn - ends when the list of countries has been answered, well or badly
+ * @returns the arguments, or undefined for a table
+ */
+async function argumentsOf(
+  read: StartRead,
+  data: StartData,
+  countriesAreIn: Promise<unknown>,
+): Promise<Record<string, unknown> | undefined> {
+  if (read.popularIn === undefined) return read.body;
+  await countriesAreIn;
+  const countries = data.visitors[`${countriesWithMembers.target} {}`];
+  const hasMembers = Array.isArray(countries) && countries.includes(read.popularIn);
+  return hasMembers ? { ...read.body, popular_in: read.popularIn } : read.body;
 }
 
 /**
@@ -461,11 +500,21 @@ function beginReads(
   const allReads = (async () => {
     if (reads.length === 0) return;
     data.country = await countryFor(request, host);
-    await Promise.all(
-      reads.map(async (read) => {
-        if (await keepAnswer(read, data, settings)) underWay.answered += 1;
-      }),
-    );
+    const keep = async (read: StartRead) => {
+      if (await keepAnswer(read, data, settings)) underWay.answered += 1;
+    };
+    // Read's Popular row needs the list of countries first; every other read starts at once.
+    const countriesAreIn = reads.includes(countriesWithMembers)
+      ? keep(countriesWithMembers)
+      : Promise.resolve();
+    await Promise.all([
+      countriesAreIn,
+      ...reads
+        .filter((read) => read !== countriesWithMembers)
+        .map(async (read) =>
+          keep({ ...read, body: await argumentsOf(read, data, countriesAreIn) }),
+        ),
+    ]);
   })();
   const longestWait = new Promise((resolve) => {
     setTimeout(resolve, LONGEST_WAIT_MILLISECONDS);

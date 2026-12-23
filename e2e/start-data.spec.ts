@@ -25,6 +25,14 @@ const startPages = ['/', '/c/about', '/discover', '/classics', '/forums', '/help
  */
 const stillPages = startPages.filter((path) => path !== '/discover');
 
+/**
+ * What Read asks for itself, because it shows below the first screen (S1-E4-14): its lower rows,
+ * and the list that tells whether there is any story at all, which no row waits for. Sending them
+ * along would hold back the last lines of the page for rows nobody sees yet.
+ */
+const belowTheFirstScreen =
+  /^(rpc\/(browse_stories .*"list_kind":"(updated|cookbooks|category)"|rising_writers )|categories\?)/;
+
 /** The most a page may move while it loads: Google's "good" (Core Web Vitals, layout shift). */
 const LARGEST_GOOD_SHIFT = 0.1;
 
@@ -89,7 +97,10 @@ for (const path of startPages) {
     const reads = readsOf(page);
     await page.goto(path, { waitUntil: 'networkidle' });
     await expect(page.locator('h1').first()).toBeVisible();
-    expect(reads).toEqual([]);
+    const firstScreenReads = reads.filter(
+      (read) => path !== '/discover' || !belowTheFirstScreen.test(read),
+    );
+    expect(firstScreenReads).toEqual([]);
     await context.close();
   });
 }
