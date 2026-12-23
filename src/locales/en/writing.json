@@ -453,6 +453,8 @@
     "ratingNoteAllAges": "Anyone can find and read it. Pick 13+, 16+ or 18+ to hide it from younger readers.",
     "ratingNoteHidden": "Hidden from anyone under {{age}} in search, Read and the profile. Readers see the rating first.",
     "ratingUnderSixteen": "Writers under 16 can pick All ages or 13+.",
+    "ratingUnderEighteen": "Writers under 18 can pick All ages, 13+ or 16+.",
+    "adultNeeds18": "18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating, or keep the story private.",
     "guide": {
       "all_ages": {
         "who": "For everyone, children included: written like a children’s book",

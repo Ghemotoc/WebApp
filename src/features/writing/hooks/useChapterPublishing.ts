@@ -57,7 +57,15 @@ export interface PublishingState {
 
 /** The message under the buttons: a refusal or a failure, as a key in editor.json. */
 export type PublishProblem =
-  'notSaved' | 'empty' | 'badTime' | 'notActive' | 'originalNotPublished' | 'notLast' | 'failed';
+  | 'notSaved'
+  | 'empty'
+  | 'badTime'
+  | 'notActive'
+  | 'originalNotPublished'
+  | 'notLast'
+  // An 18+ chapter by a writer under 18 (ADULT-18a).
+  | 'adultNeeds18'
+  | 'failed';
 
 /** What the hook needs from the autosave. */
 export interface AutosaveForPublishing {
@@ -102,6 +110,7 @@ function problemFor(outcome: ChapterActionOutcome): PublishProblem {
   if (outcome === 'original_not_published') return 'originalNotPublished';
   // CALM-6: a later chapter is already out or scheduled.
   if (outcome === 'not_last') return 'notLast';
+  if (outcome === 'adult_needs_18') return 'adultNeeds18';
   return 'failed';
 }
 

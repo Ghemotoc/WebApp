@@ -97,8 +97,8 @@ select is(public.story_rank_place('statia-meteo-seed01'),
   '{"place": 2, "category_slug": "fiction"}'::jsonb, 'a visitor sees "#2 in Fiction"');
 reset role;
 
--- An 18+ story hides its place from a visitor, but not from staff.
-update public.stories set rating = '18_plus' where id = '00000000-0000-4000-9000-000000000003';
+-- A 16+ story hides its place from a visitor, but not from staff.
+update public.stories set rating = '16_plus' where id = '00000000-0000-4000-9000-000000000003';
 select pg_temp.sign_out();
 select is(public.story_rank_place('scrisori-din-cutia-postala-seed03'), null,
   'a visitor gets no place for a story their age doesn''t allow');

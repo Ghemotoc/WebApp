@@ -60,6 +60,8 @@ function SaveOutcome({ outcome }: { outcome: ReturnType<typeof useStorySettingsF
   if (outcome === null) return null;
   if (outcome === 'saved') return <Notice tone="success">{t('settings.saved')}</Notice>;
   if (outcome === 'not_active') return <Notice tone="warning">{t('newStory.notActive')}</Notice>;
+  if (outcome === 'adult_needs_18')
+    return <Notice tone="warning">{t('labels.adultNeeds18')}</Notice>;
   return <Notice tone="error">{t('settings.saveFailed')}</Notice>;
 }
 

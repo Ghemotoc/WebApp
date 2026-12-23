@@ -101,6 +101,7 @@
       "notActive": "This account can’t publish yet.",
       "originalNotPublished": "Publish the original chapter first.",
       "notLast": "A later chapter is out or scheduled, so this can’t be the last.",
+      "adultNeeds18": "18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.",
       "failed": "Couldn’t do that. Try again."
     },
     "webReadingNote": "Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.",

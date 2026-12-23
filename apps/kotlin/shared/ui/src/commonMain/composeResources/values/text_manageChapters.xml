@@ -83,6 +83,7 @@
     <string name="manageChapters__problems__notActive">Confirmă adresa de e-mail și alege un nume de utilizator ca să schimbi capitolele.</string>
     <string name="manageChapters__problems__empty">Scrie ceva întâi; capitolele goale nu se pot publica.</string>
     <string name="manageChapters__problems__outOfDate">Schimbat în altă filă sau pe alt dispozitiv. Lista e la zi; încearcă din nou.</string>
+    <string name="manageChapters__problems__adultNeeds18">18+ este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o face 18+, apoi alege o clasificare mai mică.</string>
     <string name="manageChapters__problems__failed">Nu a mers. Încearcă din nou.</string>
     <!-- %1 = position, %2 = title -->
     <string name="manageChapters__drag__pickedUp">Ai ridicat capitolul %1$s, %2$s.</string>

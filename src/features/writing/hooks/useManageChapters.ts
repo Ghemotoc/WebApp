@@ -34,7 +34,7 @@ export type ChapterChange =
   | { kind: 'unpublish'; code: string };
 
 /** The message key under the list for a change that didn't go through. */
-export type ManageProblem = 'notActive' | 'empty' | 'outOfDate' | 'failed';
+export type ManageProblem = 'notActive' | 'empty' | 'outOfDate' | 'adultNeeds18' | 'failed';
 
 /** The query key for one story's chapters. */
 export const storyChaptersKey = (userId: string | null, slug: string) => [
@@ -81,6 +81,7 @@ function problemFor(outcome: ManageOutcome): ManageProblem | null {
   if (outcome === 'ok' || outcome === 'at_edge') return null;
   if (outcome === 'not_active') return 'notActive';
   if (outcome === 'empty') return 'empty';
+  if (outcome === 'adult_needs_18') return 'adultNeeds18';
   if (outcome === 'wrong_list' || outcome === 'wrong_state' || outcome === 'not_found')
     return 'outOfDate';
   return 'failed';

@@ -83,7 +83,15 @@ async function fetchMoveNotes(
 
 /** What the changing functions answer. */
 export type ManageOutcome =
-  'ok' | 'not_active' | 'not_found' | 'at_edge' | 'wrong_list' | 'empty' | 'wrong_state';
+  | 'ok'
+  | 'not_active'
+  | 'not_found'
+  | 'at_edge'
+  | 'wrong_list'
+  | 'empty'
+  | 'wrong_state'
+  // An 18+ chapter by a writer under 18 (ADULT-18a).
+  | 'adult_needs_18';
 
 /** The database's status plus whether it was unpublished, as the board's pill. */
 function stateOf(status: ChapterStatus, unpublishedAt: string | null): ManagedChapterState {
@@ -145,6 +153,7 @@ const knownOutcomes: readonly string[] = [
   'wrong_list',
   'empty',
   'wrong_state',
+  'adult_needs_18',
 ];
 
 /**

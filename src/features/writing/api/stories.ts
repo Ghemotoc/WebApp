@@ -42,7 +42,8 @@ export interface StoryCategory {
 }
 
 /** What create_story() answers. */
-export type CreateStoryResult = { outcome: 'ok'; slug: string } | { outcome: 'not_active' };
+export type CreateStoryResult =
+  { outcome: 'ok'; slug: string } | { outcome: 'not_active' | 'adult_needs_18' };
 
 /** A chapter's status as stored (S1-E3-02a). */
 export type ChapterStatus = Database['public']['Enums']['chapter_status'];
@@ -147,7 +148,10 @@ function toLabelsJson(labels: StoryLabelsPayload) {
 }
 
 /** What the settings functions answer. */
-export type SettingsOutcome = 'ok' | 'not_active' | 'not_found';
+export type SettingsOutcome = 'ok' | 'not_active' | 'not_found' | 'adult_needs_18';
+
+/** The database's hint when a rating needs an older writer (story_rating_fits_writer()). */
+const RATING_TOO_HIGH_HINT = 'rating_too_high_for_age';
 
 /**
  * Reads the story categories in the order the form shows them.
@@ -170,7 +174,8 @@ export async function fetchCategories(client: AppSupabaseClient): Promise<StoryC
  *
  * @param client - the shared Supabase client
  * @param input - the checked form answers (src/schemas/story.ts)
- * @returns the new story's public address, or 'not_active' when the account may not write yet
+ * @returns the new story's public address, or 'not_active' when the account may not write yet,
+ *   or 'adult_needs_18' for an 18+ story by a writer under 18 (ADULT-18a)
  * Errors: throws when the database refuses the answers (a mistake the form should have caught)
  *   or can't be reached.
  */
@@ -188,6 +193,7 @@ export async function createStory(
     story_id: input.storyId,
     labels: toLabelsJson(input),
   });
+  if (error?.hint === RATING_TOO_HIGH_HINT) return { outcome: 'adult_needs_18' };
   if (error !== null) throw new Error(`Could not create the story: ${error.message}`);
   // The function answers JSON; read it back into the two shapes the screen knows.
   const answer = data as { outcome?: string; slug?: string } | null;
@@ -303,15 +309,13 @@ function toSettingsOutcome(data: unknown): SettingsOutcome {
 }
 
 /**
- * Saves the settings of the writer's own story (S1-E3-05).
+ * Saves the part of the settings update_my_story() takes: everything but who can read the story,
+ * the countries, the genres and the moods (updateMyStory() saves those after).
  *
- * @param client - the shared Supabase client
- * @param slug - the story's public address
- * @param settings - the checked answers (src/schemas/story.ts)
- * @returns the outcome
+ * @returns the outcome; 'adult_needs_18' for a new 18+ rating by a writer under 18 (ADULT-18a)
  * Errors: throws when the database refuses the answers or can't be reached.
  */
-export async function updateMyStory(
+async function saveMainSettings(
   client: AppSupabaseClient,
   slug: string,
   settings: StorySettingsInput,
@@ -336,8 +340,26 @@ export async function updateMyStory(
       labels: toLabelsJson(settings),
     },
   });
+  if (error?.hint === RATING_TOO_HIGH_HINT) return 'adult_needs_18';
   if (error !== null) throw new Error(`Could not save the story settings: ${error.message}`);
-  const outcome = toSettingsOutcome(data);
+  return toSettingsOutcome(data);
+}
+
+/**
+ * Saves the settings of the writer's own story (S1-E3-05).
+ *
+ * @param client - the shared Supabase client
+ * @param slug - the story's public address
+ * @param settings - the checked answers (src/schemas/story.ts)
+ * @returns the outcome
+ * Errors: throws when the database refuses the answers or can't be reached.
+ */
+export async function updateMyStory(
+  client: AppSupabaseClient,
+  slug: string,
+  settings: StorySettingsInput,
+): Promise<SettingsOutcome> {
+  const outcome = await saveMainSettings(client, slug, settings);
   // NEW-1: who can read it is saved by its own function, once the rest has saved.
   if (outcome !== 'ok') return outcome;
   const visibilityOutcome = await setMyStoryVisibility(client, slug, settings.visibility);
@@ -507,6 +529,7 @@ export async function setMyStoryVisibility(
     story_slug: slug,
     wanted: visibility,
   });
+  if (error?.hint === RATING_TOO_HIGH_HINT) return 'adult_needs_18';
   if (error !== null) throw new Error(`Could not save who can read the story: ${error.message}`);
   return toSettingsOutcome(data);
 }

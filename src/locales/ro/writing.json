@@ -453,6 +453,8 @@
     "ratingNoteAllAges": "Oricine o găsește și o citește. Alege 13+, 16+ sau 18+ ca s-o ascunzi de cititorii mai mici.",
     "ratingNoteHidden": "Ascunsă de oricine are sub {{age}} ani în căutare, Citește și pe profil. Cititorii văd întâi clasificarea.",
     "ratingUnderSixteen": "Scriitorii sub 16 ani pot alege Toate vârstele sau 13+.",
+    "ratingUnderEighteen": "Scriitorii sub 18 ani pot alege Toate vârstele, 13+ sau 16+.",
+    "adultNeeds18": "18+ este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o face 18+, apoi alege o clasificare mai mică sau păstrează povestea privată.",
     "guide": {
       "all_ages": {
         "who": "Pentru oricine, inclusiv copii: scrisă ca o carte pentru copii",

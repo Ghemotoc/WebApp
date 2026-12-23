@@ -169,6 +169,7 @@
     <string name="library__lists__errors__nameHtml">Plain text only, no HTML.</string>
     <string name="library__lists__errors__nameTaken">Another bookshelf has that name. Choose another.</string>
     <string name="library__lists__errors__tooManyStories">Bookshelf full. Take a story off to make room.</string>
+    <string name="library__lists__errors__publicNeeds18">Bookshelves can be public from 18.</string>
     <string name="library__lists__errors__notActive">This account can’t make bookshelves public right now.</string>
     <string name="library__lists__errors__saveFailed">That didn’t save. Try again.</string>
     <!-- %1 = name, %2 = productName -->

@@ -439,6 +439,8 @@
     <!-- %1 = age -->
     <string name="writing__labels__ratingNoteHidden">Hidden from anyone under %1$s in search, Read and the profile. Readers see the rating first.</string>
     <string name="writing__labels__ratingUnderSixteen">Writers under 16 can pick All ages or 13+.</string>
+    <string name="writing__labels__ratingUnderEighteen">Writers under 18 can pick All ages, 13+ or 16+.</string>
+    <string name="writing__labels__adultNeeds18">18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating, or keep the story private.</string>
     <string name="writing__labels__guide__all_ages__who">For everyone, children included: written like a children’s book</string>
     <string name="writing__labels__guide__all_ages__what">Feelings and friendships, a first kiss at most. Nothing frightening shown in detail, no swearing.</string>
     <string name="writing__labels__guide__13_plus__who">For readers 13 and over</string>

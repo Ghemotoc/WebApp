@@ -2038,10 +2038,17 @@ export type Database = {
           user_id: string;
           word_count: number;
           chapter_gate_outcome: string | null;
+          chapter_own_rating_shown: Database['public']['Enums']['story_rating'] | null;
           chapter_publish_now: undefined | null;
+          is_adult_chapter_refused: boolean | null;
           mark_chapter_last: undefined | null;
         };
-        ComputedFields: 'chapter_gate_outcome' | 'chapter_publish_now' | 'mark_chapter_last';
+        ComputedFields:
+          | 'chapter_gate_outcome'
+          | 'chapter_own_rating_shown'
+          | 'chapter_publish_now'
+          | 'is_adult_chapter_refused'
+          | 'mark_chapter_last';
         Insert: {
           code: string;
           created_at?: string;
@@ -8045,10 +8052,11 @@ export type Database = {
           name: string;
           updated_at: string;
           user_id: string;
+          reading_list_is_public: boolean | null;
           reading_list_is_visible: boolean | null;
           reading_list_json: Json | null;
         };
-        ComputedFields: 'reading_list_is_visible' | 'reading_list_json';
+        ComputedFields: 'reading_list_is_public' | 'reading_list_is_visible' | 'reading_list_json';
         Insert: {
           created_at?: string;
           deleted_at?: string | null;
@@ -15534,6 +15542,15 @@ export type Database = {
         Args: { chapter_code: string; target_story_id: string };
         Returns: string;
       };
+      chapter_own_rating_shown: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: Database['public']['Enums']['story_rating'];
+      };
       chapter_paragraphs: {
         Args: { body: string };
         Returns: {
@@ -17411,6 +17428,15 @@ export type Database = {
         Returns: boolean;
       };
       is_active_member: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_adult_chapter_refused: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
       is_classics_account: { Args: { person_id: string }; Returns: boolean };
@@ -19601,6 +19627,15 @@ export type Database = {
         };
       };
       reading_list: { Args: { list_id: string }; Returns: Json };
+      reading_list_is_public: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['reading_lists']['Row'],
+            Database['public']['Tables']['reading_lists']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       reading_list_is_searchable: { Args: { target_list_id: string }; Returns: boolean };
       reading_list_is_visible: {
         Args: {
@@ -21521,6 +21556,7 @@ export type Database = {
         Args: { story_language: string; target_story_id: string };
         Returns: string;
       };
+      story_has_adult_chapter_out: { Args: { target_story_id: string }; Returns: boolean };
       story_has_cookbook_chapter: {
         Args: { target_story_id: string; wanted: string };
         Returns: boolean;
@@ -22136,6 +22172,10 @@ export type Database = {
         }[];
       };
       writer_loved_lines: { Args: { target_chapter_id: string; writer_id: string }; Returns: Json };
+      writer_may_give_rating: {
+        Args: { wanted: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       writer_reader_stops: {
         Args: { target_chapter_id: string; writer_id: string };
         Returns: Json;
