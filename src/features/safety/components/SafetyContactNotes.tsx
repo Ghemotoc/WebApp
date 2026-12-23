@@ -8,8 +8,10 @@
  * country or the connection's (useVisitorCountry); "Wrong country?" under the notes offers every
  * covered country, Romania first (Q9b). Every contact shows its hours (S1-E10-13a), so a note
  * carries them in the small meta size, which the board leaves out (docs/board-fixes.md, J11).
- * A country with no phone line, or none known, falls back to the compact SafetyContactsBlock,
- * which says to call the local emergency number and lists the international directories.
+ * A country with a helpline but no emergency number starts with "Call the local emergency number."
+ * A country with no phone line, or none known, falls back to the compact SafetyContactsSection for
+ * the same country, which says that line too. There is one country list, always under the contacts,
+ * and it keeps the choice (S1-E10-24).
  * Who shows it: NoticePage (the band's left column). What it calls: useVisitorCountry,
  * useSafetyContacts, PhoneNumber from SafetyContactRow, openingHoursFor, CountryPicker.
  */
@@ -20,12 +22,14 @@ import type { SafetyContact } from '../api/safetyContacts';
 import { useSafetyContacts } from '../hooks/useSafetyContacts';
 import { useVisitorCountry } from '../hooks/useVisitorCountry';
 import { countryName } from '../lib/countries';
+import { hasEmergencyNumber } from '../lib/emergencyNumber';
 import { openingHoursFor } from '../lib/openingHours';
 import { registerSafetyTranslations } from '../registerSafetyTranslations';
 
 import { CountryPicker } from './CountryPicker';
+import { LocalEmergencyLine } from './LocalEmergencyLine';
 import { PhoneNumber } from './SafetyContactRow';
-import { SafetyContactsBlock } from './SafetyContactsBlock';
+import { SafetyContactsSection } from './SafetyContactsSection';
 
 /** The kinds the board draws as notes, in order: the emergency number, then the children's
  * helpline. A country lists several lines of a kind (999, its text service, 101), so each note
@@ -96,10 +100,10 @@ function ContactNote({
 }
 
 /**
- * The notes for a country, or the compact block's fallback when it has no phone line.
+ * The notes for a country, or the compact section when it has no phone line.
  *
  * @param props.countryCode - the visitor's or the chosen country, or null when unknown
- * @returns the list of notes, a wait, or the fallback block
+ * @returns the list of notes, a wait, or the compact section
  */
 function NotesForCountry({ countryCode }: { countryCode: string | null }) {
   const { t } = useTranslation('safety');
@@ -107,23 +111,27 @@ function NotesForCountry({ countryCode }: { countryCode: string | null }) {
   if (isLoading) return <p className="m-0 type-body text-ink-muted">{t('block.loading')}</p>;
   // Step 1: one note per kind, from lines with a number; online lines stay in the full block.
   const phoneLines = pickNoteContacts(contacts);
-  // Step 2: a country with neither line (or no country) gets the compact block's fallback.
-  if (countryCode === null || phoneLines.length === 0) return <SafetyContactsBlock isCompact />;
-  // Step 3: the notes, the emergency number first.
+  // Step 2: a country with neither line (or no country) gets the compact section.
+  if (countryCode === null || phoneLines.length === 0)
+    return <SafetyContactsSection countryCode={countryCode} isCompact />;
+  // Step 3: the notes, the emergency number first, or the line that says to call it.
   return (
-    <ul
-      aria-label={t('block.heading')}
-      className="m-0 flex list-none flex-wrap items-start gap-4 p-0"
-    >
-      {phoneLines.map((contact, index) => (
-        <ContactNote
-          key={contact.id}
-          contact={contact}
-          countryCode={countryCode}
-          isYellow={index > 0}
-        />
-      ))}
-    </ul>
+    <>
+      {!hasEmergencyNumber(contacts) && <LocalEmergencyLine />}
+      <ul
+        aria-label={t('block.heading')}
+        className="m-0 flex list-none flex-wrap items-start gap-4 p-0"
+      >
+        {phoneLines.map((contact, index) => (
+          <ContactNote
+            key={contact.id}
+            contact={contact}
+            countryCode={countryCode}
+            isYellow={index > 0}
+          />
+        ))}
+      </ul>
+    </>
   );
 }
 

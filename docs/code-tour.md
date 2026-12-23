@@ -1539,6 +1539,7 @@ ReportDialog or /legal/contact → <SafetyContactsBlock />                 src/f
   │  useSafetyContacts(country) → api/safetyContacts.ts → safety_contacts (read by everyone)
   │     no row → "Call your local emergency number", the ZZ directories (Child Helpline International,
   │     INHOPE) + rpc note_safety_contact_gap() for staff
+  │     rows but no emergency number → "Call the local emergency number" stands first (S1-E10-24)
   │  CountryPicker: "Not your country?", the ten covered countries, Romania first
   ▼
 content/safety-contacts.json (research G4) → scripts/build-safety-contacts-migration.ts
