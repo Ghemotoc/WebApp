@@ -8,7 +8,7 @@
  */
 import { fetchWebsiteHead, fetchWebsiteMarkets, handleWebsitePage } from './website-head.ts';
 import { withPageSearchOverride } from './page-search-override.ts';
-import { pageReadLimit } from './page-read.ts';
+import { cloudflareStartData } from './start-data.ts';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 export interface WebsitePagesContext {
@@ -28,11 +28,8 @@ export interface WebsitePagesContext {
  * @returns the app's page with its search and share tags (unchanged when there are none)
  */
 export function websitePageAnswer(context: WebsitePagesContext): Promise<Response> {
-  const settings = {
-    supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-    anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-    giveUp: pageReadLimit(),
-  };
+  // SPEED-2: the first screen's reads start now and go out with the page.
+  const { settings, intoPage } = cloudflareStartData(context);
   // SEO-META-1: staff's own search words for the help centre, read while the page is built.
   const answer = handleWebsitePage(context.request, {
     // The app's index.html, the page every address of the single-page app starts from. ASSETS
@@ -43,5 +40,5 @@ export function websitePageAnswer(context: WebsitePagesContext): Promise<Respons
     findMarkets: () => fetchWebsiteMarkets(settings),
     cloudflareCountry: context.request.cf?.country,
   });
-  return withPageSearchOverride(context.request, settings, answer);
+  return intoPage(withPageSearchOverride(context.request, settings, answer));
 }

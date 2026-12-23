@@ -56,7 +56,9 @@ function makeStandInClient() {
         maybeSingle: async () => ({ data: { locale: supabaseStandIn.accountLocale }, error: null }),
       }),
     }),
-    rpc: async (_name: string, args: { new_locale: string }) => {
+    rpc: async (name: string, args: { new_locale: string }) => {
+      // The page's own reads go through rpc too, and since SPEED-2 a visitor's start at once.
+      if (name !== 'set_my_locale') return { data: null, error: null };
       if (supabaseStandIn.saveFails) return { error: { message: 'network down' } };
       supabaseStandIn.savedLocales.push(args.new_locale);
       return { error: null };

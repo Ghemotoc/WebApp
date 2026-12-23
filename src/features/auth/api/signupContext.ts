@@ -8,6 +8,7 @@
  * The country is only used to choose what the form says; the sign-up trigger checks the token
  * itself and applies the market rules (…_s1_e2_10_country.sql).
  */
+import { startCountry } from '@/lib/startData';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** The country of the connection and the token for the sign-up. */
@@ -41,12 +42,15 @@ export const unknownSignupCountry: SignupCountry = {
 };
 
 /**
- * Asks our Pages Function for the country of this connection.
+ * Asks our Pages Function for the country of this connection, unless the page already brought it
+ * (SPEED-2, src/lib/startData.ts).
  *
  * @returns the country, the region and the tokens; all null when the function can't be reached (the country then
  *   counts as unknown, which the invited test still admits)
  */
 export async function fetchSignupCountry(): Promise<SignupCountry> {
+  const cameWithThePage = startCountry();
+  if (cameWithThePage !== null) return cameWithThePage;
   try {
     const response = await fetch('/api/signup-context', { cache: 'no-store' });
     if (!response.ok) return unknownSignupCountry;

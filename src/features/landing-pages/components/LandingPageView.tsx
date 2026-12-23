@@ -15,12 +15,15 @@
  * A page that ends in its own call to action (LANDING-CTA) leaves the steps without the button,
  * so the main button isn't drawn three times on one page.
  */
+import { Suspense } from 'react';
+
 import { formatCalendarDate } from '@/lib/local-time';
-import type { LandingContent, LandingLanguage } from '@/schemas/landingPages';
+import type { LandingBlock, LandingContent, LandingLanguage } from '@/schemas/landingPages';
 
 import type { LandingExtras } from '../api/landingPages';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
+import { HeroTitle } from './HeroText';
 import { ContestResultsBlock } from './ContestResultsBlock';
 import { LandingBlockView } from './LandingBlockView';
 import { LandingHero } from './LandingHero';
@@ -89,6 +92,30 @@ function EndedLine({
 }
 
 /**
+ * What stands on the page while the About us sections load (ABOUT-3 keeps them in their own files;
+ * no other page waits here): the lilac band with the title, already where they will be. It is at
+ * least a window tall and stands for every block at once, so the footer and the later blocks never
+ * show first and then jump (SPEED-2).
+ *
+ * @returns the band
+ */
+function WaitingHero({
+  hero,
+  language,
+}: {
+  hero: LandingBlock | undefined;
+  language: LandingLanguage;
+}) {
+  return (
+    <div className="min-h-dvh">
+      <header className="rounded-card bg-card-lilac p-6 sm:p-12 lg:p-16">
+        <HeroTitle hero={hero} language={language} titleSize="lg:type-display-1" />
+      </header>
+    </div>
+  );
+}
+
+/**
  * Renders the page.
  *
  * @returns the article
@@ -122,32 +149,34 @@ export function LandingPageView({
       className="flex flex-col gap-16"
     >
       {hasEnded && <EndedLine pageType={pageType} takeDownOn={takeDownOn} language={language} />}
-      {/* Step 2: the hero box with the page's one h1 and the live count (board A10). */}
-      <LandingHero
-        hero={hero}
-        partner={partner}
-        content={content}
-        theme={content.theme}
-        language={language}
-        hasEnded={hasEnded}
-        extras={extras}
-        isPreview={isPreview}
-      />
-      {/* Step 3: every other block, in the order the admin set, across the page (board A10). */}
-      <div className="flex min-w-0 flex-col gap-16">
-        {rest.map((block) => (
-          <LandingBlockView
-            key={block.id}
-            block={block}
-            language={language}
-            extras={extras}
-            isPreview={isPreview}
-            joinButton={joinButton}
-          />
-        ))}
-        {/* Step 4: a contest's published results (contests part b2b). */}
-        {extras.results != null && <ContestResultsBlock results={extras.results} />}
-      </div>
+      <Suspense fallback={<WaitingHero hero={hero} language={language} />}>
+        {/* Step 2: the hero box with the page's one h1 and the live count (board A10). */}
+        <LandingHero
+          hero={hero}
+          partner={partner}
+          content={content}
+          theme={content.theme}
+          language={language}
+          hasEnded={hasEnded}
+          extras={extras}
+          isPreview={isPreview}
+        />
+        {/* Step 3: every other block, in the order the admin set, across the page (board A10). */}
+        <div className="flex min-w-0 flex-col gap-16">
+          {rest.map((block) => (
+            <LandingBlockView
+              key={block.id}
+              block={block}
+              language={language}
+              extras={extras}
+              isPreview={isPreview}
+              joinButton={joinButton}
+            />
+          ))}
+          {/* Step 4: a contest's published results (contests part b2b). */}
+          {extras.results != null && <ContestResultsBlock results={extras.results} />}
+        </div>
+      </Suspense>
     </article>
   );
 }

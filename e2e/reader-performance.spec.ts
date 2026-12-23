@@ -63,6 +63,8 @@ const FIRST_PARAGRAPH_BUDGET_MS = process.env.CI ? 2500 : FIRST_PARAGRAPH_GOAL_M
  * src/features/canva/registerCanvaTranslations.ts).
  * FOOTER-SEO-1 (22 Dec 2026): the work's credit under the chapter title and in the tab added 1.4 KB,
  * so the words only a shared link's visitor sees moved to sharedLink.json, loaded with those screens.
+ * SPEED-3 (23 Dec 2026): one language's text a visit, and lists without the files every page has
+ * (server/entry-preloads.ts), took it to 1,305 KB, the early list of files (/start-files.js) included.
  * DEPS (1 Dec 2026): the react-router security update (8.4.0 to 8.5.3, two high advisories) took
  * it to 1,305 KB. Robert raised the budget to 1,320 KB so the fix could merge, with a follow-up to
  * trim the reader and bring it back to 1,300 KB (decision card in the Builder thread, 1 Dec 2026).

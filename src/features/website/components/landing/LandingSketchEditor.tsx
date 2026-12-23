@@ -1,13 +1,13 @@
 /**
  * LandingSketchEditor: the story field of the home page's try-it editor, a small TipTap editor
  * with the chapter editor's formatting (Robert, 12 Dec 2026: the try-it editor gets every tool
- * on the canvas, board A02). It is loaded only when the Write band draws, so the home page's
- * first load stays the same size (scripts/check-bundle-size.ts).
+ * on the canvas, board A02). It is loaded only when the Write band is about to scroll into view
+ * (SPEED-2), so a visitor who reads the top of the home page never downloads the text editor.
  *
- * It tells the screen around it what it needs on every change: the editor itself (for the
- * toolbar), the word count, the pressed tools and whether it is empty (for the prompt).
+ * It tells the screen around it what it needs: the editor's controls once (for the toolbar and Join
+ * free), and on every change the word count, the pressed tools and whether it is empty (for the prompt).
  * Who uses it: LandingWriteSketch (lazy). What it calls: TipTap, sketchExtensions,
- * activeSketchTools, cleanPastedHtml and countSketchWords.
+ * activeSketchTools, sketchControls, cleanPastedHtml and countSketchWords.
  */
 import type { Editor } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/react';
@@ -15,8 +15,14 @@ import { useEffect, useState, type CSSProperties } from 'react';
 
 import { cleanPastedHtml } from '@/features/writing/lib/pasteCleaning';
 
-import { activeSketchTools, sketchExtensions, type SketchTool } from '../../lib/sketchEditor';
+import {
+  activeSketchTools,
+  sketchControls,
+  sketchExtensions,
+  type SketchControls,
+} from '../../lib/sketchEditor';
 import { PoemSwitch } from '../../lib/sketchLayoutCommands';
+import type { SketchTool } from '../../lib/sketchTools';
 import { countSketchWords } from '../../lib/sketchWords';
 
 /**
@@ -49,7 +55,8 @@ export interface LandingSketchEditorProps {
   isCentred: boolean;
   /** The text size picked with Aa, or undefined for the reading size. */
   sizeStyle: CSSProperties | undefined;
-  onReady: (editor: Editor) => void;
+  /** Hands the screen what the bar and Join free need, once the editor exists. */
+  onReady: (controls: SketchControls) => void;
   onChange: (snapshot: SketchSnapshot) => void;
 }
 
@@ -99,9 +106,9 @@ export function LandingSketchEditor(props: LandingSketchEditorProps) {
   useEffect(() => {
     poemSwitch.set(layout === 'poem');
   }, [poemSwitch, layout]);
-  // Step 1: hand the editor to the toolbar once it exists.
+  // Step 1: hand the editor's controls to the toolbar once it exists.
   useEffect(() => {
-    if (editor !== null) onReady(editor);
+    if (editor !== null) onReady(sketchControls(editor));
   }, [editor, onReady]);
   // Step 2: the field, with its prompt drawn behind it while it is empty, in the layout's look.
   const isEmpty = editor?.isEmpty ?? true;

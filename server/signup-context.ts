@@ -138,6 +138,49 @@ export async function makeSignupRegionToken(
   return `${signedPart}.${await hmacHex(signedPart, secret)}`;
 }
 
+/** What the sign-up context is worked out from. */
+export interface SignupContextOptions {
+  /** request.cf?.country (Cloudflare) or the local fake country. */
+  cloudflareCountry?: string;
+  /** request.cf?.regionCode, or the local fake region (REGION-1). */
+  cloudflareRegionCode?: string | null;
+  /** SIGNUP_CONTEXT_SECRET; without it no token is made. */
+  secret?: string;
+  /** The current time (passed in so tests are exact). */
+  now: Date;
+  /** The scrambled IP token the caller made (server/signup-ip.ts), or null. */
+  ipToken?: string | null;
+}
+
+/**
+ * Works out the country, the region and their signed tokens for one request.
+ * Who calls it: handleSignupContext() below, and server/start-data.ts, which sends the same answer
+ * along with a page (SPEED-2), so the two can never differ.
+ *
+ * @param request - the request
+ * @param options - Cloudflare's findings, the secret and the time
+ * @returns the context; the tokens are null without a secret
+ * Errors: none thrown; nothing is logged.
+ */
+export async function signupContextOf(
+  request: Request,
+  options: SignupContextOptions,
+): Promise<SignupContext> {
+  // Step 1: the country, and a token only when there is both a country and a secret.
+  const country = countryOfConnection(request, options.cloudflareCountry);
+  const secret = options.secret ?? '';
+  const issuedAt = Math.floor(options.now.getTime() / 1000);
+  const token =
+    country === null || secret === '' ? null : await makeSignupToken(country, issuedAt, secret);
+  // Step 2: the same for the province or state, in Canada and the US only (REGION-1).
+  const region = regionOfConnection(country, options.cloudflareRegionCode);
+  const regionToken =
+    country === null || region === null || secret === ''
+      ? null
+      : await makeSignupRegionToken({ country, region }, issuedAt, secret);
+  return { country, token, region, regionToken, ipToken: options.ipToken ?? null };
+}
+
 /**
  * Answers GET /api/signup-context.
  *
@@ -153,34 +196,10 @@ export async function makeSignupRegionToken(
  */
 export async function handleSignupContext(
   request: Request,
-  options: {
-    cloudflareCountry?: string;
-    cloudflareRegionCode?: string | null;
-    secret?: string;
-    now: Date;
-    ipToken?: string | null;
-  },
+  options: SignupContextOptions,
 ): Promise<Response> {
-  // Step 1: the country, and a token only when there is both a country and a secret.
-  const country = countryOfConnection(request, options.cloudflareCountry);
-  const secret = options.secret ?? '';
-  const issuedAt = Math.floor(options.now.getTime() / 1000);
-  const token =
-    country === null || secret === '' ? null : await makeSignupToken(country, issuedAt, secret);
-  // Step 2: the same for the province or state, in Canada and the US only (REGION-1).
-  const region = regionOfConnection(country, options.cloudflareRegionCode);
-  const regionToken =
-    country === null || region === null || secret === ''
-      ? null
-      : await makeSignupRegionToken({ country, region }, issuedAt, secret);
-  // Step 3: answer; a country is about this visitor right now, so nothing may cache it.
-  const body: SignupContext = {
-    country,
-    token,
-    region,
-    regionToken,
-    ipToken: options.ipToken ?? null,
-  };
+  // A country is about this visitor right now, so nothing may cache the answer.
+  const body = await signupContextOf(request, options);
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },

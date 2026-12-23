@@ -13,20 +13,20 @@
  *   bar keeps Bold, Italic, Heading and Undo and More shows the rest (LandingSketchToolbar).
  * - Aa steps the story field's text size through Medium, Large and Small.
  * - The title and the story take typing and the word count follows it.
- * The story field is a small TipTap editor loaded on its own (LandingSketchEditor), so the home
- * page's first load stays the same; until it arrives a grey field with the prompt holds its place.
+ * The story field is a small TipTap editor loaded on its own (LandingSketchEditor) once the band
+ * nears the screen (SPEED-2); until it arrives a field with the prompt holds its place.
  * Nothing is sent anywhere while the visitor types. Join free keeps the title, the formatted text
  * (as chapter Markdown) and the layout in this browser, the sign-up sends them, and the new
  * account finds them in Write as a draft with the same formatting (KEEPIT-1).
  * Who uses it: LandingStoryParts. What it calls: LandingSketchToolbar, LandingSketchEditor,
  * LandingSketchRows, sketchEditor and keepFormattedSketch.
  */
-import type { Editor } from '@tiptap/core';
-import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useRef, useState, type ComponentProps } from 'react';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { keepFormattedSketch, SKETCH_TITLE_LIMIT } from '@/lib/keptSketch';
+import { useIsNear } from '@/lib/use-is-near';
 
 import {
   sketchPlaceholderKeys,
@@ -35,13 +35,8 @@ import {
   type SketchKind,
   type SketchSize,
 } from '../../lib/sketchChoices';
-import { startPlaySpeech } from '../../lib/sketchLayoutCommands';
-import {
-  runSketchTool,
-  setSketchLink,
-  sketchMarkdown,
-  type SketchTool,
-} from '../../lib/sketchEditor';
+import type { SketchControls } from '../../lib/sketchEditor';
+import type { SketchTool } from '../../lib/sketchTools';
 
 import { useSketchTranslation } from '../../registerSketchTranslations';
 import type { SketchSnapshot } from './LandingSketchEditor';
@@ -52,6 +47,9 @@ import { LandingSketchToolbar } from './LandingSketchToolbar';
 const LandingSketchEditor = lazy(() =>
   import('./LandingSketchEditor').then((module) => ({ default: module.LandingSketchEditor })),
 );
+
+/** How near the screen the band must come before its editor downloads: about one screen. */
+const EDITOR_LOAD_MARGIN = '800px';
 
 /** The row open under the bar, if any. */
 type OpenRow = 'none' | 'link';
@@ -70,26 +68,46 @@ function LoadingField({ prompt }: { prompt: string }) {
 }
 
 /**
+ * The story field: the editor once the band is near the screen, and its place held until then.
+ *
+ * @param props.isNear - true once the editor's code may download
+ * @param props - the rest goes to the editor as it is
+ * @returns the field
+ */
+function SketchField({
+  isNear,
+  ...editorProps
+}: { isNear: boolean } & ComponentProps<typeof LandingSketchEditor>) {
+  const waiting = <LoadingField prompt={editorProps.placeholder} />;
+  if (!isNear) return waiting;
+  return (
+    <Suspense fallback={waiting}>
+      <LandingSketchEditor {...editorProps} />
+    </Suspense>
+  );
+}
+
+/**
  * The editor's state and what the bar's presses do.
  *
  * @returns the state and the handlers
  */
 function useSketchState() {
   const { t } = useSketchTranslation();
-  const editorRef = useRef<Editor | null>(null);
+  const controlsRef = useRef<SketchControls | null>(null);
   // A poem's Centre (board D15): only the look changes, so it lives here, not in the text.
   const [isCentred, setIsCentred] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [snapshot, setSnapshot] = useState<SketchSnapshot>(emptySnapshot);
   const [openRow, setOpenRow] = useState<OpenRow>('none');
-  const onReady = useCallback((editor: Editor) => {
-    editorRef.current = editor;
+  const onReady = useCallback((controls: SketchControls) => {
+    controlsRef.current = controls;
     setIsReady(true);
   }, []);
   /** Runs a tool; Link opens its row, Centre flips the poem's look, Character adds a name. */
   function onTool(tool: SketchTool) {
-    const editor = editorRef.current;
-    if (editor === null) return;
+    const controls = controlsRef.current;
+    if (controls === null) return;
     if (tool === 'link') {
       setOpenRow((open) => (open === 'link' ? 'none' : 'link'));
       return;
@@ -99,19 +117,21 @@ function useSketchState() {
       return;
     }
     if (tool === 'character') {
-      startPlaySpeech(editor, t('nameWord'));
+      controls.startSpeech(t('nameWord'));
       return;
     }
-    runSketchTool(editor, tool);
+    controls.runTool(tool);
   }
   /** Sets the link on the selected words; false when the address isn't allowed. */
   function onAddLink(address: string): boolean {
-    return editorRef.current !== null && setSketchLink(editorRef.current, address);
+    return controlsRef.current?.setLink(address) ?? false;
   }
   return {
-    editorRef,
+    controlsRef,
     isReady,
     isCentred,
+    // The bar's pressed tools: the editor's own, and Centre, which only the look knows.
+    pressed: isCentred ? [...snapshot.pressed, 'centre' as const] : snapshot.pressed,
     snapshot,
     setSnapshot,
     openRow,
@@ -165,23 +185,25 @@ export function LandingWriteSketch({ button }: { button: string }) {
   const [size, setSize] = useState<SketchSize>('medium');
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const sketch = useSketchState();
-  const prompt = t(sketchPlaceholderKeys[kind]);
+  // SPEED-2: the editor's code (about 130 KB) downloads only once the band nears the screen.
+  const band = useRef<HTMLDivElement>(null);
+  const isNear = useIsNear(band, EDITOR_LOAD_MARGIN);
   /** Keeps the sketch on the way to the sign-up; a visitor who never joins leaves nothing. */
   function keepIt() {
-    const editor = sketch.editorRef.current;
-    const body = editor === null ? '' : sketchMarkdown(editor.getJSON(), kind);
+    const body = sketch.controlsRef.current?.markdown(kind) ?? '';
     keepFormattedSketch({ title, body, layout: kind });
   }
   return (
-    <div className="flex min-w-0 flex-col overflow-hidden rounded-card border border-hairline bg-story-paper text-ink shadow-popover">
+    <div
+      ref={band}
+      className="flex min-w-0 flex-col overflow-hidden rounded-card border border-hairline bg-story-paper text-ink shadow-popover"
+    >
       <LandingSketchToolbar
         kind={kind}
         onKindChange={setKind}
         size={size}
         onSizeChange={setSize}
-        pressed={
-          sketch.isCentred ? [...sketch.snapshot.pressed, 'centre'] : sketch.snapshot.pressed
-        }
+        pressed={sketch.pressed}
         isReady={sketch.isReady}
         onTool={sketch.onTool}
         isMoreOpen={isMoreOpen}
@@ -202,17 +224,16 @@ export function LandingWriteSketch({ button }: { button: string }) {
           placeholder={t(sketchTitlePlaceholderKeys[kind])}
           className="w-full border-0 bg-transparent p-0 font-story type-h2 text-ink-heading placeholder:text-ink-muted"
         />
-        <Suspense fallback={<LoadingField prompt={prompt} />}>
-          <LandingSketchEditor
-            label={t('textLabel')}
-            placeholder={prompt}
-            layout={kind}
-            isCentred={sketch.isCentred}
-            sizeStyle={sketchSizeStyles[size]}
-            onReady={sketch.onReady}
-            onChange={sketch.setSnapshot}
-          />
-        </Suspense>
+        <SketchField
+          isNear={isNear}
+          label={t('textLabel')}
+          placeholder={t(sketchPlaceholderKeys[kind])}
+          layout={kind}
+          isCentred={sketch.isCentred}
+          sizeStyle={sketchSizeStyles[size]}
+          onReady={sketch.onReady}
+          onChange={sketch.setSnapshot}
+        />
       </div>
       <SketchFooter words={sketch.snapshot.words} button={button} onJoin={keepIt} />
     </div>

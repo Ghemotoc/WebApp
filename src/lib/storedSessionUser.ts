@@ -20,18 +20,34 @@ import { AUTH_SESSION_STORAGE_KEY } from './auth-session-key';
 type StoredSession = { user?: { id?: unknown }; refresh_token?: unknown };
 
 /**
- * Reads the stored text, or null when storage is missing (no browser) or blocked (some private
- * windows).
+ * Reads the stored text.
  *
- * @returns the stored session as text, or null
+ * @returns the stored session as text, null when none is stored, or undefined when storage is
+ *   missing (no browser) or blocked (some private windows), so nobody can tell
  */
-function storedSessionText(): string | null {
-  if (typeof window === 'undefined') return null;
+function storedSessionText(): string | null | undefined {
+  if (typeof window === 'undefined') return undefined;
   try {
     return window.localStorage.getItem(AUTH_SESSION_STORAGE_KEY);
   } catch {
-    return null;
+    return undefined;
   }
+}
+
+/** What a sign-in or error link from Supabase Auth brings in the address, after "?" or "#". */
+const signInLinkPattern = /[?#&](access_token|refresh_token|code|token_hash|error)=/;
+
+/**
+ * Says whether this visitor is surely signed out, without waiting for the Supabase library
+ * (SPEED-2; Robert, 22 Dec 2026: "The site is very slow"): no session is stored, and the address
+ * isn't a sign-in link that is about to bring one. Most first visits are like this, and the page
+ * can then ask for its stories and draw its Log in button at once.
+ *
+ * @returns true when nobody is signed in; false when somebody is, may be, or it can't be told
+ */
+export function isSurelySignedOut(): boolean {
+  if (storedSessionText() !== null) return false;
+  return !signInLinkPattern.test(`${window.location.search}${window.location.hash}`);
 }
 
 /**
@@ -43,7 +59,7 @@ function storedSessionText(): string | null {
 export function storedSessionUserId(): string | null {
   // Step 1: the stored session, if there is one.
   const storedText = storedSessionText();
-  if (storedText === null) return null;
+  if (storedText === null || storedText === undefined) return null;
   // Step 2: only a session Supabase can renew counts; anything else waits for Supabase's answer.
   try {
     const stored = JSON.parse(storedText) as StoredSession;

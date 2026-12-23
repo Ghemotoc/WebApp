@@ -63,23 +63,35 @@ function startApp(startingLanguage: SupportedLanguage): void {
   );
 }
 
+/**
+ * Loads one language's text, then draws the app in it.
+ *
+ * @param language - the language to start in
+ * @returns once the app is drawn
+ * Errors: rejects when the text could not download; nothing is drawn then.
+ */
+async function loadAndStart(language: SupportedLanguage): Promise<void> {
+  await loadInterfaceLanguage(language);
+  startApp(language);
+}
+
 // Step 3: start in the visitor's language (LANG-3; src/lib/language-preference.ts): the choice saved
 // in this browser, else the language the address names ("/ro/help"), else the browser's own
-// language when it is English or Romanian, else English. Romanian is bundled, so it starts at once,
-// with no await: a top-level await here held up the whole first screen, even when nothing had to
-// download (e2e/reader-performance.spec.ts went from about 1.6 to 2.5 seconds). English downloads
-// first (the reader speed fix, 21 Nov 2026), so the first screen is never half one language; if
-// that download fails, the app starts in Romanian rather than show nothing, and the language menu
-// can try again.
+// language when it is English or Romanian, else English. Only that language's text downloads
+// (SPEED-3), and /start-files.js asked for it while this file was still on its way (SPEED-2), so the
+// first screen hardly waits and is never half one language. No top-level await here: it held up the
+// whole first screen (e2e/reader-performance.spec.ts, 21 Nov 2026).
 const firstLanguage = startingLanguageOf(window.location.pathname, navigator.languages);
-if (firstLanguage === 'ro') {
-  startApp('ro');
-} else {
-  loadInterfaceLanguage(firstLanguage).then(
-    () => startApp(firstLanguage),
-    (error: unknown) => {
-      console.error('The English text could not load, so the app starts in Romanian.', error);
-      startApp('ro');
-    },
-  );
-}
+loadAndStart(firstLanguage)
+  .catch((error: unknown) => {
+    // The other language is better than no page at all; the language menu can try again.
+    const otherLanguage = firstLanguage === 'ro' ? 'en' : 'ro';
+    console.error(`The ${firstLanguage} text could not load; trying ${otherLanguage}.`, error);
+    return loadAndStart(otherLanguage);
+  })
+  .catch((error: unknown) => {
+    // Neither came, so the connection is most likely gone. The page's own words, which the server
+    // wrote into it, stay on screen; the page starts again once the connection is back.
+    console.error('No interface text could load, so the app waits for a connection.', error);
+    window.addEventListener('online', () => window.location.reload(), { once: true });
+  });

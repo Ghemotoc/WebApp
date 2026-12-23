@@ -11,8 +11,11 @@
  * without pictures, cards or footnotes, which need an account. What it holds turns into chapter
  * Markdown with the chapter editor's own converter, so the draft kept at sign-up (KEEPIT-1)
  * opens in Write with the same formatting.
- * Who uses it: LandingSketchEditor (the extensions) and LandingWriteSketch (the tools and the
- * Markdown). What it calls: StarterKit, editorDocumentToMarkdown, playSpeechLine.
+ * This file brings TipTap with it (about 120 KB), so only code that loads with the story field may
+ * import it (SPEED-2): LandingSketchEditor, which hands the screen its controls. The bar's lists of
+ * tools are in sketchTools.ts, which carries nothing.
+ * Who uses it: LandingSketchEditor. What it calls: StarterKit, editorDocumentToMarkdown,
+ * playSpeechLine.
  */
 import type { Editor, JSONContent } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
@@ -25,68 +28,10 @@ import {
   breakSketchStanza,
   PoemSwitch,
   sketchPoemLines,
+  startPlaySpeech,
   togglePlayDirection,
 } from './sketchLayoutCommands';
-
-/** Every tool the bar can show; each layout shows its own set (sketchToolsByLayout). */
-export const sketchTools = [
-  'bold',
-  'italic',
-  'heading',
-  'quote',
-  'list',
-  'sceneBreak',
-  'poemTitle',
-  'stanzaBreak',
-  'centre',
-  'act',
-  'scene',
-  'character',
-  'direction',
-  'link',
-  'undo',
-] as const;
-export type SketchTool = (typeof sketchTools)[number];
-
-/**
- * The bar for each layout, as the chapter editor's bar changes with it (Robert, 13 Dec 2026):
- * prose keeps board A02's tools; a poem has Poem title, Stanza break and Centre (board D15); a
- * play has Act, Scene, Character and Direction (board D14), drawn as words like the chapter
- * editor's play buttons.
- */
-export const sketchToolsByLayout: Record<SketchLayout, readonly SketchTool[]> = {
-  prose: ['bold', 'italic', 'heading', 'quote', 'list', 'sceneBreak', 'link', 'undo'],
-  poem: ['bold', 'italic', 'poemTitle', 'stanzaBreak', 'centre', 'link', 'undo'],
-  play: ['bold', 'italic', 'act', 'scene', 'character', 'direction', 'undo'],
-};
-
-/** The play's tools, which show as words rather than icons. */
-export const wordSketchTools: readonly SketchTool[] = ['act', 'scene', 'character', 'direction'];
-
-/** The tools a phone keeps in the bar; the rest wait behind More (board A02 at 390 px). */
-export const phoneSketchTools: readonly SketchTool[] = [
-  'bold',
-  'italic',
-  'heading',
-  'poemTitle',
-  'stanzaBreak',
-  'character',
-  'undo',
-];
-
-/** The tools that show as pressed while the caret sits in their formatting. */
-export const pressableSketchTools: readonly SketchTool[] = [
-  'bold',
-  'italic',
-  'heading',
-  'quote',
-  'list',
-  'poemTitle',
-  'centre',
-  'act',
-  'scene',
-  'link',
-];
+import { pressableSketchTools, type SketchTool } from './sketchTools';
 
 /**
  * The editor's extensions: the chapter editor's formatting, nothing that needs an account.
@@ -251,4 +196,32 @@ export function sketchMarkdown(document: JSONContent, layout: SketchLayout): str
   const blocks = document.content ?? [];
   const shaped = layout === 'play' ? blocks.map(asPlaySpeech) : blocks;
   return editorDocumentToMarkdown({ ...document, content: shaped } as EditorNode).trim();
+}
+
+/** What the screen around the story field can do with it, without loading TipTap itself. */
+export interface SketchControls {
+  /** Runs one tool; false when the screen runs it (Link, Centre, Character). */
+  runTool: (tool: SketchTool) => boolean;
+  /** Starts a play's speech with the word for "Name". */
+  startSpeech: (nameWord: string) => void;
+  /** Links the selected words; false when the address isn't allowed. */
+  setLink: (address: string) => boolean;
+  /** The text as chapter Markdown. */
+  markdown: (layout: SketchLayout) => string;
+}
+
+/**
+ * The controls for one editor (SPEED-2: they travel with the editor, so the home page downloads
+ * TipTap only for a visitor who reaches the try-it editor).
+ *
+ * @param editor - the try-it editor
+ * @returns what the screen may ask of it
+ */
+export function sketchControls(editor: Editor): SketchControls {
+  return {
+    runTool: (tool) => runSketchTool(editor, tool),
+    startSpeech: (nameWord) => startPlaySpeech(editor, nameWord),
+    setLink: (address) => setSketchLink(editor, address),
+    markdown: (layout) => sketchMarkdown(editor.getJSON(), layout),
+  };
 }

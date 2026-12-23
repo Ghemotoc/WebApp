@@ -185,6 +185,11 @@ export interface DatabaseSettings {
   anonKey: string;
   /** Ends every read of one page together, so a slow database never holds it (page-read.ts). */
   giveUp?: AbortSignal;
+  /**
+   * The fetch to read with, when the page's own reads are shared with the answers sent along with
+   * it (server/start-data.ts, SPEED-2); the ordinary fetch when left out.
+   */
+  fetch?: typeof fetch;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */

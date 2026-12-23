@@ -126,6 +126,7 @@ import { pictureChecker } from './picture-check/index.ts';
 import { overridesFromDatabase } from './send-email.ts';
 import { handleSupportEmails, handleSupportInbound } from './support-emails.ts';
 import { handleSignupContext } from './signup-context.ts';
+import { startDataFor, type StartDataRun } from './start-data.ts';
 import { makeSignupIpToken } from './signup-ip.ts';
 import {
   fetchFromHaveIBeenPwned,
@@ -204,6 +205,34 @@ function earlyAnswer(
 }
 
 /**
+ * startDataFor() with the local settings: the first screen's answers for one page (SPEED-2).
+ *
+ * @param request - the page's request (tests may name a country and a region in its headers)
+ * @param environment - the local Supabase address and public key
+ * @returns the same as startDataFor()
+ */
+function localStartData(request: Request, environment: Record<string, string>): StartDataRun {
+  return startDataFor(request, {
+    supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+    anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+    cloudflareCountry: localCountryOf(request),
+    cloudflareRegionCode: request.headers.get('X-Fake-Region'),
+    signingSecret: process.env.SIGNUP_CONTEXT_SECRET,
+    scrambleSecret: process.env.IP_SCRAMBLE_SECRET,
+  });
+}
+
+/**
+ * The visitor's country locally: the tests' header, LOCAL_FAKE_COUNTRY, or Romania.
+ *
+ * @param request - the incoming request
+ * @returns the country code Cloudflare would name
+ */
+function localCountryOf(request: Request): string {
+  return request.headers.get('X-Fake-Country') ?? process.env.LOCAL_FAKE_COUNTRY ?? 'RO';
+}
+
+/**
  * The handler for a shared story or chapter address, a landing page at /c/<name> (part
  * CONTESTS-13a2c), or the home page or a help page (S1-E11-37), with the local Supabase as the
  * database.
@@ -213,26 +242,26 @@ function earlyAnswer(
  * @returns the function that answers GET /s/…
  */
 function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<string, string>) {
-  const settings = {
-    supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
-    anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
-  };
   // SEO-META-1: staff's own search words go over every page's automatic ones, as on Cloudflare
   // (server/page-search-override.ts reads only for the addresses that take them). The joining
   // pages' words are English, so staff's English words are the ones used there.
   return (request: Request) => {
     const pathname = new URL(request.url).pathname;
     const pageLanguage = parseJoinAddress(pathname) !== null ? 'en' : undefined;
-    return withPageSearchOverride(request, settings, pageAnswer(request), pageLanguage);
+    // SPEED-2: the first screen's reads start now and go out with the page, as on Cloudflare.
+    const { settings, intoPage } = localStartData(request, environment);
+    const answer = pageAnswer(request, settings);
+    return intoPage(withPageSearchOverride(request, settings, answer, pageLanguage));
   };
 
   /**
    * The page's answer from its own head handler, before staff's search words.
    *
    * @param request - the incoming GET request
+   * @param settings - the local Supabase, with the page's shared reads
    * @returns the answer
    */
-  function pageAnswer(request: Request): Promise<Response> {
+  function pageAnswer(request: Request, settings: DatabaseSettings): Promise<Response> {
     const fetchIndexHtml = async () =>
       new Response(await readIndexHtml(new URL(request.url).pathname), {
         headers: { 'Content-Type': 'text/html' },
@@ -247,8 +276,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
         fetchIndexHtml,
         findHead: (address, place) => fetchWebsiteHead(settings, address, place),
         findMarkets: () => fetchWebsiteMarkets(settings),
-        cloudflareCountry:
-          request.headers.get('X-Fake-Country') ?? process.env.LOCAL_FAKE_COUNTRY ?? 'RO',
+        cloudflareCountry: localCountryOf(request),
       });
     }
     // Read, Together and Contact (from the locale files), category and tag pages and legal
