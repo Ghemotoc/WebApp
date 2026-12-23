@@ -134,13 +134,14 @@ select is(public.restore_chapter_version('64200000-0000-4000-a000-000000000002',
   'no_boxes', 'nor is one with the boxes of a guide');
 select is((select draft_body || '/' || (draft_layout_fields #>> '{ingredients,0,item}') from public.chapters where code = 'boxes001'),
   'Boxes: fasole./Fasole', 'and the draft stays as it is');
-select public.set_chapter_layout('boxes001', 'prose');
+-- The words "layout: " keep the answer "ok" from being read as a test of its own.
+select 'layout: ' || public.set_chapter_layout('boxes001', 'prose');
 select is(public.restore_chapter_version('64200000-0000-4000-a000-000000000001', pg_temp.draft_version('boxes001')) ->> 'status',
   'saved', 'in a written chapter its words come back as before');
 select is((select count(*)::integer from public.chapter_revisions
            where body = 'Boxes: fasole.' and reason = 'autosave' and layout_fields is null), 1,
   'a written chapter''s version keeps no boxes');
-select public.set_chapter_layout('boxes001', 'recipe');
+select 'layout: ' || public.set_chapter_layout('boxes001', 'recipe');
 
 /* ---------- 6. A photo deleted since then ---------- */
 
