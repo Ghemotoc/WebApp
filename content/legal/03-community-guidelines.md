@@ -1,6 +1,6 @@
 # Community guidelines
 
-**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -23,22 +23,22 @@ They apply everywhere: stories, chapters, comments, forums, spaces, profiles, us
 **In short**
 
 - Stories may explore violence, cruelty, grief, abuse and crime.
-- A story can’t sexualise children, teach real harm or target real people.
+- A story can’t sexualize children, teach real harm or target real people.
 
 **Full text**
 
 Characters can hate, and narrators can do terrible things. A poem can be about despair and offer no comfort. All of this is welcome here when you rate and label it honestly.
 
-Political ideas of every kind are welcome too. You can discuss them, criticise them or show them in a story, including through characters who believe them. The same rule applies to every side. You can’t use a story, a poem or a post to spread hate or push people towards it.
+Political ideas of every kind are welcome too. You can discuss them, criticize them or show them in a story, including through characters who believe them. The same rule applies to every side. You can’t use a story, a poem or a post to spread hate or push people toward it.
 
 We ask one question of dark content. Is it there to tell a story, or to harm? Content is not allowed, whatever its rating, when it:
 
-- sexualises anyone under 18, in any way (section 3);
+- sexualizes anyone under 18, in any way (section 3);
 - gives real, usable instructions for serious harm. Examples are making weapons or explosives, suicide or self-harm methods, or hiding abuse;
 - praises or recruits for terrorist or violent extremist groups or real attacks;
 - promotes extremism for its own sake, from any side;
 - encourages hatred, discrimination or violence against people for who they are, hate crimes included;
-- attacks, threatens or sexualises a real person, or shares their private information;
+- attacks, threatens or sexualizes a real person, or shares their private information;
 - exists only to shock or degrade, with no story around it.
 
 ## 2. Be kind to people
@@ -72,7 +72,7 @@ Not allowed:
 
 ghemotoc has young readers and writers as well as adults. Keeping young people safe comes first. We never allow the things below, and we report them to the authorities where the law says so:
 
-- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people. Characters aged 16 or 17 can have relationships, feelings and kisses. The story can say that something happened between them. But no story may describe sexual activity involving anyone under 18 in an explicit or eroticised way. Rate a story Young Adult or Adult if it is about abuse or coercion, or says something sexual happened. Add a content note too.
+- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people. Characters aged 16 or 17 can have relationships, feelings and kisses. The story can say that something happened between them. But no story may describe a sexual act involving anyone under 18, not even in a mild way. No story may show anyone under 18 in an erotic way. This applies to stories about abuse too: say that it happened, but don’t describe the act. Rate a story Young Adult or Adult if it is about abuse or coercion, or says something sexual happened. Add a content note too.
 - Grooming: an adult trying to build a private relationship with someone under 18. For example, the adult asks for pictures, personal details or secrecy, or asks them to move to another app.
 - Sharing or threatening to share anyone’s intimate images.
 - Real threats to hurt someone, or plans to.
@@ -83,13 +83,13 @@ Private information. Don’t share anyone’s address, phone number, email, scho
 
 Messages. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on. Nobody on ghemotoc can see how old you are.
 
-Spaces. Spaces made by under-16s are only for under-16s. Spaces made by people 16 or over are only for people 16 or over. Class spaces are by invitation, with the teacher and pupils together.
+Spaces. Spaces made by under-16s are only for under-16s. Spaces made by people 16 or over are only for people 16 or over. Class spaces are by invitation, with the teacher and students together.
 
 Self-harm and suicide. Stories can explore them with care and the right rating. Nothing may encourage them or show how. If someone tells you they’re in danger, report it and we’ll help. If it’s urgent, call your local emergency number (112 across the EU).
 
 Scams and illegal goods. Don’t try to get money, passwords or personal details from people. Don’t sell or promote anything illegal, such as drugs or weapons.
 
-## 4. Your own work, honestly labelled
+## 4. Your own work, honestly labeled
 
 **In short**
 
@@ -107,7 +107,7 @@ Real-person fiction about public figures is allowed when clearly marked as ficti
 
 AI. Say whether AI helped: “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”.
 
-Ratings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours.
+Ratings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours. On the site you see four ratings. All ages and 13+ belong to Everyone, 16+ is Young Adult and 18+ is Adult.
 
 - **Everyone.** Who can read it: anyone old enough to join, and fine for class. Can include: mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.
 - **Young Adult.** Who can read and publish it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.
@@ -147,14 +147,14 @@ If you think someone broke the rules, report it. Don’t name them, shame them o
 
 **In short**
 
-- Breaking the rules can close an account straight away, without a warning.
+- Breaking the rules can close an account right away, without a warning.
 - Breaking the law or the safety rules always does.
-- For everything else we usually warn first, and after three strikes the account closes.
+- For everything else we usually warn first. After three strikes, the next breach closes the account.
 - We always tell you why, and you can appeal.
 
 **Full text**
 
-Closed at once. These close the account straight away, with no warning:
+Closed at once. These close the account right away, with no warning:
 
 - sexual content involving a child, or grooming;
 - terrorist content;
@@ -166,6 +166,8 @@ Closed at once. These close the account straight away, with no warning:
 - using someone else’s account or identity;
 - buying or selling accounts.
 
+If we must check something first, for example a translation, we suspend the account until we have checked it.
+
 We may tell the police.
 
 Warnings first. For the rest of these guidelines we first try to understand what happened. We look at how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing.
@@ -175,7 +177,7 @@ If it breaks the rules, we may add a label or a note, raise the rating or limit 
 1. First strike: a warning, and we explain what to change.
 1. Second strike: a warning and a limit for 7 days, for example no comments or messages.
 1. Third strike: a warning and a suspension for 30 days. You can still sign in, read, appeal and download your data, but can’t post, comment or message.
-1. After three strikes, the next breach closes the account. You may not open another one.
+1. After three strikes, the next breach closes the account. You may not open another one while the ban lasts. Section 15 of the Terms says how long.
 
 A serious breach can skip steps.
 
@@ -183,6 +185,11 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 
 ## Drafting notes for the lawyer
 
+- Version 1.1, minors in fiction (Laura, 23 December 2026, on Grace's question): "explicit or eroticized" could be read as allowing a mild scene, which the first sentence of the rule bans. The act is now never described. What Robert allowed on 17 October 2026 stays: abuse as a theme, relationships and kisses at 16 and 17, and saying that something happened.
+- Version 1.1, strikes (Laura, 23 December 2026): the short line now matches the full rule: after three strikes, the next breach closes the account.
+- Version 1.1, section 4 (Laura, 23 December 2026): the site shows the ratings All ages, 13+, 16+ and 18+, so this page now says which name belongs to which. Take the two sentences out when the site shows Everyone, Young Adult and Adult.
+- American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
+- Version 1.1 (23 December 2026, decided by Laura, LEGAL, under Robert's words of 06:52 UTC: "Whatever she thinks is right, she should set it live"): the ban now has an end, set in section 15 of the Terms. It goes live together with Terms 1.1, Privacy notice 1.4 and the feature.
 - Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) keeps every rule in version 0.3 and adds a values opening, a test for dark themes in fiction, what each rating allows, real-person fiction, AI-made content, platform manipulation, reporter anonymity and a step-by-step enforcement ladder. Ratings use the names Everyone, Young Adult and Adult (Robert, 3 Dec 2026); the age rules behind them don't change. The ratings are a list, not a table, because the Legal centre shows no tables.

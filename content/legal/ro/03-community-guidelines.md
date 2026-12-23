@@ -1,20 +1,20 @@
 # Regulile comunității
 
-**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
 - Scrie liber și poartă-te cu grijă cu oamenii.
 - O poveste poate arăta orice are nevoie o poveste bună. Nu poate fi folosită ca să facă rău unor oameni reali.
 - Păstrează-i pe toți în siguranță, mai ales pe cei sub 18 ani.
-- Publică ce ai scris tu, clasifică cinstit și marchează fan fiction-ul, parodia și ajutorul de la IA.
+- Publică ce ai scris tu, clasifică cinstit și marchează fan fiction-ul, parodia și ajutorul de la AI.
 - Raportează ce e în neregulă. Un om citește fiecare raportare.
 
 ## De ce avem reguli
 
 ghemotoc este un loc în care să scrii, iar poveștile întunecate, ciudate și dureroase sunt și ele binevenite. Oamenii publică și spun ce cred doar când se simt în siguranță. De aceea, aceste reguli le dau poveștilor tale multă libertate și îți cer să te porți cu grijă cu ceilalți.
 
-Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profiluri, nume de utilizator, imagini și mesaje private. Se aplică la fel pentru ce ai făcut tu și pentru ce e făcut cu IA. Se aplică și conturilor echipei.
+Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profiluri, nume de utilizator, imagini și mesaje private. Se aplică la fel pentru ce ai făcut tu și pentru ce e făcut cu AI. Se aplică și conturilor echipei.
 
 ## 1. Ficțiunea e liberă, oamenii sunt reali
 
@@ -70,7 +70,7 @@ Nu sunt permise:
 
 Pe ghemotoc sunt cititori și scriitori tineri, alături de adulți. Siguranța tinerilor vine pe primul loc. Nu permitem niciodată lucrurile de mai jos și le raportăm autorităților acolo unde legea o cere:
 
-- Conținutul sexual cu cineva sub 18 ani, real sau inventat, în cuvinte sau imagini. Poveștile pot vorbi despre abuz și constrângere și despre ce le fac acestea oamenilor. Personajele de 16 sau 17 ani pot avea relații, sentimente și săruturi. Povestea poate spune că între ele s-a întâmplat ceva. Dar nicio poveste nu poate descrie explicit sau erotizat o activitate sexuală cu cineva sub 18 ani. Clasifică povestea Young Adult sau Adulți dacă e despre abuz sau constrângere ori dacă spune că s-a întâmplat ceva sexual. Adaugă și o notă despre conținut.
+- Conținutul sexual cu cineva sub 18 ani, real sau inventat, în cuvinte sau imagini. Poveștile pot vorbi despre abuz și constrângere și despre ce le fac acestea oamenilor. Personajele de 16 sau 17 ani pot avea relații, sentimente și săruturi. Povestea poate spune că între ele s-a întâmplat ceva. Dar nicio poveste nu poate descrie un act sexual cu cineva sub 18 ani, nici măcar în termeni blânzi. Nicio poveste nu poate arăta pe cineva sub 18 ani într-un mod erotic. Asta e valabil și pentru poveștile despre abuz: spune că s-a întâmplat, dar nu descrie actul. Clasifică povestea Young Adult sau Adulți dacă e despre abuz sau constrângere ori dacă spune că s-a întâmplat ceva sexual. Adaugă și o notă despre conținut.
 - Grooming-ul: un adult care încearcă să construiască o relație privată cu cineva sub 18 ani. De exemplu, adultul îi cere poze, date personale sau să păstreze secrete ori îi cere să treacă pe altă aplicație.
 - Distribuirea imaginilor intime ale cuiva sau amenințarea că le distribui.
 - Amenințările reale că rănești pe cineva sau planurile de a o face.
@@ -97,15 +97,15 @@ Autovătămarea și sinuciderea. Poveștile le pot explora cu grijă și cu clas
 
 **Text complet**
 
-Publică ce ai scris tu. Nu copia textele sau imaginile altora ca să le dai drept ale tale. Citatele scurte sunt în regulă dacă numești autorul și sursa. Dacă o poveste copiază o operă publicată, cititorii o pot raporta ca „Copiat dintr-o operă publicată”. Dacă se confirmă, adăugăm o notă sau ștergem povestea.
+Publică ce ai scris tu. Nu copia textele sau imaginile altora ca să le dai drept ale tale. Citatele scurte sunt în regulă dacă numești autorul și sursa. Dacă o poveste copiază o operă publicată, cititorii o pot raporta ca „Copiat dintr-o lucrare publicată”. Dacă se confirmă, adăugăm o notă sau ștergem povestea.
 
 Fan fiction-ul și parodia sunt binevenite când sunt scrise de tine, nu sunt vândute și nu copiază pasaje lungi din original. Marchează-le și nu pretinde că sunt oficiale.
 
 Ficțiunea despre persoane publice reale e permisă când e marcată clar ca ficțiune. Nu poate fi niciodată sexuală, nu poate dezvălui informații private și nu poate ținti persoane private.
 
-IA. Spune dacă te-a ajutat IA: „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”.
+AI. Spune dacă te-a ajutat AI: „Fără AI”, „AI pentru idei sau schiță” sau „Scrisă parțial cu AI”.
 
-Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta.
+Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta. Pe site vezi patru clasificări. Toate vârstele și 13+ intră la Pentru toți, 16+ este Young Adult și 18+ este Adulți.
 
 - **Pentru toți.** Cine o poate citi: oricine are vârsta de înscriere; potrivită pentru clasă. Poate include: violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.
 - **Young Adult.** Cine o poate citi și publica: 16 ani și peste. Poate include: înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.
@@ -147,7 +147,7 @@ Dacă crezi că cineva a încălcat regulile, raportează. Nu îl numi public, n
 
 - Încălcarea regulilor poate închide un cont imediat, fără avertisment.
 - Încălcarea legii sau a regulilor de siguranță îl închide mereu.
-- Pentru restul, de obicei avertizăm întâi, iar după trei avertismente contul se închide.
+- Pentru restul, de obicei avertizăm întâi. După trei avertismente, următoarea încălcare închide contul.
 - Îți spunem mereu de ce și poți contesta.
 
 **Text complet**
@@ -164,6 +164,8 @@ Dacă crezi că cineva a încălcat regulile, raportează. Nu îl numi public, n
 - folosirea contului sau a identității altcuiva;
 - cumpărarea sau vânzarea de conturi.
 
+Dacă trebuie să verificăm întâi ceva, de exemplu o traducere, suspendăm contul până terminăm verificarea.
+
 Putem anunța poliția.
 
 Întâi avertismente. Pentru restul acestor reguli încercăm întâi să înțelegem ce s-a întâmplat. Ne uităm cât de grav e, dacă s-a mai întâmplat, ce rău a făcut și dacă pare intenționat. Dacă conținutul e în regulă, nu facem nimic.
@@ -173,7 +175,7 @@ Dacă încalcă regulile, putem adăuga o etichetă sau o notă, putem ridica cl
 1. Primul avertisment: îți explicăm ce să schimbi.
 1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
 1. Al treilea avertisment: și o suspendare de 30 de zile. Te poți conecta, poți citi, contesta și descărca datele, dar nu poți publica, comenta sau trimite mesaje.
-1. După trei avertismente, următoarea încălcare închide contul. Nu poți deschide altul.
+1. După trei avertismente, următoarea încălcare închide contul. Nu poți deschide altul cât timp durează interdicția. Secțiunea 15 din Termeni spune cât.
 
 O încălcare gravă poate sări peste pași.
 

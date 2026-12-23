@@ -1,6 +1,6 @@
 # Contact and company details
 
-**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.2, 23 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -45,7 +45,7 @@ Languages: Romanian and English.
 
 This is our single point of contact for authorities under the Digital Services Act (Regulation (EU) 2022/2065, article 11). It is for the authorities of EU countries (Member States), the European Commission and the European Board for Digital Services.
 
-Email: [authorities email]. You can also use our report form and choose “I’m a competent authority”.
+Email: [authorities email]. You can also use our report form and choose “Removal order from an authority” to send a removal order.
 
 You can send two kinds of orders to the same address:
 
@@ -136,6 +136,7 @@ No company runs ghemotoc today. If one takes over later, we will tell you before
 ## Drafting notes for the lawyer
 
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
+- Version 1.2 (Laura, 23 December 2026): the page names the option as the report form does, "Removal order from an authority". The form never had "I'm a competent authority".
 - Version 1.1 (approved by Robert on 23 December 2026 at 06:42 UTC): Swedish added for authorities and removal orders only (DSA art. 11(3): a language of the Member State of main establishment; Robert runs ghemotoc from Sweden). Members are still answered in Romanian and English.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Points of contact must be easily accessible and kept up to date (DSA art. 11(2), 12(2)); the app needs the same page one tap from Settings (S1-E14-02).
