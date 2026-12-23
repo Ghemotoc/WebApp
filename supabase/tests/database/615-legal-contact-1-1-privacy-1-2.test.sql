@@ -1,6 +1,7 @@
 -- Database test for Contact and company details 1.1, Privacy notice 1.2 and the Help page
 -- "Writers' rights" (stories S1-E14-11, S1-E14-14 and S1-E14-15).
--- Covers: both documents are current in English and Romanian and nobody accepts again; the notice
+-- Covers: Contact 1.1 is current and Privacy 1.2 is kept (1.3 followed, test 658), in English and
+-- Romanian, and nobody accepts again; the notice
 -- names each new use of data before it starts; authorities may write in Swedish; and Help says what
 -- stays when an account is deleted and that nobody trains AI with the work.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
@@ -11,17 +12,18 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(8);
 
--- Step 1: the newest version of each document, in both languages.
+-- Step 1: both versions are there in both languages, and Contact 1.1 is the newest Contact.
 select results_eq(
   $$ select documents.slug || ' ' || versions.language || ' ' || versions.version_label
      from public.legal_document_versions as versions
      join public.legal_documents as documents on documents.id = versions.document_id
-     where documents.slug in ('contact', 'privacy') and versions.published_at = (
-       select max(newer.published_at) from public.legal_document_versions as newer
-       where newer.document_id = versions.document_id)
+     where (documents.slug, versions.version_label) = ('privacy', '1.2')
+       or (documents.slug = 'contact' and versions.published_at = (
+         select max(newer.published_at) from public.legal_document_versions as newer
+         where newer.document_id = versions.document_id))
      order by documents.slug, versions.language $$,
   array['contact en 1.1', 'contact ro 1.1', 'privacy en 1.2', 'privacy ro 1.2'],
-  'Contact 1.1 and Privacy notice 1.2 are current in English and Romanian');
+  'Contact 1.1 is current and Privacy notice 1.2 is kept, in English and Romanian');
 
 -- Step 2: neither is an important change.
 select is(

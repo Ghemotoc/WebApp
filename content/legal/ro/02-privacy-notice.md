@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.2, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.3, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -53,6 +53,7 @@ Ce ne dai tu:
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
 - Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.
 - Ce faci: aprecieri, urmăriri, biblioteca ta și unde ai ajuns într-o poveste, plus voturile negative private (doar echipa noastră le poate vedea). Citirile sunt numărate pe zi, ca totaluri, nu ca o listă cu cine ce a citit. Există o singură excepție. Într-o clasă care folosește puncte, notăm ce capitole ale colegilor ai deschis, pentru că poți da puncte doar unui capitol pe care l-ai deschis. Profesorul și colegii nu văd această notă.
+- Zilele tale de scris: câte cuvinte adaugi în capitolele tale în fiecare zi. Păstrăm doar numărul, niciodată cuvintele. Niciun alt membru nu îl poate vedea.
 - Când ne contactezi: mesajele către suport, raportările pe care le faci, contestațiile și cererile despre date.
 - Înainte să te înscrii, dacă ne ceri să-ți spunem când deschidem în țara ta: adresa de email, țara ta și limba paginii. Citim țara din conexiunea ta.
 - Insigna de Profesor, dacă o ceri: adresa de email a școlii sau dovada pe care o trimiți. Ștergem dovada după ce am verificat-o.
@@ -190,9 +191,12 @@ Numărarea a ce funcționează. Numărăm aceste lucruri ca totaluri, fără coo
 - operele și capitolele publicate și comentariile;
 - citirile și capitolele terminate;
 - înscrierile, membrii activi și cititorii care revin;
+- scriitorii care adaugă cuvinte în capitolele lor și câte cuvinte adaugă împreună;
 - minutele petrecute în aplicație și citind.
 
-Pentru asta păstrăm o singură dată pentru fiecare membru: ultima zi în care ai folosit aplicația. Fiecare zi nouă o înlocuiește pe cea veche, așa că nu avem niciodată o listă a zilelor sau a paginilor. Ștergem data la 35 de zile după ultima ta vizită.
+Ca să numărăm membrii activi, păstrăm o singură dată pentru fiecare membru: ultima zi în care ai folosit aplicația. Fiecare zi nouă o înlocuiește pe cea veche, așa că data nu devine niciodată o listă a zilelor sau a paginilor. Ștergem data la 35 de zile după ultima ta vizită.
+
+Ca să numărăm scriitorii și cuvintele, folosim zilele de scris ale tuturor membrilor. Păstrăm doar totalurile, iar totalurile nu arată niciodată cine a scris. Putem arăta totalurile unei luni pe paginile noastre, dar numai dacă în luna aceea au scris cel puțin cinci membri.
 
 Numărăm și câți membri are fiecare țară. Putem arăta acest total pe paginile noastre, doar pentru țările cu cel puțin cinci membri. Totalul include membri de toate vârstele și nu arată niciodată numele sau vârsta cuiva.
 
@@ -218,6 +222,8 @@ Ca să primești poveștile înapoi, deschide un cont nou cu aceeași adresă de
 Sugestii din lectură. Când termini o poveste, ea poate conta pentru „Povești asemănătoare”. Lista arată povești pe care le-au terminat cel puțin 5 dintre aceiași cititori. Folosește totaluri fără nume. Descoperă arată și „Pentru că ai citit”, pornind de la poveștile pe care le-ai terminat. Opțiunea este pornită pentru adulți și oprită pentru cei sub 18 ani. O poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim. Pentru membrii sub 18 ani, este alegerea lor de a o porni.
 
 Fusul tău orar și zilele tale de citit. Folosim fusul tău orar pentru orele de liniște, memento-uri, orele din emailurile tale și graficul tău de citit. Nu îl folosim pentru nimic altceva. Dacă nu îl știm, folosim fusul orar principal al țării tale. Dacă ne ceri să-ți numărăm zilele de citit, cu sau fără serie, păstrăm și minutele în care citești în fiecare zi, ținta ta zilnică și ora pentru memento. Niciun alt membru nu le poate vedea. Temei legal: contractul cu tine. Pentru orele de liniște care îi protejează pe membrii sub 18 ani, este interesul nostru legitim de a-i lăsa să se odihnească noaptea.
+
+Zilele tale de scris. Îți arătăm zilele în care ai scris și cât ai înaintat în luna ta de scris. Temei legal: contractul cu tine.
 
 Scriu acum. Avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină dacă:
 
@@ -389,6 +395,7 @@ Extra, dacă vrei
 - Dovada vârstei: ștearsă imediat ce am decis, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis. Dacă te-a ajutat un părinte sau tutore, îi ștergem adresa de email și linkul în cel mult 30 de zile după ce linkul e folosit sau expiră.
 - Fusul tău orar: doar cel mai recent, până când îți este șters contul.
 - Zilele tale de citit: minutele fiecărei zile sunt șterse după 14 zile. Dacă oprești numărătoarea, ștergem imediat minutele, ținta și ora pentru memento.
+- Zilele tale de scris: 400 de zile. Dacă îți este șters contul înainte, le ștergem odată cu el.
 - Certificatele: șterse când îți este șters contul. Codul certificatului arată atunci „nu mai este disponibil”.
 - Amintirea pentru semestrul viitor: adresa de email a școlii este ștearsă după ce trimitem emailul. Dacă nu confirmi adresa, o ștergem după 30 de zile.
 - Citatele de pe paginile noastre: scoase în cel mult un minut după ce îți retragi acordul. Păstrăm răspunsul tău, da sau nu, cât timp există contul.
