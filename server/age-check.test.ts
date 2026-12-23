@@ -88,6 +88,29 @@ describe('starting an age check', () => {
   });
 });
 
+describe('a service setting that is missing (SETTINGS-1, S1-E1-09)', () => {
+  /** Settings no service can be made from: none at all, an empty one and two misspelt ones. */
+  const incomplete = [
+    { mode: undefined },
+    { mode: '' },
+    { mode: 'Real' },
+    { mode: 'stub', service: 'Didit' },
+  ];
+
+  it.each(incomplete)('starts no check and saves nothing with %o', async (settings) => {
+    const calls = fakeDatabase();
+    const response = await handleAgeCheck(startRequest(), { ...options, settings });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: 'unavailable' });
+    expect(calls).toHaveLength(0);
+  });
+
+  it.each(incomplete)('closes the practice pages with %o', async (settings) => {
+    const page = new Request('http://localhost/api/age-check/stub/check?sessionId=s1');
+    expect((await handleAgeCheck(page, { ...options, settings })).status).toBe(404);
+  });
+});
+
 describe('a notification', () => {
   const service = standInYoti('http://localhost');
   const ready = { ...options, secret: 'test-secret' };
