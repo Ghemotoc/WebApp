@@ -71,6 +71,65 @@ test.describe('footer pages', () => {
     await expect(page).toHaveURL(/\/contact$/);
   });
 
+  test('on the Romanian About page the Contact links open the Romanian form', async ({
+    browser,
+  }) => {
+    // S1-E11-86: the browser reads English and no language was picked, as Anna found it.
+    const context = await browser.newContext({ locale: 'en-GB' });
+    const page = await context.newPage();
+    for (const part of ['main', 'contentinfo'] as const) {
+      await page.goto('/ro/c/about');
+      const contactLink = page.getByRole(part).getByRole('link', { name: /^Contact/ });
+      await expect(contactLink).toHaveAttribute('href', '/ro/contact');
+      await contactLink.click();
+      await expect(page).toHaveURL(/\/ro\/contact$/);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
+    }
+    await context.close();
+  });
+
+  test('the Romanian About page opens the founder’s quotation with the Romanian mark', async ({
+    page,
+  }) => {
+    await page.goto('/ro/c/about');
+    const quotation = page.getByRole('heading', { level: 2, name: /Am început să scriu/ });
+    await expect(quotation).toHaveText(/^„.+”$/);
+  });
+
+  for (const width of [320, 390]) {
+    for (const address of ['/c/about', '/ro/c/about']) {
+      test(`the email button stays on one line at ${address}, ${width} px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(address);
+        const button = page.getByRole('main').locator('a[href^="mailto:"]');
+        await button.scrollIntoViewIfNeeded();
+        // One line: the words are no wider than the button's own room, and no word sits lower.
+        const fit = await button.evaluate((element) => {
+          const words = document.createRange();
+          words.selectNodeContents(element);
+          const tops = [...words.getClientRects()].filter(
+            (box) => box.width > 0 && box.height < 30,
+          );
+          const box = element.getBoundingClientRect();
+          return {
+            isInside: tops.every((rect) => rect.left >= box.left && rect.right <= box.right),
+            height: box.height,
+            areWordsVisible:
+              getComputedStyle(element).color !== getComputedStyle(element).backgroundColor,
+            pageOverflow:
+              document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          };
+        });
+        expect(fit).toEqual({
+          isInside: true,
+          height: 52,
+          areWordsVisible: true,
+          pageOverflow: 0,
+        });
+      });
+    }
+  }
+
   for (const view of everyView(['/c/apps', '/c/partners', '/c/about'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,

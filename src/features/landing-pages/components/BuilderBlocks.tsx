@@ -18,6 +18,7 @@ import type { ReactNode } from 'react';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { OfferClosingLine } from '@/features/join-prompt/components/OfferClosingLine';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { cn } from '@/lib/utils';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 import { safeLandingLink } from '@/schemas/landingPages';
@@ -200,6 +201,8 @@ function Quote(props: BuilderBlockProps) {
 function CallToAction(props: BuilderBlockProps) {
   const { block, language } = props;
   const body = wordsOf(block, language, 'body');
+  // On the Romanian page the button opens the Romanian page ("/ro/contact"; S1-E11-86).
+  const linkTo = useWebsiteLink();
   return (
     <section className="box-surface flex flex-col items-start gap-3 rounded-card border p-6 min-[600px]:group-data-about-page/landing:flex-row min-[600px]:group-data-about-page/landing:items-center min-[600px]:group-data-about-page/landing:justify-between min-[600px]:group-data-about-page/landing:gap-6 lg:p-10">
       <div className="flex min-w-0 flex-col items-start gap-3">
@@ -208,7 +211,10 @@ function CallToAction(props: BuilderBlockProps) {
         {/* The live offer line above the button, for visitors, when staff ticked it (LANDING-FIX-1a). */}
         {block.offer_line === true && <OfferClosingLine language={language} />}
       </div>
-      <a href={safeLandingLink(block.link)} className={buttonClassName({ variant: 'primary' })}>
+      <a
+        href={linkTo(safeLandingLink(block.link))}
+        className={buttonClassName({ variant: 'primary' })}
+      >
         {wordsOf(block, language, 'button_label')}
       </a>
     </section>

@@ -610,7 +610,6 @@
   "about": {
     "pause": "Pause",
     "play": "Play",
-    "coverName": "{{title}} by {{writer}}",
     "meaningsLabel": "What the name means",
     "waysLabel": "Ways to help",
     "sources": "Sources"
