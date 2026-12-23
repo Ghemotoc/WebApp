@@ -1,6 +1,6 @@
 {
   "_about": "The promise register (FAQ-LEGAL-1; Robert, 4 Dec 2026). One row per promise the website makes to visitors, with the legal section that carries it, the feature switch it depends on (null when none), the decision behind it and every website row that repeats it (CMS kind and entry key, or a landing page slug). The rule: the FAQ, the About us page and the home page never promise more than the published Terms, Privacy notice and Community guidelines; where they differ, the legal page wins and the website row is fixed. legalFingerprint is a hash of every other file in content/legal/: when a legal draft or after-the-invited-test.json changes, scripts/legal/legal-promises.test.ts fails until someone checks each promise below against the change, fixes the rows that repeat it, and runs npm run promises:stamp. Staff edit the rows in Staff > Website without a pull request, so CI can't see those edits: supabase/tests/database/462-faq-matches-legal-pages.test.sql guards the seeded copy, and a staff review flag is a later story (layer 3 in the doc).",
-  "legalFingerprint": "f0c2bd00475f111faad68ed60eab7b67123485a7fa1e8f608261ef614c249b9c",
+  "legalFingerprint": "a357bad3b56894e01ec88eac5abd9b8c6ff6dd31f91d79854862a7d949b2a72a",
   "promises": [
     {
       "id": "who-can-join",
