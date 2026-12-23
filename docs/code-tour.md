@@ -854,6 +854,7 @@ a space/thread → server/space-head.ts → space_search_head() → the space's 
                "<title> Join the talk in <space> on <site>." (canvas Version 97)
 cms_versions / landing_page_versions / landing_pages change → link_card_mark_website_change(), link_card_mark_landing_change()
 hourly mark-website-link-cards → link_card_mark_website_due() (versions go live on a date, not on a change)
+once, in small groups: mark-poem-link-cards → mark_poem_link_cards() (cards that quote verse, S1-E5-21) → link_cards.stale
 a website page → server/website-head.ts → website_link_card() → the help page's or guide's card, else the site card
 a landing page → server/landing-preview.ts → landing_link_card() → the page's card in the address's language
 /sign-up, /join/<code>, /sign-in, /staff/sign-in → functions/sign-up.ts, join/[[path]].ts, sign-in.ts, staff/sign-in.ts
