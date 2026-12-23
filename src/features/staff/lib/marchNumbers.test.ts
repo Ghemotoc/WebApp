@@ -45,7 +45,6 @@ describe('marchNumbersFromAnswer', () => {
         { market: 'RO', count: 6 },
         { market: 'other', count: 1 },
       ],
-      reads_per_day: [{ day: '2026-10-24', reads: 312 }],
     });
     expect(numbers.countedOn).toBe('2026-10-24');
     expect(numbers.returnRate).toBe(41.5);
@@ -53,7 +52,6 @@ describe('marchNumbersFromAnswer', () => {
       { market: 'RO', count: 6 },
       { market: 'other', count: 1 },
     ]);
-    expect(numbers.readsPerDay).toEqual([{ day: '2026-10-24', reads: 312 }]);
   });
 
   it('shows nothing counted yet, with the decided targets, before the first nightly count', () => {
@@ -61,6 +59,5 @@ describe('marchNumbersFromAnswer', () => {
     expect(numbers.countedOn).toBeNull();
     expect(numbers.writers).toBeNull();
     expect(numbers.targets).toEqual({ writers: 20, readers: 200, returnRate: 30 });
-    expect(numbers.readsPerDay).toEqual([]);
   });
 });

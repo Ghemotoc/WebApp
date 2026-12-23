@@ -27,6 +27,9 @@ create function pg_temp.reads_today() returns integer language sql security defi
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
+-- The seed's test accounts don't count as members (GROWTH-STATS-1); here they stand in for real ones.
+update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona';
+
 -- A published chapter on adult_writer's "Stația meteo" (All ages), out three days ago.
 insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)
