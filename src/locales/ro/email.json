@@ -266,5 +266,25 @@
     "bodyNoHandle": "Contul {{productName}} al acestei adrese de email e șters definitiv, așa cum s-a cerut cu Șterge acum. Nu mai poate fi adus înapoi.",
     "stays": "Postările din forum rămân ca „Cont șters”, fără profil. Ce ne obligă legea sau Termenii să păstrăm rămâne ascuns până îi trece timpul.",
     "notYou": "Nu ai cerut asta? Răspunde la acest email."
+  },
+  "contactReceived": {
+    "subject": "Am primit mesajul tău ({{reference}}) · {{productName}}",
+    "body": "Îți mulțumim că ne-ai scris.\n\nReferința ta este {{reference}}. Păstreaz-o în caz că ne scrii din nou despre același lucru.\n\nO persoană din echipa noastră citește fiecare mesaj. Răspundem în cel mult o lună, de obicei mult mai repede."
+  },
+  "noticeReceived": {
+    "subject": "Am primit raportarea ta ({{reference}}) · {{productName}}",
+    "notice": "Îți mulțumim pentru raportare.\n\nReferința ta este {{reference}}. Am primit-o pe {{time}} (ora României).\n\nO persoană din echipa noastră de moderare verifică fiecare raportare. Îți vom scrie din nou cu decizia noastră.",
+    "order": "Confirmăm primirea ordinului de eliminare.\n\nReferința noastră: {{reference}}\nOra primirii: {{time}} (ora României)\n\nOrdinul a fost transmis persoanei de serviciu. Acționăm în cel mult o oră de la primire, așa cum cere Regulamentul (UE) 2021/784, și vom confirma ce am făcut."
+  },
+  "noticeDecision": {
+    "subject": "Decizia noastră privind raportarea ta ({{reference}}) · {{productName}}",
+    "notice": "Raportarea ta {{reference}}: decizia noastră.\n\n{{outcome}}\n\nO persoană din echipa noastră de moderare a decis pe {{time}} (ora României). Niciun sistem automat nu a luat decizia.\n\nDacă nu ești de acord, răspunde la acest email în cel mult șase luni și menționează {{reference}}. Un alt moderator se va uita, unde se poate.",
+    "order": "Referința noastră: {{reference}}\n\n{{outcome}}\n\nOra deciziei: {{time}} (ora României).\n\nConținutul și datele legate de el sunt păstrate șase luni, așa cum cere art. 6 din Regulamentul (UE) 2021/784.",
+    "removed": "Am eliminat conținutul raportat de tine.",
+    "acted": "Am luat măsuri privind conținutul raportat de tine.",
+    "noAction": "Am verificat conținutul raportat de tine și nu încalcă regulile noastre sau legea.",
+    "orderRemoved": "Am eliminat conținutul indicat în ordinul de eliminare. Nu mai este disponibil nicăieri în serviciul nostru.",
+    "orderActed": "Am dat curs ordinului de eliminare.",
+    "orderNoAction": "Nu am eliminat conținutul indicat în ordinul de eliminare. Vă vom scrie separat motivele."
   }
 }

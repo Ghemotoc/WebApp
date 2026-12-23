@@ -31,12 +31,13 @@ import {
 
 import type { ContactFailure, SenderIdentity } from '../api/contact';
 import { errorShownByHook } from '@/lib/errorShownByHook';
+import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /** What the form needs. */
 export interface ContactFormProps {
   /** The signed-in person, or null for a visitor. */
   sender: SenderIdentity | null;
-  language: 'ro' | 'en';
+  language: InterfaceLanguage;
   isSending: boolean;
   failure: ContactFailure | null;
   onSend: (message: ContactRequest) => Promise<unknown>;

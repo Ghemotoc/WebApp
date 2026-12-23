@@ -38,7 +38,10 @@ export const interfaceLanguages = [
 /** One interface language code (BCP 47: nb is Norwegian Bokmål, the only Norwegian we ship). */
 export type InterfaceLanguage = (typeof interfaceLanguages)[number];
 
-/** The languages whose texts (locale files, emails, legal texts) are complete. */
+/**
+ * The languages certificates and other database texts are written in. Emails have their own list
+ * (server/email-texts.ts, S1-E18-03).
+ */
 export const writtenLanguages = ['ro', 'en'] as const;
 
 /** A language with every text written. */

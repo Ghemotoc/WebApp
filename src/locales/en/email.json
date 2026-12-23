@@ -266,5 +266,25 @@
     "bodyNoHandle": "The {{productName}} account of this email address is deleted for good, as asked in Delete now. It can’t be brought back.",
     "stays": "Forum posts stay as “Deleted account”, with no profile. What the law or the Terms make us keep stays out of sight until its time is up.",
     "notYou": "Didn’t ask for this? Reply to this email."
+  },
+  "contactReceived": {
+    "subject": "We've received your message ({{reference}}) · {{productName}}",
+    "body": "Thank you for writing to us.\n\nYour reference is {{reference}}. Keep it in case you write again about the same thing.\n\nA person on our team reads every message. We reply within one month, usually much sooner."
+  },
+  "noticeReceived": {
+    "subject": "We've received your report ({{reference}}) · {{productName}}",
+    "notice": "Thank you for your report.\n\nYour reference is {{reference}}. We received it on {{time}} (Romania time).\n\nA person on our moderation team checks every report. We'll write to you again with our decision.",
+    "order": "We confirm receipt of your removal order.\n\nOur reference: {{reference}}\nTime of receipt: {{time}} (Romania time)\n\nThe order has been passed to the person on call. We act on removal orders within one hour of receipt, as Regulation (EU) 2021/784 requires, and will confirm what we did."
+  },
+  "noticeDecision": {
+    "subject": "Our decision on your report ({{reference}}) · {{productName}}",
+    "notice": "Your report {{reference}}: our decision.\n\n{{outcome}}\n\nA person on our moderation team decided this on {{time}} (Romania time). No automated system made the decision.\n\nIf you disagree, reply to this email within six months and quote {{reference}}. A different moderator will look at it where possible.",
+    "order": "Our reference: {{reference}}\n\n{{outcome}}\n\nTime of the decision: {{time}} (Romania time).\n\nThe content and related data are preserved for six months, as Regulation (EU) 2021/784 art. 6 requires.",
+    "removed": "We removed the content you reported.",
+    "acted": "We took action on the content you reported.",
+    "noAction": "We checked the content you reported and found that it doesn’t break our rules or the law.",
+    "orderRemoved": "We removed the content named in your removal order. It is no longer available anywhere on our service.",
+    "orderActed": "We acted on your removal order.",
+    "orderNoAction": "We did not remove the content named in your removal order. We will write separately with our reasons."
   }
 }

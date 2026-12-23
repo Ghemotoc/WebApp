@@ -15,6 +15,7 @@
  */
 import { brandDefaults } from '../../src/config/brand';
 import { sendWithBrevo } from '../../server/contact';
+import { overridesFromDatabase } from '../../server/send-email';
 import { handleNotice, refuseNoticeRead } from '../../server/notice';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
@@ -52,6 +53,11 @@ export const onRequestPost = (context: PagesContext): Promise<Response> => {
     // The branded layout's footer: "An app by" and the company's site (server/letter-email.ts).
     companyName: context.env.VITE_BRAND_COMPANY_NAME ?? brandDefaults.companyName,
     companySiteUrl: context.env.VITE_BRAND_COMPANY_SITE_URL ?? brandDefaults.companySiteUrl,
+    // Staff's own wording of the emails (S1-E11-19).
+    readOverrides: overridesFromDatabase(
+      context.env.VITE_SUPABASE_URL,
+      context.env.VITE_SUPABASE_ANON_KEY,
+    ),
     // Without the key the notice is still saved; the answer says the email wasn't sent.
     sendEmail:
       apiKey === ''

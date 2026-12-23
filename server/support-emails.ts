@@ -19,25 +19,21 @@
  * Who calls it: functions/api/support-emails.ts and functions/api/support-inbound.ts on Cloudflare,
  * server/pages-functions-plugin.ts locally.
  */
-import englishEmail from '../src/locales/en/email.json';
-import romanianEmail from '../src/locales/ro/email.json';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
 import { escapeHtml, renderEmailBody, renderEmailDocument, type EmailBrand } from './email-layout';
 import { letterBrand, letterContent } from './letter-email';
-import { fillPlaceholders } from './notification-emails';
-import { textOf } from './send-email';
+import { emailWordsFor, type ReadEmailText } from './email-reader';
+import { emailLanguageFor } from './email-texts';
 import { sameText } from './same-text';
 import { hmacHex } from './signup-context';
-
-/** The texts of one language, as in email.json. */
-type EmailTexts = Record<string, string | Record<string, string>>;
-
-/** The bundled default texts. */
-const defaultTexts: Record<'ro' | 'en', EmailTexts> = { ro: romanianEmail, en: englishEmail };
+import type { InterfaceLanguage } from '../src/schemas/interfaceLanguages';
 
 /** Reads one text of the supportTickets group and fills its placeholders. */
 type ReadText = (field: string, values?: Record<string, string | number>) => string;
+
+/** Something for each language in a batch of emails; English is always there to fall back on. */
+type PerLanguage<Value> = { en: Value } & Partial<Record<InterfaceLanguage, Value>>;
 
 /** One due email, as support_email_worker_claim() answers it. */
 export interface ClaimedSupportEmail {
@@ -218,7 +214,7 @@ export interface SupportEmailContext {
   /** The support inbox. */
   sender: EmailSender;
   /** The branded layout's parts; left out, the email goes as plain text only. */
-  layout?: { brand: EmailBrand; pasteLabels: Record<'ro' | 'en', string> };
+  layout?: { brand: EmailBrand; pasteLabels: PerLanguage<string> };
 }
 
 /**
@@ -229,25 +225,25 @@ export interface SupportEmailContext {
  */
 function supportEmailHtml(
   claimed: ClaimedSupportEmail,
-  parts: { languages: ('ro' | 'en')[]; readers: Record<'ro' | 'en', ReadText>; link: string },
+  parts: { languages: InterfaceLanguage[]; readers: PerLanguage<ReadText>; link: string },
   layout: NonNullable<SupportEmailContext['layout']>,
   subject: string,
 ): string {
   const bodies = parts.languages.map((language) => {
-    const read = parts.readers[language];
+    const read = parts.readers[language] ?? parts.readers.en;
     const letter = {
       to: claimed.to,
       subject,
       language,
       lines: linesIn(claimed, read, parts.link),
       signOff: read('signOff'),
-      pasteLabel: layout.pasteLabels[language],
+      pasteLabel: layout.pasteLabels[language] ?? layout.pasteLabels.en,
       brand: layout.brand,
     };
     return renderEmailBody(letterContent(letter), layout.brand);
   });
   return renderEmailDocument({
-    lang: escapeHtml(parts.languages[0] ?? 'ro'),
+    lang: escapeHtml(parts.languages[0] ?? 'en'),
     title: escapeHtml(subject),
     body: bodies.join('\n'),
   });
@@ -264,14 +260,17 @@ function supportEmailHtml(
  */
 export function composeSupportEmail(
   claimed: ClaimedSupportEmail,
-  readers: Record<'ro' | 'en', ReadText>,
+  readers: PerLanguage<ReadText>,
   context: SupportEmailContext,
 ): OutgoingEmail {
   // Step 1: the languages, in order. A staff answer is written once, in the language staff
   // chose: only the acknowledgement doubles.
-  const languages: ('ro' | 'en')[] = [claimed.language === 'en' ? 'en' : 'ro'];
-  if (claimed.both_languages && claimed.kind === 'acknowledgement') languages.push('en');
-  const main = readers[languages[0] ?? 'ro'];
+  const language = emailLanguageFor(claimed.language);
+  const languages: InterfaceLanguage[] = [language];
+  if (claimed.both_languages && claimed.kind === 'acknowledgement' && language !== 'en') {
+    languages.push('en');
+  }
+  const main = readers[language] ?? readers.en;
   // Step 2: after a merge the conversation lives under the ticket that stayed, so the link goes
   // there.
   const linkNumber = claimed.merged_into ?? claimed.number;
@@ -282,7 +281,7 @@ export function composeSupportEmail(
     mergedInto: linkNumber,
   });
   // Step 3: the plain text, each language under the last, and the branded part beside it.
-  const bodies = languages.map((language) => bodyIn(claimed, readers[language], link));
+  const bodies = languages.map((each) => bodyIn(claimed, readers[each] ?? readers.en, link));
   const email: OutgoingEmail = {
     to: claimed.to,
     subject,
@@ -297,42 +296,31 @@ export function composeSupportEmail(
 }
 
 /**
- * The two text readers, with the admins' overrides read once each.
+ * The words and the "Or paste this link" label for every language in a batch of emails, with the
+ * admins' overrides read once per language.
  *
+ * @param claimedEmails - what is due
  * @param options - where overrides come from, and the names
- * @returns a reader for Romanian and one for English
+ * @returns a text reader and a paste label per language, English always among them
  */
-async function readersFor(options: SupportEmailOptions): Promise<Record<'ro' | 'en', ReadText>> {
-  const readerOf = async (locale: 'ro' | 'en'): Promise<ReadText> => {
-    const overrides = await options.readOverrides(locale).catch(() => new Map<string, string>());
-    return (field, values = {}) =>
-      fillPlaceholders(
-        textOf(defaultTexts[locale], overrides, `supportTickets.${field}`, options),
-        values,
-      );
-  };
-  return { ro: await readerOf('ro'), en: await readerOf('en') };
-}
-
-/**
- * The branded layout's parts for the support emails: the brand and the "Or paste this link"
- * words in each language, with the admins' overrides.
- *
- * @param siteUrl - the site's address, where the logo is served
- * @returns the parts
- */
-async function layoutFor(
+async function wordsFor(
+  claimedEmails: ClaimedSupportEmail[],
   options: SupportEmailOptions,
-  siteUrl: string,
-): Promise<NonNullable<SupportEmailContext['layout']>> {
-  const pasteLabelIn = async (locale: 'ro' | 'en') => {
-    const overrides = await options.readOverrides(locale).catch(() => new Map<string, string>());
-    return textOf(defaultTexts[locale], overrides, 'pasteLink', options);
-  };
-  return {
-    brand: letterBrand({ ...options, supportEmail: options.sender.email, siteUrl }),
-    pasteLabels: { ro: await pasteLabelIn('ro'), en: await pasteLabelIn('en') },
-  };
+): Promise<{ readers: PerLanguage<ReadText>; pasteLabels: PerLanguage<string> }> {
+  const english = await emailWordsFor('en', options);
+  const supportReader =
+    (read: ReadEmailText): ReadText =>
+    (field, values) =>
+      read(`supportTickets.${field}`, values);
+  const readers: PerLanguage<ReadText> = { en: supportReader(english.read) };
+  const pasteLabels: PerLanguage<string> = { en: english.read('pasteLink') };
+  for (const language of new Set(claimedEmails.map((each) => emailLanguageFor(each.language)))) {
+    if (language === 'en') continue;
+    const { read } = await emailWordsFor(language, options);
+    readers[language] = supportReader(read);
+    pasteLabels[language] = read('pasteLink');
+  }
+  return { readers, pasteLabels };
 }
 
 /**
@@ -345,11 +333,12 @@ async function sendEach(
   siteUrl: string,
   options: SupportEmailOptions,
 ): Promise<string[]> {
-  const readers = await readersFor(options);
+  const { readers, pasteLabels } = await wordsFor(claimedEmails, options);
+  const brand = letterBrand({ ...options, supportEmail: options.sender.email, siteUrl });
   const context: SupportEmailContext = {
     siteUrl,
     sender: options.sender,
-    layout: await layoutFor(options, siteUrl),
+    layout: { brand, pasteLabels },
   };
   const sentIds: string[] = [];
   for (const claimed of claimedEmails) {

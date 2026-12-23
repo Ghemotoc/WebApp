@@ -88,7 +88,8 @@ environment. The code keeps fallbacks for when the setting can't be read: in SQL
 4. Website pages (home page, help, questions, notices) never come from the locale files: their text
    is in the CMS, edited in Staff › Website.
 5. Email wording: `src/locales/*/email.json`, also overridable by staff, sent by the one
-   `send-email` sender with locked placeholders (S1-E11-19).
+   `send-email` sender with locked placeholders (S1-E11-19). A new language's emails: add its
+   `email.json` and `statements.json`, then its line in `server/email-texts.ts` (S1-E18-03).
 
 ## Add a feature folder
 

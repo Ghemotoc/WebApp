@@ -10,6 +10,8 @@
  * Who calls it: server/notification-emails.ts. What it calls: nothing outside this file.
  */
 
+import { emailDateLocale } from '../email-texts';
+
 /** The statement of reasons, as ban_reasons_json() answers it (only the parts used). */
 export interface BanReasons {
   reference: string;
@@ -44,7 +46,7 @@ const decisions = 'statements:decisions';
  * @returns the date in Romania, where the deadline is counted
  */
 function dateOf(isoTime: string, language: string): string {
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'ro', {
+  return new Intl.DateTimeFormat(emailDateLocale(language), {
     timeZone: 'Europe/Bucharest',
     dateStyle: 'long',
   }).format(new Date(isoTime));

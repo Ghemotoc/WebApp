@@ -15,8 +15,6 @@
  * (rule 12). Who calls it: functions/api/teacher-check/[[path]].ts on Cloudflare,
  * server/pages-functions-plugin.ts locally; src/features/teacher-badge/api/teacherBadge.ts.
  */
-import englishEmail from '../src/locales/en/email.json';
-import romanianEmail from '../src/locales/ro/email.json';
 import {
   emailDomain,
   teacherLinkRequestSchema,
@@ -25,10 +23,10 @@ import {
 } from '../src/schemas/teacherCheck';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
+import { emailWordsFor } from './email-reader';
 import { letterBrand, letterEmail } from './letter-email';
 import { newConsentToken, userIdOf } from './parent-consent';
 import { bearerToken } from './picture-check';
-import { textOf } from './send-email';
 import { hmacHex } from './signup-context';
 
 /** What the handler needs from its surroundings. */
@@ -43,15 +41,6 @@ export interface TeacherCheckOptions {
   sendEmail: SendEmail;
   readOverrides: (locale: string) => Promise<Map<string, string>>;
 }
-
-/** The texts of one language, as in email.json. */
-type EmailTexts = Record<string, string | Record<string, string>>;
-
-/** The bundled default texts. */
-const defaultTexts: Record<TeacherCheckLanguage, EmailTexts> = {
-  ro: romanianEmail,
-  en: englishEmail,
-};
 
 /** The answer's HTTP status for each failure. */
 const statusForFailure: Record<TeacherLinkFailure, number> = {
@@ -134,14 +123,13 @@ async function storeRequest(
 async function linkEmail(
   options: TeacherCheckOptions,
   to: string,
-  language: TeacherCheckLanguage,
+  pickedLanguage: TeacherCheckLanguage,
   link: string,
 ): Promise<OutgoingEmail> {
   // Step 1: the wording, with the admins' overrides and the link filled in.
-  const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
+  const { language, read: readText } = await emailWordsFor(pickedLanguage, options);
   const names = { productName: options.productName, companyName: options.companyName };
-  const read = (path: string) =>
-    textOf(defaultTexts[language], overrides, path, names).split('{{link}}').join(link);
+  const read = (path: string) => readText(path, { link });
   const lines = ['teacherCheck.linkBody', 'teacherCheck.linkAction', 'teacherCheck.linkNotYou'];
   // Step 2: the plain text and the branded layout (server/letter-email.ts); the logo is served
   // from the site the link points at.

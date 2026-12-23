@@ -112,12 +112,17 @@ describe('the Send Email hook', () => {
     }
   });
 
-  it('sends the sign-up email in Romanian by default, with the link Supabase made', async () => {
-    const { response, sent } = await run(payloadFor('signup'));
+  it('sends the sign-up email in the language chosen, with the link Supabase made', async () => {
+    const { response, sent } = await run(payloadFor('signup', 'ro'));
     expect(response.status).toBe(200);
     expect(sent[0]?.subject).toBe('Confirmă adresa de email');
     expect(sent[0]?.text).toContain('https://example.test/auth/confirm?token_hash=hash&type=email');
     expect(sent[0]?.text).toContain('Product');
+  });
+
+  it('writes in English when the language is not known (LANG-1; S1-E18-03)', async () => {
+    const { sent } = await run(payloadFor('signup'));
+    expect(sent[0]?.subject).toBe('Confirm the email address');
   });
 
   it('words the sign-up email "You’re on the list" for someone joining the waiting list (WAITLIST-1)', async () => {
@@ -174,7 +179,7 @@ describe('the Send Email hook', () => {
   });
 
   it('sends a branded HTML part in the person’s language, with the full link under the button (S1-E11-19)', async () => {
-    const { sent } = await run(payloadFor('signup'));
+    const { sent } = await run(payloadFor('signup', 'ro'));
     const html = sent[0]?.html ?? '';
     const link = 'https://example.test/auth/confirm?token_hash=hash&amp;type=email';
     expect(html).toContain('<html lang="ro">');

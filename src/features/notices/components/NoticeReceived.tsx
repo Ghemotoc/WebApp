@@ -15,12 +15,14 @@ import { Link } from 'react-router';
 import { Button } from '@/components/ui/Button';
 import { brand } from '@/config/brand';
 import type { NoticeRequest, NoticeResponse } from '@/schemas/notice';
+import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
+import { dateLocaleFor } from '@/lib/romania-time';
 
 /** What the panel needs. */
 export interface NoticeReceivedProps {
   sent: NoticeRequest;
   answer: NoticeResponse;
-  language: 'ro' | 'en';
+  language: InterfaceLanguage;
   onAgain: () => void;
 }
 
@@ -32,8 +34,8 @@ export interface NoticeReceivedProps {
  * @param language - the page's language
  * @returns for example "25 October 2026, 11:00:00"
  */
-function receiptTime(isoTime: string, language: 'ro' | 'en'): string {
-  return new Intl.DateTimeFormat(language === 'ro' ? 'ro-RO' : 'en-GB', {
+function receiptTime(isoTime: string, language: InterfaceLanguage): string {
+  return new Intl.DateTimeFormat(dateLocaleFor(language), {
     dateStyle: 'long',
     timeStyle: 'medium',
   }).format(new Date(isoTime));

@@ -530,6 +530,30 @@ function abuseImageHandlerFor(
 }
 
 /**
+ * The public report form (S1-E10-02): the local Supabase, the local secret, Mailpit.
+ *
+ * @param environment - the VITE_ values: the local Supabase's address and anon key
+ * @returns the function that answers POST /api/notice
+ */
+function noticeHandler(environment: Record<string, string>): FunctionHandler {
+  return (request) =>
+    handleNotice(request, {
+      supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+      anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+      secret: process.env.NOTICE_SECRET,
+      // Counts messages by connection (S1-E10-19); a test sends CF-Connecting-IP itself.
+      ipSecret: process.env.IP_SCRAMBLE_SECRET,
+      supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
+      productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
+      readOverrides: overridesFromDatabase(
+        environment.VITE_SUPABASE_URL,
+        environment.VITE_SUPABASE_ANON_KEY,
+      ),
+      sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
+    });
+}
+
+/**
  * Picks the handler for the functions that read or write the local database.
  *
  * @param url - the request's address
@@ -540,20 +564,7 @@ function databaseHandlerFor(
   url: string | undefined,
   environment: Record<string, string>,
 ): FunctionHandler | null {
-  if (url === '/api/notice') {
-    // The public report form (S1-E10-02): the local Supabase, the local secret, Mailpit.
-    return (request) =>
-      handleNotice(request, {
-        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
-        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
-        secret: process.env.NOTICE_SECRET,
-        // Counts messages by connection (S1-E10-19); a test sends CF-Connecting-IP itself.
-        ipSecret: process.env.IP_SCRAMBLE_SECRET,
-        supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
-        productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
-        sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
-      });
-  }
+  if (url === '/api/notice') return noticeHandler(environment);
   if (url === '/api/picture-check') {
     // The picture check (S1-E10-05): the local Supabase and the stub, never the real services.
     return (request) =>
@@ -590,6 +601,10 @@ function databaseHandlerFor(
         anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
         supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
         productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
+        readOverrides: overridesFromDatabase(
+          environment.VITE_SUPABASE_URL,
+          environment.VITE_SUPABASE_ANON_KEY,
+        ),
         sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
       });
   }
@@ -856,6 +871,10 @@ function handlerFor(
           anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
           secret: process.env.SUPPORT_TICKET_SECRET,
         },
+        readOverrides: overridesFromDatabase(
+          environment.VITE_SUPABASE_URL ?? '',
+          environment.VITE_SUPABASE_ANON_KEY ?? '',
+        ),
         sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
       });
   }

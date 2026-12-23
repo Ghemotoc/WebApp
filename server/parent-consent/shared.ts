@@ -5,11 +5,11 @@
  * (the separate yes to suggestions). What it calls: the database's REST functions and the email
  * sender. Nothing about the people or the emails is logged (CLAUDE.md rule 12).
  */
-import type { ConsentFailure, ConsentLanguage } from '../../src/schemas/parentConsent';
+import type { ConsentFailure } from '../../src/schemas/parentConsent';
 import type { EmailSender, SendEmail } from '../contact';
 
 import { consentEmail, type ConsentEmailKind } from './emails';
-import { writtenLanguageFor } from '../../src/schemas/interfaceLanguages';
+import { emailLanguageFor } from '../email-texts';
 
 /** What the handler needs from its surroundings. */
 export interface ParentConsentOptions {
@@ -145,10 +145,10 @@ export async function sendConsentEmail(
   options: ReadyOptions,
   kind: ConsentEmailKind,
   to: string,
-  details: { language: ConsentLanguage; values: Record<string, string>; siteUrl: string },
+  details: { language: string | null | undefined; values: Record<string, string>; siteUrl: string },
 ): Promise<boolean> {
   // A language whose emails aren't translated yet gets them in English (S1-E18-01; S1-E18-03).
-  const language = writtenLanguageFor(details.language);
+  const language = emailLanguageFor(details.language);
   const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
   const email = consentEmail(kind, to, details.values, {
     language,

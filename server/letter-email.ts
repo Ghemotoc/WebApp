@@ -12,18 +12,17 @@
  * address" becomes the one button, with the full address under it; lines before it sit above,
  * lines after it below; any other address in a line becomes a link; the sign-off ends the card.
  * No "An app by …" line follows it (Robert, 27 Nov 2026).
- * Emails whose words are written in code rather than email.json (the legal acknowledgements
- * and decisions) go through withLetterLayout(), which reads the same shape from the finished text:
+ * Emails that are one finished text in email.json (the acknowledgements and the decisions to people
+ * who used the report form) go through withLetterLayout(), which reads the same shape from the finished text:
  * paragraphs split on blank lines, the last one the sign-off.
  * Who calls it: the email builders in server/ (parent-consent, data-request-parent,
  * teacher-check, support-emails, waitlist-alerts, age-check-emails, decision-emails, contact, notice).
  * What it calls: renderEmailHtml() in server/email-layout.ts.
  */
 import { brandDefaults } from '../src/config/brand';
-import englishEmail from '../src/locales/en/email.json';
-import romanianEmail from '../src/locales/ro/email.json';
 
 import type { OutgoingEmail } from './contact';
+import { emailLanguageFor, emailTextsIn } from './email-texts';
 import {
   emailLogoUrl,
   renderEmailHtml,
@@ -36,7 +35,7 @@ import {
 export interface Letter {
   to: string;
   subject: string;
-  /** "ro" or "en", for the lang attribute screen readers use. */
+  /** The language of the words, for the lang attribute screen readers use. */
   language: string;
   /** The words, one paragraph each, with any address written out in them. */
   lines: string[];
@@ -149,19 +148,19 @@ export function letterText(letter: Letter): string {
 }
 
 /**
- * Adds the branded HTML part to an email whose text was written in code (the legal
- * acknowledgements and decisions, whose words are fixed by law and not admin-editable). The text
- * is left exactly as it was.
+ * Adds the branded HTML part to an email that is one finished text (the acknowledgements of Contact
+ * us and the report form, and the decisions to people who used that form). The text is left exactly
+ * as it was.
  *
  * @param email - the finished email; its text's paragraphs are split on blank lines and the last
  *   one is read as the sign-off ("The … team")
- * @param language - "ro" or "en"
+ * @param language - the person's language
  * @param brandParts - the names and addresses the email's server has
  * @returns the same email with its html part
  */
 export function withLetterLayout(
   email: OutgoingEmail,
-  language: 'ro' | 'en',
+  language: string,
   brandParts: PlainBrandParts,
 ): OutgoingEmail {
   // Step 1: the paragraphs, and the sign-off at the end.
@@ -171,20 +170,21 @@ export function withLetterLayout(
     .map((paragraph) => paragraph.trim());
   const signOff = paragraphs.length > 1 ? (paragraphs.pop() ?? '') : '';
   // Step 2: the layout's own words come from email.json's file text in the email's language.
-  const words = language === 'ro' ? romanianEmail : englishEmail;
+  const usedLanguage = emailLanguageFor(language);
+  const pasteLabel = emailTextsIn(language).pasteLink;
   const companyName = brandParts.companyName ?? brandDefaults.companyName;
   const brand = letterBrand({ ...brandParts, companyName });
   // Step 3: the same layout as every other letter.
   const letter: Letter = {
     to: email.to,
     subject: email.subject,
-    language,
+    language: usedLanguage,
     lines: paragraphs,
     signOff,
-    pasteLabel: words.pasteLink,
+    pasteLabel: typeof pasteLabel === 'string' ? pasteLabel : '',
     brand,
   };
-  return { ...email, html: renderEmailHtml(language, letterContent(letter), brand) };
+  return { ...email, html: renderEmailHtml(usedLanguage, letterContent(letter), brand) };
 }
 
 /**

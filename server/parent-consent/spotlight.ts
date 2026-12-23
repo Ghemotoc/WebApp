@@ -32,7 +32,6 @@ import {
   userIdOf,
   type ReadyOptions,
 } from './shared';
-import { writtenLanguageFor } from '../../src/schemas/interfaceLanguages';
 
 /** What begin_spotlight_request() answers. */
 interface StoredRequest {
@@ -77,7 +76,7 @@ export async function requestSpotlight(request: Request, options: ReadyOptions):
   const link = `${new URL(request.url).origin}/parent-consent/spotlight#${token}`;
   const isSent = await sendConsentEmail(options, 'spotlightRequest', stored.data.parent_email, {
     // The language the parent used on the consent page.
-    language: writtenLanguageFor(stored.data.language),
+    language: stored.data.language,
     values: { handle: stored.data.handle ?? '', link },
     siteUrl: new URL(request.url).origin,
   });

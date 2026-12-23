@@ -27,6 +27,7 @@
  */
 import { contactRequestSchema, type ContactRequest } from '../src/schemas/contact';
 
+import { emailWordsFor } from './email-reader';
 import { formSenderKey } from './form-sender';
 import { hmacHex } from './signup-context';
 import { withLetterLayout } from './letter-email';
@@ -63,6 +64,8 @@ export interface ContactOptions {
   companyName?: string;
   companySiteUrl?: string;
   sendEmail: SendEmail;
+  /** The staff's wording of the emails (S1-E11-19); left out, the file text is used. */
+  readOverrides?: (locale: string) => Promise<Map<string, string>>;
   /**
    * Where support tickets are saved (S1-E11-13): the database, as the front end reads it, and the
    * secret that signs each message (SUPPORT_TICKET_SECRET; the same value is in Supabase Vault as
@@ -110,22 +113,6 @@ export function messageForStaff(message: ContactRequest): string {
   ];
   return `${lines.join('\n')}\n\n${message.message}`;
 }
-
-/** The acknowledgement in the sender's language ("we reply within one month", Q10f). */
-const acknowledgements = {
-  en: {
-    subject: (reference: string, product: string) =>
-      `We've received your message (${reference}) · ${product}`,
-    body: (reference: string, product: string) =>
-      `Thank you for writing to us.\n\nYour reference is ${reference}. Keep it in case you write again about the same thing.\n\nA person on our team reads every message. We reply within one month, usually much sooner.\n\nThe ${product} team`,
-  },
-  ro: {
-    subject: (reference: string, product: string) =>
-      `Am primit mesajul tău (${reference}) · ${product}`,
-    body: (reference: string, product: string) =>
-      `Îți mulțumim că ne-ai scris.\n\nReferința ta este ${reference}. Păstreaz-o în caz că ne scrii din nou despre același lucru.\n\nO persoană din echipa noastră citește fiecare mesaj. Răspundem în cel mult o lună, de obicei mult mai repede.\n\nEchipa ${product}`,
-  },
-};
 
 /**
  * Four random digits, from the platform's random numbers.
@@ -241,7 +228,8 @@ export function staffEmail(
 }
 
 /**
- * The sender's copy, in their language and the branded layout (server/letter-email.ts).
+ * The sender's copy, in their language ("contactReceived" in email.json, S1-E18-03; "we reply within
+ * one month", Q10f) and the branded layout (server/letter-email.ts).
  *
  * @param message - the checked message
  * @param reference - its reference
@@ -249,17 +237,17 @@ export function staffEmail(
  * @param siteUrl - the site the message came from
  * @returns the email
  */
-function acknowledgementEmail(
+async function acknowledgementEmail(
   message: ContactRequest,
   reference: string,
   options: ContactOptions,
   siteUrl: string,
-): OutgoingEmail {
-  const words = acknowledgements[message.language];
+): Promise<OutgoingEmail> {
+  const { read } = await emailWordsFor(message.language, options);
   const plain = {
     to: message.email,
-    subject: words.subject(reference, options.productName),
-    text: words.body(reference, options.productName),
+    subject: read('contactReceived.subject', { reference }),
+    text: [read('contactReceived.body', { reference }), read('signOff')].join('\n\n'),
   };
   return withLetterLayout(plain, message.language, { ...options, siteUrl });
 }
@@ -328,7 +316,9 @@ export async function handleContact(request: Request, options: ContactOptions): 
   const acknowledged =
     isCounted &&
     (await hasLeft(
-      options.sendEmail(acknowledgementEmail(message, reference, options, siteUrl), from),
+      acknowledgementEmail(message, reference, options, siteUrl).then((email) =>
+        options.sendEmail(email, from),
+      ),
     ));
   return json({ reference, acknowledged }, 200);
 }

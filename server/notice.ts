@@ -30,6 +30,8 @@ import {
 } from '../src/schemas/notice';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
+import { emailWordsFor } from './email-reader';
+import { emailDateLocale } from './email-texts';
 import { formSenderKey } from './form-sender';
 import { hmacHex } from './signup-context';
 import { withLetterLayout } from './letter-email';
@@ -48,6 +50,8 @@ export interface NoticeOptions {
   companyName?: string;
   companySiteUrl?: string;
   sendEmail: SendEmail;
+  /** The staff's wording of the emails (S1-E11-19); left out, the file text is used. */
+  readOverrides?: (locale: string) => Promise<Map<string, string>>;
   now?: Date;
 }
 
@@ -59,26 +63,6 @@ interface SavedNotice {
   mayEmailNotifier: boolean;
 }
 
-/** The acknowledgement's words, in the notifier's language. */
-const acknowledgements = {
-  en: {
-    subject: (reference: string, product: string) =>
-      `We've received your report (${reference}) · ${product}`,
-    notice: (reference: string, time: string, product: string) =>
-      `Thank you for your report.\n\nYour reference is ${reference}. We received it on ${time} (Romania time).\n\nA person on our moderation team checks every report. We'll write to you again with our decision.\n\nThe ${product} team`,
-    order: (reference: string, time: string, product: string) =>
-      `We confirm receipt of your removal order.\n\nOur reference: ${reference}\nTime of receipt: ${time} (Romania time)\n\nThe order has been passed to the person on call. We act on removal orders within one hour of receipt, as Regulation (EU) 2021/784 requires, and will confirm what we did.\n\nThe ${product} team`,
-  },
-  ro: {
-    subject: (reference: string, product: string) =>
-      `Am primit raportarea ta (${reference}) · ${product}`,
-    notice: (reference: string, time: string, product: string) =>
-      `Îți mulțumim pentru raportare.\n\nReferința ta este ${reference}. Am primit-o pe ${time} (ora României).\n\nO persoană din echipa noastră de moderare verifică fiecare raportare. Îți vom scrie din nou cu decizia noastră.\n\nEchipa ${product}`,
-    order: (reference: string, time: string, product: string) =>
-      `Confirmăm primirea ordinului de eliminare.\n\nReferința noastră: ${reference}\nOra primirii: ${time} (ora României)\n\nOrdinul a fost transmis persoanei de serviciu. Acționăm în cel mult o oră de la primire, așa cum cere Regulamentul (UE) 2021/784, și vom confirma ce am făcut.\n\nEchipa ${product}`,
-  },
-};
-
 /**
  * The time of receipt as people in Romania read it, for the acknowledgement.
  *
@@ -86,8 +70,8 @@ const acknowledgements = {
  * @param language - the notifier's language
  * @returns for example "24 October 2026, 21:05:12"
  */
-export function formatReceiptTime(isoTime: string, language: 'ro' | 'en'): string {
-  return new Intl.DateTimeFormat(language === 'ro' ? 'ro-RO' : 'en-GB', {
+export function formatReceiptTime(isoTime: string, language: string): string {
+  return new Intl.DateTimeFormat(emailDateLocale(language), {
     timeZone: 'Europe/Bucharest',
     dateStyle: 'long',
     timeStyle: 'medium',
@@ -184,7 +168,8 @@ async function saveNotice(
 }
 
 /**
- * The emails for a saved notice: the acknowledgement to the notifier, unless the limit says no
+ * The emails for a saved notice: the acknowledgement to the notifier in their language
+ * ("noticeReceived" in email.json, S1-E18-03; DSA art. 16(4)), unless the limit says no
  * (S1-E10-19), and for an order the support inbox, always.
  *
  * @param request - the checked request
@@ -192,22 +177,22 @@ async function saveNotice(
  * @param options - the inbox and the product name
  * @returns the emails to send
  */
-export function acknowledgementEmails(
+export async function acknowledgementEmails(
   request: NoticeRequest,
   saved: SavedNotice,
-  options: Pick<NoticeOptions, 'supportEmail' | 'productName'>,
-): OutgoingEmail[] {
-  const words = acknowledgements[request.language];
+  options: Pick<NoticeOptions, 'supportEmail' | 'productName' | 'companyName' | 'readOverrides'>,
+): Promise<OutgoingEmail[]> {
+  const { read } = await emailWordsFor(request.language, options);
   const time = formatReceiptTime(saved.receivedAt, request.language);
   const isOrder = request.kind === 'removal_order';
   const emails: OutgoingEmail[] = [];
   if (request.notifierEmail !== undefined && saved.mayEmailNotifier) {
+    const values = { reference: saved.reference, time };
+    const body = read(isOrder ? 'noticeReceived.order' : 'noticeReceived.notice', values);
     emails.push({
       to: request.notifierEmail,
-      subject: words.subject(saved.reference, options.productName),
-      text: isOrder
-        ? words.order(saved.reference, time, options.productName)
-        : words.notice(saved.reference, time, options.productName),
+      subject: read('noticeReceived.subject', values),
+      text: [body, read('signOff')].join('\n\n'),
     });
   }
   if (isOrder) {
@@ -266,7 +251,8 @@ export async function handleNotice(request: Request, options: NoticeOptions): Pr
   // Step 4: the acknowledgement; the notice is saved even if an email fails. The notifier's copy
   // gets the branded layout (server/letter-email.ts); the staff alert stays plain.
   const siteUrl = new URL(request.url).origin;
-  const emails = acknowledgementEmails(notice, saved, options).map((email) =>
+  const written = await acknowledgementEmails(notice, saved, options);
+  const emails = written.map((email) =>
     email.to === notice.notifierEmail
       ? withLetterLayout(email, notice.language, { ...options, siteUrl })
       : email,

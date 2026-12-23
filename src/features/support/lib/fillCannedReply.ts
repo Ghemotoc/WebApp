@@ -5,9 +5,7 @@
  * Who calls it: components/CannedReplyPicker.tsx. What it calls: nothing. The words then sit in
  * the reply box for staff to edit; nothing is sent by inserting.
  */
-
-/** The two languages a canned reply carries. */
-export type CannedReplyLanguage = 'ro' | 'en';
+import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /** The parts of a canned reply the fill needs. */
 export interface CannedReplyWords {
@@ -18,7 +16,7 @@ export interface CannedReplyWords {
 /** What the fill needs to know about the ticket. */
 export interface CannedReplyTicket {
   number: number;
-  language: CannedReplyLanguage;
+  language: InterfaceLanguage;
   /** The person's pen name or username; null for someone who wrote only by email. */
   displayName: string | null;
 }
@@ -32,8 +30,9 @@ export interface CannedReplyTicket {
  * @returns the words to put in the reply box
  */
 export function fillCannedReply(reply: CannedReplyWords, ticket: CannedReplyTicket): string {
-  // Step 1: the words in the language the person writes in.
-  const words = ticket.language === 'en' ? reply.bodyEn : reply.bodyRo;
+  // Step 1: the words in the person's language. Staff write replies in Romanian and English, so any
+  // other language starts from the English words (S1-E18-03).
+  const words = ticket.language === 'ro' ? reply.bodyRo : reply.bodyEn;
   // Step 2: the ticket's number; spaces inside the braces are allowed.
   const withNumber = words.replace(/\{\{\s*number\s*\}\}/g, String(ticket.number));
   // Step 3: their name. Someone who wrote only by email has none, so the placeholder goes

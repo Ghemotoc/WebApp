@@ -27,11 +27,6 @@
  * Who calls it: functions/api/notification-emails.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally (where the e2e tests call it themselves, because local pg_cron never calls out).
  */
-import englishEmail from '../src/locales/en/email.json';
-import englishStatements from '../src/locales/en/statements.json';
-import romanianEmail from '../src/locales/ro/email.json';
-import romanianStatements from '../src/locales/ro/statements.json';
-
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
 import {
   LINK_MARKER,
@@ -52,18 +47,10 @@ import {
 } from './notification-emails/account-deletion';
 import { appealOutcomeParagraphs, type AppealOutcome } from './notification-emails/appeal-outcome';
 import { banReasonsParagraphs, type BanReasons } from './notification-emails/ban-reasons';
-import { emailBrandOf, statementTextOf, textOf } from './send-email';
+import { emailWordsFor } from './email-reader';
+import { emailDateLocale, emailLanguageFor } from './email-texts';
+import { emailBrandOf } from './send-email';
 import { ACCOUNT_CLOSING_PATH } from '../src/lib/account-closing-path';
-import { writtenLanguageFor } from '../src/schemas/interfaceLanguages';
-
-/** The texts of one language, as in email.json. */
-type EmailTexts = Record<string, string | Record<string, string>>;
-
-/** The bundled default texts. */
-const defaultTexts: Record<'ro' | 'en', EmailTexts> = { ro: romanianEmail, en: englishEmail };
-
-/** The words of a decision, shared with Reports and decisions on the site (S1-E13-14). */
-const statementTexts = { ro: romanianStatements, en: englishStatements };
 
 /** One notification in a claimed email, as notification_json() draws it (only the parts used). */
 export interface EmailNotificationItem {
@@ -211,21 +198,6 @@ const requiredSubjectKeys: Partial<Record<EmailNotificationItem['kind'], string>
 };
 
 /**
- * Fills {{name}} placeholders with values; product and company names are filled by textOf().
- *
- * @param text - the text with placeholders
- * @param values - the values by name
- * @returns the filled text
- */
-export function fillPlaceholders(text: string, values: Record<string, string | number>): string {
-  let filled = text;
-  for (const [name, value] of Object.entries(values)) {
-    filled = filled.split(`{{${name}}}`).join(String(value));
-  }
-  return filled;
-}
-
-/**
  * The people part of a line: "corbu", "corbu and ilinca.r", "corbu, ilinca.r and 10 others".
  *
  * @param item - the notification
@@ -271,7 +243,7 @@ function whereOf(item: EmailNotificationItem, read: ReadText): string {
 function dateInWords(calendarDate: string | undefined, language: string): string {
   if (calendarDate === undefined) return '';
   // Noon UTC is the same calendar day in Bucharest in every season.
-  return new Intl.DateTimeFormat(language === 'ro' ? 'ro' : 'en-GB', {
+  return new Intl.DateTimeFormat(emailDateLocale(language), {
     timeZone: 'Europe/Bucharest',
     day: 'numeric',
     month: 'long',
@@ -339,13 +311,13 @@ function takesManyForm(item: EmailNotificationItem): boolean {
  *
  * @param item - the notification
  * @param read - the text reader
- * @param language - the email's language, for dates ("ro" when not given)
+ * @param language - the email's language, for dates (English when not given)
  * @returns the line or lines
  */
 export function notificationLine(
   item: EmailNotificationItem,
   read: ReadText,
-  language = 'ro',
+  language = 'en',
 ): string {
   // Several people take the plural verb in Romanian ("au început"), so they have their own line.
   const lineKey = item.is_request === true ? 'newMessageRequest' : lineKeys[item.kind];
@@ -729,24 +701,12 @@ async function callDatabase(
  * @returns a function that gives the reader for a language
  */
 function readersByLanguage(options: NotificationEmailOptions) {
-  const readers = new Map<'ro' | 'en', Promise<ReadText>>();
+  const readers = new Map<string, Promise<ReadText>>();
   return (language: string): Promise<ReadText> => {
-    const locale = writtenLanguageFor(language);
+    const locale = emailLanguageFor(language);
     const known = readers.get(locale);
     if (known !== undefined) return known;
-    const reader = options
-      .readOverrides(locale)
-      .catch(() => new Map<string, string>())
-      .then(
-        (overrides): ReadText =>
-          (path, values = {}) =>
-            fillPlaceholders(
-              path.startsWith('statements:')
-                ? statementTextOf(statementTexts[locale], overrides, path)
-                : textOf(defaultTexts[locale], overrides, path, options),
-              values,
-            ),
-      );
+    const reader = emailWordsFor(locale, options).then((words): ReadText => words.read);
     readers.set(locale, reader);
     return reader;
   };
