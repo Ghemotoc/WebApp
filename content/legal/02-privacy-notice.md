@@ -303,7 +303,7 @@ Schools. If you’re in a class space, the school receives the information the t
 
 Your parent or guardian. If you’re under your country’s age for consent, they receive the consent request and can ask for your data on your behalf.
 
-Authorities. We share data with authorities only when the law requires it, or when someone’s life or safety is at risk. They can be the police, prosecutors, courts, Post- och telestyrelsen (PTS), IMY or others.
+Authorities. We share data with authorities only when the law requires it, or when someone’s life or safety is at risk. They can be the police, prosecutors, courts, Digitaliseringsmyndigheten (called PTS until 31 December 2026), IMY or others.
 
 Advisers. Our lawyers and accountants, when they need it to advise us, under a duty of confidentiality.
 

@@ -301,7 +301,7 @@ Playere de muzică și video. Când apeși play pe muzică sau pe un videoclip, 
 
 Părintele sau tutorele tău. Dacă ai sub vârsta de acord din țara ta, primește cererea de acord și poate cere datele tale în numele tău.
 
-Autorități. Împărtășim date cu autoritățile doar când legea o cere sau când viața ori siguranța cuiva este în pericol. Ele pot fi poliția, procurorii, instanțele, Post- och telestyrelsen (PTS), IMY sau altele.
+Autorități. Împărtășim date cu autoritățile doar când legea o cere sau când viața ori siguranța cuiva este în pericol. Ele pot fi poliția, procurorii, instanțele, Digitaliseringsmyndigheten (numită PTS până la 31 decembrie 2026), IMY sau altele.
 
 Consilieri. Avocații și contabilii noștri, când au nevoie ca să ne sfătuiască, cu obligația de a păstra confidențialitatea.
 

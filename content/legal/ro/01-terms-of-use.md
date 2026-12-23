@@ -462,7 +462,7 @@ Dacă nu ești mulțumit de felul în care am tratat o reclamație, poți merge 
 
 - Allmänna reklamationsnämnden (ARN, comisia suedeză pentru litigiile cu consumatorii) sau organismul pentru consumatori din țara ta;
 - Konsumentverket (autoritatea suedeză pentru consumatori) sau autoritatea pentru protecția consumatorilor din țara ta, de exemplu ANPC în România;
-- Post- och telestyrelsen (PTS, autoritatea suedeză care supraveghează platformele online) sau Coordonatorul serviciilor digitale din țara ta din UE, de exemplu ANCOM în România.
+- Digitaliseringsmyndigheten (numită PTS până la 31 decembrie 2026), autoritatea suedeză care supraveghează platformele online, sau Coordonatorul serviciilor digitale din țara ta din UE, de exemplu ANCOM în România.
 
 Acești termeni sunt guvernați de legea suedeză. Oriunde locuiești, în UE sau în altă parte, păstrezi protecția legilor obligatorii pentru consumatori din țara ta. Poți merge în instanță acolo. Nu le cerem niciodată consumatorilor să renunțe la dreptul de a merge în instanță sau de a se alătura unei acțiuni colective.
 
