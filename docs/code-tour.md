@@ -548,7 +548,7 @@ Staff › Users › Manual age checks (src/features/staff/components/age-checks/
   → "Decide" (ManualDecisionForm) → admin_decide_manual_age_check() → profiles + audit_log + notify()
 ```
 
-Three nightly jobs belong here too: `invite_new_adults_to_age_check()` (someone now 18 who holds only "13 or over"), `erase_unchecked_accounts()` (the 14-day clean-up) and `purge_old_age_check_attempts()`. Tests: `200` in `supabase/tests/database/`, `e2e/manual-age-check.spec.ts`.
+Three nightly jobs belong here too: `invite_new_adults_to_age_check()` (someone now 18 who holds only "13 or over"), `erase_unchecked_accounts()` (the 14-day clean-up, counted by `age_check_deadline()` from sign-up, a new country or the day we asked for proof; never once proof was sent, S1-E2-29, test `610`) and `purge_old_age_check_attempts()`. Tests: `200` in `supabase/tests/database/`, `e2e/manual-age-check.spec.ts`.
 
 Proof of age (DIDIT-1b, ADR 0010) follows a Didit mismatch:
 
