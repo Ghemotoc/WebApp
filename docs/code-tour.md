@@ -2353,6 +2353,7 @@ What the Foundations epic left in place, and where to find it. The epic report, 
 | Screens | `/` (`src/features/website/` since CMS-1b; first `src/features/home/`) and `/design` (`src/features/design-system/`, local and staging only), inside the shell in `src/app/shell/` | S1-E1-01, S1-E1-03 |
 | Hooks | `useAppearance` and `useAccountAppearance` (`src/features/theme/hooks/`; `useThemePreference` until G2), `useInterfaceLanguage` and `useAccountLanguage` (`src/features/language/hooks/`) | S1-E1-03, S1-E1-04 |
 | Supabase calls | `src/features/language/api/profileLocale.ts`, through the one client in `src/lib/supabase.ts` | S1-E1-04 |
+| The type of a database function call | `src/lib/supabaseRpc.ts`: looks up only the function that is called, because the library's own type compares every function with every other one and stops the type check at about 2,100 functions | S1-E2-32 |
 | Tables | `profiles`, `staff_roles`, `feature_flags`, `settings`, `audit_log` | S1-E1-02, S1-E1-04 |
 | Functions | the account gate (`age_band()`, `is_active_member()`, `is_staff()`, `is_staff_session()`), `log_staff_action()`, `set_my_locale()` | S1-E1-02, S1-E1-04 |
 | Jobs | none yet; the first `pg_cron` jobs come with S1-E3-03 (scheduled chapters) | |

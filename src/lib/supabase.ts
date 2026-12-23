@@ -18,21 +18,20 @@
  * build's preload link (preloadSupabasePlugin in vite.config.ts) downloads it alongside the first
  * scripts, so that first call doesn't wait for the download (the reader speed fix, 24 Nov 2026).
  */
-import type { SupabaseClient } from '@supabase/supabase-js';
-
 import { RESET_PASSWORD_PATH, shouldOpenResetPage } from '@/features/auth/lib/passwordRecovery';
 
 import { AUTH_SESSION_STORAGE_KEY } from './auth-session-key';
 import type { Database } from './database.types';
 import { requestAddress, waitForReaderTurn } from './readerFirst';
 import { startAnswerFor } from './startData';
+import type { AppSupabaseClient } from './supabaseRpc';
 import { fetchWithViewerCountry, startViewerCountry } from './viewerCountry';
 import { fetchWithVisitorAdult } from './visitorAdult';
 import { fetchWithVisitorHistorical } from './visitorHistorical';
 import { fetchWithVisitorMature } from './visitorMature';
 
-/** The client type, typed from the generated database types (CLAUDE.md rule 14). */
-export type AppSupabaseClient = SupabaseClient<Database>;
+/** The client type, handed on so the api/ files import it from here (src/lib/supabaseRpc.ts). */
+export type { AppSupabaseClient };
 
 /** The client once it is being made; undefined until the first call. */
 let cachedClient: Promise<AppSupabaseClient | null> | undefined;
@@ -97,7 +96,9 @@ async function makeClient(): Promise<AppSupabaseClient | null> {
       window.location.replace(RESET_PASSWORD_PATH);
     }
   });
-  return client;
+  // Step 7: the same client under the app's own type, which keeps the type check within its limit
+  // (src/lib/supabaseRpc.ts). Nothing changes when the app runs.
+  return client as AppSupabaseClient;
 }
 
 /**
