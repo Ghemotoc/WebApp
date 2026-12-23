@@ -323,7 +323,7 @@ Your account
 - The record that you accepted the Terms and this notice, with the version and the date: we keep it after your account is deleted, as proof. We delete it once nobody can bring a legal claim about it.
 - Your user ID is never given to anyone else, even after your account is deleted.
 - Sign-ups that never finish: if you don’t confirm your email, we remind you after 7 days. After 30 days we delete the account and everything in it.
-- If no age check passes within 14 days, we delete the account and everything in it. We do the same if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it straight away.
+- If no age check passes within 14 days and you haven’t sent proof of age, we delete the account and everything in it. We do the same if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it straight away.
 - If you’re below the age to join in your country, we don’t keep anything you typed.
 
 Age check

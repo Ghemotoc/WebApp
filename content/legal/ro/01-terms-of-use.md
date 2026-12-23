@@ -273,7 +273,7 @@ O încălcare gravă poate sări peste pași.
 
 Ce nu facem niciodată. Echipa noastră nu îți editează niciodată cuvintele, nici dacă ne ceri. Nu îți scriem niciodată un titlu nou.
 
-Afli mereu de la noi. Înregistrăm fiecare pas și fiecare pas poate fi anulat. Dacă ștergem sau limităm ceva ori îți limităm contul, primești o expunere a motivelor. Ea îți spune:
+Afli mereu de la noi. Înregistrăm fiecare pas. Putem anula orice pas, cu o singură excepție: când ștergem o imagine care arată abuzuri asupra copiilor, ea dispare definitiv. Dacă ștergem sau limităm ceva ori îți limităm contul, primești o expunere a motivelor. Ea îți spune:
 
 - ce am făcut;
 - faptele;

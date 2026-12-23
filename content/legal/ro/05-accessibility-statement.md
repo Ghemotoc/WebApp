@@ -17,7 +17,7 @@
 
 - Ne propunem să respectăm WCAG 2.2 la nivelul AA pe site și în aplicația web acum. Aplicațiile vor urmări același nivel când vor apărea.
 
-**Textul complet**
+**Text complet**
 
 Vrem ca toată lumea să poată citi și scrie pe ghemotoc. Asta îi include pe cei care folosesc un cititor de ecran, tastatura, mărirea, comanda vocală sau alte tehnologii de asistare.
 
@@ -44,7 +44,7 @@ Am pregătit această declarație pe 31 octombrie 2026 și am revizuit-o ultima 
 
 - Încă nu ne-a verificat nimeni din afară. La fiecare schimbare rulează verificări automate de accesibilitate.
 
-**Textul complet**
+**Text complet**
 
 Încă nu am avut un audit independent de accesibilitate. Un audit este o verificare completă făcută de cineva din afara echipei. Publicăm aici rezultatele când le avem.
 
@@ -56,7 +56,7 @@ Teste automate de accesibilitate (axe) verifică fiecare schimbare înainte să 
 
 - Încă nu avem o listă completă. Dacă ceva e greu de folosit, spune-ne și îl trecem aici.
 
-**Textul complet**
+**Text complet**
 
 Încă nu avem o listă completă. Dacă găsești un obstacol, spune-ne. Îl trecem aici, cu data planificată a reparării.
 
@@ -73,7 +73,7 @@ Muzica și videoclipurile pe care alegi să le pornești vin tot de la alte serv
 - Scrie la [emailul pentru accesibilitate] sau folosește formularul de contact din Setări.
 - Îți răspundem în 10 zile lucrătoare.
 
-**Textul complet**
+**Text complet**
 
 Dacă ceva din ghemotoc îți este greu sau imposibil de folosit, spune-ne.
 
@@ -93,7 +93,7 @@ Dacă nu ești mulțumit de răspunsul nostru, poți depune o plângere la autor
 - Nu folosim cookie-uri de urmărire și nici scripturi de urmărire din afară.
 - Fiecare script nou sau element stocat este verificat înainte să intre live.
 
-**Textul complet**
+**Text complet**
 
 Nu folosim cookie-uri de urmărire și nici scripturi de urmărire din afară. Asta ajută și accesibilitatea. Mai puține scripturi înseamnă pagini mai rapide și mai puține ferestre care încurcă cititoarele de ecran și tastatura.
 

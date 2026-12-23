@@ -275,7 +275,7 @@ A serious breach can skip steps.
 
 What we never do. Our staff never edit your words, not even if you ask. We never write a new title for you.
 
-You always hear from us. We record every step, and every step can be undone. If we remove or limit anything, or limit your account, you get a statement of reasons. It tells you:
+You always hear from us. We record every step. We can undo every step except one: when we delete a picture that shows child abuse, it is gone for good. If we remove or limit anything, or limit your account, you get a statement of reasons. It tells you:
 
 - what we did;
 - the facts;
