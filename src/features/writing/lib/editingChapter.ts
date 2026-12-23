@@ -5,8 +5,8 @@
  * can't be handed the chapter as a prop. The page puts the chapter's row ID here, and the blocks
  * read it when the writer replaces a picture or changes a card's link (a new upload or a new
  * card belongs to a chapter).
- * Who provides it: ChapterEditorPage, around the editor's text.
- * Who reads it: ChapterPictureNodeView and ChapterEmbedNodeView.
+ * Who provides it: EditorPaper, around the text and around the boxes of a recipe or guide.
+ * Who reads it: ChapterPictureCard, LayoutPictureField and ChapterEmbedNodeView.
  */
 import { createContext, useContext } from 'react';
 

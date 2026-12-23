@@ -1,18 +1,19 @@
 /**
  * RecipeFieldsEditor: what the paper shows in place of the text when a chapter's layout is Recipe
- * (COOK-2a, board K04): the list of what is missing (only after a refused publish), then Serves
- * and times, Ingredients, Steps, Tips and The story behind it.
+ * (COOK-2a, board K04): the list of what is missing (only after a refused publish), then the
+ * photo of the dish (S1-E3-14), Serves and times, Ingredients, Steps, Tips and The story behind it.
  *
  * The chapter's text is written from these boxes on every save (useRecipeFields), so the writer
  * never types Markdown for a recipe. The allergen and diet ticks sit in the right column instead
  * (RecipeTicksBox), as board K04 draws "This recipe".
  * Who uses it: ChapterEditorPage (passed to EditorPaper as `recipeEditor`). What it calls:
- * RecipeFactsEditor, IngredientRowsEditor, RecipeStepsEditor and RecipeTipsEditor.
+ * LayoutPhotoSection, RecipeFactsEditor, IngredientRowsEditor, RecipeStepsEditor and RecipeTipsEditor.
  */
 import type { RecipeFieldsState } from '../hooks/useRecipeFields';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { IngredientRowsEditor } from './IngredientRowsEditor';
+import { LayoutPhotoSection } from './LayoutPhotoSection';
 import { MissingPartsList } from './MissingPartsList';
 import { RecipeFactsEditor } from './RecipeFactsEditor';
 import { RecipeStepsEditor } from './RecipeStepsEditor';
@@ -45,6 +46,13 @@ export function RecipeFieldsEditor({ recipe }: { recipe: RecipeFieldsState }) {
   return (
     <div className="mt-6 flex flex-col gap-8" aria-label={t('recipe.label')} role="group">
       <MissingRecipeParts recipe={recipe} />
+      <LayoutPhotoSection
+        id="recipe-photo"
+        heading={t('recipe.photo')}
+        hint={t('recipe.photoHint')}
+        picture={recipe.draft.picture}
+        onChange={(picture) => recipe.update((current) => ({ ...current, picture }))}
+      />
       <RecipeFactsEditor recipe={recipe} />
       <IngredientRowsEditor recipe={recipe} />
       <RecipeStepsEditor recipe={recipe} />

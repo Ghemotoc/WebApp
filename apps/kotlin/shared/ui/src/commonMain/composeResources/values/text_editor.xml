@@ -205,6 +205,13 @@
     <string name="editor__picture__note__waiting_for_person">Semnalată la verificare, deci decide un moderator. Până atunci cititorii văd „Imagine în verificare”.</string>
     <string name="editor__picture__note__visible">A trecut verificarea. Datele de locație au fost scoase.</string>
     <string name="editor__picture__note__removed">Cititorii văd „[Eliminat de echipa de moderare]” în locul ei. O poți scoate din capitol.</string>
+    <!-- %1 = row -->
+    <string name="editor__layoutPicture__label">Imagine: %1$s</string>
+    <string name="editor__layoutPicture__add">Adaugă imagine</string>
+    <!-- %1 = row -->
+    <string name="editor__layoutPicture__addRow">Adaugă imagine: %1$s</string>
+    <!-- %1 = row -->
+    <string name="editor__layoutPicture__removeRow">Scoate imaginea: %1$s</string>
     <string name="editor__embed__label">Card cu muzică sau video</string>
     <string name="editor__embed__loading">Se încarcă cardul…</string>
     <string name="editor__embed__removed">Scos de echipa de moderare</string>
@@ -529,6 +536,8 @@
     <string name="editor__history__textFailed">Nu am putut încărca versiunea. Încearcă din nou.</string>
     <string name="editor__history__paperLabel">Textul capitolului comparat</string>
     <string name="editor__recipe__label">Rețetă</string>
+    <string name="editor__recipe__photo">Fotografia preparatului</string>
+    <string name="editor__recipe__photoHint">Opțional: apare deasupra rețetei.</string>
     <string name="editor__recipe__facts">Porții și timpi</string>
     <string name="editor__recipe__servesAmount">Porții</string>
     <string name="editor__recipe__servesUnit">Cuvântul pentru porție</string>
@@ -625,6 +634,8 @@
     <string name="editor__recipe__diets__vegan">Vegan</string>
     <string name="editor__recipe__diets__gluten_free">Fără gluten</string>
     <string name="editor__howTo__label">Ghid</string>
+    <string name="editor__howTo__photo">Fotografia lucrării finite</string>
+    <string name="editor__howTo__photoHint">Opțional: apare deasupra ghidului.</string>
     <string name="editor__howTo__facts">Dificultate și timp</string>
     <string name="editor__howTo__difficulty">Dificultate</string>
     <string name="editor__howTo__pickDifficulty">Alege</string>

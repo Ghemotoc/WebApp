@@ -1,14 +1,15 @@
 /**
  * HowToSteps: the numbered steps of a How-to chapter (COOK-3b, board K02), each with a tick the
  * reader presses when it is done and, under it, the writer's check line ("Check: the line goes
- * all round"). The ticks stay on this device (useRecipeTicks).
- * Who uses it: HowToChapter. What it calls: TickButton.
+ * all round") and the step's photo when there is one (S1-E3-14). The ticks stay on this device (useRecipeTicks).
+ * Who uses it: HowToChapter. What it calls: TickButton and LayoutPictureView.
  */
 import { cn } from '@/lib/utils';
 import type { HowToFields } from '@/schemas/layoutFields';
 
 import { useRecipeTranslation } from '../registerRecipeTranslations';
 
+import { LayoutPictureView, type ChapterPictures } from './LayoutPictureView';
 import { TickButton } from './TickButton';
 import type { RecipeTicks } from './useRecipeTicks';
 
@@ -16,10 +17,19 @@ import type { RecipeTicks } from './useRecipeTicks';
  * Renders the steps.
  *
  * @param props.steps - the guide's steps, in order
+ * @param props.pictures - the chapter's pictures by ID, for the steps' photos
  * @param props.ticks - the steps' ticks on this device
  * @returns the Steps heading and an ordered list
  */
-export function HowToSteps({ steps, ticks }: { steps: HowToFields['steps']; ticks: RecipeTicks }) {
+export function HowToSteps({
+  steps,
+  pictures,
+  ticks,
+}: {
+  steps: HowToFields['steps'];
+  pictures: ChapterPictures;
+  ticks: RecipeTicks;
+}) {
   const { t } = useRecipeTranslation();
   if (steps.length === 0) return null;
   return (
@@ -47,6 +57,7 @@ export function HowToSteps({ steps, ticks }: { steps: HowToFields['steps']; tick
                     {t('howTo.check', { check: step.check })}
                   </p>
                 )}
+                <LayoutPictureView picture={step.picture} pictures={pictures} place="step" />
               </div>
             </li>
           );

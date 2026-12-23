@@ -1,9 +1,9 @@
 /**
  * RecipeSteps: the numbered steps of a Recipe chapter (COOK-2b, board K01), each with its timer
- * button when the writer gave the step a time. "Open cook view" sits beside the heading (COOK-4a,
+ * button when the writer gave the step a time and its photo when there is one (S1-E3-14). "Open cook view" sits beside the heading (COOK-4a,
  * board K01 and K03) with Print (COOK-4b, board K07: the browser's print dialog), and every step has an id (recipe-step-N) so Exit cook view can bring the
  * reader back to the step they were on.
- * Who uses it: RecipeChapter. What it calls: RecipeStepTimer.
+ * Who uses it: RecipeChapter. What it calls: RecipeStepTimer and LayoutPictureView.
  */
 import { Button } from '@/components/ui/Button';
 import type { RecipeFields } from '@/schemas/layoutFields';
@@ -12,22 +12,26 @@ import { useRecipeTranslation } from '../registerRecipeTranslations';
 
 import { recipeStepId } from './cookViewMemory';
 
+import { LayoutPictureView, type ChapterPictures } from './LayoutPictureView';
 import { RecipeStepTimer } from './RecipeStepTimer';
 
 /**
  * Renders the steps.
  *
  * @param props.steps - the recipe's steps, in order
+ * @param props.pictures - the chapter's pictures by ID, for the steps' photos
  * @param props.onOpenCookView - opens the cook view
  * @param props.onPrint - opens the browser's print dialog
  * @returns the Steps heading with Open cook view, and an ordered list
  */
 export function RecipeSteps({
   steps,
+  pictures,
   onOpenCookView,
   onPrint,
 }: {
   steps: RecipeFields['steps'];
+  pictures: ChapterPictures;
   onOpenCookView: () => void;
   onPrint: () => void;
 }) {
@@ -62,6 +66,7 @@ export function RecipeSteps({
               {step.timer_minutes !== undefined && (
                 <RecipeStepTimer minutes={step.timer_minutes} stepNumber={index + 1} />
               )}
+              <LayoutPictureView picture={step.picture} pictures={pictures} place="step" />
             </div>
           </li>
         ))}

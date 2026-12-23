@@ -30,7 +30,7 @@ describe('readRecipeFields', () => {
   });
 
   it('gives null for fields the schema refuses, so the chapter text shows', () => {
-    expect(readRecipeFields({ steps: [{ text: '' }] })).toBeNull();
+    expect(readRecipeFields({ steps: [{ text: 5 }] })).toBeNull();
     expect(readRecipeFields('not a recipe')).toBeNull();
     expect(readRecipeFields(null)).toBeNull();
     expect(readRecipeFields(undefined)).toBeNull();

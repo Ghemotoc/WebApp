@@ -9,9 +9,13 @@ import {
   recipeDraftFrom,
   recipeFieldsFrom,
   recipeProblems,
-  stepsFromText,
+  startFromParagraphs,
 } from './recipeDraft';
 import { recipeToMarkdown, type RecipeTextLabels } from './recipeMarkdown';
+
+/** Two pictures of the chapter. */
+const photoId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01';
+const stepPhotoId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b02';
 
 const labels: RecipeTextLabels = {
   serves: 'Serves',
@@ -67,7 +71,7 @@ describe('recipeDraftFrom and recipeFieldsFrom', () => {
 
   it('rows, steps and tips the writer left empty are not saved', () => {
     const draft = recipeDraftFrom(saved);
-    draft.steps.push({ key: 'x', text: '  ', timer: '3' });
+    draft.steps.push({ key: 'x', text: '  ', timer: '3', picture: null });
     draft.tips.push({ key: 'y', text: '' });
     draft.ingredients.push({ key: 'z', kind: 'item', quantity: '', unit: '', item: '', note: '' });
     const fields = recipeFieldsFrom(draft);
@@ -87,7 +91,7 @@ describe('recipeProblems', () => {
 
   it('an empty step is named by its number', () => {
     const draft = recipeDraftFrom(saved);
-    draft.steps.splice(1, 0, { key: 'x', text: '', timer: '' });
+    draft.steps.splice(1, 0, { key: 'x', text: '', timer: '', picture: null });
     expect(recipeProblems(draft)).toEqual({ missing: [], emptySteps: [2] });
   });
 });
@@ -101,15 +105,15 @@ describe('moveRow', () => {
   });
 });
 
-describe('stepsFromText', () => {
+describe('startFromParagraphs', () => {
   it('turns each paragraph into a step, so no word is lost', () => {
-    const steps = stepsFromText('Boil the potatoes.\n\nMash them\nwell.\n\n\n');
+    const { steps } = startFromParagraphs('Boil the potatoes.\n\nMash them\nwell.\n\n\n');
     expect(steps.map((step) => step.text)).toEqual(['Boil the potatoes.', 'Mash them well.']);
   });
 
   it('splits a paragraph longer than a step can hold', () => {
     const long = `${'word '.repeat(500)}`.trim();
-    const steps = stepsFromText(long);
+    const { steps } = startFromParagraphs(long);
     expect(steps.length).toBe(2);
     expect(steps.every((step) => step.text.length <= 2000)).toBe(true);
     expect(steps.map((step) => step.text).join(' ')).toBe(long);
@@ -146,5 +150,30 @@ describe('recipeToMarkdown', () => {
 
   it('is empty for an empty recipe', () => {
     expect(recipeToMarkdown(recipeFieldsFrom(recipeDraftFrom(null)), labels)).toBe('');
+  });
+  it('writes the photo of the dish first and each step photo after its step (S1-E3-14)', () => {
+    const recipe = {
+      picture: { id: photoId, alt: 'Gnocchi [on a plate]' },
+      steps: [
+        { text: 'Knead.', picture: { id: stepPhotoId, alt: 'Dough' } },
+        { text: 'Cut.' },
+        { text: 'Simmer.' },
+      ],
+    };
+    expect(recipeToMarkdown(recipeFieldsFrom(recipeDraftFrom(recipe)), labels)).toBe(
+      [
+        `![Gnocchi \\[on a plate\\]](picture:${photoId})`,
+        '## Steps',
+        '1. Knead.',
+        `![Dough](picture:${stepPhotoId})`,
+        '2. Cut.\n3. Simmer.',
+      ].join('\n\n'),
+    );
+  });
+
+  it('a step with a photo and no words writes the photo alone', () => {
+    const recipe = { steps: [{ text: '', picture: { id: photoId, alt: 'Dough' } }] };
+    const markdown = recipeToMarkdown(recipeFieldsFrom(recipeDraftFrom(recipe)), labels);
+    expect(markdown).toBe(`## Steps\n\n![Dough](picture:${photoId})`);
   });
 });

@@ -6,13 +6,12 @@
  * (JPEG, PNG or WebP up to 5 MB), its alt text (required, 300 characters) and the line on which
  * pictures are allowed (any picture but a real person, with an "i" tooltip; PICTURES-1; there is no rights tick box since bundle
  * ADMIN-2, part e1). "Add the picture" refuses until both fields are there, then
- * uploads it (metadata removed and resized first, its picture check straight after) and puts it
- * in the chapter where the cursor was. A refusal says why in plain words and keeps what was
+ * uploads it (metadata removed and resized first, its picture check straight after), closes and
+ * hands the picture to its opener, which puts it in its place. A refusal says why in plain words and keeps what was
  * filled in.
- * Who uses it: ChapterInsertControls. What it calls: useChapterPictureUpload, then
- * insertChapterPicture() (lib/chapterPictureNode.ts).
+ * Who uses it: ChapterInsertControls (into the text, where the cursor was) and LayoutPictureField
+ * (a photo of a recipe or guide, S1-E3-14). What it calls: useChapterPictureUpload.
  */
-import type { Editor } from '@tiptap/react';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -24,15 +23,21 @@ import { useChapterPictureUpload } from '@/features/pictures/hooks/useChapterPic
 import { MAXIMUM_ALT_TEXT_LENGTH } from '@/lib/chapter-pictures';
 
 import { useNativeDialog } from '../hooks/useNativeDialog';
-import { insertChapterPicture } from '../lib/chapterPictureNode';
 import { pictureFailureMessage } from '../lib/pictureFailure';
 
 import { PictureFileField } from './PictureFileField';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
+/** A picture the writer just added: its ID from the upload and the alt text they wrote. */
+export interface AddedPicture {
+  pictureId: string;
+  alt: string;
+}
+
 /** What the dialog needs. */
 export interface PictureInsertDialogProps {
-  editor: Editor;
+  /** Called once the picture is uploaded and the dialog has closed. */
+  onAdded: (picture: AddedPicture) => void;
   /** The chapter's row ID: its pictures go in its folder. */
   chapterId: string;
   isOpen: boolean;
@@ -68,13 +73,13 @@ function missingFieldsOf(form: PictureForm): MissingFields | null {
 }
 
 /**
- * The form's state, the upload, and the two ways out: added (the picture goes in the chapter) or
+ * The form's state, the upload, and the two ways out: added (the opener gets the picture) or
  * closed. Either way the form starts empty next time.
  *
  * @returns the form, what is missing, the upload, submit(event) and close()
  */
 function usePictureInsert(props: PictureInsertDialogProps) {
-  const { editor, chapterId, onClose } = props;
+  const { onAdded, chapterId, onClose } = props;
   const [form, setForm] = useState<PictureForm>(emptyForm);
   const [missing, setMissing] = useState<MissingFields | null>(null);
   const uploading = useChapterPictureUpload();
@@ -87,7 +92,7 @@ function usePictureInsert(props: PictureInsertDialogProps) {
     onClose();
   }
 
-  /** Add: everything must be there; then upload, insert and close. */
+  /** Add: everything must be there; then upload, close and hand the picture over. */
   async function submit(event: FormEvent) {
     event.preventDefault();
     const stillMissing = missingFieldsOf(form);
@@ -96,8 +101,10 @@ function usePictureInsert(props: PictureInsertDialogProps) {
     const uploaded = await uploading.upload({ chapterId, file: form.file }).catch(() => null);
     // A refusal stays on screen (uploading.error); the form keeps what was filled in.
     if (uploaded === null) return;
-    insertChapterPicture(editor, { pictureId: uploaded.pictureId, alt: form.alt.trim() });
+    const added = { pictureId: uploaded.pictureId, alt: form.alt.trim() };
+    // Closing first lets the opener decide where the focus goes next.
     close();
+    onAdded(added);
   }
 
   return { form, setForm, missing, uploading, submit, close };

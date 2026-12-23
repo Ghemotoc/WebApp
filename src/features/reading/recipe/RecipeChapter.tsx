@@ -1,6 +1,6 @@
 /**
  * RecipeChapter: a Recipe chapter in the reader (COOK-2b, board K01), drawn from its fields in
- * place of the Markdown text: the facts row, Ingredients with the servings scaler and ticks,
+ * place of the Markdown text: the photo of the dish (S1-E3-14), the facts row, Ingredients with the servings scaler and ticks,
  * numbered Steps with timers, then Tips, The story behind it, the allergen and diet line and the
  * fixed food safety line. "Open cook view" shows the steps one at a time (COOK-4a, board K03);
  * its step is kept on this device for 12 hours, so after a reload the view opens again on the
@@ -20,6 +20,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { useCopyProtection } from '../hooks/useCopyProtection';
 import { useRecipeTranslation } from '../registerRecipeTranslations';
 
+import { LayoutPictureView, type ChapterPictures } from './LayoutPictureView';
 import { readRecipeFields, recipeServes } from './recipeReading';
 import { RecipeFactsRow } from './RecipeFactsRow';
 import { RecipeIngredients } from './RecipeIngredients';
@@ -34,6 +35,8 @@ export interface RecipeChapterProps {
   chapterId: string;
   /** get_chapter()'s layout_fields, unread. */
   layoutFields: unknown;
+  /** The chapter's pictures with their check state and address, by ID. */
+  pictures: ChapterPictures;
   /** The chapter's title, in the cook view's bar and on the printed sheet. */
   chapterTitle: string;
   /** The book, its writer's @username and the recipe's number, for the printed sheet. */
@@ -100,6 +103,7 @@ export default function RecipeChapter(props: RecipeChapterProps) {
       aria-label={t('label')}
       className="wrap-anywhere"
     >
+      <LayoutPictureView picture={fields.picture} pictures={props.pictures} place="text" />
       <RecipeFactsRow fields={fields} />
       <RecipeIngredients
         chapterId={props.chapterId}
@@ -110,6 +114,7 @@ export default function RecipeChapter(props: RecipeChapterProps) {
       />
       <RecipeSteps
         steps={fields.steps}
+        pictures={props.pictures}
         onOpenCookView={cookView.open}
         onPrint={() => window.print()}
       />
@@ -117,6 +122,7 @@ export default function RecipeChapter(props: RecipeChapterProps) {
       <CookView
         title={props.chapterTitle}
         steps={fields.steps}
+        pictures={props.pictures}
         isOpen={cookView.isOpen}
         step={cookView.step}
         onStepChange={cookView.goTo}

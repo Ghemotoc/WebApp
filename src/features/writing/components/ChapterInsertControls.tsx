@@ -18,6 +18,8 @@ import { useState } from 'react';
 
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
+import { insertChapterPicture } from '../lib/chapterPictureNode';
+
 import { DrawingInsertDialog } from './DrawingInsertDialog';
 import { EmbedInsertDialog, type EmbedDialogKind } from './EmbedInsertDialog';
 import { InsertMenu, type InsertMenuItem } from './InsertMenu';
@@ -109,7 +111,7 @@ function InsertDialogs(props: {
   return (
     <>
       <PictureInsertDialog
-        editor={props.editor}
+        onAdded={(picture) => insertChapterPicture(props.editor, picture)}
         chapterId={props.chapterId}
         isOpen={props.isPictureOpen}
         onClose={props.onClosePicture}

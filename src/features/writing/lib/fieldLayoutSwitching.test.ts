@@ -2,6 +2,10 @@
  * Switching a chapter to Recipe or How-to and back keeps every word (COOK-2a, board K04;
  * COOK-3a, board K02).
  */
+import { Editor } from '@tiptap/core';
+import Document from '@tiptap/extension-document';
+import Paragraph from '@tiptap/extension-paragraph';
+import Text from '@tiptap/extension-text';
 import { describe, expect, it, vi } from 'vitest';
 
 import {
@@ -10,6 +14,7 @@ import {
   type EditingForSwitch,
   type FieldLayoutState,
 } from './fieldLayoutSwitching';
+import { ChapterPictureNode } from './chapterPictureNode';
 
 /** A field layout's state with only what the switch reads. */
 function fakeFields(isEmpty: boolean, markdown = '## Steps\n\n1. Boil the water.') {
@@ -50,6 +55,25 @@ function handlersFor(
 }
 
 describe('fieldLayoutSwitchHandlers', () => {
+  it('hands over a picture in the text as the stored text writes it (S1-E3-14)', () => {
+    const pictureId = '0b8f4a52-6f3e-4a1d-9c55-2f6a7d1e8b01';
+    const editor = new Editor({
+      extensions: [Document, Paragraph, Text, ChapterPictureNode],
+      content: {
+        type: 'doc',
+        content: [
+          { type: 'paragraph', content: [{ type: 'text', text: 'Mix.' }] },
+          { type: 'chapterPicture', attrs: { pictureId, alt: 'Dough' } },
+        ],
+      },
+    });
+    const recipe = fakeRecipe(true);
+    const editing = { editor, loadBody: vi.fn() } as unknown as EditingForSwitch;
+    handlersFor(recipe, editing).onSwitch?.('recipe', 'prose');
+    expect(recipe.startFromText).toHaveBeenCalledWith(`Mix.\n\n![Dough](picture:${pictureId})`);
+    editor.destroy();
+  });
+
   it('turns the paragraphs into steps when an empty recipe takes over', () => {
     const recipe = fakeRecipe(true);
     const { onSwitch, markChanged } = handlersFor(recipe, fakeEditing('Chop.\n\nFry.'));

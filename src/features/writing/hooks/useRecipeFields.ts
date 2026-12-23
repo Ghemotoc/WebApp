@@ -19,7 +19,7 @@ import {
   recipeDraftFrom,
   recipeFieldsFrom,
   recipeProblems,
-  stepsFromText,
+  startFromParagraphs,
   type RecipeDraft,
   type RecipeProblems,
 } from '../lib/recipeDraft';
@@ -99,12 +99,12 @@ export function useRecipeFields({ saved, onChange }: RecipeFieldsOptions): Recip
     keep(change(draftRef.current));
   }
 
-  /** Paragraphs become steps, kept in order; the note above the steps says so. */
+  /** Paragraphs become steps, pictures included; the note above the steps says so. */
   function startFromText(text: string) {
-    const steps = stepsFromText(text);
-    if (steps.length === 0) return;
-    setCameFromText(true);
-    keep({ ...draftRef.current, steps });
+    const { picture, steps } = startFromParagraphs(text);
+    if (steps.length === 0 && picture === null) return;
+    setCameFromText(steps.length > 0);
+    keep({ ...draftRef.current, picture, steps });
   }
 
   /** True when the recipe can go live; otherwise the boxes start saying what is missing. */

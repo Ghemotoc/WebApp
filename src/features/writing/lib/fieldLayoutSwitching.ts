@@ -4,7 +4,8 @@
  * layouts (COOK-2a, board K04: "Switching Recipe back to Prose keeps every word"; COOK-3a, K02).
  *
  * - Into a field layout: if its boxes are still empty, each paragraph of the text becomes a step,
- *   so nothing typed is lost (a note above the steps says so). Boxes already filled stay as they
+ *   so nothing typed is lost (a note above the steps says so), and its pictures go with the steps
+ *   they follow (S1-E3-14). Boxes already filled stay as they
  *   are.
  * - Out of a field layout: the text written from its boxes (headings, lists, numbered steps) goes
  *   into the editor, so the writer carries on from every word.
@@ -23,6 +24,9 @@ import type { FieldLayout } from '@/schemas/layoutFields';
 import type { ChapterLayout } from '../api/chapters';
 import type { ChapterLayoutOptions } from '../hooks/useChapterLayout';
 
+import { chapterPictureMarkdown } from './chapterMarkdown';
+import { CHAPTER_PICTURE_NODE } from './chapterPictureNode';
+
 /** What every field layout's state gives the editor page and the switch. */
 export interface FieldLayoutState {
   /** The fields to save, as save_chapter_layout_fields() takes them. */
@@ -31,7 +35,7 @@ export interface FieldLayoutState {
   readMarkdown: () => string;
   /** True while nothing is filled in. */
   isEmpty: () => boolean;
-  /** A written chapter's paragraphs become the steps. */
+  /** A written chapter's paragraphs become the steps; a picture is a paragraph in stored form. */
   startFromText: (text: string) => void;
   /**
    * Checks the fields before publishing.
@@ -87,7 +91,15 @@ export function fieldLayoutSwitchHandlers(parts: FieldLayoutSwitchParts): Chapte
   function enterFieldLayout(next: ChapterLayout) {
     if (!isFieldLayout(next) || !parts.fieldLayouts[next].isEmpty()) return;
     const editor = parts.readEditing().editor;
-    parts.fieldLayouts[next].startFromText(editor?.getText({ blockSeparator: '\n\n' }) ?? '');
+    const text = editor?.getText({
+      blockSeparator: '\n\n',
+      // A picture has no words of its own, so it is written as the chapter's text stores it.
+      textSerializers: {
+        [CHAPTER_PICTURE_NODE]: ({ node }) =>
+          chapterPictureMarkdown(String(node.attrs.pictureId), String(node.attrs.alt)) ?? '',
+      },
+    });
+    parts.fieldLayouts[next].startFromText(text ?? '');
   }
   /** The writer switched: the words move to where the new layout shows them. */
   function onSwitch(next: ChapterLayout, before: ChapterLayout) {
