@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,7 +25,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
+import tech.ghemotoc.ui.theme.GhemotocFixed
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Text in the story's own language, so screen readers pronounce it right (WCAG 2.2, 3.1.2). */
@@ -63,17 +65,17 @@ fun TitleRow(
     val colors = GhemotocTokens.colors
     Column(modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.row).padding(vertical = GhemotocSpace.rowEnds),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
                     title,
-                    style = MaterialTheme.typography.titleMedium.inLanguage(languageCode),
+                    style = GhemotocText.titleRow.inLanguage(languageCode),
                     color = colors.heading,
                 )
-                Text(meta, style = MaterialTheme.typography.bodySmall, color = colors.meta)
+                Text(meta, style = GhemotocText.meta, color = colors.meta)
             }
             ForwardArrow()
         }
@@ -81,16 +83,20 @@ fun TitleRow(
     }
 }
 
+/** The grid every line icon is drawn on. */
+private const val GRID = 24f
+
 /** The arrow head at the end of a row, pointing the way reading goes; decoration, so screen readers skip it. */
 @Composable
 internal fun ForwardArrow() {
     val ink = GhemotocTokens.colors.meta
-    Canvas(Modifier.size(24.dp)) {
-        // The canvas's chevron on its 24 grid, turned round in a right-to-left language.
-        fun across(x: Float) = (if (layoutDirection == LayoutDirection.Rtl) 24f - x else x).dp.toPx()
-        val tip = Offset(across(15f), 12.dp.toPx())
-        val line = 1.75.dp.toPx()
-        drawLine(ink, Offset(across(9f), 6.dp.toPx()), tip, line, StrokeCap.Round)
-        drawLine(ink, Offset(across(9f), 18.dp.toPx()), tip, line, StrokeCap.Round)
+    Canvas(Modifier.size(GhemotocSize.iconLarge)) {
+        // The canvas's chevron on its grid, turned round in a right-to-left language.
+        fun across(x: Float) = (if (layoutDirection == LayoutDirection.Rtl) GRID - x else x) / GRID * size.width
+        fun down(y: Float) = y / GRID * size.height
+        val tip = Offset(across(15f), down(12f))
+        val line = GhemotocFixed.lineIcon.toPx()
+        drawLine(ink, Offset(across(9f), down(6f)), tip, line, StrokeCap.Round)
+        drawLine(ink, Offset(across(9f), down(18f)), tip, line, StrokeCap.Round)
     }
 }

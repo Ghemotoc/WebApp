@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,10 +49,10 @@ import tech.ghemotoc.ui.resources.common__pictures__chapter__beingCheckedNote
 import tech.ghemotoc.ui.resources.common__pictures__chapter__figureLabel
 import tech.ghemotoc.ui.resources.common__pictures__chapter__removed
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** The height a box keeps before its picture is there, the website's min-h-40. */
-private val BOX_HEIGHT = 160.dp
 
 /**
  * The picture, or the box that stands in its place.
@@ -114,7 +113,7 @@ private fun ShownPicture(
     val colors = GhemotocTokens.colors
     val shape = RoundedCornerShape(GhemotocRadii.card)
     // A quiet box holds the place until the picture is there, so the text jumps once at most.
-    val place = if (size == null) Modifier.heightIn(min = BOX_HEIGHT).background(colors.skeleton, shape) else Modifier
+    val place = if (size == null) Modifier.heightIn(min = GhemotocSize.pictureBox).background(colors.skeleton, shape) else Modifier
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         LoadedPicture(
             picture = view,
@@ -142,7 +141,7 @@ private fun LoadingBox() {
     Box(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = BOX_HEIGHT)
+            .heightIn(min = GhemotocSize.pictureBox)
             .background(GhemotocTokens.colors.skeleton, RoundedCornerShape(GhemotocRadii.card))
             .semantics { contentDescription = label },
     )
@@ -163,15 +162,15 @@ private fun WordsBox(title: String, note: String? = null, button: (@Composable (
     Column(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = BOX_HEIGHT)
+            .heightIn(min = GhemotocSize.pictureBox)
             .background(colors.surface, RoundedCornerShape(GhemotocRadii.card))
-            .padding(horizontal = 24.dp, vertical = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            .padding(horizontal = GhemotocSpace.section, vertical = GhemotocSpace.huge),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(title, style = MaterialTheme.typography.labelLarge, color = colors.heading, textAlign = TextAlign.Center)
+        Text(title, style = GhemotocText.label, color = colors.heading, textAlign = TextAlign.Center)
         if (!note.isNullOrBlank()) {
-            Text(note, style = MaterialTheme.typography.bodyMedium, color = colors.meta, textAlign = TextAlign.Center)
+            Text(note, style = GhemotocText.body, color = colors.meta, textAlign = TextAlign.Center)
         }
         if (button != null) button()
     }

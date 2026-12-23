@@ -20,7 +20,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -30,7 +29,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.plainBarColour
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -43,6 +41,9 @@ import tech.ghemotoc.ui.resources.search__page__heading
 import tech.ghemotoc.ui.resources.search__page__tooShort
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What the field can do. */
@@ -62,15 +63,15 @@ internal fun SearchBar(typed: String, isTooShort: Boolean, actions: SearchFieldA
             .fillMaxWidth()
             .background(plainBarColour())
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.medium),
     ) {
         val fieldName = stringResource(Res.string.search__page__heading)
         OutlinedTextField(
             value = typed,
             onValueChange = { actions.type(it.take(LONGEST_TERM)) },
             modifier = modifier.fillMaxWidth().semantics { contentDescription = fieldName },
-            textStyle = MaterialTheme.typography.bodyMedium,
-            placeholder = { Text(stringResource(Res.string.appSearch__placeholder), style = MaterialTheme.typography.bodyMedium) },
+            textStyle = GhemotocText.body,
+            placeholder = { Text(stringResource(Res.string.appSearch__placeholder), style = GhemotocText.body) },
             leadingIcon = { LeadingButton() },
             trailingIcon = if (typed.isEmpty()) null else ({ ClearButton(actions.clear) }),
             supportingText = if (isTooShort) ({ Text(stringResource(Res.string.search__page__tooShort)) }) else null,
@@ -93,13 +94,13 @@ internal fun SearchBar(typed: String, isTooShort: Boolean, actions: SearchFieldA
 @Composable
 private fun LeadingButton() {
     if (!LocalDrawsBackButton.current) {
-        Icon(GhemotocIcons.Search, contentDescription = null, Modifier.size(20.dp), tint = GhemotocTokens.colors.meta)
+        Icon(GhemotocIcons.Search, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
         return
     }
     val navigator = LocalAppNavigator.current
     IconButton(onClick = navigator::back) {
         val back = stringResource(Res.string.appStory__back)
-        Icon(GhemotocIcons.ArrowLeft, back, Modifier.size(24.dp), tint = GhemotocTokens.colors.heading)
+        Icon(GhemotocIcons.ArrowLeft, back, Modifier.size(GhemotocSize.iconLarge), tint = GhemotocTokens.colors.heading)
     }
 }
 
@@ -112,5 +113,5 @@ private fun ClearButton(onClear: () -> Unit) {
 /** A cross: the plus of the icon set, turned. */
 @Composable
 internal fun CrossIcon(spokenName: String) {
-    Icon(GhemotocIcons.Plus, spokenName, Modifier.size(24.dp).rotate(45f), tint = GhemotocTokens.colors.heading)
+    Icon(GhemotocIcons.Plus, spokenName, Modifier.size(GhemotocSize.iconLarge).rotate(45f), tint = GhemotocTokens.colors.heading)
 }

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +26,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
@@ -49,8 +47,12 @@ import tech.ghemotoc.ui.resources.sharedLink__teaser__promptBody
 import tech.ghemotoc.ui.resources.sharedLink__teaser__promptTitle
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The end of the text on screen, whichever kind of end it is. */
@@ -58,8 +60,8 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) {
     val chapter = content.answer
     Column(
-        Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.section),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
     ) {
         if (chapter.isFirstPartOnly) {
             TeaserEnd()
@@ -100,7 +102,7 @@ private fun TeaserEnd() {
     SectionHeading(stringResource(Res.string.sharedLink__teaser__promptTitle))
     Text(
         stringResource(Res.string.sharedLink__teaser__promptBody, GhemotocBrand.productName),
-        style = MaterialTheme.typography.bodyMedium,
+        style = GhemotocText.body,
         color = GhemotocTokens.colors.body,
     )
     JoinOrLogIn()
@@ -109,7 +111,7 @@ private fun TeaserEnd() {
 /** One small line. */
 @Composable
 private fun QuietLine(words: String) {
-    Text(words, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.meta)
+    Text(words, style = GhemotocText.body, color = GhemotocTokens.colors.meta)
 }
 
 /** "Like · 214"; pressed, it turns to the selected colours, says Liked and shows a tick. */
@@ -121,20 +123,20 @@ private fun LikeButton(like: ChapterLike, onLike: (Boolean) -> Unit) {
     val word = stringResource(if (like.liked) Res.string.reading__likes__liked else Res.string.reading__likes__likeWord)
     OutlinedButton(
         onClick = { onLike(!like.liked) },
-        modifier = Modifier.heightIn(min = 48.dp).semantics {
+        modifier = Modifier.heightIn(min = GhemotocSize.button).semantics {
             contentDescription = spokenName
             toggleableState = ToggleableState(like.liked)
         },
         shape = RoundedCornerShape(GhemotocRadii.field),
-        border = BorderStroke(1.dp, if (like.liked) colors.chipOn else colors.controlBorder),
+        border = BorderStroke(GhemotocFixed.line, if (like.liked) colors.chipOn else colors.controlBorder),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (like.liked) colors.chipOn else Color.Transparent,
             contentColor = if (like.liked) colors.chipOnText else colors.heading,
         ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.buttonSides, vertical = GhemotocSpace.buttonEnds),
     ) {
-        Icon(if (like.liked) GhemotocIcons.Check else GhemotocIcons.Heart, null, Modifier.size(20.dp))
+        Icon(if (like.liked) GhemotocIcons.Check else GhemotocIcons.Heart, null, Modifier.size(GhemotocSize.icon))
         val words = if (like.likeCount > 0) metaLine(word, like.likeCount.toString()) else word
-        Text(words, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelLarge)
+        Text(words, Modifier.padding(start = GhemotocSpace.small), style = GhemotocText.button)
     }
 }

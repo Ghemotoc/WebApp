@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +31,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -48,8 +46,12 @@ import tech.ghemotoc.ui.resources.auth__social__continueWithApple
 import tech.ghemotoc.ui.resources.auth__social__continueWithGoogle
 import tech.ghemotoc.ui.resources.auth__social__logInFailed
 import tech.ghemotoc.ui.theme.GhemotocBrandLogos
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
@@ -85,7 +87,7 @@ internal fun CompanyButtons(flow: CompanySignInFlow) {
     val state by flow.state.collectAsStateWithLifecycle()
     if (state.companies.isEmpty()) return
     val isNight = LocalGhemotocColors.current === GhemotocNightColors
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         for (company in state.companies) {
             val look = when (company) {
                 SignInCompany.Google -> googleLook
@@ -104,19 +106,19 @@ private fun CompanyButton(look: CompanyLook, isResting: Boolean, onClick: () -> 
     OutlinedButton(
         // It keeps its colours while it rests, because a faded logo breaks the companies' rules.
         onClick = { if (!isResting) onClick() },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = GhemotocSize.button),
         shape = RoundedCornerShape(GhemotocRadii.field),
-        border = BorderStroke(1.dp, look.edge),
+        border = BorderStroke(GhemotocFixed.line, look.edge),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = look.fill, contentColor = look.ink),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.buttonSides, vertical = GhemotocSpace.buttonEnds),
     ) {
         Image(
             look.logo,
             contentDescription = null,
-            Modifier.padding(end = 12.dp).size(20.dp),
+            Modifier.padding(end = GhemotocSpace.medium).size(GhemotocSize.icon),
             colorFilter = look.logoTint?.let { ColorFilter.tint(it) },
         )
-        Text(stringResource(look.words), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        Text(stringResource(look.words), style = GhemotocText.button, textAlign = TextAlign.Center)
     }
 }
 
@@ -124,15 +126,15 @@ private fun CompanyButton(look: CompanyLook, isResting: Boolean, onClick: () -> 
 @Composable
 private fun OrLine() {
     Row(
-        Modifier.fillMaxWidth().padding(top = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.tiny),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val colors = GhemotocTokens.colors
         HorizontalDivider(Modifier.weight(1f), color = colors.border)
         Text(
             stringResource(Res.string.appSignIn__company__or),
-            style = MaterialTheme.typography.bodySmall,
+            style = GhemotocText.meta,
             color = colors.meta,
         )
         HorizontalDivider(Modifier.weight(1f), color = colors.border)

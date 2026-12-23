@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -30,7 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
@@ -50,23 +48,25 @@ import tech.ghemotoc.ui.resources.library__start__heading
 import tech.ghemotoc.ui.resources.library__start__makeBookshelf
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.stories.ForwardArrow
-import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The shelves, or how to begin. */
 internal fun LazyListScope.shelvesPart(shelves: List<ShelfAnswer>, actions: LibraryActions) {
     if (shelves.isEmpty()) {
-        item(key = "no-shelves") { PageSection(top = 24) { NoShelves(actions.makeShelf) } }
+        item(key = "no-shelves") { PageSection(top = GhemotocSpace.section) { NoShelves(actions.makeShelf) } }
         return
     }
     item(key = "shelf-count") {
-        PageSection(top = 8) { MetaText(shelvesLine(shelves)) }
+        PageSection(top = GhemotocSpace.small) { MetaText(shelvesLine(shelves)) }
     }
     itemsIndexed(shelves, key = { _, shelf -> shelf.id }) { index, shelf ->
-        PageSection(top = if (index == 0) 8 else 20) { ShelfBand(shelf, bandColor(index), actions.open) }
+        PageSection(top = if (index == 0) GhemotocSpace.small else GhemotocSpace.wide) { ShelfBand(shelf, bandColor(index), actions.open) }
     }
 }
 
@@ -80,7 +80,7 @@ private fun shelvesLine(shelves: List<ShelfAnswer>): String = metaLine(
 /** No shelf yet: what one is for, and the button that makes it. */
 @Composable
 private fun NoShelves(onMake: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         SectionHeading(stringResource(Res.string.library__start__heading))
         PageText(stringResource(Res.string.library__start__body))
         MainButton(stringResource(Res.string.library__start__makeBookshelf), onMake)
@@ -98,20 +98,20 @@ private fun bandColor(index: Int): Color {
 /** One shelf: its name, which opens it, and its latest covers on a band. */
 @Composable
 private fun ShelfBand(shelf: ShelfAnswer, color: Color, open: (AppRoute) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .clickable(role = Role.Button) { open(AppRoute.Shelf(shelf.id)) }
-                .heightIn(min = 48.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                .heightIn(min = GhemotocSize.touch),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
                     shelf.name,
                     modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.titleLarge,
+                    style = GhemotocText.titleSection,
                     color = GhemotocTokens.colors.heading,
                 )
                 MetaText(shelfFacts(shelf))
@@ -136,8 +136,8 @@ private fun CoverBand(stories: List<StoryCardAnswer>, color: Color, open: (AppRo
     val covers = remember(stories) { coversForRow(stories.map { it.coverSource }) }
     LazyRow(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocRadii.card)).background(color),
-        contentPadding = PaddingValues(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(GhemotocSpace.medium),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.shelfBandCovers),
     ) {
         itemsIndexed(stories, key = { _, story -> story.id }) { index, story ->
             Box(Modifier.clickable(role = Role.Button) { open(AppRoute.Story(story.slug)) }) {
@@ -145,7 +145,7 @@ private fun CoverBand(stories: List<StoryCardAnswer>, color: Color, open: (AppRo
                     story.title,
                     story.writer.shownName,
                     covers[index],
-                    SHELF_COVER_WIDTH,
+                    GhemotocSize.coverShelf,
                     spokenName = spokenCover(story),
                 )
             }
@@ -164,8 +164,8 @@ private fun EmptyBand(color: Color) {
         Modifier
             .fillMaxWidth()
             .background(color, RoundedCornerShape(GhemotocRadii.card))
-            .padding(horizontal = 16.dp, vertical = 24.dp),
-        style = MaterialTheme.typography.bodyMedium,
+            .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.section),
+        style = GhemotocText.body,
         color = GhemotocTokens.colors.onCard,
     )
 }

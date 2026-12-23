@@ -69,7 +69,7 @@ test('the footer links to the accessibility statement', async ({ page }) => {
   await page.getByRole('contentinfo').getByRole('link', { name: 'Accesibilitate' }).click();
   await expect(page).toHaveURL(/\/legal\/accessibility$/);
   await expect(
-    page.getByRole('heading', { level: 2, name: 'Declarație de accesibilitate' }),
+    page.getByRole('heading', { level: 1, name: 'Declarație de accesibilitate' }),
   ).toBeVisible();
   await expect(page.getByText(/WCAG 2\.2/).first()).toBeVisible();
 });

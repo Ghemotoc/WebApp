@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,7 +26,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.EmbedStateAnswer
 import tech.ghemotoc.ui.resources.Res
@@ -36,6 +34,9 @@ import tech.ghemotoc.ui.resources.reading__embed__notLoaded
 import tech.ghemotoc.ui.resources.reading__embed__removed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The state of a card that everyone may see. */
@@ -99,15 +100,15 @@ private fun MediaBox(icon: ImageVector, words: String, detail: String?, onOpen: 
     val tap = if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen)
     Row(
         Modifier.fillMaxWidth().clip(shape).background(GhemotocTokens.colors.surfaceBox).then(tap)
-            .heightIn(min = 56.dp).padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .heightIn(min = GhemotocSize.rowShort).padding(GhemotocSpace.cardInside),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, Modifier.size(24.dp), tint = GhemotocTokens.colors.heading)
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(words, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.body)
+        Icon(icon, null, Modifier.size(GhemotocSize.iconLarge), tint = GhemotocTokens.colors.heading)
+        Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
+            Text(words, style = GhemotocText.body, color = GhemotocTokens.colors.body)
             if (detail != null) {
-                Text(detail, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+                Text(detail, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
             }
         }
     }

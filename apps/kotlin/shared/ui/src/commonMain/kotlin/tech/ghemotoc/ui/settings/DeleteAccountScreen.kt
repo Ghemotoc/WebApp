@@ -24,7 +24,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
@@ -80,6 +79,7 @@ import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.signin.PasswordField
 import tech.ghemotoc.ui.signin.SendAgainButton
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable
@@ -94,7 +94,7 @@ internal fun DeleteAccountScreen(modifier: Modifier) {
     val title = stringResource(Res.string.accountDeletion__settings__heading)
     SettingsFrame(title, modifier) {
         LibraryPage(page, title, model.loader::tryAgain, { SettingsSkeleton() }, signedOut = { JoinOrLogIn() }) {
-            Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
                 WhatHappens(it.deletionDays)
                 when (state.step) {
                     DeleteAccountStep.Password -> PasswordStep(state, model)
@@ -109,7 +109,7 @@ internal fun DeleteAccountScreen(modifier: Modifier) {
 /** What goes, when, and what stays. */
 @Composable
 private fun WhatHappens(deletionDays: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         PageText(pluralStringResource(Res.plurals.accountDeletion__settings__intro, deletionDays, deletionDays))
         PageText(stringResource(Res.string.accountDeletion__settings__deleteHint))
         DownloadDataLink()
@@ -229,7 +229,7 @@ private val exactKeyboard = KeyboardOptions(
 /** The step's heading and its fields. */
 @Composable
 private fun ConfirmSection(title: StringResource, content: @Composable ColumnScope.() -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         SectionHeading(stringResource(title))
         content()
     }

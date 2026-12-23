@@ -12,12 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.MissingTranslationAnswer
 import tech.ghemotoc.ui.components.MainButton
@@ -39,6 +37,9 @@ import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.stories.chapterNameInSentence
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Says so, and opens the original. */
@@ -50,15 +51,15 @@ internal fun MissingTranslationPage(answer: MissingTranslationAnswer, pageColour
     Column {
         ScreenTopBar(answer.story.title, background = pageColour)
         Column(Modifier.verticalScroll(rememberScrollState())) {
-            PageSection(top = 24) { SectionHeading(stringResource(Res.string.editions__missing__title, language)) }
-            PageSection(top = 8) {
+            PageSection(top = GhemotocSpace.section) { SectionHeading(stringResource(Res.string.editions__missing__title, language)) }
+            PageSection(top = GhemotocSpace.small) {
                 Text(
                     missingBody(answer, language),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = GhemotocText.body,
                     color = GhemotocTokens.colors.body,
                 )
             }
-            PageSection(top = 20) {
+            PageSection(top = GhemotocSpace.wide) {
                 MainButton(
                     readOriginalWords(answer),
                     onClick = { navigator.open(AppRoute.Chapter(original.slug, original.code)) },
@@ -66,7 +67,7 @@ internal fun MissingTranslationPage(answer: MissingTranslationAnswer, pageColour
                 )
             }
             answer.previousCode?.let { code ->
-                PageSection(top = 8) {
+                PageSection(top = GhemotocSpace.small) {
                     LinkButton(stringResource(Res.string.reading__reader__previousChapter)) { onOpenChapter(code) }
                 }
             }
@@ -104,9 +105,11 @@ private val skeletonLines = listOf(0.6f, 1f, 1f, 0.95f, 1f, 0.5f, 1f, 0.9f, 0.7f
 /** The shape of a page of text. */
 @Composable
 internal fun ReaderSkeleton() {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         skeletonLines.forEachIndexed { index, width ->
-            SkeletonBlock(Modifier.fillMaxWidth(width).height(if (index == 0) 28.dp else 16.dp))
+            SkeletonBlock(
+                Modifier.fillMaxWidth(width).height(if (index == 0) GhemotocSize.placeholderTitle else GhemotocSize.placeholderLine),
+            )
         }
     }
 }

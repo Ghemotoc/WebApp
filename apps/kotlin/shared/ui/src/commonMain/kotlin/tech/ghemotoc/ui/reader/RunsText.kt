@@ -10,8 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -28,6 +26,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
 import tech.ghemotoc.data.ReadingSettings
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.reading.paperColours
 import tech.ghemotoc.ui.reading.readingColumn
 import tech.ghemotoc.ui.reading.readingTextStyle
@@ -64,8 +63,8 @@ internal fun textLook(
     onFootnote: (TextRun.Footnote) -> Unit,
     onReportPicture: ((ChapterPart.Picture) -> Unit)?,
 ): TextLook {
-    val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val style = readingTextStyle(settings, windowWidth).copy(color = paperColours(settings.paper).words)
+    val window = windowSize()
+    val style = readingTextStyle(settings, window).copy(color = paperColours(settings.paper).words)
     return TextLook(style.inLanguage(languageCode), readingColumn(settings), onFootnote, onReportPicture)
 }
 

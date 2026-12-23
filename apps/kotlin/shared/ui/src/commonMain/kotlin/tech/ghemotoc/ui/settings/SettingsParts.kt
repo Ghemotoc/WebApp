@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.library.LibraryPage
@@ -26,6 +25,8 @@ import tech.ghemotoc.ui.library.PushedPage
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageHeading
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
  * A page of Settings: its title, then what it holds, in one scrolling column.
@@ -41,8 +42,8 @@ internal fun SettingsFrame(
 ) {
     PushedPage(modifier, title, hasBack) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = GhemotocSpace.large, bottom = GhemotocSpace.huge),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) {
             // With no bar above it, the page says its own name.
             if (!hasBack) PageHeading(title)
@@ -67,7 +68,7 @@ internal fun <T> SavedSettings(
     val state by model.state.collectAsStateWithLifecycle()
     val hasFailed by model.hasFailed.collectAsStateWithLifecycle()
     LibraryPage(state, title, model::tryAgain, { SettingsSkeleton() }, signedOut = { JoinOrLogIn() }) { settings ->
-        Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
             if (hasFailed) ProblemLine(saveFailed)
             content(settings)
         }
@@ -77,9 +78,9 @@ internal fun <T> SavedSettings(
 /** Grey blocks in the shape of a heading and three choices. */
 @Composable
 internal fun ColumnScope.SettingsSkeleton() {
-    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(24.dp))
+    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(GhemotocSize.placeholderSectionTitle))
     repeat(3) {
-        Spacer(Modifier.height(16.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(32.dp))
+        Spacer(Modifier.height(GhemotocSpace.large))
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderPageTitle))
     }
 }

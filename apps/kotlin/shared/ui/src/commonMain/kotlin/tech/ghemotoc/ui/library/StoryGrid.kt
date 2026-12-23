@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,13 +24,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import tech.ghemotoc.ui.covers.CoverChoice
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.state.MoreFoot
-import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
 import tech.ghemotoc.ui.stories.StoryCardAnswer
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** One choice in a cover's menu. */
@@ -58,9 +58,9 @@ internal fun StoryGrid(
     val covers = remember(pile.stories) { coversForRow(pile.stories.map { it.coverSource }) }
     LazyVerticalGrid(
         // As many covers of the one size as fit; three on most phones.
-        columns = GridCells.Adaptive(SHELF_COVER_WIDTH),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        columns = GridCells.Adaptive(GhemotocSize.coverShelf),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide),
     ) {
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header() }
         itemsIndexed(pile.stories, key = { _, story -> story.id }) { index, story ->
@@ -96,7 +96,7 @@ private fun GridCover(
             story.title,
             story.writer.shownName,
             cover,
-            SHELF_COVER_WIDTH,
+            GhemotocSize.coverShelf,
             spokenName = spokenCover(story),
         )
         DropdownMenu(isMenuOpen, onDismissRequest = { isMenuOpen = false }) {
@@ -115,7 +115,7 @@ private fun MenuRow(choice: CoverChoiceInMenu, close: () -> Unit) {
         text = {
             Text(
                 choice.text,
-                style = MaterialTheme.typography.bodyMedium,
+                style = GhemotocText.body,
                 color = if (choice.isWarning) colors.destructive else colors.heading,
             )
         },

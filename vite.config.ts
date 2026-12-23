@@ -158,36 +158,42 @@ function securityHeadersPlugin(supabaseUrl: string): Plugin {
   };
 }
 
+/** The scripts in public/ that run before the app on every page, so their size counts. */
+const scriptsBeforeTheApp = ['theme-init.js', 'release-guard.js'];
+
 /**
- * A small Vite plugin that shrinks dist/theme-init.js after a build (bundle CONTRAST-1).
+ * A small Vite plugin that shrinks the scripts that run before the app, after a build (bundle
+ * CONTRAST-1 for theme-init.js; story S1-E1-15 for release-guard.js).
  *
- * Why: public/theme-init.js runs before the page draws, on every page, and Vite copies files in
- * public/ as they are. Its comments are for developers (CLAUDE.md, Readable code) and were most of
- * what every visitor downloaded: about 3.9 KB written, under 1 KB shrunk. The reader's cold-load
- * script budget (e2e/reader-performance.spec.ts) counts this file too.
- * The source file stays fully commented; the dev server serves it as written.
+ * Why: Vite copies files in public/ as they are. Their comments are for developers (CLAUDE.md,
+ * Readable code) and were most of what every visitor downloaded: theme-init.js is about 3.9 KB
+ * written, under 1 KB shrunk. The reader's cold-load script budget
+ * (e2e/reader-performance.spec.ts) counts these files too.
+ * The source files stay fully commented; the dev server serves them as written.
  *
  * @returns the plugin for Vite's plugin list
- * Errors: fails the build, naming the problem, when the file can't be read or doesn't parse; a
+ * Errors: fails the build, naming the problem, when a file can't be read or doesn't parse; a
  *   broken first-paint script must never be published quietly.
  */
-function shrinkThemeInitPlugin(): Plugin {
+function shrinkFirstScriptsPlugin(): Plugin {
   let outputFolder = 'dist';
   return {
-    name: 'shrink-theme-init',
+    name: 'shrink-first-scripts',
     apply: 'build',
     // Step 1: note where this build writes (dist, unless a command says otherwise).
     configResolved(config) {
       outputFolder = join(config.root, config.build.outDir);
     },
-    // Step 2: once every file is written, replace the copied file with its shrunk version.
+    // Step 2: once every file is written, replace each copied file with its shrunk version.
     closeBundle() {
-      const filePath = join(outputFolder, 'theme-init.js');
-      const shrunk = minifySync('theme-init.js', readFileSync(filePath, 'utf8'));
-      if (shrunk.errors.length > 0) {
-        throw new Error(`public/theme-init.js could not be shrunk: ${shrunk.errors[0]?.message}`);
+      for (const fileName of scriptsBeforeTheApp) {
+        const filePath = join(outputFolder, fileName);
+        const shrunk = minifySync(fileName, readFileSync(filePath, 'utf8'));
+        if (shrunk.errors.length > 0) {
+          throw new Error(`public/${fileName} could not be shrunk: ${shrunk.errors[0]?.message}`);
+        }
+        writeFileSync(filePath, shrunk.code);
       }
-      writeFileSync(filePath, shrunk.code);
     },
   };
 }
@@ -231,7 +237,7 @@ export default defineConfig(({ mode }) => {
   return {
     // pagesFunctionsPlugin serves functions/ (Cloudflare Pages Functions) locally (S1-E2-01).
     // securityHeadersPlugin writes dist/_headers and sends them from the preview server (QA-1c).
-    // shrinkThemeInitPlugin strips the comments from dist/theme-init.js (CONTRAST-1).
+    // shrinkFirstScriptsPlugin strips the comments from the scripts before the app (CONTRAST-1).
     plugins: [
       react(),
       tailwindcss(),
@@ -248,7 +254,7 @@ export default defineConfig(({ mode }) => {
       startFilesPlugin(),
       // Leaves the files every page already has out of each page's own list (SPEED-3).
       entryPreloadsPlugin(),
-      shrinkThemeInitPlugin(),
+      shrinkFirstScriptsPlugin(),
     ],
     // The Noto story fonts keep only their own script's faces; Literata draws the Latin letters
     // (server/script-font-faces.ts, FONTS-SCRIPTS).
