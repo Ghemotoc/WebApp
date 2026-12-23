@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.PageSection
@@ -47,6 +45,9 @@ import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** How much of the blurb the page shows; About this story has all of it. */
@@ -85,7 +86,7 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
             item(key = "buttons") { PageSection { StoryButtons(content, actions) } }
         },
         rest = {
-            item(key = "about") { PageSection(top = 8) { AboutRow(story, onOpen = actions.openAbout) } }
+            item(key = "about") { PageSection(top = GhemotocSpace.small) { AboutRow(story, onOpen = actions.openAbout) } }
             newestChapters(story, actions)
         },
     )
@@ -98,7 +99,7 @@ private fun LazyListScope.newestChapters(story: StoryPageAnswer, actions: StoryA
         PageSection { ChaptersHeading(story.isPoetry, onOpenContents = actions.openContents) }
     }
     items(story.newestChapters, key = { it.code }) { chapter ->
-        PageSection(top = 0) {
+        PageSection(top = GhemotocSpace.none) {
             ChapterRow(chapter, story, isCurrent = false, onOpen = { actions.openChapter(chapter.code) })
         }
     }
@@ -110,7 +111,7 @@ private fun NotPublicLine() {
     PageSection {
         Text(
             stringResource(Res.string.reading__storyPage__notPublicYet),
-            style = MaterialTheme.typography.bodyMedium,
+            style = GhemotocText.body,
             color = GhemotocTokens.colors.body,
         )
     }
@@ -121,20 +122,20 @@ private fun NotPublicLine() {
 private fun AboutRow(story: StoryPageAnswer, onOpen: () -> Unit) {
     Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.row).padding(vertical = GhemotocSpace.rowEnds),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
                     stringResource(Res.string.reading__storyPage__sideColumnLabel),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = GhemotocText.titleRow,
                     color = GhemotocTokens.colors.heading,
                 )
                 if (story.blurb.isNotBlank()) {
                     Text(
                         story.blurb,
-                        style = MaterialTheme.typography.bodySmall.inLanguage(story.languageCode),
+                        style = GhemotocText.meta.inLanguage(story.languageCode),
                         color = GhemotocTokens.colors.meta,
                         maxLines = BLURB_LINES,
                         overflow = TextOverflow.Ellipsis,
@@ -153,10 +154,10 @@ private fun ChaptersHeading(isPoetry: Boolean, onOpenContents: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         val heading = if (isPoetry) Res.string.appStory__newestPoems else Res.string.appStory__newestChapters
         SectionHeading(stringResource(heading), Modifier.weight(1f))
-        TextButton(onClick = onOpenContents, modifier = Modifier.heightIn(min = 48.dp)) {
+        TextButton(onClick = onOpenContents, modifier = Modifier.heightIn(min = GhemotocSize.touch)) {
             Text(
                 stringResource(Res.string.reading__contents__button),
-                style = MaterialTheme.typography.labelLarge,
+                style = GhemotocText.button,
                 color = GhemotocTokens.colors.link,
             )
         }
@@ -168,10 +169,13 @@ private fun ChaptersHeading(isPoetry: Boolean, onOpenContents: () -> Unit) {
 private fun StorySkeleton() {
     LoadingPlaceholder(pageName = stringResource(Res.string.reading__storyPage__sideColumnLabel)) {
         SkeletonBlock(
-            Modifier.align(Alignment.CenterHorizontally).size(STORY_COVER_WIDTH, STORY_COVER_WIDTH * 1.5f),
+            Modifier.align(Alignment.CenterHorizontally).size(GhemotocSize.coverStory, GhemotocSize.coverStory * 1.5f),
             RoundedCornerShape(GhemotocRadii.cover),
         )
-        SkeletonBlock(Modifier.fillMaxWidth().padding(top = 24.dp).height(48.dp), RoundedCornerShape(GhemotocRadii.field))
-        repeat(3) { SkeletonBlock(Modifier.fillMaxWidth().padding(top = 24.dp).height(40.dp)) }
+        SkeletonBlock(
+            Modifier.fillMaxWidth().padding(top = GhemotocSpace.section).height(GhemotocSize.button),
+            RoundedCornerShape(GhemotocRadii.field),
+        )
+        repeat(3) { SkeletonBlock(Modifier.fillMaxWidth().padding(top = GhemotocSpace.section).height(GhemotocSize.placeholderRow)) }
     }
 }

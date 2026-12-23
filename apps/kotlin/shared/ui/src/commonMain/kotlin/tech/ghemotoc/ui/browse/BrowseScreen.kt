@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -51,6 +50,7 @@ import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.stories.storyFacts
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps Browse while a story is open on top. */
@@ -106,7 +106,7 @@ private fun LazyListScope.browseSections(content: BrowseContent, navigator: AppN
     kindsSection(navigator)
     trendingSection(content.trending, navigator)
     item(key = "classics") {
-        PageSection(top = 24) {
+        PageSection(top = GhemotocSpace.section) {
             TitleRow(
                 listTitle(StoryListKind.Classics),
                 stringResource(Res.string.discovery__lists__classics),
@@ -118,8 +118,8 @@ private fun LazyListScope.browseSections(content: BrowseContent, navigator: AppN
 
 /** "Kinds of writing" and its tiles. */
 private fun LazyListScope.kindsSection(navigator: AppNavigator) = item(key = "kinds") {
-    PageSection(top = 24) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    PageSection(top = GhemotocSpace.section) {
+        Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
             SectionHeading(stringResource(Res.string.appSearch__kinds))
             KindTiles(onOpen = { navigator.open(AppRoute.StoryList(StoryListKind.Category, it)) })
         }
@@ -129,9 +129,9 @@ private fun LazyListScope.kindsSection(navigator: AppNavigator) = item(key = "ki
 /** The first trending stories as rows, and the way to the rest. */
 private fun LazyListScope.trendingSection(trending: StoryShelfContent, navigator: AppNavigator) {
     if (trending.stories.isEmpty()) return
-    item(key = "trending") { PageSection(top = 24) { SectionHeading(listTitle(StoryListKind.Trending)) } }
+    item(key = "trending") { PageSection(top = GhemotocSpace.section) { SectionHeading(listTitle(StoryListKind.Trending)) } }
     items(trending.stories, key = { it.id }) { story ->
-        PageSection(top = 0) {
+        PageSection(top = GhemotocSpace.none) {
             StoryRow(story, storyFacts(story), onOpen = { navigator.open(AppRoute.Story(story.slug)) })
         }
     }

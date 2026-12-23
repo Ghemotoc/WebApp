@@ -14,13 +14,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
@@ -56,6 +54,9 @@ import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.stories.storyFacts
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The results of a search, tab by tab. A tag has stories only, so it has no tabs. */
@@ -63,7 +64,7 @@ internal fun LazyListScope.searchResults(results: SearchResults, actions: Search
     if (results.searched.isTag) {
         item(key = "tag") { TagHead(results) }
         item(key = "sort") {
-            PageSection(top = 4) { results.request?.let { SortMenu(it, actions.changeStories) } }
+            PageSection(top = GhemotocSpace.tiny) { results.request?.let { SortMenu(it, actions.changeStories) } }
         }
         foundStories(results, actions)
         return
@@ -72,7 +73,9 @@ internal fun LazyListScope.searchResults(results: SearchResults, actions: Search
     when (results.tab) {
         SearchTab.Stories -> {
             item(key = "filters") {
-                PageSection(top = 8) { results.request?.let { StoryListControls(it, actions.changeStories, results.moods) } }
+                PageSection(top = GhemotocSpace.small) {
+                    results.request?.let { StoryListControls(it, actions.changeStories, results.moods) }
+                }
             }
             foundStories(results, actions)
         }
@@ -83,7 +86,7 @@ internal fun LazyListScope.searchResults(results: SearchResults, actions: Search
 /** Stories | Writers. */
 @Composable
 private fun ResultTabs(open: SearchTab, onOpen: (SearchTab) -> Unit) {
-    PageSection(top = 0) {
+    PageSection(top = GhemotocSpace.none) {
         PrimaryTabRow(selectedTabIndex = open.ordinal, containerColor = GhemotocTokens.colors.paper) {
             SearchTab.entries.forEach { tab ->
                 val name = when (tab) {
@@ -93,7 +96,7 @@ private fun ResultTabs(open: SearchTab, onOpen: (SearchTab) -> Unit) {
                 Tab(
                     selected = tab == open,
                     onClick = { onOpen(tab) },
-                    text = { Text(stringResource(name), style = MaterialTheme.typography.labelLarge) },
+                    text = { Text(stringResource(name), style = GhemotocText.button) },
                     // The main button's raspberry is too dark for words on black, so the link colour.
                     selectedContentColor = GhemotocTokens.colors.link,
                     unselectedContentColor = GhemotocTokens.colors.meta,
@@ -110,7 +113,7 @@ private fun TagHead(results: SearchResults) {
         Column {
             Text(
                 stringResource(Res.string.appSearch__tag),
-                style = MaterialTheme.typography.bodySmall,
+                style = GhemotocText.meta,
                 color = GhemotocTokens.colors.meta,
             )
             SectionHeading(results.searched.words)
@@ -118,7 +121,7 @@ private fun TagHead(results: SearchResults) {
             if (stories is ScreenState.Ready) {
                 Text(
                     storyCount(stories.value.total),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = GhemotocText.meta,
                     color = GhemotocTokens.colors.meta,
                 )
             }
@@ -132,7 +135,7 @@ private fun LazyListScope.foundStories(results: SearchResults, actions: SearchAc
         NoStories(results, actions)
     }) { listed ->
         items(listed.items, key = { it.id }) { story ->
-            PageSection(top = 0) { StoryRow(story, storyFacts(story), onOpen = { actions.openStory(story.slug) }) }
+            PageSection(top = GhemotocSpace.none) { StoryRow(story, storyFacts(story), onOpen = { actions.openStory(story.slug) }) }
         }
     }
 
@@ -145,7 +148,7 @@ private fun LazyListScope.foundWriters(results: SearchResults, actions: SearchAc
         ) { QuietButton(stringResource(Res.string.appSearch__browse), actions.browse) }
     }) { listed ->
         items(listed.items, key = { "writer-${it.handle}" }) { writer ->
-            PageSection(top = 0) {
+            PageSection(top = GhemotocSpace.none) {
                 TitleRow(writer.shownName, writerFacts(writer), onOpen = { actions.openWriter(writer.handle) })
             }
         }
@@ -177,7 +180,9 @@ private fun <Item> LazyListScope.foundItems(
         is ScreenState.Ready -> {
             if (state.value.items.isEmpty()) item(key = "$key-none") { PageSection { empty() } }
             rows(state.value)
-            if (state.value.hasMore) item(key = "$key-more") { PageSection(top = 0) { MoreFoot(state.value.items.size, state.value.hasMoreFailed, onMore) } }
+            if (state.value.hasMore) item(key = "$key-more") {
+                PageSection(top = GhemotocSpace.none) { MoreFoot(state.value.items.size, state.value.hasMoreFailed, onMore) }
+            }
         }
     }
 }
@@ -220,9 +225,9 @@ private fun writerFacts(writer: FoundWriter): String {
 @Composable
 internal fun ColumnScope.RowsSkeleton() {
     repeat(4) {
-        Column(Modifier.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(20.dp))
-            SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(14.dp))
+        Column(Modifier.padding(vertical = GhemotocSpace.medium), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
+            SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(GhemotocSize.placeholderRowTitle))
+            SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(GhemotocSize.placeholderMeta))
         }
     }
 }

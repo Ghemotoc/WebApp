@@ -26,7 +26,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldTyping
@@ -41,6 +40,7 @@ import tech.ghemotoc.ui.resources.appLibrary__create
 import tech.ghemotoc.ui.resources.appLibrary__nameLabel
 import tech.ghemotoc.ui.resources.appLibrary__newShelf
 import tech.ghemotoc.ui.resources.appLibrary__newShelfHint
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The sheet; it closes itself once the shelf is made. */
@@ -59,8 +59,8 @@ internal fun NewShelfSheet(model: NewShelfModel, onClose: () -> Unit) {
         containerColor = GhemotocTokens.colors.surfaceDialog,
     ) {
         Column(
-            Modifier.imePadding().padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier.imePadding().padding(start = GhemotocSpace.sheetEdge, end = GhemotocSpace.sheetEdge, bottom = GhemotocSpace.sheetFoot),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) { SectionHeading(stringResource(Res.string.appLibrary__newShelf)) }
@@ -91,7 +91,7 @@ internal fun ShelfNameField(
 ) {
     val reason = refusal?.let { stringResource(it.words) }
     val isAboutName = refusal?.isAboutName == true
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         LabelledField(
             label = stringResource(Res.string.appLibrary__nameLabel),
             value = name,

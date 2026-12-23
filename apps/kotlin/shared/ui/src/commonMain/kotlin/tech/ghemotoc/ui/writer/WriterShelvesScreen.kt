@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,7 +35,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -64,10 +62,12 @@ import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.PageLoader
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.state.rememberFailedTries
-import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps the bookshelves while a story is open on top. */
@@ -138,14 +138,14 @@ private fun LazyListScope.shelfBands(
             PageSection {
                 Text(
                     stringResource(Res.string.people__bookshelves__none, writerName),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = GhemotocText.body,
                     color = GhemotocTokens.colors.body,
                 )
             }
         }
     }
     itemsIndexed(shelves, key = { _, shelf -> shelf.id }) { index, shelf ->
-        PageSection(top = 24) { ShelfBand(shelf, bandColour(index), onOpenShelf, onOpen) }
+        PageSection(top = GhemotocSpace.section) { ShelfBand(shelf, bandColour(index), onOpenShelf, onOpen) }
     }
 }
 
@@ -166,23 +166,23 @@ private fun ShelfBand(
     onOpenShelf: (String) -> Unit,
     onOpen: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
             Text(
                 shelf.name,
                 Modifier
                     .alignByBaseline()
                     .clickable(role = Role.Button) { onOpenShelf(shelf.id) }
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = GhemotocSize.touch)
                     .wrapContentHeight()
                     .semantics { heading() },
-                style = MaterialTheme.typography.titleLarge.copy(textDecoration = TextDecoration.Underline),
+                style = GhemotocText.titleSection.copy(textDecoration = TextDecoration.Underline),
                 color = GhemotocTokens.colors.link,
             )
             Text(
                 pluralStringResource(Res.plurals.people__bookshelves__stories, shelf.storyCount, shelf.storyCount),
                 Modifier.alignByBaseline(),
-                style = MaterialTheme.typography.bodySmall,
+                style = GhemotocText.meta,
                 color = GhemotocTokens.colors.meta,
             )
         }
@@ -198,8 +198,8 @@ private fun ShelfCovers(shelf: PublicShelfAnswer, colour: Color, onOpen: (String
     val covers = remember(shelf) { coversForRow(shelf.covers.map { it.coverSource }) }
     LazyRow(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocRadii.card)).background(colour),
-        contentPadding = PaddingValues(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(GhemotocSpace.medium),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {
         itemsIndexed(shelf.covers) { index, story ->
             val writer = story.writer.shownName
@@ -207,7 +207,7 @@ private fun ShelfCovers(shelf: PublicShelfAnswer, colour: Color, onOpen: (String
                 story.title,
                 writer,
                 covers[index],
-                SHELF_COVER_WIDTH,
+                GhemotocSize.coverShelf,
                 Modifier.clickable(role = Role.Button) { onOpen(story.slug) },
                 spokenName = metaLine(story.title, writer),
             )
@@ -220,9 +220,14 @@ private fun ShelfCovers(shelf: PublicShelfAnswer, colour: Color, onOpen: (String
 private fun BandsSkeleton(pageName: String) {
     LoadingPlaceholder(pageName) {
         repeat(2) {
-            SkeletonBlock(Modifier.fillMaxWidth(fraction = 0.5f).padding(top = 8.dp).height(24.dp))
             SkeletonBlock(
-                Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp).height(192.dp),
+                Modifier.fillMaxWidth(fraction = 0.5f).padding(top = GhemotocSpace.small).height(GhemotocSize.placeholderSectionTitle),
+            )
+            SkeletonBlock(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = GhemotocSpace.small, bottom = GhemotocSpace.section)
+                    .height(GhemotocSize.placeholderShelf),
                 RoundedCornerShape(GhemotocRadii.card),
             )
         }

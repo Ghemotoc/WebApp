@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
@@ -21,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BlockedAccount
@@ -35,6 +33,8 @@ import tech.ghemotoc.ui.resources.people__settings__unblock
 import tech.ghemotoc.ui.resources.people__settings__unblockLabel
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page. @param modifier size and padding from the frame. */
@@ -66,14 +66,14 @@ private fun AccountRow(account: BlockedAccount, onUnblock: () -> Unit) {
     val label = stringResource(Res.string.people__settings__unblockLabel, account.handle)
     Column {
         Row(
-            Modifier.fillMaxWidth().padding(vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            Modifier.fillMaxWidth().padding(vertical = GhemotocSpace.medium),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
                     account.displayName,
-                    style = MaterialTheme.typography.labelLarge,
+                    style = GhemotocText.label,
                     color = GhemotocTokens.colors.heading,
                 )
                 MetaText("@${account.handle}")

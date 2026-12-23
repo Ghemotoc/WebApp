@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -31,6 +30,8 @@ import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
  * The page.
@@ -59,7 +60,7 @@ private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> U
     val navigator = LocalAppNavigator.current
     LazyColumn {
         if (content.pile.stories.isEmpty()) {
-            item(key = "empty") { Box(Modifier.padding(top = 24.dp)) { PageText(emptyLine) } }
+            item(key = "empty") { Box(Modifier.padding(top = GhemotocSpace.section)) { PageText(emptyLine) } }
         }
         items(content.pile.stories, key = { it.id }) { story ->
             StoryRow(
@@ -83,9 +84,9 @@ private fun placeLine(story: StoryCardAnswer, place: CardPlaceAnswer?): String =
 /** Grey blocks in the shape of the title and four rows. */
 @Composable
 internal fun ColumnScope.RowsSkeleton() {
-    SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(32.dp))
+    SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(GhemotocSize.placeholderPageTitle))
     repeat(4) {
-        Spacer(Modifier.height(20.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(52.dp))
+        Spacer(Modifier.height(GhemotocSpace.wide))
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderTallRow))
     }
 }

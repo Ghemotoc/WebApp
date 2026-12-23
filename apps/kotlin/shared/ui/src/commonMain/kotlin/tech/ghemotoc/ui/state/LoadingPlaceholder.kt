@@ -42,11 +42,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStates__loading
+import tech.ghemotoc.ui.theme.GhemotocFixed
+import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /** One sweep of the wave, the website's 1.6 s (tmc-skeleton-sweep). */
@@ -134,13 +136,13 @@ private fun rememberSkeletonLook(onBox: Boolean, reduceMotion: Boolean): Skeleto
 
 /**
  * One grey block of a Loading placeholder: give it a size with [modifier] (fillMaxWidth(0.6f) and
- * height(14.dp) for a line of text, the cover size for a cover).
+ * height(GhemotocSize.placeholderMeta) for a line of text, the cover size for a cover).
  *
  * @param shape 8 dp corners by default, the canvas's text blocks; covers pass 6 dp
  *   (GhemotocRadii.cover) and cards 16 dp (GhemotocRadii.card).
  */
 @Composable
-fun SkeletonBlock(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(8.dp)) {
+fun SkeletonBlock(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(GhemotocFixed.cornerPlaceholder)) {
     val look = LocalSkeletonLook.current ?: return
     Box(
         modifier

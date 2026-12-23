@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,7 +27,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -60,10 +58,13 @@ import tech.ghemotoc.ui.resources.reading__unavailableHere__body
 import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.theme.GhemotocFixed
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Enough blur that no line of the page can be read. */
-private val GateBlur = 24.dp
+private val GateBlur = GhemotocFixed.gateBlur
 
 /** What is open over the page. */
 private enum class StoryOverlay { REPORT, BLOCK }
@@ -182,11 +183,11 @@ private fun StoryUnavailable() =
 @Composable
 internal fun StoryMessage(title: StringResource, body: StringResource) {
     Column(Modifier.verticalScroll(rememberScrollState())) {
-        PageSection(top = 24) { SectionHeading(stringResource(title)) }
-        PageSection(top = 8) {
+        PageSection(top = GhemotocSpace.section) { SectionHeading(stringResource(title)) }
+        PageSection(top = GhemotocSpace.small) {
             Text(
                 stringResource(body),
-                style = MaterialTheme.typography.bodyMedium,
+                style = GhemotocText.body,
                 color = GhemotocTokens.colors.body,
             )
         }

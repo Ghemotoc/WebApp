@@ -28,7 +28,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -45,6 +44,8 @@ import tech.ghemotoc.ui.resources.library__title
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What a tap in the Library can do. */
@@ -110,7 +111,7 @@ private fun LibraryList(
             item(key = "parts") { PageSection { PartPicker(part, onPick) } }
             memberPart(part, member, actions)
         }
-        item(key = "foot") { Spacer(Modifier.height(24.dp)) }
+        item(key = "foot") { Spacer(Modifier.height(GhemotocSpace.section)) }
     }
 }
 
@@ -140,11 +141,11 @@ private fun NewShelfButton(onClick: () -> Unit) {
 /** Grey blocks in the shape of the picker and two shelves. */
 @Composable
 private fun ColumnScope.LibrarySkeleton() {
-    SkeletonBlock(Modifier.fillMaxWidth().height(48.dp), RoundedCornerShape(GhemotocRadii.field))
+    SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.button), RoundedCornerShape(GhemotocRadii.field))
     repeat(2) {
-        Spacer(Modifier.height(24.dp))
-        SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(24.dp))
-        Spacer(Modifier.height(12.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(192.dp), RoundedCornerShape(GhemotocRadii.card))
+        Spacer(Modifier.height(GhemotocSpace.section))
+        SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(GhemotocSize.placeholderSectionTitle))
+        Spacer(Modifier.height(GhemotocSpace.medium))
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderShelf), RoundedCornerShape(GhemotocRadii.card))
     }
 }

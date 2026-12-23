@@ -34,6 +34,7 @@
     "apps:rules": "tsx scripts/contracts/app-rule-cases.ts",
     "apps:rules:check": "tsx scripts/contracts/app-rule-cases.ts --check",
     "apps:staff-guard": "tsx scripts/contracts/app-staff-guard.ts",
+    "apps:size-guard": "tsx scripts/contracts/app-size-guard.ts",
     "migrations:check": "tsx scripts/check-migration-versions.ts",
     "migration:new": "tsx scripts/new-migration.ts",
     "scan:bundle": "tsx scripts/scan-bundle-for-secrets.ts",
