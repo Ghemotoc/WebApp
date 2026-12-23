@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -26,7 +26,7 @@ Writers own what they write. On ghemotoc, anyone can write, be read and talk abo
 
 **Full text**
 
-These terms are the agreement between you and Robert Marian Stănescu (“we”, “us”), who runs ghemotoc as a private person. If a company takes over ghemotoc later, we will tell you before it does. The agreement then moves to the company on the same terms. Our contact details are on the Contact page.
+These terms are the agreement between you and Robert Marian Stănescu (“we”, “us”), who runs ghemotoc as a private person. If a company takes over ghemotoc later, we will tell you before it does. The agreement then moves to the company on the same terms. Our contact details are on the Contact and company details page.
 
 The Privacy notice and the Community guidelines are part of this agreement. Some features have their own rules, for example a contest or a class space. We show you those rules before you use the feature. They add to these terms. They never take away a right these terms give you.
 
@@ -66,7 +66,7 @@ Your date of birth must be true. A false date of birth breaks these terms. Somet
 - something you posted;
 - something you told us.
 
-We may then ask you for proof of age, and a person on our team checks it. While we check, you can only read. We close the account if the date was false, or if you don’t send proof of age within 14 days. The closing rules in section 15 then apply. If you send proof later and it shows that the date was true, we open the account again.
+We may then ask you for proof of age, and a person on our team checks it. While we check, you can only read. We close the account if the date was false, or if you don’t send proof of age within 14 days. The closing rules in section 15 then apply.
 
 Are you a parent or guardian? If you think your child joined with a false date of birth, write to us and we’ll act on it.
 
@@ -77,8 +77,6 @@ We keep only the result (for example “18 or over”), how the check was done a
 Sometimes the estimate doesn’t match the date of birth you gave. We never close an account because of the estimate alone. We open a support ticket and ask you for proof of age. Send the whole document, not a covered or cropped copy. A person on our team checks it. The Privacy notice explains this under “Proof of age”.
 
 We delete the account if no check passes within 14 days and you haven’t sent proof of age. We may add the check in more countries when their law requires it. We will tell members there first.
-
-The 14 days for the age check start when you join. They start again if you move to a country where the law asks for the check, or when we ask you for proof of age. If a parent or guardian is sending the proof, we wait until their link runs out.
 
 If you’re below your country’s age for consent. In every country there is an age below which a parent or guardian also has to say yes. It is 16 in Romania, 13 in the UK and 14 in Quebec. It is 16 in any country our table doesn’t list.
 
@@ -95,7 +93,7 @@ Teachers. Adults can ask for a Teacher badge by confirming a school email addres
 **In short**
 
 - One person, one account. Keep your password to yourself.
-- Tell us right away if someone else gets in.
+- Tell us straight away if someone else gets in.
 - Staff accounts are separate and can’t be used as member accounts.
 
 **Full text**
@@ -106,7 +104,7 @@ Keep your password safe and use a different one from your other accounts. If you
 
 You choose a username and you can add a pen name. Both must follow the Community guidelines and must not pretend to be someone else, including our staff. Usernames ending in _ghemotoc belong to our staff. You can change your pen name once every 30 days.
 
-You may have one account. If we closed an account of yours for breaking the rules, you may not open another one while the ban lasts, unless we agree in writing. Section 15 says how long a ban lasts.
+You may have one account. If we closed an account of yours for breaking the rules, you may not open another one without our written permission.
 
 ## 4. Your writing stays yours
 
@@ -120,23 +118,23 @@ You may have one account. If we closed an account of yours for breaking the rule
 
 You own what you write. You keep the copyright in your stories, poems, plays, essays, comments, posts and pictures. You also keep your rights as an author. You choose the name your work carries, and your work stays whole.
 
-The permission you give us. When you save or publish anything on ghemotoc, you give us a license on these terms:
+The permission you give us. When you save or publish anything on ghemotoc, you give us a licence on these terms:
 
 - What it covers. We may store your work and show it to the readers your settings allow. We may show it on the ghemotoc website and, once they exist, in the ghemotoc apps. We may copy it only as far as running ghemotoc needs. That means our database, our backups and short-lived caches (temporary copies that help pages load faster).
 - The technical versions this needs. We may resize pictures and fit text to different screens. We may show your story’s card (cover, title, blurb and pen name) on shelves, in lists and in link previews. We may let search engines see what your settings and age allow. We may put your work in the export files you ask for.
 - What it never covers. We may not sell your work, print it or make an ebook of it. We may not translate, adapt or edit it. We may not use it in advertising outside ghemotoc. We may not give it to anyone to use for their own purposes. We may not use it, or let anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
-- Not exclusive, worldwide and free. Not exclusive means you can publish your work anywhere else. Worldwide means readers can see it wherever ghemotoc is open. Free means neither of us pays the other for the license.
+- Not exclusive, worldwide and free. Not exclusive means you can publish your work anywhere else. Worldwide means readers can see it wherever ghemotoc is open. Free means neither of us pays the other for the licence.
 - Companies that help us. Some companies host and run ghemotoc for us, and the Privacy notice lists them. They may handle your work only to do that job for us.
 - How long it lasts. It ends when you delete the work, or when the work is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only in two cases. Either the law requires it, or we need it for an open report, a legal case or an authority’s order. We then keep it only for as long as that lasts.
-- Who holds it: the operator named on the Contact page. If a company takes over ghemotoc later, the license passes to it on the same terms.
+- Who holds it: the operator named on the Contact and company details page. If a company takes over ghemotoc later, the licence passes to it on the same terms.
 
-AI and scraping. We reserve the rights in members’ writing against text and data mining. Text and data mining means using software to analyze large amounts of text. We state this in the machine-readable form that EU law recognizes, so that software can read it too.
+AI and scraping. We reserve the rights in members’ writing against text and data mining. Text and data mining means using software to analyse large amounts of text. We state this in the machine-readable form that EU law recognises, so that software can read it too.
 
 The text of members’ stories (their chapters) is closed to every AI crawler we know. It is never used to train AI. Every company that handles your work for us is bound by contract not to use it to train AI.
 
-Search engines and AI tools can open a story’s front page and the profiles of adult members, so that people can find them. The front page shows the title, the writer’s pen name, the blurb and the tags. Search engines and AI search tools can also read the text of most public-domain classics.
+Search engines and AI tools can open a story’s front page and the profiles of adult members, so that people can find them. The front page shows the title, the writer’s pen name, the blurb and the tags. Public-domain classics are open to everyone.
 
-Forum posts. When you delete your account, your forum posts stay so that conversations still make sense, shown under “Deleted account”. The license for those posts lasts as long as they stay up. Delete a post before you leave if you want it gone, or ask us to remove your personal information from it.
+Forum posts. When you delete your account, your forum posts stay so that conversations still make sense, shown under “Deleted account”. The licence for those posts lasts as long as they stay up. Delete a post before you leave if you want it gone, or ask us to remove your personal information from it.
 
 Your copy. You can download your stories as Word files from Settings at any time. Keep your own copy of anything that matters to you.
 
@@ -197,7 +195,7 @@ Whether or not you have an account, you may not:
 - copy, scrape, crawl or download content from ghemotoc by automated means (search engines may crawl what our settings allow);
 - use content from ghemotoc to build a dataset or train AI;
 - get round our age rules, safety features, blocks, rate limits or a suspension;
-- open a new account while a ban on you lasts;
+- open a new account after we closed yours;
 - break, overload, probe or attack ghemotoc;
 - try to reach data you aren’t allowed to see;
 - make reports you know are false, or report the same thing again and again to harass someone.
@@ -232,7 +230,7 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 **In short**
 
 - A person reads every report. The most serious come first.
-- Any breach can close an account right away. Breaking the law or the safety rules always does.
+- Any breach can close an account straight away. Breaking the law or the safety rules always does.
 - For the Community guidelines we usually warn first, and after three strikes the account closes.
 - We never edit your words, and you always hear why.
 
@@ -250,9 +248,9 @@ What we may do. If something breaks the law, these terms or the Community guidel
 - add a note to a story we confirmed was copied, or remove it;
 - warn you, limit what you can do for a while, suspend your account or close it.
 
-How we choose. Breaking these terms or the Community guidelines can get your account closed right away, without a warning first. What we usually do depends on the kind of rule you broke.
+How we choose. Breaking these terms or the Community guidelines can get your account closed straight away, without a warning first. What we usually do depends on the kind of rule you broke.
 
-Closed at once. Some rules keep ghemotoc lawful and safe. If you break the law or one of those rules, we close the account right away, with no warning. This covers:
+Closed at once. Some rules keep ghemotoc lawful and safe. If you break the law or one of those rules, we close the account straight away, with no warning. This covers:
 
 - harm to a child, or grooming;
 - terrorist content;
@@ -263,8 +261,6 @@ Closed at once. Some rules keep ghemotoc lawful and safe. If you break the law o
 - getting round an age check, a parent’s or guardian’s consent or a ban;
 - using someone else’s account or identity;
 - buying or selling accounts.
-
-If we must check something first, for example a translation, we suspend the account until we have checked it.
 
 We may also tell the police.
 
@@ -326,7 +322,7 @@ No shelf uses your reading history or a profile of you. The categories and tags 
 **In short**
 
 - There are no ads on ghemotoc today.
-- If we add them, we will label them and never personalize them. They will never appear inside a story. We’ll update these terms first.
+- If we add them, we will label them and never personalise them. They will never appear inside a story. We’ll update these terms first.
 
 **Full text**
 
@@ -387,7 +383,7 @@ For an important change, we tell you on ghemotoc and by email what changed and w
 
 A change never applies to things that happened before it. A typo fix or clearer wording that changes no meaning takes effect when we publish it.
 
-These terms are in Romanian and English, and both are equally valid. If they ever differ, the one more favorable to you applies. If a short version and the full text seem to disagree, the full text applies and we fix the short version.
+These terms are in Romanian and English, and both are equally valid. If they ever differ, the one more favourable to you applies. If a short version and the full text seem to disagree, the full text applies and we fix the short version.
 
 ## 15. Leaving, suspension and closure
 
@@ -399,17 +395,13 @@ These terms are in Romanian and English, and both are equally valid. If they eve
 
 **Full text**
 
-Leaving. You can delete your account at any time from Settings. We switch it off right away and delete it for good after 14 days. You can change your mind before then. Backups that still hold it are overwritten within 30 days after that. We delete your stories, chapters and comments with the account. Your forum posts stay under “Deleted account”. Download your data and stories first if you want them.
+Leaving. You can delete your account at any time from Settings. We switch it off straight away and delete it for good after 14 days. You can change your mind before then. Backups that still hold it are overwritten within 30 days after that. We delete your stories, chapters and comments with the account. Your forum posts stay under “Deleted account”. Download your data and stories first if you want them.
 
 Suspension. While your account is suspended you can still sign in, read, appeal and download your data. You can’t post, comment or message. We tell you how long it lasts.
 
-Closure. If we close your account for breaking the rules, it stays closed. You may not open another one while the ban lasts. We block the email address you used. We may close any new account we reasonably believe is yours. Before we close an account, we tell you and give you the chance to answer. We don’t do this where the harm is serious or the law stops us.
+Closure. If we close your account for breaking the rules, it stays closed, and you may not open another one. We block the email address you used. We may close any new account we reasonably believe is yours. Before we close an account, we tell you and give you the chance to answer. We don’t do this where the harm is serious or the law stops us.
 
-How long a ban lasts. A ban lasts 3 years. The 3 years start on the day we close the account. If you appeal, they start on the day we decide the appeal. If we closed the account because of a sexual image of a child, you may never open another one. If we closed it only because you didn’t send proof of age, the ban lasts 12 months. If you were under 18 when we banned you, you can ask us to end the ban early. A person decides and tells you why.
-
-A copy of your data. When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share, and we tell you what we left out and why. If the law or a police case makes us wait, we send the copy later. The link works for up to 7 days. If it no longer works, ask us for a new one.
-
-What we delete. We delete the stories and everything else in the closed account 12 months after the ban. We email you 30 days before. We delete them sooner, 30 days after we close the account, in two cases. Either we have good reason to think that you’re below the age to join in your country, or a parent or guardian must agree and hasn’t. We send you the copy first. You can ask us to delete them sooner. We then send you the copy first and delete them within one month of your request. While an appeal, a case or an authority’s order is open, we wait with the items it is about. After we delete something, we can’t bring it back, even if you win an appeal. The Privacy notice says what we keep.
+You can still ask for your data. You can also download your stories, unless they were the reason we closed the account.
 
 Accounts nobody uses. If nobody signs in to an account for 5 years, we close it and delete it. We send the emails described in the Privacy notice first. We then keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years. Nobody reads the archive. To get the stories back, open a new account with the same email address and prove the old one was yours. If you delete your own account, we archive nothing.
 
@@ -467,13 +459,10 @@ If you’re not happy with how we handled a complaint, you can go to:
 
 Swedish law governs these terms. Wherever you live, in the EU or elsewhere, you keep the protection of your country’s mandatory consumer laws. You can go to court there. We never ask consumers to give up the right to go to court or to join a group claim.
 
-If a court finds part of these terms invalid, the rest still applies. If we don’t enforce a term right away, we can still enforce it later.
+If a court finds part of these terms invalid, the rest still applies. If we don’t enforce a term straight away, we can still enforce it later.
 
 ## Drafting notes for the lawyer
 
-- American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
-- Version 1.1, section 4 (Laura, 23 December 2026): "open to everyone" was too wide. Robots that collect text to train AI are asked not to read the classics' chapters (S1-E11-56), and some classics have an age limit or are hidden in some countries.
-- Version 1.1 (Robert, 23 December 2026, 06:42 UTC: "We delete a banned person's stories, but only after we give them a copy."): section 15 gives every banned person the copy with the notice, without asking (Robert, 06:45 UTC), also when the stories were the reason for the closure, except items that are illegal to share. More favourable to members. It goes live together with Privacy notice 1.4, Community guidelines 1.1 and the feature. Bans now end after 3 years, except after a sexual image of a child: the ban in the Terms then has no end, but the data about it still goes after 5 years. Robert, 23 December 2026, 06:52 UTC: "Whatever she thinks is right, she should set it live." Time limits by Laura (LEGAL) with Vera (PRIVACY): content 12 months after the ban or on request; ban, case and scrambled email 3 years, 5 years after a confirmed sexual image of a child (GDPR art. 5(1)(e), 6(1)(f), 17; Irish DPC, Twitter, 27 April 2022, paras 114 to 116). No law sets these numbers. Lawyer question: the numbers, and art. 10.
 - Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) rewrites the whole text. Robert asked on 9 December 2026 for best-in-class terms built on 22 platforms' terms (20 were read; Reddit and one Instagram page could not be opened). It is an important change (section 14): build it with --material, 30 days' notice and acceptance before posting again.
