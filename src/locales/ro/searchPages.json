@@ -90,8 +90,8 @@
   },
   "plainPages": {
     "search": {
-      "title": "Caută povești, poezii și clasici gratuite",
-      "description": "Caută pe {{productName}} povești, poezii, clasici, scriitori și discuții gratuite. Scrie un titlu, un nume sau cuvinte simple."
+      "title": "Caută gratuit povești, poezii și clasici",
+      "description": "Caută gratuit pe {{productName}} povești, poezii, clasici, scriitori și discuții. Scrie un titlu, un nume sau cuvinte simple."
     },
     "series": {
       "title": "{{seriesTitle}}: o serie de {{author}}, gratuit online",
