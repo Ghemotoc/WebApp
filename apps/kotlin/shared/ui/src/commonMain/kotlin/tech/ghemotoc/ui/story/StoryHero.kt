@@ -7,7 +7,9 @@
 package tech.ghemotoc.ui.story
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -24,15 +26,19 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryMoodAnswer
@@ -57,40 +63,44 @@ internal fun StoryHero(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(start = 24.dp, end = 24.dp, bottom = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         StoryCover(story.title, story.shownWriter, coverFor(story.coverSource), STORY_COVER_WIDTH)
         Text(
             story.title,
-            modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+            modifier = Modifier.padding(top = 16.dp).semantics { heading() },
             style = MaterialTheme.typography.headlineMedium.inLanguage(story.languageCode),
             color = colors.onCard,
             textAlign = TextAlign.Center,
         )
-        if (!story.isClassic) WriterLink(story.shownWriter, onOpenWriter)
-        val rating = stringResource(ratingName(story.labels.rating))
-        Text(
-            metaLine(story.shownWriter.takeIf { story.isClassic }, chapterCountLine(story), rating),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.onCard,
-            textAlign = TextAlign.Center,
-        )
+        HeroFacts(story, onOpenWriter)
         if (story.moods.isNotEmpty()) MoodRow(story.moods, colors.onCard)
     }
 }
 
-/** The writer's name on a line of its own: 48 dp to tap, which a word inside the facts can't have. */
+/**
+ * "Lia · 15 chapters · All ages". The writer's name is underlined and the whole line opens their
+ * page, because a name alone is too low to tap (48 dp). A classic's author has no page here.
+ */
 @Composable
-private fun WriterLink(name: String, onOpen: () -> Unit) {
-    TextButton(onClick = onOpen, modifier = Modifier.heightIn(min = 48.dp)) {
+private fun HeroFacts(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
+    val facts = metaLine(chapterCountLine(story), stringResource(ratingName(story.labels.rating)))
+    val line = buildAnnotatedString {
+        if (story.isClassic) append(story.shownWriter) else withStyle(WriterName) { append(story.shownWriter) }
+        append(" · $facts")
+    }
+    val tap = if (story.isClassic) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpenWriter)
+    Box(tap.heightIn(min = 48.dp).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
         Text(
-            name,
-            style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.Underline),
+            line,
+            style = MaterialTheme.typography.bodySmall,
             color = GhemotocTokens.colors.onCard,
             textAlign = TextAlign.Center,
         )
     }
 }
+
+/** How the writer's name stands out in the line. */
+private val WriterName = SpanStyle(fontWeight = FontWeight.SemiBold, textDecoration = TextDecoration.Underline)
 
 /** Each mood's line icon with its word; they wrap onto a second line at large text. */
 @OptIn(ExperimentalLayoutApi::class)

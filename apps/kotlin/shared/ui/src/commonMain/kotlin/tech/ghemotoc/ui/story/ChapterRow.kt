@@ -57,7 +57,7 @@ internal fun ChapterRow(
             Column(Modifier.weight(1f)) {
                 Text(
                     chapterTitle(chapter, story.isPoetry),
-                    style = MaterialTheme.typography.titleSmall.inLanguage(story.languageCode),
+                    style = MaterialTheme.typography.titleMedium.inLanguage(story.languageCode),
                     color = colors.heading,
                 )
                 Text(metaLine(here, chapterFacts(chapter)), style = MaterialTheme.typography.bodySmall, color = colors.meta)
