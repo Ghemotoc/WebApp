@@ -19869,6 +19869,13 @@ export type Database = {
           user_id: string;
         }[];
       };
+      readable_language_editions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          language_code: string;
+          story_id: string;
+        }[];
+      };
       reader_level_counts: {
         Args: { person_id: string };
         Returns: {

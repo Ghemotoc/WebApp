@@ -72,6 +72,9 @@ select pg_temp.time_once('Writing right now, visitor',
   $$select length(public.writing_right_now()::text)::text$$, null, 500);
 select pg_temp.time_once('Number of classics, visitor',
   $$select public.landing_classics_count()::text$$, null, 500);
+-- S1-E5-18: the Language filter's list, which passed the 3 second limit on the live library.
+select pg_temp.time_once('Languages in the filter, visitor',
+  $$select string_agg(code, ',') from public.story_languages_written_in() as code$$, null, 1000);
 select pg_temp.time_once('Search "vânt", adult',
   $$select (public.browse_stories('search', 'vânt', null, null, null, 'relevance', 21, 0)) ->> 'total'$$,
   '10000000-0000-4000-8000-000000000005', 1000);

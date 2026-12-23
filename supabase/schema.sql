@@ -43589,16 +43589,11 @@ CREATE OR REPLACE FUNCTION "public"."most_used_story_languages"() RETURNS SETOF 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- Each shown story, widened to every readable edition of it, as story_languages_written_in().
+  -- Each story counts once in each language it can be read in.
   select editions.language_code
-  from public.listed_stories('popular', null, null, null, null) as shown
-  join public.stories as editions
-    on coalesce(editions.edition_of_story_id, editions.id) = coalesce(shown.edition_of_story_id, shown.id)
-  where editions.deleted_at is null
-    and public.story_has_readable_chapter(editions.id)
-    and not public.is_moderated_away('story', editions.id)
+  from public.readable_language_editions() as editions
   group by editions.language_code
-  order by count(distinct editions.id) desc, editions.language_code
+  order by count(*) desc, editions.language_code
   limit 10;
 $$;
 
@@ -52713,6 +52708,48 @@ ALTER FUNCTION "public"."readable_chapters_for_ranking"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."readable_chapters_for_ranking"() IS 'Internal: the chapters chapter_is_readable() allows, as one set, for the ranking job (QA-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."readable_language_editions"() RETURNS TABLE("story_id" "uuid", "language_code" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the stories this reader finds. A story in several languages is in this list once.
+  with shown as materialized (
+    select stories.id, stories.language_code, stories.edition_of_story_id
+    from public.listed_story_ids('popular', null, null, null, null) as listed
+    join public.stories on stories.id = listed.story_id
+  ),
+  -- Step 2: the other languages of those stories, through the index on edition_of_story_id. Few
+  -- stories have any, so the slower checks in step 3 are asked about few stories.
+  other_editions as (
+    select editions.id, editions.language_code
+    from shown
+    join public.stories as editions
+      on editions.edition_of_story_id = coalesce(shown.edition_of_story_id, shown.id)
+    where editions.deleted_at is null and editions.id <> shown.id
+    union
+    -- The first edition, when the list shows one of its translations.
+    select first_editions.id, first_editions.language_code
+    from shown
+    join public.stories as first_editions on first_editions.id = shown.edition_of_story_id
+    where first_editions.deleted_at is null
+  )
+  -- Step 3: the shown stories need no second check, because listed_story_ids() has just made it
+  -- (a readable chapter, not removed by moderators). The others are checked here.
+  select shown.id, shown.language_code from shown
+  union
+  select other_editions.id, other_editions.language_code from other_editions
+  where public.story_has_readable_chapter(other_editions.id)
+    and not public.is_moderated_away('story', other_editions.id);
+$$;
+
+
+ALTER FUNCTION "public"."readable_language_editions"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."readable_language_editions"() IS 'Internal: every story this reader can find, once for each language it can be read in (S1-E5-18).';
 
 
 
@@ -69933,15 +69970,8 @@ CREATE OR REPLACE FUNCTION "public"."story_languages_written_in"() RETURNS SETOF
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- listed_stories() shows a story in several languages once, so each shown story is widened
-  -- back to every edition of it that can itself be read.
   select distinct editions.language_code
-  from public.listed_stories('popular', null, null, null, null) as shown
-  join public.stories as editions
-    on coalesce(editions.edition_of_story_id, editions.id) = coalesce(shown.edition_of_story_id, shown.id)
-  where editions.deleted_at is null
-    and public.story_has_readable_chapter(editions.id)
-    and not public.is_moderated_away('story', editions.id)
+  from public.readable_language_editions() as editions
   order by editions.language_code;
 $$;
 
@@ -98903,6 +98933,10 @@ REVOKE ALL ON FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid")
 
 
 REVOKE ALL ON FUNCTION "public"."readable_chapters_for_ranking"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."readable_language_editions"() FROM PUBLIC;
 
 
 

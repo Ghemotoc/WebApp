@@ -4,7 +4,7 @@
  * languages when empty).
  *
  * Who calls it: hooks/useMostUsedStoryLanguages.ts. What it calls: the database function
- * public.most_used_story_languages(), which counts only stories anyone may find (listed_stories),
+ * public.most_used_story_languages(), which counts only stories the caller may find (listed_story_ids()),
  * so it says nothing about a private draft.
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
