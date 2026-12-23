@@ -20,7 +20,8 @@ cover colours ("ink" for scripture), which replaces the colour its ID gives its 
 author page, and a line {"author_fix": {name, died_year, rename_to, merge_into}}
 is not a work: it corrects an author (pg_temp.fix_classic_author). A line {"copy_by_address": {step, remove,
 keep, wrong_translator, reason}} hides, unhides or deletes a wrong copy named by its address
-(pg_temp.copy_by_address). A work with
+(pg_temp.copy_by_address). A line {"rating_by_address": {slug, title, from,
+to, reason}} corrects a loaded classic's rating (pg_temp.rating_by_address). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
@@ -286,6 +287,16 @@ def main(arguments):
                                  f"remove, keep, wrong_translator and reason; missing {missing}")
             payload = json.dumps(order, ensure_ascii=False)
             calls.append((order["remove"], f"select pg_temp.copy_by_address({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A loaded classic's rating corrected by its address ({"rating_by_address": {...}}, 23 Dec 2026).
+        if "rating_by_address" in work:
+            order = work["rating_by_address"]
+            missing = [key for key in ("slug", "title", "from", "to", "reason") if not order.get(key)]
+            if missing or {order.get("from"), order.get("to")} - {"all_ages", "13_plus", "16_plus", "18_plus"}:
+                raise ValueError(f"rating_by_address {order.get('slug')}: needs slug, title, from, to and reason "
+                                 f"(ratings all_ages, 13_plus, 16_plus or 18_plus); missing {missing}")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append((order["slug"], f"select pg_temp.rating_by_address({dollar_quote(payload)}::jsonb);\n"))
             continue
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)

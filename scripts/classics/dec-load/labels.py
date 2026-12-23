@@ -25,7 +25,7 @@ TAGS = ["content/classics/tags/classic-tags.jsonl", "content/classics/tags/class
 # Packs not loaded yet on 23 Dec 2026 (load-batches2.txt): their rows are fixed, but need no labelfix row.
 NOT_LOADED = {"decpali", "decscriptured", "decrufix", "decanthems", "decscifia", "decscifib", "decscific",
               "decnonfictiona", "decnonfictionb", "decnonfictionc", "decreligiousa", "decreligiousb",
-              "decreligiousc", "decmythsa", "decsciencea", "decwomena", "decsacred", "dectopup", "decrepair", "decrepairb",
+              "decreligiousc", "decmythsa", "decsciencea", "decwomena", "decsacred", "dectopup", "decrepair", "decrepairb", "decrepairc", "decrepaird", "decrating",
               "histdoc", "labelfix"}
 CREDIT = ("translator_name", "translator_died_year", "translation_rights")
 

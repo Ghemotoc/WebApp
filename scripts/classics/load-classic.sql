@@ -877,3 +877,50 @@ begin
   return answer;
 end;
 $byanswer$;
+
+-- A loaded classic's rating, corrected by its web address (23 Dec 2026): the loader keeps a loaded
+-- book's settings, so a pack line names the book and both ratings:
+-- {"rating_by_address": {"slug": "<address>", "title": "<its title>", "from": "16_plus", "to": "13_plus",
+--   "reason": "..."}}
+-- It changes the rating only when the address holds a live classic with that exact title and the
+-- "from" rating, and writes an audit row; a second run answers "already". A refusal stops the part.
+create or replace function pg_temp.rating_by_address(order_given jsonb) returns text
+language plpgsql as $byrating$
+declare
+  owner_id uuid;
+  target public.stories;
+  answer text;
+begin
+  if order_given ->> 'slug' is null or order_given ->> 'title' is null or order_given ->> 'from' is null
+     or order_given ->> 'to' is null or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'rating_by_address needs slug, title, from, to and reason';
+  end if;
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  select * into target from public.stories where stories.slug = order_given ->> 'slug' and stories.deleted_at is null;
+  if target.id is null then
+    answer := 'NOT changed, no live story has this address';
+  elsif not exists (select 1 from public.classic_works where classic_works.story_id = target.id) then
+    answer := 'NOT changed, it is not a classic';
+  elsif target.title is distinct from order_given ->> 'title' then
+    answer := 'NOT changed, its title is "' || target.title || '"';
+  elsif target.rating::text = order_given ->> 'to' then
+    answer := 'already ' || (order_given ->> 'to');
+  elsif target.rating::text is distinct from order_given ->> 'from' then
+    answer := 'NOT changed, its rating is ' || target.rating::text || ', not ' || (order_given ->> 'from');
+  else
+    update public.stories set rating = (order_given ->> 'to')::public.story_rating where stories.id = target.id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', target.id::text, public.classics_account_id(),
+      'Rating corrected: ' || (order_given ->> 'reason'),
+      jsonb_build_object('rating', order_given ->> 'from'), jsonb_build_object('rating', order_given ->> 'to'));
+    answer := 'rating ' || (order_given ->> 'from') || ' -> ' || (order_given ->> 'to');
+  end if;
+  answer := (order_given ->> 'slug') || ': ' || answer;
+  if answer like '%: NOT %' then
+    raise exception 'rating_by_address refused: %', answer;
+  end if;
+  raise notice 'rating_by_address: %', answer;
+  return answer;
+end;
+$byrating$;
