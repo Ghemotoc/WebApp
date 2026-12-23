@@ -339,6 +339,7 @@ export type Database = {
           data_request_id: string | null;
           delete_after: string;
           id: string;
+          is_immediate: boolean;
           letter_queued_at: string | null;
           reason: string;
           requested_at: string;
@@ -355,6 +356,7 @@ export type Database = {
           data_request_id?: string | null;
           delete_after: string;
           id?: string;
+          is_immediate?: boolean;
           letter_queued_at?: string | null;
           reason?: string;
           requested_at?: string;
@@ -369,6 +371,7 @@ export type Database = {
           data_request_id?: string | null;
           delete_after?: string;
           id?: string;
+          is_immediate?: boolean;
           letter_queued_at?: string | null;
           reason?: string;
           requested_at?: string;
@@ -3751,8 +3754,9 @@ export type Database = {
           updated_at: string;
           user_id: string;
           withdrawn_at: string | null;
+          contest_entry_counts: boolean | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'contest_entry_counts';
         Insert: {
           award?: string | null;
           contest_id: string;
@@ -12392,6 +12396,7 @@ export type Database = {
           created_at: string;
           deleted_at: string | null;
           id: string;
+          other_languages: NonNullable<Json>;
           title: string;
           updated_at: string;
           updated_by_user_id: string | null;
@@ -12403,6 +12408,7 @@ export type Database = {
           created_at?: string;
           deleted_at?: string | null;
           id?: string;
+          other_languages?: NonNullable<Json>;
           title: string;
           updated_at?: string;
           updated_by_user_id?: string | null;
@@ -12413,6 +12419,7 @@ export type Database = {
           created_at?: string;
           deleted_at?: string | null;
           id?: string;
+          other_languages?: NonNullable<Json>;
           title?: string;
           updated_at?: string;
           updated_by_user_id?: string | null;
@@ -13389,6 +13396,7 @@ export type Database = {
         Args: { document_slugs: string[]; reading_language?: string };
         Returns: number;
       };
+      account_deletion_must_wait: { Args: { target_user_id: string }; Returns: boolean };
       account_deletion_rules: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -16206,6 +16214,16 @@ export type Database = {
       cancel_schedule: { Args: { chapter_code: string }; Returns: Json };
       cancel_social_sign_up: { Args: Record<PropertyKey, never>; Returns: undefined };
       cancel_space_handover: { Args: { slug: string }; Returns: Json };
+      canned_reply_body: {
+        Args: {
+          reply: Omit<
+            Database['public']['Tables']['support_canned_replies']['Row'],
+            Database['public']['Tables']['support_canned_replies']['ComputedFields']
+          >;
+          wanted_language: string;
+        };
+        Returns: string;
+      };
       carry_out_abuse_image_reversal: {
         Args: {
           is_alone: boolean;
@@ -16250,6 +16268,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      case_is_still_needed: { Args: { target_case_id: string }; Returns: boolean };
       case_item_content: {
         Args: {
           target: Omit<
@@ -16272,6 +16291,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      case_record_ends_at: { Args: { target_case_id: string }; Returns: string };
       case_restriction_reason: { Args: { case_reference: string }; Returns: string };
       case_was_overturned: { Args: { target_case_id: string }; Returns: boolean };
       cases_by_tier: { Args: { window_days: number }; Returns: Json };
@@ -17311,6 +17331,15 @@ export type Database = {
         };
         Returns: boolean;
       };
+      contest_entry_counts: {
+        Args: {
+          entry: Omit<
+            Database['public']['Tables']['contest_entries']['Row'],
+            Database['public']['Tables']['contest_entries']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       contest_entry_options: { Args: { story_slug: string }; Returns: Json };
       contest_landing_problems: {
         Args: {
@@ -17423,6 +17452,7 @@ export type Database = {
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_links: { Args: { body: string }; Returns: number };
+      count_missing_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
       count_search: {
         Args: { result_size: string; used_correction: boolean; used_filters: boolean };
         Returns: undefined;
@@ -17737,9 +17767,11 @@ export type Database = {
       delete_forum_post: { Args: { post_id: string }; Returns: Json };
       delete_marketing_detail: { Args: { detail_id: string; story_slug: string }; Returns: Json };
       delete_moderation_case: { Args: { target_case_id: string }; Returns: undefined };
+      delete_my_account_now: { Args: Record<PropertyKey, never>; Returns: Json };
       delete_my_story: { Args: { story_slug: string }; Returns: Json };
       delete_plan_act: { Args: { act_id: string; story_slug: string }; Returns: Json };
       delete_reading_list: { Args: { list_id: string }; Returns: Json };
+      delete_removed_pictures: { Args: { ending_case_id: string }; Returns: number };
       delete_series: { Args: { series_slug: string }; Returns: undefined };
       delete_story_character: { Args: { character_id: string }; Returns: Json };
       delete_story_event: { Args: { event_id: string }; Returns: Json };
@@ -17924,6 +17956,7 @@ export type Database = {
         Args: { author_name: string; details: Json };
         Returns: string;
       };
+      finish_account_deletion: { Args: { target_deletion_id: string }; Returns: undefined };
       finish_data_export: { Args: { export_id: string; story_count: number }; Returns: Json };
       finish_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       finish_rules_walkthrough: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -18830,6 +18863,7 @@ export type Database = {
       link_card_mark_website_due: { Args: Record<PropertyKey, never>; Returns: number };
       link_card_of: { Args: { kind: string; subject: string }; Returns: Json };
       link_card_one_a_language_details: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_quotes_verse: { Args: { details: Json }; Returns: boolean };
       link_card_site_covers: { Args: { card_language: string }; Returns: Json };
       link_card_space_details: { Args: { target_space_id: string }; Returns: Json };
       link_card_story_details: { Args: { story_id: string }; Returns: Json };
@@ -19127,6 +19161,7 @@ export type Database = {
       mark_forums_read: { Args: { forum_slug?: string }; Returns: undefined };
       mark_learning_step: { Args: { is_done: boolean; target_day: number }; Returns: boolean };
       mark_notifications_read: { Args: { notification_ids?: string[] }; Returns: number };
+      mark_poem_link_cards: { Args: { group_size?: number }; Returns: number };
       mark_readers_choice: {
         Args: {
           competition: Omit<
@@ -19369,6 +19404,7 @@ export type Database = {
         Returns: undefined;
       };
       my_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_account_deletion_effects: { Args: Record<PropertyKey, never>; Returns: Json };
       my_adults_switch_stops_chat: {
         Args: { caller_id: string; partner_id: string };
         Returns: boolean;
@@ -20469,17 +20505,22 @@ export type Database = {
       purge_old_age_proofs: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_audit_log: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_call_log: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_cases: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_chapter_autosaves: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_client_errors: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_data_requests: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_moderation_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_public_notices: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_reading_minutes: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_sanctions: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_search_counts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
       purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_records_without_case: { Args: Record<PropertyKey, never>; Returns: number };
       purge_sent_emails: { Args: Record<PropertyKey, never>; Returns: number };
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unconfirmed_accounts: { Args: Record<PropertyKey, never>; Returns: number };
@@ -22582,6 +22623,7 @@ export type Database = {
         Args: { body: string; forum_slug: string; title: string };
         Returns: Json;
       };
+      start_immediate_deletion: { Args: { target_user_id: string }; Returns: string };
       start_reading_habit: { Args: { device_time_zone: string }; Returns: undefined };
       start_story_from_prompt: {
         Args: { prompt_id: string; story_slug: string };
@@ -23462,6 +23504,7 @@ export type Database = {
       with_comma_below: { Args: { value: string }; Returns: string };
       withdraw_contest_entry: { Args: { target_contest_id: string }; Returns: undefined };
       word_total: { Args: { any_text: string }; Returns: number };
+      words_in_language: { Args: { texts: Json; wanted_language: string }; Returns: Json };
       working_days_after: { Args: { day_count: number; start_moment: string }; Returns: string };
       workspace_sign_in_holds: { Args: Record<PropertyKey, never>; Returns: boolean };
       world_language_codes: { Args: Record<PropertyKey, never>; Returns: string[] };

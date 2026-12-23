@@ -1826,7 +1826,7 @@ CREATE OR REPLACE FUNCTION "public"."abuse_image_reversal_text"("reversal" "publ
     SET "search_path" TO ''
     AS $$
   with words as (
-    select (texts.value -> coalesce(public.written_language_for(profiles.locale), 'ro')) as own
+    select public.words_in_language(texts.value, public.written_language_for(profiles.locale)) as own
     from public.profiles, public.settings as texts
     where profiles.id = reversal.user_id and texts.key = 'abuse_image_reversal_texts')
   select concat_ws(E'\n\n',
@@ -1894,6 +1894,23 @@ ALTER FUNCTION "public"."accept_current_legal_versions"("document_slugs" "text"[
 
 
 COMMENT ON FUNCTION "public"."accept_current_legal_versions"("document_slugs" "text"[], "reading_language" "text") IS 'Records the signed-in person''s acceptance of the current legal versions named (S1-E14-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."account_deletion_must_wait"("target_user_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.abuse_image_evidence
+                 where abuse_image_evidence.user_id = target_user_id)
+      or (public.active_sanction(target_user_id, 'ban')).id is not null;
+$$;
+
+
+ALTER FUNCTION "public"."account_deletion_must_wait"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."account_deletion_must_wait"("target_user_id" "uuid") IS 'Internal: whether an account can''t be deleted yet: evidence about an abuse image, or a live ban (S1-E13-16).';
 
 
 
@@ -2826,6 +2843,21 @@ COMMENT ON FUNCTION "public"."add_copied_work_note"("target" "public"."cases") I
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_interface_language"("code" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(code = any (public.interface_language_codes()), false);
+$$;
+
+
+ALTER FUNCTION "public"."is_interface_language"("code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_interface_language"("code" "text") IS 'True when the code is one of the interface languages (MARKETS-2a); used by the table checks.';
+
+
+
 CREATE SEQUENCE IF NOT EXISTS "public"."support_ticket_number_seq"
     START WITH 1001
     INCREMENT BY 1
@@ -2865,7 +2897,7 @@ CREATE TABLE IF NOT EXISTS "public"."support_tickets" (
     "marked_spam_at" timestamp with time zone,
     "merged_into_ticket_id" "uuid",
     CONSTRAINT "support_tickets_email_shape" CHECK ((("requester_email" IS NULL) OR (("char_length"("requester_email") <= 254) AND ("requester_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text")))),
-    CONSTRAINT "support_tickets_language_is_known" CHECK (("language" = ANY (ARRAY['ro'::"text", 'en'::"text"]))),
+    CONSTRAINT "support_tickets_language_is_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "support_tickets_not_merged_into_itself" CHECK ((("merged_into_ticket_id" IS NULL) OR ("merged_into_ticket_id" <> "id"))),
     CONSTRAINT "support_tickets_someone_to_answer" CHECK ((("requester_user_id" IS NOT NULL) OR ("requester_email" IS NOT NULL))),
     CONSTRAINT "support_tickets_subject_length" CHECK ((("char_length"("btrim"("subject")) >= 1) AND ("char_length"("btrim"("subject")) <= 150))),
@@ -3853,7 +3885,8 @@ begin
   from public.profiles where profiles.id = target_user_id;
   return jsonb_build_object('language', member_language, 'reasons', (
     select jsonb_agg(jsonb_build_object('reason', reasons.reason,
-        'message', public.setting_value('age_closing_messages') -> reasons.reason ->> member_language,
+        'message', public.words_in_language(public.setting_value('age_closing_messages') -> reasons.reason,
+          member_language) #>> '{}',
         'problem', public.age_closing_problem(target_user_id, reasons.reason)) order by reasons.position)
     from unnest(array['proof_missing', 'date_false', 'below_joining_age', 'parent_missing'])
       with ordinality as reasons(reason, position)));
@@ -6331,7 +6364,9 @@ begin
                   where chapters.story_id = stories.id and chapters.status = 'published'
                     and chapters.deleted_at is null),
         'entered_at', entries.entered_at,
-        'status', entries.status,
+        -- S1-E11-91: the writer deleted the story; the entry counts again if they undo that.
+        'status', case when entries.status = 'valid' and stories.deleted_at is not null then 'story_deleted'
+                       else entries.status end,
         'statement_reference', statements.reference,
         'placing', entries.award,
         'prize_sent_at', entries.prize_sent_at,
@@ -8321,10 +8356,11 @@ begin
   if contest.results_published_at is null then
     raise exception 'Publish the results first.' using errcode = 'check_violation', hint = 'not_published';
   end if;
-  -- Step 2: one certificate per valid entry; withdrawn and disqualified entries get none.
+  -- Step 2: one certificate per valid entry; withdrawn and disqualified entries, and deleted
+  -- stories, get none.
   for entry in
     select * from public.contest_entries
-    where contest_entries.contest_id = contest.id and contest_entries.status = 'valid'
+    where contest_entries.contest_id = contest.id and public.contest_entry_counts(contest_entries)
   loop
     if public.write_contest_certificate(contest, entry) is not null then
       issued_count := issued_count + 1;
@@ -9377,6 +9413,9 @@ begin
   end if;
   if entry.status <> 'valid' or entry.award is distinct from 'winner' then
     raise exception 'Only a winner gets a prize.' using errcode = 'check_violation', hint = 'not_a_winner';
+  end if;
+  if not public.contest_entry_counts(entry) then
+    raise exception 'The writer deleted this story.' using errcode = 'check_violation', hint = 'story_deleted';
   end if;
   if not exists (select 1 from public.contests where contests.id = entry.contest_id and contests.results_published_at is not null) then
     raise exception 'Publish the results first.' using errcode = 'check_violation', hint = 'not_published';
@@ -10650,7 +10689,7 @@ begin
   end if;
   -- Step 2: at least one winner, or there is nothing to announce.
   if not exists (select 1 from public.contest_entries as entries
-                 where entries.contest_id = target.id and entries.status = 'valid' and entries.award = 'winner') then
+                 where entries.contest_id = target.id and public.contest_entry_counts(entries) and entries.award = 'winner') then
     raise exception 'Choose at least one winner first.' using errcode = 'check_violation', hint = 'no_winner';
   end if;
   -- Step 3: publish, then the audit row.
@@ -12590,6 +12629,8 @@ begin
     end if;
     update public.support_canned_replies set title = btrim(admin_save_canned_reply.title),
       body_ro = btrim(admin_save_canned_reply.body_ro), body_en = btrim(admin_save_canned_reply.body_en),
+      other_languages = case when support_canned_replies.body_en = btrim(admin_save_canned_reply.body_en)
+        then support_canned_replies.other_languages else '{}'::jsonb end,
       updated_by_user_id = (select auth.uid())
     where id = reply_id returning * into saved;
   end if;
@@ -14117,6 +14158,9 @@ begin
   end if;
   if entry.status <> 'valid' then
     raise exception 'Only a valid entry can place.' using errcode = 'check_violation', hint = 'not_valid';
+  end if;
+  if not public.contest_entry_counts(entry) then
+    raise exception 'The writer deleted this story.' using errcode = 'check_violation', hint = 'story_deleted';
   end if;
   -- Step 2: judging starts once entries close, so nobody is placed while others can still enter.
   select * into target from public.contests where id = entry.contest_id;
@@ -17004,19 +17048,11 @@ COMMENT ON FUNCTION "public"."adult_check_needed_here"() IS 'Internal: true when
 
 
 CREATE OR REPLACE FUNCTION "public"."adult_work_closed_words"("language" "text", "is_chapter" boolean) RETURNS "text"
-    LANGUAGE "sql" IMMUTABLE
+    LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
-  select case
-    when language = 'ro' and is_chapter then
-      'Doar tu mai vezi capitolul acesta. E clasificat 18+ (Adulți), iar astfel de capitole pot publica doar membrii de la 18 ani în sus (Termeni, Clasificări). Site-ul a făcut asta automat, după data nașterii sau verificarea vârstei din cont. Nu s-a șters nimic. Ca să-l distribui din nou, schimbă ce îl face pentru Adulți, apoi clasificarea. Dacă e o greșeală, poți contesta timp de șase luni.'
-    when language = 'ro' then
-      'Doar tu mai vezi povestea aceasta. E clasificată 18+ (Adulți), iar astfel de povești pot publica doar membrii de la 18 ani în sus (Termeni, Clasificări). Site-ul a făcut asta automat, după data nașterii sau verificarea vârstei din cont. Nu s-a șters nimic. Ca s-o distribui din nou, schimbă ce o face pentru Adulți, apoi clasificarea. Dacă e o greșeală, poți contesta timp de șase luni.'
-    when is_chapter then
-      'Only you can see this chapter now. It is rated 18+ (Adult), and only members of 18 and over can publish Adult chapters (Terms, Ratings). The site did this automatically, from the date of birth or the age check on the account. Nothing was deleted. To share the chapter again, change what makes it Adult and then its rating. If this is wrong, you can appeal for six months.'
-    else
-      'Only you can see this story now. It is rated 18+ (Adult), and only members of 18 and over can publish Adult stories (Terms, Ratings). The site did this automatically, from the date of birth or the age check on the account. Nothing was deleted. To share the story again, change what makes it Adult and then its rating. If this is wrong, you can appeal for six months.'
-  end;
+  select public.words_in_language(public.setting_value('adult_work_closed_words'), language)
+    ->> case when is_chapter then 'chapter' else 'story' end;
 $$;
 
 
@@ -17221,21 +17257,6 @@ ALTER FUNCTION "public"."initials_colour_names"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."initials_colour_names"() IS 'Internal: the seven circle colours from the cover palette, in the order of beadColours.ts (CALM-3).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."is_interface_language"("code" "text") RETURNS boolean
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $$
-  select coalesce(code = any (public.interface_language_codes()), false);
-$$;
-
-
-ALTER FUNCTION "public"."is_interface_language"("code" "text") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."is_interface_language"("code" "text") IS 'True when the code is one of the interface languages (MARKETS-2a); used by the table checks.';
 
 
 
@@ -18404,7 +18425,7 @@ begin
     and support_canned_replies.deleted_at is null;
   if found then
     result_words := case when decision = 'passed_18' then '18+' else '13+' end;
-    body := case when ticket.language = 'en' then reply.body_en else reply.body_ro end;
+    body := public.canned_reply_body(reply, ticket.language);
     body := replace(replace(replace(body, '{{result}}', result_words), '{{reason}}', coalesce(reason, '')),
       '{{deleted_on}}', to_char(coalesce(deleted_on, now()) at time zone 'Europe/Bucharest', 'YYYY-MM-DD'));
     -- Like every canned reply, it greets the member by {{name}}: the pen name they chose, or else
@@ -19703,7 +19724,7 @@ CREATE TABLE IF NOT EXISTS "public"."public_notices" (
     CONSTRAINT "public_notices_good_faith" CHECK ((("kind" = 'removal_order'::"text") OR "good_faith_confirmed" OR ("support_ticket_number" IS NOT NULL))),
     CONSTRAINT "public_notices_item_fields_go_together" CHECK (((("item_type" IS NULL) = ("item_id" IS NULL)) AND (("item_id" IS NULL) = ("owner_user_id" IS NULL)))),
     CONSTRAINT "public_notices_kind_is_known" CHECK (("kind" = ANY (ARRAY['notice'::"text", 'removal_order'::"text"]))),
-    CONSTRAINT "public_notices_language_is_known" CHECK (("language" = ANY (ARRAY['ro'::"text", 'en'::"text"]))),
+    CONSTRAINT "public_notices_language_is_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "public_notices_name_length" CHECK ((("notifier_name" IS NULL) OR ("char_length"("notifier_name") <= 120))),
     CONSTRAINT "public_notices_notice_has_reason" CHECK ((("kind" = 'notice'::"text") = ("reason" IS NOT NULL))),
     CONSTRAINT "public_notices_notifier_given" CHECK ((("kind" = 'removal_order'::"text") OR ("reason" = 'child_sexual_content'::"public"."report_reason") OR ("support_ticket_number" IS NOT NULL) OR (("notifier_name" IS NOT NULL) AND ("notifier_email" IS NOT NULL)))),
@@ -20115,7 +20136,7 @@ CREATE TABLE IF NOT EXISTS "public"."statements_of_reasons" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "statements_of_reasons_facts_length" CHECK ((("facts" IS NULL) OR ("char_length"("facts") <= 4000))),
     CONSTRAINT "statements_of_reasons_ground_key_is_named" CHECK (("btrim"("ground_key") <> ''::"text")),
-    CONSTRAINT "statements_of_reasons_language_is_known" CHECK (("language" = ANY (ARRAY['ro'::"text", 'en'::"text"])))
+    CONSTRAINT "statements_of_reasons_language_is_known" CHECK ("public"."is_interface_language"("language"))
 );
 
 
@@ -22348,7 +22369,7 @@ begin
     raise exception 'Sign in first.' using errcode = 'insufficient_privilege', hint = 'signed_out';
   end if;
   select * into request from public.account_deletions
-  where account_deletions.user_id = caller_id
+  where account_deletions.user_id = caller_id and not account_deletions.is_immediate
     and account_deletions.cancelled_at is null and account_deletions.completed_at is null
   for update;
   if not found then
@@ -22446,6 +22467,70 @@ COMMENT ON FUNCTION "public"."cancel_space_handover"("slug" "text") IS 'The owne
 
 
 
+CREATE OR REPLACE FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_typeof(names) = 'object' and not exists (
+    select 1 from jsonb_each(case when jsonb_typeof(names) = 'object' then names else '{}'::jsonb end) as given
+    where not public.is_interface_language(given.key) or given.key in ('en', 'ro')
+      or jsonb_typeof(given.value) <> 'string'
+      or char_length(btrim(given.value #>> '{}')) not between 1 and longest);
+$$;
+
+
+ALTER FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) IS 'Internal: whether names hold one name for each interface language beyond English and Romanian (S1-E18-16).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."support_canned_replies" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "title" "text" NOT NULL,
+    "body_ro" "text" NOT NULL,
+    "body_en" "text" NOT NULL,
+    "updated_by_user_id" "uuid",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "other_languages" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    CONSTRAINT "support_canned_replies_body_en_length" CHECK ((("char_length"("btrim"("body_en")) >= 1) AND ("char_length"("btrim"("body_en")) <= 4000))),
+    CONSTRAINT "support_canned_replies_body_ro_length" CHECK ((("char_length"("btrim"("body_ro")) >= 1) AND ("char_length"("btrim"("body_ro")) <= 4000))),
+    CONSTRAINT "support_canned_replies_other_languages_known" CHECK ("public"."other_names_are_valid"("other_languages", 4000)),
+    CONSTRAINT "support_canned_replies_title_length" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 80)))
+);
+
+
+ALTER TABLE "public"."support_canned_replies" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."support_canned_replies" IS 'kind: platform
+Ready answers support staff insert into a ticket and edit before sending (S1-E11-13 criterion 8). Staff templates, no personal data.';
+
+
+
+COMMENT ON COLUMN "public"."support_canned_replies"."other_languages" IS 'The words in the languages besides English and Romanian, by language code, for the answers the site sends by itself. Emptied when the English words change (S1-E18-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."canned_reply_body"("reply" "public"."support_canned_replies", "wanted_language" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select public.words_in_language(
+    reply.other_languages || jsonb_build_object('en', reply.body_en, 'ro', reply.body_ro), wanted_language) #>> '{}';
+$$;
+
+
+ALTER FUNCTION "public"."canned_reply_body"("reply" "public"."support_canned_replies", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."canned_reply_body"("reply" "public"."support_canned_replies", "wanted_language" "text") IS 'Internal: a canned reply''s words in a language, or in English while it has none (S1-E18-03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."carry_out_abuse_image_reversal"("reversal" "public"."abuse_image_reversals", "is_alone" boolean) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -22521,6 +22606,34 @@ ALTER FUNCTION "public"."case_for_links"("target_case_id" "uuid", "must_act" boo
 
 
 COMMENT ON FUNCTION "public"."case_for_links"("target_case_id" "uuid", "must_act" boolean) IS 'Internal: the case behind a link, for moderation staff who may see it (part f2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."case_is_still_needed"("target_case_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.cases
+                 where cases.id = target_case_id and cases.preserve_until > now())
+    or exists (select 1 from public.appeals
+               join public.statements_of_reasons as statements on statements.id = appeals.statement_id
+               where statements.case_id = target_case_id and appeals.status = 'open')
+    or exists (select 1 from public.abuse_image_evidence
+               where abuse_image_evidence.case_id = target_case_id)
+    or exists (select 1 from public.abuse_image_notices
+               where abuse_image_notices.case_id = target_case_id and abuse_image_notices.sent_at is null)
+    or exists (select 1 from public.sanctions
+               where sanctions.lifted_at is null and (sanctions.kind = 'ban' or sanctions.ends_at > now())
+                 and (sanctions.case_id = target_case_id
+                      or sanctions.id in (select statements.sanction_id from public.statements_of_reasons as statements
+                                          where statements.case_id = target_case_id)));
+$$;
+
+
+ALTER FUNCTION "public"."case_is_still_needed"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_is_still_needed"("target_case_id" "uuid") IS 'Internal: whether an appeal, an order, evidence, a notice or a running sanction needs a case (S1-E13-07).';
 
 
 
@@ -22634,6 +22747,30 @@ ALTER FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", 
 
 
 COMMENT ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", "reported_handle" "text", "reason_filter" "public"."report_reason", "claimed_filter" "text", "search_text" "text") IS 'Internal: the queue''s reason, claimed and search filters (S1-E10-03b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."case_record_ends_at"("target_case_id" "uuid") RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select greatest(cases.decided_at, (
+      select max(appeals.decided_at) from public.appeals
+      join public.statements_of_reasons as statements on statements.id = appeals.statement_id
+      where statements.case_id = cases.id))
+    + make_interval(years => case
+        when exists (select 1 from public.child_image_cases_of(cases.user_id) as child_cases
+                     where child_cases.id = cases.id)
+          then public.keep_setting('banned_child_image_keep_years', 5)
+        else public.keep_setting('moderation_records_keep_years', 3) end)
+  from public.cases where cases.id = target_case_id;
+$$;
+
+
+ALTER FUNCTION "public"."case_record_ends_at"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_record_ends_at"("target_case_id" "uuid") IS 'Internal: when a decided case has been kept long enough (S1-E13-07).';
 
 
 
@@ -29898,19 +30035,11 @@ COMMENT ON FUNCTION "public"."confirm_teacher_email"("token" "text") IS 'A schoo
 
 
 CREATE OR REPLACE FUNCTION "public"."contact_topic_subject"("topic" "text", "language" "text") RETURNS "text"
-    LANGUAGE "sql" IMMUTABLE
+    LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
-  select case
-    when language = 'en' then case topic
-      when 'question' then 'Question' when 'account' then 'Account problem'
-      when 'data_request' then 'Data request' when 'bug_report' then 'Bug report'
-      else 'Other' end
-    else case topic
-      when 'question' then 'Întrebare' when 'account' then 'Problemă cu contul'
-      when 'data_request' then 'Cerere privind datele' when 'bug_report' then 'Raport de eroare'
-      else 'Altceva' end
-  end;
+  select coalesce(words.own ->> topic, words.own ->> 'other')
+  from (select public.words_in_language(public.setting_value('contact_topic_subjects'), language) as own) as words;
 $$;
 
 
@@ -30105,6 +30234,62 @@ $$;
 ALTER FUNCTION "public"."contest_entries_have_closed"("target" "public"."contests") OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."contest_entries" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "contest_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "status" "text" DEFAULT 'valid'::"text" NOT NULL,
+    "entered_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "withdrawn_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "disqualified_at" timestamp with time zone,
+    "disqualified_by_user_id" "uuid",
+    "statement_id" "uuid",
+    "award" "text",
+    "prize_sent_at" timestamp with time zone,
+    "prize_parent_consent" boolean DEFAULT false NOT NULL,
+    CONSTRAINT "contest_entries_award_is_known" CHECK ((("award" IS NULL) OR ("award" = ANY (ARRAY['winner'::"text", 'finalist'::"text"])))),
+    CONSTRAINT "contest_entries_disqualified_has_a_time" CHECK ((("status" = 'disqualified'::"text") = ("disqualified_at" IS NOT NULL))),
+    CONSTRAINT "contest_entries_prize_only_for_winners" CHECK ((("prize_sent_at" IS NULL) OR ("award" = 'winner'::"text"))),
+    CONSTRAINT "contest_entries_status_is_known" CHECK (("status" = ANY (ARRAY['valid'::"text", 'withdrawn'::"text", 'disqualified'::"text"]))),
+    CONSTRAINT "contest_entries_withdrawn_has_a_time" CHECK ((("status" = 'withdrawn'::"text") = ("withdrawn_at" IS NOT NULL)))
+);
+
+
+ALTER TABLE "public"."contest_entries" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."contest_entries" IS 'kind: user_action
+A writer''s entry of one of their stories in a contest (S1-E11-15). Only the writer and contest staff read it; staff never edit the story''s words.';
+
+
+
+COMMENT ON COLUMN "public"."contest_entries"."statement_id" IS 'The statement of reasons sent when staff disqualified the entry (S1-E11-15 criterion 6).';
+
+
+
+COMMENT ON COLUMN "public"."contest_entries"."award" IS 'The result staff chose for the entry: winner, finalist or null for a participant (S1-E11-15 criterion 7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."contest_entry_counts"("entry" "public"."contest_entries") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select entry.status = 'valid' and exists (
+    select 1 from public.stories where stories.id = entry.story_id and stories.deleted_at is null);
+$$;
+
+
+ALTER FUNCTION "public"."contest_entry_counts"("entry" "public"."contest_entries") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."contest_entry_counts"("entry" "public"."contest_entries") IS 'Internal: true while a contest entry is valid and its story is not deleted (S1-E11-91).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."contest_entry_options"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -30215,7 +30400,7 @@ CREATE OR REPLACE FUNCTION "public"."contest_results_json"("target_page_id" "uui
       ) order by entries.award desc, profiles.handle)
     from public.contest_entries as entries
     join public.profiles on profiles.id = entries.user_id
-    where entries.contest_id = contests.id and entries.status = 'valid' and entries.award is not null
+    where entries.contest_id = contests.id and public.contest_entry_counts(entries) and entries.award is not null
   ), '[]'::jsonb) end
   from public.contests
   where contests.landing_page_id = target_page_id;
@@ -30339,15 +30524,15 @@ CREATE OR REPLACE FUNCTION "public"."contests_with_results"() RETURNS TABLE("con
     AS $$
   select contests.id, contests.name_ro, contests.name_en, pages.slug,
     contests.results_published_at,
-    -- Step 1: the entries that counted (withdrawn and disqualified ones don't).
+    -- Step 1: the entries that counted (withdrawn and disqualified ones and deleted stories don't).
     (select count(*)::integer from public.contest_entries
-     where contest_entries.contest_id = contests.id and contest_entries.status = 'valid'),
+     where contest_entries.contest_id = contests.id and public.contest_entry_counts(contest_entries)),
     -- Step 2: the winner by pen name, as the landing page names them; the first by handle when
     -- staff named more than one.
     coalesce((select public.display_name(profiles.handle, profiles.pen_name)
               from public.contest_entries as entries
               join public.profiles on profiles.id = entries.user_id
-              where entries.contest_id = contests.id and entries.status = 'valid'
+              where entries.contest_id = contests.id and public.contest_entry_counts(entries)
                 and entries.award = 'winner'
               order by profiles.handle
               limit 1), ''),
@@ -30715,6 +30900,40 @@ ALTER FUNCTION "public"."count_links"("body" "text") OWNER TO "postgres";
 
 COMMENT ON FUNCTION "public"."count_links"("body" "text") IS 'Internal: how many http, https or mailto links a text holds (S1-E10-12).';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."count_missing_daily_metrics"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  yesterday date := (now() at time zone 'Europe/Bucharest')::date - 1;
+  first_counted date := (select min(metric_date) from public.daily_metrics);
+  missing_day date;
+  days_counted integer := 0;
+begin
+  -- Nothing was ever counted (a new database): there is nothing to fill.
+  if first_counted is null then
+    return 0;
+  end if;
+
+  -- Every night writes a chapter_reads row, so a day without one is a day the job did not finish.
+  for missing_day in
+    select day::date
+    from generate_series(greatest(first_counted, yesterday - 29), yesterday, interval '1 day') as day
+    where not exists (select 1 from public.daily_metrics
+                      where metric_date = day::date and metric = 'chapter_reads')
+  loop
+    perform public.compute_daily_metrics(missing_day);
+    days_counted := days_counted + 1;
+  end loop;
+
+  return days_counted;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."count_missing_daily_metrics"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) RETURNS "void"
@@ -31227,7 +31446,7 @@ begin
     birth.birth_year,
     birth.birth_month,
     -- MARKETS-2a: any open interface language (sv, da, nb once staff open them), else Romanian.
-    case when public.is_open_interface_language(chosen_locale) then chosen_locale else 'ro' end,
+    case when public.is_open_interface_language(chosen_locale) then chosen_locale else 'en' end,
     country,
     region,
     case when place ->> 'country' is not null then now() end,
@@ -33035,11 +33254,13 @@ begin
   update public.public_notices set case_id = null where public_notices.case_id = target_case_id;
   update public.picture_checks set case_id = null where picture_checks.case_id = target_case_id;
   update public.sanctions set case_id = null where sanctions.case_id = target_case_id;
+  -- reportable_item_summary() answers "(gone)" for an item that no longer exists.
   update public.moderated_items set case_id = null, note = 'The case is deleted.'
   where moderated_items.case_id = target_case_id and moderated_items.restored_at is null
-    and (exists (select 1 from public.forum_threads where forum_threads.id = moderated_items.item_id)
-         or exists (select 1 from public.forum_posts where forum_posts.id = moderated_items.item_id)
-         or exists (select 1 from public.comments where comments.id = moderated_items.item_id));
+    and public.reportable_item_summary(moderated_items.item_type, moderated_items.item_id) <> '(gone)'
+    and not (moderated_items.item_type = 'profile' and exists (
+      select 1 from public.profiles
+      where profiles.id = moderated_items.item_id and profiles.deleted_at is not null));
   -- Step 2: the rows that exist only because of the case, children before parents.
   delete from public.moderated_items where moderated_items.case_id = target_case_id;
   delete from public.copied_work_notes where copied_work_notes.case_id = target_case_id;
@@ -33047,7 +33268,7 @@ begin
   delete from public.report_detail_requests where report_detail_requests.case_id = target_case_id;
   delete from public.reports where reports.case_id = target_case_id;
   delete from public.case_actions where case_actions.case_id = target_case_id;
-  -- The writer's own words that staff removed: deleting the case would only empty the link (Vera, 23 Dec 2026).
+  -- The writer's own words that staff removed: deleting the case would only empty the link (PRIVACY thread, 23 Dec 2026).
   delete from public.removed_passages where removed_passages.case_id = target_case_id;
   -- Step 3: the case; its statements, their appeals, its links and referrals go with it.
   delete from public.cases where cases.id = target_case_id;
@@ -33058,7 +33279,56 @@ $$;
 ALTER FUNCTION "public"."delete_moderation_case"("target_case_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."delete_moderation_case"("target_case_id" "uuid") IS 'Internal: deletes a case and everything written about it (S1-E13-12).';
+COMMENT ON FUNCTION "public"."delete_moderation_case"("target_case_id" "uuid") IS 'Internal: deletes a case and everything written about it; what it hid stays hidden (S1-E13-12, S1-E13-07).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."delete_my_account_now"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  deletion_id uuid;
+  goodbye jsonb;
+begin
+  -- Step 1: the switch, then the same two checks as request_account_deletion().
+  if not public.is_feature_enabled('delete_now') then
+    raise exception 'Delete now is off.' using errcode = 'check_violation', hint = 'switched_off';
+  end if;
+  if not public.account_signed_in_recently() then
+    raise exception 'Log in again to confirm.' using errcode = 'check_violation', hint = 'sign_in_again';
+  end if;
+  if exists (select 1 from public.staff_roles where staff_roles.user_id = caller_id) then
+    raise exception 'A staff account can''t be deleted here.' using errcode = 'check_violation', hint = 'staff_account';
+  end if;
+  -- Step 2: one press at a time, then the address and the names for the email, while we have them.
+  perform 1 from public.profiles where profiles.id = caller_id for update;
+  select jsonb_build_object('email', users.email, 'language', profiles.locale, 'handle', profiles.handle)
+  into goodbye
+  from public.profiles join auth.users on users.id = profiles.id where profiles.id = caller_id;
+  -- Step 3: the request: the one that waits its 14 days, or a new one that closes the account now.
+  deletion_id := public.start_immediate_deletion(caller_id);
+  -- Step 4: the deletion itself. When the database's time limit stops it, nothing is half deleted:
+  -- the account stays closed and purge_closed_accounts() deletes it tonight.
+  begin
+    if not public.account_deletion_must_wait(caller_id) then
+      perform public.finish_account_deletion(deletion_id);
+    end if;
+  exception when query_canceled then
+    null;
+  end;
+  -- Step 5: an account that still waits for its deletion can't be logged in to any more.
+  update auth.users set banned_until = now() + interval '100 years' where users.id = caller_id;
+  return goodbye;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."delete_my_account_now"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."delete_my_account_now"() IS 'Deletes the caller''s account at once, open or closing, with no way back; needs a fresh log-in and the flag delete_now (S1-E13-16).';
 
 
 
@@ -33171,6 +33441,43 @@ ALTER FUNCTION "public"."delete_reading_list"("list_id" "uuid") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."delete_reading_list"("list_id" "uuid") IS 'Deletes one of the caller''s reading lists; one held by a moderation case is only marked deleted (GAPS-6).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."delete_removed_pictures"("ending_case_id" "uuid") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  deleted_count integer;
+begin
+  delete from public.picture_checks as pictures
+  where pictures.status = 'removed'
+    and pictures.bucket in ('covers', 'avatars', 'chapter-images', 'atlas-images',
+                            'quote-card-pictures', 'signature-pictures', 'space-banners')
+    and case when ending_case_id is null
+          then pictures.case_id is null
+            and pictures.updated_at < now() - make_interval(years => public.keep_setting('moderation_records_keep_years', 3))
+          else pictures.case_id = ending_case_id
+            or pictures.id = (select cases.item_id from public.cases
+                              where cases.id = ending_case_id and cases.item_type = 'picture') end
+    and coalesce(pictures.preserve_until, '-infinity'::timestamptz) <= now()
+    and not exists (select 1 from public.abuse_image_evidence
+                    where abuse_image_evidence.picture_id = pictures.id)
+    and not exists (select 1 from public.cases
+                    where cases.id is distinct from ending_case_id
+                      and (cases.id = pictures.case_id
+                           or (cases.item_type = 'picture' and cases.item_id = pictures.id)));
+  get diagnostics deleted_count = row_count;
+  return deleted_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."delete_removed_pictures"("ending_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."delete_removed_pictures"("ending_case_id" "uuid") IS 'Internal: deletes the rows of pictures a moderator removed, with their case (S1-E13-07).';
 
 
 
@@ -35170,6 +35477,34 @@ COMMENT ON FUNCTION "public"."fill_classic_author_details"("author_name" "text",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."finish_account_deletion"("target_deletion_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  request public.account_deletions;
+begin
+  select * into strict request from public.account_deletions
+  where account_deletions.id = target_deletion_id;
+  -- Step 1: the stories of an account nobody used go to the archive before anything is deleted.
+  if request.reason = 'unused' and public.is_feature_enabled('story_archive') then
+    perform public.archive_account_stories(request.user_id, request.requested_at);
+  end if;
+  -- Step 2: everything else, by account_deletion_rules().
+  perform public.delete_account_data(request.user_id);
+  -- Step 3: the request is done; it stays as the record, with no personal data in it.
+  update public.account_deletions set completed_at = now() where account_deletions.id = request.id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."finish_account_deletion"("target_deletion_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."finish_account_deletion"("target_deletion_id" "uuid") IS 'Internal: deletes one closing account for good and marks its request done; an unused account''s stories are archived first (S1-E13-16, ARCHIVE-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."finish_data_export"("export_id" "uuid", "story_count" integer) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -35793,6 +36128,33 @@ ALTER FUNCTION "public"."follower_count_of"("writer_id" "uuid") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."follower_count_of"("writer_id" "uuid") IS 'Internal: a writer''s public follower count (S1-E6-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."forget_answered_join_note"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: a note that somebody reported stays for its case, out of sight.
+  update public.space_join_notes set deleted_at = now()
+  where space_join_notes.space_id = old.space_id and space_join_notes.user_id = old.user_id
+    and space_join_notes.deleted_at is null
+    and exists (select 1 from public.cases
+                where cases.item_type = 'space_join_note' and cases.item_id = space_join_notes.id);
+  -- Step 2: every other note goes for good.
+  delete from public.space_join_notes
+  where space_join_notes.space_id = old.space_id and space_join_notes.user_id = old.user_id
+    and space_join_notes.deleted_at is null;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."forget_answered_join_note"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forget_answered_join_note"() IS 'Trigger: deletes the note of a request to join a space once it is answered or withdrawn; a reported note stays with its case (S1-E13-15).';
 
 
 
@@ -40781,6 +41143,26 @@ COMMENT ON FUNCTION "public"."keep_abuse_image_status"() IS 'Trigger: a picture 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."keep_auth_email_language"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  update auth.users
+  set raw_user_meta_data = coalesce(users.raw_user_meta_data, '{}'::jsonb) || jsonb_build_object('locale', new.locale)
+  where users.id = new.id and users.raw_user_meta_data ->> 'locale' is distinct from new.locale;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_auth_email_language"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_auth_email_language"() IS 'Trigger: Supabase Auth''s emails use the language the member chose in Settings (S1-E18-03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."keep_birth_year_with_birth_date"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -43342,7 +43724,9 @@ CREATE OR REPLACE FUNCTION "public"."link_card_fingerprint"("details" "jsonb") R
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select md5(public.link_card_drawing_version() || ':' || details::text);
+  select md5(public.link_card_drawing_version()
+    || case when public.link_card_quotes_verse(details) then ':verse' else '' end
+    || ':' || details::text);
 $$;
 
 
@@ -43865,6 +44249,21 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(details ->> 'opening', '') ~ '( {2,}|\\)\n';
+$$;
+
+
+ALTER FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") IS 'Internal: true when a link card quotes a poem or a play in verse (S1-E5-21).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_site_covers"("card_language" "text") RETURNS "jsonb"
@@ -45463,6 +45862,62 @@ COMMENT ON FUNCTION "public"."mark_order_item_disabled"() IS 'Trigger: an author
 
 
 
+CREATE OR REPLACE FUNCTION "public"."mark_poem_link_cards"("group_size" integer DEFAULT 100) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  walk jsonb := public.setting_value('poem_link_cards_walk');
+  looked integer;
+  marked integer;
+  last_card uuid;
+begin
+  -- Step 1: wait while other cards are due, or while books are being loaded.
+  if exists (select 1 from public.link_cards where link_cards.stale)
+     or exists (select 1 from public.classic_works where classic_works.created_at > now() - interval '30 minutes') then
+    return 0;
+  end if;
+  -- Step 2: the next cards of classic works, in the order of their IDs.
+  with next_cards as (
+    select link_cards.id, link_cards.subject_id
+    from public.link_cards
+    join public.stories on stories.id = link_cards.subject_id and stories.classic_author_id is not null
+    where link_cards.subject_kind = 'story'
+      and (walk ->> 'after' is null or link_cards.id > (walk ->> 'after')::uuid)
+    order by link_cards.id
+    limit greatest(group_size, 1)
+  ), marked_cards as (
+    -- Step 3: only a card whose fingerprint would change, so one drawn since then is left alone.
+    update public.link_cards set stale = true
+    from next_cards
+    cross join lateral public.link_card_story_details(next_cards.subject_id) as details
+    where link_cards.id = next_cards.id and public.link_card_quotes_verse(details)
+      and link_cards.drawn_version is distinct from public.link_card_fingerprint(details)
+    returning link_cards.id
+  )
+  select (select count(*) from next_cards), (select count(*) from marked_cards),
+    (select next_cards.id from next_cards order by next_cards.id desc limit 1)
+  into looked, marked, last_card;
+  -- Step 4: remember the place; nothing left to look at ends the job.
+  update public.settings set value = jsonb_build_object('after', coalesce(last_card::text, walk ->> 'after'),
+    'looked', (walk ->> 'looked')::integer + looked, 'marked', (walk ->> 'marked')::integer + marked,
+    'is_done', looked = 0)
+  where settings.key = 'poem_link_cards_walk';
+  if looked = 0 then
+    perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'mark-poem-link-cards';
+  end if;
+  return marked;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."mark_poem_link_cards"("group_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."mark_poem_link_cards"("group_size" integer) IS 'Internal: marks the link cards of classic poems due in small groups, then removes its own job (S1-E5-21); pg_cron every 5 minutes.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."mark_readers_choice"("competition" "public"."class_competitions", "space" "public"."spaces") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -46812,21 +47267,24 @@ CREATE OR REPLACE FUNCTION "public"."my_account_deletion"() RETURNS "jsonb"
 declare
   caller_id uuid := (select auth.uid());
   request public.account_deletions;
+  choices jsonb;
 begin
   if caller_id is null then
     raise exception 'Sign in first.' using errcode = 'insufficient_privilege', hint = 'signed_out';
   end if;
-  -- Step 1: an open request means the account is closing.
+  -- Step 1: what the dialog needs either way: is the log-in fresh, and is Delete now on.
+  choices := jsonb_build_object('signed_in_recently', public.account_signed_in_recently(),
+    'can_delete_now', public.is_feature_enabled('delete_now'));
+  -- Step 2: an open request means the account is closing.
   select * into request from public.account_deletions
-  where account_deletions.user_id = caller_id
+  where account_deletions.user_id = caller_id and not account_deletions.is_immediate
     and account_deletions.cancelled_at is null and account_deletions.completed_at is null;
   if found then
-    return jsonb_build_object('state', 'closing', 'requested_at', request.requested_at,
+    return choices || jsonb_build_object('state', 'closing', 'requested_at', request.requested_at,
       'delete_after', request.delete_after, 'reason', request.reason);
   end if;
-  -- Step 2: otherwise the account is open; say whether the log-in is fresh enough to confirm.
-  return jsonb_build_object('state', 'open',
-    'signed_in_recently', public.account_signed_in_recently(),
+  -- Step 3: otherwise the account is open.
+  return choices || jsonb_build_object('state', 'open',
     'deletion_days', coalesce((public.setting_value('account_deletion_days'))::integer, 14));
 end;
 $$;
@@ -46836,6 +47294,37 @@ ALTER FUNCTION "public"."my_account_deletion"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_account_deletion"() IS 'The caller''s account deletion state: closing with its date and reason, or open with whether they may confirm now (S1-E13-03, INACTIVE-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_account_deletion_effects"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  if caller_id is null then
+    raise exception 'Sign in first.' using errcode = 'insufficient_privilege', hint = 'signed_out';
+  end if;
+  return jsonb_build_object(
+    'classes', (select count(*) from public.spaces
+                where spaces.user_id = caller_id and spaces.kind = 'class'
+                  and spaces.deleted_at is null and spaces.archived_at is null),
+    'spaces', (select count(*) from public.spaces
+               where spaces.user_id = caller_id and spaces.kind <> 'class' and spaces.deleted_at is null),
+    'contest_entries', (select count(*) from public.contest_entries
+                        join public.contests on contests.id = contest_entries.contest_id
+                        where contest_entries.user_id = caller_id and contest_entries.status = 'valid'
+                          and contests.results_published_at is null));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_account_deletion_effects"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_account_deletion_effects"() IS 'How many classes, spaces and contest entries the caller''s deletion takes from other people (S1-E13-16).';
 
 
 
@@ -51293,8 +51782,8 @@ begin
   select public.written_language_for(profiles.locale) into ticket_language
   from public.profiles where profiles.id = person_id;
   ticket_language := coalesce(ticket_language, 'ro');
-  subject_text := coalesce(public.setting_value(case when is_for_birth_date then 'birth_date_ticket_subject'
-    else 'age_check_proof_ticket_subject' end) ->> ticket_language,
+  subject_text := coalesce(public.words_in_language(public.setting_value(case when is_for_birth_date
+    then 'birth_date_ticket_subject' else 'age_check_proof_ticket_subject' end), ticket_language) #>> '{}',
                            'Age check');
   insert into public.support_tickets (requester_user_id, language, subject, channel, status, priority,
     category, tags)
@@ -51313,7 +51802,7 @@ begin
   if found then
     insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
     values (new_ticket.id, 'staff_reply', null,
-      replace(case when ticket_language = 'en' then reply.body_en else reply.body_ro end, '{{name}}',
+      replace(public.canned_reply_body(reply, ticket_language), '{{name}}',
         (select coalesce(nullif(btrim(profiles.pen_name), ''), '@' || profiles.handle)
          from public.profiles where profiles.id = person_id)), 'in_app', true);
   end if;
@@ -51620,25 +52109,6 @@ ALTER FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "u
 
 
 COMMENT ON FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "uuid") IS 'Internal: the other case that holds an address for the same account, when this record lacks one (S1-E10-23).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) RETURNS boolean
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $$
-  select jsonb_typeof(names) = 'object' and not exists (
-    select 1 from jsonb_each(case when jsonb_typeof(names) = 'object' then names else '{}'::jsonb end) as given
-    where not public.is_interface_language(given.key) or given.key in ('en', 'ro')
-      or jsonb_typeof(given.value) <> 'string'
-      or char_length(btrim(given.value #>> '{}')) not between 1 and longest);
-$$;
-
-
-ALTER FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) IS 'Internal: whether names hold one name for each interface language beyond English and Romanian (S1-E18-16).';
 
 
 
@@ -54671,24 +55141,14 @@ declare
   deleted_count integer := 0;
 begin
   for request in
-    select account_deletions.id, account_deletions.user_id, account_deletions.reason,
-      account_deletions.requested_at
-    from public.account_deletions
+    select account_deletions.id from public.account_deletions
     where account_deletions.delete_after <= now()
       and account_deletions.cancelled_at is null and account_deletions.completed_at is null
-      -- Evidence about a child abuse image keeps the account (part e2b).
-      and not exists (select 1 from public.abuse_image_evidence
-                      where abuse_image_evidence.user_id = account_deletions.user_id)
-      -- A banned account is closed, never deleted (part f1).
-      and (public.active_sanction(account_deletions.user_id, 'ban')).id is null
+      -- Evidence about a child abuse image (part e2b) and a live ban (part f1) keep the account.
+      and not public.account_deletion_must_wait(account_deletions.user_id)
     order by account_deletions.delete_after
   loop
-    -- The stories of an unused account go to the archive before anything is deleted.
-    if request.reason = 'unused' and public.is_feature_enabled('story_archive') then
-      perform public.archive_account_stories(request.user_id, request.requested_at);
-    end if;
-    perform public.delete_account_data(request.user_id);
-    update public.account_deletions set completed_at = now() where account_deletions.id = request.id;
+    perform public.finish_account_deletion(request.id);
     deleted_count := deleted_count + 1;
   end loop;
   return deleted_count;
@@ -55062,6 +55522,46 @@ COMMENT ON FUNCTION "public"."purge_old_call_log"() IS 'Deletes call log rows ol
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_old_cases"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_case public.cases;
+  ended_sanctions uuid[];
+  deleted_count integer := 0;
+begin
+  for old_case in
+    select cases.* from public.cases
+    where cases.status = 'decided'
+      and public.case_record_ends_at(cases.id) <= now()
+      and not public.case_is_still_needed(cases.id)
+    order by cases.decided_at
+    for update skip locked
+  loop
+    -- Step 1: the pictures it removed, and which warnings and suspensions belong to it.
+    perform public.delete_removed_pictures(old_case.id);
+    select coalesce(array_agg(sanctions.id), '{}') into ended_sanctions
+    from public.sanctions where sanctions.case_id = old_case.id;
+    -- Step 2: the case with everything written about it.
+    perform public.delete_moderation_case(old_case.id);
+    -- Step 3: its sanctions, which have all ended; a lifted ban can still have its scrambled address.
+    delete from public.banned_email_hashes where banned_email_hashes.sanction_id = any (ended_sanctions);
+    delete from public.sanctions where sanctions.id = any (ended_sanctions);
+    deleted_count := deleted_count + 1;
+  end loop;
+  return deleted_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_cases"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_cases"() IS 'Internal: deletes cases kept long enough that nothing needs (S1-E13-07).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_old_chapter_autosaves"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -55105,6 +55605,47 @@ ALTER FUNCTION "public"."purge_old_client_errors"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_old_client_errors"() IS 'Deletes browser error reports older than client_errors_keep_days (30, proposal); run nightly by pg_cron (S1-E1-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_old_data_requests"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  deleted_count integer;
+begin
+  delete from public.data_requests
+  where data_requests.state = 'closed'
+    and data_requests.closed_at < now() - make_interval(years => public.keep_setting('data_requests_keep_years', 3))
+    and not exists (select 1 from public.account_deletions
+                    where account_deletions.data_request_id = data_requests.id
+                      and account_deletions.completed_at is null and account_deletions.cancelled_at is null);
+  get diagnostics deleted_count = row_count;
+  return deleted_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_data_requests"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_data_requests"() IS 'Job: deletes data requests data_requests_keep_years (3) after they were closed (S1-E13-07).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_old_moderation_records"() RETURNS integer
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.purge_old_cases() + public.purge_records_without_case();
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_moderation_records"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_moderation_records"() IS 'Job: deletes reports, cases and their records moderation_records_keep_years (3) after the case closes (S1-E13-07).';
 
 
 
@@ -55178,6 +55719,46 @@ ALTER FUNCTION "public"."purge_old_reading_minutes"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_old_reading_minutes"() IS 'Job step: deletes reading minutes older than reading_minutes_keep_days (IDEAS-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_old_sanctions"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  cutoff timestamptz := now() - make_interval(years => public.keep_setting('moderation_records_keep_years', 3));
+  old_ids uuid[];
+  statements_gone integer;
+begin
+  -- Step 1: the sanctions that ended before the cutoff.
+  select coalesce(array_agg(sanctions.id), '{}') into old_ids
+  from public.sanctions
+  where sanctions.case_id is null
+    and (sanctions.kind <> 'ban' or sanctions.lifted_at is not null)
+    and greatest(sanctions.starts_at, sanctions.ends_at, sanctions.lifted_at) < cutoff
+    and not exists (select 1 from public.statements_of_reasons as statements
+                    left join public.appeals on appeals.statement_id = statements.id
+                    where statements.sanction_id = sanctions.id
+                      and (statements.case_id is not null or appeals.status = 'open' or appeals.decided_at >= cutoff));
+  delete from public.banned_email_hashes where banned_email_hashes.sanction_id = any (old_ids);
+  delete from public.sanctions where sanctions.id = any (old_ids);
+  -- Step 2: the statements that belong to nothing.
+  delete from public.statements_of_reasons as statements
+  where statements.case_id is null and statements.sanction_id is null and statements.issued_at < cutoff
+    and not exists (select 1 from public.appeals
+                    where appeals.statement_id = statements.id
+                      and (appeals.status = 'open' or appeals.decided_at >= cutoff));
+  get diagnostics statements_gone = row_count;
+  return cardinality(old_ids) + statements_gone;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_sanctions"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_sanctions"() IS 'Internal: deletes ended sanctions and statements that have no case (S1-E13-07).';
 
 
 
@@ -55350,6 +55931,53 @@ ALTER FUNCTION "public"."purge_rate_limit_events"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_rate_limit_events"() IS 'Deletes rate limit events older than 2 days; pg_cron runs it nightly (S1-E10-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_records_without_case"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  cutoff timestamptz := now() - make_interval(years => public.keep_setting('moderation_records_keep_years', 3));
+  step_count integer;
+  deleted_count integer;
+begin
+  -- Step 1: sanctions and statements, and pictures removed without a case.
+  deleted_count := public.purge_old_sanctions() + public.delete_removed_pictures(null);
+  -- Step 2: closed reports that never joined a case, after the questions about them.
+  delete from public.report_detail_requests where report_detail_requests.report_id in (
+    select reports.id from public.reports where reports.case_id is null and reports.closed_at < cutoff);
+  delete from public.reports where reports.case_id is null and reports.closed_at < cutoff;
+  get diagnostics step_count = row_count;
+  deleted_count := deleted_count + step_count;
+  -- Step 3: the words staff cut out of a chapter without a case.
+  delete from public.removed_passages
+  where removed_passages.case_id is null and removed_passages.created_at < cutoff;
+  get diagnostics step_count = row_count;
+  deleted_count := deleted_count + step_count;
+  -- Step 4: reading lists their owner deleted while a case held them, once no case is about them.
+  delete from public.reading_lists
+  where reading_lists.deleted_at is not null
+    and not exists (select 1 from public.cases
+                    where cases.item_type = 'reading_list' and cases.item_id = reading_lists.id);
+  get diagnostics step_count = row_count;
+  deleted_count := deleted_count + step_count;
+  -- Step 5: notes to join a space that stayed only for their case, once no case is about them.
+  delete from public.space_join_notes
+  where space_join_notes.deleted_at is not null
+    and not exists (select 1 from public.cases
+                    where cases.item_type = 'space_join_note' and cases.item_id = space_join_notes.id);
+  get diagnostics step_count = row_count;
+  return deleted_count + step_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_records_without_case"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_records_without_case"() IS 'Internal: deletes old moderation records that no case takes along (S1-E13-07).';
 
 
 
@@ -61372,6 +62000,7 @@ CREATE TABLE IF NOT EXISTS "public"."account_deletions" (
     "data_request_id" "uuid",
     "letter_queued_at" timestamp with time zone,
     "content_deleted_at" timestamp with time zone,
+    "is_immediate" boolean DEFAULT false NOT NULL,
     CONSTRAINT "account_deletions_after_request" CHECK (("delete_after" > "requested_at")),
     CONSTRAINT "account_deletions_ends_once" CHECK ((("cancelled_at" IS NULL) OR ("completed_at" IS NULL))),
     CONSTRAINT "account_deletions_reason_is_known" CHECK (("reason" = ANY (ARRAY['requested'::"text", 'unused'::"text", 'banned_request'::"text", 'banned_term'::"text"])))
@@ -61403,6 +62032,10 @@ COMMENT ON COLUMN "public"."account_deletions"."letter_queued_at" IS 'When the l
 
 
 COMMENT ON COLUMN "public"."account_deletions"."content_deleted_at" IS 'When the content of a banned account was first deleted. The sign-in address can wait longer, until completed_at (S1-E13-11).';
+
+
+
+COMMENT ON COLUMN "public"."account_deletions"."is_immediate" IS 'True when the person chose Delete now: the account is locked and nobody can cancel the deletion (S1-E13-16).';
 
 
 
@@ -61782,11 +62415,29 @@ CREATE OR REPLACE FUNCTION "public"."return_rate_on"("for_day" "date") RETURNS n
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with readable as (
+  -- Only a story that somebody has read, with a chapter released in the window, can add to either
+  -- side of the division.
+  with stories_in_play as materialized (
+    select distinct chapters.story_id
+    from public.chapter_reads
+    join public.chapters on chapters.id = chapter_reads.chapter_id
+    where exists (
+      select 1 from public.chapters as releases
+      where releases.story_id = chapters.story_id
+        and releases.status = 'published'
+        and releases.deleted_at is null
+        and (releases.first_published_at at time zone 'Europe/Bucharest')::date
+              between for_day - 36 and for_day - 6)
+  ),
+  candidates as materialized (
     select chapters.id, chapters.story_id, chapters.position,
       (chapters.first_published_at at time zone 'Europe/Bucharest')::date as released_on
-    from public.chapters
-    where public.chapter_is_readable(chapters.id)
+    from stories_in_play
+    join public.chapters on chapters.story_id = stories_in_play.story_id
+    where chapters.status = 'published' and chapters.deleted_at is null
+  ),
+  readable as (
+    select * from candidates where public.chapter_is_readable(candidates.id)
   ),
   pairs as (
     select readable.id as previous_id,
@@ -62304,8 +62955,8 @@ begin
   foreach job_name in array array[
     'purge_unconfirmed_accounts', 'purge_expired_exports', 'purge_deleted_pictures',
     'purge_old_staff_records', 'purge_old_audit_log', 'fold_old_daily_totals',
-    'purge_abuse_image_evidence', 'blank_old_scrambled_ips',
-    'purge_old_reading_minutes', 'purge_class_points',
+    'purge_abuse_image_evidence', 'purge_old_moderation_records', 'purge_old_data_requests',
+    'blank_old_scrambled_ips', 'purge_old_reading_minutes', 'purge_class_points',
     'purge_old_staff_recent_records']
   loop
     execute format('select public.%I()', job_name) into removed_count;
@@ -71709,6 +72360,47 @@ COMMENT ON FUNCTION "public"."start_forum_thread"("forum_slug" "text", "title" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."start_immediate_deletion"("target_user_id" "uuid") RETURNS "uuid"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  deletion_id uuid;
+begin
+  -- Step 1: a ban has its own deletion, with a copy first (S1-E13-11).
+  if (public.active_sanction(target_user_id, 'ban')).id is not null then
+    raise exception 'Sign in first.' using errcode = 'insufficient_privilege', hint = 'signed_out';
+  end if;
+  -- Step 2: a closing account skips the rest of its days. The person asked, so nothing is archived.
+  update public.account_deletions
+  set is_immediate = true, reason = 'requested',
+      delete_after = greatest(now(), account_deletions.requested_at + interval '1 second')
+  where account_deletions.user_id = target_user_id and not account_deletions.is_immediate
+    and account_deletions.reason in ('requested', 'unused')
+    and account_deletions.cancelled_at is null and account_deletions.completed_at is null
+  returning account_deletions.id into deletion_id;
+  if deletion_id is not null then
+    return deletion_id;
+  end if;
+  -- Step 3: an open account closes first, as with the 14 days, so nobody sees it even when the
+  -- deletion has to wait for the night.
+  perform public.require_live_profile();
+  perform public.hide_closing_account(target_user_id);
+  insert into public.account_deletions (user_id, delete_after, reason, is_immediate)
+  values (target_user_id, now() + interval '1 second', 'requested', true)
+  returning account_deletions.id into deletion_id;
+  return deletion_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."start_immediate_deletion"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."start_immediate_deletion"("target_user_id" "uuid") IS 'Internal: marks an account''s deletion as one that starts now, closing an open account first (S1-E13-16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."start_reading_habit"("device_time_zone" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -77170,7 +77862,7 @@ begin
   if public.answer_reversed_appeals(reversal, member_text) > 0 then
     return;
   end if;
-  select (texts.value -> coalesce(public.written_language_for(profiles.locale), 'ro')) ->> 'subject'
+  select public.words_in_language(texts.value, public.written_language_for(profiles.locale)) ->> 'subject'
     into member_subject
     from public.profiles, public.settings as texts
     where profiles.id = reversal.user_id and texts.key = 'abuse_image_reversal_texts';
@@ -79700,6 +80392,21 @@ COMMENT ON FUNCTION "public"."word_total"("any_text" "text") IS 'How many words 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(texts -> wanted_language, texts -> 'en');
+$$;
+
+
+ALTER FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "text") IS 'Internal: a text''s words in one language, or in English while it has none (S1-E18-03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."working_days_after"("start_moment" timestamp with time zone, "day_count" integer) RETURNS "date"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -80473,46 +81180,6 @@ COMMENT ON FUNCTION "public"."write_class_certificate"("space" "public"."spaces"
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."contest_entries" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "contest_id" "uuid" NOT NULL,
-    "story_id" "uuid" NOT NULL,
-    "status" "text" DEFAULT 'valid'::"text" NOT NULL,
-    "entered_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "withdrawn_at" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "disqualified_at" timestamp with time zone,
-    "disqualified_by_user_id" "uuid",
-    "statement_id" "uuid",
-    "award" "text",
-    "prize_sent_at" timestamp with time zone,
-    "prize_parent_consent" boolean DEFAULT false NOT NULL,
-    CONSTRAINT "contest_entries_award_is_known" CHECK ((("award" IS NULL) OR ("award" = ANY (ARRAY['winner'::"text", 'finalist'::"text"])))),
-    CONSTRAINT "contest_entries_disqualified_has_a_time" CHECK ((("status" = 'disqualified'::"text") = ("disqualified_at" IS NOT NULL))),
-    CONSTRAINT "contest_entries_prize_only_for_winners" CHECK ((("prize_sent_at" IS NULL) OR ("award" = 'winner'::"text"))),
-    CONSTRAINT "contest_entries_status_is_known" CHECK (("status" = ANY (ARRAY['valid'::"text", 'withdrawn'::"text", 'disqualified'::"text"]))),
-    CONSTRAINT "contest_entries_withdrawn_has_a_time" CHECK ((("status" = 'withdrawn'::"text") = ("withdrawn_at" IS NOT NULL)))
-);
-
-
-ALTER TABLE "public"."contest_entries" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."contest_entries" IS 'kind: user_action
-A writer''s entry of one of their stories in a contest (S1-E11-15). Only the writer and contest staff read it; staff never edit the story''s words.';
-
-
-
-COMMENT ON COLUMN "public"."contest_entries"."statement_id" IS 'The statement of reasons sent when staff disqualified the entry (S1-E11-15 criterion 6).';
-
-
-
-COMMENT ON COLUMN "public"."contest_entries"."award" IS 'The result staff chose for the entry: winner, finalist or null for a participant (S1-E11-15 criterion 7).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."write_contest_certificate"("contest" "public"."contests", "entry" "public"."contest_entries") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -80523,7 +81190,7 @@ declare
   written_id uuid;
 begin
   -- Step 1: the programme's name in the writer's own language, for the public check page.
-  select case when profiles.locale = 'en' then contest.name_en else contest.name_ro end into programme
+  select case when profiles.locale = 'ro' then contest.name_ro else contest.name_en end into programme
   from public.profiles where profiles.id = entry.user_id;
   -- Step 2: one certificate per writer and contest; a second run only changes the result.
   insert into public.certificates (user_id, contest_id, programme_name, result, code)
@@ -81250,9 +81917,9 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_contests"() RETURNS TABLE("cont
     AS $$
   select contests.id, contests.name_ro, contests.name_en, pages.slug,
     contests.entries_close_on, contests.word_limit, contests.prize_ro, contests.prize_en,
-    -- Entries that count today: not withdrawn, not disqualified.
+    -- Entries that count today: not withdrawn, not disqualified, the story not deleted.
     (select count(*)::integer from public.contest_entries
-     where contest_entries.contest_id = contests.id and contest_entries.status = 'valid'),
+     where contest_entries.contest_id = contests.id and public.contest_entry_counts(contest_entries)),
     -- The picture as this caller may see it; {} when the page has none.
     coalesce((select jsonb_build_object(picture_checks.id, public.picture_state_json(picture_checks))
               from public.picture_checks
@@ -81440,17 +82107,25 @@ CREATE OR REPLACE FUNCTION "public"."writers_published_by_market"("for_day" "dat
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with writers as (
-    select distinct stories.user_id,
-      case when markets.is_open then profiles.country_code else 'other' end as market
-    from public.chapters
-    join public.stories on stories.id = chapters.story_id
-    join public.profiles on profiles.id = stories.user_id
-    left join public.markets on markets.country_code = profiles.country_code
-    where public.chapter_is_readable(chapters.id)
-      and stories.classic_author_id is null
+  -- Members' chapters only, picked before the per-chapter check: "materialized" keeps the database
+  -- from running that check on library chapters first.
+  with member_chapters as materialized (
+    select chapters.id, stories.user_id
+    from public.stories
+    join public.chapters on chapters.story_id = stories.id
+    where stories.classic_author_id is null
+      and chapters.status = 'published'
+      and chapters.deleted_at is null
       and (chapters.first_published_at at time zone 'Europe/Bucharest')::date <= for_day
-      and public.counts_for_metrics(stories.user_id)
+  ),
+  writers as (
+    select distinct member_chapters.user_id,
+      case when markets.is_open then profiles.country_code else 'other' end as market
+    from member_chapters
+    join public.profiles on profiles.id = member_chapters.user_id
+    left join public.markets on markets.country_code = profiles.country_code
+    where public.chapter_is_readable(member_chapters.id)
+      and public.counts_for_metrics(member_chapters.user_id)
   )
   select 'all', count(distinct user_id)::integer from writers
   union all
@@ -81772,18 +82447,14 @@ CREATE OR REPLACE FUNCTION "public"."written_language_for"("code" "text") RETURN
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select case
-    when code in ('ro', 'en') then code
-    when public.is_interface_language(code) then 'en'
-    else 'ro'
-  end;
+  select case when public.is_interface_language(code) then code else 'en' end;
 $$;
 
 
 ALTER FUNCTION "public"."written_language_for"("code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'ro or en: the language an email or statement is written in for a person''s language; every other interface language reads in English (MARKETS-2a, S1-E18-01).';
+COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'The language to write to a person in: their own when the site knows it, else English (MARKETS-2a, S1-E18-03).';
 
 
 
@@ -85778,29 +86449,6 @@ ALTER TABLE "public"."submission_calls" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."submission_calls" IS 'kind: platform
 Calls for submissions from outside the platform, listed on the Writers'' hub: staff-written title and details in Romanian and English, the organiser''s page, the last day and whether it pays (GAPS-12d). No personal data.';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."support_canned_replies" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "title" "text" NOT NULL,
-    "body_ro" "text" NOT NULL,
-    "body_en" "text" NOT NULL,
-    "updated_by_user_id" "uuid",
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "deleted_at" timestamp with time zone,
-    CONSTRAINT "support_canned_replies_body_en_length" CHECK ((("char_length"("btrim"("body_en")) >= 1) AND ("char_length"("btrim"("body_en")) <= 4000))),
-    CONSTRAINT "support_canned_replies_body_ro_length" CHECK ((("char_length"("btrim"("body_ro")) >= 1) AND ("char_length"("btrim"("body_ro")) <= 4000))),
-    CONSTRAINT "support_canned_replies_title_length" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 80)))
-);
-
-
-ALTER TABLE "public"."support_canned_replies" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."support_canned_replies" IS 'kind: platform
-Ready answers support staff insert into a ticket and edit before sending (S1-E11-13 criterion 8). Staff templates, no personal data.';
 
 
 
@@ -90570,6 +91218,10 @@ CREATE OR REPLACE TRIGGER "profiles_derive_handle_forms" BEFORE INSERT OR UPDATE
 
 
 
+CREATE OR REPLACE TRIGGER "profiles_keep_auth_email_language" AFTER UPDATE OF "locale" ON "public"."profiles" FOR EACH ROW WHEN ((("new"."locale" IS DISTINCT FROM "old"."locale") AND ("new"."deleted_at" IS NULL))) EXECUTE FUNCTION "public"."keep_auth_email_language"();
+
+
+
 CREATE OR REPLACE TRIGGER "profiles_keep_sign_up_sketch" AFTER INSERT ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."keep_sign_up_sketch"();
 
 
@@ -90755,6 +91407,14 @@ CREATE OR REPLACE TRIGGER "space_join_notes_set_updated_at" BEFORE UPDATE ON "pu
 
 
 CREATE OR REPLACE TRIGGER "space_members_forget_class_points" AFTER DELETE ON "public"."space_members" FOR EACH ROW EXECUTE FUNCTION "public"."forget_class_points_of_member"();
+
+
+
+CREATE OR REPLACE TRIGGER "space_members_forget_note_after_end" AFTER DELETE ON "public"."space_members" FOR EACH ROW WHEN (("old"."status" = 'pending'::"public"."space_member_status")) EXECUTE FUNCTION "public"."forget_answered_join_note"();
+
+
+
+CREATE OR REPLACE TRIGGER "space_members_forget_note_after_yes" AFTER UPDATE OF "status" ON "public"."space_members" FOR EACH ROW WHEN ((("old"."status" = 'pending'::"public"."space_member_status") AND ("new"."status" <> 'pending'::"public"."space_member_status"))) EXECUTE FUNCTION "public"."forget_answered_join_note"();
 
 
 
@@ -96412,6 +97072,10 @@ GRANT ALL ON FUNCTION "public"."accept_current_legal_versions"("document_slugs" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."account_deletion_must_wait"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."account_deletion_rules"() FROM PUBLIC;
 
 
@@ -96512,6 +97176,11 @@ GRANT ALL ON FUNCTION "public"."add_character_relationship"("from_character_id" 
 
 
 REVOKE ALL ON FUNCTION "public"."add_copied_work_note"("target" "public"."cases") FROM PUBLIC;
+
+
+
+GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "authenticated";
 
 
 
@@ -98306,11 +98975,6 @@ REVOKE ALL ON FUNCTION "public"."initials_colour_names"() FROM PUBLIC;
 
 
 
-GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "authenticated";
-
-
-
 REVOKE ALL ON FUNCTION "public"."is_profile_website"("address" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_profile_website"("address" "text") TO "authenticated";
 
@@ -99026,6 +99690,19 @@ GRANT ALL ON FUNCTION "public"."cancel_space_handover"("slug" "text") TO "authen
 
 
 
+REVOKE ALL ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."support_canned_replies" TO "service_role";
+GRANT SELECT ON TABLE "public"."support_canned_replies" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."canned_reply_body"("reply" "public"."support_canned_replies", "wanted_language" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."carry_out_abuse_image_reversal"("reversal" "public"."abuse_image_reversals", "is_alone" boolean) FROM PUBLIC;
 
 
@@ -99034,11 +99711,19 @@ REVOKE ALL ON FUNCTION "public"."case_for_links"("target_case_id" "uuid", "must_
 
 
 
+REVOKE ALL ON FUNCTION "public"."case_is_still_needed"("target_case_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."case_item_content"("target" "public"."cases") FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."case_matches_queue_filters"("target" "public"."cases", "reported_handle" "text", "reason_filter" "public"."report_reason", "claimed_filter" "text", "search_text" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."case_record_ends_at"("target_case_id" "uuid") FROM PUBLIC;
 
 
 
@@ -100126,6 +100811,70 @@ REVOKE ALL ON FUNCTION "public"."contest_entries_have_closed"("target" "public".
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."contest_entries" TO "service_role";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("contest_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("entered_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("withdrawn_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("disqualified_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("statement_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("award") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("prize_sent_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("prize_parent_consent") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."contest_entry_counts"("entry" "public"."contest_entries") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."contest_entry_options"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."contest_entry_options"("story_slug" "text") TO "authenticated";
 
@@ -100215,6 +100964,10 @@ REVOKE ALL ON FUNCTION "public"."corrected_search_word"("typed_word" "text") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."count_links"("body" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."count_missing_daily_metrics"() FROM PUBLIC;
 
 
 
@@ -100520,6 +101273,11 @@ REVOKE ALL ON FUNCTION "public"."delete_moderation_case"("target_case_id" "uuid"
 
 
 
+REVOKE ALL ON FUNCTION "public"."delete_my_account_now"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."delete_my_account_now"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."delete_my_story"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."delete_my_story"("story_slug" "text") TO "authenticated";
 
@@ -100532,6 +101290,10 @@ GRANT ALL ON FUNCTION "public"."delete_plan_act"("story_slug" "text", "act_id" "
 
 REVOKE ALL ON FUNCTION "public"."delete_reading_list"("list_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."delete_reading_list"("list_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."delete_removed_pictures"("ending_case_id" "uuid") FROM PUBLIC;
 
 
 
@@ -100826,6 +101588,10 @@ REVOKE ALL ON FUNCTION "public"."fill_classic_author_details"("author_name" "tex
 
 
 
+REVOKE ALL ON FUNCTION "public"."finish_account_deletion"("target_deletion_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."finish_data_export"("export_id" "uuid", "story_count" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."finish_data_export"("export_id" "uuid", "story_count" integer) TO "authenticated";
 
@@ -100900,6 +101666,10 @@ GRANT ALL ON FUNCTION "public"."follow_writer"("target_handle" "text", "should_f
 
 
 REVOKE ALL ON FUNCTION "public"."follower_count_of"("writer_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."forget_answered_join_note"() FROM PUBLIC;
 
 
 
@@ -101650,6 +102420,10 @@ REVOKE ALL ON FUNCTION "public"."keep_abuse_image_status"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_auth_email_language"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_birth_year_with_birth_date"() FROM PUBLIC;
 
 
@@ -102073,6 +102847,10 @@ REVOKE ALL ON FUNCTION "public"."link_card_one_a_language_details"("kind" "text"
 
 
 
+REVOKE ALL ON FUNCTION "public"."link_card_quotes_verse"("details" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_site_covers"("card_language" "text") FROM PUBLIC;
 
 
@@ -102266,6 +103044,10 @@ GRANT ALL ON FUNCTION "public"."mark_notifications_read"("notification_ids" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."mark_order_item_disabled"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."mark_poem_link_cards"("group_size" integer) FROM PUBLIC;
 
 
 
@@ -102485,6 +103267,11 @@ GRANT ALL ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_
 
 REVOKE ALL ON FUNCTION "public"."my_account_deletion"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_account_deletion"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_account_deletion_effects"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_account_deletion_effects"() TO "authenticated";
 
 
 
@@ -103152,10 +103939,6 @@ REVOKE ALL ON FUNCTION "public"."other_abuse_image_address_case"("target_evidenc
 
 
 
-REVOKE ALL ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) FROM PUBLIC;
-
-
-
 REVOKE ALL ON FUNCTION "public"."other_safeguarding_person_exists"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -103663,11 +104446,23 @@ REVOKE ALL ON FUNCTION "public"."purge_old_call_log"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."purge_old_cases"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_old_chapter_autosaves"() FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."purge_old_client_errors"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_old_data_requests"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_old_moderation_records"() FROM PUBLIC;
 
 
 
@@ -103680,6 +104475,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_public_notices"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."purge_old_reading_minutes"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_old_sanctions"() FROM PUBLIC;
 
 
 
@@ -103704,6 +104503,10 @@ REVOKE ALL ON FUNCTION "public"."purge_public_form_sends"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."purge_rate_limit_events"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_records_without_case"() FROM PUBLIC;
 
 
 
@@ -105868,6 +106671,10 @@ GRANT ALL ON FUNCTION "public"."start_forum_thread"("forum_slug" "text", "title"
 
 
 
+REVOKE ALL ON FUNCTION "public"."start_immediate_deletion"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."start_reading_habit"("device_time_zone" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."start_reading_habit"("device_time_zone" "text") TO "authenticated";
 
@@ -106925,6 +107732,10 @@ REVOKE ALL ON FUNCTION "public"."word_total"("any_text" "text") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."working_days_after"("start_moment" timestamp with time zone, "day_count" integer) FROM PUBLIC;
 
 
@@ -106938,66 +107749,6 @@ REVOKE ALL ON FUNCTION "public"."world_language_codes"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."write_class_certificate"("space" "public"."spaces", "student_id" "uuid", "clean_programme" "text", "wanted_result" "public"."certificate_result", "teacher_display" "text", "wanted_look" "text"[]) FROM PUBLIC;
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."contest_entries" TO "service_role";
-
-
-
-GRANT SELECT("id") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("user_id") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("contest_id") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("story_id") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("status") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("entered_at") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("withdrawn_at") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("created_at") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("updated_at") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("disqualified_at") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("statement_id") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("award") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("prize_sent_at") ON TABLE "public"."contest_entries" TO "authenticated";
-
-
-
-GRANT SELECT("prize_parent_consent") ON TABLE "public"."contest_entries" TO "authenticated";
 
 
 
@@ -108320,11 +109071,6 @@ GRANT SELECT ON TABLE "public"."story_tags" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."submission_calls" TO "service_role";
 GRANT SELECT ON TABLE "public"."submission_calls" TO "authenticated";
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."support_canned_replies" TO "service_role";
-GRANT SELECT ON TABLE "public"."support_canned_replies" TO "authenticated";
 
 
 

@@ -9,28 +9,22 @@
  *    twice, and the answer says whether it left.
  * Why the server and not the browser: after the deletion nobody can look the address up any more.
  * No service key is used (CLAUDE.md rule 2): the database decides with the person's own sign-in.
- * Texts: email.json "accountDeletedNow", with the admins' wording laid over it (S1-E11-19).
+ * Texts: email.json "accountDeletedNow", in the person's own language once it is written, else English
+ * (server/email-texts.ts, S1-E18-03), with the admins' wording laid over it (S1-E11-19).
  * Who calls it: functions/api/delete-account-now.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally (the email goes to Mailpit); src/features/account-deletion/api/deleteAccountNow.ts.
  */
-import englishEmail from '../src/locales/en/email.json';
-import romanianEmail from '../src/locales/ro/email.json';
 import {
   deleteNowFailures,
   goodbyeSchema,
   type DeleteNowFailure,
   type Goodbye,
 } from '../src/schemas/deleteAccountNow';
-import { writtenLanguageFor } from '../src/schemas/interfaceLanguages';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
+import { emailWordsFor } from './email-reader';
 import { letterBrand, letterEmail } from './letter-email';
-import { fillPlaceholders } from './notification-emails';
 import { bearerToken } from './picture-check';
-import { textOf } from './send-email';
-
-/** The bundled default texts, by language. */
-const defaultTexts = { ro: romanianEmail, en: englishEmail };
 
 /** What the handler needs from its surroundings. */
 export interface DeleteAccountNowOptions {
@@ -120,24 +114,23 @@ export async function deletedEmail(
   siteUrl: string,
   options: DeleteAccountNowOptions,
 ): Promise<OutgoingEmail> {
-  const language = writtenLanguageFor(goodbye.language);
-  const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
   const names = {
     productName: options.productName,
     companyName: options.companyName,
     supportEmail: options.sender.email,
   };
-  const read = (path: string) =>
-    fillPlaceholders(textOf(defaultTexts[language], overrides, path, names), {
-      handle: goodbye.handle ?? '',
-    });
+  const { language, read } = await emailWordsFor(goodbye.language, {
+    ...names,
+    readOverrides: options.readOverrides,
+  });
+  const values = { handle: goodbye.handle ?? '' };
   // An account that never chose a username is named by the product alone.
   const body = goodbye.handle === null ? 'bodyNoHandle' : 'body';
   return letterEmail({
     to,
-    subject: read('accountDeletedNow.subject'),
+    subject: read('accountDeletedNow.subject', values),
     language,
-    lines: [body, 'stays', 'notYou'].map((line) => read(`accountDeletedNow.${line}`)),
+    lines: [body, 'stays', 'notYou'].map((line) => read(`accountDeletedNow.${line}`, values)),
     signOff: read('signOff'),
     pasteLabel: read('pasteLink'),
     brand: letterBrand({ ...names, siteUrl }),
