@@ -42666,6 +42666,87 @@ COMMENT ON FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_co
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_plan_sample_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := '{}';
+  language_code text;
+begin
+  -- Step 1: the five parts of the plan.
+  if block ->> 'kind' = 'try_atlas' then
+    foreach language_code in array array['ro', 'en'] loop
+      if cardinality(public.landing_plan_lines(block #>> array[language_code, 'areas'])) <> 5 then
+        problems := problems || (block_path || '.' || language_code || '.areas:count');
+      end if;
+    end loop;
+    problems := problems
+      || public.landing_about_lines_problems(block, block_path, 'cast_lines', 1, 8,
+        '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*$')
+      || public.landing_about_lines_problems(block, block_path, 'sheet_lines', 1, 8,
+        '^ *(appearance|voice|personality|wants|needs|fear_or_wound|secrets|backstory) *\|[^|]*[^| ][^|]*$')
+      || public.landing_about_lines_problems(block, block_path, 'world_names', 1, 10,
+        '^[^|]*[^| ][^|]*$')
+      || public.landing_about_lines_problems(block, block_path, 'world_rules', 1, 6,
+        '^[^|]*[^| ][^|]*$')
+      || public.landing_about_lines_problems(block, block_path, 'act_chapters', 1, 12,
+        '^[^|]*[^| ][^|]*\| *[1-9][0-9]{0,2} *\|[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *[0-9]{1,6} *\| *(published|draft) *$')
+      || public.landing_about_lines_problems(block, block_path, 'idea_lines', 1, 8,
+        '^ *(question|idea|todo|decision) *\|[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*(\| *done *)?$');
+  end if;
+  -- Step 2: the characters a reader sees, each from a chapter.
+  if block ->> 'kind' = 'plan_share' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'shared_cast', 2, 8,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *[1-9][0-9]{0,2} *$');
+  end if;
+  return problems;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_plan_sample_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_sample_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line formats of the Story Atlas page''s blocks, try_atlas and plan_share (S1-E11-97).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_reading_sample_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := '{}';
+  language_code text;
+begin
+  -- Step 1: the passage, and the chapter it comes from.
+  if block ->> 'kind' = 'try_reader' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'passage_lines', 3, 8,
+      '^[^|]*[^| ][^|]*$');
+    foreach language_code in array array['ro', 'en'] loop
+      if coalesce(block #>> array[language_code, 'chapter_path'], '') !~ '^ */s/[a-z0-9-]+/[a-z0-9]+ *$' then
+        problems := problems || (block_path || '.' || language_code || '.chapter_path:bad_line');
+      end if;
+    end loop;
+  end if;
+  -- Step 2: the classics.
+  if block ->> 'kind' = 'classics_languages' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'classic_lines', 2, 6,
+      '^ *[a-z]{2,3} *\|[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*(\| *open *)?$');
+  end if;
+  return problems;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_reading_sample_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_reading_sample_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the line formats of the Read page''s blocks, try_reader and classics_languages (S1-E11-94).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_reminder_json"("target_page_id" "uuid", "content" "jsonb") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -42813,7 +42894,27 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     ('cook_view', 'heading', 80, true), ('cook_view', 'body', 300, false),
     ('cook_view', 'recipe_steps', 1200, true),
     ('guide_card', 'heading', 80, true), ('guide_card', 'body', 300, false),
-    ('guide_card', 'title', 80, true), ('guide_card', 'parts', 600, true);
+    ('guide_card', 'title', 80, true), ('guide_card', 'parts', 600, true),
+    -- S1-E11-97: the planner's five parts with a sample story, what a reader sees of a shared plan,
+    -- and a line under a questions block's contact address.
+    ('try_atlas', 'heading', 80, true), ('try_atlas', 'areas', 400, true),
+    ('try_atlas', 'cast_lines', 800, true), ('try_atlas', 'sheet_role', 80, true),
+    ('try_atlas', 'sheet_lines', 1200, true), ('try_atlas', 'people', 1200, true),
+    ('try_atlas', 'ties', 1600, true), ('try_atlas', 'world_names', 600, true),
+    ('try_atlas', 'entry_text', 800, true), ('try_atlas', 'rules_label', 60, true),
+    ('try_atlas', 'world_rules', 600, true), ('try_atlas', 'act_chapters', 1600, true),
+    ('try_atlas', 'idea_lines', 1200, true),
+    ('plan_share', 'heading', 80, true), ('plan_share', 'body', 300, false),
+    ('plan_share', 'reached_label', 60, true), ('plan_share', 'title', 80, true),
+    ('plan_share', 'story_name', 80, true), ('plan_share', 'shared_cast', 800, true),
+    ('questions', 'note', 200, false),
+    -- S1-E11-94: a passage to try the reader with, classics in their languages and the two story rows.
+    ('try_reader', 'heading', 80, true), ('try_reader', 'passage_lines', 800, true),
+    ('try_reader', 'note', 120, true), ('try_reader', 'link_label', 40, true),
+    ('try_reader', 'chapter_path', 200, true),
+    ('classics_languages', 'heading', 80, true), ('classics_languages', 'body', 300, false),
+    ('classics_languages', 'link_label', 40, true), ('classics_languages', 'classic_lines', 1600, true),
+    ('trending_row', 'heading', 80, true), ('completed_row', 'heading', 80, true);
 $$;
 
 
@@ -42839,7 +42940,7 @@ begin
   -- Step 1: the cards' lines.
   if block ->> 'kind' = 'picture_cards' then
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
-      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline|link|search|series|tags|clock) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
   -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
@@ -42847,7 +42948,7 @@ begin
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)? *$');
   end if;
   -- Step 1c (S1-E11-93): the Story Atlas's sample story.
-  if block ->> 'kind' = 'atlas_map' then
+  if block ->> 'kind' in ('atlas_map', 'try_atlas') then
     problems := problems
       || public.landing_about_lines_problems(block, block_path, 'areas', 2, 8,
         '^[^|]*[^| ][^|]*\| *[0-9]+ *$')
@@ -42884,6 +42985,10 @@ begin
     problems := problems || public.landing_about_lines_problems(block, block_path, 'parts', 1, 6,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*$');
   end if;
+  -- Step 1e (S1-E11-97): the sample plan and the plan a reader sees.
+  problems := problems || public.landing_plan_sample_problems(block, block_path);
+  -- Step 1f (S1-E11-94): the passage to try the reader with, and the classics in their languages.
+  problems := problems || public.landing_reading_sample_problems(block, block_path);
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
     problems := problems || (block_path || '.tint:unknown');
@@ -42893,11 +42998,11 @@ begin
     and coalesce(block ->> 'closing_picture', '') not in ('unravel', 'paper', 'yarn', 'fluff') then
     problems := problems || (block_path || '.closing_picture:unknown');
   end if;
-  -- Step 3: the closing band's second link and the Atlas map's link.
-  if block ->> 'kind' in ('closing', 'atlas_map') then
+  -- Step 3: the closing band's second link, and the links of the Atlas map and the classics.
+  if block ->> 'kind' in ('closing', 'atlas_map', 'classics_languages') then
     has_second_label := btrim(coalesce(block #>> '{ro,second_label}', '')) <> ''
       or btrim(coalesce(block #>> '{en,second_label}', '')) <> ''
-      or block ->> 'kind' = 'atlas_map';
+      or block ->> 'kind' in ('atlas_map', 'classics_languages');
     if second_link = '' and has_second_label then
       problems := problems || (block_path || '.link:empty');
     elsif second_link <> ''
@@ -102747,6 +102852,14 @@ REVOKE ALL ON FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_
 
 
 REVOKE ALL ON FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_sample_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_reading_sample_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 

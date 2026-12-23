@@ -18719,6 +18719,14 @@ export type Database = {
       landing_plan_lines: { Args: { words: string }; Returns: string[] };
       landing_plan_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_plan_row_shape: { Args: { column_count: number; words: string }; Returns: string };
+      landing_plan_sample_problems: {
+        Args: { block: Json; block_path: string };
+        Returns: string[];
+      };
+      landing_reading_sample_problems: {
+        Args: { block: Json; block_path: string };
+        Returns: string[];
+      };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
       landing_signature_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
