@@ -5,7 +5,10 @@
  * its tests. What it calls: nothing.
  */
 
-/** The biggest number the badge spells out; anything above shows as "9+". */
+/**
+ * The biggest number a badge spells out; anything above shows with a plus ("9+"). The one place
+ * to change the cap: every count badge reads it from here (Robert, 22 Dec 2026).
+ */
 export const BADGE_COUNT_CAP = 9;
 
 /**
@@ -17,25 +20,24 @@ export const BADGE_COUNT_CAP = 9;
 export function formatBadgeCount(count: number): string {
   // Step 1: nothing new, or a count that isn't a real number, draws no badge.
   if (!Number.isFinite(count) || count < 1) return '';
-  // Step 2: above the cap the badge says "9+", so it keeps its size.
+  // Step 2: above the cap the badge says "9+", so it stays a small circle.
   if (count > BADGE_COUNT_CAP) return `${BADGE_COUNT_CAP}+`;
   return String(Math.floor(count));
 }
 
-/** The locale keys of a badged link's name: nothing new, a number up to 9, and above 9. */
+/** The locale keys of a badged link's name: nothing new, and a number of new things. */
 export interface BadgeLinkNameKeys {
   none: string;
   some: string;
-  many: string;
 }
 
 /**
- * The accessible name of a top-bar link that carries a count, so the name always holds what
- * the count shows (WCAG 2.5.3, label in name): "Inbox, 3 new", and "Inbox, 9+ new" once the
- * count says "9+" (axe's label-content-name-mismatch otherwise).
+ * The accessible name of a top-bar link that carries a count. It always says the exact number, also
+ * when the badge is capped at "9+", so a screen reader never hears less than there is ("Inbox, 23
+ * new"; Robert, 22 Dec 2026).
  *
  * @param t - a translation function
- * @param keys - the three locale keys; `some` is plural on {{count}}, `many` says {{number}}
+ * @param keys - the two locale keys; `some` is plural on {{count}}
  * @param count - how many new things there are
  * @returns the link's name
  */
@@ -44,10 +46,7 @@ export function badgeLinkName(
   keys: BadgeLinkNameKeys,
   count: number,
 ): string {
-  const shown = formatBadgeCount(count);
-  // Step 1: no badge, the plain name.
-  if (shown === '') return t(keys.none);
-  // Step 2: a capped badge says "9+", and so does the name.
-  if (count > BADGE_COUNT_CAP) return t(keys.many, { number: shown });
+  // Nothing to count draws no badge, so the link has its plain name.
+  if (formatBadgeCount(count) === '') return t(keys.none);
   return t(keys.some, { count: Math.floor(count) });
 }
