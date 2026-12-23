@@ -99,6 +99,12 @@ export function useRecipeFields({ saved, onChange }: RecipeFieldsOptions): Recip
     keep(change(draftRef.current));
   }
 
+  /** Shows a recipe the server already has, so nothing is marked as changed (S1-E3-16). */
+  function load(serverFields: unknown) {
+    draftRef.current = recipeDraftFrom(serverFields);
+    setDraft(draftRef.current);
+  }
+
   /** Paragraphs become steps, pictures included; the note above the steps says so. */
   function startFromText(text: string) {
     const { picture, steps } = startFromParagraphs(text);
@@ -126,6 +132,7 @@ export function useRecipeFields({ saved, onChange }: RecipeFieldsOptions): Recip
     readMarkdown: () => recipeToMarkdown(recipeFieldsFrom(draftRef.current), labels()),
     isEmpty: () => isRecipeEmpty(draftRef.current),
     startFromText,
+    load,
     checkBeforePublish,
   };
 }

@@ -188,6 +188,7 @@
     "olderAccount": "After that, an hour",
     "save": "Save the rate limits",
     "actions": {
+      "chapter_pick": "Chapter versions kept after a choice",
       "appeal": "Appeals",
       "moderator_mail": "Messages to the moderators",
       "picture_upload": "Picture uploads"

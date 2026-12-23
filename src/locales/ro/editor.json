@@ -56,7 +56,7 @@
     "saving": "Se salvează…",
     "savedJustNow": "Salvat acum.",
     "savedAt": "Salvat la {{time}}.",
-    "conflict": "Modificat pe alt dispozitiv. Salvarea e oprită ca să nu se piardă nimic. Alege versiunea de păstrat.",
+    "conflict": "Modificat pe alt dispozitiv. Salvarea e oprită ca să nu se piardă nimic. Alege versiunea de păstrat. Cealaltă rămâne în Istoric.",
     "failed": "Nesalvat încă. Reîncercăm peste 10 secunde; textul rămâne pe acest dispozitiv.",
     "notActive": "Contul nu poate salva capitole încă.",
     "offline": "Salvat pe acest dispozitiv. Se sincronizează când revine conexiunea.",
@@ -145,11 +145,12 @@
   },
   "conflict": {
     "keepMine": "Păstrează această versiune",
-    "compare": "Compară versiunile"
+    "compare": "Compară versiunile",
+    "keepFailed": "Nu am putut pune cealaltă versiune în Istoric, așa că nu s-a schimbat nimic. Ambele sunt încă aici. Încearcă din nou."
   },
   "compare": {
     "heading": "Compară versiunile",
-    "intro": "Alege versiunea de păstrat. Cealaltă se înlocuiește.",
+    "intro": "Alege versiunea de păstrat. Cealaltă rămâne în Istoric.",
     "thisDevice": "Acest dispozitiv",
     "otherDevice": "Celălalt dispozitiv",
     "savedAt": "Salvat {{time}}",

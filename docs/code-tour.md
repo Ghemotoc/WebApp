@@ -1781,12 +1781,15 @@ back online, or the editor opens with a device copy → that copy is sent at onc
 the server has the text → the device copy is forgotten
 a conflict → "Keep this version" (save over the server's version) or "Compare versions"
   (CompareVersionsDialog: both side by side; "Keep this one" on the other loads it)
+  either way useConflictChoices first calls keep_unpicked_chapter_version() (S1-E3-16): the version
+  that loses goes in History, whatever the 10 minutes say; if that fails, nothing changes
 History (NEWLOOK-7b, board D20) → the bar's History button → useEditorHistory saves first, then
   useChapterHistory reads my_chapter_versions() (the writer's own, 90 days) and the chosen
   chapter_revisions row; ChapterHistoryView draws the versions, the word compare
   (lib/wordDiff.ts) and the box; Restore → restore_chapter_version() keeps the draft as an
   autosave and puts the version back; the trigger keep_chapter_autosave() keeps a version at
-  most every 10 minutes of the writer's own saves; purge_old_chapter_autosaves() nightly
+  most every 10 minutes of the writer's own saves; both go through keep_chapter_words(), which
+  never keeps the same words twice; purge_old_chapter_autosaves() nightly
 a poem's "This poem" box (NEWLOOK-7b, board D15) → PoemPanel → usePoemSettings →
   set_chapter_line_numbers() (chapters.show_line_numbers: get_chapter() answers it and the
   reader's poemStanzas numbers every fifth line only then; the editor's poemLineNumbers()
