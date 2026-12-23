@@ -31,7 +31,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.database.ReadingFont
 import tech.ghemotoc.core.database.ReadingLineSpacing
 import tech.ghemotoc.core.database.ReadingLineWidth
 import tech.ghemotoc.core.database.ReadingPaper
@@ -47,7 +46,10 @@ import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionHeading
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.reading.fontName
+import tech.ghemotoc.ui.reading.fontsInOrder
 import tech.ghemotoc.ui.reading.paperColours
+import tech.ghemotoc.ui.reading.paperName
 import tech.ghemotoc.ui.reading.readingTextSize
 import tech.ghemotoc.ui.reading.readingTextStyle
 import tech.ghemotoc.ui.resources.Res
@@ -55,10 +57,6 @@ import tech.ghemotoc.ui.resources.readingSettings__settings__followDevice
 import tech.ghemotoc.ui.resources.readingSettings__settings__lineSpacing
 import tech.ghemotoc.ui.resources.readingSettings__settings__lineWidth
 import tech.ghemotoc.ui.resources.readingSettings__settings__paper
-import tech.ghemotoc.ui.resources.readingSettings__settings__papers__black
-import tech.ghemotoc.ui.resources.readingSettings__settings__papers__grey
-import tech.ghemotoc.ui.resources.readingSettings__settings__papers__sepia
-import tech.ghemotoc.ui.resources.readingSettings__settings__papers__white
 import tech.ghemotoc.ui.resources.readingSettings__settings__saveFailed
 import tech.ghemotoc.ui.resources.readingSettings__settings__spacings__compact
 import tech.ghemotoc.ui.resources.readingSettings__settings__spacings__normal
@@ -71,10 +69,6 @@ import tech.ghemotoc.ui.resources.readingSettings__settings__timeLeftBar
 import tech.ghemotoc.ui.resources.readingSettings__settings__timeLeftHint
 import tech.ghemotoc.ui.resources.readingSettings__settings__timeLeftPage
 import tech.ghemotoc.ui.resources.readingSettings__settings__typeface
-import tech.ghemotoc.ui.resources.readingSettings__settings__typefaces__atkinson_hyperlegible
-import tech.ghemotoc.ui.resources.readingSettings__settings__typefaces__dyslexia_friendly
-import tech.ghemotoc.ui.resources.readingSettings__settings__typefaces__sans
-import tech.ghemotoc.ui.resources.readingSettings__settings__typefaces__serif
 import tech.ghemotoc.ui.resources.readingSettings__settings__widths__medium
 import tech.ghemotoc.ui.resources.readingSettings__settings__widths__narrow
 import tech.ghemotoc.ui.resources.readingSettings__settings__widths__wide
@@ -218,28 +212,6 @@ private fun SpacingAndWidth(settings: ReadingSettings, onChange: (ReadingSetting
         { stringResource(widthName(it)) },
         onPick = { width -> onChange { it.copy(lineWidth = width) } },
     )
-}
-
-/** The website's order: the usual story font first. */
-private val fontsInOrder = listOf(
-    ReadingFont.SERIF,
-    ReadingFont.SANS,
-    ReadingFont.DYSLEXIA_FRIENDLY,
-    ReadingFont.ATKINSON_HYPERLEGIBLE,
-)
-
-private fun paperName(paper: ReadingPaper): StringResource = when (paper) {
-    ReadingPaper.WHITE -> Res.string.readingSettings__settings__papers__white
-    ReadingPaper.SEPIA -> Res.string.readingSettings__settings__papers__sepia
-    ReadingPaper.GREY -> Res.string.readingSettings__settings__papers__grey
-    ReadingPaper.BLACK -> Res.string.readingSettings__settings__papers__black
-}
-
-private fun fontName(font: ReadingFont): StringResource = when (font) {
-    ReadingFont.SERIF -> Res.string.readingSettings__settings__typefaces__serif
-    ReadingFont.SANS -> Res.string.readingSettings__settings__typefaces__sans
-    ReadingFont.DYSLEXIA_FRIENDLY -> Res.string.readingSettings__settings__typefaces__dyslexia_friendly
-    ReadingFont.ATKINSON_HYPERLEGIBLE -> Res.string.readingSettings__settings__typefaces__atkinson_hyperlegible
 }
 
 private fun spacingName(spacing: ReadingLineSpacing): StringResource = when (spacing) {

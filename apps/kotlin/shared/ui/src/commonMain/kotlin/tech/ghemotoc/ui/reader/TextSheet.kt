@@ -2,7 +2,7 @@
  * The sheet that sets the text's size, the page and the font (APPS-HUB-3; board B04), and the sheet
  * a footnote opens in.
  * Who calls it: ReaderPage.
- * What it calls next: ReadingChoices, so the page behind the sheet changes at once.
+ * What it calls next: the shared reading settings, so the page behind the sheet changes at once.
  */
 package tech.ghemotoc.ui.reader
 
@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -36,6 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -49,48 +50,75 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.rules.LARGEST_TEXT_SIZE
+import tech.ghemotoc.core.database.ReadingFont
+import tech.ghemotoc.core.database.ReadingPaper
+import tech.ghemotoc.core.rules.SMALLEST_TEXT_SIZE
+import tech.ghemotoc.data.ReadingSettings
+import tech.ghemotoc.data.ReadingSettingsChange
+import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.reading.fontName
+import tech.ghemotoc.ui.reading.fontsInOrder
+import tech.ghemotoc.ui.reading.paperColours
+import tech.ghemotoc.ui.reading.paperName
+import tech.ghemotoc.ui.reading.readingFontFamily
+import tech.ghemotoc.ui.reading.readingTextSize
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appReader__font
-import tech.ghemotoc.ui.resources.appReader__page
-import tech.ghemotoc.ui.resources.appReader__pages__night
-import tech.ghemotoc.ui.resources.appReader__pages__paper
-import tech.ghemotoc.ui.resources.appReader__pages__white
 import tech.ghemotoc.ui.resources.appReader__text
-import tech.ghemotoc.ui.resources.appReader__textSize
+import tech.ghemotoc.ui.resources.readingSettings__settings__paper
+import tech.ghemotoc.ui.resources.readingSettings__settings__saveFailed
+import tech.ghemotoc.ui.resources.readingSettings__settings__textSize
+import tech.ghemotoc.ui.resources.readingSettings__settings__typeface
 import tech.ghemotoc.ui.resources.reading__footnote__heading
+import tech.ghemotoc.ui.resources.settingsReading__chapters__heading
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocLightColors
-import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocTheme
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The names of the two fonts: proper names, the same in every language. */
-private val fontNames = mapOf(StoryFont.LITERATA to "Literata", StoryFont.INTER to "Inter")
+/** Two choices a line, so each name fits at large text. */
+private const val CHOICES_IN_A_LINE = 2
 
-/** The colour behind the words for each page. */
-internal fun pageColourOf(page: PageColour): Color = when (page) {
-    PageColour.PAPER -> GhemotocLightColors.storyPaper
-    PageColour.WHITE -> GhemotocLightColors.readingPaperWhite
-    PageColour.NIGHT -> GhemotocNightColors.storyPaper
-}
+/** What the sheet can do. @property openMore Settings › How chapters look, with the rest of the choices. */
+internal class TextSheetActions(
+    val pickPaper: (ReadingPaper) -> Unit,
+    val change: (ReadingSettingsChange) -> Unit,
+    val openMore: () -> Unit,
+    val close: () -> Unit,
+)
 
-/** Text size, page and font. Every change shows on the page at once, so there is nothing to save. */
+/**
+ * Text size, paper and font. Every change shows on the page at once and saves itself.
+ *
+ * @param settings what the page shows now.
+ * @param isPhoneDark the phone's own dark mode, which darkens every paper.
+ * @param couldNotSave the last change is on the page but not kept yet.
+ */
 @Composable
-internal fun TextSheet(choices: TextChoices, isPhoneDark: Boolean, onChange: ((TextChoices) -> TextChoices) -> Unit, onClose: () -> Unit) {
-    ReaderSheet(onClose) {
+internal fun TextSheet(
+    settings: ReadingSettings,
+    isPhoneDark: Boolean,
+    couldNotSave: Boolean,
+    actions: TextSheetActions,
+) {
+    val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+    val size = readingTextSize(settings, LocalDensity.current.fontScale, windowWidth)
+    ReaderSheet(actions.close) {
         SectionHeading(stringResource(Res.string.appReader__text))
-        SizeSlider(choices.size) { size -> onChange { it.copy(size = size) } }
-        ChoiceGroup(Res.string.appReader__page) {
-            PageColour.entries.forEach { page ->
-                PageTile(page, choices.shownPage(isPhoneDark) == page, Modifier.weight(1f)) { onChange { it.copy(page = page) } }
+        if (couldNotSave) ProblemLine(stringResource(Res.string.readingSettings__settings__saveFailed))
+        SizeSlider(size) { picked -> actions.change { it.copy(textSize = picked) } }
+        ChoiceGroup(Res.string.readingSettings__settings__paper, ReadingPaper.entries) { paper, modifier ->
+            // Each tile is the page it gives, so it keeps the phone's colours whatever is open now.
+            GhemotocTheme(night = isPhoneDark) {
+                PaperTile(paper, settings.paper == paper, modifier) { actions.pickPaper(paper) }
             }
         }
-        ChoiceGroup(Res.string.appReader__font) {
-            StoryFont.entries.forEach { font ->
-                FontTile(font, choices.font == font, Modifier.weight(1f)) { onChange { it.copy(font = font) } }
-            }
+        ChoiceGroup(Res.string.readingSettings__settings__typeface, fontsInOrder) { font, modifier ->
+            FontTile(font, settings.font == font, modifier) { actions.change { it.copy(font = font) } }
         }
+        LinkButton(stringResource(Res.string.settingsReading__chapters__heading), actions.openMore)
     }
 }
 
@@ -124,7 +152,7 @@ private fun ReaderSheet(onClose: () -> Unit, content: @Composable ColumnScope.()
 /** A small A, the slider and a large A. */
 @Composable
 private fun SizeSlider(size: Int, onSize: (Int) -> Unit) {
-    val spokenName = stringResource(Res.string.appReader__textSize)
+    val spokenName = stringResource(Res.string.readingSettings__settings__textSize)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         LetterA(16)
         Slider(
@@ -134,8 +162,8 @@ private fun SizeSlider(size: Int, onSize: (Int) -> Unit) {
                 contentDescription = spokenName
                 stateDescription = size.toString()
             },
-            valueRange = TEXT_SIZES.first.toFloat()..TEXT_SIZES.last.toFloat(),
-            steps = TEXT_SIZES.last - TEXT_SIZES.first - 1,
+            valueRange = SMALLEST_TEXT_SIZE.toFloat()..LARGEST_TEXT_SIZE.toFloat(),
+            steps = LARGEST_TEXT_SIZE - SMALLEST_TEXT_SIZE - 1,
         )
         LetterA(28)
     }
@@ -152,9 +180,13 @@ private fun LetterA(size: Int) {
     )
 }
 
-/** A name and its choices side by side, of which one is picked. */
+/** A name and its choices, [CHOICES_IN_A_LINE] a line, of which one is picked. */
 @Composable
-private fun ChoiceGroup(name: StringResource, choices: @Composable RowScope.() -> Unit) {
+private fun <Choice> ChoiceGroup(
+    name: StringResource,
+    choices: List<Choice>,
+    tile: @Composable (Choice, Modifier) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             stringResource(name),
@@ -162,28 +194,31 @@ private fun ChoiceGroup(name: StringResource, choices: @Composable RowScope.() -
             style = MaterialTheme.typography.titleSmall,
             color = GhemotocTokens.colors.heading,
         )
-        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp), content = choices)
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            choices.chunked(CHOICES_IN_A_LINE).forEach { line ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    line.forEach { tile(it, Modifier.weight(1f)) }
+                }
+            }
+        }
     }
 }
 
-/** A page's own colour with its name on it. */
+/** A paper's own colour with its name on it. */
 @Composable
-private fun PageTile(page: PageColour, isPicked: Boolean, modifier: Modifier, onPick: () -> Unit) {
-    val name = when (page) {
-        PageColour.PAPER -> Res.string.appReader__pages__paper
-        PageColour.WHITE -> Res.string.appReader__pages__white
-        PageColour.NIGHT -> Res.string.appReader__pages__night
-    }
-    val ink = if (page == PageColour.NIGHT) GhemotocNightColors.storyInk else GhemotocLightColors.storyInk
-    ChoiceTile(stringResource(name), isPicked, pageColourOf(page), ink, modifier, onPick)
+private fun PaperTile(paper: ReadingPaper, isPicked: Boolean, modifier: Modifier, onPick: () -> Unit) {
+    val colours = paperColours(paper)
+    ChoiceTile(stringResource(paperName(paper)), isPicked, colours.page, colours.words, modifier, onPick)
 }
 
 /** A font's name, written in the font. */
 @Composable
-private fun FontTile(font: StoryFont, isPicked: Boolean, modifier: Modifier, onPick: () -> Unit) {
+private fun FontTile(font: ReadingFont, isPicked: Boolean, modifier: Modifier, onPick: () -> Unit) {
     val colors = GhemotocTokens.colors
-    val family = if (font == StoryFont.LITERATA) GhemotocTokens.fonts.story else GhemotocTokens.fonts.body
-    ChoiceTile(fontNames.getValue(font), isPicked, colors.paper, colors.heading, modifier, onPick) { it.copy(fontFamily = family) }
+    val family = readingFontFamily(font, GhemotocTokens.fonts)
+    ChoiceTile(stringResource(fontName(font)), isPicked, colors.paper, colors.heading, modifier, onPick) {
+        it.copy(fontFamily = family)
+    }
 }
 
 /** One choice; the picked one has a tick as well as a heavier edge, so colour isn't its only sign. */

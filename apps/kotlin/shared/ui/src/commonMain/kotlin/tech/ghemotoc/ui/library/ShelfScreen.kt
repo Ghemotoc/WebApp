@@ -1,9 +1,7 @@
 /*
  * One bookshelf (APPS-LIB-1; boards C02, C02b and C02c).
  * Who calls it: RouteScreen, for the route Shelf.
- * What it calls next: ShelfViewModel; Edit shelf and the story page.
- *
- * Share waits for the story page, which brings the phone's own share sheet.
+ * What it calls next: ShelfViewModel; Edit shelf, the story page, the phone's share sheet and ReportSheet.
  */
 package tech.ghemotoc.ui.library
 
@@ -22,20 +20,29 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.platform.rememberShareText
+import tech.ghemotoc.ui.reporting.ReportSheet
+import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__edit
 import tech.ghemotoc.ui.resources.appLibrary__moveToAnother
@@ -45,14 +52,18 @@ import tech.ghemotoc.ui.resources.appLibrary__removeFrom
 import tech.ghemotoc.ui.resources.appLibrary__removed
 import tech.ghemotoc.ui.resources.appLibrary__undo
 import tech.ghemotoc.ui.resources.library__lists__page__emptyTitle
+import tech.ghemotoc.ui.resources.library__lists__page__reportLabel
 import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
 import tech.ghemotoc.ui.resources.library__title
+import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
+import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.signin.PageHeading
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /**
  * The page.
@@ -68,22 +79,60 @@ fun ShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
     val state by model.loader.state.collectAsStateWithLifecycle()
     val isGone by model.isGone.collectAsStateWithLifecycle()
     var moving by remember { mutableStateOf<StoryCardAnswer?>(null) }
+    var reported by remember { mutableStateOf<ShelfAnswer?>(null) }
 
     // Back from Edit shelf, the name or the stories may have changed, or the shelf is deleted.
     RefreshOnReturn(model.loader)
     LaunchedEffect(isGone) { if (isGone) navigator.back() }
     PushedPage(modifier) {
         LibraryPage(state, stringResource(Res.string.library__title), model.loader::tryAgain, { ShelfSkeleton() }) {
-            ShelfPage(it, model, onMove = { story -> moving = story })
+            val actions = shelfActions(it.shelf) { shelf -> reported = shelf }
+            ShelfPage(it, model, actions, onMove = { story -> moving = story })
         }
         NoticeBar(model, Modifier.align(Alignment.BottomCenter))
     }
     moving?.let { story -> MoveSheet(story, model, onClose = { moving = null }) }
+    reported?.let { shelf ->
+        val label = stringResource(Res.string.library__lists__page__reportLabel, shelf.name)
+        ReportSheet(ReportedItem(ReportableType.READING_LIST, shelf.id, label), onClose = { reported = null })
+    }
+}
+
+/**
+ * What the buttons beside the name do.
+ *
+ * @property share null for a private shelf: nobody else could open the link.
+ * @property report null on the member's own shelf.
+ * @property edit null on someone else's shelf.
+ */
+private class ShelfActions(val share: (() -> Unit)?, val report: (() -> Unit)?, val edit: (() -> Unit)?)
+
+/** The buttons this reader gets on [shelf]. */
+@Composable
+private fun shelfActions(shelf: ShelfAnswer, onReport: (ShelfAnswer) -> Unit): ShelfActions {
+    val navigator = LocalAppNavigator.current
+    val browser = LocalUriHandler.current
+    val shareText = rememberShareText()
+    val signIn by LocalGhemotocBackend.current.session.signInState.collectAsState(SignInState.Checking)
+    val report = {
+        // Without an account, the website's form takes the report (DSA art. 16: anyone can report).
+        if (signIn == SignInState.SignedIn) onReport(shelf) else browser.openUri("${GhemotocBrand.siteUrl}/report")
+    }
+    return ShelfActions(
+        share = if (shelf.isPublic) ({ shareText("${GhemotocBrand.siteUrl}/library/lists/${shelf.id}") }) else null,
+        report = if (shelf.isOwn) null else report,
+        edit = if (shelf.isOwn) ({ navigator.open(AppRoute.EditShelf(shelf.id)) }) else null,
+    )
 }
 
 /** The shelf's facts and its covers. */
 @Composable
-private fun ShelfPage(content: ShelfContent, model: ShelfModel, onMove: (StoryCardAnswer) -> Unit) {
+private fun ShelfPage(
+    content: ShelfContent,
+    model: ShelfModel,
+    actions: ShelfActions,
+    onMove: (StoryCardAnswer) -> Unit,
+) {
     val navigator = LocalAppNavigator.current
     val shelf = content.shelf
     val openStory: (StoryCardAnswer) -> Unit = { navigator.open(AppRoute.Story(it.slug)) }
@@ -92,7 +141,7 @@ private fun ShelfPage(content: ShelfContent, model: ShelfModel, onMove: (StoryCa
     val removeWords = stringResource(Res.string.appLibrary__removeFrom, shelf.name)
     StoryGrid(
         pile = content.pile,
-        header = { ShelfHeader(shelf, onEdit = { navigator.open(AppRoute.EditShelf(shelf.id)) }) },
+        header = { ShelfHeader(shelf, actions) },
         onOpen = openStory,
         menuLabel = moveWords,
         menuFor = { story ->
@@ -111,13 +160,19 @@ private fun ShelfPage(content: ShelfContent, model: ShelfModel, onMove: (StoryCa
     )
 }
 
-/** Name, facts, Edit for its owner, and a line when nothing is on it. */
+/** Name, facts, the buttons this reader gets, and a line when nothing is on it. */
 @Composable
-private fun ShelfHeader(shelf: ShelfAnswer, onEdit: () -> Unit) {
+private fun ShelfHeader(shelf: ShelfAnswer, actions: ShelfActions) {
     Column(Modifier.padding(top = 16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.weight(1f)) { PageHeading(shelf.name) }
-            if (shelf.isOwn) LinkButton(stringResource(Res.string.appLibrary__edit), onEdit)
+            actions.share?.let {
+                BarButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = it)
+            }
+            actions.report?.let {
+                BarButton(GhemotocIcons.Flag, stringResource(Res.string.reading__storyPage__reportShort), onClick = it)
+            }
+            actions.edit?.let { LinkButton(stringResource(Res.string.appLibrary__edit), it) }
         }
         val onlyYou = if (shelf.isPublic) null else stringResource(Res.string.library__lists__seenBy__onlyYou)
         MetaText(metaLine(shelfFacts(shelf), onlyYou))

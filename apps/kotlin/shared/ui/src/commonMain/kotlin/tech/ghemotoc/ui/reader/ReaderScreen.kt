@@ -31,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -38,21 +39,31 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.core.database.ReadingPaper
 import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.data.ReadingSettings
+import tech.ghemotoc.data.ReadingSettingsState
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.chapterPaper
+import tech.ghemotoc.data.minutesIntoTheDay
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.platform.rememberShareText
+import tech.ghemotoc.ui.reading.paperColours
 import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.common__pictures__chapter__reportLabel
 import tech.ghemotoc.ui.resources.reading__likes__failed
 import tech.ghemotoc.ui.resources.reading__likes__readOnly
 import tech.ghemotoc.ui.resources.reading__reader__chapterBar
@@ -69,6 +80,9 @@ import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /** From this width on the short side, the place is saved as read on a tablet. */
 private val TabletWidth = 600.dp
+
+/** How long a chapter waits for the saved text settings before it opens with the usual ones. */
+private val LongestSettingsWait = 1.seconds
 
 /** What is open over the page. */
 private enum class ReaderOverlay { TEXT, REPORT }
@@ -96,27 +110,57 @@ private fun deviceKind(): String {
     return if (shortSide >= TabletWidth) "tablet" else "phone"
 }
 
+/**
+ * How the open chapter looks.
+ *
+ * @property settings the reader's settings, with the paper this chapter shows.
+ * @property pageColour the page behind the words and the bars.
+ */
+internal class ChapterLook(
+    val settings: ReadingSettings,
+    val pageColour: Color,
+    val isPhoneDark: Boolean,
+    val couldNotSave: Boolean,
+)
+
 /** One chapter with its page colour, from loading to its last line. */
 @Composable
 private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpenChapter: (String) -> Unit) {
     val backend = LocalGhemotocBackend.current
     val reader = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }.reader
     val state by reader.loader.state.collectAsStateWithLifecycle()
-    val choices by ReadingChoices.shared.choices.collectAsStateWithLifecycle()
+    val reading by backend.readingSettings.state.collectAsStateWithLifecycle()
+    // Night by the clock is decided once, so the page never changes colour under the reader's eyes.
+    val openedAt = rememberSaveable { minutesIntoTheDay() }
+    var pickedPaper by rememberSaveable { mutableStateOf<String?>(null) }
+    val paper = chapterPaper(reading.settings, openedAt, ReadingPaper.entries.firstOrNull { it.name == pickedPaper })
     val isPhoneDark = isSystemInDarkTheme()
-    val page = choices.shownPage(isPhoneDark)
     // Leaving the chapter or the app saves the place at once.
     LifecycleResumeEffect(reader) { onPauseOrDispose { reader.leaving() } }
     Column(modifier.fillMaxSize()) {
         // The strip behind the clock keeps the phone's own colours, so the clock can always be read.
         StatusBarStrip()
-        GhemotocTheme(night = page == PageColour.NIGHT) {
-            Box(Modifier.fillMaxSize().background(pageColourOf(page))) {
-                ReaderBody(state, reader, address, choices, isPhoneDark, onOpenChapter)
+        GhemotocTheme(night = isPhoneDark || paper == ReadingPaper.BLACK) {
+            val pageColour = paperColours(paper).page
+            val look = ChapterLook(reading.settings.copy(paper = paper), pageColour, isPhoneDark, reading.couldNotSave)
+            Box(Modifier.fillMaxSize().background(pageColour)) {
+                ReaderBody(shownState(state, reading), reader, address, look, { pickedPaper = it.name }, onOpenChapter)
                 ReaderNoticeLine(reader, Modifier.align(Alignment.BottomCenter))
             }
         }
     }
+}
+
+/** Holds the first drawing for the settings, so the text doesn't change size as it opens; never for long. */
+@Composable
+private fun shownState(state: ScreenState<ReaderContent>, reading: ReadingSettingsState): ScreenState<ReaderContent> {
+    var isWaitOver by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(LongestSettingsWait)
+        isWaitOver = true
+    }
+    val isSettled = reading.isLoaded || reading.couldNotLoad || isWaitOver
+    return if (isSettled || state !is ScreenState.Ready) state else ScreenState.Loading
 }
 
 /** The state under the status bar. */
@@ -125,19 +169,18 @@ private fun ReaderBody(
     state: ScreenState<ReaderContent>,
     reader: ReaderLoader,
     address: ReaderAddress,
-    choices: TextChoices,
-    isPhoneDark: Boolean,
+    look: ChapterLook,
+    onPaper: (ReadingPaper) -> Unit,
     onOpenChapter: (String) -> Unit,
 ) {
     val failedTries = rememberFailedTries(state)
-    val pageColour = pageColourOf(choices.shownPage(isPhoneDark))
     when (state) {
         is ScreenState.Ready -> when (val content = state.value) {
-            is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, pageColour, onOpenChapter)
-            is ReaderContent.Chapter -> OpenChapter(content, reader, address, choices, isPhoneDark, onOpenChapter)
+            is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, look.pageColour, onOpenChapter)
+            is ReaderContent.Chapter -> OpenChapter(content, reader, address, look, onPaper, onOpenChapter)
         }
         else -> Column {
-            ScreenTopBar(background = pageColour)
+            ScreenTopBar(background = look.pageColour)
             when {
                 state is ScreenState.Loading -> PageSection {
                     LoadingPlaceholder(stringResource(Res.string.reading__reader__chapterBar)) { ReaderSkeleton() }
@@ -163,35 +206,89 @@ private fun OpenChapter(
     content: ReaderContent.Chapter,
     reader: ReaderLoader,
     address: ReaderAddress,
-    choices: TextChoices,
-    isPhoneDark: Boolean,
+    look: ChapterLook,
+    onPaper: (ReadingPaper) -> Unit,
     onOpenChapter: (String) -> Unit,
 ) {
     // Saved by name, because the iPhone keeps only plain values.
     var overlayName by rememberSaveable { mutableStateOf<String?>(null) }
     var footnote by remember { mutableStateOf<TextRun.Footnote?>(null) }
-    val close = { overlayName = null }
+    var reportedPicture by remember { mutableStateOf<ChapterPart.Picture?>(null) }
     val chapter = content.answer
-    val pageColour = pageColourOf(choices.shownPage(isPhoneDark))
-    val look = textLook(choices, chapter.story.languageCode) { footnote = it }
     val actions = readerActions(content, reader, address, onOpenChapter) { overlayName = it.name }
+    val reportPicture = pictureReport(content) { reportedPicture = it }
+    val textLook = textLook(look.settings, chapter.story.languageCode, { footnote = it }, reportPicture)
 
     when (doorOf(chapter)) {
-        ReaderDoor.OPEN -> ReaderPage(content, readerText(content), look, pageColour, actions, reader::movedTo)
+        ReaderDoor.OPEN -> ReaderPage(
+            content,
+            readerText(content),
+            textLook,
+            look.pageColour,
+            actions,
+            look.settings.timeLeft,
+            reader::movedTo,
+        )
         ReaderDoor.NO_TEXT -> Column {
-            ReaderBar(chapter, pageColour, actions)
+            ReaderBar(chapter, look.pageColour, actions)
             ChapterUnavailable()
         }
         ReaderDoor.GATE -> {
-            ReaderBar(chapter, pageColour, actions)
+            ReaderBar(chapter, look.pageColour, actions)
             GateOver(reader, content)
         }
     }
-    footnote?.let { FootnoteSheet(it, look, onClose = { footnote = null }) }
+    footnote?.let { FootnoteSheet(it, textLook, onClose = { footnote = null }) }
+    reportedPicture?.let { PictureReportSheet(it, onClose = { reportedPicture = null }) }
+    val close = { overlayName = null }
     when (overlayName) {
-        ReaderOverlay.TEXT.name -> TextSheet(choices, isPhoneDark, ReadingChoices.shared::change, close)
-        ReaderOverlay.REPORT.name -> ReportSheet(ReportedItem(ReportableType.CHAPTER, chapter.id, reportLabel(chapter)), close)
+        ReaderOverlay.TEXT.name ->
+            TextSheet(look.settings, look.isPhoneDark, look.couldNotSave, textSheetActions(onPaper, close))
+        ReaderOverlay.REPORT.name ->
+            ReportSheet(ReportedItem(ReportableType.CHAPTER, chapter.id, reportLabel(chapter)), close)
     }
+}
+
+/** What the text sheet does: a change goes to the shared settings, a paper also to this chapter. */
+@Composable
+private fun textSheetActions(onPaper: (ReadingPaper) -> Unit, close: () -> Unit): TextSheetActions {
+    val keeper = LocalGhemotocBackend.current.readingSettings
+    val navigator = LocalAppNavigator.current
+    return TextSheetActions(
+        pickPaper = { paper ->
+            // Picked by hand it wins over night by the clock until the next chapter.
+            onPaper(paper)
+            keeper.change { it.copy(paper = paper) }
+        },
+        change = keeper::change,
+        openMore = {
+            close()
+            navigator.open(AppRoute.SettingsPart(SettingsPage.Reading))
+        },
+        close = close,
+    )
+}
+
+/** What Report under a picture does; null on the writer's own chapter (CLAUDE.md rule 6). */
+@Composable
+private fun pictureReport(
+    content: ReaderContent.Chapter,
+    onOpen: (ChapterPart.Picture) -> Unit,
+): ((ChapterPart.Picture) -> Unit)? {
+    val browser = LocalUriHandler.current
+    return when {
+        content.answer.isOwner == true -> null
+        content.isMember -> onOpen
+        // Without an account, the website's form takes the report (DSA art. 16: anyone can report).
+        else -> { _ -> browser.openUri("${GhemotocBrand.siteUrl}/report") }
+    }
+}
+
+/** The Report sheet for one picture, named by its description as on the website. */
+@Composable
+private fun PictureReportSheet(picture: ChapterPart.Picture, onClose: () -> Unit) {
+    val label = stringResource(Res.string.common__pictures__chapter__reportLabel, picture.description)
+    ReportSheet(ReportedItem(ReportableType.PICTURE, picture.pictureId, label), onClose)
 }
 
 /** Ties each button to the loader, the navigator, the share menu or a sheet. */

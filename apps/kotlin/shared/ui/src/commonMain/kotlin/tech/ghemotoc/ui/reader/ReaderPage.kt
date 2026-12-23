@@ -47,15 +47,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import tech.ghemotoc.data.TimeLeftPlace
 
-/** The margin beside the text, and the widest a line gets on a phone held sideways (about 66 letters). */
+/** The margin beside the text. */
 private val TextEdge = 24.dp
-private val WidestText = 680.dp
 
 /** The items above the first part of the text. */
 private const val ITEMS_ABOVE = 1
@@ -77,6 +78,7 @@ internal fun percentRead(list: LazyListState, text: ReaderText): Double {
  * The chapter.
  *
  * @param pageColour the page behind the words and the bars.
+ * @param timeLeft where the reader wants the minutes left.
  * @param onMoved told how far the reader is, once they have moved.
  */
 @Composable
@@ -86,6 +88,7 @@ internal fun ReaderPage(
     look: TextLook,
     pageColour: Color,
     actions: ReaderActions,
+    timeLeft: TimeLeftPlace,
     onMoved: (Double) -> Unit,
 ) {
     val list = rememberLazyListState()
@@ -110,7 +113,8 @@ internal fun ReaderPage(
             content.answer,
             percent,
             pageColour,
-            isWhole = areBarsShown,
+            // "At the foot of the page" keeps the minutes in sight; "In the chapter bar" hides them with it.
+            isWhole = areBarsShown || timeLeft == TimeLeftPlace.Page,
             Modifier.align(Alignment.BottomCenter).onSizeChanged { footHeight = maxOf(footHeight, it.height) },
         )
     }
@@ -147,7 +151,7 @@ private fun ChapterList(
         contentPadding = room,
     ) {
         item(key = "head") {
-            TextWidth {
+            TextWidth(look.column) {
                 HeadItems(content, look, isOfferOpen) { percent ->
                     isOfferOpen = false
                     val above = (list.layoutInfo.viewportSize.height * PLACE_FROM_TOP).roundToInt()
@@ -156,14 +160,14 @@ private fun ChapterList(
             }
         }
         textItems(text, look)
-        item(key = "end") { TextWidth { ChapterEnd(content, actions) } }
+        item(key = "end") { TextWidth(look.column) { ChapterEnd(content, actions) } }
     }
 }
 
 /** One item for each part of the text. */
 private fun LazyListScope.textItems(text: ReaderText, look: TextLook) {
     items(text.parts.size, key = { "part-$it" }) { index ->
-        TextWidth { text.Part(index, look) }
+        TextWidth(look.column) { text.Part(index, look) }
     }
 }
 
@@ -181,13 +185,13 @@ private fun HeadItems(content: ReaderContent.Chapter, look: TextLook, isOfferOpe
 
 /** Keeps an item inside the margins, clear of a camera at the side, with the gap under it. */
 @Composable
-private fun TextWidth(content: @Composable () -> Unit) {
+private fun TextWidth(widest: Dp, content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(start = TextEdge, end = TextEdge, bottom = PartGap),
         contentAlignment = Alignment.TopCenter,
     ) {
-        Box(Modifier.widthIn(max = WidestText).fillMaxWidth()) { content() }
+        Box(Modifier.widthIn(max = widest).fillMaxWidth()) { content() }
     }
 }

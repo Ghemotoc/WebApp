@@ -1,11 +1,9 @@
 /*
- * Pictures and music or video cards inside a chapter (APPS-HUB-3; the website's S1-E3-09 and
- * S1-E3-10).
+ * Music and video cards inside a chapter (APPS-HUB-3; the website's S1-E3-10). Pictures are drawn
+ * by ChapterPicture.
  * Who calls it: ChapterText.
  * What it calls next: the service's own page or app for a card. Nothing loads from the service
  * before the reader taps, so it learns nothing about who reads (CLAUDE.md rule 7).
- *
- * A picture shows its description for now: the shared data layer has no way to load it yet.
  */
 package tech.ghemotoc.ui.reader
 
@@ -32,17 +30,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.EmbedStateAnswer
-import tech.ghemotoc.core.api.PictureStateAnswer
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__embed__cookies
 import tech.ghemotoc.ui.resources.reading__embed__notLoaded
 import tech.ghemotoc.ui.resources.reading__embed__removed
-import tech.ghemotoc.ui.resources.sharedLink__linkPreview__picture
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The state of a picture or card that everyone may see. */
+/** The state of a card that everyone may see. */
 private const val SHOWN = "visible"
 
 /** The state of one moderators took down. */
@@ -76,18 +72,6 @@ fun cardAddress(serviceKey: String?, mediaPath: String?): String? {
         CardService.APPLE_MUSIC -> "https://music.apple.com/$mediaPath"
         null -> null
     }
-}
-
-/** A picture's description, or word that moderators took it down. */
-@Composable
-internal fun PictureView(picture: ChapterPart.Picture, state: PictureStateAnswer?) {
-    val words = when {
-        state?.state == REMOVED -> stringResource(Res.string.reading__embed__removed)
-        // A picture still being checked, or with no description, has nothing to say to a reader.
-        picture.description.isBlank() -> return
-        else -> stringResource(Res.string.sharedLink__linkPreview__picture, picture.description)
-    }
-    MediaBox(GhemotocIcons.Picture, words, detail = null)
 }
 
 /** A card that opens the service's page. */

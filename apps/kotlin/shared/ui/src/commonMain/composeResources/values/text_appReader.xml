@@ -3,11 +3,6 @@
 <resources>
     <string name="appReader__text">Text</string>
     <string name="appReader__textButton">Mărimea textului, pagina și fontul</string>
-    <string name="appReader__page">Pagină</string>
-    <string name="appReader__pages__paper">Hârtie</string>
-    <string name="appReader__pages__white">Albă</string>
-    <string name="appReader__pages__night">Noapte</string>
-    <string name="appReader__font">Font</string>
     <string name="appReader__chapterDone">Capitol terminat</string>
     <string name="appReader__poemDone">Poezie terminată</string>
     <string name="appReader__storyDone">Poveste terminată</string>
@@ -15,5 +10,4 @@
     <string name="appReader__contents">Cuprins</string>
     <string name="appReader__about">Despre poveste</string>
     <string name="appReader__newerApp">Pagina are detalii pe care această versiune a aplicației nu le poate arăta. Actualizează aplicația ca să o citești.</string>
-    <string name="appReader__textSize">Mărimea textului</string>
 </resources>

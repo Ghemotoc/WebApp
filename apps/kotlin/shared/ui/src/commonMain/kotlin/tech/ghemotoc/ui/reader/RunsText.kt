@@ -10,6 +10,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -23,8 +25,12 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
+import tech.ghemotoc.data.ReadingSettings
+import tech.ghemotoc.ui.reading.paperColours
+import tech.ghemotoc.ui.reading.readingColumn
+import tech.ghemotoc.ui.reading.readingTextStyle
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -32,28 +38,35 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 private const val MARK_SIZE = 0.65
 
 /**
- * How a chapter's words look and what a footnote's mark does.
+ * How a chapter's words look and what a tap in the text does.
  *
  * @property body the ordinary paragraph.
+ * @property column the widest a line gets.
  * @property onFootnote opens a footnote.
+ * @property onReportPicture reports a picture, or null on the writer's own chapter.
  */
-class TextLook(val body: TextStyle, val onFootnote: (TextRun.Footnote) -> Unit) {
+class TextLook(
+    val body: TextStyle,
+    val column: Dp,
+    val onFootnote: (TextRun.Footnote) -> Unit,
+    val onReportPicture: ((ChapterPart.Picture) -> Unit)?,
+) {
     /** A style [times] the size of the body, its line in step. */
     fun scaled(times: Float, weight: FontWeight = FontWeight.Normal): TextStyle =
         body.copy(fontSize = body.fontSize * times, lineHeight = body.lineHeight * times, fontWeight = weight)
 }
 
-/** The look for the reader's choices, in the story's own language, so its letters are drawn right. */
+/** The look for the reader's settings, in the story's own language, so its letters are drawn right. */
 @Composable
-fun textLook(choices: TextChoices, languageCode: String, onFootnote: (TextRun.Footnote) -> Unit): TextLook {
-    val fonts = GhemotocTokens.fonts
-    val style = TextStyle(
-        color = GhemotocTokens.colors.storyInk,
-        fontFamily = if (choices.font == StoryFont.LITERATA) fonts.story else fonts.body,
-        fontSize = choices.size.sp,
-        lineHeight = choices.lineHeight.sp,
-    )
-    return TextLook(style.inLanguage(languageCode), onFootnote)
+internal fun textLook(
+    settings: ReadingSettings,
+    languageCode: String,
+    onFootnote: (TextRun.Footnote) -> Unit,
+    onReportPicture: ((ChapterPart.Picture) -> Unit)?,
+): TextLook {
+    val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+    val style = readingTextStyle(settings, windowWidth).copy(color = paperColours(settings.paper).words)
+    return TextLook(style.inLanguage(languageCode), readingColumn(settings), onFootnote, onReportPicture)
 }
 
 /**

@@ -79,6 +79,7 @@ internal val StoryPageAnswer.coverSource: CoverSource
         accent = cover.accent,
         style = cover.style,
         titleFont = cover.titleFont,
+        uploadedFor = slug.takeIf { cover.kind == StoryPageAnswer.Cover.Kind.UPLOAD },
     )
 
 /** "All ages", "13+", "16+" or "18+". */

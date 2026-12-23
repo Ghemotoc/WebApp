@@ -2,7 +2,7 @@
  * Draws the parts of a chapter in prose (APPS-HUB-3; board B02).
  * Who calls it: ReaderPage, one list item for each part; PlayText and PoemText for the parts that
  * aren't speeches or stanzas.
- * What it calls next: RunsText for words, ChapterMedia for pictures and cards.
+ * What it calls next: RunsText for words, ChapterPicture for pictures, ChapterMedia for cards.
  */
 package tech.ghemotoc.ui.reader
 
@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.pictures.ChapterPicture
 
 /** The space between two parts, and inside quotes and lists. */
 internal val PartGap = 20.dp
@@ -41,7 +42,11 @@ fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer, look: TextLook) {
         is ChapterPart.Quote -> PartColumn(part.parts, chapter, look, Modifier.padding(start = QuoteIndent))
         is ChapterPart.ItemList -> ItemListView(part, chapter, look)
         ChapterPart.SceneBreak -> SceneBreakView(look)
-        is ChapterPart.Picture -> PictureView(part, chapter.pictures[part.pictureId])
+        is ChapterPart.Picture -> ChapterPicture(
+            chapter.pictures[part.pictureId],
+            part.description,
+            onReport = look.onReportPicture?.let { report -> { report(part) } },
+        )
         is ChapterPart.Card -> CardView(part, chapter.embeds[part.cardId])
     }
 }
