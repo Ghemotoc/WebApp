@@ -13779,6 +13779,7 @@ export type Database = {
           country_code: string;
           handle: string;
           has_own_avatar: boolean;
+          legal_region_code: string;
           locale: string;
           pen_name: string;
         }[];
@@ -20582,6 +20583,7 @@ export type Database = {
         Args: { age: number; country_code: string; region_code?: string };
         Returns: string;
       };
+      sign_up_region: { Args: { country_code: string; region_token: string }; Returns: string };
       sign_up_rule_of: { Args: { message: string }; Returns: string };
       sign_up_waitlist_interest: {
         Args: { sign_up_data: Json };
@@ -21966,6 +21968,7 @@ export type Database = {
           ip_scrambled: string;
         }[];
       };
+      verified_signup_region: { Args: { country_code: string; token: string }; Returns: string };
       verify_certificate: { Args: { code: string }; Returns: Json };
       viewer_country: { Args: Record<PropertyKey, never>; Returns: string };
       visible_story_by_slug: {

@@ -14,6 +14,10 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 export interface SignupCountry {
   country: string | null;
   token: string | null;
+  /** The province or state in Canada and the US, or null (REGION-1). */
+  region: string | null;
+  /** The signed region token for the sign-up, or null. */
+  regionToken: string | null;
   /**
    * The visitor's IP address scrambled and signed (bundle ADMIN-2, part f2), or null. The form
    * passes it on untouched; only the database reads it.
@@ -27,24 +31,35 @@ export interface Market {
   isOpen: boolean;
 }
 
+/** The answer when the function can't be reached: nothing is known. */
+export const unknownSignupCountry: SignupCountry = {
+  country: null,
+  token: null,
+  region: null,
+  regionToken: null,
+  ipToken: null,
+};
+
 /**
  * Asks our Pages Function for the country of this connection.
  *
- * @returns the country and token; both null when the function can't be reached (the country then
+ * @returns the country, the region and the tokens; all null when the function can't be reached (the country then
  *   counts as unknown, which the invited test still admits)
  */
 export async function fetchSignupCountry(): Promise<SignupCountry> {
   try {
     const response = await fetch('/api/signup-context', { cache: 'no-store' });
-    if (!response.ok) return { country: null, token: null, ipToken: null };
+    if (!response.ok) return unknownSignupCountry;
     const body = (await response.json()) as Partial<SignupCountry>;
     return {
       country: typeof body.country === 'string' ? body.country : null,
       token: typeof body.token === 'string' ? body.token : null,
+      region: typeof body.region === 'string' ? body.region : null,
+      regionToken: typeof body.regionToken === 'string' ? body.regionToken : null,
       ipToken: typeof body.ipToken === 'string' ? body.ipToken : null,
     };
   } catch {
-    return { country: null, token: null, ipToken: null };
+    return unknownSignupCountry;
   }
 }
 

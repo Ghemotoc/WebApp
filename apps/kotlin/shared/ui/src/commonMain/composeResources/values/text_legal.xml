@@ -59,6 +59,7 @@
     <string name="legal__country__agesHeading">Vârste pe țări</string>
     <string name="legal__country__agesIntro">Vârsta de înscriere și vârsta sub care un părinte sau tutore își dă întâi acordul, pe țări. O regiune cu lege proprie are rândul ei. Țările nelistate urmează regula cea mai strictă.</string>
     <string name="legal__country__defaultName">Orice altă țară</string>
+    <string name="legal__country__unknownRegion">provincie sau stat necunoscut</string>
     <string name="legal__country__never">Niciodată</string>
     <string name="legal__country__columns__place">Țara sau regiunea</string>
     <string name="legal__country__columns__join">Înscriere de la</string>

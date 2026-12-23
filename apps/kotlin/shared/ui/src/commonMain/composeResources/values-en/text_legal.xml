@@ -59,6 +59,7 @@
     <string name="legal__country__agesHeading">Ages by country</string>
     <string name="legal__country__agesIntro">The age to join and the age below which a parent or guardian agrees first, by country. A region with its own law has its own row. Countries not listed follow the strictest rule.</string>
     <string name="legal__country__defaultName">Any other country</string>
+    <string name="legal__country__unknownRegion">province or state not known</string>
     <string name="legal__country__never">Never</string>
     <string name="legal__country__columns__place">Country or region</string>
     <string name="legal__country__columns__join">Join from</string>

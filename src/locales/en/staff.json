@@ -675,7 +675,7 @@
         "pen_name": "A new pen name, or leave the field empty to remove it. The member may choose again at once.",
         "bio": "The bio the profile shows, at most 300 characters.",
         "avatar": "Removes the picture or drawn avatar. The profile shows the initials until the member picks a new one.",
-        "country": "The country the account belongs to. Its age rule must allow the member’s age.",
+        "country": "The country the account belongs to. In Canada and the United States, some provinces and states have ages of their own; while it isn’t known, the strictest ones apply. The rule must allow the member’s age.",
         "locale": "The language the app and emails use for the account. Only open languages are saved.",
         "birth_date": "Corrects the day and the month of the member’s date of birth. The year changes only through the age check, with proof. Staff never see the saved date; it stays in the audit log."
       },
@@ -709,6 +709,9 @@
         "not_a_past_day": "Type a day in the past.",
         "birth_year_fixed": "The year can’t change here. Only the age check changes it, with proof."
       },
+      "region": "Province or state",
+      "regionOther": "Another one, with the country’s usual ages",
+      "regionNotKnown": "province or state not known",
       "birthDateHidden": "Hidden: staff see the age group only",
       "birthDateNewValue": "Corrected date of birth"
     },

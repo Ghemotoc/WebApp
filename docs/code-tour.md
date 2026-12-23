@@ -437,29 +437,35 @@ SignUpPage → useSignUpMarket                         src/features/auth/
   │  GET /api/signup-context  (functions/api/signup-context.ts on Cloudflare;
   │                            server/pages-functions-plugin.ts locally, country from
   │                            LOCAL_FAKE_COUNTRY or a test's X-Fake-Country header)
-  │     server/signup-context.ts: request.cf.country → { country, token } (HMAC-SHA256,
+  │     server/signup-context.ts: request.cf.country → { country, token } and, for Canada and
+  │     the US only, request.cf.regionCode → { region, regionToken } (REGION-1) (HMAC-SHA256,
   │     SIGNUP_CONTEXT_SECRET, 10 minutes); the IP address is never read or kept
   │  every country may sign up (MARKETS-3, 30 Nov 2026); only its age rule can refuse
   ▼
-signUp() sends signup_context = token, and no typed country (AUD-2; Robert, 12 Dec 2026)
+signUp() sends signup_context = token and signup_region = regionToken, and no typed country
+  │  (AUD-2; Robert, 12 Dec 2026)
   ▼
 handle_new_auth_user() → verified_signup_country(token) with Vault's signup_context_secret
   → sign_up_market_outcome() (always ok in the invited test, Q6) → profiles.country_code
+  → sign_up_region(country, regionToken) → profiles.legal_region_code (REGION-1)
 ```
 
 Nobody is asked for the country and no member page shows it (AUD-2; Robert, 12 Dec 2026, 05:21 UTC; Terms of use 1.1): it comes from the connection at sign-up, and staff correct it on request (`admin_set_member_detail()`, ADMIN-EDIT). Hiding where you are with a VPN is the member's own risk under the Terms.
+
+The province or state (REGION-1, 22 Dec 2026) is read only for Canada and the US and never logged. `legal_region_code` keeps one of three things: a region with a rule of its own ("QC"), "ZZ" when the region couldn't be read (that country's strictest ages apply, from its "ZZ" row in `country_age_rules`), or '' when it was read and has no rule of its own. A region token that is missing, forged, older than 10 minutes or for another country counts as "couldn't read it". The token leaves the login's sign-up data at once. Staff correct it with the country in Member details (`MemberCountryField`; the value is "CA-QC", "CA-ZZ" or "CA"). Locally, set a region with a test's `X-Fake-Region` header. Tests: pgTAP `565`, `server/signup-context.test.ts`, `MemberCountryField.test.tsx`.
 
 ## The age rules by country (MARKETS-1)
 
 The ages that apply follow the law where a member lives (Robert, 6 Nov 2026; replaces Q20, "never asked"):
 
 ```
-country_age_rules (public read; 57 seeded rows, "ZZ" = any other country)
+country_age_rules (public read; 60 seeded rows; country "ZZ" = any other
+  │                 country, region "ZZ" = province or state not known, REGION-1)
   │  age_rule_for(country, region)   a region with its own law (Quebec) wins over its country
   │  age_rule_outcome(year, month, country, region) → ok | consent_needed | under_minimum | blocked
   ▼
-sign-up        no country field (AUD-2): the connection's country, from the signed token
-               → create_profile_from_sign_up(): profiles.country_code; too young there → no
+sign-up        no country field (AUD-2): the connection's country and region, from signed tokens
+               → create_profile_from_sign_up(): profiles.country_code, legal_region_code; too young there → no
                  account (S1-E2-22). The form mirrors the rule with the same country to refuse early
 the gate       account_state() step 6 → needs_country_consent(): below the place's consent age,
                a parent's yes (S1-E2-03), after any consent_grace_until

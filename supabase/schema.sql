@@ -8310,7 +8310,7 @@ COMMENT ON FUNCTION "public"."admin_mark_support_spam"("ticket_number" bigint, "
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_member_details"("target_user_id" "uuid") RETURNS TABLE("handle" "text", "pen_name" "text", "bio" "text", "country_code" "text", "locale" "text", "has_own_avatar" boolean)
+CREATE OR REPLACE FUNCTION "public"."admin_member_details"("target_user_id" "uuid") RETURNS TABLE("handle" "text", "pen_name" "text", "bio" "text", "country_code" "text", "legal_region_code" "text", "locale" "text", "has_own_avatar" boolean)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -8322,7 +8322,8 @@ begin
   end if;
   -- Step 2: the live account's details.
   return query
-    select profiles.handle, profiles.pen_name, profiles.bio, profiles.country_code, profiles.locale,
+    select profiles.handle, profiles.pen_name, profiles.bio, profiles.country_code,
+           profiles.legal_region_code, profiles.locale,
            (profiles.avatar_picture_id is not null or profiles.avatar_recipe is not null)
     from public.profiles
     where profiles.id = target_user_id and profiles.deleted_at is null;
@@ -8336,7 +8337,7 @@ $$;
 ALTER FUNCTION "public"."admin_member_details"("target_user_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") IS 'The account details staff may see and change, never the year of birth (ADMIN-EDIT).';
+COMMENT ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") IS 'The account details staff may see and change, never the year of birth (ADMIN-EDIT; the region since REGION-1).';
 
 
 
@@ -27603,6 +27604,7 @@ declare
   place jsonb := public.sign_up_country(sign_up_data);
   birth record;
   country text;
+  region text;
   chosen_handle text;
   outcome text;
   waits_for_market boolean := false;
@@ -27624,14 +27626,18 @@ begin
   -- isn't open yet; the country's own age rule still applies. Otherwise (MARKETS-2b) a closed or
   -- unknown market waits on the list while it is on.
   country := coalesce(place ->> 'country', public.verified_signup_country(sign_up_data ->> 'signup_context'));
+  -- REGION-1: the province or state of the connection, so a region's own ages apply (Quebec,
+  -- Florida); 'ZZ', the strictest ages of the country, when it can't be read there.
+  region := coalesce(nullif(place ->> 'region', ''),
+    public.sign_up_region(country, sign_up_data ->> 'signup_region'));
   if public.is_age_check_country_closed(country) then
     raise exception 'Sign-up refused by the market rules: age_check_country_closed.'
       using errcode = 'check_violation';
   end if;
-  outcome := public.sign_up_market_outcome_for_age(country, birth.age, place ->> 'region');
+  outcome := public.sign_up_market_outcome_for_age(country, birth.age, region);
   if outcome = 'market_closed' and public.invite_opens_closed_market(sign_up_data ->> 'invite_code') then
     invite_skips_market := true;
-    outcome := public.closed_market_age_outcome_for_age(country, birth.age, place ->> 'region');
+    outcome := public.closed_market_age_outcome_for_age(country, birth.age, region);
   end if;
   if outcome = 'market_closed' and public.is_feature_enabled('waitlist') then
     waits_for_market := true;
@@ -27654,7 +27660,7 @@ begin
     -- MARKETS-2a: any open interface language (sv, da, nb once staff open them), else Romanian.
     case when public.is_open_interface_language(chosen_locale) then chosen_locale else 'ro' end,
     country,
-    place ->> 'region',
+    region,
     case when place ->> 'country' is not null then now() end,
     chosen_handle
   );
@@ -27687,6 +27693,12 @@ begin
   -- Step 7: the scrambled IP, and a moderator's case if it matches an account banned in the
   -- last 30 days (part f2). Never a refusal: schools share addresses, so a person decides.
   perform public.record_sign_up_ips(new_user_id, sign_up_data ->> 'signup_ip');
+
+  -- Step 8: the region token leaves the login's sign-up data (GDPR art. 5(1)(c)): a province or
+  -- state without its own ages is never kept (REGION-1). auth_users_drop_sign_up_sketch cleans
+  -- the copy Supabase Auth writes back.
+  update auth.users set raw_user_meta_data = users.raw_user_meta_data - 'signup_region'
+  where users.id = new_user_id and users.raw_user_meta_data ? 'signup_region';
 end;
 $$;
 
@@ -27956,6 +27968,7 @@ CREATE OR REPLACE FUNCTION "public"."current_member_detail"("profile_row" "publi
     when 'pen_name' then profile_row.pen_name
     when 'bio' then profile_row.bio
     when 'country' then profile_row.country_code
+      || case when profile_row.legal_region_code = '' then '' else '-' || profile_row.legal_region_code end
     when 'locale' then profile_row.locale
     when 'avatar' then case when profile_row.avatar_picture_id is not null then 'picture'
                             when profile_row.avatar_recipe is not null then 'drawn' end
@@ -29714,8 +29727,8 @@ CREATE OR REPLACE FUNCTION "public"."drop_sign_up_sketch"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 begin
-  if new.raw_user_meta_data ? 'sketch' then
-    new.raw_user_meta_data := new.raw_user_meta_data - 'sketch';
+  if new.raw_user_meta_data ?| array['sketch', 'signup_region'] then
+    new.raw_user_meta_data := new.raw_user_meta_data - array['sketch', 'signup_region'];
   end if;
   return new;
 end;
@@ -29725,7 +29738,7 @@ $$;
 ALTER FUNCTION "public"."drop_sign_up_sketch"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1).';
+COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch and the region token out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1, REGION-1).';
 
 
 
@@ -30466,6 +30479,7 @@ begin
   set deleted_at = coalesce(profiles.deleted_at, now()), birth_date = null, birth_year = null, birth_month = null,
       age_checked_at = null, age_check_method = null, pen_name = null, pen_name_changed_at = null,
       bio = '', headline = '', website_url = null, birthday_month = null, region_code = null, country_code = null,
+      legal_region_code = '',
       shows_online_status = false, last_active_at = null, marketing_email_opt_in = false,
       teacher_badge_since = null, messages_from = null, profile_visible_to = null
   where profiles.id = target_user_id;
@@ -41325,24 +41339,29 @@ COMMENT ON FUNCTION "public"."member_country_codes"() IS 'Internal: every countr
 CREATE OR REPLACE FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
 declare
-  place jsonb := public.sign_up_country(jsonb_build_object('country', candidate, 'legal_region', ''));
+  typed_region text := split_part(candidate, '-', 2);
+  place jsonb := public.sign_up_country(
+    jsonb_build_object('country', split_part(candidate, '-', 1), 'legal_region', typed_region));
   profile_row public.profiles;
 begin
-  -- Step 1: a real code.
-  if place ->> 'country' is null then
+  -- Step 1: a real country code, and a region only when it has a rule of its own.
+  if place ->> 'country' is null or candidate !~ '^[A-Z]{2}(-[A-Z0-9]{1,3})?$'
+    or place ->> 'region' is distinct from typed_region then
     return 'unknown_country';
   end if;
-  -- Step 2: the country's age rule for this member (S1-E2-10).
+  -- Step 2: the age rule of that place for this member (S1-E2-10).
   select * into profile_row from public.profiles where profiles.id = target_user_id;
-  if public.age_rule_outcome(profile_row.birth_year, profile_row.birth_month,
+  if public.age_rule_outcome_for_age(
+       public.person_age(profile_row.birth_date, profile_row.birth_year, profile_row.birth_month,
+         (now() at time zone 'Europe/Bucharest')::date),
        place ->> 'country', place ->> 'region') in ('blocked', 'under_minimum') then
     return 'under_country_age';
   end if;
   return null;
 end;
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") OWNER TO "postgres";
@@ -62467,6 +62486,30 @@ COMMENT ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  region text := coalesce(public.verified_signup_region(region_token, country_code), 'ZZ');
+begin
+  -- Only a region with a rule of its own is kept, the "not known" one included.
+  if exists (select 1 from public.country_age_rules as rules
+             where rules.country_code = sign_up_region.country_code and rules.region_code = region) then
+    return region;
+  end if;
+  return '';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") IS 'Internal: the region a new account keeps: one with its own age rule, ZZ (strictest) when it can''t be read, else empty (REGION-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."sign_up_rule_of"("message" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -72255,6 +72298,48 @@ COMMENT ON FUNCTION "public"."verified_signup_ips"("token" "text") IS 'Internal:
 
 
 
+CREATE OR REPLACE FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  parts text[] := string_to_array(coalesce(token, ''), '.');
+  secret text;
+  issued_at bigint;
+  now_seconds bigint := extract(epoch from now())::bigint;
+begin
+  -- Step 1: the shape: version, country, region, time in seconds, 64-character signature.
+  if array_length(parts, 1) is distinct from 5 or parts[1] <> 'r1'
+    or parts[2] is distinct from verified_signup_region.country_code
+    or parts[3] !~ '^[A-Z0-9]{1,3}$' or parts[3] = 'ZZ'
+    or parts[4] !~ '^\d{1,12}$' or parts[5] !~ '^[0-9a-f]{64}$' then
+    return null;
+  end if;
+  -- Step 2: at most 10 minutes old, like the country token (S1-E2-10).
+  issued_at := parts[4]::bigint;
+  if issued_at < now_seconds - 600 or issued_at > now_seconds + 60 then
+    return null;
+  end if;
+  -- Step 3: the signature, with the secret from Vault; without the secret nothing is trusted.
+  select decrypted_secret into secret from vault.decrypted_secrets where name = 'signup_context_secret';
+  if secret is null or secret = '' then
+    return null;
+  end if;
+  if encode(extensions.hmac(array_to_string(parts[1:4], '.'), secret, 'sha256'), 'hex') <> parts[5] then
+    return null;
+  end if;
+  return parts[3];
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") IS 'Internal: the province or state in a genuine region token at most 10 minutes old, for that country, else null (REGION-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."verify_certificate"("code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -73679,9 +73764,10 @@ begin
   elsif detail_name = 'avatar' then
     update public.profiles set avatar_picture_id = null, avatar_recipe = null where profiles.id = target_user_id;
   elsif detail_name = 'country' then
-    -- A consent the old country didn't ask for starts the 14 days' grace (S1-E2-10, as set_my_country()).
+    -- A consent the old place didn't ask for starts the 14 days' grace (S1-E2-10, as set_my_country()).
     needed_before := coalesce(public.needs_country_consent(target_user_id), false);
-    update public.profiles set country_code = new_value, legal_region_code = '', country_chosen_at = now()
+    update public.profiles set country_code = split_part(new_value, '-', 1),
+      legal_region_code = split_part(new_value, '-', 2), country_chosen_at = now()
       where profiles.id = target_user_id;
     if public.needs_country_consent(target_user_id) and not needed_before then
       update public.profiles set consent_grace_until = now() + interval '14 days' where profiles.id = target_user_id;
@@ -97030,6 +97116,10 @@ GRANT ALL ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."sign_up_rule_of"("message" "text") FROM PUBLIC;
 
 
@@ -98318,6 +98408,10 @@ REVOKE ALL ON FUNCTION "public"."verified_signup_country"("token" "text") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."verified_signup_ips"("token" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") FROM PUBLIC;
 
 
 

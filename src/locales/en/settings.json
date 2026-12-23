@@ -281,6 +281,7 @@
       "actions": "Actions"
     },
     "defaultName": "Any other country",
+    "unknownRegion": "province or state not known",
     "never": "Never",
     "checkAgain": "Check again",
     "confidences": {

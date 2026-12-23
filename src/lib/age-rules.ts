@@ -17,6 +17,12 @@
 /** The code of the default rule, used for any country without its own row. */
 export const defaultRuleCountry = 'ZZ';
 
+/**
+ * The region code of "province or state not known" (REGION-1): Canada and the US have a rule under
+ * it with their strictest ages; elsewhere there is none, so the country's own rule applies.
+ */
+export const unknownRegion = 'ZZ';
+
 /** One country's (or region's) ages, as the database stores them. */
 export interface AgeRule {
   id: string;
@@ -113,11 +119,16 @@ export function ruleNeedsReview(rule: AgeRule, today: Date = new Date()): boolea
  *
  * @param rule - the rule
  * @param language - the reader's language
- * @param defaultName - the words for the default rule ("Any other country")
+ * @param names - the words for the default rule ("Any other country") and for a region that isn't
+ *   known ("province or state not known")
  * @returns the name
  */
-export function placeName(rule: AgeRule, language: string, defaultName: string): string {
-  if (rule.countryCode === defaultRuleCountry) return defaultName;
+export function placeName(
+  rule: AgeRule,
+  language: string,
+  names: { anyOtherCountry: string; unknownRegion: string },
+): string {
+  if (rule.countryCode === defaultRuleCountry) return names.anyOtherCountry;
   let country = rule.name;
   try {
     // The browser's own name in the reader's language, else the name staff typed.
@@ -126,5 +137,6 @@ export function placeName(rule: AgeRule, language: string, defaultName: string):
   } catch {
     // An unknown code keeps the typed name.
   }
+  if (rule.regionCode === unknownRegion) return `${country}: ${names.unknownRegion}`;
   return rule.regionCode === '' ? country : `${country}: ${rule.regionName || rule.regionCode}`;
 }

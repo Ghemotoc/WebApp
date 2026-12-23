@@ -74,6 +74,7 @@
     "agesHeading": "Ages by country",
     "agesIntro": "The age to join and the age below which a parent or guardian agrees first, by country. A region with its own law has its own row. Countries not listed follow the strictest rule.",
     "defaultName": "Any other country",
+    "unknownRegion": "province or state not known",
     "never": "Never",
     "columns": {
       "place": "Country or region",
