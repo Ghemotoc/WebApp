@@ -46,18 +46,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
-import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -65,10 +67,15 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.RouteScreen
 import tech.ghemotoc.ui.navigation.TabRoot
 import tech.ghemotoc.ui.navigation.TopLevelDestination
+import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The gap at the end and the foot of the page's panel beside the side menu (the tablet boards). */
 private val PanelGap = 16.dp
+
+/** The room above the first tab in the side menu. */
+private val MenuTop = 16.dp
 
 /**
  * The whole Android app: the tabs plus the screen of the open one.
@@ -137,14 +144,41 @@ private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevel
                 selected = destination == openTab,
                 onClick = { onTabTapped(destination) },
                 icon = { TabIcon(destination) },
-                // One line, as Material 3 asks: with very large text a long name ("Bibliotecă")
-                // ends in "…" instead of pushing the bar taller. TalkBack still reads the whole
-                // name, because the item takes its accessible name from the full text.
-                label = { Text(tabLabel(destination), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                colors = NavigationBarItemDefaults.colors(selectedTextColor = MaterialTheme.colorScheme.onSurface),
+                label = { TabName(destination) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = openTabIcon(),
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    indicatorColor = openTabMark(),
+                ),
             )
         }
     }
+}
+
+/**
+ * A tab's name on one line, as Material 3 asks: with very large text a long name ("Bibliotecă")
+ * ends in "…" instead of pushing the bar taller. TalkBack still reads the whole name, because the
+ * item takes its accessible name from the full text.
+ */
+@Composable
+private fun TabName(destination: TopLevelDestination) =
+    Text(tabLabel(destination), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+
+/**
+ * The colour behind the open tab's icon: pink by day, violet at night (the boards' tab bar).
+ * Material's own choice is the lilac of the bar itself, which marks nothing.
+ */
+@Composable
+private fun openTabMark(): Color {
+    val colors = GhemotocTokens.colors
+    return if (colors === GhemotocNightColors) colors.chipOn else colors.cardPink
+}
+
+/** The open tab's icon, readable on [openTabMark]. */
+@Composable
+private fun openTabIcon(): Color {
+    val colors = GhemotocTokens.colors
+    return if (colors === GhemotocNightColors) colors.chipOnText else colors.heading
 }
 
 /** The page's rounded panel beside the side menu; on a phone the page fills the screen. */
@@ -162,7 +196,7 @@ private fun Modifier.panel(isBesideMenu: Boolean): Modifier =
 private fun SideMenu(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestination) -> Unit) {
     // The Scaffold has already kept everything clear of the system bars.
     NavigationRail(
-        modifier = Modifier.fillMaxHeight().verticalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = MenuTop),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         windowInsets = WindowInsets(0, 0, 0, 0),
     ) {
@@ -171,8 +205,12 @@ private fun SideMenu(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestin
                 selected = destination == openTab,
                 onClick = { onTabTapped(destination) },
                 icon = { TabIcon(destination) },
-                label = { Text(tabLabel(destination), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                colors = NavigationRailItemDefaults.colors(selectedTextColor = MaterialTheme.colorScheme.onSurface),
+                label = { TabName(destination) },
+                colors = NavigationRailItemDefaults.colors(
+                    selectedIconColor = openTabIcon(),
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    indicatorColor = openTabMark(),
+                ),
             )
         }
     }

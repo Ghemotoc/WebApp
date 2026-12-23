@@ -131,7 +131,7 @@ private fun ReportMoves(list: LazyListState, text: ReaderText, onMoved: (Double)
     }
 }
 
-/** The title, the parts and the end, drawn as they come into view. A tap hides or shows the bars. */
+/** The credit line, the parts and the end, drawn as they come into view. A tap hides or shows the bars. */
 @Composable
 private fun ChapterList(
     content: ReaderContent.Chapter,
@@ -152,7 +152,7 @@ private fun ChapterList(
     ) {
         item(key = "head") {
             TextWidth(look.column) {
-                HeadItems(content, look, isOfferOpen) { percent ->
+                HeadItems(content, isOfferOpen) { percent ->
                     isOfferOpen = false
                     val above = (list.layoutInfo.viewportSize.height * PLACE_FROM_TOP).roundToInt()
                     scope.launch { list.scrollToItem(text.length.partAt(percent) + ITEMS_ABOVE, -above) }
@@ -171,12 +171,12 @@ private fun LazyListScope.textItems(text: ReaderText, look: TextLook) {
     }
 }
 
-/** The title and, where there is one, the context note and the offer to go back to a saved place. */
+/** The credit line and, where there is one, the context note and the offer to go back to a saved place. */
 @Composable
-private fun HeadItems(content: ReaderContent.Chapter, look: TextLook, isOfferOpen: Boolean, onGo: (Double) -> Unit) {
+private fun HeadItems(content: ReaderContent.Chapter, isOfferOpen: Boolean, onGo: (Double) -> Unit) {
     val chapter = content.answer
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        ChapterHead(chapter, look)
+        ChapterCredit(chapter)
         if (chapter.story.historicalDocument != null) HistoricalNote(isFirstChapter = chapter.previousCode == null)
         val saved = content.savedPercent
         if (saved != null && isOfferOpen) SavedPlaceOffer(saved, chapter.isAPoem) { onGo(saved) }
