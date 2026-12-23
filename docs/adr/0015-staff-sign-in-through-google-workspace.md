@@ -19,6 +19,9 @@
 - **The admin shell explains it.** `my_staff_sign_in()` tells the shell when a staff member has to sign in with Google and whether the account is linked yet. The page `StaffWorkspaceSignIn` then offers one "Continue with Google" button: it connects the account first (the Settings › Ways to log in flow), then signs in with it. The domain is only ever told to someone who holds a staff role.
 - **Where the domain lives.** In the Vault secret `staff_email_domain`, read by `staff_email_domain()`. It is never written in code or SQL (CLAUDE.md, "Names and domains are settings"). Spaces, capitals and a leading "@" are forgiven.
 
+- **One login only (S1-E2-25, 23 Dec 2026).** A staff account has one outside login, the company Google login. The database refuses any other (`guard_identity_link()`), disconnecting one signs the account out everywhere (`end_sessions_after_disconnect()`), and the switch `staff_company_login_only` applies the same rule to the staff area. The switch starts off: Robert turns it on after the check in the runbook.
+- **An ended session ends staff powers at once (S1-E2-25).** `staff_session_is_current()` needs the session to exist in `auth.sessions`, so signing someone out works right away, not when their token runs out.
+
 ## Why
 - The architecture asks for a staff session from the company's Google Workspace only (1.8.1, 1.8.3, 1.9), and the minors' launch gate needs it before the first under-18 joins (1.7.8).
 - A secret instead of a setting row: the staff domain isn't sensitive, but a row in `settings` is editable from Staff › Settings, and a slip there would lock every staff member out of the screen that fixes it. The Vault is only reachable from the SQL editor, by an owner.

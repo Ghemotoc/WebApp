@@ -3481,6 +3481,11 @@ begin
   if exists (select 1 from public.staff_roles where staff_roles.user_id = target_user_id) then
     raise exception 'A staff account can''t be sanctioned; remove its role first.' using errcode = 'check_violation';
   end if;
+  -- A custom role or a staff address with no role: only the owner (S1-E2-25).
+  if public.is_any_staff_account(target_user_id) and not public.is_staff('owner') then
+    raise exception 'Only the owner can act on a staff account.'
+      using errcode = 'insufficient_privilege', hint = 'staff_account';
+  end if;
   if btrim(coalesce(note_text, '')) = '' then
     raise exception 'Write a note with the sanction.' using errcode = 'check_violation';
   end if;
@@ -16084,6 +16089,24 @@ ALTER FUNCTION "public"."age_proof_delete_by"("sent_at" timestamp with time zone
 
 
 COMMENT ON FUNCTION "public"."age_proof_delete_by"("sent_at" timestamp with time zone) IS 'Internal: the latest day a proof-of-age file sent at a moment is deleted (DIDIT-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_proof_open_allowed"("file_name" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.staff_may('users', 'act') and exists (
+    select 1 from public.age_proof_files
+    where age_proof_files.object_name = file_name
+      and public.staff_opened_recently('sensitive_read.age_proof_opened', 'age_proof_files', age_proof_files.id));
+$$;
+
+
+ALTER FUNCTION "public"."age_proof_open_allowed"("file_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_proof_open_allowed"("file_name" "text") IS 'True for staff who logged opening this proof of age in the last five minutes (S1-E2-25).';
 
 
 
@@ -30701,6 +30724,27 @@ COMMENT ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") IS 'Lo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."end_sessions_after_disconnect"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- An email or phone login is not an outside login: a password change has its own rules.
+  if old.provider not in ('email', 'phone') and public.is_any_staff_account(old.user_id) then
+    perform public.sign_out_everywhere(old.user_id);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."end_sessions_after_disconnect"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."end_sessions_after_disconnect"() IS 'Trigger on auth.identities: a staff account that disconnects an outside login is signed out everywhere (S1-E2-25).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -34527,12 +34571,19 @@ CREATE OR REPLACE FUNCTION "public"."guard_identity_link"() RETURNS "trigger"
     AS $$
 declare
   used_request uuid;
+  domain text := public.staff_email_domain();
 begin
   -- Step 1: a brand-new account, or a password or passkey identity: nothing to guard.
   if not public.is_social_provider(new.provider) or not public.account_set_up_before_now(new.user_id) then
     return new;
   end if;
-  -- Step 2: a request from Settings is used up when there is one, as before.
+  -- Step 2: once the staff domain is set, a staff account takes only the company login.
+  if domain is not null and public.is_any_staff_account(new.user_id)
+     and not public.is_workspace_login(new.provider, new.identity_data, domain) then
+    raise exception 'staff_login_only: a staff account uses only the company Google login.'
+      using errcode = 'check_violation';
+  end if;
+  -- Step 3: a request from Settings is used up when there is one, as before.
   delete from public.identity_link_requests
   where identity_link_requests.user_id = new.user_id
     and identity_link_requests.provider = new.provider
@@ -34541,7 +34592,7 @@ begin
   if used_request is not null then
     return new;
   end if;
-  -- Step 3: no request: the same verified email joins on its own (Robert, 12 Dec 2026).
+  -- Step 4: no request: the same verified email joins on its own (Robert, 12 Dec 2026).
   if public.provider_email_verified_for_link(new.provider, new.user_id, new.identity_data) then
     return new;
   end if;
@@ -34554,7 +34605,7 @@ $$;
 ALTER FUNCTION "public"."guard_identity_link"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."guard_identity_link"() IS 'Trigger on auth.identities: a provider joins an existing account when asked for from Settings, or when it verified the same confirmed email (S1-E2-09, SOCIAL-3).';
+COMMENT ON FUNCTION "public"."guard_identity_link"() IS 'Trigger on auth.identities: a provider joins an existing account when asked for from Settings, or when it verified the same confirmed email; a staff account takes only the company login (S1-E2-09, SOCIAL-3, S1-E2-25).';
 
 
 
@@ -34777,6 +34828,26 @@ COMMENT ON FUNCTION "public"."has_invisible_characters"("name" "text") IS 'True 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."has_other_outside_login"("account_id" "uuid", "domain" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from auth.identities
+    where identities.user_id = account_id
+      and identities.provider not in ('email', 'phone')
+      and not public.is_workspace_login(identities.provider, identities.identity_data, domain)
+  );
+$$;
+
+
+ALTER FUNCTION "public"."has_other_outside_login"("account_id" "uuid", "domain" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."has_other_outside_login"("account_id" "uuid", "domain" "text") IS 'Internal: true when an account has an outside login other than the company one (S1-E2-25).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -34881,14 +34952,9 @@ CREATE OR REPLACE FUNCTION "public"."has_workspace_account"("account_id" "uuid",
     SET "search_path" TO ''
     AS $$
   select exists (
-    select 1
-    from auth.identities
+    select 1 from auth.identities
     where identities.user_id = account_id
-      and identities.provider = 'google'
-      and lower(coalesce(identities.identity_data ->> 'hd',
-                         identities.identity_data -> 'custom_claims' ->> 'hd', '')) = domain
-      and right(lower(coalesce(identities.identity_data ->> 'email', '')), length(domain) + 1) = '@' || domain
-      and coalesce(identities.identity_data ->> 'email_verified', 'false') = 'true'
+      and public.is_workspace_login(identities.provider, identities.identity_data, domain)
   );
 $$;
 
@@ -35675,6 +35741,27 @@ COMMENT ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_any_staff_account"("account_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.staff_roles where staff_roles.user_id = account_id)
+    or exists (
+      select 1 from public.staff_custom_role_holders as holders
+      join public.staff_custom_roles as custom_roles
+        on custom_roles.id = holders.custom_role_id and custom_roles.deleted_at is null
+      where holders.user_id = account_id)
+    or public.is_staff_domain_account(account_id);
+$$;
+
+
+ALTER FUNCTION "public"."is_any_staff_account"("account_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_any_staff_account"("account_id" "uuid") IS 'Internal: true for an account with a staff role, a custom role or an address on the staff domain (S1-E2-25).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -36041,11 +36128,7 @@ CREATE OR REPLACE FUNCTION "public"."is_staff_session"() RETURNS boolean
     SET "search_path" TO ''
     AS $$
   select public.is_staff()
-    and coalesce(
-      public.staff_session_started_at()
-        > now() - make_interval(hours => coalesce(public.setting_value('staff_session_hours'), '12')::text::integer),
-      true
-    )
+    and public.staff_session_is_current()
     and public.workspace_sign_in_holds();
 $$;
 
@@ -36053,7 +36136,7 @@ $$;
 ALTER FUNCTION "public"."is_staff_session"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_staff_session"() IS 'True when the session may use staff powers: a staff role, a session younger than staff_session_hours (S1-E11-01) and, once the Vault secret staff_email_domain is set, a Google Workspace sign-in on that domain (S1-E2-07b). Every staff rule reaches it through staff_may().';
+COMMENT ON FUNCTION "public"."is_staff_session"() IS 'True when the session may use staff powers: a staff role, a session that is still open and younger than staff_session_hours (S1-E11-01, S1-E2-25) and, once the Vault secret staff_email_domain is set, a Google Workspace sign-in on that domain (S1-E2-07b). Every staff rule reaches it through staff_may().';
 
 
 
@@ -36124,6 +36207,26 @@ ALTER FUNCTION "public"."is_under_18_or_unknown"("person_id" "uuid") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."is_under_18_or_unknown"("person_id" "uuid") IS 'Internal: true unless the person is 18 or over by year of birth and age check (IDEAS-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_workspace_login"("provider_name" "text", "login_data" "jsonb", "domain" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    provider_name = 'google'
+    and lower(coalesce(login_data ->> 'hd', login_data -> 'custom_claims' ->> 'hd', '')) = domain
+    and right(lower(coalesce(login_data ->> 'email', '')), length(domain) + 1) = '@' || domain
+    and coalesce(login_data ->> 'email_verified', 'false') = 'true',
+    false);
+$$;
+
+
+ALTER FUNCTION "public"."is_workspace_login"("provider_name" "text", "login_data" "jsonb", "domain" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_workspace_login"("provider_name" "text", "login_data" "jsonb", "domain" "text") IS 'Internal: true for a Google Workspace login on the staff domain (S1-E2-25).';
 
 
 
@@ -44436,21 +44539,16 @@ CREATE OR REPLACE FUNCTION "public"."my_staff_session_ended"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- The same three tests as is_staff_session(), with the time test turned round.
   select public.is_staff()
     and public.workspace_sign_in_holds()
-    and coalesce(
-      public.staff_session_started_at()
-        <= now() - make_interval(hours => coalesce(public.setting_value('staff_session_hours'), '12')::text::integer),
-      false
-    );
+    and not public.staff_session_is_current();
 $$;
 
 
 ALTER FUNCTION "public"."my_staff_session_ended"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_staff_session_ended"() IS 'For the admin shell: true when the caller holds a staff role but their staff session is older than staff_session_hours, so the page can ask them to sign in again (DASH-1).';
+COMMENT ON FUNCTION "public"."my_staff_session_ended"() IS 'For the admin shell: true when the caller holds a staff role but their session was ended or is older than staff_session_hours, so the page can ask them to sign in again (DASH-1, S1-E2-25).';
 
 
 
@@ -54991,6 +55089,10 @@ begin
     raise exception 'Use Settings for your own account.'
       using errcode = 'insufficient_privilege', hint = 'own_account';
   end if;
+  if public.is_any_staff_account(target_user_id) and not public.is_staff('owner') then
+    raise exception 'Only the owner can act on a staff account.'
+      using errcode = 'insufficient_privilege', hint = 'staff_account';
+  end if;
   if btrim(coalesce(reason_given, '')) = '' then
     raise exception 'Write a reason. It goes to the audit log.'
       using errcode = 'check_violation', hint = 'reason_missing';
@@ -65374,6 +65476,27 @@ COMMENT ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."staff_opened_recently"("opening" "text", "item_type" "text", "item_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.audit_log
+    where audit_log.target_type = item_type
+      and audit_log.target_id = item_id::text
+      and audit_log.action = opening
+      and audit_log.user_id = (select auth.uid())
+      and audit_log.created_at > now() - interval '5 minutes');
+$$;
+
+
+ALTER FUNCTION "public"."staff_opened_recently"("opening" "text", "item_type" "text", "item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_opened_recently"("opening" "text", "item_type" "text", "item_id" "uuid") IS 'Internal: true when the caller logged opening this item in the last five minutes (S1-E2-25).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -65552,6 +65675,25 @@ ALTER FUNCTION "public"."staff_search_records_of"("wanted" "text") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."staff_search_records_of"("wanted" "text") IS 'Internal: the cases, stories, tickets, data requests and appeals groups of admin_staff_search() (S1-E11-43).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_session_is_current"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select (select auth.jwt() ->> 'session_id') is null
+    or coalesce(
+      public.staff_session_started_at()
+        > now() - make_interval(hours => coalesce(public.setting_value('staff_session_hours'), '12')::text::integer),
+      false);
+$$;
+
+
+ALTER FUNCTION "public"."staff_session_is_current"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_session_is_current"() IS 'Internal: true while the caller''s session exists and is younger than staff_session_hours (S1-E2-25).';
 
 
 
@@ -71085,6 +71227,24 @@ COMMENT ON FUNCTION "public"."teacher_check_is_signed"("payload" "text", "signat
 
 
 
+CREATE OR REPLACE FUNCTION "public"."teacher_proof_open_allowed"("file_name" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.staff_may('schools', 'act') and exists (
+    select 1 from public.teacher_checks
+    where teacher_checks.proof_path = file_name
+      and public.staff_opened_recently('sensitive_read.teacher_proof_opened', 'teacher_checks', teacher_checks.id));
+$$;
+
+
+ALTER FUNCTION "public"."teacher_proof_open_allowed"("file_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."teacher_proof_open_allowed"("file_name" "text") IS 'True for staff who logged opening this Teacher badge proof in the last five minutes (S1-E2-25).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."teacher_proof_upload_allowed"("object_name" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -73588,8 +73748,14 @@ begin
   if not coalesce(auth.jwt() -> 'amr', '[]'::jsonb) @> '[{"method": "oauth"}]'::jsonb then
     return false;
   end if;
-  -- Step 3: and the account must be linked to a Workspace account of the staff domain.
-  return public.has_workspace_account((select auth.uid()), domain);
+  -- Step 3: the account must be linked to a Workspace account of the staff domain.
+  if not public.has_workspace_account((select auth.uid()), domain) then
+    return false;
+  end if;
+  -- Step 4: a staff account has one outside login, the company Google login (S1-E2-25; off until
+  -- Robert switches it on).
+  return not public.is_feature_enabled('staff_company_login_only')
+    or not public.has_other_outside_login((select auth.uid()), domain);
 end;
 $$;
 
@@ -91626,6 +91792,11 @@ REVOKE ALL ON FUNCTION "public"."age_proof_delete_by"("sent_at" timestamp with t
 
 
 
+REVOKE ALL ON FUNCTION "public"."age_proof_open_allowed"("file_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."age_proof_open_allowed"("file_name" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."age_proof_upload_allowed"("object_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."age_proof_upload_allowed"("object_name" "text") TO "authenticated";
 
@@ -93577,6 +93748,10 @@ GRANT ALL ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") TO "
 
 
 
+REVOKE ALL ON FUNCTION "public"."end_sessions_after_disconnect"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") FROM PUBLIC;
 
 
@@ -94063,6 +94238,10 @@ REVOKE ALL ON FUNCTION "public"."has_html_tag"("body" "text") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."has_other_outside_login"("account_id" "uuid", "domain" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -94196,6 +94375,10 @@ GRANT ALL ON FUNCTION "public"."is_age_check_country_closed"("country_code" "tex
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_any_staff_account"("account_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") TO "authenticated";
 
@@ -94298,6 +94481,10 @@ GRANT ALL ON FUNCTION "public"."is_story_restricted"("target_story_id" "uuid") T
 
 
 REVOKE ALL ON FUNCTION "public"."is_under_18_or_unknown"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_workspace_login"("provider_name" "text", "login_data" "jsonb", "domain" "text") FROM PUBLIC;
 
 
 
@@ -94895,7 +95082,6 @@ GRANT ALL ON FUNCTION "public"."log_calls"("entries" "jsonb") TO "authenticated"
 
 
 REVOKE ALL ON FUNCTION "public"."log_sensitive_read"("read_kind" "text", "target_table" "text", "target_row_id" "text", "affected_user_id" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."log_sensitive_read"("read_kind" "text", "target_table" "text", "target_row_id" "text", "affected_user_id" "uuid") TO "authenticated";
 
 
 
@@ -94904,7 +95090,6 @@ REVOKE ALL ON FUNCTION "public"."log_space_action"("target" "public"."spaces", "
 
 
 REVOKE ALL ON FUNCTION "public"."log_staff_action"("action_taken" "text", "target_table" "text", "target_row_id" "text", "affected_user_id" "uuid", "reason_given" "text", "values_before" "jsonb", "values_after" "jsonb") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."log_staff_action"("action_taken" "text", "target_table" "text", "target_row_id" "text", "affected_user_id" "uuid", "reason_given" "text", "values_before" "jsonb", "values_after" "jsonb") TO "authenticated";
 
 
 
@@ -98239,6 +98424,10 @@ GRANT ALL ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access"
 
 
 
+REVOKE ALL ON FUNCTION "public"."staff_opened_recently"("opening" "text", "item_type" "text", "item_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) FROM PUBLIC;
 
 
@@ -98248,6 +98437,10 @@ REVOKE ALL ON FUNCTION "public"."staff_search_accounts_of"("wanted" "text") FROM
 
 
 REVOKE ALL ON FUNCTION "public"."staff_search_records_of"("wanted" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_session_is_current"() FROM PUBLIC;
 
 
 
@@ -99001,6 +99194,11 @@ REVOKE ALL ON FUNCTION "public"."teacher_check_can_ask"("person" "public"."profi
 
 
 REVOKE ALL ON FUNCTION "public"."teacher_check_is_signed"("payload" "text", "signature" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."teacher_proof_open_allowed"("file_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."teacher_proof_open_allowed"("file_name" "text") TO "authenticated";
 
 
 

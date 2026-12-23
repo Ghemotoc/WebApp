@@ -585,6 +585,7 @@
     "failures": {
       "not_allowed": "Acest rol nu poate face asta.",
       "own_account": "Folosește Setările pentru propriul cont.",
+      "staff_account": "Doar proprietarul poate face asta pe un cont de echipă.",
       "reason_missing": "Scrie întâi un motiv. Intră în jurnalul de audit.",
       "no_such_account": "Nu există un astfel de cont. Caută din nou.",
       "no_pen_name": "Contul nu are pseudonim.",
@@ -693,6 +694,7 @@
       "failures": {
         "not_allowed": "Acest rol nu poate schimba datele membrilor.",
         "own_account": "Folosește Setările pentru contul tău.",
+        "staff_account": "Doar proprietarul poate face asta pe un cont de echipă.",
         "reason_missing": "Scrie întâi un motiv. Ajunge în jurnalul de audit.",
         "no_such_account": "Contul nu există. Caută din nou.",
         "unchanged": "Contul are deja această valoare.",

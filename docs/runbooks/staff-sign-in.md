@@ -38,6 +38,25 @@ New staff from now on: connect their work Google account first; Staff › Roles 
 - After "Continue with Google" with the work account, the staff menu is back.
 - The database test `supabase/tests/database/291-staff-workspace-sign-in.test.sql` proves each rule locally.
 
+## Only the company login (S1-E2-25)
+A staff account has one outside login, the company Google login. The switch `staff_company_login_only` applies this to the staff area. Before switching it on, check in the SQL editor:
+
+```sql
+select count(*) as staff_accounts_with_another_login
+from public.profiles p
+where public.is_any_staff_account(p.id)
+  and public.has_other_outside_login(p.id, public.staff_email_domain());
+```
+
+- **0:** open Staff › Settings, switch on `staff_company_login_only`, then reload `/staff`. It must open as before.
+- **More than 0:** each of these people opens Settings › Ways to log in and disconnects everything except the company Google login. Disconnecting a login signs the account out everywhere, so they sign in again. Then check again.
+
+If the staff area closes for someone, switch it off in the SQL editor:
+
+```sql
+update public.feature_flags set is_enabled = false where key = 'staff_company_login_only';
+```
+
 ## Recovery: nobody can get in
 Delete the secret in the SQL editor. Staff powers go back to the normal log-in at once:
 

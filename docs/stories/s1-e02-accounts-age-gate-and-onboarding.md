@@ -268,6 +268,19 @@ As someone who hears about the app before it opens to everyone, I want to sign u
   - Given a staff account, then it is never shown as waiting.
   - Given an account is deleted, then its place is deleted too, and Download my data includes it.
 
+##### S1-E2-25 Stricter checks on staff access and the staff log
+
+As Robert, I want staff powers to follow the company sign-in and every opened document to be in the staff log first so that I can trust both.
+
+- **Priority:** Must · **Size:** M · **Depends on:** S1-E2-07b, S1-E2-07c, S1-E11-01
+- **Added:** 23 Dec 2026 (build name STAFF-RULES-1).
+- **Acceptance criteria:**
+  - Given a staff account, when it signs in without the company Google login, then the staff pages stay closed.
+  - Given a staff member who opens a private document, when the file opens, then the staff log already holds that step.
+  - Given a staff account, when someone other than the owner tries to change it, sign it out or sanction it, then the database refuses.
+  - Given Robert's own staff account, when he signs in with the company login, then everything works as before.
+- **Legal and compliance:** GDPR art. 5(2) and 32.
+
 ##### S1-E2-QA Epic check: Accounts, age gate and onboarding
 
 As the founder, I want every story in this epic tested together end to end so that the pieces work with each other, not just alone.

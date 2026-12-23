@@ -19,6 +19,8 @@ import type { StaffRole } from './staffRoles';
 export const userManagementFailures = [
   'not_allowed',
   'own_account',
+  // S1-E2-25: only the owner acts on a staff account.
+  'staff_account',
   'reason_missing',
   'no_such_account',
   'no_pen_name',
