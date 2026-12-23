@@ -35,7 +35,23 @@
     "signedOut": "To report this,",
     "logIn": "log in",
     "orPublicForm": "or use",
-    "publicForm": "the public report form."
+    "publicForm": "the public report form.",
+    "what": {
+      "legend": "What is it about?",
+      "whole": {
+        "story": "The whole story",
+        "profile": "The whole profile",
+        "space": "The whole space",
+        "forum_post": "The whole post"
+      },
+      "pictures": {
+        "cover": "The cover",
+        "avatar": "The profile picture",
+        "space_banner": "The banner",
+        "space_logo": "The logo",
+        "signature_picture": "The signature picture"
+      }
+    }
   },
   "sent": {
     "heading": "Report sent",

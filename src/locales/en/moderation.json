@@ -189,7 +189,8 @@
     "not_allowed": "You can’t do this. Only moderation staff can, and safeguarding cases need the safeguarding permission.",
     "refused": "The database refused: the note may be empty, the case already decided, or the story already restricted, hidden or removed.",
     "unreachable": "Couldn’t reach our server. Try again.",
-    "not_built": "This isn’t built yet."
+    "not_built": "This isn’t built yet.",
+    "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",
@@ -308,7 +309,7 @@
       "emergency": "If a life is at risk, call 112 first, then carry on here.",
       "contacts": "Give the person the helpline below in your message, in their language.",
       "evidence": "Build the evidence pack if the police or a helpline will need it.",
-      "refer": "Report a child sexual abuse image to the police first; they pass it on (for example to DIICOT). Log every referral to an authority below, with their reference.",
+      "refer": "Report a sexual image of a child to the police the same day: “Report to the police today” below says how. Log every referral to an authority, with their reference.",
       "decide": "Decide the case. The decision and the statement of reasons follow the usual rules."
     },
     "contactsHeading": "Support contacts for the person ({{country}})",
@@ -329,10 +330,12 @@
     "noReferrals": "No referral logged yet.",
     "noReference": "no reference",
     "referralLine": "{{authority}} ({{reference}}), {{when}}, by @{{handle}}",
+    "policeLine": "Police report: {{authority}} ({{reference}}), {{when}}, by @{{handle}}",
     "authority": "Authority (for example the police or a child protection service)",
     "authorityMissing": "Name the authority.",
     "authorityReference": "Authority’s reference (optional)",
     "referralNote": "Note (optional)",
+    "policeReport": "This is the police report",
     "logReferral": "Log the referral",
     "move": "Move to safeguarding",
     "moveIntro": "If this case is about a child at risk, move it to safeguarding. Only staff with that permission will see it.",
@@ -567,11 +570,11 @@
     },
     "openedNote": "Opening a picture here goes in the audit log, and the owner is told.",
     "policeDescription": "Describe the image in a few words for the police.",
-    "policeDescriptionHint": "The image is deleted at once, so this is what the police will read. Say plainly what it shows.",
-    "minorWarning": "This deletes the image at once; it is never kept. We keep the evidence for 5 years: the case, the account, the times, the file’s fingerprint and your description. The account is closed for good and the case moves to safeguarding, where it is reported to the police.",
+    "policeDescriptionHint": "The file is deleted once the record is saved, so this is what the police will read. Say plainly what it shows.",
+    "minorWarning": "One press hides the picture at once, saves the record and deletes the file; the picture is never kept. The record stays 5 years: the case, the account, the times, the file’s fingerprint and this description. The account closes for good, unless it is a staff account, and the case moves to safeguarding, where it is reported to the police today.",
     "describeMissing": "Describe the image for the police.",
-    "rejectMessageMinor": "We removed your picture because it is a sexual image of someone under 18, which is against the law and our community guidelines: {{link}}",
-    "closeAccountMessage": "We closed your account for good because a sexual image of someone under 18 was uploaded from it. This breaks the law and our community guidelines: {{link}}. You may not create another account. You can appeal this decision."
+    "rejectMessageMinor": "We removed a picture you uploaded because it may show someone under 18 in a sexual way, which is against the law and our community guidelines: {{link}}. You can appeal this decision.",
+    "closeAccountMessage": "We closed your account for good because a picture uploaded from it may show someone under 18 in a sexual way. This is against the law and our community guidelines: {{link}}. You may not create another account. You can appeal this decision."
   },
   "abuseEvidence": {
     "heading": "Evidence about the image",
@@ -638,5 +641,38 @@
     "reporterUnder18": "Under 18",
     "reporterNotUnder18": "Not under 18",
     "claimedBy": "Claimed by"
+  },
+  "abuseStep": {
+    "heading": "Sexual image of a minor",
+    "intro": "Use this if the picture may show someone under 18 in a sexual way. It hides the picture at once, saves the record for the police, deletes the file and closes the account. A staff account stays open.",
+    "reviewersOnly": "Only staff with the picture review permission can do this. An owner or admin gives it in Staff › Roles.",
+    "open": "Sexual image of a minor",
+    "preview": "The uploader will read this once the police report is logged, or after 24 hours:",
+    "confirm": "Hide, record and delete",
+    "tryAgain": "Try again",
+    "done": "The picture is gone, the record is saved and the account is closed. Safeguarding staff now report it to the police.",
+    "doneStaff": "The picture is gone and the record is saved. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police."
+  },
+  "policeReport": {
+    "heading": "Report to the police today",
+    "steps": {
+      "danger": "Is a child in danger now? Call 112 first.",
+      "where": "Report it to the police of the country concerned. If the country is unclear, call the Swedish police on 114 14.",
+      "wait": "If the police ask for the uploader not to be told yet, record that request here before logging the referral.",
+      "log": "Log it under Referrals to authorities, with the police’s reference. Tick “This is the police report”: the uploader’s notice leaves with it. Any other referral doesn’t tell the uploader."
+    },
+    "late": "No police report is logged, and 24 hours have passed. Report it now and log it below.",
+    "done": "The police report is logged.",
+    "noticeWaits": "The uploader hasn’t been told yet. Their notice leaves when the police report is logged, or on {{when}} at the latest.",
+    "noticeHeld": "The uploader’s notice waits until {{when}}: {{name}} asked for it ({{reference}}).",
+    "noticeSent": "The uploader’s notice left on {{when}}.",
+    "hold": "Record a police request to wait",
+    "changeHold": "Change the police request",
+    "endHold": "End the wait",
+    "holdName": "Who asked (police force and officer)",
+    "holdReference": "Their reference",
+    "holdUntil": "Last day to wait",
+    "holdSave": "Save the request",
+    "fieldMissing": "Fill this in first."
   }
 }

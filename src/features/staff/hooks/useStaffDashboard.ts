@@ -3,7 +3,8 @@
  * and the side menu's group numbers (S1-E11-41).
  *
  * Who calls it: components/StaffDashboardTiles.tsx (the tiles) and components/StaffSideMenu.tsx
- * (the group numbers). What it calls: api/staffDashboard.ts and api/staffMenuCounts.ts. Both hooks
+ * (the group numbers); useSafeguardingWaiting feeds today/SafeguardingWaitingLine.tsx (S1-E10-20).
+ * What it calls: api/staffDashboard.ts and api/staffMenuCounts.ts. The hooks
  * share one cached read of staff_dashboard(), so the menu on every staff page costs no extra call.
  * The numbers are counted live; one read a minute (and again when staff come back to the tab)
  * keeps them fresh enough without asking the database on every page.
@@ -19,7 +20,11 @@ import {
   fetchStaffDashboard,
   type DashboardTile,
 } from '../api/staffDashboard';
-import { menuCountsFromAnswer, type StaffMenuCounts } from '../api/staffMenuCounts';
+import {
+  menuCountsFromAnswer,
+  safeguardingWaitingFromAnswer,
+  type StaffMenuCounts,
+} from '../api/staffMenuCounts';
 
 /**
  * The one shared read, shaped by `select` for each caller.
@@ -59,4 +64,13 @@ export function useStaffDashboard(): { tiles: DashboardTile[] | null; loadFailed
 export function useStaffMenuCounts(): StaffMenuCounts {
   const query = useDashboardAnswer(menuCountsFromAnswer);
   return query.data ?? {};
+}
+
+/**
+ * Loads how many safeguarding cases wait for someone with the permission (S1-E10-20).
+ *
+ * @returns the number; 0 while loading, after a failure and for safeguarding staff
+ */
+export function useSafeguardingWaiting(): number {
+  return useDashboardAnswer(safeguardingWaitingFromAnswer).data ?? 0;
 }

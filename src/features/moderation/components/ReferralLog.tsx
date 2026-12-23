@@ -3,6 +3,9 @@
  * new one (story S1-E10-10; criterion 2; DSA art. 18: tell the police where life or safety is
  * at risk).
  *
+ * "This is the police report" starts empty: only a ticked referral lets the notice to the uploader of
+ * a suspected abuse image leave, so a helpline can be logged first (S1-E10-18; Nora, SAFETY,
+ * 23 Dec 2026).
  * Logging records that we referred the case; the call or email to the authority happens outside
  * the app, by the runbook (docs/runbooks/safeguarding.md).
  * Who shows it: SafeguardingPanel. What it calls: the refer() it is given (useSafeguarding).
@@ -17,6 +20,8 @@ import { TextInput } from '@/components/ui/TextInput';
 import type { useSafeguarding } from '../hooks/useSafeguarding';
 import { dateLocaleFor } from '../../../lib/romania-time';
 
+import { PoliceReportTick } from './PoliceReportTick';
+
 /**
  * The form to log a referral.
  *
@@ -27,6 +32,7 @@ function ReferralForm({ safeguarding }: { safeguarding: ReturnType<typeof useSaf
   const [authorityName, setAuthorityName] = useState('');
   const [authorityReference, setAuthorityReference] = useState('');
   const [note, setNote] = useState('');
+  const [isPoliceReport, setIsPoliceReport] = useState(false);
   const [isMissing, setIsMissing] = useState(false);
 
   /** Needs the authority's name, then logs it and clears the form. */
@@ -39,10 +45,12 @@ function ReferralForm({ safeguarding }: { safeguarding: ReturnType<typeof useSaf
         authorityName: authorityName.trim(),
         authorityReference: authorityReference.trim(),
         note: note.trim(),
+        isPoliceReport,
       });
       setAuthorityName('');
       setAuthorityReference('');
       setNote('');
+      setIsPoliceReport(false);
     } catch {
       // Shown from the hook's state (referFailure) below.
     }
@@ -69,6 +77,7 @@ function ReferralForm({ safeguarding }: { safeguarding: ReturnType<typeof useSaf
         value={note}
         onChange={(event) => setNote(event.target.value)}
       />
+      <PoliceReportTick isTicked={isPoliceReport} onChange={setIsPoliceReport} />
       {safeguarding.referFailure !== null && (
         <Notice tone="error">{t(`failures.${safeguarding.referFailure}`)}</Notice>
       )}
@@ -108,7 +117,7 @@ export function ReferralLog({
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {safeguarding.referrals.map((referral) => (
           <li key={referral.referredAt} className="text-ink-muted">
-            {t('safeguarding.referralLine', {
+            {t(referral.isPoliceReport ? 'safeguarding.policeLine' : 'safeguarding.referralLine', {
               authority: referral.authorityName,
               reference: referral.authorityReference ?? t('safeguarding.noReference'),
               when: format.format(new Date(referral.referredAt)),

@@ -36,6 +36,8 @@ export interface Referral {
   authorityName: string;
   authorityReference: string | null;
   note: string | null;
+  /** Ticked "This is the police report" (S1-E10-18). */
+  isPoliceReport: boolean;
   referredAt: string;
   referredBy: string;
 }
@@ -146,6 +148,8 @@ export interface NewReferral {
   authorityName: string;
   authorityReference: string;
   note: string;
+  /** Only the police report lets a waiting notice to an uploader leave (S1-E10-18). */
+  isPoliceReport: boolean;
 }
 
 /**
@@ -153,7 +157,7 @@ export interface NewReferral {
  *
  * @param client - the shared Supabase client
  * @param caseId - the case
- * @param referral - to whom, their reference and a note
+ * @param referral - to whom, their reference, a note and whether it is the police report
  * Errors: throws ModerationError: not_allowed, refused (no authority) or unreachable.
  */
 export async function logReferral(
@@ -166,6 +170,7 @@ export async function logReferral(
     authority_name: referral.authorityName,
     authority_reference: referral.authorityReference,
     note_text: referral.note,
+    is_police_report: referral.isPoliceReport,
   });
   if (error !== null) throw new ModerationError(failureFromCode(error.code));
 }
@@ -188,6 +193,7 @@ export async function listReferrals(
     authorityName: text(row, 'authority_name') ?? '',
     authorityReference: text(row, 'authority_reference'),
     note: text(row, 'note'),
+    isPoliceReport: row.is_police_report === true,
     referredAt: text(row, 'referred_at') ?? '',
     referredBy: text(row, 'referred_by') ?? '',
   }));

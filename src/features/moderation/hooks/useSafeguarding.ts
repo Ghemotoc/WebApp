@@ -48,8 +48,13 @@ export function useSafeguarding(caseId: string, isSafeguarding: boolean) {
   const refer = useMutation({
     mutationFn: async (referral: NewReferral) =>
       logReferral(await requireClient(), caseId, referral),
+    // The police report also frees the uploader's notice, which the evidence shows (S1-E10-18).
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['moderation', 'referrals', caseId] }),
+      Promise.all(
+        ['referrals', 'abuse-image-evidence'].map((part) =>
+          queryClient.invalidateQueries({ queryKey: ['moderation', part, caseId] }),
+        ),
+      ),
   });
   return {
     contacts: contacts.data ?? null,

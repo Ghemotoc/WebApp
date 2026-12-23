@@ -8,8 +8,9 @@
  * community guidelines; the notification around it says how to appeal. The message is interface
  * text that admins can change (S1-E11-18).
  * "Sexual image of a minor" (bundle ADMIN-2, part e2b; brief section 4) also asks for a few words
- * for the police (MinorImageFields) and sends the message that closes the account for good, in
- * the uploader's language; the picture is then deleted at once and never kept.
+ * for the police (MinorImageFields) and sends both of the uploader's notices, about the picture and
+ * the account (lib/abuseImageMessages.ts); the server then hides the picture, keeps its record and
+ * deletes the file (S1-E10-18).
  * Who shows it: PictureDecisionButtons. What it calls: onDecide (usePicturesToCheck).
  */
 import { useState, type FormEvent } from 'react';
@@ -22,6 +23,7 @@ import { Textarea } from '@/components/ui/Textarea';
 import { brand } from '@/config/brand';
 
 import type { PictureDecision, PictureToCheck } from '../api/picturesToCheck';
+import { abuseImageMessages } from '../lib/abuseImageMessages';
 
 import { MinorImageFields } from './MinorImageFields';
 import { languageAttributes } from '@/lib/text-direction';
@@ -53,9 +55,9 @@ function messageFor(
 ): string {
   const inUploaderLanguage = getFixedT(picture.uploaderLocale, 'moderation');
   // A sexual image of a minor is against the law: no invitation to upload another one.
-  const template =
-    reason === minorReason ? 'pictures.rejectMessageMinor' : 'pictures.rejectMessage';
-  return inUploaderLanguage(template, {
+  if (reason === minorReason)
+    return abuseImageMessages(getFixedT, picture.uploaderLocale).pictureMessage;
+  return inUploaderLanguage('pictures.rejectMessage', {
     reason: inUploaderLanguage(`pictures.reasons.${reason}`, { defaultValue: reason }),
     link: `${brand.siteUrl}/legal/guidelines`,
   });
@@ -127,24 +129,19 @@ function decisionFrom(
   message: string,
   getFixedT: ReturnType<typeof useTranslation>['i18n']['getFixedT'],
 ): PictureDecision | null {
-  const isMinor = fields.reason === minorReason;
-  if (fields.reason === '' || fields.note.trim() === '') return null;
-  if (isMinor && fields.policeDescription.trim() === '') return null;
-  // Only a minor's picture closes the account, with its own message in the uploader's language.
-  const accountMessage = isMinor
-    ? getFixedT(picture.uploaderLocale, 'moderation')('pictures.closeAccountMessage', {
-        link: `${brand.siteUrl}/legal/guidelines`,
-      })
-    : null;
+  const note = fields.note.trim();
+  if (fields.reason === '' || note === '') return null;
+  if (fields.reason !== minorReason)
+    return { kind: 'reject', caseId: picture.caseId, reason: fields.reason, message, note };
+  // Only a minor's picture asks for words for the police and closes the account.
+  const policeDescription = fields.policeDescription.trim();
+  if (policeDescription === '') return null;
   return {
-    kind: 'reject',
+    kind: 'reject_abuse_image',
     caseId: picture.caseId,
-    file: picture.file,
-    reason: fields.reason,
-    message,
-    note: fields.note.trim(),
-    policeDescription: isMinor ? fields.policeDescription.trim() : null,
-    accountMessage,
+    policeDescription,
+    ...abuseImageMessages(getFixedT, picture.uploaderLocale),
+    note,
   };
 }
 

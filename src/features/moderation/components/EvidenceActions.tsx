@@ -13,10 +13,10 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { brand } from '@/config/brand';
 
 import type { AbuseImageEvidence } from '../api/abuseImageEvidence';
 import type { useAbuseImageEvidence } from '../hooks/useAbuseImageEvidence';
+import { abuseImageMessages } from '../lib/abuseImageMessages';
 
 import { ReasonForm } from './ReasonForm';
 
@@ -39,8 +39,6 @@ function ActionForm(props: EvidenceActionsProps & { form: OpenForm; onClose: () 
   const { t, i18n } = useTranslation('moderation');
   const { evidence, state } = props;
   if (props.form === null) return null;
-  // The person reads the account message in their own language.
-  const inUploaderLanguage = i18n.getFixedT(evidence.uploaderLocale, 'moderation');
   const actions = {
     describe: (text: string) =>
       state.change({ kind: 'describe', evidenceId: evidence.id, description: text }),
@@ -51,14 +49,13 @@ function ActionForm(props: EvidenceActionsProps & { form: OpenForm; onClose: () 
         shouldHold: !evidence.legalHold,
         reason: text,
       }),
+    // The person reads the account message in their own language.
     close: (text: string) =>
       state.change({
         kind: 'close_account',
         caseId: props.caseId,
         note: text,
-        message: inUploaderLanguage('pictures.closeAccountMessage', {
-          link: `${brand.siteUrl}/legal/guidelines`,
-        }),
+        message: abuseImageMessages(i18n.getFixedT, evidence.uploaderLocale).accountMessage,
       }),
   };
   const labels = { describe: 'describeLabel', hold: 'holdReason', close: 'closeNote' } as const;

@@ -13,6 +13,7 @@ import { getSupabaseClient, type AppSupabaseClient } from '@/lib/supabase';
 import {
   applyStaffChange,
   isOwner,
+  listPermissionGaps,
   listStaff,
   StaffChangeError,
   type StaffChange,
@@ -46,7 +47,7 @@ function failureOf(hasFailed: boolean, error: unknown): StaffChangeFailure | nul
 /**
  * Follows the staff list.
  *
- * @returns staff, isOwner, the load and change states, and change()
+ * @returns staff, permissionGaps, isOwner, the load and change states, and change()
  */
 export function useStaffRoles() {
   const { userId, isKnown } = useSession();
@@ -56,6 +57,13 @@ export function useStaffRoles() {
     enabled: userId !== null,
     retry: false,
     queryFn: async () => listStaff(await requireClient()),
+  });
+  // The key starts like the list's, so a change to a role or permission reads both again.
+  const gaps = useQuery({
+    queryKey: ['staff-list', userId, 'gaps'],
+    enabled: userId !== null,
+    retry: false,
+    queryFn: async () => listPermissionGaps(await requireClient()),
   });
   const owner = useQuery<boolean>({
     queryKey: ['staff-is-owner', userId],
@@ -70,6 +78,8 @@ export function useStaffRoles() {
 
   return {
     staff: staff.data ?? [],
+    /** Permissions reports depend on that nobody holds (S1-E10-20). */
+    permissionGaps: gaps.data ?? [],
     isOwner: owner.data ?? false,
     isLoading: !isKnown || (userId !== null && staff.isPending),
     isSignedIn: userId !== null,
