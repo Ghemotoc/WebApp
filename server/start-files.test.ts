@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import {
   everyPageModules,
   firstTextSources,
+  startFilesAddress,
   startFilesListOf,
   startFilesScript,
   startPages,
@@ -73,5 +74,14 @@ describe('the list of files the build makes', () => {
       pages: [],
     };
     expect(startFilesScript(list)).toContain(`const list = ${JSON.stringify(list)}`);
+  });
+});
+
+describe("the script's address (S1-E1-15)", () => {
+  it('changes when a file gets a new name, and not when only the order does', () => {
+    const address = startFilesAddress(['assets/a-1.js', 'assets/b-1.js']);
+    expect(address).toMatch(/^\/start-files\.js\?v=[0-9a-f]{8}$/);
+    expect(startFilesAddress(['assets/b-1.js', 'assets/a-1.js'])).toBe(address);
+    expect(startFilesAddress(['assets/a-2.js', 'assets/b-1.js'])).not.toBe(address);
   });
 });
