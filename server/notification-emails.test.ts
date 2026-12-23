@@ -534,7 +534,7 @@ describe('the email about a ban (S1-E13-14)', () => {
     for (const words of [
       'Decided 23 December 2026 · C-000123',
       'About: Chapter 3 of The Harbor',
-      'What we did: The account is closed for good',
+      'What we did: The account stays closed. Its email can’t join again while the ban lasts.',
       'Why: The chapter calls for an attack.',
       'The law: terrorist content',
       'How we found it: Someone reported it',

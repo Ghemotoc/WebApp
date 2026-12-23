@@ -24,7 +24,7 @@ import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
 /** The English banner line the migration seeds. */
-const bannerLine = 'Join by 31 January 2027: Pro free for 12 months once plans open.';
+const bannerLine = 'Join by 31 January 2027: Pro free for 12 months.';
 
 /** Switches the offer banner on or off for every visitor. */
 function switchOfferBanner(isOn: boolean) {
