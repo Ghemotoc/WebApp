@@ -585,6 +585,7 @@
     "failures": {
       "not_allowed": "This role can’t do this.",
       "own_account": "Use Settings for your own account.",
+      "staff_account": "Only the owner can do this on a staff account.",
       "reason_missing": "Write a reason first. It goes to the audit log.",
       "no_such_account": "There is no such account. Search again.",
       "no_pen_name": "This account has no pen name.",
@@ -693,6 +694,7 @@
       "failures": {
         "not_allowed": "This role can’t change member details.",
         "own_account": "Use Settings for your own account.",
+        "staff_account": "Only the owner can do this on a staff account.",
         "reason_missing": "Write a reason first. It goes to the audit log.",
         "no_such_account": "There is no such account. Search again.",
         "unchanged": "That is already the account’s value.",

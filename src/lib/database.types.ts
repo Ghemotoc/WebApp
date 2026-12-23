@@ -14833,6 +14833,7 @@ export type Database = {
         Returns: boolean;
       };
       age_proof_delete_by: { Args: { sent_at: string }; Returns: string };
+      age_proof_open_allowed: { Args: { file_name: string }; Returns: boolean };
       age_proof_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       age_rule_for: {
         Args: { country_code: string; region_code?: string };
@@ -17293,6 +17294,7 @@ export type Database = {
       };
       has_html_tag: { Args: { body: string }; Returns: boolean };
       has_invisible_characters: { Args: { name: string }; Returns: boolean };
+      has_other_outside_login: { Args: { account_id: string; domain: string }; Returns: boolean };
       has_parental_consent: { Args: { target_user_id: string }; Returns: boolean };
       has_pro: { Args: Record<PropertyKey, never>; Returns: boolean };
       has_spotlight_consent: { Args: { person_id: string }; Returns: boolean };
@@ -17455,6 +17457,7 @@ export type Database = {
         Returns: boolean;
       };
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
+      is_any_staff_account: { Args: { account_id: string }; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
       is_classics_account: { Args: { person_id: string }; Returns: boolean };
       is_email_banned: { Args: { email: string }; Returns: boolean };
@@ -17488,6 +17491,10 @@ export type Database = {
       is_story_list_kind: { Args: { list_kind: string }; Returns: boolean };
       is_story_restricted: { Args: { target_story_id: string }; Returns: boolean };
       is_under_18_or_unknown: { Args: { person_id: string }; Returns: boolean };
+      is_workspace_login: {
+        Args: { domain: string; login_data: Json; provider_name: string };
+        Returns: boolean;
+      };
       issue_class_certificates: {
         Args: { look?: Json; programme_name: string; results: Json; slug: string };
         Returns: Json;
@@ -21263,6 +21270,10 @@ export type Database = {
         Returns: Json;
       };
       staff_may: { Args: { target_area: string; wanted_access?: string }; Returns: boolean };
+      staff_opened_recently: {
+        Args: { item_id: string; item_type: string; opening: string };
+        Returns: boolean;
+      };
       staff_recent_record_label: {
         Args: { id_text: string; is_row_id: boolean; record_kind: string };
         Returns: {
@@ -21295,6 +21306,7 @@ export type Database = {
           record_id: string;
         }[];
       };
+      staff_session_is_current: { Args: Record<PropertyKey, never>; Returns: boolean };
       staff_session_started_at: { Args: Record<PropertyKey, never>; Returns: string };
       staff_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
       staff_today: {
@@ -21933,6 +21945,7 @@ export type Database = {
         Returns: boolean;
       };
       teacher_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
+      teacher_proof_open_allowed: { Args: { file_name: string }; Returns: boolean };
       teacher_proof_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       teaser_of: { Args: { chapter_body: string; word_limit: number }; Returns: string };
       tell_class_competition_results: {

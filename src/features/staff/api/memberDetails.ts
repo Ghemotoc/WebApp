@@ -33,6 +33,8 @@ export type MemberDetailName = (typeof memberDetailNames)[number];
 export const memberDetailFailures = [
   'not_allowed',
   'own_account',
+  // S1-E2-25: only the owner acts on a staff account.
+  'staff_account',
   'reason_missing',
   'no_such_account',
   'unchanged',

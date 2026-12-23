@@ -132,12 +132,15 @@ select ok(public.admin_grant_role((select teacher from ids), 'support', 'Joins s
 /* ---------- 5. Sensitive reads are logged ---------- */
 
 select pg_temp.sign_in_as((select moderator from ids));
+-- As the database's own functions call it (S1-E2-25): nobody signed in calls it directly.
+reset role;
 select lives_ok(
   $$ select public.log_sensitive_read('email_revealed', 'profiles', (select adult_writer from ids)::text, (select adult_writer from ids)) $$,
   'a moderator revealing an email writes a sensitive read');
 select throws_ok(
   $$ select public.log_sensitive_read('peeked', 'profiles') $$, '23514', null,
   'an unknown kind of sensitive read is refused');
+set local role authenticated;
 
 /* ---------- 6. Search and export ---------- */
 

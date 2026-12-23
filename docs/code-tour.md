@@ -364,7 +364,7 @@ Five tables exist, each with row-level security and only read policies; every wr
 | `profiles` | one row per account: the user ID, the date of birth (`birth_date`, DOB-1) with the year and month kept in step, the age check result, and the interface language (`locale`, S1-E1-04; changed only through `set_my_locale()`) | the account's owner only |
 | `staff_roles` | which staff role each team member holds | the person themselves; owner and admin see all |
 | `feature_flags`, `settings` | switches and values (`adults_only` on; `invite_only` and `waitlist` off since OPEN-SIGNUP, Robert, 2 Dec 2026, so anyone may sign up without a code) | anyone, for rows marked public; owner and admin see all |
-| `audit_log` | every staff action, written only by `log_staff_action()`; nobody can change or delete a row | owner and admin |
+| `audit_log` | every staff action, written only by the database's own functions through `log_staff_action()`; nobody can change or delete a row | owner and admin |
 | `country_age_rules` | the ages that apply in each country, and in each region with its own law (MARKETS-1): age to join, age below which a parent must agree, age below which sign-up is blocked, source, date checked, confidence, status, notes; changed only by `admin_save_age_rule()` | everyone reads; owner and admin change |
 | `call_log` | every call the app made to the back end (LOGS-1): kind, name, outcome, status, error code, duration, route pattern, app version and the user ID (empty for visitors); written only by `log_calls()`, kept 30 days | owner and admin |
 | `account_staff_notes` | notes staff leave on an account for each other (LOGS-1a); added only by `admin_add_account_note()`, never changed or deleted, kept 3 years like the audit log | staff with the Users area (owner, admin, moderator, support) |
@@ -1194,15 +1194,18 @@ The error page shows the first six characters of the stored row's ID as the code
                          the export itself logged as audit_log.exported) → lib/auditLogCsv.ts
   ▼
 …_s1_e11_01_admin_shell.sql
-  │  is_staff_session(): a staff role AND a session younger than staff_session_hours (12) AND,
+  │  is_staff_session(): a staff role AND a session that is still open and younger than
+  │  staff_session_hours (12; staff_session_is_current(), S1-E2-25) AND,
   │  once the Vault secret staff_email_domain is set, a Google sign-in on a Workspace account of
-  │  that domain (workspace_sign_in_holds(), …_s1_e2_07b_workspace_sign_in.sql, S1-E2-07b)
+  │  that domain (workspace_sign_in_holds(), …_s1_e2_07b_workspace_sign_in.sql, S1-E2-07b), with
+  │  no other outside login on the account while staff_company_login_only is on (S1-E2-25)
   │  my_staff_sign_in(): tells StaffLayout to show StaffWorkspaceSignIn ("Continue with Google")
   │  staff_signed_in_recently(): a sign-in within staff_fresh_sign_in_minutes (15), from the
   │  token's amr claim; require_role_change_allowed() asks it before any role change
   │  my_staff_areas(): the areas the caller's roles allow (what the menu shows)
   │  log_sensitive_read(kind, …): email_revealed, draft_opened, export_file_opened,
-  │  evidence_pack_opened, teacher_proof_opened → log_staff_action()
+  │  evidence_pack_opened, teacher_proof_opened → log_staff_action(); only the database's own
+  │  functions may call these two (S1-E2-25)
   ▼
 audit_log (append-only: no role, the owner included, can change or delete a row)
 ```
@@ -1210,6 +1213,8 @@ audit_log (append-only: no role, the owner included, can change or delete a row)
 Invite links (S1-E11-17): an admin makes a link for 1 to 150 people at /staff/users/invites, and can copy an active link again from the list (`CopyInviteLink`; `admin_list_invites()` returns `invites.link_code` while active, empty for links made before 30 Nov 2026); sign-up at /join/<code> calls `use_platform_invite()` inside the sign-up transaction, once the new profile exists (one conditional UPDATE, so the last place goes once). The audit log gets `invite.created` and `invite.revoked` from the admin, `invite.redeemed` from the new account (its user ID only) and `invite.used_up` from the system (`audit_log.actor = 'system'`, no user ID), never on behalf of the admin (CTO, 24 Oct 2026).
 
 Every staff screen reads and writes only through policies and `admin_*` functions, each of which asks `staff_may()` → `is_staff_session()` (architecture 1.8.1). The menu is built from the same answer, but it is a convenience: the server refuses on its own.
+
+Private documents (S1-E2-25, …_s1_e2_25_staff_access_rules.sql): a proof of age or a Teacher badge proof opens from Storage only for the staff member who logged the opening (`admin_open_age_proof()`, `admin_open_teacher_proof()`), for five minutes (`age_proof_open_allowed()`, `teacher_proof_open_allowed()`). Deleting needs the same, so `api/ageProofs.ts` and `api/teacherChecks.ts` log once more right before they delete. Every action on an account goes through `require_account_action_allowed()`: on a staff account (`is_any_staff_account()`) only the owner may act.
 
 ## Reporting something (S1-E10-01)
 

@@ -30,7 +30,12 @@ $$;
 -- Links a Google identity to an existing account, as the Settings connect flow does.
 create function pg_temp.link_google(persona_id uuid, google_email text, workspace_domain text)
 returns void language plpgsql as $$
+declare
+  domain_secret text := public.staff_email_domain();
 begin
+  -- As if it was connected before the staff domain was set: since then a staff account takes only
+  -- the company login (S1-E2-25, tested in 598).
+  delete from vault.secrets where name = 'staff_email_domain';
   insert into public.identity_link_requests (user_id, provider) values (persona_id, 'google');
   insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
   values ('google-' || persona_id, persona_id,
@@ -38,6 +43,9 @@ begin
       'email_verified', true, 'custom_claims', case when workspace_domain is null then null
         else jsonb_build_object('hd', workspace_domain) end)),
     'google', now(), now());
+  if domain_secret is not null then
+    perform vault.create_secret(domain_secret, 'staff_email_domain');
+  end if;
 end;
 $$;
 grant execute on all functions in schema pg_temp to authenticated;

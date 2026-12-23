@@ -224,7 +224,8 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     await card.getByRole('button', { name: 'Approve and give the badge' }).click();
     await expect(card).toHaveCount(0);
 
-    // The proof is gone (criterion 6) and the opening was logged as a sensitive read.
+    // The proof is gone (criterion 6) and it was logged twice as a sensitive read:
+    // when staff opened it and again right before it was deleted (S1-E2-25).
     expect(
       runSql(`select count(*) from storage.objects
         where bucket_id = 'teacher-proofs' and name = '${proofName}';`).trim(),
@@ -232,7 +233,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     expect(
       runSql(`select count(*) from public.audit_log where action = 'sensitive_read.teacher_proof_opened'
         and target_user_id = (select id from public.profiles where handle = '${accounts.proof.handle}');`).trim(),
-    ).toBe('1');
+    ).toBe('2');
     // The person's page is still open on Settings, so it is loaded again to read the decision.
     await page.reload();
     await expect(page.getByText(/You’ve had the Teacher badge since/)).toBeVisible();

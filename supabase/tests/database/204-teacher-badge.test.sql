@@ -163,12 +163,12 @@ select is((select count(*)::integer from storage.objects where bucket_id = 'teac
 select set_config('storage.allow_delete_query', 'true', true);
 delete from storage.objects where bucket_id = 'teacher-proofs';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
-select is((select count(*)::integer from storage.objects where bucket_id = 'teacher-proofs'), 1,
-  'denied: teacher_proofs_delete_staff: support''s delete leaves the proof where it is');
-select is((select count(*)::integer from storage.objects where bucket_id = 'teacher-proofs'), 1,
-  'allowed: teacher_proofs_select_staff: a moderator with the permission reads the proof');
+select is((select count(*)::integer from storage.objects where bucket_id = 'teacher-proofs'), 0,
+  'denied: teacher_proofs_select_staff: a moderator reads no proof before its opening is logged');
 select is(public.admin_open_teacher_proof((select check_id from public.admin_teacher_checks() limit 1)),
   '22222222-2222-4222-8222-222222222222.pdf', 'opening the proof gives its file name');
+select is((select count(*)::integer from storage.objects where bucket_id = 'teacher-proofs'), 1,
+  'allowed: teacher_proofs_select_staff: then the moderator reads it; denied: teacher_proofs_delete_staff: support''s delete left it there');
 select throws_ok(
   $$ select public.admin_decide_teacher_check((select check_id from public.admin_teacher_checks() limit 1), 'approved', 'Staff card checked.') $$,
   '23514', 'Delete the proof first.', 'a decision is refused while the proof is still there');
