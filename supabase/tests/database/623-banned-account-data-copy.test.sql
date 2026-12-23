@@ -20,6 +20,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(77);
 
+-- The switch is on since S1-E14-12; this test begins with it off, so it goes off first.
+update public.feature_flags set is_enabled = false where key = 'banned_account_rights';
+
 set local storage.operation = 'storage.object.get_authenticated';
 
 -- A fresh password sign-in, as Supabase's tokens carry it in "amr": staff changes need one.
@@ -95,7 +98,7 @@ insert into storage.objects (bucket_id, name, owner_id) values
 /* ---------- 1. Off: nothing changes ---------- */
 
 select is((select is_enabled from public.feature_flags where key = 'banned_account_rights'), false,
-  'the switch is off after the migration');
+  'the switch is off');
 select pg_temp.sign_in('10');
 select lives_ok($$ select public.admin_apply_sanction(pg_temp.member('16'), 'ban', null, null, 'Spam again', 'Spam.') $$,
   'a moderator bans an account while the switch is off');

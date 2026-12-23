@@ -1,6 +1,6 @@
 # Declarație de accesibilitate
 
-**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 > Acesta este un prim proiect pe care un avocat din România îl verifică înainte de lansare. Nu este final și nu este consultanță juridică.
 
@@ -84,7 +84,7 @@ Cum ne găsești:
 
 Spune-ne pagina sau sarcina și ce s-a întâmplat. Dacă vrei, spune-ne ce dispozitiv și ce tehnologie de asistare folosești. Un om citește fiecare mesaj. Îți răspundem în 10 zile lucrătoare și îți spunem ce facem și când. Dacă nu putem repara repede, te ajutăm să ajungi la conținut sau să faci sarcina pe altă cale.
 
-Dacă nu ești mulțumit de răspunsul nostru, poți depune o plângere la autoritatea pentru consumatori din țara ta. În Suedia este Konsumentverket, iar în România este ANPC.
+Dacă nu ești mulțumit de răspunsul nostru, poți depune o plângere la autoritatea din țara ta. În Suedia este PTS (numită Digitaliseringsmyndigheten de la 1 ianuarie 2027), care verifică accesibilitatea serviciilor online. În România este ANPC, autoritatea pentru consumatori. În alte țări, întreabă autoritatea pentru consumatori.
 
 ## 5. Fără instrumente de urmărire
 

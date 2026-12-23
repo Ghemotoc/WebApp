@@ -24,6 +24,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(77);
 
+-- The switch is on since S1-E14-12; this test begins with it off, so it goes off first.
+update public.feature_flags set is_enabled = false where key = 'banned_account_rights';
+
 create function pg_temp.sign_in(persona text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', json_build_object(

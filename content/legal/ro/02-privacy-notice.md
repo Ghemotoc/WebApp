@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.3, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.4, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -19,7 +19,7 @@
 
 **Text complet**
 
-ghemotoc este administrat de fondatorul lui, Robert Marian Stănescu, ca persoană fizică. Dacă o companie îl preia mai târziu, îți spunem înainte. Adresa noastră poștală este pe pagina Contact și datele companiei. Noi suntem „operatorul” datelor tale personale. Asta înseamnă că noi decidem cum și de ce sunt folosite și că răspundem de grija lor.
+ghemotoc este administrat de fondatorul lui, Robert Marian Stănescu, ca persoană fizică. Dacă o companie îl preia mai târziu, îți spunem înainte. Adresa noastră poștală este pe pagina Contact. Noi suntem „operatorul” datelor tale personale. Asta înseamnă că noi decidem cum și de ce sunt folosite și că răspundem de grija lor.
 
 Cum ne contactezi despre datele tale: [emailul pentru confidențialitate] sau Contactează-ne din Setări. Poți scrie în română sau engleză.
 
@@ -147,7 +147,7 @@ Recomandarea scriitorilor altor cititori. Îți arătăm numele de utilizator sa
 
 Dacă ai sub vârsta de acord din țara ta, trebuie să spună da și părintele sau tutorele tău. Acest acord e separat de cel pentru cont și poate fi retras oricând.
 
-Temei legal: consimțământul tău și, sub vârsta de acord din țara ta, al părintelui sau tutorelui tău.
+Temei legal: pentru adulți, interesul nostru legitim de a-i ajuta pe cititori să găsească scriitori. Poți opri opțiunea oricând. Pentru membrii sub 18 ani, consimțământul tău, pentru că o pornești chiar tu. Sub vârsta de acord din țara ta, și consimțământul părintelui sau tutorelui tău.
 
 Siguranța oamenilor. Citim raportări, moderăm, avertizăm, suspendăm, trimitem expuneri ale motivelor și ne ocupăm de contestații. Verificăm și imaginile la încărcare, cât timp această verificare e pornită. Temei legal: obligațiile noastre legale din legislația UE privind platformele. Este și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
 
@@ -155,7 +155,13 @@ Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în p
 
 Adrese IP pentru poliție. Dacă echipa noastră confirmă o imagine sexuală suspectă cu un copil, păstrăm adresele IP pe care le avem pentru acel cont, ca poliția să poată afla cine le-a folosit. Temei legal: interesul nostru legitim de a proteja copiii.
 
-Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă cât timp interdicția este în vigoare, chiar dacă ne ceri să îl ștergem. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere. Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Temei legal: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
+Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă 12 luni, ca să putem răspunde la o contestație. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere cât timp durează interdicția.
+
+Când îți închidem contul, îți trimitem pe email un link către o copie a datelor tale, cu poveștile tale în ea. Nu trebuie să o ceri. Din ce ai creat tu, lăsăm deoparte doar ce este ilegal de distribuit. Îți spunem ce am lăsat deoparte și de ce. Copia nu conține nici detalii despre alte persoane, nici notele noastre interne, nici unele date de securitate și siguranță. Ele lipsesc din orice descărcare de date. Dacă legea sau un caz al poliției ne obligă să așteptăm, trimitem copia mai târziu. Dacă nu ți-ai confirmat niciodată adresa de email, scrie-ne de la acea adresă și îți trimitem linkul. Linkul funcționează cel mult 7 zile. Dacă nu mai funcționează, cere-ne unul nou. Temei legal pentru copie: contractul nostru cu tine, adică Termenii.
+
+Îți ștergem poveștile, comentariile, postările de pe forum, mesajele și profilul la 12 luni după interdicție. Îți trimitem un email cu 30 de zile înainte. Secțiunea 5 numește două cazuri în care le ștergem după 30 de zile. Dacă ne ceri să le ștergem mai devreme, îți trimitem mai întâi copia și le ștergem în cel mult o lună de la cererea ta. După ce le ștergem, nu le mai putem aduce înapoi, nici dacă îți câștigi contestația. Păstrăm mai mult timp interdicția, cazul despre ea și adresa de email amestecată. Păstrăm și evidențele pe care secțiunea 5 le enumeră cu propriul termen. Dacă legea ne obligă să păstrăm ceva mai mult timp, păstrăm doar acel lucru.
+
+Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Te poți opune la ce păstrăm. Un om se uită atunci la motivele tale și îți răspunde. Temei legal pentru ce păstrăm: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
 
 Ordine ale autorităților. Respectarea ordinelor de eliminare și a altor ordine și păstrarea conținutului eliminat cum cere legea. Temei legal: obligație legală.
 
@@ -202,7 +208,7 @@ Numărăm și câți membri are fiecare țară. Putem arăta acest total pe pagi
 
 Temei legal: interesul nostru legitim de a ști cum merge ghemotoc și de a arăta asta.
 
-Ștergerea conturilor pe care nu le folosește nimeni. Păstrăm ultima zi în care te-ai conectat sau ai folosit aplicația, iar fiecare zi nouă o înlocuiește pe cea veche. Cât timp nimeni nu folosește un cont, se întâmplă asta:
+Ștergerea conturilor pe care nu le folosește nimeni. Pentru asta păstrăm o a doua dată, separat de cea de mai sus: ultima zi în care te-ai conectat sau ai folosit aplicația. Fiecare zi nouă o înlocuiește pe cea veche. Păstrăm data asta cât timp ai cont. Cât timp nimeni nu folosește un cont, se întâmplă asta:
 
 - îți trimitem un email de reamintire o dată pe an și la fiecare 3 luni în al cincilea an;
 - după 5 ani, îți scriem că se închide contul în 30 de zile;
@@ -219,7 +225,7 @@ Ca să primești poveștile înapoi, deschide un cont nou cu aceeași adresă de
 
 Ștergem arhiva după 5 ani. O ștergem mai devreme dacă poveștile sunt aduse înapoi, dacă ne ceri asta sau dacă ghemotoc se închide. Temei legal pentru arhivă: interesul nostru legitim, și al autorului, de a nu-i pierde munca (art. 6 alin. (1) lit. (f) din GDPR). Te poți opune oricând.
 
-Sugestii din lectură. Când termini o poveste, ea poate conta pentru „Povești asemănătoare”. Lista arată povești pe care le-au terminat cel puțin 5 dintre aceiași cititori. Folosește totaluri fără nume. Descoperă arată și „Pentru că ai citit”, pornind de la poveștile pe care le-ai terminat. Opțiunea este pornită pentru adulți și oprită pentru cei sub 18 ani. O poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim. Pentru membrii sub 18 ani, este alegerea lor de a o porni.
+Sugestii din lectură. Când termini o poveste, ea poate conta pentru „Povești asemănătoare”. Lista arată povești pe care le-au terminat cel puțin 5 dintre aceiași cititori. Folosește totaluri fără nume. Pagina Citește arată și „Pentru că ai citit”, pornind de la poveștile pe care le-ai terminat. Opțiunea este pornită pentru adulți și oprită pentru cei sub 18 ani. O poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim. Pentru membrii sub 18 ani, este alegerea lor de a o porni.
 
 Fusul tău orar și zilele tale de citit. Folosim fusul tău orar pentru orele de liniște, memento-uri, orele din emailurile tale și graficul tău de citit. Nu îl folosim pentru nimic altceva. Dacă nu îl știm, folosim fusul orar principal al țării tale. Dacă ne ceri să-ți numărăm zilele de citit, cu sau fără serie, păstrăm și minutele în care citești în fiecare zi, ținta ta zilnică și ora pentru memento. Niciun alt membru nu le poate vedea. Temei legal: contractul cu tine. Pentru orele de liniște care îi protejează pe membrii sub 18 ani, este interesul nostru legitim de a-i lăsa să se odihnească noaptea.
 
@@ -256,7 +262,7 @@ Decizii automate. Nu lăsăm niciodată doar un calculator să ia o decizie desp
 - Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești. Dacă rezultatul e greșit, poți cere ca un om din echipa noastră să-ți verifice vârsta. Îți poate cere o dovadă a vârstei.
 - Verificarea imaginilor. O imagine semnalată este doar oprită. Un moderator decide ce se întâmplă cu ea.
 
-Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem reclame, pentru nimeni. Nu îți facem un profil ca să decidem ce vezi.
+Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem reclame, pentru nimeni. Doar „Pentru că ai citit” îți face sugestii pornind de la poveștile pe care le-ai terminat. „Povești asemănătoare” folosește doar totaluri fără nume. Un singur comutator le oprește pe amândouă să folosească poveștile pe care le termini (vezi „Sugestii din lectură”).
 
 ## 4. Cine le mai vede
 
@@ -273,16 +279,16 @@ Alți oameni de pe ghemotoc. Cititorii pe care îi permit setările și clasific
 
 Scriitorii își văd cititorii doar ca totaluri. Sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
 
-Motoare de căutare și instrumente de IA. Motoarele de căutare și instrumentele de IA, cum ar fi căutarea cu IA, pot deschide două lucruri, ca oamenii să le poată găsi:
+Motoare de căutare și instrumente de AI. Motoarele de căutare și instrumentele de AI, cum ar fi căutarea cu AI, pot deschide două lucruri, ca oamenii să le poată găsi:
 
 - paginile de prezentare ale poveștilor publicate (titlul, pseudonimul, descrierea și etichetele);
 - profilurile membrilor de 18 ani sau peste.
 
-Aceste companii păstrează și folosesc ce citesc după propriile reguli. Textul capitolelor tale, profilurile membrilor sub 18 ani, mesajele și listele tale de lectură le rămân închise. Nu dăm nimănui textele tale pentru a antrena IA. Temei legal: interesul nostru legitim de a-i ajuta pe cititori să găsească povești și scriitori (art. 6 alin. (1) lit. (f) din GDPR).
+Aceste companii păstrează și folosesc ce citesc după propriile reguli. Textul capitolelor tale, profilurile membrilor sub 18 ani, mesajele și listele tale de lectură le rămân închise. Nu dăm nimănui textele tale pentru a antrena AI. Temei legal: interesul nostru legitim de a-i ajuta pe cititori să găsească povești și scriitori (art. 6 alin. (1) lit. (f) din GDPR).
 
 Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor. Notăm când deschid ceva sensibil, cum ar fi adresa ta completă de email, un mesaj raportat, o imagine reținută sau dovada vârstei. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
 
-Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
+Companiile care lucrează pentru noi. Aceste companii folosesc datele după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor). Doar Didit folosește unele date și pentru un scop al ei, iar rândul ei de mai jos spune care:
 
 - Didit (verificarea vârstei). Contractul nostru este cu Didit Identity, Inc., o companie din Statele Unite. Verificarea se face în UE (Irlanda) și se păstrează acolo. Didit prelucrează selfie-ul ca să-ți verifice vârsta și păstrează doar ce îi permite contractul cu noi. Didit folosește și unele date din verificări ca să prevină frauda, într-o formă care ascunde cine ești. Pentru această folosire răspunde Didit, nu noi.
 - Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.
@@ -301,7 +307,7 @@ Playere de muzică și video. Când apeși play pe muzică sau pe un videoclip, 
 
 Părintele sau tutorele tău. Dacă ai sub vârsta de acord din țara ta, primește cererea de acord și poate cere datele tale în numele tău.
 
-Autorități. Împărtășim date cu autoritățile doar când legea o cere sau când viața ori siguranța cuiva este în pericol. Ele pot fi poliția, procurorii, instanțele, Post- och telestyrelsen (PTS), IMY sau altele.
+Autorități. Împărtășim date cu autoritățile doar când legea o cere sau când viața ori siguranța cuiva este în pericol. Ele pot fi poliția, procurorii, instanțele, PTS (numită Digitaliseringsmyndigheten de la 1 ianuarie 2027), IMY sau altele.
 
 Consilieri. Avocații și contabilii noștri, când au nevoie ca să ne sfătuiască, cu obligația de a păstra confidențialitatea.
 
@@ -333,11 +339,13 @@ Păstrăm datele doar cât timp avem nevoie de ele. Apoi sistemele noastre le ș
 Contul tău
 
 - Datele contului și ale profilului: cât timp ai un cont. Când îți ștergi contul, îl oprim imediat și îl ștergem definitiv după 14 zile, dacă nu te răzgândești.
-- Un cont închis printr-o interdicție și adresa de email amestecată: cât timp interdicția este în vigoare.
+- Conținutul și profilul unui cont închis printr-o interdicție: 12 luni după interdicție (30 de zile în cele două cazuri de mai jos) sau cel mult o lună dacă ne ceri să le ștergem. Cât timp o contestație, un caz sau un ordin al unei autorități este deschis, așteptăm cu lucrurile la care se referă. Dacă interdicția este mai veche decât această versiune a notei, cele 12 luni încep în ziua în care versiunea intră în vigoare.
+- Interdicția, cazul despre ea și adresa de email amestecată: 3 ani după interdicție sau după ce decidem contestația ta, dacă asta se întâmplă mai târziu. Dacă am confirmat o imagine sexuală cu un copil, 5 ani. Dacă am închis contul doar pentru că nu ai trimis dovada vârstei, 12 luni. Apoi le ștergem.
 - Dovada că ai acceptat Termenii și această notă, cu versiunea și data: o păstrăm după ștergerea contului, ca dovadă. O ștergem când nimeni nu mai poate face o cerere în justiție despre ea.
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
-- Într-o țară unde legea cere verificarea vârstei, ștergem contul și tot ce conține dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Dacă ai scris ceva pe ghemotoc, îți trimitem întâi un email și așteptăm cel puțin 7 zile după el. În alte țări, dacă îți cerem o dovadă a vârstei pentru că credem că data nașterii e falsă, poți doar să citești până luăm o decizie. Ștergem contul și tot ce conține și dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Într-o țară unde legea cere verificarea vârstei, ștergem contul și tot ce conține dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Dacă ai scris ceva pe ghemotoc, îți trimitem întâi un email și așteptăm cel puțin 7 zile după el. În alte țări, dacă îți cerem o dovadă a vârstei pentru că credem că data nașterii e falsă și nu o trimiți în 14 zile, închidem contul. Îl ștergem după 12 luni, împreună cu interdicția și adresa de email amestecată. Ștergem contul și tot ce conține și dacă un părinte ori tutore nu este de acord în 14 zile. Și aici, dacă ai scris ceva, îți trimitem întâi un email și așteptăm cel puțin 7 zile după el. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Pentru un cont pe care l-am închis noi, ștergem conținutul și profilul după 30 de zile în două cazuri. Nu este vorba despre conturile noi care așteaptă răspunsul unui părinte sau tutore: pentru ele se aplică cele 14 zile de mai sus. Fie avem motive serioase să credem că ești sub vârsta de înscriere din țara ta, fie un părinte sau tutore trebuie să fie de acord și nu a fost. Îți trimitem mai întâi copia.
 - Cele 14 zile pentru verificarea vârstei încep când te înscrii. Încep din nou dacă te muți într-o țară unde legea cere verificarea sau când îți cerem o dovadă a vârstei. Dacă un părinte sau tutore trimite dovada, așteptăm până expiră linkul lui.
 - Dacă ești sub vârsta de înscriere din țara ta, nu păstrăm nimic din ce ai scris.
 
@@ -368,7 +376,7 @@ Siguranță
 - Conținutul dintr-un proces în desfășurare: păstrat până se termină procesul.
 - Dovezile păstrate pentru poliție într-un caz de siguranță a unui copil: cât timp au nevoie de ele poliția sau o instanță pentru caz. Apoi le ștergem.
 - Notițele echipei noastre pe contul tău: 3 ani de la scrierea fiecărei notițe. La fel de mult păstrăm și evidența a ceea ce a făcut echipa.
-- O imagine sexuală suspectă cu un copil: ștergem imediat imaginea în sine și nu o păstrăm niciodată. Păstrăm dovezile 5 ani. Dovezile sunt cazul, contul și momentul în care imaginea a fost încărcată și găsită. Ele includ și amprenta fișierului (un hash SHA-256, adică un cod calculat din fișier) și o scurtă descriere a unui moderator pentru poliție. Le păstrăm mai mult doar dacă poliția ni le cere în acest timp. Adresele IP au propria limită, la „Securitate”, mai jos.
+- O imagine sexuală suspectă cu un copil: ștergem imediat imaginea în sine și nu o păstrăm niciodată. Păstrăm dovezile 5 ani. Dovezile sunt cazul, contul și momentul în care imaginea a fost încărcată și găsită. Ele includ și amprenta fișierului (un hash SHA-256, adică un cod calculat din fișier) și o scurtă descriere a unui moderator pentru poliție. Le păstrăm mai mult doar dacă poliția ni le cere în acest timp. Adresele IP au propria limită, la „Securitate”, mai jos. Dacă aflăm mai târziu că imaginea nu arăta așa ceva, ștergem imediat dovezile, împreună cu adresele IP. Le păstrăm doar dacă poliția ni le-a cerut. Dacă am anunțat deja poliția, îi spunem și că decizia noastră a fost greșită.
 
 Securitate
 

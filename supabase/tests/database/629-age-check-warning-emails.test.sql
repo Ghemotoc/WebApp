@@ -16,6 +16,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(46);
 
+-- The switch is on since S1-E14-12; this test covers the emails about a deletion only (637 covers the ones about a closing), so it goes off first.
+update public.feature_flags set is_enabled = false where key = 'banned_account_rights';
+
 -- The live site's rules: open to minors, and the check only in the age_check_countries (GB, AU, BR).
 update public.feature_flags set is_enabled = (key = 'date_of_birth_rules')
 where key in ('adults_only', 'date_of_birth_rules');
