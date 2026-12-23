@@ -6,7 +6,8 @@
 # the build and the bundle secret scan (job "checks");
 # database tests with pgTAP and the generated-types check against a local Supabase (job "database");
 # Playwright tests with axe accessibility checks against a local Supabase, so signed-in journeys
-# run with the seed personas (job "e2e").
+# run with the seed personas (job "e2e-shards", four machines), and one last job that passes only
+# when all four did (job "e2e").
 # Every pull request runs the full suite (Robert, 8 Nov 2026: the repository is public, so
 # GitHub-hosted runners cost no Actions minutes, and the full run belongs here rather than in a
 # builder's session). This replaces the 1 Nov 2026 rule that ran "database" and "e2e" only after
@@ -111,8 +112,10 @@ jobs:
       # supabase/schema.sql must match what the migrations build (QA-4).
       - run: npm run schema:check
 
-  e2e:
-    name: End-to-end and accessibility smoke test
+  e2e-shards:
+    # GitHub adds the shard's number: "Browser tests (1)" to "Browser tests (4)". The name main's
+    # ruleset asks for belongs to the "e2e" job below.
+    name: Browser tests
     needs: [checks]
     # Runs on every pull request and every push to main, after "checks", even if "checks" failed,
     # so one run shows every failure at once (Robert, 8 Nov 2026: the full suite runs here).
@@ -184,3 +187,22 @@ jobs:
           name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
+
+  # One answer for the four shards (CI-4). Main's ruleset "Protect main" requires a check with
+  # exactly this name; since the split, only names with a number reported, so the rule never saw a
+  # result and every pull request looked blocked.
+  e2e:
+    name: End-to-end and accessibility smoke test
+    needs: [e2e-shards]
+    # Runs whatever happened to the shards: a skipped job would count as passed for the ruleset.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # "success" only when all four shards passed; failed, skipped and cancelled all fail here.
+      - name: Check that all four shards passed
+        env:
+          SHARDS_RESULT: ${{ needs.e2e-shards.result }}
+        run: |
+          echo "Browser tests: $SHARDS_RESULT"
+          test "$SHARDS_RESULT" = "success"
