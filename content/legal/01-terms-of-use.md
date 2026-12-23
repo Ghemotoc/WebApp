@@ -320,7 +320,7 @@ If you’re in the EU, you can also take the dispute to an out-of-court dispute 
 
 Discover mixes shelves such as Popular, New, Completed and New and rising, so readers find new writers as well as popular ones. A story’s place on Popular comes from reads, likes, comments, shares and how many readers finish its chapters. Recent activity counts more. We never use private downvotes. Our team picks Featured this week.
 
-Only one shelf uses what you read. “Because you read” suggests stories based on the ones you finished. It starts on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. The categories and tags you pick decide which shelves you see first, and you can change them in Settings. You only see stories rated for your age. The “How ranking works” page lists every signal in plain words.
+Only one shelf is based on what you read. “Because you read” suggests stories based on the ones you finished. “Stories like this” uses only totals of what many readers finished, without names. It starts on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. The categories and tags you pick decide which shelves you see first, and you can change them in Settings. You only see stories rated for your age. The “How ranking works” page lists every signal in plain words.
 
 ## 11. Ads and sponsors
 
@@ -464,7 +464,7 @@ If you’re not happy with how we handled a complaint, you can go to:
 
 - Allmänna reklamationsnämnden (ARN, the Swedish board for consumer disputes), or the consumer body where you live;
 - Konsumentverket (the Swedish consumer authority), or the consumer authority where you live, for example ANPC in Romania;
-- Digitaliseringsmyndigheten (called PTS until 31 December 2026), the Swedish authority that supervises online platforms, or the Digital Services Coordinator in your own EU country, for example ANCOM in Romania.
+- PTS (called Digitaliseringsmyndigheten from 1 January 2027), the Swedish authority that supervises online platforms, or the Digital Services Coordinator in your own EU country, for example ANCOM in Romania.
 
 Swedish law governs these terms. Wherever you live, in the EU or elsewhere, you keep the protection of your country’s mandatory consumer laws. You can go to court there. We never ask consumers to give up the right to go to court or to join a group claim.
 

@@ -318,7 +318,7 @@ Dacă ești în UE, poți duce disputa și la un organism de soluționare extraj
 
 Descoperă amestecă rafturi precum Populare, Noi, Terminate și Noi în ascensiune, ca cititorii să găsească și scriitori noi, nu doar pe cei populari. Locul unei povești în Populare vine din citiri, aprecieri, comentarii, distribuiri și din câți cititori îi termină capitolele. Activitatea recentă contează mai mult. Nu folosim niciodată voturile negative private. Echipa noastră alege Recomandarea săptămânii.
 
-Un singur raft folosește ce citești. „Pentru că ai citit” îți sugerează povești pornind de la cele pe care le-ai terminat. Este pornit la început pentru adulți și oprit pentru cei sub 18 ani. Îl poți opri sau porni din Setări › Confidențialitate. Categoriile și etichetele pe care le alegi decid ce rafturi vezi primele și le poți schimba în Setări. Vezi doar povești clasificate pentru vârsta ta. Pagina „Cum funcționează clasamentul” enumeră fiecare semnal pe înțelesul tuturor.
+Un singur raft pornește de la ce citești. „Pentru că ai citit” îți sugerează povești pornind de la cele pe care le-ai terminat. „Povești asemănătoare” folosește doar totaluri a ce au terminat mulți cititori, fără nume. Este pornit la început pentru adulți și oprit pentru cei sub 18 ani. Îl poți opri sau porni din Setări › Confidențialitate. Categoriile și etichetele pe care le alegi decid ce rafturi vezi primele și le poți schimba în Setări. Vezi doar povești clasificate pentru vârsta ta. Pagina „Cum funcționează clasamentul” enumeră fiecare semnal pe înțelesul tuturor.
 
 ## 11. Reclame și sponsori
 
@@ -462,7 +462,7 @@ Dacă nu ești mulțumit de felul în care am tratat o reclamație, poți merge 
 
 - Allmänna reklamationsnämnden (ARN, comisia suedeză pentru litigiile cu consumatorii) sau organismul pentru consumatori din țara ta;
 - Konsumentverket (autoritatea suedeză pentru consumatori) sau autoritatea pentru protecția consumatorilor din țara ta, de exemplu ANPC în România;
-- Digitaliseringsmyndigheten (numită PTS până la 31 decembrie 2026), autoritatea suedeză care supraveghează platformele online, sau Coordonatorul serviciilor digitale din țara ta din UE, de exemplu ANCOM în România.
+- PTS (numită Digitaliseringsmyndigheten de la 1 ianuarie 2027), autoritatea suedeză care supraveghează platformele online, sau Coordonatorul serviciilor digitale din țara ta din UE, de exemplu ANCOM în România.
 
 Acești termeni sunt guvernați de legea suedeză. Oriunde locuiești, în UE sau în altă parte, păstrezi protecția legilor obligatorii pentru consumatori din țara ta. Poți merge în instanță acolo. Nu le cerem niciodată consumatorilor să renunțe la dreptul de a merge în instanță sau de a se alătura unei acțiuni colective.
 

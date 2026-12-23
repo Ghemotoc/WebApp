@@ -84,7 +84,7 @@ How to reach us:
 
 Tell us the page or the task, and what happened. If you like, tell us which device and assistive technology you use. A person reads every message. We reply within 10 working days and tell you what we’ll do and when. If we can’t fix it quickly, we’ll help you get the content or do the task another way.
 
-If you’re not happy with our answer, you can complain to the authority where you live. In Sweden this is Digitaliseringsmyndigheten (called PTS until 31 December 2026), which checks the accessibility of online services. In Romania it is ANPC, the consumer authority. In other countries, ask your consumer authority.
+If you’re not happy with our answer, you can complain to the authority where you live. In Sweden this is PTS (called Digitaliseringsmyndigheten from 1 January 2027), which checks the accessibility of online services. In Romania it is ANPC, the consumer authority. In other countries, ask your consumer authority.
 
 ## 5. No trackers
 

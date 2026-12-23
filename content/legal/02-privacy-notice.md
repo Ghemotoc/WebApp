@@ -223,7 +223,7 @@ To get the stories back, open a new account with the same email address and conf
 
 We delete the archive after 5 years. We delete it earlier if the stories are brought back, if you ask us to, or if ghemotoc closes. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)). You can object at any time.
 
-Suggestions from reading. When you finish a story, it can count toward “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. Discover also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
+Suggestions from reading. When you finish a story, it can count toward “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. The Read page also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
 
 Your time zone and your reading days. We use your time zone for quiet hours, reminders, the times in your emails and your reading chart. We use it for nothing else. If we don’t know it, we use the main time zone of your country. If you ask us to count your reading days, with or without a streak, we also keep the minutes you read each day, your daily goal and the time of your reminder. No other member can see them. Legal basis: the contract with you. For the quiet hours that protect members under 18, it is our legitimate interest in letting them rest at night.
 
@@ -258,7 +258,7 @@ Automatic decisions. We never let a computer alone make a decision about you tha
 - The age check. Didit’s selfie estimate decides which age group you’re in. If the result is wrong, you can ask one of our staff to check your age. They may ask you for proof of age.
 - The picture check. A flagged picture is only held back. A moderator decides what happens to it.
 
-What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. Only “Because you read” uses the stories you finished to suggest others, and you can turn it off (see “Suggestions from reading”).
+What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. Only “Because you read” makes suggestions for you from the stories you finished. “Stories like this” uses only totals without names. One switch stops both from using the stories you finish (see “Suggestions from reading”).
 
 ## 4. Who else sees it
 
@@ -303,7 +303,7 @@ Schools. If you’re in a class space, the school receives the information the t
 
 Your parent or guardian. If you’re under your country’s age for consent, they receive the consent request and can ask for your data on your behalf.
 
-Authorities. We share data with authorities only when the law requires it, or when someone’s life or safety is at risk. They can be the police, prosecutors, courts, Digitaliseringsmyndigheten (called PTS until 31 December 2026), IMY or others.
+Authorities. We share data with authorities only when the law requires it, or when someone’s life or safety is at risk. They can be the police, prosecutors, courts, PTS (called Digitaliseringsmyndigheten from 1 January 2027), IMY or others.
 
 Advisers. Our lawyers and accountants, when they need it to advise us, under a duty of confidentiality.
 
