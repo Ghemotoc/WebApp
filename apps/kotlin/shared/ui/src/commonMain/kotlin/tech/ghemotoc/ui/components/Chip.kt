@@ -1,6 +1,7 @@
 /*
  * The chips of a list: filters that go on and off, and small drop-downs (APPS-HUB-5; S1-E16-17b).
- * Who calls it: the story lists, Search and the end of a chapter.
+ * Who calls it: the story lists, Search and the end of a chapter; LinkChip opens a page, and
+ * RemoveChip takes off a filter (S1-E16-18b).
  * What it calls next: whatever the screen passes as onTap.
  */
 package tech.ghemotoc.ui.components
@@ -73,6 +74,23 @@ fun MenuChip(current: String, spokenName: String, isOn: Boolean = false, onOpen:
     ChipBox(isOn, Modifier.clickable(role = Role.DropdownList, onClick = onOpen), spokenName) {
         Text(current, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
         DownChevron(LocalContentColor.current)
+    }
+}
+
+/** A chip that opens a page, such as a kind of writing. */
+@Composable
+fun LinkChip(words: String, onOpen: () -> Unit) {
+    ChipBox(isOn = false, Modifier.clickable(role = Role.Button, onClick = onOpen), spokenName = null) {
+        Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
+    }
+}
+
+/** A filter that is on; a tap takes it off. @param spokenName says so, such as "Remove filter Tense". */
+@Composable
+fun RemoveChip(words: String, spokenName: String, onRemove: () -> Unit) {
+    ChipBox(isOn = true, Modifier.clickable(role = Role.Button, onClick = onRemove), spokenName) {
+        Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
+        Icon(GhemotocIcons.Close, contentDescription = null, Modifier.size(GhemotocSize.iconSmall))
     }
 }
 

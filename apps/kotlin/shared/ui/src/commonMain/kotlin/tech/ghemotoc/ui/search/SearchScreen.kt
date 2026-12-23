@@ -1,25 +1,23 @@
 /*
- * Search (APPS-HUB-5; boards A07 first page, A08 results, X09 a tag and X41 nothing found).
+ * Search (APPS-HUB-5; S1-E16-18b; boards A07 first page, A08 results, A08b filter, X09 a tag and X41
+ * nothing found).
  * Who calls it: SearchRoot, the iPhone's Search tab, and RouteScreen on Android, where Home's search
  * button opens it.
  * What it calls next: SearchViewModel; the story, writer, list and Browse pages through
  * LocalAppNavigator.
  *
- * Not drawn yet: the Forums tab (the app has no forums) and the Continue strip at the foot.
+ * Not drawn yet: the Forums tab (the app has no forums).
  */
 package tech.ghemotoc.ui.search
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -30,10 +28,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import tech.ghemotoc.data.GhemotocBackend
-import tech.ghemotoc.data.Mood
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.PageFoot
-import tech.ghemotoc.ui.components.StatusBarStrip
+import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -43,12 +40,15 @@ import tech.ghemotoc.ui.platform.DeviceNotes
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
 import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.stories.FilterChoices
+import tech.ghemotoc.ui.stories.FilterChoicesLoader
 import tech.ghemotoc.ui.stories.StoryCardAnswer
+import tech.ghemotoc.ui.stories.StoryFilterState
+import tech.ghemotoc.ui.stories.StoryFilterWindow
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps the search and its results while a story is open on top or the phone turns. */
 class SearchViewModel(backend: GhemotocBackend, notes: DeviceNotes, language: String) : ViewModel() {
@@ -64,7 +64,7 @@ class SearchViewModel(backend: GhemotocBackend, notes: DeviceNotes, language: St
         signInState = backend.session.signInState,
         stories = StoryListRepository(backend.calls, language),
         search = SearchRepository(backend.calls),
-        moodList = backend.moods,
+        filters = FilterChoicesLoader(viewModelScope, backend.moods, backend.calls),
         recent = RecentSearches(notes),
     )
 
@@ -97,6 +97,7 @@ class SearchActions(
     val openWriter: (handle: String) -> Unit,
     val openList: (StoryListKind, key: String?) -> Unit,
     val browse: () -> Unit,
+    val openClassics: () -> Unit,
 )
 
 /** Everything the results page draws. */
@@ -108,8 +109,15 @@ class SearchResults(
     val writers: ScreenState<Listed<FoundWriter>>,
     val suggestion: String?,
     val failedTries: Int,
-    val moods: List<Mood> = emptyList(),
-)
+    val filterChoices: FilterChoices = FilterChoices(),
+) {
+    /** How many stories were found, or null while they are looked for. */
+    val storyTotal: Int? get() = (stories as? ScreenState.Ready)?.value?.total
+}
+
+/** The filters of the stories found. */
+internal fun SearchResults.filter(actions: SearchActions): StoryFilterState? =
+    request?.let { StoryFilterState(it, filterChoices, actions.changeStories) }
 
 /** Search, connected to the database. @param modifier size and padding from the frame. */
 @Composable
@@ -125,9 +133,8 @@ fun SearchScreen(modifier: Modifier = Modifier) {
     val fieldActions = SearchFieldActions(type = model::type, search = { search(model.typed) }, clear = { model.type("") })
     val recent by model.loader.recent.terms.collectAsStateWithLifecycle()
 
-    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
-        StatusBarStrip()
-        SearchBar(model.typed, model.isTooShort, fieldActions, focusOnOpening(isFirstPage = model.typed.isEmpty()))
+    val field = focusOnOpening(isFirstPage = model.typed.isEmpty())
+    ListPage(modifier.imePadding(), bar = { SearchBar(model.typed, model.isTooShort, fieldActions, field) }) {
         SearchPage(currentResults(model.loader), recent, actions)
     }
 }
@@ -155,6 +162,7 @@ private fun searchActions(loader: SearchLoader, navigator: AppNavigator, search:
     openWriter = { navigator.open(AppRoute.Writer(it)) },
     openList = { kind, key -> navigator.open(AppRoute.StoryList(kind, key)) },
     browse = { navigator.open(AppRoute.Browse) },
+    openClassics = { navigator.open(AppRoute.Classics) },
 )
 
 /** What the loader holds now, or null before a search. */
@@ -166,9 +174,9 @@ private fun currentResults(loader: SearchLoader): SearchResults? {
     val stories by loader.foundStories.state.collectAsStateWithLifecycle()
     val writers by loader.foundWriters.state.collectAsStateWithLifecycle()
     val suggestion by loader.suggestion.collectAsStateWithLifecycle()
-    val moods by loader.moods.collectAsStateWithLifecycle()
+    val filterChoices by loader.filterChoices.collectAsStateWithLifecycle()
     val failedTries = rememberFailedTries(if (tab == SearchTab.Stories) stories else writers)
-    return searched?.let { SearchResults(it, tab, request, stories, writers, suggestion, failedTries, moods) }
+    return searched?.let { SearchResults(it, tab, request, stories, writers, suggestion, failedTries, filterChoices) }
 }
 
 /**
@@ -187,8 +195,10 @@ fun SearchPage(results: SearchResults?, recent: List<String>, actions: SearchAct
         if (shownNow != shownBefore) list.scrollToItem(0)
         shownBefore = shownNow
     }
-    LazyColumn(Modifier.fillMaxSize().imePadding(), state = list) {
-        if (results == null) searchStart(recent, actions) else searchResults(results, actions)
-        item(key = "foot") { PageFoot() }
+    var isFilterOpen by rememberSaveable { mutableStateOf(false) }
+    PageList(list) {
+        if (results == null) searchStart(recent, actions) else searchResults(results, actions, onOpenFilter = { isFilterOpen = true })
     }
+    val filter = results?.filter(actions) ?: return
+    if (isFilterOpen) StoryFilterWindow(filter, results.storyTotal, onClose = { isFilterOpen = false })
 }

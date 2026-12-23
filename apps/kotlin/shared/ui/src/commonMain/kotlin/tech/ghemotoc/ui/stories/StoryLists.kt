@@ -36,7 +36,7 @@ enum class StoryListKind(val key: String) {
     ;
 
     /** True when the list keeps to the languages the reader reads (MARKETS-2c). */
-    val followsReadingLanguages: Boolean 
+    val followsReadingLanguages: Boolean
         get() = this != Classics && this != Search && this != Following && this != Writer
 
     /** The order the database gives the list when nobody picks one (its list_default_sort()). */
@@ -63,6 +63,12 @@ enum class StorySort(val key: String) {
     TitleAZ("title_az"),
 }
 
+/** How long a story is. @property key the database's name for it: under 10 chapters, or 10 and more. */
+enum class StoryLength(val key: String) {
+    Short("short"),
+    Long("long"),
+}
+
 /**
  * Which list, with its filters.
  *
@@ -70,23 +76,38 @@ enum class StorySort(val key: String) {
  * @property rating only stories with this rating's name; ALL_AGES stands for Everyone, which is stored
  *   as ALL_AGES or V13_PLUS (S1-E3-15).
  * @property language only this language, or null for the list's own rule.
- * @property mood the slug of a mood, for Search.
+ * @property mood the slug of a mood.
  */
 data class StoryListRequest(
     val kind: StoryListKind,
     val key: String? = null,
-    val category: String? = null,
     val completion: CompletionStatus? = null,
     val rating: StoryRating? = null,
     val sort: StorySort = kind.ownSort,
     val language: String? = null,
     val mood: String? = null,
+    val length: StoryLength? = null,
 ) {
+    /**
+     * True when the reader may pick one language. The other lists follow the reading languages of
+     * Settings, or are one language's list to begin with.
+     */
+    val canPickLanguage: Boolean get() = kind == StoryListKind.Search
+
+    /** The language as a filter, and not as the list's own. */
+    private val pickedLanguage: String? get() = language.takeIf { canPickLanguage }
+
     /** True when a filter narrows the list, so an empty one can offer to take it off. */
-    val isFiltered: Boolean get() = listOf(category, completion, rating, mood).any { it != null }
+    val isFiltered: Boolean get() = listOf(completion, rating, mood, length, pickedLanguage).any { it != null }
 
     /** The same list without its filters. */
-    fun withoutFilters(): StoryListRequest = copy(category = null, completion = null, rating = null, mood = null)
+    fun withoutFilters(): StoryListRequest = copy(
+        completion = null,
+        rating = null,
+        mood = null,
+        length = null,
+        language = if (canPickLanguage) null else language,
+    )
 }
 
 /** Whether this rating is shown as Everyone (S1-E3-15; isForEveryone() on the website). */
@@ -116,11 +137,11 @@ class StoryListRepository(private val calls: DatabaseCalls, private val interfac
         val args = BrowseStoriesRpc.Args(
             listKind = request.kind.key,
             listKey = request.key,
-            categorySlug = request.category,
             completion = request.completion,
             storyRating = request.rating.takeUnless { it.isForEveryone },
             // Everyone is two stored ratings, and "up to 13_plus" finds both, as on the website.
             highestRating = StoryRating.V13_PLUS.takeIf { request.rating.isForEveryone },
+            storyLength = request.length?.key,
             moodSlug = request.mood,
             sortOrder = request.sort.key,
             language = languages,

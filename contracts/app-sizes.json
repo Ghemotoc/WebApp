@@ -93,19 +93,6 @@
       "value": "card-title",
       "use": "The story's name in the Continue reading strip."
     },
-    "titleTile": {
-      "value": {
-        "phone": {
-          "font": "Heading",
-          "size": 16,
-          "lineHeight": 20,
-          "weight": 600
-        },
-        "smallTablet": "card-title",
-        "tablet": "card-title"
-      },
-      "use": "The name on a colored tile, such as Poetry in Browse."
-    },
     "titleBox": {
       "value": {
         "phone": {
@@ -497,10 +484,6 @@
     "continueStrip": {
       "value": 60,
       "use": "The Continue reading strip."
-    },
-    "tile": {
-      "value": 72,
-      "use": "A colored tile in Browse."
     },
     "coverStory": {
       "value": {

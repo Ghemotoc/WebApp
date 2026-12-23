@@ -1,11 +1,17 @@
 {
-  "placeholder": "Stories, writers, tags",
+  "placeholder": "Stories, writers, #tags",
   "recent": "Recent",
   "browse": "Browse",
-  "tag": "Tag",
   "checkSpelling": "Check the spelling, or try a writer or #tag.",
   "searchFor": "Search for “{{term}}”",
-  "kinds": "Kinds of writing",
-  "classicsNote": "Free to read. Public-domain works, with the source named on every one.",
-  "everyClassic": "Every classic"
+  "todaysPicks": "Today’s picks",
+  "filter": "Filter",
+  "showStories_one": "Show {{count}} story",
+  "showStories_few": "Show {{count}} stories",
+  "showStories_other": "Show {{count}} stories",
+  "any": "Any",
+  "recentlyAdded": "Recently added",
+  "storiesBy": "Stories by {{name}}",
+  "read": "Read",
+  "readStory": "Read {{title}}"
 }

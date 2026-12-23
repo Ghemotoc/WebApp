@@ -32,6 +32,8 @@ import tech.ghemotoc.ui.resources.discovery__sort__relevance
 import tech.ghemotoc.ui.resources.discovery__sort__title_az
 import tech.ghemotoc.ui.resources.people__overview__stories
 import tech.ghemotoc.ui.resources.reading__storyPage__poemCountFact
+import tech.ghemotoc.ui.resources.search__filters__lengths__long
+import tech.ghemotoc.ui.resources.search__filters__lengths__short
 import tech.ghemotoc.ui.resources.search__filters__sort__popular
 import tech.ghemotoc.ui.resources.search__filters__sort__updated
 import tech.ghemotoc.ui.resources.writing__rating__13_plus
@@ -57,6 +59,12 @@ internal fun sortsFor(kind: StoryListKind): List<StorySort> =
 internal fun completionName(completion: CompletionStatus): StringResource = when (completion) {
     CompletionStatus.ONGOING -> Res.string.discovery__seeAll__ongoing
     CompletionStatus.COMPLETED -> Res.string.discovery__seeAll__completed
+}
+
+/** "Under 10 chapters" or "10 chapters or more". */
+internal fun lengthName(length: StoryLength): StringResource = when (length) {
+    StoryLength.Short -> Res.string.search__filters__lengths__short
+    StoryLength.Long -> Res.string.search__filters__lengths__long
 }
 
 /** A rating's name. */
@@ -127,7 +135,12 @@ internal fun partCount(count: Int, isPoetry: Boolean): String? {
     return pluralStringResource(words, count, count)
 }
 
-/** "15 chapters · Everyone", for a list of one writer's stories. */
+/** "15 chapters · Everyone · Completed", for a list of one writer's stories (board C05). */
+@Composable
+internal fun storyFactsOfOneWriter(story: StoryCardAnswer): String =
+    metaLine(storyFactsWithoutWriter(story), completionName(story.completionStatus)?.let { stringResource(it) })
+
+/** "15 chapters · Everyone". */
 @Composable
 internal fun storyFactsWithoutWriter(story: StoryCardAnswer): String =
     metaLine(partCount(story), ratingName(story.rating)?.let { stringResource(it) })

@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -76,10 +78,14 @@ private fun Pulled(pull: PullToRefresh?, modifier: Modifier, content: @Composabl
     }
 }
 
-/** Content that scrolls, with room at its foot to move the last line clear of the bars. */
+/**
+ * Content that scrolls, with room at its foot to move the last line clear of the bars.
+ *
+ * @param list where it is scrolled to, for a page that moves it itself.
+ */
 @Composable
-fun PageList(content: LazyListScope.() -> Unit) {
-    LazyColumn(Modifier.fillMaxSize()) {
+fun PageList(list: LazyListState = rememberLazyListState(), content: LazyListScope.() -> Unit) {
+    LazyColumn(Modifier.fillMaxSize(), state = list) {
         content()
         item(key = "foot") { PageFoot() }
     }

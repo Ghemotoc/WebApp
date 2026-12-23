@@ -9,17 +9,20 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.PageList
+import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -48,8 +51,8 @@ fun LibraryListScreen(listName: String, modifier: Modifier = Modifier) {
     val state by model.loader.state.collectAsStateWithLifecycle()
     RefreshOnReturn(model.loader)
     val title = stringResource(list.title)
-    PushedPage(modifier, title) {
-        LibraryPage(state, title, model.loader::tryAgain, { RowsSkeleton() }) { content ->
+    ListPage(modifier, bar = { ScreenTopBar(title) }) {
+        ListPageState(state, title, model.loader::tryAgain, { RowsSkeleton() }, { LibrarySignedOut() }) { content ->
             ListRows(stringResource(list.emptyLine), content, model::loadMore)
         }
     }
@@ -59,11 +62,11 @@ fun LibraryListScreen(listName: String, modifier: Modifier = Modifier) {
 @Composable
 private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> Unit) {
     val navigator = LocalAppNavigator.current
-    LazyColumn {
+    PageList {
         if (content.pile.stories.isEmpty()) {
-            item(key = "empty") { StartMessage(emptyLine, modifier = Modifier.padding(top = GhemotocSpace.section)) }
+            item(key = "empty") { PageSection(top = GhemotocSpace.section) { StartMessage(emptyLine) } }
         }
-        items(content.pile.stories, key = { it.id }) { story ->
+        pageRows(content.pile.stories, key = { it.id }) { story ->
             StoryRow(
                 story,
                 meta = placeLine(story, content.places[story.slug]),
@@ -71,7 +74,9 @@ private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> U
                 end = newChapterEnd(content.places[story.slug]),
             )
         }
-        if (content.pile.hasMore) item(key = "more") { MoreFoot(content.pile.stories.size, content.pile.hasMoreFailed, onMore) }
+        if (content.pile.hasMore) {
+            item(key = "more") { PageSection { MoreFoot(content.pile.stories.size, content.pile.hasMoreFailed, onMore) } }
+        }
     }
 }
 

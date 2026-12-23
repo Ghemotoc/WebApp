@@ -45,10 +45,6 @@ object GhemotocText {
     val titleStrip: TextStyle
         @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
 
-    /** The name on a colored tile, such as Poetry in Browse. */
-    val titleTile: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 16, 20, 600, 0.0, false), smallTablet = GhemotocTypeScale.cardTitle, tablet = GhemotocTypeScale.cardTitle).toTextStyle()
-
     /** The heading inside a box, such as the safety contacts. */
     val titleBox: TextStyle
         @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false), smallTablet = GhemotocTypeScale.cardTitle, tablet = GhemotocTypeScale.cardTitle).toTextStyle()
@@ -318,10 +314,6 @@ object GhemotocSize {
     /** The Continue reading strip. */
     val continueStrip: Dp
         @Composable get() = 60.dp
-
-    /** A colored tile in Browse. */
-    val tile: Dp
-        @Composable get() = 72.dp
 
     /** The width of the cover on a story's page. */
     val coverStory: Dp

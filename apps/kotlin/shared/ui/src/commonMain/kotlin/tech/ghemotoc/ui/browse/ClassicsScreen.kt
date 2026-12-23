@@ -1,17 +1,13 @@
 /*
- * Classics: what they are, a shelf a language, and the way to every one (APPS-HUB-5; board X10).
+ * Classics: a shelf a language, one for the world, and the last ones added (APPS-HUB-5; S1-E16-18b;
+ * board X10).
  * Who calls it: RouteScreen, for AppRoute.Classics.
  * What it calls next: ClassicsViewModel; the lists and story pages through LocalAppNavigator.
  */
 package tech.ghemotoc.ui.browse
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -22,36 +18,31 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.ContentCard
-import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SettingRow
-import tech.ghemotoc.ui.components.StatusBarStrip
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppNavigator
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appSearch__classicsNote
-import tech.ghemotoc.ui.resources.appSearch__everyClassic
+import tech.ghemotoc.ui.resources.appSearch__recentlyAdded
 import tech.ghemotoc.ui.resources.discovery__classicsPage__shelf__world
-import tech.ghemotoc.ui.state.CouldNotLoad
-import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.PageLoader
-import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
-import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.listTitle
-import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps Classics while a book is open on top. */
 class ClassicsViewModel(backend: GhemotocBackend, language: String) : ViewModel() {
-    private val repository = BrowseRepository(StoryListRepository(backend.calls, language))
+    private val repository = BrowseRepository(backend.calls, StoryListRepository(backend.calls, language))
 
     /** Loads the page. */
     val loader = PageLoader(viewModelScope, backend.session.signInState, repository::classics)
@@ -72,48 +63,25 @@ fun ClassicsScreen(modifier: Modifier = Modifier) {
 fun ClassicsPage(state: ScreenState<ClassicsContent>, onTryAgain: () -> Unit, modifier: Modifier = Modifier) {
     val navigator = LocalAppNavigator.current
     val title = listTitle(StoryListKind.Classics)
-    val failedTries = rememberFailedTries(state)
-    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
-        StatusBarStrip()
-        ScreenTopBar(title)
-        LazyColumn(Modifier.fillMaxSize()) {
-            item(key = "note") { PageSection { ClassicsNote() } }
-            when (state) {
-                ScreenState.Loading, ScreenState.Empty -> item(key = "loading") {
-                    PageSection { LoadingPlaceholder(title) { ShelvesSkeleton() } }
-                }
-                is ScreenState.Problem -> item(key = "problem") {
-                    PageSection { CouldNotLoad(state.problem, failedTries, onTryAgain) }
-                }
-                is ScreenState.Ready -> classicsSections(state.value, navigator)
-            }
-            item(key = "foot") { PageFoot() }
+    ListPage(modifier, bar = { ScreenTopBar(title) }) {
+        ListPageState(state, title, onTryAgain, { ShelvesSkeleton() }) { content ->
+            PageList { classicsSections(content, navigator) }
         }
     }
 }
 
-/** The shelves, then every classic. */
+/** The shelves, then the last ones added. */
 private fun LazyListScope.classicsSections(content: ClassicsContent, navigator: AppNavigator) {
     items(content.shelves, key = { "shelf-${it.request.language}" }) { shelf ->
-        // The shelf without one language holds the whole world's.
+        // The shelf without one language holds the whole world's, so its list is every classic.
         val world = stringResource(Res.string.discovery__classicsPage__shelf__world)
         BrowseShelf(if (shelf.request.language == null) world else listTitle(shelf.request), shelf)
     }
-    item(key = "every") {
-        PageSection(top = GhemotocSpace.section) {
-            SettingRow(
-                stringResource(Res.string.appSearch__everyClassic),
-                onOpen = { navigator.openWholeList(StoryListRequest(StoryListKind.Classics)) },
-                value = storyCount(content.total),
-            )
-        }
+    if (content.newest.isEmpty()) return
+    item(key = "newest") {
+        PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.appSearch__recentlyAdded)) }
     }
-}
-
-/** What a classic is, in a flat box. */
-@Composable
-private fun ClassicsNote() {
-    ContentCard {
-        Text(stringResource(Res.string.appSearch__classicsNote), style = GhemotocText.body, color = GhemotocTokens.colors.body)
+    pageRows(content.newest, key = { "newest-${it.id}" }) { story ->
+        StoryRow(story, meta = story.writer.shownName, onOpen = { navigator.open(AppRoute.Story(story.slug)) })
     }
 }
