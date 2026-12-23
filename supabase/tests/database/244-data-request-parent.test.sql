@@ -9,15 +9,17 @@
 -- - the copy is allowed once the parent confirmed, never after "not ours"; the person gets no
 --   notice and doesn't see the files;
 -- - the copy link is signed, needs a ready copy, works for one hour after its first opening and
---   then says used; policy exports_select_parent_link lets a signed-out visitor download only
+--   then says used; policy exports_select_parent_link lets whoever has the link's token download only
 --   within that hour (allowed and denied).
 -- Personas: adult_writer (…01), kid_14_ok (…03, a parent agreed), kid_14_waiting (…04, no parent
 -- agreed yet), moderator (…10), support (…11). Rolled back.
 begin;
+-- Files are read as Storage reads one named file (STORAGE-1: the public read rules need it).
+set local storage.operation = 'storage.object.get_authenticated';
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(38);
+select plan(40);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -171,8 +173,16 @@ select is(public.open_data_request_parent_copy('ask-token-1'), '{"outcome": "gon
 select is(jsonb_array_length(public.open_data_request_parent_copy('copy-token-1') -> 'files'), 1,
   'the parent opens the files');
 select is((select count(*)::integer from storage.objects where bucket_id = 'exports'
+    and name in (select file_name from opened_files)), 0,
+  'denied: exports_select_parent_link: a request without the link''s token (STORAGE-1)');
+select set_config('request.headers', '{"x-parent-copy-token": "copy-token-2"}', true);
+select is((select count(*)::integer from storage.objects where bucket_id = 'exports'
+    and name in (select file_name from opened_files)), 0,
+  'denied: exports_select_parent_link: a request with another token');
+select set_config('request.headers', '{"x-parent-copy-token": "copy-token-1"}', true);
+select is((select count(*)::integer from storage.objects where bucket_id = 'exports'
     and name in (select file_name from opened_files)), 1,
-  'allowed: exports_select_parent_link: signed out, the parent downloads the file within the hour');
+  'allowed: exports_select_parent_link: signed out with the link''s token, within the hour');
 select is(public.open_data_request_parent_copy('copy-token-1') ->> 'outcome', 'ok',
   'opening again within the hour still works');
 select is(public.data_request_parent_link('copy-token-1') ->> 'state', 'open', 'the page says the link is open');

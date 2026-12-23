@@ -15,6 +15,8 @@
 --   customisation_change_requests_select_own_or_staff, allowed and denied).
 -- Personas: adult_writer (…01), suspended_user (…13), teacher (…07), moderator (…10). Rolled back.
 begin;
+-- Files are read as Storage reads one named file (STORAGE-1: the public read rules need it).
+set local storage.operation = 'storage.object.get_authenticated';
 
 create extension if not exists pgtap with schema extensions;
 

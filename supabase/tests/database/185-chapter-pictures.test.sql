@@ -14,6 +14,8 @@
 -- Test data: adult_writer (…01) and their seed story "Stația meteo"; blocker (…15) as another
 -- member and reader. Rolled back at the end.
 begin;
+-- Files are read as Storage reads one named file (STORAGE-1: the public read rules need it).
+set local storage.operation = 'storage.object.get_authenticated';
 
 create extension if not exists pgtap with schema extensions;
 

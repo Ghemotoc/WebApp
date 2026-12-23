@@ -164,6 +164,53 @@ describe('sending the one-time link to the copy', () => {
   });
 });
 
+describe('POST /api/data-request-parent/file', () => {
+  const token = 'parent-copy-token';
+  const fileName = `${requestId}.zip`;
+
+  it('hands the link’s token to Storage and gives back a one-minute address, signed out', async () => {
+    const storage = vi.fn(() =>
+      Promise.resolve(Response.json({ signedURL: `/object/sign/exports/${fileName}?token=t` })),
+    );
+    vi.stubGlobal('fetch', storage);
+    const response = await handleDataRequestParent(post('file', { token, fileName }, null), {
+      ...makeOptions([]),
+      secret: undefined,
+    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      address: `http://db/storage/v1/object/sign/exports/${fileName}?token=t`,
+    });
+    expect(storage).toHaveBeenCalledWith(`http://db/storage/v1/object/sign/exports/${fileName}`, {
+      method: 'POST',
+      headers: {
+        apikey: 'anon',
+        Authorization: 'Bearer anon',
+        'Content-Type': 'application/json',
+        'x-parent-copy-token': token,
+      },
+      body: JSON.stringify({ expiresIn: 60 }),
+    });
+  });
+
+  it('gives no address when Storage refuses, and never asks it with another kind of name', async () => {
+    const storage = vi.fn(() => Promise.resolve(Response.json({}, { status: 400 })));
+    vi.stubGlobal('fetch', storage);
+    const refused = await handleDataRequestParent(
+      post('file', { token, fileName }, null),
+      makeOptions([]),
+    );
+    expect(await refused.json()).toEqual({ error: 'not_found' });
+    storage.mockClear();
+    const invalid = await handleDataRequestParent(
+      post('file', { token, fileName: '../other' }, null),
+      makeOptions([]),
+    );
+    expect(await invalid.json()).toEqual({ error: 'invalid' });
+    expect(storage).not.toHaveBeenCalled();
+  });
+});
+
 describe('the rest', () => {
   it('answers 503 without the secret and 404 for an unknown address', async () => {
     fakeDatabase({});
