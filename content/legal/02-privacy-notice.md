@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.5, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.4, 24 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -125,7 +125,7 @@ Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to p
 
 Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries there is no selfie. We use the date of birth you give. If we have good reason to think it is false, we ask you for proof of age (Terms, section 2).
 
-Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent, which we ask for before the selfie (GDPR art. 9(2)(a)). You can say no. You can then send us proof of age instead, and a person on our team checks it.
+Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent on Didit’s screen (GDPR art. 9(2)(a)).
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
@@ -159,7 +159,7 @@ IP addresses for the police. If our staff confirm a suspected sexual image of a 
 
 Accounts closed by a ban. We hide the account and everything in it from everyone except our staff. We keep it as evidence for 12 months, so that we can answer an appeal. We also keep a scrambled form of the email address, so that it can’t be used to join again while the ban lasts.
 
-When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share, and we tell you what we left out and why. If the law or a police case makes us wait, we send the copy later. If you never confirmed your email address, write to us from that address and we send you the link. The link works for up to 7 days. If it no longer works, ask us for a new one. Legal basis for the copy: our contract with you, the Terms.
+When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. From what you made, we leave out only what is illegal to share. We tell you what we left out and why. The copy also leaves out details about other people, our internal notes and some security and safety data. Every data download leaves these out. If the law or a police case makes us wait, we send the copy later. If you never confirmed your email address, write to us from that address and we send you the link. The link works for up to 7 days. If it no longer works, ask us for a new one. Legal basis for the copy: our contract with you, the Terms.
 
 We delete your stories, comments, forum posts, messages and profile 12 months after the ban. We email you 30 days before. Section 5 names two cases where we delete them after 30 days. If you ask us to delete them sooner, we send you the copy first and delete them within one month of your request. After we delete them, we can’t bring them back, even if you win an appeal. We keep the ban, the case about it and the scrambled email address for longer. We also keep the records that section 5 lists with their own time limit. If the law makes us keep something longer, we keep only that.
 
@@ -346,7 +346,7 @@ Your account
 - The record that you accepted the Terms and this notice, with the version and the date: we keep it after your account is deleted, as proof. We delete it once nobody can bring a legal claim about it.
 - Your user ID is never given to anyone else, even after your account is deleted.
 - Sign-ups that never finish: if you don’t confirm your email, we remind you after 7 days. After 30 days we delete the account and everything in it.
-- In a country where the law asks for the age check, we delete the account and everything in it if no check passes within 14 days and you haven’t sent proof of age. If you have written something on ghemotoc, we email you first and wait at least 7 days after that email. In other countries, if we ask for proof of age because we think your date of birth is false and you don’t send it within 14 days, we close the account. We delete it, the ban and the scrambled email address after 12 months. We also delete the account and everything in it if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it right away.
+- In a country where the law asks for the age check, we delete the account and everything in it if no check passes within 14 days and you haven’t sent proof of age. If you have written something on ghemotoc, we email you first and wait at least 7 days after that email. In other countries, if we ask for proof of age because we think your date of birth is false and you don’t send it within 14 days, we close the account. We delete it, the ban and the scrambled email address after 12 months. We also delete the account and everything in it if a parent or guardian doesn’t agree within 14 days. Here too, if you have written something, we email you first and wait at least 7 days after that email. If a parent or guardian says no, we delete it right away.
 - For an account that we closed, we delete the content and the profile after 30 days in two cases. This is not about new accounts that wait for a parent’s or guardian’s answer: for them, the 14 days above apply. Either we have good reason to think that you’re below the age to join in your country, or a parent or guardian must agree and hasn’t. We send you the copy first.
 - The 14 days for the age check start when you join. They start again if you move to a country where the law asks for the check, or when we ask you for proof of age. If a parent or guardian is sending the proof, we wait until their link runs out.
 - If you’re below the age to join in your country, we don’t keep anything you typed.
@@ -496,7 +496,6 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
-- Version 1.5 (approved by Robert on 22 December 2026 at 23:56 UTC): members in the UK, Australia and Brazil can say no to the selfie and send proof of age instead (GDPR art. 7(4) and 9(2)(a)). It goes live only together with that feature.
 - Version 1.4, lines that disagreed (Laura, 23 December 2026, Vera to confirm): "Suggesting writers" starts on for adults, so its legal basis is legitimate interest and not consent (GDPR art. 4(11), 6(1)(f), 21); "Because you read" is named; Didit is the one processor with a purpose of its own; the 30 days are about accounts we close, not about the 14 days for a parent's answer; the date for unused accounts is a second date.
 - Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.

@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -105,7 +105,7 @@ Ficțiunea despre persoane publice reale e permisă când e marcată clar ca fic
 
 AI. Spune dacă te-a ajutat AI: „Fără AI”, „AI pentru idei sau schiță” sau „Scrisă parțial cu AI”.
 
-Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta. Pe site vezi patru clasificări. Toate vârstele și 13+ intră la Pentru toți, 16+ este Young Adult și 18+ este Adulți.
+Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta.
 
 - **Pentru toți.** Cine o poate citi: oricine are vârsta de înscriere; potrivită pentru clasă. Poate include: violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.
 - **Young Adult.** Cine o poate citi și publica: 16 ani și peste. Poate include: înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.

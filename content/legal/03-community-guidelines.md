@@ -1,6 +1,6 @@
 # Community guidelines
 
-**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.1, 24 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -107,7 +107,7 @@ Real-person fiction about public figures is allowed when clearly marked as ficti
 
 AI. Say whether AI helped: “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”.
 
-Ratings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours. On the site you see four ratings. All ages and 13+ belong to Everyone, 16+ is Young Adult and 18+ is Adult.
+Ratings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours.
 
 - **Everyone.** Who can read it: anyone old enough to join, and fine for class. Can include: mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.
 - **Young Adult.** Who can read and publish it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.
@@ -187,7 +187,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 
 - Version 1.1, minors in fiction (Laura, 23 December 2026, on Grace's question): "explicit or eroticized" could be read as allowing a mild scene, which the first sentence of the rule bans. The act is now never described. What Robert allowed on 17 October 2026 stays: abuse as a theme, relationships and kisses at 16 and 17, and saying that something happened.
 - Version 1.1, strikes (Laura, 23 December 2026): the short line now matches the full rule: after three strikes, the next breach closes the account.
-- Version 1.1, section 4 (Laura, 23 December 2026): the site shows the ratings All ages, 13+, 16+ and 18+, so this page now says which name belongs to which. Take the two sentences out when the site shows Everyone, Young Adult and Adult.
+- Version 1.1, section 4 (Laura, 23 December 2026): the site shows the ratings All ages, 13+, 16+ and 18+, so this page said for a while which name belongs to which. The two sentences came out before this version went live, because S1-E3-15 shows Everyone, Young Adult and Adult.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.1 (23 December 2026, decided by Laura, LEGAL, under Robert's words of 06:52 UTC: "Whatever she thinks is right, she should set it live"): the ban now has an end, set in section 15 of the Terms. It goes live together with Terms 1.1, Privacy notice 1.4 and the feature.
 - Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.

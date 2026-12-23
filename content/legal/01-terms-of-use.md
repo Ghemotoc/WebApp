@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.1, 24 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -76,13 +76,13 @@ We keep only the result (for example “18 or over”), how the check was done a
 
 Sometimes the estimate doesn’t match the date of birth you gave. We never close an account because of the estimate alone. We open a support ticket and ask you for proof of age. Send the whole document, not a covered or cropped copy. A person on our team checks it. The Privacy notice explains this under “Proof of age”.
 
-We delete the account if no check passes within 14 days and you haven’t sent proof of age. We may add the check in more countries when their law requires it. We will tell members there first.
+We delete the account if no check passes within 14 days and you haven’t sent proof of age. If you have written something on ghemotoc, we email you first and wait at least 7 days after that email. We may add the check in more countries when their law requires it. We will tell members there first.
 
 The 14 days for the age check start when you join. They start again if you move to a country where the law asks for the check, or when we ask you for proof of age. If a parent or guardian is sending the proof, we wait until their link runs out.
 
 If you’re below your country’s age for consent. In every country there is an age below which a parent or guardian also has to say yes. It is 16 in Romania, 13 in the UK and 14 in Quebec. It is 16 in any country our table doesn’t list.
 
-You give us your parent’s or guardian’s email address and we send them a link. Until they agree, you can only read. If they say no, or don’t answer within 14 days, we delete the account and its data, and we tell you. Your parent or guardian agrees to these terms together with you.
+You give us your parent’s or guardian’s email address and we send them a link. Until they agree, you can only read. If they say no, or don’t answer within 14 days, we delete the account and its data, and we tell you. If they don’t answer and you have written something on ghemotoc, we email you first and wait at least 7 days after that email. Your parent or guardian agrees to these terms together with you.
 
 Members who joined before 12 December 2026. The next time you sign in, we ask for your full date of birth. We also ask you to confirm your email address if you haven’t. Until both are done, you can read but you can’t post, comment or message.
 
@@ -408,7 +408,7 @@ Closure. If we close your account for breaking the rules, it stays closed. You m
 
 How long a ban lasts. A ban lasts 3 years. The 3 years start on the day we close the account. If you appeal, they start on the day we decide the appeal. If we closed the account because of a sexual image of a child, you may never open another one. If we closed it only because you didn’t send proof of age, the ban lasts 12 months. If you were under 18 when we banned you, you can ask us to end the ban early. A person decides and tells you why.
 
-A copy of your data. When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share, and we tell you what we left out and why. If the law or a police case makes us wait, we send the copy later. If you never confirmed your email address, write to us from that address and we send you the link. The link works for up to 7 days. If it no longer works, ask us for a new one.
+A copy of your data. When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. From what you made, we leave out only what is illegal to share. We tell you what we left out and why. The copy also leaves out details about other people, our internal notes and some security and safety data. Every data download leaves these out. If the law or a police case makes us wait, we send the copy later. If you never confirmed your email address, write to us from that address and we send you the link. The link works for up to 7 days. If it no longer works, ask us for a new one.
 
 What we delete. We delete the stories and everything else in the closed account 12 months after the ban. We email you 30 days before. We delete them sooner, 30 days after we close the account, in two cases. Either we have good reason to think that you’re below the age to join in your country, or a parent or guardian must agree and hasn’t. We send you the copy first. You can ask us to delete them sooner. We then send you the copy first and delete them within one month of your request. While an appeal, a case or an authority’s order is open, we wait with the items it is about. After we delete something, we can’t bring it back, even if you win an appeal. The Privacy notice says what we keep.
 
