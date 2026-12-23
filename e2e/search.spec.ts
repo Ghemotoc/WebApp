@@ -11,6 +11,8 @@
  *   or filter applies at once and stays in the address (criterion 4; board A08);
  * - Rating and Length narrow the list in the database, and a visitor asking for 16+ gets nothing
  *   (board A08; CLAUDE.md rule 18);
+ * - Mood keeps only the stories with that mood, and with none left the page says so and Clear
+ *   filters brings the stories back (S1-E5-16);
  * - the Spaces tab finds a seeded 16+ space by a word of its description, and never the seeded
  *   under-16 space for a visitor (board A08);
  * - before a search, the Spaces chip under the field makes the search open on the Spaces tab
@@ -59,7 +61,9 @@ function seedStories() {
       word_count, status, published_title, published_body, published_word_count, first_published_at)
     select id, user_id, 'srche2' || lpad(substr(slug, 12), 2, '0'), 1, 'Unu', 'x', 1, 'published',
       'Unu', 'Text.', 1, now()
-    from public.stories where slug like 'search-e2e-%';`);
+    from public.stories where slug like 'search-e2e-%';
+    update public.stories set mood_slugs = '{sad,hopeful}'
+    where slug in ('search-e2e-1', 'search-e2e-2');`);
 }
 
 test.describe('search (S1-E5-04)', () => {
@@ -159,6 +163,46 @@ test.describe('search (S1-E5-04)', () => {
     await expect(
       page.getByRole('heading', { name: `21 stories for “${foldedWord}”` }),
     ).toBeVisible();
+  });
+
+  test('Mood keeps only the stories with that mood, and an empty list offers Clear filters', async ({
+    page,
+  }) => {
+    await page.goto(`/search?q=${foldedWord}`);
+    const mood = page.getByRole('combobox', { name: 'Mood' });
+    await mood.selectOption({ label: 'Sad' });
+    // Two of the spec's stories are marked sad, so only they stay, and the address says why.
+    await expect(page).toHaveURL(/mood=sad/);
+    await expect(
+      page.getByRole('heading', { name: `2 stories for “${foldedWord}”` }),
+    ).toBeVisible();
+    // None is funny: the page says the filters leave nothing, and offers to clear them.
+    await mood.selectOption({ label: 'Funny' });
+    const emptyHeading = page.getByRole('heading', {
+      name: `No stories match “${foldedWord}” with these filters`,
+    });
+    await expect(emptyHeading).toBeVisible();
+    // The filter column has a Clear filters too; this is the one under the empty list.
+    await page.getByRole('main').getByRole('button', { name: 'Clear filters' }).last().click();
+    await expect(page).not.toHaveURL(/mood=/);
+    await expect(mood).toHaveValue('');
+    await expect(
+      page.getByRole('heading', { name: `21 stories for “${foldedWord}”` }),
+    ).toBeVisible();
+  });
+
+  test('on a phone the mood is in the Filter and sort sheet, in Romanian too', async ({ page }) => {
+    await page.addInitScript(([key]) => localStorage.setItem(key, 'ro'), [
+      LANGUAGE_STORAGE_KEY,
+    ] as const);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/search?q=${foldedWord}`);
+    await page.getByRole('button', { name: 'Filtrează și ordonează' }).click();
+    const sheet = page.getByRole('dialog');
+    await sheet.getByRole('combobox', { name: 'Stare' }).selectOption('sad');
+    await expect(page).toHaveURL(/mood=sad/);
+    await sheet.getByRole('button', { name: 'Gata' }).click();
+    await expect(page.getByRole('button', { name: 'Filtrează și ordonează · 1' })).toBeVisible();
   });
 
   test('the Spaces tab finds a space by its description, never an under-16 space for a visitor', async ({
@@ -272,6 +316,7 @@ test.describe('search (S1-E5-04)', () => {
   for (const view of everyView([
     '/search',
     `/search?q=${foldedWord}`,
+    `/search?q=${foldedWord}&mood=funny`,
     '/search/writers?q=teacher',
   ])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({

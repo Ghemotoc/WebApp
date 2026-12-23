@@ -103,6 +103,17 @@ describe('repository setup', () => {
     }
   });
 
+  it('skips the iPhone job only when a pull request surely changes no app code (S1-E1-08, CI-5)', () => {
+    const appsWorkflow = readRepositoryFile('.github/workflows/apps.yml');
+    // On main, and when the comparison fails, the answer is empty and the iPhone job runs.
+    expect(appsWorkflow).toContain("if: github.event_name == 'pull_request'\n");
+    expect(appsWorkflow).toContain(
+      "if: ${{ !cancelled() && needs.app-changes.outputs.changed != 'false' }}",
+    );
+    // The workflow itself always starts, so its checks are never left waiting.
+    expect(appsWorkflow).not.toMatch(/^\s*(paths|paths-ignore|branches-ignore):/m);
+  });
+
   it('fails the quick checks on a high or critical package hole and keeps packages updated weekly (architecture 1.9)', () => {
     const ciWorkflow = readRepositoryFile('.github/workflows/ci.yml');
     expect(ciWorkflow).toContain('npm audit --audit-level=high');
