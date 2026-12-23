@@ -567,6 +567,7 @@
       "notActive": "Contul nu poate salva capitole încă.",
       "notFound": "Versiunea nu mai există. Versiunile se păstrează 90 de zile.",
       "notSaved": "Nesalvat încă. Încearcă din nou când ciorna arată Salvat.",
+      "noBoxes": "Versiunea nu are căsuțe pentru această așezare, așa că nu poate fi restaurată aici. Copiază-i textul.",
       "failed": "Nu am putut restaura versiunea. Încearcă din nou."
     },
     "barMeta": "{{heading}} · comparat cu {{moment}}",

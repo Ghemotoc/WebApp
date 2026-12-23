@@ -108,7 +108,7 @@ select throws_ok(
   $$ select public.keep_unpicked_chapter_version('pick0001', repeat('a', 201), 'Text') $$,
   '23514', null, 'and so is a title that is too long');
 select throws_ok(
-  $$ select public.keep_chapter_words(gen_random_uuid(), gen_random_uuid(), 'a', 'b') $$,
+  $$ select public.keep_chapter_words(gen_random_uuid(), gen_random_uuid(), 'a', 'b', null) $$,
   '42501', null, 'a member can''t call the inner helper');
 
 select pg_temp.sign_out();

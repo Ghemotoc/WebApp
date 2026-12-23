@@ -523,6 +523,7 @@
     <string name="editor__history__problems__notActive">Contul nu poate salva capitole încă.</string>
     <string name="editor__history__problems__notFound">Versiunea nu mai există. Versiunile se păstrează 90 de zile.</string>
     <string name="editor__history__problems__notSaved">Nesalvat încă. Încearcă din nou când ciorna arată Salvat.</string>
+    <string name="editor__history__problems__noBoxes">Versiunea nu are căsuțe pentru această așezare, așa că nu poate fi restaurată aici. Copiază-i textul.</string>
     <string name="editor__history__problems__failed">Nu am putut restaura versiunea. Încearcă din nou.</string>
     <!-- %1 = heading, %2 = moment -->
     <string name="editor__history__barMeta">%1$s · comparat cu %2$s</string>

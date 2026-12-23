@@ -1820,6 +1820,12 @@ History (NEWLOOK-7b, board D20) → the bar's History button → useEditorHistor
   autosave and puts the version back; the trigger keep_chapter_autosave() keeps a version at
   most every 10 minutes of the writer's own saves; both go through keep_chapter_words(), which
   never keeps the same words twice; purge_old_chapter_autosaves() nightly
+  a recipe or a how-to guide (S1-E3-18): every version also keeps the boxes
+  (chapter_revisions.layout_fields, only when boxes_of_layout() says they belong to the layout);
+  Restore puts words and boxes back through checked_layout_fields(), without a photo deleted
+  since then (boxes_without_lost_pictures(), body_without_lost_pictures()); a version without
+  boxes answers no_boxes, and the box says so before (lib/versionBoxes.ts). These editors have no
+  formatting bar, so BoxesToolbar holds the History button alone
 a poem's "This poem" box (NEWLOOK-7b, board D15) → PoemPanel → usePoemSettings →
   set_chapter_line_numbers() (chapters.show_line_numbers: get_chapter() answers it and the
   reader's poemStanzas numbers every fifth line only then; the editor's poemLineNumbers()

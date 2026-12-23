@@ -567,6 +567,7 @@
       "notActive": "This account can’t save chapters yet.",
       "notFound": "Version gone. Versions are kept 90 days.",
       "notSaved": "Not saved yet. Try again once the draft says Saved.",
+      "noBoxes": "This version has no boxes for this layout, so it can’t be restored here. Copy its text instead.",
       "failed": "Couldn’t restore the version. Try again."
     },
     "barMeta": "{{heading}} · comparing with {{moment}}",

@@ -9,6 +9,8 @@
  * - "Show this version only" shows the earlier words alone;
  * - "Restore this version" puts the earlier words back in the draft, keeps the words of now as a
  *   version, goes back to writing and says the version is back; readers' text doesn't change;
+ * - a recipe's History brings its boxes back with the words, and a version without boxes says so
+ *   instead of offering Restore (S1-E3-18);
  * - History passes axe by day and at night, in Romanian and English, at 1440 and 390 px.
  * Test data: a story of adult_writer's made here ("history-seed01"), deleted after.
  */
@@ -124,6 +126,46 @@ test.describe('chapter History (NEWLOOK-7b, board D20)', () => {
         `select coalesce(published_body, '(none)') from public.chapters where code = '${code}'`,
       ),
     ).toBe('(none)');
+  });
+
+  test('a recipe gets its boxes back; a version without boxes can’t be restored', async ({
+    browser,
+  }) => {
+    // Step 1: the chapter becomes a recipe with potatoes; one version holds lentils with their
+    // boxes, and an older one only words, as versions kept before S1-E3-18 do.
+    runSql(`
+      delete from public.chapter_revisions
+        where chapter_id in (select id from public.chapters where code = '${code}');
+      update public.chapters set layout = 'recipe', draft_title = 'Soup',
+        draft_body = 'Potatoes', draft_layout_fields = '{"ingredients": [{"item": "Potatoes"}]}'
+        where code = '${code}';
+      delete from public.chapter_revisions
+        where chapter_id in (select id from public.chapters where code = '${code}');
+      insert into public.chapter_revisions
+        (chapter_id, user_id, created_by_user_id, reason, title, body, layout_fields, created_at)
+      select id, user_id, user_id, 'autosave', 'Soup', kept.body, kept.boxes,
+        now() - kept.age
+      from public.chapters, (values
+        ('Lentils', '{"ingredients": [{"item": "Lentils"}]}'::jsonb, interval '1 day'),
+        ('Only words', null, interval '2 days')) as kept(body, boxes, age)
+      where code = '${code}';`);
+    const page = await openEditor(browser);
+    await openHistory(page);
+    const versions = page.getByRole('navigation', { name: 'Versions' }).getByRole('button');
+
+    // Step 2: the oldest version has no boxes, so the page says so and offers no Restore.
+    await versions.last().click();
+    await expect(page.getByText(/This version has no boxes for this layout/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Restore this version' })).toHaveCount(0);
+
+    // Step 3: the lentils come back, boxes included.
+    await versions.nth(1).click();
+    await page.getByRole('button', { name: 'Restore this version' }).click();
+    await expect(page.getByText(/is back in the draft/)).toBeVisible();
+    expect(
+      runSql(`select draft_layout_fields #>> '{ingredients,0,item}' from public.chapters
+        where code = '${code}'`),
+    ).toBe('Lentils');
   });
 
   test.describe('History is accessible', () => {

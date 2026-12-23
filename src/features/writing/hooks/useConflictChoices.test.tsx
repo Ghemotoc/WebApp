@@ -36,7 +36,11 @@ function renderChoices() {
       useConflictChoices({
         chapterCode: 'abcdefgh',
         saveState: { kind: 'conflict', serverVersion: 5 },
-        readDraft: () => ({ title: 'Capitolul unu', body: 'De pe telefon.' }),
+        readDraft: () => ({
+          title: 'Capitolul unu',
+          body: 'De pe telefon.',
+          layoutFields: { ingredients: [{ item: 'Linte' }] },
+        }),
         keepMine,
         replaceText,
       }),
@@ -69,6 +73,7 @@ describe('useConflictChoices', () => {
       chapter_code: 'abcdefgh',
       unpicked_title: 'Capitolul unu',
       unpicked_body: 'De pe telefon.',
+      unpicked_fields: { ingredients: [{ item: 'Linte' }] },
     });
     expect(replaceText).toHaveBeenCalledWith({
       title: 'Capitolul unu',

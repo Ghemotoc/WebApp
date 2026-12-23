@@ -12,22 +12,17 @@ import { versionMoment } from '../lib/versionMoment';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { useChapterHistory } from './useChapterHistory';
-import { useHistoryRestore } from './useHistoryRestore';
+import { useHistoryRestore, type RestoredChapter } from './useHistoryRestore';
 
 /** What History needs from the editor. */
 export interface EditorForHistory {
   chapterCode: string;
-  /** The chapter's Markdown on screen now. */
+  /** The chapter's Markdown on screen now, written from the boxes in a recipe or a guide. */
   readBody: () => string;
   saveNow: () => Promise<void>;
   isAllSaved: () => boolean;
   readVersion: () => number;
-  applyRestored: (restored: {
-    title: string;
-    body: string;
-    version: number;
-    wordCount: number;
-  }) => void;
+  applyRestored: (restored: RestoredChapter) => void;
 }
 
 /**

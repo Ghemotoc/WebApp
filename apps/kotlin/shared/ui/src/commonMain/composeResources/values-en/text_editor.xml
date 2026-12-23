@@ -523,6 +523,7 @@
     <string name="editor__history__problems__notActive">This account can’t save chapters yet.</string>
     <string name="editor__history__problems__notFound">Version gone. Versions are kept 90 days.</string>
     <string name="editor__history__problems__notSaved">Not saved yet. Try again once the draft says Saved.</string>
+    <string name="editor__history__problems__noBoxes">This version has no boxes for this layout, so it can’t be restored here. Copy its text instead.</string>
     <string name="editor__history__problems__failed">Couldn’t restore the version. Try again.</string>
     <!-- %1 = heading, %2 = moment -->
     <string name="editor__history__barMeta">%1$s · comparing with %2$s</string>

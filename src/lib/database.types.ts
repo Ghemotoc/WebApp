@@ -1971,6 +1971,7 @@ export type Database = {
           created_at: string;
           created_by_user_id: string;
           id: string;
+          layout_fields: Json | null;
           reason: Database['public']['Enums']['revision_reason'];
           title: string;
           user_id: string;
@@ -1982,6 +1983,7 @@ export type Database = {
           created_at?: string;
           created_by_user_id: string;
           id?: string;
+          layout_fields?: Json | null;
           reason: Database['public']['Enums']['revision_reason'];
           title: string;
           user_id: string;
@@ -1992,6 +1994,7 @@ export type Database = {
           created_at?: string;
           created_by_user_id?: string;
           id?: string;
+          layout_fields?: Json | null;
           reason?: Database['public']['Enums']['revision_reason'];
           title?: string;
           user_id?: string;
@@ -15346,6 +15349,7 @@ export type Database = {
         Args: { handle: string; reason?: string; slug: string };
         Returns: Json;
       };
+      body_without_lost_pictures: { Args: { body: string; writer_id: string }; Returns: string };
       book_bible_entries: {
         Args: { target_story_id: string };
         Returns: {
@@ -15479,6 +15483,8 @@ export type Database = {
         Returns: Json;
       };
       bootstrap_first_owner: { Args: { target_user_id: string }; Returns: undefined };
+      boxes_of_layout: { Args: { chapter_layout: string; fields: Json }; Returns: Json };
+      boxes_without_lost_pictures: { Args: { fields: Json; writer_id: string }; Returns: Json };
       brand_assets_published: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -16006,6 +16012,10 @@ export type Database = {
       };
       check_story_cover: { Args: { cover: Json }; Returns: undefined };
       check_story_labels: { Args: { labels: Json }; Returns: undefined };
+      checked_layout_fields: {
+        Args: { chapter_layout: string; fields: Json; writer_id: string };
+        Returns: Json;
+      };
       checks_personal_details_of: {
         Args: {
           target: Omit<
@@ -17905,6 +17915,7 @@ export type Database = {
       keep_chapter_words: {
         Args: {
           kept_body: string;
+          kept_fields: Json;
           kept_title: string;
           target_chapter_id: string;
           writer_id: string;
@@ -17913,7 +17924,12 @@ export type Database = {
       };
       keep_setting: { Args: { default_value: number; setting_key: string }; Returns: number };
       keep_unpicked_chapter_version: {
-        Args: { chapter_code: string; unpicked_body?: string; unpicked_title?: string };
+        Args: {
+          chapter_code: string;
+          unpicked_body?: string;
+          unpicked_fields?: Json;
+          unpicked_title?: string;
+        };
         Returns: Json;
       };
       landing_about_lines_problems: {
@@ -22670,6 +22686,10 @@ export type Database = {
       writer_dashboard_chapters: { Args: { writer_id: string }; Returns: Json };
       writer_follow_state: { Args: { wanted_handle: string }; Returns: Json };
       writer_followers_line: { Args: { range_days: number }; Returns: Json };
+      writer_has_picture: {
+        Args: { wanted_picture_id: string; writer_id: string };
+        Returns: boolean;
+      };
       writer_is_known_under_18: { Args: { writer_id: string }; Returns: boolean };
       writer_latest_comments: { Args: { writer_id: string }; Returns: Json };
       writer_live_works: {

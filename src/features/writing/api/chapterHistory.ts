@@ -6,20 +6,20 @@
  * writer doesn't pick (S1-E3-16). What it calls next: Supabase.
  * - The list: my_chapter_versions(chapter_code) → {outcome: ok, versions: [{id, created_at,
  *   reason, word_count}]} | {outcome: not_found}, the writer's own chapter, the last 90 days.
- * - One version's words: the chapter_revisions row, through its policy
+ * - One version's words, and its boxes in a recipe or a how-to guide (S1-E3-18): the
+ *   chapter_revisions row, through its policy
  *   chapter_revisions_select_own (a writer reads only their own versions).
- * - Restore: restore_chapter_version(version_id, expected_version) answers like a save
- *   ({status: saved, version, saved_at, word_count} | conflict | not_active | not_found); the
- *   draft as it was is kept as a version first, and readers see the words only after Publish.
+ * - Restore: restore_chapter_version(version_id, expected_version) answers
+ *   {status: saved, version, saved_at, word_count, body, layout_fields} | conflict | not_active |
+ *   not_found | no_boxes; the draft as it was is kept as a version first, and readers see the
+ *   words only after Publish.
  * - The version a writer doesn't pick after a change on another device:
- *   keep_unpicked_chapter_version(chapter_code, title, body) puts it in History, once.
+ *   keep_unpicked_chapter_version(chapter_code, title, body, boxes) puts it in History, once.
  * The other versions are written by the database itself (keep_chapter_autosave, publish_chapter and
  * the rest); see supabase/migrations/20270205101012_newlook_7b_chapter_history.sql.
  */
-import type { Database } from '@/lib/database.types';
+import type { Database, Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
-
-import { toSaveDraftResult, type SaveDraftResult } from './chapters';
 
 /** Why a version was kept: an autosave, a publish, an update of the published text, a restore. */
 export type VersionReason = Database['public']['Enums']['revision_reason'];
@@ -38,6 +38,8 @@ export interface ChapterVersionText {
   title: string;
   /** The chapter's Markdown, as the editor saves it. */
   body: string;
+  /** A recipe's or a guide's boxes; null in a written chapter and before S1-E3-18. */
+  layoutFields: unknown;
 }
 
 /** The JSON shape my_chapter_versions() answers. */
@@ -71,7 +73,7 @@ export async function fetchChapterVersions(
 }
 
 /**
- * Reads one version's title and words.
+ * Reads one version's title, words and boxes.
  *
  * @param client - the shared Supabase client
  * @param versionId - the version's ID from the list
@@ -84,40 +86,90 @@ export async function fetchChapterVersionText(
 ): Promise<ChapterVersionText | null> {
   const { data, error } = await client
     .from('chapter_revisions')
-    .select('id, title, body')
+    .select('id, title, body, layout_fields')
     .eq('id', versionId)
     .maybeSingle();
   if (error !== null) throw new Error(`Could not read the version: ${error.message}`);
-  return data;
+  if (data === null) return null;
+  return { id: data.id, title: data.title, body: data.body, layoutFields: data.layout_fields };
+}
+
+/** Why a restore changed nothing; no_boxes: a recipe's or a guide's version without its boxes. */
+const restoreRefusals = ['conflict', 'not_active', 'not_found', 'no_boxes'] as const;
+
+/** What a restore answers. */
+export type RestoreResult =
+  | {
+      status: 'saved';
+      version: number;
+      wordCount: number;
+      /** The words now in the draft: the version's, without the pictures deleted since then. */
+      body: string;
+      /** The boxes now in the draft, in a recipe or a guide; else null. */
+      layoutFields: unknown;
+    }
+  | { status: (typeof restoreRefusals)[number] };
+
+/** The JSON shape restore_chapter_version() answers. */
+interface RestoreAnswer {
+  status?: string;
+  version?: number;
+  word_count?: number;
+  body?: string;
+  layout_fields?: Json;
 }
 
 /**
- * Puts a version's words back in the draft ("Restore this version").
+ * Reads restore_chapter_version()'s answer.
+ *
+ * @param data - the JSON answer
+ * @returns the result
+ * Errors: throws on an answer the editor doesn't know.
+ */
+export function toRestoreResult(data: unknown): RestoreResult {
+  const answer = (data ?? {}) as RestoreAnswer;
+  const { status, version, body } = answer;
+  const refusal = restoreRefusals.find((name) => name === status);
+  if (refusal !== undefined) return { status: refusal };
+  if (status === 'saved' && typeof version === 'number' && typeof body === 'string') {
+    const wordCount = answer.word_count ?? 0;
+    return { status, version, wordCount, body, layoutFields: answer.layout_fields ?? null };
+  }
+  // Only the status: the answer can hold the writer's words, which never go in an error.
+  throw new Error(`Unexpected answer from restore_chapter_version: ${String(status)}`);
+}
+
+/**
+ * Puts a version's words back in the draft, and in a recipe or a guide its boxes ("Restore this
+ * version").
  *
  * @param client - the shared Supabase client
  * @param versionId - the version to bring back
  * @param expectedVersion - the draft_version the screen's text is based on, so a save from
  *   another device in between turns into a conflict instead of being lost
- * @returns the save's answer: saved (with the new version), conflict, not_active or not_found
+ * @returns saved (with the new draft version and what the draft holds now), conflict, not_active,
+ *   not_found or no_boxes
  * Errors: throws with Supabase's message when the database can't be reached.
  */
 export async function restoreChapterVersion(
   client: AppSupabaseClient,
   versionId: string,
   expectedVersion: number,
-): Promise<SaveDraftResult> {
+): Promise<RestoreResult> {
   const { data, error } = await client.rpc('restore_chapter_version', {
     version_id: versionId,
     expected_version: expectedVersion,
   });
   if (error !== null) throw new Error(`Could not restore the version: ${error.message}`);
-  return toSaveDraftResult(data);
+  return toRestoreResult(data);
 }
 
-/** A chapter's title and words (Markdown). */
+/** A chapter's title and words (Markdown), with the boxes of a recipe or a guide. */
 export interface ChapterWords {
   title: string;
   body: string;
+  /** Null in a written chapter. */
+  layoutFields: Json;
 }
 
 /** The answers after which the losing version is safe, or there was nothing to lose. */
@@ -142,7 +194,13 @@ export async function keepUnpickedVersion(
 ): Promise<boolean> {
   const { data, error } = await client.rpc('keep_unpicked_chapter_version', {
     chapter_code: chapterCode,
-    ...(unpicked === null ? {} : { unpicked_title: unpicked.title, unpicked_body: unpicked.body }),
+    ...(unpicked === null
+      ? {}
+      : {
+          unpicked_title: unpicked.title,
+          unpicked_body: unpicked.body,
+          unpicked_fields: unpicked.layoutFields,
+        }),
   });
   if (error !== null) throw new Error(`Could not keep the other version: ${error.message}`);
   const answer = (data ?? {}) as { status?: string };
