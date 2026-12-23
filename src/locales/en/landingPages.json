@@ -344,13 +344,13 @@
       "facts": "One fact a line: “Bold start | the rest”. Up to 4 lines, the same number in both languages.",
       "values": "One value a line: “Title | words | photo | credit”. Photo: notebook, journal or road. Exactly 3 lines.",
       "meanings": "One meaning a line: “Name | meaning | picture”. Picture: yarn, fluff, cat or paper. 2 to 4 lines.",
-      "fact_lines": "One fact a line: “icon | words”. 1 to 8 lines. Icons: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "fact_lines": "One fact a line: “icon | words”. 1 to 8 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "numbers": "One number a line: “value | words”. 2 to 4 lines.",
       "sources": "One source a line: “label | link”, the link starting with https. Up to 6 lines.",
       "goals": "One goal a line: “goal number | name | words”. Goal: 4, 5, 8, 10 or 16. Up to 5 lines; **bold** works in the words.",
-      "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
+      "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
     },
     "showcase": {
       "none": "No picture",

@@ -59,10 +59,14 @@ test.describe('footer pages', () => {
     await page.getByRole('contentinfo').getByRole('link', { name: 'About us' }).click();
     await expect(page).toHaveURL(/\/c\/about$/);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Every story starts as a tangle.' }),
+      page.getByRole('heading', { level: 1, name: 'Every story starts tangled.' }),
     ).toBeVisible();
     // The stored {{productName}} token is filled in, never shown as it is stored.
     await expect(page.getByRole('main')).not.toContainText('{{productName}}');
+    // The email button names the address in plain words, never as a Markdown link (ABOUT-5).
+    const emailButton = page.getByRole('main').getByRole('link', { name: /^Write to / });
+    await expect(emailButton).toHaveAttribute('href', /^mailto:[^\]()]+$/);
+    await expect(emailButton).not.toContainText('mailto:');
     await page.getByRole('main').getByRole('link', { name: 'Contact us' }).click();
     await expect(page).toHaveURL(/\/contact$/);
   });

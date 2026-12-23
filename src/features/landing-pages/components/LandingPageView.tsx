@@ -119,7 +119,7 @@ export function LandingPageView({
     <article
       {...languageAttributes(language)}
       data-about-page={isAboutPage ? '' : undefined}
-      className="flex flex-col gap-16"
+      className="group/landing flex flex-col gap-16"
     >
       {hasEnded && <EndedLine pageType={pageType} takeDownOn={takeDownOn} language={language} />}
       {/* Step 2: the hero box with the page's one h1 and the live count (board A10). */}

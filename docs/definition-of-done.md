@@ -38,7 +38,7 @@
 
 **Accessibility (WCAG 2.2 AA)**
 
-- [ ] axe reports no serious or critical issues on changed screens.
+- [ ] axe reports no serious or critical issues on changed screens (one exception: the contrast of UN goal 5's card on About us, marked `data-contrast-exception`; Robert, 22 Dec 2026, 20:33 UTC).
 - [ ] Everything works by keyboard alone, with a visible focus indicator.
 - [ ] Every control has an accessible name; images have alt text; contrast meets 4.5:1 for text and 3:1 for interface parts.
 - [ ] Touch targets are at least 24 by 24 pixels; dragging has a button alternative.

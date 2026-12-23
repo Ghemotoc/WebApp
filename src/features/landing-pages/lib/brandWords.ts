@@ -8,11 +8,17 @@
  *
  * Who calls it: fetchPublicLandingPage() in api/landingPages.ts, so every block a visitor sees
  * shows the brand's values. The staff editor keeps the tokens, so staff edit what is stored.
- * What it calls: withBrand (src/features/website/lib/brandText.ts) and fillClassicsCount.
+ *
+ * Two fillers (ABOUT-5; Robert, 22 Dec 2026, 20:26 UTC: the email button showed a Markdown link's
+ * brackets): the few fields drawn as Markdown (isMarkdownField) turn an address into a link, every
+ * other field (titles, buttons, cards, lines) shows the address as plain words.
+ * What it calls: withBrand and withPlainBrand (src/features/website/lib/brandText.ts) and
+ * fillClassicsCount.
  */
-import { withBrand } from '@/features/website/lib/brandText';
+import { withBrand, withPlainBrand } from '@/features/website/lib/brandText';
 import type {
   LandingBlock,
+  LandingBlockKind,
   LandingBlockWords,
   LandingContent,
   LandingLanguage,
@@ -20,30 +26,57 @@ import type {
 
 import { fillClassicsCount } from './classicsCount';
 
-/** Fills every token in one text of one language. */
-type FillText = (text: string) => string;
+/** Fills every token in one text of one language; Markdown text gets links, other words none. */
+type FillText = (text: string, isMarkdown: boolean) => string;
+
+/** The blocks whose body is drawn as Markdown (CmsMarkdown in LandingBlockView, BuilderBlocks). */
+const markdownBodyKinds: readonly LandingBlockKind[] = [
+  'text',
+  'prize',
+  'how_to_enter',
+  'who_can_enter',
+  'rules',
+  'picture_text',
+];
+
+/**
+ * Says whether a field is drawn as Markdown, so an address in it may be a link.
+ *
+ * @param kind - the block's kind
+ * @param field - the field's name, or an item's field name
+ * @returns true for a text block's body and a question's answer
+ */
+function isMarkdownField(kind: LandingBlockKind, field: string): boolean {
+  if (field === 'answer') return true;
+  return field === 'body' && markdownBodyKinds.includes(kind);
+}
 
 /**
  * Fills the tokens in one language's words: every text field, every question and answer, and
  * every card or step.
  *
  * @param words - one language's words of a block
+ * @param kind - the block's kind, which says which fields are Markdown
  * @param fill - fills the tokens of one text in that language
  * @returns a new words object with the brand's values
  */
-function fillWords(words: LandingBlockWords, fill: FillText): LandingBlockWords {
+function fillWords(
+  words: LandingBlockWords,
+  kind: LandingBlockKind,
+  fill: FillText,
+): LandingBlockWords {
   const filled: LandingBlockWords = {};
   for (const [field, value] of Object.entries(words)) {
     // Step 1: a plain text field.
     if (typeof value === 'string') {
-      filled[field] = fill(value);
+      filled[field] = fill(value, isMarkdownField(kind, field));
       continue;
     }
     // Step 2: a list of questions or of cards and steps; each item keeps its own fields.
     filled[field] = value.map((item) => {
       const filledItem: Record<string, string> = {};
       for (const [itemField, itemValue] of Object.entries(item)) {
-        filledItem[itemField] = fill(itemValue);
+        filledItem[itemField] = fill(itemValue, itemField === 'answer');
       }
       return filledItem;
     }) as typeof value;
@@ -57,7 +90,10 @@ function fillWords(words: LandingBlockWords, fill: FillText): LandingBlockWords 
  * @returns a function that fills one text
  */
 function fillerFor(language: LandingLanguage, classicsCount: number | null): FillText {
-  return (text) => fillClassicsCount(withBrand(text), classicsCount, language);
+  return (text, isMarkdown) => {
+    const branded = isMarkdown ? withBrand(text) : withPlainBrand(text);
+    return fillClassicsCount(branded, classicsCount, language);
+  };
 }
 
 /**
@@ -70,8 +106,8 @@ function fillerFor(language: LandingLanguage, classicsCount: number | null): Fil
 function fillBlock(block: LandingBlock, classicsCount: number | null): LandingBlock {
   return {
     ...block,
-    ro: fillWords(block.ro, fillerFor('ro', classicsCount)),
-    en: fillWords(block.en, fillerFor('en', classicsCount)),
+    ro: fillWords(block.ro, block.kind, fillerFor('ro', classicsCount)),
+    en: fillWords(block.en, block.kind, fillerFor('en', classicsCount)),
   };
 }
 
