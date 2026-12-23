@@ -12,6 +12,10 @@
  */
 import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
 import {
+  parsePointedChapters,
+  parseStudents,
+} from '../src/features/landing-pages/lib/classLines.ts';
+import {
   parseListLink,
   parseListRows,
   parseTalkLines,
@@ -136,6 +140,31 @@ function planParts(words: StoredWords): LandingTextPart[] {
 }
 
 /**
+ * The words of the Classes page's own blocks (S1-E11-96).
+ *
+ * @param words - the block's words
+ * @returns the assignment, the students, the chapters with points and what the certificate says
+ */
+function classParts(words: StoredWords): LandingTextPart[] {
+  return [
+    ...part('p', words.room_meta),
+    ...part('h3', words.task_title),
+    ...part('p', words.task_due),
+    ...part('p', words.task_reminder),
+    ...parseStudents(textOf(words.student_lines)).flatMap((student) =>
+      namedPart(student.name, student.state),
+    ),
+    ...parsePointedChapters(textOf(words.point_lines)).flatMap((chapter) =>
+      namedPart(chapter.title, chapter.writer),
+    ),
+    ...part('p', words.person_name),
+    ...part('p', words.programme_name),
+    ...part('p', words.class_name),
+    ...part('p', words.teacher_name),
+  ];
+}
+
+/**
  * The words of the Together page's own blocks (S1-E11-95), the comments of every line included.
  *
  * @param words - the block's words
@@ -210,6 +239,8 @@ function blockParts(words: StoredWords): LandingTextPart[] {
     ]),
     // Step 10: a story's lines with every comment, and the two lists.
     ...togetherParts(words),
+    // Step 11: the class, its points and the certificate's words.
+    ...classParts(words),
   ];
 }
 

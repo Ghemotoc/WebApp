@@ -20,9 +20,12 @@
  * dark ink, the same by day and at night, so they keep their contrast on every colour; the frame
  * prints in colour too. Since G13b the seal shows the school's crest when the teacher chose it and
  * its picture passed the check; until then, the cat.
- * Who shows it: CertificatePage, and ClassCertificateExport (G14), which passes the real name the
- * teacher typed for that print only (awardedName; never stored, CERT-1). Decorative: the frame, pattern and seal, hidden from screen
- * readers (no doodles; the boards' QR code is left out).
+ * Since S1-E11-96 the Classes page shows it as a sample: the same sheet, with a stand-in crest, no
+ * link to the check (there is nothing to check) and no print rules of its own.
+ * Who shows it: CertificatePage, TryCertificateSample (the sample) and ClassCertificateExport (G14),
+ * which passes the real name the teacher typed for that print only (awardedName; never stored,
+ * CERT-1). Decorative: the frame, pattern and seal, hidden from screen readers (no doodles; the
+ * boards' QR code is left out).
  */
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -57,7 +60,7 @@ function Signature({ name, role }: { name: string; role: string }) {
   return (
     <div className="flex flex-col items-center">
       <span className={`font-heading type-subheading font-bold ${ink.heading}`}>{name}</span>
-      <span className={`border-t ${ink.line} pt-1 type-meta`}>{role}</span>
+      <span className={`border-t ${ink.line} pt-1 type-meta ${ink.muted}`}>{role}</span>
     </div>
   );
 }
@@ -87,29 +90,38 @@ function CertificateSignatures({ certificate, t }: { certificate: MyCertificate;
  *
  * @param props.certificate - the certificate
  * @param props.language - its language
+ * @param props.isSample - true for a sample, whose code can't be checked, so nothing is a link
  * @param props.t - the certificates translation function, fixed to that language
  * @returns the line
  */
 function IssuedLine({
   certificate,
   language,
+  isSample,
   t,
 }: {
   certificate: MyCertificate;
   language: CertificateLanguage;
+  isSample: boolean;
   t: TFunction;
 }) {
+  const checkAddress = `${brand.siteDomain}/verify`;
   return (
     <p className={`m-0 type-meta ${ink.muted}`}>
       {t('sheet.issuedSigned', { date: certificateDate(certificate.signedAt, language) })} ·{' '}
       {/* G13: a real link to the check, built from the site address in the brand config. */}
-      <a
-        href={`${brand.siteUrl}/verify?code=${encodeURIComponent(certificate.code)}`}
-        className="underline underline-offset-2"
-      >
-        {brand.siteDomain}/verify
-      </a>{' '}
-      · {t('sheet.codeLabel')} <strong className="font-semibold">{certificate.code}</strong>
+      {isSample ? (
+        checkAddress
+      ) : (
+        <a
+          href={`${brand.siteUrl}/verify?code=${encodeURIComponent(certificate.code)}`}
+          className="underline underline-offset-2"
+        >
+          {checkAddress}
+        </a>
+      )}{' '}
+      · {t('sheet.codeLabel')}{' '}
+      <strong className="font-semibold whitespace-nowrap">{certificate.code}</strong>
     </p>
   );
 }
@@ -135,27 +147,35 @@ function programmeOf(certificate: MyCertificate, language: CertificateLanguage):
  * @param props.language - the language it prints in
  * @param props.awardedName - a name typed by the teacher for an export with real names (G14);
  *   left out, the sheet prints the pen name, or the @username without one
+ * @param props.sample - given for a sample on a public page (S1-E11-96): the stand-in crest's
+ *   address; left out for a real certificate
  * @returns the sheet
  */
 export function CertificateSheet({
   certificate,
   language,
   awardedName = certificate.penName,
+  sample,
 }: {
   certificate: MyCertificate;
   language: CertificateLanguage;
   awardedName?: string;
+  sample?: { crestUrl: string };
 }) {
   useCertificatesTranslation();
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(language, 'certificates');
   // G13b: the crest it was signed with, once its check passed; null keeps the cat.
-  const crestUrl = useSignedCertificateCrest(certificate.crest).data ?? null;
+  const signedCrest = useSignedCertificateCrest(certificate.crest).data ?? null;
+  const isSample = sample !== undefined;
+  // A sample sits under its section's own heading, so its kicker is one level down.
+  const Kicker = isSample ? 'h3' : 'h2';
   return (
     <CertificateFrame
       look={certificate.look}
       patternId={`certificate-pattern-${certificate.id}`}
-      className="certificate-sheet"
+      // The print rules hide everything around a .certificate-sheet, which a public page must not.
+      className={isSample ? undefined : 'certificate-sheet'}
     >
       <article
         {...languageAttributes(language)}
@@ -165,9 +185,13 @@ export function CertificateSheet({
         data-look-exempt=""
         className={`flex flex-col items-center gap-3 px-6 py-8 text-center sm:px-12 sm:py-12 ${ink.text}`}
       >
-        <CertificateSeal look={certificate.look} size="large" crestUrl={crestUrl} />
+        <CertificateSeal
+          look={certificate.look}
+          size="large"
+          crestUrl={sample?.crestUrl ?? signedCrest}
+        />
         {/* G16: the kicker is the sheet's heading, so a screen reader finds the certificate. */}
-        <h2 className={`m-0 eyebrow-type ${ink.heading}`}>{t('sheet.kicker')}</h2>
+        <Kicker className={`m-0 eyebrow-type ${ink.heading}`}>{t('sheet.kicker')}</Kicker>
         <p
           className={`m-0 font-story text-[clamp(28px,4vw,40px)] leading-tight font-semibold break-words ${ink.heading}`}
         >
@@ -185,7 +209,7 @@ export function CertificateSheet({
           />
         </p>
         <CertificateSignatures certificate={certificate} t={t} />
-        <IssuedLine certificate={certificate} language={language} t={t} />
+        <IssuedLine certificate={certificate} language={language} isSample={isSample} t={t} />
       </article>
     </CertificateFrame>
   );

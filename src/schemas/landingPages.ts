@@ -98,6 +98,10 @@ export const landingBlockKinds = [
   // by side.
   'try_comments',
   'two_lists',
+  // S1-E11-96 (Classes): a class space, class points to give and a certificate to change.
+  'class_room',
+  'class_points',
+  'try_certificate',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -128,6 +132,8 @@ export const landingBlockFamilies = [
       'plan_share',
       'try_reader',
       'try_comments',
+      'class_points',
+      'try_certificate',
     ],
   },
   {
@@ -142,6 +148,7 @@ export const landingBlockFamilies = [
       'facts_table',
       'noticeboard',
       'two_lists',
+      'class_room',
       // ABOUT-3: the About us page's lists.
       'person_facts',
       'big_numbers',
@@ -389,6 +396,8 @@ export const landingFieldRules: Record<
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'body', longest: 300, isRequired: false },
     { field: 'second_label', longest: 40, isRequired: false },
+    // S1-E11-96: words here give the band its own main button, to the band's link.
+    { field: 'button_label', longest: 40, isRequired: false },
   ],
   try_play: [
     { field: 'heading', longest: 80, isRequired: true },
@@ -477,6 +486,28 @@ export const landingFieldRules: Record<
   trending_row: [{ field: 'heading', longest: 80, isRequired: true }],
   completed_row: [{ field: 'heading', longest: 80, isRequired: true }],
   // S1-E11-95: the line formats are in lib/talkLines.ts and landing_together_problems().
+  // S1-E11-96: the line formats are in lib/classLines.ts and landing_class_problems().
+  class_room: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'room_meta', longest: 80, isRequired: false },
+    { field: 'task_title', longest: 80, isRequired: true },
+    { field: 'task_due', longest: 60, isRequired: true },
+    { field: 'task_reminder', longest: 80, isRequired: false },
+    { field: 'student_lines', longest: 400, isRequired: true },
+  ],
+  class_points: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'point_lines', longest: 400, isRequired: true },
+  ],
+  try_certificate: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'person_name', longest: 40, isRequired: true },
+    { field: 'programme_name', longest: 80, isRequired: true },
+    { field: 'class_name', longest: 60, isRequired: true },
+    { field: 'teacher_name', longest: 60, isRequired: true },
+  ],
   try_comments: [
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'talk_lines', longest: 1600, isRequired: true },
@@ -636,6 +667,9 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   talk_lines: { fewest: 2, most: 24 },
   left_lines: { fewest: 2, most: 6 },
   right_lines: { fewest: 2, most: 6 },
+  // S1-E11-96 (landing_class_problems()).
+  student_lines: { fewest: 2, most: 6 },
+  point_lines: { fewest: 2, most: 5 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 

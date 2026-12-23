@@ -16,6 +16,9 @@ Certificate-Participation and Certificate-Winner). Contests (S1-E12-02) will iss
   preview is `CertificateLookPreview.tsx`, since BOOKS-8c). Since G13b the seal shows the cat or the school's crest (`CertificateSeal.tsx`,
   `CertificateSealChoices.tsx`, `CertificateCrestField.tsx`; `api/certificateCrest.ts` and
   `hooks/useCertificateCrest.ts` upload, choose and read it).
+- Since S1-E11-96 the color row and the pattern list are parts of their own
+  (`CertificateColourChoices.tsx`, `CertificatePatternChoice.tsx`): the Classes page uses them with
+  `CertificateSheet` and its `sample` prop.
 - `lib/certificateDate.ts`: dates (and the sheet's month and year) in the certificate's language; `lib/pickedResults.ts`: the
   teacher's choices as the list the database takes.
 - `components/MyCertificatesPage.tsx` (`/certificates`), `CertificatePage.tsx`

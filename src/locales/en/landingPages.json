@@ -57,7 +57,10 @@
     "trending_row": "Trending row",
     "completed_row": "Completed row",
     "try_comments": "Comments on a line",
-    "two_lists": "Two lists"
+    "two_lists": "Two lists",
+    "class_room": "Class space",
+    "class_points": "Class points to try",
+    "try_certificate": "Certificate to try"
   },
   "languages": {
     "ro": "Română",
@@ -266,7 +269,17 @@
       "right_title": "Second list, name",
       "right_intro": "Second list, line under the name",
       "right_lines": "Second list, rows",
-      "right_link": "Second list, link"
+      "right_link": "Second list, link",
+      "room_meta": "Beside the class name",
+      "task_title": "Assignment",
+      "task_due": "Due date",
+      "task_reminder": "Reminder",
+      "student_lines": "Students",
+      "point_lines": "Chapters",
+      "person_name": "Name on the certificate",
+      "programme_name": "Competition or program",
+      "class_name": "Class",
+      "teacher_name": "Teacher"
     },
     "problems": {
       "empty": "fill this in",
@@ -372,7 +385,7 @@
         "legend": "Step {{number}}, {{language}}",
         "add": "Add a step",
         "remove": "Remove step {{number}}",
-        "howMany": "Add between {{fewest}} and {{most}} steps, the same in both languages. Write the title as “Tag · Name”."
+        "howMany": "Add between {{fewest}} and {{most}} steps, the same in both languages. The number comes by itself; “Tag · Name” shows the tag in its place."
       },
       "facts_table": {
         "legend": "Row {{number}}, {{language}}",
@@ -430,7 +443,10 @@
       "left_lines": "One row a line: “title | the line under it”. 2 to 6 rows, the same number in both languages.",
       "left_link": "“words | /address”, a page of ours without a language in front.",
       "right_lines": "One row a line: “title | the line under it”. 2 to 6 rows, the same number in both languages.",
-      "right_link": "“words | /address”, a page of ours without a language in front."
+      "right_link": "“words | /address”, a page of ours without a language in front.",
+      "student_lines": "One student a line: “pen name | what they did”. 2 to 6 lines, the same number in both languages. Made-up pen names only.",
+      "point_lines": "One chapter a line: “title | pen name | points at first, 0 to 3”. 2 to 5 lines, the same number in both languages.",
+      "programme_name": "It follows “won” in the certificate’s sentence, for example “the Ghost Story Contest”."
     },
     "showcase": {
       "none": "No picture",
@@ -519,7 +535,7 @@
     "three_ways": "One paragraph shown three ways: in a notes app, in the editor and published with a reader’s note.",
     "story_shelves": "The Trending and Completed shelves, with real stories.",
     "noticeboard": "Forum threads and spaces pinned side by side, then a few facts.",
-    "timeline": "Two to six steps in a row, each with a short tag, a name and a line.",
+    "timeline": "Two to six numbered steps in a row, each with a name and a line.",
     "facts_table": "Two to eight questions and short answers in a table.",
     "mission_values": "The mission and vision side by side, then three values with a photo behind each.",
     "name_meanings": "Picture tiles; pressing one shows what the name means. A quote can sit beside them.",
@@ -541,7 +557,10 @@
     "trending_row": "The Trending shelf alone, with real stories.",
     "completed_row": "The Completed shelf alone, with real stories.",
     "try_comments": "A few lines of a story. A press on one shows its comments.",
-    "two_lists": "Two lists side by side, each with a link under it."
+    "two_lists": "Two lists side by side, each with a link under it.",
+    "class_room": "A class with one assignment and who handed it in.",
+    "class_points": "Chapters a visitor gives points to, 10 a week and 3 at most for each.",
+    "try_certificate": "The live certificate, with a name, a result and a look to change."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -730,5 +749,16 @@
     "count_one": "{{count}} comment",
     "count_few": "{{count}} comments",
     "count_other": "{{count}} comments"
+  },
+  "classPoints": {
+    "left_one": "point left this week",
+    "left_few": "points left this week",
+    "left_other": "points left this week",
+    "fewer": "Fewer points for {{name}}",
+    "more": "More points for {{name}}"
+  },
+  "tryCertificate": {
+    "name": "Name on the certificate",
+    "result": "Result"
   }
 }

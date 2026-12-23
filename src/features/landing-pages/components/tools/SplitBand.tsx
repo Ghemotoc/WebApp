@@ -1,7 +1,7 @@
 /**
  * SplitBand: a tinted band with its words on one side and something to see or use on the other
  * (S1-E11-99; the drawings of 23 Dec 2026 share the shape). One under the other below 1024 px.
- * Who shows it: CookViewBlock, GuideCardBlock and PlanShareBlock. What it calls: tintClassOf.
+ * Who shows it: CookViewBlock, GuideCardBlock, PlanShareBlock and ClassPointsBlock. What it calls: tintClassOf.
  */
 import { useId, type ReactNode } from 'react';
 

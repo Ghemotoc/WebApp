@@ -1,8 +1,9 @@
 -- Database tests for the teachers page's words about students' data (story S1-E11-63; migration
 -- s1_e11_60_guides_and_teachers_data).
 -- What it proves: /c/teachers no longer promises a data agreement, that data never leaves the EU or
--- that no real names are stored, in English and Romanian; it says what the Privacy notice says; the
--- line about certificates stays; and the page still passes the checks Publish runs.
+-- that no real names are stored, in English and Romanian; it says what the Privacy notice says and
+-- that names typed on certificates are never saved (words of S1-E11-96); and the page still passes
+-- the checks Publish runs.
 -- Personas: none. Test data: none; reads only.
 begin;
 
@@ -28,20 +29,20 @@ select ok(
   pg_temp.teachers_words('ro') !~ '(acord de prelucrare|rămân în UE|stau în UE|păstrăm nume reale)',
   'the Romanian page makes none of the old promises');
 
--- The hero, the box and the answer.
-select is(
-  (select count(*) from regexp_matches(pg_temp.teachers_words('en'),
-     'Students’ data is stored in the EU|We never ask for real names|Where is students’ data stored', 'g')),
-  6::bigint, 'the English page says the new words in the hero, the box and the answer');
-
-select is(
-  (select count(*) from regexp_matches(pg_temp.teachers_words('ro'),
-     'Datele elevilor sunt stocate în UE|Nu cerem niciodată nume reale|Unde sunt stocate datele elevilor', 'g')),
-  6::bigint, 'the Romanian page says the new words in the same places');
+-- What an account holds and where it is kept.
+select ok(
+  pg_temp.teachers_words('en')
+    like '%We keep a username, an email address and a date of birth, stored in the EU, in Ireland.%',
+  'the English page says what is kept and where');
 
 select ok(
-  pg_temp.teachers_words('en') like '%Real names only at export, never stored.%',
-  'the line about certificates stays');
+  pg_temp.teachers_words('ro')
+    like '%Păstrăm numele de utilizator, adresa de email și data nașterii, în UE, în Irlanda.%',
+  'the Romanian page says the same');
+
+select ok(
+  pg_temp.teachers_words('en') like '%type real names for the printed copies, and {{productName}} never saves them.%',
+  'the page says that names typed on certificates are never saved');
 
 select is(
   (select cardinality(public.landing_page_problems(pages.page_type,

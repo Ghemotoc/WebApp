@@ -95,6 +95,9 @@ const lineFormatFields = new Set([
   'right_lines',
   'left_link',
   'right_link',
+  // S1-E11-96 (lib/classLines.ts).
+  'student_lines',
+  'point_lines',
 ]);
 
 /** What the column needs. */

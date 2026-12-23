@@ -66,7 +66,8 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   `PictureCardReadNotes.tsx` and `lib/readingSample.ts`: the Read page, with the reader's own paper,
   typeface and size controls in a lazy chunk (S1-E11-94).
 - `components/tools/TryCommentsBlock.tsx`, `TwoListsBlock.tsx` and `lib/talkLines.ts`: the Together
-  page, a story's lines with their comments and two lists side by side (S1-E11-95).
+  page, a story's lines with their comments and two lists side by side (S1-E11-95), a class, class
+  points and a certificate to change (S1-E11-96).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

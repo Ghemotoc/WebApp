@@ -93,8 +93,8 @@ select ok(
   'Together shows comments on a line and two lists instead of the noticeboard (S1-E11-95)');
 select ok(
   public.landing_page('teachers') #> '{content,blocks}' @> '[{"kind": "timeline"}, {"kind": "facts_table"}]'
-  and public.landing_page('teachers') #>> '{content,blocks,0,ro,facts}' like 'Preț pentru fiecare școală.%',
-  'Classes shows facts beside the title, the term on one line and a facts table');
+  and public.landing_page('teachers') #> '{content,blocks}' @> '[{"kind": "class_room"}]',
+  'Classes shows a class, the first weeks and a facts table (S1-E11-96)');
 reset role;
 
 select is(

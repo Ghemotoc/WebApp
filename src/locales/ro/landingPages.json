@@ -57,7 +57,10 @@
     "trending_row": "Raftul Populare",
     "completed_row": "Raftul Terminate",
     "try_comments": "Comentarii pe un rând",
-    "two_lists": "Două liste"
+    "two_lists": "Două liste",
+    "class_room": "Spațiu de clasă",
+    "class_points": "Puncte de clasă de încercat",
+    "try_certificate": "Diplomă de încercat"
   },
   "languages": {
     "ro": "Română",
@@ -266,7 +269,17 @@
       "right_title": "A doua listă, numele",
       "right_intro": "A doua listă, rândul de sub nume",
       "right_lines": "A doua listă, rândurile",
-      "right_link": "A doua listă, linkul"
+      "right_link": "A doua listă, linkul",
+      "room_meta": "Lângă numele clasei",
+      "task_title": "Tema",
+      "task_due": "Termenul",
+      "task_reminder": "Reamintirea",
+      "student_lines": "Elevii",
+      "point_lines": "Capitolele",
+      "person_name": "Numele de pe diplomă",
+      "programme_name": "Concursul sau programul",
+      "class_name": "Clasa",
+      "teacher_name": "Profesorul"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -372,7 +385,7 @@
         "legend": "Pasul {{number}}, {{language}}",
         "add": "Adaugă un pas",
         "remove": "Șterge pasul {{number}}",
-        "howMany": "Adaugă între {{fewest}} și {{most}} pași, la fel în ambele limbi. Scrie titlul ca „Etichetă · Nume”."
+        "howMany": "Adaugă între {{fewest}} și {{most}} pași, la fel în ambele limbi. Numărul apare singur; „Etichetă · Nume” arată eticheta în locul lui."
       },
       "facts_table": {
         "legend": "Rândul {{number}}, {{language}}",
@@ -430,7 +443,10 @@
       "left_lines": "Câte un element pe rând: „titlu | rândul de sub el”. De la 2 la 6, la fel de multe în ambele limbi.",
       "left_link": "„cuvinte | /adresă”, o pagină de-a noastră, fără limbă în față.",
       "right_lines": "Câte un element pe rând: „titlu | rândul de sub el”. De la 2 la 6, la fel de multe în ambele limbi.",
-      "right_link": "„cuvinte | /adresă”, o pagină de-a noastră, fără limbă în față."
+      "right_link": "„cuvinte | /adresă”, o pagină de-a noastră, fără limbă în față.",
+      "student_lines": "Câte un elev pe rând: „pseudonim | ce a făcut”. De la 2 la 6 rânduri, la fel de multe în ambele limbi. Doar pseudonime inventate.",
+      "point_lines": "Câte un capitol pe rând: „titlu | pseudonim | punctele de la început, de la 0 la 3”. De la 2 la 5 rânduri, la fel de multe în ambele limbi.",
+      "programme_name": "Vine după „a câștigat” în propoziția de pe diplomă, de exemplu „Concursul de povești cu fantome”."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -519,7 +535,7 @@
     "three_ways": "Un paragraf arătat în trei feluri: în aplicația de notițe, în editor și publicat, cu nota unui cititor.",
     "story_shelves": "Rafturile În tendințe și Terminate, cu povești reale.",
     "noticeboard": "Discuții din forumuri și spații prinse una lângă alta, apoi câteva fapte.",
-    "timeline": "Între doi și șase pași la rând, fiecare cu o etichetă scurtă, un nume și un rând.",
+    "timeline": "Între doi și șase pași numerotați, unul lângă altul, fiecare cu un nume și un rând.",
     "facts_table": "Între două și opt întrebări cu răspunsuri scurte, într-un tabel.",
     "mission_values": "Misiunea și viziunea alăturate, apoi trei valori, fiecare cu o fotografie în spate.",
     "name_meanings": "Plăci cu imagini; apăsarea uneia arată ce înseamnă numele. Alături poate sta un citat.",
@@ -541,7 +557,10 @@
     "trending_row": "Doar raftul Populare, cu povești reale.",
     "completed_row": "Doar raftul Terminate, cu povești reale.",
     "try_comments": "Câteva rânduri dintr-o poveste. O apăsare pe unul îi arată comentariile.",
-    "two_lists": "Două liste alăturate, fiecare cu un link dedesubt."
+    "two_lists": "Două liste alăturate, fiecare cu un link dedesubt.",
+    "class_room": "O clasă cu o temă și cine a predat-o.",
+    "class_points": "Capitole cărora un vizitator le dă puncte, 10 pe săptămână și cel mult 3 pentru fiecare.",
+    "try_certificate": "Diploma reală, cu nume, rezultat și aspect de schimbat."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -730,5 +749,16 @@
     "count_one": "{{count}} comentariu",
     "count_few": "{{count}} comentarii",
     "count_other": "{{count}} de comentarii"
+  },
+  "classPoints": {
+    "left_one": "punct rămas săptămâna asta",
+    "left_few": "puncte rămase săptămâna asta",
+    "left_other": "de puncte rămase săptămâna asta",
+    "fewer": "Mai puține puncte pentru {{name}}",
+    "more": "Mai multe puncte pentru {{name}}"
+  },
+  "tryCertificate": {
+    "name": "Numele de pe diplomă",
+    "result": "Rezultat"
   }
 }
