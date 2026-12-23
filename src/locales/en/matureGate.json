@@ -4,6 +4,7 @@
     "work": "<work>{{title}}</work> by {{author}}.",
     "adultsOnly": "It is for adults only.",
     "confirm": "I’m 18 or over, open it",
+    "decline": "No, go back",
     "goBack": "Go back",
     "askedOnce": "We ask once on this account.",
     "askedEachVisit": "We ask again on each visit.",

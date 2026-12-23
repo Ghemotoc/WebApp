@@ -27,6 +27,8 @@ interface ChapterTextRow {
   body?: string | null;
   is_teaser?: boolean;
   app_only?: boolean;
+  /** S1-E10-15: what a visitor is asked first; while it is set there is no text. */
+  adult_gate?: string | null;
   needs_adult_answer?: boolean;
   missing_translation?: boolean;
 }
@@ -65,6 +67,7 @@ export async function fetchChapterBody(
     row.is_teaser !== true &&
     row.app_only !== true &&
     row.needs_adult_answer !== true &&
+    (row.adult_gate ?? null) === null &&
     row.missing_translation !== true;
   return isWhole ? row.body : null;
 }

@@ -344,13 +344,6 @@
     "body": "{{writer}} o publică doar în aplicația {{productName}}: mai multă intimitate, mai mult control, capitole mai greu de copiat.",
     "backToStory": "Înapoi la poveste"
   },
-  "adultQuestion": {
-    "title": "Pentru cititori maturi",
-    "body": "{{writer}} a scris-o pentru cititori mai mari. Confirmă că ai cel puțin 18 ani ca s-o citești. Răspunsul rămâne în acest browser.",
-    "confirm": "Am 18 ani sau mai mult, arată-mi",
-    "logIn": "Intră în cont",
-    "backToStory": "Înapoi la poveste"
-  },
   "poem": {
     "stanza": "Strofa {{number}}",
     "layout": "o poezie"

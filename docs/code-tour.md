@@ -1879,9 +1879,13 @@ Someone pastes `/s/<story>/<chapter>` into WhatsApp. Two things read it:
    ChapterReaderPage → get_chapter() → is_teaser? → TeaserPage
        TeaserStoryCard (get_story_page()) · the teaser (teaser_of(): whole paragraphs up to
        40 words and at most half the chapter, cut in the database; TRIAL-WALL) · SignUpPrompt · CopyNotice
-     → needs_adult_answer (an 18+ story, CALM-9m)? → AdultQuestionNotice: "I'm 18 or over,
-       show it" keeps the answer in this browser (src/lib/visitorAdult.ts), every request then
-       carries X-Visitor-Adult: yes, visitor_said_adult() reads it and the teaser comes as usual
+     → adult_gate (16+ or 18+, S1-E10-15)? → AdultQuestionNotice. visitor_adult_gate() decides:
+       'answer' (any 16+ work, an Adult classic): a yes and a no; the yes stays in this browser
+       (src/lib/visitorAdult.ts), every request then carries X-Visitor-Adult: yes,
+       visitor_said_adult() reads it and the text comes (a classic whole, else the teaser).
+       'log_in' (a member's Adult work): log in or join free. 'check_log_in' (an Adult classic in
+       age_check_countries): the same, because the age check needs an account.
+       Passages, link previews, pictures and quotes ask the same function. Tests: 602, 396
      → nothing (a 16+ story)? → useStoryPreview → get_link_preview() → NoPreviewNotice
    StoryPage and ChapterReaderPage → mature_gate (MATURE-1) set? → MatureGate, a modal <dialog>
        over the frosted page: 'answer' → confirm_mature_content() for a member, or
