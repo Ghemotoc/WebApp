@@ -3,15 +3,20 @@ package tech.ghemotoc.android.home
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.ui.home.ContinueTarget
 import tech.ghemotoc.ui.home.HomeContent
 import tech.ghemotoc.ui.home.HomeRepository
+import tech.ghemotoc.ui.home.MemberHintAnswer
+import tech.ghemotoc.ui.home.MemberHintsAnswer
 import tech.ghemotoc.ui.home.ReadingPlaceAnswer
+import tech.ghemotoc.ui.home.areHomeTipsDue
 import tech.ghemotoc.ui.home.continueTarget
 
 class HomeRepositoryTest {
@@ -21,18 +26,19 @@ class HomeRepositoryTest {
         val home = memberHome(database)
         assertEquals("salt", home.continueReading?.story?.slug)
         assertEquals(listOf("salt", "poppy"), home.newChapters.map { it.slug })
-        assertNull(home.trending)
+        assertNull(home.shelves)
         assertNull(database.languages["following"], "followed writers show in every language")
     }
 
     @Test
-    fun `a member who follows nobody and reads nothing sees trending stories`() {
+    fun `a member who follows nobody and reads nothing sees trending and completed stories`() {
         val database = memberDatabase()
         database.answers["my_discover_cards"] = """{"continue_reading":null,"draft":null,"may_write":true}"""
         database.answers["following"] = listJson()
         val home = memberHome(database)
         assertNull(home.continueReading)
-        assertEquals(listOf("ferry"), home.trending?.stories?.map { it.slug })
+        assertEquals(listOf("ferry"), home.shelves?.trending?.stories?.map { it.slug })
+        assertEquals(listOf("ward"), home.shelves?.completed?.stories?.map { it.slug })
         assertEquals("ro,en", database.languages["trending"])
     }
 
@@ -56,14 +62,35 @@ class HomeRepositoryTest {
     }
 
     @Test
-    fun `a visitor sees trending and completed stories in the app's language only`() {
+    fun `a visitor sees a passage, trending and completed stories in the app's language only`() {
         val database = memberDatabase()
         val answer = runBlocking { HomeRepository(database).visitorHome("ro") }
         val home = assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(answer).value)
-        assertEquals(listOf("ferry"), home.trending?.stories?.map { it.slug })
-        assertEquals(listOf("ward"), home.completed.stories.map { it.slug })
-        assertEquals(setOf("trending", "completed"), database.asked.toSet())
+        assertEquals(listOf("ferry"), home.shelves.trending.stories.map { it.slug })
+        assertEquals(listOf("ward"), home.shelves.completed.stories.map { it.slug })
+        assertEquals(setOf("landing_passage", "trending", "completed"), database.asked.toSet())
         assertEquals("ro", database.languages["trending"])
+    }
+
+    @Test
+    fun `Home without a passage or without the tips is still whole`() {
+        val database = memberDatabase()
+        database.problems["landing_passage"] = DataProblem.ServerError
+        database.problems["my_member_hints"] = DataProblem.ServerError
+        val visitor = runBlocking { HomeRepository(database).visitorHome("en") }
+        assertNull(assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(visitor).value).passage)
+        assertFalse(memberHome(database).hasTips)
+    }
+
+    @Test
+    fun `a new member sees the tips until day 14 or until they hide them`() {
+        val joined = MemberHintsAnswer(isShown = true, joinedOn = "2026-12-20", today = "2026-12-20")
+        assertTrue(areHomeTipsDue(joined))
+        assertTrue(areHomeTipsDue(joined.copy(today = "2027-01-02")))
+        assertFalse(areHomeTipsDue(joined.copy(today = "2027-01-03")), "day 15")
+        assertFalse(areHomeTipsDue(joined.copy(isShown = false)), "switched off")
+        assertFalse(areHomeTipsDue(joined.copy(hints = listOf(MemberHintAnswer("home_tips", isClosed = true)))), "hidden")
+        assertFalse(areHomeTipsDue(joined.copy(joinedOn = null)), "no day of joining")
     }
 
     @Test

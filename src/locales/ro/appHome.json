@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Explorează",
   "newChapters": "Capitole noi",
-  "fromFollowed": "De la scriitorii urmăriți",
-  "poemPlace": "{{writer}} · poezia {{number}}",
-  "joinLine": "Cititul e gratuit. Înscrie-te ca să urmărești scriitori, să scrii și să lași note.",
+  "hideTips": "Ascunde",
+  "genresInSearch": "Genuri: în Căutare",
+  "commentsTip": "Pornește sau oprește comentariile din setările poveștii.",
+  "statsTip": "Vezi citirile fiecărui capitol în Statistici.",
   "ago": {
     "now": "chiar acum",
     "minutes_one": "acum {{count}} minut",

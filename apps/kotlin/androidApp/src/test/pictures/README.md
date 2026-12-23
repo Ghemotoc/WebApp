@@ -23,7 +23,8 @@ answer. It doesn't compare pictures: a person looks at them.
 
 - `sample-stories.sql`: invented stories, chapters and one shelf, for a local database only.
 - `answers/visitor.json` and `answers/teacher.json`: what the local database answered to a visitor
-  and to the seed persona `teacher`. Everything in them is invented.
+  and to the seed persona `teacher`. Everything in them is invented. `answers/newcomer.json` is
+  written by hand: a member on the day of joining, whom the seed doesn't have.
 
 ## Record the answers again
 

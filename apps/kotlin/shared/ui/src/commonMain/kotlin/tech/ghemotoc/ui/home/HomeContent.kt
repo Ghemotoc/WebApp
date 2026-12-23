@@ -72,18 +72,20 @@ sealed interface HomeContent {
      * A signed-in member (A01).
      *
      * @property newChapters stories of followed writers, newest chapter first.
-     * @property trending only while [newChapters] is empty, so a new member finds something to
+     * @property shelves only while [newChapters] is empty, so a new member finds something to
      *   read; null otherwise.
+     * @property hasTips true for the first two weeks, until the member hides the tips.
      */
     data class Member(
         val continueReading: ContinueReadingAnswer?,
         val newChapters: List<StoryCardAnswer>,
-        val trending: StoryShelfContent?,
+        val shelves: HomeShelves?,
+        val hasTips: Boolean = false,
     ) : HomeContent
 
-    /** Someone looking around before joining (X06). */
-    data class Visitor(
-        val trending: StoryShelfContent,
-        val completed: StoryShelfContent,
-    ) : HomeContent
+    /** Someone looking around before joining (X06). @property passage null when none could be read. */
+    data class Visitor(val passage: PassageAnswer?, val shelves: HomeShelves) : HomeContent
 }
+
+/** The two shelves for a reader who follows nobody yet. */
+data class HomeShelves(val trending: StoryShelfContent, val completed: StoryShelfContent)

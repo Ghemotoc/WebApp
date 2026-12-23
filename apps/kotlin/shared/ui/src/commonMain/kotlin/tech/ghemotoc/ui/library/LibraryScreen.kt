@@ -8,18 +8,12 @@
  */
 package tech.ghemotoc.ui.library
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,9 +25,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
-import tech.ghemotoc.ui.components.StatusBarStrip
+import tech.ghemotoc.ui.components.PullToRefresh
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -45,7 +43,6 @@ import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What a tap in the Library can do. */
 internal class LibraryActions(
@@ -55,7 +52,6 @@ internal class LibraryActions(
 )
 
 /** The tab. @param modifier size and padding from the frame. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibraryScreen(modifier: Modifier = Modifier) {
     val backend = LocalGhemotocBackend.current
@@ -76,42 +72,34 @@ fun LibraryScreen(modifier: Modifier = Modifier) {
         },
         tryAgain = model.loader::tryAgain,
     )
-    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
-        StatusBarStrip()
-        PullToRefreshBox(isRefreshing, model.loader::refresh, Modifier.fillMaxSize()) {
-            LibraryList(state, part, onPick = { part = it }, actions)
+    val title = stringResource(Res.string.library__title)
+    val isMember = (state as? ScreenState.Ready)?.value is LibraryContent.Member
+    ListPage(
+        modifier,
+        bar = { PageTitle(title, action = if (isMember) ({ NewShelfButton(actions.makeShelf) }) else null) },
+        pull = PullToRefresh(isRefreshing, model.loader::refresh),
+    ) {
+        ListPageState(state, title, actions.tryAgain, { LibrarySkeleton() }, { LibrarySignedOut() }) { content ->
+            when (content) {
+                is LibraryContent.Member -> MemberLibrary(content, part, onPick = { part = it }, actions)
+                // Ready without a member is the visitor's page.
+                else -> StartPage { LibrarySignedOut() }
+            }
         }
     }
     if (isMakingShelf) NewShelfSheet(model.newShelf, onClose = { isMakingShelf = false })
 }
 
-/** The scrolling page, always under its title, so the title never jumps while content loads. */
+/** The tabs of the Library and the part the member picked. */
 @Composable
-private fun LibraryList(
-    state: ScreenState<LibraryContent>,
+private fun MemberLibrary(
+    member: LibraryContent.Member,
     part: LibraryPart,
     onPick: (LibraryPart) -> Unit,
     actions: LibraryActions,
-) {
-    val title = stringResource(Res.string.library__title)
-    val member = (state as? ScreenState.Ready)?.value as? LibraryContent.Member
-    LazyColumn(Modifier.fillMaxSize()) {
-        item(key = "title") {
-            PageTitle(title, action = if (member == null) null else ({ NewShelfButton(actions.makeShelf) }))
-        }
-        if (member == null) {
-            item(key = "state") {
-                PageSection {
-                    // Ready without a member is the visitor's page.
-                    LibraryPage(state, title, actions.tryAgain, { LibrarySkeleton() }) { LibrarySignedOut() }
-                }
-            }
-        } else {
-            item(key = "parts") { PageSection { PartPicker(part, onPick) } }
-            memberPart(part, member, actions)
-        }
-        item(key = "foot") { Spacer(Modifier.height(GhemotocSpace.section)) }
-    }
+) = PageList {
+    item(key = "parts") { PageSection { PartPicker(part, onPick) } }
+    memberPart(part, member, actions)
 }
 
 /** The part the member picked. */
