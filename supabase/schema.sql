@@ -1534,12 +1534,16 @@ CREATE TABLE IF NOT EXISTS "public"."abuse_image_evidence" (
     "police_requested_on" "date",
     "police_request_name" "text",
     "police_request_reference" "text",
+    "reversal_outcome" "text",
+    "reversed_at" timestamp with time zone,
     CONSTRAINT "abuse_image_evidence_description_length" CHECK ((("btrim"("description") <> ''::"text") AND ("char_length"("description") <= 500))),
     CONSTRAINT "abuse_image_evidence_hold_has_reason" CHECK (((NOT "legal_hold") OR ("btrim"(COALESCE("legal_hold_reason", ''::"text")) <> ''::"text"))),
     CONSTRAINT "abuse_image_evidence_hold_reason_length" CHECK ((("legal_hold_reason" IS NULL) OR ("char_length"("legal_hold_reason") <= 1000))),
     CONSTRAINT "abuse_image_evidence_police_request_lengths" CHECK ((("char_length"(COALESCE("police_request_name", ''::"text")) <= 200) AND ("char_length"(COALESCE("police_request_reference", ''::"text")) <= 200))),
     CONSTRAINT "abuse_image_evidence_police_request_needs_hold" CHECK ((("police_requested_on" IS NULL) OR "legal_hold")),
     CONSTRAINT "abuse_image_evidence_police_request_whole" CHECK (((("police_requested_on" IS NULL) = ("police_request_name" IS NULL)) AND (("police_requested_on" IS NULL) = ("police_request_reference" IS NULL)))),
+    CONSTRAINT "abuse_image_evidence_reversal_outcome_check" CHECK (("reversal_outcome" = ANY (ARRAY['not_abuse_image'::"text", 'other_uploader'::"text"]))),
+    CONSTRAINT "abuse_image_evidence_reversal_whole" CHECK ((("reversal_outcome" IS NULL) = ("reversed_at" IS NULL))),
     CONSTRAINT "abuse_image_evidence_source_known" CHECK (("source" = ANY (ARRAY['moderator'::"text", 'known_image_match'::"text"])))
 );
 
@@ -1549,6 +1553,10 @@ ALTER TABLE "public"."abuse_image_evidence" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."abuse_image_evidence" IS 'kind: staff
 What is kept about a suspected child sexual abuse image after its file is deleted: the case, the account, the times, the scrambled IP, the SHA-256 hash and a description for the police. Kept 5 years, longer under a legal hold (ADMIN-2e2b; [lawyer to check]).';
+
+
+
+COMMENT ON COLUMN "public"."abuse_image_evidence"."reversal_outcome" IS 'Why the decision was reversed; null while it stands. A record that stands keeps the picture removed and the account closed (S1-E10-29).';
 
 
 
@@ -1765,6 +1773,77 @@ ALTER FUNCTION "public"."abuse_image_is_cleared"("picture" "public"."picture_che
 
 
 COMMENT ON FUNCTION "public"."abuse_image_is_cleared"("picture" "public"."picture_checks") IS 'Internal: whether the decision about a recorded picture was taken back (S1-E10-28).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."abuse_image_reversals" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "case_id" "uuid" NOT NULL,
+    "outcome" "text" NOT NULL,
+    "reason" "text" NOT NULL,
+    "asked_by_user_id" "uuid" NOT NULL,
+    "asked_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "confirmed_by_user_id" "uuid",
+    "confirmed_at" timestamp with time zone,
+    "confirmed_alone" boolean DEFAULT false NOT NULL,
+    "picture_returned" boolean DEFAULT false NOT NULL,
+    "account_opened" boolean,
+    "police_to_tell" boolean DEFAULT false NOT NULL,
+    "police_told_on" "date",
+    "police_told_by_user_id" "uuid",
+    "police_wait_until" "date",
+    "police_wait_name" "text",
+    "police_wait_reference" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "abuse_image_reversals_confirmed_whole" CHECK ((("confirmed_at" IS NULL) = ("confirmed_by_user_id" IS NULL))),
+    CONSTRAINT "abuse_image_reversals_outcome_check" CHECK (("outcome" = ANY (ARRAY['not_abuse_image'::"text", 'other_uploader'::"text"]))),
+    CONSTRAINT "abuse_image_reversals_reason_check" CHECK ((("btrim"("reason") <> ''::"text") AND ("char_length"("reason") <= 1000))),
+    CONSTRAINT "abuse_image_reversals_told_whole" CHECK ((("police_told_on" IS NULL) = ("police_told_by_user_id" IS NULL))),
+    CONSTRAINT "abuse_image_reversals_wait_whole" CHECK (((("police_wait_until" IS NULL) = ("police_wait_name" IS NULL)) AND (("police_wait_until" IS NULL) = ("police_wait_reference" IS NULL))))
+);
+
+
+ALTER TABLE "public"."abuse_image_reversals" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."abuse_image_reversals" IS 'kind: staff
+A reversed decision about a suspected sexual image of a child: which reason, who asked, who confirmed and whether the police were told of the change. Goes with its case (S1-E10-29).';
+
+
+
+COMMENT ON COLUMN "public"."abuse_image_reversals"."account_opened" IS 'Whether the account works again: false while another decision keeps it closed, null when it was never closed.';
+
+
+
+COMMENT ON COLUMN "public"."abuse_image_reversals"."police_wait_until" IS 'The day until which the police had asked us to wait, copied with their name and reference from the notice that never left, because that row is deleted.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."abuse_image_reversal_text"("reversal" "public"."abuse_image_reversals") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with words as (
+    select (texts.value -> coalesce(public.written_language_for(profiles.locale), 'ro')) as own
+    from public.profiles, public.settings as texts
+    where profiles.id = reversal.user_id and texts.key = 'abuse_image_reversal_texts')
+  select concat_ws(E'\n\n',
+    words.own ->> reversal.outcome,
+    case when reversal.outcome = 'not_abuse_image'
+      then words.own ->> case when reversal.picture_returned then 'picture_returned' else 'picture_gone' end end,
+    words.own ->> case when reversal.account_opened then 'account_opened'
+      when not reversal.account_opened then 'account_stays_closed' end,
+    case when reversal.outcome = 'other_uploader' then words.own ->> 'change_password' end)
+  from words;
+$$;
+
+
+ALTER FUNCTION "public"."abuse_image_reversal_text"("reversal" "public"."abuse_image_reversals") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."abuse_image_reversal_text"("reversal" "public"."abuse_image_reversals") IS 'Internal: what the member reads about a reversed decision, in their language (S1-E10-29).';
 
 
 
@@ -3232,6 +3311,7 @@ begin
       'addressesHeld', public.abuse_image_addresses_held(evidence),
       'addressesInCase', public.other_abuse_image_address_case(evidence.id),
       'addresses', public.abuse_image_addresses_of(evidence.id),
+      'reversalOutcome', evidence.reversal_outcome, 'reversedAt', evidence.reversed_at,
       'accountClosed', (public.active_sanction(evidence.user_id, 'ban')).id is not null,
       'uploaderIsStaff', exists (select 1 from public.staff_roles where staff_roles.user_id = evidence.user_id),
       'policeReported', public.is_reported_to_police(evidence.case_id),
@@ -3249,6 +3329,59 @@ ALTER FUNCTION "public"."admin_abuse_image_evidence"("target_case_id" "uuid") OW
 
 
 COMMENT ON FUNCTION "public"."admin_abuse_image_evidence"("target_case_id" "uuid") IS 'Safeguarding staff: the evidence about a case''s suspected abuse image (ADMIN-2e2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_abuse_image_reversal"("target_case_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  target public.cases;
+  found public.abuse_image_evidence;
+  reversal public.abuse_image_reversals;
+begin
+  if not public.staff_may('safeguarding', 'view') then
+    raise exception 'Only safeguarding staff can see this.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into target from public.cases where id = target_case_id;
+  select * into found from public.abuse_image_evidence where case_id = target_case_id;
+  select * into reversal from public.abuse_image_reversals where case_id = target_case_id;
+  if found.id is null and reversal.id is null then
+    return null;
+  end if;
+  return jsonb_build_object(
+    'state', case when reversal.id is null then 'standing' when reversal.confirmed_at is null then 'waiting' else 'done' end,
+    'needsOtherPerson', public.is_first_abuse_image_decider(target_case_id, caller_id)
+      and public.other_safeguarding_person_exists(caller_id),
+    'mayConfirm', reversal.id is not null and reversal.confirmed_at is null
+      and (reversal.asked_by_user_id <> caller_id or not public.other_safeguarding_person_exists(caller_id)),
+    'otherCases', (select coalesce(jsonb_agg(other.case_reference order by other.reported_at), '[]'::jsonb)
+      from public.abuse_image_evidence as other
+      where other.user_id = target.user_id and other.reversal_outcome is null
+        and other.case_id is distinct from target_case_id),
+    'outcome', reversal.outcome, 'reason', reversal.reason,
+    'askedBy', (select handle from public.profiles where id = reversal.asked_by_user_id),
+    'askedAt', reversal.asked_at,
+    'confirmedBy', (select handle from public.profiles where id = reversal.confirmed_by_user_id),
+    'confirmedAt', reversal.confirmed_at, 'confirmedAlone', coalesce(reversal.confirmed_alone, false),
+    'pictureReturned', coalesce(reversal.picture_returned, false),
+    'accountOpened', reversal.account_opened,
+    'keptForPolice', coalesce(found.reversal_outcome = 'not_abuse_image', false),
+    'policeToTell', coalesce(reversal.police_to_tell, false), 'policeToldOn', reversal.police_told_on,
+    'reportedToPolice', public.is_reported_to_police(target_case_id),
+    'policeWaitUntil', public.police_wait_runs_until(target_case_id),
+    'policeWaited', case when reversal.police_wait_until is not null then jsonb_build_object('until',
+      reversal.police_wait_until, 'name', reversal.police_wait_name, 'reference', reversal.police_wait_reference) end);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_abuse_image_reversal"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_abuse_image_reversal"("target_case_id" "uuid") IS 'Safeguarding staff: what the case page shows about reversing a decision (S1-E10-29).';
 
 
 
@@ -6120,6 +6253,31 @@ COMMENT ON FUNCTION "public"."admin_compliance_log"("for_export" boolean) IS 'Th
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_confirm_abuse_image_reversal"("target_case_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  reversal public.abuse_image_reversals := public.waiting_abuse_image_reversal(target_case_id);
+begin
+  if reversal.asked_by_user_id = caller_id and public.other_safeguarding_person_exists(caller_id) then
+    raise exception 'Another person confirms this reversal.' using errcode = 'insufficient_privilege',
+      hint = 'other_person_confirms';
+  end if;
+  perform public.carry_out_abuse_image_reversal(reversal, reversal.asked_by_user_id = caller_id);
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_confirm_abuse_image_reversal"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_confirm_abuse_image_reversal"("target_case_id" "uuid") IS 'Safeguarding staff: confirms a reversal that someone else asked for (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_confirm_safety_contact"("target_contact_id" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -7177,9 +7335,9 @@ begin
   update public.abuse_image_evidence
     set description = btrim(description_text), described_by_user_id = (select auth.uid())
     where id = found.id;
+  -- That it changed, never the words (S1-E10-29).
   perform public.log_staff_action('safeguarding.abuse_image_described', 'abuse_image_evidence', found.id::text,
-    found.user_id, null, jsonb_build_object('description', found.description),
-    jsonb_build_object('description', btrim(description_text)));
+    found.user_id, 'The description for the police was changed.');
   return true;
 end;
 $$;
@@ -8964,6 +9122,40 @@ COMMENT ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "auth
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_log_reversal_told_police"("target_case_id" "uuid", "told_on" "date") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  reversal public.abuse_image_reversals;
+begin
+  perform public.require_safeguarding();
+  select * into reversal from public.abuse_image_reversals
+    where case_id = target_case_id and police_to_tell and police_told_on is null for update;
+  if reversal.id is null then
+    raise exception 'There is nothing to tell the police.' using errcode = 'check_violation';
+  end if;
+  if told_on is null or told_on > (now() at time zone 'Europe/Bucharest')::date
+     or told_on < (reversal.confirmed_at at time zone 'Europe/Bucharest')::date then
+    raise exception 'Write the day the police were told.' using errcode = 'check_violation',
+      hint = 'police_told_day_wrong';
+  end if;
+  update public.abuse_image_reversals
+    set police_told_on = told_on, police_told_by_user_id = (select auth.uid()) where id = reversal.id;
+  perform public.log_staff_action('safeguarding.police_told_of_reversal', 'cases', target_case_id::text,
+    reversal.user_id, null, null, jsonb_build_object('told_on', told_on));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_log_reversal_told_police"("target_case_id" "uuid", "told_on" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_log_reversal_told_police"("target_case_id" "uuid", "told_on" "date") IS 'Safeguarding staff: logs the day the police were told that a decision changed (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -9713,6 +9905,35 @@ ALTER FUNCTION "public"."admin_on_call_rota"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."admin_on_call_rota"() IS 'Staff: the on-call rota, its gaps in the next 14 days and who may take a shift (S1-E10-09).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_open_abuse_image_reversals"() RETURNS TABLE("case_id" "uuid", "case_reference" "text", "task" "text")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not coalesce(public.staff_may('safeguarding', 'view'), false) then
+    raise exception 'Only staff with the safeguarding permission see this.' using errcode = 'insufficient_privilege';
+  end if;
+  return query
+  select reversals.case_id, cases.reference,
+    case when reversals.confirmed_at is not null then 'police'
+         when reversals.asked_by_user_id = (select auth.uid())
+           and public.other_safeguarding_person_exists((select auth.uid())) then 'wait'
+         else 'confirm' end
+  from public.abuse_image_reversals as reversals
+  join public.cases on cases.id = reversals.case_id
+  where reversals.confirmed_at is null or (reversals.police_to_tell and reversals.police_told_on is null)
+  order by reversals.asked_at;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_open_abuse_image_reversals"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_open_abuse_image_reversals"() IS 'Safeguarding staff: reversals to confirm, and police to tell, for Today (S1-E10-29).';
 
 
 
@@ -12016,6 +12237,57 @@ COMMENT ON FUNCTION "public"."admin_reveal_ticket_email"("ticket_number" bigint)
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_reverse_abuse_image_decision"("target_case_id" "uuid", "outcome" "text", "reason_given" "text") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  found public.abuse_image_evidence;
+  reversal public.abuse_image_reversals;
+  is_first_decider boolean;
+begin
+  -- Step 1: who may, a record that stands, and both answers.
+  perform public.require_safeguarding();
+  select * into found from public.abuse_image_evidence as evidence
+    where evidence.case_id = target_case_id and evidence.reversal_outcome is null for update;
+  if found.id is null then
+    raise exception 'This case has no decision to reverse.' using errcode = 'no_data_found';
+  end if;
+  if admin_reverse_abuse_image_decision.outcome is null
+     or admin_reverse_abuse_image_decision.outcome not in ('not_abuse_image', 'other_uploader')
+     or btrim(coalesce(reason_given, '')) = '' or char_length(reason_given) > 1000 then
+    raise exception 'Choose what was wrong and write why.' using errcode = 'check_violation';
+  end if;
+  if exists (select 1 from public.abuse_image_reversals where case_id = target_case_id) then
+    raise exception 'A reversal of this decision already waits.' using errcode = 'check_violation';
+  end if;
+  perform public.refuse_reversal_before_police(target_case_id, admin_reverse_abuse_image_decision.outcome);
+  insert into public.abuse_image_reversals (user_id, case_id, outcome, reason, asked_by_user_id)
+  values (found.user_id, target_case_id, admin_reverse_abuse_image_decision.outcome, btrim(reason_given), caller_id)
+  returning * into reversal;
+  -- Step 2: the first decider never confirms alone while someone else could (Nora, 23 Dec 2026).
+  is_first_decider := public.is_first_abuse_image_decider(target_case_id, caller_id);
+  if is_first_decider and public.other_safeguarding_person_exists(caller_id) then
+    perform public.log_staff_action('safeguarding.reversal_asked', 'cases', target_case_id::text, found.user_id,
+      'A reversal of the decision waits for another person.', null,
+      jsonb_build_object('case_reference', found.case_reference, 'outcome', reversal.outcome));
+    return 'waiting';
+  end if;
+  -- Step 3: nobody has to confirm.
+  perform public.carry_out_abuse_image_reversal(reversal, is_first_decider);
+  return 'done';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_reverse_abuse_image_decision"("target_case_id" "uuid", "outcome" "text", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_reverse_abuse_image_decision"("target_case_id" "uuid", "outcome" "text", "reason_given" "text") IS 'Safeguarding staff: reverses a decision about a suspected sexual image of a child, or asks another person to confirm (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_review_guide"("version_id" "uuid", "approved" boolean, "review_note" "text" DEFAULT NULL::"text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -13955,6 +14227,8 @@ begin
     case when should_hold then 'safeguarding.legal_hold_set' else 'safeguarding.legal_hold_lifted' end,
     'abuse_image_evidence', found.id::text, found.user_id, btrim(reason_given),
     jsonb_build_object('legal_hold', found.legal_hold), jsonb_build_object('legal_hold', should_hold, 'has_police_request', has_request));
+  -- A record that only waited for the police goes with its hold (S1-E10-29).
+  perform public.clear_abuse_image_record(found.id);
   return true;
 end;
 $$;
@@ -16485,6 +16759,28 @@ COMMENT ON FUNCTION "public"."admin_waitlist"("wanted_interest" "text", "wanted_
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_withdraw_abuse_image_reversal"("target_case_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  reversal public.abuse_image_reversals := public.waiting_abuse_image_reversal(target_case_id);
+begin
+  delete from public.abuse_image_reversals where id = reversal.id;
+  perform public.log_staff_action('safeguarding.reversal_withdrawn', 'cases', target_case_id::text,
+    reversal.user_id, 'The decision stands.', null, jsonb_build_object('outcome', reversal.outcome));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_withdraw_abuse_image_reversal"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_withdraw_abuse_image_reversal"("target_case_id" "uuid") IS 'Safeguarding staff: keeps the first decision and drops a waiting reversal (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_withdraw_parental_consent"("target_user_id" "uuid", "reason_given" "text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -18377,6 +18673,44 @@ ALTER FUNCTION "public"."answer_report_detail_request"("target_request_id" "uuid
 
 
 COMMENT ON FUNCTION "public"."answer_report_detail_request"("target_request_id" "uuid", "answer_text" "text") IS 'A reporter answers a moderator''s question about their report, once (S1-E10-08).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."answer_reversed_appeals"("reversal" "public"."abuse_image_reversals", "member_text" "text") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  appeal public.appeals;
+  answered integer := 0;
+begin
+  for appeal in
+    select appeals.* from public.appeals
+    join public.statements_of_reasons on statements_of_reasons.id = appeals.statement_id
+    where statements_of_reasons.case_id = reversal.case_id and appeals.status = 'open'
+    for update of appeals
+  loop
+    update public.appeals set status = 'overturned', decided_by_user_id = (select auth.uid()), decided_at = now(),
+      decision_note = 'The decision was reversed on the case page.', message_to_person = member_text,
+      decided_by_original_decider = coalesce(appeal.original_decider_user_id = (select auth.uid()), false)
+    where id = appeal.id;
+    perform public.notify(appeal.user_id, 'appeal_decided', null,
+      jsonb_build_object('appeal_id', appeal.id, 'statement_id', appeal.statement_id));
+    -- The account may still be closed for something else, so the answer also goes by email then.
+    if appeal.recorded_by_user_id is not null or reversal.account_opened is false then
+      perform public.queue_appeal_outcome(appeal);
+    end if;
+    answered := answered + 1;
+  end loop;
+  return answered;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."answer_reversed_appeals"("reversal" "public"."abuse_image_reversals", "member_text" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."answer_reversed_appeals"("reversal" "public"."abuse_image_reversals", "member_text" "text") IS 'Internal: accepts the open appeals about a reversed decision (S1-E10-29; DSA art. 20).';
 
 
 
@@ -22109,6 +22443,60 @@ ALTER FUNCTION "public"."cancel_space_handover"("slug" "text") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."cancel_space_handover"("slug" "text") IS 'The owner takes back an offer to hand a space over; logged (IDEA-20261102-7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."carry_out_abuse_image_reversal"("reversal" "public"."abuse_image_reversals", "is_alone" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  -- Fixed words: the log can't be changed later, so it never repeats what staff typed.
+  log_reason constant text := 'The decision about the picture was reversed.';
+  found public.abuse_image_evidence;
+  target public.cases;
+begin
+  -- Step 0: the police come first. A request to wait can't be written while this runs.
+  perform 1 from public.abuse_image_notices where case_id = reversal.case_id for update;
+  perform public.refuse_reversal_before_police(reversal.case_id, reversal.outcome);
+  update public.abuse_image_reversals set (police_wait_until, police_wait_name, police_wait_reference) =
+    (select notices.police_hold_until, notices.police_hold_name, notices.police_hold_reference
+     from public.abuse_image_notices as notices where notices.case_id = reversal.case_id)
+  where id = reversal.id;
+  -- Step 1: the mark comes first, so the guards let the next steps through.
+  update public.abuse_image_evidence set reversal_outcome = reversal.outcome, reversed_at = now()
+    where case_id = reversal.case_id returning * into found;
+  select * into target from public.cases where id = reversal.case_id for update;
+  if target.status = 'open' then
+    perform public.decide_case(target,
+      case when reversal.outcome = 'not_abuse_image' then 'no_action' else 'remove' end::public.moderation_action,
+      log_reason, null, null, false);
+  end if;
+  -- Step 2: the picture, the account and the record.
+  update public.abuse_image_reversals set
+    confirmed_by_user_id = (select auth.uid()), confirmed_at = now(), confirmed_alone = is_alone,
+    picture_returned = reversal.outcome = 'not_abuse_image'
+      and public.return_cleared_picture(found.picture_id, log_reason),
+    account_opened = public.open_account_after_reversal(reversal.user_id, log_reason),
+    -- A request to wait means that they know the case, also when nobody ticked the report.
+    police_to_tell = public.is_reported_to_police(reversal.case_id) or police_wait_until is not null
+  where id = reversal.id returning * into reversal;
+  perform public.clear_abuse_image_record(found.id);
+  -- Step 3: the member, then the staff log: who, when and which case.
+  perform public.tell_member_about_reversal(reversal);
+  perform public.log_staff_action('safeguarding.decision_reversed', 'cases', reversal.case_id::text,
+    reversal.user_id, log_reason, null,
+    jsonb_build_object('case_reference', target.reference, 'outcome', reversal.outcome,
+      'asked_by', reversal.asked_by_user_id, 'confirmed_alone', is_alone,
+      'account_opened', reversal.account_opened, 'police_to_tell', reversal.police_to_tell));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."carry_out_abuse_image_reversal"("reversal" "public"."abuse_image_reversals", "is_alone" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."carry_out_abuse_image_reversal"("reversal" "public"."abuse_image_reversals", "is_alone" boolean) IS 'Internal: carries out a reversal in one transaction (S1-E10-29).';
 
 
 
@@ -27415,6 +27803,34 @@ COMMENT ON FUNCTION "public"."clean_series_name"("wanted" "text") IS 'A series n
 
 
 
+CREATE OR REPLACE FUNCTION "public"."clear_abuse_image_record"("target_evidence_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  found public.abuse_image_evidence;
+begin
+  select * into found from public.abuse_image_evidence where id = target_evidence_id for update;
+  if found.reversal_outcome is distinct from 'not_abuse_image' or public.abuse_image_addresses_held(found) then
+    return false;
+  end if;
+  update public.picture_checks
+    set file_sha256 = null, uploader_ip_scrambled = null, uploader_ip_period = null
+    where id = found.picture_id;
+  -- The two copied addresses go with their record (on delete cascade).
+  delete from public.abuse_image_evidence where id = found.id;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."clear_abuse_image_record"("target_evidence_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."clear_abuse_image_record"("target_evidence_id" "uuid") IS 'Internal: deletes the record of an image that was no sexual image of a child (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."clear_map_positions"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -31256,6 +31672,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('abuse_image_evidence', false, 'evidence kept for the police about a suspected child abuse image; handing it out could harm an investigation (GDPR art. 23; lawyer to check)'),
     ('abuse_image_addresses', false, 'the sign-up and session addresses kept for the police with the evidence above, for 12 months; handing them out could harm an investigation (GDPR art. 23; lawyer to check)'),
     ('abuse_image_notices', false, 'a notice that waits until the police report about a suspected child abuse image is logged; naming it before then could harm an investigation (GDPR art. 23; lawyer to check), and once it leaves the person has it as a statement of reasons, which is included'),
+    ('abuse_image_reversals', false, 'staff''s own words about a reversed decision on a suspected child abuse image; they can name another person or the police (GDPR art. 15(4) and 23; lawyer to check), and the person reads the outcome in the answer they get'),
     ('account_staff_notes', false, 'staff notes can name other people (a reporter, a linked account) or a safeguarding concern, so they are not in the automatic file; when the person asks for their data, staff copy the notes in by hand after taking out other people''s details (GDPR art. 15(4) and art. 23; lawyer to check)'),
     ('audit_log', false, 'the record of what staff did; the changes it records about the person are in the groups below'),
     ('banned_account_copy_links', false, 'when the link to this copy left, was opened and whether staff checked it first; telling the person about the check could harm an investigation (GDPR art. 23; lawyer to check)'),
@@ -33058,44 +33475,6 @@ ALTER FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote
 
 
 COMMENT ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) IS 'Adds or takes away the caller''s private downvote on a comment they may read; never answers a count (S1-E6-04).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."drop_addresses_on_lifted_ban"() RETURNS "trigger"
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-begin
-  delete from public.abuse_image_addresses using public.abuse_image_evidence as evidence
-    where evidence.id = abuse_image_addresses.evidence_id and evidence.case_id = new.case_id;
-  return null;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."drop_addresses_on_lifted_ban"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."drop_addresses_on_lifted_ban"() IS 'Trigger: lifting the ban from a suspected abuse image''s case deletes the record''s addresses (S1-E10-23).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."drop_addresses_on_restored_picture"() RETURNS "trigger"
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-begin
-  delete from public.abuse_image_addresses using public.abuse_image_evidence as evidence
-    where evidence.id = abuse_image_addresses.evidence_id and evidence.picture_id = new.item_id;
-  return null;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."drop_addresses_on_restored_picture"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."drop_addresses_on_restored_picture"() IS 'Trigger: restoring a removed picture deletes its record''s addresses (S1-E10-23).';
 
 
 
@@ -39081,6 +39460,25 @@ COMMENT ON FUNCTION "public"."is_feature_enabled"("flag_key" "text") IS 'Interna
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_first_abuse_image_decider"("target_case_id" "uuid", "person_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.abuse_image_evidence as evidence
+                 where evidence.case_id = target_case_id and evidence.described_by_user_id = person_id)
+    or exists (select 1 from public.cases where cases.id = target_case_id and cases.decided_by_user_id = person_id)
+    or exists (select 1 from public.sanctions where sanctions.case_id = target_case_id
+                 and sanctions.kind = 'ban' and sanctions.applied_by_user_id = person_id);
+$$;
+
+
+ALTER FUNCTION "public"."is_first_abuse_image_decider"("target_case_id" "uuid", "person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_first_abuse_image_decider"("target_case_id" "uuid", "person_id" "uuid") IS 'Internal: whether a person made the first decision about a suspected abuse image (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."is_in_quiet_hours"("time_of_day" time without time zone) RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -40297,6 +40695,89 @@ ALTER FUNCTION "public"."keep_abuse_image_addresses"("target_evidence_id" "uuid"
 
 
 COMMENT ON FUNCTION "public"."keep_abuse_image_addresses"("target_evidence_id" "uuid") IS 'Internal: copies the account''s scrambled sign-up address and last session address into the record, before the ban (S1-E10-23).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_abuse_image_appeal"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.refuse_reversal_elsewhere(evidence.case_id)
+  from public.abuse_image_evidence as evidence
+  join public.statements_of_reasons on statements_of_reasons.case_id = evidence.case_id
+  where statements_of_reasons.id = new.statement_id and evidence.reversal_outcome is null;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_abuse_image_appeal"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_abuse_image_appeal"() IS 'Trigger: an appeal about a standing decision is accepted only through the reversal (S1-E10-29).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_abuse_image_ban"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.refuse_reversal_elsewhere(coalesce(evidence.case_id, evidence.id))
+  from public.abuse_image_evidence as evidence
+  where evidence.user_id = new.user_id and evidence.reversal_outcome is null
+  order by (evidence.case_id is not distinct from new.case_id) desc
+  limit 1;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_abuse_image_ban"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_abuse_image_ban"() IS 'Trigger: an account with a standing record opens only through the reversal (S1-E10-29).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_abuse_image_removed"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.refuse_reversal_elsewhere(coalesce(evidence.case_id, evidence.id))
+  from public.abuse_image_evidence as evidence
+  where evidence.picture_id = new.item_id and evidence.reversal_outcome is null;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_abuse_image_removed"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_abuse_image_removed"() IS 'Trigger: a picture with a standing record comes back only through the reversal (S1-E10-29).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_abuse_image_status"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.refuse_reversal_elsewhere(coalesce(evidence.case_id, evidence.id))
+  from public.abuse_image_evidence as evidence
+  where evidence.picture_id = new.id and evidence.reversal_outcome is null;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_abuse_image_status"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_abuse_image_status"() IS 'Trigger: a picture with a standing record is approved only through the reversal (S1-E10-29).';
 
 
 
@@ -50726,6 +51207,45 @@ COMMENT ON FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."open_account_after_reversal"("target_user_id" "uuid", "reason_given" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  lifted_ids uuid[];
+begin
+  if (public.active_sanction(target_user_id, 'ban')).id is null then
+    return null;
+  end if;
+  if exists (select 1 from public.abuse_image_evidence
+             where user_id = target_user_id and reversal_outcome is null) then
+    return false;
+  end if;
+  with lifted as (
+    update public.sanctions
+      set lifted_at = now(), lifted_by_user_id = (select auth.uid()), lift_reason = reason_given
+      where user_id = target_user_id and kind = 'ban' and lifted_at is null
+        and case_id in (select reversals.case_id from public.abuse_image_reversals as reversals
+                        where reversals.user_id = target_user_id)
+      returning id)
+  select array_agg(id) into lifted_ids from lifted;
+  delete from public.banned_email_hashes where sanction_id = any (lifted_ids);
+  if (public.active_sanction(target_user_id, 'ban')).id is not null then
+    return false;
+  end if;
+  update auth.users set banned_until = null where users.id = target_user_id;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."open_account_after_reversal"("target_user_id" "uuid", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_account_after_reversal"("target_user_id" "uuid", "reason_given" "text") IS 'Internal: lifts the bans that came from reversed records about abuse images (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") RETURNS "uuid"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -51119,6 +51639,31 @@ ALTER FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integ
 
 
 COMMENT ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) IS 'Internal: whether names hold one name for each interface language beyond English and Romanian (S1-E18-16).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."other_safeguarding_person_exists"("person_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.staff_roles as roles
+    join public.profiles on profiles.id = roles.user_id and profiles.deleted_at is null
+    join public.staff_role_areas as areas
+      on areas.role = roles.role and areas.area = 'safeguarding' and areas.access = 'act'
+    where roles.user_id <> person_id
+      and (areas.required_permission is null or exists (
+        select 1 from public.staff_permissions as permissions
+        where permissions.user_id = roles.user_id and permissions.permission = areas.required_permission))
+      and (public.active_sanction(roles.user_id, 'ban')).id is null
+      and (public.active_sanction(roles.user_id, 'suspension')).id is null);
+$$;
+
+
+ALTER FUNCTION "public"."other_safeguarding_person_exists"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."other_safeguarding_person_exists"("person_id" "uuid") IS 'Internal: whether another active person has the safeguarding permission (S1-E10-29).';
 
 
 
@@ -51937,8 +52482,12 @@ CREATE OR REPLACE FUNCTION "public"."picture_item_content"("picture_id" "uuid") 
           'description', evidence.description, 'keep_until', evidence.keep_until,
           'legal_hold', evidence.legal_hold,
           'addresses', public.abuse_image_addresses_of(evidence.id),
-          'addresses_note', 'None held here. Case ' || public.other_abuse_image_address_case(evidence.id)
-            || ' holds an address for this account.')
+          'addresses_note', 'This record lacks an address. Case '
+            || public.other_abuse_image_address_case(evidence.id) || ' holds one for this account.',
+          'reversed_at', evidence.reversed_at,
+          'reversal_note', case evidence.reversal_outcome
+            when 'other_uploader' then 'The account holder did not upload it.'
+            when 'not_abuse_image' then 'The decision was reversed: not a sexual image of a child.' end)
         from public.abuse_image_evidence as evidence where evidence.picture_id = picture_checks.id))
   from public.picture_checks where picture_checks.id = picture_item_content.picture_id;
 $$;
@@ -52531,6 +53080,23 @@ ALTER FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") OWNER TO "postg
 
 
 COMMENT ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") IS 'Internal: what is wrong with a play''s cast list, or null (LAYOUTS-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."police_wait_runs_until"("target_case_id" "uuid") RETURNS "date"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select notices.police_hold_until from public.abuse_image_notices as notices
+  where notices.case_id = target_case_id and notices.sent_at is null
+    and notices.police_hold_until >= (now() at time zone 'Europe/Bucharest')::date;
+$$;
+
+
+ALTER FUNCTION "public"."police_wait_runs_until"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."police_wait_runs_until"("target_case_id" "uuid") IS 'Internal: until when the police asked us to wait with the notice about a suspected abuse image (S1-E10-29).';
 
 
 
@@ -56039,10 +56605,11 @@ begin
   end if;
   -- Step 4: start the storage sweep now; it lists this file at once (storage_files_to_sweep).
   perform public.run_storage_sweep();
-  -- Step 5: the audit log, when a staff member decided it (a match is the check's own doing).
+  -- Step 5: the audit log, when a staff member decided it (a match is the check's own doing). Never the
+  -- description: the log can't be changed, so a reversal couldn't delete it (S1-E10-29).
   if public.is_staff_session() then
     perform public.log_staff_action('safeguarding.abuse_image_evidence_kept', 'abuse_image_evidence',
-      evidence_id::text, picture.user_id, btrim(description_text), null,
+      evidence_id::text, picture.user_id, 'The record of a suspected sexual image of a child was saved.', null,
       jsonb_build_object('case_reference', found_case.reference, 'source', found_by,
                          'has_hash', picture.file_sha256 is not null,
                          'has_scrambled_ip', picture.uploader_ip_scrambled is not null));
@@ -57145,6 +57712,51 @@ ALTER FUNCTION "public"."refuse_reply_to_spam"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."refuse_reply_to_spam"() IS 'Internal trigger: no staff answer on a spam ticket (S1-E11-13 criterion 13).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."refuse_reversal_before_police"("target_case_id" "uuid", "outcome" "text") RETURNS "void"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if outcome = 'other_uploader' and (not public.is_reported_to_police(target_case_id)
+      or public.police_wait_runs_until(target_case_id) is not null) then
+    raise exception 'The police come first.' using errcode = 'check_violation', hint = 'police_first';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refuse_reversal_before_police"("target_case_id" "uuid", "outcome" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refuse_reversal_before_police"("target_case_id" "uuid", "outcome" "text") IS 'Internal: a reversal because someone else used the account waits for the police report (S1-E10-29).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."refuse_reversal_elsewhere"("standing_case_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if standing_case_id is null then
+    return;
+  end if;
+  if not public.staff_may('safeguarding', 'view') then
+    raise exception 'Another staff member decides this.'
+      using errcode = 'check_violation', hint = 'other_staff_decide';
+  end if;
+  raise exception 'Safeguarding staff reverse this decision on its case page.'
+    using errcode = 'check_violation', hint = 'abuse_image_reversal_needed', detail = standing_case_id::text;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refuse_reversal_elsewhere"("standing_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refuse_reversal_elsewhere"("standing_case_id" "uuid") IS 'Internal: refuses a change that would undo a part of a standing decision (S1-E10-29).';
 
 
 
@@ -60221,6 +60833,25 @@ COMMENT ON FUNCTION "public"."require_role_in_reach"("changed_role" "public"."st
 
 
 
+CREATE OR REPLACE FUNCTION "public"."require_safeguarding"() RETURNS "void"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not public.staff_may('safeguarding', 'act') then
+    raise exception 'Only safeguarding staff can do this.' using errcode = 'insufficient_privilege';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."require_safeguarding"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."require_safeguarding"() IS 'Internal: refuses anyone without the safeguarding permission (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."require_safety_contacts_staff"() RETURNS "void"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -61112,6 +61743,38 @@ ALTER FUNCTION "public"."retire_certificate_code"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."retire_certificate_code"() IS 'Internal: keeps a deleted certificate''s code so the check page says "no longer available" (S1-E8-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."return_cleared_picture"("target_picture_id" "uuid", "reason_given" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  picture public.picture_checks;
+begin
+  select * into picture from public.picture_checks where id = target_picture_id for update;
+  if picture.id is null or not exists (select 1 from storage.objects
+      where objects.bucket_id = picture.bucket and objects.name = picture.path) then
+    -- "No action" on an open case may just have shown it: no page points at a missing file.
+    update public.picture_checks set status = 'removed' where id = target_picture_id;
+    update public.profiles set avatar_picture_id = null where avatar_picture_id = target_picture_id;
+    return false;
+  end if;
+  update public.moderated_items
+    set restored_at = now(), restored_by_user_id = (select auth.uid()), restore_reason = reason_given
+    where item_type = 'picture' and item_id = picture.id and restored_at is null;
+  update public.picture_checks set status = 'approved' where id = picture.id returning * into picture;
+  perform public.show_passed_avatar(picture);
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."return_cleared_picture"("target_picture_id" "uuid", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."return_cleared_picture"("target_picture_id" "uuid", "reason_given" "text") IS 'Internal: shows a cleared picture again when its file still exists (S1-E10-29).';
 
 
 
@@ -71719,7 +72382,9 @@ CREATE OR REPLACE FUNCTION "public"."storage_files_to_sweep"("max_files" integer
     -- A suspected abuse image goes at once, whatever its age (ADMIN-2e2b).
     or exists (select 1 from public.picture_checks
                join public.abuse_image_evidence on abuse_image_evidence.picture_id = picture_checks.id
-               where picture_checks.bucket = objects.bucket_id and picture_checks.path = objects.name)
+               where picture_checks.bucket = objects.bucket_id and picture_checks.path = objects.name
+                 -- Never the file of a picture that turned out to be fine (S1-E10-29).
+                 and not public.abuse_image_is_cleared(picture_checks))
   order by objects.created_at
   limit least(greatest(max_files, 1), 1000);
 $$;
@@ -76492,6 +77157,44 @@ COMMENT ON FUNCTION "public"."tell_class_competition_results"("competition" "pub
 
 
 
+CREATE OR REPLACE FUNCTION "public"."tell_member_about_reversal"("reversal" "public"."abuse_image_reversals") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  member_text text := public.abuse_image_reversal_text(reversal);
+  member_subject text;
+  new_thread_id uuid;
+begin
+  delete from public.abuse_image_notices where case_id = reversal.case_id and sent_at is null;
+  if public.answer_reversed_appeals(reversal, member_text) > 0 then
+    return;
+  end if;
+  select (texts.value -> coalesce(public.written_language_for(profiles.locale), 'ro')) ->> 'subject'
+    into member_subject
+    from public.profiles, public.settings as texts
+    where profiles.id = reversal.user_id and texts.key = 'abuse_image_reversal_texts';
+  insert into public.moderator_mail_threads (reference, user_id, subject, status, statement_id)
+  values ('M-' || lpad(nextval('public.moderator_mail_reference_seq')::text, 6, '0'), reversal.user_id,
+    member_subject, 'waiting', (select statements_of_reasons.id from public.statements_of_reasons
+      where statements_of_reasons.case_id = reversal.case_id
+      order by statements_of_reasons.issued_at desc limit 1))
+  returning id into new_thread_id;
+  insert into public.moderator_mail_messages (thread_id, user_id, body, from_team)
+  values (new_thread_id, (select auth.uid()), member_text, true);
+  perform public.notify(reversal.user_id, 'moderator_mail_reply', null,
+    jsonb_build_object('mail_thread_id', new_thread_id));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."tell_member_about_reversal"("reversal" "public"."abuse_image_reversals") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."tell_member_about_reversal"("reversal" "public"."abuse_image_reversals") IS 'Internal: tells the member that a decision about an abuse image was reversed (S1-E10-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."text_placeholders"("value" "text") RETURNS "text"[]
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -78599,6 +79302,31 @@ ALTER FUNCTION "public"."wait_minutes_until_free"("oldest_in_window" timestamp w
 
 
 COMMENT ON FUNCTION "public"."wait_minutes_until_free"("oldest_in_window" timestamp with time zone) IS 'Internal: minutes until the oldest action of the last hour leaves the window, at least 1 (S1-E10-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."waiting_abuse_image_reversal"("target_case_id" "uuid") RETURNS "public"."abuse_image_reversals"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  reversal public.abuse_image_reversals;
+begin
+  perform public.require_safeguarding();
+  select * into reversal from public.abuse_image_reversals
+    where case_id = target_case_id and confirmed_at is null for update;
+  if reversal.id is null then
+    raise exception 'No reversal waits for this case.' using errcode = 'no_data_found';
+  end if;
+  return reversal;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."waiting_abuse_image_reversal"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."waiting_abuse_image_reversal"("target_case_id" "uuid") IS 'Internal: the reversal that waits for a case (S1-E10-29).';
 
 
 
@@ -85459,6 +86187,16 @@ ALTER TABLE ONLY "public"."abuse_image_notices"
 
 
 
+ALTER TABLE ONLY "public"."abuse_image_reversals"
+    ADD CONSTRAINT "abuse_image_reversals_case_id_key" UNIQUE ("case_id");
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_reversals"
+    ADD CONSTRAINT "abuse_image_reversals_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."account_deletions"
     ADD CONSTRAINT "account_deletions_pkey" PRIMARY KEY ("id");
 
@@ -88960,6 +89698,14 @@ CREATE OR REPLACE TRIGGER "abuse_image_notices_set_updated_at" BEFORE UPDATE ON 
 
 
 
+CREATE OR REPLACE TRIGGER "abuse_image_reversals_refuse_user_id_change" BEFORE UPDATE ON "public"."abuse_image_reversals" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "abuse_image_reversals_set_updated_at" BEFORE UPDATE ON "public"."abuse_image_reversals" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "account_deletions_refuse_user_id_change" BEFORE UPDATE ON "public"."account_deletions" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
 
 
@@ -89013,6 +89759,10 @@ CREATE OR REPLACE TRIGGER "age_proof_guardian_links_refuse_user_id_change" BEFOR
 
 
 CREATE OR REPLACE TRIGGER "age_proof_guardian_links_set_updated_at" BEFORE UPDATE ON "public"."age_proof_guardian_links" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "appeals_keep_abuse_image_decision" BEFORE UPDATE OF "status" ON "public"."appeals" FOR EACH ROW WHEN ((("old"."status" = 'open'::"public"."appeal_status") AND ("new"."status" = 'overturned'::"public"."appeal_status"))) EXECUTE FUNCTION "public"."keep_abuse_image_appeal"();
 
 
 
@@ -89712,7 +90462,7 @@ CREATE OR REPLACE TRIGGER "messages_set_updated_at" BEFORE UPDATE ON "public"."m
 
 
 
-CREATE OR REPLACE TRIGGER "moderated_items_drop_abuse_image_addresses" AFTER UPDATE OF "restored_at" ON "public"."moderated_items" FOR EACH ROW WHEN ((("new"."item_type" = 'picture'::"public"."reportable_type") AND ("old"."restored_at" IS NULL) AND ("new"."restored_at" IS NOT NULL))) EXECUTE FUNCTION "public"."drop_addresses_on_restored_picture"();
+CREATE OR REPLACE TRIGGER "moderated_items_keep_abuse_image_removed" BEFORE UPDATE OF "restored_at" ON "public"."moderated_items" FOR EACH ROW WHEN ((("new"."item_type" = 'picture'::"public"."reportable_type") AND ("old"."state" = 'removed'::"public"."moderated_state") AND ("old"."restored_at" IS NULL) AND ("new"."restored_at" IS NOT NULL))) EXECUTE FUNCTION "public"."keep_abuse_image_removed"();
 
 
 
@@ -89773,6 +90523,10 @@ CREATE OR REPLACE TRIGGER "page_search_overrides_set_updated_at" BEFORE UPDATE O
 
 
 CREATE OR REPLACE TRIGGER "parental_consents_set_updated_at" BEFORE UPDATE ON "public"."parental_consents" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "picture_checks_keep_abuse_image_status" BEFORE UPDATE OF "status" ON "public"."picture_checks" FOR EACH ROW WHEN ((("old"."status" <> ALL (ARRAY['passed'::"public"."picture_status", 'approved'::"public"."picture_status"])) AND ("new"."status" = ANY (ARRAY['passed'::"public"."picture_status", 'approved'::"public"."picture_status"])))) EXECUTE FUNCTION "public"."keep_abuse_image_status"();
 
 
 
@@ -89952,7 +90706,7 @@ CREATE OR REPLACE TRIGGER "sanctions_close_for_good" AFTER INSERT OR UPDATE OF "
 
 
 
-CREATE OR REPLACE TRIGGER "sanctions_drop_abuse_image_addresses" AFTER UPDATE OF "lifted_at" ON "public"."sanctions" FOR EACH ROW WHEN ((("new"."kind" = 'ban'::"public"."sanction_kind") AND ("old"."lifted_at" IS NULL) AND ("new"."lifted_at" IS NOT NULL))) EXECUTE FUNCTION "public"."drop_addresses_on_lifted_ban"();
+CREATE OR REPLACE TRIGGER "sanctions_keep_abuse_image_ban" BEFORE UPDATE OF "lifted_at" ON "public"."sanctions" FOR EACH ROW WHEN ((("new"."kind" = 'ban'::"public"."sanction_kind") AND ("old"."lifted_at" IS NULL) AND ("new"."lifted_at" IS NOT NULL))) EXECUTE FUNCTION "public"."keep_abuse_image_ban"();
 
 
 
@@ -90525,6 +91279,31 @@ ALTER TABLE ONLY "public"."abuse_image_notices"
 
 ALTER TABLE ONLY "public"."abuse_image_notices"
     ADD CONSTRAINT "abuse_image_notices_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_reversals"
+    ADD CONSTRAINT "abuse_image_reversals_asked_by_user_id_fkey" FOREIGN KEY ("asked_by_user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_reversals"
+    ADD CONSTRAINT "abuse_image_reversals_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_reversals"
+    ADD CONSTRAINT "abuse_image_reversals_confirmed_by_user_id_fkey" FOREIGN KEY ("confirmed_by_user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_reversals"
+    ADD CONSTRAINT "abuse_image_reversals_police_told_by_user_id_fkey" FOREIGN KEY ("police_told_by_user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_reversals"
+    ADD CONSTRAINT "abuse_image_reversals_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -92973,6 +93752,17 @@ ALTER TABLE "public"."abuse_image_notices" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "abuse_image_notices_select_safeguarding" ON "public"."abuse_image_notices" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('safeguarding'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+ALTER TABLE "public"."abuse_image_reversals" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "abuse_image_reversals_select_safeguarding" ON "public"."abuse_image_reversals" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('safeguarding'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "abuse_image_reversals_select_safeguarding" ON "public"."abuse_image_reversals" IS 'Allows staff with the safeguarding permission, who reverse and check these decisions (S1-E10-29).';
 
 
 
@@ -95608,6 +96398,15 @@ REVOKE ALL ON FUNCTION "public"."abuse_image_is_cleared"("picture" "public"."pic
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."abuse_image_reversals" TO "service_role";
+GRANT SELECT ON TABLE "public"."abuse_image_reversals" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."abuse_image_reversal_text"("reversal" "public"."abuse_image_reversals") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."accept_current_legal_versions"("document_slugs" "text"[], "reading_language" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."accept_current_legal_versions"("document_slugs" "text"[], "reading_language" "text") TO "authenticated";
 
@@ -95770,6 +96569,11 @@ REVOKE ALL ON FUNCTION "public"."add_to_activity_totals"("for_day" "date", "new_
 
 REVOKE ALL ON FUNCTION "public"."admin_abuse_image_evidence"("target_case_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_abuse_image_evidence"("target_case_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_abuse_image_reversal"("target_case_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_abuse_image_reversal"("target_case_id" "uuid") TO "authenticated";
 
 
 
@@ -96130,6 +96934,11 @@ GRANT ALL ON FUNCTION "public"."admin_compliance_log"("for_export" boolean) TO "
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_confirm_abuse_image_reversal"("target_case_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_confirm_abuse_image_reversal"("target_case_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_confirm_safety_contact"("target_contact_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_confirm_safety_contact"("target_contact_id" "uuid") TO "authenticated";
 
@@ -96487,6 +97296,11 @@ GRANT ALL ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_log_reversal_told_police"("target_case_id" "uuid", "told_on" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_log_reversal_told_police"("target_case_id" "uuid", "told_on" "date") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") TO "authenticated";
 
@@ -96579,6 +97393,11 @@ GRANT ALL ON FUNCTION "public"."admin_on_call_alerts"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."admin_on_call_rota"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_on_call_rota"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_open_abuse_image_reversals"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_open_abuse_image_reversals"() TO "authenticated";
 
 
 
@@ -96885,6 +97704,11 @@ GRANT ALL ON FUNCTION "public"."admin_reveal_email"("target_user_id" "uuid") TO 
 
 REVOKE ALL ON FUNCTION "public"."admin_reveal_ticket_email"("ticket_number" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_reveal_ticket_email"("ticket_number" bigint) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_reverse_abuse_image_decision"("target_case_id" "uuid", "outcome" "text", "reason_given" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_reverse_abuse_image_decision"("target_case_id" "uuid", "outcome" "text", "reason_given" "text") TO "authenticated";
 
 
 
@@ -97424,6 +98248,11 @@ GRANT ALL ON FUNCTION "public"."admin_waitlist"("wanted_interest" "text", "wante
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_withdraw_abuse_image_reversal"("target_case_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_withdraw_abuse_image_reversal"("target_case_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_withdraw_parental_consent"("target_user_id" "uuid", "reason_given" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_withdraw_parental_consent"("target_user_id" "uuid", "reason_given" "text") TO "authenticated";
 
@@ -97677,6 +98506,10 @@ GRANT ALL ON FUNCTION "public"."answer_parental_consent"("token" "text", "decisi
 
 REVOKE ALL ON FUNCTION "public"."answer_report_detail_request"("target_request_id" "uuid", "answer_text" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."answer_report_detail_request"("target_request_id" "uuid", "answer_text" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."answer_reversed_appeals"("reversal" "public"."abuse_image_reversals", "member_text" "text") FROM PUBLIC;
 
 
 
@@ -98190,6 +99023,10 @@ GRANT ALL ON FUNCTION "public"."cancel_social_sign_up"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."cancel_space_handover"("slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."cancel_space_handover"("slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."carry_out_abuse_image_reversal"("reversal" "public"."abuse_image_reversals", "is_alone" boolean) FROM PUBLIC;
 
 
 
@@ -98927,6 +99764,10 @@ REVOKE ALL ON FUNCTION "public"."clean_series_name"("wanted" "text") FROM PUBLIC
 
 
 
+REVOKE ALL ON FUNCTION "public"."clear_abuse_image_record"("target_evidence_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."clear_map_positions"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."clear_map_positions"("story_slug" "text") TO "authenticated";
 
@@ -99653,14 +100494,6 @@ GRANT ALL ON FUNCTION "public"."dismiss_space_welcome"("slug" "text") TO "authen
 
 REVOKE ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) TO "authenticated";
-
-
-
-REVOKE ALL ON FUNCTION "public"."drop_addresses_on_lifted_ban"() FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."drop_addresses_on_restored_picture"() FROM PUBLIC;
 
 
 
@@ -100444,6 +101277,10 @@ REVOKE ALL ON FUNCTION "public"."is_feature_enabled"("flag_key" "text") FROM PUB
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_first_abuse_image_decider"("target_case_id" "uuid", "person_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_in_quiet_hours"("time_of_day" time without time zone) FROM PUBLIC;
 
 
@@ -100640,6 +101477,22 @@ REVOKE ALL ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") FROM PUB
 
 
 REVOKE ALL ON FUNCTION "public"."keep_abuse_image_addresses"("target_evidence_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_abuse_image_appeal"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_abuse_image_ban"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_abuse_image_removed"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_abuse_image_status"() FROM PUBLIC;
 
 
 
@@ -102088,6 +102941,10 @@ GRANT ALL ON FUNCTION "public"."onboarding_topics"("wanted_language" "text") TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."open_account_after_reversal"("target_user_id" "uuid", "reason_given" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -102142,6 +102999,10 @@ REVOKE ALL ON FUNCTION "public"."other_abuse_image_address_case"("target_evidenc
 
 
 REVOKE ALL ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."other_safeguarding_person_exists"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -102360,6 +103221,10 @@ REVOKE ALL ON FUNCTION "public"."plan_text"("raw_text" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."police_wait_runs_until"("target_case_id" "uuid") FROM PUBLIC;
 
 
 
@@ -103007,6 +103872,14 @@ REVOKE ALL ON FUNCTION "public"."refuse_reply_to_spam"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."refuse_reversal_before_police"("target_case_id" "uuid", "outcome" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."refuse_reversal_elsewhere"("standing_case_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."refuse_space_forum_change"() FROM PUBLIC;
 
 
@@ -103376,6 +104249,10 @@ REVOKE ALL ON FUNCTION "public"."require_role_in_reach"("changed_role" "public".
 
 
 
+REVOKE ALL ON FUNCTION "public"."require_safeguarding"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."require_safety_contacts_staff"() FROM PUBLIC;
 
 
@@ -103486,6 +104363,10 @@ GRANT ALL ON FUNCTION "public"."retention_periods"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."retire_certificate_code"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."return_cleared_picture"("target_picture_id" "uuid", "reason_given" "text") FROM PUBLIC;
 
 
 
@@ -105501,6 +106382,10 @@ REVOKE ALL ON FUNCTION "public"."tell_class_competition_results"("competition" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."tell_member_about_reversal"("reversal" "public"."abuse_image_reversals") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."tier_hours"("target_tier" "public"."case_tier") FROM PUBLIC;
 
 
@@ -105750,6 +106635,10 @@ GRANT ALL ON FUNCTION "public"."vote_forum_post"("post_id" "uuid", "vote" "text"
 
 
 REVOKE ALL ON FUNCTION "public"."wait_minutes_until_free"("oldest_in_window" timestamp with time zone) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."waiting_abuse_image_reversal"("target_case_id" "uuid") FROM PUBLIC;
 
 
 
