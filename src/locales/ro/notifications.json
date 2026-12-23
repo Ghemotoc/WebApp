@@ -231,6 +231,9 @@
     "cover_hidden": "un moderator a ascuns coperta poveștii tale.",
     "contest_disqualified": "echipa a descalificat înscrierea ta în concurs."
   },
+  "automaticDecisions": {
+    "hide": "doar tu mai vezi ceva ce ai postat."
+  },
   "reportOutcomes": {
     "removed": "am verificat raportarea {{reference}} și am eliminat ce ai raportat.",
     "acted": "am verificat raportarea {{reference}} și am luat măsuri.",

@@ -84,7 +84,7 @@
     "commentReactionsMany": "{{who}} reacted to your comment on {{where}}.",
     "newFollower": "{{who}} started following you.",
     "newFollowerMany": "{{who}} started following you.",
-    "moderationDecision": "Our moderation team decided about something you posted. Open notifications for the reasons and how to appeal.",
+    "moderationDecision": "There is a decision about something you posted. Open notifications for the reasons and how to appeal.",
     "seeAll": "See everything on {{productName}}: {{link}}",
     "why": "Sent because of choices in Settings › Notifications: {{link}}",
     "unsubscribe": "Stop these emails in one click: {{link}}",

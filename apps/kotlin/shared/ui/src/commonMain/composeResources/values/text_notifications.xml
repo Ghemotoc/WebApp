@@ -266,6 +266,7 @@
     <string name="notifications__statementDecisions__title_hidden">un moderator a ascuns titlul poveștii tale.</string>
     <string name="notifications__statementDecisions__cover_hidden">un moderator a ascuns coperta poveștii tale.</string>
     <string name="notifications__statementDecisions__contest_disqualified">echipa a descalificat înscrierea ta în concurs.</string>
+    <string name="notifications__automaticDecisions__hide">doar tu mai vezi ceva ce ai postat.</string>
     <!-- %1 = reference -->
     <string name="notifications__reportOutcomes__removed">am verificat raportarea %1$s și am eliminat ce ai raportat.</string>
     <!-- %1 = reference -->

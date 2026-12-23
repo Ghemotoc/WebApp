@@ -84,7 +84,7 @@
     "commentReactionsMany": "{{who}} au reacționat la comentariul tău de la {{where}}.",
     "newFollower": "{{who}} a început să te urmărească.",
     "newFollowerMany": "{{who}} au început să te urmărească.",
-    "moderationDecision": "Echipa de moderare a luat o decizie despre ceva postat de tine. Deschide notificările pentru motive și cum contești.",
+    "moderationDecision": "S-a luat o decizie despre ceva postat de tine. Deschide notificările pentru motive și cum contești.",
     "seeAll": "Vezi totul pe {{productName}}: {{link}}",
     "why": "Primești emailul din cauza alegerilor din Setări › Notificări: {{link}}",
     "unsubscribe": "Oprește aceste emailuri cu un clic: {{link}}",

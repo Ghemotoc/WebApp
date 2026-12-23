@@ -231,6 +231,9 @@
     "cover_hidden": "a moderator hid your story’s cover.",
     "contest_disqualified": "staff disqualified your contest entry."
   },
+  "automaticDecisions": {
+    "hide": "only you can see something you posted now."
+  },
   "reportOutcomes": {
     "removed": "we checked report {{reference}} and removed what was reported.",
     "acted": "we checked report {{reference}} and took action.",

@@ -1307,7 +1307,9 @@ Story settings › Cover / Settings › Profile picture (only while the picture_
     PICTURES-1, 7 Nov 2026). Ratings: useRatingsIMayGive (from useMyAgeBand) offers under-16s only All ages and
     13+ and nobody under 18 the 18+ rating; writer_may_give_rating() refuses more in the database:
     a story's rating, a chapter's rating and publishing 18+ work (ADMIN-2e1a, ADULT-18a). A private
-    18+ story from before the rule stays with its writer.
+    18+ story from before the rule stays with its writer; close_adult_work_of() makes the ones that were
+    out private, with a statement of reasons, now and when an age under 18 is known later (the trigger
+    profiles_close_adult_work, ADULT-18b). AdultClosedNote says so on Story settings.
     4. passed → the cover or avatar shows (StoryCoverArt, AvatarImage, signed short-lived URLs)
        held → a moderation case with the picture blurred (CasePicturePanel); a known abuse
               match is never shown, opens a safeguarding case and is kept 6 months

@@ -14762,6 +14762,7 @@ export type Database = {
       admit_waitlist_entry: { Args: { how: string; target_entry_id: string }; Returns: boolean };
       ads_are_barred: { Args: { context: Json }; Returns: boolean };
       adult_check_needed_here: { Args: Record<PropertyKey, never>; Returns: boolean };
+      adult_work_closed_words: { Args: { is_chapter: boolean; language: string }; Returns: string };
       age_band: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['age_band'];
@@ -16108,6 +16109,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      close_adult_work_of: { Args: { writer_id: string }; Returns: number };
       close_finished_safety_checks: { Args: { target_country: string }; Returns: undefined };
       close_member_hint: { Args: { wanted_key: string }; Returns: undefined };
       close_unused_account: { Args: { target_user_id: string }; Returns: undefined };
@@ -18859,6 +18861,10 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      own_rated_chapter_opens: {
+        Args: { own_rating: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       owned_space_for_change: {
         Args: { target_slug: string };
         Returns: {
@@ -19694,6 +19700,10 @@ export type Database = {
           >;
         };
         Returns: string;
+      };
+      record_adult_work_closed: {
+        Args: { before_state: Json; chapter_id: string; story_id: string; writer_id: string };
+        Returns: undefined;
       };
       record_age_check_result: {
         Args: {
@@ -22192,6 +22202,7 @@ export type Database = {
       writer_dashboard_chapters: { Args: { writer_id: string }; Returns: Json };
       writer_follow_state: { Args: { wanted_handle: string }; Returns: Json };
       writer_followers_line: { Args: { range_days: number }; Returns: Json };
+      writer_is_known_under_18: { Args: { writer_id: string }; Returns: boolean };
       writer_latest_comments: { Args: { writer_id: string }; Returns: Json };
       writer_live_works: {
         Args: { writer_id: string };
