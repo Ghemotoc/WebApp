@@ -10,18 +10,16 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import tech.ghemotoc.ui.theme.GhemotocRadii
-
-/** Material's minimum touch target. */
-private val TouchTarget = 48.dp
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 
 /**
  * A main button.
@@ -44,11 +42,11 @@ fun MainButton(
     Button(
         onClick = onClick,
         enabled = !isResting,
-        modifier = modifier.heightIn(min = TouchTarget),
+        modifier = modifier.heightIn(min = GhemotocSize.button),
         shape = RoundedCornerShape(GhemotocRadii.field),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.buttonSides, vertical = GhemotocSpace.buttonEnds),
     ) {
         val spoken = if (spokenText == null) Modifier else Modifier.semantics { contentDescription = spokenText }
-        Text(text, modifier = spoken, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        Text(text, modifier = spoken, style = GhemotocText.button, textAlign = TextAlign.Center)
     }
 }

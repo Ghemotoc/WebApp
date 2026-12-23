@@ -19,29 +19,25 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-
-/** The page's side margin on a phone. */
-val PageEdge = 16.dp
-
-/** Lines stay readable on a phone held sideways and a small tablet. */
-private val WidestContent = 720.dp
+import androidx.compose.ui.unit.Dp
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
  * A part of a page: inside the margins, clear of a camera at the side, never too wide.
  *
- * @param top the space above it, in dp.
+ * @param top the space above it, a name from GhemotocSpace.
  */
 @Composable
-fun PageSection(top: Int = 16, content: @Composable () -> Unit) {
+fun PageSection(top: Dp = GhemotocSpace.large, content: @Composable () -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = PageEdge, end = PageEdge, top = top.dp),
+            .padding(start = GhemotocSpace.pageMargin, end = GhemotocSpace.pageMargin, top = top),
         contentAlignment = Alignment.TopCenter,
     ) {
-        Box(Modifier.widthIn(max = WidestContent).fillMaxWidth()) { content() }
+        Box(Modifier.widthIn(max = GhemotocSize.columnMax).fillMaxWidth()) { content() }
     }
 }
 
@@ -51,6 +47,6 @@ fun PageFoot() {
     Spacer(
         Modifier
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
-            .height(24.dp),
+            .height(GhemotocSpace.section),
     )
 }

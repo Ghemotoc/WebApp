@@ -9,7 +9,6 @@ package tech.ghemotoc.ui.signin
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,7 +16,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
@@ -48,6 +46,8 @@ import tech.ghemotoc.ui.resources.auth__signUp__sent__spam
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Draws a [step] other than the form. */
@@ -96,7 +96,7 @@ private fun SaidAloud(text: String) {
     Text(
         text,
         Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.bodyMedium,
+        style = GhemotocText.body,
         color = GhemotocTokens.colors.body,
     )
 }
@@ -141,6 +141,6 @@ private fun closedLead(country: String?): StringResource = when (country) {
 @Composable
 internal fun JoinSkeleton() {
     repeat(4) {
-        SkeletonBlock(Modifier.fillMaxWidth().height(56.dp), RoundedCornerShape(GhemotocRadii.field))
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.fieldTall), RoundedCornerShape(GhemotocRadii.field))
     }
 }

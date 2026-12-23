@@ -39,13 +39,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ShortNavigationBar
+import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.ShortNavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -57,7 +57,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
@@ -85,16 +84,9 @@ import tech.ghemotoc.ui.navigation.TabRoot
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** The gap at the end and the foot of the page's panel beside the side menu (the tablet boards). */
-private val PanelGap = 16.dp
-
-/** The widest the Continue strip grows in the panel. */
-private val StripWidth = 480.dp
-
-/** The room above the first tab in the side menu. */
-private val MenuTop = 16.dp
 
 /**
  * The whole Android app: the tabs plus the screen of the open one.
@@ -159,7 +151,7 @@ private fun TabScreens(navController: NavHostController, modifier: Modifier) {
 }
 
 /**
- * The Material 3 bottom bar with one item per tab. Each item has a written label, which TalkBack
+ * The Material 3 bottom bar with one item per tab, in its short form: 64 high (S1-E16-19). Each item has a written label, which TalkBack
  * reads with its "selected" state. The open tab's label takes the page's text colour: Material's
  * own choice, the violet of a selected chip at night, is too dark to read on the bar.
  *
@@ -173,17 +165,17 @@ private fun TabScreens(navController: NavHostController, modifier: Modifier) {
  */
 @Composable
 private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestination) -> Unit) {
-    NavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
+    ShortNavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
         TopLevelDestination.entries.forEach { destination ->
-            NavigationBarItem(
+            ShortNavigationBarItem(
                 selected = destination == openTab,
                 onClick = { onTabTapped(destination) },
                 icon = { TabIcon(destination) },
                 label = { TabName(destination) },
-                colors = NavigationBarItemDefaults.colors(
+                colors = ShortNavigationBarItemDefaults.colors(
                     selectedIconColor = openTabIcon(),
-                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                    indicatorColor = openTabMark(),
+                    selectedTextColorTopIconPosition = MaterialTheme.colorScheme.onSurface,
+                    selectedIndicatorColor = openTabMark(),
                 ),
             )
         }
@@ -228,14 +220,17 @@ private fun stripStoryOn(screen: StripScreen?): ContinueReadingAnswer? {
 /** The strip as a card at the end of the panel's foot, under the column that lists things (the tablet boards). */
 @Composable
 private fun PanelStrip(reading: ContinueReadingAnswer, navigator: AppNavigator) {
-    Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(16.dp), Alignment.CenterEnd) {
-        ContinueStrip(reading, navigator, Modifier.widthIn(max = StripWidth).clip(RoundedCornerShape(GhemotocRadii.field)))
+    Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(GhemotocSpace.panel), Alignment.CenterEnd) {
+        ContinueStrip(reading, navigator, Modifier.widthIn(max = GhemotocSize.widestForm).clip(RoundedCornerShape(GhemotocRadii.field)))
     }
 }
 
 /** The page's rounded panel beside the side menu; on a phone the page fills the screen. */
-private fun Modifier.panel(isBesideMenu: Boolean): Modifier =
-    if (isBesideMenu) padding(end = PanelGap, bottom = PanelGap).clip(RoundedCornerShape(GhemotocRadii.dialog)) else this
+@Composable
+private fun Modifier.panel(isBesideMenu: Boolean): Modifier {
+    if (!isBesideMenu) return this
+    return padding(end = GhemotocSpace.panel, bottom = GhemotocSpace.panel).clip(RoundedCornerShape(GhemotocRadii.dialog))
+}
 
 /**
  * The same tabs in Material 3's navigation rail, for a tablet or an open foldable. It scrolls when
@@ -248,7 +243,7 @@ private fun Modifier.panel(isBesideMenu: Boolean): Modifier =
 private fun SideMenu(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestination) -> Unit) {
     // The Scaffold has already kept everything clear of the system bars.
     NavigationRail(
-        modifier = Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = MenuTop),
+        modifier = Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = GhemotocSpace.panel),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         windowInsets = WindowInsets(0, 0, 0, 0),
     ) {

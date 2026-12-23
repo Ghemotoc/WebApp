@@ -2,7 +2,7 @@
  * The bar at the top of a pushed screen: Back, the title and the screen's buttons (APPS-HUB-2; the
  * canvas's .tb bar, boards B01 and B26b).
  * Who calls it: the story screens, and later every screen opened on top of a tab.
- * What it calls next: LocalAppNavigator for Back; on iPhone Apple's bar has Back already.
+ * What it calls next: CenteredBar on a phone, LocalAppNavigator for Back; on iPhone Apple's bar has Back already.
  */
 package tech.ghemotoc.ui.components
 
@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,7 +32,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
@@ -42,7 +40,11 @@ import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.isPhoneWindow
 
 /**
  * The bar.
@@ -63,56 +65,72 @@ fun ScreenTopBar(
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
     val drawsBack = LocalDrawsBackButton.current
+    val bar = Modifier
+        .fillMaxWidth()
+        .background(background)
+        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+    if (isPhoneWindow()) {
+        CenteredBar(bar, start = { if (drawsBack) BackButton() }, end = buttons) {
+            if (title != null) BarTitle(title, subtitle, titleLanguage, isCentered = true)
+        }
+        return
+    }
     Row(
-        Modifier
-            .fillMaxWidth()
-            .background(background)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .heightIn(min = 64.dp)
-            .padding(horizontal = 4.dp),
+        bar.heightIn(min = GhemotocSize.bar).padding(horizontal = GhemotocSpace.tiny),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (drawsBack) {
-            val navigator = LocalAppNavigator.current
-            BarButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
-        }
+        if (drawsBack) BackButton()
         // With no Back button in front, the title starts on the page's own margin.
-        Column(Modifier.weight(1f).padding(start = if (drawsBack) 4.dp else 12.dp, top = 8.dp, bottom = 8.dp)) {
-            if (title != null) BarTitle(title, subtitle, titleLanguage)
+        Box(Modifier.weight(1f).padding(start = if (drawsBack) GhemotocSpace.tiny else GhemotocSpace.medium)) {
+            if (title != null) BarTitle(title, subtitle, titleLanguage, isCentered = false)
         }
         buttons()
     }
 }
 
+/** Android's Back; on iPhone Apple's bar has it. */
+@Composable
+private fun BackButton() {
+    val navigator = LocalAppNavigator.current
+    BarButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
+}
+
 /**
- * The title and the line under it. A title with a line under it is a step smaller, as on the
- * boards. At the largest text a long one ends in "…", so the bar never fills the screen; screen
- * readers still read the whole of it.
+ * The title and the line under it. A long one ends in "…", so the bar never fills the screen;
+ * screen readers still read the whole of it.
+ *
+ * @param isCentered true on a phone, where each takes one line; a tablet has room for two.
  */
 @Composable
-private fun BarTitle(title: String, subtitle: String?, language: String?) {
-    val typography = MaterialTheme.typography
-    Text(
-        title,
-        modifier = Modifier.semantics { heading() },
-        style = (if (subtitle == null) typography.titleLarge else typography.titleMedium).inLanguage(language),
-        color = GhemotocTokens.colors.heading,
-        maxLines = TITLE_LINES,
-        overflow = TextOverflow.Ellipsis,
-    )
-    if (subtitle != null) {
+private fun BarTitle(title: String, subtitle: String?, language: String?, isCentered: Boolean) {
+    val lines = if (isCentered) 1 else WIDE_TITLE_LINES
+    val style = if (subtitle == null) GhemotocText.titleBar else GhemotocText.titleBarWithLine
+    Column(
+        Modifier.padding(vertical = GhemotocSpace.small),
+        horizontalAlignment = if (isCentered) Alignment.CenterHorizontally else Alignment.Start,
+    ) {
         Text(
-            subtitle,
-            style = typography.bodySmall,
-            color = GhemotocTokens.colors.meta,
-            maxLines = TITLE_LINES,
+            title,
+            modifier = Modifier.semantics { heading() },
+            style = style.inLanguage(language),
+            color = GhemotocTokens.colors.heading,
+            maxLines = lines,
             overflow = TextOverflow.Ellipsis,
         )
+        if (subtitle != null) {
+            Text(
+                subtitle,
+                style = GhemotocText.meta,
+                color = GhemotocTokens.colors.meta,
+                maxLines = lines,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
-/** The most lines the title and the line under it take each. */
-private const val TITLE_LINES = 2
+/** The most lines the title and the line under it take each on a tablet. */
+private const val WIDE_TITLE_LINES = 2
 
 /** The button that opens a screen's menu: three dots, upright on Android and in a line on iPhone. */
 @Composable
@@ -127,7 +145,7 @@ fun MoreOptionsButton(onClick: () -> Unit) {
 /** One icon button of the bar, 48 dp, named for screen readers. */
 @Composable
 fun BarButton(icon: ImageVector, spokenName: String, onClick: () -> Unit, tint: Color = GhemotocTokens.colors.onCard) {
-    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
-        Icon(icon, contentDescription = spokenName, modifier = Modifier.size(24.dp), tint = tint)
+    IconButton(onClick = onClick, modifier = Modifier.size(GhemotocSize.touch)) {
+        Icon(icon, contentDescription = spokenName, modifier = Modifier.size(GhemotocSize.iconLarge), tint = tint)
     }
 }

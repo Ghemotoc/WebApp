@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -39,7 +38,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AccountClosing
@@ -58,6 +56,10 @@ import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.chapterTitle
+import tech.ghemotoc.ui.theme.GhemotocFixed
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 private const val WHOLE = 100f
@@ -106,7 +108,7 @@ fun ContinueStrip(reading: ContinueReadingAnswer, navigator: AppNavigator, modif
         // The name above says it in one sentence, so the words themselves aren't read again.
         StripWords(story, place, Modifier.clearAndSetSemantics { })
         val share = (target.percentRead ?: 0) / WHOLE
-        Box(Modifier.fillMaxWidth(share).height(2.dp).background(GhemotocTokens.colors.progressFrom))
+        Box(Modifier.fillMaxWidth(share).height(GhemotocFixed.progressLineThin).background(GhemotocTokens.colors.progressFrom))
     }
 }
 
@@ -117,22 +119,22 @@ private fun StripWords(story: StoryCardAnswer, place: String, modifier: Modifier
     Row(
         modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+            .heightIn(min = GhemotocSize.continueStrip).padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.small),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             // One line: a strip that grows with a long title would eat the page above it.
             Text(
                 story.title,
-                style = MaterialTheme.typography.titleMedium.inLanguage(story.languageCode),
+                style = GhemotocText.titleStrip.inLanguage(story.languageCode),
                 color = colors.heading,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(place, style = MaterialTheme.typography.bodySmall, color = colors.meta, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(place, style = GhemotocText.meta, color = colors.meta, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        Text(stringResource(Res.string.library__button__continueShort), style = MaterialTheme.typography.labelLarge, color = colors.link)
+        Text(stringResource(Res.string.library__button__continueShort), style = GhemotocText.button, color = colors.link)
     }
 }
 

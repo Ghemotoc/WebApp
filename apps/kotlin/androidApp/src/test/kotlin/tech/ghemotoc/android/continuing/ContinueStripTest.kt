@@ -20,6 +20,7 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.continuing.ContinueReadingKeeper
 import tech.ghemotoc.ui.continuing.StripScreen
+import tech.ghemotoc.ui.continuing.hasRoomForContinueStrip
 import tech.ghemotoc.ui.continuing.showsContinueStrip
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
@@ -28,13 +29,20 @@ import tech.ghemotoc.ui.navigation.TopLevelDestination
 private const val STORY = "salt"
 
 class ContinueStripRulesTest {
-    private fun showsOn(route: AppRoute) = showsContinueStrip(StripScreen.Pushed(route), STORY)
+    private fun showsOn(route: AppRoute) = hasRoomForContinueStrip(StripScreen.Pushed(route), STORY)
 
     @Test
-    fun `it shows on every tab but Home, which has its own Continue card`() {
-        val tabs = TopLevelDestination.entries.filter { showsContinueStrip(StripScreen.Tab(it), STORY) }
+    fun `it is off everywhere, because Continue is a card on Home`() {
+        val tabs = TopLevelDestination.entries.map { StripScreen.Tab(it) }
+        val shown = (tabs + StripScreen.SearchTab).filter { showsContinueStrip(it, STORY) }
+        assertEquals(emptyList(), shown)
+    }
+
+    @Test
+    fun `it has room on every tab but Home, which has its own Continue card`() {
+        val tabs = TopLevelDestination.entries.filter { hasRoomForContinueStrip(StripScreen.Tab(it), STORY) }
         assertEquals(TopLevelDestination.entries - TopLevelDestination.Home, tabs)
-        assertTrue(showsContinueStrip(StripScreen.SearchTab, STORY))
+        assertTrue(hasRoomForContinueStrip(StripScreen.SearchTab, STORY))
     }
 
     @Test

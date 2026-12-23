@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.resources.appWrite__openEditor
 import tech.ghemotoc.ui.resources.common__nav__write
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The tab. @param modifier size and padding from the frame. */
@@ -46,7 +47,7 @@ fun WriteRoot(modifier: Modifier = Modifier) {
         StatusBarStrip()
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             PageTitle(stringResource(Res.string.common__nav__write))
-            PageSection(top = 24) {
+            PageSection(top = GhemotocSpace.section) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     PageText(stringResource(Res.string.appWrite__editorOnWebsite, GhemotocBrand.siteDomain))
                     when (signInState) {

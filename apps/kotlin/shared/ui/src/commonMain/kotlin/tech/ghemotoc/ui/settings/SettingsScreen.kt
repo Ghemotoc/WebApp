@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.intl.Locale
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -60,6 +59,7 @@ import tech.ghemotoc.ui.resources.settingsReading__chapters__heading
 import tech.ghemotoc.ui.signin.legalPage
 import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The list. @param modifier size and padding from the frame. */
 @Composable
@@ -73,7 +73,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         PagesBox()
         SectionHeading(
             stringResource(Res.string.appProfile__onWebsite, GhemotocBrand.siteDomain),
-            Modifier.padding(top = 8.dp),
+            Modifier.padding(top = GhemotocSpace.small),
         )
         WebsiteBox()
         HintLine(stringResource(Res.string.appProfile__opensInBrowser))
@@ -174,7 +174,7 @@ private fun LogOut() {
                 isLeaving = false
             }
         },
-        Modifier.fillMaxWidth().padding(top = 16.dp),
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.large),
         isResting = isLeaving,
     )
     if (hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))

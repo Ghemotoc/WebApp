@@ -1,0 +1,723 @@
+{
+  "text": {
+    "titlePage": {
+      "value": {
+        "phone": "heading",
+        "smallTablet": "h2",
+        "tablet": "h2"
+      },
+      "use": "The headline of a page without a bar, such as Join free, and a tab's name on a tablet."
+    },
+    "titleBar": {
+      "value": {
+        "phone": {
+          "font": "Heading",
+          "size": 17,
+          "lineHeight": 22,
+          "weight": 600
+        },
+        "smallTablet": "subheading",
+        "tablet": "subheading"
+      },
+      "use": "The name of a page in the top bar."
+    },
+    "titleBarWithLine": {
+      "value": {
+        "phone": {
+          "font": "Heading",
+          "size": 17,
+          "lineHeight": 22,
+          "weight": 600
+        },
+        "smallTablet": "card-title",
+        "tablet": "card-title"
+      },
+      "use": "The same when a second line stands under it."
+    },
+    "titleStory": {
+      "value": {
+        "phone": "heading",
+        "smallTablet": "h2",
+        "tablet": "h2"
+      },
+      "use": "The name of a story or a writer on their own page."
+    },
+    "titleSection": {
+      "value": {
+        "phone": "card-title",
+        "smallTablet": "subheading",
+        "tablet": "subheading"
+      },
+      "use": "A section's name, such as New chapters or a shelf."
+    },
+    "titleCard": {
+      "value": {
+        "phone": {
+          "font": "Heading",
+          "size": 17,
+          "lineHeight": 22,
+          "weight": 600
+        },
+        "smallTablet": "subheading",
+        "tablet": "subheading"
+      },
+      "use": "The story's name on the Continue reading card."
+    },
+    "titleRow": {
+      "value": {
+        "phone": {
+          "font": "Heading",
+          "size": 16,
+          "lineHeight": 20,
+          "weight": 600
+        },
+        "smallTablet": "card-title",
+        "tablet": "card-title"
+      },
+      "use": "A story or a chapter in a list."
+    },
+    "titleUnderCover": {
+      "value": {
+        "phone": {
+          "font": "Body",
+          "size": 13,
+          "lineHeight": 18,
+          "weight": 600
+        },
+        "smallTablet": "label",
+        "tablet": "label"
+      },
+      "use": "The story's name under a cover on a shelf."
+    },
+    "titleStrip": {
+      "value": "card-title",
+      "use": "The story's name in the Continue reading strip."
+    },
+    "titleTile": {
+      "value": {
+        "phone": {
+          "font": "Heading",
+          "size": 16,
+          "lineHeight": 20,
+          "weight": 600
+        },
+        "smallTablet": "card-title",
+        "tablet": "card-title"
+      },
+      "use": "The name on a colored tile, such as Poetry in Browse."
+    },
+    "titleBox": {
+      "value": {
+        "phone": {
+          "font": "Heading",
+          "size": 17,
+          "lineHeight": 22,
+          "weight": 600
+        },
+        "smallTablet": "card-title",
+        "tablet": "card-title"
+      },
+      "use": "The heading inside a box, such as the safety contacts."
+    },
+    "titleMessage": {
+      "value": "heading",
+      "use": "The heading of a full page: a gate, or a page that did not load."
+    },
+    "titleEmpty": {
+      "value": {
+        "phone": "card-title",
+        "smallTablet": "heading",
+        "tablet": "heading"
+      },
+      "use": "The heading of an empty list inside a page."
+    },
+    "titleWindow": {
+      "value": {
+        "phone": {
+          "font": "Heading",
+          "size": 17,
+          "lineHeight": 22,
+          "weight": 600
+        },
+        "smallTablet": "heading",
+        "tablet": "heading"
+      },
+      "use": "The title of a window that asks something."
+    },
+    "titleProfile": {
+      "value": "heading",
+      "use": "The member's name on Profile."
+    },
+    "codeDigit": {
+      "value": "heading",
+      "use": "One digit of the code from the email."
+    },
+    "body": {
+      "value": {
+        "phone": {
+          "font": "Body",
+          "size": 15,
+          "lineHeight": 22,
+          "weight": 400
+        },
+        "smallTablet": "body",
+        "tablet": "body"
+      },
+      "use": "Running text: blurbs, messages, menu lines."
+    },
+    "long": {
+      "value": {
+        "phone": {
+          "font": "Body",
+          "size": 15,
+          "lineHeight": 22,
+          "weight": 400
+        },
+        "smallTablet": "long",
+        "tablet": "long"
+      },
+      "use": "Text of more than a few lines, and what a member types in a field."
+    },
+    "meta": {
+      "value": "meta",
+      "use": "The second line of a row, times, hints."
+    },
+    "label": {
+      "value": "label",
+      "use": "The name of a field, a setting or a choice."
+    },
+    "button": {
+      "value": "label",
+      "use": "The words on a button."
+    },
+    "buttonSmall": {
+      "value": {
+        "phone": {
+          "font": "Body",
+          "size": 14,
+          "lineHeight": 20,
+          "weight": 600
+        },
+        "smallTablet": "label",
+        "tablet": "label"
+      },
+      "use": "The words on a text link."
+    },
+    "chip": {
+      "value": "meta",
+      "use": "The words on a filter chip."
+    },
+    "badge": {
+      "value": {
+        "font": "Body",
+        "size": 12,
+        "lineHeight": 16,
+        "weight": 400
+      },
+      "use": "The number on the Inbox button."
+    },
+    "lineNumber": {
+      "value": {
+        "font": "Body",
+        "size": 12,
+        "lineHeight": 18,
+        "weight": 400
+      },
+      "use": "The number beside a line of a poem."
+    },
+    "letterSmall": {
+      "value": {
+        "font": "Heading",
+        "size": 16,
+        "lineHeight": 20,
+        "weight": 600
+      },
+      "use": "The small A at the start of the text size slider."
+    },
+    "letterLarge": {
+      "value": {
+        "font": "Heading",
+        "size": 28,
+        "lineHeight": 32,
+        "weight": 600
+      },
+      "use": "The large A at its end."
+    }
+  },
+  "space": {
+    "none": {
+      "value": 0,
+      "use": "No room."
+    },
+    "hairline": {
+      "value": 2,
+      "use": "Around the picked tab and the badge's number."
+    },
+    "tiny": {
+      "value": 4,
+      "use": "Between two lines that belong together."
+    },
+    "labelToField": {
+      "value": 6,
+      "use": "Between a field's name and the field."
+    },
+    "small": {
+      "value": 8,
+      "use": "Between small things, such as chips or an icon and its word."
+    },
+    "medium": {
+      "value": 12,
+      "use": "Between buttons, choices and the lines of a box."
+    },
+    "large": {
+      "value": 16,
+      "use": "Between the parts of a form or a row."
+    },
+    "wide": {
+      "value": 20,
+      "use": "Between groups inside one part."
+    },
+    "section": {
+      "value": 24,
+      "use": "Above a section, and under the last thing on a page."
+    },
+    "huge": {
+      "value": 32,
+      "use": "Above a part that stands alone."
+    },
+    "pageMargin": {
+      "value": 16,
+      "use": "The page's margin at both sides."
+    },
+    "readerMargin": {
+      "value": 24,
+      "use": "The reader's margin at both sides of the text."
+    },
+    "headEdge": {
+      "value": 24,
+      "use": "The margin of a story's or a writer's colored head."
+    },
+    "headFoot": {
+      "value": 20,
+      "use": "Under the last thing in that head."
+    },
+    "sheetEdge": {
+      "value": 16,
+      "use": "The margin of a sheet from the foot of the screen."
+    },
+    "sheetEdgeWide": {
+      "value": 20,
+      "use": "The margin of the report and text sheets."
+    },
+    "sheetFoot": {
+      "value": 24,
+      "use": "Under the last thing in a sheet."
+    },
+    "cardInside": {
+      "value": 16,
+      "use": "Between a card's or a box's edge and what it holds."
+    },
+    "dialogInside": {
+      "value": 24,
+      "use": "The same in a dialog."
+    },
+    "panel": {
+      "value": 16,
+      "use": "Around the page's panel beside the side menu."
+    },
+    "buttonSides": {
+      "value": 16,
+      "use": "Beside the words on a button."
+    },
+    "buttonEnds": {
+      "value": 12,
+      "use": "Above and below the words on a button."
+    },
+    "rowEnds": {
+      "value": {
+        "phone": 8,
+        "smallTablet": 12,
+        "tablet": 12
+      },
+      "use": "Above and below the words in a row."
+    },
+    "gridCovers": {
+      "value": 12,
+      "use": "Between the covers of a grid."
+    },
+    "shelfBandCovers": {
+      "value": 10,
+      "use": "Between the covers of a bookshelf in Library."
+    },
+    "paragraphs": {
+      "value": 20,
+      "use": "Between two paragraphs of a chapter."
+    },
+    "quoteIndent": {
+      "value": 24,
+      "use": "Before the words of a quote."
+    }
+  },
+  "size": {
+    "touch": {
+      "value": 48,
+      "use": "The smallest area a finger can press."
+    },
+    "button": {
+      "value": {
+        "phone": 44,
+        "smallTablet": 48,
+        "tablet": 48
+      },
+      "use": "The least height of a button."
+    },
+    "field": {
+      "value": {
+        "iphone": {
+          "phone": 44,
+          "smallTablet": 50,
+          "tablet": 50
+        },
+        "android": {
+          "phone": 48,
+          "smallTablet": 50,
+          "tablet": 50
+        }
+      },
+      "use": "The least height of a text field."
+    },
+    "fieldTall": {
+      "value": 56,
+      "use": "The same for a date part and a digit of the code."
+    },
+    "choice": {
+      "value": 56,
+      "use": "One choice of paper or font in the text sheet."
+    },
+    "row": {
+      "value": {
+        "phone": 56,
+        "smallTablet": 72,
+        "tablet": 72
+      },
+      "use": "The least height of a row with two lines."
+    },
+    "rowShort": {
+      "value": {
+        "phone": 48,
+        "smallTablet": 56,
+        "tablet": 56
+      },
+      "use": "The least height of a row with one line."
+    },
+    "tabs": {
+      "value": {
+        "phone": 40,
+        "smallTablet": 52,
+        "tablet": 52
+      },
+      "use": "The tabs inside a page, such as Shelves and Lists."
+    },
+    "tabsWidest": {
+      "value": {
+        "phone": 300,
+        "smallTablet": 720,
+        "tablet": 720
+      },
+      "use": "The widest those tabs grow."
+    },
+    "bar": {
+      "value": {
+        "iphone": {
+          "phone": 48,
+          "smallTablet": 64,
+          "tablet": 64
+        },
+        "android": {
+          "phone": 56,
+          "smallTablet": 64,
+          "tablet": 64
+        }
+      },
+      "use": "The top bar."
+    },
+    "progressBar": {
+      "value": 44,
+      "use": "The reader's bar at the foot."
+    },
+    "continueStrip": {
+      "value": 60,
+      "use": "The Continue reading strip."
+    },
+    "tile": {
+      "value": 72,
+      "use": "A colored tile in Browse."
+    },
+    "coverStory": {
+      "value": {
+        "phone": 120,
+        "smallTablet": 184,
+        "tablet": 184
+      },
+      "use": "The width of the cover on a story's page."
+    },
+    "coverShelf": {
+      "value": {
+        "phone": 96,
+        "smallTablet": 112,
+        "tablet": 112
+      },
+      "use": "The width of a cover on a shelf and a card."
+    },
+    "coverGrid": {
+      "value": 100,
+      "use": "The least width of a cover in a grid."
+    },
+    "portrait": {
+      "value": {
+        "phone": 72,
+        "smallTablet": 80,
+        "tablet": 80
+      },
+      "use": "The member's circle on Profile."
+    },
+    "portraitLarge": {
+      "value": {
+        "phone": 72,
+        "smallTablet": 88,
+        "tablet": 88
+      },
+      "use": "A writer's circle on their page."
+    },
+    "iconArrow": {
+      "value": 14,
+      "use": "The arrow of a drop-down."
+    },
+    "iconSmall": {
+      "value": 16,
+      "use": "The tick on a chip."
+    },
+    "icon": {
+      "value": 20,
+      "use": "An icon beside a word."
+    },
+    "iconLarge": {
+      "value": 24,
+      "use": "An icon that is a button, and the arrow at the end of a row."
+    },
+    "iconHero": {
+      "value": 32,
+      "use": "The shield over a gate's question."
+    },
+    "iconProblem": {
+      "value": 36,
+      "use": "The icon of a page that is empty or did not load."
+    },
+    "problemBadge": {
+      "value": 72,
+      "use": "The box behind that icon."
+    },
+    "badge": {
+      "value": 20,
+      "use": "The least size of the badge on the Inbox button."
+    },
+    "badgeInwards": {
+      "value": 3,
+      "use": "How far the badge stands in from the button's edge."
+    },
+    "badgeDown": {
+      "value": 4,
+      "use": "How far the badge stands under the button's top."
+    },
+    "pictureBox": {
+      "value": 160,
+      "use": "The place of a picture that is on its way."
+    },
+    "listMark": {
+      "value": 24,
+      "use": "The least width of a list's dot or number."
+    },
+    "lineNumbers": {
+      "value": 32,
+      "use": "The margin with a poem's line numbers."
+    },
+    "chart": {
+      "value": 88,
+      "use": "The height of the reading days chart."
+    },
+    "chartBarWidth": {
+      "value": 28,
+      "use": "The width of a day's bar in it."
+    },
+    "columnMax": {
+      "value": 720,
+      "use": "The widest a page's content grows."
+    },
+    "widestText": {
+      "value": 560,
+      "use": "The widest a gate's or a bio's text grows."
+    },
+    "widestForm": {
+      "value": 480,
+      "use": "The widest a form grows."
+    },
+    "widestCode": {
+      "value": 420,
+      "use": "The widest the six digits of the code grow."
+    },
+    "placeholderMeta": {
+      "value": 14,
+      "use": "A gray line in place of a second line."
+    },
+    "placeholderLine": {
+      "value": 16,
+      "use": "In place of a line of text."
+    },
+    "placeholderRowTitle": {
+      "value": 20,
+      "use": "In place of a row's title."
+    },
+    "placeholderSectionTitle": {
+      "value": 24,
+      "use": "In place of a section's name."
+    },
+    "placeholderTitle": {
+      "value": 28,
+      "use": "In place of a name."
+    },
+    "placeholderPageTitle": {
+      "value": 32,
+      "use": "In place of a page's name."
+    },
+    "placeholderRow": {
+      "value": 40,
+      "use": "In place of a row."
+    },
+    "placeholderTallRow": {
+      "value": 52,
+      "use": "In place of a row with two lines."
+    },
+    "placeholderText": {
+      "value": 96,
+      "use": "In place of a blurb."
+    },
+    "placeholderList": {
+      "value": 112,
+      "use": "In place of a short list."
+    },
+    "placeholderShelf": {
+      "value": 192,
+      "use": "In place of a shelf."
+    },
+    "placeholderCard": {
+      "value": 200,
+      "use": "In place of the Continue reading card."
+    }
+  },
+  "fixed": {
+    "smallTabletFrom": {
+      "value": 600,
+      "use": "A window this wide takes the small tablet values."
+    },
+    "tabletFrom": {
+      "value": 840,
+      "use": "A window this wide takes the tablet values."
+    },
+    "tabletFromHeight": {
+      "value": 480,
+      "use": "A lower window is a phone held sideways and takes the phone values."
+    },
+    "readerTextOnPhone": {
+      "value": 18,
+      "use": "The size of chapter text on a phone until the reader picks one with Aa."
+    },
+    "sideMenuFromWidth": {
+      "value": 600,
+      "use": "From this width the tabs stand in a side menu."
+    },
+    "sideMenuFromHeight": {
+      "value": 480,
+      "use": "Lower than this, the side menu does not fit."
+    },
+    "twoColumnsFromWidth": {
+      "value": 760,
+      "use": "From this width a page has two columns."
+    },
+    "continueSideBySideFrom": {
+      "value": 270,
+      "use": "From this width the Continue card has its cover at the side."
+    },
+    "narrowestDateRow": {
+      "value": 300,
+      "use": "From this width day, month and year stand on one line."
+    },
+    "line": {
+      "value": 1,
+      "use": "The edge of a box or a button."
+    },
+    "lineThick": {
+      "value": 2,
+      "use": "The edge of what is picked."
+    },
+    "lineIcon": {
+      "value": 1.75,
+      "use": "The line an arrow is drawn with."
+    },
+    "progressLine": {
+      "value": 3,
+      "use": "The line that shows how far the reader is."
+    },
+    "progressLineThin": {
+      "value": 2,
+      "use": "The same on the Continue reading strip."
+    },
+    "cornerTab": {
+      "value": 10,
+      "use": "The corners of the picked tab."
+    },
+    "cornerPlaceholder": {
+      "value": 8,
+      "use": "The corners of a gray line."
+    },
+    "cornerProgress": {
+      "value": 2,
+      "use": "The corners of the progress line."
+    },
+    "cornerChartBar": {
+      "value": 6,
+      "use": "The top corners of a day's bar."
+    },
+    "chartShortestBar": {
+      "value": 2,
+      "use": "The bar of a day without reading."
+    },
+    "chartDash": {
+      "value": 4,
+      "use": "One dash of the line at the target."
+    },
+    "gateBlur": {
+      "value": 24,
+      "use": "How much the page behind a gate is blurred."
+    },
+    "coverShadow": {
+      "value": 3,
+      "use": "The shadow under a cover by day."
+    },
+    "coverLine": {
+      "value": 1.5,
+      "use": "The short line over the writer's name on a cover."
+    },
+    "coverWordsFrom": {
+      "value": 64,
+      "use": "A narrower cover has no words."
+    },
+    "coverFullWordsFrom": {
+      "value": 100,
+      "use": "From this width a cover has the writer's name too."
+    },
+    "coverSmallestWriter": {
+      "value": 9,
+      "use": "The smallest the writer's name gets on a cover."
+    }
+  }
+}

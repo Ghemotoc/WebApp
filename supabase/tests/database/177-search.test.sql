@@ -7,12 +7,15 @@
 --   stories a moderator hid (third criterion);
 -- - the 'relevance' sort puts a title match first, and is refused on other lists;
 -- - search_writers() finds writers by pen name or username, only when they have a story the reader
---   may see, and never answers a user ID; search_tags() finds approved tags in any language.
+--   may see, and never answers a user ID; search_tags() finds approved tags in any language;
+-- - a classic with a Chinese or Japanese title is found by its title, by part of it and by its
+--   author, and a 16+ one stays out of a visitor's results (BUGS, 23 Dec 2026: live classics that
+--   search did not show).
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(18);
+select plan(25);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -101,6 +104,38 @@ select is((public.search_writers('kid_14') ->> 'total')::integer, 0,
   'an account with no story the reader may see is never found');
 select is(public.search_tags('fantez') -> 'tags' -> 0, '{"name": "Fantasy", "story_count": 1}'::jsonb,
   'a tag is found by its name in any language, with the stories the reader may see');
+
+/* ---------- 4. Chinese and Japanese classics ---------- */
+
+-- Two classics by the seed's adult writer: c1 "贈毛仙翁" by 鄭澣 for all ages, and c2 "狂人日記" by
+-- ギ・ド・モーパッサン rated 16+.
+select set_config('role', 'postgres', true), set_config('request.jwt.claims', '', true);
+insert into public.classic_authors (id, name, died_year) values
+  ('00000000-0000-4000-9177-0000000000a1', '鄭澣', 839),
+  ('00000000-0000-4000-9177-0000000000a2', 'ギ・ド・モーパッサン', 1893);
+insert into public.stories (id, user_id, slug, title, blurb, language_code, category_id, rating,
+  classic_author_id, first_published_at, last_chapter_published_at)
+values
+  ('00000000-0000-4000-9177-0000000000c1', '00000000-0000-4000-8000-000000000001', 'c1', '贈毛仙翁', 'x', 'zh',
+   (select id from public.categories where slug = 'fiction'), 'all_ages',
+   '00000000-0000-4000-9177-0000000000a1', now(), now()),
+  ('00000000-0000-4000-9177-0000000000c2', '00000000-0000-4000-8000-000000000001', 'c2', '狂人日記', 'x', 'ja',
+   (select id from public.categories where slug = 'fiction'), '16_plus',
+   '00000000-0000-4000-9177-0000000000a2', now(), now());
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
+  status, published_title, published_body, published_word_count, first_published_at)
+select id, user_id, 'srch00' || right(id::text, 2), 1, '一', '文', 1, 'published', '一', '文', 1, now()
+from public.stories where slug in ('c1', 'c2');
+
+select pg_temp.sign_out();
+select is(pg_temp.found('贈毛仙翁'), 'c1', 'a visitor finds a Chinese classic by its title');
+select is(pg_temp.found('仙翁'), 'c1', 'and by a part of its title');
+select is(pg_temp.found('鄭澣'), 'c1', 'and by its author');
+select is(pg_temp.found('狂人日記'), '', 'a visitor doesn''t find a 16+ classic by its title (CLAUDE.md rule 18)');
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
+select is(pg_temp.found('狂人日記'), 'c2', 'an adult finds the Japanese 16+ classic by its title');
+select is(pg_temp.found('ギ・ド・モーパッサン'), 'c2', 'and by its author''s whole name');
+select is(pg_temp.found('モーパッサン'), 'c2', 'and by its author''s last name');
 
 select * from finish();
 rollback;

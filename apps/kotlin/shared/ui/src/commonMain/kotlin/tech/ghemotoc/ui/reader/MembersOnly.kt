@@ -10,7 +10,6 @@ package tech.ghemotoc.ui.reader
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -24,6 +23,8 @@ import tech.ghemotoc.ui.resources.matureGate__matureGate__checkAgeMeta
 import tech.ghemotoc.ui.resources.matureGate__matureGate__lawAsks
 import tech.ghemotoc.ui.resources.matureGate__matureGate__logInFirst
 import tech.ghemotoc.ui.signin.JoinOrLogIn
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -34,20 +35,20 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 @Composable
 internal fun MembersOnly(needsAgeCheck: Boolean) {
     Column(Modifier.verticalScroll(rememberScrollState())) {
-        PageSection(top = 24) { SectionHeading(stringResource(Res.string.adultGate__adultGate__title)) }
-        PageSection(top = 8) {
+        PageSection(top = GhemotocSpace.section) { SectionHeading(stringResource(Res.string.adultGate__adultGate__title)) }
+        PageSection(top = GhemotocSpace.small) {
             Text(
                 membersOnlyWords(needsAgeCheck),
-                style = MaterialTheme.typography.bodyMedium,
+                style = GhemotocText.body,
                 color = GhemotocTokens.colors.body,
             )
         }
-        PageSection(top = 16) { JoinOrLogIn() }
+        PageSection(top = GhemotocSpace.large) { JoinOrLogIn() }
         if (needsAgeCheck) {
-            PageSection(top = 12) {
+            PageSection(top = GhemotocSpace.medium) {
                 Text(
                     stringResource(Res.string.matureGate__matureGate__checkAgeMeta),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = GhemotocText.meta,
                     color = GhemotocTokens.colors.meta,
                 )
             }
