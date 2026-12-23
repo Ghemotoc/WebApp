@@ -4,7 +4,8 @@
  *
  * It shows nothing for the first 300 ms (most reads answer sooner), then the heading and as many
  * grey 2:3 shapes as the real row shows, in the same grid (shelfRowStyles), so nothing jumps when
- * the covers arrive. The shapes are hidden from screen readers; one short "Loading…" line says it
+ * the covers arrive. A row that sits above others can keep its place from the first moment
+ * (holdsSpace), so the rows under it never move. The shapes are hidden from screen readers; one short "Loading…" line says it
  * instead, inside an aria-busy section. Never a whole-page spinner.
  * Who uses it: DiscoverShelf (Home and Discover rows) and LibraryShelves.
  * What it calls: useShowAfter, Eyebrow, ShelfToolbar and shelfRowStyles.
@@ -33,10 +34,15 @@ export interface PlaceholderShelfProps {
    * chips do on board A01 (Robert's review of 25 Nov 2026).
    */
   toolbarPlacement?: ShelfToolbarPlacement;
+  /**
+   * True keeps the row's place, empty, during the first 300 ms too (Discover's Popular row, S1-E4-12).
+   * Only for a row that is sure to have stories; an empty one would leave a gap and then close it.
+   */
+  holdsSpace?: boolean;
 }
 
 /**
- * Renders the waiting row after 300 ms, or nothing before then.
+ * Renders the waiting row after 300 ms; before then nothing, or the row's empty place.
  *
  * @returns the heading and the grey shapes, or null
  */
@@ -45,16 +51,18 @@ export function PlaceholderShelf({
   eyebrow,
   toolbar,
   toolbarPlacement = 'above',
+  holdsSpace = false,
 }: PlaceholderShelfProps) {
   const { t } = useTranslation();
   const headingId = useId();
   const isShown = useShowAfter();
-  if (!isShown) return null;
+  if (!isShown && !holdsSpace) return null;
   return (
     <section
       aria-busy="true"
       aria-labelledby={title === undefined ? undefined : headingId}
-      className="flex flex-col"
+      // `invisible` keeps the place while hiding it from eyes, keyboard and screen readers.
+      className={isShown ? 'flex flex-col' : 'invisible flex flex-col'}
     >
       {title !== undefined && (
         <div className="mb-4 min-w-0">
