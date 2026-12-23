@@ -15,10 +15,23 @@ import type { AppSupabaseClient } from '@/lib/supabase';
  */
 export type ClosingReason = 'requested' | 'unused';
 
+/** What decides which delete buttons the dialog shows. */
+interface DeletionChoice {
+  /** True when the last log-in is recent enough to confirm a deletion. */
+  signedInRecently: boolean;
+  /** True while the switch delete_now is on (S1-E13-16). */
+  canDeleteNow: boolean;
+}
+
 /** Where the account stands: open (with whether it may be deleted now) or closing. */
 export type AccountDeletionState =
-  | { state: 'open'; signedInRecently: boolean; deletionDays: number }
-  | { state: 'closing'; requestedAt: string; deleteAfter: string; reason: ClosingReason };
+  | ({ state: 'open'; deletionDays: number } & DeletionChoice)
+  | ({
+      state: 'closing';
+      requestedAt: string;
+      deleteAfter: string;
+      reason: ClosingReason;
+    } & DeletionChoice);
 
 /** What request_account_deletion() answered. */
 export type DeletionRequestOutcome =
@@ -32,6 +45,7 @@ export type DeletionRequestOutcome =
 interface DeletionStateReply {
   state?: string;
   signed_in_recently?: boolean;
+  can_delete_now?: boolean;
   deletion_days?: number;
   requested_at?: string;
   delete_after?: string;
@@ -51,6 +65,10 @@ export async function fetchMyAccountDeletion(
   const { data, error } = await client.rpc('my_account_deletion');
   if (error !== null) throw new Error(`Could not check the account: ${error.message}`);
   const reply = data as DeletionStateReply;
+  const choice: DeletionChoice = {
+    signedInRecently: reply.signed_in_recently === true,
+    canDeleteNow: reply.can_delete_now === true,
+  };
   // A closing account always has both dates.
   if (
     reply.state === 'closing' &&
@@ -63,11 +81,12 @@ export async function fetchMyAccountDeletion(
       deleteAfter: reply.delete_after,
       // Anything but 'unused' is treated as the person's own request, the careful reading.
       reason: reply.reason === 'unused' ? 'unused' : 'requested',
+      ...choice,
     };
   }
   return {
     state: 'open',
-    signedInRecently: reply.signed_in_recently === true,
+    ...choice,
     deletionDays: reply.deletion_days ?? 14,
   };
 }

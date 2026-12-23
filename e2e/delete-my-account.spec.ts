@@ -12,11 +12,17 @@
  *   Settings › Delete account when signed in;
  * - axe at 390, 768 and 1440 px, light and night, ro and en, on the confirmation, the website
  *   page and the closing page, and no sideways scroll.
+ * - Delete now (S1-E13-16): in the dialog beside the 14 days while its switch is on, it says there is
+ *   no way back, asks for the username and opens Account deleted, signed out; axe on that page. The
+ *   server's answer is played by the test, so the persona stays: the deletion itself is pgTAP 647 and
+ *   the email server/delete-account-now.test.ts.
  * Deleting for good (criteria 2 to 4) runs in the nightly job and is proved by database test 211;
  * here the account is only closed and kept, so no persona is lost.
  * Test data: the failed_check persona, whose requests are removed and whose profile is reopened
  * at the start and the end; the fresh log-in setting goes back to 10 minutes.
  */
+import AxeBuilder from '@axe-core/playwright';
+
 import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
@@ -40,6 +46,11 @@ function reopenAccount() {
   setFreshMinutes(10);
 }
 
+/** Switches Delete now on or off. */
+function setDeleteNow(isOn: boolean) {
+  runSql(`update public.feature_flags set is_enabled = ${isOn} where key = 'delete_now';`);
+}
+
 /** Closes failed_check's account directly, for the closing page's checks. */
 function closeAccount() {
   runSql(`update public.profiles set deleted_at = now() where id = '${leaverId}';
@@ -54,7 +65,10 @@ test.describe('Delete account', () => {
     );
     reopenAccount();
   });
-  test.afterAll(() => reopenAccount());
+  test.afterAll(() => {
+    reopenAccount();
+    setDeleteNow(false);
+  });
 
   test('a person logs in again, closes their account and keeps it again', async ({ browser }) => {
     test.setTimeout(60_000);
@@ -100,6 +114,56 @@ test.describe('Delete account', () => {
     expect(
       runSql(`select deleted_at is null from public.profiles where id = '${leaverId}';`).trim(),
     ).toBe('t');
+    await context.close();
+  });
+
+  test('Delete now asks for the username, then opens Account deleted signed out', async ({
+    browser,
+  }) => {
+    // Step 1: the switch is on, the log-in is fresh, and our server's answer is played here.
+    setDeleteNow(true);
+    runSql(`update public.profiles set locale = 'en' where id = '${leaverId}';`);
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    await useSessionInBrowser(context, (await signInPersona('failed_check')).session);
+    await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    const page = await context.newPage();
+    let deletions = 0;
+    await page.route('**/api/delete-account-now', (route) => {
+      deletions += 1;
+      return route.fulfill({ json: { emailSent: true } });
+    });
+    await page.goto('/settings#delete-account');
+    await page
+      .locator('#delete-account')
+      .getByRole('button', { name: 'Delete account', exact: true })
+      .click();
+    // Step 2: both choices stand there, with what Delete now means and a copy first.
+    const dialog = page.getByRole('alertdialog', { name: 'Delete the account?' });
+    await expect(dialog.getByRole('button', { name: 'Delete in 14 days' })).toBeVisible();
+    await expect(dialog.getByText(/no way back/)).toBeVisible();
+    await expect(
+      dialog.getByRole('link', { name: 'Download a copy of the data first' }),
+    ).toBeVisible();
+    // Step 3: nothing happens before the username is typed.
+    await dialog.getByRole('button', { name: 'Delete now' }).click();
+    await expect(dialog.getByText('Type failed_check to confirm first.')).toBeVisible();
+    expect(deletions).toBe(0);
+    await dialog.getByRole('textbox').fill('failed_check');
+    await dialog.getByRole('button', { name: 'Delete now' }).click();
+    // Step 4: Account deleted, with a visitor's top bar.
+    await expect(page).toHaveURL(/\/account-deleted$/);
+    await expect(page.getByRole('heading', { name: 'Account deleted' })).toBeVisible();
+    await expect(page.getByText('failed_check is deleted')).toBeVisible();
+    await expect(page.locator('header').getByRole('link', { name: 'Log in' })).toBeVisible();
+    expect(deletions).toBe(1);
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(
+      results.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'),
+    ).toEqual([]);
+    // Step 5: opened again, there is nothing to show, so it goes home.
+    await page.goto('/account-deleted');
+    await expect(page).not.toHaveURL(/account-deleted/);
+    setDeleteNow(false);
     await context.close();
   });
 
@@ -157,7 +221,10 @@ test.describe('Delete account', () => {
   test.describe('the closing page', () => {
     test.describe.configure({ mode: 'serial' });
     test.beforeAll(() => closeAccount());
-    test.afterAll(() => reopenAccount());
+    test.afterAll(() => {
+      reopenAccount();
+      setDeleteNow(false);
+    });
 
     for (const view of everyView(['/settings'])) {
       test(`axe: at ${view.width} px, ${view.theme}, ${view.language}`, async ({ page }) => {

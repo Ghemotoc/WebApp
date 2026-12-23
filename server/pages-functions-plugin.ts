@@ -24,6 +24,7 @@
  * the same value the tests put in the local Vault; the emails go to Mailpit),
  * /api/account-copy/picture (server/account-copy-picture.ts, S1-E13-10: the local Supabase),
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
+ * POST /api/delete-account-now (server/delete-account-now.ts, S1-E13-16: the email goes to Mailpit),
  * /api/age-proof/… (server/age-proof.ts, DIDIT-1b: the parent or guardian link, signed with
  * AGE_CHECK_SECRET; the email goes to Mailpit),
  * /api/teacher-check/… (server/teacher-check.ts, S1-E2-11: signed with TEACHER_CHECK_SECRET, the
@@ -80,6 +81,7 @@ import { handleContact, sendWithMailpit } from './contact.ts';
 import { handleAccountCopyPicture } from './account-copy-picture.ts';
 import { handleDataRequestParent } from './data-request-parent.ts';
 import { handleDecisionEmails } from './decision-emails.ts';
+import { handleDeleteAccountNow } from './delete-account-now.ts';
 import { handleEmbed } from './embeds.ts';
 import { oembedLookup } from './embeds/oembed.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
@@ -753,20 +755,40 @@ function signedLinkHandlerFor(
         secret: process.env.AGE_CHECK_SECRET,
       });
   }
-  if (url === '/api/account-copy/picture') {
-    // A picture of a banned person's data copy (S1-E13-10): the local Supabase.
-    return (request) =>
-      handleAccountCopyPicture(request, {
-        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
-        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
-      });
-  }
   if ((url ?? '').startsWith('/api/teacher-check/')) {
     // The Teacher badge's school email link (S1-E2-11): the local secret and Mailpit's inbox.
     return (request) =>
       handleTeacherCheck(withLocalOrigin(request), {
         ...notificationEmailOptions(environment),
         secret: process.env.TEACHER_CHECK_SECRET,
+      });
+  }
+  return leavingHandlerFor(url, environment);
+}
+
+/**
+ * Picks the handler for the functions of somebody who leaves: Delete now and a banned person's data
+ * copy.
+ *
+ * @param url - the request's address
+ * @param environment - the VITE_ values: the local Supabase's address and anon key
+ * @returns the function that answers it, or null for every other address
+ */
+function leavingHandlerFor(
+  url: string | undefined,
+  environment: Record<string, string>,
+): FunctionHandler | null {
+  if (url === '/api/delete-account-now') {
+    // Delete now (S1-E13-16): the local Supabase and Mailpit's inbox.
+    return (request) =>
+      handleDeleteAccountNow(withLocalOrigin(request), notificationEmailOptions(environment));
+  }
+  if (url === '/api/account-copy/picture') {
+    // A picture of a banned person's data copy (S1-E13-10): the local Supabase.
+    return (request) =>
+      handleAccountCopyPicture(request, {
+        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
       });
   }
   return null;

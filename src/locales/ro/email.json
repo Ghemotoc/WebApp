@@ -259,5 +259,12 @@
     "interestRead": "citească",
     "interestBoth": "scrie și citească",
     "countryUnknown": "necunoscută"
+  },
+  "accountDeletedNow": {
+    "subject": "Contul {{productName}} e șters",
+    "body": "Contul {{handle}} e șters definitiv, așa cum s-a cerut cu Șterge acum. Nu mai poate fi adus înapoi.",
+    "bodyNoHandle": "Contul {{productName}} al acestei adrese de email e șters definitiv, așa cum s-a cerut cu Șterge acum. Nu mai poate fi adus înapoi.",
+    "stays": "Postările din forum rămân ca „Cont șters”, fără profil. Ce ne obligă legea sau Termenii să păstrăm rămâne ascuns până îi trece timpul.",
+    "notYou": "Nu ai cerut asta? Răspunde la acest email."
   }
 }

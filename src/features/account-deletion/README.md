@@ -8,6 +8,12 @@ Delete my account (story S1-E13-03; board Settings 6.3, the Delete account tab; 
 - `components/AccountClosingGate.tsx` and `ClosingAccountPage.tsx`: while the account waits to be deleted, every page but the log-in and legal pages shows "Account closing" on the joining band (J18) with "Keep the account" and "Log out".
 - `components/DeleteAccountPage.tsx`: `/delete-account`, the website's deletion page for people without the app.
 
+Delete now (S1-E13-16), shown only while the flag `delete_now` is on:
+
+- `api/deleteAccountNow.ts` and `hooks/useDeleteAccountNow.ts`: `POST /api/delete-account-now` (`server/delete-account-now.ts` deletes as the person and sends the one email) and what other people lose (`my_account_deletion_effects()`).
+- `components/DeleteConfirmStep.tsx`, `DeleteUsernameForm.tsx` and `DeletionEffectsList.tsx`: the parts of the dialog. "Delete in 14 days" comes first because it can be undone; the closing page offers only Delete now.
+- `components/AccountDeletedPage.tsx`: `/account-deleted` (board J18c). `lib/justDeleted.ts` keeps the username in the tab's memory only, so a reload goes home.
+
 How it works: the account closes at once (hidden everywhere, nothing can be written) and the nightly job `purge-closed-accounts` deletes it for good 14 days later, keeping only content under an open case. What happens to each table is in one list, `account_deletion_rules()`; database test 211 fails when a new user table is missing from it.
 
 Accounts nobody uses (INACTIVE-1, INACTIVE-2): the nightly job `close-unused-accounts` emails a nudge after 1, 2 and 3 years without use and every 3 months from 4 years, a notice at 5 years, and closes the account 30 days after that notice the same way as "Delete account" (`hide_closing_account()`, reason `unused`). The closing email links, through the log-in page, to `/account-closing` (`src/lib/account-closing-path.ts`).

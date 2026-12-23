@@ -4,6 +4,9 @@
     "intro_one": "Se închide imediat și se șterge definitiv după {{count}} zi. O conectare până atunci anulează ștergerea.",
     "intro_few": "Se închide imediat și se șterge definitiv după {{count}} zile. O conectare până atunci anulează ștergerea.",
     "intro_other": "Se închide imediat și se șterge definitiv după {{count}} de zile. O conectare până atunci anulează ștergerea.",
+    "introNow_one": "Șterge acum sare peste ziua de așteptare.",
+    "introNow_few": "Șterge acum sare peste cele {{count}} zile.",
+    "introNow_other": "Șterge acum sare peste cele {{count}} de zile.",
     "start": "Șterge contul",
     "loadFailed": "Nu am putut verifica contul. Reîncarcă pagina.",
     "deleteLabel": "Șterge contul",
@@ -14,6 +17,11 @@
   "confirm": {
     "heading": "Ștergi contul?",
     "body": "Se închide acum și se șterge definitiv pe {{date}}. O conectare până atunci anulează ștergerea.",
+    "bodyLater_one": "În {{count}} zi: se închide acum și se șterge definitiv pe {{date}}. O conectare până atunci anulează ștergerea.",
+    "bodyLater_few": "În {{count}} zile: se închide acum și se șterge definitiv pe {{date}}. O conectare până atunci anulează ștergerea.",
+    "bodyLater_other": "În {{count}} de zile: se închide acum și se șterge definitiv pe {{date}}. O conectare până atunci anulează ștergerea.",
+    "bodyNow": "Acum: se șterge definitiv pe loc, fără cale de întoarcere.",
+    "copyFirst": "Descarcă întâi o copie a datelor",
     "logInAgainLabel": "Conectează-te din nou ca să confirmi",
     "logInAgainHint": "Ca nimeni să nu-l șteargă de pe un dispozitiv rămas conectat.",
     "otherWays": "Conectează-te din nou cu",
@@ -28,16 +36,33 @@
       "failed": "Nu te-am putut reconecta. Încearcă din nou peste un minut.",
       "signInAgain": "Conectarea e veche. Conectează-te din nou ca să confirmi.",
       "staffAccount": "Cont de echipă. Cere unui proprietar să scoată întâi rolul din echipă.",
-      "deleteFailed": "Nu am putut șterge contul. Încearcă din nou peste un minut."
+      "deleteFailed": "Nu am putut șterge contul. Încearcă din nou peste un minut.",
+      "signedOut": "Ești deconectat sau contul e deja șters. Reîncarcă pagina.",
+      "nowIsOff": "Șterge acum nu e disponibil momentan. Nu s-a șters nimic.",
+      "noAnswer": "Nu a venit niciun răspuns. Reîncarcă pagina ca să vezi dacă s-a șters contul."
     },
     "forumPosts": "Postările din forum rămân, ca „Cont șters”, fără profil.",
+    "effects": {
+      "classes_one": "{{count}} clasă rămâne fără profesor. Punctele și concursurile ei dispar.",
+      "classes_few": "{{count}} clase rămân fără profesor. Punctele și concursurile lor dispar.",
+      "classes_other": "{{count}} de clase rămân fără profesor. Punctele și concursurile lor dispar.",
+      "spaces_one": "{{count}} spațiu rămâne fără administrator. Predă-l întâi, ca să aibă cine să-l conducă.",
+      "spaces_few": "{{count}} spații rămân fără administrator. Predă-le întâi, ca să aibă cine să le conducă.",
+      "spaces_other": "{{count}} de spații rămân fără administrator. Predă-le întâi, ca să aibă cine să le conducă.",
+      "contestEntries_one": "Dispare și {{count}} înscriere la concurs.",
+      "contestEntries_few": "Dispar și {{count}} înscrieri la concursuri.",
+      "contestEntries_other": "Dispar și {{count}} de înscrieri la concursuri.",
+      "unknown": "Clasele și spațiile conduse de acest cont rămân fără administrator. Dispar și înscrierile la concursuri."
+    },
     "typeLabel": "Scrie {{handle}} ca să confirmi",
     "typeMissing": "Scrie întâi {{handle}} ca să confirmi.",
     "typeWrong": "Nu e {{handle}}. Scrie numele de utilizator exact.",
     "close": "Închide",
     "delete_one": "Șterge în {{count}} zi",
     "delete_few": "Șterge în {{count}} zile",
-    "delete_other": "Șterge în {{count}} de zile"
+    "delete_other": "Șterge în {{count}} de zile",
+    "deleteNow": "Șterge acum",
+    "goBack": "Înapoi"
   },
   "closing": {
     "heading": "Contul se închide",
@@ -59,7 +84,8 @@
       "mindText": "Păstrează contul: nu se pierde nimic."
     },
     "stateTitle": "Se șterge definitiv pe {{date}}",
-    "stateText": "Profilul, poveștile și comentariile sunt ascunse până atunci. Dacă păstrezi contul, totul revine."
+    "stateText": "Profilul, poveștile și comentariile sunt ascunse până atunci. Dacă păstrezi contul, totul revine.",
+    "nowText": "Șterge acum sare peste zilele rămase: contul se șterge definitiv pe loc, fără cale de întoarcere."
   },
   "page": {
     "heading": "Șterge un cont",
@@ -79,6 +105,12 @@
       "daysText_one": "Șterge în {{count}} zi lasă {{count}} zi pentru răzgândire.",
       "daysText_few": "Șterge în {{count}} zile lasă {{count}} zile pentru răzgândire.",
       "daysText_other": "Șterge în {{count}} de zile lasă {{count}} de zile pentru răzgândire.",
+      "daysOrNowTitle_one": "{{count}} zi sau acum",
+      "daysOrNowTitle_few": "{{count}} zile sau acum",
+      "daysOrNowTitle_other": "{{count}} de zile sau acum",
+      "daysOrNowText_one": "Șterge în {{count}} zi lasă {{count}} zi pentru răzgândire. Șterge acum nu are cale de întoarcere.",
+      "daysOrNowText_few": "Șterge în {{count}} zile lasă {{count}} zile pentru răzgândire. Șterge acum nu are cale de întoarcere.",
+      "daysOrNowText_other": "Șterge în {{count}} de zile lasă {{count}} de zile pentru răzgândire. Șterge acum nu are cale de întoarcere.",
       "staysTitle": "Ce rămâne",
       "staysText": "Postările din forum, ca „Cont șters”, fără profil."
     },
@@ -89,7 +121,25 @@
       "confirmBold": "Scrie numele de utilizator ca să confirmi,",
       "confirmRest_one": "apoi alege Șterge în {{count}} zi.",
       "confirmRest_few": "apoi alege Șterge în {{count}} zile.",
-      "confirmRest_other": "apoi alege Șterge în {{count}} de zile."
+      "confirmRest_other": "apoi alege Șterge în {{count}} de zile.",
+      "confirmRestOrNow_one": "apoi alege Șterge în {{count}} zi sau Șterge acum.",
+      "confirmRestOrNow_few": "apoi alege Șterge în {{count}} zile sau Șterge acum.",
+      "confirmRestOrNow_other": "apoi alege Șterge în {{count}} de zile sau Șterge acum."
+    }
+  },
+  "deleted": {
+    "title": "Șters.",
+    "lead": "Contul e închis definitiv și deconectat de pe toate dispozitivele.",
+    "heading": "Cont șters",
+    "stateTitle": "{{handle}} e șters",
+    "emailSent": "Un email confirmă ștergerea.",
+    "emailNotSent": "Emailul de confirmare nu a plecat. Pagina aceasta e confirmarea.",
+    "done": "Gata",
+    "notes": {
+      "staysTitle": "Ce rămâne",
+      "staysText": "Postările din forum, ca „Cont șters”, fără profil.",
+      "lawTitle": "Păstrat pentru lege",
+      "lawText": "Ce ne obligă legea sau Termenii să păstrăm rămâne ascuns până îi trece timpul."
     }
   }
 }

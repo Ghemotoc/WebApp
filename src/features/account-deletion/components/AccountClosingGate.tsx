@@ -39,8 +39,11 @@ const KeepByUsing = lazy(async () => {
   return { default: module.KeepByUsing };
 });
 
-/** Pages a closing account can still open: logging in as someone else, and the legal texts. */
-const openPathPrefixes = ['/sign-in', '/join', '/legal', '/auth/'];
+/**
+ * Pages a closing account can still open: logging in as someone else, the legal texts and the page
+ * that Delete now opens (S1-E13-16).
+ */
+const openPathPrefixes = ['/sign-in', '/join', '/legal', '/auth/', '/account-deleted'];
 
 /**
  * Renders the closing page, the "opening the account again" step or the children.
@@ -66,7 +69,7 @@ export function AccountClosingGate({ children }: { children: ReactNode }) {
   // Step 3: otherwise the closing page.
   return (
     <Suspense fallback={null}>
-      <ClosingAccountPage deleteAfter={deletion.data.deleteAfter} reason={deletion.data.reason} />
+      <ClosingAccountPage {...deletion.data} />
     </Suspense>
   );
 }

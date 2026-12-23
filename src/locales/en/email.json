@@ -259,5 +259,12 @@
     "interestRead": "read",
     "interestBoth": "write and read",
     "countryUnknown": "not known"
+  },
+  "accountDeletedNow": {
+    "subject": "The {{productName}} account is deleted",
+    "body": "The account {{handle}} is deleted for good, as asked in Delete now. It can’t be brought back.",
+    "bodyNoHandle": "The {{productName}} account of this email address is deleted for good, as asked in Delete now. It can’t be brought back.",
+    "stays": "Forum posts stay as “Deleted account”, with no profile. What the law or the Terms make us keep stays out of sight until its time is up.",
+    "notYou": "Didn’t ask for this? Reply to this email."
   }
 }

@@ -765,6 +765,19 @@ nightly purge-closed-accounts → purge_closed_accounts() → delete_account_dat
 /delete-account (DeleteAccountPage, JoinBand + JoinStepList, J19) → the steps, or /settings#delete-account when signed in
 ```
 
+**Delete now (S1-E13-16), behind the flag `delete_now`.** One way of deleting, called earlier:
+
+```
+DeleteAccountDialog (Settings, or the closing page) → DeleteConfirmStep → DeleteUsernameForm → "Delete now"
+  → useDeleteAccountNow → POST /api/delete-account-now with the person's own sign-in   server/delete-account-now.ts
+      → delete_my_account_now(): fresh log-in, not staff → start_immediate_deletion() → finish_account_deletion()
+      → one email from email.json "accountDeletedNow", to the address read just before; tried twice, never stored
+  → /account-deleted (AccountDeletedPage, J18c); the username lives only in the tab's memory (lib/justDeleted.ts)
+nightly purge_closed_accounts() → the same finish_account_deletion(), after the 14 days
+```
+
+An account the law or the Terms don't let us delete yet (`account_deletion_must_wait()`), or one too big for one request, is closed and locked at once and deleted by the nightly job; the answer is the same. `my_account_deletion_effects()` counts the classes, spaces and contest entries other people lose. Tests: `647`, `server/delete-account-now.test.ts`, `DeleteAccountDialog.test.tsx`, `e2e/delete-my-account.spec.ts`.
+
 ### Accounts nobody uses (INACTIVE-1, INACTIVE-2)
 
 ```

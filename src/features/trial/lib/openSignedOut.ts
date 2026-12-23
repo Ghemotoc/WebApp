@@ -43,6 +43,8 @@ const openPathPrefixes = [
   '/data-request/parent',
   // A banned person downloads a copy of the data from the link in our email (S1-E13-10).
   '/account-copy',
+  // Delete now ends signed out, on Account deleted (S1-E13-16).
+  '/account-deleted',
   '/teacher-check/confirm',
   '/verify',
   // Read: Discover, its See all lists, and a story's page and chapters (the preview only).
