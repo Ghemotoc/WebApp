@@ -116,7 +116,9 @@ export type ModerationFailure =
   | 'not_built'
   | 'unreachable'
   /** Only from "Sexual image of a minor" (api/abuseImage.ts, S1-E10-18): press it again. */
-  | 'hidden_not_recorded';
+  | 'hidden_not_recorded'
+  /** Only from its "Try again" (S1-E10-27): the file is still there. */
+  | 'file_not_deleted';
 
 /** The error a refused call throws. */
 export class ModerationError extends Error {

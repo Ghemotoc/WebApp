@@ -190,7 +190,8 @@
     "refused": "The database refused: the note may be empty, the case already decided, or the story already restricted, hidden or removed.",
     "unreachable": "Couldn’t reach our server. Try again.",
     "not_built": "This isn’t built yet.",
-    "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again."
+    "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again.",
+    "file_not_deleted": "The file is still there. Keep this page open, wait a few minutes, then try again. If it is still there after that, tell an owner today."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",
@@ -651,7 +652,9 @@
     "confirm": "Hide, record and delete",
     "tryAgain": "Try again",
     "done": "The picture is gone, the record is saved and the account is closed. Safeguarding staff now report it to the police.",
-    "doneStaff": "The picture is gone and the record is saved. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police."
+    "doneStaff": "The picture is gone and the record is saved. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police.",
+    "fileKept": "The picture is hidden, the record is saved and the account is closed, but the file is not deleted yet. Press “Try again” to delete the file. Keep this page open until the file is gone. Safeguarding staff now report it to the police.",
+    "fileKeptStaff": "The picture is hidden and the record is saved, but the file is not deleted yet. Press “Try again” to delete the file. Keep this page open until the file is gone. This is a staff account, so it is still open: an owner removes its role on Staff › Roles, then safeguarding staff close it on the case page. Safeguarding staff now report the picture to the police."
   },
   "policeReport": {
     "heading": "Report to the police today",
