@@ -78,6 +78,14 @@ const lineFormatFields = new Set([
   'ingredients',
   'recipe_steps',
   'parts',
+  // S1-E11-97 (lib/planSample.ts).
+  'cast_lines',
+  'sheet_lines',
+  'world_names',
+  'world_rules',
+  'act_chapters',
+  'idea_lines',
+  'shared_cast',
 ]);
 
 /** What the column needs. */

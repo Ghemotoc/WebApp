@@ -59,6 +59,9 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/tools/TryRecipeBlock.tsx`, `CookViewBlock.tsx`, `GuideCardBlock.tsx`, `SplitBand.tsx`
   and `lib/recipeSample.ts`: the Cookbooks page, with the recipe reader's own parts in two lazy
   chunks (S1-E11-99).
+- `components/tools/TryAtlasBlock.tsx`, `PlanShareBlock.tsx`, `PictureCardPlanNotes.tsx`, `plan/` and
+  `lib/planSample.ts`: the Story Atlas page, with the planner's own map, faces and chapter cards in
+  one lazy chunk (S1-E11-97).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

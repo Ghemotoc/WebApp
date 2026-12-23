@@ -105,7 +105,7 @@ test.describe('the Write page', () => {
     );
     await expect(main.getByRole('link', { name: 'See the Story Atlas' })).toHaveAttribute(
       'href',
-      '/help/how-to-story-atlas',
+      '/c/story-atlas',
     );
     await expect(main.getByRole('link', { name: 'Read the writing guides' })).toHaveAttribute(
       'href',

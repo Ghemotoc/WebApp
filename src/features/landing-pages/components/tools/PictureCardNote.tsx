@@ -3,7 +3,7 @@
  * (S1-E11-92; S1-E11-93 made it a file of its own and added the cover, the message, the devices
  * and the byline). Every word in it comes from the card's line in the CMS.
  * Who shows it: PictureCardsBlock. What it calls: DrawnCover (the site's own story cover),
- * DeviceIcon and ActionIcon.
+ * DeviceIcon and ActionIcon; the Story Atlas page's notes are in PictureCardPlanNotes (S1-E11-97).
  */
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -11,16 +11,11 @@ import { DeviceIcon, type DeviceName } from '@/components/icons/DeviceIcon';
 
 import type { PictureCard } from '../../lib/pictureCardLines';
 
-/** The note's own box. */
-const noteClass = 'm-0 rounded-card bg-paper p-4 type-label text-ink-heading';
+import { noteClass, type NoteProps } from './pictureCardNoteStyles';
+import { LinkNote, SearchNote, SeriesNote } from './PictureCardPlanNotes';
 
 /** The devices in the order a card's items name them. */
 const devices: readonly DeviceName[] = ['phone', 'tablet', 'laptop'];
-
-/** What each note needs: the card's items. */
-interface NoteProps {
-  items: readonly string[];
-}
 
 /** A stage direction, in italics as the reader draws it. */
 function DirectionNote({ items }: NoteProps) {
@@ -101,7 +96,8 @@ function ChecksNote({ items }: NoteProps) {
     <ul className={`${noteClass} flex list-none flex-col gap-3 wrap-anywhere`}>
       {items.map((item, place) => (
         <li key={`${String(place)}-${item}`} className="flex items-start gap-3 font-semibold">
-          <span className="shrink-0 text-link">
+          {/* text-accent, not text-link: on a tinted card links take the ink colour. */}
+          <span className="shrink-0 text-accent">
             <ActionIcon name="check" size={20} aria-hidden="true" />
           </span>
           {item}
@@ -119,6 +115,9 @@ const notes = {
   message: MessageNote,
   devices: DevicesNote,
   byline: BylineNote,
+  link: LinkNote,
+  search: SearchNote,
+  series: SeriesNote,
 };
 
 /**

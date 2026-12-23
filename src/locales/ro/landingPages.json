@@ -49,7 +49,9 @@
     "atlas_map": "Harta din Atlasul poveștii",
     "try_recipe": "Încearcă o rețetă",
     "cook_view": "Modul de gătit",
-    "guide_card": "Card de ghid"
+    "guide_card": "Card de ghid",
+    "try_atlas": "Încearcă Atlasul poveștii",
+    "plan_share": "Un plan arătat cititorilor"
   },
   "languages": {
     "ro": "Română",
@@ -234,7 +236,19 @@
       "serves": "Porții",
       "ingredients": "Ingrediente",
       "recipe_steps": "Pași",
-      "parts": "De ce e nevoie în ghid"
+      "parts": "De ce e nevoie în ghid",
+      "cast_lines": "Personaje: lista",
+      "sheet_role": "Personajul deschis: rândul de sub nume",
+      "sheet_lines": "Personajul deschis: pagina",
+      "world_names": "Lumea poveștii: intrări",
+      "entry_text": "Lumea poveștii: textul intrării deschise",
+      "rules_label": "Lumea poveștii: numele regulilor",
+      "world_rules": "Lumea poveștii: reguli",
+      "act_chapters": "Firul poveștii: capitole",
+      "idea_lines": "Idei: notițe",
+      "reached_label": "Cuvintele de deasupra butoanelor cu capitole",
+      "story_name": "Numele poveștii",
+      "shared_cast": "Personaje arătate"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -376,7 +390,7 @@
       "stops": "O oprire pe rând: „pictogramă | când | titlu | text”; adaugă „| now” după oprirea de azi. 2 până la 10 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, checks (o listă cu bife), pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
+      "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, checks (o listă cu bife), link (o propoziție cu [[un nume]], apoi cum a fost scrisă), search (ce s-a scris, apoi fiecare rezultat ; unde se află), series (până la trei titluri de cărți), pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
       "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze.",
       "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și trei rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi.",
       "areas": "Câte o parte pe rând: „Nume | număr”. Între 2 și 8 rânduri, același număr în ambele limbi. Pagina o arată deschisă pe a doua.",
@@ -384,7 +398,14 @@
       "ties": "Câte o relație pe rând: „Nume | fel | Nume”, cu nume din Personaje. Feluri: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed sau custom, cu propriile cuvinte la final: „Nume | custom | Nume | cuvinte”. Între 1 și 20 de rânduri, același număr în ambele limbi.",
       "ingredients": "Câte un ingredient pe rând: „cantitate | unitate | ingredient”. Lasă unitatea goală la bucăți întregi: „2 | | cepe”. Între 1 și 20 de rânduri, același număr în ambele limbi.",
       "recipe_steps": "Câte un pas pe rând: „cuvinte | minute | start”. Minutele adaugă un cronometru, iar start marchează pasul cu care se deschide modul de gătit; ambele pot lipsi. Între 2 și 12 rânduri, același număr în ambele limbi.",
-      "parts": "Câte o parte pe rând: „Nume | cuvinte”. Între 1 și 6 rânduri, același număr în ambele limbi."
+      "parts": "Câte o parte pe rând: „Nume | cuvinte”. Între 1 și 6 rânduri, același număr în ambele limbi.",
+      "cast_lines": "Câte un personaj pe rând: „Nume | cine e”. Primul e deschis. De la 1 la 8 rânduri, la fel de multe în ambele limbi.",
+      "sheet_lines": "Câte o parte pe rând: „parte | cuvinte”. Părți: appearance, voice, personality, wants, needs, fear_or_wound, secrets, backstory. De la 1 la 8 rânduri.",
+      "world_names": "Câte o intrare pe rând. Prima e deschisă. De la 1 la 10 rânduri, la fel de multe în ambele limbi.",
+      "world_rules": "Câte o regulă pe rând. De la 1 la 6 rânduri, la fel de multe în ambele limbi.",
+      "act_chapters": "Câte un capitol pe rând: „Act | numărul capitolului | titlu | cine îl povestește | număr de cuvinte | published sau draft”. De la 1 la 12 rânduri.",
+      "idea_lines": "Câte o notiță pe rând: „fel | despre ce e | cuvinte”; adaugă „| done” ca să fie bifată. Feluri: question, idea, todo, decision. De la 1 la 8 rânduri.",
+      "shared_cast": "Câte un personaj pe rând: „Nume | cine e | capitol”, capitolul din care îl vede cititorul (1 e începutul). Din capitole se fac butoanele. De la 2 la 8 rânduri."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -487,7 +508,9 @@
     "atlas_map": "O poveste de probă în Atlasul poveștii: părțile lui și harta relațiilor, care funcționează.",
     "try_recipe": "O rețetă ale cărei cantități urmează porțiile alese de vizitator.",
     "cook_view": "O rețetă pas cu pas, cu cronometrele ei.",
-    "guide_card": "Numele unui ghid, cu materiale, unelte și note de siguranță."
+    "guide_card": "Numele unui ghid, cu materiale, unelte și note de siguranță.",
+    "try_atlas": "Cele cinci părți ale Atlasului poveștii, cu o poveste inventată, deschise pe rând.",
+    "plan_share": "Alegi până unde a ajuns un cititor și vezi ce personaje îi apar."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -666,5 +689,10 @@
     "waysLabel": "Moduri de a ajuta",
     "sources": "Surse"
   },
-  "atlasAreas": "Părțile Atlasului poveștii"
+  "atlasAreas": "Părțile Atlasului poveștii",
+  "planShare": {
+    "chapter": "Capitolul {{number}}",
+    "fromStart": "De la început",
+    "fromChapter": "Din capitolul {{number}}"
+  }
 }

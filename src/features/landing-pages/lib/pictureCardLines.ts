@@ -11,8 +11,11 @@
  *   message    a notification: the first item in bold, the next under it (S1-E11-93)
  *   devices    the items beside a phone, a tablet and a laptop (S1-E11-93)
  *   byline     the first item small, the second large under it (S1-E11-93)
+ *   link       a sentence with [[a name]] in it, then how it was typed (S1-E11-97)
+ *   search     what was typed, then each result and where it is (S1-E11-97)
+ *   series     up to three covers, the items as their titles (S1-E11-97)
  * landing_tool_problems() checks the same format before publishing.
- * Who calls it: PictureCardsBlock. What it calls: planLines(), so every block reads lines the same way.
+ * Who calls it: PictureCardsBlock and PictureCardPlanNotes. What it calls: planLines(), so every block reads lines the same way.
  */
 import { landingTints, type LandingTint } from '../../../schemas/landingPages';
 
@@ -28,6 +31,9 @@ export const pictureCardKinds = [
   'message',
   'devices',
   'byline',
+  'link',
+  'search',
+  'series',
 ] as const;
 export type PictureCardKind = (typeof pictureCardKinds)[number];
 
@@ -68,4 +74,24 @@ export function parsePictureCards(words: string): PictureCard[] {
     });
   }
   return cards;
+}
+
+/** A piece of a sentence: plain words, or the name between [[ and ]]. */
+export interface NamePiece {
+  words: string;
+  isName: boolean;
+}
+
+/**
+ * Splits a sentence at its [[names]], as the planner does with a note's links.
+ *
+ * @param sentence - "Is [[Mara Rus]] ever wrong?"
+ * @returns the pieces in order, the brackets gone
+ */
+export function splitNameMarks(sentence: string): NamePiece[] {
+  // The split keeps what stands between the brackets at every second place.
+  return sentence
+    .split(/\[\[(.+?)\]\]/)
+    .map((words, place) => ({ words, isName: place % 2 === 1 }))
+    .filter((piece) => piece.words !== '');
 }

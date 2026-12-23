@@ -8,11 +8,19 @@
  * doesn't show as text on its own: picture descriptions, the drawings' words (showcase_*) and
  * button labels. Nothing here is hidden text: the app draws the same words when it starts.
  * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks, parseAtlasPeople,
- * the recipe blocks' readers and plainWordsOf, so the lines are read exactly as the page reads them.
+ * the recipe blocks' and the sample plan's readers and plainWordsOf, so the lines are read exactly as the page reads them.
  */
 import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
 import { parseMoreLinks } from '../src/features/landing-pages/lib/moreLinkLines.ts';
 import { parsePictureCards } from '../src/features/landing-pages/lib/pictureCardLines.ts';
+import { planLines } from '../src/features/landing-pages/lib/planBlocks.ts';
+import {
+  parsePlanActs,
+  parsePlanIdeas,
+  parsePlanPeople,
+  parsePlanSheet,
+  parseSharedPeople,
+} from '../src/features/landing-pages/lib/planSample.ts';
 import {
   parseGuideParts,
   parseSampleIngredients,
@@ -84,6 +92,44 @@ function recipeParts(words: StoredWords): LandingTextPart[] {
 }
 
 /**
+ * A name and what goes with it, in one line.
+ *
+ * @param name - the first words
+ * @param words - what goes with them
+ * @returns one paragraph
+ */
+function namedPart(name: string, words: string): LandingTextPart[] {
+  return part('p', `${name}: ${words}`);
+}
+
+/**
+ * The words of the Story Atlas page's own blocks (S1-E11-97), the parts behind closed tabs
+ * included, in the order of the tabs.
+ *
+ * @param words - the block's words
+ * @returns the cast and the open character, the world, the chapters, the notes and who is shared
+ */
+function planParts(words: StoredWords): LandingTextPart[] {
+  const acts = parsePlanActs(textOf(words.act_chapters));
+  const people = [
+    ...parsePlanPeople(textOf(words.cast_lines)),
+    ...parseSharedPeople(textOf(words.shared_cast)),
+  ];
+  return [
+    ...people.flatMap((person) => namedPart(person.name, person.words)),
+    ...parsePlanSheet(textOf(words.sheet_lines)).flatMap((line) => part('p', line.words)),
+    ...part('p', planLines(textOf(words.world_names)).join(', ')),
+    ...part('p', words.entry_text),
+    ...planLines(textOf(words.world_rules)).flatMap((rule) => part('p', rule)),
+    ...acts.flatMap((act) => [
+      ...part('h3', act.name),
+      ...part('p', act.chapters.map((chapter) => chapter.title).join(', ')),
+    ]),
+    ...parsePlanIdeas(textOf(words.idea_lines)).flatMap((idea) => part('p', idea.words)),
+  ];
+}
+
+/**
  * The text of one block in one language.
  *
  * @param words - the block's words
@@ -125,6 +171,8 @@ function blockParts(words: StoredWords): LandingTextPart[] {
       .flatMap((line) => part('p', line)),
     // Step 7: a sample recipe and a guide's card.
     ...recipeParts(words),
+    // Step 8: the sample plan and what a reader sees of it.
+    ...planParts(words),
   ];
 }
 

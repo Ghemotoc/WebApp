@@ -1,7 +1,7 @@
 /**
  * SplitBand: a tinted band with its words on one side and something to see or use on the other
  * (S1-E11-99; the drawings of 23 Dec 2026 share the shape). One under the other below 1024 px.
- * Who shows it: CookViewBlock and GuideCardBlock. What it calls: tintClassOf.
+ * Who shows it: CookViewBlock, GuideCardBlock and PlanShareBlock. What it calls: tintClassOf.
  */
 import { useId, type ReactNode } from 'react';
 
@@ -14,16 +14,20 @@ import { tintClassOf } from '../../lib/tints';
  * Renders the band.
  *
  * @param props.block - the block, for its heading, words and tint
+ * @param props.underWords - what stands under the words, such as buttons that change the other
+ *   side (S1-E11-97), or nothing
  * @param props.children - the other side
  * @returns the section, named by its heading
  */
 export function SplitBand({
   block,
   language,
+  underWords,
   children,
 }: {
   block: LandingBlock;
   language: LandingLanguage;
+  underWords?: ReactNode;
   children: ReactNode;
 }) {
   const headingId = useId();
@@ -41,6 +45,7 @@ export function SplitBand({
           {wordsOf(block, language, 'heading')}
         </h2>
         {body !== '' && <p className="m-0 type-lead text-ink">{body}</p>}
+        {underWords}
       </div>
       {children}
     </section>

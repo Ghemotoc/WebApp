@@ -16,6 +16,8 @@ import { GuideCardBlock } from './GuideCardBlock';
 import { MoreLinksBlock } from './MoreLinksBlock';
 import { PictureCardsBlock } from './PictureCardsBlock';
 import { RenameCastBlock } from './RenameCastBlock';
+import { PlanShareBlock } from './PlanShareBlock';
+import { TryAtlasBlock } from './TryAtlasBlock';
 import { TryEditorTool } from './TryEditorTool';
 import { TryPlayBlock } from './TryPlayBlock';
 import { TryRecipeBlock } from './TryRecipeBlock';
@@ -38,6 +40,8 @@ const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>
   try_recipe: TryRecipeBlock,
   cook_view: CookViewBlock,
   guide_card: GuideCardBlock,
+  try_atlas: TryAtlasBlock,
+  plan_share: PlanShareBlock,
   // Only inside a product page's hero (S1-E11-93); anywhere else it is TryEditorBlock.
   try_editor: TryEditorTool,
 };

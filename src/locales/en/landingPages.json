@@ -49,7 +49,9 @@
     "atlas_map": "Story Atlas map",
     "try_recipe": "Try a recipe",
     "cook_view": "Cook view",
-    "guide_card": "How-to guide card"
+    "guide_card": "How-to guide card",
+    "try_atlas": "Try the Story Atlas",
+    "plan_share": "A shared plan"
   },
   "languages": {
     "ro": "Română",
@@ -234,7 +236,19 @@
       "serves": "Serves",
       "ingredients": "Ingredients",
       "recipe_steps": "Steps",
-      "parts": "What the guide needs"
+      "parts": "What the guide needs",
+      "cast_lines": "Characters: the list",
+      "sheet_role": "Open character: line under the name",
+      "sheet_lines": "Open character: the page",
+      "world_names": "Story world: entries",
+      "entry_text": "Story world: the open entry’s text",
+      "rules_label": "Story world: name of the rules",
+      "world_rules": "Story world: rules",
+      "act_chapters": "Storyline: chapters",
+      "idea_lines": "Ideas: notes",
+      "reached_label": "Words above the chapter buttons",
+      "story_name": "Story’s name",
+      "shared_cast": "Shared characters"
     },
     "problems": {
       "empty": "fill this in",
@@ -376,7 +390,7 @@
       "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with ticks), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
+      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with ticks), link (a sentence with [[a name]], then how it was typed), search (what was typed, then each result ; where it is), series (up to three book titles), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
       "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
       "links": "One link a line: “Name | words | /address”. One to three lines, one of our own pages each, the same number in both languages.",
       "areas": "One area a line: “Name | number”. 2 to 8 lines, the same number in both languages. The page shows the second one open.",
@@ -384,7 +398,14 @@
       "ties": "One relationship a line: “Name | kind | Name”, with names from Characters. Kinds: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed, or custom with your own words at the end: “Name | custom | Name | words”. 1 to 20 lines, the same number in both languages.",
       "ingredients": "One ingredient a line: “amount | unit | ingredient”. Leave the unit empty for whole things: “2 | | onions”. 1 to 20 lines, the same number in both languages.",
       "recipe_steps": "One step a line: “words | minutes | start”. Minutes add a timer, and start marks the step the cook view opens with; both can be left out. 2 to 12 lines, the same number in both languages.",
-      "parts": "One part a line: “Name | words”. 1 to 6 lines, the same number in both languages."
+      "parts": "One part a line: “Name | words”. 1 to 6 lines, the same number in both languages.",
+      "cast_lines": "One character a line: “Name | who they are”. The first one is open. 1 to 8 lines, the same number in both languages.",
+      "sheet_lines": "One part a line: “part | words”. Parts: appearance, voice, personality, wants, needs, fear_or_wound, secrets, backstory. 1 to 8 lines.",
+      "world_names": "One entry a line. The first one is open. 1 to 10 lines, the same number in both languages.",
+      "world_rules": "One rule a line. 1 to 6 lines, the same number in both languages.",
+      "act_chapters": "One chapter a line: “Act | chapter number | title | who tells it | word count | published or draft”. 1 to 12 lines.",
+      "idea_lines": "One note a line: “kind | what it is about | words”; add “| done” to tick it. Kinds: question, idea, todo, decision. 1 to 8 lines.",
+      "shared_cast": "One character a line: “Name | who they are | chapter”, the chapter a reader sees them from (1 is the start). The chapters make the buttons. 2 to 8 lines."
     },
     "showcase": {
       "none": "No picture",
@@ -487,7 +508,9 @@
     "atlas_map": "A sample story in the Story Atlas: its areas and the working relationship map.",
     "try_recipe": "A recipe whose amounts follow the servings a visitor picks.",
     "cook_view": "A recipe one step at a time, with its timers.",
-    "guide_card": "A how-to guide’s name with its materials, tools and safety notes."
+    "guide_card": "A how-to guide’s name with its materials, tools and safety notes.",
+    "try_atlas": "The Story Atlas’s five parts with a sample story, open one at a time.",
+    "plan_share": "Pick how far a reader got and see which characters show."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -666,5 +689,10 @@
     "waysLabel": "Ways to help",
     "sources": "Sources"
   },
-  "atlasAreas": "Parts of the Story Atlas"
+  "atlasAreas": "Parts of the Story Atlas",
+  "planShare": {
+    "chapter": "Chapter {{number}}",
+    "fromStart": "From the start",
+    "fromChapter": "From chapter {{number}}"
+  }
 }

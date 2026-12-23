@@ -64,7 +64,7 @@ test.describe('the menu, the footer and More to try', () => {
     );
     await expect(footer.getByRole('link', { name: 'Atlasul poveștii' })).toHaveAttribute(
       'href',
-      '/ro/help/how-to-story-atlas',
+      '/ro/c/story-atlas',
     );
   });
 

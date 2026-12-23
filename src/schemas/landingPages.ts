@@ -84,6 +84,10 @@ export const landingBlockKinds = [
   'try_recipe',
   'cook_view',
   'guide_card',
+  // S1-E11-97 (Story Atlas): the planner's five parts with a sample story, and what a reader sees
+  // of a shared plan.
+  'try_atlas',
+  'plan_share',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -110,6 +114,8 @@ export const landingBlockFamilies = [
       'atlas_map',
       'try_recipe',
       'cook_view',
+      'try_atlas',
+      'plan_share',
     ],
   },
   {
@@ -206,7 +212,11 @@ export const landingFieldRules: Record<
     { field: 'body', longest: 1000, isRequired: false },
     { field: 'link_label', longest: 80, isRequired: true },
   ],
-  questions: [{ field: 'heading', longest: 80, isRequired: true }],
+  questions: [
+    { field: 'heading', longest: 80, isRequired: true },
+    // S1-E11-97: a line under the contact address, such as a link to a Help page.
+    { field: 'note', longest: 200, isRequired: false },
+  ],
   featured: [
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'intro', longest: 300, isRequired: false },
@@ -409,6 +419,31 @@ export const landingFieldRules: Record<
     { field: 'title', longest: 80, isRequired: true },
     { field: 'parts', longest: 600, isRequired: true },
   ],
+  // S1-E11-97: the line formats are in lib/planSample.ts, lib/atlasSample.ts and
+  // landing_tool_problems().
+  try_atlas: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'areas', longest: 400, isRequired: true },
+    { field: 'cast_lines', longest: 800, isRequired: true },
+    { field: 'sheet_role', longest: 80, isRequired: true },
+    { field: 'sheet_lines', longest: 1200, isRequired: true },
+    { field: 'people', longest: 1200, isRequired: true },
+    { field: 'ties', longest: 1600, isRequired: true },
+    { field: 'world_names', longest: 600, isRequired: true },
+    { field: 'entry_text', longest: 800, isRequired: true },
+    { field: 'rules_label', longest: 60, isRequired: true },
+    { field: 'world_rules', longest: 600, isRequired: true },
+    { field: 'act_chapters', longest: 1600, isRequired: true },
+    { field: 'idea_lines', longest: 1200, isRequired: true },
+  ],
+  plan_share: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'reached_label', longest: 60, isRequired: true },
+    { field: 'title', longest: 80, isRequired: true },
+    { field: 'story_name', longest: 80, isRequired: true },
+    { field: 'shared_cast', longest: 800, isRequired: true },
+  ],
 };
 
 /**
@@ -444,6 +479,8 @@ export const landingTintKinds: readonly LandingBlockKind[] = [
   // S1-E11-99.
   'cook_view',
   'guide_card',
+  // S1-E11-97.
+  'plan_share',
 ];
 
 /**
@@ -530,6 +567,14 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   ingredients: { fewest: 1, most: 20 },
   recipe_steps: { fewest: 2, most: 12 },
   parts: { fewest: 1, most: 6 },
+  // S1-E11-97 (landing_tool_problems()).
+  cast_lines: { fewest: 1, most: 8 },
+  sheet_lines: { fewest: 1, most: 8 },
+  world_names: { fewest: 1, most: 10 },
+  world_rules: { fewest: 1, most: 6 },
+  act_chapters: { fewest: 1, most: 12 },
+  idea_lines: { fewest: 1, most: 8 },
+  shared_cast: { fewest: 2, most: 8 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 
