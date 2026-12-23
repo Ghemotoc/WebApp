@@ -1139,6 +1139,33 @@
         "writers": "Writers who published"
       },
       "countriesHeading": "Members, by country"
+    },
+    "posting": {
+      "heading": "How regularly members post",
+      "intro": "A piece is a chapter, poem or essay in a public work, counted on the day it first came out. Staff, test and banned accounts don’t count. Counted once a night.",
+      "measures": {
+        "regular": "Regular posters",
+        "weekly": "Members who posted this week",
+        "newcomers": "New members who publish",
+        "secondPiece": "Second piece",
+        "firstAnswered": "First pieces answered"
+      },
+      "details": {
+        "regular": "Members who published in at least 3 of the last 4 weeks",
+        "weekly": "Members who published in the last 7 days",
+        "newcomers": "Joined 15 to 42 days ago and published within 14 days",
+        "secondPiece": "First piece came out 15 to 42 days ago and another followed within 14 days",
+        "firstAnswered": "First piece came out 2 to 29 days ago and another member commented within 24 hours"
+      },
+      "outOf": "{{part}} of {{whole}}",
+      "noNumberYet": "No number yet",
+      "tableCaption": "Posting week by week in numbers"
+    },
+    "firstPieces": {
+      "heading": "First pieces waiting for a comment",
+      "intro": "First pieces from the last 14 days that no other member has commented on, longest wait first. Staff accounts can’t comment, so answer from a member account.",
+      "empty": "Every first piece has a comment.",
+      "shortened": "The {{shown}} longest waits of {{total}}."
     }
   },
   "classics": {

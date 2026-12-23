@@ -3,7 +3,8 @@
  * S1-E15-02 and S1-E11-04; board AdminMetrics, screen 8.7; architecture 1.8.3: Metrics is View for
  * owner and admin, queue numbers only for moderators).
  *
- * What it shows: first the growth graphs (GROWTH-STATS-1); then writers who published, signed-up
+ * What it shows: first the growth graphs (GROWTH-STATS-1) and how regularly members post
+ * (S1-E15-07); then writers who published, signed-up
  * readers and the return rate (labelled an approximation, decided 17 Oct 2026, 12:34), each with
  * its target; members and writers by country. The names in the code still say "March", the test
  * these numbers were first made for; the words on the page don't. Totals counted once a night; nothing here lists people. Then, from S1-E11-04:
@@ -29,10 +30,12 @@ import { useMarchNumbers } from '../../hooks/useMarchNumbers';
 import { AnalyticsCards } from './AnalyticsCards';
 import { ComplianceLogSection } from './ComplianceLogSection';
 import { CountryLists } from './CountryLists';
+import { FirstPiecesSection } from './FirstPiecesSection';
 import { GrowthSection } from './GrowthSection';
 import { InvestorNumbersSection } from './InvestorNumbersSection';
 import { MarchTargetCard } from './MarchTargetCard';
 import { MetricsOverviewSections } from './MetricsOverviewSections';
+import { PostingSection } from './PostingSection';
 
 /**
  * The three numbers with their targets.
@@ -103,6 +106,8 @@ function MarchNumbersBody() {
             })}
       </p>
       <GrowthSection />
+      <PostingSection />
+      <FirstPiecesSection />
       <MarchTargets numbers={numbers} />
       <CountryLists writersByMarket={numbers.writersByMarket} />
       <InvestorNumbersSection />

@@ -93,9 +93,12 @@ export function headlineOf(points: GrowthPoint[], measure: GrowthMeasure): Growt
   return { value: counted.at(-1) ?? null, gained: null };
 }
 
+/** The day, week or month a mark stands for; the posting numbers' weeks have one too (S1-E15-07). */
+export type PlotPoint = Pick<GrowthPoint, 'startsOn'>;
+
 /** One mark on the drawing, and the point it stands for. */
 export interface PlacedMark {
-  point: GrowthPoint;
+  point: PlotPoint;
   value: number;
   x: number;
   y: number;
@@ -151,7 +154,7 @@ export function growthX(index: number, count: number, mark: GrowthMark): number 
  * @returns the marks, oldest first
  */
 export function placeMarks(
-  points: GrowthPoint[],
+  points: PlotPoint[],
   values: (number | null)[],
   mark: GrowthMark,
   top: number,

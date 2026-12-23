@@ -7,6 +7,10 @@
  *   labelled an approximation, and members and writers by country (criteria 1 and 2);
  * - growth over time comes first: six graphs, the range, total or new, a number on the arrow keys
  *   and the same numbers as a table (GROWTH-STATS-1);
+ * - how regularly members post comes next: five numbers with their weeks, a share with both its
+ *   numbers, "No number yet" for a share of nobody, and a table (S1-E15-07);
+ * - a first piece without a comment is listed with a link to it, and gone once another member has
+ *   commented (S1-E15-08);
  * - a moderator is told the numbers are for the owner and admins and pointed to the queue, and a
  *   member is refused (architecture 1.8.3); the database refuses both (pgTAP 156);
  * - the page passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
@@ -96,6 +100,83 @@ test.describe('staff metrics (S1-E15-02)', () => {
     } finally {
       runSql(`update auth.users set raw_app_meta_data = raw_app_meta_data || '{"seed_persona": true}'
         where id = '${adultWriterId}';`);
+    }
+  });
+
+  test('the owner sees how regularly members post, week by week', async ({ browser }) => {
+    // Two nights a week apart, as the nightly job stores them: 6 of 24, then nobody to answer yet.
+    runSql(`insert into public.daily_metrics (metric_date, metric, value)
+      select nights.on_day, counts.metric, counts.value
+      from (values ((now() at time zone 'Europe/Bucharest')::date - 1),
+                   ((now() at time zone 'Europe/Bucharest')::date - 8)) as nights (on_day),
+        (values ('regular_posters', 4), ('weekly_posters', 9), ('newcomers', 24),
+                ('newcomers_published', 6), ('first_pieces', 3), ('second_pieces', 0),
+                ('first_pieces_due', 0), ('first_pieces_answered', 0)) as counts (metric, value)
+      on conflict (metric_date, metric, market) do update set value = excluded.value;`);
+    try {
+      const page = await openAs(browser, 'owner', '/staff/metrics');
+      const posting = page.getByRole('region', { name: 'How regularly members post' });
+      await expect(posting.getByRole('heading', { level: 3 })).toHaveText([
+        'Regular posters',
+        'Members who posted this week',
+        'New members who publish',
+        'Second piece',
+        'First pieces answered',
+      ]);
+      const newcomers = posting.getByRole('region', { name: 'New members who publish' });
+      await expect(newcomers.getByText('25%').first()).toBeVisible();
+      await expect(newcomers.getByText('6 of 24')).toBeVisible();
+      await newcomers.getByRole('img').press('End');
+      await expect(newcomers.locator('b')).toHaveText('25%');
+      // Nobody of three is 0%; nobody of nobody has no number yet and no graph.
+      const secondPiece = posting.getByRole('region', { name: 'Second piece' });
+      await expect(secondPiece.getByText('0 of 3')).toBeVisible();
+      const answered = posting.getByRole('region', { name: 'First pieces answered' });
+      await expect(answered.getByText('No number yet')).toBeVisible();
+      await expect(answered.getByRole('img')).toHaveCount(0);
+      // The same weeks as a table.
+      await posting.getByRole('radio', { name: 'Table' }).check();
+      await expect(posting.getByRole('cell', { name: '25% (6 of 24)' })).toHaveCount(2);
+      await expect(posting.getByRole('img')).toHaveCount(0);
+    } finally {
+      runSql(`delete from public.daily_metrics
+        where metric_date = (now() at time zone 'Europe/Bucharest')::date - 8;
+        select public.run_daily_metrics();`);
+    }
+  });
+
+  test('a first piece waits on the list until another member comments', async ({ browser }) => {
+    // A real member (the seed's test accounts don't count) with one chapter from two days ago.
+    const isolated = `(select id from public.profiles where handle = 'teen_17')`;
+    runSql(`update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona'
+        where id in (${isolated}, '${adultWriterId}');
+      insert into public.stories (user_id, slug, title, blurb, category_id, language_code, rating,
+        visibility, first_published_at)
+      select ${isolated}, 'first-piece-e2e', 'The first lighthouse', 'A blurb.', category_id, 'en',
+        'all_ages', 'public', now() - interval '2 days'
+      from public.stories where id = '00000000-0000-4000-9000-000000000001';
+      insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+        word_count, status, published_title, published_body, published_word_count, first_published_at)
+      select id, user_id, 'firste2e', 1, 'Fog', 'x', 1, 'published', 'Fog', 'Text.', 1,
+        now() - interval '2 days'
+      from public.stories where slug = 'first-piece-e2e';`);
+    try {
+      const page = await openAs(browser, 'owner', '/staff/metrics');
+      const waiting = page.getByRole('region', { name: 'First pieces waiting for a comment' });
+      const link = waiting.getByRole('link', { name: 'The first lighthouse · Fog' });
+      await expect(link).toHaveAttribute('href', '/s/first-piece-e2e/firste2e');
+      await expect(waiting.getByRole('listitem').filter({ hasText: 'Fog' })).toContainText(
+        '2 days ago',
+      );
+      runSql(`insert into public.comments (user_id, chapter_id, body)
+        select '${adultWriterId}', id, 'Loved this.' from public.chapters where code = 'firste2e';`);
+      await page.reload();
+      await expect(waiting.getByText('Every first piece has a comment.')).toBeVisible();
+      await expect(link).toHaveCount(0);
+    } finally {
+      runSql(`delete from public.stories where slug = 'first-piece-e2e';
+        update auth.users set raw_app_meta_data = raw_app_meta_data || '{"seed_persona": true}'
+        where id in (${isolated}, '${adultWriterId}');`);
     }
   });
 

@@ -74,6 +74,32 @@ As a reader, I want stories suggested from what I and other readers finished so 
   - Given an adult, when they join, then "Suggestions from my reading" is on; given anyone under 18, then it is off and they may turn it on themselves (13 to 15 without a parent).
 - **Legal and compliance:** the pairs are aggregates with the small-number rule; blocks, ratings and moderation apply through the same list rules as every shelf.
 
+##### S1-E15-07 Regular posters on Metrics (GROWTH-STATS-2)
+
+As the owner, I want to see how many writers post regularly so that I know if we get closer to 1,000.
+
+- **Priority:** Should · **Size:** S · **Depends on:** GROWTH-STATS-1
+- **Acceptance criteria:**
+  - Given Metrics, when the owner or an admin opens it, then it shows, week by week, regular posters (published in 3 of the last 4 weeks), members who posted this week, new members who published within 14 days of joining, second pieces within 14 days and first pieces another member commented on within 24 hours.
+  - Given several chapters in one week, when weeks are counted, then they are one week; given an edit, then it never counts.
+  - Given a share, when it shows, then its two numbers show beside it; given nobody to count, then it says "No number yet", never 0%.
+  - Given staff, classics and test accounts, when members are counted, then they are left out.
+  - Given a moderator, support or a member, when they ask for the numbers, then the database refuses.
+- **Legal and compliance:** totals only, from data already kept; saved for 3 years like the other daily numbers.
+
+##### S1-E15-08 First pieces waiting for a comment (FIRST-PIECES-1)
+
+As a community manager, I want a list of first pieces nobody has commented on so that no new writer is met with silence.
+
+- **Priority:** Should · **Size:** S · **Depends on:** S1-E15-07
+- **Acceptance criteria:**
+  - Given a first published piece without a comment, when the owner or an admin opens Metrics, then it is listed with its title, the writer's public name, how long ago it came out and a link, longest wait first.
+  - Given another member comments, when the list opens again, then the piece is gone; given only the writer commented, then it stays.
+  - Given a piece older than 14 days, a work only some people can open, comments off or paused, a hidden or removed piece or a closed account, then it isn't listed.
+  - Given nothing waits, then the list says every first piece has a comment.
+  - Given a moderator, support or a member, when they ask for the list, then the database refuses.
+- **Legal and compliance:** staff see only what is already public; no age, rating or email; nothing is stored.
+
 ##### S1-E15-QA Epic check: Analytics and the March test
 
 As the founder, I want every story in this epic tested together end to end so that the pieces work with each other, not just alone.
