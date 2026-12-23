@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.4, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.3, 23 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -21,7 +21,7 @@
 
 **Full text**
 
-ghemotoc is run by its founder, Robert Marian Stănescu, as a private person. If a company takes over later, we will tell you before it does. Our postal address is on the Contact page. We are the “controller” of your personal data. That means we decide how and why it is used, and we are responsible for looking after it.
+ghemotoc is run by its founder, Robert Marian Stănescu, as a private person. If a company takes over later, we will tell you before it does. Our postal address is on the Contact and company details page. We are the “controller” of your personal data. That means we decide how and why it is used, and we are responsible for looking after it.
 
 How to reach us about your data: [privacy email], or Contact us in Settings. You can write in Romanian or English.
 
@@ -55,6 +55,7 @@ What you give us:
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
 - What you do: likes, follows, your library and where you are in a story, and private downvotes (only our staff can see these). Reads are counted per day as totals, not as a list of who read what. There is one exception. In a class that uses points, we note which classmates’ chapters you opened, because you can give points only to a chapter you opened. Your teacher and classmates can’t see that note.
+- Your writing days: how many words you add to your chapters each day. We keep only the number, never the words themselves. No other member can see it.
 - When you contact us: support messages, reports you make, appeals and data requests.
 - Before you join, if you ask us to tell you when we open in your country: your email address, your country and the page’s language. We read the country from your connection.
 - Teacher badge, if you ask for one: your school email address or the proof you send. We delete the proof once we’ve checked it.
@@ -124,7 +125,7 @@ Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to p
 
 Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries there is no selfie. We use the date of birth you give. If we have good reason to think it is false, we ask you for proof of age (Terms, section 2).
 
-Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent, which we ask for before the selfie (GDPR art. 9(2)(a)). You can say no. You can then send us proof of age instead, and a person on our team checks it.
+Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent on Didit’s screen (GDPR art. 9(2)(a)).
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
@@ -148,7 +149,7 @@ Suggesting writers to other readers. We show your username or pen name, avatar a
 
 If you’re under your country’s age for consent, your parent or guardian must also say yes. This is separate from the consent for the account, and they can take it back at any time.
 
-Legal basis: for adults, our legitimate interest in helping readers find writers. You can turn it off at any time. For members under 18, your consent, because you turn it on yourself. Below your country’s age for consent, your parent’s or guardian’s consent too.
+Legal basis: your consent and, below your country’s age for consent, your parent’s or guardian’s.
 
 Keeping people safe. We read reports, moderate, warn, suspend, send statements of reasons and handle appeals. We also check pictures when they’re uploaded, while that check is on. Legal basis: our legal duties under EU platform law. It is also our legitimate interest in keeping ghemotoc safe, especially for young people.
 
@@ -156,13 +157,7 @@ Protecting someone in danger. If someone’s life or safety is at risk, we may s
 
 IP addresses for the police. If our staff confirm a suspected sexual image of a child, we keep the IP addresses we have for that account, so that the police can find who used them. Legal basis: our legitimate interest in protecting children.
 
-Accounts closed by a ban. We hide the account and everything in it from everyone except our staff. We keep it as evidence for 12 months, so that we can answer an appeal. We also keep a scrambled form of the email address, so that it can’t be used to join again while the ban lasts.
-
-When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share, and we tell you what we left out and why. If the law or a police case makes us wait, we send the copy later. If you never confirmed your email address, write to us from that address and we send you the link. The link works for up to 7 days. If it no longer works, ask us for a new one. Legal basis for the copy: our contract with you, the Terms.
-
-We delete your stories, comments, forum posts, messages and profile 12 months after the ban. We email you 30 days before. Section 5 names two cases where we delete them after 30 days. If you ask us to delete them sooner, we send you the copy first and delete them within one month of your request. After we delete them, we can’t bring them back, even if you win an appeal. We keep the ban, the case about it and the scrambled email address for longer. We also keep the records that section 5 lists with their own time limit. If the law makes us keep something longer, we keep only that.
-
-If we lift the ban, we delete the scrambled address and you can delete the account. You can object to what we keep. A person then looks at your reasons and answers you. Legal basis for what we keep: our legitimate interest in keeping banned people out and in showing why we closed the account.
+Accounts closed by a ban. We hide the account and everything in it from everyone except our staff. We keep it as evidence while the ban stands, even if you ask us to delete it. We also keep a scrambled form of the email address, so that it can’t be used to join again. If we lift the ban, we delete the scrambled address and you can delete the account. Legal basis: our legitimate interest in keeping banned people out and in showing why we closed the account.
 
 Orders from authorities. Acting on removal orders and other orders, and keeping removed content as the law requires. Legal basis: legal obligation.
 
@@ -198,15 +193,18 @@ Counting what works. We count these things as totals, without cookies and withou
 - published works, chapters and comments;
 - reads and finished chapters;
 - sign-ups, active members and returning readers;
+- writers who add words to their chapters, and how many words they add together;
 - minutes spent in the app and reading.
 
-For this we keep one date per member: the last day you used the app. Each new day replaces the old one, so we never have a list of days or pages. We delete the date 35 days after your last visit.
+To count active members, we keep one date per member: the last day you used the app. Each new day replaces the old one, so this date never becomes a list of days or pages. We delete the date 35 days after your last visit.
+
+To count writers and words, we use the writing days of every member. We keep only the totals, and the totals never show who wrote. We may show the totals of a month on our pages, but only when at least five members wrote that month.
 
 We also count how many members each country has. We may show that total on our pages, only for countries with five members or more. The total includes members of every age and never shows anyone’s name or age.
 
 Legal basis: our legitimate interest in knowing how ghemotoc is doing and showing it.
 
-Deleting accounts nobody uses. For this we keep a second date, apart from the one above: the last day you logged in or used the app. Each new day replaces the old one. We keep this date for as long as you have an account. While nobody uses an account, this is what happens:
+Deleting accounts nobody uses. We keep the last day you logged in or used the app, and each new day replaces the old one. While nobody uses an account, this is what happens:
 
 - we email a reminder once a year, and every 3 months in the fifth year;
 - after 5 years, we email you that the account closes in 30 days;
@@ -223,9 +221,11 @@ To get the stories back, open a new account with the same email address and conf
 
 We delete the archive after 5 years. We delete it earlier if the stories are brought back, if you ask us to, or if ghemotoc closes. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)). You can object at any time.
 
-Suggestions from reading. When you finish a story, it can count toward “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. The Read page also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
+Suggestions from reading. When you finish a story, it can count toward “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. Discover also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
 
 Your time zone and your reading days. We use your time zone for quiet hours, reminders, the times in your emails and your reading chart. We use it for nothing else. If we don’t know it, we use the main time zone of your country. If you ask us to count your reading days, with or without a streak, we also keep the minutes you read each day, your daily goal and the time of your reminder. No other member can see them. Legal basis: the contract with you. For the quiet hours that protect members under 18, it is our legitimate interest in letting them rest at night.
+
+Your writing days. We show you the days on which you wrote, and how far you are in your writing month. Legal basis: the contract with you.
 
 Writing right now. Your avatar can appear in the “writing right now” row on the home page if:
 
@@ -258,7 +258,7 @@ Automatic decisions. We never let a computer alone make a decision about you tha
 - The age check. Didit’s selfie estimate decides which age group you’re in. If the result is wrong, you can ask one of our staff to check your age. They may ask you for proof of age.
 - The picture check. A flagged picture is only held back. A moderator decides what happens to it.
 
-What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. Only “Because you read” makes suggestions for you from the stories you finished. “Stories like this” uses only totals without names. One switch stops both from using the stories you finish (see “Suggestions from reading”).
+What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. We don’t build a profile of you to decide what you see.
 
 ## 4. Who else sees it
 
@@ -284,7 +284,7 @@ Those companies keep and use what they read under their own rules. They can’t 
 
 Our staff. Only staff who need your data for their job can see it. We log it when they open something sensitive, such as your full email address, a reported message, a held picture or your proof of age. They read private messages only when the messages are part of a report or the law requires it. When a person checks your age, that staff member sees your date of birth and any proof of age you send. Nobody else on our team does.
 
-Companies that work for us. These companies handle data on our instructions, under a contract that protects it (a data processing agreement). Only Didit also uses some data for a purpose of its own, and its line below says which:
+Companies that work for us. These companies handle data only on our instructions, under a contract that protects it (a data processing agreement):
 
 - Didit (age check). Our contract is with Didit Identity, Inc., a company in the United States. The check itself runs in the EU (Ireland) and is stored there. Didit processes the selfie to check your age and keeps only what our contract with it allows. Didit also uses some data from the checks to prevent fraud, in a form that hides who you are. For that use, Didit is responsible, not us.
 - Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.
@@ -303,7 +303,7 @@ Schools. If you’re in a class space, the school receives the information the t
 
 Your parent or guardian. If you’re under your country’s age for consent, they receive the consent request and can ask for your data on your behalf.
 
-Authorities. We share data with authorities only when the law requires it, or when someone’s life or safety is at risk. They can be the police, prosecutors, courts, PTS (called Digitaliseringsmyndigheten from 1 January 2027), IMY or others.
+Authorities. We share data with authorities only when the law requires it, or when someone’s life or safety is at risk. They can be the police, prosecutors, courts, Post- och telestyrelsen (PTS), IMY or others.
 
 Advisers. Our lawyers and accountants, when they need it to advise us, under a duty of confidentiality.
 
@@ -335,13 +335,11 @@ We keep data only as long as we need it. Then our systems delete it automaticall
 Your account
 
 - Account and profile data: for as long as you have an account. When you delete your account, we switch it off right away and delete it for good after 14 days, unless you change your mind.
-- The content and the profile of an account closed by a ban: 12 months after the ban (30 days in the two cases below), or within one month if you ask us to delete them. While an appeal, a case or an authority’s order is open, we wait with the items it is about. If the ban is older than this version of the notice, the 12 months start on the day this version goes live.
-- The ban, the case about it and the scrambled email address: 3 years after the ban, or after we decide your appeal if that is later. If we confirmed a sexual image of a child, 5 years. If we closed the account only because you didn’t send proof of age, 12 months. Then we delete them.
+- An account closed by a ban, and the scrambled email address: while the ban stands.
 - The record that you accepted the Terms and this notice, with the version and the date: we keep it after your account is deleted, as proof. We delete it once nobody can bring a legal claim about it.
 - Your user ID is never given to anyone else, even after your account is deleted.
 - Sign-ups that never finish: if you don’t confirm your email, we remind you after 7 days. After 30 days we delete the account and everything in it.
-- In a country where the law asks for the age check, we delete the account and everything in it if no check passes within 14 days and you haven’t sent proof of age. If you have written something on ghemotoc, we email you first and wait at least 7 days after that email. In other countries, if we ask for proof of age because we think your date of birth is false and you don’t send it within 14 days, we close the account. We delete it, the ban and the scrambled email address after 12 months. We also delete the account and everything in it if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it right away.
-- For an account that we closed, we delete the content and the profile after 30 days in two cases. This is not about new accounts that wait for a parent’s or guardian’s answer: for them, the 14 days above apply. Either we have good reason to think that you’re below the age to join in your country, or a parent or guardian must agree and hasn’t. We send you the copy first.
+- In a country where the law asks for the age check, we delete the account and everything in it if no check passes within 14 days and you haven’t sent proof of age. If you have written something on ghemotoc, we email you first and wait at least 7 days after that email. In other countries, if we ask for proof of age because we think your date of birth is false, you can only read until we decide. We also delete the account and everything in it if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it right away.
 - The 14 days for the age check start when you join. They start again if you move to a country where the law asks for the check, or when we ask you for proof of age. If a parent or guardian is sending the proof, we wait until their link runs out.
 - If you’re below the age to join in your country, we don’t keep anything you typed.
 
@@ -372,7 +370,7 @@ Safety
 - Content under an open legal case: kept until the case ends.
 - Evidence kept for the police in a child safety case: as long as the police or a court need it for the case. We then delete it.
 - Notes our staff leave on your account: 3 years from when each note was written. We keep the record of what our staff did for the same time.
-- A suspected sexual image of a child: we delete the image itself at once and never keep it. We keep the evidence for 5 years. The evidence is the case, the account, and when the image was uploaded and found. It also includes the file’s fingerprint (a SHA-256 hash, a code worked out from the file) and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time. IP addresses have their own limit, under “Security” below. If we later find that the image did not show this, we delete the evidence at once, with the IP addresses. We keep it only if the police have asked for it. If we have already told the police, we also tell them that our decision was wrong.
+- A suspected sexual image of a child: we delete the image itself at once and never keep it. We keep the evidence for 5 years. The evidence is the case, the account, and when the image was uploaded and found. It also includes the file’s fingerprint (a SHA-256 hash, a code worked out from the file) and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time. IP addresses have their own limit, under “Security” below.
 
 Security
 
@@ -399,6 +397,7 @@ Optional extras
 - Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided. If a parent or guardian helped, we delete their email address and the link within 30 days after the link is used or runs out.
 - Your time zone: only the latest one, until your account is deleted.
 - Your reading days: the minutes of each day are deleted after 14 days. If you turn the count off, we delete the minutes, the goal and the reminder time right away.
+- Your writing days: 400 days. If your account is deleted before that, we delete them with it.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
 - Remind me next term: the school email address is deleted once the reminder is sent. If you don’t confirm the address, we delete it after 30 days.
 - Quotes on our pages: removed within a minute of withdrawing. We keep your yes or no while your account exists.
@@ -489,12 +488,9 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
-- Version 1.4, lines that disagreed (Laura, 23 December 2026, Vera to confirm): "Suggesting writers" starts on for adults, so its legal basis is legitimate interest and not consent (GDPR art. 4(11), 6(1)(f), 21); "Because you read" is named; Didit is the one processor with a purpose of its own; the 30 days are about accounts we close, not about the 14 days for a parent's answer; the date for unused accounts is a second date.
-- Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
-- Version 1.4 (approved by Robert on 23 December 2026 at 06:42 UTC): every banned person gets a copy of their data with the ban notice, without asking (Robert, 06:45 UTC: "Every banned person, the moment they get banned"), except items that are illegal to share. On request the account's content is then deleted (GDPR art. 15, 17 and 20); Robert, 23 December 2026, 06:52 UTC: "Whatever she thinks is right, she should set it live." Time limits by Laura (LEGAL) with Vera (PRIVACY): content 12 months after the ban or on request; ban, case and scrambled email 3 years, 5 years after a confirmed sexual image of a child (GDPR art. 5(1)(e), 6(1)(f), 17; Irish DPC, Twitter, 27 April 2022, paras 114 to 116). No law sets these numbers. Lawyer question: the numbers, and art. 10. It goes live only together with the feature.
-- Version 1.3 (approved by Robert on 22 December 2026 at 23:56 UTC): members in the UK, Australia and Brazil can say no to the selfie and send proof of age instead (GDPR art. 7(4) and 9(2)(a)). It goes live only together with that feature.
 - Time zone and reading streak (Laura with Vera, PRIVACY, 23 December 2026; S1-E7-04 and IDEAS-1b): the streak already kept the time zone, a daily goal, a reminder time and the minutes of 14 days without a line here (GDPR art. 13(1)(c) and 13(2)(a)). The zone for quiet hours and emails is new and is named before it starts. Bases: GDPR art. 6(1)(b) and 6(1)(f). Reading it from the device: ePrivacy Directive art. 5(3), a lawyer question.
+- Version 1.3 (Laura with Vera, PRIVACY, 23 December 2026; S1-E15-09): the words a writer adds each day (table writing_days, 400 days) had no line here (GDPR art. 13(1)(c) and 13(2)(a)). Section 3 said “we never have a list of days”, which is true for the last day of use only. The landing pages already count words and writers of the month from these rows, under five writers never. New: a nightly total of constant writers for the owner and admins. Bases: GDPR art. 6(1)(b) for showing the days to the writer, art. 6(1)(f) for the totals. No new data is collected, so nobody accepts anything again. This version goes first. The banned accounts version is now 1.4 and the version with proof of age instead of the selfie is now 1.5.
 - Version 1.2 (approved by Robert on 23 December 2026 at 06:41 UTC): when staff confirm a suspected sexual image of a child, the IP addresses held for that one account (scrambled sign-up address, full session address) are kept 12 months for the police. A new use of data, so it goes live before or together with the feature. Basis: legitimate interest (GDPR art. 6(1)(f)) in helping the police find the person. Lawyer questions: GDPR art. 10 and the 12 months. The evidence record itself stays 5 years, without the address. The list “Counting what works” also names published works, chapters and comments (Robert, 06:42 UTC): totals only, no new data about anyone. Corrected in the same version (LEGAL, on PRIVACY's and SAFETY's check): uploads save no scrambled IP address while the picture check is off, so the notice names only account creation.
 - Version 1.1 (22 December 2026, approved by Robert at 23:44 UTC): lines corrected to match what the site does, found by the PRIVACY thread and checked in the code (GDPR art. 5(1)(a), 13(1)(e), 13(2)(a)). No new use of data. Named now: the full IP address in Supabase's sessions, a parent's or guardian's ID and email address for proof of age, the kept year and month of birth, the class note of opened chapters, staff access to the user ID, which staff looks are logged, accounts closed by a ban, the kept proof of acceptance, Google Workspace as processor for email, and the missing items on the device. Reported messages stay 3 years after the decision (Robert, 23:44 UTC); the code kept 180 days, so its setting reported_messages_keep_days changes to 1095 in the same release. Lawyer questions: refusing deletion while a ban stands (GDPR art. 17(3)(e)), how long proof of acceptance is kept, and whether joinPrompt.visit is strictly necessary (ePrivacy art. 5(3)).
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). Facts corrected: earlier versions are available on request, they are not on the page; the “under 13” line now follows the country’s joining age.

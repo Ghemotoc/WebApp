@@ -1,6 +1,6 @@
 # Contact și datele companiei
 
-**Versiunea 1.2, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 > Aceasta este traducerea în română a primei ciorne în engleză. Nu a fost verificată de un avocat și nu este finală. Robert o citește înainte de lansare, iar un avocat român verifică ambele versiuni.
 
@@ -45,7 +45,7 @@ Limbi: română și engleză.
 
 Acesta este punctul nostru unic de contact pentru autorități, conform Regulamentului privind serviciile digitale (Regulamentul (UE) 2022/2065, articolul 11). Este pentru autoritățile statelor membre ale UE, Comisia Europeană și Comitetul european pentru servicii digitale.
 
-Email: [emailul pentru autorități]. Poți folosi și formularul nostru de raportare, alegând „Ordin de eliminare de la o autoritate”, ca să trimiți un ordin de eliminare.
+Email: [emailul pentru autorități]. Poți folosi și formularul nostru de raportare, alegând „Sunt o autoritate competentă”.
 
 La aceeași adresă puteți trimite două feluri de ordine:
 
