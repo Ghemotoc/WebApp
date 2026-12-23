@@ -40,7 +40,7 @@ internal fun settingsShots(): List<Shot> {
         request.copy(name = "support-request-night", device = Device.PhoneNight),
         pushed("support-request-closed", AppRoute.SupportRequest(988)),
         legal,
-        legal.copy(name = "legal-document-open", taps = listOf(FULL_TEXT)),
+        legal.copy(name = "legal-document-open", taps = listOf(FULL_TEXT), scrolledTo = CLOSE_TEXT),
         legal.copy(name = "legal-document-large", textSize = LARGEST),
         legal.copy(name = "legal-document-tablet", device = Device.Tablet),
         delete.copy(name = "settings-delete-account-large", textSize = LARGEST),
@@ -50,3 +50,6 @@ internal fun settingsShots(): List<Shot> {
 
 /** The link under the first numbered part, as a screen reader says it. */
 private const val FULL_TEXT = "1. Fiction is free, people are real: full text"
+
+/** The same link once the text is open. */
+private const val CLOSE_TEXT = "1. Fiction is free, people are real: close the full text"

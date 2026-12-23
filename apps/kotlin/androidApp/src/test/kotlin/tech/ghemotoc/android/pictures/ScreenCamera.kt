@@ -74,6 +74,7 @@ enum class Device(val qualifiers: String) {
  *
  * @property searchFor typed into the screen's field and sent, for Search's results.
  * @property taps the names of the controls to press before the picture, in order.
+ * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
  * @property isPartsPage the shared parts instead of the app.
  */
@@ -86,6 +87,7 @@ data class Shot(
     val textSize: Float = 1f,
     val searchFor: String? = null,
     val taps: List<String> = emptyList(),
+    val scrolledTo: String? = null,
     val isAfterAWait: Boolean = false,
     val isPartsPage: Boolean = false,
 )
@@ -97,6 +99,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     shot.searchFor?.let { app.typeAndSend(it) }
     if (shot.taps.isNotEmpty()) app.measureParts()
     shot.taps.forEach(app::tapOn)
+    shot.scrolledTo?.let { app.scrollTo(it) }
     if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
     app.savePicture(shot.name)
     app.close()
@@ -182,6 +185,16 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
             "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
         }
         control.config[SemanticsActions.OnClick].action?.invoke()
+        letItSettle()
+    }
+
+    /** Moves the page or window in front until the control called [words] is at its top, or as near as the page goes. */
+    fun scrollTo(words: String) {
+        measureParts()
+        val control = checkNotNull(controlCalled(words)) { "No control called \"$words\" to scroll to" }
+        val page = generateSequence(control.parent) { it.parent }.first { SemanticsActions.ScrollBy in it.config }
+        val distance = control.boundsInRoot.top.takeIf { it > 0 } ?: control.positionInRoot.y
+        page.config[SemanticsActions.ScrollBy].action?.invoke(0f, distance - page.positionInRoot.y)
         letItSettle()
     }
 

@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
@@ -158,7 +159,7 @@ private fun Handle() {
 
 /**
  * What stands in the window: its bar, what it holds, and its buttons, which stay in sight while a
- * tall window scrolls. At large text they scroll along, because they would fill a small phone.
+ * tall window scrolls. A line above them says that there is more under them.
  */
 @Composable
 private fun WindowContent(
@@ -169,19 +170,18 @@ private fun WindowContent(
     contentKey: Any?,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val footScrolls = hasLargeText()
+    val scroll = key(contentKey) { rememberScrollState() }
     Column(Modifier.fillMaxWidth().imePadding().padding(bottom = GhemotocSpace.sheetFoot)) {
         WindowBar(title, onClose, onBack)
         Column(
-            Modifier
-                .weight(1f, fill = false)
-                .verticalScroll(key(contentKey) { rememberScrollState() })
-                .padding(horizontal = GhemotocSpace.sheetEdge),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large), content = content)
-            if (footScrolls) foot?.invoke()
+            Modifier.weight(1f, fill = false).verticalScroll(scroll).padding(horizontal = GhemotocSpace.sheetEdge),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
+            content = content,
+        )
+        if (foot != null) {
+            if (scroll.canScrollForward) HorizontalDivider(color = GhemotocTokens.colors.border)
+            Box(Modifier.padding(horizontal = GhemotocSpace.sheetEdge)) { foot() }
         }
-        if (!footScrolls && foot != null) Box(Modifier.padding(horizontal = GhemotocSpace.sheetEdge)) { foot() }
     }
 }
 
