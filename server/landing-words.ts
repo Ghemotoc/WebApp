@@ -11,6 +11,11 @@
  * the recipe blocks' and the sample plan's readers and plainWordsOf, so the lines are read exactly as the page reads them.
  */
 import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
+import {
+  parseListLink,
+  parseListRows,
+  parseTalkLines,
+} from '../src/features/landing-pages/lib/talkLines.ts';
 import { parseMoreLinks } from '../src/features/landing-pages/lib/moreLinkLines.ts';
 import { parsePictureCards } from '../src/features/landing-pages/lib/pictureCardLines.ts';
 import { planLines } from '../src/features/landing-pages/lib/planBlocks.ts';
@@ -131,6 +136,29 @@ function planParts(words: StoredWords): LandingTextPart[] {
 }
 
 /**
+ * The words of the Together page's own blocks (S1-E11-95), the comments of every line included.
+ *
+ * @param words - the block's words
+ * @returns each line of the story and its comments, then each list with its rows and link
+ */
+function togetherParts(words: StoredWords): LandingTextPart[] {
+  return [
+    ...parseTalkLines(textOf(words.talk_lines)).flatMap((line) => [
+      ...part('p', line.words),
+      ...line.comments.flatMap((comment) => namedPart(comment.name, comment.words)),
+    ]),
+    ...(['left', 'right'] as const).flatMap((side) => [
+      ...part('h3', words[`${side}_title`]),
+      ...part('p', words[`${side}_intro`]),
+      ...parseListRows(textOf(words[`${side}_lines`])).flatMap((row) =>
+        namedPart(row.title, row.words),
+      ),
+      ...part('p', parseListLink(textOf(words[`${side}_link`]))?.name),
+    ]),
+  ];
+}
+
+/**
  * The text of one block in one language.
  *
  * @param words - the block's words
@@ -180,6 +208,8 @@ function blockParts(words: StoredWords): LandingTextPart[] {
       ...part('p', opening.words),
       ...part('p', opening.book),
     ]),
+    // Step 10: a story's lines with every comment, and the two lists.
+    ...togetherParts(words),
   ];
 }
 

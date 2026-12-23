@@ -19,10 +19,12 @@ import { PictureCardsBlock } from './PictureCardsBlock';
 import { RenameCastBlock } from './RenameCastBlock';
 import { PlanShareBlock } from './PlanShareBlock';
 import { TryAtlasBlock } from './TryAtlasBlock';
+import { TryCommentsBlock } from './TryCommentsBlock';
 import { TryEditorTool } from './TryEditorTool';
 import { TryPlayBlock } from './TryPlayBlock';
 import { TryReaderBlock } from './TryReaderBlock';
 import { TryRecipeBlock } from './TryRecipeBlock';
+import { TwoListsBlock } from './TwoListsBlock';
 
 /** What every block needs; only the closing band draws the main button. */
 interface ToolBlockProps {
@@ -46,6 +48,8 @@ const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>
   plan_share: PlanShareBlock,
   try_reader: TryReaderBlock,
   classics_languages: ClassicsLanguagesBlock,
+  try_comments: TryCommentsBlock,
+  two_lists: TwoListsBlock,
   // Only inside a product page's hero (S1-E11-93); anywhere else it is TryEditorBlock.
   try_editor: TryEditorTool,
 };

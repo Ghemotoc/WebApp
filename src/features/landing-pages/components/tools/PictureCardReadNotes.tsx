@@ -1,6 +1,7 @@
 /**
- * PictureCardReadNotes: the two notes the Read page added to the picture cards (S1-E11-94): a few
- * moods side by side, and the time the reader turns dark by itself. They are pictures made of real
+ * PictureCardReadNotes: the notes the Read page added to the picture cards (S1-E11-94), a few moods
+ * side by side and the time the reader turns dark by itself, and those of the Together page
+ * (S1-E11-95), a word beside a padlock or the report flag. They are pictures made of real
  * words: nothing in them can be pressed.
  * Who shows it: PictureCardNote. What it calls: ActionIcon.
  */
@@ -22,6 +23,26 @@ export function TagsNote({ items }: NoteProps) {
       ))}
     </ul>
   );
+}
+
+/** One word beside its icon. */
+function IconNote({ items, icon }: NoteProps & { icon: 'lock' | 'flag' }) {
+  return (
+    <p className={`${noteClass} flex items-center gap-3 font-semibold wrap-anywhere`}>
+      <ActionIcon name={icon} size={24} aria-hidden="true" className="shrink-0" />
+      {items.join(' ')}
+    </p>
+  );
+}
+
+/** A padlock and its word ("Blocked"). */
+export function LockNote({ items }: NoteProps) {
+  return <IconNote items={items} icon="lock" />;
+}
+
+/** The report flag and its word ("Report"). */
+export function FlagNote({ items }: NoteProps) {
+  return <IconNote items={items} icon="flag" />;
 }
 
 /** A moon, the time in large figures and what follows it. */

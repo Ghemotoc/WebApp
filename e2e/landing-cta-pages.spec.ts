@@ -5,7 +5,7 @@
  * to A10gp, migration …101133_landing_fix_1b_one_look_per_page) each page has its own hero: the
  * Write hero is the try-it editor, the Read hero a passage to try the reader with (S1-E11-94; its
  * own tests are in read-page.spec.ts),
- * and Together and Classes keep their product picture beside the words.
+ * and Classes keeps their product picture beside the words.
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
@@ -13,7 +13,7 @@
  *   picture with its description as the alt text) and the main button that goes where the board
  *   says: Join free to Sign up for Write and Together, Start reading straight to Discover, Write to us straight to Contact us;
  * - the Write page's small editor, in the hero, takes typing and counts the words, saving nothing;
- * - Together pins threads and spaces on a noticeboard; Classes shows the term and a facts table;
+ * - Classes shows the term and a facts table (Together has its own spec, together-page.spec.ts);
  * - the visitor's menus open each page;
  * - each page follows the look rules and passes axe at 390, 768 and 1440 px, light and night,
  *   ro and en.
@@ -28,8 +28,8 @@ import { expectNoDoodles } from './support/noDoodles';
 
 /**
  * What each page should show: its address, title, main button and its hero's own part: a region
- * named for the tool it holds (Write, Read) or the product picture's description (Together,
- * Classes).
+ * named for the tool it holds (Write, Read, Together) or the product picture's description
+ * (Classes).
  */
 const pages = [
   {
@@ -48,8 +48,8 @@ const pages = [
   },
   {
     slug: 'together',
-    title: /^Talk about stories, line by line\.\s*With everyone reading them\.$/,
-    hero: { picture: 'A forum thread where the writer replies' },
+    title: /^An online writing community that talks about stories, line by line$/,
+    hero: { region: 'The Salt Mine Choir, chapter 1' },
     button: 'Join free',
     href: '/sign-up?next=%2Fforums',
   },
@@ -144,16 +144,7 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
     );
   });
 
-  test('Together pins threads and spaces; Classes shows the term and the facts', async ({
-    page,
-  }) => {
-    await page.goto('/c/together');
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'Where the talking happens' }),
-    ).toBeVisible();
-    // exact: the hero's forum picture shows a longer thread title that starts the same way.
-    await expect(page.getByText('Who is the forty-first voice?', { exact: true })).toBeVisible();
-    await expect(page.getByText('Poetry Tuesday', { exact: true })).toBeVisible();
+  test('Classes shows the term and the facts', async ({ page }) => {
     await page.goto('/c/teachers');
     await expect(page.getByText('Priced per school.').first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 3, name: 'Set up the space' })).toBeVisible();

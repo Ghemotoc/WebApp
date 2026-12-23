@@ -55,7 +55,9 @@
     "try_reader": "Try the reader",
     "classics_languages": "Classics in their languages",
     "trending_row": "Trending row",
-    "completed_row": "Completed row"
+    "completed_row": "Completed row",
+    "try_comments": "Comments on a line",
+    "two_lists": "Two lists"
   },
   "languages": {
     "ro": "Română",
@@ -255,7 +257,16 @@
       "shared_cast": "Shared characters",
       "passage_lines": "Passage",
       "chapter_path": "Address of the chapter",
-      "classic_lines": "Classics"
+      "classic_lines": "Classics",
+      "talk_lines": "Lines and comments",
+      "left_title": "First list, name",
+      "left_intro": "First list, line under the name",
+      "left_lines": "First list, rows",
+      "left_link": "First list, link",
+      "right_title": "Second list, name",
+      "right_intro": "Second list, line under the name",
+      "right_lines": "Second list, rows",
+      "right_link": "Second list, link"
     },
     "problems": {
       "empty": "fill this in",
@@ -397,7 +408,7 @@
       "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with ticks), link (a sentence with [[a name]], then how it was typed), search (what was typed, then each result ; where it is), series (up to three book titles), tags (short words side by side), clock (a time, then the words under it), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
+      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with ticks), link (a sentence with [[a name]], then how it was typed), search (what was typed, then each result ; where it is), series (up to three book titles), tags (short words side by side), clock (a time, then the words under it), lock (a word beside a padlock), flag (a word beside the report flag), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
       "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
       "links": "One link a line: “Name | words | /address”. One to three lines, one of our own pages each, the same number in both languages.",
       "areas": "One area a line: “Name | number”. 2 to 8 lines, the same number in both languages. The page shows the second one open.",
@@ -414,7 +425,12 @@
       "idea_lines": "One note a line: “kind | what it is about | words”; add “| done” to tick it. Kinds: question, idea, todo, decision. 1 to 8 lines.",
       "shared_cast": "One character a line: “Name | who they are | chapter”, the chapter a reader sees them from (1 is the start). The chapters make the buttons. 2 to 8 lines.",
       "passage_lines": "One line of the passage a line. The bookmark starts on the third. 3 to 8 lines, the same number in both languages.",
-      "classic_lines": "One classic a line: “language code | the language’s own name | first words | book, author”; add “| open” to show it first. 2 to 6 lines, the same number in both languages."
+      "classic_lines": "One classic a line: “language code | the language’s own name | first words | book, author”; add “| open” to show it first. 2 to 6 lines, the same number in both languages.",
+      "talk_lines": "“# a line of the story”, then its comments, one a line: “name | words”, or “> name | words” for the writer. Add “| open” to the story line shown first. 2 to 24 lines, the same number in both languages.",
+      "left_lines": "One row a line: “title | the line under it”. 2 to 6 rows, the same number in both languages.",
+      "left_link": "“words | /address”, a page of ours without a language in front.",
+      "right_lines": "One row a line: “title | the line under it”. 2 to 6 rows, the same number in both languages.",
+      "right_link": "“words | /address”, a page of ours without a language in front."
     },
     "showcase": {
       "none": "No picture",
@@ -523,7 +539,9 @@
     "try_reader": "A passage with the reader’s own paper, typeface and text size, and a bookmark to move.",
     "classics_languages": "The first words of a few classics, one language at a time.",
     "trending_row": "The Trending shelf alone, with real stories.",
-    "completed_row": "The Completed shelf alone, with real stories."
+    "completed_row": "The Completed shelf alone, with real stories.",
+    "try_comments": "A few lines of a story. A press on one shows its comments.",
+    "two_lists": "Two lists side by side, each with a link under it."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -707,5 +725,10 @@
     "chapter": "Chapter {{number}}",
     "fromStart": "From the start",
     "fromChapter": "From chapter {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} comment",
+    "count_few": "{{count}} comments",
+    "count_other": "{{count}} comments"
   }
 }

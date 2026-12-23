@@ -16,6 +16,8 @@
  *   series     up to three covers, the items as their titles (S1-E11-97)
  *   tags       short words side by side, such as moods (S1-E11-94)
  *   clock      a time, then the words under it, beside a moon (S1-E11-94)
+ *   lock       a word beside a padlock (S1-E11-95)
+ *   flag       a word beside the report flag (S1-E11-95)
  * landing_tool_problems() checks the same format before publishing.
  * Who calls it: PictureCardsBlock and the picture cards' notes. What it calls: planLines(), so every block reads lines the same way.
  */
@@ -38,6 +40,8 @@ export const pictureCardKinds = [
   'series',
   'tags',
   'clock',
+  'lock',
+  'flag',
 ] as const;
 export type PictureCardKind = (typeof pictureCardKinds)[number];
 
