@@ -4,7 +4,7 @@
  * email). The dark band of the new look (the footer's Revolver, black at night) with white text
  * only (Robert, 27 Nov 2026: text on a dark background is pure white): who makes it, why help
  * counts, four ways to help on faint white cards, each with a 32 px white icon, and a button that
- * writes to the contact address.
+ * writes to the contact address: white with the band's own dark as its words (ABOUT-5, board v6).
  * The address comes from the brand settings (src/config/brand.ts), never from the page's words;
  * the button's words name it through the {{contactEmail}} token.
  * Who draws it: AboutBlockView. What it calls: paragraphsOf(), parseIconTiles() and AboutIcon.
@@ -57,9 +57,12 @@ export function HelpBandBlock({
       {buttonLabel !== '' && (
         <a
           href={`mailto:${brand.contactEmail}`}
-          className={buttonClassName({ variant: 'onFooter' }, 'w-fit')}
+          className={buttonClassName(
+            { variant: 'onFooter', size: 'hero' },
+            'w-fit bg-on-footer px-6 text-footer-band',
+          )}
         >
-          <AboutIcon name="mail" size={20} />
+          <AboutIcon name="mail" size={20} className="shrink-0" />
           {buttonLabel}
         </a>
       )}

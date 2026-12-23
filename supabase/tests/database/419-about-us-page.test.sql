@@ -18,9 +18,9 @@ select plan(9);
 set local role anon;
 select is(public.landing_page('about')->>'state', 'live', 'a visitor sees the About us page live');
 select is(public.landing_page('about')->'content'->'blocks'->0->'en'->>'title',
-  'Every story starts as a', 'the About us page opens with its hero in English');
+  'Every story starts', 'the About us page opens with its hero in English');
 select is(public.landing_page('about')->'content'->'blocks'->0->'ro'->>'title',
-  'Orice poveste începe ca un', 'the About us page has its hero in Romanian too');
+  'Orice poveste începe', 'the About us page has its hero in Romanian too');
 select is(public.landing_page('about')->'content'->'blocks'->0->>'showcase', 'cover_wall',
   'the About us hero shows the wall of story covers');
 select is(public.landing_page('about')->'content'->'blocks'->10->>'link', '/contact',

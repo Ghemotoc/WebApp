@@ -1,0 +1,253 @@
+/**
+ * The About us page's moving parts in a real browser (ABOUT-5 to ABOUT-5e; Robert, 22 Dec 2026,
+ * 20:26 to 20:45 UTC; board v10).
+ *
+ * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
+ * What it proves:
+ * - every cover on the hero's wall opens its story, the second copy that makes the drift endless
+ *   included, and the keyboard meets each story once;
+ * - the journey's stops open by themselves, one after the other, and stay open;
+ * - jumping past the journey and coming back shows every stop open;
+ * - scrolling through it a second time plays it again;
+ * - the words below the journey keep their place while passed stops open;
+ * - with less motion asked for, nothing opens on its own;
+ * - every word on the three value photos is white, the photo credits too (axe can't measure words
+ *   on a picture);
+ * - "Questions or ideas?" has its button at the right edge from 600 px and under the words below.
+ * The page passing axe at every width is in footer-pages.spec.ts.
+ * Test data: the page the migrations seed; the wall's stories are answered by the test, because
+ * the seed has no published story. Nothing is written.
+ */
+import { type Locator, type Page } from '@playwright/test';
+
+import { THEME_STORAGE_KEY } from '../src/lib/theme';
+
+import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { expect, test } from './support/test';
+
+/** How many stories the test's wall has: two in each of its three columns. */
+const wallStoryCount = 6;
+
+/** The wall's stories, as about_cover_wall() answers them. */
+const wallCards = Array.from({ length: wallStoryCount }, (_, number) => ({
+  id: `00000000-0000-4000-9576-00000000010${number}`,
+  slug: `wall-story-${number}`,
+  title: `Wall story ${number}`,
+  blurb: '',
+  writer: { handle: 'inkwolf', display_name: 'Ink Wolf', rank: null, classic_author: null },
+  category_slug: 'fantasy',
+  language_code: 'en',
+  completion_status: 'ongoing',
+  rating: 'all_ages',
+  cover: { kind: 'automatic', design: null, background: null, accent: null },
+  chapter_count: 1,
+  last_chapter_published_at: null,
+}));
+
+/**
+ * Opens the About us page in English, with the test's covers on the wall.
+ *
+ * @param page - the browser page
+ */
+async function openAbout(page: Page): Promise<void> {
+  await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+  await page.route('**/rest/v1/rpc/about_cover_wall*', (route) =>
+    route.fulfill({ json: wallCards }),
+  );
+  await page.goto('/c/about');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/tangled\.$/);
+  // The parts below the hero load after it; wait for the journey, which most tests count.
+  await expect(page.locator('[data-journey-dot]').first()).toBeVisible();
+}
+
+/** The journey's section. */
+const journeyOf = (page: Page): Locator =>
+  page.locator('section').filter({ has: page.locator('[data-journey-dot]') });
+
+/** The journey's stops that are open now. */
+const openStops = (page: Page): Locator => journeyOf(page).locator('button[aria-expanded="true"]');
+
+/** Every stop that can open (the open end has no button). */
+const everyStop = (page: Page): Locator => journeyOf(page).locator('button[aria-expanded]');
+
+/**
+ * Scrolls slowly from the top of the page to below the journey, as a reader does.
+ *
+ * @param page - the browser page
+ */
+async function readThroughJourney(page: Page): Promise<void> {
+  const journey = await journeyOf(page).boundingBox();
+  if (journey === null) throw new Error('The journey is not on the page.');
+  const scrolled = await page.evaluate(() => window.scrollY);
+  // Start with the journey just under the screen.
+  await page.evaluate((top) => window.scrollTo(0, top), scrolled + journey.y - 900);
+  // Each stop in turn, waiting for it to open before going on.
+  const stopCount = await everyStop(page).count();
+  for (let position = 0; position < stopCount; position += 1) {
+    const stop = everyStop(page).nth(position);
+    // Words still unfolding above push the stop down, so scroll to it again until it opens.
+    await expect(async () => {
+      await stop.evaluate((button) => {
+        const middle = button.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo(0, middle - window.innerHeight * 0.5);
+      });
+      await expect(stop).toHaveAttribute('aria-expanded', 'true', { timeout: 1000 });
+    }).toPass();
+  }
+}
+
+test.describe('the About us cover wall', () => {
+  test('every cover opens its story, and the keyboard meets each story once', async ({ page }) => {
+    await openAbout(page);
+    const wall = page.getByRole('navigation', { name: /^Stories/ });
+    const covers = wall.locator('a');
+    // The drift shows every story twice; both are links to it.
+    await expect(covers).toHaveCount(wallStoryCount * 2);
+    const addresses = await covers.evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href')),
+    );
+    for (const card of wallCards) {
+      expect(addresses.filter((address) => address === `/s/${card.slug}`)).toHaveLength(2);
+    }
+    // Screen readers and the keyboard skip the second copy.
+    await expect(wall.getByRole('link')).toHaveCount(wallStoryCount);
+    await expect(wall.locator('[aria-hidden="true"] a:not([tabindex="-1"])')).toHaveCount(0);
+  });
+
+  test('a cover of the second copy opens its story on a click', async ({ page }) => {
+    await openAbout(page);
+    const wall = page.getByRole('navigation', { name: /^Stories/ });
+    await wall.getByRole('button', { name: 'Pause' }).click();
+    // Bring the column's second copy into the wall's window, as the drift does.
+    await wall
+      .locator('.about-wall-track')
+      .first()
+      .evaluate((track) => {
+        track.getAnimations().forEach((animation) => {
+          animation.currentTime = Number(animation.effect?.getTiming().duration) * 0.99;
+        });
+      });
+    const copy = wall
+      .locator('.about-wall-track')
+      .first()
+      .locator('[aria-hidden="true"] a')
+      .first();
+    const address = await copy.getAttribute('href');
+    await copy.click();
+    await expect(page).toHaveURL(new RegExp(`${address}$`));
+  });
+});
+
+test.describe('the About us journey', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('stops open one after the other as the reader scrolls, and stay open', async ({ page }) => {
+    await openAbout(page);
+    // Only age 14 is open at the start.
+    await expect(openStops(page)).toHaveCount(1);
+    await readThroughJourney(page);
+    await expect(openStops(page)).toHaveCount(await everyStop(page).count());
+  });
+
+  test('jumping past the journey and coming back shows every stop open', async ({ page }) => {
+    await openAbout(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(openStops(page)).toHaveCount(await everyStop(page).count());
+    await journeyOf(page).scrollIntoViewIfNeeded();
+    await expect(openStops(page)).toHaveCount(await everyStop(page).count());
+  });
+
+  test('the journey plays again on a second visit', async ({ page }) => {
+    await openAbout(page);
+    await readThroughJourney(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(openStops(page)).toHaveCount(1);
+    await readThroughJourney(page);
+    await expect(openStops(page)).toHaveCount(await everyStop(page).count());
+  });
+
+  test('the words below the journey keep their place while passed stops open', async ({ page }) => {
+    await openAbout(page);
+    // Jump so the contact box is on the screen and the journey is above it, and read where the
+    // box sits in the same moment, before the journey has had a frame to open its stops.
+    const contact = page.getByRole('heading', { name: 'Questions or ideas?' });
+    const before = await contact.evaluate((heading) => {
+      heading.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return heading.getBoundingClientRect().top;
+    });
+    await expect(openStops(page)).toHaveCount(await everyStop(page).count());
+    const after = await contact.evaluate((heading) => heading.getBoundingClientRect().top);
+    expect(Math.abs(after - before)).toBeLessThanOrEqual(2);
+  });
+
+  test('a stop the reader closes stays closed, and the next ones still open', async ({ page }) => {
+    await openAbout(page);
+    await readThroughJourney(page);
+    await everyStop(page).nth(1).click();
+    await expect(everyStop(page).nth(1)).toHaveAttribute('aria-expanded', 'false');
+    await page.mouse.wheel(0, 200);
+    await expect(openStops(page)).toHaveCount((await everyStop(page).count()) - 1);
+  });
+
+  test('nothing opens on its own when less motion is asked for', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openAbout(page);
+    await journeyOf(page).scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(500);
+    await expect(openStops(page)).toHaveCount(1);
+  });
+});
+
+test('every word on the value photos is white by day and at night', async ({ page }) => {
+  await openAbout(page);
+  const valueCards = page.locator('li').filter({ has: page.locator('[data-value-fade]') });
+  await expect(valueCards).toHaveCount(3);
+  for (const theme of ['light', 'night']) {
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
+      THEME_STORAGE_KEY,
+      theme,
+    ] as const);
+    await page.reload();
+    await expect(valueCards).toHaveCount(3);
+    const colours = await valueCards
+      .locator('h3, p')
+      .evaluateAll((words) => words.map((word) => getComputedStyle(word).color));
+    expect(colours).toEqual(Array.from({ length: 9 }, () => 'rgb(255, 255, 255)'));
+  }
+});
+
+test.describe('the About us contact box', () => {
+  for (const { width, isBeside } of [
+    { width: 390, isBeside: false },
+    { width: 768, isBeside: true },
+    { width: 1440, isBeside: true },
+  ]) {
+    test(`the button sits ${isBeside ? 'at the right of' : 'under'} the words at ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openAbout(page);
+      const heading = page.getByRole('heading', { name: 'Questions or ideas?' });
+      const box = page.getByRole('main').locator('section').filter({ has: heading }).last();
+      const button = box.getByRole('link', { name: 'Contact us' });
+      const [boxPlace, headingPlace, buttonPlace] = await Promise.all([
+        box.boundingBox(),
+        heading.boundingBox(),
+        button.boundingBox(),
+      ]);
+      if (boxPlace === null || headingPlace === null || buttonPlace === null) {
+        throw new Error('The contact box is not on the page.');
+      }
+      if (!isBeside) {
+        expect(buttonPlace.y).toBeGreaterThan(headingPlace.y + headingPlace.height);
+        return;
+      }
+      // At the box's right edge, inside its padding, and level with the middle of the box.
+      const roomAtTheRight = boxPlace.x + boxPlace.width - (buttonPlace.x + buttonPlace.width);
+      expect(roomAtTheRight).toBeLessThanOrEqual(42);
+      const buttonMiddle = buttonPlace.y + buttonPlace.height / 2;
+      expect(Math.abs(buttonMiddle - (boxPlace.y + boxPlace.height / 2))).toBeLessThanOrEqual(2);
+    });
+  }
+});

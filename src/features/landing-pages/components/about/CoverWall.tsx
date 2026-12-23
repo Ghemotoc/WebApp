@@ -4,12 +4,14 @@
  * to edge on the lilac band, drifting slowly for ever with a Pause button).
  *
  * Three columns (two on phones), each holding its covers twice: the track moves up by half its
- * height and starts again, so the wall never ends. The second copy is hidden from screen readers
- * and from the keyboard, so each story is one link once. The wall stops on hover and on focus,
+ * height and starts again, so the wall never ends. Every cover opens its story, the second copy's
+ * too (ABOUT-5b; Robert, 22 Dec 2026, 20:33 UTC: half the covers did nothing), but that copy is
+ * hidden from screen readers and skipped by the keyboard, so they meet each story once. Covers of
+ * one colour never touch (arrangeCoverWall). The wall stops on hover and on focus,
  * and the Pause button (its words turn to Play) stops it for good (WCAG 2.2, 2.2.2); with less motion asked for it never
  * moves and the button goes (AboutMotionStyles). In the editor's preview, or while the covers
  * load, plain tinted places hold the wall's shape.
- * Who draws it: CoverWallHero. What it calls: useAboutCoverWall, StoryCoverArt and DrawnCover, as
+ * Who draws it: CoverWallHero. What it calls: useAboutCoverWall, arrangeCoverWall, StoryCoverArt and DrawnCover, as
  * every story card does.
  */
 import { useState } from 'react';
@@ -24,10 +26,10 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import { coverWriterName } from '@/lib/coverWriterName';
 
 import { useAboutCoverWall } from '../../hooks/useAboutCoverWall';
+import { arrangeCoverWall, wallColumnCount } from '../../lib/arrangeCoverWall';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
 
-/** How many columns the wall has, and how many places each column shows. */
-const columnCount = 3;
+/** How many places each column shows while the covers load. */
 const placesPerColumn = 6;
 
 /** The tints of the empty places, the card colours of the new look. */
@@ -40,14 +42,14 @@ const placeTints = ['bg-card-sky', 'bg-card-pink', 'bg-card-yellow'] as const;
  * @returns one list per column
  */
 function columnsOf(stories: readonly ListedStory[]): ListedStory[][] {
-  const columns: ListedStory[][] = Array.from({ length: columnCount }, () => []);
-  stories.forEach((story, position) => columns[position % columnCount]?.push(story));
+  const columns: ListedStory[][] = Array.from({ length: wallColumnCount }, () => []);
+  stories.forEach((story, position) => columns[position % wallColumnCount]?.push(story));
   return columns;
 }
 
 /**
- * One cover: a link to the story named "Title by writer", or, as the second copy, the same
- * picture with no link for anyone.
+ * One cover: a link to the story, named "Title by writer". The second copy opens the story for a
+ * mouse or a finger, and the keyboard skips it (its wrapper hides it from screen readers).
  *
  * @returns the cover
  */
@@ -69,11 +71,11 @@ function WallCover({ story, isCopy }: { story: ListedStory; isCopy: boolean }) {
       }
     />
   );
-  if (isCopy) return <div className="rounded-cover shadow-cover">{picture}</div>;
   return (
     <Link
       to={`/s/${story.slug}`}
       aria-label={t('about.coverName', { title: story.title, writer: story.writer.displayName })}
+      tabIndex={isCopy ? -1 : undefined}
       className="block rounded-cover shadow-cover"
     >
       {picture}
@@ -115,7 +117,7 @@ function WallColumn({ stories, columnNumber }: { stories: ListedStory[]; columnN
             </li>
           ))}
         </ul>
-        {/* The second copy: the drift's other half, for the eyes only. */}
+        {/* The second copy: the drift's other half, for the eyes, the mouse and a finger. */}
         <div className="flex flex-col gap-3 sm:gap-4" aria-hidden="true">
           {stories.map((story) => (
             <WallCover key={story.id} story={story} isCopy />
@@ -141,7 +143,7 @@ export function CoverWall({ label, isPreview }: CoverWallProps) {
   const { t } = useLandingPageTranslation();
   const [isPaused, setIsPaused] = useState(false);
   const covers = useAboutCoverWall(!isPreview);
-  const columns = columnsOf(covers.data ?? []);
+  const columns = columnsOf(arrangeCoverWall(covers.data ?? []));
   const hasCovers = (covers.data ?? []).length > 0;
   return (
     <nav

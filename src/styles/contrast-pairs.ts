@@ -55,6 +55,46 @@ const textPairs: ContrastPair[] = [
     usedFor: 'words on the landing’s Together band',
   },
   {
+    foreground: 'on-card',
+    background: 'card-green',
+    minimumRatio: 4.5,
+    usedFor: 'words on About us’s vision card',
+  },
+  {
+    foreground: 'on-footer',
+    background: 'value-fade-raspberry-deep',
+    minimumRatio: 4.5,
+    usedFor: 'words on About us’s first value photo',
+  },
+  {
+    foreground: 'on-footer',
+    background: 'value-fade-violet-deep',
+    minimumRatio: 4.5,
+    usedFor: 'words on About us’s second value photo',
+  },
+  {
+    foreground: 'on-footer',
+    background: 'value-fade-blue-deep',
+    minimumRatio: 4.5,
+    usedFor: 'words on About us’s third value photo',
+  },
+  // The UN goals' cards. Goal 5 is left out: white on its official colour is 3.8:1, and Robert
+  // chose that flat colour for the one card (22 Dec 2026, 20:33 UTC).
+  { foreground: 'on-footer', background: 'sdg-4', minimumRatio: 4.5, usedFor: 'UN goal 4’s card' },
+  { foreground: 'on-footer', background: 'sdg-8', minimumRatio: 4.5, usedFor: 'UN goal 8’s card' },
+  {
+    foreground: 'on-footer',
+    background: 'sdg-10',
+    minimumRatio: 4.5,
+    usedFor: 'UN goal 10’s card',
+  },
+  {
+    foreground: 'on-footer',
+    background: 'sdg-16',
+    minimumRatio: 4.5,
+    usedFor: 'UN goal 16’s card',
+  },
+  {
     foreground: 'on-footer',
     background: 'footer-band',
     minimumRatio: 4.5,

@@ -67,10 +67,14 @@ describe('the About us line formats', () => {
 
   it('marks today’s stop only when its last part is exactly "now"', () => {
     const stops = parseStops(
-      'pen | Age 14 | A forum | words\nspark | Stage 1 | The platform | words | now\nnews | Stage 2 | Newsroom | words | Now',
+      'pen | Age 14 | A forum | words\npin | Stage 1 | The platform | words | now\nnews | Stage 2 | Newsroom | words | Now',
     );
     expect(stops.map((stop) => stop.isNow)).toEqual([false, true, false]);
-    expect(stops[1]).toMatchObject({ icon: 'spark', when: 'Stage 1', title: 'The platform' });
+    expect(stops[1]).toMatchObject({ icon: 'pin', when: 'Stage 1', title: 'The platform' });
+  });
+
+  it('draws the map pin for a stop saved with the old sparkle icon', () => {
+    expect(parseStops('spark | Stage 1 | The platform | words | now')[0]?.icon).toBe('pin');
   });
 
   it('splits bold parts, and leaves an unclosed ** as written', () => {

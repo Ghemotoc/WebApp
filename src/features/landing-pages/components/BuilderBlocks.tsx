@@ -190,7 +190,10 @@ function Quote(props: BuilderBlockProps) {
 }
 
 /**
- * A call to action: a heading, a line of words and one button-styled link.
+ * A call to action: a heading, a line of words and one button-styled link, one under the other.
+ * On the About us page (data-about-page, set by LandingPageView) the button sits at the box's
+ * right edge from 600 px, level with the middle of the words (ABOUT-5c; Robert, 22 Dec 2026,
+ * 20:41 UTC); other pages keep it under the words.
  *
  * @returns the section
  */
@@ -198,11 +201,13 @@ function CallToAction(props: BuilderBlockProps) {
   const { block, language } = props;
   const body = wordsOf(block, language, 'body');
   return (
-    <section className="box-surface flex flex-col items-start gap-3 rounded-card border p-6 lg:p-10">
-      <BlockHeading {...props} />
-      {body !== '' && <p className="m-0 text-ink-muted">{body}</p>}
-      {/* The live offer line above the button, for visitors, when staff ticked it (LANDING-FIX-1a). */}
-      {block.offer_line === true && <OfferClosingLine language={language} />}
+    <section className="box-surface flex flex-col items-start gap-3 rounded-card border p-6 min-[600px]:group-data-about-page/landing:flex-row min-[600px]:group-data-about-page/landing:items-center min-[600px]:group-data-about-page/landing:justify-between min-[600px]:group-data-about-page/landing:gap-6 lg:p-10">
+      <div className="flex min-w-0 flex-col items-start gap-3">
+        <BlockHeading {...props} />
+        {body !== '' && <p className="m-0 text-ink-muted">{body}</p>}
+        {/* The live offer line above the button, for visitors, when staff ticked it (LANDING-FIX-1a). */}
+        {block.offer_line === true && <OfferClosingLine language={language} />}
+      </div>
       <a href={safeLandingLink(block.link)} className={buttonClassName({ variant: 'primary' })}>
         {wordsOf(block, language, 'button_label')}
       </a>

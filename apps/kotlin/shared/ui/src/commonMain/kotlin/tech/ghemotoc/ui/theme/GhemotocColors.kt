@@ -20,6 +20,18 @@ interface GhemotocColors {
     val cardYellow: Color
     val cardPink: Color
     val cardLilac: Color
+    val cardGreen: Color
+    val valueFadeRaspberry: Color
+    val valueFadeRaspberryDeep: Color
+    val valueFadeViolet: Color
+    val valueFadeVioletDeep: Color
+    val valueFadeBlue: Color
+    val valueFadeBlueDeep: Color
+    val sdg4: Color
+    val sdg5: Color
+    val sdg8: Color
+    val sdg10: Color
+    val sdg16: Color
     val onCard: Color
     val hero: Color
     val heroLine: Color
@@ -171,6 +183,18 @@ object GhemotocLightColors : GhemotocColors {
     override val cardYellow = Color(0xFFFFE98A)
     override val cardPink = Color(0xFFFFEAF8)
     override val cardLilac = Color(0xFFF6F1FB)
+    override val cardGreen = Color(0xFFDDF7E8)
+    override val valueFadeRaspberry = Color(0xFFCA064B)
+    override val valueFadeRaspberryDeep = Color(0xFFA9033E)
+    override val valueFadeViolet = Color(0xFF8E1AE7)
+    override val valueFadeVioletDeep = Color(0xFF7010BC)
+    override val valueFadeBlue = Color(0xFF1C51FF)
+    override val valueFadeBlueDeep = Color(0xFF123AC8)
+    override val sdg4 = Color(0xFFC82132)
+    override val sdg5 = Color(0xFFF14231)
+    override val sdg8 = Color(0xFFA41D45)
+    override val sdg10 = Color(0xFFE01483)
+    override val sdg16 = Color(0xFF13689E)
     override val onCard = Color(0xFF2A0E33)
     override val hero = Color(0xFFF6F1FB)
     override val heroLine = Color(0xFFE6DCEF)
@@ -322,6 +346,18 @@ object GhemotocNightColors : GhemotocColors {
     override val cardYellow = Color(0xFF26262B)
     override val cardPink = Color(0xFF26262B)
     override val cardLilac = Color(0xFF26262B)
+    override val cardGreen = Color(0xFF26262B)
+    override val valueFadeRaspberry = Color(0xFFCA064B)
+    override val valueFadeRaspberryDeep = Color(0xFFA9033E)
+    override val valueFadeViolet = Color(0xFF8E1AE7)
+    override val valueFadeVioletDeep = Color(0xFF7010BC)
+    override val valueFadeBlue = Color(0xFF1C51FF)
+    override val valueFadeBlueDeep = Color(0xFF123AC8)
+    override val sdg4 = Color(0xFFC82132)
+    override val sdg5 = Color(0xFFF14231)
+    override val sdg8 = Color(0xFFA41D45)
+    override val sdg10 = Color(0xFFE01483)
+    override val sdg16 = Color(0xFF13689E)
     override val onCard = Color(0xFFFFFFFF)
     override val hero = Color(0xFF141416)
     override val heroLine = Color(0xFF2A2A2F)

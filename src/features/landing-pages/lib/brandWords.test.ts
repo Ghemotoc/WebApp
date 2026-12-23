@@ -1,7 +1,8 @@
 /**
  * Tests for filling the brand tokens in a landing page's words (bundle ABOUT-1).
  * Proves: every text field, question, answer and card shows the brand's product name in both
- * languages, and the parts that aren't words (the link, the theme) stay as stored.
+ * languages, the parts that aren't words (the link, the theme) stay as stored, and an address is
+ * a link only where the words are drawn as Markdown (ABOUT-5).
  */
 import { describe, expect, it } from 'vitest';
 
@@ -83,5 +84,37 @@ describe('withBrandWords', () => {
     expect(filled.theme).toBe('plum');
     expect(filled.blocks[3]?.link).toBe('/contact');
     expect(wordsAt(storedContent, 0, 'en').title).toBe('About {{productName}}');
+  });
+
+  it('shows an address as a link in Markdown text and as plain words everywhere else', () => {
+    const words = {
+      heading: 'Write to {{contactEmail}}',
+      body: 'Write to {{contactEmail}}',
+      button_label: 'Write to {{contactEmail}}',
+    };
+    const filled = withBrandWords({
+      theme: 'plum',
+      blocks: [
+        { id: 'text', kind: 'text', ro: words, en: words },
+        { id: 'contact', kind: 'call_to_action', ro: words, en: words },
+        {
+          id: 'questions',
+          kind: 'questions',
+          ro: { items: [] },
+          en: { items: [{ question: '{{contactEmail}}?', answer: '{{contactEmail}}' }] },
+        },
+      ],
+    } as LandingContent);
+    const plain = `Write to ${brand.contactEmail}`;
+    const link = `[${brand.contactEmail}](mailto:${brand.contactEmail})`;
+
+    // A text block's body is drawn as Markdown; its heading is not, and nor is a button's box.
+    expect(wordsAt(filled, 0, 'en').body).toBe(`Write to ${link}`);
+    expect(wordsAt(filled, 0, 'en').heading).toBe(plain);
+    expect(wordsAt(filled, 1, 'ro').body).toBe(plain);
+    expect(wordsAt(filled, 1, 'ro').button_label).toBe(plain);
+    expect(wordsAt(filled, 2, 'en').items).toEqual([
+      { question: `${brand.contactEmail}?`, answer: link },
+    ]);
   });
 });

@@ -51,6 +51,42 @@ export function everyView(addresses: string[]): ScreenView[] {
   return views;
 }
 
+/** One problem axe found, as its results list it. */
+type AxeProblem = Awaited<ReturnType<AxeBuilder['analyze']>>['violations'][number];
+
+/**
+ * Takes the one agreed contrast exception out of axe's results: words inside
+ * [data-contrast-exception]. Only the About us page's goal 5 card has the attribute, because
+ * Robert chose the UN's flat orange for it, where white is 3.8:1 (22 Dec 2026, 20:33 UTC;
+ * GoalCardsBlock). Every other rule still checks that card, and every other card's contrast is
+ * still checked.
+ *
+ * @param page - the page axe ran on
+ * @param problems - what axe found
+ * @returns the problems that are left
+ */
+async function withoutContrastException(page: Page, problems: AxeProblem[]): Promise<AxeProblem[]> {
+  const remaining: AxeProblem[] = [];
+  for (const problem of problems) {
+    // Step 1: any problem but contrast stays as it is.
+    if (problem.id !== 'color-contrast') {
+      remaining.push(problem);
+      continue;
+    }
+    // Step 2: keep only the words that sit outside the exception.
+    const nodes: AxeProblem['nodes'] = [];
+    for (const node of problem.nodes) {
+      const isException = await page
+        .locator(node.target.join(' '))
+        .first()
+        .evaluate((element) => element.closest('[data-contrast-exception]') !== null);
+      if (!isException) nodes.push(node);
+    }
+    if (nodes.length > 0) remaining.push({ ...problem, nodes });
+  }
+  return remaining;
+}
+
 /**
  * Opens a screen in one view and checks it.
  *
@@ -91,7 +127,7 @@ export async function checkScreen(
   const seriousIssues = results.violations.filter(
     (violation) => violation.impact === 'serious' || violation.impact === 'critical',
   );
-  expect(seriousIssues).toEqual([]);
+  expect(await withoutContrastException(page, seriousIssues)).toEqual([]);
   // Step 4: nothing may scroll sideways at any width (CLAUDE.md rule 21).
   const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(pageWidth).toBeLessThanOrEqual(view.width);
