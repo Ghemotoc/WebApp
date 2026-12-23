@@ -18,6 +18,14 @@ describe('passageThreadBody', () => {
     expect(body).toContain('/s/ploaia/abcd1234/p2-3)');
   });
 
+  it('keeps the lines and stanzas of a poem in the quote (S1-E5-20)', () => {
+    const body = passageThreadBody('Unu\ndoi\n\ntrei', 'From chapter 1 of “Ploaia”', {
+      address,
+      blocks: { first: 1, last: 2 },
+    });
+    expect(body.startsWith('> Unu  \n> doi\n>\n> trei\n\n[From')).toBe(true);
+  });
+
   it('keeps square brackets in a title from breaking the link', () => {
     const body = passageThreadBody('x', 'From chapter 1 of “[Draft]”', {
       address,

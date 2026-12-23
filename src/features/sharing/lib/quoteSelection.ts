@@ -17,7 +17,7 @@ export const longestQuote = 280;
 
 /** What the reader has selected in the chapter text. */
 export interface QuoteSelection {
-  /** The passage, with runs of spaces and line breaks made single spaces. */
+  /** The passage with single spaces; a poem keeps its lines and stanzas (S1-E5-20). */
   passage: string;
   /** Its length in characters (as the reader sees them, so "ș" counts once). */
   length: number;
@@ -71,13 +71,36 @@ export function selectedBlocks(selection: Selection): SpotRange | null {
 }
 
 /**
- * Tidies a selected passage: single spaces, no space at either end.
+ * Whether the selected words are verse (S1-E5-20): inside a chapter laid out as a poem, or across a
+ * line break the writer set, as in the public-domain poems and in songs inside a novel. The length
+ * of a line never decides.
+ *
+ * @param selection - the selection, already known to be in the chapter text
+ * @returns true when the passage keeps its lines
+ */
+function isVerseSelection(selection: Selection): boolean {
+  const range = selection.getRangeAt(0);
+  const start = range.startContainer;
+  const element = start instanceof Element ? start : start.parentElement;
+  if (element !== null && element.closest('.tmc-poem') !== null) return true;
+  return range.cloneContents().querySelector('br') !== null;
+}
+
+/**
+ * Tidies a selected passage: single spaces, no space at either end. Verse keeps its line breaks,
+ * with one empty line between two stanzas.
  *
  * @param text - the selection's text
+ * @param isVerse - true to keep the lines (S1-E5-20)
  * @returns the passage
  */
-export function tidyPassage(text: string): string {
-  return text.replace(/\s+/g, ' ').trim();
+export function tidyPassage(text: string, isVerse = false): string {
+  if (!isVerse) return text.replace(/\s+/g, ' ').trim();
+  const lines = text.split(/\r?\n/).map((line) => line.replace(/\s+/g, ' ').trim());
+  return lines
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 /**
@@ -91,7 +114,7 @@ export function readQuoteSelection(selection: Selection | null): QuoteSelection 
   if (selection === null || selection.isCollapsed) return null;
   if (!isInChapterText(selection.anchorNode) || !isInChapterText(selection.focusNode)) return null;
   // Step 2: the passage and its length in characters, not UTF-16 units.
-  const passage = tidyPassage(selection.toString());
+  const passage = tidyPassage(selection.toString(), isVerseSelection(selection));
   if (passage === '') return null;
   const length = Array.from(passage).length;
   return { passage, length, fits: length <= longestQuote, blocks: selectedBlocks(selection) };

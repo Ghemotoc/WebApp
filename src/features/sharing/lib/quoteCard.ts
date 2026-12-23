@@ -12,8 +12,10 @@
  * picture (GAPS-7; board: "Pictures are blurred automatically so the words stay easy to read").
  * It is drawn to fill the card, blurred, under a dark veil, and the words are white.
  * Who calls it: components/QuoteCardCanvas.tsx, and lib/pictureCard.ts for the shared footer
- * (S1-E4-11). What it calls: the canvas 2D API only.
+ * (S1-E4-11). What it calls: the canvas 2D API, and src/lib/verseLines.ts for a poem's lines
+ * (S1-E5-20).
  */
+import { isVerse, stanzasOf } from '@/lib/verseLines';
 
 /** One background a card can have. */
 export interface QuoteCardBackground {
@@ -130,6 +132,75 @@ export function quoteFontSize(passage: string): number {
   if (length <= 80) return 64;
   if (length <= 160) return 52;
   return 44;
+}
+
+/** One drawn line of the passage and how far it is set in, in canvas pixels. */
+export interface PassageLine {
+  text: string;
+  indent: number;
+}
+
+/** The room for the passage, from under the quote mark to above the footer. */
+const passageTop = 280;
+const passageBottom = 800;
+
+/** A line's height next to its font size, and how far a poem's indents go, in the same measure. */
+const lineHeightRatio = 1.4;
+const indentStepRatio = 1.5;
+
+/** The smallest words a card draws; only a poem of many short lines comes near it. */
+const smallestQuoteSize = 16;
+
+/**
+ * Lays out a passage at one font size. Prose wraps on spaces. Each line of a poem starts on its own
+ * line, a line too long for the card goes on under itself, set in, and an empty line stands between
+ * two stanzas, as the reader draws them (S1-E5-20).
+ *
+ * @param passage - the quote
+ * @param size - the font size, for the indents
+ * @param measure - measures a line in the font in use
+ * @returns the lines, in order
+ */
+export function layOutPassage(passage: string, size: number, measure: MeasureText): PassageLine[] {
+  if (!isVerse(passage)) {
+    return wrapLines(passage, textWidth, measure).map((text) => ({ text, indent: 0 }));
+  }
+  const hanging = Math.round(size * lineHeightRatio);
+  return stanzasOf(passage).flatMap((stanza, stanzaIndex) => {
+    const lines = stanza.flatMap((line) => {
+      const indent = Math.round(line.indentSteps * size * indentStepRatio);
+      // The room leaves space for the hanging part, so every piece of a wrapped line fits.
+      const pieces = wrapLines(line.words, textWidth - indent - hanging, measure);
+      return pieces.map((text, index) => ({
+        text,
+        indent: index === 0 ? indent : indent + hanging,
+      }));
+    });
+    return stanzaIndex === 0 ? lines : [{ text: '', indent: 0 }, ...lines];
+  });
+}
+
+/**
+ * The passage at the largest size that fits its room: the size for its length, then smaller for a
+ * poem of many lines (S1-E5-20).
+ *
+ * @param passage - the quote
+ * @param measureAt - gives the measure for a font size
+ * @returns the size and the lines at that size
+ */
+export function fitPassage(
+  passage: string,
+  measureAt: (size: number) => MeasureText,
+): { size: number; lines: PassageLine[] } {
+  let size = quoteFontSize(passage);
+  let lines = layOutPassage(passage, size, measureAt(size));
+  const isTooTall = () =>
+    lines.length * Math.round(size * lineHeightRatio) > passageBottom - passageTop;
+  while (isTooTall() && size > smallestQuoteSize) {
+    size -= 4;
+    lines = layOutPassage(passage, size, measureAt(size));
+  }
+  return { size, lines };
 }
 
 /** The colour a picture background falls back to and is veiled with: the palette's ink. */
@@ -261,16 +332,16 @@ function drawPassage(
   context.font = `bold 180px ${quoteFontFamily}`;
   context.fillText('”', margin - 8, margin + 130);
   // Step 2: the passage, wrapped and centred between the mark and the footer.
-  const size = quoteFontSize(passage);
-  const lineHeight = Math.round(size * 1.4);
-  context.font = `${size}px ${quoteFontFamily}`;
-  const lines = wrapLines(passage, textWidth, (text) => context.measureText(text).width);
-  const top = 280;
-  const bottom = 800;
-  let y = top + (bottom - top - lines.length * lineHeight) / 2 + size;
+  // The measure sets the font first, so the last size tried is also the font drawn below.
+  const { size, lines } = fitPassage(passage, (triedSize) => {
+    context.font = `${triedSize}px ${quoteFontFamily}`;
+    return (text) => context.measureText(text).width;
+  });
+  const lineHeight = Math.round(size * lineHeightRatio);
+  let y = passageTop + (passageBottom - passageTop - lines.length * lineHeight) / 2 + size;
   context.fillStyle = colours.text;
   for (const line of lines) {
-    context.fillText(line, margin, y);
+    context.fillText(line.text, margin + line.indent, y);
     y += lineHeight;
   }
 }

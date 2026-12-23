@@ -2388,6 +2388,11 @@ html:has(.tmc-chapter-bar) {
     --poem-step: 1.2em;
   }
 }
+/* A passage of a poem outside its chapter (PassageLines, S1-E5-20) draws its lines the same way. */
+.tmc-passage-poem {
+  overflow-wrap: anywhere;
+}
+.tmc-passage-poem .tmc-poem-line,
 .tmc-chapter-text .tmc-poem-line {
   display: block;
   min-height: 1lh;

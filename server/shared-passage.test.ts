@@ -15,6 +15,10 @@ describe('plainWords', () => {
     expect(plainWords('## Partea întâi')).toBe('Partea întâi');
     expect(plainWords('- unu\n- doi')).toBe('unu doi');
   });
+
+  it('puts " / " between the lines of a poem (S1-E5-20)', () => {
+    expect(plainWords('Unu  \n*doi*\\\ntrei')).toBe('Unu / doi / trei');
+  });
 });
 
 describe('shortenPassage', () => {
