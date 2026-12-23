@@ -68,6 +68,7 @@
     "whoSomeone": "Someone",
     "whoTwo": "{{first}} and {{second}}",
     "whoManyOne": "{{first}}, {{second}} and 1 other",
+    "whoManyFew": "{{first}}, {{second}} and {{count}} others",
     "whoMany": "{{first}}, {{second}} and {{count}} others",
     "where": "chapter {{position}} of “{{story}}”",
     "newChapter": "{{who}} published {{where}}.",

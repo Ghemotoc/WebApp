@@ -181,6 +181,31 @@ describe('the notification email worker', () => {
     expect(romanian?.subject).toBe('Corbu a adăugat „Sarea” într-o serie pe care o urmărești.');
   });
 
+  it('in Romanian the verb and the count agree with 1, 2, 5 and 23 people (S1-E18-20)', async () => {
+    const [first, second] = followers.actors;
+    const subjectFor = async (people: number) => {
+      const actors = [first, second].slice(0, people).filter((actor) => actor !== undefined);
+      const [email] = await sendOnce([
+        claimed({ language: 'ro', items: [{ ...followers, actors, actor_count: people }] }),
+      ]);
+      return email?.subject;
+    };
+    expect(await subjectFor(1)).toBe('Ilinca a început să te urmărească.');
+    expect(await subjectFor(2)).toBe('Ilinca și Corbu au început să te urmărească.');
+    expect(await subjectFor(5)).toBe(
+      'Ilinca, Corbu și încă 3 persoane au început să te urmărească.',
+    );
+    expect(await subjectFor(23)).toBe(
+      'Ilinca, Corbu și încă 21 de persoane au început să te urmărească.',
+    );
+  });
+
+  it('a line with one name left keeps the singular verb, whatever the count says (S1-E18-20)', async () => {
+    const oneLeft = { ...followers, actors: followers.actors.slice(0, 1) };
+    const [email] = await sendOnce([claimed({ language: 'ro', items: [oneLeft] })]);
+    expect(email?.subject).toBe('Ilinca a început să te urmărească.');
+  });
+
   it('emails a private message by who wrote it and a link to the chat, never the words (IDEAS-2)', async () => {
     const message: EmailNotificationItem = {
       kind: 'new_message',

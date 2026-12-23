@@ -53,15 +53,6 @@
     <string name="notifications__chapterOfStory">Chapter %1$s of %2$s</string>
     <!-- %1 = kindInSentence, %2 = story -->
     <string name="notifications__chapterOfStoryNamed">%1$s of %2$s</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__newChapter">published %1$s.</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__commentOnChapter">commented on %1$s.</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__commentReply">replied to your comment on %1$s.</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__commentReactions">reacted to your comment on %1$s.</string>
-    <string name="notifications__what__newFollower">started following you.</string>
     <string name="notifications__what__mailReply">answered your message.</string>
     <!-- %1 = title -->
     <string name="notifications__what__tagRejected">took a new tag off “%1$s”: it wasn’t approved.</string>
@@ -76,12 +67,6 @@
     <string name="notifications__what__dataExportReady">the data copy is ready to download.</string>
     <string name="notifications__what__storiesExportReady">your stories are ready to download.</string>
     <string name="notifications__what__readingReminder">a few minutes of reading today?</string>
-    <!-- %1 = story -->
-    <string name="notifications__what__storyFinished">finished %1$s and says thanks for writing it.</string>
-    <!-- %1 = story -->
-    <string name="notifications__what__storyCompleted">finished %1$s.</string>
-    <!-- %1 = story -->
-    <string name="notifications__what__seriesNewBook">added %1$s to a series you follow.</string>
     <!-- %1 = space -->
     <string name="notifications__what__spaceJoinApproved">you’re in %1$s. Post there now.</string>
     <string name="notifications__what__signatureChangeRequested">change the forum signature within 24 hours, or it’s removed.</string>
@@ -145,6 +130,53 @@
     <string name="notifications__what__assignmentDue">“%1$s” is due within a day.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">we changed the %1$s on this account.</string>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__newChapter">
+        <item quantity="one">published %1$s.</item>
+        <item quantity="few">published %1$s.</item>
+        <item quantity="other">published %1$s.</item>
+    </plurals>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__commentOnChapter">
+        <item quantity="one">commented on %1$s.</item>
+        <item quantity="few">commented on %1$s.</item>
+        <item quantity="other">commented on %1$s.</item>
+    </plurals>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__commentReply">
+        <item quantity="one">replied to your comment on %1$s.</item>
+        <item quantity="few">replied to your comment on %1$s.</item>
+        <item quantity="other">replied to your comment on %1$s.</item>
+    </plurals>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__commentReactions">
+        <item quantity="one">reacted to your comment on %1$s.</item>
+        <item quantity="few">reacted to your comment on %1$s.</item>
+        <item quantity="other">reacted to your comment on %1$s.</item>
+    </plurals>
+    <plurals name="notifications__what__newFollower">
+        <item quantity="one">started following you.</item>
+        <item quantity="few">started following you.</item>
+        <item quantity="other">started following you.</item>
+    </plurals>
+    <!-- %1 = story -->
+    <plurals name="notifications__what__storyFinished">
+        <item quantity="one">finished %1$s and says thanks for writing it.</item>
+        <item quantity="few">finished %1$s and say thanks for writing it.</item>
+        <item quantity="other">finished %1$s and say thanks for writing it.</item>
+    </plurals>
+    <!-- %1 = story -->
+    <plurals name="notifications__what__storyCompleted">
+        <item quantity="one">finished %1$s.</item>
+        <item quantity="few">finished %1$s.</item>
+        <item quantity="other">finished %1$s.</item>
+    </plurals>
+    <!-- %1 = story -->
+    <plurals name="notifications__what__seriesNewBook">
+        <item quantity="one">added %1$s to a series you follow.</item>
+        <item quantity="few">added %1$s to a series you follow.</item>
+        <item quantity="other">added %1$s to a series you follow.</item>
+    </plurals>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">asked to join %1$s.</item>

@@ -11,7 +11,7 @@ import type { TFunction } from 'i18next';
 
 import type { AppNotification } from '../api/notifications';
 
-import { whoDidIt, type NotificationText } from './notificationText';
+import { peopleNamed, whoDidIt, type NotificationText } from './notificationText';
 
 /**
  * The words of a forum_reply row.
@@ -25,7 +25,7 @@ export function forumReplyText(t: TFunction, notification: AppNotification): Not
   return {
     who: whoDidIt(t, notification),
     // The count picks "a răspuns" or "au răspuns" in Romanian.
-    what: t('what.forumReply', { title: thread?.title ?? '', count: notification.actorCount }),
+    what: t('what.forumReply', { title: thread?.title ?? '', count: peopleNamed(notification) }),
     quote: null,
     grouped: null,
     // The server leaves the thread out once the reader can't open it; the row then has no link.

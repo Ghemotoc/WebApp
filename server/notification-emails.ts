@@ -215,16 +215,19 @@ export function fillPlaceholders(text: string, values: Record<string, string | n
  *
  * @param item - the notification
  * @param read - the text reader
+ * @param language - the email's language: Romanian says "3 persoane" but "21 de persoane" (S1-E18-20)
  * @returns the words
  */
-function whoDidIt(item: EmailNotificationItem, read: ReadText): string {
+function whoDidIt(item: EmailNotificationItem, read: ReadText, language: string): string {
   const [first, second] = item.actors.map((actor) => actor.display_name);
   if (first === undefined) return read('notificationEmails.whoSomeone');
   if (second === undefined) return first;
   const others = item.actor_count - 2;
   if (others <= 0) return read('notificationEmails.whoTwo', { first, second });
   if (others === 1) return read('notificationEmails.whoManyOne', { first, second });
-  return read('notificationEmails.whoMany', { first, second, count: others });
+  const isFew = new Intl.PluralRules(language).select(others) === 'few';
+  const key = isFew ? 'notificationEmails.whoManyFew' : 'notificationEmails.whoMany';
+  return read(key, { first, second, count: others });
 }
 
 /**
@@ -290,7 +293,7 @@ function dataRequestValues(item: EmailNotificationItem, language: string) {
  */
 function lineValues(item: EmailNotificationItem, read: ReadText, language: string) {
   return {
-    who: whoDidIt(item, read),
+    who: whoDidIt(item, read, language),
     where: whereOf(item, read),
     // The story's title on its own, for a line about the whole story (story_completed, BOOKS B06).
     story: item.story?.title ?? '',
@@ -298,6 +301,22 @@ function lineValues(item: EmailNotificationItem, read: ReadText, language: strin
     count: item.actor_count,
     ...dataRequestValues(item, language),
   };
+}
+
+/**
+ * Whether the line takes its "Many" form: several messages, or several people named before the verb.
+ *
+ * The verb follows the names whoDidIt() writes, so a line with one name left stays singular even when
+ * more people were counted (S1-E18-20).
+ *
+ * @param item - the notification
+ * @returns true for the "Many" form
+ */
+function takesManyForm(item: EmailNotificationItem): boolean {
+  // A message request has its own line ("sent you a message request"), whatever the count.
+  if (accountKinds.has(item.kind) || item.is_request === true) return false;
+  if (item.kind === 'new_message') return item.actor_count > 1;
+  return item.actors.length > 1;
 }
 
 /**
@@ -314,10 +333,8 @@ export function notificationLine(
   language = 'ro',
 ): string {
   // Several people take the plural verb in Romanian ("au început"), so they have their own line.
-  const isMany = !accountKinds.has(item.kind) && item.actor_count > 1;
-  // A message request has its own line ("sent you a message request"), whatever the count.
   const lineKey = item.is_request === true ? 'newMessageRequest' : lineKeys[item.kind];
-  const plural = isMany && item.is_request !== true ? 'Many' : '';
+  const plural = takesManyForm(item) ? 'Many' : '';
   const line = read(`notificationEmails.${lineKey}${plural}`, lineValues(item, read, language));
   if (item.comment_excerpt === null || item.comment_excerpt === '') return line;
   return `${line}\n“${item.comment_excerpt}”`;
