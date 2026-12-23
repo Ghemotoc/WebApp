@@ -1,0 +1,14 @@
+{
+  "adultGate": {
+    "title": "Pentru cititori maturi",
+    "body": "{{writer}} a scris pentru cititori mai mari. Ai cel puțin 18 ani? Răspunsul rămâne în acest browser.",
+    "confirm": "Am 18 ani sau mai mult, arată-mi",
+    "decline": "Am sub 18 ani",
+    "declined": "Textul acesta este pentru cititori mai mari, așa că rămâne închis.",
+    "membersOnly": "Povestea aceasta este pentru membri de la 18 ani în sus. Intră în cont sau creează unul gratuit ca s-o citești.",
+    "logIn": "Intră în cont",
+    "join": "Înscrie-te gratuit",
+    "logInInstead": "Intră în cont",
+    "backToStory": "Înapoi la poveste"
+  }
+}

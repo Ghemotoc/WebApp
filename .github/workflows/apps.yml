@@ -8,8 +8,11 @@
 #     (./gradlew :shared:core:jvmTest :shared:data:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug), and
 #     the Google Play bundle, unsigned, so the shrunk release build is proven on every pull request
 #     (:androidApp:bundleRelease, APPS-ANDROID-5).
+#   - "app-changes" on Linux, on pull requests: says whether anything the iPhone app is built from
+#     has changed (scripts/ci/app-code-changed.sh; S1-E1-08, CI-5).
 #   - "apps-ios" on an Apple-silicon Mac: the shared rules' tests on the iPhone simulator, then the
-#     iPhone app built with Xcode, unsigned (Robert's Apple developer account comes later).
+#     iPhone app built with Xcode, unsigned (Robert's Apple developer account comes later). On a
+#     pull request that changes no app code it reports as skipped; on main it always runs (CI-5).
 # What it never does: sign, upload or publish an app, or read a secret.
 name: Apps
 
@@ -47,8 +50,36 @@ jobs:
       - name: Shared rules tests (JVM), Android frame tests, debug build and unsigned Play bundle
         run: ./gradlew --stacktrace :shared:core:jvmTest :shared:data:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug :androidApp:bundleRelease
 
+  app-changes:
+    name: Is app code changed
+    # Only a pull request can skip the iPhone job; on main it always runs (S1-E1-08, CI-5).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      # Two commits deep: the pull request's merge commit, and main before it to compare with.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - name: Compare the pull request with main
+        id: compare
+        run: |
+          changed="$(scripts/ci/app-code-changed.sh)"
+          echo "App code changed: $changed"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
   apps-ios:
     name: iPhone app and shared rules
+    needs: [app-changes]
+    # Skipped only on a clear "false", so website work never waits for one of GitHub's few Macs.
+    # On main "app-changes" doesn't run, and if it ever fails nothing is known: in both cases the
+    # answer is empty and this job runs in full.
+    if: ${{ !cancelled() && needs.app-changes.outputs.changed != 'false' }}
     runs-on: macos-latest
     timeout-minutes: 60
     steps:

@@ -15292,6 +15292,22 @@ COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: n
 
 
 
+CREATE OR REPLACE FUNCTION "public"."adult_check_needed_here"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(public.setting_value('age_check_countries'), '[]'::jsonb)
+    ? upper(coalesce(public.viewer_country(), ''));
+$$;
+
+
+ALTER FUNCTION "public"."adult_check_needed_here"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."adult_check_needed_here"() IS 'Internal: true in the age_check_countries (GB, AU, BR); false when the country is unknown (S1-E10-15).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."age_band"() RETURNS "public"."age_band"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -20703,6 +20719,22 @@ COMMENT ON FUNCTION "public"."chapter_publish_now"("chapter" "public"."chapters"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") RETURNS "public"."story_rating"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- greatest() leaves out a null, so a chapter without a rating of its own has its story's.
+  select greatest(story.rating, public.chapter_own_rating_shown(chapter));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") IS 'Internal: the highest rating of a story, one of its chapters and the chapter that one translates (S1-E10-15).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id" "uuid") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -20755,6 +20787,7 @@ CREATE OR REPLACE FUNCTION "public"."chapter_shows_picture"("target_chapter_id" 
       and position('picture:' || target_picture_id::text in chapters.published_body) > 0
       and public.chapter_is_readable(chapters.id)
       and public.rating_allows(stories.rating)
+      and public.visitor_adult_gate(stories, chapters) is null
       and not public.is_blocked_with(stories.user_id));
 $$;
 
@@ -33511,7 +33544,7 @@ declare
   teaser_words integer;
   app_only boolean;
   open_to_visitors boolean;
-  awaits_adult_answer boolean;
+  adult_gate text;
   mature_gate text;
 begin
   -- Step 1: the story, if this caller may read it (age, blocks, deleted, moderated).
@@ -33623,20 +33656,19 @@ begin
   -- writer; otherwise all of it for a signed-in reader and the teaser for a signed-out visitor.
   app_only := public.story_app_only_applies(story.is_app_only)
     and story.user_id is distinct from caller_id;
-  -- CALM-9m (Robert, 23 Nov 2026, 09:04 UTC): a visitor opens an 18+ story's page, but its text
-  -- only once they have said in this browser that they are 18 or over.
-  -- NEWLOOK-7b (board D15): a poem rated above its book counts with its own rating.
-  awaits_adult_answer := caller_id is null
-    and greatest(story.rating, coalesce(chapter.own_rating, story.rating)) in ('16_plus', '18_plus')
-    and not public.visitor_said_adult();
+  -- S1-E10-15 (Robert, 22 Dec 2026, 23:46 UTC): a visitor gets no text of a member's Adult work, and
+  -- an Adult classic only after the question, or after logging in where the law asks for a check.
+  adult_gate := public.visitor_adult_gate(story, chapter);
   -- GROWTH-2 (Robert, 26 Nov 2026, 15:11 UTC): a public-domain classic is read whole by
   -- visitors too, so search engines can list its chapters; a writer's own story keeps the teaser.
   -- MATURE-1 (boards B23, B23b; Robert, 16 Dec 2026, 18:15 UTC): an Adult work staff flagged
   -- as mature content sends no text until the reader answers the mature question (once a
   -- signed-in account, each visit a visitor), or passes the age check where the law asks for it.
-  mature_gate := public.mature_gate_for(story);
+  -- One ask at a time: the mature question can't open what needs an account.
+  mature_gate := case when adult_gate in ('log_in', 'check_log_in') then null
+    else public.mature_gate_for(story) end;
   open_to_visitors := story.classic_author_id is not null;
-  if app_only or awaits_adult_answer or mature_gate is not null then
+  if app_only or adult_gate is not null or mature_gate is not null then
     text_to_send := '';
   elsif caller_id is not null or open_to_visitors then
     text_to_send := chapter.published_body;
@@ -33644,6 +33676,13 @@ begin
     select coalesce((settings.value #>> '{}')::integer, 600) into teaser_words
     from public.settings where settings.key = 'teaser_length';
     text_to_send := public.teaser_of(chapter.published_body, coalesce(teaser_words, 600));
+  end if;
+
+  -- An Adult classic that opens for a visitor whose country we don't know: counted in the log, with
+  -- no address and no name of the work (S1-E10-15; CLAUDE.md rule 12).
+  if caller_id is null and open_to_visitors and text_to_send <> '' and story.rating = '18_plus'
+     and public.viewer_country() is null then
+    raise log 'adult_classic_opened_country_unknown';
   end if;
 
   -- Step 6: the answer, with the pictures and cards in the text that is sent.
@@ -33681,12 +33720,15 @@ begin
     'edited_at', chapter.edited_at,
     'minutes_to_read', greatest(1, ceil(coalesce(chapter.published_word_count, 0) / 200.0))::integer,
     'is_owner', story.user_id = caller_id,
-    'needs_sign_in', caller_id is null and not app_only and not open_to_visitors,
-    'is_teaser', caller_id is null and not app_only and not awaits_adult_answer
+    'needs_sign_in', caller_id is null and not app_only
+      and (not open_to_visitors or adult_gate is not distinct from 'check_log_in'),
+    'is_teaser', caller_id is null and not app_only and adult_gate is null
       and mature_gate is null and not open_to_visitors,
     'app_only', app_only,
+    -- S1-E10-15: null, or what a visitor is asked before the text: answer, log_in or check_log_in.
+    'adult_gate', adult_gate,
     -- CALM-9m: true while a visitor hasn't yet said they are 18 or over (no text is sent).
-    'needs_adult_answer', awaits_adult_answer,
+    'needs_adult_answer', adult_gate is not distinct from 'answer',
     -- MATURE-1: null, or what the mature gate asks first: answer, age_check or log_in.
     'mature_gate', mature_gate,
     -- MUST-2: a poem's lines and stanzas are drawn as written.
@@ -33694,7 +33736,7 @@ begin
     -- LAYOUTS-3: how the chapter is drawn (prose, play or poem), and for a play the story's list
     -- of characters, shown at the start of the chapter and behind the Characters button.
     'layout', chapter.layout,
-    'play_cast', case when chapter.layout = 'play' then story.play_cast else '[]'::jsonb end,
+    'play_cast', case when chapter.layout = 'play' and adult_gate is null then story.play_cast else '[]'::jsonb end,
     -- LAYOUTS-4: a poem's alignment, left or centre (board D15's "This poem" panel).
     'poem_alignment', chapter.poem_alignment,
     -- NEWLOOK-7b (board D15): readers see a poem's line numbers only when its writer turned them on.
@@ -33703,7 +33745,7 @@ begin
     -- whole text: a visitor's teaser and a gated chapter carry none.
     'layout_fields', case when chapter.layout in ('recipe', 'how_to') and text_to_send = chapter.published_body
                           and text_to_send <> '' then chapter.published_layout_fields end,
-    'text_continues', not app_only and not awaits_adult_answer and mature_gate is null
+    'text_continues', not app_only and adult_gate is null and mature_gate is null
       and public.word_total(text_to_send) < public.word_total(chapter.published_body),
     'body', text_to_send,
     'pictures', public.chapter_picture_states(text_to_send, story.user_id),
@@ -33759,9 +33801,9 @@ begin
   return jsonb_build_object(
     'slug', story.slug,
     'title', story.title,
-    'rating', story.rating,
+    'rating', public.chapter_rating_shown(story, chapter),
     'language_code', story.language_code,
-    'hides_text', story.rating in ('16_plus', '18_plus'),
+    'hides_text', public.chapter_rating_shown(story, chapter) in ('16_plus', '18_plus'),
     -- Only a public story is for search engines; an unlisted one is shared by its link only.
     -- INDEX-16: and only when the writer's switch allows it, never under 16 (Robert, 3 and 16 Dec 2026).
     'is_listed', story.visibility = 'public'
@@ -33847,7 +33889,7 @@ begin
   end if;
   select * into story from public.stories where stories.slug = story_slug and stories.deleted_at is null;
   select * into chapter from public.chapters where chapters.story_id = story.id and chapters.code = chapter_code;
-  if not public.story_shares_content(story.rating) then
+  if not public.story_shares_content(public.chapter_rating_shown(story, chapter)) then
     return null;
   end if;
   -- GAPS-15 (S1-E3-08): no chapter text in a link preview while "In the app only" applies.
@@ -34921,7 +34963,7 @@ CREATE OR REPLACE FUNCTION "public"."home_comment_can_show"("target_comment" "uu
       and stories.deleted_at is null
       and stories.visibility = 'public'
       and not stories.class_only
-      and stories.rating in ('all_ages', '13_plus')
+      and public.chapter_rating_shown(stories, chapters) in ('all_ages', '13_plus')
       and stories.title_hidden_at is null
       -- The card names the story, so its writer must be one who may be put on show too.
       and public.may_spotlight_writer(stories.user_id)
@@ -39668,8 +39710,9 @@ begin
     'historical_document', story.context_note is not null,
     -- Canvas Version 49 (Robert, 11 Dec 2026): a classic's card quotes its opening line, so the
     -- start of its first published chapter goes along; the drawing finds the first sentence.
-    -- HISTDOC-1 (board B25): a historical document's card quotes nothing.
-    'opening', case when story.classic_author_id is not null and story.context_note is null then
+    -- HISTDOC-1 (board B25): a historical document's card quotes nothing; nor does an Adult classic's.
+    'opening', case when story.classic_author_id is not null and story.context_note is null
+                         and story.rating <> '18_plus' then
       (select left(chapters.published_body, 1200) from public.chapters
        where chapters.story_id = story.id and chapters.status = 'published' and chapters.deleted_at is null
          and not public.is_moderated_away('chapter', chapters.id)
@@ -41262,7 +41305,8 @@ CREATE OR REPLACE FUNCTION "public"."mature_check_needed_here"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select coalesce(public.setting_value('mature_check_countries'), '[]'::jsonb)
+  select public.adult_check_needed_here()
+    or coalesce(public.setting_value('mature_check_countries'), '[]'::jsonb)
     ? upper(coalesce(public.viewer_country(), ''));
 $$;
 
@@ -50868,7 +50912,8 @@ CREATE OR REPLACE FUNCTION "public"."readable_chapter"("story_slug" "text", "cha
   select chapters.* from public.chapters
   join public.reader_visible_story(story_slug) as story on story.id = chapters.story_id
   where chapters.code = chapter_code
-    and public.chapter_is_readable(chapters.id);
+    and public.chapter_is_readable(chapters.id)
+    and public.visitor_adult_gate(story, chapters) is null;
 $$;
 
 
@@ -62281,6 +62326,7 @@ CREATE OR REPLACE FUNCTION "public"."share_options"("story_slug" "text", "chapte
 declare
   shared record;
   story public.stories;
+  chapter public.chapters;
   cover_kind public.cover_kind;
 begin
   -- Step 1: a signed-in reader and a chapter they may read, or nothing at all.
@@ -62289,15 +62335,14 @@ begin
     return jsonb_build_object('passages', false, 'pictures', false, 'card_colour', null, 'cover', null);
   end if;
   -- Step 2: the story, for the writer's switches, their card colour and the cover.
-  select stories.* into story
-  from public.chapters join public.stories on stories.id = chapters.story_id
-  where chapters.id = shared.chapter_id;
+  select chapters.* into chapter from public.chapters where chapters.id = shared.chapter_id;
+  select stories.* into story from public.stories where stories.id = chapter.story_id;
   -- Step 3: a cover staff hid shows as the automatic one (S1-E11-08).
   cover_kind := case when story.cover_hidden_at is null then story.cover_kind else 'automatic' end;
   return jsonb_build_object(
     'passages', shared.quote_cards_enabled,
     -- The writer's picture switch, never for 16+ or 18+ (S1-E4-11, criterion 4).
-    'pictures', coalesce(story.picture_sharing_enabled and public.story_shares_content(story.rating), false),
+    'pictures', coalesce(story.picture_sharing_enabled and public.story_shares_content(public.chapter_rating_shown(story, chapter)), false),
     'card_colour', story.card_colour,
     'cover', jsonb_build_object(
       'kind', cover_kind,
@@ -62325,7 +62370,7 @@ CREATE OR REPLACE FUNCTION "public"."shareable_chapter"("story_slug" "text", "ch
     SET "search_path" TO ''
     AS $$
   select chapters.id, story.user_id,
-    story.quote_cards_enabled and public.story_shares_content(story.rating)
+    story.quote_cards_enabled and public.story_shares_content(public.chapter_rating_shown(story, chapters))
   from public.reader_visible_story(story_slug) as story
   join public.chapters on chapters.story_id = story.id and chapters.code = chapter_code
   where public.chapter_is_readable(chapters.id);
@@ -72770,6 +72815,43 @@ ALTER FUNCTION "public"."visible_story_by_slug"("story_slug" "text") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") IS 'Internal: a story the caller may find in a list, by its slug (S1-E15-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  shown_rating public.story_rating;
+begin
+  -- Step 1: only a visitor, and only 16+ and 18+.
+  if (select auth.uid()) is not null then
+    return null;
+  end if;
+  shown_rating := public.chapter_rating_shown(story, chapter);
+  if shown_rating not in ('16_plus', '18_plus') then
+    return null;
+  end if;
+  -- Step 2: 18+. A member's work needs an account; so does a classic where an age check is due.
+  if shown_rating = '18_plus' then
+    if story.classic_author_id is null then
+      return 'log_in';
+    end if;
+    if public.adult_check_needed_here() then
+      return 'check_log_in';
+    end if;
+  end if;
+  -- Step 3: an Adult classic elsewhere, and any 16+ work: one question, asked until it is a yes.
+  return case when public.visitor_said_adult() then null else 'answer' end;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") IS 'Internal: null, answer, log_in or check_log_in: what a visitor is asked before a 16+ or 18+ chapter (Robert, 22 Dec 2026, S1-E10-15).';
 
 
 
@@ -91206,6 +91288,10 @@ REVOKE ALL ON FUNCTION "public"."ads_are_barred"("context" "jsonb") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."adult_check_needed_here"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."age_band_of"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -91891,6 +91977,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_positions"("target_story_id" "uuid") FR
 
 
 REVOKE ALL ON FUNCTION "public"."chapter_publish_now"("chapter" "public"."chapters") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_rating_shown"("story" "public"."stories", "chapter" "public"."chapters") FROM PUBLIC;
 
 
 
@@ -98857,6 +98947,10 @@ REVOKE ALL ON FUNCTION "public"."viewer_country"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."visible_story_by_slug"("story_slug" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."visitor_adult_gate"("story" "public"."stories", "chapter" "public"."chapters") FROM PUBLIC;
 
 
 

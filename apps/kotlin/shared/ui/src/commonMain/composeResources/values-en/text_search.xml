@@ -79,6 +79,8 @@
     <string name="search__filters__language">Language</string>
     <string name="search__filters__both">Both</string>
     <string name="search__filters__anyLanguage">Any language</string>
+    <string name="search__filters__mood">Mood</string>
+    <string name="search__filters__anyMood">Any mood</string>
     <string name="search__filters__rating">Rating</string>
     <string name="search__filters__anyRating">Any rating</string>
     <string name="search__filters__ratingHint">Ratings above your age never show.</string>
@@ -93,6 +95,8 @@
     <string name="search__stories__showMore">Show more results</string>
     <!-- %1 = term -->
     <string name="search__stories__none">No stories match “%1$s”</string>
+    <!-- %1 = term -->
+    <string name="search__stories__noneWithFilters">No stories match “%1$s” with these filters</string>
     <string name="search__stories__tipSpelling">Check the spelling.</string>
     <string name="search__stories__tipFewer">Use fewer or shorter words.</string>
     <string name="search__stories__tipTag">Try a tag, such as “fantasy”.</string>

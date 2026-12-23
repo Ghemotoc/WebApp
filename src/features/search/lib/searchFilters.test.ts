@@ -1,6 +1,7 @@
 /**
  * Tests for the search results' filters (user story 1.8, board A08-SearchResults): how many are
- * on, and that Rating and Length travel in the address like the others.
+ * on, that Rating, Length and Mood (S1-E5-16) travel in the address like the others, and that
+ * Clear filters takes every one of them off.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -12,6 +13,8 @@ import {
   paramsFor,
   paramsForSuggestion,
   paramsKeepingTypedTerm,
+  storiesRequest,
+  withoutFilters,
 } from './searchFilters';
 
 describe('filtersOn', () => {
@@ -19,16 +22,17 @@ describe('filtersOn', () => {
     expect(filtersOn(plainList('search', 'sare'))).toBe(0);
   });
 
-  it('counts Status, Language, Rating and Length, but not the sort', () => {
+  it('counts Mood, Status, Language, Rating and Length, but not the sort', () => {
     const request = {
       ...plainList('search', 'sare'),
+      moodSlug: 'sad',
       completion: 'ongoing' as const,
       languageCode: 'ro',
       storyRating: '13_plus' as const,
       storyLength: 'short' as const,
       sortOrder: 'popular' as const,
     };
-    expect(filtersOn(request)).toBe(4);
+    expect(filtersOn(request)).toBe(5);
   });
 });
 
@@ -43,6 +47,27 @@ describe('paramsFor', () => {
     expect(params.get('rating')).toBe('18_plus');
     expect(params.get('length')).toBe('long');
     expect(params.get('in')).toBe('writers');
+  });
+
+  it('puts the mood in the address, and the address gives the same mood back', () => {
+    const params = paramsFor({ ...plainList('search', 'sare'), moodSlug: 'sad' }, 'stories');
+    expect(params.toString()).toBe('q=sare&mood=sad');
+    expect(storiesRequest('sare', params).moodSlug).toBe('sad');
+  });
+});
+
+describe('withoutFilters', () => {
+  it('takes every filter off and keeps the words and the sort', () => {
+    const filtered = storiesRequest(
+      'sare',
+      new URLSearchParams(
+        'q=sare&sort=popular&mood=sad&status=ongoing&language=ro&rating=13_plus&length=short',
+      ),
+    );
+    expect(filtersOn(filtered)).toBe(5);
+    const cleared = withoutFilters(filtered);
+    expect(filtersOn(cleared)).toBe(0);
+    expect(paramsFor(cleared, 'stories').toString()).toBe('q=sare&sort=popular');
   });
 });
 

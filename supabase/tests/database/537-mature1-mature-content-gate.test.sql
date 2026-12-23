@@ -32,11 +32,15 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 
 /* ---------- Setup: adult_writer's "Stația meteo" is Adult, with one chapter, flagged mature ---------- */
 
+-- S1-E10-15: a visitor reads an Adult work only when it is a public-domain classic, so it is one.
+insert into public.classic_authors (id, name, died_year)
+values ('53600000-0000-4000-8000-000000000001', 'Maria Test', 1900);
 insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)
 values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-000000000001', 'mature1a', 1,
   'Unu', 'x', 20, 'published', 'Unu', repeat('cuvânt ', 20), 20, now() - interval '1 day');
-update public.stories set rating = '18_plus', mature_content = true,
+update public.stories set rating = '18_plus',
+  classic_author_id = '53600000-0000-4000-8000-000000000001', mature_content = true,
   first_published_at = now() - interval '1 day', last_chapter_published_at = now() - interval '1 day'
 where id = '00000000-0000-4000-9000-000000000001';
 

@@ -444,12 +444,6 @@
     <!-- %1 = writer, %2 = productName -->
     <string name="reading__appOnly__body">%1$s o publică doar în aplicația %2$s: mai multă intimitate, mai mult control, capitole mai greu de copiat.</string>
     <string name="reading__appOnly__backToStory">Înapoi la poveste</string>
-    <string name="reading__adultQuestion__title">Pentru cititori maturi</string>
-    <!-- %1 = writer -->
-    <string name="reading__adultQuestion__body">%1$s a scris-o pentru cititori mai mari. Confirmă că ai cel puțin 18 ani ca s-o citești. Răspunsul rămâne în acest browser.</string>
-    <string name="reading__adultQuestion__confirm">Am 18 ani sau mai mult, arată-mi</string>
-    <string name="reading__adultQuestion__logIn">Intră în cont</string>
-    <string name="reading__adultQuestion__backToStory">Înapoi la poveste</string>
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Strofa %1$s</string>
     <string name="reading__poem__layout">o poezie</string>

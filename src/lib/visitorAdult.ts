@@ -2,8 +2,9 @@
  * The "I'm 18 or over" answer of a visitor who isn't logged in (bundle CALM-9m; Robert,
  * 23 Nov 2026, 09:04 UTC).
  *
- * Why: an 18+ story's page is open to everyone and indexable, but its chapter text waits until a
- * visitor says they are 18 or over and want to see it. The answer is kept only in this browser
+ * Why: an 18+ story's page is open to everyone and indexable, but the text of an Adult classic (and
+ * of any 16+ work) waits until a visitor says they are 18 or over. A member's Adult work never opens
+ * for a visitor, whatever they answer (visitor_adult_gate(), S1-E10-15; Robert, 22 Dec 2026). The answer is kept only in this browser
  * (localStorage), never sent anywhere but in the X-Visitor-Adult header of the app's own requests,
  * where visitor_said_adult() reads it (supabase/migrations/…_calm9m_mature_visitor_confirm.sql).
  * The database ignores it for signed-in members: their own age decides (rating_allows()).
