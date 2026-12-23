@@ -39,7 +39,7 @@ class ScreenPicturesTest {
         photograph("newcomer", newcomerShots())
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots() + cookingShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots() + guideShots())
         photograph("inbox", inboxShots())
         photograph("forums", forumShots())
         photograph("classes", classShots())
@@ -53,6 +53,7 @@ class ScreenPicturesTest {
         Shot("visitor-home-night", device = Device.PhoneNight),
         Shot("visitor-library", TopLevelDestination.Library),
         Shot("visitor-write", TopLevelDestination.Write),
+        Shot("visitor-guide-end", route = AppRoute.Guide("how-to-start-a-story"), isAtFoot = true),
         Shot("visitor-profile", TopLevelDestination.Profile),
         Shot("visitor-log-in", route = AppRoute.LogIn),
         Shot("visitor-log-in-night", route = AppRoute.LogIn, device = Device.PhoneNight),
@@ -306,6 +307,18 @@ class ScreenPicturesTest {
             chapter("points-teacher", "teacher", "Teacher points: 7"),
             Shot("certificate-revoked", route = AppRoute.Certificate("revoked")),
             Shot("certificate-contest", route = AppRoute.Certificate("contest")),
+        )
+    }
+
+    /** The writing guides, with the website's own first ones as they went live. */
+    private fun guideShots(): List<Shot> {
+        val guides = Shot("guides", route = AppRoute.Guides)
+        val guide = Shot("guide", route = AppRoute.Guide("how-to-start-a-story"))
+        val end = guide.copy(name = "guide-end", isAtFoot = true)
+        return listOf(guides, guide, end).flatMap(::inEveryLook) + listOf(
+            guides.copy(name = "guides-hub", taps = listOf("Writers’ hub"), isAtFoot = true),
+            guide.copy(name = "guide-text", taps = listOf("Text size, page and font")),
+            Shot("guide-missing", route = AppRoute.Guide("nowhere")),
         )
     }
 

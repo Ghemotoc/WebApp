@@ -1,7 +1,7 @@
 /*
  * Draws the parts of a chapter in prose (APPS-HUB-3; board B02).
  * Who calls it: ReaderPage, one list item for each part; PlayText and PoemText for the parts that
- * aren't speeches or stanzas.
+ * aren't speeches or stanzas; GuidePage for a writing guide.
  * What it calls next: RunsText for words, ChapterPicture for pictures, ChapterMedia for cards.
  */
 package tech.ghemotoc.ui.reader
@@ -28,9 +28,9 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 private const val BIG_HEADING = 1.2f
 private const val SMALL_HEADING = 1.05f
 
-/** Any part of a chapter, with its ordinary look. */
+/** Any part of a chapter, with its ordinary look. @param chapter holds its pictures and cards; null for a guide, which has none. */
 @Composable
-fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer, look: TextLook) {
+fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer?, look: TextLook) {
     when (part) {
         is ChapterPart.Paragraph -> RunsText(part.runs, look, Modifier.fillMaxWidth())
         is ChapterPart.Heading -> HeadingInText(part, look)
@@ -38,11 +38,11 @@ fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer, look: TextLook) {
         is ChapterPart.ItemList -> ItemListView(part, chapter, look)
         ChapterPart.SceneBreak -> SceneBreakView(look)
         is ChapterPart.Picture -> ChapterPicture(
-            chapter.pictures[part.pictureId],
+            chapter?.pictures?.get(part.pictureId),
             part.description,
             onReport = look.onReportPicture?.let { report -> { report(part) } },
         )
-        is ChapterPart.Card -> CardView(part, chapter.embeds[part.cardId])
+        is ChapterPart.Card -> CardView(part, chapter?.embeds?.get(part.cardId))
         // ReaderText draws these itself, because they need the ticks and the timers.
         is LayoutRow -> Unit
     }
@@ -50,7 +50,7 @@ fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer, look: TextLook) {
 
 /** Parts under each other, for quotes and list items. */
 @Composable
-private fun PartColumn(parts: List<ChapterPart>, chapter: ChapterAnswer, look: TextLook, modifier: Modifier = Modifier) {
+private fun PartColumn(parts: List<ChapterPart>, chapter: ChapterAnswer?, look: TextLook, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(GhemotocSpace.paragraphs / 2)) {
         parts.forEach { ChapterPartView(it, chapter, look) }
     }
@@ -70,7 +70,7 @@ private fun HeadingInText(part: ChapterPart.Heading, look: TextLook) {
 
 /** Each item beside its bullet or number. */
 @Composable
-private fun ItemListView(list: ChapterPart.ItemList, chapter: ChapterAnswer, look: TextLook) {
+private fun ItemListView(list: ChapterPart.ItemList, chapter: ChapterAnswer?, look: TextLook) {
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         list.items.forEachIndexed { index, item ->
             Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {

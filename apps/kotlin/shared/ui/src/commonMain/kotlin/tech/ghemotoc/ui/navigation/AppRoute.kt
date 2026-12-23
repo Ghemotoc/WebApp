@@ -22,8 +22,8 @@ import tech.ghemotoc.ui.stories.StoryListKind
 sealed interface AppRoute {
     val key: String
 
-    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, E13 and F05). */
-    val isFullScreen: Boolean get() = this is Chapter || this is Chat || this is Thread
+    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, E13, F05 and A13). */
+    val isFullScreen: Boolean get() = this is Chapter || this is Chat || this is Thread || this is Guide
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
@@ -191,6 +191,16 @@ sealed interface AppRoute {
         override val key: String get() = "$CERTIFICATE/$id"
     }
 
+    /** The writing guides. */
+    data object Guides : AppRoute {
+        override val key: String get() = GUIDES
+    }
+
+    /** One writing guide. @property guideKey its address, as published_guides() lists it. */
+    data class Guide(val guideKey: String) : AppRoute {
+        override val key: String get() = "$GUIDE/$guideKey"
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
@@ -223,12 +233,15 @@ sealed interface AppRoute {
         private const val CLASS_STORIES = "class-stories"
         private const val CERTIFICATES = "certificates"
         private const val CERTIFICATE = "certificate"
+        private const val GUIDES = "guides"
+        private const val GUIDE = "guide"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following, Inbox, MessageRequests,
                 Together, ForumSearch(), Spaces, SpaceSearch, JoinClass(), Certificates,
+                Guides,
             ).associateBy { it.key }
         }
 
@@ -283,6 +296,7 @@ sealed interface AppRoute {
             JOIN_CLASS -> JoinClass(code = value)
             CLASS_STORIES -> ClassStories(slug = value)
             CERTIFICATE -> Certificate(id = value)
+            GUIDE -> Guide(guideKey = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }

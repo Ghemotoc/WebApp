@@ -1,6 +1,6 @@
 /*
  * The bars over and under a chapter (APPS-HUB-3; boards B02 and X11).
- * Who calls it: ReaderPage.
+ * Who calls it: ReaderPage and TextPage; GuidePage for the text button.
  * What it calls next: ReaderActions.
  */
 package tech.ghemotoc.ui.reader
@@ -75,16 +75,22 @@ private const val TEXT_SIGN = "Aa"
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions, hasOwnHead: Boolean = false) {
     val title = if (hasOwnHead) placeInBook(chapter) else titleOf(chapter)
     ScreenTopBar(title, titleLanguage = chapter.story.languageCode, background = pageColour) {
-        val spokenName = stringResource(Res.string.appReader__textButton)
-        IconButtonBox(actions.openText, Modifier.semantics { contentDescription = spokenName }) {
-            Text(
-                TEXT_SIGN,
-                Modifier.clearAndSetSemantics { },
-                style = GhemotocText.label,
-                color = GhemotocTokens.colors.onCard,
-            )
-        }
+        TextSettingsButton(actions.openText)
         ReaderMenu(chapter, actions)
+    }
+}
+
+/** "Aa": opens the text size, the page and the font. */
+@Composable
+internal fun TextSettingsButton(onOpen: () -> Unit) {
+    val spokenName = stringResource(Res.string.appReader__textButton)
+    IconButtonBox(onOpen, Modifier.semantics { contentDescription = spokenName }) {
+        Text(
+            TEXT_SIGN,
+            Modifier.clearAndSetSemantics { },
+            style = GhemotocText.label,
+            color = GhemotocTokens.colors.onCard,
+        )
     }
 }
 
@@ -114,11 +120,11 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
  * Once the text is read, and under a first part, only the strip behind the phone's own bar stays:
  * there is nothing left to count.
  *
+ * @param words what is left, such as "9 min left", or null when only the strip stays.
  * @param isWhole false while the bars are hidden: only a thin line at the edge stays (board X11).
  */
 @Composable
-internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color, isWhole: Boolean, modifier: Modifier = Modifier) {
-    val words = progressWords(chapter, percent)
+internal fun ReaderFoot(words: String?, percent: Int, pageColour: Color, isWhole: Boolean, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().background(pageColour).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
         if (words == null) return@Box
         if (isWhole) {

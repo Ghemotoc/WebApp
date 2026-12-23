@@ -55,4 +55,13 @@ class SitePathTest {
         val routes = listOf(AppRoute.JoinClass(), AppRoute.JoinClass("AB12"), AppRoute.ClassStories("x"), AppRoute.Certificate("c"))
         for (route in routes + AppRoute.Certificates) assertEquals(route, AppRoute.fromKey(route.key))
     }
+
+    @Test
+    fun `the writing guides open in the app, and an area's and an author's page on the website`() {
+        assertEquals(AppRoute.Guides, routeForSitePath("/guides"))
+        assertEquals(AppRoute.Guide("how-to-start-a-story"), routeForSitePath("/guides/start/how-to-start-a-story"))
+        assertNull(routeForSitePath("/guides/start"))
+        assertNull(routeForSitePath("/guides/authors/robert"))
+        for (route in listOf(AppRoute.Guides, AppRoute.Guide("x"))) assertEquals(route, AppRoute.fromKey(route.key))
+    }
 }

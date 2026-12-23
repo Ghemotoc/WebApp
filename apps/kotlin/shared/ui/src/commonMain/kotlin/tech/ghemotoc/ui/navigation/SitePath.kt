@@ -20,6 +20,12 @@ private const val THREAD_PARTS = 3
 /** "/spaces/class-8b/stories". */
 private const val SPACE_PARTS = 3
 
+/** "/guides/start/how-to-start-a-story". */
+private const val GUIDE_PARTS = 3
+
+/** Stands where an area would in the address of a guide's author. */
+private const val GUIDE_AUTHORS = "authors"
+
 /** Pages of the website whose address looks like a space's. */
 private val SPACE_PAGES = setOf("new", "join")
 
@@ -42,6 +48,7 @@ fun routeForSitePath(path: String): AppRoute? {
         "spaces" -> spaceRoute(parts)
         "class" -> AppRoute.JoinClass(parts.getOrNull(1)).takeIf { parts.size <= 2 }
         "certificates" -> certificateRoute(parts)
+        "guides" -> guideRoute(parts)
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null
     }
@@ -62,6 +69,13 @@ private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (par
         val post = path.substringAfter("?post=", "").substringBefore('&').toIntOrNull()
         AppRoute.Thread(number, post)
     }
+    else -> null
+}
+
+/** The guides or one of them; an area's page and an author's are on the website. */
+private fun guideRoute(parts: List<String>): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Guides
+    GUIDE_PARTS -> AppRoute.Guide(parts[2]).takeUnless { parts[1] == GUIDE_AUTHORS }
     else -> null
 }
 

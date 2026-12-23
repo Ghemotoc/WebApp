@@ -23,6 +23,8 @@ import tech.ghemotoc.ui.forums.ForumScreen
 import tech.ghemotoc.ui.forums.ForumSearchScreen
 import tech.ghemotoc.ui.forums.ThreadScreen
 import tech.ghemotoc.ui.forums.TogetherScreen
+import tech.ghemotoc.ui.guides.GuideScreen
+import tech.ghemotoc.ui.guides.GuidesScreen
 import tech.ghemotoc.ui.inbox.ChatScreen
 import tech.ghemotoc.ui.inbox.InboxScreen
 import tech.ghemotoc.ui.inbox.RequestsScreen
@@ -101,6 +103,8 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.ClassStories -> ClassStoriesScreen(route.slug, modifier)
         AppRoute.Certificates -> CertificatesScreen(modifier)
         is AppRoute.Certificate -> CertificateScreen(route.id, modifier)
+        AppRoute.Guides -> GuidesScreen(modifier)
+        is AppRoute.Guide -> GuideScreen(route.guideKey, modifier)
     }
 }
 
