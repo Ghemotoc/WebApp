@@ -18,6 +18,7 @@
  * Never logged: the request, the visitor or the picture (rule 12).
  */
 import type { DatabaseSettings } from './link-preview.ts';
+import { readForPage } from './page-read.ts';
 
 /** Story slugs, chapter codes and block numbers as the app makes them. */
 const addressPattern =
@@ -72,19 +73,23 @@ export async function fetchSharedPicture(
   settings: DatabaseSettings,
   address: PicturePreviewAddress,
 ): Promise<SharedPicture | null> {
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/get_shared_picture`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/get_shared_picture`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        story_slug: address.storySlug,
+        chapter_code: address.chapterCode,
+        block_number: address.blockNumber,
+      }),
     },
-    body: JSON.stringify({
-      story_slug: address.storySlug,
-      chapter_code: address.chapterCode,
-      block_number: address.blockNumber,
-    }),
-  });
+  );
   if (!response.ok) throw new Error(`get_shared_picture answered ${response.status}`);
   const row = (await response.json()) as Partial<SharedPicture> | null;
   if (typeof row?.bucket !== 'string' || typeof row.path !== 'string') return null;

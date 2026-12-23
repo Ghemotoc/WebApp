@@ -11,6 +11,7 @@
  */
 import { handleJoinPage, joinHeadHostFor } from '../../server/join-head';
 import { withSecurityHeaders } from '../../server/security-headers';
+import { pageReadLimit } from '../../server/page-read';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -33,6 +34,7 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   const settings = {
     supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
     anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
+    giveUp: pageReadLimit(),
   };
   // The app's index.html, the page every address of the single-page app starts from.
   const fetchIndexHtml = () =>

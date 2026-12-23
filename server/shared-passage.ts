@@ -12,6 +12,7 @@
  * key. Never logged: the passage or the visitor (CLAUDE.md rule 12).
  */
 import type { SpotRange } from '../src/lib/chapter-blocks.ts';
+import { readForPage } from './page-read';
 
 /** The longest passage a preview shows, in characters. */
 export const LONGEST_PREVIEW_PASSAGE = 280;
@@ -23,6 +24,8 @@ type SharedBlock = { kind: 'text'; markdown: string } | { kind: 'picture'; alt: 
 export interface SharedPassageRequest {
   supabaseUrl: string;
   anonKey: string;
+  /** The page's one waiting time (page-read.ts). */
+  giveUp?: AbortSignal;
   storySlug: string;
   chapterCode: string;
   spot: SpotRange;
@@ -88,20 +91,24 @@ export function passageLine(blocks: SharedBlock[], pictureWords: string): string
  * Errors: throws when the database answers with an error or can't be reached.
  */
 export async function fetchSharedPassage(request: SharedPassageRequest): Promise<string | null> {
-  const response = await fetch(`${request.supabaseUrl}/rest/v1/rpc/get_shared_passage`, {
-    method: 'POST',
-    headers: {
-      apikey: request.anonKey,
-      Authorization: `Bearer ${request.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    request,
+    `${request.supabaseUrl}/rest/v1/rpc/get_shared_passage`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: request.anonKey,
+        Authorization: `Bearer ${request.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        story_slug: request.storySlug,
+        chapter_code: request.chapterCode,
+        first_block: request.spot.first,
+        last_block: request.spot.last,
+      }),
     },
-    body: JSON.stringify({
-      story_slug: request.storySlug,
-      chapter_code: request.chapterCode,
-      first_block: request.spot.first,
-      last_block: request.spot.last,
-    }),
-  });
+  );
   if (!response.ok) throw new Error(`get_shared_passage answered ${response.status}`);
   const row = (await response.json()) as { blocks?: SharedBlock[] } | null;
   if (row?.blocks === undefined) return null;
