@@ -68487,7 +68487,8 @@ CREATE OR REPLACE FUNCTION "public"."storage_files_to_sweep"("max_files" integer
   where (
       objects.created_at < now() - make_interval(hours => public.keep_setting('storage_sweep_grace_hours', 24))
       and (
-        (objects.bucket_id in ('covers', 'avatars', 'chapter-images', 'atlas-images')
+        (objects.bucket_id in ('covers', 'avatars', 'chapter-images', 'atlas-images',
+                               'quote-card-pictures', 'signature-pictures', 'space-banners')
           and not exists (select 1 from public.picture_checks
                           where picture_checks.bucket = objects.bucket_id
                             and picture_checks.path = objects.name))
