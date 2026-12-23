@@ -16,7 +16,7 @@ import type {
   DrawnCoverChoice,
 } from '@/components/covers/coverDesigns';
 import type { AppSupabaseClient } from '@/lib/supabase';
-import type { StoryRating, StoryRatingReason } from '@/schemas/story';
+import { isForEveryone, type StoryRating, type StoryRatingReason } from '@/schemas/story';
 import type { WriterRank } from '@/features/forums/lib/writerRanks';
 
 import type { CookbookChip } from '../lib/cookbookChips';
@@ -397,6 +397,26 @@ interface OptionalFilterArguments {
 }
 
 /**
+ * The rating filters as the database's inputs (S1-E3-15). Everyone is two stored ratings, and
+ * highest_rating 13_plus finds both; a list "up to" anything then adds nothing to it.
+ *
+ * @param request - the list and its filters
+ * @returns story_rating or highest_rating, only what is set
+ */
+function ratingArguments(request: ListRequest): OptionalFilterArguments {
+  const wanted = request.storyRating ?? null;
+  const cap = request.highestRating ?? null;
+  // Step 1: Everyone, picked as the rating or as the highest one.
+  const isEveryone = [wanted, cap].some((rating) => rating !== null && isForEveryone(rating));
+  const inputs: OptionalFilterArguments = {};
+  if (isEveryone) inputs.highest_rating = '13_plus';
+  else if (cap !== null) inputs.highest_rating = cap;
+  // Step 2: Young Adult and Adult are one stored rating each.
+  if (wanted !== null && !isForEveryone(wanted)) inputs.story_rating = wanted;
+  return inputs;
+}
+
+/**
  * The Rating, Length, Genre and Mood filters as the database's inputs, only those that are set
  * (user story 1.8, board A08; the genre from S1-E3-01; the mood from MOODS-2; "Ratings up to"
  * and "Leave out" from user story 1.5, board A05).
@@ -407,11 +427,10 @@ interface OptionalFilterArguments {
  */
 function rangeFilterArguments(request: ListRequest): OptionalFilterArguments {
   const inputs: OptionalFilterArguments = {};
-  if (request.storyRating != null) inputs.story_rating = request.storyRating;
   if (request.storyLength != null) inputs.story_length = request.storyLength;
   if (request.genreSlug != null) inputs.genre_slug = request.genreSlug;
   if (request.moodSlug != null) inputs.mood_slug = request.moodSlug;
-  if (request.highestRating != null) inputs.highest_rating = request.highestRating;
+  Object.assign(inputs, ratingArguments(request));
   if (request.leftOutLabels !== undefined && request.leftOutLabels.length > 0) {
     inputs.left_out_labels = [...request.leftOutLabels];
   }

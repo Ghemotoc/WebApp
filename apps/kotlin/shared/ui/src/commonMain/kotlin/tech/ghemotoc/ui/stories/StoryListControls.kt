@@ -54,8 +54,8 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** The category a search can be narrowed to with one tap (board A08). */
 private const val POETRY = "poetry"
 
-/** The ratings offered. A list never holds a story above the reader's age, so the rest say nothing. */
-private val offeredRatings = listOf(StoryRating.ALL_AGES, StoryRating.V13_PLUS)
+/** Everyone, Young Adult and Adult (S1-E3-15). A list never holds a story above the reader's age. */
+private val offeredRatings = listOf(StoryRating.ALL_AGES, StoryRating.V16_PLUS, StoryRating.V18_PLUS)
 
 /** The filters and, under them, the order. */
 @Composable

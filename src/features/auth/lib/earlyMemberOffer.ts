@@ -1,9 +1,10 @@
 /**
- * earlyMemberOffer: whether the sign-up card still says "Join by 31 January: Pro free for 12
+ * earlyMemberOffer: whether the sign-up card still says "Join by 31 January 2027: Pro free for 12
  * months." (board H01; AUDIT-2, after-go-live audit 12 Dec 2026).
  *
  * Why: everyone who joins by 31 January 2027 gets Pro free for 12 months (Robert, 2 Dec 2026,
- * OPEN-SIGNUP; the end moved from 31 December 2026 on 12 Dec 2026, OFFER-1). The database grants it in finish_sign_up()'s Pro step, reading the
+ * OPEN-SIGNUP; the end moved from 31 December 2026 on 12 Dec 2026, OFFER-1). The database grants it
+ * in finish_sign_up()'s Pro step, reading the
  * `pro_early_member_until` setting with the same default as here, so the line goes away at the
  * moment the offer ends. If staff move the setting, change this date in the same release.
  * Who calls it: SignUpPage's heading.

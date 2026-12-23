@@ -74,7 +74,7 @@ describe('chosenGenreNames', () => {
 });
 
 describe('needsAdultRating', () => {
-  it('says an 18+ genre needs the 18+ rating', () => {
+  it('says an Adult genre needs the Adult rating', () => {
     expect(needsAdultRating(['erotica'], genres, '16_plus')).toBe(true);
     expect(needsAdultRating(['erotica'], genres, null)).toBe(true);
     expect(needsAdultRating(['erotica'], genres, '18_plus')).toBe(false);

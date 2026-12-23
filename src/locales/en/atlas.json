@@ -1135,10 +1135,10 @@
       "completed": "Completed"
     },
     "rating": {
-      "all_ages": "All ages",
-      "13_plus": "13+",
-      "16_plus": "16+",
-      "18_plus": "18+"
+      "all_ages": "Everyone",
+      "13_plus": "Everyone",
+      "16_plus": "Young Adult",
+      "18_plus": "Adult"
     },
     "bookNumber": "Book {{number}}",
     "chapters_one": "{{count}} chapter",
@@ -1249,10 +1249,10 @@
       "factsLabel": "About this series",
       "ratingTipLabel": "What {{rating}} means",
       "ratingTip": {
-        "all_ages": "All ages: anyone can read it.",
-        "13_plus": "13+: readers 13 and over. Peril and strong feelings, nothing explicit.",
-        "16_plus": "16+: readers 16 and over. Stronger themes, explained in the content note.",
-        "18_plus": "18+: adults only. Hidden from anyone under 18."
+        "all_ages": "Everyone: for anyone old enough to join, and fine for class. Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.",
+        "13_plus": "Everyone: for anyone old enough to join, and fine for class. Can include mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.",
+        "16_plus": "Young Adult: for readers of 16 and over. Can include strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.",
+        "18_plus": "Adult: for readers of 18 and over. Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult."
       },
       "startReading": "Start reading",
       "startBook": "Start book {{book}}",

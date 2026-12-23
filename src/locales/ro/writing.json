@@ -290,11 +290,11 @@
     "storyIdInvalid": "Nu am putut crea povestea. Reîncarcă și încearcă din nou.",
     "ratingRequired": "Alege o clasificare.",
     "aiRequired": "Spune dacă ai folosit AI.",
-    "abuseNeedsRating": "Poveștile despre abuz sau constrângere cer 16+ sau 18+.",
+    "abuseNeedsRating": "Poveștile despre abuz sau constrângere cer clasificarea Young Adult sau Adulți.",
     "abuseNeedsNote": "Poveștile despre abuz sau constrângere cer o notă de conținut.",
     "contentNoteTooLong": "Nota de conținut are cel mult {{max}} caractere.",
     "chapterCreateFailed": "Povestea e salvată, dar primul capitol nu s-a deschis. Deschide-l din Scrieri.",
-    "ratingReasonsMissing": "Bifează cel puțin un motiv pentru 16+ sau 18+.",
+    "ratingReasonsMissing": "Bifează cel puțin un motiv pentru clasificarea Young Adult sau Adulți.",
     "setInInvalid": "Alege o țară din listă.",
     "setInTooMany": "Cel mult 5 țări.",
     "genreInvalid": "Alege un gen din listă.",
@@ -445,33 +445,33 @@
     "parody": "Parodie",
     "parodyHint": "Copiază intenționat altă operă ca s-o ironizeze sau s-o comenteze.",
     "abuse": "Vorbește despre abuz sau constrângere",
-    "abuseHint": "Abuzul, constrângerea sau ademenirea sunt o temă. Cere 16+ sau 18+ și o notă de conținut.",
+    "abuseHint": "Abuzul, constrângerea sau ademenirea sunt o temă. Cere clasificarea Young Adult sau Adulți și o notă de conținut.",
     "contentNote": "Notă de conținut",
     "contentNoteHint": "Un avertisment scurt, văzut primul. {{count}} din {{max}} caractere.",
     "rating": "Clasificare",
     "required": "(obligatoriu)",
-    "ratingNoteAllAges": "Oricine o găsește și o citește. Alege 13+, 16+ sau 18+ ca s-o ascunzi de cititorii mai mici.",
+    "ratingNoteAllAges": "Oricine o găsește și o citește. Alege Young Adult sau Adulți ca s-o ascunzi de cititorii mai mici.",
     "ratingNoteHidden": "Ascunsă de oricine are sub {{age}} ani în căutare, Citește și pe profil. Cititorii văd întâi clasificarea.",
-    "ratingUnderSixteen": "Scriitorii sub 16 ani pot alege Toate vârstele sau 13+.",
-    "ratingUnderEighteen": "Scriitorii sub 18 ani pot alege Toate vârstele, 13+ sau 16+.",
-    "adultNeeds18": "18+ este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o face 18+, apoi alege o clasificare mai mică sau păstrează povestea privată.",
+    "ratingUnderSixteen": "Scriitorii sub 16 ani pot alege Pentru toți.",
+    "ratingUnderEighteen": "Scriitorii sub 18 ani pot alege Pentru toți sau Young Adult.",
+    "adultNeeds18": "Clasificarea Adulți este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o cere, apoi alege o clasificare mai mică sau păstrează povestea privată.",
     "adultClosed": "Doar tu mai vezi povestea aceasta.",
     "guide": {
       "all_ages": {
-        "who": "Pentru oricine, inclusiv copii: scrisă ca o carte pentru copii",
-        "what": "Sentimente și prietenii, cel mult un prim sărut. Nimic înfricoșător arătat în detaliu, fără înjurături."
+        "who": "Pentru oricine are vârsta de înscriere; potrivită pentru clasă",
+        "what": "Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare."
       },
       "13_plus": {
-        "who": "Pentru cititori de 13 ani și peste",
-        "what": "Îndrăgosteli, relații și săruturi între personaje de orice vârstă, inclusiv de 16 și 17 ani, fără conținut sexual. Înjurături ușoare, bătăi și momente înfricoșătoare."
+        "who": "Pentru oricine are vârsta de înscriere; potrivită pentru clasă",
+        "what": "Poate include violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare."
       },
       "16_plus": {
         "who": "Pentru cititori de 16 ani și peste",
-        "what": "Teme mai întunecate, precum abuzul, autovătămarea sau războiul, povestite cu grijă și cu o notă de conținut. Sexul între personaje adulte poate fi menționat, niciodată descris."
+        "what": "Poate include înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie."
       },
       "18_plus": {
-        "who": "Doar pentru adulți",
-        "what": "Violență puternică, limbaj dur și conținut sexual între personaje adulte."
+        "who": "Pentru cititori de 18 ani și peste",
+        "what": "Poate include sex explicit între adulți, violență explicită și genul Erotica, care setează mereu Adulți."
       }
     },
     "guideRule": "La orice clasificare: fără conținut sexual cu persoane sub 18 ani, reale sau fictive. Nu ești sigur? Alege clasificarea mai mare; echipa noastră o poate schimba dacă un cititor o raportează.",
@@ -490,15 +490,15 @@
     "aiHint": "Apare ca etichetă. Dacă se raportează că lipsește, decide o persoană din echipă. Nu folosim detectoare de AI.",
     "previewBanner": "{{rating}}: ascunsă de cititorii sub {{age}} ani",
     "ratingsLink": "Ce înseamnă clasificările",
-    "abuseWithNeeds": "Vorbește despre abuz sau constrângere (cere 16+ sau 18+ și o notă de conținut)",
+    "abuseWithNeeds": "Vorbește despre abuz sau constrângere (cere clasificarea Young Adult sau Adulți și o notă de conținut)",
     "ratingExplained": "Ce înseamnă clasificarea",
     "choose": "Alege"
   },
   "rating": {
-    "all_ages": "Toate vârstele",
-    "13_plus": "13+",
-    "16_plus": "16+",
-    "18_plus": "18+"
+    "all_ages": "Pentru toți",
+    "13_plus": "Pentru toți",
+    "16_plus": "Young Adult",
+    "18_plus": "Adulți"
   },
   "aiDisclosure": {
     "no_ai": "Fără AI",
@@ -658,7 +658,7 @@
     "full": "{{max}} din {{max}} genuri. Scoate unul ca să adaugi altul.",
     "remove": "Scoate {{genre}}",
     "groupLabel": "Genurile poveștii",
-    "needsAdultRating": "Acest gen cere 18+. Setează-l la Etichete, clasificare și AI.",
+    "needsAdultRating": "Acest gen cere clasificarea Adulți. Setează-l la Etichete, clasificare și AI.",
     "suggested": "Genuri sugerate",
     "addSuggested": "Adaugă genul {{genre}}"
   },

@@ -18,7 +18,7 @@
       "class_only": "It’s shared only with the class.",
       "fan_fiction": "Labelled fan fiction. Contests take original stories only.",
       "language": "Its language isn’t accepted here.",
-      "rating": "Open to writers under 16, so only All ages or 13+ stories.",
+      "rating": "Open to writers under 16, so only stories rated Everyone.",
       "word_limit": "Published chapters exceed the word limit."
     },
     "entrySaved": "Story entered. Good luck!",
@@ -34,7 +34,7 @@
       "class_only": "Shared with the class only.",
       "fan_fiction": "Labelled fan fiction. Contests take original stories only.",
       "language": "Stories in this language aren’t accepted here.",
-      "rating": "Only stories rated All ages or 13+.",
+      "rating": "Only stories rated Everyone.",
       "word_limit": "Longer than the word limit.",
       "failed": "That didn’t work. Try again."
     }
@@ -176,10 +176,10 @@
         "action": "Action"
       },
       "ratings": {
-        "all_ages": "All ages",
-        "13_plus": "13+",
-        "16_plus": "16+",
-        "18_plus": "18+"
+        "all_ages": "Everyone",
+        "13_plus": "Everyone",
+        "16_plus": "Young Adult",
+        "18_plus": "Adult"
       },
       "fanFiction": "Fan fiction",
       "status": {

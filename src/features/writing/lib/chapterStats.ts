@@ -1,6 +1,6 @@
 /**
  * The numbers on a story's Chapters page (board D03 of the website new look, NEWLOOK-7a; user
- * story 5.3): the lead line under the story's title ("Ongoing · 13+ · 3 chapters out, chapter 4
+ * story 5.3): the lead line under the story's title ("Ongoing · Young Adult · 3 chapters out, chapter 4
  * in draft") and each row's numbers at the right ("64 reads · 18 likes · 9 notes").
  *
  * Reads, likes and comments come from the writer dashboard's per-chapter totals

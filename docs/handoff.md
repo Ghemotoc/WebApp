@@ -69,7 +69,7 @@ Read @docs/architecture.md and @docs/definition-of-done.md before planning.
 15. Every table for user content or user actions has a not-null user_id referencing profiles.id. Never show the user ID publicly.
 16. Doodles and icons are SVG files. The apps are Kotlin Multiplatform in apps/kotlin/ (ADR 0017).
 17. Mocks are listed in docs/mocks.md. A story is not done while its mock is still on for staging.
-18. Ratings (All ages, 13+, 16+, 18+) hide a story from anyone younger, enforced in RLS through age_band(). Staff never edit a writer's words.
+18. Ratings (Everyone, Young Adult, Adult; stored as all_ages, 13_plus, 16_plus and 18_plus) hide a story from anyone younger, enforced in RLS through age_band(). Staff never edit a writer's words.
 19. Every uploaded picture goes through the picture check (S1-E10-05) before anyone else sees it. No automated text moderation.
 20. Shelves of stories are one scrolling line of at most 20 with a "View more" card to a See all page.
 

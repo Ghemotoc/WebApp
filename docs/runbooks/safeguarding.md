@@ -14,7 +14,9 @@ the reason. After that only safeguarding staff see it.
 ## The steps (the checklist on the case page)
 
 1. **Is anyone at risk right now?** Read the reports and the content.
-2. **If a life is at risk, call 112 first.** Then carry on in the app.
+2. **If a life is at risk, call 112 first and say which country the person is in.** Then carry on in
+   the app. Short emergency numbers work only inside their own country, so 112 is the number staff in
+   Europe can dial.
 3. **Support contacts.** The case page lists the children's helpline and the emergency numbers for
    the person's country (two international directories when we have none for that country, or don't know it:
    then find the local emergency number for the message to the person, S1-E10-25). Put the right one in
@@ -23,8 +25,9 @@ the reason. After that only safeguarding staff see it.
    say why. It downloads a file with the content, the account's details (including the email),
    the reports and every timestamp. Building it is logged as a sensitive read. Hand it over
    through the authority's own channel, then **delete your copy**: we never keep it.
-5. **Report a child sexual abuse image to the police first.** They pass it on (for example to
-   DIICOT, the prosecutors for organised crime). **[lawyer to check]**: who we must tell, and
+5. **Report a child sexual abuse image the same day to the police of the country concerned.** If the
+   country is unclear, call the Swedish police on 114 14. If a child is in danger now, call 112
+   first. The police pass it on (in Romania to DIICOT, the prosecutors for organised crime). **[lawyer to check]**: who we must tell, and
    whether a national hotline report is also expected. Then log the referral and tick
    **This is the police report**: only that one lets the uploader's notice leave (S1-E10-18). A
    helpline or another authority can be logged before or after, without the tick.
@@ -53,7 +56,8 @@ three ways:
 
 - **A picture reviewer presses red with "Sexual image of a minor".** The form asks for a few words
   for the police, as on the case page.
-- **Arachnid Shield matches a known image.** The file is deleted at once and the evidence is kept,
+- **Arachnid Shield matches a known image.** This is off now: the picture check has been off since
+  18 December 2026 (PICTURES-LIVE), so nothing is matched on upload. When it is on, the file is deleted at once and the evidence is kept,
   with a stand-in description. The case opens in safeguarding, same day. A person
   decides: **Sexual image of a minor**, or **Close the account for good** in "Evidence about the
   image" on the case page.

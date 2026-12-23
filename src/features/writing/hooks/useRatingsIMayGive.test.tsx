@@ -25,18 +25,18 @@ describe('useRatingsIMayGive', () => {
     });
   });
 
-  it('a writer of 16 or 17 may give everything but 18+', () => {
+  it('a writer of 16 or 17 may give everything but Adult', () => {
     expect(choicesFor('16_to_17')).toEqual({
       ratings: ['all_ages', '13_plus', '16_plus'],
       limit: 'under_18',
     });
   });
 
-  it.each(['under_13', '13_to_15'] as const)('a writer in %s may give All ages or 13+', (band) => {
+  it.each(['under_13', '13_to_15'] as const)('a writer in %s may give only Everyone', (band) => {
     expect(choicesFor(band)).toEqual({ ratings: ['all_ages', '13_plus'], limit: 'under_16' });
   });
 
-  it('while the age is not known 18+ is not offered, and no age limit is claimed', () => {
+  it('while the age is not known Adult is not offered, and no age limit is claimed', () => {
     expect(choicesFor(null)).toEqual({
       ratings: ['all_ages', '13_plus', '16_plus'],
       limit: null,

@@ -11,7 +11,7 @@
     "nextTitle": "Next: one document",
     "nextText": "A person checks it, usually within 2 working days.",
     "send": "Send proof",
-    "readOnly": "Read-only until then. The account never closes for this.",
+    "readOnly": "Read-only until then. A refused document alone doesn’t close the account.",
     "readOnlySend": "Read-only until then. Send it within 14 days, or we delete the account.",
     "readOnlyUntil": "Read-only until then.",
     "refusedTitle": "Not confirmed",

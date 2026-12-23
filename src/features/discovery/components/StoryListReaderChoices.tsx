@@ -21,7 +21,7 @@ import { Chip } from '@/components/ui/Chip';
 import { FactTip } from '@/components/ui/FactTip';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Select } from '@/components/ui/Select';
-import { storyRatingReasons, storyRatings } from '@/schemas/story';
+import { isForEveryone, ratingChoices, storyRatingReasons } from '@/schemas/story';
 
 import { storyLengths, type ListRequest, type StoryLength } from '../api/storyLists';
 import { toggledLabels } from '../lib/leftOutLabels';
@@ -37,9 +37,9 @@ export interface StoryListReaderChoicesProps {
 const anyValue = '';
 
 /**
- * The ratings a reader may cap a list at: every rating but 18+, which is the same as no cap.
+ * The ratings a reader may cap a list at: every rating but Adult, which is the same as no cap.
  */
-const cappableRatings = storyRatings.filter((rating) => rating !== '18_plus');
+const cappableRatings = ratingChoices.filter((rating) => rating !== '18_plus');
 
 /**
  * The "Ratings up to" drop-down, with its hint.
@@ -54,6 +54,9 @@ function HighestRatingSelect({ request, onChange }: StoryListReaderChoicesProps)
     { value: anyValue, label: t('seeAll.upToMyAge') },
     ...cappableRatings.map((rating) => ({ value: rating, label: tWriting(`rating.${rating}`) })),
   ];
+  // An old address with ?upto=13_plus shows Everyone, which finds the same stories (S1-E3-15).
+  const cap = request.highestRating ?? null;
+  const shownRating = cap !== null && isForEveryone(cap) ? 'all_ages' : (cap ?? anyValue);
   return (
     <div className="flex flex-col gap-2">
       <Select
@@ -61,7 +64,7 @@ function HighestRatingSelect({ request, onChange }: StoryListReaderChoicesProps)
         label={t('seeAll.ratingUpTo')}
         isLabelVisible
         options={options}
-        value={request.highestRating ?? anyValue}
+        value={shownRating}
         descriptionId={hintId}
         onChange={(value) => {
           // Step 1: only a known rating becomes a cap; "Suitable for age" clears it.

@@ -3,7 +3,7 @@
  * (story S1-E5-05; board C04, kit `.pgrid4` and `.rlists`; NEWLOOK-6).
  *
  * As drawn: the heading with "View 7" at the right (the Stories tab), then four places in a row:
- * the stories as covers with their title and "13+ · ongoing" under each, and, when the person has
+ * the stories as covers with their title and "Young Adult · ongoing" under each, and, when the person has
  * public bookshelves this reader may see, a box last saying "2 reading lists" with their names,
  * which opens the Lists and bookshelves tab. Two places a line on phones. The database already
  * left out what this reader may not see (rating, blocks, moderation).
@@ -27,7 +27,7 @@ import { usePeopleTranslation } from '../registerPeopleTranslations';
 /** The four places in a row (kit .pgrid4), two on phones. */
 const placesGrid = 'm-0 grid list-none grid-cols-2 items-start gap-5 p-0 min-[600px]:grid-cols-4';
 
-/** One story: its cover as a link, the title and "13+ · ongoing". */
+/** One story: its cover as a link, the title and "Young Adult · ongoing". */
 function StoryPlace({ story, cover }: { story: ProfileStory; cover: DrawnCoverChoice }) {
   const { t, i18n } = useTranslation('writing');
   const status = t(`status.${story.completionStatus}`).toLocaleLowerCase(i18n.language);

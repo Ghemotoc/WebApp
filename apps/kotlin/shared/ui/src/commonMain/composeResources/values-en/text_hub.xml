@@ -259,10 +259,10 @@
     <string name="hub__hub__sessions__timeNote">Times are on this device’s clock.</string>
     <string name="hub__hub__sessions__language__en">English</string>
     <string name="hub__hub__sessions__language__ro">Romanian</string>
-    <string name="hub__hub__sessions__rating__all_ages">All ages</string>
-    <string name="hub__hub__sessions__rating__13_plus">13+</string>
-    <string name="hub__hub__sessions__rating__16_plus">16+</string>
-    <string name="hub__hub__sessions__rating__18_plus">18+</string>
+    <string name="hub__hub__sessions__rating__all_ages">Everyone</string>
+    <string name="hub__hub__sessions__rating__13_plus">Everyone</string>
+    <string name="hub__hub__sessions__rating__16_plus">Young Adult</string>
+    <string name="hub__hub__sessions__rating__18_plus">Adult</string>
     <string name="hub__hub__sessions__remindFailed">Couldn’t change the reminder. The session may have started.</string>
     <string name="hub__hub__sessions__loadFailed">Couldn’t load live sessions. Try again.</string>
     <string name="hub__hub__sessions__kind">Session</string>

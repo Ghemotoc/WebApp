@@ -3,7 +3,7 @@
  * of the website new look, kit .rows).
  *
  * Each row: a clock in a round lilac spot, the session's title (opening the session in a new tab when it has a link), then
- * "13 Nov · Thursday 18:00 · Romanian · 13+ · Together voice room" on this device's clock, and
+ * "13 Nov · Thursday 18:00 · Romanian · Young Adult · Together voice room" on this device's clock, and
  * Remind me at the right. Remind me turns pressed with a tick and "Reminder set" shows under the
  * row: a notification arrives in the hour before the start (story 1.3). Signed-in members only;
  * the server lists only sessions the member is old enough for.

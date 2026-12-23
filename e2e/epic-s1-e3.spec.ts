@@ -183,7 +183,7 @@ test.describe('epic S1-E3 journeys', () => {
       language: 'Romanian (ro)',
     });
     await goToLastNewStoryStep(page);
-    await page.getByRole('radio', { name: 'All ages', exact: true }).click();
+    await page.getByRole('radio', { name: 'Everyone', exact: true }).click();
     await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
 
@@ -249,7 +249,7 @@ test.describe('epic S1-E3 journeys', () => {
       const page = await openAsPersona(browser, persona, '/write/new');
       await startNewStory(page, { title: `${storyTitle} (${persona})` });
       await goToLastNewStoryStep(page);
-      await page.getByRole('radio', { name: 'All ages', exact: true }).click();
+      await page.getByRole('radio', { name: 'Everyone', exact: true }).click();
       await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
       await page.getByRole('button', { name: 'Create and write chapter one' }).click();
       await expect(

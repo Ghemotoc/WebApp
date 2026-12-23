@@ -57,7 +57,7 @@
     "legalText": "Terms, Privacy notice and Community guidelines, with earlier versions.",
     "legalLink": "Open the Legal centre",
     "noHandle": "Choose a username first.",
-    "contactLink": "Contact and company details",
+    "contactLink": "Contact and legal details",
     "contactUsLink": "Contact us",
     "groupsLabel": "Settings sections",
     "myReportsLink": "Reports sent",
@@ -292,7 +292,7 @@
       "guidelineKind": "Be kind. No bullying, threats or hate.",
       "guidelineOwnWork": "Post only your own work. You answer for it.",
       "guidelinePrivate": "Keep address, school and phone number private.",
-      "guidelineRate": "Rate each story: All ages, 13+, 16+ or 18+.",
+      "guidelineRate": "Rate each story: Everyone, Young Adult or Adult.",
       "fullGuidelines": "Read the guidelines"
     },
     "notice": {

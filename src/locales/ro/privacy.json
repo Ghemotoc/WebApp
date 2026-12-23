@@ -79,7 +79,7 @@
   "suggest": {
     "label": "Recomandă-mă pe mine și poveștile mele altora",
     "hint": "Apari în Scriitori de urmărit și Scriitori noi în ascensiune. Oprit, ieși imediat. Pornit pentru adulți, oprit sub 18 ani.",
-    "askParent": "Sub 16 ani: și un părinte sau tutore trebuie să spună da. Îi trimitem o întrebare pe email.",
+    "askParent": "Și un părinte sau tutore trebuie să spună da. Îi trimitem o întrebare pe email.",
     "askButton": "Întreabă un părinte",
     "waiting": "Așteptăm acordul părintelui.",
     "askAgain": "Trimite emailul din nou",

@@ -14,8 +14,8 @@
     <!-- %1 = productName -->
     <string name="sharedLink__teaser__appsNote">Deocamdată %1$s e pe web. Aplicațiile pentru calculator și telefon vin mai târziu.</string>
     <string name="sharedLink__teaser__noPreviewTitle">Nicio previzualizare pentru această poveste</string>
-    <string name="sharedLink__teaser__noPreviewBody_16_plus">Clasificată 16+. Vizitatorii neconectați văd detaliile, nu textul.</string>
-    <string name="sharedLink__teaser__noPreviewBody_18_plus">Clasificată 18+. Vizitatorii neconectați văd detaliile, nu textul.</string>
+    <string name="sharedLink__teaser__noPreviewBody_16_plus">Clasificată Young Adult. Vizitatorii neconectați văd detaliile, nu textul.</string>
+    <string name="sharedLink__teaser__noPreviewBody_18_plus">Clasificată Adulți. Vizitatorii neconectați văd detaliile, nu textul.</string>
     <string name="sharedLink__teaser__noPreviewLogIn">Intră în cont să vezi dacă o poți citi</string>
     <!-- %1 = count -->
     <plurals name="sharedLink__teaser__moreChapters">

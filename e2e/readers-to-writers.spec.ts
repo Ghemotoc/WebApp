@@ -215,7 +215,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     await page.getByRole('button', { name: `Share the story ${storyTitle}` }).click();
     const dialog = page.getByRole('dialog', { name: 'Share this story' });
     await expect(dialog).toContainText('the preview shows only title and rating');
-    await expect(dialog).toContainText('16+');
+    await expect(dialog).toContainText('Young Adult');
     await expect(dialog).not.toContainText(blurb);
     await expect(dialog).not.toContainText('Lia Scrie');
     runSql(`update public.stories set rating = 'all_ages' where slug = '${storySlug}';`);

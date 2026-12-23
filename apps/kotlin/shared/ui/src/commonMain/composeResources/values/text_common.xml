@@ -145,7 +145,7 @@
     <string name="common__language__settingsHeading">Limbă</string>
     <string name="common__language__settingsIntro">Butoane, meniuri și e-mailuri. Se aplică pe orice dispozitiv.</string>
     <string name="common__language__settingsLegend">Limba interfeței</string>
-    <string name="common__language__settingsNote">Fără cont, site-ul se deschide în limba țării: română în România și Republica Moldova, engleză în rest. Fiecare poveste are limba aleasă de autor.</string>
+    <string name="common__language__settingsNote">La prima vizită, site-ul se deschide în limba browserului sau în engleză, dacă site-ul nu are acea limbă. Fiecare poveste are limba aleasă de autor.</string>
     <string name="common__language__readingHeading">Limbile în care citesc</string>
     <!-- %1 = interface -->
     <string name="common__language__readingIntro">Citește și paginile de genuri arată povești în aceste limbi. Niciuna aleasă: %1$s și engleză.</string>

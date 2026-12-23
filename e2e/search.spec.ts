@@ -9,7 +9,7 @@
  * - a 16+ story never appears for a visitor (criterion 3);
  * - more than 20 stories show 20 rows and "Show more results", sorted by best match, and a sort
  *   or filter applies at once and stays in the address (criterion 4; board A08);
- * - Rating and Length narrow the list in the database, and a visitor asking for 16+ gets nothing
+ * - Rating and Length narrow the list in the database, and a visitor asking for Young Adult gets nothing
  *   (board A08; CLAUDE.md rule 18);
  * - Mood keeps only the stories with that mood, and with none left the page says so and Clear
  *   filters brings the stories back (S1-E5-16);
@@ -131,18 +131,18 @@ test.describe('search (S1-E5-04)', () => {
     await expect(page.getByRole('combobox', { name: 'Sort by' })).toHaveValue('popular');
   });
 
-  test('Rating and Length narrow the list, and a visitor asking for 16+ gets nothing', async ({
+  test('Rating and Length narrow the list, and a visitor asking for Young Adult gets nothing', async ({
     page,
   }) => {
     // Board A08: Rating and Length apply at once, in the database, and stay in the address.
     await page.goto(`/search?q=${foldedWord}`);
-    await page.getByRole('radio', { name: '16+' }).check();
+    await page.getByRole('radio', { name: 'Young Adult' }).check();
     await expect(page).toHaveURL(/rating=16_plus/);
     // Rule 18: a rating above the reader's age never shows, whatever the filter asks for.
     await expect(
       page.getByRole('heading', { name: `No stories match “${foldedWord}”` }),
     ).toBeVisible();
-    await page.getByRole('radio', { name: 'All ages' }).check();
+    await page.getByRole('radio', { name: 'Everyone' }).check();
     await page.getByRole('radio', { name: 'Under 10 chapters' }).check();
     await expect(page).toHaveURL(/length=short/);
     await expect(
