@@ -152,6 +152,9 @@ test.describe('chapter History (NEWLOOK-7b, board D20)', () => {
     const page = await openEditor(browser);
     await openHistory(page);
     const versions = page.getByRole('navigation', { name: 'Versions' }).getByRole('button');
+    // Now stands alone until the list arrives, so wait for it and both versions; before that the
+    // last row is Now itself.
+    await expect(versions).toHaveCount(3);
 
     // Step 2: the oldest version has no boxes, so the page says so and offers no Restore.
     await versions.last().click();
