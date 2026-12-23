@@ -42775,7 +42775,9 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     ('try_play', 'readers_label', 60, true), ('try_play', 'scene', 600, true),
     ('rename_cast', 'heading', 80, true), ('rename_cast', 'body', 300, false),
     ('rename_cast', 'field_label', 60, true), ('rename_cast', 'name', 24, true),
-    ('rename_cast', 'scene', 600, true);
+    ('rename_cast', 'scene', 600, true),
+    -- S1-E11-100: the links to other pages.
+    ('more_links', 'heading', 80, true), ('more_links', 'links', 800, true);
 $$;
 
 
@@ -42799,6 +42801,11 @@ begin
   if block ->> 'kind' = 'picture_cards' then
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|pick|direction) *\|[^|]*[^| ][^|]*$');
+  end if;
+  -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
+  if block ->> 'kind' = 'more_links' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 3,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)? *$');
   end if;
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
