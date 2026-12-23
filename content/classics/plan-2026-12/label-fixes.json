@@ -16,7 +16,8 @@
   "group": "author's own name in brackets",
   "translator_name": "தியாகி ப. ராமசாமி",
   "src": "source header translator = தியாகி ப. ராமசாமி, year 1961",
-  "unsure": "translated 1961; no year of death in any source (Wikidata Q127424298 has none). The page is in the Tamil Nadu government nationalised-books category, which frees it in India, not by the translator's death; rights left empty"
+  "unsure": "",
+  "note": "translated 1961; no year of death found. Licence: CC0 1.0, Tamil Virtual Academy: https://creativecommons.org/publicdomain/zero/1.0/ (box on the page: https://ta.wikisource.org/wiki/வார்ப்புரு:நாட்டுடைமைப்பொதுக்களம்). translation_rights stays empty until a CC0 choice exists (coordinator, 23 Dec 2026)"
  },
  "zh-dec-042cd73b04": {
   "title": "漫興",
