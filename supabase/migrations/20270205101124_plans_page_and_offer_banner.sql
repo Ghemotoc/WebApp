@@ -282,8 +282,12 @@ grant execute on function public.admin_save_join_prompt_promotion(text, text, uu
 -- Step 1c: the banner's lines (copy doc, "Offer banner"): every public page, to visitors only,
 -- until 31 January 2027, 23:59 Romanian time (Robert, 12 Dec 2026: the offer's end moved from
 -- 31 Dec 2026 to 31 Jan 2027). Added only when the place has no line in that language yet.
+-- The start is a fixed date, the day the banner was decided, and not now(): with now(), a database
+-- built after 31 January 2027 had a start later than its end, the table's check refused the rows and
+-- this whole file was undone (S1-E1-16). The live database ran this file before the change.
 insert into public.join_prompt_promotions (placement, language_code, words, shows_from, ends_at)
-select 'offer_banner', banner.language_code, banner.words, now(),
+select 'offer_banner', banner.language_code, banner.words,
+  timestamp '2026-12-12 05:48:00' at time zone 'UTC',
   timestamp '2027-01-31 23:59:00' at time zone 'Europe/Bucharest'
 from (values
   ('en', 'Join by 31 January: Pro free for 12 months once plans open.'),
