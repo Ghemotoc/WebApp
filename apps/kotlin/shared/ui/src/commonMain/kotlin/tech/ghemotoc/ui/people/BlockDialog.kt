@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.resources.people__blockDialog__failed
 import tech.ghemotoc.ui.resources.people__blockDialog__saving
 import tech.ghemotoc.ui.resources.people__blockDialog__title
 import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 
 /** Keeps a block on its way while the phone turns. */
 class BlockViewModel(blocks: BlockRepository) : ViewModel() {
@@ -63,7 +64,7 @@ fun BlockDialog(handle: String, onClose: () -> Unit, onBlocked: () -> Unit) {
     }
     AlertDialog(
         onDismissRequest = close,
-        title = { Text(stringResource(Res.string.people__blockDialog__title, handle)) },
+        title = { Text(stringResource(Res.string.people__blockDialog__title, handle), style = GhemotocText.titleWindow) },
         text = { BlockDialogText(hasFailed = step == BlockStep.Failed) },
         confirmButton = { ConfirmButton(isSaving = step == BlockStep.Saving, onClick = { flow.block(handle) }) },
         dismissButton = { TextButton(onClick = close) { Text(stringResource(Res.string.people__blockDialog__cancel)) } },

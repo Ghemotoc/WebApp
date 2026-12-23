@@ -20,6 +20,8 @@ describe('the size guard', () => {
     ['val line = 1.75.dp.toPx()', '1.75.dp'],
     ['offset(x = (-3).dp)', '3).dp'],
     ['copy(fontSize = 12.sp)', '12.sp'],
+    ['height(Dp(12f))', 'Dp(12f'],
+    ['height(ROW_HEIGHT.dp)', 'ROW_HEIGHT.dp'],
     ['style = MaterialTheme.typography.titleLarge', 'typography.titleLarge'],
     ['GhemotocTypeScale.h2.toTextStyle()', 'GhemotocTypeScale.h2'],
   ])('finds the size in %s', (code, text) => {
@@ -30,6 +32,7 @@ describe('the size guard', () => {
     ['Modifier.padding(GhemotocSpace.large)'],
     ['style = GhemotocText.titleRow'],
     ['copy(fontSize = chosenSize.sp)'],
+    ['max(MINIMUM_COVER_TITLE_SIZE.dp, size)'],
     ['height(SHELF_COVER_WIDTH * 1.5f)'],
     ['// the board draws 16.dp here'],
     ['/** 48.dp on a phone. */'],

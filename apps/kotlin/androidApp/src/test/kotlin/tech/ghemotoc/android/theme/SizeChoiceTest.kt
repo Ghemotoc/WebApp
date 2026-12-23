@@ -4,6 +4,7 @@
  */
 package tech.ghemotoc.android.theme
 
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -13,18 +14,23 @@ import tech.ghemotoc.ui.theme.windowWidthOf
 class SizeChoiceTest {
     @Test
     fun `a window under 600 takes the phone sizes`() {
-        assertEquals(WindowWidth.PHONE, windowWidthOf(320.dp))
-        assertEquals(WindowWidth.PHONE, windowWidthOf(599.dp))
+        assertEquals(WindowWidth.PHONE, windowWidthOf(DpSize(320.dp, 900.dp)))
+        assertEquals(WindowWidth.PHONE, windowWidthOf(DpSize(599.dp, 900.dp)))
     }
 
     @Test
     fun `a window of 600 to 839 takes the small tablet sizes`() {
-        assertEquals(WindowWidth.SMALL_TABLET, windowWidthOf(600.dp))
-        assertEquals(WindowWidth.SMALL_TABLET, windowWidthOf(839.dp))
+        assertEquals(WindowWidth.SMALL_TABLET, windowWidthOf(DpSize(600.dp, 900.dp)))
+        assertEquals(WindowWidth.SMALL_TABLET, windowWidthOf(DpSize(839.dp, 900.dp)))
     }
 
     @Test
     fun `a window from 840 takes the tablet sizes`() {
-        assertEquals(WindowWidth.TABLET, windowWidthOf(840.dp))
+        assertEquals(WindowWidth.TABLET, windowWidthOf(DpSize(840.dp, 900.dp)))
+    }
+
+    @Test
+    fun `a phone held sideways keeps the phone sizes`() {
+        assertEquals(WindowWidth.PHONE, windowWidthOf(DpSize(915.dp, 412.dp)))
     }
 }

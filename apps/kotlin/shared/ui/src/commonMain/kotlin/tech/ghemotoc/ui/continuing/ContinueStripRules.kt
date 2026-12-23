@@ -22,13 +22,23 @@ sealed interface StripScreen {
 }
 
 /**
- * Whether the strip shows on [screen]. Home has its own Continue card and a story's page its own
+ * The strip is off (Robert, 23 Dec 2026, with the new look): Continue is a card on Home. The place
+ * it can stand stays described below, because a tablet's left bar shows Continue again (S1-E16-18g).
+ */
+private const val IS_STRIP_ON = false
+
+/** Whether the strip shows on [screen] now. @param storySlug the story it offers. */
+fun showsContinueStrip(screen: StripScreen, storySlug: String): Boolean =
+    IS_STRIP_ON && hasRoomForContinueStrip(screen, storySlug)
+
+/**
+ * Whether [screen] is a place for the strip. Home has its own Continue card and a story's page its own
  * Continue button; the reader is where the strip leads; logging in, joining, editing a shelf or
  * the profile and closing the account are forms, which nothing should pull the member away from.
  *
  * @param storySlug the story the strip offers.
  */
-fun showsContinueStrip(screen: StripScreen, storySlug: String): Boolean = when (screen) {
+fun hasRoomForContinueStrip(screen: StripScreen, storySlug: String): Boolean = when (screen) {
     is StripScreen.Tab -> screen.destination != TopLevelDestination.Home
     StripScreen.SearchTab -> true
     is StripScreen.Pushed -> when (val route = screen.route) {

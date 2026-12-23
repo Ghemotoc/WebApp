@@ -20,12 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
@@ -44,6 +43,7 @@ import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionHeading
 import tech.ghemotoc.ui.components.SwitchRow
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.reading.fontName
 import tech.ghemotoc.ui.reading.fontsInOrder
@@ -109,9 +109,9 @@ internal fun ReadingLookScreen(modifier: Modifier) {
 @Composable
 private fun LookControls(settings: ReadingSettings, onChange: (ReadingSettingsChange) -> Unit) {
     // The preview and the slider both need the window's width: small windows start with smaller text.
-    val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+    val window = windowSize()
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
-        Preview(settings, windowWidth)
+        Preview(settings, window)
         ChoiceGroup(
             stringResource(Res.string.readingSettings__settings__paper),
             ReadingPaper.entries,
@@ -126,7 +126,7 @@ private fun LookControls(settings: ReadingSettings, onChange: (ReadingSettingsCh
             { stringResource(fontName(it)) },
             onPick = { font -> onChange { it.copy(font = font) } },
         )
-        TextSize(settings, windowWidth, onChange)
+        TextSize(settings, window, onChange)
         SpacingAndWidth(settings, onChange)
         ChoiceGroup(
             stringResource(Res.string.readingSettings__settings__timeLeft),
@@ -141,7 +141,7 @@ private fun LookControls(settings: ReadingSettings, onChange: (ReadingSettingsCh
 
 /** Two lines of a chapter in the chosen look. */
 @Composable
-private fun Preview(settings: ReadingSettings, windowWidth: Dp) {
+private fun Preview(settings: ReadingSettings, window: DpSize) {
     val paper = paperColours(settings.paper)
     val shape = RoundedCornerShape(GhemotocRadii.card)
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
@@ -153,7 +153,7 @@ private fun Preview(settings: ReadingSettings, windowWidth: Dp) {
                 .background(paper.page, shape)
                 .border(GhemotocFixed.line, GhemotocTokens.colors.border, shape)
                 .padding(GhemotocSpace.cardInside),
-            style = readingTextStyle(settings, windowWidth),
+            style = readingTextStyle(settings, window),
             color = paper.words,
         )
     }
@@ -161,8 +161,8 @@ private fun Preview(settings: ReadingSettings, windowWidth: Dp) {
 
 /** The slider, and the switch that follows the phone's own text size. */
 @Composable
-private fun TextSize(settings: ReadingSettings, windowWidth: Dp, onChange: (ReadingSettingsChange) -> Unit) {
-    val size = readingTextSize(settings, LocalDensity.current.fontScale, windowWidth)
+private fun TextSize(settings: ReadingSettings, window: DpSize, onChange: (ReadingSettingsChange) -> Unit) {
+    val size = readingTextSize(settings, LocalDensity.current.fontScale, window)
     val isFromDevice = settings.textSize == null
     val label = stringResource(Res.string.readingSettings__settings__textSize)
     val value = stringResource(

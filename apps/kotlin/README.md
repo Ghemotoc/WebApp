@@ -65,7 +65,8 @@ the apps' own list of sizes (`contracts/app-sizes.json`):
   width or icon, and `GhemotocFixed.line` a line, a small corner or a width where a layout changes.
   To change a size, change its value in the JSON file and run `npm run apps:theme`: every screen
   follows. A value is one number, or one for each window width (`phone` under 600, `smallTablet`
-  600 to 839, `tablet` from 840), or one for `iphone` and one for `android`. The names are the ones
+  600 to 839, `tablet` from 840; a window under 480 high counts as a phone), or one for `iphone` and
+  one for `android`. The names are the ones
   on the design boards. CI (`npm run apps:size-guard`) fails when a screen types a size of its own.
 - Fonts (APPS-2h, hand-written `GhemotocFonts.kt`): Literata, Inter, Funnel Display, Playwrite Cuba,
   OpenDyslexic and Atkinson Hyperlegible (the last two only for chapter text) are bundled in `composeResources/font`, with their licences in `composeResources/files/font-licences`.

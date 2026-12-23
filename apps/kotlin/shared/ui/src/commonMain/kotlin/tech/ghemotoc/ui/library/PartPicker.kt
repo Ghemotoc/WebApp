@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.StringResource
@@ -48,17 +50,22 @@ internal enum class LibraryPart(val title: StringResource) {
 @Composable
 internal fun PartPicker(picked: LibraryPart, onPick: (LibraryPart) -> Unit) {
     val track = RoundedCornerShape(GhemotocRadii.field)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .background(GhemotocTokens.colors.surfaceBox, track)
-            .padding(GhemotocSpace.hairline)
-            // The three stay equally tall when large text wraps one of them.
-            .height(IntrinsicSize.Max)
-            .selectableGroup(),
-    ) {
-        LibraryPart.entries.forEach { part ->
-            PartChoice(part, isPicked = part == picked, onPick = { onPick(part) }, Modifier.weight(1f).fillMaxHeight())
+    // Large text gets wider tabs, up to the page, so that no name breaks in the middle of a word.
+    val widest = GhemotocSize.tabsWidest * LocalDensity.current.fontScale.coerceAtLeast(1f)
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier
+                .widthIn(max = widest)
+                .fillMaxWidth()
+                .background(GhemotocTokens.colors.surfaceBox, track)
+                .padding(GhemotocSpace.hairline)
+                // The three stay equally tall when large text wraps one of them.
+                .height(IntrinsicSize.Max)
+                .selectableGroup(),
+        ) {
+            LibraryPart.entries.forEach { part ->
+                PartChoice(part, isPicked = part == picked, onPick = { onPick(part) }, Modifier.weight(1f).fillMaxHeight())
+            }
         }
     }
 }
@@ -71,10 +78,12 @@ private fun PartChoice(part: LibraryPart, isPicked: Boolean, onPick: () -> Unit,
     val fill = if (isPicked) Modifier.background(colors.surfaceBoxInner) else Modifier
     Box(
         modifier
+            // Before the clip: Compose then widens the area a finger can press to 48.
+            .selectable(selected = isPicked, role = Role.Tab, onClick = onPick)
             .clip(shape)
             .then(fill)
-            .selectable(selected = isPicked, role = Role.Tab, onClick = onPick)
-            .heightIn(min = GhemotocSize.tabs)
+            // The track shows around the choice, and the two together are as tall as the tabs.
+            .heightIn(min = GhemotocSize.tabs - GhemotocSpace.hairline * 2)
             .padding(horizontal = GhemotocSpace.tiny, vertical = GhemotocSpace.small),
         contentAlignment = Alignment.Center,
     ) {

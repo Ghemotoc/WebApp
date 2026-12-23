@@ -86,7 +86,7 @@ fun LinkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier)
     ) {
         Text(
             text,
-            style = GhemotocText.button.copy(textDecoration = TextDecoration.Underline),
+            style = GhemotocText.buttonSmall.copy(textDecoration = TextDecoration.Underline),
             textAlign = TextAlign.Start,
         )
     }

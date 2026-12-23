@@ -32,7 +32,7 @@ internal fun DeleteShelfQuestion(shelfName: String, onDelete: () -> Unit, onKeep
         title = {
             Text(
                 stringResource(Res.string.appLibrary__deleteQuestion, shelfName),
-                style = GhemotocText.titleMessage,
+                style = GhemotocText.titleWindow,
             )
         },
         text = {

@@ -262,7 +262,7 @@ private fun ContactDetailsQuestion(onSave: () -> Unit, onChange: () -> Unit) {
         title = {
             Text(
                 stringResource(Res.string.appProfile__contactDetailsQuestion),
-                style = GhemotocText.titleMessage,
+                style = GhemotocText.titleWindow,
             )
         },
         text = {

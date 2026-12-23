@@ -54,7 +54,7 @@ internal fun ListEmpty(title: String, line: String?, buttons: @Composable () -> 
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
-            style = GhemotocText.titleMessage,
+            style = GhemotocText.titleEmpty,
             color = colors.heading,
         )
         if (line != null) Text(line, style = GhemotocText.body, color = colors.body)

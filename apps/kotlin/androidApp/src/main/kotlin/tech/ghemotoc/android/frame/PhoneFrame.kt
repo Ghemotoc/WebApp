@@ -39,13 +39,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ShortNavigationBar
+import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.ShortNavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -151,7 +151,7 @@ private fun TabScreens(navController: NavHostController, modifier: Modifier) {
 }
 
 /**
- * The Material 3 bottom bar with one item per tab. Each item has a written label, which TalkBack
+ * The Material 3 bottom bar with one item per tab, in its short form: 64 high (S1-E16-19). Each item has a written label, which TalkBack
  * reads with its "selected" state. The open tab's label takes the page's text colour: Material's
  * own choice, the violet of a selected chip at night, is too dark to read on the bar.
  *
@@ -165,17 +165,17 @@ private fun TabScreens(navController: NavHostController, modifier: Modifier) {
  */
 @Composable
 private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestination) -> Unit) {
-    NavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
+    ShortNavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
         TopLevelDestination.entries.forEach { destination ->
-            NavigationBarItem(
+            ShortNavigationBarItem(
                 selected = destination == openTab,
                 onClick = { onTabTapped(destination) },
                 icon = { TabIcon(destination) },
                 label = { TabName(destination) },
-                colors = NavigationBarItemDefaults.colors(
+                colors = ShortNavigationBarItemDefaults.colors(
                     selectedIconColor = openTabIcon(),
-                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                    indicatorColor = openTabMark(),
+                    selectedTextColorTopIconPosition = MaterialTheme.colorScheme.onSurface,
+                    selectedIndicatorColor = openTabMark(),
                 ),
             )
         }

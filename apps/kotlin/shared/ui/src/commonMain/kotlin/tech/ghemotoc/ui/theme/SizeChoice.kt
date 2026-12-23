@@ -10,7 +10,7 @@
 package tech.ghemotoc.ui.theme
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import tech.ghemotoc.ui.components.windowSize
 
 /** The three widths a size can differ by. */
@@ -19,17 +19,22 @@ enum class WindowWidth { PHONE, SMALL_TABLET, TABLET }
 /** True in the iPhone and iPad app, false in the Android app. */
 internal expect val runsOnIphone: Boolean
 
-/** Says which of the three a window of this [width] is. */
-fun windowWidthOf(width: Dp): WindowWidth = when {
-    width >= GhemotocFixed.tabletFrom -> WindowWidth.TABLET
-    width >= GhemotocFixed.smallTabletFrom -> WindowWidth.SMALL_TABLET
+/** Says which of the three a [window] is. A low one is a phone held sideways, however wide it is. */
+fun windowWidthOf(window: DpSize): WindowWidth = when {
+    window.height < GhemotocFixed.tabletFromHeight -> WindowWidth.PHONE
+    window.width >= GhemotocFixed.tabletFrom -> WindowWidth.TABLET
+    window.width >= GhemotocFixed.smallTabletFrom -> WindowWidth.SMALL_TABLET
     else -> WindowWidth.PHONE
 }
+
+/** True when the window takes the phone's sizes. */
+@Composable
+internal fun isPhoneWindow(): Boolean = windowWidthOf(windowSize()) == WindowWidth.PHONE
 
 /** The value for the window as it is now; it changes when the phone turns or a foldable opens. */
 @Composable
 internal fun <Value> forWindow(phone: Value, smallTablet: Value, tablet: Value): Value =
-    when (windowWidthOf(windowSize().width)) {
+    when (windowWidthOf(windowSize())) {
         WindowWidth.PHONE -> phone
         WindowWidth.SMALL_TABLET -> smallTablet
         WindowWidth.TABLET -> tablet

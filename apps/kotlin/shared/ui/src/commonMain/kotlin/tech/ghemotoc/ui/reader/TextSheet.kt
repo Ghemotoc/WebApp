@@ -35,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -56,6 +55,7 @@ import tech.ghemotoc.data.ReadingSettingsChange
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.reading.fontName
 import tech.ghemotoc.ui.reading.fontsInOrder
 import tech.ghemotoc.ui.reading.paperColours
@@ -104,8 +104,8 @@ internal fun TextSheet(
     couldNotSave: Boolean,
     actions: TextSheetActions,
 ) {
-    val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val size = readingTextSize(settings, LocalDensity.current.fontScale, windowWidth)
+    val window = windowSize()
+    val size = readingTextSize(settings, LocalDensity.current.fontScale, window)
     ReaderSheet(actions.close) {
         SectionHeading(stringResource(Res.string.appReader__text))
         if (couldNotSave) ProblemLine(stringResource(Res.string.readingSettings__settings__saveFailed))

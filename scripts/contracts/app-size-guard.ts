@@ -40,6 +40,12 @@ export const allowedPaths = [
 /** What a screen may not type. */
 const patterns: ReadonlyArray<{ pattern: RegExp; reason: string }> = [
   { pattern: /(?<![\w.])\d+(?:\.\d+)?f?\)?\.(?:dp|sp)\b/g, reason: 'a typed size' },
+  { pattern: /\bDp\(\s*-?\d[\d.]*f?/g, reason: 'a typed size' },
+  // A number hidden in a constant. The one exception is the website's own rule for cover titles.
+  {
+    pattern: /\b(?!MINIMUM_COVER_TITLE_SIZE\b)[A-Z][A-Z0-9_]+\.(?:dp|sp)\b/g,
+    reason: 'a size in a constant',
+  },
   { pattern: /\btypography\.\w+/g, reason: 'a Material text style instead of GhemotocText' },
   { pattern: /\bGhemotocTypeScale\.\w+/g, reason: 'a website text style instead of GhemotocText' },
 ];
