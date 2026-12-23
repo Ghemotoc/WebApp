@@ -148,7 +148,7 @@ Suggesting writers to other readers. We show your username or pen name, avatar a
 
 If you’re under your country’s age for consent, your parent or guardian must also say yes. This is separate from the consent for the account, and they can take it back at any time.
 
-Legal basis: your consent and, below your country’s age for consent, your parent’s or guardian’s.
+Legal basis: for adults, our legitimate interest in helping readers find writers. You can turn it off at any time. For members under 18, your consent, because you turn it on yourself. Below your country’s age for consent, your parent’s or guardian’s consent too.
 
 Keeping people safe. We read reports, moderate, warn, suspend, send statements of reasons and handle appeals. We also check pictures when they’re uploaded, while that check is on. Legal basis: our legal duties under EU platform law. It is also our legitimate interest in keeping ghemotoc safe, especially for young people.
 
@@ -206,7 +206,7 @@ We also count how many members each country has. We may show that total on our p
 
 Legal basis: our legitimate interest in knowing how ghemotoc is doing and showing it.
 
-Deleting accounts nobody uses. We keep the last day you logged in or used the app, and each new day replaces the old one. While nobody uses an account, this is what happens:
+Deleting accounts nobody uses. For this we keep a second date, apart from the one above: the last day you logged in or used the app. Each new day replaces the old one. We keep this date for as long as you have an account. While nobody uses an account, this is what happens:
 
 - we email a reminder once a year, and every 3 months in the fifth year;
 - after 5 years, we email you that the account closes in 30 days;
@@ -258,7 +258,7 @@ Automatic decisions. We never let a computer alone make a decision about you tha
 - The age check. Didit’s selfie estimate decides which age group you’re in. If the result is wrong, you can ask one of our staff to check your age. They may ask you for proof of age.
 - The picture check. A flagged picture is only held back. A moderator decides what happens to it.
 
-What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. We don’t build a profile of you to decide what you see.
+What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. Only “Because you read” uses the stories you finished to suggest others, and you can turn it off (see “Suggestions from reading”).
 
 ## 4. Who else sees it
 
@@ -284,7 +284,7 @@ Those companies keep and use what they read under their own rules. They can’t 
 
 Our staff. Only staff who need your data for their job can see it. We log it when they open something sensitive, such as your full email address, a reported message, a held picture or your proof of age. They read private messages only when the messages are part of a report or the law requires it. When a person checks your age, that staff member sees your date of birth and any proof of age you send. Nobody else on our team does.
 
-Companies that work for us. These companies handle data only on our instructions, under a contract that protects it (a data processing agreement):
+Companies that work for us. These companies handle data on our instructions, under a contract that protects it (a data processing agreement). Only Didit also uses some data for a purpose of its own, and its line below says which:
 
 - Didit (age check). Our contract is with Didit Identity, Inc., a company in the United States. The check itself runs in the EU (Ireland) and is stored there. Didit processes the selfie to check your age and keeps only what our contract with it allows. Didit also uses some data from the checks to prevent fraud, in a form that hides who you are. For that use, Didit is responsible, not us.
 - Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.
@@ -341,7 +341,7 @@ Your account
 - Your user ID is never given to anyone else, even after your account is deleted.
 - Sign-ups that never finish: if you don’t confirm your email, we remind you after 7 days. After 30 days we delete the account and everything in it.
 - In a country where the law asks for the age check, we delete the account and everything in it if no check passes within 14 days and you haven’t sent proof of age. If you have written something on ghemotoc, we email you first and wait at least 7 days after that email. In other countries, if we ask for proof of age because we think your date of birth is false and you don’t send it within 14 days, we close the account. We delete it, the ban and the scrambled email address after 12 months. We also delete the account and everything in it if a parent or guardian doesn’t agree within 14 days. If a parent or guardian says no, we delete it right away.
-- We delete the content and the profile 30 days after we close an account in two cases. Either we have good reason to think that you’re below the age to join in your country, or a parent or guardian must agree and hasn’t. We send you the copy first.
+- For an account that we closed, we delete the content and the profile after 30 days in two cases. This is not about new accounts that wait for a parent’s or guardian’s answer: for them, the 14 days above apply. Either we have good reason to think that you’re below the age to join in your country, or a parent or guardian must agree and hasn’t. We send you the copy first.
 - The 14 days for the age check start when you join. They start again if you move to a country where the law asks for the check, or when we ask you for proof of age. If a parent or guardian is sending the proof, we wait until their link runs out.
 - If you’re below the age to join in your country, we don’t keep anything you typed.
 
@@ -489,6 +489,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
+- Version 1.4, lines that disagreed (Laura, 23 December 2026, Vera to confirm): "Suggesting writers" starts on for adults, so its legal basis is legitimate interest and not consent (GDPR art. 4(11), 6(1)(f), 21); "Because you read" is named; Didit is the one processor with a purpose of its own; the 30 days are about accounts we close, not about the 14 days for a parent's answer; the date for unused accounts is a second date.
 - Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.4 (approved by Robert on 23 December 2026 at 06:42 UTC): every banned person gets a copy of their data with the ban notice, without asking (Robert, 06:45 UTC: "Every banned person, the moment they get banned"), except items that are illegal to share. On request the account's content is then deleted (GDPR art. 15, 17 and 20); Robert, 23 December 2026, 06:52 UTC: "Whatever she thinks is right, she should set it live." Time limits by Laura (LEGAL) with Vera (PRIVACY): content 12 months after the ban or on request; ban, case and scrambled email 3 years, 5 years after a confirmed sexual image of a child (GDPR art. 5(1)(e), 6(1)(f), 17; Irish DPC, Twitter, 27 April 2022, paras 114 to 116). No law sets these numbers. Lawyer question: the numbers, and art. 10. It goes live only together with the feature.

@@ -147,7 +147,7 @@ Dacă crezi că cineva a încălcat regulile, raportează. Nu îl numi public, n
 
 - Încălcarea regulilor poate închide un cont imediat, fără avertisment.
 - Încălcarea legii sau a regulilor de siguranță îl închide mereu.
-- Pentru restul, de obicei avertizăm întâi, iar după trei avertismente contul se închide.
+- Pentru restul, de obicei avertizăm întâi. După trei avertismente, următoarea încălcare închide contul.
 - Îți spunem mereu de ce și poți contesta.
 
 **Text complet**

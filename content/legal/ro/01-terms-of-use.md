@@ -231,7 +231,7 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 
 - Un om citește fiecare raportare. Cele mai grave vin primele.
 - Orice încălcare poate închide un cont imediat. Încălcarea legii sau a regulilor de siguranță îl închide mereu.
-- Pentru Regulile comunității de obicei avertizăm întâi, iar după trei avertismente contul se închide.
+- Pentru Regulile comunității de obicei avertizăm întâi. După trei avertismente, următoarea încălcare închide contul.
 - Nu îți edităm niciodată cuvintele și afli mereu de ce.
 
 **Text complet**
@@ -310,14 +310,15 @@ Dacă ești în UE, poți duce disputa și la un organism de soluționare extraj
 
 **Pe scurt**
 
-- Rafturile folosesc citiri, aprecieri, comentarii, distribuiri și capitole terminate, niciodată un profil al tău.
+- Rafturile folosesc citirile, aprecierile, comentariile, distribuirile și capitolele terminate ale tuturor.
+- Un singur raft, „Pentru că ai citit”, folosește poveștile pe care le-ai terminat tu. Îl poți opri.
 - Sponsorii nu pot niciodată să urce o poveste într-o listă.
 
 **Text complet**
 
 Descoperă amestecă rafturi precum Populare, Noi, Terminate și Noi în ascensiune, ca cititorii să găsească și scriitori noi, nu doar pe cei populari. Locul unei povești în Populare vine din citiri, aprecieri, comentarii, distribuiri și din câți cititori îi termină capitolele. Activitatea recentă contează mai mult. Nu folosim niciodată voturile negative private. Echipa noastră alege Recomandarea săptămânii.
 
-Niciun raft nu folosește istoricul tău de citire sau un profil al tău. Categoriile și etichetele pe care le alegi decid ce rafturi vezi primele și le poți schimba în Setări. Vezi doar povești clasificate pentru vârsta ta. Pagina „Cum funcționează clasamentul” enumeră fiecare semnal pe înțelesul tuturor.
+Un singur raft folosește ce citești. „Pentru că ai citit” îți sugerează povești pornind de la cele pe care le-ai terminat. Este pornit la început pentru adulți și oprit pentru cei sub 18 ani. Îl poți opri sau porni din Setări › Confidențialitate. Categoriile și etichetele pe care le alegi decid ce rafturi vezi primele și le poți schimba în Setări. Vezi doar povești clasificate pentru vârsta ta. Pagina „Cum funcționează clasamentul” enumeră fiecare semnal pe înțelesul tuturor.
 
 ## 11. Reclame și sponsori
 

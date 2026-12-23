@@ -149,7 +149,7 @@ If you think someone broke the rules, report it. Don’t name them, shame them o
 
 - Breaking the rules can close an account right away, without a warning.
 - Breaking the law or the safety rules always does.
-- For everything else we usually warn first, and after three strikes the account closes.
+- For everything else we usually warn first. After three strikes, the next breach closes the account.
 - We always tell you why, and you can appeal.
 
 **Full text**
@@ -185,6 +185,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 
 ## Drafting notes for the lawyer
 
+- Version 1.1, strikes (Laura, 23 December 2026): the short line now matches the full rule: after three strikes, the next breach closes the account.
 - Version 1.1, section 4 (Laura, 23 December 2026): the site shows the ratings All ages, 13+, 16+ and 18+, so this page now says which name belongs to which. Take the two sentences out when the site shows Everyone, Young Adult and Adult.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.1 (23 December 2026, decided by Laura, LEGAL, under Robert's words of 06:52 UTC: "Whatever she thinks is right, she should set it live"): the ban now has an end, set in section 15 of the Terms. It goes live together with Terms 1.1, Privacy notice 1.4 and the feature.

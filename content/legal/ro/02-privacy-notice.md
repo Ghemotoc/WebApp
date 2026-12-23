@@ -146,7 +146,7 @@ Recomandarea scriitorilor altor cititori. Îți arătăm numele de utilizator sa
 
 Dacă ai sub vârsta de acord din țara ta, trebuie să spună da și părintele sau tutorele tău. Acest acord e separat de cel pentru cont și poate fi retras oricând.
 
-Temei legal: consimțământul tău și, sub vârsta de acord din țara ta, al părintelui sau tutorelui tău.
+Temei legal: pentru adulți, interesul nostru legitim de a-i ajuta pe cititori să găsească scriitori. Poți opri opțiunea oricând. Pentru membrii sub 18 ani, consimțământul tău, pentru că o pornești chiar tu. Sub vârsta de acord din țara ta, și consimțământul părintelui sau tutorelui tău.
 
 Siguranța oamenilor. Citim raportări, moderăm, avertizăm, suspendăm, trimitem expuneri ale motivelor și ne ocupăm de contestații. Verificăm și imaginile la încărcare, cât timp această verificare e pornită. Temei legal: obligațiile noastre legale din legislația UE privind platformele. Este și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
 
@@ -204,7 +204,7 @@ Numărăm și câți membri are fiecare țară. Putem arăta acest total pe pagi
 
 Temei legal: interesul nostru legitim de a ști cum merge ghemotoc și de a arăta asta.
 
-Ștergerea conturilor pe care nu le folosește nimeni. Păstrăm ultima zi în care te-ai conectat sau ai folosit aplicația, iar fiecare zi nouă o înlocuiește pe cea veche. Cât timp nimeni nu folosește un cont, se întâmplă asta:
+Ștergerea conturilor pe care nu le folosește nimeni. Pentru asta păstrăm o a doua dată, separat de cea de mai sus: ultima zi în care te-ai conectat sau ai folosit aplicația. Fiecare zi nouă o înlocuiește pe cea veche. Păstrăm data asta cât timp ai cont. Cât timp nimeni nu folosește un cont, se întâmplă asta:
 
 - îți trimitem un email de reamintire o dată pe an și la fiecare 3 luni în al cincilea an;
 - după 5 ani, îți scriem că se închide contul în 30 de zile;
@@ -256,7 +256,7 @@ Decizii automate. Nu lăsăm niciodată doar un calculator să ia o decizie desp
 - Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești. Dacă rezultatul e greșit, poți cere ca un om din echipa noastră să-ți verifice vârsta. Îți poate cere o dovadă a vârstei.
 - Verificarea imaginilor. O imagine semnalată este doar oprită. Un moderator decide ce se întâmplă cu ea.
 
-Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem reclame, pentru nimeni. Nu îți facem un profil ca să decidem ce vezi.
+Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem reclame, pentru nimeni. Doar „Pentru că ai citit” folosește poveștile pe care le-ai terminat ca să-ți sugereze altele, și îl poți opri (vezi „Sugestii după ce citești”).
 
 ## 4. Cine le mai vede
 
@@ -282,7 +282,7 @@ Aceste companii păstrează și folosesc ce citesc după propriile reguli. Textu
 
 Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor. Notăm când deschid ceva sensibil, cum ar fi adresa ta completă de email, un mesaj raportat, o imagine reținută sau dovada vârstei. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
 
-Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
+Companiile care lucrează pentru noi. Aceste companii folosesc datele după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor). Doar Didit folosește unele date și pentru un scop al ei, iar rândul ei de mai jos spune care:
 
 - Didit (verificarea vârstei). Contractul nostru este cu Didit Identity, Inc., o companie din Statele Unite. Verificarea se face în UE (Irlanda) și se păstrează acolo. Didit prelucrează selfie-ul ca să-ți verifice vârsta și păstrează doar ce îi permite contractul cu noi. Didit folosește și unele date din verificări ca să prevină frauda, într-o formă care ascunde cine ești. Pentru această folosire răspunde Didit, nu noi.
 - Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.
@@ -339,7 +339,7 @@ Contul tău
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
 - Într-o țară unde legea cere verificarea vârstei, ștergem contul și tot ce conține dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei. Dacă ai scris ceva pe ghemotoc, îți trimitem întâi un email și așteptăm cel puțin 7 zile după el. În alte țări, dacă îți cerem o dovadă a vârstei pentru că credem că data nașterii e falsă și nu o trimiți în 14 zile, închidem contul. Îl ștergem după 12 luni, împreună cu interdicția și adresa de email amestecată. Ștergem contul și tot ce conține și dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
-- Ștergem conținutul și profilul la 30 de zile după ce închidem un cont în două cazuri. Fie avem motive serioase să credem că ești sub vârsta de înscriere din țara ta, fie un părinte sau tutore trebuie să fie de acord și nu a fost. Îți trimitem mai întâi copia.
+- Pentru un cont pe care l-am închis noi, ștergem conținutul și profilul după 30 de zile în două cazuri. Nu este vorba despre conturile noi care așteaptă răspunsul unui părinte sau tutore: pentru ele se aplică cele 14 zile de mai sus. Fie avem motive serioase să credem că ești sub vârsta de înscriere din țara ta, fie un părinte sau tutore trebuie să fie de acord și nu a fost. Îți trimitem mai întâi copia.
 - Cele 14 zile pentru verificarea vârstei încep când te înscrii. Încep din nou dacă te muți într-o țară unde legea cere verificarea sau când îți cerem o dovadă a vârstei. Dacă un părinte sau tutore trimite dovada, așteptăm până expiră linkul lui.
 - Dacă ești sub vârsta de înscriere din țara ta, nu păstrăm nimic din ce ai scris.
 

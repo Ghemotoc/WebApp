@@ -233,7 +233,7 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 
 - A person reads every report. The most serious come first.
 - Any breach can close an account right away. Breaking the law or the safety rules always does.
-- For the Community guidelines we usually warn first, and after three strikes the account closes.
+- For the Community guidelines we usually warn first. After three strikes, the next breach closes the account.
 - We never edit your words, and you always hear why.
 
 **Full text**
@@ -312,14 +312,15 @@ If you’re in the EU, you can also take the dispute to an out-of-court dispute 
 
 **In short**
 
-- Shelves use reads, likes, comments, shares and finished chapters, never a profile of you.
+- Shelves use everyone’s reads, likes, comments, shares and finished chapters.
+- One shelf, “Because you read”, uses the stories you finished. You can turn it off.
 - Sponsors can never move a story up a list.
 
 **Full text**
 
 Discover mixes shelves such as Popular, New, Completed and New and rising, so readers find new writers as well as popular ones. A story’s place on Popular comes from reads, likes, comments, shares and how many readers finish its chapters. Recent activity counts more. We never use private downvotes. Our team picks Featured this week.
 
-No shelf uses your reading history or a profile of you. The categories and tags you pick decide which shelves you see first, and you can change them in Settings. You only see stories rated for your age. The “How ranking works” page lists every signal in plain words.
+Only one shelf uses what you read. “Because you read” suggests stories based on the ones you finished. It starts on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. The categories and tags you pick decide which shelves you see first, and you can change them in Settings. You only see stories rated for your age. The “How ranking works” page lists every signal in plain words.
 
 ## 11. Ads and sponsors
 
@@ -472,6 +473,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 ## Drafting notes for the lawyer
 
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
+- Version 1.1, sections 7 and 10 (Laura, 23 December 2026): the short line on three strikes now matches the full rule (the next breach closes the account), and section 10 names "Because you read", the one shelf that uses finished stories (on for adults, off under 18, a switch in Settings).
 - Version 1.1, section 14 (Laura, 23 December 2026): every language version is equally valid and the more favorable one applies (Directive 93/13/EEC art. 5). No language opens without its five legal pages.
 - Version 1.1, section 4 (Laura, 23 December 2026): "open to everyone" was too wide. Robots that collect text to train AI are asked not to read the classics' chapters (S1-E11-56), and some classics have an age limit or are hidden in some countries.
 - Version 1.1 (Robert, 23 December 2026, 06:42 UTC: "We delete a banned person's stories, but only after we give them a copy."): section 15 gives every banned person the copy with the notice, without asking (Robert, 06:45 UTC), also when the stories were the reason for the closure, except items that are illegal to share. More favourable to members. It goes live together with Privacy notice 1.4, Community guidelines 1.1 and the feature. Bans now end after 3 years, except after a sexual image of a child: the ban in the Terms then has no end, but the data about it still goes after 5 years. Robert, 23 December 2026, 06:52 UTC: "Whatever she thinks is right, she should set it live." Time limits by Laura (LEGAL) with Vera (PRIVACY): content 12 months after the ban or on request; ban, case and scrambled email 3 years, 5 years after a confirmed sexual image of a child (GDPR art. 5(1)(e), 6(1)(f), 17; Irish DPC, Twitter, 27 April 2022, paras 114 to 116). No law sets these numbers. Lawyer question: the numbers, and art. 10.
