@@ -6,13 +6,14 @@
 --   in Romanian, and the old "Write stories." / "Get read." lines are gone;
 -- - the note under the buttons names no age and never says "No card needed" (public copy rule,
 --   Robert, 10 Dec 2026, 10:41 UTC);
--- - the search description starts with the new headline in both languages.
+-- - the search description starts with the new headline in both languages;
+-- - step 3 in Romanian agrees with its title ("primul capitol" takes "unul"; 23 Dec 2026).
 -- No personas: it reads the seeded rows only. Rolled back.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(8);
+select plan(9);
 
 -- The seeded home page version for one language (no author: the seed, not a staff edit).
 create function pg_temp.home(language text) returns jsonb language sql as $$
@@ -42,6 +43,9 @@ select ok(pg_temp.home('en') #>> '{search,description}' like 'Read more. Write m
   'the English search description starts with the headline');
 select ok(pg_temp.home('ro') #>> '{search,description}' like 'Citește mai mult. Scrie mai mult. Discută cu lumea.%',
   'the Romanian search description starts with the headline');
+select is(pg_temp.home('ro') #>> '{steps,items,2,body}',
+  'Citește unul sau începe unul. Publici când e gata.',
+  'step 3 on the Romanian home page agrees with its title');
 
 select * from finish();
 rollback;
