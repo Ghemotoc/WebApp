@@ -6,6 +6,7 @@
  * What it proves:
  * - every cover on the hero's wall opens its story, the second copy that makes the drift endless
  *   included, and the keyboard meets each story once;
+ * - a cover is named by the words drawn on it;
  * - the journey's stops open by themselves, one after the other, and stay open;
  * - jumping past the journey and coming back shows every stop open;
  * - scrolling through it a second time plays it again;
@@ -112,6 +113,15 @@ test.describe('the About us cover wall', () => {
     // Screen readers and the keyboard skip the second copy.
     await expect(wall.getByRole('link')).toHaveCount(wallStoryCount);
     await expect(wall.locator('[aria-hidden="true"] a:not([tabindex="-1"])')).toHaveCount(0);
+  });
+
+  test('a cover is named by the words drawn on it', async ({ page }) => {
+    // S1-E11-86: "Wall story 0 by Ink Wolf" is not what the cover shows (WCAG 2.5.3).
+    await openAbout(page);
+    const wall = page.getByRole('navigation', { name: /^Stories/ });
+    const cover = wall.getByRole('link', { name: 'Wall story 0 Ink Wolf', exact: true });
+    await expect(cover).toHaveAttribute('href', '/s/wall-story-0');
+    await expect(cover).toHaveText(/^Wall story 0\s*Ink Wolf$/);
   });
 
   test('a cover of the second copy opens its story on a click', async ({ page }) => {
