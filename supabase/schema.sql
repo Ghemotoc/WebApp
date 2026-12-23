@@ -25128,6 +25128,7 @@ begin
     serves_amount := public.layout_number(sent #> '{serves,amount}', 'Serves', 0.25, 1000, false);
     serves_unit := public.layout_text(sent #> '{serves,unit}', 'Serves unit', 40);
     return jsonb_strip_nulls(jsonb_build_object(
+      'picture', public.layout_picture(sent -> 'picture', 'The photo of the dish'),
       'serves', case when serves_amount is not null or serves_unit is not null
                      then jsonb_strip_nulls(jsonb_build_object('amount', serves_amount, 'unit', serves_unit)) end,
       'prep_minutes', public.layout_number(sent -> 'prep_minutes', 'Prep time', 0, 43200, true),
@@ -25151,6 +25152,7 @@ begin
     raise exception 'Risky work is true or false.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
   end if;
   return jsonb_strip_nulls(jsonb_build_object(
+    'picture', public.layout_picture(sent -> 'picture', 'The photo of the finished piece'),
     'difficulty', difficulty,
     'makes', public.layout_text(sent -> 'makes', 'Makes', 120),
     'risky_work', case when (sent -> 'risky_work') = 'true'::jsonb then true end,
@@ -39604,12 +39606,12 @@ CREATE OR REPLACE FUNCTION "public"."layout_fields_missing"("layout" "text", "fi
       case when fields #> '{serves,amount}' is null then 'serves' end,
       case when fields -> 'prep_minutes' is null and fields -> 'cook_minutes' is null then 'time' end,
       case when not jsonb_path_exists(coalesce(fields -> 'ingredients', '[]'), '$[*].item') then 'ingredients' end,
-      case when coalesce(jsonb_array_length(fields -> 'steps'), 0) = 0 then 'steps' end], null)
+      case when not jsonb_path_exists(coalesce(fields -> 'steps', '[]'), '$[*].text ? (@ != "")') then 'steps' end], null)
     when 'how_to' then array_remove(array[
       case when fields -> 'difficulty' is null then 'difficulty' end,
       case when fields -> 'total_minutes' is null then 'time' end,
       case when not jsonb_path_exists(coalesce(fields -> 'materials', '[]'), '$[*].item') then 'materials' end,
-      case when coalesce(jsonb_array_length(fields -> 'steps'), 0) = 0 then 'steps' end,
+      case when not jsonb_path_exists(coalesce(fields -> 'steps', '[]'), '$[*].text ? (@ != "")') then 'steps' end,
       case when (fields -> 'risky_work') = 'true'::jsonb and fields -> 'safety_notes' is null then 'safety_notes' end], null)
     else '{}'::text[]
   end;
@@ -39706,6 +39708,63 @@ COMMENT ON FUNCTION "public"."layout_number"("value" "jsonb", "field_name" "text
 
 
 
+CREATE OR REPLACE FUNCTION "public"."layout_picture"("value" "jsonb", "field_name" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  picture_id text;
+  alt_text text;
+begin
+  -- Step 1: no picture is null.
+  if value is null or jsonb_typeof(value) = 'null' then
+    return null;
+  end if;
+  if jsonb_typeof(value) <> 'object' then
+    raise exception '% must be a picture.', field_name using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  -- Step 2: the picture's ID, written as the database writes it.
+  picture_id := value ->> 'id';
+  if picture_id is null
+     or picture_id !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+    raise exception '% needs a picture ID.', field_name using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  -- Step 3: the alt text, always there (WCAG 2.2, 1.1.1).
+  alt_text := public.layout_text(value -> 'alt', 'Alt text', 300);
+  if alt_text is null then
+    raise exception 'Every picture needs alt text.' using errcode = 'check_violation', hint = 'picture_needs_alt';
+  end if;
+  return jsonb_build_object('id', picture_id, 'alt', alt_text);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."layout_picture"("value" "jsonb", "field_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_picture"("value" "jsonb", "field_name" "text") IS 'Internal: one tidied picture of a recipe or how-to, its ID and alt text, or null (S1-E3-14).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_picture_ids"("fields" "jsonb") RETURNS SETOF "uuid"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select (fields #>> '{picture,id}')::uuid where fields #>> '{picture,id}' is not null
+  union all
+  select (step #>> '{picture,id}')::uuid
+  from jsonb_array_elements(coalesce(fields -> 'steps', '[]'::jsonb)) as step
+  where step #>> '{picture,id}' is not null;
+$$;
+
+
+ALTER FUNCTION "public"."layout_picture_ids"("fields" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_picture_ids"("fields" "jsonb") IS 'Internal: the picture IDs inside a recipe''s or how-to''s tidied fields (S1-E3-14).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."layout_short_list"("value" "jsonb", "field_name" "text", "max_items" integer, "max_length" integer) RETURNS "jsonb"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -39734,21 +39793,29 @@ declare
   step_value jsonb;
   clean_steps jsonb := '[]'::jsonb;
   step_text text;
+  step_picture jsonb;
 begin
   for step_value in select * from jsonb_array_elements(public.layout_list(value, 'steps', 100)) loop
     if jsonb_typeof(step_value) <> 'object' then
       raise exception 'Each step must be an object.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
     end if;
     step_text := public.layout_text(step_value -> 'text', 'A step', 2000, true);
-    if step_text is null then
+    step_picture := public.layout_picture(step_value -> 'picture', 'A step''s picture');
+    -- A step with neither words nor a picture is a row the writer added and left. One with a
+    -- picture alone is kept, so a picture added before its words isn't lost; the editor asks for
+    -- the words before publishing.
+    if step_text is null and step_picture is null then
       continue;
     end if;
+    step_text := coalesce(step_text, '');
     if layout = 'recipe' then
       clean_steps := clean_steps || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('text', step_text,
-        'timer_minutes', public.layout_number(step_value -> 'timer_minutes', 'A step''s timer', 1, 43200, true))));
+        'timer_minutes', public.layout_number(step_value -> 'timer_minutes', 'A step''s timer', 1, 43200, true),
+        'picture', step_picture)));
     else
       clean_steps := clean_steps || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('text', step_text,
-        'check', public.layout_text(step_value -> 'check', 'A step''s check line', 300))));
+        'check', public.layout_text(step_value -> 'check', 'A step''s check line', 300),
+        'picture', step_picture)));
     end if;
   end loop;
   return clean_steps;
@@ -58733,6 +58800,16 @@ begin
   end if;
   -- Step 4: the rules, then save and move the version on.
   clean_fields := public.clean_layout_fields(chapter.layout, fields);
+  if exists (
+    select 1 from public.layout_picture_ids(clean_fields) as used(picture_id)
+    where not exists (select 1 from public.picture_checks
+                      where picture_checks.id = used.picture_id and picture_checks.user_id = caller_id
+                        and picture_checks.kind in ('chapter_picture', 'drawing')
+                        and picture_checks.deleted_at is null)
+  ) then
+    raise exception 'That picture isn''t one of yours (S1-E3-14).'
+      using errcode = 'check_violation', hint = 'picture_unknown';
+  end if;
   update public.chapters set
     draft_layout_fields = clean_fields,
     draft_version = chapter.draft_version + 1,
@@ -96692,6 +96769,14 @@ REVOKE ALL ON FUNCTION "public"."layout_list"("value" "jsonb", "field_name" "tex
 
 
 REVOKE ALL ON FUNCTION "public"."layout_number"("value" "jsonb", "field_name" "text", "lowest" numeric, "highest" numeric, "whole" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_picture"("value" "jsonb", "field_name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_picture_ids"("fields" "jsonb") FROM PUBLIC;
 
 
 

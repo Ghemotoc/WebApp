@@ -17993,6 +17993,8 @@ export type Database = {
         Args: { field_name: string; highest: number; lowest: number; value: Json; whole: boolean };
         Returns: number;
       };
+      layout_picture: { Args: { field_name: string; value: Json }; Returns: Json };
+      layout_picture_ids: { Args: { fields: Json }; Returns: string[] };
       layout_short_list: {
         Args: { field_name: string; max_items: number; max_length: number; value: Json };
         Returns: Json;

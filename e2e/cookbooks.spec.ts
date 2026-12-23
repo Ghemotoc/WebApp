@@ -9,12 +9,14 @@
  *    is risky); filled in, the chapter publishes and readers see it;
  * 2. a reader scales the servings, ticks ingredients that stay ticked after a reload, runs a
  *    step's timer, goes through the cook view by keyboard and prints;
- * 3. the story page lists the recipes with their times and filters them, and the Cookbooks and
+ * 3. a writer adds a photo of the dish and one of a step with their alt text; readers see them once
+ *    a moderator approved them, each in its place, in the recipe and in the cook view (S1-E3-14);
+ * 4. the story page lists the recipes with their times and filters them, and the Cookbooks and
  *    guides shelf holds the book;
- * 4. size and fit (Robert's rules, 11 Dec 2026): on the story page, the recipe, the guide, both
+ * 5. size and fit (Robert's rules, 11 Dec 2026): on the story page, the recipe, the guide, both
  *    editors and the cook view nothing scrolls sideways, overlaps or is cut, from 320 to 1920 px,
  *    in Romanian and with every interface text 40% longer;
- * 5. the pages keep to the look rules by day and at night, and pass axe at 390, 768 and 1440 px,
+ * 6. the pages keep to the look rules by day and at night, and pass axe at 390, 768 and 1440 px,
  *    light and night, in Romanian and English.
  * People and data: a throwaway writer and reader and their own small book
  * (e2e/support/cookbook.ts), so no seed persona or story changes.
@@ -28,6 +30,7 @@ import { THEME_STORAGE_KEY } from '../src/lib/theme';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { openPublishSheet } from './support/chapterEditor';
 import {
+  cookbookPicturesSql,
   cookbookReaderEmail,
   cookbookSlug,
   cookbookTitle,
@@ -39,6 +42,7 @@ import {
   removeCookbook,
   seedCookbook,
   setCookbookMemberLanguage,
+  switchPictureUploads,
 } from './support/cookbook';
 import { expectCutTextKeepsFullName } from './support/cutText';
 import { runSql } from './support/database';
@@ -47,6 +51,7 @@ import { expectLookRules } from './support/lookCheck';
 import { expectNoDoodles } from './support/noDoodles';
 import { expectNoOverlaps } from './support/noOverlap';
 import { elementsPastTheEdge } from './support/pastTheEdge';
+import { approveWaitingPictures } from './support/pictures';
 
 const storyAddress = `/s/${cookbookSlug}`;
 const recipeAddress = `${storyAddress}/${recipeCode}`;
@@ -125,6 +130,31 @@ async function publishNow(page: Page): Promise<void> {
   await sheet.getByRole('button', { name: /^Publish chapter \d+$/ }).click();
 }
 
+/** A 1 by 1 pixel PNG, enough for the local picture check. */
+const tinyPng = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+/**
+ * Adds a photo to one place of a recipe, through the same dialog as a picture in the text.
+ *
+ * @param page - the recipe in the editor
+ * @param place - whose button to press: "Photo of the dish" or "Step 2"
+ * @param alt - the photo's alt text
+ */
+async function addPhoto(page: Page, place: string, alt: string): Promise<void> {
+  await page.getByRole('button', { name: `Add picture: ${place}` }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add a picture' });
+  await dialog
+    .getByLabel('Picture', { exact: true })
+    .setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: tinyPng });
+  await dialog.getByRole('textbox', { name: 'Alt text' }).fill(alt);
+  await dialog.getByRole('button', { name: 'Add the picture' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('figure', { name: `Picture: ${place}` })).toBeVisible();
+}
+
 /** What a reader finds in the published recipe or guide, as one line of text per box. */
 function publishedFields(code: string): Record<string, unknown> {
   const stored = runSql(
@@ -152,8 +182,14 @@ function cookViewButton(page: Page): Locator {
 
 test.describe('cookbooks and guides (COOK-QA)', () => {
   test.describe.configure({ mode: 'serial' });
-  test.beforeAll(seedCookbook);
-  test.afterAll(removeCookbook);
+  test.beforeAll(() => {
+    seedCookbook();
+    switchPictureUploads('on');
+  });
+  test.afterAll(() => {
+    switchPictureUploads('off');
+    removeCookbook();
+  });
 
   test('a writer publishes a recipe once its required boxes are filled in', async ({ browser }) => {
     const page = await openAs(browser, { email: cookbookWriterEmail });
@@ -302,6 +338,57 @@ test.describe('cookbooks and guides (COOK-QA)', () => {
     await page.keyboard.press('Escape');
     await expect(cookView).toBeHidden();
     await expect(page.getByRole('button', { name: 'Open cook view' })).toBeFocused();
+  });
+
+  test('photos of the dish and of a step reach readers in their places', async ({ browser }) => {
+    test.setTimeout(90_000);
+    // Step 1: the writer adds the dish first, then the second step, each with its alt text.
+    const writer = await openAs(browser, { email: cookbookWriterEmail });
+    await openSettled(writer, editorAddress(recipeCode));
+    await addPhoto(writer, 'Photo of the dish', 'Dumplings on a blue plate');
+    // The focus is in the new photo's alt text, the next thing to check.
+    await expect(writer.getByRole('textbox', { name: 'Alt text' })).toBeFocused();
+    await addPhoto(writer, 'Step 2', 'Dough folded round a plum');
+    await expect
+      .poll(() =>
+        runSql(`select draft_body from public.chapters where code = '${recipeCode}'`).match(
+          /!\[[^\]]+\]\(picture:[0-9a-f-]{36}\)/g,
+        ),
+      )
+      .toHaveLength(2);
+    await expectNoOverlaps(writer, 'the recipe editor with photos');
+    await expectLookRules(writer);
+    const sheet = await openPublishSheet(writer);
+    await sheet.getByRole('button', { name: 'Update chapter' }).click();
+    await expect
+      .poll(() => JSON.stringify(publishedFields(recipeCode)))
+      .toContain('Dough folded round a plum');
+
+    // Step 2: before a moderator looked, readers see that a picture is being checked.
+    const reader = await openAs(browser, { email: cookbookReaderEmail, width: 390 });
+    await openSettled(reader, recipeAddress);
+    const recipe = reader.getByRole('group', { name: 'Recipe', exact: true });
+    await expect(recipe.getByText('Picture being checked')).toHaveCount(2);
+
+    // Step 3: once approved, the dish comes before the ingredients and the other in its step.
+    expect(approveWaitingPictures(cookbookPicturesSql)).toBe('2');
+    await openSettled(reader, recipeAddress);
+    const dish = recipe.getByRole('img', { name: 'Dumplings on a blue plate' });
+    const dishTop = (await dish.boundingBox())?.y ?? Infinity;
+    const ingredients = await recipe.getByRole('heading', { name: 'Ingredients' }).boundingBox();
+    expect(dishTop).toBeLessThan(ingredients?.y ?? 0);
+    const secondStep = recipe.getByRole('listitem').filter({ hasText: 'Fold a piece of dough' });
+    await expect(secondStep.getByRole('img', { name: 'Dough folded round a plum' })).toBeVisible();
+    await expect(
+      reader.getByRole('button', { name: 'Report the picture “Dumplings on a blue plate”' }),
+    ).toBeVisible();
+
+    // Step 4: the cook view shows the step's photo with its step, and only there.
+    await reader.getByRole('button', { name: 'Open cook view' }).click();
+    const cookView = reader.getByRole('dialog', { name: 'Plum dumplings' });
+    await expect(cookView.getByRole('img')).toHaveCount(0);
+    await cookView.press('ArrowRight');
+    await expect(cookView.getByRole('img', { name: 'Dough folded round a plum' })).toBeVisible();
   });
 
   test('a reader ticks off a guide after meeting its safety notes', async ({ browser }) => {

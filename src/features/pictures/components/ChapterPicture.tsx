@@ -33,7 +33,7 @@ export interface ChapterPictureProps {
 /** The figure's own classes in each place. */
 const figureClass = {
   text: 'my-6 items-center',
-  step: 'mt-4 mb-0 items-start',
+  step: 'mt-4 mb-0 w-fit max-w-full items-start',
 };
 
 /** The picture's own classes in each place. */
