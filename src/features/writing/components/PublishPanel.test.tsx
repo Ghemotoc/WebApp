@@ -4,6 +4,7 @@
  * 5.6): the chapter line, "Tell followers" with its number, Save draft and Later.
  */
 import { fireEvent, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { renderWithProviders } from '@/test/renderWithProviders';
@@ -30,6 +31,7 @@ interface PanelOptions {
   followersToTell?: number | null;
   onSaveDraft?: () => void;
   startsLater?: boolean;
+  unit?: 'chapter' | 'poem';
 }
 
 /** The panel for a chapter in a status, with the action spied on. */
@@ -45,17 +47,21 @@ function renderPanel(
     lastPublishedAt: status === 'published' ? new Date('2026-11-20T08:00:00Z') : null,
   };
   renderWithProviders(
-    <PublishPanel
-      state={state}
-      lastState={lastState}
-      followersToTell={options.followersToTell ?? 1284}
-      problem={null}
-      isBusy={false}
-      onAction={onAction}
-      onPreview={() => undefined}
-      onSaveDraft={options.onSaveDraft ?? (() => undefined)}
-      startsLater={options.startsLater}
-    />,
+    <MemoryRouter>
+      <PublishPanel
+        state={state}
+        lastState={lastState}
+        followersToTell={options.followersToTell ?? 1284}
+        problem={null}
+        isBusy={false}
+        onAction={onAction}
+        onPreview={() => undefined}
+        onSaveDraft={options.onSaveDraft ?? (() => undefined)}
+        startsLater={options.startsLater}
+        readerPath="/s/the-lighthouse/ab12cd34"
+        unit={options.unit ?? 'chapter'}
+      />
+    </MemoryRouter>,
     'en',
   );
   return onAction;
@@ -180,5 +186,32 @@ describe('PublishPanel: the Publish dialog (board D06)', () => {
   it('a draft has nothing to unpublish, so its dialog shows no Unpublish', () => {
     renderPanel('draft', lastStateWith());
     expect(screen.queryByRole('button', { name: 'Unpublish chapter' })).toBeNull();
+  });
+});
+
+describe('PublishPanel: once the chapter is out (S1-E3-19)', () => {
+  it('links to the chapter as readers see it', () => {
+    renderPanel('published', lastStateWith());
+    expect(screen.getByRole('link', { name: 'See the chapter' })).toHaveAttribute(
+      'href',
+      '/s/the-lighthouse/ab12cd34',
+    );
+  });
+
+  it('a draft has no such link, because nobody can read it yet', () => {
+    renderPanel('draft', lastStateWith());
+    expect(screen.queryByRole('link', { name: 'See the chapter' })).toBeNull();
+  });
+
+  it('says poem in a book of poems', () => {
+    renderPanel('published', lastStateWith(), { unit: 'poem' });
+    expect(screen.getByRole('button', { name: 'Update poem' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See the poem' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Unpublish poem' })).toBeInTheDocument();
+  });
+
+  it('publishes a numbered poem by its number', () => {
+    renderPanel('draft', lastStateWith(), { unit: 'poem' });
+    expect(screen.getByRole('button', { name: 'Publish poem 15' })).toBeInTheDocument();
   });
 });

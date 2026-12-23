@@ -195,7 +195,7 @@ test.describe('onboarding (S1-E2-06)', () => {
 
     // Step 1: the language and the optional county; the country is never asked.
     await expect(page.getByText('Step 1 of 2')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Name and language' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Language', exact: true })).toBeVisible();
     await page.getByLabel('County (optional)').selectOption('RO-CJ');
     await page.getByRole('button', { name: 'Next' }).click();
 
@@ -231,7 +231,7 @@ test.describe('onboarding (S1-E2-06)', () => {
     // a country with no counties listed shows no county field at all. AUD-2 (Robert, 12 Dec 2026):
     // the country itself is never shown.
     const page = await openAs(browser, accounts.sweden, '/setup');
-    await expect(page.getByRole('heading', { name: 'Name and language' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Language', exact: true })).toBeVisible();
     await expect(page.getByText(/Sweden/)).toHaveCount(0);
     await expect(page.getByLabel('County (optional)')).toHaveCount(0);
     await page.close();

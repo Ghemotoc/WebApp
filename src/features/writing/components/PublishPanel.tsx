@@ -11,7 +11,8 @@
  * 16"), Save draft and, under 1024 px where the bar has none, Preview. A draft has nothing to
  * unpublish, so its dialog ends there (the board draws no Unpublish).
  * A scheduled chapter shows "Scheduled for …, local time." with "Cancel schedule"; a published
- * one "Published …" with "Update chapter" (Q10); both keep "Unpublish chapter", red, usable only
+ * one "Published …" with "Update chapter" (Q10) and a link to the chapter as readers see it
+ * (S1-E3-19); both keep "Unpublish chapter", red, usable only
  * when published, with its note.
  * CALM-6 (the last chapter): "This is the last chapter" (LastChapterSwitch) on a draft and under
  * "Scheduled for …"; on the latest published chapter the switch until it is on, then the plain
@@ -20,11 +21,14 @@
  * useChapterPublishing gives. Problems show under the buttons in a role="alert" line.
  */
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { DateTimeField } from '@/components/ui/DateTimeField';
+import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { defaultScheduleFields, formatLocalDateTime, localTimeToInstant } from '@/lib/local-time';
 
 import type { ChapterLastState } from '../api/lastChapter';
@@ -47,6 +51,10 @@ export interface PublishPanelProps {
   onPreview: () => void;
   /** Board D06: "Save draft" saves now and closes the dialog. */
   onSaveDraft: () => void;
+  /** The chapter's public address, for "See the chapter" once it is out (S1-E3-19). */
+  readerPath: string;
+  /** "poem" in a book of poems, so the dialog says poem and not chapter. */
+  unit: ChapterUnit;
   /** Manage chapters' "Schedule" item opens the dialog on Later (`?publish=later`, board D03). */
   startsLater?: boolean;
 }
@@ -89,12 +97,16 @@ function mainButtonText(
   t: ReturnType<typeof useEditorTranslation>['t'],
   isLater: boolean,
   lastState: ChapterLastState | null,
+  unit: ChapterUnit,
 ): string {
-  if (lastState === null) return isLater ? t('publish.scheduleButton') : t('publish.publishButton');
+  const poem = unitContext(unit);
+  if (lastState === null) {
+    return isLater ? t('publish.scheduleButton', poem) : t('publish.publishButton', poem);
+  }
   const number = lastState.number;
   return isLater
-    ? t('publish.scheduleNumbered', { number })
-    : t('publish.publishNumbered', { number });
+    ? t('publish.scheduleNumbered', { number, ...poem })
+    : t('publish.publishNumbered', { number, ...poem });
 }
 
 /**
@@ -189,7 +201,7 @@ function DraftControls(props: Omit<PublishPanelProps, 'state' | 'problem'>) {
       <MarkedBeforeLines lastState={lastState} asLast={choices.asLast} />
       <ButtonRow>
         <Button onClick={submit} disabled={isBusy}>
-          {mainButtonText(t, choices.isLater, lastState)}
+          {mainButtonText(t, choices.isLater, lastState, props.unit)}
         </Button>
         <Button variant="secondary" onClick={props.onSaveDraft}>
           {t('publish.saveDraft')}
@@ -274,6 +286,8 @@ function PublishedControls({
   isBusy,
   onAction,
   onPreview,
+  readerPath,
+  unit,
 }: Omit<PublishPanelProps, 'problem'>) {
   const { t, i18n } = useEditorTranslation();
   const when =
@@ -284,15 +298,21 @@ function PublishedControls({
         {t('publish.published', { when })}
       </p>
       <PublishedLastMark lastState={lastState} isBusy={isBusy} onAction={onAction} />
-      <div className="flex flex-wrap gap-2">
+      <ButtonRow>
+        <Button onClick={() => onAction({ kind: 'update' })} disabled={isBusy}>
+          {t('publish.updateButton', unitContext(unit))}
+        </Button>
+        {/* The way to the piece itself: after a first publish there was none (S1-E3-19). */}
+        <Link to={readerPath} className={buttonClassName({ variant: 'secondary' })}>
+          {t('publish.seeIt', unitContext(unit))}
+        </Link>
         <Button variant="secondary" onClick={onPreview}>
           {t('publish.preview')}
         </Button>
-        <Button onClick={() => onAction({ kind: 'update' })} disabled={isBusy}>
-          {t('publish.updateButton')}
-        </Button>
-      </div>
-      <p className="m-0 type-meta leading-normal text-ink-muted">{t('publish.updateNote')}</p>
+      </ButtonRow>
+      <p className="m-0 type-meta leading-normal text-ink-muted">
+        {t('publish.updateNote', unitContext(unit))}
+      </p>
     </div>
   );
 }
@@ -302,7 +322,8 @@ function UnpublishControls({
   state,
   isBusy,
   onAction,
-}: Pick<PublishPanelProps, 'state' | 'isBusy' | 'onAction'>) {
+  unit,
+}: Pick<PublishPanelProps, 'state' | 'isBusy' | 'onAction' | 'unit'>) {
   const { t } = useEditorTranslation();
   const isPublished = state.status === 'published';
   return (
@@ -312,7 +333,7 @@ function UnpublishControls({
         onClick={() => onAction({ kind: 'unpublish' })}
         disabled={!isPublished || isBusy}
       >
-        {t('publish.unpublish')}
+        {t('publish.unpublish', unitContext(unit))}
       </Button>
       <p className="m-0 type-meta leading-normal text-ink-muted">
         {isPublished ? t('publish.unpublishNotePublished') : t('publish.unpublishNoteDraft')}

@@ -365,9 +365,9 @@
       "unreachable": "Couldn’t save that. Try again."
     },
     "pictureLabel": "Choose a signature picture",
-    "pictureHint": "One still JPEG, PNG or WebP, up to 1 MB. Others see it after the picture check.",
+    "pictureHint": "One still JPEG, PNG or WebP, up to 25 MB.",
     "pictureState": {
-      "visible": "The picture passed the check.",
+      "visible": "Others can see the picture.",
       "checking": "Being checked. Only you see it until then.",
       "waiting_for_person": "A moderator checks it before others can see it.",
       "removed": "Removed by moderators."

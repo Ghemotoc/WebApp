@@ -15,7 +15,7 @@ As a writer, I want to create a story with a title, blurb, category, tags, langu
 - **Acceptance criteria:**
   - Given the new story form, when it is shown, then category is chosen from the fixed list: fiction, poetry and nonfiction essays, with up to 10 tags (decided 16 Oct 2026, late evening, Q52: no journalism or articles at launch).
   - Given tags, when they are saved, then they are lower-cased, trimmed and diacritic-normalised so "Fantezie" and "fantezie" are one tag.
-  - Given a cover image, when it is uploaded, then only JPEG, PNG or WebP up to 5 MB is accepted, location data (EXIF) is stripped and the picture check runs on upload (S1-E10-05): a clean picture shows straight away and a flagged one stays private until a moderator decides. Picture uploads are on from launch (decided 16 Oct 2026, late evening, Q18).
+  - Given a cover image, when it is uploaded, then only JPEG, PNG or WebP up to 25 MB is accepted (made smaller before it is stored; 5 MB before S1-E3-19), location data (EXIF) is stripped and the picture check runs on upload (S1-E10-05): a clean picture shows straight away and a flagged one stays private until a moderator decides. Picture uploads are on from launch (decided 16 Oct 2026, late evening, Q18).
   - Given the cover step, when the writer chooses to upload, then it asks first for the tall cover (1600 × 2560 pixels, 5 wide by 8 high, smallest 800 × 1280) used on story cards and the story page, and says to keep words away from the edges; as soon as the tall cover is added, the square step opens by itself (Robert, canvas comments, 16 and 17 Oct 2026).
   - Given the square step, when it opens, then its main action is "Crop from your tall cover" and its optional one is "Or upload a different square picture" (1600 × 1600, smallest 800 × 800); the square cover is used for link previews, search results and notifications.
   - Given the writer chooses to crop, when the crop tool opens, then it shows the tall cover with a square frame that starts in the middle and that they can drag to any position and zoom (keyboard arrows and +/- work too), warns that words outside the square are cut, and saves only when they confirm; they can reopen it later to reposition; until a square cover exists, the middle of the tall cover is used. Both pictures go through the picture check (S1-E10-05).
@@ -127,7 +127,7 @@ As a writer, I want to add pictures to a chapter so that I can show maps, scenes
 - **Priority:** Should · **Size:** M · **Depends on:** S1-E3-02, S1-E10-05
 - **Added:** 16 Oct 2026, Robert's request (chat).
 - **Acceptance criteria:**
-  - Given the editor's Insert menu, when the writer picks Picture, then they can upload JPEG, PNG or WebP up to 5 MB and must write alt text before it is inserted.
+  - Given the editor's Insert menu, when the writer picks Picture, then they can upload JPEG, PNG or WebP up to 25 MB and must write alt text before it is inserted.
   - Given an uploaded picture, when it is saved, then location and camera data are removed and it is resized for reading.
   - Given a new picture, when it is uploaded, then the picture check runs on upload (S1-E10-05): a clean picture shows straight away and a flagged one shows "Picture being checked" to readers until a moderator decides. Picture uploads are on from launch (decided 16 Oct 2026, late evening, Q18).
   - Given any picture, when a reader opens its menu, then they can report it (S1-E10-01).
@@ -184,6 +184,21 @@ As a writer, I want my story to get a good-looking cover automatically if I skip
   - Given story settings, when the writer opens the cover, then they can pick another drawn design, recolour it, upload a picture or go back to the automatic cover at any time.
   - Given a story uses the automatic cover, when it is saved, then no cover file is stored; the cover is drawn from the story's id and title.
 - **Legal and compliance:** our own artwork, so no picture rights and no image check. Each cover is shown as real text plus a decorative background, so screen readers read the title once. OPEN: the "never changes" rule and the neighbour rule can clash in a row; proposal: the story page and the writer's own screens always show the id design, and only lists move a clashing card, using a second choice that is also taken from the id so the same row always looks the same.
+
+##### S1-E3-19 From joining to a first published piece
+
+As a new member, I want every step from joining to my first published piece to work on the device I use, so that I publish on the first day. Must, S, bug (Oscar, 23 Dec 2026). Repairs only, no new feature.
+
+- **Acceptance criteria:**
+  - Given a phone, a tablet or a laptop, when a step of New story opens, then the page starts at the top of that step, with the focus on it.
+  - Given a chapter or poem that is out, when its writer opens the editor, then the bar says Update instead of Publish, and the publish dialog has a link that opens the piece as readers see it.
+  - Given a sketch written before joining, when a member with nothing in progress comes to Home, then the writing card offers to go on with it; the card lists only stories that have a draft.
+  - Given a picture from a phone, when it is up to 25 MB, then it is taken and made smaller on the device; the storage limit is checked on the smaller file.
+  - Given a poem, when it is written and published, then the texts say poem and not chapter.
+  - Given a phone and the longest Romanian month, when the date of birth is typed, then the month shows whole.
+- **Tests:** `e2e/first-published-piece.spec.ts` at 390, 768 and 1440 px, plus unit tests beside each changed file.
+
+---
 
 ##### S1-E3-QA Epic check: Writer editor and chapters
 

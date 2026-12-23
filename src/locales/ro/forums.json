@@ -365,9 +365,9 @@
       "unreachable": "Nu am putut salva. Încearcă din nou."
     },
     "pictureLabel": "Alege o imagine pentru semnătură",
-    "pictureHint": "O imagine statică JPEG, PNG sau WebP, până la 1 MB. Ceilalți o văd după verificare.",
+    "pictureHint": "O imagine statică JPEG, PNG sau WebP, până la 25 MB.",
     "pictureState": {
-      "visible": "Imaginea a trecut verificarea.",
+      "visible": "Ceilalți pot vedea imaginea.",
       "checking": "În verificare. Până atunci doar tu o vezi.",
       "waiting_for_person": "Un moderator o verifică înainte s-o vadă ceilalți.",
       "removed": "Ștearsă de moderatori."

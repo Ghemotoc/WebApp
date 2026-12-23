@@ -30,7 +30,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { atlasEntryAddress } from '@/features/atlas/lib/atlasSections';
 import { StoryDownloadDialog } from '@/features/data-export/components/StoryDownloadDialog';
-import { chapterHeading } from '@/lib/chapter-kinds';
+import { chapterHeading, unitContext } from '@/lib/chapter-kinds';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 
 import type { ManagedChapter } from '../api/manageChapters';
@@ -60,7 +60,8 @@ interface PendingMove {
 /**
  * The header (board D03): the breadcrumb (Writing / the story), the story's title in display
  * type, the lead line ("Ongoing · Young Adult · 3 chapters out, chapter 4 in draft") and the buttons at
- * the left: New chapter (the one main button), Download, Story settings and Open the plan. A book
+ * the left: New chapter (the one main button), Download, Story settings, Open the plan and, once a
+ * chapter is out, the story page as readers see it (S1-E3-19). A book
  * of poems (board D18) says "A book of poems · Everyone · 6 poems out, poem 7 in draft", New poem
  * and Book settings.
  */
@@ -105,6 +106,13 @@ function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: M
           <ActionIcon name="map" size={20} />
           {t('manageChapters:openPlan')}
         </Link>
+        {/* The way to what readers see, once a chapter is out (S1-E3-19). */}
+        {story.firstPublishedAt !== null && (
+          <Link to={`/s/${slug}`} className={buttonClassName({ variant: 'secondary' })}>
+            <ActionIcon name="openBook" size={20} />
+            {t('manageChapters:storyPage', unitContext(isPoetry ? 'poem' : 'chapter'))}
+          </Link>
+        )}
       </div>
       <ChaptersDownload
         story={story}

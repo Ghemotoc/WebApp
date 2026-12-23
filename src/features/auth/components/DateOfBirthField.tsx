@@ -96,7 +96,7 @@ function NumberBox({
       aria-describedby={links.describedBy}
       aria-invalid={links.isInvalid}
       onChange={(event) => onChange(event.target.value.replace(/\D/g, ''))}
-      className="field-box h-12 w-full px-4 font-body type-body"
+      className="field-box h-12 w-full px-3 font-body type-body sm:px-4"
     />
   );
 }
@@ -127,7 +127,7 @@ function MonthBox({
         aria-describedby={links.describedBy}
         aria-invalid={links.isInvalid}
         onChange={(event) => onChange(event.target.value)}
-        className="field-box h-12 w-full cursor-pointer appearance-none pr-9 pl-4 font-body type-body"
+        className="field-box h-12 w-full cursor-pointer appearance-none pr-9 pl-3 font-body sm:pl-4 type-body"
       >
         <option value="">{t('signUp.birthDate.monthPlaceholder')}</option>
         {monthNames(i18n.language).map((name, index) => (
@@ -193,7 +193,9 @@ export function DateOfBirthField({
   return (
     <fieldset className="relative m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
       <BirthDateLegend whyId={whyId} />
-      <div className="grid grid-cols-[88px_minmax(0,1fr)_112px] gap-3">
+      {/* Narrow day and year boxes on phones, so the longest month ("September", "septembrie") shows
+          whole (S1-E3-19). */}
+      <div className="grid grid-cols-[52px_minmax(0,1fr)_72px] gap-2 sm:grid-cols-[88px_minmax(0,1fr)_112px] sm:gap-3">
         <DatePart label={t('signUp.birthDate.day')} htmlFor={`${idPrefix}-birth-day`}>
           <NumberBox
             id={`${idPrefix}-birth-day`}

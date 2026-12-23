@@ -358,9 +358,10 @@
     <string name="hub__hub__home__writing__and">and</string>
     <string name="hub__hub__home__writing__stateScheduled">scheduled</string>
     <string name="hub__hub__home__writing__stateDraft">not published yet</string>
-    <string name="hub__hub__home__writing__state__public">public</string>
-    <string name="hub__hub__home__writing__state__unlisted">unlisted</string>
-    <string name="hub__hub__home__writing__state__private">private</string>
+    <string name="hub__hub__home__writing__stateChapterDraft">a chapter in draft</string>
+    <string name="hub__hub__home__writing__sketchHeading">The draft from the home page</string>
+    <string name="hub__hub__home__writing__sketch">Kept from the home page. It becomes chapter 1 of a new story.</string>
+    <string name="hub__hub__home__writing__sketchAction">Make it chapter 1</string>
     <!-- %1 = words -->
     <plurals name="hub__hub__home__writing__words">
         <item quantity="one">Draft · %1$s word</item>

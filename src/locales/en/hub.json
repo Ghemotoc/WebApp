@@ -308,11 +308,10 @@
         "and": "and",
         "stateScheduled": "scheduled",
         "stateDraft": "not published yet",
-        "state": {
-          "public": "public",
-          "unlisted": "unlisted",
-          "private": "private"
-        }
+        "stateChapterDraft": "a chapter in draft",
+        "sketchHeading": "The draft from the home page",
+        "sketch": "Kept from the home page. It becomes chapter 1 of a new story.",
+        "sketchAction": "Make it chapter 1"
       },
       "sideContinue": {
         "library": "Library",

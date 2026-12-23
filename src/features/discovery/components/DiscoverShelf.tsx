@@ -151,9 +151,8 @@ export function DiscoverShelf({
         toolbarPlacement={toolbarPlacement}
         anchorId={anchorId}
         headerAction={headerAction}
-        items={[
-          { key: 'empty', content: <p className="m-0 type-body text-ink-muted">{emptyNote}</p> },
-        ]}
+        items={[]}
+        emptyNote={emptyNote}
       />
     );
   }

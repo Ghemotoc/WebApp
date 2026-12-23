@@ -217,10 +217,8 @@
     <string name="account__parentConsent__notice__graceBody">Regulile locale cer acum acordul unui părinte sau tutore. Roagă-l până pe %1$s. Până atunci poți scrie; apoi, doar citit până e de acord.</string>
     <!-- %1 = productName -->
     <string name="account__onboarding__documentTitle">Configurează profilul · %1$s</string>
-    <!-- %1 = productName -->
-    <string name="account__onboarding__eyebrow">Bun venit pe %1$s</string>
     <string name="account__onboarding__heading">Configurează profilul</string>
-    <string name="account__onboarding__intro">Trei pași scurți. Doar numele de utilizator e obligatoriu.</string>
+    <string name="account__onboarding__intro">Câțiva pași scurți. Schimbi orice mai târziu, din Setări.</string>
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__stepOf">Pasul %1$s din %2$s</string>
     <string name="account__onboarding__next">Mai departe</string>
@@ -235,8 +233,9 @@
     <string name="account__onboarding__name__regionLabel">Județul (opțional)</string>
     <string name="account__onboarding__name__regionNone">Prefer să nu spun</string>
     <string name="account__onboarding__name__regionHint">Opțional. Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația.</string>
+    <string name="account__onboarding__name__headingLanguage">Limbă</string>
     <string name="account__onboarding__likes__heading">Ce îți place?</string>
-    <string name="account__onboarding__likes__intro">Alege oricâte. Umplu pagina principală. Le schimbi din Setări.</string>
+    <string name="account__onboarding__likes__intro">Alege oricâte. Umplu raftul „Alese pentru tine” din Citește. Le schimbi din Setări.</string>
     <string name="account__onboarding__likes__read">Îmi place să citesc</string>
     <string name="account__onboarding__likes__write">Vreau să scriu</string>
     <string name="account__onboarding__likes__topics">Teme</string>
@@ -271,6 +270,7 @@
     <string name="account__onboarding__settings__intro">Județul și alegerile din „Alese pentru tine” în Citește. Doar tu le vezi.</string>
     <string name="account__onboarding__settings__save">Salvează</string>
     <string name="account__onboarding__settings__saved">Salvat.</string>
+    <string name="account__onboarding__back">Înapoi</string>
     <string name="account__waitlist__foundingMember">Membru fondator</string>
     <string name="account__waitlist__interest__write">Să scriu</string>
     <string name="account__waitlist__interest__read">Să citesc</string>

@@ -50,9 +50,13 @@ function stepThreeFor(onboarding: MyOnboarding): StepThree {
 /**
  * The heading key of a step.
  *
+ * @param hasHandle - true once the account has a username
+ *
  * @returns the key
  */
-function headingKeyFor(step: number, stepThree: StepThree): string {
+function headingKeyFor(step: number, stepThree: StepThree, hasHandle: boolean): string {
+  // With the username chosen at sign-up, step 1 holds no name, so its heading names none (S1-E3-19).
+  if (step === 1 && hasHandle) return 'onboarding.name.headingLanguage';
   if (step === 3 && stepThree !== null) return stepThreeHeadingKeys[stepThree];
   return stepHeadingKeys[step - 1] ?? '';
 }
@@ -103,7 +107,7 @@ export function OnboardingSteps(props: {
       <StepHeader
         step={step}
         total={total}
-        title={t(headingKeyFor(step, stepThree))}
+        title={t(headingKeyFor(step, stepThree, props.onboarding.hasHandle))}
         headingId={headingId}
         stepThree={step === 3 ? stepThree : null}
       />
@@ -115,11 +119,17 @@ export function OnboardingSteps(props: {
           onboarding={props.onboarding}
           state={props.state}
           isLast={total === 2}
+          onBack={() => setStep(1)}
           onNext={total === 2 ? onFinish : () => setStep(3)}
         />
       )}
       {step === 3 && stepThree === 'safety' && (
-        <SafetyStep onboarding={props.onboarding} state={props.state} onFinish={onFinish} />
+        <SafetyStep
+          onboarding={props.onboarding}
+          state={props.state}
+          onFinish={onFinish}
+          onBack={() => setStep(2)}
+        />
       )}
     </section>
   );

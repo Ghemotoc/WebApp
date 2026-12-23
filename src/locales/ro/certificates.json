@@ -191,7 +191,7 @@
     },
     "crestColoursHint": "Păstrează stema colorată pe un sigiliu alb sau arat-o albă pe culoarea diplomei.",
     "crestUpload": "Încarcă stema sau sigla",
-    "crestHint": "PNG, SVG, JPEG sau WebP, până la 2 MB; pătrată arată cel mai bine. Verificată automat înainte să apară.",
+    "crestHint": "PNG, SVG, JPEG sau WebP, până la 2 MB; pătrată arată cel mai bine.",
     "crestRemove": "Șterge stema",
     "crestRemoveFailed": "Nu am putut șterge stema. Încearcă din nou.",
     "crestPreviewAlt": "Stema încărcată",
@@ -199,7 +199,7 @@
       "none": "Nicio stemă încă. Apare pisica până se încarcă și se verifică una.",
       "checking": "Se verifică. Apare în câteva minute; până atunci, pisica.",
       "waiting_for_person": "Un moderator o verifică întâi. Până atunci, pisica.",
-      "visible": "Verificată. Apare în sigiliu.",
+      "visible": "Apare în sigiliu.",
       "removed": "Stema a fost scoasă. Încarcă alta sau alege pisica."
     },
     "sealHint": "Stema: PNG, SVG, JPEG sau WebP până la 2 MB (până atunci, pisica). Fără fotografii cu oameni.",

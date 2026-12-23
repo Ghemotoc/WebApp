@@ -248,9 +248,8 @@
   },
   "onboarding": {
     "documentTitle": "Configurează profilul · {{productName}}",
-    "eyebrow": "Bun venit pe {{productName}}",
     "heading": "Configurează profilul",
-    "intro": "Trei pași scurți. Doar numele de utilizator e obligatoriu.",
+    "intro": "Câțiva pași scurți. Schimbi orice mai târziu, din Setări.",
     "stepOf": "Pasul {{step}} din {{total}}",
     "next": "Mai departe",
     "skip": "Sari peste",
@@ -264,11 +263,12 @@
       "languageHint": "Meniuri și butoane, pe orice dispozitiv. O schimbi aici sau din meniul de limbă.",
       "regionLabel": "Județul (opțional)",
       "regionNone": "Prefer să nu spun",
-      "regionHint": "Opțional. Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația."
+      "regionHint": "Opțional. Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația.",
+      "headingLanguage": "Limbă"
     },
     "likes": {
       "heading": "Ce îți place?",
-      "intro": "Alege oricâte. Umplu pagina principală. Le schimbi din Setări.",
+      "intro": "Alege oricâte. Umplu raftul „Alese pentru tine” din Citește. Le schimbi din Setări.",
       "read": "Îmi place să citesc",
       "write": "Vreau să scriu",
       "topics": "Teme",
@@ -305,7 +305,8 @@
       "intro": "Județul și alegerile din „Alese pentru tine” în Citește. Doar tu le vezi.",
       "save": "Salvează",
       "saved": "Salvat."
-    }
+    },
+    "back": "Înapoi"
   },
   "waitlist": {
     "foundingMember": "Membru fondator",

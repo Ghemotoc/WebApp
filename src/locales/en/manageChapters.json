@@ -139,5 +139,7 @@
     "chaptersOut_other": "{{count}} poems out",
     "noneOut": "No poems out yet",
     "inDraft": "poem {{number}} in draft"
-  }
+  },
+  "storyPage": "Story page",
+  "storyPage_poem": "Book page"
 }

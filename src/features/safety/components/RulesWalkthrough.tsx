@@ -77,12 +77,17 @@ export function RulesWalkthrough({ walkthrough, onClosed }: RulesWalkthroughProp
   const { t } = useSafetyTranslation();
   const [step, setStep] = useState(0);
   const groupLabelId = useId();
+  const groupRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const card = walkthrough.cards[step];
 
   // Move the focus to the card's heading when it opens and at each step, so it is read out.
   useEffect(() => {
-    if (walkthrough.isShown) titleRef.current?.focus();
+    if (!walkthrough.isShown) return;
+    // The whole card comes into view first: focus alone left its heading on the last line of a
+    // phone's screen, with the words and buttons under the edge (S1-E3-19).
+    groupRef.current?.scrollIntoView({ block: 'center' });
+    titleRef.current?.focus({ preventScroll: true });
   }, [walkthrough.isShown, step]);
 
   if (!walkthrough.isShown || card === undefined) return null;
@@ -96,6 +101,7 @@ export function RulesWalkthrough({ walkthrough, onClosed }: RulesWalkthroughProp
 
   return (
     <div
+      ref={groupRef}
       role="group"
       aria-labelledby={groupLabelId}
       className="flex flex-col gap-3 rounded-card border border-(--info-border) bg-(--info-bg) px-4 py-4 text-(--info-text)"

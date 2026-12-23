@@ -3,7 +3,7 @@
  *
  * A real file input with a visible label (WCAG 2.2: labelled, keyboard reachable), the accepted
  * types and size, and a live message after the upload:
- * - passed: "Your picture passed the check";
+ * - passed: "Picture uploaded" (true with the check on or off, S1-E3-19);
  * - held: "A person on our team will look at it first";
  * - still pending (a service was down): "We'll check it as soon as we can";
  * - refused: the reason in plain words, with the minutes to wait for the hourly limit.
@@ -28,7 +28,7 @@ import { PictureRulesNote } from './PictureRulesNote';
 /** What the field needs. */
 export interface PictureUploadFieldProps {
   label: string;
-  /** For example "JPEG, PNG or WebP, up to 5 MB." */
+  /** For example "JPEG, PNG or WebP, up to 25 MB." */
   hint: string;
   isUploading: boolean;
   outcome: UploadOutcome | null;

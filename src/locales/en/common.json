@@ -231,7 +231,7 @@
     "waitingForCheck": "Waiting for a check",
     "waitingForPerson": "Waiting for a person",
     "uploading": "Uploading the picture…",
-    "passed": "The picture passed the check.",
+    "passed": "Picture uploaded.",
     "held": "A moderator checks this picture before others see it. We’ll let you know.",
     "pending": "Uploaded. Only you see it until the check is done.",
     "failed": {
@@ -243,7 +243,7 @@
       "animated": "Signature pictures can’t move. Choose a still one."
     },
     "coverLabel": "Upload a picture",
-    "coverHint": "JPEG, PNG or WebP up to 5 MB; tall (5 by 8) fits best. Readers see it after the picture check.",
+    "coverHint": "JPEG, PNG or WebP up to 25 MB; tall (5 by 8) fits best.",
     "coverPreview": "Uploaded cover",
     "chapter": {
       "figureLabel": "Picture in this chapter",

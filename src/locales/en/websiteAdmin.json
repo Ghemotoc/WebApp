@@ -280,7 +280,7 @@
     "heading": "Logo and emblem",
     "intro": "Upload the logo and emblem for the light and night themes. The emblem sits beside the name in the top bar and is the browser tab icon. Each picture is checked first; until then the current one stays. Every change is logged.",
     "upload": "Upload a picture",
-    "hint": "PNG or WebP with a transparent background works best, up to 2 MB. It is resized to 1,024 px on its longest side.",
+    "hint": "PNG or WebP with a transparent background works best, up to 25 MB. It is resized to 1,024 px on its longest side.",
     "useDefault": "Use the default",
     "defaultAlt": "The default emblem: a cat",
     "uploadedAlt": "The uploaded picture for {{slot}}",

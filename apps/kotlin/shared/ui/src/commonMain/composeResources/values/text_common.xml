@@ -216,7 +216,7 @@
     <string name="common__pictures__waitingForCheck">Așteaptă verificarea</string>
     <string name="common__pictures__waitingForPerson">Așteaptă un om din echipă</string>
     <string name="common__pictures__uploading">Încărcăm imaginea…</string>
-    <string name="common__pictures__passed">Imaginea a trecut verificarea.</string>
+    <string name="common__pictures__passed">Imagine încărcată.</string>
     <string name="common__pictures__held">Un moderator verifică imaginea înainte s-o vadă alții. Te anunțăm.</string>
     <string name="common__pictures__pending">Încărcată. O vezi doar tu până la verificare.</string>
     <string name="common__pictures__failed__wrong_type">Folosește o imagine JPEG, PNG sau WebP.</string>
@@ -227,7 +227,7 @@
     <string name="common__pictures__failed__unreachable">Nu am putut încărca imaginea. Încearcă din nou.</string>
     <string name="common__pictures__failed__animated">Imaginea din semnătură nu se poate mișca. Alege una statică.</string>
     <string name="common__pictures__coverLabel">Încarcă o imagine</string>
-    <string name="common__pictures__coverHint">JPEG, PNG sau WebP de cel mult 5 MB; înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.</string>
+    <string name="common__pictures__coverHint">JPEG, PNG sau WebP de cel mult 25 MB; înaltă (5 pe 8) e ideal.</string>
     <string name="common__pictures__coverPreview">Coperta încărcată</string>
     <string name="common__pictures__chapter__figureLabel">Imagine din acest capitol</string>
     <string name="common__pictures__chapter__beingChecked">Imagine în verificare</string>

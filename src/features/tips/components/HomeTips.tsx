@@ -37,7 +37,7 @@ const homeTips: { key: 'genres' | 'comments' | 'stats'; icon: ActionIconName; li
 function HomeTip({ tip }: { tip: (typeof homeTips)[number] }) {
   const { t } = useTipsTranslation();
   return (
-    <li className="grid grid-cols-[44px_minmax(0,1fr)] items-start gap-x-4 gap-y-1 lg:grid-cols-1 lg:gap-y-2">
+    <li className="grid grid-cols-[44px_minmax(0,1fr)] content-start items-start gap-x-4 gap-y-1 lg:grid-cols-1 lg:gap-y-2">
       <span
         aria-hidden="true"
         className="row-span-3 inline-flex size-11 items-center justify-center rounded-field bg-surface-inner text-ink-heading lg:row-span-1"

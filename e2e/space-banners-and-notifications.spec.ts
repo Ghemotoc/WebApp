@@ -124,7 +124,7 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
       mimeType: 'image/png',
       buffer: tinyPng,
     });
-    await expect(card.getByText('The picture passed the check.')).toBeVisible();
+    await expect(card.getByText('Picture uploaded.')).toBeVisible();
     await expect(card.getByText('Banner picture is up.')).toBeVisible();
 
     await page.goto(spaceAddress);

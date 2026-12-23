@@ -76,4 +76,11 @@ describe('Shelf', () => {
     const row = screen.getByRole('region', { name: 'Classics, scrolls sideways' });
     expect(row).toHaveAttribute('tabindex', '0');
   });
+
+  it('an empty row is its note across the whole width, with no region to scroll (S1-E3-19)', () => {
+    renderWithProviders(<Shelf title="New stories" items={[]} emptyNote="None yet." />, 'en');
+
+    expect(screen.getByText('None yet.')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: /scrolls sideways/ })).toBeNull();
+  });
 });

@@ -278,7 +278,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     await dialog
       .getByLabel('Upload picture')
       .setInputFiles({ name: 'sky.png', mimeType: 'image/png', buffer: tinyPng });
-    await expect(dialog.getByText('The picture passed the check.')).toBeVisible();
+    await expect(dialog.getByText('Picture uploaded.')).toBeVisible();
     await expect(pressed('Own picture')).toBeEnabled();
     await pressed('Own picture').click();
     await expect(pressed('Own picture')).toHaveAttribute('aria-pressed', 'true');

@@ -27,6 +27,8 @@ import { languageAttributes } from '@/lib/text-direction';
 import type { ChapterStatus } from '../api/chapters';
 import type { SaveState } from '../hooks/useAutosave';
 import type { ChapterLayoutState } from '../hooks/useChapterLayout';
+import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
+
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { EditorBarLayouts } from './EditorBarLayouts';
@@ -38,6 +40,8 @@ export interface EditorBarProps {
   storyTitle: string;
   /** The story's language, so a screen reader says its title right (WCAG 3.1.2). */
   storyLanguage: string;
+  /** "poem" in a book of poems, so the buttons say poem (S1-E3-19). */
+  unit: ChapterUnit;
   /** "Chapter 3", or "Prologue" for a prologue (CHAPTER-KINDS). */
   chapterHeading: string;
   /** Draft, Scheduled or Published: the meta line's second word (board D05). */
@@ -146,6 +150,18 @@ function BackToWriting({ onBack, className }: { onBack: () => void; className?: 
   );
 }
 
+/**
+ * The words on the bar's main button. It opens the same dialog in every state, so once the chapter
+ * is out it says Update, not Publish (S1-E3-19).
+ *
+ * @param isShort - true for header A on narrow screens, which has room for one word
+ * @returns the text key
+ */
+function publishWordKey(status: ChapterStatus, isShort: boolean): string {
+  if (status === 'published') return isShort ? 'bar.update' : 'bar.updateChapter';
+  return isShort ? 'bar.publish' : 'bar.publishChapter';
+}
+
 /** The buttons at the right end: Focus mode, Compare, Preview, Schedule and Publish chapter. */
 function BarActions(props: EditorBarProps) {
   const { t } = useEditorTranslation();
@@ -177,15 +193,18 @@ function BarActions(props: EditorBarProps) {
       >
         {t('bar.preview')}
       </button>
-      <button
-        type="button"
-        onClick={props.onSchedule}
-        className={buttonClassName({ variant: 'secondary' })}
-      >
-        {t('bar.schedule')}
-      </button>
+      {/* A chapter that is out can't be scheduled any more. */}
+      {props.chapterStatus !== 'published' && (
+        <button
+          type="button"
+          onClick={props.onSchedule}
+          className={buttonClassName({ variant: 'secondary' })}
+        >
+          {t('bar.schedule')}
+        </button>
+      )}
       <button type="button" onClick={props.onPublish} className={buttonClassName()}>
-        {t('bar.publishChapter')}
+        {t(publishWordKey(props.chapterStatus, false), unitContext(props.unit))}
       </button>
     </div>
   );
@@ -239,7 +258,7 @@ function NarrowBar(props: EditorBarProps) {
           onClick={props.onPublish}
           className={buttonClassName({}, 'h-10 shrink-0')}
         >
-          {t('bar.publish')}
+          {t(publishWordKey(props.chapterStatus, true))}
         </button>
       ) : (
         <BackToWriting onBack={props.history.onBack} className="h-10 shrink-0" />

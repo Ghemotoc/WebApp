@@ -32,7 +32,7 @@ import { EditorContent, type Editor } from '@tiptap/react';
 import { useRef, type ReactNode, type RefObject } from 'react';
 
 import { minutesForWords } from '@/features/reading/lib/chapterEndLine';
-import { chapterHeading } from '@/lib/chapter-kinds';
+import { chapterHeading, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
 import { TitleLimitLine } from '@/components/ui/TitleLimitLine';
@@ -58,6 +58,8 @@ import { PlayNameSuggestions } from './PlayNameSuggestions';
 /** What the paper needs. */
 export interface EditorPaperProps {
   chapterId: string;
+  /** "poem" in a book of poems, whose title field says "Poem title" (S1-E3-19). */
+  unit: ChapterUnit;
   title: string;
   onTitleChange: (value: string) => void;
   /** Leaving the title saves at once, as leaving the text does. */
@@ -176,7 +178,7 @@ function ChapterTitleField(props: EditorPaperProps) {
   return (
     <>
       <label htmlFor="chapter-title" className="sr-only">
-        {t('titleLabel')}
+        {t('titleLabel', unitContext(props.unit))}
       </label>
       <input
         id="chapter-title"
@@ -190,7 +192,7 @@ function ChapterTitleField(props: EditorPaperProps) {
         onBlur={props.onTitleBlur}
         // A grey "Chapter title" while it is empty, so a writer sees where the title goes
         // (Robert, 13 Dec 2026); a recipe asks for the dish, a how-to for the project (COOK-4f).
-        placeholder={t(titlePromptKey(props.layout.layout))}
+        placeholder={t(titlePromptKey(props.layout.layout), unitContext(props.unit))}
         className="tmc-editor-title min-h-11 w-full border-0 bg-transparent p-0 text-ink-heading placeholder:text-ink-muted"
       />
       {/* TITLES-1: says why the field stopped, only once the title is 200 characters long. */}

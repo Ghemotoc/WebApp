@@ -9,6 +9,7 @@
     "published": "Published"
   },
   "titleLabel": "Chapter title",
+  "titleLabel_poem": "Poem title",
   "titlePromptRecipe": "Dish name",
   "titlePromptHowTo": "Project name",
   "bodyLabel": "Chapter text",
@@ -118,7 +119,20 @@
     "backToOngoing": "The story returns to Ongoing; readers see “Chapter {{number}}”.",
     "saveDraft": "Save draft",
     "lastHintOngoing": "Readers see chapter {{number}} of an ongoing story.",
-    "headingNumbered": "Publish chapter {{number}}"
+    "headingNumbered": "Publish chapter {{number}}",
+    "heading_poem": "Publish poem",
+    "publishButton_poem": "Publish poem",
+    "scheduleButton_poem": "Schedule poem",
+    "publishNumbered_poem": "Publish poem {{number}}",
+    "scheduleNumbered_poem": "Schedule poem {{number}}",
+    "updateButton_poem": "Update poem",
+    "updateNote_poem": "Changes save as a draft. Readers see them after Update poem.",
+    "unpublish_poem": "Unpublish poem",
+    "headingNumbered_poem": "Publish poem {{number}}",
+    "headingOut": "Chapter {{number}} is published",
+    "headingOut_poem": "Poem {{number}} is published",
+    "seeIt": "See the chapter",
+    "seeIt_poem": "See the poem"
   },
   "details": {
     "heading": "Story details",
@@ -183,10 +197,10 @@
   "pictureDialog": {
     "heading": "Add a picture",
     "fileLabel": "Picture",
-    "fileHint": "JPEG, PNG or WebP, up to 5 MB. We strip location and camera data and resize it.",
+    "fileHint": "JPEG, PNG or WebP, up to 25 MB. We strip location and camera data and resize it.",
     "altLabel": "Alt text",
     "altHint": "Describe the picture for screen reader users.",
-    "checkNote": "Any picture but a real person, never nude or sexual. Readers can report it.",
+    "checkNote": "Never nude or sexual. Readers can report it.",
     "add": "Add the picture",
     "cancel": "Cancel",
     "uploading": "Uploading the picture…",
@@ -201,14 +215,14 @@
     "remove": "Remove picture",
     "replace": "Replace picture",
     "replaceFileLabel": "New picture",
-    "replaceHint": "JPEG, PNG or WebP, up to 5 MB. Update the alt text if the picture changes.",
+    "replaceHint": "JPEG, PNG or WebP, up to 25 MB. Update the alt text if the picture changes.",
     "replaceCancel": "Cancel",
     "replaced": "Picture replaced.",
     "notLoaded": "Couldn’t load this picture. It’s still in the chapter.",
     "state": {
       "checking": "Being checked",
       "waiting_for_person": "Waiting for a person",
-      "visible": "Checked",
+      "visible": "Visible",
       "removed": "Removed"
     },
     "noteTitle": {
@@ -220,7 +234,7 @@
     "note": {
       "checking": "Readers see it once the check passes. Location data removed.",
       "waiting_for_person": "Flagged by the check, so a moderator decides. Until then readers see “Picture being checked”.",
-      "visible": "Passed the check. Location data removed.",
+      "visible": "Location data removed.",
       "removed": "Readers see “[Removed by the moderation team]” instead. Take it out of the chapter if you like."
     }
   },
@@ -344,6 +358,10 @@
     "publish": "Publish",
     "schedule": "Schedule",
     "publishChapter": "Publish chapter",
+    "publishChapter_poem": "Publish poem",
+    "updateChapter": "Update chapter",
+    "updateChapter_poem": "Update poem",
+    "update": "Update",
     "status": {
       "draft": "Draft",
       "scheduled": "Scheduled",

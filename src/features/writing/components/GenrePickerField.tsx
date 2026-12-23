@@ -236,7 +236,8 @@ export function GenrePickerField({
   return (
     <div className="flex flex-col gap-3">
       <label htmlFor={fieldId} className="type-label font-semibold text-ink-heading">
-        {t('genres.label')}
+        {t('genres.label')}{' '}
+        <span className="type-meta font-normal text-ink-muted">{t('newStory.optional')}</span>
       </label>
       <GenreBox
         fieldId={fieldId}

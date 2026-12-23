@@ -139,5 +139,7 @@
     "chaptersOut_other": "{{count}} de poezii publicate",
     "noneOut": "Nicio poezie publicată încă",
     "inDraft": "poezia {{number}} în ciornă"
-  }
+  },
+  "storyPage": "Pagina poveștii",
+  "storyPage_poem": "Pagina cărții"
 }

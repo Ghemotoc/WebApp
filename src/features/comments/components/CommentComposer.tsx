@@ -393,7 +393,9 @@ function CommentBoxHint(props: {
   fieldId: string;
   composer: CommentComposerState;
 }) {
-  if (!props.isShown) return null;
+  // The rules cards open under the box: the hint steps aside, so they stand right beneath it and
+  // not under a second box at the foot of a phone's screen (S1-E3-19).
+  if (!props.isShown || props.composer.rules.isShown) return null;
   return (
     <HintSlot
       hintKey="comment_box"

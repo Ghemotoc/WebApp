@@ -30,7 +30,10 @@ import {
 } from '../lib/preparePicture';
 import { requestPictureCheck, type PictureBucket } from './pictures';
 
-/** The picture types the buckets accept, and the largest file each takes (the bucket limits). */
+/**
+ * The picture types the buckets accept, and the largest file each keeps (the bucket limits). The
+ * limit is for the prepared file, which is much smaller than the one the person picked.
+ */
 export const pictureTypes = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const largestPictureBytes: Record<PictureBucket, number> = {
   covers: 5 * 1024 * 1024,
@@ -44,6 +47,14 @@ export const largestPictureBytes: Record<PictureBucket, number> = {
   'brand-assets': 2 * 1024 * 1024,
   'quote-card-pictures': 5 * 1024 * 1024,
 };
+
+/**
+ * The largest file a person may pick. A phone's photo is often 6 to 15 MB; it is made smaller
+ * before it is stored, so only a file too heavy to open in the browser is refused (S1-E3-19: photos
+ * over 5 MB were refused although their prepared copy is well under it). The hints name this
+ * number ("up to 25 MB").
+ */
+export const largestPickedBytes = 25 * 1024 * 1024;
 
 /** Why an upload didn't work. animated: a signature picture that moves (S1-E8-08). */
 export type PictureUploadFailure =
@@ -60,13 +71,13 @@ export class PictureUploadError extends Error {
 }
 
 /**
- * Checks a chosen file before uploading: the type and the size the bucket takes.
+ * Checks a chosen file before it is prepared: the type, and that the browser can open its size.
  *
  * @throws PictureUploadError wrong_type or too_big
  */
-export function checkPictureFile(file: File, bucket: PictureBucket): void {
+export function checkPictureFile(file: File): void {
   if (!pictureTypes.some((type) => type === file.type)) throw new PictureUploadError('wrong_type');
-  if (file.size > largestPictureBytes[bucket]) throw new PictureUploadError('too_big');
+  if (file.size > largestPickedBytes) throw new PictureUploadError('too_big');
 }
 
 /** Reads the minutes to wait from a rate-limit error's hint ("wait_minutes:12"). */
@@ -100,7 +111,7 @@ export async function storePicture(
 ): Promise<string> {
   const { bucket, folder, file, longestSide } = target;
   // Step 1: the file itself, before anything is sent.
-  checkPictureFile(file, bucket);
+  checkPictureFile(file);
   // A signature takes one still picture (S1-E8-08 criterion 1): a moving one is refused in words,
   // even though redrawing it below would keep only its first frame.
   if (
@@ -112,6 +123,8 @@ export async function storePicture(
   const prepared = await preparePicture(file, longestSide).catch((error: unknown) => {
     throw error instanceof PicturePreparationError ? new PictureUploadError('wrong_type') : error;
   });
+  // The bucket's own limit counts the prepared file, the one that is stored.
+  if (prepared.size > largestPictureBytes[bucket]) throw new PictureUploadError('too_big');
   // Step 3: a random name inside the folder.
   const fileName = `${crypto.randomUUID()}.${endingForPreparedType(prepared.type)}`;
   const path = folder === null ? fileName : `${folder}/${fileName}`;
@@ -379,7 +392,7 @@ export async function uploadBrandPicture(
  * under the person's posts and on their profile only once the check passed (CLAUDE.md rule 19).
  *
  * @param client - the shared Supabase client
- * @param file - the picture the person chose: a still JPEG, PNG or WebP of 1 MB or less
+ * @param file - the picture the person chose: a still JPEG, PNG or WebP of 25 MB or less
  * @returns the picture's ID (for set_my_signature()) and its status after the check
  * @throws PictureUploadError as uploadPicture(), plus animated for a moving picture
  */

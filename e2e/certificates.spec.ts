@@ -188,7 +188,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     await page
       .getByLabel('Upload a crest or logo')
       .setInputFiles({ name: 'crest.svg', mimeType: 'image/svg+xml', buffer: crestSvg });
-    await expect(page.getByText('Checked. It shows in the seal.')).toBeVisible();
+    await expect(page.getByText('It shows in the seal.')).toBeVisible();
     await expect(page.locator('[data-certificate-seal="crest"]')).toBeVisible();
     expect(
       runSql(

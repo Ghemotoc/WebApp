@@ -15,7 +15,6 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useNavigate } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { SetupForm } from '@/features/account/components/SetupForm';
@@ -43,7 +42,6 @@ function SetupCard({ children }: { children: ReactNode }) {
         className="flex w-full max-w-[640px] flex-col gap-6 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
       >
         <div className="flex flex-col gap-2">
-          <Eyebrow>{t('onboarding.eyebrow')}</Eyebrow>
           <h1 id="setup-heading" className="m-0 font-heading type-title font-bold text-ink-heading">
             {t('onboarding.heading')}
           </h1>

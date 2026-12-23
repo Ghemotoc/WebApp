@@ -273,7 +273,7 @@
     <string name="atlas__characters__details__groupNameTaken">Another group has that name.</string>
     <string name="atlas__characters__picture__heading">Picture</string>
     <string name="atlas__characters__picture__upload">Choose a picture</string>
-    <string name="atlas__characters__picture__hint">A drawing, never a photo of a real person. JPEG, PNG or WebP, up to 5 MB, checked first.</string>
+    <string name="atlas__characters__picture__hint">A drawing, never a photo of a real person. JPEG, PNG or WebP, up to 25 MB.</string>
     <string name="atlas__characters__picture__alt">Describe the picture</string>
     <string name="atlas__characters__picture__altHint">For anyone who can’t see it.</string>
     <string name="atlas__characters__picture__remove">Remove picture</string>

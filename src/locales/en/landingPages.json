@@ -294,7 +294,7 @@
     "archived": "This page is archived. Its address no longer works.",
     "picture": {
       "label": "Picture (optional)",
-      "hint": "A picture: JPEG, PNG or WebP, up to 5 MB.",
+      "hint": "A picture: JPEG, PNG or WebP, up to 25 MB.",
       "remove": "Remove picture",
       "altHint": "Say what the picture shows, for people who can’t see it."
     },

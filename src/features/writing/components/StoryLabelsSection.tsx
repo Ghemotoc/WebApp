@@ -160,7 +160,11 @@ function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
     t('labels.guideRule'),
   ].join(' ');
   return (
-    <div className="flex flex-col gap-3">
+    // data-invalid: a refused "Create" in the new story form comes here (useWizardArrival, S1-E3-19).
+    <div
+      data-invalid={errors.rating === undefined ? undefined : true}
+      className="flex flex-col gap-3"
+    >
       <SettingsRow
         id="story-rating"
         label={`${t('labels.rating')} ${t('labels.required')}`}
@@ -215,6 +219,7 @@ function AiChoice({ answers, errors, set }: StoryLabelsSectionProps) {
         }}
         placement="form"
         descriptionId={settingsRowHintId('story-ai')}
+        isInvalid={errors.aiDisclosure !== undefined}
       />
     </SettingsRow>
   );

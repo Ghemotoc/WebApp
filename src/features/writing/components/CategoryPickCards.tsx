@@ -62,7 +62,7 @@ function PickCard({
       aria-pressed={isPicked}
       onClick={onPick}
       className={cn(
-        'grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 rounded-card p-4 text-left text-ink-heading',
+        'grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] content-start items-start gap-x-4 gap-y-1 rounded-card p-4 text-left text-ink-heading',
         isPicked ? 'border-2 border-chip-on bg-hero' : 'border border-control-border bg-page',
       )}
     >
@@ -112,6 +112,8 @@ export function CategoryPickCards({
         role="group"
         aria-labelledby={headingId}
         aria-describedby={errorMessage === undefined ? undefined : problemId}
+        // Read by useWizardArrival, which takes a refused Next here (S1-E3-19).
+        data-invalid={errorMessage === undefined ? undefined : true}
         className="grid gap-3 sm:grid-cols-2"
       >
         {ordered.map((category) => (

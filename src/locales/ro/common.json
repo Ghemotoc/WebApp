@@ -231,7 +231,7 @@
     "waitingForCheck": "Așteaptă verificarea",
     "waitingForPerson": "Așteaptă un om din echipă",
     "uploading": "Încărcăm imaginea…",
-    "passed": "Imaginea a trecut verificarea.",
+    "passed": "Imagine încărcată.",
     "held": "Un moderator verifică imaginea înainte s-o vadă alții. Te anunțăm.",
     "pending": "Încărcată. O vezi doar tu până la verificare.",
     "failed": {
@@ -243,7 +243,7 @@
       "animated": "Imaginea din semnătură nu se poate mișca. Alege una statică."
     },
     "coverLabel": "Încarcă o imagine",
-    "coverHint": "JPEG, PNG sau WebP de cel mult 5 MB; înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.",
+    "coverHint": "JPEG, PNG sau WebP de cel mult 25 MB; înaltă (5 pe 8) e ideal.",
     "coverPreview": "Coperta încărcată",
     "chapter": {
       "figureLabel": "Imagine din acest capitol",

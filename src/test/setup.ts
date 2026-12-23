@@ -67,3 +67,9 @@ if (typeof window !== 'undefined' && window.matchMedia === undefined) {
       dispatchEvent: () => false,
     }) as MediaQueryList;
 }
+
+// jsdom draws nothing, so it has no scrollIntoView either; screens that bring a card or a field
+// into view call it (S1-E3-19). A test that cares puts its own spy here.
+if (typeof Element !== 'undefined' && Element.prototype.scrollIntoView === undefined) {
+  Element.prototype.scrollIntoView = () => undefined;
+}

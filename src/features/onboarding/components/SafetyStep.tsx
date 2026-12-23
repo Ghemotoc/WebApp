@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
+import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
 
 import type { MyOnboarding } from '../api/onboarding';
@@ -66,12 +67,14 @@ function MessagesBody(props: {
  * @param props.onboarding - the person's setup
  * @param props.state - useMyOnboarding's result
  * @param props.onFinish - finishes setup and goes to Discover
+ * @param props.onBack - goes back to step 2
  * @returns the blocks and the buttons
  */
 export function SafetyStep(props: {
   onboarding: MyOnboarding;
   state: ReturnType<typeof useMyOnboarding>;
   onFinish: () => void;
+  onBack: () => void;
 }) {
   const { t } = useTranslation('account');
   return (
@@ -96,14 +99,18 @@ export function SafetyStep(props: {
         </Link>
       </SafetyBlock>
       {props.state.saveFailed && <Notice tone="error">{t('onboarding.saveFailed')}</Notice>}
-      <div className="flex flex-wrap gap-3">
-        <Button variant="secondary" disabled={props.state.isSaving} onClick={props.onFinish}>
-          {t('onboarding.skip')}
-        </Button>
+      {/* The main button first, then the quiet ones (the DoD's form footers). */}
+      <ButtonRow>
         <Button disabled={props.state.isSaving} onClick={props.onFinish}>
           {t('onboarding.goToDiscover')}
         </Button>
-      </div>
+        <Button variant="secondary" disabled={props.state.isSaving} onClick={props.onFinish}>
+          {t('onboarding.skip')}
+        </Button>
+        <Button variant="text" disabled={props.state.isSaving} onClick={props.onBack}>
+          {t('onboarding.back')}
+        </Button>
+      </ButtonRow>
     </div>
   );
 }

@@ -469,7 +469,7 @@
     <string name="spaces__bannerPicture__visible">Imaginea de banner este afișată.</string>
     <string name="spaces__bannerPicture__removed">Moderatorii au scos imaginea. Apare culoarea spațiului.</string>
     <string name="spaces__bannerPicture__upload">Alege o imagine de banner</string>
-    <string name="spaces__bannerPicture__hint">2800 × 400 px (7 la 1). JPEG, PNG sau WebP, până la 5 MB.</string>
+    <string name="spaces__bannerPicture__hint">2800 × 400 px (7 la 1). JPEG, PNG sau WebP, până la 25 MB.</string>
     <string name="spaces__bannerPicture__remove">Folosește culoarea</string>
     <string name="spaces__bannerPicture__removeFailed">Nu am putut scoate imaginea. Încearcă din nou.</string>
     <string name="spaces__bannerPicture__removedNotice">Spațiul își folosește din nou culoarea.</string>
@@ -730,7 +730,7 @@
     <string name="spaces__logo__visible">Logoul este afișat.</string>
     <string name="spaces__logo__removed">Moderatorii au scos logoul. Nu apare nicio imagine.</string>
     <string name="spaces__logo__upload">Alege un logo</string>
-    <string name="spaces__logo__hint">Pătrată, 512 × 512 px sau mai mare. JPEG, PNG sau WebP, până la 5 MB.</string>
+    <string name="spaces__logo__hint">Pătrată, 512 × 512 px sau mai mare. JPEG, PNG sau WebP, până la 25 MB.</string>
     <string name="spaces__logo__remove">Scoate</string>
     <string name="spaces__logo__removeFailed">Nu am putut scoate logoul. Încearcă din nou.</string>
     <string name="spaces__logo__removedNotice">Logo scos. Nu mai apare nicio imagine.</string>
