@@ -27,6 +27,7 @@ internal class BackendServices(
     val leakedHashes: LeakedHashSource,
     val tables: TableReads,
     val visitor: VisitorAnswers = VisitorAnswers(),
+    val device: DeviceStore = MemoryDeviceStore(),
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
@@ -62,6 +63,14 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The story languages a member reads. */
     val readingLanguages: ReadingLanguagesRepository = ReadingLanguagesRepository(calls)
 
+    /**
+     * How chapter text looks, shared by the reader and Settings › Reading. Made on first use,
+     * because it follows the sign-in state from then on.
+     */
+    val readingSettings: ReadingSettingsKeeper by lazy {
+        ReadingSettingsKeeper(ReadingSettingsRepository(calls, services.tables), services.device, session)
+    }
+
     /** Reports. */
     val reports: ReportRepository = ReportRepository(calls)
 
@@ -92,6 +101,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 leakedHashes = WebsiteLeakedHashSource(),
                 tables = SupabaseTableReads(client),
                 visitor = visitor,
+                device = PhoneDeviceStore(),
             )
             return GhemotocBackend(services)
         }
