@@ -173,6 +173,15 @@ describe('the preview card', () => {
     ).toBe('plum');
   });
 
+  it('names a translated classic’s translator in the page title and the statement (FOOTER-SEO-1)', async () => {
+    const translated = { ...storyPage, writerHandle: null, translatorName: 'Ana Vlad' };
+    const { html } = await open('/s/statia-meteo', translated);
+    expect(html).toContain(
+      '<title>Stația meteo de Lia Scrie, traducere de Ana Vlad · Brand</title>',
+    );
+    expect(html).toContain('de Lia Scrie, traducere de Ana Vlad, pe Brand.');
+  });
+
   it('escapes everything that goes into the HTML', () => {
     expect(escapeHtml(`<script>"a" & 'b'</script>`)).toBe(
       '&lt;script&gt;&quot;a&quot; &amp; &#39;b&#39;&lt;/script&gt;',
@@ -183,8 +192,8 @@ describe('the preview card', () => {
 describe('the page a shared link serves', () => {
   it("puts the Open Graph tags into a chapter page and keeps a writer's chapter out of search engines (GROWTH-4)", async () => {
     const { response, html } = await open('/s/statia-meteo/ab12cd34?utm_source=x', chapterPreview);
-    // SEO-FIX-4: the writer and the site's name follow a short chapter title.
-    expect(html).toContain('<title>Stația meteo · Caietele bunicii · Lia Scrie · Brand</title>');
+    // FOOTER-SEO-1: the chapter, then the work with its writer.
+    expect(html).toContain('<title>Caietele bunicii · Stația meteo de Lia Scrie</title>');
     expect(html).toContain('<meta property="og:title" content="Stația meteo · Caietele bunicii">');
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
     expect(html).toContain(
@@ -227,7 +236,7 @@ describe('the page a shared link serves', () => {
     expect(html).toContain(
       '<meta property="og:description" content="Bunica notează vremea. Mister de Lia Scrie. Citește gratuit pe Brand.">',
     );
-    expect(html).toContain('<title>Stația meteo de Lia Scrie, Mister, Brand</title>');
+    expect(html).toContain('<title>Stația meteo de Lia Scrie · Brand</title>');
     const [work, trail] = [
       ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g),
     ].map((match) => JSON.parse(match[1] ?? '') as Record<string, unknown>);
@@ -273,7 +282,7 @@ describe('the page a shared link serves', () => {
   it('shows the statement as real text before the app starts, never hidden (CALM-9s)', async () => {
     const { html } = await open('/s/statia-meteo', storyPage);
     expect(html).toContain(
-      '<div id="root"><main><h1 lang="ro">Stația meteo</h1></main><footer lang="ro"><p>Citește gratuit <cite>Stația meteo</cite>, o poveste din genul mister de <a href="/u/adult_writer">Lia Scrie</a>, pe Brand.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.</p></footer></div>',
+      '<div id="root"><main><h1 lang="ro">Stația meteo</h1></main><footer lang="ro"><p>Citește gratuit <cite>Stația meteo</cite>, o poveste din genul mister de <a href="/u/adult_writer">Lia Scrie</a>, pe Brand.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit unde citești și scrii povești online. Citește acum primul capitol, fără descărcare, sau adaugă povestea în bibliotecă ca să revii la ea.</p></footer></div>',
     );
   });
 

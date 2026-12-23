@@ -13,6 +13,7 @@
 import { fetchListPageHead, handleListPage } from '../../../server/list-page-head';
 import { withPageSearchOverride } from '../../../server/page-search-override';
 import { withSecurityHeaders } from '../../../server/security-headers';
+import { pageReadLimit } from '../../../server/page-read';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -35,6 +36,7 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   const settings = {
     supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
     anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
+    giveUp: pageReadLimit(),
   };
   // SEO-META-1: staff's own search words over the automatic ones, read at the same time.
   const answer = await withPageSearchOverride(

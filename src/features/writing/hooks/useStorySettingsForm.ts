@@ -98,7 +98,7 @@ function answersFrom(story: MyStory): StoryAnswers {
  *
  * @param story - the story being edited
  * @returns answers, set, errors, outcome (null | 'saved' | 'not_active' | 'not_found' |
- *   'save_failed'), save, isSaving, arrivedCoverPath (a cover saved from another tab, or null),
+ *   'adult_needs_18' | 'save_failed'), save, isSaving, arrivedCoverPath (a cover saved from another tab, or null),
  *   isDirty (something changed since the last save) and discard (put the saved answers back)
  */
 export function useStorySettingsForm(story: MyStory) {

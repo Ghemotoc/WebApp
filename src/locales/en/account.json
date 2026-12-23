@@ -156,34 +156,29 @@
     "heading": "Confirm age",
     "intro13": "Confirms 13 or over, and whether under 18, for the right safety settings.",
     "intro18": "Confirms 18 or over, for the adult settings.",
-    "methodsHeading": "Two ways to check",
-    "methodsIntro": "You choose one on Yoti’s page.",
-    "selfieTitle": "Quick selfie",
-    "selfieNote": "(no ID needed)",
-    "selfieBody": "Yoti estimates age from a photo, then deletes it.",
-    "documentTitleMethod": "Use an ID document",
-    "documentBody": "ID card or passport. For no selfie, or when the selfie failed.",
-    "start": "Continue with Yoti",
-    "starting": "Opening Yoti…",
-    "startHint": "Opens Yoti’s page, then brings you back.",
+    "methodsHeading": "One quick selfie",
+    "selfieBody": "Didit estimates age from a photo, then deletes it. No ID needed.",
+    "start": "Continue with Didit",
+    "starting": "Opening Didit…",
+    "startHint": "Opens Didit’s page, then brings you back.",
     "keptLabel": "What we keep:",
-    "keptBody": "the result (such as “13 or over”), the date and the method. Never the photo or document.",
+    "keptBody": "the result (such as “13 or over”), the date and the method. Never the photo.",
     "howEyebrow": "How it works",
     "howHeading": "Three short steps",
-    "step1": "Yoti’s page opens.",
-    "step2": "Take a selfie or scan an ID.",
+    "step1": "Didit’s page opens.",
+    "step2": "Take a selfie.",
     "step3": "Come back and see the result.",
     "readOnly": "Reading only until the check is done.",
-    "byYoti": "Age check by Yoti",
+    "byDidit": "Age check by Didit",
     "signedOut": "Log in to check age.",
     "logIn": "Log in",
     "loadFailed": "Couldn’t load the age check. Try again shortly.",
     "nothingToDo": "No age check needed now.",
-    "birthYearInSettings": "Year of birth is in Settings.",
+    "birthYearInSettings": "Date of birth is in Settings.",
     "openSettings": "Open Settings",
     "confirmed": "Age confirmed: {{result}}",
     "confirmedMeta": "{{date}} · {{method}}",
-    "photoDeleted": "Yoti deleted the photo after the check.",
+    "photoDeleted": "Didit deleted the photo after the check.",
     "continue": "Continue",
     "results": {
       "18_or_over": "18 or over",
@@ -208,16 +203,14 @@
       },
       "documentTitle": "Age check",
       "checkingHeading": "Checking age",
-      "checkingBody": "Waiting for Yoti’s result. Keep this page open.",
-      "adultYearBody": "Adult settings need “18 or over”. Get it with an ID document.",
-      "useDocument": "Use an ID document",
+      "checkingBody": "Waiting for Didit’s result. Keep this page open.",
       "failedHeading": "Couldn’t confirm the age",
-      "failedBody": "No clear result. Try again, or use an ID document.",
+      "failedBody": "No clear result. Try again.",
       "tryAgain": "Try again",
       "notFinishedHeading": "The check wasn’t finished",
-      "notFinishedBody": "Yoti’s page closed or timed out. Nothing was kept. Start again when ready.",
+      "notFinishedBody": "Didit’s page closed or timed out. Nothing was kept. Start again when ready.",
       "cancelledHeading": "You stopped the check",
-      "cancelledBody": "Left Yoti before the end. Nothing was kept. Start again when ready.",
+      "cancelledBody": "Left Didit before the end. Nothing was kept. Start again when ready.",
       "startAgain": "Start again"
     },
     "notice": {
@@ -225,16 +218,16 @@
       "body": "Reading only until the age is confirmed.",
       "action": "Check age"
     },
-    "fourteenDays": "Not done within 14 days of joining? The account and birth year (and month) are deleted.",
+    "fourteenDays": "Not done within 14 days of joining? The account and date of birth are deleted.",
     "manual": {
       "stillNotWorking": "Still not working?",
-      "askLine": "Ask for a manual check. A person replies within 5 working days and never sees a photo.",
+      "askLine": "Ask for a manual check. A person replies within 5 working days and may ask for proof of age.",
       "ask": "Ask for a manual check",
       "askFailed": "Request not sent. Try again shortly.",
       "openTitle": "A person is checking the age.",
       "openBody": "Reply within 5 working days. Read-only until then.",
       "refusedTitle": "Couldn’t confirm the age by hand.",
-      "refusedBody": "Reason: {{reason}} Start a new check with Yoti."
+      "refusedBody": "Reason: {{reason}} Start a new check with Didit."
     }
   },
   "parentConsent": {
@@ -308,98 +301,6 @@
       "save": "Save",
       "saved": "Saved."
     }
-  },
-  "teacherBadge": {
-    "wayLegend": "How will you show you teach?",
-    "ways": {
-      "school_email": {
-        "title": "Confirm a school email",
-        "text": "Fastest. Open the link sent to the school address."
-      },
-      "proof": {
-        "title": "Upload proof that you teach",
-        "text": "A school letter or staff card. Checked in about two working days."
-      }
-    },
-    "email": {
-      "label": "School email address",
-      "placeholder": "name@yourschool.edu.ro",
-      "hint": "The address the school gave, such as one ending in .edu.ro. Gmail and other personal addresses don’t count.",
-      "send": "Send link",
-      "sending": "Sending…",
-      "status": {
-        "not_email": "Not an email address yet.",
-        "personal": "Personal address. Use the school one, or upload proof.",
-        "school": "Looks like a school address.",
-        "other": "We’ll check it belongs to a school."
-      }
-    },
-    "proof": {
-      "label": "Proof that you teach",
-      "hint": "School letter or staff card photo. JPG, PNG or PDF, up to 10 MB.",
-      "whatTitle": "What we do with it",
-      "whatText": "Used only to check you teach, then deleted.",
-      "untilThen": "Meanwhile the account works as normal and the badge shows as",
-      "send": "Send proof",
-      "sending": "Sending…"
-    },
-    "pending": "Teacher badge · pending",
-    "linkSent": "Link sent to {{email}}. Open it on any device. Not there? Check spam.",
-    "proofSent": "Received. We check it in about two working days and send a notification. The account works as normal.",
-    "failures": {
-      "signed_out": "Log in again, then try once more.",
-      "invalid": "Not an email address yet.",
-      "personal_address": "Personal address. Use the school one, or upload proof.",
-      "not_available": "Teacher badge requests are closed right now.",
-      "too_soon": "Wait a minute before sending another link.",
-      "unavailable": "Not sent. Try again in a few minutes.",
-      "wrong_type": "Choose a JPG, PNG or PDF file.",
-      "too_big": "Over 10 MB. Choose a smaller file.",
-      "no_file": "Choose a file first."
-    },
-    "settings": {
-      "heading": "Teacher badge",
-      "intro": "Open private class spaces for pupils. The profile shows “Teacher”.",
-      "have": "You’ve had the Teacher badge since {{date}}.",
-      "waitingForStaff": "Being checked. We’ll notify you.",
-      "linkWaiting": "Open the link sent to the {{domain}} address by {{date}}.",
-      "rejected": "Last request not approved. The team said: “{{reason}}”",
-      "tryAgain": "Try again with another school address or proof.",
-      "removed": "Teacher badge removed. Ask for it again any time."
-    },
-    "confirm": {
-      "band": {
-        "title1": "Teacher",
-        "title2": "badge.",
-        "lead": "Private class spaces, no ads, seen only by the class."
-      },
-      "documentTitle": "School address · {{productName}}",
-      "approved": "It shows on the profile. Class spaces are open.",
-      "waiting_for_staff": "A moderator checks the address belongs to a school. The answer arrives in notifications.",
-      "expired": "Ask for a new one in Settings.",
-      "gone": "Already used, or a newer one was sent.",
-      "failed": "Try again in a few minutes.",
-      "goToSettings": "Go to Settings",
-      "headings": {
-        "checking": "Checking the link",
-        "approved": "Teacher badge added",
-        "waiting_for_staff": "School address confirmed",
-        "expired": "This link has expired",
-        "gone": "This link doesn’t work any more",
-        "failed": "Couldn’t check the link"
-      },
-      "nextHeading": "What happens next",
-      "steps": {
-        "confirmedTitle": "School address confirmed",
-        "confirmedNote": "Done",
-        "checkTitle": "A moderator checks it",
-        "checkNote": "Next",
-        "badgeTitle": "Teacher badge on the profile",
-        "badgeNote": "Then class spaces can be opened"
-      },
-      "goToSpaces": "Go to Spaces"
-    },
-    "teacher": "Teacher"
   },
   "waitlist": {
     "foundingMember": "Founding member",

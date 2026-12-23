@@ -19,6 +19,8 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 import type { StoryRating, StoryRatingReason } from '@/schemas/story';
 import type { WriterRank } from '@/features/forums/lib/writerRanks';
 
+import type { CookbookChip } from '../lib/cookbookChips';
+
 /** The lists the database knows (browse_stories()'s list_kind). */
 export type ListKind =
   | 'updated'
@@ -43,7 +45,10 @@ export type ListKind =
   // IDEAS-1e: the stories shared most in the last 7 days.
   | 'shared'
   // GAPS-6: one reading list (the key is the list's ID); shown on its own page in the Library.
-  | 'reading_list';
+  | 'reading_list'
+  // COOK-4e: books with a published recipe or how-to chapter (the key is the chips: recipes,
+  // how_to, vegetarian, quick); the Cookbooks and guides shelf on Read and the cookery chips.
+  | 'cookbooks';
 
 /**
  * The reader's sort choices (S1-E5-02; popular from S1-E5-03; relevance, only for search, from
@@ -67,7 +72,7 @@ export type CompletionStatus = 'ongoing' | 'completed';
 
 /**
  * The Length filter of the search results (user story 1.8, board A08): under 10 readable chapters
- * or 10 and more; the database counts them (story_matches_list_filters()).
+ * or 10 and more; the database counts them (browse_stories()).
  */
 export const storyLengths = ['short', 'long'] as const;
 
@@ -100,6 +105,12 @@ export interface ListRequest {
   storyLength?: StoryLength | null;
   /** The Genre filter (S1-E3-01): one genre slug, or null/absent for any. */
   genreSlug?: string | null;
+  /**
+   * The cookbook chips on a cookery genre page (COOK-4e, board K06b): with any on, the page reads
+   * the cookbooks list with them as its key (cookbookListOf() in lib/cookbookChips.ts); empty or
+   * absent for none.
+   */
+  cookbookChips?: readonly CookbookChip[];
   /** The Mood filter (MOODS-2): one mood slug, or null/absent for any. */
   moodSlug?: string | null;
   /**
@@ -158,6 +169,7 @@ const readingLanguageKinds: ReadonlySet<ListKind> = new Set<ListKind>([
   'rising',
   'picked',
   'shared',
+  'cookbooks',
 ]);
 
 /**
@@ -258,6 +270,12 @@ export interface ListedStory {
    * null or left out for every other story.
    */
   anthemFlag?: string | null;
+  /**
+   * On the cookbooks list only: "recipes" when a published chapter is a recipe, "steps" when
+   * the book holds only how-tos, for the card's "Cookbook" or "How-to" line (COOK-4e, board K06;
+   * readCardLines reads the word, so this first-load file stays small).
+   */
+  cookbookKind?: string | null;
 }
 
 /** One page of a list. */
@@ -305,6 +323,8 @@ export interface ListedStoryRow {
   last_chapter_published_at: string | null;
   /** Every list's rows (NEWLOOK-4a): the story's public reads total (user story 1.8, board A08). */
   reads?: number;
+  /** COOK-4e: the cookbooks list's rows only (story_cookbook_kind()). */
+  cookbook_kind?: string | null;
   /** GAPS-15 (story_card_json()); missing from functions that build their own cards. */
   app_only?: boolean;
   /** TRANSLATE-1a (story_card_json()); missing from functions that build their own cards. */
@@ -362,6 +382,7 @@ export function toListedStory(row: ListedStoryRow): ListedStory {
     })),
     translatorName: row.writer.classic_author?.translator_name ?? null,
     anthemFlag: row.writer.classic_author?.anthem_flag ?? null,
+    cookbookKind: row.cookbook_kind,
   };
 }
 

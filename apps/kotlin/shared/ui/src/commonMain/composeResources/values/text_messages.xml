@@ -16,7 +16,7 @@
     <string name="messages__list__requestsCount">Cereri · %1$s</string>
     <string name="messages__list__empty">Nicio conversație încă. Alege Mesaj pe un profil sau începe o conversație nouă.</string>
     <string name="messages__list__requestsEmpty">Nicio cerere de mesaj.</string>
-    <string name="messages__list__requestsHint">Primele mesaje de la cei care nu te urmăresc așteaptă aici până accepți.</string>
+    <string name="messages__list__requestsHint">Primele mesaje de la cei pe care nu îi urmărești așteaptă aici până accepți.</string>
     <!-- %1 = text -->
     <string name="messages__list__you">Tu: %1$s</string>
     <string name="messages__list__removed">[Eliminat de echipa de moderare]</string>

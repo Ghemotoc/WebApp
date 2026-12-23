@@ -50,7 +50,9 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import { countryOfConnection } from './signup-context.ts';
+import { brandSocialProfiles } from '../src/config/socialProfiles';
 import {
   fetchGuideHead,
   guideStructuredDataTag,
@@ -454,19 +456,23 @@ async function fetchPageHead(
   }
   // Step 1: the public read of live content, as a visitor (the anon key); the database picks the
   // wanted language before English and the country's wording before the shared page.
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_content`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/website_content`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        wanted_kind: address.kind,
+        visitor_country: place.country.toUpperCase(),
+        wanted_language: place.language,
+      }),
     },
-    body: JSON.stringify({
-      wanted_kind: address.kind,
-      visitor_country: place.country.toUpperCase(),
-      wanted_language: place.language,
-    }),
-  });
+  );
   if (!response.ok) throw new Error(`website_content answered ${response.status}`);
   // Step 2: the home page's one row, or the help page with this address.
   const rows = (await response.json()) as WebsiteContentRow[];
@@ -501,19 +507,23 @@ async function fetchHomeQuestions(
   heading: string,
 ): Promise<VisibleWords['questions']> {
   try {
-    const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_content`, {
-      method: 'POST',
-      headers: {
-        apikey: settings.anonKey,
-        Authorization: `Bearer ${settings.anonKey}`,
-        'Content-Type': 'application/json',
+    const response = await readForPage(
+      settings,
+      `${settings.supabaseUrl}/rest/v1/rpc/website_content`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: settings.anonKey,
+          Authorization: `Bearer ${settings.anonKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          wanted_kind: 'question',
+          visitor_country: place.country.toUpperCase(),
+          wanted_language: place.language,
+        }),
       },
-      body: JSON.stringify({
-        wanted_kind: 'question',
-        visitor_country: place.country.toUpperCase(),
-        wanted_language: place.language,
-      }),
-    });
+    );
     if (!response.ok) throw new Error(`website_content answered ${response.status}`);
     return homeQuestionsOf(heading, (await response.json()) as WebsiteContentRow[]);
   } catch {
@@ -552,19 +562,23 @@ export async function websiteLinkCardOrNull(
 ): Promise<LinkCard | null> {
   const wanted = linkCardRequestOf(address);
   try {
-    const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_link_card`, {
-      method: 'POST',
-      headers: {
-        apikey: settings.anonKey,
-        Authorization: `Bearer ${settings.anonKey}`,
-        'Content-Type': 'application/json',
+    const response = await readForPage(
+      settings,
+      `${settings.supabaseUrl}/rest/v1/rpc/website_link_card`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: settings.anonKey,
+          Authorization: `Bearer ${settings.anonKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          wanted_kind: wanted.kind,
+          wanted_key: wanted.key,
+          wanted_language: language,
+        }),
       },
-      body: JSON.stringify({
-        wanted_kind: wanted.kind,
-        wanted_key: wanted.key,
-        wanted_language: language,
-      }),
-    });
+    );
     if (!response.ok) throw new Error(`website_link_card answered ${response.status}`);
     const card = (await response.json()) as { path: string; alt: string } | null;
     return linkCardFrom(settings.supabaseUrl, card);
@@ -592,7 +606,7 @@ interface MarketRow {
 export async function fetchWebsiteMarkets(settings: DatabaseSettings): Promise<WebsiteMarket[]> {
   // website_places() is a database function, so the request is a POST with no arguments.
   const address = `${settings.supabaseUrl}/rest/v1/rpc/website_places`;
-  const response = await fetch(address, {
+  const response = await readForPage(settings, address, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,
@@ -654,7 +668,7 @@ export async function fetchVerificationCodes(
   settings: DatabaseSettings,
 ): Promise<{ googleCode: string; bingCode: string }> {
   const address = `${settings.supabaseUrl}/rest/v1/settings?select=key,value&is_public=eq.true&key=in.(search_verification_google,search_verification_bing)`;
-  const response = await fetch(address, {
+  const response = await readForPage(settings, address, {
     headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
   });
   if (!response.ok) return { googleCode: '', bingCode: '' };
@@ -691,7 +705,8 @@ export function homeExtraTags(
   // Step 2: the organisation and the website (schema.org), in one block. GEO-1: both carry an
   // @id so AI search and search engines read them as one entity (the website is published by the
   // organisation), the home page's description says what the site is, and the website names the
-  // interface's two languages (CLAUDE.md: Romanian and English).
+  // interface's two languages (CLAUDE.md: Romanian and English). SEO-SAMEAS-1: the organisation
+  // names every official social profile as sameAs, from the one list in src/config/socialProfiles.ts.
   const home = `${page.origin}/`;
   const organisationId = `${home}#organization`;
   const description = page.description ?? '';
@@ -705,6 +720,7 @@ export function homeExtraTags(
         name: page.siteName,
         url: home,
         logo: `${page.origin}${LOGO_PICTURE}`,
+        sameAs: brandSocialProfiles.map((profile) => profile.url),
         ...describedAs,
       },
       {
@@ -952,7 +968,7 @@ export async function handleWebsitePage(
     read = await readPage(request, address, host);
   } catch {
     console.warn('Website head: the database could not be reached; the page went out as it is.');
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: no such place, or no live page here (an unknown help or guide address, or no home
   // page yet): not indexable. A home page (or the Guides home) with no content yet at a real

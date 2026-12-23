@@ -45,6 +45,12 @@ const SharedPassageNotice = lazy(async () => {
   return { default: module.SharedPassageNotice };
 });
 
+// A Recipe or How-to chapter draws from its fields (COOK-2b, board K01; COOK-3b, board K02):
+// lazy chunks with their own texts, so the reader's first download stays the same for every
+// other chapter.
+const RecipeChapter = lazy(() => import('../recipe/RecipeChapter'));
+const HowToChapter = lazy(() => import('../recipe/HowToChapter'));
+
 /** The reading ruler, loaded only for a reader who turned it on (IDEAS-1 part a). */
 const ReadingRuler = lazy(async () => {
   const module = await import('./ReadingRuler');
@@ -150,6 +156,45 @@ interface ChapterTextBlockProps {
 const FIRST_DRAW_BLOCKS = 12;
 
 /**
+ * A Recipe or How-to chapter with fields draws from them (COOK-2b, COOK-3b); every other
+ * chapter, and one whose fields are missing (a teaser, a gate), draws its text. While the view's
+ * chunk loads, the text shows, so the page is never empty.
+ *
+ * @param props.chapter - the chapter
+ * @param props.children - the chapter's text (ProtectedChapterText)
+ * @returns the recipe, the guide or the text
+ */
+function RecipeOrText({ chapter, children }: { chapter: ReaderChapter; children: ReactNode }) {
+  const layout = chapter.layout;
+  if ((layout !== 'recipe' && layout !== 'how_to') || chapter.layoutFields == null) {
+    return <>{children}</>;
+  }
+  const shared = {
+    chapterId: chapter.id,
+    layoutFields: chapter.layoutFields,
+    writerName: chapter.story.writer.displayName,
+    fallback: children,
+  };
+  return (
+    <Suspense fallback={children}>
+      {layout === 'recipe' ? (
+        <RecipeChapter
+          {...shared}
+          chapterTitle={chapter.title}
+          book={{
+            title: chapter.story.title,
+            writerHandle: chapter.story.writer.handle,
+            chapterNumber: chapter.number,
+          }}
+        />
+      ) : (
+        <HowToChapter {...shared} />
+      )}
+    </Suspense>
+  );
+}
+
+/**
  * The chapter's text in the reader's look. The comment marker is always passed in, so the
  * paragraphs keep the same elements when the counts arrive (a shared passage keeps its focus);
  * it draws nothing until then, or at all with comments off.
@@ -168,27 +213,29 @@ export function ChapterTextBlock(props: ChapterTextBlockProps) {
             <ReadingRuler boxRef={pageRef} />
           </Suspense>
         )}
-        <ProtectedChapterText
-          markdown={body}
-          // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.
-          allowCopy={chapter.story.isClassic}
-          language={chapter.story.languageCode}
-          isPoem={chapter.isPoem}
-          isCentredPoem={chapter.isCentredPoem}
-          hasLineNumbers={chapter.hasLineNumbers}
-          isPlay={chapter.layout === 'play'}
-          className="tmc-chapter-text--reader"
-          pictures={chapter.pictures}
-          embeds={chapter.embeds}
-          writerName={chapter.story.writer.displayName}
-          canReportMedia
-          spot={spot}
-          pictureShare={PictureShareButton}
-          paragraphAddon={ParagraphCommentMarker}
-          // The first screenful first, the rest a frame later (the reader speed check, 25 Nov
-          // 2026); a shared spot draws whole at once, as the spot may sit further down.
-          firstDrawBlocks={spot === null ? FIRST_DRAW_BLOCKS : undefined}
-        />
+        <RecipeOrText chapter={chapter}>
+          <ProtectedChapterText
+            markdown={body}
+            // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.
+            allowCopy={chapter.story.isClassic}
+            language={chapter.story.languageCode}
+            isPoem={chapter.isPoem}
+            isCentredPoem={chapter.isCentredPoem}
+            hasLineNumbers={chapter.hasLineNumbers}
+            isPlay={chapter.layout === 'play'}
+            className="tmc-chapter-text--reader"
+            pictures={chapter.pictures}
+            embeds={chapter.embeds}
+            writerName={chapter.story.writer.displayName}
+            canReportMedia
+            spot={spot}
+            pictureShare={PictureShareButton}
+            paragraphAddon={ParagraphCommentMarker}
+            // The first screenful first, the rest a frame later (the reader speed check, 25 Nov
+            // 2026); a shared spot draws whole at once, as the spot may sit further down.
+            firstDrawBlocks={spot === null ? FIRST_DRAW_BLOCKS : undefined}
+          />
+        </RecipeOrText>
         <EarlierVersionComments />
       </div>
     </div>

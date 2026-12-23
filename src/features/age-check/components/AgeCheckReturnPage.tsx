@@ -1,13 +1,13 @@
 /**
- * AgeCheckReturnPage: where Yoti sends the person back, /age-check/return (story S1-E2-08, part
+ * AgeCheckReturnPage: where Didit sends the person back, /age-check/return (story S1-E2-08, part
  * 08a; board AgeCheck.dc.html, "After the check").
  *
- * Who shows it: the router. Yoti's hosted page (or the stand-in) sends the person here when they
+ * Who shows it: the router. Didit's hosted page (or the stand-in) sends the person here when they
  * finish or cancel; ?cancelled=1 marks a cancel.
  * What it shows: "Checking your age" while the result is on its way (it reads my_age_check()
  * every 2 seconds and stops waiting after a minute), then one of the messages lib/returnOutcome.ts
  * picks, each with its next step, in the card of the lilac joining band (board H10,
- * NEWLOOK-11). The result itself arrives only by Yoti's signed notification,
+ * NEWLOOK-11). The result itself arrives only by Didit's signed notification,
  * never from this page or its address (criterion 4).
  */
 import { useEffect, useState } from 'react';
@@ -31,7 +31,7 @@ import { StartAgeCheckButton } from './StartAgeCheckButton';
 /** How often the page reads the check again while waiting. */
 const pollEveryMs = 2000;
 
-/** How long the page waits for Yoti's notification before saying the check wasn't finished. */
+/** How long the page waits for Didit's notification before saying the check wasn't finished. */
 const giveUpAfterMs = 60_000;
 
 /**
@@ -79,7 +79,7 @@ function FailedMessage({ check }: { check: MyAgeCheck }) {
  * The message and next step for one outcome.
  *
  * @param props.check - the person's check
- * @param props.wasCancelled - the person cancelled on Yoti's page
+ * @param props.wasCancelled - the person cancelled on Didit's page
  * @param props.hasWaited - the page stopped waiting
  * @returns the message block
  */
@@ -97,7 +97,9 @@ function ReturnMessage(props: { check: MyAgeCheck; wasCancelled: boolean; hasWai
     );
   }
   if (outcome === 'adult' || outcome === 'teen' || outcome === 'teen_with_adult_year') {
-    return <PassedMessage check={props.check} offerDocument={outcome === 'teen_with_adult_year'} />;
+    return (
+      <PassedMessage check={props.check} offerManualCheck={outcome === 'teen_with_adult_year'} />
+    );
   }
   if (outcome === 'failed') return <FailedMessage check={props.check} />;
   const stopped = outcome === 'cancelled' ? 'cancelled' : 'notFinished';
@@ -134,22 +136,24 @@ function NoMatchMessage({ check }: { check: MyAgeCheck }) {
 }
 
 /**
- * A pass: the result, "Continue" home and, for an adult year with only "13 or over", the ID
- * document route to an "18 or over" result (criterion 6).
+ * A pass: the result, "Continue" home and, for an adult date of birth with only "13 or over", the
+ * manual check, where a person can settle it (S1-E2-26; Didit takes no ID document).
  *
  * @returns the block
  */
-function PassedMessage({ check, offerDocument }: { check: MyAgeCheck; offerDocument: boolean }) {
+function PassedMessage({
+  check,
+  offerManualCheck,
+}: {
+  check: MyAgeCheck;
+  offerManualCheck: boolean;
+}) {
   const { t } = useTranslation('account');
   return (
     <>
       <AgeCheckResultSummary check={check} />
-      {offerDocument ? (
-        <div className="flex flex-col gap-3">
-          <p className="m-0 text-ink-muted">{t('ageCheck.return.adultYearBody')}</p>
-          <StartAgeCheckButton label={t('ageCheck.return.useDocument')} variant="secondary" />
-        </div>
-      ) : null}
+      {/* Shows nothing when the database allows no manual check (my_age_check()). */}
+      {offerManualCheck ? <ManualCheckPanel check={check} /> : null}
       <Link
         to="/"
         className="inline-flex h-12 items-center self-start rounded-full button-main px-6 type-body font-semibold no-underline"

@@ -15,6 +15,7 @@ import englishReading from '../src/locales/en/reading.json';
 import romanianReading from '../src/locales/ro/reading.json';
 import { appPagePathIn, type AppPageLanguage } from './app-page-language.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
+import { readForPage } from './page-read.ts';
 import { fetchSavedSearchAnswer } from './saved-search-head.ts';
 
 /** One "More like this" link: its address in the page's language and its search name. */
@@ -59,15 +60,19 @@ export async function fetchStoryMoreLinks(
   language: AppPageLanguage,
 ): Promise<MoreLink[]> {
   // Step 1: the pages, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/story_list_links`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/story_list_links`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ story_slug: storySlug }),
     },
-    body: JSON.stringify({ story_slug: storySlug }),
-  });
+  );
   if (!response.ok) throw new Error(`story_list_links answered ${response.status}`);
   const rows = ((await response.json()) as ListLinkRow[] | null) ?? [];
   const keys = rows.map(keyOf).filter((key): key is string => key !== null);

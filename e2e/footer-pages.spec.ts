@@ -59,7 +59,7 @@ test.describe('footer pages', () => {
     await page.getByRole('contentinfo').getByRole('link', { name: 'About us' }).click();
     await expect(page).toHaveURL(/\/c\/about$/);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'A home for writing and reading.' }),
+      page.getByRole('heading', { level: 1, name: 'Every story starts as a tangle.' }),
     ).toBeVisible();
     // The stored {{productName}} token is filled in, never shown as it is stored.
     await expect(page.getByRole('main')).not.toContainText('{{productName}}');

@@ -1,0 +1,161 @@
+{
+  "label": "Recipe",
+  "facts": {
+    "serves": "Serves",
+    "prep": "Prep",
+    "cook": "Cook",
+    "rest": "Rest",
+    "total": "Total"
+  },
+  "time": {
+    "days": "{{count}} d",
+    "hours": "{{count}} h",
+    "minutes": "{{count}} min"
+  },
+  "servings": {
+    "label": "Servings",
+    "fewer": "Fewer servings",
+    "more": "More servings",
+    "recipeServes": "Recipe serves {{count}}",
+    "reset": "Reset",
+    "now": "{{count}} servings"
+  },
+  "ingredients": {
+    "heading": "Ingredients",
+    "gotIt": "Got it: {{item}}",
+    "ticksLine": "Ticks stay on this device.",
+    "clearTicks": "Clear ticks"
+  },
+  "steps": {
+    "heading": "Steps"
+  },
+  "timer": {
+    "start": "Start {{time}}",
+    "pause": "Pause, {{time}} left",
+    "resume": "Resume, {{time}} left",
+    "done": "{{time}} done",
+    "finished": "Step {{number}}: {{time}} done."
+  },
+  "cook": {
+    "open": "Open cook view",
+    "exit": "Exit cook view",
+    "stepOf": "Step {{number}} of {{count}}",
+    "previous": "Previous",
+    "next": "Next step",
+    "keys": "Arrow keys move between steps.",
+    "screenOn": "The screen stays on.",
+    "otherTimer": "Step {{number}}: {{timer}}"
+  },
+  "print": {
+    "button": "Print",
+    "place": "{{book}} · Recipe {{number}}",
+    "quote": "“{{text}}”"
+  },
+  "tips": "Tips",
+  "storyBehind": "The story behind it",
+  "contains": "Contains:",
+  "safety": {
+    "title": "Cooking for others?",
+    "line": "Check allergens and cook times for the people at the table. {{productName}} doesn’t test recipes.",
+    "short": "Check allergens and cook times for the people at the table."
+  },
+  "howTo": {
+    "label": "How-to",
+    "facts": {
+      "difficulty": "Difficulty",
+      "time": "Time",
+      "makes": "Makes"
+    },
+    "levels": {
+      "easy": "Easy",
+      "some_practice": "Some practice",
+      "advanced": "Hard"
+    },
+    "materials": "Materials",
+    "tools": "Tools",
+    "safetyNotes": "Safety notes",
+    "steps": "Steps",
+    "stepDone": "Done: step {{number}}",
+    "check": "Check: {{check}}"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "l",
+    "tsp": "tsp",
+    "tbsp": "tbsp",
+    "cup": "cup",
+    "piece": "pc",
+    "to_taste": "to taste"
+  },
+  "allergens": {
+    "celery": "Celery",
+    "gluten": "Gluten",
+    "crustaceans": "Crustaceans",
+    "eggs": "Eggs",
+    "fish": "Fish",
+    "lupin": "Lupin",
+    "milk": "Milk",
+    "molluscs": "Molluscs",
+    "mustard": "Mustard",
+    "nuts": "Nuts",
+    "peanuts": "Peanuts",
+    "sesame": "Sesame",
+    "soya": "Soya",
+    "sulphites": "Sulphites"
+  },
+  "diets": {
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "gluten_free": "Gluten free"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Recipes",
+      "steps": "Steps"
+    },
+    "count": {
+      "recipes_one": "{{count}} recipe",
+      "recipes_few": "{{count}} recipes",
+      "recipes_other": "{{count}} recipes",
+      "steps_one": "{{count}} guide",
+      "steps_few": "{{count}} guides",
+      "steps_other": "{{count}} guides"
+    },
+    "filters": {
+      "recipes": "Filter recipes",
+      "steps": "Filter guides"
+    },
+    "under30": "Under 30 min",
+    "number": "Number",
+    "titleColumn": {
+      "recipes": "Recipe",
+      "steps": "Guide"
+    },
+    "total": "Total",
+    "diet": "Diet",
+    "notGiven": "Not given",
+    "noMatch": {
+      "recipes": "No recipe matches these filters.",
+      "steps": "No guide matches this filter."
+    },
+    "showMore_one": "Show {{count}} more",
+    "showMore_few": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more"
+  },
+  "book": {
+    "startCooking": "Start cooking",
+    "print": "Print the book",
+    "preparing_one": "Preparing {{count}} page",
+    "preparing_few": "Preparing {{count}} pages",
+    "preparing_other": "Preparing {{count}} pages",
+    "printFailed": "The book couldn’t be prepared for printing. Try again.",
+    "contents": "Contents",
+    "pages_one": "{{count}} page",
+    "pages_few": "{{count}} pages",
+    "pages_other": "{{count}} pages",
+    "guidePlace": "{{book}} · Guide {{number}}",
+    "safety": "Safety notes: {{notes}}"
+  }
+}

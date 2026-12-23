@@ -26,6 +26,7 @@ import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import { nextChapterFrom, type NextChapter, type NextChapterRow } from './chapter';
 
 import { matureGateOf, type MatureGateAsk } from './matureGate';
+import { layoutSummaryFrom, type LayoutSummary } from '../lib/layoutSummary';
 
 /** One chapter in the story page's list (S1-E3-03). */
 export interface StoryPageChapter {
@@ -45,6 +46,10 @@ export interface StoryPageChapter {
    * row then carries the original's title and code, and the list says "<language> only for now".
    */
   isTranslated: boolean;
+  /** COOK-4c: how the chapter is written (prose, poem, play, recipe, how_to); "prose" when unsaid. */
+  layout: string;
+  /** COOK-4c: a recipe's or how-to's time, diet and difficulty for the contents (board K05). */
+  layoutSummary: LayoutSummary | null;
 }
 
 /** What the story page shows. */
@@ -189,6 +194,9 @@ interface StoryPageRow {
     word_count: number | null;
     /** Only in a later language edition's list (edition_page_chapters()). */
     is_translated?: boolean;
+    /** COOK-4c: missing from answers saved before it and from a language edition's list. */
+    layout?: string;
+    layout_summary?: unknown;
   }[];
   /** TRANSLATE-1a: missing from answers saved before it. */
   editions?: unknown;
@@ -334,6 +342,8 @@ function chapterFrom(chapter: StoryPageRow['chapters'][number]): StoryPageChapte
     wordCount: chapter.word_count,
     // TRANSLATE-1b: answers saved before it carry no flag, so a missing one means translated.
     isTranslated: chapter.is_translated !== false,
+    layout: chapter.layout ?? 'prose',
+    layoutSummary: layoutSummaryFrom(chapter.layout_summary),
   };
 }
 

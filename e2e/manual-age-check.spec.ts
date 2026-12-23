@@ -136,7 +136,7 @@ test.describe('manual age checks (S1-E2-08b)', () => {
 
   test('after a failed check, the person asks for a manual check', async ({ browser }) => {
     const page = await openAsMember(browser, '/age-check');
-    await page.getByRole('button', { name: 'Continue with Yoti' }).click();
+    await page.getByRole('button', { name: 'Continue with Didit' }).click();
     await expect(
       page.getByRole('heading', { name: 'Yoti stand-in: are you 18 or over?' }),
     ).toBeVisible();

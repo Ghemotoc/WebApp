@@ -44,25 +44,28 @@
 // 'with'"), and every bundler that loads this file (Wrangler, Vite, Vitest) inlines the JSON anyway.
 import { fitSearchTitle } from '../src/lib/searchTitle';
 import englishReading from '../src/locales/en/reading.json';
+import englishSharedLink from '../src/locales/en/sharedLink.json';
 import englishWriting from '../src/locales/en/writing.json';
 import romanianReading from '../src/locales/ro/reading.json';
+import romanianSharedLink from '../src/locales/ro/sharedLink.json';
 import romanianWriting from '../src/locales/ro/writing.json';
 
 import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
 import { chapterTextHtml } from './chapter-text-html.ts';
 import type { AppPageLanguage } from './app-page-language.ts';
 import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import { moreLinksHtml, type MoreLink } from './story-more-links.ts';
 import {
   shortenForDescription,
-  statementPageTitle,
   statementSentence,
-  statementSiteLine,
+  statementClosingLine,
   statementText,
   storyTypeOf,
   type StoryStatementFacts,
   type StoryStatementWords,
 } from '../src/lib/story-statement.ts';
+import { chapterPageTitle, storyPageTitle, workCredit } from '../src/lib/workCredit.ts';
 
 import { linkPreviewPalette } from './link-preview-palette.ts';
 import {
@@ -97,6 +100,8 @@ export interface LinkPreview {
   hidesText: boolean;
   blurb: string | null;
   writerName: string | null;
+  /** A translated classic's translator, for the full credit (FOOTER-SEO-1); null otherwise. */
+  translatorName?: string | null;
   cover: { kind: string; background: string | null } | null;
   chapterTitle: string | null;
   /** The story's category (genre) key, for example "fiction", or null. */
@@ -178,6 +183,8 @@ export function linkCardFrom(
 export interface DatabaseSettings {
   supabaseUrl: string;
   anonKey: string;
+  /** Ends every read of one page together, so a slow database never holds it (page-read.ts). */
+  giveUp?: AbortSignal;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -251,7 +258,8 @@ interface PreviewRow {
   hides_text: boolean;
   is_listed: boolean;
   blurb: string | null;
-  writer: { display_name: string; handle?: string | null } | null;
+  // FOOTER-SEO-1: translator_name is missing from a database from before part 3.
+  writer: { display_name: string; handle?: string | null; translator_name?: string | null } | null;
   cover: { kind: string; background: string | null } | null;
   category_slug: string | null;
   tags: string[] | null;
@@ -280,15 +288,19 @@ export async function fetchLinkPreview(
   address: SharedAddress,
 ): Promise<LinkPreview | null> {
   // Step 1: call the function through Supabase's REST endpoint, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/get_link_preview`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/get_link_preview`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ story_slug: address.storySlug, chapter_code: address.chapterCode }),
     },
-    body: JSON.stringify({ story_slug: address.storySlug, chapter_code: address.chapterCode }),
-  });
+  );
   if (!response.ok) throw new Error(`get_link_preview answered ${response.status}`);
   // Step 2: turn the database's names into ours.
   const row = (await response.json()) as PreviewRow | null;
@@ -332,6 +344,7 @@ function previewFromRow(row: PreviewRow): Omit<LinkPreview, 'isChapter' | 'passa
     isListed: row.is_listed,
     blurb: row.blurb,
     writerName: row.writer?.display_name ?? null,
+    translatorName: row.writer?.translator_name ?? null,
     cover: row.cover,
     chapterTitle: row.chapter?.title ?? null,
     categorySlug: row.category_slug ?? null,
@@ -433,12 +446,12 @@ function bookLanguageAttribute(languageCode: string): string {
  * every other language; isWordedInRomanian()).
  *
  * @param languageCode - the story's language
- * @returns the reading namespace's linkPreview keys for that language
+ * @returns the sharedLink namespace's linkPreview keys for that language
  */
 function previewWords(languageCode: string) {
   return isWordedInRomanian(languageCode)
-    ? romanianReading.linkPreview
-    : englishReading.linkPreview;
+    ? romanianSharedLink.linkPreview
+    : englishSharedLink.linkPreview;
 }
 
 /**
@@ -538,6 +551,7 @@ export function statementFacts(preview: LinkPreview): StoryStatementFacts {
     categorySlug: preview.categorySlug,
     genre: preview.genre,
     writerName: preview.writerName ?? '',
+    translatorName: preview.translatorName ?? null,
     languageCode: preview.languageCode,
     isMature: preview.rating === '18_plus',
   };
@@ -602,28 +616,29 @@ export function cardDescription(preview: LinkPreview, siteName: string): string 
 }
 
 /**
- * The page's <title>: "Title by pen name, genre, site" for a story page that carries the
- * statement (CALM-9s); otherwise the link preview's title ("Story · Chapter"), with the writer and
- * the site's name where they fit (SEO-FIX-4).
+ * The page's <title>, naming the work on screen with its full credit (FOOTER-SEO-1, part 3; Robert,
+ * 19 Dec 2026): "Title by pen name, translated by name · site" for a story page and "Chapter ·
+ * Title by pen name, translated by name" for a chapter, each cut to 60 characters by its own rule
+ * (src/lib/workCredit.ts). The screens give the browser tab the same title once the app starts.
  *
  * @param preview - the story's preview
  * @param siteName - the product's name
  * @returns the title
  */
 export function pageTitle(preview: LinkPreview, siteName: string): string {
-  // SEO-FIX-4: a chapter's "Story · Chapter" adds the writer, then the site's name, while the
-  // title stays within about 60 characters (src/lib/searchTitle.ts); Bing found most chapter
-  // titles too short (14 Dec 2026).
-  if (preview.isChapter || !carriesStatement(preview)) {
-    const writerName = cardWriterName(preview);
-    return fitSearchTitle(
-      previewText(preview).title,
-      writerName === null ? [] : [writerName],
-      siteName,
-    );
+  // Step 1: a preview that names no writer has no credit, only the work and the site.
+  const writerName = cardWriterName(preview);
+  if (writerName === null) return fitSearchTitle(previewText(preview).title, [], siteName);
+  // Step 2: the credit in the story's language, as the footer's statement says it.
+  const credit = workCredit(
+    { title: preview.title, writerName, translatorName: preview.translatorName ?? null },
+    statementWords(preview.languageCode),
+  );
+  // Step 3: a chapter leads with its own title; a chapter without one shows the story's.
+  if (preview.chapterTitle === null || preview.chapterTitle === '') {
+    return storyPageTitle(credit, siteName);
   }
-  const words = statementWords(preview.languageCode);
-  return statementPageTitle(statementFacts(preview), words, siteName, categoryName(preview));
+  return chapterPageTitle(credit, preview.chapterTitle);
 }
 
 /**
@@ -893,7 +908,15 @@ export function visibleStatementFor(preview: LinkPreview, siteName: string): str
     paragraphs.push(`<p>${escapeHtml(`${words.matureReaders}.`)}</p>`);
   if (preview.blurb !== null && preview.blurb.trim() !== '')
     paragraphs.push(`<p${bookLanguage}>${escapeHtml(preview.blurb)}</p>`);
-  paragraphs.push(`<p>${escapeHtml(statementSiteLine(words, siteName))}</p>`);
+  // FOOTER-SEO-1: the story page's closing line, or a classic's; the chapter's own line is the
+  // browser's to add once the reader knows the chapter.
+  const closingLine = statementClosingLine(
+    words,
+    statementFacts(preview),
+    { isClassic: preview.writerHandle === null, chapterName: null },
+    siteName,
+  );
+  paragraphs.push(`<p>${escapeHtml(closingLine)}</p>`);
   // The footer is in the statement's language: Romanian for a story in Romanian, English otherwise.
   const wordsLanguage = isWordedInRomanian(preview.languageCode) ? 'ro' : 'en';
   return `<footer lang="${wordsLanguage}">${paragraphs.join('')}</footer>`;
@@ -975,7 +998,7 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
     console.warn(
       'Link preview: the database could not be reached; the page went out without tags.',
     );
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: an unknown or hidden address: no preview, and not indexable.
   if (preview === null) {

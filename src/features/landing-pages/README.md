@@ -55,3 +55,6 @@ The block kinds and their limits are in `src/schemas/landingPages.ts`, mirrored 
 `landing_block_field_rules()` in the database. The interface text is the `landingPages`
 namespace, registered by `registerLandingPageTranslations.ts`; the page's own words come from the
 CMS, never from the locale files.
+
+The About us page (ABOUT-3) has its own block kinds, drawn by `components/about/`; their
+line formats are read by `lib/aboutLines.ts` and checked again by `landing_about_problems()`.

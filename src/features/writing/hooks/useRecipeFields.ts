@@ -7,7 +7,7 @@
  * Word export keep working on a recipe exactly as on prose (docs/decisions.md, COOK-2a).
  * The problems ("Step 3 is empty", the missing parts) show only once the writer tries to publish
  * (design books item 9: say what is missing when the button is pressed, never grey it out).
- * Who calls it: ChapterEditorPage (useLoadedEditor). What it calls: recipeDraft.ts,
+ * Who calls it: useFieldLayouts (the editor page). What it calls: recipeDraft.ts,
  * recipeMarkdown.ts and the editor's texts (editor.json, recipe.*).
  */
 import { useRef, useState } from 'react';
@@ -23,11 +23,12 @@ import {
   type RecipeDraft,
   type RecipeProblems,
 } from '../lib/recipeDraft';
+import type { FieldLayoutState } from '../lib/fieldLayoutSwitching';
 import { recipeToMarkdown, type RecipeTextLabels } from '../lib/recipeMarkdown';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 /** What the recipe boxes and the editor page need. */
-export interface RecipeFieldsState {
+export interface RecipeFieldsState extends FieldLayoutState {
   draft: RecipeDraft;
   /** What still keeps the recipe from going live, worked out from the draft. */
   problems: RecipeProblems;
@@ -37,20 +38,6 @@ export interface RecipeFieldsState {
   cameFromText: boolean;
   /** A change: the next recipe from the current one. */
   update: (change: (draft: RecipeDraft) => RecipeDraft) => void;
-  /** The fields to save, as save_chapter_layout_fields() takes them. */
-  readFields: () => Json;
-  /** The chapter's text written from the fields. */
-  readMarkdown: () => string;
-  /** True while nothing is filled in. */
-  isEmpty: () => boolean;
-  /** A written chapter's paragraphs become the steps (switching Prose to Recipe). */
-  startFromText: (text: string) => void;
-  /**
-   * Checks the recipe before publishing.
-   *
-   * @returns true when it can go live; false after turning the problems on
-   */
-  checkBeforePublish: () => boolean;
 }
 
 /** What the hook needs. */

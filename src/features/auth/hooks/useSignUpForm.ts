@@ -27,7 +27,7 @@ import {
   type BirthDateOutcome,
   type CalendarDay,
 } from '@/lib/birthDate';
-import { ageRuleOutcome, joiningAge, ruleFor } from '@/lib/age-rules';
+import { ageRuleOutcome, joiningAge, ruleFor, unknownRegion } from '@/lib/age-rules';
 import { checkHandle } from '@/features/account/api/accountNames';
 import type { HandleOutcome } from '@/features/account/lib/nameRules';
 import { getSupabaseClient, type AppSupabaseClient } from '@/lib/supabase';
@@ -81,10 +81,17 @@ export interface SignUpRefusal {
  *
  * @param draft - the form's answers
  * @param hintCountry - the country of the connection, or null
+ * @param hintRegion - its province or state, or null; unknown takes the country's strictest ages,
+ *   as sign_up_region() in the database (REGION-1)
  * @returns the answers as they would be sent
  */
-export function withCountryHint(draft: SignUpDraft, hintCountry: string | null): SignUpDraft {
-  return draft.country === '' ? { ...draft, country: hintCountry ?? '' } : draft;
+export function withCountryHint(
+  draft: SignUpDraft,
+  hintCountry: string | null,
+  hintRegion: string | null = null,
+): SignUpDraft {
+  if (draft.country !== '') return draft;
+  return { ...draft, country: hintCountry ?? '', legalRegion: hintRegion ?? unknownRegion };
 }
 
 /**
@@ -307,7 +314,7 @@ function useDraftAnswers() {
  */
 export function useSignUpForm(context: SignUpContext | null, isAdultsOnly: boolean) {
   const { draft, setAnswers, problems, setProblems, setField } = useDraftAnswers();
-  const answers = withCountryHint(draft, context?.country ?? null);
+  const answers = withCountryHint(draft, context?.country ?? null, context?.region ?? null);
   const ageRule = ruleFor(context?.ageRules ?? [], answers.country || null, answers.legalRegion);
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<SignUpFailure | null>(null);

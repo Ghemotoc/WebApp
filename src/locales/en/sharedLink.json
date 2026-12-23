@@ -1,0 +1,29 @@
+{
+  "teaser": {
+    "shared": "Shared with you · chapter {{number}} of {{total}}",
+    "sharedNumberOnly": "Shared with you · chapter {{number}}",
+    "sharedNamed": "Shared with you · {{kindInSentence}}",
+    "firstPart": "You’re reading the first part",
+    "moreChapters_one": "{{count}} more chapter",
+    "moreChapters_few": "{{count}} more chapters",
+    "moreChapters_other": "{{count}} more chapters",
+    "promptTitle": "Log in to read on",
+    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join free.",
+    "appsNote": "{{productName}} is on the web for now. Desktop and phone apps come later.",
+    "noPreviewTitle": "No preview for this story",
+    "noPreviewBody_16_plus": "Rated 16+. Visitors not logged in see the details, not the text.",
+    "noPreviewBody_18_plus": "Rated 18+. Visitors not logged in see the details, not the text.",
+    "noPreviewLogIn": "Log in to see if you can read it"
+  },
+  "linkPreview": {
+    "byWriter": "by {{name}}",
+    "matureReaders": "For mature readers",
+    "picture": "Picture: {{alt}}",
+    "quoted": "“{{passage}}”",
+    "shareStory": "{{genre}} by {{name}}. Read free on {{site}}.",
+    "shareStoryMature": "{{genre}} for mature readers by {{name}}. Read it on {{site}}.",
+    "shareChapter": "{{chapter}} of {{title}}, by {{name}}. Read it free on {{site}}.",
+    "shareClassic": "{{title}} by {{name}}. Read the whole classic free on {{site}}.",
+    "storyWord": "story"
+  }
+}

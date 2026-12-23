@@ -1,0 +1,92 @@
+{
+  "wayLegend": "How will you show you teach?",
+  "ways": {
+    "school_email": {
+      "title": "Confirm a school email",
+      "text": "Fastest. Open the link sent to the school address."
+    },
+    "proof": {
+      "title": "Upload proof that you teach",
+      "text": "A school letter or staff card. Checked in about two working days."
+    }
+  },
+  "email": {
+    "label": "School email address",
+    "placeholder": "name@yourschool.edu.ro",
+    "hint": "The address the school gave, such as one ending in .edu.ro. Gmail and other personal addresses don’t count.",
+    "send": "Send link",
+    "sending": "Sending…",
+    "status": {
+      "not_email": "Not an email address yet.",
+      "personal": "Personal address. Use the school one, or upload proof.",
+      "school": "Looks like a school address.",
+      "other": "We’ll check it belongs to a school."
+    }
+  },
+  "proof": {
+    "label": "Proof that you teach",
+    "hint": "School letter or staff card photo. JPG, PNG or PDF, up to 10 MB.",
+    "whatTitle": "What we do with it",
+    "whatText": "Used only to check you teach, then deleted.",
+    "untilThen": "Meanwhile the account works as normal and the badge shows as",
+    "send": "Send proof",
+    "sending": "Sending…"
+  },
+  "pending": "Teacher badge · pending",
+  "linkSent": "Link sent to {{email}}. Open it on any device. Not there? Check spam.",
+  "proofSent": "Received. We check it in about two working days and send a notification. The account works as normal.",
+  "failures": {
+    "signed_out": "Log in again, then try once more.",
+    "invalid": "Not an email address yet.",
+    "personal_address": "Personal address. Use the school one, or upload proof.",
+    "not_available": "Teacher badge requests are closed right now.",
+    "too_soon": "Wait a minute before sending another link.",
+    "unavailable": "Not sent. Try again in a few minutes.",
+    "wrong_type": "Choose a JPG, PNG or PDF file.",
+    "too_big": "Over 10 MB. Choose a smaller file.",
+    "no_file": "Choose a file first."
+  },
+  "settings": {
+    "heading": "Teacher badge",
+    "intro": "Open private class spaces for pupils. The profile shows “Teacher”.",
+    "have": "You’ve had the Teacher badge since {{date}}.",
+    "waitingForStaff": "Being checked. We’ll notify you.",
+    "linkWaiting": "Open the link sent to the {{domain}} address by {{date}}.",
+    "rejected": "Last request not approved. The team said: “{{reason}}”",
+    "tryAgain": "Try again with another school address or proof.",
+    "removed": "Teacher badge removed. Ask for it again any time."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Teacher",
+      "title2": "badge.",
+      "lead": "Private class spaces, no ads, seen only by the class."
+    },
+    "documentTitle": "School address · {{productName}}",
+    "approved": "It shows on the profile. Class spaces are open.",
+    "waiting_for_staff": "A moderator checks the address belongs to a school. The answer arrives in notifications.",
+    "expired": "Ask for a new one in Settings.",
+    "gone": "Already used, or a newer one was sent.",
+    "failed": "Try again in a few minutes.",
+    "goToSettings": "Go to Settings",
+    "headings": {
+      "checking": "Checking the link",
+      "approved": "Teacher badge added",
+      "waiting_for_staff": "School address confirmed",
+      "expired": "This link has expired",
+      "gone": "This link doesn’t work any more",
+      "failed": "Couldn’t check the link"
+    },
+    "nextHeading": "What happens next",
+    "steps": {
+      "confirmedTitle": "School address confirmed",
+      "confirmedNote": "Done",
+      "checkTitle": "A moderator checks it",
+      "checkNote": "Next",
+      "badgeTitle": "Teacher badge on the profile",
+      "badgeNote": "Then class spaces can be opened"
+    },
+    "goToSpaces": "Go to Spaces"
+  },
+  "teacher": "Teacher"
+}

@@ -40,6 +40,7 @@ import { useMyStories } from '../hooks/useMyStories';
 import { useStoryFormOptions } from '../hooks/useStoryFormOptions';
 import { useStorySettingsForm } from '../hooks/useStorySettingsForm';
 
+import { AdultClosedNote } from './AdultClosedNote';
 import { ArrivedCoverNote } from './ArrivedCoverNote';
 import { CategoryTagsSection } from './CategoryTagsSection';
 import { CoverLookPicker } from './CoverLookPicker';
@@ -60,6 +61,8 @@ function SaveOutcome({ outcome }: { outcome: ReturnType<typeof useStorySettingsF
   if (outcome === null) return null;
   if (outcome === 'saved') return <Notice tone="success">{t('settings.saved')}</Notice>;
   if (outcome === 'not_active') return <Notice tone="warning">{t('newStory.notActive')}</Notice>;
+  if (outcome === 'adult_needs_18')
+    return <Notice tone="warning">{t('labels.adultNeeds18')}</Notice>;
   return <Notice tone="error">{t('settings.saveFailed')}</Notice>;
 }
 
@@ -247,7 +250,12 @@ function SettingsBody({
   // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).
   if (!writing.isSignedIn) return <SignInRedirect />;
   if (story === undefined) return <Notice tone="error">{t('settings.notFound')}</Notice>;
-  return <SettingsForm story={story} penName={penName} />;
+  return (
+    <>
+      <AdultClosedNote story={story} />
+      <SettingsForm story={story} penName={penName} />
+    </>
+  );
 }
 
 /**
@@ -265,7 +273,12 @@ export function StorySettingsPage() {
 
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-6 pb-6 lg:pt-12">
-      <title>{t('settings.documentTitle')}</title>
+      {/* FOOTER-SEO-1: the tab names the story as soon as it is known. */}
+      <title>
+        {story === undefined
+          ? t('settings.heading')
+          : t('settings.documentTitle', { title: story.title })}
+      </title>
       {/* Until the story is known the heading stands alone; then the side column carries it. */}
       {story === undefined && (
         <h1 className="m-0 type-title lg:type-display">{t('settings.heading')}</h1>

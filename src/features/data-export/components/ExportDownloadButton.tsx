@@ -4,8 +4,8 @@
  * lets the browser download the file under a name that never holds the person's name or ID.
  * Who shows it: ExportStatus (Download ZIP), StoriesExportReady (Download Word files) and, for a
  * copy staff sent for a data request, MyDataRequestRow and, signed out, the parent's page
- * ParentCopyFiles (S1-E11-09; there policy exports_select_parent_link allows it, not the owner's).
- * What it calls: exportDownloadAddress().
+ * ParentCopyFiles (S1-E11-09), which passes its own getAddress (STORAGE-1).
+ * What it calls: exportDownloadAddress(), or getAddress.
  */
 import { useState } from 'react';
 
@@ -26,6 +26,8 @@ interface ExportDownloadButtonProps {
   downloadName: string;
   /** A fuller name for screen readers when several buttons share the same words. */
   accessibleName?: string;
+  /** Gets the file's address another way than as its signed-in owner. */
+  getAddress?: () => Promise<string>;
 }
 
 /**
@@ -38,16 +40,22 @@ export function ExportDownloadButton({
   label,
   downloadName,
   accessibleName,
+  getAddress,
 }: ExportDownloadButtonProps) {
   const { t } = useDataExportTranslation();
   const [hasFailed, setHasFailed] = useState(false);
 
-  /** Asks Storage for the address and lets the browser download it. */
+  /** The address as the file's owner, unless the page has its own way to get it. */
+  async function findAddress(): Promise<string> {
+    if (getAddress !== undefined) return getAddress();
+    return exportDownloadAddress(await requireClient(), fileName, downloadName);
+  }
+
+  /** Asks for the address and lets the browser download the file. */
   async function download() {
     setHasFailed(false);
     try {
-      const address = await exportDownloadAddress(await requireClient(), fileName, downloadName);
-      window.location.assign(address);
+      window.location.assign(await findAddress());
     } catch (error) {
       console.warn(`The copy couldn't be opened: ${String(error)}`);
       setHasFailed(true);

@@ -2052,7 +2052,10 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   font-family: var(--font-story);
   font-size: 48px;
   font-weight: 600;
-  line-height: 52px;
+  /* A browser cuts an input's letters at its line, and Literata's g and p hang below 52 px, so the
+     line is taller and the margin gives the extra height back: the page keeps its spacing. */
+  line-height: 68px;
+  margin-block: -8px;
   letter-spacing: -0.02em;
 }
 @media (max-width: 599px) {
@@ -2063,6 +2066,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   .tmc-editor-title {
     font-size: 24px;
     line-height: 32px;
+    margin-block: 0;
   }
 }
 
@@ -2634,6 +2638,87 @@ html:has(.tmc-chapter-bar) {
 }
 .tmc-atlas-progress::-moz-progress-bar {
   background: var(--primary);
+}
+
+/* One recipe on A4 (COOK-4b, board K07; RecipePrintSheet.tsx): the sheet never shows on screen.
+   When a Recipe chapter prints, only the sheet prints, black on white: ingredients in the left
+   column, steps on the right, and the foot (the writer's @username, the address and the food
+   safety line) at the bottom. Letter paper reflows the same parts. */
+.recipe-print-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body:has(.recipe-print-sheet) * {
+    visibility: hidden;
+  }
+  body:has(.recipe-print-sheet) .recipe-print-sheet,
+  body:has(.recipe-print-sheet) .recipe-print-sheet * {
+    visibility: visible;
+  }
+  .recipe-print-sheet {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto 0;
+    background: #fff;
+    color: #000;
+  }
+  .recipe-print-sheet p {
+    max-width: none;
+  }
+  .recipe-print-columns {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 8mm;
+  }
+  .recipe-print-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    border-top: 1px solid #000;
+    padding-top: 2mm;
+  }
+}
+
+/* Whole cookbook (COOK-4d, board K07b): while Print the book prints, the page prints only the
+   book: everything else in <body> leaves the layout (display none, not just hidden, so a long
+   page adds no blank paper), and the title page, the contents and each recipe start a new page. */
+.recipe-print-book {
+  display: none;
+}
+@media print {
+  body:has(.recipe-print-book) > *:not(.recipe-print-book) {
+    display: none !important;
+  }
+  .recipe-print-book {
+    display: block;
+    background: #fff;
+    color: #000;
+  }
+  .recipe-print-book p {
+    max-width: none;
+  }
+  .recipe-print-page {
+    break-after: page;
+  }
+  .recipe-print-page:last-child {
+    break-after: auto;
+  }
+  .recipe-print-contents {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .recipe-print-contents td {
+    padding: 2mm 0;
+    border-bottom: 1px solid #000;
+  }
+  .recipe-print-contents td + td {
+    padding-left: 6mm;
+    text-align: right;
+    white-space: nowrap;
+  }
 }
 
 /* Class invite sheet (IDEAS-3b): printing the page while a new class code is on screen prints

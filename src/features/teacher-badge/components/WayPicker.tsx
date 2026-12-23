@@ -6,11 +6,12 @@
  * the two ways and a screen reader hears the legend first (WCAG 1.3.1, 2.1.1). The chosen card
  * gets a plum border as well as the checked radio, so colour is never the only sign.
  */
-import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 
 import type { TeacherCheckWay } from '../api/teacherBadge';
+
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
 
 /** The ways, in the board's order. */
 const ways: TeacherCheckWay[] = ['school_email', 'proof'];
@@ -29,12 +30,10 @@ export interface WayPickerProps {
  * @returns the fieldset
  */
 export function WayPicker({ idPrefix, chosen, onChoose }: WayPickerProps) {
-  const { t } = useTranslation('account');
+  const { t } = useTeacherBadgeTranslation();
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
-      <legend className="mb-3 p-0 type-body font-semibold text-ink">
-        {t('teacherBadge.wayLegend')}
-      </legend>
+      <legend className="mb-3 p-0 type-body font-semibold text-ink">{t('wayLegend')}</legend>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-3">
         {ways.map((way) => (
           <label
@@ -52,11 +51,9 @@ export function WayPicker({ idPrefix, chosen, onChoose }: WayPickerProps) {
               onChange={() => onChoose(way)}
               className="row-span-2 mt-1 size-6 shrink-0 cursor-pointer accent-(--link)"
             />
-            <span className="block type-body font-semibold text-ink">
-              {t(`teacherBadge.ways.${way}.title`)}
-            </span>
+            <span className="block type-body font-semibold text-ink">{t(`ways.${way}.title`)}</span>
             <span className="mt-1 block type-body leading-relaxed text-ink-muted">
-              {t(`teacherBadge.ways.${way}.text`)}
+              {t(`ways.${way}.text`)}
             </span>
           </label>
         ))}

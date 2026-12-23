@@ -21,12 +21,15 @@
  */
 import { chapterBlocks } from '../src/lib/chapter-blocks.ts';
 import type { DatabaseSettings } from './link-preview.ts';
+import { readForPage } from './page-read.ts';
 
 /** The parts of get_chapter()'s answer this file reads. */
 interface ChapterTextRow {
   body?: string | null;
   is_teaser?: boolean;
   app_only?: boolean;
+  /** S1-E10-15: what a visitor is asked first; while it is set there is no text. */
+  adult_gate?: string | null;
   needs_adult_answer?: boolean;
   missing_translation?: boolean;
 }
@@ -48,7 +51,7 @@ export async function fetchChapterBody(
   address: { storySlug: string; chapterCode: string },
 ): Promise<string | null> {
   // Step 1: the same read the reader makes, through Supabase's REST endpoint with the anon key.
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/get_chapter`, {
+  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/rpc/get_chapter`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,
@@ -65,6 +68,7 @@ export async function fetchChapterBody(
     row.is_teaser !== true &&
     row.app_only !== true &&
     row.needs_adult_answer !== true &&
+    (row.adult_gate ?? null) === null &&
     row.missing_translation !== true;
   return isWhole ? row.body : null;
 }

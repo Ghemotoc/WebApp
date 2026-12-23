@@ -8,6 +8,8 @@
  *   (NEWLOOK-2, board A02 of the website new look);
  * - the button sits on one row with the logo and nothing scrolls sideways (CLAUDE.md rule 21);
  * - the phone's "Log in" opens the log-in page, where "Join for free" under the form leads to sign-up.
+ * - on a phone the log-in, sign-up and password pages have the logo alone above the card: no Back,
+ *   no second "Log in", and on log-in and sign-up the card starts right under it (Robert, 22 Dec 2026).
  * Test data: the home page as a visitor; nothing is changed.
  */
 import { expect, test } from './support/test';
@@ -96,3 +98,28 @@ test('the phone\'s "Log in" opens log-in, and sign-up is one line under the form
     '/sign-up',
   );
 });
+
+for (const address of ['/sign-in', '/sign-up', '/forgot-password']) {
+  test(`on a phone ${address} has the logo alone above the page`, async ({ page }) => {
+    // Step 1: open the page as a visitor on a phone.
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto(address);
+    const card = page.getByRole('main').getByRole('region').first();
+    await expect(card.getByRole('heading').first()).toBeVisible();
+
+    // Step 2: the header holds one link, the way home, and nothing that repeats the page.
+    const header = page.getByRole('banner');
+    await expect(header.getByRole('link')).toHaveCount(1);
+    await expect(header.getByRole('link')).toHaveAttribute('href', '/');
+    await expect(header.getByRole('button')).toHaveCount(0);
+
+    // Step 3: log-in and sign-up hide their big words on a phone, so no empty band stays above
+    // the card.
+    if (address === '/forgot-password') return;
+    const headerBox = await header.boundingBox();
+    const cardBox = await card.boundingBox();
+    if (headerBox === null || cardBox === null) throw new Error('The header or card is not drawn');
+    expect(cardBox.y - (headerBox.y + headerBox.height)).toBeLessThanOrEqual(32);
+  });
+}

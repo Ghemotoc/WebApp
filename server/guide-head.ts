@@ -21,6 +21,7 @@ import {
   withSearchFields,
 } from '../src/lib/searchWords';
 import { pathAtPlace, placeOfPath, type WebsitePlace } from '../src/lib/websitePlace';
+import { readForPage } from './page-read.ts';
 import type { VisibleWords, WebsiteHead } from './website-head.ts';
 
 /** A guides address: the Guides home, an area, a guide under its area or an author. */
@@ -87,19 +88,23 @@ async function readLive(
   kind: string,
   place: WebsitePlace,
 ): Promise<LiveRow[]> {
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_content`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/website_content`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        wanted_kind: kind,
+        visitor_country: place.country.toUpperCase(),
+        wanted_language: place.language,
+      }),
     },
-    body: JSON.stringify({
-      wanted_kind: kind,
-      visitor_country: place.country.toUpperCase(),
-      wanted_language: place.language,
-    }),
-  });
+  );
   if (!response.ok) throw new Error(`website_content answered ${response.status}`);
   return (await response.json()) as LiveRow[];
 }

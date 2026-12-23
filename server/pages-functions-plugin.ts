@@ -46,6 +46,9 @@
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
  * and share tags, the same way; the country is LOCAL_FAKE_COUNTRY or the X-Fake-Country header).
  * GET /sitemap.xml and GET /robots.txt (server/sitemap.ts, S1-E11-38), from the local Supabase.
+ * GET /search, /series/<slug> and /s/<story>/atlas/<area>[/<entry>] (server/search-page-head.ts,
+ *   server/series-head.ts and server/sample-atlas-head.ts, FOOTER-SEO-1: their titles and
+ *   descriptions, the series and plans read from the local Supabase).
  * Stand-ins:
  * - with PASSWORD_CHECK_STUB=1 (set by playwright.config.ts) the leaked-password check answers
  *   from a fixed list instead of the internet, so tests don't depend on an outside service: the
@@ -79,6 +82,13 @@ import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './prof
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
 import { withPageSearchOverride } from './page-search-override.ts';
 import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
+import {
+  fetchSampleAtlasHead,
+  handleSampleAtlasPage,
+  parseSampleAtlasAddress,
+} from './sample-atlas-head.ts';
+import { handleSearchPage, isSearchPageAddress } from './search-page-head.ts';
+import { fetchSeriesHead, handleSeriesPage, parseSeriesAddress } from './series-head.ts';
 import { fetchLegalHead, handleLegalPage, parseLegalAddress } from './legal-head.ts';
 import { fetchBookContents } from './book-contents-html.ts';
 import { fetchStoryMoreLinks } from './story-more-links.ts';
@@ -259,12 +269,10 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
         findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
       });
     }
-    // The sign-up page and invite links show the join and invitation cards (NEWLOOK-13b); they,
-    // the log-in page and the staff sign-in page get their titles and descriptions
-    // (LINKCARDS-V88).
-    if (parseJoinAddress(new URL(request.url).pathname) !== null) {
-      return handleJoinPage(request, joinHeadHostFor(settings, fetchIndexHtml));
-    }
+    // The joining and signing-in pages, Search, a series and a story's shared plan in Story
+    // Atlas (LINKCARDS-V88; FOOTER-SEO-1, part 2).
+    const joinOrPlainPage = joinOrPlainPageAnswer(request, settings, fetchIndexHtml);
+    if (joinOrPlainPage !== null) return joinOrPlainPage;
     // A landing page at /c/<name> has a preview of its own (S1-E11-14; CONTESTS-13a2c).
     if (parseLandingAddress(new URL(request.url).pathname) !== null) {
       return handleLandingLink(request, {
@@ -317,6 +325,46 @@ function appOrListOrLegalAnswer(
   return null;
 }
 
+/**
+ * The answer for the joining and signing-in pages (server/join-head.ts), Search
+ * (server/search-page-head.ts), a series (server/series-head.ts) or a story's shared plan in
+ * Story Atlas (server/sample-atlas-head.ts), as on Cloudflare (LINKCARDS-V88; FOOTER-SEO-1,
+ * part 2). Kept apart from pageAnswer so each stays short.
+ *
+ * @param request - the incoming GET request
+ * @param settings - the local Supabase's address and anon key
+ * @param fetchIndexHtml - how this server reads index.html
+ * @returns the answer, or null for any other address
+ */
+function joinOrPlainPageAnswer(
+  request: Request,
+  settings: DatabaseSettings,
+  fetchIndexHtml: () => Promise<Response>,
+): Promise<Response> | null {
+  const pathname = new URL(request.url).pathname;
+  // The sign-up page and invite links show the join and invitation cards (NEWLOOK-13b); they,
+  // the log-in page and the staff sign-in page get their titles and descriptions
+  // (LINKCARDS-V88).
+  if (parseJoinAddress(pathname) !== null) {
+    return handleJoinPage(request, joinHeadHostFor(settings, fetchIndexHtml));
+  }
+  // Search, a series and a story's shared plan in Story Atlas (FOOTER-SEO-1, part 2).
+  if (isSearchPageAddress(pathname)) return handleSearchPage(request, { fetchIndexHtml });
+  if (parseSeriesAddress(pathname) !== null) {
+    return handleSeriesPage(request, {
+      fetchIndexHtml,
+      findHead: (seriesSlug) => fetchSeriesHead(settings, seriesSlug),
+    });
+  }
+  if (parseSampleAtlasAddress(pathname) !== null) {
+    return handleSampleAtlasPage(request, {
+      fetchIndexHtml,
+      findHead: (storySlug) => fetchSampleAtlasHead(settings, storySlug),
+    });
+  }
+  return null;
+}
+
 /** Every address reader that gives an address a head of its own (isPreviewAddress). */
 const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   parseSharedAddress,
@@ -328,6 +376,10 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   parseLegalAddress,
   parseJoinAddress,
   parseWebsiteAddress,
+  // FOOTER-SEO-1: Search, a series and a story's shared plan.
+  (pathname: string) => (isSearchPageAddress(pathname) ? pathname : null),
+  parseSeriesAddress,
+  parseSampleAtlasAddress,
   // GEO-1: /llms.txt reads index.html for the site's name, so it shares this handler.
   (pathname: string) => (pathname === '/llms.txt' ? pathname : null),
 ];
@@ -342,7 +394,8 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood>,
  *   a saved search such as /discover/poetry/sad (SAVED-1)
  *   (each also under /ro, LANG-2) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
- *   /staff/sign-in (LINKCARDS-V88), / and /help/<address>, and for the
+ *   /staff/sign-in (LINKCARDS-V88), /search, /series/<slug> and /s/<story>/atlas/<area>
+ *   (FOOTER-SEO-1), / and /help/<address>, and for the
  *   home and help pages with a language in front ("/ro/help/<address>", LANG-1)
  */
 function isPreviewAddress(url: string | undefined): boolean {
@@ -719,6 +772,8 @@ function handlerFor(
       return handleSignupContext(request, {
         cloudflareCountry:
           request.headers.get('X-Fake-Country') ?? process.env.LOCAL_FAKE_COUNTRY ?? 'RO',
+        // A test can stand in for a province or state too (REGION-1); none by default.
+        cloudflareRegionCode: request.headers.get('X-Fake-Region'),
         secret: process.env.SIGNUP_CONTEXT_SECRET,
         now,
         ipToken,

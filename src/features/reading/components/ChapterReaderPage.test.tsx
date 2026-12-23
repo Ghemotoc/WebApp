@@ -1,7 +1,7 @@
 /**
  * The chapter reader's ad slot (story S1-E4-01b; S1-E4-01 criterion: "the banner slot sits only
  * below the chapter text, never inside it"; S1-E12-01, filled by page_ads() since SPONSORS-a1),
- * the line under the title, and the chapter's words in the bar and the next chapter's at the end
+ * the work's credit under the title and in the browser tab (FOOTER-SEO-1), and the chapter's words in the bar and the next chapter's at the end
  * (V85, Robert, 12 Dec 2026; boards B04 and B05).
  */
 import { screen } from '@testing-library/react';
@@ -46,7 +46,7 @@ const publishedChapter: ReaderChapter = {
   needsSignIn: false,
   isTeaser: false,
   appOnly: false,
-  needsAdultAnswer: false,
+  adultGate: null,
   matureGate: null,
   isPoem: false,
   layout: 'prose',
@@ -226,10 +226,42 @@ describe('the line under the title (board B02, NEWLOOK-5b; Q10; AUDIT-4)', () =>
     slots = [];
   });
 
-  it('draws no byline under the title: the bar holds the minutes', () => {
+  it('names the work and its writer, who links to the profile, and leaves the minutes to the bar', () => {
     chapter = publishedChapter;
     renderReader();
-    expect(document.querySelector('#chapter-title + p')).toBeNull();
+    expect(document.querySelector('#chapter-title + p')?.textContent).toBe(
+      'Stația meteo by Lia Scrie',
+    );
+    expect(screen.getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute('href', '/u/lia');
+    expect(document.title).toBe('Caietele bunicii · Stația meteo by Lia Scrie');
+  });
+
+  it('names a writer without a pen name by @username', () => {
+    chapter = {
+      ...publishedChapter,
+      story: { ...publishedChapter.story, writer: { displayName: 'lia', handle: 'lia' } },
+    };
+    renderReader();
+    expect(document.querySelector('#chapter-title + p')?.textContent).toBe('Stația meteo by @lia');
+  });
+
+  it('names a translated classic’s translator, in the page and in the browser tab', () => {
+    chapter = {
+      ...publishedChapter,
+      title: 'Unu',
+      story: { ...publishedChapter.story, isClassic: true, translatorName: 'Ana Vlad' },
+    };
+    renderReader();
+    expect(document.querySelector('#chapter-title + p')?.textContent).toBe(
+      'Stația meteo by Lia Scrie, translated by Ana Vlad',
+    );
+    expect(document.title).toBe('Unu · Stația meteo by Lia Scrie, translated by Ana Vlad');
+  });
+
+  it('names a chapter without a title by its number in the browser tab', () => {
+    chapter = { ...publishedChapter, title: '' };
+    renderReader();
+    expect(document.title).toBe('Chapter 1 · Stația meteo by Lia Scrie');
   });
 
   it('says when a member writer edited the chapter after it came out', () => {
@@ -245,7 +277,9 @@ describe('the line under the title (board B02, NEWLOOK-5b; Q10; AUDIT-4)', () =>
       editedAt: '2026-11-01T09:00:00Z',
     };
     renderReader();
-    expect(document.querySelector('#chapter-title + p')).toBeNull();
+    expect(document.querySelector('#chapter-title + p')?.textContent).toBe(
+      'Stația meteo by Lia Scrie',
+    );
   });
 });
 
@@ -262,6 +296,8 @@ function listedChapter(code: string, number: number, wordCount: number): StoryPa
     editedAt: null,
     wordCount,
     isTranslated: true,
+    layout: 'prose',
+    layoutSummary: null,
   };
 }
 

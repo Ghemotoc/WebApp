@@ -21,8 +21,8 @@
  * A poem (LAYOUTS-4, board D15): a faint dashed line marks each gap between stanzas while writing
  * (`.tmc-chapter-text--editor.tmc-poem`), a centred poem is centred on the paper too
  * (`tmc-poem--centre`), and the foot counts lines and stanzas ("84 words · 11 lines · 3 stanzas").
- * A recipe (COOK-2a, board K04): the recipe's boxes (`recipeEditor`) take the text's place under
- * the title; the text area stays mounted but hidden, so switching back to Prose loads the words
+ * A recipe (COOK-2a, board K04) or a how-to (COOK-3a, board K02): its boxes (`recipeEditor`) take
+ * the text's place under the title; the text area stays mounted but hidden, so switching back to Prose loads the words
  * into the same editor.
  * Who uses it: ChapterEditorPage. What it calls: TipTap's EditorContent, minutesForWords,
  * FootnoteNotePanel, EditorFootnoteList, KindChoice, LayoutChoice, PlayBlockTag and
@@ -39,6 +39,7 @@ import { TitleLimitLine } from '@/components/ui/TitleLimitLine';
 
 import type { ChapterKindState } from '../hooks/useChapterKind';
 import type { ChapterLayoutState } from '../hooks/useChapterLayout';
+import { titlePromptKey } from '../lib/chapterTitlePrompt';
 import type { FootnoteEditing } from '../hooks/useFootnoteEditing';
 import type { PoemAlignment } from '../api/chapters';
 import type { PlayCaret } from '../hooks/usePlayCaret';
@@ -82,7 +83,7 @@ export interface EditorPaperProps {
    * Yiddish, Arabic or Persian (RTL-1), while the paper's own labels keep the interface's way.
    */
   language: string;
-  /** The recipe's boxes while the layout is Recipe (RecipeFieldsEditor), or null for the text. */
+  /** The boxes of a Recipe or How-to (RecipeFieldsEditor, HowToFieldsEditor), or null for text. */
   recipeEditor?: ReactNode;
 }
 
@@ -188,8 +189,8 @@ function ChapterTitleField(props: EditorPaperProps) {
         onChange={(event) => props.onTitleChange(event.target.value)}
         onBlur={props.onTitleBlur}
         // A grey "Chapter title" while it is empty, so a writer sees where the title goes
-        // (Robert, 13 Dec 2026).
-        placeholder={t('titleLabel')}
+        // (Robert, 13 Dec 2026); a recipe asks for the dish, a how-to for the project (COOK-4f).
+        placeholder={t(titlePromptKey(props.layout.layout))}
         className="tmc-editor-title min-h-11 w-full border-0 bg-transparent p-0 text-ink-heading placeholder:text-ink-muted"
       />
       {/* TITLES-1: says why the field stopped, only once the title is 200 characters long. */}

@@ -2,7 +2,7 @@
  * Small pure helpers for the staff Metrics page (story S1-E15-02): how far a number is towards
  * its March target, and a market's name in the interface language.
  *
- * Who calls them: MarchTargetCard and MarchNumberLists. They live here, not in the components,
+ * Who calls them: MarchTargetCard and CountryLists. They live here, not in the components,
  * so the components' files export components only (fast refresh) and the helpers have unit tests.
  */
 

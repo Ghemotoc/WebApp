@@ -38,6 +38,7 @@ import {
   type LinkCard,
 } from './link-preview.ts';
 import { linkPreviewPalette } from './link-preview-palette.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import {
   landingBlocksOf,
   landingPageWords,
@@ -196,6 +197,33 @@ export function landingPreviewColour(theme: string | undefined): string {
 }
 
 /**
+ * Puts the site's name into a landing page's preview where staff wrote "{{productName}}" (the
+ * name is a setting, never typed into page text; CLAUDE.md, names and domains). The site's name
+ * comes from index.html's title, which the build fills from src/config/brand.ts.
+ * ABOUT-3: the About us page's search title and description name the product.
+ *
+ * @param preview - the page's preview
+ * @param siteName - the site's name
+ * @returns the preview with the name filled in
+ */
+export function landingPreviewWithSiteName(
+  preview: LandingPreview,
+  siteName: string,
+): LandingPreview {
+  const named = (text: string) => text.replaceAll('{{productName}}', siteName);
+  const visible =
+    preview.visible === undefined
+      ? undefined
+      : { heading: named(preview.visible.heading), intro: named(preview.visible.intro) };
+  return {
+    ...preview,
+    title: named(preview.title),
+    description: named(preview.description),
+    visible,
+  };
+}
+
+/**
  * Asks the database for a landing page's preview.
  *
  * @param settings - the Supabase address and public anon key
@@ -209,7 +237,7 @@ export async function fetchLandingPreview(
   language: LandingLanguage = 'ro',
 ): Promise<LandingPreview | null> {
   // Step 1: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/landing_page`, {
+  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/rpc/landing_page`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,
@@ -243,15 +271,19 @@ export async function landingLinkCardOrNull(
   language: LandingLanguage,
 ): Promise<LinkCard | null> {
   try {
-    const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/landing_link_card`, {
-      method: 'POST',
-      headers: {
-        apikey: settings.anonKey,
-        Authorization: `Bearer ${settings.anonKey}`,
-        'Content-Type': 'application/json',
+    const response = await readForPage(
+      settings,
+      `${settings.supabaseUrl}/rest/v1/rpc/landing_link_card`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: settings.anonKey,
+          Authorization: `Bearer ${settings.anonKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ page_slug: slug, wanted_language: language }),
       },
-      body: JSON.stringify({ page_slug: slug, wanted_language: language }),
-    });
+    );
     if (!response.ok) throw new Error(`landing_link_card answered ${response.status}`);
     const card = (await response.json()) as { path: string; alt: string } | null;
     return linkCardFrom(settings.supabaseUrl, card);
@@ -348,7 +380,7 @@ export async function handleLandingLink(
     console.warn(
       'Landing preview: the database could not be reached; the page went out without tags.',
     );
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: no live page: no preview, and not indexable.
   if (preview === null) {
@@ -358,8 +390,10 @@ export async function handleLandingLink(
       headers,
     });
   }
-  // Step 4: the tags; the canonical address carries no query (no tracking codes, S1-E4-05) and,
-  // for an older address, names the page with its place (SEO-FIX-1).
+  // Step 4: the site's name in place of "{{productName}}" (ABOUT-3: the About us page's search
+  // title names the product), then the tags; the canonical address carries no query (no tracking
+  // codes, S1-E4-05) and, for an older address, names the page with its place (SEO-FIX-1).
+  preview = landingPreviewWithSiteName(preview, siteNameOf(html));
   if (preview.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const tags = landingHeadTags(preview, {
     url: landingCanonicalOf(url),

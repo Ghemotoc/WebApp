@@ -15,6 +15,8 @@ import {
   answerParentCheck,
   fetchParentLink,
   openParentCopy,
+  parentCopyFileAddress,
+  type ParentCopyFile,
   type ParentLink,
 } from '../api/dataRequestParent';
 
@@ -26,7 +28,8 @@ const parentLinkKey = (token: string) => ['data-request-parent-link', token];
  *
  * @param token - the token from the link ("" when the link has none)
  * @returns link (null for one that doesn't work, undefined while loading), loadFailed,
- *   answer(isOurs) with isAnswering and answerFailed, and open() with what it opened
+ *   answer(isOurs) with isAnswering and answerFailed, open() with what it opened, and
+ *   fileAddress(file) for one file of the opened copy
  */
 export function useParentLink(token: string) {
   const queryClient = useQueryClient();
@@ -52,5 +55,6 @@ export function useParentLink(token: string) {
     isOpening: opening.isPending,
     opened: opening.data ?? null,
     openFailed: opening.isError,
+    fileAddress: (file: ParentCopyFile) => parentCopyFileAddress(token, file),
   };
 }

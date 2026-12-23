@@ -1,5 +1,5 @@
 {
-  "documentTitle": "Bibliotecă",
+  "documentTitle": "Bibliotecă · {{productName}}",
   "title": "Bibliotecă",
   "signedOut": {
     "title": "Păstrează o bibliotecă",
@@ -170,6 +170,7 @@
       "nameHtml": "Doar text simplu, fără HTML.",
       "nameTaken": "Alt raft are acest nume. Alege altul.",
       "tooManyStories": "Raft plin. Scoate o poveste ca să faci loc.",
+      "publicNeeds18": "Rafturile pot fi publice de la 18 ani.",
       "notActive": "Contul nu poate face rafturi publice acum.",
       "saveFailed": "Nu s-a salvat. Încearcă din nou."
     },

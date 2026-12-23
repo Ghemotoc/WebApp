@@ -2038,10 +2038,17 @@ export type Database = {
           user_id: string;
           word_count: number;
           chapter_gate_outcome: string | null;
+          chapter_own_rating_shown: Database['public']['Enums']['story_rating'] | null;
           chapter_publish_now: undefined | null;
+          is_adult_chapter_refused: boolean | null;
           mark_chapter_last: undefined | null;
         };
-        ComputedFields: 'chapter_gate_outcome' | 'chapter_publish_now' | 'mark_chapter_last';
+        ComputedFields:
+          | 'chapter_gate_outcome'
+          | 'chapter_own_rating_shown'
+          | 'chapter_publish_now'
+          | 'is_adult_chapter_refused'
+          | 'mark_chapter_last';
         Insert: {
           code: string;
           created_at?: string;
@@ -7251,14 +7258,18 @@ export type Database = {
           uploader_ip_period: string | null;
           uploader_ip_scrambled: string | null;
           user_id: string;
+          chapter_picture_may_show: boolean | null;
           open_picture_review_case: string | null;
           picture_needs_person: boolean | null;
+          picture_page_may_show: boolean | null;
           picture_state_json: Json | null;
           show_passed_avatar: undefined | null;
         };
         ComputedFields:
+          | 'chapter_picture_may_show'
           | 'open_picture_review_case'
           | 'picture_needs_person'
+          | 'picture_page_may_show'
           | 'picture_state_json'
           | 'show_passed_avatar';
         Insert: {
@@ -8041,10 +8052,11 @@ export type Database = {
           name: string;
           updated_at: string;
           user_id: string;
+          reading_list_is_public: boolean | null;
           reading_list_is_visible: boolean | null;
           reading_list_json: Json | null;
         };
-        ComputedFields: 'reading_list_is_visible' | 'reading_list_json';
+        ComputedFields: 'reading_list_is_public' | 'reading_list_is_visible' | 'reading_list_json';
         Insert: {
           created_at?: string;
           deleted_at?: string | null;
@@ -12879,6 +12891,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      about_cover_wall: { Args: Record<PropertyKey, never>; Returns: Json };
       abuse_image_file_may_go: { Args: { bucket: string; path: string }; Returns: boolean };
       accept_current_legal_versions: {
         Args: { document_slugs: string[]; reading_language?: string };
@@ -13537,6 +13550,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      admin_growth_numbers: { Args: { range_days?: number }; Returns: Json };
       admin_home_comment_candidates: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -13777,6 +13791,7 @@ export type Database = {
           country_code: string;
           handle: string;
           has_own_avatar: boolean;
+          legal_region_code: string;
           locale: string;
           pen_name: string;
         }[];
@@ -14746,6 +14761,8 @@ export type Database = {
       };
       admit_waitlist_entry: { Args: { how: string; target_entry_id: string }; Returns: boolean };
       ads_are_barred: { Args: { context: Json }; Returns: boolean };
+      adult_check_needed_here: { Args: Record<PropertyKey, never>; Returns: boolean };
+      adult_work_closed_words: { Args: { is_chapter: boolean; language: string }; Returns: string };
       age_band: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['age_band'];
@@ -15527,12 +15544,30 @@ export type Database = {
         Args: { chapter_code: string; target_story_id: string };
         Returns: string;
       };
+      chapter_own_rating_shown: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: Database['public']['Enums']['story_rating'];
+      };
       chapter_paragraphs: {
         Args: { body: string };
         Returns: {
           block_number: number;
           paragraph_key: string;
         }[];
+      };
+      chapter_picture_may_show: {
+        Args: {
+          picture: Omit<
+            Database['public']['Tables']['picture_checks']['Row'],
+            Database['public']['Tables']['picture_checks']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
       };
       chapter_picture_references: {
         Args: { body: string };
@@ -15561,8 +15596,25 @@ export type Database = {
         };
         Returns: undefined;
       };
+      chapter_rating_shown: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: Database['public']['Enums']['story_rating'];
+      };
       chapter_readers_reached_end: { Args: { target_chapter_id: string }; Returns: number };
       chapter_scenes_json: { Args: { target_chapter_id: string }; Returns: Json };
+      chapter_shows_picture: {
+        Args: { target_chapter_id: string; target_picture_id: string };
+        Returns: boolean;
+      };
       chapter_translation_source: { Args: { chapter_code: string }; Returns: Json };
       character_appearances: {
         Args: { character_id: string; in_story_slug?: string };
@@ -16057,6 +16109,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      close_adult_work_of: { Args: { writer_id: string }; Returns: number };
       close_finished_safety_checks: { Args: { target_country: string }; Returns: undefined };
       close_member_hint: { Args: { wanted_key: string }; Returns: undefined };
       close_unused_account: { Args: { target_user_id: string }; Returns: undefined };
@@ -16426,6 +16479,8 @@ export type Database = {
       };
       conversation_messages_json: { Args: { chat_id: string; reader_id: string }; Returns: Json };
       conversation_with: { Args: { other_handle: string }; Returns: Json };
+      cookbook_genre_counts: { Args: { language?: string }; Returns: Json };
+      cookbook_print: { Args: { story_slug: string }; Returns: Json };
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_links: { Args: { body: string }; Returns: number };
@@ -16434,6 +16489,20 @@ export type Database = {
         Returns: undefined;
       };
       count_words: { Args: { body: string }; Returns: number };
+      counted_member_works: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          published_on: string;
+          story_id: string;
+        }[];
+      };
+      counted_members: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          joined_on: string;
+          member_id: string;
+        }[];
+      };
       country_has_ranking: { Args: { country: string }; Returns: boolean };
       counts_for_metrics: { Args: { person_id: string }; Returns: boolean };
       cover_upload_allowed: { Args: { object_name: string }; Returns: boolean };
@@ -16730,6 +16799,7 @@ export type Database = {
         Args: { comment_id: string; should_downvote: boolean };
         Returns: boolean;
       };
+      drop_old_sign_up_ip_tokens: { Args: Record<PropertyKey, never>; Returns: number };
       drop_waiting_proof_files: { Args: { check_id: string }; Returns: undefined };
       edit_forum_post: { Args: { body: string; post_id: string; title?: string }; Returns: Json };
       edition_chapter_code: {
@@ -17174,6 +17244,16 @@ export type Database = {
         Args: { birthday_month: number; greeting_day: string; joined_at: string };
         Returns: string;
       };
+      growth_days: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          measure: string;
+          on_day: string;
+          total: number;
+        }[];
+      };
+      growth_members_by_country: { Args: Record<PropertyKey, never>; Returns: Json };
+      growth_points: { Args: { first_day: string; step: string }; Returns: Json };
       guardian_age_proof_request: { Args: { token: string }; Returns: Json };
       guardian_link_by_token: {
         Args: { raw_token: string };
@@ -17365,6 +17445,15 @@ export type Database = {
         Returns: boolean;
       };
       is_active_member: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_adult_chapter_refused: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
       is_classics_account: { Args: { person_id: string }; Returns: boolean };
@@ -17481,6 +17570,18 @@ export type Database = {
       };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
       keep_setting: { Args: { default_value: number; setting_key: string }; Returns: number };
+      landing_about_lines_problems: {
+        Args: {
+          block: Json;
+          block_path: string;
+          fewest: number;
+          field_name: string;
+          line_pattern: string;
+          most: number;
+        };
+        Returns: string[];
+      };
+      landing_about_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_block_extra_problems: {
         Args: { block: Json; block_path: string };
         Returns: string[];
@@ -17603,6 +17704,7 @@ export type Database = {
         Returns: Json;
       };
       layout_fields_missing: { Args: { fields: Json; layout: string }; Returns: string[] };
+      layout_fields_summary: { Args: { chapter_layout: string; fields: Json }; Returns: Json };
       layout_list: { Args: { field_name: string; max_items: number; value: Json }; Returns: Json };
       layout_number: {
         Args: { field_name: string; highest: number; lowest: number; value: Json; whole: boolean };
@@ -17808,6 +17910,20 @@ export type Database = {
           isOneToOne: false;
           isSetofReturn: true;
         };
+      };
+      listed_story_ids: {
+        Args: {
+          category_slug: string;
+          completion: Database['public']['Enums']['completion_status'];
+          language: string;
+          list_key: string;
+          list_kind: string;
+          meaning_story_ids?: string[];
+          only_story_ids?: string[];
+        };
+        Returns: {
+          story_id: string;
+        }[];
       };
       llms_landing_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       locked_sponsor_campaign: {
@@ -18745,6 +18861,10 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      own_rated_chapter_opens: {
+        Args: { own_rating: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       owned_space_for_change: {
         Args: { target_slug: string };
         Returns: {
@@ -18880,6 +19000,15 @@ export type Database = {
         Returns: boolean;
       };
       picture_open_alert_recipients: { Args: Record<PropertyKey, never>; Returns: string[] };
+      picture_page_may_show: {
+        Args: {
+          picture: Omit<
+            Database['public']['Tables']['picture_checks']['Row'],
+            Database['public']['Tables']['picture_checks']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       picture_reader_may_see: { Args: { bucket: string; path: string }; Returns: boolean };
       picture_review_case: {
         Args: { target_case_id: string };
@@ -19359,6 +19488,12 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      readable_chapter_ids: {
+        Args: { target_story_id: string };
+        Returns: {
+          chapter_id: string;
+        }[];
+      };
       readable_chapters_for_ranking: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -19513,6 +19648,15 @@ export type Database = {
         };
       };
       reading_list: { Args: { list_id: string }; Returns: Json };
+      reading_list_is_public: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['reading_lists']['Row'],
+            Database['public']['Tables']['reading_lists']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       reading_list_is_searchable: { Args: { target_list_id: string }; Returns: boolean };
       reading_list_is_visible: {
         Args: {
@@ -19556,6 +19700,10 @@ export type Database = {
           >;
         };
         Returns: string;
+      };
+      record_adult_work_closed: {
+        Args: { before_state: Json; chapter_id: string; story_id: string; writer_id: string };
+        Returns: undefined;
       };
       record_age_check_result: {
         Args: {
@@ -19975,6 +20123,7 @@ export type Database = {
         Returns: Json;
       };
       restore_character_relationship: { Args: { removed: Json }; Returns: Json };
+      restore_closing_accounts_forum_posts: { Args: Record<PropertyKey, never>; Returns: number };
       restore_comment: { Args: { comment_id: string }; Returns: boolean };
       restore_my_story: { Args: { story_slug: string }; Returns: Json };
       restore_story_archives_of: {
@@ -20541,6 +20690,7 @@ export type Database = {
         Args: { age: number; country_code: string; region_code?: string };
         Returns: string;
       };
+      sign_up_region: { Args: { country_code: string; region_token: string }; Returns: string };
       sign_up_rule_of: { Args: { message: string }; Returns: string };
       sign_up_waitlist_interest: {
         Args: { sign_up_data: Json };
@@ -20926,6 +21076,7 @@ export type Database = {
         };
       };
       space_page: { Args: { slug: string }; Returns: Json };
+      space_picture_may_show: { Args: { target_picture_id: string }; Returns: boolean };
       space_post_for_moderation: {
         Args: { post_id: string; reason: string };
         Returns: {
@@ -21282,6 +21433,7 @@ export type Database = {
           name: string;
         }[];
       };
+      storage_reads_one_file: { Args: Record<PropertyKey, never>; Returns: boolean };
       stories_closest_in_meaning: { Args: { query_meaning: string }; Returns: string[] };
       stories_export_choice_problem: {
         Args: {
@@ -21388,6 +21540,7 @@ export type Database = {
       story_class_share: { Args: { story_slug: string }; Returns: Json };
       story_classic_author: { Args: { target_story_id: string }; Returns: Json };
       story_comment_total: { Args: { target_story_id: string }; Returns: number };
+      story_cookbook_kind: { Args: { target_story_id: string }; Returns: string };
       story_country_signals: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -21400,6 +21553,7 @@ export type Database = {
           story_id: string;
         }[];
       };
+      story_cover_may_show: { Args: { target_story_id: string }; Returns: boolean };
       story_cover_picture: { Args: { story_slug: string }; Returns: Json };
       story_edition_json: {
         Args: {
@@ -21428,6 +21582,11 @@ export type Database = {
         Args: { story_language: string; target_story_id: string };
         Returns: string;
       };
+      story_has_adult_chapter_out: { Args: { target_story_id: string }; Returns: boolean };
+      story_has_cookbook_chapter: {
+        Args: { target_story_id: string; wanted: string };
+        Returns: boolean;
+      };
       story_has_copied_work_note: { Args: { target_story_id: string }; Returns: boolean };
       story_has_readable_chapter: { Args: { target_story_id: string }; Returns: boolean };
       story_hidden_here: {
@@ -21447,6 +21606,7 @@ export type Database = {
       story_languages_written_in: { Args: Record<PropertyKey, never>; Returns: string[] };
       story_last_chapter_number: { Args: { target_story_id: string }; Returns: number };
       story_last_kind_number: { Args: { target_story_id: string }; Returns: number };
+      story_layout_search_text: { Args: { target_story_id: string }; Returns: string };
       story_library_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state_of: { Args: { target_story_id: string }; Returns: Json };
@@ -21495,15 +21655,6 @@ export type Database = {
         Returns: boolean;
       };
       story_marketing: { Args: { story_slug: string }; Returns: Json };
-      story_matches_list_filters: {
-        Args: {
-          story_row_id: string;
-          story_row_rating: Database['public']['Enums']['story_rating'];
-          wanted_length: string;
-          wanted_rating: Database['public']['Enums']['story_rating'];
-        };
-        Returns: boolean;
-      };
       story_matches_search: {
         Args: {
           target: Omit<
@@ -21919,6 +22070,7 @@ export type Database = {
           ip_scrambled: string;
         }[];
       };
+      verified_signup_region: { Args: { country_code: string; token: string }; Returns: string };
       verify_certificate: { Args: { code: string }; Returns: Json };
       viewer_country: { Args: Record<PropertyKey, never>; Returns: string };
       visible_story_by_slug: {
@@ -21927,6 +22079,19 @@ export type Database = {
           story_id: string;
           writer_id: string;
         }[];
+      };
+      visitor_adult_gate: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: string;
       };
       visitor_may_open_rating: {
         Args: { story_rating: Database['public']['Enums']['story_rating'] };
@@ -22037,6 +22202,7 @@ export type Database = {
       writer_dashboard_chapters: { Args: { writer_id: string }; Returns: Json };
       writer_follow_state: { Args: { wanted_handle: string }; Returns: Json };
       writer_followers_line: { Args: { range_days: number }; Returns: Json };
+      writer_is_known_under_18: { Args: { writer_id: string }; Returns: boolean };
       writer_latest_comments: { Args: { writer_id: string }; Returns: Json };
       writer_live_works: {
         Args: { writer_id: string };
@@ -22046,6 +22212,10 @@ export type Database = {
         }[];
       };
       writer_loved_lines: { Args: { target_chapter_id: string; writer_id: string }; Returns: Json };
+      writer_may_give_rating: {
+        Args: { wanted: Database['public']['Enums']['story_rating']; writer_id: string };
+        Returns: boolean;
+      };
       writer_reader_stops: {
         Args: { target_chapter_id: string; writer_id: string };
         Returns: Json;

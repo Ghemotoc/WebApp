@@ -147,7 +147,7 @@
       "audit_log": "Every staff action and sensitive read, searchable and exportable.",
       "users": "Find an account, see its status and sanctions, and act on it. Invite links are a tab here.",
       "waitlist": "See who is waiting, by answer and country, and let people in one by one or in waves.",
-      "metrics": "The March test numbers against their targets, counted each night.",
+      "metrics": "Growth over time, targets and the compliance log.",
       "on_call_rota": "Who is on call for removal orders, the shifts ahead and the gaps.",
       "moderation": "The report queue by tier and deadline, and each case with its decision.",
       "moderator_mail": "Messages from members to the moderation team, in one shared inbox.",
@@ -675,7 +675,7 @@
         "pen_name": "A new pen name, or leave the field empty to remove it. The member may choose again at once.",
         "bio": "The bio the profile shows, at most 300 characters.",
         "avatar": "Removes the picture or drawn avatar. The profile shows the initials until the member picks a new one.",
-        "country": "The country the account belongs to. Its age rule must allow the member’s age.",
+        "country": "The country the account belongs to. In Canada and the United States, some provinces and states have ages of their own; while it isn’t known, the strictest ones apply. The rule must allow the member’s age.",
         "locale": "The language the app and emails use for the account. Only open languages are saved.",
         "birth_date": "Corrects the day and the month of the member’s date of birth. The year changes only through the age check, with proof. Staff never see the saved date; it stays in the audit log."
       },
@@ -709,6 +709,9 @@
         "not_a_past_day": "Type a day in the past.",
         "birth_year_fixed": "The year can’t change here. Only the age check changes it, with proof."
       },
+      "region": "Province or state",
+      "regionOther": "Another one, with the country’s usual ages",
+      "regionNotKnown": "province or state not known",
       "birthDateHidden": "Hidden: staff see the age group only",
       "birthDateNewValue": "Corrected date of birth"
     },
@@ -801,13 +804,13 @@
   },
   "metrics": {
     "documentTitle": "Metrics · {{productName}}",
-    "heading": "The March test numbers",
+    "heading": "Metrics",
     "intro": "Totals counted once a night from the database. Nothing here names a person.",
-    "targetsLabel": "The March targets",
+    "targetsLabel": "Targets",
     "writers": "Writers who published",
     "writersDescription": "Accounts with at least one published chapter.",
     "readers": "Signed-up readers",
-    "readersDescription": "Confirmed accounts that aren’t staff.",
+    "readersDescription": "Members with a confirmed email. Staff and test accounts don’t count.",
     "returnRate": "Return rate",
     "returnRateDescription": "Reads of the next chapter in its first 7 days, as a share of reads of the chapter before it.",
     "approximation": "Approximation",
@@ -815,13 +818,10 @@
     "target": "Target {{target}} · {{progress}}% of the way",
     "progressLabel": "Progress towards the target",
     "notYet": "Not counted yet",
-    "marketsEyebrow": "By market",
     "marketsHeading": "Writers who published, by country",
     "otherMarkets": "Other countries",
-    "readsEyebrow": "Reading",
-    "readsHeading": "Chapter reads per day",
     "noneYet": "Nothing counted yet.",
-    "notAllowed": "The March numbers are for the owner and admins. Queue numbers are on the moderation page.",
+    "notAllowed": "These numbers are for the owner and admins. Queue numbers are on the moderation page.",
     "queueLink": "Open the moderation queue",
     "unreachable": "Couldn’t load the numbers. Try again.",
     "loading": "Loading the numbers…",
@@ -1063,6 +1063,71 @@
         "filters": "Filters read from words"
       },
       "unreachable": "Couldn’t load the search numbers. Try again."
+    },
+    "growth": {
+      "heading": "Growth over time",
+      "intro": "Staff, test and banned accounts don’t count. The last point is still running, so it can grow.",
+      "rangeLabel": "Time range",
+      "ranges": {
+        "start": "Since the start",
+        "365": "12 months",
+        "90": "90 days",
+        "30": "30 days"
+      },
+      "modeLabel": "Members, works and classics as",
+      "modes": {
+        "total": "Total",
+        "new": "New"
+      },
+      "viewLabel": "Show as",
+      "views": {
+        "chart": "Chart",
+        "table": "Table"
+      },
+      "measures": {
+        "members": "Members",
+        "works": "Works by members",
+        "classics": "Classics",
+        "reads": "Chapter reads",
+        "active": "Active members",
+        "writers": "Writers who published a chapter"
+      },
+      "gained": "+{{value}} since {{date}}",
+      "readsDetail": "since {{date}}",
+      "activeDetail": {
+        "day": "on the last day counted",
+        "week": "in the last 7 days counted",
+        "month": "in the last 30 days counted"
+      },
+      "writersDetail": {
+        "day": "today",
+        "week": "this week",
+        "month": "this month"
+      },
+      "when": {
+        "day": "{{date}}",
+        "week": "week of {{date}}",
+        "month": "{{date}}"
+      },
+      "plotName": "{{measure}} over time. Left and right arrows move between points.",
+      "tableCaption": "Growth over time in numbers",
+      "periods": {
+        "day": "Day",
+        "week": "Week of",
+        "month": "Month"
+      },
+      "columns": {
+        "members": "Members",
+        "newMembers": "New members",
+        "works": "Works by members",
+        "newWorks": "New works",
+        "classics": "Classics",
+        "newClassics": "New classics",
+        "reads": "Chapter reads",
+        "active": "Active members",
+        "writers": "Writers who published"
+      },
+      "countriesHeading": "Members, by country"
     }
   },
   "classics": {
@@ -1300,7 +1365,7 @@
     "result": "Age check now",
     "asked": "Asked",
     "answerBy": "Answer by",
-    "attempts": "Checks with Yoti",
+    "attempts": "Checks with Didit",
     "noAttempts": "None recorded",
     "attempt": "{{when}}: {{line}} line, {{outcome}}, {{method}}",
     "outcomes": {

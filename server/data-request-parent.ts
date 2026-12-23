@@ -2,22 +2,24 @@
  * A data request's parent path, server side (bundle ADMIN-2, part c3; story S1-E11-09 criterion
  * 5 and "for a parent, a one-time link to the checked email address"; GDPR art. 8 and 12(6)).
  *
- * The addresses, both under /api/data-request-parent/, both with a staff member's own sign-in and
- * the body { requestId }:
+ * The addresses under /api/data-request-parent/. The first two need a staff member's own sign-in
+ * and the body { requestId }:
  * - POST ask: makes a random token (32 bytes), signs "data-request-ask|<request id>|<hash>" with
  *   PARENTAL_CONSENT_SECRET (the same secret as parental consent, with its own prefix) and calls
  *   admin_ask_data_request_parent(), which checks the staff member, stores only the hash and
  *   answers the address of the parent who agreed (S1-E2-03). Then emails that parent the link
  *   /data-request/parent#<token>: "did you or your child ask for this?";
  * - POST send: after staff sent the copy, signs a second token ("data-request-copy|…") for
- *   admin_send_data_request_parent_copy() and emails the parent the one-time link to the files.
+ *   admin_send_data_request_parent_copy() and emails the parent the one-time link to the files;
+ * - POST file: the parent, signed out, gets the address of one file with the link's own token
+ *   (STORAGE-1, ./data-request-parent/copy-file.ts).
  * The token sits after "#", so it never reaches a server log or a Referer header. Staff never see
  * it and can't store one of their own: the database refuses a hash our server didn't sign. The
  * parent's address comes only from the database, never from the request. No service key is used
  * (CLAUDE.md rule 2), and nothing about the people or the emails is logged (rule 12).
  * Who calls it: functions/api/data-request-parent/[[path]].ts on Cloudflare,
  * server/pages-functions-plugin.ts locally; src/features/data-requests/api/dataRequestParent.ts
- * calls both addresses.
+ * calls all three addresses.
  */
 import {
   parentLinkFailures,
@@ -31,6 +33,7 @@ import {
   type ParentEmailKind,
   type ParentEmailLanguage,
 } from './data-request-parent/emails';
+import { parentCopyFile } from './data-request-parent/copy-file';
 import { newConsentToken } from './parent-consent';
 import { consentDate } from './parent-consent/emails';
 import { bearerToken } from './picture-check';
@@ -219,6 +222,16 @@ async function makeParentLink(request: Request, options: ReadyOptions, step: Ste
 }
 
 /**
+ * The parent's own address: one file of the copy.
+ *
+ * @returns { address }, or { error } with its status
+ */
+async function answerCopyFile(request: Request, options: DataRequestParentOptions) {
+  const file = await parentCopyFile(request, options);
+  return 'failure' in file ? fail(file.failure) : json({ address: file.address }, 200);
+}
+
+/**
  * Answers every /api/data-request-parent/ address.
  *
  * @param request - the request
@@ -232,7 +245,8 @@ export async function handleDataRequestParent(
 ): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/^\/api\/data-request-parent\//, '');
   const call = `${request.method} ${path}`;
-  // Step 1: without the secret nothing can be signed.
+  // Step 1: the parent's own address needs no secret; without one no new link can be signed.
+  if (call === 'POST file') return answerCopyFile(request, options);
   if (!options.secret) return fail('unavailable');
   const ready = { ...options, secret: options.secret };
   // Step 2: the address.

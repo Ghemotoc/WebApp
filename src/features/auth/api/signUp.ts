@@ -32,6 +32,8 @@ export interface SignUpContext {
   locale: string;
   /** The signed country token from /api/signup-context, or null when unknown (S1-E2-10). */
   signupToken: string | null;
+  /** The signed province or state token (Canada and the US), or null when unknown (REGION-1). */
+  signupRegionToken: string | null;
   /** The signed scrambled IP token from /api/signup-context, or null (bundle ADMIN-2, part f2). */
   signupIpToken: string | null;
   /**
@@ -39,6 +41,8 @@ export interface SignUpContext {
    * may choose another, and the database reads their choice.
    */
   country: string | null;
+  /** The province or state of the connection in Canada and the US, or null (REGION-1). */
+  region: string | null;
   /** The age rules by country, so the form refuses and asks for the month as the database does. */
   ageRules: AgeRule[];
   /**
@@ -138,6 +142,9 @@ export function signUpData(answers: SignUpDataAnswers, context: SignUpContext) {
     // The country, signed by our Pages Function: the only country the trigger reads (S1-E2-10).
     // Nobody types a country any more (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1).
     signup_context: context.signupToken,
+    // The province or state, signed the same way: some have their own ages (REGION-1). Without it
+    // the trigger applies the strictest ages of Canada or the US.
+    signup_region: context.signupRegionToken,
     // The scrambled IP address, signed; the trigger keeps it 30 days to spot a returning banned
     // account for a moderator, never to block anyone (bundle ADMIN-2, part f2).
     signup_ip: context.signupIpToken,

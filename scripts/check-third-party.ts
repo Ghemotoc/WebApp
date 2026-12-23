@@ -59,7 +59,8 @@ const reviewedHosts: Record<string, string> = {
   // Music and video players (S1-E3-10; ADR 0008): loaded in an iframe only after the reader
   // presses play, never on page load. The source links are shown to moderators, never loaded.
   'www.youtube-nocookie.com': 'the YouTube player, privacy-enhanced; only after play (ADR 0008)',
-  'www.youtube.com': 'a writer’s clean source link for moderators; never loaded',
+  'www.youtube.com':
+    'a writer’s clean source link for moderators, and the official YouTube channel link; never loaded',
   'player.vimeo.com': 'the Vimeo player with do-not-track; only after play (ADR 0008)',
   'vimeo.com': 'a writer’s clean source link for moderators; never loaded',
   'www.loom.com': 'the Loom player; only after play (ADR 0008)',
@@ -79,6 +80,19 @@ const reviewedHosts: Record<string, string> = {
   'pagead2.googlesyndication.com':
     'the AdSense script; only when a network slot is in view (ADR 0014)',
   localhost: 'a placeholder base address inside React Router and the local Supabase in development',
+  // The official social profiles (src/config/socialProfiles.ts and footerSocialProfiles.ts,
+  // SOCIAL-FOOT-1 and SEO-SAMEAS-1): plain links people follow from the footer; nothing is
+  // loaded from them (no embeds, rule 7).
+  'www.tiktok.com': 'link to the official TikTok profile; never loaded',
+  'www.instagram.com': 'link to the official Instagram profile; never loaded',
+  'x.com': 'link to the official X profile; never loaded',
+  'www.threads.com': 'link to the official Threads profile; never loaded',
+  'bsky.app': 'link to the official Bluesky profile; never loaded',
+  'www.tumblr.com': 'link to the official Tumblr blog; never loaded',
+  'www.pinterest.com': 'link to the official Pinterest profile; never loaded',
+  'www.facebook.com': 'link to the official Facebook page; never loaded',
+  'www.linkedin.com': 'link to the official LinkedIn page; never loaded',
+  'eyou.social': 'link to the official eYou profile; never loaded',
 };
 
 /** Where the build writes its files. */

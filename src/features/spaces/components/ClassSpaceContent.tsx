@@ -42,6 +42,7 @@ import { NewClassInviteCode } from './NewClassInviteCode';
 import { SpaceBreadcrumb } from './SpaceBreadcrumb';
 import { SpaceHandoverOffer } from './SpaceHandoverOffer';
 import { SpaceWelcomeNote } from './SpaceWelcomeNote';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /**
  * Why the reader can't read the class yet, or nothing when they can.
@@ -211,6 +212,8 @@ function ClassWaiting({ space }: { space: Space }) {
  * @returns the columns, or the top of the page and why the reader waits
  */
 export function ClassSpaceContent({ space }: { space: Space }) {
+  // FOOTER-SEO-1: a class space's footer has its own summary; the address alone reads as a space.
+  useFooterPageValues({}, 'classSpace');
   if (!space.viewer.canRead) return <ClassWaiting space={space} />;
   return <ClassColumns space={space} />;
 }

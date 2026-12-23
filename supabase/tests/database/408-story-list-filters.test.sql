@@ -83,8 +83,9 @@ select is((public.browse_stories('updated', story_rating => '16_plus') ->> 'tota
 select pg_temp.sign_out();
 select throws_ok($$ select public.browse_stories('updated', story_length => 'medium') $$, '22023', null,
   'an unknown length is refused');
-select throws_ok($$ select public.story_matches_list_filters('00000000-0000-4000-9000-000000000001', 'all_ages', null, null) $$,
-  '42501', null, 'the filter helper isn''t callable from the app');
+-- SPEED-1: browse_stories() counts the chapters itself; its list of IDs stays internal.
+select throws_ok($$ select public.listed_story_ids('updated', null, null, null, null) $$,
+  '42501', null, 'the list behind the filters isn''t callable from the app');
 
 select * from finish();
 rollback;

@@ -9,7 +9,8 @@
  * side by side, the newest edit first in each (lib/planGroups.ts; my_story_plans() sorts them).
  * Every story has a plan, published or not; a card opens that story's plan on At a glance. New
  * story goes to the usual New story form, which comes back to the new story's plan (S1-E17-01).
- * A writer with no stories yet gets "Plan your first story". Only the writer sees any of it.
+ * A writer with no stories yet gets "Plan your first story". Only the writer sees any of it: a
+ * visitor goes to log in first and comes back here (FOOTER-SEO-1, SignInRedirect).
  * Who calls it: src/app/router.tsx. What it calls: useMyStories (titles, genres and covers),
  * useMyStoryPlans → my_story_plans() (the plans' own fields), PlanShelf and MakeSeriesDialog.
  */
@@ -20,9 +21,9 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
@@ -170,17 +171,13 @@ export function AtlasHomePage() {
   const { t } = useAtlasTranslation();
   const { isSignedIn, isKnown } = useMyStories();
   if (!isKnown) return <PagePlaceholder />;
+  // A visitor goes straight to log in and comes back here afterwards, as Start a story does
+  // (FOOTER-SEO-1; Robert, 19 Dec 2026, 14:54 UTC; SignInRedirect).
+  if (!isSignedIn) return <SignInRedirect />;
   return (
     <PageContainer className="tmc-rise flex flex-col gap-10 pt-10 pb-12">
       <title>{t('homeDocumentTitle')}</title>
-      {isSignedIn ? (
-        <WriterView />
-      ) : (
-        <>
-          <Eyebrow>{t('eyebrow')}</Eyebrow>
-          <p className="m-0 text-ink-muted">{t('signedOut')}</p>
-        </>
-      )}
+      <WriterView />
     </PageContainer>
   );
 }

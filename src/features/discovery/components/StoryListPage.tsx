@@ -49,16 +49,19 @@ import { useListTitle } from '../hooks/useListTitle';
 import { useSavedSearchRoute } from '../hooks/useSavedSearchPage';
 import { useStoryList } from '../hooks/useStoryList';
 import { listDefaultSort, listFromParams, requestFromAddress } from '../lib/listAddresses';
+import { cookbookListOf, isCookbookGenre, withCookbookChips } from '../lib/cookbookChips';
 import { hasOtherLists } from '../lib/otherLists';
 import { rememberedSort } from '../lib/sortMemory';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
+import { CookbookChipRow } from './CookbookChipRow';
 import { DiscoverShelf } from './DiscoverShelf';
 import { OtherLists } from './OtherLists';
 import { StoryGrid, type StoryGridAd } from './StoryGrid';
 import { PopularInNote } from './PopularInNote';
 import { StoryListFilters } from './StoryListFilters';
 import { StoryListHeader } from './StoryListHeader';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /** "There is no such list", with the way back to Discover. */
 function UnknownList() {
@@ -117,6 +120,7 @@ function withoutFilters(request: ListRequest): ListRequest {
     highestRating: null,
     storyLength: null,
     leftOutLabels: [],
+    cookbookChips: [],
   };
 }
 
@@ -305,6 +309,10 @@ function ListBody({
   return (
     <>
       {request.kind === 'category' && <GenreTop request={request} genreName={genreName} />}
+      {/* COOK-4e (board K06b): the cookbook chips, on the four cookery genre pages only. */}
+      {request.kind === 'popular' && isCookbookGenre(request.genreSlug) && (
+        <CookbookChipRow request={request} onChange={onChange} />
+      )}
       <StoryListFilters request={request} sortOrder={sortOrder} onChange={onChange} />
       <PopularInNote request={request} rankedCountry={list.popularIn} />
       {/* The classics list's wide banner sits high, above the stories (G7e). */}
@@ -379,12 +387,14 @@ function KnownListPage({
   // SEO-FIX-6 and MOODS-3: on a genre or mood page the path fixes it, whatever the query says.
   const fromAddress = requestFromAddress(kind, listKey, search);
   // SAVED-1: a saved search fixes its form, genre and mood the same way.
-  const addressRequest = withPinnedFilters(fromAddress, pinned);
+  // COOK-4e: the cookbook chips (?cook=), on the four cookery genre pages only.
+  const addressRequest = withCookbookChips(withPinnedFilters(fromAddress, pinned), search);
   const sortOrder = sortInUse(addressRequest);
   // MARKETS-2d: Popular starts on the reader's country; the list waits until that is known.
   const withCountry = useWithPopularIn({ ...addressRequest, sortOrder });
   const request = withCountry ?? { ...addressRequest, sortOrder };
-  const list = useStoryList(request, withCountry !== null);
+  // COOK-4e: with a chip on, the stories come from the cookbooks list, genre kept.
+  const list = useStoryList(cookbookListOf(request), withCountry !== null);
   const heading = usePinnedLabelTitle(useListTitle(request, list.stories), pinned);
   // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters, as
   // the server writes it; SEARCHWORDS-1 adds the form's words ("Poezie: poezii și versuri ·
@@ -394,6 +404,8 @@ function KnownListPage({
   // Step 2: a filter change rewrites the address in place (no new history entry per click),
   // or opens another genre's page (SEO-FIX-6).
   const changeRequest = useListChange(sortOrder, pinned);
+  // FOOTER-SEO-1: the footer's summary names the list (a list's row or a saved search's row).
+  useFooterPageValues({ listName: heading.title, searchName: heading.title });
   if (heading.isUnknown) return <UnknownList />;
   // Step 3: the following list and "Picked for you" (S1-E2-06) belong to a signed-in reader.
   const isPersonal = kind === 'following' || kind === 'picked';

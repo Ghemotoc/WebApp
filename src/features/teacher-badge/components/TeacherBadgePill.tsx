@@ -5,9 +5,10 @@
  * Who shows it: SentNote, TeacherBadgeSection and the writer profile's band (ProfileBand).
  * An information pill, never a control (DoD pill system).
  */
-import { useTranslation } from 'react-i18next';
 
 import { InfoPill } from '@/components/ui/InfoPill';
+
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
 
 /**
  * Renders the pill.
@@ -16,7 +17,7 @@ import { InfoPill } from '@/components/ui/InfoPill';
  * @returns the pill
  */
 export function TeacherBadgePill({ isPending }: { isPending: boolean }) {
-  const { t } = useTranslation('account');
-  if (isPending) return <InfoPill tone="gold">{t('teacherBadge.pending')}</InfoPill>;
-  return <InfoPill tone="sage">{t('teacherBadge.teacher')}</InfoPill>;
+  const { t } = useTeacherBadgeTranslation();
+  if (isPending) return <InfoPill tone="gold">{t('pending')}</InfoPill>;
+  return <InfoPill tone="sage">{t('teacher')}</InfoPill>;
 }

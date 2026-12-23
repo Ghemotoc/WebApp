@@ -7,7 +7,8 @@
  * - "New from writers you follow": what came out and when, the state in bold ("**New chapter
  *   22** · 5 hours ago", "**New poem** · 2 hours ago", "**New story** · Tuesday"), or
  *   "Completed" for a finished story;
- * - "Popular": the reads total, short ("18k reads"), when the list carries it.
+ * - "Popular": the reads total, short ("18k reads"), when the list carries it;
+ * - "Cookbooks and guides": "Cookbook" or "How-to" (COOK-4e, board K06).
  * Other rows (classics, genres, Because you read) have no line under the cover.
  * Who calls it: components/DiscoverShelf.tsx. What it calls: timeAgo (the comments' "2 hours ago").
  */
@@ -22,7 +23,7 @@ import type { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 type Translate = ReturnType<typeof useDiscoveryTranslation>['t'];
 
 /** Which lines a Read row's cards carry. */
-export type ReadCardLines = 'writer' | 'following' | 'reads';
+export type ReadCardLines = 'writer' | 'following' | 'reads' | 'cookbook';
 
 /** The two lines a card shows: a translator or nothing, and the row's own second line or nothing. */
 export interface CardLines {
@@ -102,6 +103,10 @@ export function readCardLines(
   if (kind === 'reads' && typeof story.reads === 'number') {
     const formatted = new Intl.NumberFormat(language, { notation: 'compact' }).format(story.reads);
     return { metaLine, secondLine: t('card.reads', { count: story.reads, formatted }) };
+  }
+  // COOK-4e: a book with a recipe is a cookbook; one with only how-tos is a how-to (board K06).
+  if (kind === 'cookbook' && (story.cookbookKind === 'recipes' || story.cookbookKind === 'steps')) {
+    return { metaLine, secondLine: t(`card.cookbookKind.${story.cookbookKind}`) };
   }
   return { metaLine };
 }

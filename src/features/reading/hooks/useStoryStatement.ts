@@ -8,6 +8,7 @@
  * words: the statement helps search engines, the page never depends on it.
  */
 import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
 import { useShowInFooter } from '@/app/shell/footerAboutContext';
 import { getSupabaseClient } from '@/lib/supabase';
@@ -21,8 +22,14 @@ import { fetchStoryStatement, type StoryStatement } from '../api/storyStatement'
  * @param isStoryShown - true only once the page has the story for this reader. A reader the
  *   story's rating keeps out (an under-16 on a 16+ story, rule 18) or a missing story gets the
  *   site's own words, so the footer never says what the page itself won't show
+ * @param chapterName - the chapter's heading in the reader, for the reader's closing line
+ *   (FOOTER-SEO-1); left out on the story page
  */
-export function useStoryStatement(storySlug: string, isStoryShown: boolean): void {
+export function useStoryStatement(
+  storySlug: string,
+  isStoryShown: boolean,
+  chapterName: string | null = null,
+): void {
   const statement = useQuery<StoryStatement | null>({
     queryKey: ['story-statement', storySlug],
     enabled: storySlug !== '' && isStoryShown,
@@ -32,6 +39,12 @@ export function useStoryStatement(storySlug: string, isStoryShown: boolean): voi
       return fetchStoryStatement(client, storySlug);
     },
   });
-  // Step 2: the footer shows the statement only while the story itself is on the page.
-  useShowInFooter(isStoryShown ? (statement.data ?? null) : null);
+  // Step 2: in the reader, the statement names the chapter. Kept as one object until the data or
+  // the chapter changes, so the footer isn't told again on every render.
+  const shown = useMemo(() => {
+    const data = statement.data ?? null;
+    return data === null || chapterName === null ? data : { ...data, chapterName };
+  }, [statement.data, chapterName]);
+  // Step 3: the footer shows the statement only while the story itself is on the page.
+  useShowInFooter(isStoryShown ? shown : null);
 }

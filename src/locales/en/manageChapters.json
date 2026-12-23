@@ -1,5 +1,6 @@
 {
-  "documentTitle": "Chapters",
+  "documentTitle": "{{title}} · Chapters",
+  "documentTitleLoading": "Chapters",
   "newChapter": "New chapter",
   "noChapters": "No chapters yet",
   "note": "Drag a row, or use Earlier and Later",
@@ -64,6 +65,7 @@
     "notActive": "Confirm the email and choose a username to change chapters.",
     "empty": "Write something first; empty chapters can’t be published.",
     "outOfDate": "Changed in another tab or device. The list is updated; try again.",
+    "adultNeeds18": "18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.",
     "failed": "That didn’t work. Try again."
   },
   "drag": {

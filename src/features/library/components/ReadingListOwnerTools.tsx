@@ -9,9 +9,8 @@
  * - Rename: opens the name field with Save under the row; the database's refusal (a name already
  *   used, HTML, too long) is said under the field.
  * - Who sees it: a drop-down in the shared style, "Only you" or "Anyone with the link"; it saves
- *   at once. The board leaves it out, because it draws the rule that bookshelves are private
- *   under 18 and public from 18 unless the member goes premium; that rule needs the member's age
- *   band and a premium plan, which aren't built, so the choice stays (docs/board-fixes.md).
+ *   at once. Only members of 18 and over have the choice: under 18 a bookshelf is private
+ *   (SHELF-18, 22 Dec 2026), and the database refuses the rest.
  * - Delete bookshelf asks once more (TwoStepDelete), then returns to the Library.
  * Removing a story is under each book (BookshelfBooks).
  * Who uses it: ReadingListPage. What it calls: useReadingListActions → update_reading_list() and
@@ -26,6 +25,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
+import { useMyAgeBand } from '@/features/account/hooks/useMyAgeBand';
 import { TwoStepDelete } from '@/features/atlas/components/TwoStepDelete';
 
 import {
@@ -137,6 +137,7 @@ export function ReadingListOwnerTools({ list }: { list: ReadingListDetails }) {
   const { t } = useLibraryTranslation();
   const navigate = useNavigate();
   const { deleteList } = useReadingListActions();
+  const isAdult = useMyAgeBand() === '18_plus';
   // The Library's "Rename shelf" links here with #rename, so the name field opens at once
   // (board C01, NEWLOOK-6).
   const { hash } = useLocation();
@@ -176,7 +177,7 @@ export function ReadingListOwnerTools({ list }: { list: ReadingListDetails }) {
         />
       </div>
       {isRenaming && <RenameForm list={list} />}
-      <AudienceChoice list={list} />
+      {isAdult && <AudienceChoice list={list} />}
     </div>
   );
 }

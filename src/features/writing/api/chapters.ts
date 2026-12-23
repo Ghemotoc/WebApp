@@ -79,8 +79,8 @@ export const NONFICTION_CATEGORY_SLUG = 'nonfiction_essays';
 
 /**
  * The layouts the editor's choice offers for a chapter: the three written layouts, plus Recipe
- * in a Non-fiction story while recipe_templates is on (Robert, 13 Dec 2026; set_chapter_layout()
- * refuses the same). How-to joins in COOK-3. A chapter already in a layout keeps it on offer, so
+ * and How-to (COOK-3a) in a Non-fiction story while recipe_templates is on (Robert, 13 Dec 2026;
+ * set_chapter_layout() refuses the same). A chapter already in a layout keeps it on offer, so
  * the choice always shows where it stands.
  *
  * @param options - the story's category, whether the flag is on and the chapter's layout
@@ -93,8 +93,9 @@ export function offeredLayouts(options: {
 }): ChapterLayout[] {
   const offered: ChapterLayout[] = [...writtenLayouts];
   const isNonfiction = options.categorySlug === NONFICTION_CATEGORY_SLUG;
-  if ((options.recipesOn && isNonfiction) || options.current === 'recipe') offered.push('recipe');
-  if (options.current === 'how_to') offered.push('how_to');
+  const isTemplateOn = options.recipesOn && isNonfiction;
+  if (isTemplateOn || options.current === 'recipe') offered.push('recipe');
+  if (isTemplateOn || options.current === 'how_to') offered.push('how_to');
   return offered;
 }
 
@@ -310,6 +311,10 @@ export async function setChapterLineNumbers(
   throw new Error(`Unexpected answer from set_chapter_line_numbers: ${JSON.stringify(data)}`);
 }
 
+/** What changing a chapter's own rating can answer; the last is ADULT-18a's age rule. */
+const chapterRatingOutcomes = ['ok', 'below_book', 'not_found', 'too_high_for_age'] as const;
+export type ChapterRatingOutcome = (typeof chapterRatingOutcomes)[number];
+
 /**
  * Gives a poem its own rating, the same as the book or higher (board D15, NEWLOOK-7b). Passing
  * the book's own rating means "Same as the book": the database then stores none, so the poem
@@ -318,20 +323,22 @@ export async function setChapterLineNumbers(
  * @param client - the shared Supabase client
  * @param code - the chapter's code
  * @param rating - the poem's rating
- * @returns 'ok', 'below_book' when it is lower than the book's, or 'not_found'
+ * @returns 'ok', 'below_book' when it is lower than the book's, 'not_found', or 'too_high_for_age'
+ *   when the writer's age doesn't allow it (ADULT-18a)
  * Errors: throws when the database can't be reached or answers something unexpected.
  */
 export async function setChapterRating(
   client: AppSupabaseClient,
   code: string,
   rating: StoryRating,
-): Promise<'ok' | 'below_book' | 'not_found'> {
+): Promise<ChapterRatingOutcome> {
   const { data, error } = await client.rpc('set_chapter_rating', {
     chapter_code: code,
     new_rating: rating,
   });
   if (error !== null) throw new Error(`Could not change the rating: ${error.message}`);
-  if (data === 'ok' || data === 'below_book' || data === 'not_found') return data;
+  const outcome = chapterRatingOutcomes.find((known) => known === data);
+  if (outcome !== undefined) return outcome;
   throw new Error(`Unexpected answer from set_chapter_rating: ${JSON.stringify(data)}`);
 }
 
@@ -454,7 +461,9 @@ export type ChapterActionOutcome =
   // A translated chapter can't go live before its original does (TRANSLATE-1).
   | 'original_not_published'
   // CALM-6: the last-chapter mark refused, a later chapter is already out or scheduled.
-  | 'not_last';
+  | 'not_last'
+  // An 18+ chapter by a writer under 18, in a story others can open (ADULT-18a).
+  | 'adult_needs_18';
 
 /** The publishing functions, each taking the chapter's code. */
 type ChapterAction =
@@ -470,6 +479,7 @@ const knownOutcomes: readonly string[] = [
   'bad_time',
   'original_not_published',
   'not_last',
+  'adult_needs_18',
 ];
 
 /**

@@ -49,18 +49,14 @@
     <string name="common__shell__footer__communityRules">Community rules</string>
     <string name="common__shell__footer__storeBadge__appStore">Download on the App Store</string>
     <string name="common__shell__footer__storeBadge__googlePlay">Get it on Google Play</string>
+    <!-- %1 = productName, %2 = network -->
+    <string name="common__shell__footer__socialLink">%1$s on %2$s (opens in a new tab)</string>
     <string name="common__shell__search">Search</string>
     <string name="common__shell__searchLabel">Search stories, writers and Together</string>
     <string name="common__shell__back">Back</string>
     <!-- %1 = productName -->
     <string name="common__shell__home">%1$s, Home</string>
     <string name="common__shell__accountTools">Chats, notifications and account</string>
-    <string name="common__shell__focus__signUp">Join</string>
-    <string name="common__shell__focus__logIn">Log in</string>
-    <string name="common__shell__focus__resetPassword">Reset password</string>
-    <string name="common__shell__focus__setUp">Set up the account</string>
-    <string name="common__shell__focus__finishAccount">Finish the account</string>
-    <string name="common__shell__focus__ageCheck">Age check</string>
     <string name="common__shell__focus__newStory">New story</string>
     <string name="common__shell__focus__editChapter">Edit chapter</string>
     <string name="common__shell__focus__character">Character</string>
@@ -96,8 +92,6 @@
     <!-- %1 = number -->
     <string name="common__nav__messagesManyUnread">Messages, %1$s chats with new messages</string>
     <string name="common__nav__inbox">Inbox</string>
-    <!-- %1 = number -->
-    <string name="common__nav__inboxManyUnread">Inbox, %1$s new</string>
     <string name="common__nav__logIn">Log in</string>
     <string name="common__nav__joinFree">Join free</string>
     <string name="common__nav__search">Search</string>
@@ -222,7 +216,7 @@
     <string name="common__pictures__beingChecked">Picture being checked</string>
     <string name="common__pictures__waitingForCheck">Waiting for a check</string>
     <string name="common__pictures__waitingForPerson">Waiting for a person</string>
-    <string name="common__pictures__uploading">Uploading and checking the picture…</string>
+    <string name="common__pictures__uploading">Uploading the picture…</string>
     <string name="common__pictures__passed">The picture passed the check.</string>
     <string name="common__pictures__held">A moderator checks this picture before others see it. We’ll let you know.</string>
     <string name="common__pictures__pending">Uploaded. Only you see it until the check is done.</string>

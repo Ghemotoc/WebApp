@@ -1,6 +1,6 @@
 {
   "title": "Inbox",
-  "documentTitle": "Inbox",
+  "documentTitle": "Inbox · {{productName}}",
   "signedOut": "Conectează-te ca să vezi Inbox-ul.",
   "logIn": "Conectează-te",
   "loadFailed": "Nu am putut încărca Inbox-ul. Încearcă din nou.",
@@ -112,7 +112,7 @@
     "byEmail": "Pe email",
     "off": "Oprit",
     "emailFor": "Email pentru {{label}}",
-    "everyOther": "Orele de liniște și celelalte emailuri:",
+    "everyOther": "Orele de liniște sunt în Setări › Mesaje. Celelalte emailuri:",
     "notificationsLink": "Setări › Notificări",
     "loadFailed": "Nu am putut încărca setările. Încearcă din nou.",
     "saveFailed": "Nu s-a putut salva. Încearcă din nou."

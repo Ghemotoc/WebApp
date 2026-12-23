@@ -87,5 +87,23 @@
       "nostalgic": "povești nostalgice, poezii despre amintiri și cărți despre maturizare"
     },
     "saved": "{{name}}, de citit gratuit pe {{productName}}: {{forms}}, capitol cu capitol."
+  },
+  "plainPages": {
+    "search": {
+      "title": "Caută gratuit povești, poezii și clasici",
+      "description": "Caută gratuit pe {{productName}} povești, poezii, clasici, scriitori și discuții. Scrie un titlu, un nume sau cuvinte simple."
+    },
+    "series": {
+      "title": "{{seriesTitle}}: o serie de {{author}}, gratuit online",
+      "titleShort": "{{seriesTitle}}: o serie de {{author}}",
+      "descriptionOne": "Citește {{seriesTitle}} de {{author}} gratuit online, fără descărcare. O carte deocamdată, de la primul capitol.",
+      "descriptionFew": "Citește {{seriesTitle}} de {{author}} în ordine, gratuit online, fără descărcare. {{bookCount}} cărți, fiecare de la primul capitol.",
+      "descriptionMany": "Citește {{seriesTitle}} de {{author}} în ordine, gratuit online, fără descărcare. {{bookCount}} de cărți, fiecare de la primul capitol."
+    },
+    "sampleAtlas": {
+      "title": "{{title}}: personaje, locuri și harta poveștii",
+      "titleShort": "{{title}} · Story Atlas",
+      "description": "Personajele, locurile și legăturile din {{title}} de {{author}}, în Story Atlas. Citește cartea întreagă gratuit online pe {{productName}}."
+    }
   }
 }

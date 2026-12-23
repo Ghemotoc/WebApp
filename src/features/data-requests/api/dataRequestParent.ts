@@ -9,8 +9,9 @@
  * - the parent, signed out: fetchParentLink(), answerParentCheck() and openParentCopy(), with the
  *   token from the link as the key (data_request_parent_link(), answer_data_request_parent() and
  *   open_data_request_parent_copy() in supabase/migrations/…_admin2_c3_data_request_parent.sql).
- *   The files then download with Download my data's ExportDownloadButton, which policy
- *   exports_select_parent_link allows within the link's hour.
+ *   Each file then downloads with Download my data's ExportDownloadButton, from the address
+ *   parentCopyFileAddress() gets with the link's token from POST /api/data-request-parent/file
+ *   (server/data-request-parent/copy-file.ts, STORAGE-1).
  * Who calls it: api/dataRequests.ts (staff actions) and hooks/useParentLink.ts (the parent's page).
  */
 import { z } from 'zod';
@@ -253,4 +254,26 @@ export async function openParentCopy(
       fileSize: file.file_size,
     })),
   };
+}
+
+/** The shape POST /api/data-request-parent/file answers. */
+const fileAddressSchema = z.object({ address: z.string().url() });
+
+/**
+ * A one-minute address for one file of the opened copy.
+ *
+ * @param token - the token from the link
+ * @param file - the file, from openParentCopy()
+ * @returns the address, which saves the file under its display name
+ * Errors: throws ParentLinkError when the link no longer opens it or the server can't be reached.
+ */
+export async function parentCopyFileAddress(token: string, file: ParentCopyFile): Promise<string> {
+  const response = await fetch('/api/data-request-parent/file', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token, fileName: file.fileName }),
+  }).catch(() => null);
+  const parsed = fileAddressSchema.safeParse(await response?.json().catch(() => null));
+  if (response?.ok !== true || !parsed.success) throw new ParentLinkError();
+  return `${parsed.data.address}&download=${encodeURIComponent(file.displayName)}`;
 }

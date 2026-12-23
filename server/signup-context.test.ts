@@ -6,6 +6,7 @@ import {
   handleSignupContext,
   hmacHex,
   makeSignupToken,
+  regionOfConnection,
 } from './signup-context';
 
 /** A request with Cloudflare's country header. */
@@ -46,7 +47,13 @@ describe('the token', () => {
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     const body = (await response.json()) as Record<string, unknown>;
     // The IP token (ADMIN-2f2) carries only scrambled values; without one it is null.
-    expect(Object.keys(body).sort()).toEqual(['country', 'ipToken', 'token']);
+    expect(Object.keys(body).sort()).toEqual([
+      'country',
+      'ipToken',
+      'region',
+      'regionToken',
+      'token',
+    ]);
     expect(body.ipToken).toBeNull();
     expect(body.country).toBe('RO');
     expect(String(body.token)).toMatch(/^v1\.RO\.\d+\.[0-9a-f]{64}$/);
@@ -57,10 +64,51 @@ describe('the token', () => {
     const unknown = (await (
       await handleSignupContext(requestFrom('XX'), { secret: 's', now })
     ).json()) as Record<string, unknown>;
-    expect(unknown).toEqual({ country: null, token: null, ipToken: null });
+    expect(unknown).toEqual({
+      country: null,
+      token: null,
+      region: null,
+      regionToken: null,
+      ipToken: null,
+    });
     const noSecret = (await (
       await handleSignupContext(requestFrom('RO'), { now })
     ).json()) as Record<string, unknown>;
-    expect(noSecret).toEqual({ country: 'RO', token: null, ipToken: null });
+    expect(noSecret).toEqual({
+      country: 'RO',
+      token: null,
+      region: null,
+      regionToken: null,
+      ipToken: null,
+    });
+  });
+});
+
+describe('the province or state (REGION-1)', () => {
+  it('is read in Canada and the US only, where some have their own age rules', () => {
+    expect(regionOfConnection('CA', 'qc')).toBe('QC');
+    expect(regionOfConnection('US', 'FL')).toBe('FL');
+    expect(regionOfConnection('SE', 'AB')).toBeNull();
+    expect(regionOfConnection(null, 'QC')).toBeNull();
+  });
+
+  it('is unknown when Cloudflare gives none or something that isn’t a code', () => {
+    expect(regionOfConnection('CA')).toBeNull();
+    expect(regionOfConnection('CA', null)).toBeNull();
+    expect(regionOfConnection('CA', 'Quebec')).toBeNull();
+  });
+
+  it('is signed in a token of its own, and the country token stays the same shape', async () => {
+    const response = await handleSignupContext(requestFrom('CA'), {
+      cloudflareRegionCode: 'QC',
+      secret: 'secret',
+      now: new Date(1_790_000_000_000),
+    });
+    const body = (await response.json()) as Record<string, unknown>;
+    expect(body.region).toBe('QC');
+    expect(body.regionToken).toBe(
+      `r1.CA.QC.1790000000.${await hmacHex('r1.CA.QC.1790000000', 'secret')}`,
+    );
+    expect(String(body.token)).toMatch(/^v1\.CA\.\d+\.[0-9a-f]{64}$/);
   });
 });

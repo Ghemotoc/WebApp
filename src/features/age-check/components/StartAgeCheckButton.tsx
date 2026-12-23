@@ -1,10 +1,10 @@
 /**
- * StartAgeCheckButton: starts a new age check and opens Yoti's page (story S1-E2-08, part 08a).
+ * StartAgeCheckButton: starts a new age check and opens Didit's page (story S1-E2-08, part 08a).
  *
- * Who shows it: AgeCheckPage ("Continue with Yoti") and AgeCheckReturnPage ("Try again", "Start
- * again", "Use an ID document").
+ * Who shows it: AgeCheckPage ("Continue with Didit") and AgeCheckReturnPage ("Try again", "Start
+ * again") and MatureGate ("Check age").
  * What it calls: api/ageCheck.ts → POST /api/age-check/start, then sends the browser to the page
- * the server answered (Yoti's hosted page, or the stand-in while there is no Yoti contract). A
+ * the server answered (Didit's hosted page, or the stand-in in local development). A
  * start that fails says why in plain words, in a notice under the button.
  */
 import { useMutation } from '@tanstack/react-query';

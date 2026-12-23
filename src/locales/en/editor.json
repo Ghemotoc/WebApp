@@ -1,5 +1,5 @@
 {
-  "documentTitle": "{{chapter}} · {{story}} · {{productName}}",
+  "documentTitle": "Editing {{chapter}} · {{story}}",
   "back": "Writer dashboard",
   "chapterNumber": "Chapter {{number}}",
   "newChapter": "New chapter",
@@ -9,6 +9,8 @@
     "published": "Published"
   },
   "titleLabel": "Chapter title",
+  "titlePromptRecipe": "Dish name",
+  "titlePromptHowTo": "Project name",
   "bodyLabel": "Chapter text",
   "bodyPlaceholder": "Start writing here…",
   "toolbar": {
@@ -99,8 +101,8 @@
       "notActive": "This account can’t publish yet.",
       "originalNotPublished": "Publish the original chapter first.",
       "notLast": "A later chapter is out or scheduled, so this can’t be the last.",
-      "failed": "Couldn’t do that. Try again.",
-      "recipeIncomplete": "Finish the recipe first: the list at its top says what’s missing."
+      "adultNeeds18": "18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.",
+      "failed": "Couldn’t do that. Try again."
     },
     "webReadingNote": "Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.",
     "lastSwitch": "This is the last chapter",
@@ -186,7 +188,7 @@
     "checkNote": "Any picture but a real person, never nude or sexual. Readers can report it.",
     "add": "Add the picture",
     "cancel": "Cancel",
-    "uploading": "Uploading and checking the picture…",
+    "uploading": "Uploading the picture…",
     "missingFile": "Choose a picture.",
     "missingAlt": "Write alt text for the picture."
   },
@@ -666,6 +668,61 @@
       "vegetarian": "Vegetarian",
       "vegan": "Vegan",
       "gluten_free": "Gluten free"
+    }
+  },
+  "howTo": {
+    "label": "How-to",
+    "facts": "Difficulty and time",
+    "difficulty": "Difficulty",
+    "pickDifficulty": "Pick one",
+    "levels": {
+      "easy": "Easy",
+      "some_practice": "Some practice",
+      "advanced": "Hard"
+    },
+    "time": "Time",
+    "hoursField": "Hours",
+    "minutesField": "Minutes",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "hoursAndMinutes": "{{hours}} h {{minutes}} min",
+    "makes": "Makes",
+    "makesHint": "Optional: 4 legs, 45 cm.",
+    "materials": "Materials",
+    "addMaterial": "Add material",
+    "quantity": "Amount",
+    "quantityHint": "2, 1.5 or 1 1/2",
+    "unit": "Unit (optional)",
+    "unitHint": "sheet, m, roll",
+    "item": "Material",
+    "note": "Note (optional)",
+    "materialRow": "Material {{number}}",
+    "tools": "Tools",
+    "addTool": "Add tool",
+    "tool": "Tool {{number}}",
+    "safetyNotes": "Safety notes",
+    "safetyHint": "Optional: readers meet them before the steps.",
+    "safetyHintRequired": "Required for this guide: readers meet them before the steps.",
+    "steps": "Steps",
+    "step": "Step {{number}}",
+    "addStep": "Add step",
+    "check": "Check (optional)",
+    "checkHint": "How the reader knows the step is done.",
+    "checkLine": "Check: {{check}}",
+    "stepEmpty": "Step {{number}} is empty. Write it or remove it.",
+    "storyBehind": "The story behind it",
+    "storyBehindHint": "Optional: where the project comes from and why it matters.",
+    "thisGuide": "This guide",
+    "riskyWork": "Sharp or power tools, heat or chemicals",
+    "riskyWorkNote": "Safety notes become required, and readers see them before the steps.",
+    "fromText": "The paragraphs became steps. Check each one.",
+    "missingTitle": "Before publishing, fill in:",
+    "missing": {
+      "difficulty": "Difficulty",
+      "time": "Time",
+      "materials": "At least one material",
+      "steps": "At least one step",
+      "safety_notes": "Safety notes"
     }
   }
 }

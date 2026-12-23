@@ -8,9 +8,12 @@
  * 22:44 UTC: more of the words people search for; it replaces "[Title] is a [genre] [type]
  * published on [site] by [writer].").
  * Then the blurb,
- * then "[site] is a free website for writing and reading stories, poems, plays and non-fiction."
- * The same words fill the footer of the story page and the reader, the page's <title>, its
- * description, its Open Graph description and its JSON-LD, so every reader of the page, human or
+ * then the closing line for the page: the story page's, the reader's or a classic's
+ * (statementClosingLine; FOOTER-SEO-1, the SEO thread's words of 19 Dec 2026).
+ * A translated work names its translator after the writer: "by [writer], translated by
+ * [translator], on [site]" (FOOTER-SEO-1, part 3; Robert, 19 Dec 2026).
+ * The same words fill the footer of the story page and the reader, the page's description, its
+ * Open Graph description and its JSON-LD, so every reader of the page, human or
  * machine, gets one consistent statement. The type comes from the category (Fiction is a story,
  * Poetry a poem, Non-fiction a non-fiction book (the "essay" keys; Robert, 27 Nov 2026), Plays a play;
  * FORMS-1, 27 Nov 2026); the genre is the story's first genre (STORYLABELS-1), else its first
@@ -38,14 +41,18 @@ export interface StoryStatementWords {
   poemGenre: string;
   essayGenre: string;
   playGenre: string;
-  /** "{{site}} is a free website for writing and reading stories, poems, plays and non-fiction." */
+  /** The story page's closing line: "{{site}} is a free website to read and write stories online. …" (FOOTER-SEO-1). */
   site: string;
+  /** The reader's closing line: "Read {{chapter}} of {{title}} free online on {{site}}. …"; the site line where left out. */
+  siteReader?: string;
+  /** A classic's closing line, on its page and in the reader: "Read {{title}} by {{writer}} …"; the site line where left out. */
+  siteClassic?: string;
   /** "For mature readers", for 18+ only. */
   matureReaders: string;
-  /** The page title: "{{title}} by {{writer}}, {{genre}}, {{site}}". */
-  pageTitle: string;
-  /** The page title when there is no genre or category: "{{title}} by {{writer}}, {{site}}". */
-  pageTitlePlain: string;
+  /** The work's credit in page titles: "{{title}} by {{writer}}" (src/lib/workCredit.ts). */
+  credit: string;
+  /** "translated by {{translator}}", after the writer's name (FOOTER-SEO-1). */
+  translatedBy: string;
   /** The first step of the breadcrumb trail in structured data: "Read". */
   breadcrumbRead: string;
   /** The footer block's accessible name: "About this story". */
@@ -61,6 +68,8 @@ export interface StoryStatementFacts {
   genre: string | null;
   /** The pen name, or the username when there is none. */
   writerName: string;
+  /** The translator, when one is recorded (classics today); null or left out otherwise. */
+  translatorName?: string | null;
   /** The story's language, for the genre's lower case and the article. */
   languageCode: string;
   /** True for an 18+ story, which adds "For mature readers" (never the rating itself). */
@@ -172,7 +181,14 @@ export function statementSentence(
     .replaceAll('{{genre}}', genre ?? '')
     .replaceAll('{{site}}', siteName);
   // Step 4: a genre that already names the form is said once ("a lyric poem", SEO-PASS-1).
-  return piecesOf(tidyGenreTypeWords(filled), facts);
+  const pieces = piecesOf(tidyGenreTypeWords(filled), facts);
+  // Step 5: a translation names its translator right after the writer (FOOTER-SEO-1).
+  const translatorName = facts.translatorName ?? null;
+  if (translatorName === null) return pieces;
+  const translated = words.translatedBy.replace('{{translator}}', () => translatorName);
+  return pieces.flatMap((piece): StatementPiece[] =>
+    piece.kind === 'writer' ? [piece, { kind: 'text', text: `, ${translated}` }] : [piece],
+  );
 }
 
 /**
@@ -217,38 +233,39 @@ export function shortenForDescription(text: string, limit = DESCRIPTION_LENGTH):
   return `${words.replace(/[\s,.;:]+$/, '')}…`;
 }
 
-/**
- * The page's title: "[Title] by [writer], [genre], [site]"; without a genre the category's name
- * stands in, and with neither the middle part is left out.
- *
- * @param facts - what the story is
- * @param words - the words in the story's language
- * @param siteName - the product's name
- * @param categoryName - the category's name in the story's language, or null
- * @returns the title
- */
-export function statementPageTitle(
-  facts: StoryStatementFacts,
-  words: StoryStatementWords,
-  siteName: string,
-  categoryName: string | null,
-): string {
-  const kind = facts.genre ?? categoryName;
-  const template = kind === null ? words.pageTitlePlain : words.pageTitle;
-  return template
-    .replaceAll('{{title}}', facts.title)
-    .replaceAll('{{writer}}', facts.writerName)
-    .replaceAll('{{genre}}', kind ?? '')
-    .replaceAll('{{site}}', siteName);
+/** Where a closing line stands: a classic, a chapter in the reader, or a member's story page. */
+export interface ClosingLinePlace {
+  /** True for a classic (its author has no profile on the site). */
+  isClassic: boolean;
+  /** The chapter's heading ("Chapter 3") in the reader; null on the story page. */
+  chapterName: string | null;
 }
 
 /**
- * The closing line: "[site] is a free website for writing and reading stories, poems, plays and non-fiction."
+ * The footer's closing line for a story's page or the reader (FOOTER-SEO-1): a classic's line on
+ * a classic, the reader's line in the reader, else the story page's line. A line the words don't
+ * have falls back to the story page's line.
  *
- * @param words - the words in the story's language
+ * @param words - the words in the interface language
+ * @param facts - the story's title and the writer's name
+ * @param place - a classic or not, and the chapter in the reader
  * @param siteName - the product's name
  * @returns the line
  */
-export function statementSiteLine(words: StoryStatementWords, siteName: string): string {
-  return words.site.replaceAll('{{site}}', siteName);
+export function statementClosingLine(
+  words: StoryStatementWords,
+  facts: StoryStatementFacts,
+  place: ClosingLinePlace,
+  siteName: string,
+): string {
+  // Step 1: pick the line for this page.
+  let line = words.site;
+  if (place.isClassic && words.siteClassic !== undefined) line = words.siteClassic;
+  else if (place.chapterName !== null && words.siteReader !== undefined) line = words.siteReader;
+  // Step 2: put the story's words in their places.
+  return line
+    .replaceAll('{{chapter}}', place.chapterName ?? '')
+    .replaceAll('{{title}}', facts.title)
+    .replaceAll('{{writer}}', facts.writerName)
+    .replaceAll('{{site}}', siteName);
 }

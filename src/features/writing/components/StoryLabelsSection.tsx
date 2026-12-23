@@ -9,8 +9,9 @@
  * abuse or coercion" tick boxes and the content note, because a story with that theme must be
  * 16+ or 18+ and carry a note (17 Oct 2026, 10:36; CLAUDE.md rule 18); "Did you use AI?" as a
  * row with a drop-down. Rating and AI are required: on the new story form they start empty. A
- * writer under 16 sees only the All ages and 13+ segments (useRatingsIMayGive; Robert, 2 Nov
- * 2026).
+ * writer sees only the segments their age allows: All ages and 13+ under 16, and 18+ only from 18
+ * (useRatingsIMayGive; Robert, 2 Nov and 22 Dec 2026). A rating the story already has stays
+ * visible while it is chosen.
  * Who uses it: NewStoryPage and StorySettingsPage. The database checks the same rules again
  * (check_story_labels(); architecture 1.1, principle 3). What it calls: SettingsRow,
  * CompactSegments, InfoTooltip, Select, LabelCheckbox, Textarea, RatingReasons.
@@ -26,6 +27,7 @@ import {
   MAXIMUM_CONTENT_NOTE_LENGTH,
   ratingMinimumAge,
   ratingsWithReasons,
+  storyRatings,
   type AiDisclosure,
   type StoryRating,
 } from '@/schemas/story';
@@ -121,7 +123,7 @@ function chooseRating(rating: StoryRating, answers: StoryAnswers, set: SetStoryA
  */
 function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answers' | 'errors'>) {
   const { t } = useTranslation('writing');
-  const { isLimited } = useRatingsIMayGive();
+  const { limit } = useRatingsIMayGive();
   if (errors.rating !== undefined) {
     return <span className="text-destructive">{t(errors.rating)}</span>;
   }
@@ -131,15 +133,21 @@ function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answe
   if (chosen !== null && chosen !== 'all_ages') {
     note = t('labels.ratingNoteHidden', { age: ratingMinimumAge[chosen] });
   }
-  // A writer under 16 sees only All ages and 13+ (Robert, 2 Nov 2026; bundle ADMIN-2, part e1).
-  return isLimited ? `${note} ${t('labels.ratingUnderSixteen')}` : note;
+  // A writer under 16 sees only All ages and 13+ (Robert, 2 Nov 2026; bundle ADMIN-2, part e1),
+  // and one under 18 no 18+ (Robert, 22 Dec 2026; ADULT-18a).
+  if (limit === null) return note;
+  return `${note} ${t(limit === 'under_16' ? 'labels.ratingUnderSixteen' : 'labels.ratingUnderEighteen')}`;
 }
 
 /** The rating row with its "i", and the reasons for 16+ and 18+. */
 function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
   const { t } = useTranslation('writing');
-  const { ratings } = useRatingsIMayGive();
+  const { ratings: allowedRatings } = useRatingsIMayGive();
   const chosen = answers.rating;
+  // The story's rating as it is stays in the row, or nothing would look chosen.
+  const ratings = storyRatings.filter(
+    (rating) => rating === chosen || allowedRatings.includes(rating),
+  );
   const note = useRatingNote({ answers, errors });
   // The "i" explains each rating the writer may pick, then the rule above every rating (16 Oct
   // 2026; Q17), as board D07's tooltip does.

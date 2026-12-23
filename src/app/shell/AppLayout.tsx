@@ -45,7 +45,8 @@
  * the signed-in person still waits for their place.
  * Narrow screens (bundle G4 SHELL; handoff "App header and tab bar"): from 1024 px every page has
  * the website TopBar. Below that, a page where a person types, edits or reads gets header A
- * (FocusHeader: Back and a title, no tab bar) and every other page gets header B (PhoneHeader)
+ * (FocusHeader: Back and a title, no tab bar), a getting-in page (Log in, Join, password reset)
+ * gets PhoneHeader with the logo alone and no tab bar, and every other page gets header B (PhoneHeader)
  * with the floating TabBar; shellScreens.ts lists which is which. Only one header is drawn at a
  * time (useIsNarrowScreen), so the page never holds two "Main" navigations.
  * Scroll (BUGS, 12 Dec 2026): PageScrollRestoration, in PageGates, opens each new page at its
@@ -69,7 +70,6 @@ import { VisitorBarLinks } from '@/features/auth/components/VisitorBarLinks';
 import { BrandTabIcon } from '@/features/branding/components/BrandTabIcon';
 import { LanguageMenu } from '@/features/language/components/LanguageMenu';
 import type { StoryStatement } from '@/features/reading/api/storyStatement';
-import { StoryFooterAbout } from '@/features/reading/components/StoryFooterAbout';
 import { useRememberReadSource } from '@/features/reading/hooks/useRememberReadSource';
 import { useTrackRoutePattern } from '@/features/errors/hooks/useTrackRoutePattern';
 import { useAccountLanguage } from '@/features/language/hooks/useAccountLanguage';
@@ -90,8 +90,9 @@ import { PageGates } from './PageGates';
 import { FocusHeader } from './FocusHeader';
 import { HeaderSearch } from './HeaderSearch';
 import { PageHeaderContext, type PageHeaderOwnership } from './pageHeaderContext';
-import { Footer } from './Footer';
 import { FooterAboutContext } from './footerAboutContext';
+import { FooterPageContext, type FooterPageValues } from './footerPageContext';
+import { PageFooter } from './PageFooter';
 import { PhoneHeader } from './PhoneHeader';
 import { TabBar } from './TabBar';
 import { TopBar } from './TopBar';
@@ -164,6 +165,8 @@ function useShellHeader(ownership: PageHeaderOwnership) {
       hasTabBar: false,
     };
   }
+  // Log in, Join and the like: the logo is the way home, and the card says where you are.
+  if (screen.kind === 'entry') return { header: <PhoneHeader isLogoOnly />, hasTabBar: false };
   return { header: <PhoneHeader />, hasTabBar: true };
 }
 
@@ -194,6 +197,8 @@ export function AppLayout() {
   const [headerOwnership, setHeaderOwnership] = useState<PageHeaderOwnership>('none');
   // The story statement a story's page puts in the footer, or null (CALM-9s).
   const [storyStatement, setStoryStatement] = useState<StoryStatement | null>(null);
+  // The words another page gives the footer's page summary, or null (FOOTER-SEO-1).
+  const [footerPageValues, setFooterPageValues] = useState<FooterPageValues | null>(null);
   // Header A, header B with the tab bar, or the website top bar (bundle G4 SHELL).
   const { header, hasTabBar } = useShellHeader(headerOwnership);
 
@@ -224,7 +229,9 @@ export function AppLayout() {
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           <PageHeaderContext.Provider value={setHeaderOwnership}>
             <FooterAboutContext.Provider value={setStoryStatement}>
-              <PageGates />
+              <FooterPageContext.Provider value={setFooterPageValues}>
+                <PageGates />
+              </FooterPageContext.Provider>
             </FooterAboutContext.Provider>
           </PageHeaderContext.Provider>
         </main>
@@ -232,13 +239,9 @@ export function AppLayout() {
         <PresenceHeartbeat />
         <ActiveMinutesCounter />
         <LazyJoinPromptHost />
-        {/* On a story's pages the footer starts with the story statement (CALM-9s). */}
-        <Footer
-          about={
-            storyStatement === null ? undefined : <StoryFooterAbout statement={storyStatement} />
-          }
-          endSlot={<LanguageMenu placement="footer" />}
-        />
+        {/* On a story's pages the footer starts with the story statement (CALM-9s); on the
+            others with the page's own summary (FOOTER-SEO-1). */}
+        <PageFooter storyStatement={storyStatement} pageValues={footerPageValues} />
         {/* The floating tab bar, on narrow browse pages only (handoff "App header and tab bar"). */}
         {hasTabBar && <TabBar />}
         {/* "Report a bug" on the right edge, for members while the trial runs (TRIAL-FEEDBACK). */}

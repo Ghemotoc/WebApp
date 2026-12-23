@@ -1,12 +1,12 @@
 /**
  * SearchFilterFields: the filters and the sort for the stories a search found (user story 1.8,
- * board A08-SearchResults): Sort by, Status, Language, Rating and Length as radio groups, then
- * Clear filters.
+ * board A08-SearchResults): Sort by, Mood (a drop-down, S1-E5-16), Status, Language, Rating and
+ * Length, then Clear filters.
  *
  * Each choice applies at once (board A08: "the filters apply at once"), by rewriting the address
  * in place.
  * Who uses it: SearchStoriesTab, in the left column from 1024 px and in a sheet below.
- * What it calls: FilterRadios, SearchLanguageFilter (only the languages stories are written in,
+ * What it calls: FilterRadios, SearchMoodFilter, SearchLanguageFilter (only the languages stories are written in,
  * S1-E3-01) and SearchRangeFilters; the parent applies the new request.
  */
 import { useTranslation } from 'react-i18next';
@@ -14,11 +14,12 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 
-import { filtersOn, searchSorts, sortInUse } from '../lib/searchFilters';
+import { filtersOn, searchSorts, sortInUse, withoutFilters } from '../lib/searchFilters';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
 import { FilterRadios } from './FilterRadios';
 import { SearchLanguageFilter } from './SearchLanguageFilter';
+import { SearchMoodFilter } from './SearchMoodFilter';
 import { SearchRangeFilters } from './SearchRangeFilters';
 
 /** What the fields need. */
@@ -31,7 +32,7 @@ export interface SearchFilterFieldsProps {
 const both = 'both';
 
 /**
- * Renders the five groups and Clear filters.
+ * Renders the six groups and Clear filters.
  *
  * @param props.request - the search list with its filters
  * @param props.onChange - applies a new set of filters
@@ -51,6 +52,7 @@ export function SearchFilterFields({ request, onChange }: SearchFilterFieldsProp
           onChange({ ...request, sortOrder });
         }}
       />
+      <SearchMoodFilter request={request} onChange={onChange} />
       <FilterRadios
         legend={t('filters.status')}
         choices={[
@@ -70,15 +72,7 @@ export function SearchFilterFields({ request, onChange }: SearchFilterFieldsProp
         <Button
           variant="text"
           className="self-center"
-          onClick={() =>
-            onChange({
-              ...request,
-              completion: null,
-              languageCode: null,
-              storyRating: null,
-              storyLength: null,
-            })
-          }
+          onClick={() => onChange(withoutFilters(request))}
         >
           {t('filters.clear')}
         </Button>

@@ -10,18 +10,20 @@
  *   Google Play badges beside it once their links are set (StoreBadges; Robert, 19:39 UTC); at the
  *   right the two small controls, Night (or Day) and Language (Robert, 19:41 UTC: the button says
  *   only Language; its menu names each language in itself);
- * - then one row of five: the words for search engines in a wider first column (the site's line,
- *   or on a story's pages the story statement, CALM-9s), beside Read, Write, the site's name and
- *   Legal (footerColumns in src/app/navigation.ts). Never a band of its own.
+ * - then one row of five: the words for search engines in a wider first column (the page's own
+ *   summary, FOOTER-SEO-1, or on a story's pages the story statement, CALM-9s; PageFooter picks
+ *   them; the site's short line when none is given), beside Read, Write, the site's name and
+ *   Legal (footerColumns in src/app/navigation.ts). Never a band of its own. Under the words, the
+ *   official social profiles (FooterSocialLinks; SOCIAL-FOOT-1, board J36).
  * From 1,200 px the band's sides are 64 px, as the top bar's; from 1,024 px 32 px with 24 px
  * between the columns (Rules › Narrow windows); under 1,024 px it keeps the earlier responsive
  * grid: the words across the top, then the columns two by two.
  * Decisions: no company line ("An app by …" was taken out everywhere, Robert, 27 Nov 2026); the
  * full Device / Light / Night choice stays in Settings › Appearance.
- * Who uses it: AppLayout. What it calls: useHomeAddress, StoreBadges, FooterLinkColumn,
+ * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, StoreBadges, FooterSocialLinks, FooterLinkColumn,
  * NightModeButton and the end slot AppLayout passes (LanguageMenu).
  */
-import type { ReactNode } from 'react';
+import { lazy, type ReactNode, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -31,6 +33,9 @@ import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 import { NightModeButton } from '@/features/theme/components/NightModeButton';
 
 import { StoreBadges } from './StoreBadges';
+
+/** The social row, loaded on its own so the first download stays inside its budget (SOCIAL-FOOT-1). */
+const FooterSocialLinks = lazy(() => import('./FooterSocialLinks'));
 
 /** What the footer needs. */
 export interface FooterProps {
@@ -120,6 +125,9 @@ export function Footer({ about, endSlot }: FooterProps) {
           {about ?? (
             <p className="m-0 max-w-[56ch] type-meta text-on-footer">{t('shell.footer.about')}</p>
           )}
+          <Suspense fallback={null}>
+            <FooterSocialLinks />
+          </Suspense>
         </div>
         {footerColumns.map((column) => (
           <FooterLinkColumn

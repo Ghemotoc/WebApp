@@ -26,6 +26,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 import { PublicPlanHero } from './PublicPlanHero';
 import { PublicPlanStoryCard } from './PublicPlanStoryCard';
 import { PublicPlanView } from './PublicPlanView';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /** The heading and the area, once the reader may see it. */
 function PublicPlanBody({
@@ -101,6 +102,8 @@ export function PublicPlanPage() {
   const { t } = useAtlasTranslation();
   const { storySlug = '', areaPath, itemId } = useParams();
   const { plan, loadFailed } = usePublicPlan(storySlug);
+  // FOOTER-SEO-1: the footer's summary names the story whose plan this is.
+  useFooterPageValues(plan ? { title: plan.storyTitle } : null);
   // Step 1: the area from the address, kept only when the writer turned it on.
   const area = shownArea(plan, areaFromPath(areaPath));
   // Step 2: the tab's title names the area and the story, or says there is nothing to see.

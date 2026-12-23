@@ -1,6 +1,5 @@
 {
   "storyPage": {
-    "documentTitle": "{{title}} · {{productName}}",
     "breadcrumb": "Where you are",
     "breadcrumbDiscover": "Read",
     "by": "by",
@@ -173,7 +172,6 @@
     "moreLikeThis": "More like this"
   },
   "reader": {
-    "documentTitle": "{{chapter}} · {{story}}",
     "next": "Next chapter",
     "kicker": "Chapter {{number}} of {{total}}",
     "kicker_poem": "Poem {{number}} of {{total}}",
@@ -294,33 +292,6 @@
     },
     "notInLanguageYet": "not in {{language}} yet"
   },
-  "teaser": {
-    "shared": "Shared with you · chapter {{number}} of {{total}}",
-    "sharedNumberOnly": "Shared with you · chapter {{number}}",
-    "sharedNamed": "Shared with you · {{kindInSentence}}",
-    "firstPart": "You’re reading the first part",
-    "moreChapters_one": "{{count}} more chapter",
-    "moreChapters_few": "{{count}} more chapters",
-    "moreChapters_other": "{{count}} more chapters",
-    "promptTitle": "Log in to read on",
-    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join free.",
-    "appsNote": "{{productName}} is on the web for now. Desktop and phone apps come later.",
-    "noPreviewTitle": "No preview for this story",
-    "noPreviewBody_16_plus": "Rated 16+. Visitors not logged in see the details, not the text.",
-    "noPreviewBody_18_plus": "Rated 18+. Visitors not logged in see the details, not the text.",
-    "noPreviewLogIn": "Log in to see if you can read it"
-  },
-  "linkPreview": {
-    "byWriter": "by {{name}}",
-    "matureReaders": "For mature readers",
-    "picture": "Picture: {{alt}}",
-    "quoted": "“{{passage}}”",
-    "shareStory": "{{genre}} by {{name}}. Read free on {{site}}.",
-    "shareStoryMature": "{{genre}} for mature readers by {{name}}. Read it on {{site}}.",
-    "shareChapter": "{{chapter}} of {{title}}, by {{name}}. Read it free on {{site}}.",
-    "shareClassic": "{{title}} by {{name}}. Read the whole classic free on {{site}}.",
-    "storyWord": "story"
-  },
   "likes": {
     "like": "Like this chapter",
     "likeWord": "Like",
@@ -373,13 +344,6 @@
     "body": "{{writer}} publishes this in the {{productName}} app only: more privacy, more control, chapters harder to copy.",
     "backToStory": "Back to the story"
   },
-  "adultQuestion": {
-    "title": "For mature readers",
-    "body": "{{writer}} wrote this for older readers. Confirm you’re 18 or over to read it. The answer stays in this browser.",
-    "confirm": "I’m 18 or over, show it",
-    "logIn": "Log in instead",
-    "backToStory": "Back to the story"
-  },
   "poem": {
     "stanza": "Stanza {{number}}",
     "layout": "a poem"
@@ -408,10 +372,12 @@
     "essayGenre": "Read for free {{title}}, {{article}} {{genre}} non-fiction book by {{writer}}, on {{site}}.",
     "play": "Read for free {{title}}, {{article}} play by {{writer}}, on {{site}}.",
     "playGenre": "Read for free {{title}}, {{article}} {{genre}} play by {{writer}}, on {{site}}.",
-    "site": "{{site}} is a free website for writing and reading stories, poems, plays and non-fiction.",
+    "site": "{{site}} is a free website to read and write stories online. Read the first chapter now, with no download, or add the story to the library to come back to it.",
+    "siteReader": "Read {{chapter}} of {{title}} free online on {{site}}. Change the text size or switch to night mode, comment on any paragraph and continue from the same spot next time.",
+    "siteClassic": "Read {{title}} by {{writer}} free online on {{site}}: the full text, with no download. Every classic is matched word for word to its source, named with its licence on the book's page.",
     "matureReaders": "For mature readers",
-    "pageTitle": "{{title}} by {{writer}}, {{genre}}, {{site}}",
-    "pageTitlePlain": "{{title}} by {{writer}}, {{site}}",
+    "credit": "{{title}} by {{writer}}",
+    "translatedBy": "translated by {{translator}}",
     "breadcrumbRead": "Read",
     "label": "About this story"
   },

@@ -49,7 +49,8 @@
       "storeBadge": {
         "appStore": "Descarcă din App Store",
         "googlePlay": "Descarcă de pe Google Play"
-      }
+      },
+      "socialLink": "{{productName}} pe {{network}} (se deschide într-o filă nouă)"
     },
     "search": "Caută",
     "searchLabel": "Caută povești, scriitori și în Împreună",
@@ -57,12 +58,6 @@
     "home": "{{productName}}, Acasă",
     "accountTools": "Conversații, notificări și cont",
     "focus": {
-      "signUp": "Înscrie-te",
-      "logIn": "Conectare",
-      "resetPassword": "Resetează parola",
-      "setUp": "Configurează contul",
-      "finishAccount": "Finalizează contul",
-      "ageCheck": "Verificarea vârstei",
       "newStory": "Poveste nouă",
       "editChapter": "Editează capitolul",
       "character": "Personaj",
@@ -107,7 +102,6 @@
     "inboxUnread_one": "Inbox, {{count}} nou",
     "inboxUnread_few": "Inbox, {{count}} noi",
     "inboxUnread_other": "Inbox, {{count}} de noi",
-    "inboxManyUnread": "Inbox, {{number}} noi",
     "logIn": "Conectează-te",
     "joinFree": "Înscrie-te gratuit",
     "search": "Caută",
@@ -237,7 +231,7 @@
     "beingChecked": "Imagine în verificare",
     "waitingForCheck": "Așteaptă verificarea",
     "waitingForPerson": "Așteaptă un om din echipă",
-    "uploading": "Încărcăm și verificăm imaginea…",
+    "uploading": "Încărcăm imaginea…",
     "passed": "Imaginea a trecut verificarea.",
     "held": "Un moderator verifică imaginea înainte s-o vadă alții. Te anunțăm.",
     "pending": "Încărcată. O vezi doar tu până la verificare.",

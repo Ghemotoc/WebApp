@@ -27,7 +27,9 @@ import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
 import type { ReaderChapter } from '../api/chapter';
 import { useStoryPage } from '../hooks/useStoryPage';
+import { useSharedLinkTranslation } from '../registerSharedLinkTranslations';
 
+import { ChapterDocumentTitle } from './ChapterDocumentTitle';
 import { CopyNotice } from './CopyNotice';
 import { ProtectedChapterText } from './ProtectedChapterText';
 import { LazyReadInSwitch } from './LazyReadInSwitch';
@@ -42,8 +44,9 @@ const fadeClass = '[mask-image:linear-gradient(to_bottom,black_calc(100%-200px),
 /** The chapter's heading and the teaser text. */
 function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
   const { t } = useTranslation('reading');
+  const { t: tSharedLink } = useSharedLinkTranslation();
   const metaParts = [t('reader.minutes', { count: chapter.minutesToRead })];
-  if (chapter.textContinues) metaParts.push(t('teaser.firstPart'));
+  if (chapter.textContinues) metaParts.push(tSharedLink('teaser.firstPart'));
   return (
     <article aria-labelledby="teaser-chapter-title" className="flex flex-col gap-2 lg:pr-20">
       <Eyebrow>{chapterHeading(t, chapter)}</Eyebrow>
@@ -82,13 +85,10 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
  * @returns the story card, the teaser, the prompt and the copy notice
  */
 export function TeaserPage({ chapter }: { chapter: ReaderChapter }) {
-  const { t } = useTranslation('reading');
   const { story } = useStoryPage(chapter.story.slug);
   return (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
-      <title>
-        {t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
-      </title>
+      <ChapterDocumentTitle chapter={chapter} />
       {story !== null && <TeaserStoryCard story={story} chapter={chapter} />}
       {/* TRANSLATE-1b: a visitor can change language too; nothing for a story in one language. */}
       {chapter.editions.length > 1 && (

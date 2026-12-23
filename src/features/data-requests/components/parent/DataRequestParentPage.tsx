@@ -148,6 +148,7 @@ function ParentBody({ state }: { state: LinkState }) {
         opened={state.opened}
         openFailed={state.openFailed}
         onOpen={state.open}
+        fileAddress={state.fileAddress}
       />
     </ParentCard>
   );

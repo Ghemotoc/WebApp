@@ -8,7 +8,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import { fetchParentLink, openParentCopy, postParentLink } from './dataRequestParent';
+import {
+  fetchParentLink,
+  openParentCopy,
+  parentCopyFileAddress,
+  postParentLink,
+} from './dataRequestParent';
 import { DataRequestError } from './dataRequests';
 
 /** A fake client whose functions answer the given data, signed in as staff. */
@@ -73,6 +78,28 @@ describe('openParentCopy', () => {
     await expect(openParentCopy(fakeClient({ outcome: 'used' }), 'token')).resolves.toEqual({
       outcome: 'used',
     });
+  });
+});
+
+describe('parentCopyFileAddress', () => {
+  const file = { fileName: 'r.zip', displayName: 'D-000012 copy.zip', fileSize: 42 };
+
+  it('asks our server with the link’s token and saves the file under its display name', async () => {
+    const fetchSpy = vi.fn(async () => Response.json({ address: 'http://db/file?token=t' }));
+    vi.stubGlobal('fetch', fetchSpy);
+    await expect(parentCopyFileAddress('token', file)).resolves.toBe(
+      'http://db/file?token=t&download=D-000012%20copy.zip',
+    );
+    expect(fetchSpy).toHaveBeenCalledWith('/api/data-request-parent/file', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: 'token', fileName: 'r.zip' }),
+    });
+  });
+
+  it('fails when the link no longer opens the file', async () => {
+    vi.stubGlobal('fetch', async () => Response.json({ error: 'not_found' }, { status: 404 }));
+    await expect(parentCopyFileAddress('token', file)).rejects.toThrow();
   });
 });
 

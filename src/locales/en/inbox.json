@@ -1,6 +1,6 @@
 {
   "title": "Inbox",
-  "documentTitle": "Inbox",
+  "documentTitle": "Inbox · {{productName}}",
   "signedOut": "Log in to see the Inbox.",
   "logIn": "Log in",
   "loadFailed": "Couldn’t load the Inbox. Try again.",
@@ -112,7 +112,7 @@
     "byEmail": "By email",
     "off": "Off",
     "emailFor": "Email for {{label}}",
-    "everyOther": "Quiet hours and every other email:",
+    "everyOther": "Quiet hours are in Settings › Messages. Every other email:",
     "notificationsLink": "Settings › Notifications",
     "loadFailed": "Couldn’t load settings. Try again.",
     "saveFailed": "That couldn't be saved. Try again."

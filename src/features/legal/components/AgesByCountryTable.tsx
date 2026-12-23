@@ -21,7 +21,13 @@ export function AgesByCountryTable({ rules }: { rules: AgeRule[] }) {
   const { t, i18n } = useTranslation('legal');
   const collator = new Intl.Collator(i18n.language);
   const rows = rules
-    .map((rule) => ({ rule, name: placeName(rule, i18n.language, t('country.defaultName')) }))
+    .map((rule) => ({
+      rule,
+      name: placeName(rule, i18n.language, {
+        anyOtherCountry: t('country.defaultName'),
+        unknownRegion: t('country.unknownRegion'),
+      }),
+    }))
     .sort((first, second) => collator.compare(first.name, second.name));
   return (
     <div

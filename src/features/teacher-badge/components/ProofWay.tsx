@@ -7,7 +7,6 @@
  * check teachers can open it, and it is deleted once they decide.
  */
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -16,6 +15,8 @@ import type { TeacherBadgeFailure } from '../api/teacherBadge';
 
 import { TeacherBadgePill } from './TeacherBadgePill';
 import { errorShownByHook } from '@/lib/errorShownByHook';
+
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
 
 /** What the way needs. */
 export interface ProofWayProps {
@@ -31,17 +32,13 @@ export interface ProofWayProps {
  * @returns the box
  */
 function WhatWeDoWithIt() {
-  const { t } = useTranslation('account');
+  const { t } = useTeacherBadgeTranslation();
   return (
     <div className="flex flex-col gap-2 rounded-field bg-tint p-4">
-      <strong className="type-body font-semibold text-ink">
-        {t('teacherBadge.proof.whatTitle')}
-      </strong>
-      <p className="m-0 type-body leading-relaxed text-ink-muted">
-        {t('teacherBadge.proof.whatText')}
-      </p>
+      <strong className="type-body font-semibold text-ink">{t('proof.whatTitle')}</strong>
+      <p className="m-0 type-body leading-relaxed text-ink-muted">{t('proof.whatText')}</p>
       <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-2 type-body leading-relaxed text-ink-muted">
-        {t('teacherBadge.proof.untilThen')} <TeacherBadgePill isPending />
+        {t('proof.untilThen')} <TeacherBadgePill isPending />
       </p>
     </div>
   );
@@ -53,7 +50,7 @@ function WhatWeDoWithIt() {
  * @returns the file field, the box and the button
  */
 export function ProofWay({ idPrefix, isSending, failure, onSend }: ProofWayProps) {
-  const { t } = useTranslation('account');
+  const { t } = useTeacherBadgeTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [isMissing, setIsMissing] = useState(false);
   const inputId = `${idPrefix}-teacher-proof`;
@@ -69,7 +66,7 @@ export function ProofWay({ idPrefix, isSending, failure, onSend }: ProofWayProps
     <div className="flex max-w-[680px] flex-col gap-4">
       <div className="flex flex-col gap-2">
         <label htmlFor={inputId} className="type-body font-semibold text-ink">
-          {t('teacherBadge.proof.label')}
+          {t('proof.label')}
         </label>
         <input
           id={inputId}
@@ -81,15 +78,13 @@ export function ProofWay({ idPrefix, isSending, failure, onSend }: ProofWayProps
           onChange={(event) => setFile(event.target.files?.[0] ?? null)}
         />
         <p id={`${inputId}-hint`} className="m-0 type-meta text-ink-muted">
-          {t('teacherBadge.proof.hint')}
+          {t('proof.hint')}
         </p>
       </div>
       <WhatWeDoWithIt />
-      {shownFailure !== null && (
-        <Notice tone="error">{t(`teacherBadge.failures.${shownFailure}`)}</Notice>
-      )}
+      {shownFailure !== null && <Notice tone="error">{t(`failures.${shownFailure}`)}</Notice>}
       <Button variant="secondary" className="self-start" disabled={isSending} onClick={send}>
-        {isSending ? t('teacherBadge.proof.sending') : t('teacherBadge.proof.send')}
+        {isSending ? t('proof.sending') : t('proof.send')}
       </Button>
     </div>
   );

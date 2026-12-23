@@ -41,7 +41,7 @@
     <string name="support__new__documentTitle">Ask for help</string>
     <string name="support__new__title">Ask for help</string>
     <string name="support__new__intro">Say what happened. No passwords or other people’s private details.</string>
-    <string name="support__new__safety">Call 112. To report something seen here, use Report on it.</string>
+    <string name="support__new__safety">Call the local emergency number (112 in the EU). To report something seen here, use Report on it.</string>
     <string name="support__new__category">What is it about?</string>
     <string name="support__new__subject">Subject</string>
     <string name="support__new__body">Message</string>

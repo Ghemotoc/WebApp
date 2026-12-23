@@ -49,18 +49,14 @@
     <string name="common__shell__footer__communityRules">Regulile comunității</string>
     <string name="common__shell__footer__storeBadge__appStore">Descarcă din App Store</string>
     <string name="common__shell__footer__storeBadge__googlePlay">Descarcă de pe Google Play</string>
+    <!-- %1 = productName, %2 = network -->
+    <string name="common__shell__footer__socialLink">%1$s pe %2$s (se deschide într-o filă nouă)</string>
     <string name="common__shell__search">Caută</string>
     <string name="common__shell__searchLabel">Caută povești, scriitori și în Împreună</string>
     <string name="common__shell__back">Înapoi</string>
     <!-- %1 = productName -->
     <string name="common__shell__home">%1$s, Acasă</string>
     <string name="common__shell__accountTools">Conversații, notificări și cont</string>
-    <string name="common__shell__focus__signUp">Înscrie-te</string>
-    <string name="common__shell__focus__logIn">Conectare</string>
-    <string name="common__shell__focus__resetPassword">Resetează parola</string>
-    <string name="common__shell__focus__setUp">Configurează contul</string>
-    <string name="common__shell__focus__finishAccount">Finalizează contul</string>
-    <string name="common__shell__focus__ageCheck">Verificarea vârstei</string>
     <string name="common__shell__focus__newStory">Poveste nouă</string>
     <string name="common__shell__focus__editChapter">Editează capitolul</string>
     <string name="common__shell__focus__character">Personaj</string>
@@ -96,8 +92,6 @@
     <!-- %1 = number -->
     <string name="common__nav__messagesManyUnread">Mesaje, %1$s conversații cu mesaje noi</string>
     <string name="common__nav__inbox">Inbox</string>
-    <!-- %1 = number -->
-    <string name="common__nav__inboxManyUnread">Inbox, %1$s noi</string>
     <string name="common__nav__logIn">Conectează-te</string>
     <string name="common__nav__joinFree">Înscrie-te gratuit</string>
     <string name="common__nav__search">Caută</string>
@@ -222,7 +216,7 @@
     <string name="common__pictures__beingChecked">Imagine în verificare</string>
     <string name="common__pictures__waitingForCheck">Așteaptă verificarea</string>
     <string name="common__pictures__waitingForPerson">Așteaptă un om din echipă</string>
-    <string name="common__pictures__uploading">Încărcăm și verificăm imaginea…</string>
+    <string name="common__pictures__uploading">Încărcăm imaginea…</string>
     <string name="common__pictures__passed">Imaginea a trecut verificarea.</string>
     <string name="common__pictures__held">Un moderator verifică imaginea înainte s-o vadă alții. Te anunțăm.</string>
     <string name="common__pictures__pending">Încărcată. O vezi doar tu până la verificare.</string>

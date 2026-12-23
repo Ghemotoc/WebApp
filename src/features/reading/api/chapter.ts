@@ -86,6 +86,9 @@ export function nextChapterFrom(row: NextChapterRow | null | undefined): NextCha
   };
 }
 
+/** What a visitor meets before a 16+ or 18+ chapter's text (visitor_adult_gate(), S1-E10-15). */
+export type AdultGateAsk = 'answer' | 'log_in' | 'check_log_in';
+
 /** One chapter as the reader shows it. */
 export interface ReaderChapter {
   story: {
@@ -100,6 +103,8 @@ export interface ReaderChapter {
      * drops the copy protection, since the text is free to copy (CLASSIC-COPY; Robert, 28 Nov 2026).
      */
     isClassic: boolean;
+    /** A translated classic's translator, for the full credit (FOOTER-SEO-1); null or missing otherwise. */
+    translatorName?: string | null;
     /**
      * HISTDOC-1 (board B25): a classic published as a historical document, for the gate, the
      * context note above chapter 1 and the side note on every chapter; null or missing otherwise.
@@ -152,10 +157,10 @@ export interface ReaderChapter {
    */
   appOnly: boolean;
   /**
-   * True for a visitor on an 18+ story who hasn't yet said they are 18 or over (CALM-9m): the
-   * body is empty and the reader asks the question instead (AdultQuestionNotice).
+   * What a visitor is asked before a 16+ or 18+ chapter's text opens (S1-E10-15; CALM-9m before
+   * it); while it isn't null the body is empty and AdultQuestionNotice shows. Null when nothing is.
    */
-  needsAdultAnswer: boolean;
+  adultGate: AdultGateAsk | null;
   /**
    * MATURE-1 (boards B23, B23b): what the frosted mature gate asks first, for an Adult work staff
    * flagged as mature content; while it isn't null the body is empty. Null when nothing is asked.
@@ -167,6 +172,12 @@ export interface ReaderChapter {
   layout: ChapterLayout;
   /** For a play, the story's characters in the writer's order (LAYOUTS-3); empty otherwise. */
   playCast: CastMember[];
+  /**
+   * A Recipe or How-to chapter's fields (COOK-1), unread: the recipe view reads them in its own
+   * lazy chunk (COOK-2b), so the reader's first download doesn't carry their schema. Missing for
+   * other layouts, for a teaser and behind a gate.
+   */
+  layoutFields?: unknown;
   /** True when a poem's lines are centred, indents left out (LAYOUTS-4). */
   isCentredPoem: boolean;
   /** True when the writer switched a poem's line numbers on for readers (board D15). */
@@ -200,7 +211,11 @@ interface ChapterRow {
     slug: string;
     title: string;
     language_code: string;
-    writer: { display_name: string; handle: string; classic_author?: unknown };
+    writer: {
+      display_name: string;
+      handle: string;
+      classic_author?: { translator_name?: string | null } | null;
+    };
     /** HISTDOC-1: missing from answers saved before it. */
     historical_document?: unknown;
   };
@@ -229,7 +244,8 @@ interface ChapterRow {
   text_continues: boolean;
   /** GAPS-15: missing from answers saved before the switch existed (prefetch caches). */
   app_only?: boolean;
-  /** CALM-9m: missing from answers saved before it. */
+  /** S1-E10-15: missing from answers saved before it, which carry only needs_adult_answer. */
+  adult_gate?: string | null;
   needs_adult_answer?: boolean;
   /** MATURE-1: missing from answers saved before it. */
   mature_gate?: string | null;
@@ -237,6 +253,8 @@ interface ChapterRow {
   /** LAYOUTS-3: missing from answers saved before it. */
   layout?: string;
   play_cast?: Json;
+  /** COOK-1: a recipe's or how-to's fields, only with the whole text. */
+  layout_fields?: unknown;
   poem_alignment?: string;
   /** NEWLOOK-7b (board D15): missing from answers saved before it. */
   show_line_numbers?: boolean;
@@ -306,13 +324,15 @@ function nextKindFrom(row: ChapterRow): Pick<ReaderChapter, 'nextKind' | 'nextKi
 
 /** The story part of an answer, in the app's shape. */
 function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
+  const classicAuthor = story.writer.classic_author;
   return {
     slug: story.slug,
     title: story.title,
     languageCode: story.language_code,
     writer: { displayName: story.writer.display_name, handle: story.writer.handle },
     // A classic's record is null for a member's story, and missing from older cached answers.
-    isClassic: story.writer.classic_author !== null && story.writer.classic_author !== undefined,
+    isClassic: classicAuthor !== null && classicAuthor !== undefined,
+    translatorName: classicAuthor?.translator_name ?? null,
     historicalDocument: story.historical_document ?? null,
   };
 }
@@ -347,7 +367,7 @@ function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
     isTeaser: false,
     textContinues: false,
     appOnly: false,
-    needsAdultAnswer: false,
+    adultGate: null,
     matureGate: null,
     isPoem: false,
     layout: 'prose',
@@ -395,6 +415,19 @@ export async function fetchChapter(
   if (error !== null) throw new Error(`Could not read the chapter: ${error.message}`);
   // Step 2: turn the answer into the reader's shape.
   return chapterFromAnswer(data, () => Promise.resolve(client));
+}
+
+/**
+ * Reads what a visitor is asked first, from today's answers and from older cached ones.
+ *
+ * @param row - get_chapter()'s answer
+ * @returns one of the three asks, or null when the text is there
+ */
+function adultGateOf(row: ChapterRow): AdultGateAsk | null {
+  const asked = row.adult_gate;
+  if (asked === 'answer' || asked === 'log_in' || asked === 'check_log_in') return asked;
+  // An answer saved before S1-E10-15 knows only the question.
+  return row.needs_adult_answer === true ? 'answer' : null;
 }
 
 /**
@@ -452,11 +485,12 @@ function chapterFactsFrom(
     needsSignIn: row.needs_sign_in,
     isTeaser: row.is_teaser,
     appOnly: row.app_only === true,
-    needsAdultAnswer: row.needs_adult_answer === true,
+    adultGate: adultGateOf(row),
     matureGate: matureGateOf(row.mature_gate),
     isPoem: row.is_poem === true,
     layout: chapterLayoutOf(row.layout),
     playCast: readStoredCast(row.play_cast),
+    layoutFields: row.layout_fields ?? null,
     isCentredPoem: row.poem_alignment === 'centre',
     hasLineNumbers: row.show_line_numbers === true,
     textContinues: row.text_continues,

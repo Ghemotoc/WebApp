@@ -231,8 +231,8 @@ test.describe('epic check: reading (S1-E4-QA)', () => {
       await test.step(`the notice at ${width} px`, async () => {
         const page = await visitorContext.newPage();
         await checkScreen(page, { address: firstChapter, width, theme: 'night', language: 'ro' });
-        // An 18+ chapter asks a visitor "I'm 18 or over" first and shows no chapter text until
-        // they answer (CALM-9m: 18+ stories stay findable, the answer stays in the browser).
+        // A member's 18+ chapter asks a visitor to log in or join and shows no chapter text
+        // (S1-E10-15; its story page stays findable, CALM-9m).
         await expect(page.getByRole('heading', { name: 'Pentru cititori maturi' })).toBeVisible();
         await expect(page.locator('.tmc-chapter-text p')).toHaveCount(0);
         await page.close();

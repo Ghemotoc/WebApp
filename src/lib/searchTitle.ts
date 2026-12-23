@@ -60,3 +60,16 @@ export function fitSearchTitle(
   const fits = withBrand.length <= searchTitleLength.longest;
   return fits || title.length < searchTitleLength.shortest ? withBrand : title;
 }
+
+/**
+ * The first title that fits in 60 characters; when none does, the last (shortest) one, because
+ * the work's own name is never cut (SEO doc: "keep the work's title and author and drop the
+ * product name first").
+ *
+ * @param choices - the titles from longest to shortest
+ * @returns the title to use
+ */
+export function firstTitleThatFits(choices: readonly string[]): string {
+  const fitting = choices.find((choice) => choice.length <= searchTitleLength.longest);
+  return fitting ?? choices.at(-1) ?? '';
+}

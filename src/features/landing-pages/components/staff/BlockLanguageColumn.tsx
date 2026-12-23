@@ -6,7 +6,8 @@
  * before publishing, so the counter and the server agree. Each input carries its language in
  * `lang`, so a screen reader reads the Romanian words in Romanian. A hero's product picture words
  * (showcase_*, LANDING-CTA) show only once a picture is picked, so the column stays short.
- * The Plans page's plan fields carry a hint with their line format (PLANS-1).
+ * The Plans page's plan fields carry a hint with their line format (PLANS-1), and so do the About
+ * us page's lists (ABOUT-3).
  * Who shows it: BlockCard, once for each language. What it calls: CountedField from the website
  * editors.
  */
@@ -36,6 +37,8 @@ const longestSingleLine = 80;
  */
 function isFieldShown(block: LandingBlock, field: string): boolean {
   if (!field.startsWith('showcase_')) return true;
+  // The About us cover wall (ABOUT-3) draws real covers, so it needs only its description.
+  if (block.showcase === 'cover_wall') return field === 'showcase_alt';
   return block.showcase !== undefined;
 }
 
@@ -43,7 +46,24 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
  * The line-by-line fields (Plans page, PLANS-1; noticeboard and facts lines, LANDING-FIX-1b): each gets a hint with its format and a taller
  * box, because one line is one card item, plan or row.
  */
-const lineFormatFields = new Set(['plans', 'columns', 'rows', 'forums', 'spaces', 'facts']);
+const lineFormatFields = new Set([
+  'plans',
+  'columns',
+  'rows',
+  'forums',
+  'spaces',
+  'facts',
+  // ABOUT-3 (About us, lib/aboutLines.ts): one item a line, its parts split by "|".
+  'values',
+  'meanings',
+  'fact_lines',
+  'numbers',
+  'sources',
+  'goals',
+  'stops',
+  'tiles',
+  'ways',
+]);
 
 /** What the column needs. */
 interface BlockLanguageColumnProps {

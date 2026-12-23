@@ -47,6 +47,7 @@ import { ThreadMembersOnlyNote } from './ThreadMembersOnlyNote';
 import { ThreadModeration } from './ThreadModeration';
 import { ThreadRulesStrip } from './ThreadRulesStrip';
 import { ThreadSidePanel } from './ThreadSidePanel';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /**
  * The permalink's post number from the address.
@@ -200,6 +201,10 @@ function ThreadContent({
   const { entries } = useForumIndex();
   const thread = read.thread;
   const firstNewPost = useFirstNewPost(thread);
+  // FOOTER-SEO-1: the footer's summary names the thread and its forum.
+  const forumName =
+    entries === null || !thread ? '' : (forumPath(entries, thread.forumSlug).at(-1)?.name ?? '');
+  useFooterPageValues(thread ? { threadTitle: thread.title, forumName } : null);
   if (thread === undefined || thread === null)
     return <PagePlaceholder shape="people" isInsidePage />;
   const path = entries === null ? [] : forumPath(entries, thread.forumSlug);
@@ -207,6 +212,8 @@ function ThreadContent({
     // Board F05 (NEWLOOK-9b): the heading and posts in the main column, the facts in the 400 px
     // side column from 1200 px.
     <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      {/* FOOTER-SEO-1: the tab names the thread, then its forum once the forums have loaded. */}
+      <title>{forumName === '' ? thread.title : `${thread.title} · ${forumName}`}</title>
       <div className="flex min-w-0 flex-col gap-6">
         <ThreadHeader thread={thread} path={path} firstNewPost={firstNewPost} />
         <ForumPostingHint forumSlug={thread.forumSlug} />

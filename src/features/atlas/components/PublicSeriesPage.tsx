@@ -28,6 +28,8 @@ import { PublicSeriesBook } from './PublicSeriesBook';
 import { PublicSeriesHero } from './PublicSeriesHero';
 import { SeriesAtGlance } from './SeriesAtGlance';
 import { SeriesInEveryBook } from './SeriesInEveryBook';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
+import { seriesPageHeadWords } from '@/lib/pageHeadWords';
 
 /** The three columns' widths, the story page's (kit `.srows`). */
 const columnGrid =
@@ -75,18 +77,37 @@ function SeriesBody({ page }: { page: PublicSeries }) {
 }
 
 /**
+ * The series page's <title>: the same words the server writes into the first HTML
+ * (server/series-head.ts, FOOTER-SEO-1), "<series> by <writer> · Read free online" when it fits.
+ *
+ * @param page - the series as public_series() gives it
+ * @param language - the interface language
+ * @returns the title
+ */
+function seriesTitleOf(page: PublicSeries, language: string): string {
+  const penName = page.writer.penName?.trim() ?? '';
+  return seriesPageHeadWords(language, {
+    seriesTitle: page.series.name,
+    author: penName !== '' ? penName : `@${page.writer.handle}`,
+    bookCount: page.books.length,
+  }).title;
+}
+
+/**
  * Renders the page.
  *
  * @returns the series page, a wait or a plain message
  */
 export function PublicSeriesPage() {
-  const { t } = useAtlasTranslation();
+  const { t, i18n } = useAtlasTranslation();
   const { seriesSlug = '' } = useParams();
   const { page, loadFailed } = usePublicSeries(seriesSlug);
+  // FOOTER-SEO-1: the footer's summary names the series.
+  useFooterPageValues(page ? { seriesTitle: page.series.name } : null);
   if (page !== undefined && page !== null) {
     return (
       <div className="tmc-rise">
-        <title>{page.series.name}</title>
+        <title>{seriesTitleOf(page, i18n.language)}</title>
         <SeriesBody page={page} />
       </div>
     );

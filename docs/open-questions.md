@@ -11,12 +11,12 @@ Grouped by when the answer is needed. "Blocks" lists the stories that can't be f
 | # | Question | Answer, or my recommendation | Status | Blocks |
 | --- | --- | --- | --- | --- |
 | 1 | **March scope.** Which lever do you pull? | We try our best without a programmer. The March slice is re-cut to an MVP of 63 stories, about 540 hours, invited adults only (section 1.13; S1-E1-06 dropped and five Must stories added on 17 Oct 2026; epic check stories added 17 Oct 2026, 12:36; minors' gate and data rights moved after March 17 Oct 2026, 12:44; website CMS and interface text added 17 Oct 2026, 19:14 to 19:19). March 2027 is a target, not a deadline: the scope stays and the date moves if the work needs it (decided 17 Oct 2026, 19:22) | Decided 16 Oct 2026, Q32 | Section 1.13 |
-| 2 | **Domain and trademark** | ghemotoc.com and @ghemotoc are free. Still to do: the trademark search (OSIM, EUIPO) before filing | Decided 16 Oct 2026, Q33 (availability); trademark search OPEN | S1-E1-01, S1-E14-02, S1-E16 |
+| 2 | **Domain and trademark** | ghemotoc.com and @ghemotoc are free; the social handle became @writeonghemotoc (Robert, 19 Dec 2026, BRAND-HANDLE-1). Still to do: the trademark search (OSIM, EUIPO) before filing | Decided 16 Oct 2026, Q33 (availability); trademark search OPEN | S1-E1-01, S1-E14-02, S1-E16 |
 | 3 | **Company accounts** before the company exists | Open them in Robert's name with a written plan to transfer them; the plan is in section 1.11 | Decided 16 Oct 2026, Q34 | S1-E1-01, S1-E16-04 |
 | 4 | **Minimum age** | 13 | Decided 15 Oct 2026 | S1-E2-02 |
-| 4a | **Yoti cost and contract** | Published "Age only" GBP 0.15 (about EUR 0.18) per check, GBP 15 monthly minimum, GBP 250 (about EUR 295) set-up; ask for a written quote (Yoti and Didit emails are being drafted, Q62) | OPEN | S1-E2-08 |
-| 4b | **Buffer at the 13 gate** | No Yoti table at 13; the Australian trial says at least 2 to 3 years. Decide with the DPIA | OPEN | S1-E2-08 |
-| 4c | **DPIA for the Yoti check** | Needed before real users are checked | OPEN | S1-E2-08 |
+| 4a | **Age check cost and contract** | Didit runs the age check, live since 12 Dec 2026 in the UK, Australia and Brazil; it replaced Yoti (Robert, 2 and 9 Dec 2026) | Decided | S1-E2-08 |
+| 4b | **Buffer at the 13 gate** | Didit's estimate is compared with the date of birth, with a margin (DIDIT-1a, docs/adr/0010); a mismatch asks for proof of age | Decided | S1-E2-08 |
+| 4c | **DPIA for the age check** | Needed for the Didit check too | OPEN | S1-E2-08 |
 | 4d | **Desktop camera on macOS and Linux** | Moot for March: the MVP is web only | OPEN, after March | S1-E2-08 |
 | 5 | **GDPR legal basis** | Consent (my recommendation was contract) | Decided 16 Oct 2026, Q15; lawyer check (section 6) | S1-E2-01, S1-E2-03 |
 | 6 | **Adult to 16 or 17-year-old messages** | The teen chooses; off by default; under-16s and adults never. Whether teachers' posts in class threads count is still open | Decided 16 Oct 2026, Q13 (teen); class threads OPEN | S1-E9-03 |

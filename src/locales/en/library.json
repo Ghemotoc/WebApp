@@ -1,5 +1,5 @@
 {
-  "documentTitle": "Library",
+  "documentTitle": "Library · {{productName}}",
   "title": "Library",
   "signedOut": {
     "title": "Keep a library",
@@ -170,6 +170,7 @@
       "nameHtml": "Plain text only, no HTML.",
       "nameTaken": "Another bookshelf has that name. Choose another.",
       "tooManyStories": "Bookshelf full. Take a story off to make room.",
+      "publicNeeds18": "Bookshelves can be public from 18.",
       "notActive": "This account can’t make bookshelves public right now.",
       "saveFailed": "That didn’t save. Try again."
     },

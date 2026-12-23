@@ -94,6 +94,7 @@ const refusalKeys = {
   name_taken: 'nameTaken',
   too_many_stories: 'tooManyStories',
   not_active: 'notActive',
+  public_needs_18: 'publicNeeds18',
 } as const;
 
 /**

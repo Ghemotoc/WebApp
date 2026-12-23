@@ -8,57 +8,65 @@
  * 40 and 30 px), 32 px above the text (the board's 28 px, the nearest spacing step). The
  * place line adds " · the last chapter" after the chapter the writer marked as the last (B06),
  * " · a play" (B16) or " · a poem" (B17).
- * The boards draw no "by <pen name> · date · minutes" line: the bar holds the minutes and About
- * this story the writer. A second meta line comes back only when there is something to say that
- * the bar doesn't: a translated classic's "by Ion Creangă · Translated from Romanian by Ana Vlad"
- * (board B07, TRANSLATE-1b) and "edited <date>" on a chapter changed after it came out (S1-E3-03,
- * Q10). A classic leaves its dates out: they are when the text was loaded (AUDIT-4).
+ * Under the title a meta line gives the work's full credit (FOOTER-SEO-1, part 3; Robert, 19 Dec
+ * 2026: the title of the work, who wrote it and, for a translation, who translated it, wherever
+ * someone reads): "Letters by Ion Creangă, translated by Ana Vlad", or "Letters by Ion Creangă ·
+ * Translated from Romanian by Ana Vlad" when the reader can also open the original (board B07,
+ * TRANSLATE-1b). It ends with "edited <date>" on a chapter changed after it came out (S1-E3-03,
+ * Q10); a classic leaves its dates out, as they are when the text was loaded (AUDIT-4). The
+ * minutes stay in the bar.
  * A play adds the Characters box (PlayCastBox) under the header when the story has a cast.
  * Who uses it: ReadingPaper.
  */
 import type { TFunction } from 'i18next';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageNameIn } from '@/lib/language-names';
 import { formatLocalShortDate } from '@/lib/local-time';
+import { creditName } from '@/lib/workCredit';
 
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText, isStoryEnd } from '../lib/chapterPlace';
 import { useReaderUnit } from '../lib/readerUnit';
 
-import { PlayCastBox } from './PlayCastBox';
 import { languageAttributes } from '@/lib/text-direction';
 
+// A play's cast box loads only for a play (LAYOUTS-3), so prose chapters don't download it.
+const PlayCastBox = lazy(async () => {
+  const module = await import('./PlayCastBox');
+  return { default: module.PlayCastBox };
+});
+
 /**
- * The second meta line's parts: a translated classic's translator (board B07) and the day the
- * chapter was edited (Q10). Empty for most chapters, so the line doesn't show.
+ * What follows the title and the writer in the credit line: the translator (board B07) and the day
+ * the chapter was edited (Q10). Empty for most chapters.
  *
  * @param chapter - the open chapter
  * @param language - the interface language
  * @param t - the reading translations
- * @returns the parts, joined with " · " by the caller
+ * @returns the words, with their own separators
  */
-function metaParts(chapter: ReaderChapter, language: string, t: TFunction<'reading'>) {
-  const parts: string[] = [];
-  // TRANSLATE-1b: the translator of a classic, named with the language it was translated from.
+function afterTheWriter(chapter: ReaderChapter, language: string, t: TFunction<'reading'>) {
+  let words = '';
+  // TRANSLATE-1b: the translator of a classic, named with the language it was translated from when
+  // the original is here too; a translation on its own says who translated it.
   const facts = chapter.edition;
+  const translator = chapter.story.translatorName ?? null;
   if (facts !== null && !facts.isOriginal && facts.translatorName !== null) {
-    parts.push(
-      t('editions.translatedFromBy', {
-        language: languageNameIn(facts.originalLanguage, language),
-        name: facts.translatorName,
-      }),
-    );
+    const from = languageNameIn(facts.originalLanguage, language);
+    words = ` · ${t('editions.translatedFromBy', { language: from, name: facts.translatorName })}`;
+  } else if (translator !== null) {
+    words = `, ${t('storyFooter.translatedBy', { translator })}`;
   }
   // AUDIT-4: a classic's dates are when we loaded the text, so a classic shows no edit date.
   if (!chapter.story.isClassic && chapter.editedAt !== null) {
-    parts.push(
-      t('reader.edited', { date: formatLocalShortDate(new Date(chapter.editedAt), language) }),
-    );
+    const date = formatLocalShortDate(new Date(chapter.editedAt), language);
+    words += ` · ${t('reader.edited', { date })}`;
   }
-  return parts;
+  return words;
 }
 
 /**
@@ -80,8 +88,9 @@ function placeLineText(chapter: ReaderChapter, t: TFunction<'reading'>, unit: Ch
 }
 
 /**
- * The writer on a translated classic's line (board B07): a link to the profile, or plain text
- * for a classic's author, who has no account (S1-E5-06).
+ * The writer in the credit line: a link to the profile, or plain text for a classic's author, who
+ * has no account (S1-E5-06). Underlined, as a link inside a sentence must not rely on colour alone
+ * (WCAG 1.4.1).
  *
  * @param props.chapter - the open chapter
  * @returns the name
@@ -90,8 +99,8 @@ function BylineName({ chapter }: { chapter: ReaderChapter }) {
   const { writer, isClassic } = chapter.story;
   if (isClassic) return <span>{writer.displayName}</span>;
   return (
-    <Link to={`/u/${encodeURIComponent(writer.handle)}`} className="hit-target text-link">
-      {writer.displayName}
+    <Link to={`/u/${encodeURIComponent(writer.handle)}`} className="hit-target text-link underline">
+      {creditName(writer.displayName, writer.handle)}
     </Link>
   );
 }
@@ -103,9 +112,7 @@ function BylineName({ chapter }: { chapter: ReaderChapter }) {
  */
 export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
   const { t, i18n } = useTranslation('reading');
-  const parts = metaParts(chapter, i18n.language, t);
   const unit = useReaderUnit();
-  const hasTranslator = chapter.edition !== null && !chapter.edition.isOriginal;
   const isPlay = chapter.layout === 'play';
   return (
     <header className="flex flex-col gap-1 pb-8">
@@ -117,20 +124,18 @@ export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
       >
         {chapter.title === '' ? t('reader.untitled') : chapter.title}
       </h1>
-      {parts.length > 0 && (
-        <p className="m-0 mt-1 type-meta text-ink-muted">
-          {hasTranslator && (
-            <>
-              {t('reader.by')} <BylineName chapter={chapter} />
-              {' · '}
-            </>
-          )}
-          {parts.join(' · ')}
-        </p>
-      )}
+      <p className="m-0 mt-1 type-meta break-words text-ink-muted">
+        <cite {...languageAttributes(chapter.story.languageCode)} className="not-italic">
+          {chapter.story.title}
+        </cite>{' '}
+        {t('reader.by')} <BylineName chapter={chapter} />
+        {afterTheWriter(chapter, i18n.language, t)}
+      </p>
       {isPlay && chapter.playCast.length > 0 && (
         <div className="pt-6">
-          <PlayCastBox cast={chapter.playCast} language={chapter.story.languageCode} />
+          <Suspense fallback={null}>
+            <PlayCastBox cast={chapter.playCast} language={chapter.story.languageCode} />
+          </Suspense>
         </div>
       )}
     </header>

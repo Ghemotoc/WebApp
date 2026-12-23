@@ -1,6 +1,5 @@
 {
   "storyPage": {
-    "documentTitle": "{{title}} · {{productName}}",
     "breadcrumb": "Unde te afli",
     "breadcrumbDiscover": "Citește",
     "by": "de",
@@ -173,7 +172,6 @@
     "moreLikeThis": "Mai multe ca aceasta"
   },
   "reader": {
-    "documentTitle": "{{chapter}} · {{story}}",
     "next": "Capitolul următor",
     "kicker": "Capitolul {{number}} din {{total}}",
     "kicker_poem": "Poezia {{number}} din {{total}}",
@@ -294,33 +292,6 @@
     },
     "notInLanguageYet": "încă nu e în {{language}}"
   },
-  "teaser": {
-    "shared": "Trimis ție · capitolul {{number}} din {{total}}",
-    "sharedNumberOnly": "Trimis ție · capitolul {{number}}",
-    "sharedNamed": "Trimis ție · {{kindInSentence}}",
-    "firstPart": "Citești prima parte",
-    "moreChapters_one": "Încă un capitol",
-    "moreChapters_few": "Încă {{count}} capitole",
-    "moreChapters_other": "Încă {{count}} de capitole",
-    "promptTitle": "Conectează-te ca să citești mai departe",
-    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Intră în cont sau înscrie-te gratuit.",
-    "appsNote": "Deocamdată {{productName}} e pe web. Aplicațiile pentru calculator și telefon vin mai târziu.",
-    "noPreviewTitle": "Nicio previzualizare pentru această poveste",
-    "noPreviewBody_16_plus": "Clasificată 16+. Vizitatorii neconectați văd detaliile, nu textul.",
-    "noPreviewBody_18_plus": "Clasificată 18+. Vizitatorii neconectați văd detaliile, nu textul.",
-    "noPreviewLogIn": "Intră în cont să vezi dacă o poți citi"
-  },
-  "linkPreview": {
-    "byWriter": "de {{name}}",
-    "matureReaders": "Pentru cititori maturi",
-    "picture": "Imagine: {{alt}}",
-    "quoted": "„{{passage}}”",
-    "shareStory": "{{genre}} de {{name}}. Citește gratuit pe {{site}}.",
-    "shareStoryMature": "{{genre}} pentru cititori maturi, de {{name}}. Citește pe {{site}}.",
-    "shareChapter": "{{chapter}} din {{title}}, de {{name}}. Citește gratuit pe {{site}}.",
-    "shareClassic": "{{title}} de {{name}}. Citește clasicul întreg gratuit pe {{site}}.",
-    "storyWord": "poveste"
-  },
   "likes": {
     "like": "Apreciază capitolul",
     "likeWord": "Apreciază",
@@ -373,13 +344,6 @@
     "body": "{{writer}} o publică doar în aplicația {{productName}}: mai multă intimitate, mai mult control, capitole mai greu de copiat.",
     "backToStory": "Înapoi la poveste"
   },
-  "adultQuestion": {
-    "title": "Pentru cititori maturi",
-    "body": "{{writer}} a scris-o pentru cititori mai mari. Confirmă că ai cel puțin 18 ani ca s-o citești. Răspunsul rămâne în acest browser.",
-    "confirm": "Am 18 ani sau mai mult, arată-mi",
-    "logIn": "Intră în cont",
-    "backToStory": "Înapoi la poveste"
-  },
   "poem": {
     "stanza": "Strofa {{number}}",
     "layout": "o poezie"
@@ -408,10 +372,12 @@
     "essayGenre": "Citește gratuit {{title}}, o carte de non-ficțiune din genul {{genre}} de {{writer}}, pe {{site}}.",
     "play": "Citește gratuit {{title}}, o piesă de teatru de {{writer}}, pe {{site}}.",
     "playGenre": "Citește gratuit {{title}}, o piesă de teatru din genul {{genre}} de {{writer}}, pe {{site}}.",
-    "site": "{{site}} este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.",
+    "site": "{{site}} este un site gratuit unde citești și scrii povești online. Citește acum primul capitol, fără descărcare, sau adaugă povestea în bibliotecă ca să revii la ea.",
+    "siteReader": "Citește {{chapter}} din {{title}} gratuit online pe {{site}}. Schimbă mărimea textului sau trece pe modul de noapte, comentează orice paragraf și continuă data viitoare din același loc.",
+    "siteClassic": "Citește {{title}} de {{writer}} gratuit online pe {{site}}: textul complet, fără descărcare. Fiecare clasic este verificat cuvânt cu cuvânt după sursă, numită împreună cu licența pe pagina cărții.",
     "matureReaders": "Pentru cititori maturi",
-    "pageTitle": "{{title}} de {{writer}}, {{genre}}, {{site}}",
-    "pageTitlePlain": "{{title}} de {{writer}}, {{site}}",
+    "credit": "{{title}} de {{writer}}",
+    "translatedBy": "traducere de {{translator}}",
     "breadcrumbRead": "Citește",
     "label": "Despre această poveste"
   },

@@ -373,8 +373,8 @@
     <string name="writing__cardColour__label">Culoarea cardurilor cu citate și imagini</string>
     <string name="writing__cardColour__ourDefault">Culoarea obișnuită</string>
     <string name="writing__cardColour__hint">Cardurile noi ale cititorilor pornesc în această culoare. Fiecare cititor poate alege alta.</string>
-    <!-- %1 = productName -->
-    <string name="writing__settings__documentTitle">Setările poveștii · %1$s</string>
+    <!-- %1 = title -->
+    <string name="writing__settings__documentTitle">%1$s · Setări</string>
     <string name="writing__settings__heading">Setările poveștii</string>
     <string name="writing__settings__save">Salvează modificările</string>
     <string name="writing__settings__saving">Se salvează…</string>
@@ -439,6 +439,9 @@
     <!-- %1 = age -->
     <string name="writing__labels__ratingNoteHidden">Ascunsă de oricine are sub %1$s ani în căutare, Citește și pe profil. Cititorii văd întâi clasificarea.</string>
     <string name="writing__labels__ratingUnderSixteen">Scriitorii sub 16 ani pot alege Toate vârstele sau 13+.</string>
+    <string name="writing__labels__ratingUnderEighteen">Scriitorii sub 18 ani pot alege Toate vârstele, 13+ sau 16+.</string>
+    <string name="writing__labels__adultNeeds18">18+ este pentru scriitorii de la 18 ani. Ca să publici, schimbă ce o face 18+, apoi alege o clasificare mai mică sau păstrează povestea privată.</string>
+    <string name="writing__labels__adultClosed">Doar tu mai vezi povestea aceasta.</string>
     <string name="writing__labels__guide__all_ages__who">Pentru oricine, inclusiv copii: scrisă ca o carte pentru copii</string>
     <string name="writing__labels__guide__all_ages__what">Sentimente și prietenii, cel mult un prim sărut. Nimic înfricoșător arătat în detaliu, fără înjurături.</string>
     <string name="writing__labels__guide__13_plus__who">Pentru cititori de 13 ani și peste</string>

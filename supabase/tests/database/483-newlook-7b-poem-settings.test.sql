@@ -7,7 +7,8 @@
 --   refuses lower, and only the writer may change it;
 -- - a poem rated above its book is hidden from a reader younger than its rating
 --   (chapter_is_readable through readable_chapter), opens for a reader old enough and always for
---   its writer, even an under-18 writer who rated their poem Adult (Robert, 4 Dec 2026);
+--   its writer; a writer of 17 may rate a poem up to 16+, never 18+ (ADULT-18a; Robert, 22 Dec
+--   2026, replaces 4 Dec 2026; the whole rule is in test 590);
 -- - a visitor is asked the 18+ question first for an 18+ poem in a book rated lower;
 -- - visitors can't call either setter.
 -- No new table or policy: the two chapters columns are read through chapters_select_own and
@@ -16,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(17);
+select plan(18);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -63,13 +64,15 @@ select is((select own_rating::text from public.chapters where code = 'poem0001')
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
 select is(public.set_chapter_rating('poem0002', 'all_ages'), 'below_book',
   'a rating below the book''s is refused');
-select is(public.set_chapter_rating('poem0002', '18_plus'), 'ok',
-  'an under-18 writer may rate their own poem Adult');
+select is(public.set_chapter_rating('poem0002', '18_plus'), 'too_high_for_age',
+  'a 17-year-old writer can''t rate their own poem 18+');
+select is(public.set_chapter_rating('poem0002', '16_plus'), 'ok',
+  'but may rate it 16+');
 -- readable_chapter() is internal (no grant to members): it is called as the owner with the
 -- member's claims still set, so auth.uid() and age_band() answer for that member.
 reset role;
 select is((select count(*)::int from public.readable_chapter('scrisori-din-cutia-postala-seed03', 'poem0002')), 1,
-  'the writer still opens their own Adult poem');
+  'the writer still opens their own 16+ poem');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
 select is(public.set_chapter_rating('poem0001', '18_plus'), 'not_found',
   'nobody else can change a poem''s rating');
@@ -87,13 +90,13 @@ reset role;
 select is((select count(*)::int from public.readable_chapter('statia-meteo-seed01', 'poem0001')), 1,
   'an adult opens it');
 
--- A visitor answers the 18+ question first for an 18+ poem in an All ages book.
+-- A visitor needs an account for a member's 18+ poem in an All ages book (S1-E10-15).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 -- Asserted, not bare: a bare row reading "ok" is taken for a TAP line.
 select is(public.set_chapter_rating('poem0001', '18_plus'), 'ok', 'the writer rates the poem Adult');
 select pg_temp.sign_out();
-select is((public.get_chapter('statia-meteo-seed01', 'poem0001') ->> 'needs_adult_answer')::boolean, true,
-  'a visitor is asked whether they are 18 before an 18+ poem in a lower-rated book');
+select is(public.get_chapter('statia-meteo-seed01', 'poem0001') ->> 'adult_gate', 'log_in',
+  'a visitor is asked to log in before an 18+ poem in a lower-rated book (S1-E10-15)');
 
 /* ---------- 4. Visitors can't call the setters ---------- */
 

@@ -13,6 +13,8 @@
 -- - visitors get the approved picture's file and each Featured block's cards, only stories rated
 --   for the page's youngest age group, and a story hidden by moderation drops off at once.
 begin;
+-- Files are read as Storage reads one named file (STORAGE-1: the public read rules need it).
+set local storage.operation = 'storage.object.get_authenticated';
 
 create extension if not exists pgtap with schema extensions;
 

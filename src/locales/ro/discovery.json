@@ -59,7 +59,10 @@
     "popularLead": "Cele mai citite și apreciate în ultima vreme.",
     "risingLead": "De la scriitori care publică de curând.",
     "classicsLead": "Opere din domeniul public, gratuite pentru totdeauna.",
-    "sharedLead": "Cele mai trimise în ultimele 7 zile."
+    "sharedLead": "Cele mai trimise în ultimele 7 zile.",
+    "cookbooks": "Cărți de bucate și ghiduri",
+    "cookbooksEyebrow": "Rețete și ghiduri",
+    "cookbooksLead": "Cărți de bucate și ghiduri practice, câte o rețetă sau un proiect pe capitol."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} capitol",
@@ -79,7 +82,11 @@
     "newChapter": "Capitolul {{number}}, nou",
     "reads_one": "{{formatted}} citire",
     "reads_few": "{{formatted}} citiri",
-    "reads_other": "{{formatted}} de citiri"
+    "reads_other": "{{formatted}} de citiri",
+    "cookbookKind": {
+      "recipes": "Carte de bucate",
+      "steps": "Ghid"
+    }
   },
   "seeAll": {
     "eyebrow": "Vezi tot",
@@ -282,5 +289,18 @@
     "endMore": "Mai multe în",
     "endSearch": "Căutare",
     "endRest": "și pe pagina fiecărui gen."
+  },
+  "cookbooks": {
+    "books_one": "{{count}} carte",
+    "books_few": "{{count}} cărți",
+    "books_other": "{{count}} de cărți",
+    "doorsLabel": "Genuri de cărți de bucate",
+    "chipsLabel": "Arată doar",
+    "chips": {
+      "recipes": "Rețete",
+      "how_to": "Ghiduri",
+      "vegetarian": "Vegetarian",
+      "quick": "Sub 30 min"
+    }
   }
 }

@@ -459,7 +459,7 @@
     <string name="forums__beforePost__first">Comentează textul, nu persoana care l-a scris.</string>
     <string name="forums__beforePost__second">Păstrează pentru tine adresa de acasă, școala și numărul de telefon.</string>
     <string name="forums__beforePost__third">Fiecare mesaj are un buton de raportare.</string>
-    <string name="forums__header__newThread">Fir nou</string>
+    <string name="forums__header__newThread">Discuție nouă</string>
     <string name="forums__header__getIn">Intră în cont ca să postezi</string>
     <string name="forums__prompt__eyebrow">Tema săptămânii</string>
     <string name="forums__prompt__endsToday">se încheie azi</string>

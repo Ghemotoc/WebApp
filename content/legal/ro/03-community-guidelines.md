@@ -1,20 +1,20 @@
 # Regulile comunității
 
-**Versiunea 1.3, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
-- Scrie liber; poartă-te cu grijă cu oamenii.
+- Scrie liber și poartă-te cu grijă cu oamenii.
 - O poveste poate arăta orice are nevoie o poveste bună. Nu poate fi folosită ca să facă rău unor oameni reali.
 - Păstrează-i pe toți în siguranță, mai ales pe cei sub 18 ani.
 - Publică ce ai scris tu, clasifică cinstit și marchează fan fiction-ul, parodia și ajutorul de la IA.
-- Raportează ce e în neregulă; un om citește fiecare raportare.
+- Raportează ce e în neregulă. Un om citește fiecare raportare.
 
 ## De ce avem reguli
 
-ghemotoc este un loc în care poți scrie orice merită scris, inclusiv ce e întunecat, ciudat sau dureros, și în care ești citit de oameni cărora le pasă. Asta merge doar dacă toată lumea se simte destul de în siguranță ca să publice și să spună ce crede. Aceste reguli le protejează pe amândouă: multă libertate în poveștile tale și grijă în felul în care ne purtăm unii cu alții.
+ghemotoc este un loc în care să scrii, iar poveștile întunecate, ciudate și dureroase sunt și ele binevenite. Oamenii publică și spun ce cred doar când se simt în siguranță. De aceea, aceste reguli le dau poveștilor tale multă libertate și îți cer să te porți cu grijă cu ceilalți.
 
-Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profiluri, nume de utilizator, imagini și mesaje private, iar pentru tot ce e făcut cu IA la fel ca pentru tot ce ai făcut tu. Se aplică și conturilor echipei.
+Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profiluri, nume de utilizator, imagini și mesaje private. Se aplică la fel pentru ce ai făcut tu și pentru ce e făcut cu IA. Se aplică și conturilor echipei.
 
 ## 1. Ficțiunea e liberă, oamenii sunt reali
 
@@ -25,16 +25,17 @@ Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profilu
 
 **Text complet**
 
-Un personaj negativ poate fi plin de ură. Un narator poate face lucruri groaznice. O poezie poate rămâne în disperare. Asta e literatură și e binevenită aici când e clasificată și marcată cinstit.
+Personajele pot urî, iar naratorii pot face lucruri groaznice. O poezie poate vorbi despre disperare și poate să nu ofere nicio alinare. Toate acestea sunt binevenite aici când le clasifici și le marchezi cinstit.
 
-Și ideile politice de orice fel sunt binevenite. Le poți discuta, critica sau arăta într-o poveste, inclusiv prin personaje care cred în ele. Aceeași regulă e valabilă pentru toate părțile: nu permitem folosirea unei povești, a unei poezii sau a unei postări ca să răspândească ura sau să împingă oamenii spre ea.
+Și ideile politice de orice fel sunt binevenite. Le poți discuta, critica sau arăta într-o poveste, inclusiv prin personaje care cred în ele. Aceeași regulă e valabilă pentru toate părțile. Nu poți folosi o poveste, o poezie sau o postare ca să răspândești ura sau să împingi oamenii spre ea.
 
-Conținutului întunecat îi punem o singură întrebare: e acolo ca să spună o poveste sau ca să facă rău? Conținutul nu e permis, oricare i-ar fi clasificarea, când:
+Conținutului întunecat îi punem o singură întrebare. E acolo ca să spună o poveste sau ca să facă rău? Conținutul nu e permis, oricare i-ar fi clasificarea, când:
 
 - sexualizează pe cineva sub 18 ani, în orice fel (secțiunea 3);
-- dă instrucțiuni reale, care pot fi folosite, pentru un rău grav: fabricarea de arme sau explozibili, metode de sinucidere sau de autovătămare ori ascunderea unui abuz;
+- dă instrucțiuni reale, care pot fi folosite, pentru un rău grav. De exemplu, fabricarea de arme sau explozibili, metode de sinucidere sau de autovătămare ori ascunderea unui abuz;
 - laudă grupări teroriste sau extremiste violente ori atacuri reale sau recrutează pentru ele;
-- promovează extremismul de dragul extremismului, din orice parte, ori îndeamnă la ură, discriminare sau violență împotriva oamenilor pentru cine sunt, inclusiv la infracțiuni motivate de ură;
+- promovează extremismul de dragul extremismului, din orice parte;
+- îndeamnă la ură, discriminare sau violență împotriva oamenilor pentru cine sunt, inclusiv la infracțiuni motivate de ură;
 - atacă, amenință sau sexualizează o persoană reală ori îi dezvăluie informațiile private;
 - există doar ca să șocheze sau să degradeze, fără nicio poveste în jur.
 
@@ -53,7 +54,7 @@ Nu sunt permise:
 
 - bullying-ul, hărțuirea, insultele sau îndemnarea altora să se ia în grup de cineva;
 - amenințările de orice fel, inclusiv „glumele” care sună a amenințare;
-- ura: atacarea sau umilirea oamenilor din cauza rasei, etniei, naționalității, religiei, dizabilității, sexului, identității de gen, orientării sexuale, vârstei sau a oricărei trăsături asemănătoare;
+- ura, adică atacarea sau umilirea oamenilor din cauza rasei, etniei, naționalității, religiei, dizabilității, sexului, identității de gen, orientării sexuale, vârstei sau a oricărei trăsături asemănătoare;
 - urmărirea cuiva pe ghemotoc după ce te-a blocat sau folosirea altui cont ca să ajungi la el;
 - numele de utilizator, pseudonimele sau avatarurile care instigă la ură, sunt sexuale sau se dau drept echipa noastră ori drept ghemotoc.
 
@@ -67,24 +68,24 @@ Nu sunt permise:
 
 **Text complet**
 
-Pe ghemotoc sunt cititori și scriitori tineri, alături de adulți. Siguranța tinerilor vine pe primul loc. Acestea nu sunt permise niciodată și le raportăm autorităților acolo unde legea o cere:
+Pe ghemotoc sunt cititori și scriitori tineri, alături de adulți. Siguranța tinerilor vine pe primul loc. Nu permitem niciodată lucrurile de mai jos și le raportăm autorităților acolo unde legea o cere:
 
-- Conținutul sexual cu cineva sub 18 ani, real sau inventat, în cuvinte sau imagini. Poveștile pot vorbi despre abuz și constrângere și despre ce le fac acestea oamenilor. Personajele de 16 sau 17 ani pot avea relații, sentimente și săruturi, iar povestea poate spune că între ele s-a întâmplat ceva. Dar nicio poveste nu poate descrie explicit sau erotizat o activitate sexuală cu cineva sub 18 ani. O poveste despre abuz sau constrângere ori care spune că s-a întâmplat ceva sexual este clasificată Young Adult sau Adulți și are o notă despre conținut.
-- Grooming-ul: un adult care încearcă să construiască o relație privată cu cineva sub 18 ani, de exemplu cerându-i poze, date personale sau să păstreze secrete ori cerându-i să treacă pe altă aplicație.
+- Conținutul sexual cu cineva sub 18 ani, real sau inventat, în cuvinte sau imagini. Poveștile pot vorbi despre abuz și constrângere și despre ce le fac acestea oamenilor. Personajele de 16 sau 17 ani pot avea relații, sentimente și săruturi. Povestea poate spune că între ele s-a întâmplat ceva. Dar nicio poveste nu poate descrie explicit sau erotizat o activitate sexuală cu cineva sub 18 ani. Clasifică povestea Young Adult sau Adulți dacă e despre abuz sau constrângere ori dacă spune că s-a întâmplat ceva sexual. Adaugă și o notă despre conținut.
+- Grooming-ul: un adult care încearcă să construiască o relație privată cu cineva sub 18 ani. De exemplu, adultul îi cere poze, date personale sau să păstreze secrete ori îi cere să treacă pe altă aplicație.
 - Distribuirea imaginilor intime ale cuiva sau amenințarea că le distribui.
 - Amenințările reale că rănești pe cineva sau planurile de a o face.
 
-Imagini. Orice imagine e în regulă cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți și inclusiv desenele.
+Imagini. Poți încărca orice imagine care nu arată o persoană reală și nu e niciodată nudă sau sexuală. Asta se aplică și poveștilor pentru Adulți, și desenelor.
 
 Informațiile private. Nu împărți adresa, numărul de telefon, emailul, școala, numele real sau pozele cuiva fără permisiunea lui. Dacă ai sub 18 ani, ține-le pe ale tale departe de profil și de postările publice.
 
 Mesaje. Adulții nu pot trimite niciodată mesaje celor sub 16 ani. Dacă ai 16 sau 17 ani, mesajele de la adulți sunt oprite, în afară de cazul în care le pornești tu. Nimeni de pe ghemotoc nu poate vedea câți ani ai.
 
-Spații. Spațiile făcute de cei sub 16 ani sunt doar pentru cei sub 16 ani; spațiile făcute de cei de 16 ani sau peste sunt doar pentru cei de 16 ani sau peste. Spațiile de clasă sunt pe bază de invitație, cu profesorul și elevii împreună.
+Spații. Spațiile făcute de cei sub 16 ani sunt doar pentru cei sub 16 ani. Spațiile făcute de cei de 16 ani sau peste sunt doar pentru cei de 16 ani sau peste. Spațiile de clasă sunt pe bază de invitație, cu profesorul și elevii împreună.
 
 Autovătămarea și sinuciderea. Poveștile le pot explora cu grijă și cu clasificarea potrivită. Nimic nu le poate încuraja sau arăta cum se fac. Dacă cineva îți spune că e în pericol, raportează și te ajutăm. Dacă e urgent, sună la numărul local de urgență (112 în toată UE).
 
-Înșelătorii și bunuri ilegale. Nu încerca să obții bani, parole sau date personale de la oameni și nu vinde sau promova nimic ilegal, cum ar fi droguri sau arme.
+Înșelătorii și bunuri ilegale. Nu încerca să obții bani, parole sau date personale de la oameni. Nu vinde și nu promova nimic ilegal, cum ar fi droguri sau arme.
 
 ## 4. Textele tale, marcate cinstit
 
@@ -96,7 +97,7 @@ Autovătămarea și sinuciderea. Poveștile le pot explora cu grijă și cu clas
 
 **Text complet**
 
-Publică ce ai scris tu. Nu copia textele sau imaginile altora ca să le dai drept ale tale. Citatele scurte sunt în regulă dacă numești autorul și sursa. Dacă o poveste copiază o operă publicată, cititorii o pot raporta ca „Copiat dintr-o operă publicată”; dacă confirmăm, adăugăm o notă sau o ștergem.
+Publică ce ai scris tu. Nu copia textele sau imaginile altora ca să le dai drept ale tale. Citatele scurte sunt în regulă dacă numești autorul și sursa. Dacă o poveste copiază o operă publicată, cititorii o pot raporta ca „Copiat dintr-o operă publicată”. Dacă se confirmă, adăugăm o notă sau ștergem povestea.
 
 Fan fiction-ul și parodia sunt binevenite când sunt scrise de tine, nu sunt vândute și nu copiază pasaje lungi din original. Marchează-le și nu pretinde că sunt oficiale.
 
@@ -104,16 +105,24 @@ Ficțiunea despre persoane publice reale e permisă când e marcată clar ca fic
 
 IA. Spune dacă te-a ajutat IA: „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”.
 
-Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Putem ridica o clasificare prea mică și îți spunem de ce; nu o coborâm niciodată pe a ta.
+Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta.
 
 - **Pentru toți.** Cine o poate citi: oricine are vârsta de înscriere; potrivită pentru clasă. Poate include: violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.
-- **Young Adult.** Cine o poate citi: 16 ani și peste. Poate include: înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool, autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.
-- **Adulți.** Cine o poate citi: 18 ani și peste. Poate include: sex explicit între adulți, violență explicită, genul Erotica (care setează mereu Adulți).
-- **Niciodată, la nicio clasificare:** conținut sexual cu cineva sub 18 ani; instrucțiuni reale pentru a face rău; ură sau hărțuire față de oameni reali; imagini nude sau sexuale.
+- **Young Adult.** Cine o poate citi și publica: 16 ani și peste. Poate include: înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.
+- **Adulți.** Cine o poate citi și publica: 18 ani și peste. Poate include: sex explicit între adulți, violență explicită, genul Erotica (care setează mereu Adulți).
+- **Niciodată, la nicio clasificare:** conținut sexual cu cineva sub 18 ani, instrucțiuni reale pentru a face rău, ură sau hărțuire față de oameni reali, imagini nude sau sexuale.
 
 ## 5. Joacă cinstit
 
-Nu falsifica popularitatea și nu păcăli sistemul. Nu sunt permise: roboții sau conturile în plus; schimburile de citiri, aprecieri sau urmăriri; cumpărarea sau vânzarea de citiri, urmăritori sau conturi; spamul, mesajele în lanț sau urmăririle în masă; publicarea aceleiași povești de multe ori; etichetele care nu se potrivesc unei povești; și poveștile sau postările făcute doar ca să trimită oamenii pe alt site.
+Nu falsifica popularitatea și nu trișa. Nu permitem:
+
+- roboții sau conturile în plus;
+- schimburile de citiri, aprecieri sau urmăriri;
+- cumpărarea sau vânzarea de citiri, urmăritori sau conturi;
+- spamul, mesajele în lanț sau urmăririle în masă;
+- publicarea aceleiași povești de multe ori;
+- etichetele care nu se potrivesc unei povești;
+- poveștile sau postările făcute doar ca să trimită oamenii pe alt site.
 
 ## 6. Dacă vezi ceva în neregulă
 
@@ -124,13 +133,13 @@ Nu falsifica popularitatea și nu păcăli sistemul. Nu sunt permise: roboții s
 
 **Text complet**
 
-Fiecare poveste, capitol, comentariu, profil, spațiu, discuție, postare, imagine și mesaj are un buton Raportează. Nu ai cont? Folosește formularul public de raportare: primește orice fel de raportare, inclusiv despre drepturi de autor și siguranța unui copil. Confirmăm că am primit raportarea și îți spunem ce am decis.
+Fiecare poveste, capitol, comentariu, profil, spațiu, discuție, postare, imagine și mesaj are un buton Raportează. Nu ai cont? Folosește formularul public de raportare. Primește orice fel de raportare, inclusiv despre drepturi de autor și siguranța unui copil. Confirmăm că am primit raportarea și îți spunem ce am decis.
 
-Poți bloca pe oricine din profilul lui sau dintr-o conversație. Nu îți mai poate trimite mesaje, nu te poate menționa sau urmări și nu i se spune.
+Poți bloca pe oricine din profilul lui sau dintr-o conversație. Nu îți mai poate trimite mesaje, nu te poate menționa sau urmări. Nu îi spunem.
 
-Persoanei raportate nu i se spune niciodată cine a raportat-o. Raportările despre siguranța unui copil pot fi trimise fără să-ți dai numele.
+Nu îi spunem niciodată persoanei raportate cine a raportat-o. Poți trimite o raportare despre siguranța unui copil fără să-ți dai numele.
 
-Raportează, nu face dreptate pe cont propriu: nu numi, nu face de rușine și nu te lua în grup de cineva despre care crezi că a încălcat regulile. Raportează cinstit. Să raportezi aceeași persoană iar și iar fără motiv încalcă și asta regulile și putem opri o vreme raportările tale.
+Dacă crezi că cineva a încălcat regulile, raportează. Nu îl numi public, nu îl face de rușine și nu îi îndemna pe alții să se ia de el. Raportează cinstit. Să raportezi aceeași persoană iar și iar fără motiv încalcă și asta regulile. Atunci putem opri o vreme raportările tale.
 
 ## 7. Dacă încalci regulile
 
@@ -143,9 +152,23 @@ Raportează, nu face dreptate pe cont propriu: nu numi, nu face de rușine și n
 
 **Text complet**
 
-Închis pe loc. Conținutul sexual cu un copil, grooming-ul, conținutul terorist, amenințările reale, distribuirea imaginilor intime, o dată a nașterii falsă, ascunderea locului în care ești când te înscrii (de exemplu cu un VPN), ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții, folosirea contului sau a identității altcuiva și cumpărarea sau vânzarea de conturi închid contul imediat, fără avertisment. Putem anunța poliția.
+Închis pe loc. Acestea închid contul imediat, fără avertisment:
 
-Întâi avertismente. Pentru restul acestor reguli încercăm întâi să înțelegem ce s-a întâmplat. Cântărim cât de grav e, dacă s-a mai întâmplat, răul făcut și dacă pare intenționat. Dacă conținutul e în regulă, nu facem nimic. Altfel putem adăuga o etichetă sau o notă, ridica clasificarea, limita cine îl vede sau îl putem șterge, ori doar partea exactă care încalcă regulile. Fiecare încălcare e și un avertisment, care rămâne pe cont 12 luni:
+- conținutul sexual cu un copil sau grooming-ul;
+- conținutul terorist;
+- amenințările reale;
+- distribuirea imaginilor intime;
+- o dată a nașterii falsă;
+- ascunderea locului în care ești când te înscrii, de exemplu cu un VPN;
+- ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții;
+- folosirea contului sau a identității altcuiva;
+- cumpărarea sau vânzarea de conturi.
+
+Putem anunța poliția.
+
+Întâi avertismente. Pentru restul acestor reguli încercăm întâi să înțelegem ce s-a întâmplat. Ne uităm cât de grav e, dacă s-a mai întâmplat, ce rău a făcut și dacă pare intenționat. Dacă conținutul e în regulă, nu facem nimic.
+
+Dacă încalcă regulile, putem adăuga o etichetă sau o notă, putem ridica clasificarea sau putem limita cine îl vede. Îl putem și șterge, întreg sau doar partea exactă care încalcă regulile. Fiecare încălcare e și un avertisment, care rămâne pe cont 12 luni:
 
 1. Primul avertisment: îți explicăm ce să schimbi.
 1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
@@ -154,4 +177,4 @@ Raportează, nu face dreptate pe cont propriu: nu numi, nu face de rușine și n
 
 O încălcare gravă poate sări peste pași.
 
-Îți spunem mereu ce am făcut, de ce și dacă a fost implicat un instrument automat. Ne poți cere să ne uităm din nou în șase luni; unde se poate, decide alt moderator. Termenii (secțiunile 8 și 9) și Politica de notificare și acțiune au toate detaliile.
+Îți spunem mereu ce am făcut, de ce și dacă a fost implicat un instrument automat. Ne poți cere să ne uităm din nou în șase luni. Unde se poate, decide alt moderator. Secțiunile 8 și 9 din Termeni au toate detaliile.

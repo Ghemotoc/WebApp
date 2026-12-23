@@ -6,13 +6,14 @@
  * Who shows it: TeacherBadgeSection (Settings), above the form.
  * Nothing shows before the first request.
  */
-import { useTranslation } from 'react-i18next';
 
 import { formatLocalDate } from '@/lib/local-time';
 
 import type { MyTeacherCheck } from '../api/teacherBadge';
 
 import { TeacherBadgePill } from './TeacherBadgePill';
+
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
 
 /** One status line, with the pill that goes with it. */
 interface StatusLine {
@@ -26,30 +27,30 @@ interface StatusLine {
  * @returns the line, or null when there is nothing to say yet
  */
 function useStatusLine(teacherCheck: MyTeacherCheck): StatusLine | null {
-  const { t, i18n } = useTranslation('account');
+  const { t, i18n } = useTeacherBadgeTranslation();
   const date = (moment: string | null) =>
     moment === null ? '' : formatLocalDate(new Date(moment), i18n.language);
   const latest = teacherCheck.latest;
   if (teacherCheck.isTeacher) {
     return {
       pill: 'teacher',
-      text: t('teacherBadge.settings.have', { date: date(teacherCheck.badgeSince) }),
+      text: t('settings.have', { date: date(teacherCheck.badgeSince) }),
     };
   }
   if (latest === null) return null;
   if (latest.status === 'waiting_for_staff') {
-    return { pill: 'pending', text: t('teacherBadge.settings.waitingForStaff') };
+    return { pill: 'pending', text: t('settings.waitingForStaff') };
   }
   if (latest.status === 'link_sent') {
     const values = { domain: latest.schoolDomain ?? '', date: date(latest.linkExpiresAt) };
-    return { pill: 'pending', text: t('teacherBadge.settings.linkWaiting', values) };
+    return { pill: 'pending', text: t('settings.linkWaiting', values) };
   }
   if (latest.status === 'rejected') {
-    const rejected = t('teacherBadge.settings.rejected', { reason: latest.reason ?? '' });
-    return { pill: null, text: `${rejected} ${t('teacherBadge.settings.tryAgain')}` };
+    const rejected = t('settings.rejected', { reason: latest.reason ?? '' });
+    return { pill: null, text: `${rejected} ${t('settings.tryAgain')}` };
   }
   // Approved once, no badge now: staff removed it (criterion 8).
-  return { pill: null, text: t('teacherBadge.settings.removed') };
+  return { pill: null, text: t('settings.removed') };
 }
 
 /**

@@ -40,6 +40,8 @@ const slug = 'statia-meteo-seed01';
 const chapterAddress = `/s/${slug}/teasere1`;
 const writerId = '00000000-0000-4000-8000-000000000001';
 const teacherId = '00000000-0000-4000-8000-000000000007';
+/** The public-domain author this spec gives the story when it needs an Adult classic. */
+const classicAuthorId = 'e2e00000-0000-4000-8000-000000000602';
 
 /** A 648-word chapter: 300 words, 248 words, then 100 words of "ultimul" that the teaser leaves out. */
 const longChapter = `repeat('Bunica notează vremea. ', 100) || chr(10) || chr(10)
@@ -48,8 +50,9 @@ const longChapter = `repeat('Bunica notează vremea. ', 100) || chr(10) || chr(1
 /** Removes this spec's chapters and puts the seed story back as it was. */
 function cleanUp() {
   runSql(`delete from public.chapters where story_id = '${storyId}';`);
-  runSql(`update public.stories set rating = 'all_ages', first_published_at = null
-    where id = '${storyId}';`);
+  runSql(`update public.stories set rating = 'all_ages', first_published_at = null,
+    classic_author_id = null where id = '${storyId}';`);
+  runSql(`delete from public.classic_authors where id = '${classicAuthorId}';`);
 }
 
 /** Two published chapters, the first one long, on a story readers can find. */
@@ -68,6 +71,14 @@ function seedChapters() {
 /** Gives the story a rating that hides it from visitors. */
 function rateStory(rating: '16_plus' | '18_plus') {
   runSql(`update public.stories set rating = '${rating}' where id = '${storyId}';`);
+}
+
+/** Turns the seed story into an Adult classic: the only Adult work a visitor may read. */
+function makeAdultClassic() {
+  runSql(`insert into public.classic_authors (id, name, died_year)
+    values ('${classicAuthorId}', 'Maria Test', 1900) on conflict (id) do nothing;`);
+  runSql(`update public.stories set rating = '18_plus', classic_author_id = '${classicAuthorId}'
+    where id = '${storyId}';`);
 }
 
 /** Opens an address in English as a visitor who isn't logged in. */
@@ -146,7 +157,7 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
     expect(await page.content()).not.toContain('ultimul ultimul');
   });
 
-  test('18+: a visitor says they are 18 or over before the text shows (CALM-9m)', async ({
+  test('18+ by a member: the story page opens, and a chapter asks to log in or join (S1-E10-15)', async ({
     page,
   }) => {
     rateStory('18_plus');
@@ -154,16 +165,47 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
     await openAsVisitor(page, `/s/${slug}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Stația meteo' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'No preview for this story' })).toHaveCount(0);
-    // A chapter asks first and holds no text.
+    // A yes given earlier in this browser opens nothing: the work is for signed-in members
+    // (Robert, 22 Dec 2026, 23:46 UTC).
+    await page.evaluate(() => localStorage.setItem('visitor-said-adult', 'yes'));
     await page.goto(chapterAddress);
     await expect(page.getByRole('heading', { name: 'For mature readers' })).toBeVisible();
     await expect(page.locator('.tmc-chapter-text')).toHaveCount(0);
+    expect(await page.content()).not.toContain('Bunica notează vremea.');
     await expect(page.locator('main')).not.toContainText('18+');
-    // After the answer, the teaser shows as for any story, never the rest.
+    await expect(page.getByRole('button', { name: /18/ })).toHaveCount(0);
+    const next = `?next=${encodeURIComponent(chapterAddress)}`;
+    const notice = page.getByRole('region', { name: 'For mature readers' });
+    await expect(notice.getByRole('link', { name: 'Join free' })).toHaveAttribute(
+      'href',
+      `/sign-up${next}`,
+    );
+    await expect(notice.getByRole('link', { name: 'Log in' })).toHaveAttribute(
+      'href',
+      `/sign-in${next}`,
+    );
+  });
+
+  test('18+ classic: a no keeps the text closed, a yes opens it whole (S1-E10-15)', async ({
+    page,
+  }) => {
+    makeAdultClassic();
+    await openAsVisitor(page, chapterAddress);
+    await expect(page.getByRole('heading', { name: 'For mature readers' })).toBeVisible();
+    await expect(page.locator('.tmc-chapter-text')).toHaveCount(0);
+    expect(await page.content()).not.toContain('Bunica notează vremea.');
+    // No: the text stays closed and the way back is there.
+    await page.getByRole('button', { name: 'I’m under 18' }).click();
+    await expect(
+      page.getByText('This text is for older readers, so it stays closed.'),
+    ).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Back to the story' })).toBeVisible();
+    await expect(page.locator('.tmc-chapter-text')).toHaveCount(0);
+    // Asked again, yes: a classic opens whole, without an account.
+    await page.reload();
     await page.getByRole('button', { name: 'I’m 18 or over, show it' }).click();
-    await expect(page.getByRole('heading', { name: 'Log in to read on' })).toBeVisible();
     await expect(page.locator('.tmc-chapter-text')).toBeVisible();
-    expect(await page.content()).not.toContain('ultimul ultimul');
+    await expect(page.getByText('ultimul ultimul').first()).toBeVisible();
     // The answer stays in this browser: the page opened again doesn't ask.
     await page.reload();
     await expect(page.locator('.tmc-chapter-text')).toBeVisible();
@@ -254,16 +296,25 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
       });
       await page.close();
     }
-    // CALM-9m: the "For mature readers" question on an 18+ chapter, day and night.
-    rateStory('18_plus');
-    for (const width of screenWidths) {
-      for (const theme of ['light', 'night'] as const) {
-        const page = await context.newPage();
-        await test.step(`18+ question at ${width} px, ${theme}`, async () => {
-          await checkScreen(page, { address: chapterAddress, width, theme, language: 'en' });
-          await expect(page.getByRole('heading', { name: 'For mature readers' })).toBeVisible();
-        });
-        await page.close();
+    // The two notices before an 18+ chapter, day and night: log in or join before a member's work,
+    // the question before a classic (CALM-9m, S1-E10-15).
+    const notices = [
+      { name: 'a member’s 18+ work', prepare: () => rateStory('18_plus'), button: 'Join free' },
+      { name: 'an 18+ classic', prepare: makeAdultClassic, button: 'I’m under 18' },
+    ];
+    for (const notice of notices) {
+      notice.prepare();
+      for (const width of screenWidths) {
+        for (const theme of ['light', 'night'] as const) {
+          const page = await context.newPage();
+          await test.step(`${notice.name} at ${width} px, ${theme}`, async () => {
+            await checkScreen(page, { address: chapterAddress, width, theme, language: 'en' });
+            await expect(
+              page.locator('main').getByText(notice.button, { exact: true }),
+            ).toBeVisible();
+          });
+          await page.close();
+        }
       }
     }
     await context.close();
