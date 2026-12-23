@@ -653,3 +653,227 @@ begin
   return wanted_name || ': ' || array_to_string(done, ', ');
 end;
 $fixer$;
+
+-- A wrong copy found by its web address (MIXED-COPIES, 23 Dec 2026; content/classics/plan-2026-12/
+-- mixed-copies.csv): a live classic that is a whole second copy of another one but carries a
+-- different translator's credit. Title, author and translator can't tell the two apart, so a pack
+-- line names both by address:
+-- {"copy_by_address": {"step": "hide" | "unhide" | "delete", "remove": "<slug>", "keep": "<slug>",
+--   "wrong_translator": "<the credit the wrong copy carries>", "reason": "..."}}
+-- Every step first checks, and changes nothing unless all of these hold: the copy to remove exists
+-- under that address and is a classic; the copy to keep exists under its address, is another classic
+-- in the same language with every chapter live; both hold the same chapters with the same text, one
+-- by one (the copy to remove is compared by its last live text, which a hide keeps); the copy to
+-- remove still carries the wrong credit and the kept copy does not.
+-- "hide" takes the copy off the site and can be undone: its chapters go back to drafts, as the
+-- "withdraw" step does, and the audit row records the moment. "unhide" undoes exactly that hide:
+-- the chapters it stamped go live again with their dates unchanged (no new publish date, revision
+-- or notification). "delete" needs the hide first; it moves the readers to the kept copy (library
+-- shelf, follow, like, reading lists, reading place, chapter likes and comments, each chapter to
+-- the kept chapter with the same number; a reader who already has the kept copy keeps theirs), then
+-- deletes the copy the way Step 1c does. The old address is not redirected: the site has no story
+-- redirect, so the old link shows "not found" (a builder change, not a loader one).
+-- Safe to run twice: a second hide, unhide or delete answers that it is already done.
+-- The run's log shows only what psql writes to its error stream, so the wrapper below says every
+-- answer as a notice and stops the part on a refusal ("NOT ..."): the part is one transaction, so the
+-- other orders in it are undone too, and the run fails where everyone can see it.
+create or replace function pg_temp.copy_by_address_answer(order_given jsonb) returns text
+language plpgsql as $bycopy$
+declare
+  owner_id uuid;
+  classics_id uuid := public.classics_account_id();
+  step text := order_given ->> 'step';
+  remove_slug text := order_given ->> 'remove';
+  keep_slug text := order_given ->> 'keep';
+  wrong_name text := order_given ->> 'wrong_translator';
+  removed_story public.stories;
+  kept_story public.stories;
+  removed_credit text;
+  kept_credit text;
+  hidden_at timestamptz;
+  changed integer := 0;
+  moved jsonb := '{}'::jsonb;
+  counted integer;
+begin
+  -- Step 1: the order is whole, and the owner account stands in as the staff member.
+  if step is null or step not in ('hide', 'unhide', 'delete') or remove_slug is null or keep_slug is null
+     or wrong_name is null or btrim(coalesce(order_given ->> 'reason', '')) = '' then
+    raise exception 'copy_by_address needs step (hide, unhide or delete), remove, keep, wrong_translator and reason';
+  end if;
+  if remove_slug = keep_slug then
+    return remove_slug || ': NOT changed, the two addresses are the same';
+  end if;
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  if owner_id is null then
+    raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
+  end if;
+  -- Step 2: both addresses. A copy already deleted answers so (a second run of "delete").
+  select * into removed_story from public.stories where stories.slug = remove_slug;
+  if removed_story.id is null then
+    return remove_slug || ': NOT changed, no story has this address';
+  end if;
+  if removed_story.deleted_at is not null then
+    return remove_slug || case when step = 'delete' then ': already deleted' else ': NOT changed, it is deleted' end;
+  end if;
+  select * into kept_story from public.stories where stories.slug = keep_slug and stories.deleted_at is null;
+  if kept_story.id is null then
+    return remove_slug || ': NOT changed, the copy to keep (' || keep_slug || ') is not on the site';
+  end if;
+  -- Step 3: both are classics in the same language, and neither is a later edition of another book.
+  select classic_works.translator_name into removed_credit from public.classic_works
+  where classic_works.story_id = removed_story.id;
+  if not found then
+    return remove_slug || ': NOT changed, it is not a classic';
+  end if;
+  select classic_works.translator_name into kept_credit from public.classic_works
+  where classic_works.story_id = kept_story.id;
+  if not found then
+    return remove_slug || ': NOT changed, the copy to keep is not a classic';
+  end if;
+  if removed_story.language_code is distinct from kept_story.language_code
+     or removed_story.edition_of_story_id is not null or kept_story.edition_of_story_id is not null then
+    return remove_slug || ': NOT changed, the two copies are not the same kind of book';
+  end if;
+  if exists (select 1 from public.stories as editions
+             where editions.edition_of_story_id = removed_story.id and editions.deleted_at is null) then
+    return remove_slug || ': NOT changed, it has other editions';
+  end if;
+  -- Step 4: the credits are as recorded: the wrong one on the copy to remove, another on the kept copy.
+  if removed_credit is distinct from wrong_name then
+    return remove_slug || ': NOT changed, its credit is ' || coalesce('"' || removed_credit || '"', 'empty')
+      || ', not the wrong one recorded';
+  end if;
+  if kept_credit is not distinct from wrong_name then
+    return remove_slug || ': NOT changed, the copy to keep carries the same credit';
+  end if;
+  -- Step 5: the kept copy is whole on the site.
+  if not exists (select 1 from public.chapters where chapters.story_id = kept_story.id and chapters.deleted_at is null)
+     or exists (select 1 from public.chapters where chapters.story_id = kept_story.id
+                and chapters.deleted_at is null and chapters.status <> 'published') then
+    return remove_slug || ': NOT changed, the copy to keep is not complete on the site';
+  end if;
+  -- Step 6: the same chapters with the same text, one by one.
+  if (select count(*) from public.chapters where chapters.story_id = removed_story.id and chapters.deleted_at is null)
+     <> (select count(*) from public.chapters where chapters.story_id = kept_story.id and chapters.deleted_at is null)
+     or exists (
+       select 1 from public.chapters as removed_chapter
+       left join public.chapters as kept_chapter on kept_chapter.story_id = kept_story.id
+         and kept_chapter.position = removed_chapter.position and kept_chapter.deleted_at is null
+       where removed_chapter.story_id = removed_story.id and removed_chapter.deleted_at is null
+         and (kept_chapter.id is null or removed_chapter.published_body is null
+              or removed_chapter.published_body is distinct from kept_chapter.published_body)) then
+    return remove_slug || ': NOT changed, its text is not the same as the copy to keep';
+  end if;
+  -- Step 7: the hide still in force, if any: a hide row whose moment its chapters still carry as
+  -- drafts (an undone hide clears that moment, so it no longer counts).
+  select (audit_log.after_values ->> 'hidden_at')::timestamptz into hidden_at from public.audit_log
+  where audit_log.action = 'classics.hidden_by_address' and audit_log.target_id = removed_story.id::text
+    and exists (select 1 from public.chapters where chapters.story_id = removed_story.id and chapters.deleted_at is null
+                and chapters.status = 'draft'
+                and chapters.unpublished_at = (audit_log.after_values ->> 'hidden_at')::timestamptz)
+  order by (audit_log.after_values ->> 'hidden_at')::timestamptz desc limit 1;
+
+  if step = 'hide' then
+    if hidden_at is not null then
+      return remove_slug || ': already hidden';
+    end if;
+    hidden_at := clock_timestamp();
+    update public.chapters set status = 'draft', unpublished_at = hidden_at
+    where chapters.story_id = removed_story.id and chapters.status = 'published' and chapters.deleted_at is null;
+    get diagnostics changed = row_count;
+    if changed = 0 then
+      return remove_slug || ': NOT hidden, it has no live chapter';
+    end if;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.hidden_by_address', 'stories', removed_story.id::text, classics_id,
+      'Wrong copy hidden, kept ' || keep_slug || ': ' || (order_given ->> 'reason'),
+      jsonb_build_object('hidden_at', hidden_at, 'chapters', changed, 'keep', keep_slug));
+    return remove_slug || ': hidden (' || changed || ' chapters back to drafts)';
+  end if;
+
+  if step = 'unhide' then
+    if hidden_at is null then
+      return remove_slug || ': NOT changed, it was not hidden by address';
+    end if;
+    -- Back exactly as it was: the same chapters live again, their publish dates untouched.
+    update public.chapters set status = 'published', unpublished_at = null
+    where chapters.story_id = removed_story.id and chapters.status = 'draft' and chapters.deleted_at is null
+      and chapters.unpublished_at = hidden_at;
+    get diagnostics changed = row_count;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.unhidden_by_address', 'stories', removed_story.id::text, classics_id,
+      'Hide undone: ' || (order_given ->> 'reason'), jsonb_build_object('chapters', changed, 'hidden_at', hidden_at));
+    return remove_slug || ': unhidden (' || changed || ' chapters live again)';
+  end if;
+
+  -- step = 'delete': only after the hide, and only while no chapter is live.
+  if hidden_at is null or exists (select 1 from public.chapters where chapters.story_id = removed_story.id
+                                  and chapters.status = 'published' and chapters.deleted_at is null) then
+    return remove_slug || ': NOT deleted, hide it first';
+  end if;
+  -- Step 8: the readers move to the kept copy; a reader who already has it keeps their own row.
+  update public.library_entries set story_id = kept_story.id
+  where library_entries.story_id = removed_story.id and not exists (select 1 from public.library_entries as mine
+    where mine.user_id = library_entries.user_id and mine.story_id = kept_story.id);
+  get diagnostics counted = row_count; moved := moved || jsonb_build_object('library', counted);
+  update public.follows_stories set story_id = kept_story.id
+  where follows_stories.story_id = removed_story.id and not exists (select 1 from public.follows_stories as mine
+    where mine.user_id = follows_stories.user_id and mine.story_id = kept_story.id);
+  get diagnostics counted = row_count; moved := moved || jsonb_build_object('follows', counted);
+  update public.story_likes set story_id = kept_story.id
+  where story_likes.story_id = removed_story.id and not exists (select 1 from public.story_likes as mine
+    where mine.user_id = story_likes.user_id and mine.story_id = kept_story.id);
+  get diagnostics counted = row_count; moved := moved || jsonb_build_object('likes', counted);
+  update public.reading_list_stories set story_id = kept_story.id
+  where reading_list_stories.story_id = removed_story.id and not exists (select 1 from public.reading_list_stories as mine
+    where mine.list_id = reading_list_stories.list_id and mine.story_id = kept_story.id);
+  get diagnostics counted = row_count; moved := moved || jsonb_build_object('reading_lists', counted);
+  update public.reading_positions set story_id = kept_story.id, chapter_id = kept_chapter.id
+  from public.chapters as removed_chapter, public.chapters as kept_chapter
+  where reading_positions.story_id = removed_story.id and removed_chapter.id = reading_positions.chapter_id
+    and kept_chapter.story_id = kept_story.id and kept_chapter.position = removed_chapter.position
+    and kept_chapter.deleted_at is null
+    and not exists (select 1 from public.reading_positions as mine
+      where mine.user_id = reading_positions.user_id and mine.chapter_id = kept_chapter.id);
+  get diagnostics counted = row_count; moved := moved || jsonb_build_object('reading_places', counted);
+  update public.chapter_likes set chapter_id = kept_chapter.id
+  from public.chapters as removed_chapter, public.chapters as kept_chapter
+  where removed_chapter.story_id = removed_story.id and chapter_likes.chapter_id = removed_chapter.id
+    and kept_chapter.story_id = kept_story.id and kept_chapter.position = removed_chapter.position
+    and kept_chapter.deleted_at is null
+    and not exists (select 1 from public.chapter_likes as mine
+      where mine.user_id = chapter_likes.user_id and mine.chapter_id = kept_chapter.id);
+  get diagnostics counted = row_count; moved := moved || jsonb_build_object('chapter_likes', counted);
+  update public.comments set chapter_id = kept_chapter.id
+  from public.chapters as removed_chapter, public.chapters as kept_chapter
+  where removed_chapter.story_id = removed_story.id and comments.chapter_id = removed_chapter.id
+    and kept_chapter.story_id = kept_story.id and kept_chapter.position = removed_chapter.position
+    and kept_chapter.deleted_at is null;
+  get diagnostics counted = row_count; moved := moved || jsonb_build_object('comments', counted);
+  -- Step 9: deleted as Step 1c deletes a second copy.
+  update public.stories set deleted_at = now() where stories.id = removed_story.id;
+  update public.chapters set deleted_at = now()
+  where chapters.story_id = removed_story.id and chapters.deleted_at is null;
+  get diagnostics changed = row_count;
+  delete from public.classic_works where classic_works.story_id = removed_story.id;
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+  values (owner_id, 'classics.deleted', 'stories', removed_story.id::text, classics_id,
+    'Wrong copy deleted, kept ' || keep_slug || ': ' || (order_given ->> 'reason'),
+    jsonb_build_object('moved_to', kept_story.id, 'moved', moved));
+  return remove_slug || ': deleted (' || changed || ' chapters), readers moved to ' || keep_slug || ' ' || moved::text;
+end;
+$bycopy$;
+
+create or replace function pg_temp.copy_by_address(order_given jsonb) returns text
+language plpgsql as $byanswer$
+declare
+  answer text := pg_temp.copy_by_address_answer(order_given);
+begin
+  if answer like '%: NOT %' then
+    raise exception 'copy_by_address refused: %', answer;
+  end if;
+  raise notice 'copy_by_address: %', answer;
+  return answer;
+end;
+$byanswer$;

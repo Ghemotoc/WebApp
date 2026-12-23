@@ -18,7 +18,9 @@ shows its flag (ANTHEM-FLAGS-1). A work may carry "cover_colour", one of the twe
 cover colours ("ink" for scripture), which replaces the colour its ID gives its Label cover
 (CLASSIC-COLOUR-1). A line {"author_details": {name, ...}} fills an
 author page, and a line {"author_fix": {name, died_year, rename_to, merge_into}}
-is not a work: it corrects an author (pg_temp.fix_classic_author). A work with
+is not a work: it corrects an author (pg_temp.fix_classic_author). A line {"copy_by_address": {step, remove,
+keep, wrong_translator, reason}} hides, unhides or deletes a wrong copy named by its address
+(pg_temp.copy_by_address). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
@@ -273,6 +275,17 @@ def main(arguments):
             payload = json.dumps(details, ensure_ascii=False)
             calls.append((name, f"select public.fill_classic_author_details({dollar_quote(name)}, "
                                 f"{dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # A wrong copy named by its address ({"copy_by_address": {...}}; MIXED-COPIES, 23 Dec 2026)
+        # is one call of its own: pg_temp.copy_by_address hides, unhides or deletes it after its checks.
+        if "copy_by_address" in work:
+            order = work["copy_by_address"]
+            missing = [key for key in ("step", "remove", "keep", "wrong_translator", "reason") if not order.get(key)]
+            if missing or order["step"] not in ("hide", "unhide", "delete"):
+                raise ValueError(f"copy_by_address {order.get('remove')}: needs step (hide, unhide or delete), "
+                                 f"remove, keep, wrong_translator and reason; missing {missing}")
+            payload = json.dumps(order, ensure_ascii=False)
+            calls.append((order["remove"], f"select pg_temp.copy_by_address({dollar_quote(payload)}::jsonb);\n"))
             continue
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)
