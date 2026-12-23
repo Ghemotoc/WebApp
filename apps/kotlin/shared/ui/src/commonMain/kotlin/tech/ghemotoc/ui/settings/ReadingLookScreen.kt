@@ -40,7 +40,7 @@ import tech.ghemotoc.data.TimeLeftPlace
 import tech.ghemotoc.ui.components.ChoiceGroup
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ProblemLine
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -145,7 +145,7 @@ private fun Preview(settings: ReadingSettings, window: DpSize) {
     val paper = paperColours(settings.paper)
     val shape = RoundedCornerShape(GhemotocRadii.card)
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-        SectionHeading(stringResource(Res.string.settingsReading__chapters__preview))
+        SectionTitle(stringResource(Res.string.settingsReading__chapters__preview))
         Text(
             stringResource(Res.string.settingsReading__chapters__previewText),
             Modifier
@@ -174,7 +174,7 @@ private fun TextSize(settings: ReadingSettings, window: DpSize, onChange: (Readi
         size,
     )
     Column {
-        SectionHeading(label)
+        SectionTitle(label)
         HintLine(value, Modifier.clearAndSetSemantics { })
         Slider(
             value = size.toFloat(),

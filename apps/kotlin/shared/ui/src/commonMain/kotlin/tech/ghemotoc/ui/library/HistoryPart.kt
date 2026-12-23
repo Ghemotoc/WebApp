@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__onDevice__computer
@@ -28,7 +28,7 @@ import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.chapterNameInSentence
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.stories.timeAgo
+import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The chart, while reading days are on, then the stories, the latest first. */
@@ -45,6 +45,7 @@ internal fun LazyListScope.historyPart(member: LibraryContent.Member, open: (App
                 recent.story,
                 meta = stoppedLine(recent),
                 onOpen = { open(AppRoute.Chapter(recent.story.slug, recent.place.chapterCode)) },
+                end = timeAtEnd(recent.place.savedAt),
             )
         }
     }
@@ -54,7 +55,7 @@ internal fun LazyListScope.historyPart(member: LibraryContent.Member, open: (App
 @Composable
 private fun ReadLatelyHeading(isEmpty: Boolean) {
     Column {
-        SectionHeading(stringResource(Res.string.appLibrary__readLately))
+        SectionTitle(stringResource(Res.string.appLibrary__readLately))
         if (isEmpty) {
             PageText(stringResource(Res.string.library__shelves__empty__reading))
         } else {
@@ -63,12 +64,12 @@ private fun ReadLatelyHeading(isEmpty: Boolean) {
     }
 }
 
-/** "Chapter 14 · on a phone · 1 hour ago". */
+/** "Chapter 14 · on a phone". */
 @Composable
 private fun stoppedLine(recent: RecentStoryAnswer): String {
     val place = recent.place
     val device = deviceWords(place.deviceKind)?.let { stringResource(it) }
-    return metaLine(chapterWords(recent.story, place.kind, place.kindNumber), device, timeAgo(place.savedAt))
+    return metaLine(chapterWords(recent.story, place.kind, place.kindNumber), device)
 }
 
 /** "Chapter 14", "Poem 3" or "Prologue". */

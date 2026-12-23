@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.covers.CoverChoice
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coversForRow
@@ -104,33 +105,45 @@ private fun ViewMoreCard(viewMore: ViewMore) {
 }
 
 /**
- * A cover with its title and writer under it; the whole card is one button.
+ * A cover that opens its story; the whole card is one button.
+ *
+ * The title and writer stand under it only when the cover doesn't draw its title, and with large
+ * text, because the words on a cover can't grow (Sasha's rules, 23 Dec 2026).
  *
  * @param width the cover's width; its height follows.
  */
 @Composable
 internal fun CoverCard(story: StoryCardAnswer, cover: CoverChoice, width: Dp, onOpen: () -> Unit) {
-    val colors = GhemotocTokens.colors
+    val hasWordsUnder = !cover.drawsTitle || hasLargeText()
     Column(
         Modifier.width(width).clickable(role = Role.Button, onClick = onOpen),
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
-        // The title and writer stand under it as text, so the cover itself says nothing.
-        StoryCover(story.title, story.writer.shownName, cover, width, Modifier.padding(bottom = GhemotocSpace.tiny))
-        Text(
-            story.title,
-            style = GhemotocText.titleUnderCover.inLanguage(story.languageCode),
-            color = colors.heading,
-            // Cut text keeps its whole wording for screen readers.
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-            story.writer.shownName,
-            style = GhemotocText.meta,
-            color = colors.meta,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // Said once: by the cover, or by the words under it.
+        val spokenName = if (hasWordsUnder) null else metaLine(story.title, story.writer.shownName)
+        StoryCover(story.title, story.writer.shownName, cover, width, spokenName = spokenName)
+        if (hasWordsUnder) WordsUnderCover(story)
     }
+}
+
+/** The title and the writer. */
+@Composable
+private fun WordsUnderCover(story: StoryCardAnswer) {
+    val colors = GhemotocTokens.colors
+    Text(
+        story.title,
+        Modifier.padding(top = GhemotocSpace.tiny),
+        style = GhemotocText.titleUnderCover.inLanguage(story.languageCode),
+        color = colors.heading,
+        // Cut text keeps its whole wording for screen readers.
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
+    Text(
+        story.writer.shownName,
+        style = GhemotocText.meta,
+        color = colors.meta,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }

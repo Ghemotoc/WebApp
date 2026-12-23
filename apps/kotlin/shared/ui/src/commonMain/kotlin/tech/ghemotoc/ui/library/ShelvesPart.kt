@@ -31,9 +31,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -47,7 +48,6 @@ import tech.ghemotoc.ui.resources.library__start__body
 import tech.ghemotoc.ui.resources.library__start__heading
 import tech.ghemotoc.ui.resources.library__start__makeBookshelf
 import tech.ghemotoc.ui.signin.PageText
-import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocRadii
@@ -81,7 +81,7 @@ private fun shelvesLine(shelves: List<ShelfAnswer>): String = metaLine(
 @Composable
 private fun NoShelves(onMake: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        SectionHeading(stringResource(Res.string.library__start__heading))
+        SectionTitle(stringResource(Res.string.library__start__heading))
         PageText(stringResource(Res.string.library__start__body))
         MainButton(stringResource(Res.string.library__start__makeBookshelf), onMake)
     }

@@ -53,7 +53,7 @@ import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsChange
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProblemLine
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.reading.fontName
 import tech.ghemotoc.ui.reading.fontsInOrder
@@ -107,7 +107,7 @@ internal fun TextSheet(
     val window = windowSize()
     val size = readingTextSize(settings, phoneTextScale(), window)
     ReaderSheet(actions.close) {
-        SectionHeading(stringResource(Res.string.appReader__text))
+        SectionTitle(stringResource(Res.string.appReader__text))
         if (couldNotSave) ProblemLine(stringResource(Res.string.readingSettings__settings__saveFailed))
         SizeSlider(size) { picked -> actions.change { it.copy(textSize = picked) } }
         ChoiceGroup(Res.string.readingSettings__settings__paper, ReadingPaper.entries) { paper, modifier ->
@@ -127,7 +127,7 @@ internal fun TextSheet(
 @Composable
 internal fun FootnoteSheet(footnote: TextRun.Footnote, look: TextLook, onClose: () -> Unit) {
     ReaderSheet(onClose) {
-        SectionHeading(stringResource(Res.string.reading__footnote__heading, footnote.number))
+        SectionTitle(stringResource(Res.string.reading__footnote__heading, footnote.number))
         val runs = remember(footnote) { inlineRuns(footnote.note, FootnoteCounter()) }
         RunsText(runs, look, style = look.body.copy(color = GhemotocTokens.colors.body))
     }

@@ -44,4 +44,25 @@
         <item quantity="few">%1$s years ago</item>
         <item quantity="other">%1$s years ago</item>
     </plurals>
+    <string name="appHome__agoShort__now">now</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__minutes">%1$s min</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__hours">%1$s h</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__days">%1$s d</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__weeks">%1$s w</string>
+    <!-- %1 = count -->
+    <plurals name="appHome__agoShort__months">
+        <item quantity="one">%1$s mo</item>
+        <item quantity="few">%1$s mo</item>
+        <item quantity="other">%1$s mo</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="appHome__agoShort__years">
+        <item quantity="one">%1$s y</item>
+        <item quantity="few">%1$s y</item>
+        <item quantity="other">%1$s y</item>
+    </plurals>
 </resources>

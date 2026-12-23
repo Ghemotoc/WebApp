@@ -33,7 +33,7 @@ import tech.ghemotoc.ui.components.LabelledField
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__close
 import tech.ghemotoc.ui.resources.appLibrary__create
@@ -63,7 +63,7 @@ internal fun NewShelfSheet(model: NewShelfModel, onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) { SectionHeading(stringResource(Res.string.appLibrary__newShelf)) }
+                Box(Modifier.weight(1f)) { SectionTitle(stringResource(Res.string.appLibrary__newShelf)) }
                 LinkButton(stringResource(Res.string.appLibrary__close), onClose)
             }
             ShelfNameField(

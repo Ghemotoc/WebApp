@@ -8,33 +8,27 @@
  */
 package tech.ghemotoc.ui.library
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.ListRow
+import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.covers.coverWriterName
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.people.PersonRow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__following__empty
 import tech.ghemotoc.ui.resources.library__following__heading
@@ -48,14 +42,10 @@ import tech.ghemotoc.ui.resources.writing__categories__nonfiction_essays
 import tech.ghemotoc.ui.resources.writing__categories__plays
 import tech.ghemotoc.ui.resources.writing__categories__poetry
 import tech.ghemotoc.ui.signin.PageText
-import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.stories.StoryRow
-import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.stories.timeAgo
-import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable
@@ -88,8 +78,12 @@ private fun LazyListScope.followedGroups(follows: FollowsAnswer, open: (AppRoute
     }
     group(Res.string.library__following__stories, follows.stories.size)
     items(follows.stories, key = { "story-${it.id}" }) { story ->
-        val meta = metaLine(story.writer.shownName, lastUpdate(story.lastChapterPublishedAt))
-        StoryRow(story, meta, onOpen = { open(AppRoute.Story(story.slug)) })
+        StoryRow(
+            story,
+            meta = story.writer.shownName,
+            onOpen = { open(AppRoute.Story(story.slug)) },
+            end = lastUpdate(story.lastChapterPublishedAt),
+        )
     }
     group(Res.string.library__following__topics, follows.genres.size + follows.tags.size)
     items(follows.genres, key = { "genre-$it" }) { slug -> TopicRow(genreName(slug)) }
@@ -100,54 +94,31 @@ private fun LazyListScope.followedGroups(follows: FollowsAnswer, open: (AppRoute
 private fun LazyListScope.group(heading: StringResource, count: Int) {
     if (count == 0) return
     item(key = "heading-${heading.key}") {
-        SectionHeading(stringResource(heading, count), Modifier.padding(top = GhemotocSpace.section))
+        SectionTitle(stringResource(heading, count), Modifier.padding(top = GhemotocSpace.section))
     }
 }
 
 /** A writer and when they last published; the whole row is one button. */
 @Composable
 private fun WriterRow(writer: FollowedWriterAnswer, onOpen: () -> Unit) {
-    val colors = GhemotocTokens.colors
-    Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.row).padding(vertical = GhemotocSpace.rowEnds),
-            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    coverWriterName(writer.handle, writer.displayName),
-                    style = GhemotocText.titleRow,
-                    color = colors.heading,
-                )
-                MetaText(lastUpdate(writer.lastPublishedAt))
-            }
-            ForwardArrow()
-        }
-        HorizontalDivider(color = colors.border)
-    }
+    val end = lastUpdate(writer.lastPublishedAt)
+    PersonRow(
+        name = coverWriterName(writer.handle, writer.displayName),
+        handle = writer.handle,
+        line = if (end == null) stringResource(Res.string.library__following__nothingYet) else null,
+        onOpen = onOpen,
+        end = end,
+    )
 }
 
-/** "last update 2 days ago", or "nothing published yet". */
+/** "2 d", read as "last update 2 days ago"; null before anything is out. */
 @Composable
-private fun lastUpdate(publishedAt: String?): String {
-    val ago = timeAgo(publishedAt) ?: return stringResource(Res.string.library__following__nothingYet)
-    return stringResource(Res.string.library__following__lastUpdate, ago)
-}
+private fun lastUpdate(publishedAt: String?): RowEnd? =
+    timeAtEnd(publishedAt) { ago -> stringResource(Res.string.library__following__lastUpdate, ago) }
 
-/** A genre or a tag. */
+/** A genre or a tag; it opens nothing yet. */
 @Composable
-private fun TopicRow(name: String) {
-    Column {
-        Text(
-            name,
-            Modifier.fillMaxWidth().padding(vertical = GhemotocSpace.large),
-            style = GhemotocText.label,
-            color = GhemotocTokens.colors.heading,
-        )
-        HorizontalDivider(color = GhemotocTokens.colors.border)
-    }
-}
+private fun TopicRow(name: String) = ListRow(name, line = null, titleLook(GhemotocText.body), onOpen = null)
 
 /** The four genres a member can follow; a new one shows its address word until the app knows it. */
 @Composable

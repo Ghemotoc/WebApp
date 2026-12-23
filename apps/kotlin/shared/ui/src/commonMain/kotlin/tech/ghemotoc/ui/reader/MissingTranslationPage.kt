@@ -22,7 +22,7 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.platform.languageName
@@ -51,7 +51,7 @@ internal fun MissingTranslationPage(answer: MissingTranslationAnswer, pageColour
     Column {
         ScreenTopBar(answer.story.title, background = pageColour)
         Column(Modifier.verticalScroll(rememberScrollState())) {
-            PageSection(top = GhemotocSpace.section) { SectionHeading(stringResource(Res.string.editions__missing__title, language)) }
+            PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.editions__missing__title, language)) }
             PageSection(top = GhemotocSpace.small) {
                 Text(
                     missingBody(answer, language),

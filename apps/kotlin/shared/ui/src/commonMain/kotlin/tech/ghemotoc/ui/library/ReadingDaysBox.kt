@@ -30,7 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__dayShort__fri
 import tech.ghemotoc.ui.resources.appLibrary__dayShort__mon
@@ -81,7 +81,7 @@ internal fun ReadingDaysBox(habit: ReadingHabitAnswer) {
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {
         Column {
-            SectionHeading(stringResource(Res.string.library__habit__heading))
+            SectionTitle(stringResource(Res.string.library__habit__heading))
             if (habit.target != null) MetaText(stringResource(Res.string.appLibrary__target, habit.target))
         }
         DaysChart(habit)

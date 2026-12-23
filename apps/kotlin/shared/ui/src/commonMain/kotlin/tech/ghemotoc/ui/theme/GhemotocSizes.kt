@@ -212,7 +212,7 @@ object GhemotocSpace {
     val rowEnds: Dp
         @Composable get() = forWindow(phone = 8.dp, smallTablet = 12.dp, tablet = 12.dp)
 
-    /** Between the covers of a grid. */
+    /** The least room between the covers of a grid. */
     val gridCovers: Dp
         @Composable get() = 12.dp
 
@@ -291,13 +291,13 @@ object GhemotocSize {
     val coverShelf: Dp
         @Composable get() = forWindow(phone = 96.dp, smallTablet = 112.dp, tablet = 112.dp)
 
-    /** The least width of a cover in a grid. */
-    val coverGrid: Dp
-        @Composable get() = 100.dp
-
     /** The member's circle on Profile. */
     val portrait: Dp
         @Composable get() = forWindow(phone = 72.dp, smallTablet = 80.dp, tablet = 80.dp)
+
+    /** A person's circle in a row. */
+    val portraitRow: Dp
+        @Composable get() = 40.dp
 
     /** A writer's circle on their page. */
     val portraitLarge: Dp

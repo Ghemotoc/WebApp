@@ -44,4 +44,25 @@
         <item quantity="few">acum %1$s ani</item>
         <item quantity="other">acum %1$s de ani</item>
     </plurals>
+    <string name="appHome__agoShort__now">acum</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__minutes">%1$s min</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__hours">%1$s h</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__days">%1$s z</string>
+    <!-- %1 = number -->
+    <string name="appHome__agoShort__weeks">%1$s săpt.</string>
+    <!-- %1 = count -->
+    <plurals name="appHome__agoShort__months">
+        <item quantity="one">%1$s lună</item>
+        <item quantity="few">%1$s luni</item>
+        <item quantity="other">%1$s de luni</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="appHome__agoShort__years">
+        <item quantity="one">%1$s an</item>
+        <item quantity="few">%1$s ani</item>
+        <item quantity="other">%1$s de ani</item>
+    </plurals>
 </resources>

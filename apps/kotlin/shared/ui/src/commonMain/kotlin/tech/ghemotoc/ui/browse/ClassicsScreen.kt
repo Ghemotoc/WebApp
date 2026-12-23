@@ -32,6 +32,7 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppNavigator
@@ -47,7 +48,6 @@ import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
-import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.story.interfaceLanguage
@@ -110,10 +110,10 @@ private fun LazyListScope.classicsSections(content: ClassicsContent, navigator: 
     }
     item(key = "every") {
         PageSection(top = GhemotocSpace.section) {
-            TitleRow(
+            SettingRow(
                 stringResource(Res.string.appSearch__everyClassic),
-                storyCount(content.total),
                 onOpen = { navigator.openWholeList(StoryListRequest(StoryListKind.Classics)) },
+                value = storyCount(content.total),
             )
         }
     }

@@ -343,7 +343,7 @@
     },
     "gridCovers": {
       "value": 12,
-      "use": "Between the covers of a grid."
+      "use": "The least room between the covers of a grid."
     },
     "shelfBandCovers": {
       "value": 10,
@@ -469,10 +469,6 @@
       },
       "use": "The width of a cover on a shelf and a card."
     },
-    "coverGrid": {
-      "value": 100,
-      "use": "The least width of a cover in a grid."
-    },
     "portrait": {
       "value": {
         "phone": 72,
@@ -480,6 +476,10 @@
         "tablet": 80
       },
       "use": "The member's circle on Profile."
+    },
+    "portraitRow": {
+      "value": 40,
+      "use": "A person's circle in a row."
     },
     "portraitLarge": {
       "value": {

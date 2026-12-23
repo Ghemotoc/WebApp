@@ -9,26 +9,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -39,7 +34,10 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ChoiceRow
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.ListRow
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingRow
+import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
@@ -58,7 +56,6 @@ import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -96,21 +93,19 @@ private fun EditPage(content: EditShelfContent, form: EditShelfState, model: Edi
         // Bookshelves are private under 18, so there is nothing to choose (SHELF-18).
         if (content.mayBePublic) item(key = "audience") { WhoSeesIt(shelf.isPublic, model::setPublic) }
         item(key = "stories") {
-            SectionHeading(stringResource(Res.string.appLibrary__stories), Modifier.padding(top = GhemotocSpace.section))
+            SectionTitle(stringResource(Res.string.appLibrary__stories), Modifier.padding(top = GhemotocSpace.section))
             if (shelf.entries.isEmpty()) PageText(stringResource(Res.string.library__lists__page__emptyTitle))
         }
         items(shelf.entries, key = { it.slug }) { entry -> EntryRow(entry, onRemove = { model.remove(entry) }) }
         item(key = "delete") {
-            Column(Modifier.padding(vertical = GhemotocSpace.section)) {
-                RowsBox {
-                    BoxRow(
-                        GhemotocIcons.Bin,
-                        stringResource(Res.string.appLibrary__deleteShelf),
-                        onClick = { isAsking = true },
-                        color = GhemotocTokens.colors.destructive,
-                    )
-                }
-            }
+            SettingRow(
+                stringResource(Res.string.appLibrary__deleteShelf),
+                onOpen = { isAsking = true },
+                Modifier.padding(vertical = GhemotocSpace.section),
+                icon = GhemotocIcons.Bin,
+                hasArrow = false,
+                color = GhemotocTokens.colors.destructive,
+            )
         }
     }
     if (isAsking) {
@@ -145,7 +140,7 @@ private fun NameOfShelf(shelf: ShelfAnswer, form: EditShelfState, model: EditShe
 @Composable
 private fun WhoSeesIt(isPublic: Boolean, onPick: (Boolean) -> Unit) {
     Column(Modifier.padding(top = GhemotocSpace.section).selectableGroup()) {
-        SectionHeading(stringResource(Res.string.library__lists__page__audienceLabel))
+        SectionTitle(stringResource(Res.string.library__lists__page__audienceLabel))
         ChoiceRow(stringResource(Res.string.library__lists__seenBy__onlyYou), isPicked = !isPublic) { onPick(false) }
         ChoiceRow(stringResource(Res.string.library__lists__seenBy__public), isPicked = isPublic) { onPick(true) }
         HintLine(stringResource(Res.string.library__lists__page__audienceHint))
@@ -155,26 +150,18 @@ private fun WhoSeesIt(isPublic: Boolean, onPick: (Boolean) -> Unit) {
 /** A story's title and the minus that takes it off. */
 @Composable
 private fun EntryRow(entry: ShelfEntryAnswer, onRemove: () -> Unit) {
-    val colors = GhemotocTokens.colors
-    Column {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.rowShort),
-            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+    val label = stringResource(Res.string.appLibrary__removeStory, entry.title)
+    ListRow(
+        entry.title,
+        line = null,
+        titleLook(),
+        onOpen = null,
+        before = {
             IconButton(onRemove) {
-                val label = stringResource(Res.string.appLibrary__removeStory, entry.title)
-                Icon(GhemotocIcons.Minus, contentDescription = label, tint = colors.destructive)
+                Icon(GhemotocIcons.Minus, contentDescription = label, tint = GhemotocTokens.colors.destructive)
             }
-            Text(
-                entry.title,
-                Modifier.weight(1f).padding(vertical = GhemotocSpace.small),
-                style = GhemotocText.titleRow,
-                color = colors.heading,
-            )
-        }
-        HorizontalDivider(color = colors.border)
-    }
+        },
+    )
 }
 
 /** Grey blocks in the shape of the title, the field and three stories. */
