@@ -175,6 +175,24 @@ function useShellHeader(ownership: PageHeaderOwnership) {
 }
 
 /**
+ * The small parts that keep something up to date for a signed-in member and draw nothing.
+ *
+ * @returns the three parts, once for the whole site
+ */
+function SignedInKeepers() {
+  return (
+    <>
+      {/* "Show when I'm online": a beat a minute, only while switched on (S1-E13-01). */}
+      <PresenceHeartbeat />
+      {/* The minutes a member is active, for the investor numbers' totals. */}
+      <ActiveMinutesCounter />
+      {/* The member's time zone, for quiet hours (S1-E7-04). */}
+      <TimeZoneKeeper />
+    </>
+  );
+}
+
+/**
  * Renders the frame and the current page inside it.
  *
  * @returns the whole page layout
@@ -241,10 +259,7 @@ export function AppLayout() {
             </FooterAboutContext.Provider>
           </PageHeaderContext.Provider>
         </main>
-        {/* "Show when I'm online": a beat a minute, only while switched on (S1-E13-01). */}
-        <PresenceHeartbeat />
-        <ActiveMinutesCounter />
-        <TimeZoneKeeper />
+        <SignedInKeepers />
         <LazyJoinPromptHost />
         {/* On a story's pages the footer starts with the story statement (CALM-9s); on the
             others with the page's own summary (FOOTER-SEO-1). */}
