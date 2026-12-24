@@ -51,8 +51,11 @@
       "writingFrom": "Du schreibst zu diesem Impuls",
       "loadFailed": "Der Schreibimpuls konnte nicht geladen werden. Versuche es noch einmal.",
       "empty": "Bald steht hier ein neuer Schreibimpuls.",
-      "bestThree": "die besten drei kommen in „Ausgewählte Texte“",
-      "bestThreeFirst": "Die besten drei kommen in „Ausgewählte Texte“"
+      "storyTag": "Sobald die Geschichte veröffentlicht ist, trägt sie das Schlagwort „{{name}}“ und erscheint bei den anderen zu diesem Impuls.",
+      "storiesHeading": "Geschichten zu diesem Impuls",
+      "storiesOfNamed": "Geschichten zum Schreibimpuls „{{name}}“",
+      "noStories": "Noch keine Geschichten zu diesem Impuls.",
+      "storiesFailed": "Die Geschichten zu diesem Impuls konnten nicht geladen werden. Versuche es noch einmal."
     },
     "campaign": {
       "until": "Thema · bis zum {{date}}",

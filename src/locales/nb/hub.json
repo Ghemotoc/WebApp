@@ -51,8 +51,11 @@
       "writingFrom": "Du skriver ut fra denne øvelsen",
       "loadFailed": "Kunne ikke hente skriveøvelsen. Prøv igjen.",
       "empty": "En ny skriveøvelse vises her snart.",
-      "bestThree": "de tre beste havner i Best fra skriveøvelsene",
-      "bestThreeFirst": "De tre beste havner i Best fra skriveøvelsene"
+      "storyTag": "Når fortellingen er publisert, får den emneordet «{{name}}» og vises sammen med de andre fra denne øvelsen.",
+      "storiesHeading": "Fortellinger fra denne øvelsen",
+      "storiesOfNamed": "Fortellinger fra skriveøvelsen «{{name}}»",
+      "noStories": "Ingen fortellinger fra denne øvelsen ennå.",
+      "storiesFailed": "Kunne ikke hente fortellingene fra denne øvelsen. Prøv igjen."
     },
     "campaign": {
       "until": "Tema · til og med {{date}}",

@@ -51,8 +51,11 @@
       "writingFrom": "Skriver utifrån övningen",
       "loadFailed": "Det gick inte att ladda skrivövningen. Försök igen.",
       "empty": "En ny skrivövning visas här snart.",
-      "bestThree": "de tre bästa hamnar i Bäst från skrivövningarna",
-      "bestThreeFirst": "De tre bästa hamnar i Bäst från skrivövningarna"
+      "storyTag": "När berättelsen är publicerad får den taggen ”{{name}}” och visas med de andra från skrivövningen.",
+      "storiesHeading": "Berättelser från skrivövningen",
+      "storiesOfNamed": "Berättelser från skrivövningen ”{{name}}”",
+      "noStories": "Inga berättelser från skrivövningen än.",
+      "storiesFailed": "Det gick inte att ladda berättelserna från skrivövningen. Försök igen."
     },
     "campaign": {
       "until": "Tema · till och med {{date}}",

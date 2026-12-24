@@ -20,7 +20,7 @@ export const hubPromptsKey = ['hub-prompts'];
 export interface HubPromptsState {
   /** The weekly prompts, newest first; empty while loading, signed out or when there are none. */
   prompts: HubPrompt[];
-  /** The campaign prompt that runs today, or null. */
+  /** The campaign prompt that runs today or that a link asks for, or null. */
   campaign: HubPrompt | null;
   loadFailed: boolean;
 }
@@ -28,21 +28,26 @@ export interface HubPromptsState {
 /**
  * Follows the started prompts.
  *
+ * @param linkedPromptId - the prompt a link asks for (S1-E11-105), also when it is an older one;
+ *   left out, only the prompts every hub shows
  * @returns the weekly prompts, the campaign prompt and whether the read failed
  */
-export function useHubPrompts(): HubPromptsState {
+export function useHubPrompts(linkedPromptId: string | null = null): HubPromptsState {
   const { userId } = useSession();
   const { i18n } = useTranslation();
   const { language } = i18n;
   const { data = [], isError } = useQuery<HubPrompt[]>({
     // Each language is its own answer, so switching the language asks again.
-    queryKey: [...hubPromptsKey, language],
+    queryKey: [...hubPromptsKey, language, linkedPromptId],
     enabled: userId !== null,
-    queryFn: async () => fetchHubPrompts(await requireClient(), language),
+    queryFn: async () => fetchHubPrompts(await requireClient(), language, linkedPromptId),
   });
+  const campaigns = data.filter((prompt) => prompt.kind === 'campaign');
   return {
     prompts: data.filter((prompt) => prompt.kind === 'weekly'),
-    campaign: data.find((prompt) => prompt.kind === 'campaign') ?? null,
+    // A link to a campaign that is over wins over the one that runs today.
+    campaign:
+      campaigns.find((prompt) => prompt.promptId === linkedPromptId) ?? campaigns[0] ?? null,
     loadFailed: isError,
   };
 }

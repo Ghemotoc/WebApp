@@ -169,7 +169,10 @@
     "partsInLibraryFact_few": "{{have}} von {{count}} Teilen",
     "partsInLibraryFact_other": "{{have}} von {{count}} Teilen",
     "visitorPrompt": "Logge dich ein, um zu folgen, ein Like zu geben oder zu speichern.",
-    "moreLikeThis": "Ähnliche Geschichten"
+    "moreLikeThis": "Ähnliche Geschichten",
+    "promptTagLabel": "Geschichten zum Schreibimpuls „{{name}}“",
+    "weeklyPrompt": "Schreibimpuls der Woche",
+    "campaignPrompt": "Schreibimpuls"
   },
   "reader": {
     "next": "Nächstes Kapitel",

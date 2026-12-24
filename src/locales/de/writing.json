@@ -760,5 +760,14 @@
     "keep": "Behalten",
     "deleteFailed": "Der Entwurf wurde nicht gelöscht. Versuche es noch einmal.",
     "newStoryNote": "Der Entwurf von der Startseite wird Kapitel 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Die Geschichte ist gespeichert, die Verbindung zum Schreibimpuls aber nicht. Darum fehlt ihr das Schlagwort dazu.",
+    "label": "Schreibimpuls",
+    "hint": "Die Geschichte trägt das Schlagwort „{{name}}“ und erscheint bei den anderen zu diesem Impuls.",
+    "takeOff": "Schlagwort entfernen",
+    "takenOff": "Das Schlagwort ist entfernt.",
+    "takeOffFailed": "Das Schlagwort konnte nicht entfernt werden. Versuche es noch einmal.",
+    "weekly": "Schreibimpuls der Woche"
   }
 }

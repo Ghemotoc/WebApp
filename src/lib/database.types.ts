@@ -10810,6 +10810,7 @@ export type Database = {
             writing_prompt_id: string | null;
           } | null;
           story_edition_json: Json | null;
+          story_prompt_json: Json | null;
           story_public_editions: Json | null;
         };
         ComputedFields:
@@ -10825,6 +10826,7 @@ export type Database = {
           | 'running_comment_pause'
           | 'story_as_shown'
           | 'story_edition_json'
+          | 'story_prompt_json'
           | 'story_public_editions';
         Insert: {
           ai_disclosure?: Database['public']['Enums']['ai_disclosure'];
@@ -19123,6 +19125,7 @@ export type Database = {
       layout_ticks: { Args: { allowed: string[]; field_name: string; value: Json }; Returns: Json };
       leave_class_competition: { Args: { target_competition_id: string }; Returns: Json };
       leave_space: { Args: { slug: string }; Returns: undefined };
+      leave_story_prompt: { Args: { story_slug: string }; Returns: boolean };
       legal_documents_to_accept: {
         Args: { target_user_id: string };
         Returns: {
@@ -20133,6 +20136,7 @@ export type Database = {
         };
       };
       my_story_plans: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_story_prompt: { Args: { story_slug: string }; Returns: Json };
       my_story_readers_waiting: { Args: { story_slug: string }; Returns: number };
       my_support_ticket: { Args: { ticket_number: number }; Returns: Json };
       my_support_tickets: {
@@ -20777,6 +20781,13 @@ export type Database = {
       prompt_pick_refusal: {
         Args: { target_prompt_id: string; target_story_id: string };
         Returns: string;
+      };
+      prompt_stories: { Args: { page_size?: number; prompt_id: string }; Returns: Json };
+      prompt_story_ids: {
+        Args: { target_prompt_id: string };
+        Returns: {
+          story_id: string;
+        }[];
       };
       provider_email_verified_for_link: {
         Args: { identity_data: Json; provider_name: string; target_user_id: string };
@@ -23351,6 +23362,15 @@ export type Database = {
       story_plan: { Args: { story_slug: string }; Returns: Json };
       story_plan_chapters: { Args: { plan_story_id: string }; Returns: Json };
       story_plan_visibility: { Args: { story_slug: string }; Returns: Json };
+      story_prompt_json: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
       story_public_editions: {
         Args: {
           edition: Omit<

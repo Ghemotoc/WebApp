@@ -101,20 +101,31 @@ export function emptyAnswers(languageCode: string): StoryAnswers {
 }
 
 /**
- * Ties the new story to its prompt (GAPS-12c). The story is already made, so a failure here must
- * not lose it: the writer goes on to chapter one and only the hub's count misses this story.
+ * Ties the new story to its prompt (GAPS-12c), with one more try when the call fails. The story is
+ * already made, so a failure here must not lose it: the writer goes on, and the next page tells
+ * them the story has no prompt tag (PromptNotSavedNotice, S1-E11-105).
  *
  * @param queryClient - to refresh the hub's prompt counts
  * @param storySlug - the new story's address
- * @param promptId - the prompt the writer started from
+ * @param promptId - the prompt the writer started from, or null
+ * @returns false when the story should have a prompt and has none
  */
-async function rememberPrompt(queryClient: QueryClient, storySlug: string, promptId: string) {
+async function rememberPrompt(
+  queryClient: QueryClient,
+  storySlug: string,
+  promptId: string | null,
+): Promise<boolean> {
+  if (promptId === null) return true;
+  const tie = async () => startStoryFromPrompt(await requireClient(), storySlug, promptId);
   try {
-    await startStoryFromPrompt(await requireClient(), storySlug, promptId);
+    // A lost connection often comes back at once, so a failed call gets a second try.
+    const isTied = await tie().catch(tie);
     await queryClient.invalidateQueries({ queryKey: hubPromptsKey });
+    return isTied;
   } catch (error) {
-    // Said in the console for whoever debugs it; there is nothing the writer could do about it.
+    // Also said in the console, for whoever debugs it.
     console.warn('The story was made, but its prompt was not saved.', error);
+    return false;
   }
 }
 
@@ -168,19 +179,26 @@ async function makeChapterOne(
  *
  * @param navigate - the router's navigate
  * @param storySlug - the new story's address
- * @param fromSketch - true when chapter one starts from the kept home page sketch
+ * @param how.fromSketch - true when chapter one starts from the kept home page sketch
+ * @param how.promptNotSaved - true when the next page must say the prompt was not saved
  */
-async function openChapterOne(navigate: NavigateFunction, storySlug: string, fromSketch: boolean) {
+async function openChapterOne(
+  navigate: NavigateFunction,
+  storySlug: string,
+  { fromSketch, promptNotSaved }: { fromSketch: boolean; promptNotSaved: boolean },
+) {
   try {
     const chapter = await makeChapterOne(storySlug, fromSketch);
     if (chapter.outcome === 'ok') {
-      await navigate(`/write/s/${storySlug}/c/${chapter.code}`);
+      await navigate(`/write/s/${storySlug}/c/${chapter.code}`, { state: { promptNotSaved } });
       return;
     }
   } catch {
     // Fall through to the list: the story exists and "Write chapter one" is there.
   }
-  await navigate('/write', { state: { createdSlug: storySlug, chapterFailed: true } });
+  await navigate('/write', {
+    state: { createdSlug: storySlug, chapterFailed: true, promptNotSaved },
+  });
 }
 
 /**
@@ -246,14 +264,15 @@ export function useNewStoryForm() {
       // Step 3: a read-only account gets the plain message; a new story goes to the list.
       if (result.outcome !== 'ok') return setFormError(formErrorFor[result.outcome]);
       await queryClient.invalidateQueries({ queryKey: myStoriesKey(userId) });
+      // A story started from "Write from this prompt" remembers its prompt (GAPS-12c), before
+      // anything below can send the writer elsewhere.
+      const promptNotSaved = !(await rememberPrompt(queryClient, result.slug, promptId));
       // Step 3b (CALM-9): who can read it and "Set in". The story exists already, so if this
       // fails the writer goes to its settings, where both show as saved and can be set again.
       if (!(await saveExtrasSafely(result.slug, input))) {
-        await navigate(`/write/s/${result.slug}/settings`);
+        await navigate(`/write/s/${result.slug}/settings`, { state: { promptNotSaved } });
         return;
       }
-      // A story started from the hub's "Write from this prompt" remembers its prompt (GAPS-12c).
-      if (promptId !== null) await rememberPrompt(queryClient, result.slug, promptId);
       // The category only, never the story (docs/analytics-events.md).
       trackEvent('story_created', { category: input.categorySlug });
       // Step 4 (S1-E17-01): a story made from Story Atlas opens on its plan's at-a-glance page.
@@ -263,7 +282,10 @@ export function useNewStoryForm() {
       }
       // Step 5: chapter one (from the kept sketch when the writer came from its card), and the
       // editor opens on it; the Write card goes once the sketch is used.
-      await openChapterOne(navigate, result.slug, startedFromSketch);
+      await openChapterOne(navigate, result.slug, {
+        fromSketch: startedFromSketch,
+        promptNotSaved,
+      });
       if (startedFromSketch)
         await queryClient.invalidateQueries({ queryKey: keptSketchKey(userId) });
     },

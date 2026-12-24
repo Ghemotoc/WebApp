@@ -59,8 +59,13 @@
     <string name="hub__hub__prompt__writingFrom">Writing from this prompt</string>
     <string name="hub__hub__prompt__loadFailed">Couldn’t load the writing prompt. Try again.</string>
     <string name="hub__hub__prompt__empty">A new prompt shows here soon.</string>
-    <string name="hub__hub__prompt__bestThree">the best three go on Prompt picks</string>
-    <string name="hub__hub__prompt__bestThreeFirst">The best three go on Prompt picks</string>
+    <!-- %1 = name -->
+    <string name="hub__hub__prompt__storyTag">Once published, the story carries the tag “%1$s” and shows with the others from this prompt.</string>
+    <string name="hub__hub__prompt__storiesHeading">Stories from this prompt</string>
+    <!-- %1 = name -->
+    <string name="hub__hub__prompt__storiesOfNamed">Stories from the prompt “%1$s”</string>
+    <string name="hub__hub__prompt__noStories">No stories from this prompt yet.</string>
+    <string name="hub__hub__prompt__storiesFailed">Couldn’t load the stories from this prompt. Try again.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
         <item quantity="one">%1$s writer tried it</item>

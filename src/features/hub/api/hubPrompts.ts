@@ -34,6 +34,8 @@ export interface HubPrompt {
   words: string;
   /** The language the words are in, for screen readers (WCAG 3.1.2). */
   wordsLanguage: string;
+  /** Its short name, the tag its stories carry (S1-E11-105); null when it has none. */
+  tagName: string | null;
   /** The last of its days (YYYY-MM-DD, Romania time, included). */
   endsOn: string;
   /** True while today is one of its days. */
@@ -52,6 +54,8 @@ export interface PromptDraft {
   id: string | null;
   kind: PromptKind;
   words: PromptWords;
+  /** The short name in each language, the tag its stories carry (S1-E11-105). */
+  tagNames: PromptWords;
   /** The first day (YYYY-MM-DD, Romania time). */
   startsOn: string;
   /** A campaign's last day; empty for a weekly prompt, which always runs 7 days. */
@@ -67,6 +71,9 @@ export interface StaffPrompt extends PromptDraft {
 
 /** The longest a prompt may be; the database checks the same limit. */
 export const promptLimit = 300;
+
+/** The longest a prompt's short name may be; the database checks the same limit. */
+export const promptTagLimit = 30;
 
 /** A prompt ID as it travels in an address (?prompt=…): a UUID. */
 const promptIdShape = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -88,20 +95,27 @@ export function promptIdFrom(value: string | null): string | null {
  *
  * @param client - the shared Supabase client
  * @param language - the page's language, such as "sv"
+ * @param linkedPromptId - a prompt a link asks for, included even when it is older; null for none
  * @returns the prompts; empty when staff haven't written one yet
  * @throws when the read fails
  */
 export async function fetchHubPrompts(
   client: AppSupabaseClient,
   language: string,
+  linkedPromptId: string | null,
 ): Promise<HubPrompt[]> {
-  const { data, error } = await client.rpc('hub_writing_prompts', { wanted_language: language });
+  const { data, error } = await client.rpc('hub_writing_prompts', {
+    wanted_language: language,
+    wanted_prompt_id: linkedPromptId ?? undefined,
+  });
   if (error !== null) throw new Error(`Could not read the writing prompts: ${error.message}`);
   return data.map((row) => ({
     promptId: row.prompt_id,
     kind: row.prompt_kind === 'campaign' ? 'campaign' : 'weekly',
     words: row.words,
     wordsLanguage: row.words_language,
+    // The generated types don't know that a prompt may have no short name: null then.
+    tagName: (row.tag_name as string | null) ?? null,
     endsOn: row.ends_on,
     isCurrent: row.is_current,
     writerCount: row.writer_count,
@@ -146,12 +160,23 @@ export function promptWordsFrom(row: {
 }): PromptWords {
   const words: PromptWords = { en: row.prompt_en };
   if (row.prompt_ro !== null) words.ro = row.prompt_ro;
-  const others = (row.other_words ?? {}) as Record<string, unknown>;
+  return { ...words, ...textsByLanguageFrom(row.other_words) };
+}
+
+/**
+ * Reads a column that holds one text per language.
+ *
+ * @param texts - the column, such as {"sv": "Resväskan"}
+ * @returns the texts, only the languages the site knows
+ */
+export function textsByLanguageFrom(texts: unknown): PromptWords {
+  const saved = (texts ?? {}) as Record<string, unknown>;
+  const known: PromptWords = {};
   for (const language of interfaceLanguages) {
-    const text = others[language];
-    if (typeof text === 'string') words[language] = text;
+    const text = saved[language];
+    if (typeof text === 'string') known[language] = text;
   }
-  return words;
+  return known;
 }
 
 /**
@@ -164,13 +189,16 @@ export function promptWordsFrom(row: {
 export async function fetchStaffPrompts(client: AppSupabaseClient): Promise<StaffPrompt[]> {
   const { data, error } = await client
     .from('writing_prompts')
-    .select('id, prompt_kind, prompt_ro, prompt_en, other_words, starts_on, ends_on, campaign_slug')
+    .select(
+      'id, prompt_kind, prompt_ro, prompt_en, other_words, tag_names, starts_on, ends_on, campaign_slug',
+    )
     .order('starts_on', { ascending: false });
   if (error !== null) throw new Error(`Could not read the writing prompts: ${error.message}`);
   return data.map((row) => ({
     id: row.id,
     kind: row.prompt_kind === 'campaign' ? 'campaign' : 'weekly',
     words: promptWordsFrom(row),
+    tagNames: textsByLanguageFrom(row.tag_names),
     startsOn: row.starts_on,
     endsOn: row.ends_on ?? '',
     campaignSlug: row.campaign_slug ?? '',
@@ -200,6 +228,7 @@ export async function savePrompt(client: AppSupabaseClient, draft: PromptDraft):
     // Left out, the last day and the page are saved as none.
     ends_on: draft.endsOn === '' ? undefined : draft.endsOn,
     campaign_slug: draft.campaignSlug,
+    tag_names: draft.tagNames,
   });
   if (error !== null) throw hubStaffErrorFrom(error);
   return data;

@@ -51,8 +51,11 @@
       "writingFrom": "Scrii pornind de la tema aceasta",
       "loadFailed": "Nu am putut încărca tema de scris. Încearcă din nou.",
       "empty": "Aici apare în curând o nouă temă.",
-      "bestThree": "cele mai bune trei ajung în Alese din tema săptămânii",
-      "bestThreeFirst": "Cele mai bune trei ajung în Alese din tema săptămânii"
+      "storyTag": "După publicare, povestea poartă eticheta „{{name}}” și apare lângă celelalte pornite de la tema asta.",
+      "storiesHeading": "Povești pornite de la tema asta",
+      "storiesOfNamed": "Povești pornite de la tema „{{name}}”",
+      "noStories": "Încă nicio poveste pornită de la tema asta.",
+      "storiesFailed": "Poveștile pornite de la tema asta nu s-au putut încărca. Încearcă din nou."
     },
     "campaign": {
       "until": "Campanie · până pe {{date}}",
@@ -415,7 +418,10 @@
       "languageLabel": "Limba de lângă engleză",
       "wordsLabel": "Tema · {{language}}",
       "languagesComplete": "Fiecare limbă are textul ei.",
-      "languagesMissing": "Se citește în engleză în: {{languages}}."
+      "languagesMissing": "Se citește în engleză în: {{languages}}.",
+      "tagEnLabel": "Numele scurt în engleză",
+      "tagLabel": "Numele scurt · {{language}}",
+      "tagHint": "Eticheta de pe poveștile pornite de la ea, de exemplu „Promisiunea de Anul Nou”. Cel mult 30 de caractere."
     },
     "campaigns": {
       "heading": "Temele campaniilor",

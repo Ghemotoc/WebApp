@@ -481,6 +481,7 @@ data class StoriesRow(
     @SerialName("running_comment_pause") val runningCommentPause: String? = null,
     @SerialName("story_as_shown") val storyAsShown: StoriesRowStoryAsShown? = null,
     @SerialName("story_edition_json") val storyEditionJson: JsonElement? = null,
+    @SerialName("story_prompt_json") val storyPromptJson: JsonElement? = null,
     @SerialName("story_public_editions") val storyPublicEditions: JsonElement? = null,
 )
 

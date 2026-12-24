@@ -7,30 +7,43 @@
  * language, how many writers started a story from it, then "Write from this prompt" as a quiet
  * button (the page's one main button stays with the weekly prompt) and a link to the campaign's
  * page while that page is live.
- * It shows only while a campaign runs, with or without a weekly prompt above it.
+ * It shows only while a campaign runs, with or without a weekly prompt above it. A link to a
+ * campaign prompt (/hub?prompt=<ID>, the tag on a story) shows it after its last day too, and
+ * scrolls to it. Under the box stand the campaign's stories (PromptStories, S1-E11-105).
  * Who shows it: WritersHubPage. What it calls: useHubPrompts → hub_writing_prompts().
  */
-import { Link } from 'react-router';
+import { useCallback } from 'react';
+import { Link, useSearchParams } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
+import { promptIdFrom, type HubPrompt } from '../api/hubPrompts';
 import { useHubPrompts } from '../hooks/useHubPrompts';
 import { formatLastDay } from '../lib/hubDates';
 import { useHubTranslation } from '../registerHubTranslations';
 
+import { PromptStories } from './PromptStories';
+
 /**
- * Renders the box.
+ * The box with the campaign prompt.
  *
- * @returns the box, or nothing while no campaign runs or the prompts can't be read (the weekly
- *   block above says so then)
+ * @param props.campaign - the prompt
+ * @param props.isLinked - true when a link asked for it, so the page scrolls to it
+ * @returns the box
  */
-export function HubCampaignPrompt() {
+function CampaignBox({ campaign, isLinked }: { campaign: HubPrompt; isLinked: boolean }) {
   const { t, i18n } = useHubTranslation();
-  const { campaign } = useHubPrompts();
-  if (campaign === null) return null;
+  // Runs once, when the box appears: the weekly prompt stands above it.
+  const scrollWhenLinked = useCallback(
+    (box: HTMLElement | null) => {
+      if (isLinked) box?.scrollIntoView({ block: 'center' });
+    },
+    [isLinked],
+  );
   return (
     <section
+      ref={scrollWhenLinked}
       aria-labelledby="hub-campaign-prompt"
       className="box-surface flex flex-col gap-2 rounded-card p-6 lg:p-8"
     >
@@ -71,5 +84,24 @@ export function HubCampaignPrompt() {
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Renders the box and the row of its stories.
+ *
+ * @returns both, or nothing while there is no campaign or the prompts can't be read (the weekly
+ *   block above says so then)
+ */
+export function HubCampaignPrompt() {
+  const [searchParams] = useSearchParams();
+  const linkedPromptId = promptIdFrom(searchParams.get('prompt'));
+  const { campaign } = useHubPrompts(linkedPromptId);
+  if (campaign === null) return null;
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      <CampaignBox campaign={campaign} isLinked={campaign.promptId === linkedPromptId} />
+      <PromptStories prompt={campaign} />
+    </div>
   );
 }

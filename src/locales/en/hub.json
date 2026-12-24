@@ -51,8 +51,11 @@
       "writingFrom": "Writing from this prompt",
       "loadFailed": "Couldn’t load the writing prompt. Try again.",
       "empty": "A new prompt shows here soon.",
-      "bestThree": "the best three go on Prompt picks",
-      "bestThreeFirst": "The best three go on Prompt picks"
+      "storyTag": "Once published, the story carries the tag “{{name}}” and shows with the others from this prompt.",
+      "storiesHeading": "Stories from this prompt",
+      "storiesOfNamed": "Stories from the prompt “{{name}}”",
+      "noStories": "No stories from this prompt yet.",
+      "storiesFailed": "Couldn’t load the stories from this prompt. Try again."
     },
     "campaign": {
       "until": "Campaign · until {{date}}",
@@ -415,7 +418,10 @@
       "languageLabel": "Language beside English",
       "wordsLabel": "Prompt · {{language}}",
       "languagesComplete": "Every language has its own words.",
-      "languagesMissing": "Read in English in: {{languages}}."
+      "languagesMissing": "Read in English in: {{languages}}.",
+      "tagEnLabel": "Short name in English",
+      "tagLabel": "Short name · {{language}}",
+      "tagHint": "The tag on the stories written from it, such as “New Year promise”. Up to 30 characters."
     },
     "campaigns": {
       "heading": "Campaign prompts",

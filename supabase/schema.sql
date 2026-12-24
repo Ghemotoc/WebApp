@@ -38686,6 +38686,8 @@ begin
         'name_ro', moods.name_ro, 'names', public.names_by_language(moods.name_en, moods.name_ro, moods.names))
         order by moods.position)
       from public.moods where moods.slug = any (story.mood_slugs)), '[]'::jsonb),
+    -- S1-E11-105: the prompt the story was started from, for its tag; null without one.
+    'writing_prompt', public.story_prompt_json(story),
     'completion_status', story.completion_status,
     -- CALM-6: "of N" only while a last chapter is marked, and the next scheduled chapter.
     'last_chapter_number', public.story_last_chapter_number(story.id),
@@ -44818,6 +44820,32 @@ COMMENT ON FUNCTION "public"."leave_space"("slug" "text") IS 'Leaves a space or 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."leave_story_prompt"("story_slug" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed_rows integer;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Log in to change a story.' using errcode = 'insufficient_privilege';
+  end if;
+  update public.stories set writing_prompt_id = null
+  where stories.slug = story_slug and stories.user_id = (select auth.uid())
+    and stories.deleted_at is null and stories.writing_prompt_id is not null;
+  get diagnostics changed_rows = row_count;
+  return changed_rows = 1;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."leave_story_prompt"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."leave_story_prompt"("story_slug" "text") IS 'The writer takes a prompt''s tag off their own story (S1-E11-105).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."legal_documents" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "slug" "text" NOT NULL,
@@ -50925,6 +50953,23 @@ COMMENT ON FUNCTION "public"."my_story_plans"() IS 'The caller''s story plans fo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_story_prompt"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.story_prompt_json(stories) from public.stories
+  where stories.slug = story_slug and stories.user_id = (select auth.uid())
+    and stories.deleted_at is null and stories.writing_prompt_id is not null;
+$$;
+
+
+ALTER FUNCTION "public"."my_story_prompt"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_story_prompt"("story_slug" "text") IS 'The prompt the caller''s own story was started from, or null (S1-E11-105).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") RETURNS integer
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -55946,6 +55991,61 @@ ALTER FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target
 
 
 COMMENT ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") IS 'Internal: why a story can''t be one of a prompt''s picks (not from the prompt, not open to everyone), or null (NEWLOOK-3c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer DEFAULT 21) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with seen as (
+    -- Step 1: the stories this reader may see, if the prompt is one the site shows.
+    select stories.id, stories.first_published_at, stories.slug
+    from public.writing_prompts as prompts
+    cross join lateral public.prompt_story_ids(prompts.id) as listed
+    join public.stories on stories.id = listed.story_id
+    where prompts.id = prompt_stories.prompt_id and prompts.deleted_at is null
+      and prompts.starts_on <= public.romania_today()
+  ),
+  shown as (
+    -- Step 2: the newest of them.
+    select seen.* from seen
+    order by seen.first_published_at desc nulls last, seen.slug
+    limit least(greatest(coalesce(page_size, 21), 1), 21)
+  )
+  -- Step 3: their cards, and how many there are in all.
+  select jsonb_build_object('total', (select count(*) from seen),
+    'stories', coalesce((select jsonb_agg(public.story_card_json(shown.id)
+      order by shown.first_published_at desc nulls last, shown.slug) from shown), '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) IS 'The stories written from a prompt that this reader may see, newest first, with their number (S1-E11-105).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") RETURNS TABLE("story_id" "uuid")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select listed.story_id
+  from public.listed_story_ids('new', null, null, null, null, null, array(
+    select stories.id from public.stories where stories.writing_prompt_id = target_prompt_id
+    union
+    -- The other languages of those stories, because the list shows the reader's own edition.
+    select editions.id from public.stories as editions
+    join public.stories as written on written.id = editions.edition_of_story_id
+    where written.writing_prompt_id = target_prompt_id)) as listed;
+$$;
+
+
+ALTER FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") IS 'Internal: which stories written from a prompt this reader may see, by the rules of every public list (S1-E11-105).';
 
 
 
@@ -77235,6 +77335,26 @@ ALTER FUNCTION "public"."story_plan_visibility"("story_slug" "text") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."story_plan_visibility"("story_slug" "text") IS 'The writer''s own "What readers can see" switches for one story (S1-E17-32; story 6.14).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_prompt_json"("story" "public"."stories") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('prompt_id', prompts.id, 'prompt_kind', prompts.prompt_kind,
+    'names', prompts.tag_names)
+  from public.writing_prompts as prompts
+  where prompts.deleted_at is null and prompts.id = coalesce(story.writing_prompt_id,
+    (select written.writing_prompt_id from public.stories as written
+      where written.id = story.edition_of_story_id));
+$$;
+
+
+ALTER FUNCTION "public"."story_prompt_json"("story" "public"."stories") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_prompt_json"("story" "public"."stories") IS 'Internal: the prompt a story was started from, with its short names, for the tag on the story page (S1-E11-105).';
 
 
 
@@ -104939,6 +105059,11 @@ GRANT ALL ON FUNCTION "public"."leave_space"("slug" "text") TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."leave_story_prompt"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."leave_story_prompt"("story_slug" "text") TO "authenticated";
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."legal_documents" TO "service_role";
 GRANT SELECT ON TABLE "public"."legal_documents" TO "anon";
 GRANT SELECT ON TABLE "public"."legal_documents" TO "authenticated";
@@ -105869,6 +105994,11 @@ GRANT ALL ON FUNCTION "public"."my_story_plans"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_story_prompt"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_story_prompt"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") TO "authenticated";
 
@@ -106556,6 +106686,15 @@ REVOKE ALL ON FUNCTION "public"."promotion_line_now"("wanted_placement" "text", 
 
 
 REVOKE ALL ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") FROM PUBLIC;
 
 
 
@@ -109372,6 +109511,10 @@ REVOKE ALL ON FUNCTION "public"."story_plan_chapters"("plan_story_id" "uuid") FR
 
 REVOKE ALL ON FUNCTION "public"."story_plan_visibility"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."story_plan_visibility"("story_slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_prompt_json"("story" "public"."stories") FROM PUBLIC;
 
 
 

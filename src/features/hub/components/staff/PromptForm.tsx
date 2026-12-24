@@ -58,11 +58,7 @@ export function PromptForm({ initial, isBusy, onSave, onCancel }: PromptFormProp
 
   return (
     <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
-      <PromptLanguageFields
-        idPrefix={idPrefix}
-        words={draft.words}
-        onChange={(words) => setDraft({ ...draft, words })}
-      />
+      <PromptLanguageFields idPrefix={idPrefix} draft={draft} onChange={setDraft} />
       <PromptDayFields idPrefix={idPrefix} draft={draft} onChange={setDraft} />
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={isBusy || !isComplete}>

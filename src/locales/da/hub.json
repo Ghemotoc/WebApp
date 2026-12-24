@@ -51,8 +51,11 @@
       "writingFrom": "Skriver ud fra denne idé",
       "loadFailed": "Kunne ikke hente skriveidéen. Prøv igen.",
       "empty": "Snart vises en ny skriveidé her.",
-      "bestThree": "de tre bedste kommer med i Udvalgte tekster",
-      "bestThreeFirst": "De tre bedste kommer med i Udvalgte tekster"
+      "storyTag": "Når fortællingen er publiceret, får den emneordet »{{name}}« og vises sammen med de andre ud fra denne idé.",
+      "storiesHeading": "Fortællinger ud fra denne idé",
+      "storiesOfNamed": "Fortællinger ud fra skriveidéen »{{name}}«",
+      "noStories": "Ingen fortællinger ud fra denne idé endnu.",
+      "storiesFailed": "Kunne ikke hente fortællingerne ud fra denne idé. Prøv igen."
     },
     "campaign": {
       "until": "Tema · til og med {{date}}",

@@ -56,8 +56,11 @@
       "writingFrom": "Escrevendo a partir desta ideia",
       "loadFailed": "Não foi possível carregar a ideia para escrever. Tente de novo.",
       "empty": "Uma nova ideia aparece aqui em breve.",
-      "bestThree": "os três melhores textos vão para Escolhas da ideia",
-      "bestThreeFirst": "Os três melhores textos vão para Escolhas da ideia"
+      "storyTag": "Depois de publicada, a história leva a tag “{{name}}” e aparece com as outras desta ideia.",
+      "storiesHeading": "Histórias desta ideia",
+      "storiesOfNamed": "Histórias da ideia “{{name}}”",
+      "noStories": "Ainda não há histórias desta ideia.",
+      "storiesFailed": "Não foi possível carregar as histórias desta ideia. Tente de novo."
     },
     "campaign": {
       "until": "Tema · até {{date}}",

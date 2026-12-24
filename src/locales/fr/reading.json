@@ -180,7 +180,10 @@
     "partsInLibraryFact_many": "{{have}} parties sur {{count}}",
     "partsInLibraryFact_other": "{{have}} parties sur {{count}}",
     "visitorPrompt": "Connecte-toi pour suivre, aimer ou enregistrer.",
-    "moreLikeThis": "D’autres histoires de ce genre"
+    "moreLikeThis": "D’autres histoires de ce genre",
+    "promptTagLabel": "Histoires nées de l’idée « {{name}} »",
+    "weeklyPrompt": "Idée de la semaine",
+    "campaignPrompt": "Idée d’écriture"
   },
   "reader": {
     "next": "Chapitre suivant",

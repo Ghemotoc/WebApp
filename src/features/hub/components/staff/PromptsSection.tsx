@@ -25,7 +25,7 @@ import { PromptItem } from './PromptItem';
  * @returns the draft
  */
 function newDraft(kind: PromptKind): PromptDraft {
-  return { id: null, kind, words: {}, startsOn: '', endsOn: '', campaignSlug: '' };
+  return { id: null, kind, words: {}, tagNames: {}, startsOn: '', endsOn: '', campaignSlug: '' };
 }
 
 /** Where each kind's own texts are: its heading, intro, button and empty line. */

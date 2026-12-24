@@ -760,5 +760,14 @@
     "keep": "Behold det",
     "deleteFailed": "Utkastet ble ikke slettet. Prøv igjen.",
     "newStoryNote": "Utkastet fra forsiden blir kapittel 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Fortellingen er lagret, men ikke koblingen til skriveøvelsen, så den har ikke noe emneord fra øvelsen.",
+    "label": "Skriveøvelse",
+    "hint": "Fortellingen har emneordet «{{name}}» og vises sammen med de andre fra denne øvelsen.",
+    "takeOff": "Fjern emneordet",
+    "takenOff": "Emneordet er fjernet fra fortellingen.",
+    "takeOffFailed": "Kunne ikke fjerne emneordet. Prøv igjen.",
+    "weekly": "Ukas skriveøvelse"
   }
 }

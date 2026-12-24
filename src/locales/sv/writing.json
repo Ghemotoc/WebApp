@@ -760,5 +760,14 @@
     "keep": "Behåll",
     "deleteFailed": "Utkastet raderades inte. Försök igen.",
     "newStoryNote": "Utkastet från startsidan blir kapitel 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Berättelsen är sparad, men inte kopplingen till skrivövningen, så den har ingen tagg från övningen.",
+    "label": "Skrivövning",
+    "hint": "Berättelsen har taggen ”{{name}}” och visas med de andra från skrivövningen.",
+    "takeOff": "Ta bort taggen",
+    "takenOff": "Taggen är borttagen från berättelsen.",
+    "takeOffFailed": "Det gick inte att ta bort taggen. Försök igen.",
+    "weekly": "Veckans skrivövning"
   }
 }

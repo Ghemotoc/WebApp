@@ -775,5 +775,14 @@
     "keep": "Manter",
     "deleteFailed": "O rascunho não foi excluído. Tente de novo.",
     "newStoryNote": "O rascunho da página inicial vira o capítulo 1."
+  },
+  "storyPrompt": {
+    "notSaved": "A história está salva, mas a ligação com a ideia não, por isso ela não tem a tag da ideia.",
+    "label": "Ideia para escrever",
+    "hint": "A história leva a tag “{{name}}” e aparece com as outras desta ideia.",
+    "takeOff": "Tirar a tag",
+    "takenOff": "A história não tem mais a tag.",
+    "takeOffFailed": "Não foi possível tirar a tag. Tente de novo.",
+    "weekly": "Ideia da semana"
   }
 }

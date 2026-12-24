@@ -56,8 +56,11 @@
       "writingFrom": "Stai scrivendo da questo spunto",
       "loadFailed": "Impossibile caricare lo spunto di scrittura. Riprova.",
       "empty": "Presto qui arriva un nuovo spunto.",
-      "bestThree": "le tre storie migliori vanno in Scelte dello spunto",
-      "bestThreeFirst": "Le tre storie migliori vanno in Scelte dello spunto"
+      "storyTag": "Dopo la pubblicazione, la storia porta il tag “{{name}}” e compare con le altre nate da questo spunto.",
+      "storiesHeading": "Storie nate da questo spunto",
+      "storiesOfNamed": "Storie nate dallo spunto “{{name}}”",
+      "noStories": "Ancora nessuna storia nata da questo spunto.",
+      "storiesFailed": "Impossibile caricare le storie nate da questo spunto. Riprova."
     },
     "campaign": {
       "until": "Tema · ultimo giorno: {{date}}",
