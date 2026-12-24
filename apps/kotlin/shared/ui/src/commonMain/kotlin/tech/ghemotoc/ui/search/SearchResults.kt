@@ -25,7 +25,8 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.people.PersonRow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSearch__browse
 import tech.ghemotoc.ui.resources.appSearch__checkSpelling
@@ -50,7 +51,6 @@ import tech.ghemotoc.ui.stories.ListEmpty
 import tech.ghemotoc.ui.stories.SortMenu
 import tech.ghemotoc.ui.stories.StoryListControls
 import tech.ghemotoc.ui.stories.StoryRow
-import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.stories.storyFacts
@@ -116,7 +116,7 @@ private fun TagHead(results: SearchResults) {
                 style = GhemotocText.meta,
                 color = GhemotocTokens.colors.meta,
             )
-            SectionHeading(results.searched.words)
+            SectionTitle(results.searched.words)
             val stories = results.stories
             if (stories is ScreenState.Ready) {
                 Text(
@@ -149,7 +149,7 @@ private fun LazyListScope.foundWriters(results: SearchResults, actions: SearchAc
     }) { listed ->
         items(listed.items, key = { "writer-${it.handle}" }) { writer ->
             PageSection(top = GhemotocSpace.none) {
-                TitleRow(writer.shownName, writerFacts(writer), onOpen = { actions.openWriter(writer.handle) })
+                PersonRow(writer.shownName, writer.handle, writerFacts(writer), onOpen = { actions.openWriter(writer.handle) })
             }
         }
     }

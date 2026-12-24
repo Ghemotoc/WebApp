@@ -37,7 +37,7 @@ import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -113,7 +113,7 @@ private fun WhatHappens(deletionDays: Int) {
         PageText(pluralStringResource(Res.plurals.accountDeletion__settings__intro, deletionDays, deletionDays))
         PageText(stringResource(Res.string.accountDeletion__settings__deleteHint))
         DownloadDataLink()
-        SectionHeading(stringResource(Res.string.accountDeletion__settings__staysLabel))
+        SectionTitle(stringResource(Res.string.accountDeletion__settings__staysLabel))
         PageText(stringResource(Res.string.accountDeletion__settings__staysHint))
     }
 }
@@ -230,7 +230,7 @@ private val exactKeyboard = KeyboardOptions(
 @Composable
 private fun ConfirmSection(title: StringResource, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        SectionHeading(stringResource(title))
+        SectionTitle(stringResource(title))
         content()
     }
 }

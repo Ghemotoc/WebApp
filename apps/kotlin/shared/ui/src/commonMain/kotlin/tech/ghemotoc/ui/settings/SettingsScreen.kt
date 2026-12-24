@@ -5,6 +5,7 @@
  */
 package tech.ghemotoc.ui.settings
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -28,12 +29,10 @@ import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.home.interfaceLanguageFor
-import tech.ghemotoc.ui.library.BoxRow
-import tech.ghemotoc.ui.library.RowLine
-import tech.ghemotoc.ui.library.RowsBox
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
@@ -57,7 +56,6 @@ import tech.ghemotoc.ui.resources.people__settings__blockedHeading
 import tech.ghemotoc.ui.resources.privacy__settings__heading
 import tech.ghemotoc.ui.resources.settingsReading__chapters__heading
 import tech.ghemotoc.ui.signin.legalPage
-import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -70,12 +68,12 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     // Nothing here is for a visitor: after logging out the Profile tab shows the ways in.
     LaunchedEffect(signInState) { if (signInState == SignInState.SignedOut) navigator.back() }
     SettingsFrame(stringResource(Res.string.account__settings__heading), modifier) {
-        PagesBox()
-        SectionHeading(
+        AppPages()
+        SectionTitle(
             stringResource(Res.string.appProfile__onWebsite, GhemotocBrand.siteDomain),
             Modifier.padding(top = GhemotocSpace.small),
         )
-        WebsiteBox()
+        WebsitePages()
         HintLine(stringResource(Res.string.appProfile__opensInBrowser))
         LogOut()
     }
@@ -95,7 +93,7 @@ fun SettingsPartScreen(page: SettingsPage, modifier: Modifier = Modifier) {
     }
 }
 
-/** A row of the first box. */
+/** A row of the first list. */
 private class PageRow(val page: SettingsPage, val icon: ImageVector, val title: StringResource)
 
 private val pageRows = listOf(
@@ -110,22 +108,20 @@ private val pageRows = listOf(
 
 /** The pages in the app. */
 @Composable
-private fun PagesBox() {
+private fun AppPages() {
     val navigator = LocalAppNavigator.current
-    RowsBox {
-        pageRows.forEachIndexed { index, row ->
-            if (index > 0) RowLine()
-            BoxRow(
-                row.icon,
+    Column {
+        pageRows.forEach { row ->
+            SettingRow(
                 stringResource(row.title),
-                onClick = { navigator.open(AppRoute.SettingsPart(row.page)) },
-                end = { ForwardArrow() },
+                onOpen = { navigator.open(AppRoute.SettingsPart(row.page)) },
+                icon = row.icon,
             )
         }
     }
 }
 
-/** A row of the second box. */
+/** A row of the second list. */
 private class WebsiteRow(val address: String, val icon: ImageVector, val title: StringResource)
 
 /**
@@ -147,13 +143,13 @@ private fun websiteRows(isRomanian: Boolean): List<WebsiteRow> {
 
 /** What opens in the browser until the app has it. */
 @Composable
-private fun WebsiteBox() {
+private fun WebsitePages() {
     val browser = LocalUriHandler.current
     val isRomanian = interfaceLanguageFor(Locale.current.language) == "ro"
-    RowsBox {
-        websiteRows(isRomanian).forEachIndexed { index, row ->
-            if (index > 0) RowLine()
-            BoxRow(row.icon, stringResource(row.title), onClick = { browser.openUri(row.address) })
+    Column {
+        websiteRows(isRomanian).forEach { row ->
+            // No arrow: it leaves the app, as the line under the list says.
+            SettingRow(stringResource(row.title), onOpen = { browser.openUri(row.address) }, icon = row.icon, hasArrow = false)
         }
     }
 }

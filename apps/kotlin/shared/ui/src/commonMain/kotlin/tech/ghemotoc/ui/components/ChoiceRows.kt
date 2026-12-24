@@ -62,7 +62,7 @@ fun <T> ChoiceGroup(
     hint: String? = null,
 ) {
     Column(Modifier.selectableGroup()) {
-        SectionHeading(title, Modifier.padding(bottom = GhemotocSpace.tiny))
+        SectionTitle(title, Modifier.padding(bottom = GhemotocSpace.tiny))
         choices.forEach { choice -> ChoiceRow(nameOf(choice), isPicked = choice == picked) { onPick(choice) } }
         if (hint != null) HintLine(hint, Modifier.padding(top = GhemotocSpace.tiny))
     }

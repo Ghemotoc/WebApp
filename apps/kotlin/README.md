@@ -87,6 +87,24 @@ the apps' own list of sizes (`contracts/app-sizes.json`):
 
 CI (`npm run apps:theme:check`) fails when they drift.
 
+## Rows, section titles and covers (S1-E16-17a)
+
+A list on a screen is built from these shared parts in `shared/ui/.../ui/`. A new list uses them, and
+never draws a row of its own.
+
+- `components/SectionTitle.kt`: the name of a part of a page. With a count and `onOpen` the whole
+  title opens the full list, with an arrow at the end.
+- `components/ListRow.kt`: the row under the others: something before (a cover, a circle), a title of
+  up to two lines, one quiet line, and one short fact at the end (`RowEnd`: what is drawn and what a
+  screen reader says). With large text the fact moves under the line, so the title keeps its room.
+  - `stories/StoryRow.kt`: a story with its cover. `people/PersonRow.kt`: a member with a circle.
+  - `components/SettingRow.kt`: a setting with what is chosen, or a button.
+- `covers/StoryCover.kt`: a cover's title is never under 11, and the paper label grows to hold a long
+  word (`PaperLabelRoom.kt`). Words under a cover only show when the cover itself draws no title, or
+  with large text.
+- `stories/CoverCells.kt`: a grid of covers from margin to margin, at least three in a line.
+- `stories/ShelfSection.kt`: a section title with one line of covers, for Home and Browse.
+
 ## Database types (APPS-2a)
 
 `npm run apps:database` writes `shared/core/.../tech/ghemotoc/core/database/` from
@@ -234,6 +252,9 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
 - No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d), and rules ported from the website are tested
   against the shared cases.
+- Largest text (S1-E16-19): interface text follows the phone's text setting up to 2 times its normal
+  size, set once in `GhemotocTheme` (`TextLimit.kt`). Android's own curve is kept, so its largest
+  headings grow a little less. Story text has no limit: it asks `phoneTextScale()`, never the density.
 - No typed sizes: `16.dp` and `12.sp` stay out of the screens (S1-E16-16). The few places that may
   still hold a number are `allowedPaths` in `scripts/contracts/app-size-guard.ts`; that list only
   gets shorter.

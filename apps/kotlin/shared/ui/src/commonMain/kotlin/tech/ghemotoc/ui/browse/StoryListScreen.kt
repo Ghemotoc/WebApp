@@ -158,7 +158,7 @@ private fun StoryListGrid(
         columns = CoverColumns,
         modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
         contentPadding = PaddingValues(horizontal = GhemotocSpace.pageMargin),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.gridCovers),
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section),
     ) {
         wholeLine("controls") {

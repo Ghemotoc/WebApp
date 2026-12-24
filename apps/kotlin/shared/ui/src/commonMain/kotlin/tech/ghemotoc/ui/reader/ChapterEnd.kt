@@ -31,7 +31,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__theEnd
 import tech.ghemotoc.ui.resources.discovery__card__chapters
@@ -84,7 +84,7 @@ private fun WhatComesNext(chapter: ChapterAnswer, actions: ReaderActions) {
     when {
         next != null -> MainButton(nextWords(chapter), onClick = { actions.openChapter(next) }, Modifier.fillMaxWidth())
         chapter.isStoryEnd -> {
-            SectionHeading(stringResource(Res.string.appReader__theEnd))
+            SectionTitle(stringResource(Res.string.appReader__theEnd))
             val count = if (chapter.isAPoem) Res.plurals.reading__storyPage__poemCountFact else Res.plurals.discovery__card__chapters
             QuietLine(metaLine(chapter.story.title, pluralStringResource(count, chapter.total, chapter.total)))
             MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory, Modifier.fillMaxWidth())
@@ -99,7 +99,7 @@ private fun WhatComesNext(chapter: ChapterAnswer, actions: ReaderActions) {
 /** Visitors read the first part; an account opens the rest, so the two ways in stand right here. */
 @Composable
 private fun TeaserEnd() {
-    SectionHeading(stringResource(Res.string.sharedLink__teaser__promptTitle))
+    SectionTitle(stringResource(Res.string.sharedLink__teaser__promptTitle))
     Text(
         stringResource(Res.string.sharedLink__teaser__promptBody, GhemotocBrand.productName),
         style = GhemotocText.body,

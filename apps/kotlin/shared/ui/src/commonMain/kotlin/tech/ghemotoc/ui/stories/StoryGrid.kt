@@ -1,5 +1,5 @@
 /*
- * Covers in rows of three on a phone, more on a wider window (APPS-HUB-5; boards A05 and A06).
+ * Covers in lines of three on a phone, more on a wider window (APPS-HUB-5; boards A05 and A06).
  * Who calls it: StoryListScreen.
  * What it calls next: CoverCard, the shelf's own card.
  */
@@ -12,10 +12,11 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.runtime.Composable
 import tech.ghemotoc.ui.covers.CoverChoice
 import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
-/** As many columns as fit; three on every phone from 360 dp wide. */
+/** Covers of the shelf's size, from margin to margin. */
 internal val CoverColumns: GridCells
-    @Composable get() = GridCells.Adaptive(minSize = GhemotocSize.coverGrid)
+    @Composable get() = CoverCells(GhemotocSize.coverShelf, GhemotocSpace.gridCovers)
 
 /**
  * The covers of a list.

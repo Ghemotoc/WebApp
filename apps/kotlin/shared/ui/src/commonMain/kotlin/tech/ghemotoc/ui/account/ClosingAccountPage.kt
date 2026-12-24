@@ -7,11 +7,13 @@
  */
 package tech.ghemotoc.ui.account
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,7 +37,6 @@ import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
-import tech.ghemotoc.ui.library.RowsBox
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.accountDeletion__closing__heading
 import tech.ghemotoc.ui.resources.accountDeletion__closing__keep
@@ -48,6 +49,7 @@ import tech.ghemotoc.ui.resources.common__nav__logOutFailed
 import tech.ghemotoc.ui.settings.DownloadDataLink
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -103,15 +105,19 @@ private class ClosingActions(private val backend: GhemotocBackend, private val s
 /** The date, and what it means until then. */
 @Composable
 private fun ClosingState(deleteAfter: Instant) {
-    RowsBox {
-        Column(Modifier.padding(GhemotocSpace.cardInside), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-            Text(
-                stringResource(Res.string.accountDeletion__closing__stateTitle, longDate(deleteAfter)),
-                style = GhemotocText.label,
-                color = GhemotocTokens.colors.heading,
-            )
-            PageText(stringResource(Res.string.accountDeletion__closing__stateText))
-        }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(GhemotocTokens.colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card))
+            .padding(GhemotocSpace.cardInside),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+    ) {
+        Text(
+            stringResource(Res.string.accountDeletion__closing__stateTitle, longDate(deleteAfter)),
+            style = GhemotocText.label,
+            color = GhemotocTokens.colors.heading,
+        )
+        PageText(stringResource(Res.string.accountDeletion__closing__stateText))
     }
 }
 

@@ -23,18 +23,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.story.categoryName
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** From this text size "Non-fiction" is wider than half a phone. */
-private const val LARGE_TEXT = 1.3f
 
 /** The tiles, in the boards' order. */
 @Composable
@@ -48,7 +45,8 @@ internal fun KindTiles(onOpen: (categorySlug: String) -> Unit) {
     )
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         // Very large text gets a line for each tile, so no name breaks inside a word.
-        val tilesALine = if (LocalDensity.current.fontScale > LARGE_TEXT) 1 else 2
+        // "Non-fiction" is then wider than half a phone.
+        val tilesALine = if (hasLargeText()) 1 else 2
         tiles.chunked(tilesALine).forEach { pair ->
             // Both tiles of a line grow together when large text makes one taller.
             Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {

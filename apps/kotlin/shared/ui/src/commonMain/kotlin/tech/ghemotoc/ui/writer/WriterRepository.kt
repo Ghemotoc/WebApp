@@ -14,7 +14,6 @@ import kotlinx.serialization.builtins.nullable
 import tech.ghemotoc.core.database.FollowWriterRpc
 import tech.ghemotoc.core.database.GetWriterProfileRpc
 import tech.ghemotoc.core.database.ProfileActivityRpc
-import tech.ghemotoc.core.database.ProfileAvatarLookRpc
 import tech.ghemotoc.core.database.ProfileBookshelvesRpc
 import tech.ghemotoc.core.database.WriterFollowStateRpc
 import tech.ghemotoc.data.BlockRepository
@@ -22,6 +21,7 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.call
+import tech.ghemotoc.ui.people.circleLook
 
 /** How many stories the page lists before "See every story" (board C04). */
 const val STORIES_ON_PROFILE = 3
@@ -51,7 +51,7 @@ class WriterRepository(private val calls: DatabaseCalls, private val interfaceLa
     /** The page, or the first problem; a profile that isn't shown is NotFound. */
     suspend fun page(handle: String, isMember: Boolean): DataResult<WriterContent> = coroutineScope {
         // Step 1: the parts, side by side.
-        val look = async { look(handle) }
+        val look = async { calls.circleLook(handle) }
         val follow = async { follow(handle) }
         val activity = async { activity(handle) }
         val profile = when (val answer = profile(handle)) {
@@ -81,13 +81,6 @@ class WriterRepository(private val calls: DatabaseCalls, private val interfaceLa
         GetWriterProfileRpc.Args(handle),
         GetWriterProfileRpc.Args.serializer(),
         WriterProfileAnswer.serializer().nullable,
-    )
-
-    private suspend fun look(handle: String): DataResult<WriterLookAnswer?> = calls.call(
-        ProfileAvatarLookRpc.NAME,
-        ProfileAvatarLookRpc.Args(handle),
-        ProfileAvatarLookRpc.Args.serializer(),
-        WriterLookAnswer.serializer().nullable,
     )
 
     private suspend fun follow(handle: String): DataResult<WriterFollowAnswer?> = calls.call(

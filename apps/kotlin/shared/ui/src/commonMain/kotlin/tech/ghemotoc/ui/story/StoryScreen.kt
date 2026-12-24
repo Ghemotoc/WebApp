@@ -7,9 +7,6 @@
  */
 package tech.ghemotoc.ui.story
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,19 +16,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.ui.components.ForwardArrow
+import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.PageSection
+import tech.ghemotoc.ui.components.RowLook
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.components.headBarColour
 import tech.ghemotoc.ui.resources.Res
@@ -42,7 +39,6 @@ import tech.ghemotoc.ui.resources.reading__storyPage__notPublicYet
 import tech.ghemotoc.ui.resources.reading__storyPage__sideColumnLabel
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
-import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -119,41 +115,25 @@ private fun NotPublicLine() {
 
 /** "About this story" with the first lines of the blurb; the whole row opens the rest. */
 @Composable
-private fun AboutRow(story: StoryPageAnswer, onOpen: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.row).padding(vertical = GhemotocSpace.rowEnds),
-            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(Res.string.reading__storyPage__sideColumnLabel),
-                    style = GhemotocText.titleRow,
-                    color = GhemotocTokens.colors.heading,
-                )
-                if (story.blurb.isNotBlank()) {
-                    Text(
-                        story.blurb,
-                        style = GhemotocText.meta.inLanguage(story.languageCode),
-                        color = GhemotocTokens.colors.meta,
-                        maxLines = BLURB_LINES,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-            ForwardArrow()
-        }
-        HorizontalDivider(color = GhemotocTokens.colors.border)
-    }
-}
+private fun AboutRow(story: StoryPageAnswer, onOpen: () -> Unit) = ListRow(
+    stringResource(Res.string.reading__storyPage__sideColumnLabel),
+    line = story.blurb,
+    look = RowLook(
+        GhemotocText.titleRow,
+        GhemotocTokens.colors.heading,
+        line = GhemotocText.meta.inLanguage(story.languageCode),
+        linesUnder = BLURB_LINES,
+    ),
+    onOpen = onOpen,
+    after = { ForwardArrow() },
+)
 
 /** "Chapters" (or "Poems") beside the link to all of them. */
 @Composable
 private fun ChaptersHeading(isPoetry: Boolean, onOpenContents: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         val heading = if (isPoetry) Res.string.appStory__newestPoems else Res.string.appStory__newestChapters
-        SectionHeading(stringResource(heading), Modifier.weight(1f))
+        SectionTitle(stringResource(heading), Modifier.weight(1f))
         TextButton(onClick = onOpenContents, modifier = Modifier.heightIn(min = GhemotocSize.touch)) {
             Text(
                 stringResource(Res.string.reading__contents__button),

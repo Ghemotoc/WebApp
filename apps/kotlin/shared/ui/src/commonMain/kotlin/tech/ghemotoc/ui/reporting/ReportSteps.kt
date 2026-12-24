@@ -33,7 +33,7 @@ import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.ReportReceipt
 import tech.ghemotoc.data.SafetyContacts
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReporting__backToReasons
 import tech.ghemotoc.ui.resources.appReporting__reasonLine
@@ -63,7 +63,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** Step 1: what is reported, who to call in danger, then one row per reason. */
 @Composable
 internal fun ReasonsStep(item: ReportedItem, contacts: SafetyContacts?, onPick: (ReportReason) -> Unit) {
-    SectionHeading(stringResource(titleFor(item.type)))
+    SectionTitle(stringResource(titleFor(item.type)))
     SafetyContactsBlock(contacts)
     MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
     MetaText(stringResource(Res.string.reporting__dialog__pickOne))
@@ -97,7 +97,7 @@ internal fun DetailsStep(reason: ReportReason, state: ReportState, actions: Repo
         IconButton(onClick = actions.backToReasons, enabled = !state.isSending) {
             Icon(GhemotocIcons.Back, contentDescription = stringResource(Res.string.appReporting__backToReasons))
         }
-        SectionHeading(stringResource(Res.string.appReporting__reasonLine, stringResource(labelFor(reason))))
+        SectionTitle(stringResource(Res.string.appReporting__reasonLine, stringResource(labelFor(reason))))
     }
     if (reason == ReportReason.COPIED_PUBLISHED_WORK) {
         CopiedWorkFields(state.copiedWork, isLocked = state.isSending, actions.writeCopiedWork)
@@ -179,7 +179,7 @@ internal fun SentStep(receipt: ReportReceipt, onClose: () -> Unit) {
         Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
     ) {
-        SectionHeading(stringResource(Res.string.reporting__sent__heading))
+        SectionTitle(stringResource(Res.string.reporting__sent__heading))
         Text(
             stringResource(Res.string.reporting__sent__body),
             style = GhemotocText.body,

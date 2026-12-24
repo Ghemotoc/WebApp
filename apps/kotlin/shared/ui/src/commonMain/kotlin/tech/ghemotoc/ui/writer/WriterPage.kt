@@ -25,7 +25,9 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__activity__publicBookshelves
@@ -109,15 +111,22 @@ private fun LazyListScope.openProfile(content: WriterContent, actions: WriterAct
     if (profile.isLimited) {
         item(key = "limited") { PageSection { BodyLine(stringResource(Res.string.people__profile__limitedNote, profile.displayName)) } }
     }
-    item(key = "stories") { PageSection(top = GhemotocSpace.wide) { SectionHeading(stringResource(Res.string.people__overview__stories)) } }
+    item(key = "stories") { PageSection(top = GhemotocSpace.wide) { SectionTitle(stringResource(Res.string.people__overview__stories)) } }
     if (profile.stories.isEmpty()) item(key = "none") { NoStories(profile) }
     items(content.firstStories, key = { it.slug }) { story ->
-        PageSection(top = GhemotocSpace.none) { TitleRow(story.title, writerStoryFacts(story), onOpen = { actions.openStory(story.slug) }) }
+        PageSection(top = GhemotocSpace.none) {
+            TitleRow(
+                story.title,
+                writerStoryFacts(story),
+                onOpen = { actions.openStory(story.slug) },
+                end = completionName(story.completionStatus)?.let { RowEnd(stringResource(it)) },
+            )
+        }
     }
     if (content.hasMoreStories) {
         item(key = "every") {
             val words = stringResource(Res.string.people__profile__seeEveryStory)
-            PageSection(top = GhemotocSpace.none) { TitleRow(words, storyCount(profile.stories.size), onOpen = actions.openEveryStory) }
+            PageSection(top = GhemotocSpace.none) { SettingRow(words, actions.openEveryStory, value = storyCount(profile.stories.size)) }
         }
     }
     if (content.publicShelves > 0) {
@@ -125,18 +134,17 @@ private fun LazyListScope.openProfile(content: WriterContent, actions: WriterAct
             val count = content.publicShelves
             val words = pluralStringResource(Res.plurals.people__activity__publicBookshelves, count, count)
             PageSection(top = GhemotocSpace.none) {
-                TitleRow(stringResource(Res.string.people__bookshelves__publicHeading), words, onOpen = actions.openShelves)
+                SettingRow(stringResource(Res.string.people__bookshelves__publicHeading), actions.openShelves, value = words)
             }
         }
     }
 }
 
-/** "15 chapters · Everyone · Completed". */
+/** "15 chapters · Everyone". */
 @Composable
 private fun writerStoryFacts(story: WriterStoryAnswer): String = metaLine(
     partCount(story.chapterCount, story.isPoetry),
     ratingName(story.rating)?.let { stringResource(it) },
-    completionName(story.completionStatus)?.let { stringResource(it) },
 )
 
 /** The reader blocks this person: what that means, and the way out of it. */
@@ -144,7 +152,7 @@ private fun writerStoryFacts(story: WriterStoryAnswer): String = metaLine(
 private fun BlockedPart(profile: WriterProfileAnswer, onUnblock: () -> Unit) {
     PageSection {
         Column {
-            SectionHeading(stringResource(Res.string.people__profile__youBlockTitle, profile.handle))
+            SectionTitle(stringResource(Res.string.people__profile__youBlockTitle, profile.handle))
             BodyLine(
                 stringResource(Res.string.people__profile__youBlockBody),
                 Modifier.padding(top = GhemotocSpace.small, bottom = GhemotocSpace.large),

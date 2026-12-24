@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -67,19 +68,24 @@ private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> U
                 story,
                 meta = placeLine(story, content.places[story.slug]),
                 onOpen = { navigator.open(AppRoute.Story(story.slug)) },
+                end = newChapterEnd(content.places[story.slug]),
             )
         }
         if (content.pile.hasMore) item(key = "more") { MoreFoot(content.pile.stories.size, content.pile.hasMoreFailed, onMore) }
     }
 }
 
-/** "inkwolf · Chapter 3 · new chapter"; only the writer when there is no place to name. */
+/** "inkwolf · Chapter 3"; only the writer when there is no place to name. */
 @Composable
 private fun placeLine(story: StoryCardAnswer, place: CardPlaceAnswer?): String = metaLine(
     story.writer.shownName,
     place?.let { chapterWords(story, it.kind, it.kindNumber) },
-    if (place?.hasNewChapter == true) stringResource(Res.string.library__shelves__newChapter) else null,
 )
+
+/** "new chapter" at the row's end, once one came out after the reader stopped. */
+@Composable
+private fun newChapterEnd(place: CardPlaceAnswer?): RowEnd? =
+    if (place?.hasNewChapter == true) RowEnd(stringResource(Res.string.library__shelves__newChapter)) else null
 
 /** Grey blocks in the shape of the title and four rows. */
 @Composable

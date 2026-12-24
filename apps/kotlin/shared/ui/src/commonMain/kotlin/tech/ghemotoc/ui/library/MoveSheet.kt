@@ -20,14 +20,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__moveToAnother
 import tech.ghemotoc.ui.resources.appLibrary__noOtherShelf
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.StoryCardAnswer
-import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -46,7 +46,7 @@ internal fun MoveSheet(story: StoryCardAnswer, model: ShelfModel, onClose: () ->
                 .padding(start = GhemotocSpace.sheetEdge, end = GhemotocSpace.sheetEdge, bottom = GhemotocSpace.sheetFoot),
             verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) {
-            SectionHeading(title)
+            SectionTitle(title)
             LibraryPage(
                 shelves,
                 title,
@@ -69,10 +69,7 @@ private fun OtherShelves(shelves: List<ShelfAnswer>, onPick: (ShelfAnswer) -> Un
         PageText(stringResource(Res.string.appLibrary__noOtherShelf))
         return
     }
-    RowsBox {
-        shelves.forEachIndexed { index, shelf ->
-            if (index > 0) RowLine()
-            BoxRow(GhemotocIcons.Books, shelf.name, onClick = { onPick(shelf) }) { MetaText(shelfFacts(shelf)) }
-        }
+    Column {
+        shelves.forEach { shelf -> TitleRow(shelf.name, shelfFacts(shelf), onOpen = { onPick(shelf) }) }
     }
 }

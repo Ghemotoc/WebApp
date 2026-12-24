@@ -10,16 +10,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -33,7 +28,7 @@ import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.inbox.InboxButton
 import tech.ghemotoc.ui.resources.Res
@@ -49,14 +44,13 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.stories.ShelfSection
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
-import tech.ghemotoc.ui.stories.StoryShelf
 import tech.ghemotoc.ui.stories.StoryShelfContent
-import tech.ghemotoc.ui.stories.ViewMore
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.partCount
-import tech.ghemotoc.ui.stories.timeAgo
+import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -140,7 +134,12 @@ private fun LazyListScope.newChapters(stories: List<StoryCardAnswer>, actions: H
     item(key = "new-heading") { NewChaptersHeading() }
     items(stories, key = { it.id }) { story ->
         PageSection(top = GhemotocSpace.none) {
-            StoryRow(story, meta = newChapterLine(story), onOpen = { actions.openStory(story.slug) })
+            StoryRow(
+                story,
+                meta = metaLine(story.writer.shownName, partCount(story)),
+                onOpen = { actions.openStory(story.slug) },
+                end = timeAtEnd(story.lastChapterPublishedAt),
+            )
         }
     }
 }
@@ -150,7 +149,7 @@ private fun LazyListScope.visitorSections(content: HomeContent.Visitor, actions:
     trendingSection(content.trending, actions)
     if (content.completed.stories.isNotEmpty()) {
         item(key = "completed") {
-            Shelf(stringResource(Res.string.common__website__completed), content.completed, actions)
+            HomeShelf(stringResource(Res.string.common__website__completed), content.completed, actions)
         }
     }
     item(key = "join") {
@@ -173,38 +172,22 @@ private fun LazyListScope.trendingSection(trending: StoryShelfContent, actions: 
         if (trending.stories.isEmpty()) {
             NothingTrending()
         } else {
-            Shelf(stringResource(Res.string.common__website__trending), trending, actions)
+            HomeShelf(stringResource(Res.string.common__website__trending), trending, actions)
         }
     }
 }
 
-/** A heading and its shelf; the covers scroll to the screen's edge. */
+/** A shelf of Home. */
 @Composable
-private fun Shelf(title: String, content: StoryShelfContent, actions: HomeActions) {
-    val viewMore = ViewMore(title, content.total) { actions.openList(content.request) }
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(top = GhemotocSpace.section),
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-    ) {
-        SectionHeading(title, Modifier.padding(horizontal = GhemotocSpace.pageMargin))
-        StoryShelf(
-            content.stories,
-            edge = GhemotocSpace.pageMargin,
-            onOpen = { actions.openStory(it.slug) },
-            viewMore = viewMore.takeIf { content.hasMore },
-        )
-    }
-}
+private fun HomeShelf(title: String, content: StoryShelfContent, actions: HomeActions) =
+    ShelfSection(title, content, onOpenStory = { actions.openStory(it.slug) }, onOpenList = { actions.openList(it) })
 
 /** "New chapters", and whose they are. */
 @Composable
 private fun NewChaptersHeading() {
     PageSection(top = GhemotocSpace.section) {
         Column {
-            SectionHeading(stringResource(Res.string.appHome__newChapters))
+            SectionTitle(stringResource(Res.string.appHome__newChapters))
             Text(
                 stringResource(Res.string.appHome__fromFollowed),
                 style = GhemotocText.meta,
@@ -225,11 +208,6 @@ private fun NothingTrending() {
         )
     }
 }
-
-/** "inkwolf · 15 chapters · 2 hours ago". */
-@Composable
-private fun newChapterLine(story: StoryCardAnswer): String =
-    metaLine(story.writer.shownName, partCount(story), timeAgo(story.lastChapterPublishedAt))
 
 /** Grey blocks in the shape of the card and three rows (board X39). */
 @Composable

@@ -38,7 +38,7 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.NoticeLine
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -183,7 +183,7 @@ private fun StoryUnavailable() =
 @Composable
 internal fun StoryMessage(title: StringResource, body: StringResource) {
     Column(Modifier.verticalScroll(rememberScrollState())) {
-        PageSection(top = GhemotocSpace.section) { SectionHeading(stringResource(title)) }
+        PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(title)) }
         PageSection(top = GhemotocSpace.small) {
             Text(
                 stringResource(body),
