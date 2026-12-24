@@ -2,43 +2,6 @@
   "nav": {
     "write": "Écrire"
   },
-  "yourWriting": {
-    "documentTitle": "Écriture · {{productName}}",
-    "heading": "Écriture",
-    "newStory": "Nouvelle histoire",
-    "storiesHeading": "Histoire par histoire",
-    "signedOut": "Connecte-toi pour voir tes histoires.",
-    "empty": {
-      "filteredTitle": "Aucune histoire avec cet état"
-    },
-    "created": "L’histoire est enregistrée. Personne d’autre ne la voit avant la parution du chapitre 1.",
-    "lead": {
-      "stories_one": "Une histoire.",
-      "stories_few": "{{words}} histoires.",
-      "stories_many": "{{words}} d’histoires.",
-      "stories_other": "{{words}} histoires.",
-      "waiting": "Le chapitre {{number}} de {{title}} attend.",
-      "waitingWithReaders_one": "Le chapitre {{number}} de {{title}} attend, et {{readers}} personne qui te lit aussi.",
-      "waitingWithReaders_few": "Le chapitre {{number}} de {{title}} attend, et {{readers}} personnes qui te lisent aussi.",
-      "waitingWithReaders_many": "Le chapitre {{number}} de {{title}} attend, et {{readers}} de personnes qui te lisent aussi.",
-      "waitingWithReaders_other": "Le chapitre {{number}} de {{title}} attend, et {{readers}} personnes qui te lisent aussi.",
-      "numberWords": {
-        "2": "Deux",
-        "3": "Trois",
-        "4": "Quatre",
-        "5": "Cinq",
-        "6": "Six",
-        "7": "Sept",
-        "8": "Huit",
-        "9": "Neuf",
-        "10": "Dix"
-      }
-    },
-    "storyCountLabel_one": "{{count}} histoire",
-    "storyCountLabel_few": "{{count}} histoires",
-    "storyCountLabel_many": "{{count}} d’histoires",
-    "storyCountLabel_other": "{{count}} histoires"
-  },
   "breadcrumb": {
     "label": "Où tu te trouves",
     "writing": "Écriture"
@@ -688,37 +651,6 @@
     "loadFailed": "Impossible de charger les ambiances. Réessaie.",
     "fromTag": "#{{tag}} ressemble à l’ambiance {{mood}}.",
     "tickFromTag": "Cocher {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Rien d’écrit pour l’instant",
-    "lead": "Les histoires, les poèmes et les pièces s’affichent ici, avec les réactions du public après la parution du chapitre 1.",
-    "newStory": "Nouvelle histoire",
-    "plan": "Préparer avant d’écrire",
-    "joinClass": "Rejoindre une classe",
-    "box": {
-      "title": "Chaque histoire commence par un chapitre",
-      "line": "Écris-le, publie-le quand il est prêt, et tes abonnés l’apprennent."
-    },
-    "guides": {
-      "heading": "Guides pour une première histoire",
-      "all": "Guides d’écriture"
-    },
-    "steps": {
-      "label": "La suite",
-      "kicker": "Trois étapes vers une première lecture",
-      "write": {
-        "title": "Écrire le chapitre 1",
-        "line": "Le brouillon s’enregistre pendant que tu écris. Personne d’autre ne le voit."
-      },
-      "publish": {
-        "title": "Publier maintenant ou un jour choisi",
-        "line": "Choisis la classification et les commentaires une seule fois, sur l’histoire."
-      },
-      "readers": {
-        "title": "Le public la découvre",
-        "line": "Tes abonnés reçoivent une notification ; leurs commentaires et leurs J’aime s’affichent ici."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Les passages préférés du public",

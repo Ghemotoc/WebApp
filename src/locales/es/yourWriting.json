@@ -1,0 +1,68 @@
+{
+  "documentTitle": "Escribir · {{productName}}",
+  "heading": "Escribir",
+  "newStory": "Historia nueva",
+  "storiesHeading": "Historia por historia",
+  "signedOut": "Inicia sesión para ver las historias.",
+  "empty": {
+    "filteredTitle": "No hay historias con este estado"
+  },
+  "created": "Historia guardada. Solo la ves tú hasta que salga el capítulo uno.",
+  "lead": {
+    "stories_one": "Una historia.",
+    "stories_few": "{{words}} historias.",
+    "stories_many": "{{words}} de historias.",
+    "stories_other": "{{words}} historias.",
+    "waiting": "El capítulo {{number}} de {{title}} está esperando.",
+    "waitingWithReaders_one": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lector.",
+    "waitingWithReaders_few": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lectores.",
+    "waitingWithReaders_many": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} de lectores.",
+    "waitingWithReaders_other": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lectores.",
+    "numberWords": {
+      "2": "Dos",
+      "3": "Tres",
+      "4": "Cuatro",
+      "5": "Cinco",
+      "6": "Seis",
+      "7": "Siete",
+      "8": "Ocho",
+      "9": "Nueve",
+      "10": "Diez"
+    }
+  },
+  "storyCountLabel_one": "{{count}} historia",
+  "storyCountLabel_few": "{{count}} historias",
+  "storyCountLabel_many": "{{count}} de historias",
+  "storyCountLabel_other": "{{count}} historias",
+  "firstStory": {
+    "title": "Todavía no hay nada escrito",
+    "lead": "Aquí aparecen las historias, los poemas y las obras de teatro, con las respuestas de los lectores cuando salga el capítulo uno.",
+    "newStory": "Historia nueva",
+    "plan": "Planear antes de escribir",
+    "joinClass": "Unirse a una clase",
+    "box": {
+      "title": "Toda historia empieza con un capítulo",
+      "line": "Escríbelo, publícalo cuando esté listo y tus seguidores se enteran."
+    },
+    "guides": {
+      "heading": "Guías para una primera historia",
+      "all": "Guías de escritura"
+    },
+    "steps": {
+      "label": "Qué pasa después",
+      "kicker": "Tres pasos hasta el primer lector",
+      "write": {
+        "title": "Escribe el capítulo 1",
+        "line": "Los borradores se guardan mientras escribes. Solo tú los ves."
+      },
+      "publish": {
+        "title": "Publica ahora o el día que elijas",
+        "line": "La clasificación y los comentarios se eligen una sola vez, en la historia."
+      },
+      "readers": {
+        "title": "Los lectores la encuentran",
+        "line": "Los seguidores reciben un aviso; sus comentarios y Me gusta aparecen aquí."
+      }
+    }
+  }
+}

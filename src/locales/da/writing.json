@@ -2,40 +2,6 @@
   "nav": {
     "write": "Skriv"
   },
-  "yourWriting": {
-    "documentTitle": "Skrivning · {{productName}}",
-    "heading": "Skrivning",
-    "newStory": "Ny fortælling",
-    "storiesHeading": "Fortælling for fortælling",
-    "signedOut": "Log ind for at se fortællinger.",
-    "empty": {
-      "filteredTitle": "Ingen fortællinger med denne status"
-    },
-    "created": "Fortællingen er gemt. Kun du ser den, indtil kapitel et er ude.",
-    "lead": {
-      "stories_one": "Én fortælling.",
-      "stories_few": "{{words}} fortællinger.",
-      "stories_other": "{{words}} fortællinger.",
-      "waiting": "Kapitel {{number}} af {{title}} venter.",
-      "waitingWithReaders_one": "Kapitel {{number}} af {{title}} venter, og det samme gør {{readers}} læser.",
-      "waitingWithReaders_few": "Kapitel {{number}} af {{title}} venter, og det samme gør {{readers}} læsere.",
-      "waitingWithReaders_other": "Kapitel {{number}} af {{title}} venter, og det samme gør {{readers}} læsere.",
-      "numberWords": {
-        "2": "To",
-        "3": "Tre",
-        "4": "Fire",
-        "5": "Fem",
-        "6": "Seks",
-        "7": "Syv",
-        "8": "Otte",
-        "9": "Ni",
-        "10": "Ti"
-      }
-    },
-    "storyCountLabel_one": "{{count}} fortælling",
-    "storyCountLabel_few": "{{count}} fortællinger",
-    "storyCountLabel_other": "{{count}} fortællinger"
-  },
   "breadcrumb": {
     "label": "Her er du",
     "writing": "Skrivning"
@@ -676,37 +642,6 @@
     "loadFailed": "Kunne ikke hente stemningerne. Prøv igen.",
     "fromTag": "#{{tag}} lyder som stemningen {{mood}}.",
     "tickFromTag": "Sæt kryds ved {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Intet skrevet endnu",
-    "lead": "Fortællinger, digte og skuespil vises her sammen med læsernes svar, når kapitel et er ude.",
-    "newStory": "Ny fortælling",
-    "plan": "Planlæg, før du skriver",
-    "joinClass": "Kom med i en klasse",
-    "box": {
-      "title": "Alle fortællinger begynder med ét kapitel",
-      "line": "Skriv det, publicer, når du er klar, og så får følgerne besked."
-    },
-    "guides": {
-      "heading": "Guider til den første fortælling",
-      "all": "Skriveguider"
-    },
-    "steps": {
-      "label": "Det sker der nu",
-      "kicker": "Tre trin til den første læser",
-      "write": {
-        "title": "Skriv kapitel 1",
-        "line": "Kladden bliver gemt, mens du skriver. Kun du ser den."
-      },
-      "publish": {
-        "title": "Publicer nu eller på en dag, du vælger",
-        "line": "Vælg aldersgrænse og kommentarer én gang for hele fortællingen."
-      },
-      "readers": {
-        "title": "Læserne finder den",
-        "line": "Følgerne får besked, og deres kommentarer og likes vises her."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Linjer, læserne holdt af",

@@ -2,40 +2,6 @@
   "nav": {
     "write": "Schreiben"
   },
-  "yourWriting": {
-    "documentTitle": "Schreiben · {{productName}}",
-    "heading": "Schreiben",
-    "newStory": "Neue Geschichte",
-    "storiesHeading": "Geschichte für Geschichte",
-    "signedOut": "Logge dich ein, um deine Geschichten zu sehen.",
-    "empty": {
-      "filteredTitle": "Keine Geschichten mit diesem Status"
-    },
-    "created": "Geschichte gespeichert. Nur du siehst sie, bis das erste Kapitel erschienen ist.",
-    "lead": {
-      "stories_one": "Eine Geschichte.",
-      "stories_few": "{{words}} Geschichten.",
-      "stories_other": "{{words}} Geschichten.",
-      "waiting": "Kapitel {{number}} von {{title}} wartet.",
-      "waitingWithReaders_one": "Kapitel {{number}} von {{title}} wartet, und {{readers}} Person wartet darauf.",
-      "waitingWithReaders_few": "Kapitel {{number}} von {{title}} wartet, und {{readers}} Personen warten darauf.",
-      "waitingWithReaders_other": "Kapitel {{number}} von {{title}} wartet, und {{readers}} Personen warten darauf.",
-      "numberWords": {
-        "2": "Zwei",
-        "3": "Drei",
-        "4": "Vier",
-        "5": "Fünf",
-        "6": "Sechs",
-        "7": "Sieben",
-        "8": "Acht",
-        "9": "Neun",
-        "10": "Zehn"
-      }
-    },
-    "storyCountLabel_one": "{{count}} Geschichte",
-    "storyCountLabel_few": "{{count}} Geschichten",
-    "storyCountLabel_other": "{{count}} Geschichten"
-  },
   "breadcrumb": {
     "label": "Wo du bist",
     "writing": "Schreiben"
@@ -676,37 +642,6 @@
     "loadFailed": "Die Stimmungen konnten nicht geladen werden. Versuche es noch einmal.",
     "fromTag": "#{{tag}} klingt nach der Stimmung {{mood}}.",
     "tickFromTag": "{{mood}} auswählen"
-  },
-  "writeEmpty": {
-    "title": "Noch nichts geschrieben",
-    "lead": "Hier stehen Geschichten, Gedichte und Theaterstücke, und wie Lesende reagieren, sobald das erste Kapitel erschienen ist.",
-    "newStory": "Neue Geschichte",
-    "plan": "Vor dem Schreiben planen",
-    "joinClass": "Einer Klasse beitreten",
-    "box": {
-      "title": "Jede Geschichte beginnt mit einem Kapitel",
-      "line": "Schreib es, veröffentliche es, wenn du so weit bist, und deine Follower erfahren davon."
-    },
-    "guides": {
-      "heading": "Ratgeber für die erste Geschichte",
-      "all": "Schreibratgeber"
-    },
-    "steps": {
-      "label": "Wie es weitergeht",
-      "kicker": "In drei Schritten zum ersten Menschen, der dich liest",
-      "write": {
-        "title": "Kapitel 1 schreiben",
-        "line": "Entwürfe werden beim Tippen gespeichert. Nur du siehst sie."
-      },
-      "publish": {
-        "title": "Jetzt oder an einem anderen Tag veröffentlichen",
-        "line": "Altersfreigabe und Kommentare stellst du einmal ein, bei der Geschichte."
-      },
-      "readers": {
-        "title": "Lesende finden sie",
-        "line": "Follower bekommen eine Benachrichtigung; ihre Anmerkungen und Likes stehen hier."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Sätze, die Lesende lieben",
