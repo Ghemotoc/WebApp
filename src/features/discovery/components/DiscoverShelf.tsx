@@ -6,7 +6,8 @@
  * fades since CALM-4). On the Read page the heading is plain, with no eyebrow (CALM-7c), and the
  * cards carry board A04's lines (lib/readCardLines.tsx, NEWLOOK-4).
  * An empty list draws nothing, so Discover never shows an empty row; while it loads, nothing
- * either, so the page doesn't jump.
+ * either, so the page doesn't jump. A public row with fewer than five stories in any language draws
+ * nothing too (S1-E5-24; lib/shelfMinimum.ts), unless it holds controls the reader needs.
  * Who uses it: DiscoverPage, PopularShelf and the website's HomeShelves. What it calls:
  * useStoryShelf → browse_stories() and readCardLines.
  */
@@ -18,11 +19,17 @@ import { Shelf } from '@/components/ui/Shelf';
 import type { ShelfToolbarPlacement } from '@/components/ui/ShelfToolbar';
 import { useShuffledOnce } from '@/lib/shuffle';
 
-import type { ListRequest, ListedStory } from '../api/storyLists';
+import {
+  everyLanguage,
+  type ListRequest,
+  type ListedStory,
+  type StoryListPage,
+} from '../api/storyLists';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { listAddress } from '../lib/listAddresses';
 import { oneOfAKind } from '../lib/oneOfAKind';
 import { readCardLines, type ReadCardLines } from '../lib/readCardLines';
+import { isTooSmallToShow } from '../lib/shelfMinimum';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { ListedStoryCard } from './ListedStoryCard';
@@ -104,71 +111,74 @@ function storyItems(
 }
 
 /**
- * Renders the shelf, grey cover shapes while it loads (after 300 ms; design books item 15), or
- * nothing when the list is empty.
+ * Whether a loaded shelf stays off the page: its list is empty and it has no note to say so, or it is
+ * a public row with fewer than five stories in any language (S1-E5-24). Genre chips keep their row,
+ * so the reader can pick another genre.
  *
- * @returns the shelf section or null
+ * @param props - what the shelf was asked to show
+ * @param stories - the loaded stories
+ * @returns true when nothing is drawn
  */
-export function DiscoverShelf({
-  title,
-  eyebrow,
-  request,
-  toolbar,
-  toolbarPlacement,
-  anchorId,
-  emptyNote,
-  cardLines,
-  headerAction,
-  coversPerRow,
-  isShuffled = false,
-  isVaried = false,
-  holdsSpace = false,
-}: DiscoverShelfProps) {
+function staysHidden(props: DiscoverShelfProps, stories: readonly ListedStory[]): boolean {
+  if (stories.length === 0) return props.emptyNote === undefined;
+  return props.toolbar === undefined && isTooSmallToShow(props.request, stories);
+}
+
+/**
+ * The shelf once its stories are here.
+ *
+ * @param props.shelf - the first page of the list
+ * @param props.shelfProps - what the shelf was asked to show
+ * @returns the section, or nothing (staysHidden)
+ */
+function LoadedShelf({
+  shelf,
+  shelfProps,
+}: {
+  shelf: StoryListPage;
+  shelfProps: DiscoverShelfProps;
+}) {
   const { t, i18n } = useDiscoveryTranslation();
-  const { shelf } = useStoryShelf(request);
-  // The row's order: this page load's shuffle, or the list's own order (see isShuffled).
-  const stories = useShuffledOnce(shelf?.stories, isShuffled);
-  // Step 1: while the first page loads, the heading and grey cover shapes after 300 ms.
-  if (shelf === null) {
-    return (
-      <PlaceholderShelf
-        eyebrow={eyebrow}
-        title={title}
-        toolbar={toolbar}
-        toolbarPlacement={toolbarPlacement}
-        holdsSpace={holdsSpace}
-      />
-    );
-  }
-  // Step 2: an empty list hides the shelf, unless it has a note to show instead.
-  if (shelf.stories.length === 0) {
-    if (emptyNote === undefined) return null;
-    return (
-      <Shelf
-        eyebrow={eyebrow}
-        title={title}
-        toolbar={toolbar}
-        toolbarPlacement={toolbarPlacement}
-        anchorId={anchorId}
-        headerAction={headerAction}
-        items={[]}
-        emptyNote={emptyNote}
-      />
-    );
-  }
-  // Step 3: the stories, with board A04's lines where the row asks for them.
+  const { request, cardLines, coversPerRow, isShuffled = false, isVaried = false } = shelfProps;
+  const { title, eyebrow, toolbar, toolbarPlacement, anchorId, headerAction } = shelfProps;
+  const frame = { title, eyebrow, toolbar, toolbarPlacement, anchorId, headerAction };
+  // Step 1: the row's order: this page load's shuffle, or the list's own (see isShuffled). A row
+  // filled up with other languages keeps its order: the reader's own languages stay in front.
+  const isFilledUp = shelf.isFilledUp === true;
+  const stories = useShuffledOnce(shelf.stories, isShuffled && !isFilledUp);
+  if (staysHidden(shelfProps, stories)) return null;
+  // Step 2: an empty list with a note keeps its heading and its controls.
+  if (stories.length === 0) return <Shelf {...frame} items={[]} emptyNote={shelfProps.emptyNote} />;
+  // Step 3: the stories, with board A04's lines where the row asks for them. A filled row counts
+  // every language, so its page opens on every language too.
   return (
     <Shelf
-      eyebrow={eyebrow}
-      title={title}
-      seeAllHref={listAddress(request)}
+      {...frame}
+      seeAllHref={listAddress(isFilledUp ? { ...request, languageCode: everyLanguage } : request)}
       totalCount={shelf.total}
-      toolbar={toolbar}
-      toolbarPlacement={toolbarPlacement}
-      anchorId={anchorId}
-      headerAction={headerAction}
       {...(coversPerRow === undefined ? {} : { coversPerRow })}
       items={storyItems(isVaried ? oneOfAKind(stories) : stories, cardLines, t, i18n.language)}
+    />
+  );
+}
+
+/**
+ * Renders the shelf, grey cover shapes while it loads (after 300 ms; design books item 15), or
+ * nothing when it stays hidden.
+ *
+ * @param props - see DiscoverShelfProps
+ * @returns the shelf section or null
+ */
+export function DiscoverShelf(props: DiscoverShelfProps) {
+  const { shelf } = useStoryShelf(props.request);
+  if (shelf !== null) return <LoadedShelf shelf={shelf} shelfProps={props} />;
+  return (
+    <PlaceholderShelf
+      eyebrow={props.eyebrow}
+      title={props.title}
+      toolbar={props.toolbar}
+      toolbarPlacement={props.toolbarPlacement}
+      holdsSpace={props.holdsSpace ?? false}
     />
   );
 }

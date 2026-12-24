@@ -29,6 +29,7 @@ import { expect, test } from './support/test';
 import { brand } from '../src/config/brand';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { addEnoughStories, removeEnoughStories } from './support/enoughStories';
 import { expectNoDoodles } from './support/noDoodles';
 
 const authorName = 'Autor Landing e2e';
@@ -78,7 +79,10 @@ async function openLanding(browser: Browser, language: 'ro' | 'en') {
 
 test.describe('the landing page (NEWLOOK-3b)', () => {
   test.beforeAll(seedClassics);
-  test.afterAll(cleanUp);
+  test.afterAll(() => {
+    removeEnoughStories();
+    cleanUp();
+  });
 
   test('a visitor guesses which classic a passage is from and can ask for another', async ({
     browser,
@@ -150,6 +154,8 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
   });
 
   test('the blocks come in Robert’s order and the page shows no advert', async ({ browser }) => {
+    // Both rows of stories need five to show (S1-E5-24); these are popular and finished.
+    addEnoughStories({ language: 'ro', isCompleted: true });
     const page = await openLanding(browser, 'ro');
     const headings = page.getByRole('heading', { level: 2 });
     await expect(headings.filter({ hasText: 'Ce primești, gratuit' })).toBeVisible();
@@ -185,6 +191,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     // No adverts anywhere on this page (Robert, 4 Dec 2026, 12:52 UTC).
     await expect(page.locator('[data-ad]')).toHaveCount(0);
     await page.context().close();
+    removeEnoughStories();
   });
 
   test('the headline keeps its three lines at every width (S1-E11-85)', async ({ browser }) => {

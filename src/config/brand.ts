@@ -16,6 +16,13 @@
  * else in src/, supabase/, public/, e2e/ or index.html.
  */
 
+/**
+ * The identifier of the iPhone and Android apps, the same in both stores. It is also the first part
+ * of the addresses that open them, such as the one after an age check (S1-E16-21). The apps set it in
+ * apps/kotlin/androidApp/build.gradle.kts and apps/kotlin/iosApp/Configuration/Config.xcconfig.
+ */
+export const appIdentifier = 'tech.ghemotoc.app';
+
 /** Everything the interface may say about the product itself. */
 export interface Brand {
   /** The product name shown to people, for example in the page title and the home heading. */

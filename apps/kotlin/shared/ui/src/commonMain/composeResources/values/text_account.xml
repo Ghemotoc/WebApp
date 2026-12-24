@@ -191,6 +191,9 @@
     <string name="account__ageCheck__return__cancelledHeading">Ai oprit verificarea</string>
     <string name="account__ageCheck__return__cancelledBody">Ai ieșit din Didit înainte de final. Nu am păstrat nimic. Reîncepe când ești gata.</string>
     <string name="account__ageCheck__return__startAgain">Începe din nou</string>
+    <string name="account__ageCheck__appReturn__heading">Înapoi în aplicație</string>
+    <string name="account__ageCheck__appReturn__body">Aplicația arată ce urmează.</string>
+    <string name="account__ageCheck__appReturn__action">Deschide aplicația</string>
     <string name="account__ageCheck__notice__heading">Confirmă vârsta</string>
     <string name="account__ageCheck__notice__body">Doar citit până se confirmă vârsta.</string>
     <string name="account__ageCheck__notice__action">Verifică vârsta</string>

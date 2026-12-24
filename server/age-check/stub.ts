@@ -7,7 +7,8 @@
  * - "Yoti's" page is our own small page at /api/age-check/stub/check, with a pass by selfie, a
  *   pass by ID document, a failure and Cancel;
  * - a choice goes to /api/age-check/stub/finish, which sends our webhook a notification signed
- *   with the stand-in's fixed key and then sends the person back to /age-check/return;
+ *   with the stand-in's fixed key and then sends the person back to /age-check/return, or to
+ *   /age-check/app-return for a check from an app (S1-E16-21);
  * - the "result" is what that signed notification says.
  * The stand-in lets anyone pass, so it must never be on where minors can join: it runs only when
  * YOTI is "stub" (SETTINGS-1). Its pages answer 404 otherwise, and the real service never accepts
@@ -17,6 +18,7 @@
 import { ageCheckResultSchema, type AgeCheckResult } from '../../src/schemas/ageCheck';
 import { hmacHex } from '../signup-context';
 
+import { ageCheckReturnUrl } from './app-return';
 import type { AgeCheckService } from './types';
 
 /**
@@ -82,6 +84,8 @@ export function standInYoti(origin: string): AgeCheckService {
     createSession: (session) => {
       const sessionId = `stand-in-${crypto.randomUUID()}`;
       const query = new URLSearchParams({ sessionId, line: String(session.threshold) });
+      // Only the word "app" travels on: the pages the stand-in goes back to are always ours.
+      if (session.returnUrl === ageCheckReturnUrl(origin, true)) query.set('from', 'app');
       return Promise.resolve({
         sessionId,
         checkUrl: `${origin}/api/age-check/stub/check?${query.toString()}`,
@@ -107,7 +111,7 @@ function escapeHtml(text: string): string {
 /**
  * The stand-in check page: two ways to pass, a failure and Cancel.
  *
- * @param request - GET /api/age-check/stub/check?sessionId=…&line=13|18
+ * @param request - GET /api/age-check/stub/check?sessionId=…&line=13|18, with &from=app for an app
  * @param origin - our own address; the way back is always ours, never taken from the address
  * @returns the page
  */
@@ -115,13 +119,17 @@ export function standInCheckPage(request: Request, origin: string): Response {
   const query = new URL(request.url).searchParams;
   const sessionId = query.get('sessionId') ?? '';
   const line = query.get('line') === '18' ? '18' : '13';
-  const finish = (outcome: string, method: string) =>
-    `${origin}/api/age-check/stub/finish?${new URLSearchParams({ sessionId, outcome, method }).toString()}`;
+  const isFromApp = query.get('from') === 'app';
+  const finish = (outcome: string, method: string) => {
+    const choice = new URLSearchParams({ sessionId, outcome, method });
+    if (isFromApp) choice.set('from', 'app');
+    return `${origin}/api/age-check/stub/finish?${choice.toString()}`;
+  };
   const links = [
     { label: 'Pass with a selfie', href: finish('passed', 'facial_estimation') },
     { label: 'Pass with an ID document', href: finish('passed', 'id_document') },
     { label: 'Fail', href: finish('failed', 'facial_estimation') },
-    { label: 'Cancel', href: `${origin}/age-check/return?cancelled=1` },
+    { label: 'Cancel', href: `${ageCheckReturnUrl(origin, isFromApp)}?cancelled=1` },
   ];
   const buttons = links
     .map(

@@ -44,16 +44,21 @@ select is(
                          '/ro/en/guides/serial-writing/keeping-a-writing-habit')),
   2::bigint, 'both new guides are in the sitemap');
 
-select is(
-  (select live.content -> 'related' from public.cms_live_versions('guide') as live
+-- The order of the three links is not checked: the later text of the guide (S1-E11-67) has another.
+select ok(
+  (select live.content -> 'related' ? 'endings-that-land'
+   from public.cms_live_versions('guide') as live
    where live.entry_key = 'story-structure-in-three-parts' and live.language_code = 'en'),
-  '["planning-without-a-plan", "endings-that-land", "goals-conflict-and-stakes"]'::jsonb,
-  'Story structure in three parts links to Endings that land, in the order of the doc''s Next');
+  'Story structure in three parts links to Endings that land');
 
-select is(
-  (select live.content ->> 'title' from public.cms_live_versions('guide') as live
-   where live.entry_key = 'story-structure-in-three-parts' and live.language_code = 'en'),
-  'Story structure in three parts',
+-- Read from the page's history: the later text (S1-E11-67) has a title of its own.
+select ok(
+  exists (select 1 from public.cms_versions as versions
+          where versions.content_kind = 'guide'
+            and versions.entry_key = 'story-structure-in-three-parts'
+            and versions.language_code = 'en' and versions.status = 'published'
+            and versions.content ->> 'title' = 'Story structure in three parts'
+            and versions.content -> 'related' ? 'endings-that-land'),
   'the updated Story structure keeps the rest of its text');
 
 select * from finish();

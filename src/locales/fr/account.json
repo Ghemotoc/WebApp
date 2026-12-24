@@ -213,6 +213,11 @@
       "cancelledBody": "Tu as quitté Didit avant la fin. Rien n’a été gardé. Recommence quand tu veux.",
       "startAgain": "Recommencer"
     },
+    "appReturn": {
+      "heading": "Retour à l’appli",
+      "body": "L’appli montre la suite.",
+      "action": "Ouvrir l’appli"
+    },
     "notice": {
       "heading": "Confirmer l’âge",
       "body": "Lecture seule jusqu’à la confirmation de l’âge.",

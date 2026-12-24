@@ -2,7 +2,8 @@
  * The age check's server side (story S1-E2-08, part 08a; ADR 0010).
  *
  * The addresses, all under /api/age-check/:
- * - POST start, with the person's own sign-in: asks the database which age line to check
+ * - POST start, with the person's own sign-in ({"from":"app"} in the body only chooses the page the
+ *   check ends on, S1-E16-21): asks the database which age line to check
  *   (my_age_check()), creates a session at the service (Didit or Yoti) with a fresh random
  *   reference_id, links it to the person through begin_age_check() signed with AGE_CHECK_SECRET, and answers only the session
  *   ID, our SDK ID and the page to open (criterion 1);
@@ -22,6 +23,7 @@
  */
 import type { AgeCheckFailure, AgeCheckResult } from '../src/schemas/ageCheck';
 
+import { ageCheckReturnUrl, comesFromApp } from './age-check/app-return';
 import { ageCheckService, usesStandIn, type AgeCheckSettings } from './age-check/index';
 import { standInCheckPage, standInNotification } from './age-check/stub';
 import type { AgeCheckService } from './age-check/types';
@@ -109,13 +111,14 @@ async function start(
   if (mine === null) return fail('unavailable');
   if (mine.outcome !== 'ok' || mine.can_start !== true || mine.threshold === undefined)
     return fail('not_needed');
-  // Step 3: the session at the service, with a reference that says nothing about the person.
+  // Step 3: the session at the service, with a reference that says nothing about the person. A check
+  // from an app ends on the page that opens the app again; everything else about it is the same.
   const origin = new URL(request.url).origin;
   const created = await service.createSession({
     threshold: mine.threshold,
     faceMinimumAge: mine.face_minimum_age ?? 13,
     referenceId: crypto.randomUUID(),
-    returnUrl: `${origin}/age-check/return`,
+    returnUrl: ageCheckReturnUrl(origin, await comesFromApp(request)),
     notificationUrl: `${origin}/api/age-check/webhook`,
   });
   if (created === null) return fail('unreachable');
@@ -226,7 +229,7 @@ async function forgetAtService(service: AgeCheckService, sessionId: string): Pro
  * GET stub/finish: the stand-in page's choice, sent to our own webhook logic, then back to the
  * return page.
  *
- * @returns a redirect to /age-check/return
+ * @returns a redirect to /age-check/return, or to the app's page for a check from an app
  */
 async function standInFinish(
   request: Request,
@@ -239,7 +242,7 @@ async function standInFinish(
   const method = query.get('method') === 'id_document' ? 'id_document' : 'facial_estimation';
   const body = await standInNotification(query.get('sessionId') ?? '', { outcome, method });
   await handleNotification(body, new Headers(), options, service);
-  return Response.redirect(`${origin}/age-check/return`, 303);
+  return Response.redirect(ageCheckReturnUrl(origin, query.get('from') === 'app'), 303);
 }
 
 /**

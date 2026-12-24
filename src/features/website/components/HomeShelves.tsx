@@ -45,7 +45,8 @@ function shelfRequest(kind: ListRequest['kind'], categorySlug: string | null = n
 /**
  * Trending this week, with the genre chips under it when asked for. It lists only stories people
  * are reading (the 'trending' list, AUDIT-2), so it never repeats the Completed shelf's unread
- * classics; with none yet it says so instead of vanishing.
+ * classics. With fewer than five in the reader's languages it fills up with other languages, and
+ * under five it doesn't show (S1-E5-24); with genre chips it stays and says so when it is empty.
  *
  * @param props.withGenreChips - true on a member's Home (board A01), false on the landing
  * @param props.title - the row's title when the page has its own (S1-E11-94)
@@ -76,7 +77,11 @@ export function TrendingShelf({
       anchorId="trending"
       title={title ?? t('website.trending')}
       request={shelfRequest('trending', genre === allGenres ? null : genre)}
-      emptyNote={t(genre === allGenres ? 'website.noTrendingYet' : 'website.noTrending')}
+      emptyNote={
+        withGenreChips
+          ? t(genre === allGenres ? 'website.noTrendingYet' : 'website.noTrending')
+          : undefined
+      }
       toolbarPlacement="below"
       toolbar={
         showChips ? (

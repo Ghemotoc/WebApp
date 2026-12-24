@@ -54,12 +54,14 @@ select is(
   0::bigint, 'each has the one line the Write page shows');
 reset role;
 
--- A writer reading in Romanian gets the Romanian guides.
+-- A writer reading in Romanian gets the three guides too. Romanian shows where its text has every
+-- part of the English one; from the day a longer English text starts (S1-E11-67), that guide shows
+-- in English until its translation is done (LOCALISE-2), so the language isn't counted here.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(
   (select count(*) from public.published_guides('RO', 'ro', 'start') as live
-   where live.content -> 'picks' ? 'write' and live.language_code = 'ro'),
-  3::bigint, 'a writer reading in Romanian gets the three Romanian guides');
+   where live.content -> 'picks' ? 'write'),
+  3::bigint, 'a writer reading in Romanian gets the three guides');
 reset role;
 
 select * from finish();
