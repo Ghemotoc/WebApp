@@ -17,6 +17,7 @@ import { ShareLinkRow } from '@/features/sharing/components/ShareLinkRow';
 import { SharingModal } from '@/features/sharing/components/SharingModal';
 import { shareWithSystem } from '@/features/sharing/lib/systemShare';
 import { registerSharingTranslations } from '@/features/sharing/registerSharingTranslations';
+import { linkInLanguage } from '@/lib/linkLanguage';
 
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
@@ -32,14 +33,14 @@ export interface SeriesShareButtonProps {
 }
 
 /**
- * The series page's full link.
+ * The series page's full link, with the language its preview is worded in (S1-E18-35).
  *
  * @param seriesSlug - the series' address
  * @returns for example "https://example.com/series/the-salt-mine-books"
  */
 function seriesShareLink(seriesSlug: string): string {
   const base = brand.siteUrl.replace(/\/+$/, '');
-  return `${base}/series/${encodeURIComponent(seriesSlug)}`;
+  return linkInLanguage(`${base}/series/${encodeURIComponent(seriesSlug)}`);
 }
 
 /** "Share with an app", only where the browser has a share menu. */

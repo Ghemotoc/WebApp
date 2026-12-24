@@ -16,6 +16,7 @@ import { handleAppPage, parseAppPageAddress } from '../../server/app-page-head';
 import { withPageSearchOverride } from '../../server/page-search-override';
 import { cloudflareStartData } from '../../server/start-data';
 import { fetchSpaceHead, handleSpacePage } from '../../server/space-head';
+import { openLanguagesOf } from '../../server/open-languages';
 import { withSecurityHeaders } from '../../server/security-headers';
 import { pageReadLimit } from '../../server/page-read';
 
@@ -52,18 +53,16 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     );
     return withSecurityHeaders(await intoPage(list), context.env.VITE_SUPABASE_URL ?? '');
   }
+  const settings = {
+    supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
+    anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
+    giveUp: pageReadLimit(),
+  };
   const answer = await handleSpacePage(context.request, {
     fetchIndexHtml,
-    findHead: (spaceSlug, threadNumber) =>
-      fetchSpaceHead(
-        {
-          supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-          anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-          giveUp: pageReadLimit(),
-        },
-        spaceSlug,
-        threadNumber,
-      ),
+    findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
+    // S1-E18-35: the languages a link may ask its preview for.
+    findOpenLanguages: () => openLanguagesOf(settings),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');

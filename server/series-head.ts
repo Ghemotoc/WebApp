@@ -14,9 +14,11 @@
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/public_series with the public anon key,
  * src/lib/pageHeadWords.ts and server/plain-page-head.ts. If the database can't be reached, the
  * page goes out unchanged.
+ * Language (S1-E18-35): English, or the language the link asks for (server/preview-language.ts).
  * Never logged: the request, the visitor or any series text (CLAUDE.md rule 12).
  */
 import { seriesPageHeadWords } from '../src/lib/pageHeadWords';
+import type { AppPageLanguage, OpenLanguagesHost } from './app-page-language.ts';
 import type { DatabaseSettings } from './link-preview.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import {
@@ -25,6 +27,7 @@ import {
   readIndexPage,
   type PlainPageHead,
 } from './plain-page-head.ts';
+import { previewLanguageFor } from './preview-language.ts';
 
 /** What a series' head needs: its name, its writer and the titles of the books a visitor sees. */
 export interface SeriesHeadFacts {
@@ -35,7 +38,7 @@ export interface SeriesHeadFacts {
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface SeriesHeadHost {
+export interface SeriesHeadHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
   /** The facts for a series, or null when visitors may not see it. */
@@ -140,10 +143,14 @@ function writerNameOf(writer: PublicSeriesRow['writer']): string {
  * A series' head.
  *
  * @param facts - the series' name, writer and books
- * @returns the head in English, the plain address's language (LANG-1)
+ * @param language - the words' language; English at the plain address (LANG-1)
+ * @returns the head
  */
-export function seriesHead(facts: SeriesHeadFacts): PlainPageHead {
-  const words = seriesPageHeadWords('en', {
+export function seriesHead(
+  facts: SeriesHeadFacts,
+  language: AppPageLanguage = 'en',
+): PlainPageHead {
+  const words = seriesPageHeadWords(language, {
     seriesTitle: facts.seriesName,
     author: facts.writerName,
     bookCount: facts.bookTitles.length,
@@ -151,7 +158,7 @@ export function seriesHead(facts: SeriesHeadFacts): PlainPageHead {
   return {
     title: words.title,
     description: words.description,
-    language: 'en',
+    language,
     robots: 'index',
     // The books' titles in order, as the page lists them.
     visible: { heading: words.heading, paragraphs: [words.description, ...facts.bookTitles] },
@@ -185,7 +192,8 @@ export async function handleSeriesPage(request: Request, host: SeriesHeadHost): 
   }
   // Step 3: no series for visitors: not indexable; otherwise the head.
   if (facts === null) return pageNotIndexed(read.html, answer);
-  return pageWithHead(read.html, seriesHead(facts), {
+  const language = await previewLanguageFor(url, host, null);
+  return pageWithHead(read.html, seriesHead(facts, language), {
     ...answer,
     canonicalUrl: `${url.origin}/series/${slug}`,
     siteName: read.siteName,

@@ -32,7 +32,9 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import type { AppPageLanguage, OpenLanguagesHost } from './app-page-language.ts';
 import { readForPage, standInPage } from './page-read.ts';
+import { previewLanguageFor } from './preview-language.ts';
 
 /** What a profile's head says. */
 export interface ProfileHead {
@@ -47,7 +49,7 @@ export interface ProfileHead {
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface ProfileHeadHost {
+export interface ProfileHeadHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
   /** The head for a username, or null when there is no such profile. */
@@ -145,29 +147,35 @@ export async function fetchProfileHead(
 
 /**
  * The page's <title>: the name, the words for a profile when they fit, then the site's name,
- * about 50 to 60 characters (SEO-FIX-5, src/lib/searchTitle.ts): "lia · Povești, poezii și liste
- * de lectură · SiteName". Romanian words, as the interface opens in Romanian for everyone.
+ * about 50 to 60 characters (SEO-FIX-5, src/lib/searchTitle.ts): "lia · Stories, poems and reading
+ * lists · SiteName". English at the plain address, else the language the link asks for (S1-E18-35;
+ * before, Romanian for everyone).
  *
  * @param head - the profile's head
  * @param siteName - the product's name, from index.html
+ * @param language - the words' language
  * @returns the title
  */
-export function profileTitle(head: ProfileHead, siteName: string): string {
-  return fitSearchTitle(head.displayName, searchTitleExtras('profile', 'ro'), siteName);
+export function profileTitle(
+  head: ProfileHead,
+  siteName: string,
+  language: AppPageLanguage = 'en',
+): string {
+  return fitSearchTitle(head.displayName, searchTitleExtras('profile', language), siteName);
 }
 
 /**
  * Everything the head adds to the page's <head>.
  *
  * @param head - the profile's head
- * @param page - the page's address and the site's name
+ * @param page - the page's address, the site's name and the words' language
  * @returns the tags as one HTML text
  */
 export function profileHeadTags(
   head: ProfileHead,
-  page: { url: string; siteName: string },
+  page: { url: string; siteName: string; language?: AppPageLanguage },
 ): string {
-  const title = escapeHtml(profileTitle(head, page.siteName));
+  const title = escapeHtml(profileTitle(head, page.siteName, page.language));
   const tags = [
     `<link rel="canonical" href="${escapeHtml(page.url)}">`,
     `<meta property="og:type" content="profile">`,
@@ -252,8 +260,10 @@ export async function handleProfilePage(
   // Step 4: the tags and the visible words; the address carries no query (no tracking codes).
   if (!head.indexable) headers.set('X-Robots-Tag', 'noindex');
   const siteName = siteNameOf(html);
-  const tags = profileHeadTags(head, { url: `${url.origin}${url.pathname}`, siteName });
-  const withHead = injectIntoHead(html, profileTitle(head, siteName), tags);
+  // A profile has no language of its own, so the words are the link's or English (S1-E18-35).
+  const language = await previewLanguageFor(url, host, null);
+  const tags = profileHeadTags(head, { url: `${url.origin}${url.pathname}`, siteName, language });
+  const withHead = injectIntoHead(html, profileTitle(head, siteName, language), tags);
   return new Response(injectIntoRoot(withHead, visibleProfileWords(head)), {
     status: page.status,
     headers,

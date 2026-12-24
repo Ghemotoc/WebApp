@@ -3,11 +3,13 @@
  * board C04: "Share").
  *
  * The link is the profile's own address on the website, /u/<username>, never the user ID
- * (architecture 1.6), with no sharer ID or tracking parameter (rule 7). The website's domain comes
+ * (architecture 1.6), with no sharer ID or tracking parameter (rule 7), only the
+ * language its preview is worded in (src/lib/linkLanguage.ts; S1-E18-35). The website's domain comes
  * from the brand config (CLAUDE.md: names and domains are settings, not code).
  * Who calls it: ProfileShareButton.
  */
 import { brand } from '@/config/brand';
+import { linkInLanguage } from '@/lib/linkLanguage';
 
 /**
  * The link a person shares for a profile.
@@ -18,5 +20,5 @@ import { brand } from '@/config/brand';
  */
 export function profileShareLink(handle: string, siteUrl: string = brand.siteUrl): string {
   const base = siteUrl.replace(/\/+$/, '');
-  return `${base}/u/${encodeURIComponent(handle)}`;
+  return linkInLanguage(`${base}/u/${encodeURIComponent(handle)}`);
 }
