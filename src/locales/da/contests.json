@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Konkurrencer",
+    "intro": "Tilmeld fortællingen til en konkurrence, der er åben nu. Du beholder alle rettigheder til den.",
+    "closesOn": "Lukker for bidrag {{date}}.",
+    "wordLimit": "Højst {{limit}} ord.",
+    "about": "Om {{name}}",
+    "enter": "Deltag i {{name}}",
+    "entered": "Fortællingen er tilmeldt.",
+    "withdraw": "Træk den ud af {{name}}",
+    "disqualified": "»{{title}}« blev diskvalificeret (afgørelse {{reference}}). Læs hvorfor, og klag inden for seks måneder.",
+    "readDecision": "Læs afgørelsen, og klag",
+    "otherStory": "Du har tilmeldt »{{title}}«. Én fortælling pr. skribent.",
+    "cantEnter": "Fortællingen kan ikke tilmeldes endnu:",
+    "problems": {
+      "not_active": "Denne konto kan ikke deltage i konkurrencer endnu.",
+      "not_readable": "Læserne kan ikke åbne den endnu. Publicer et kapitel først.",
+      "class_only": "Den er kun delt med klassen.",
+      "fan_fiction": "Mærket som fanfiktion. Konkurrencer tager kun imod originale fortællinger.",
+      "language": "Sproget kan ikke bruges her.",
+      "rating": "Åben for skribenter under 16, så kun fortællinger med aldersgrænsen For alle.",
+      "word_limit": "De publicerede kapitler har flere ord end tilladt."
+    },
+    "entrySaved": "Fortællingen er tilmeldt. Held og lykke!",
+    "withdrawn": "Bidraget er trukket tilbage. Du kan tilmelde det igen, indtil der lukkes for bidrag.",
+    "failures": {
+      "already_entered": "Du har allerede en fortælling med her. Træk den tilbage for at tilmelde en anden.",
+      "closed": "Der er lukket for bidrag, så bidraget kan ikke ændres.",
+      "no_contest": "Konkurrencen tager ikke længere imod dette bidrag.",
+      "no_story": "Kunne ikke finde fortællingen.",
+      "no_entry": "Du har ikke noget bidrag i denne konkurrence.",
+      "not_active": "Denne konto kan ikke deltage i konkurrencer endnu.",
+      "not_readable": "Læserne kan ikke åbne fortællingen endnu. Publicer et kapitel først.",
+      "class_only": "Kun delt med klassen.",
+      "fan_fiction": "Mærket som fanfiktion. Konkurrencer tager kun imod originale fortællinger.",
+      "language": "Fortællinger på dette sprog kan ikke være med her.",
+      "rating": "Kun fortællinger med aldersgrænsen For alle.",
+      "word_limit": "Længere end tilladt.",
+      "failed": "Det virkede ikke. Prøv igen."
+    }
+  }
+}

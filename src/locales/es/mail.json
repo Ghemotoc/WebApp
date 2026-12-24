@@ -1,0 +1,67 @@
+{
+  "signedOut": "Inicia sesión para escribir al equipo de moderación.",
+  "logIn": "Iniciar sesión",
+  "statuses": {
+    "open": "A la espera del equipo",
+    "waiting": "Respondida",
+    "closed": "Cerrada"
+  },
+  "list": {
+    "documentTitle": "Correo de moderación",
+    "title": "Correo de moderación",
+    "intro": "Mensajes al buzón común del equipo de moderación. Responde una persona.",
+    "write": "Escribir al equipo de moderación",
+    "empty": "Todavía no hay mensajes al equipo de moderación.",
+    "loadFailed": "No se pudieron cargar tus mensajes. Inténtalo de nuevo.",
+    "noAccount": "¿No tienes cuenta? Usa el <report>formulario público de denuncia</report> o <contact>Contáctanos</contact>.",
+    "linkedTo": "sobre {{decision}}",
+    "open": "Abrir",
+    "openThread": "Abrir {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Escribir al equipo de moderación",
+    "title": "Escribir al equipo de moderación",
+    "intro": "Di de qué se trata. No incluyas contraseñas ni datos privados de otras personas.",
+    "about": "Vinculado a la decisión {{reference}}, para que el equipo sepa cuál es.",
+    "subject": "Asunto",
+    "body": "Mensaje",
+    "bodyHint": "Hasta 4000 caracteres.",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sent": "Enviado con la referencia {{reference}}. Recibirás una notificación cuando el equipo responda.",
+    "open": "Abrir la conversación",
+    "suspendedNote": "Puedes escribir aunque la cuenta esté suspendida. Para una reclamación formal, usa Reclamar contra la decisión en <reports>Denuncias y decisiones</reports>.",
+    "cancel": "Cancelar",
+    "missingSubject": "Primero escribe un asunto.",
+    "missingBody": "Primero escribe un mensaje."
+  },
+  "thread": {
+    "documentTitle": "Mensaje {{reference}}",
+    "decision": "Sobre la decisión {{reference}}",
+    "messagesLabel": "Mensajes",
+    "you": "Tú",
+    "team": "El equipo de moderación",
+    "member": "@{{handle}}",
+    "teamBy": "El equipo de moderación (@{{handle}})",
+    "note": "Nota interna de @{{handle}} (solo la ve el equipo)",
+    "replyLabel": "Responder",
+    "send": "Enviar",
+    "notFound": "No se encontró esta conversación en la cuenta.",
+    "loadFailed": "No se pudo cargar esta conversación. Inténtalo de nuevo.",
+    "textOnly": "Solo texto; sin archivos.",
+    "reopens": "Si respondes en una conversación cerrada, se vuelve a abrir.",
+    "aboutDecision": "sobre la decisión {{reference}}"
+  },
+  "failures": {
+    "refused": "Rellena todos los campos.",
+    "too_many": "Demasiados mensajes esta hora. Inténtalo de nuevo en {{minutes}} minutos.",
+    "not_found": "No se encontró esta conversación o decisión en la cuenta.",
+    "not_allowed": "No puedes hacer esto.",
+    "unreachable": "No se pudo enviar. Inténtalo de nuevo."
+  },
+  "breadcrumb": {
+    "label": "Dónde estás",
+    "settings": "Configuración",
+    "privacy": "Privacidad y seguridad"
+  }
+}

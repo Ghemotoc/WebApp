@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Pubblica storie, poesie e saggi un capitolo alla volta e trova chi ha voglia di leggerli.",
+  "facts": {
+    "chapters": "Chi scrive pubblica storie, poesie, saggi e testi teatrali un capitolo alla volta. Chi legge segue gli autori, mette Mi piace ai capitoli e commenta una singola riga.",
+    "classics": "{{count}} classici di pubblico dominio si leggono gratis per intero; la pagina di ogni libro indica la fonte e la licenza.",
+    "community": "I membri parlano di scrittura e lettura nei forum e negli spazi pubblici.",
+    "ratings": "Ogni storia ha una classificazione e nessuno vede una storia con una classificazione superiore alla propria età.",
+    "languages": "L’interfaccia è in queste lingue: {{languages}}."
+  },
+  "sections": {
+    "pages": "Pagine principali",
+    "about": "Informazioni sulla piattaforma",
+    "guides": "Guide alla scrittura",
+    "help": "Aiuto",
+    "questions": "Domande",
+    "aiUse": "Uso da parte degli strumenti di IA"
+  },
+  "pages": {
+    "home": "Pagina iniziale",
+    "discover": "Scopri",
+    "discoverLine": "Storie, poesie e classici gratuiti per categoria, genere e tag.",
+    "forums": "Forum",
+    "forumsLine": "Discussioni sulla scrittura e la lettura, aperte alla lettura.",
+    "guides": "Guide alla scrittura",
+    "guidesLine": "Guide gratuite su trama, personaggi e voce.",
+    "help": "Centro assistenza",
+    "helpLine": "Risposte su account, scrittura, lettura e sicurezza.",
+    "contact": "Contatti",
+    "contactLine": "Domande sugli account e sui dati."
+  },
+  "aiUse": {
+    "open": "Gli assistenti e i motori di ricerca con IA possono leggere e citare le pagine elencate qui, le pagine di presentazione delle storie (titolo, autore, trama e tag), i profili dei membri adulti, Scopri, i forum e gli spazi pubblici. Inserisci un link alla pagina che citi.",
+    "chapters": "Il testo delle storie dei membri (i capitoli) non viene mai dato a strumenti di IA e non può essere usato per addestrare l’IA. È aperta solo la pagina di presentazione di una storia.",
+    "classics": "I classici di pubblico dominio, con tutti i loro capitoli, sono aperti ai motori di ricerca, agli assistenti IA e alla ricerca con IA. I crawler che raccolgono testo solo per addestrare l’IA possono leggere quello che /robots.txt apre per loro."
+  }
+}

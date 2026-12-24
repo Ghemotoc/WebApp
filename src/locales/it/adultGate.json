@@ -1,0 +1,14 @@
+{
+  "adultGate": {
+    "title": "Per un pubblico adulto",
+    "body": "{{writer}} ha scritto questo testo per lettori adulti. Hai 18 anni o più? La risposta resta in questo browser.",
+    "confirm": "Ho 18 anni o più, mostralo",
+    "decline": "Ho meno di 18 anni",
+    "declined": "Questo testo è per lettori adulti, quindi resta chiuso.",
+    "membersOnly": "Questa storia è per i membri di 18 anni o più. Accedi o iscriviti gratis per leggerla.",
+    "logIn": "Accedi",
+    "join": "Iscriviti gratis",
+    "logInInstead": "Accedi invece",
+    "backToStory": "Torna alla storia"
+  }
+}

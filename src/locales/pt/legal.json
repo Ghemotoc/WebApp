@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Informações legais",
+  "sideMeta": "As regras, em palavras simples",
+  "lead": "Cada parte começa com uma versão curta. Se as duas parecerem dizer coisas diferentes, pergunte.",
+  "documentsNavLabel": "Documentos legais",
+  "documents": {
+    "terms": {
+      "tab": "Termos",
+      "name": "Termos de uso"
+    },
+    "privacy": {
+      "tab": "Aviso de privacidade",
+      "name": "Aviso de privacidade"
+    },
+    "guidelines": {
+      "tab": "Regras da comunidade",
+      "name": "Regras da comunidade"
+    },
+    "contact": {
+      "tab": "Contato",
+      "name": "Contato e informações legais"
+    },
+    "accessibility": {
+      "tab": "Acessibilidade",
+      "name": "Declaração de acessibilidade"
+    }
+  },
+  "status": {
+    "label": "Situação do documento",
+    "version": "Versão {{version}}",
+    "updated": "Última atualização: {{date}}",
+    "inLanguages": "Idiomas: {{languages}}"
+  },
+  "fallbackLanguage": "Ainda sem tradução, por isso aparece em inglês.",
+  "summaryHeading": "Em resumo",
+  "shortVersion": "Em resumo",
+  "fullText": "Texto completo",
+  "loadFailed": {
+    "title": "Não foi possível carregar esta página",
+    "body": "Verifique a conexão e tente de novo.",
+    "retry": "Tentar de novo"
+  },
+  "notFound": {
+    "title": "Não há nenhum documento neste endereço",
+    "body": "Escolha um dos documentos da lista."
+  },
+  "update": {
+    "regionLabel": "Regras atualizadas",
+    "eyebrow": "Leia as mudanças",
+    "titleOne": "Atualizamos este documento: {{document}}",
+    "titleMany": "Atualizamos as nossas regras",
+    "change": "{{document}}, versão {{version}}: {{summary}}",
+    "body": "Leia e aceite a nova versão antes de voltar a postar. Enquanto isso, ler continua possível.",
+    "read": "Ler o que mudou",
+    "accept": "Aceitar e continuar",
+    "accepting": "Salvando…",
+    "failed": "Não funcionou. Tente de novo."
+  },
+  "contactUs": {
+    "text": "Uma dúvida ou um problema com a conta?",
+    "link": "Escreva para nós"
+  },
+  "reportForm": {
+    "orderLink": "Autoridades: enviem uma ordem de remoção"
+  },
+  "country": {
+    "heading": "País: {{place}}",
+    "yourCountry": "seu país",
+    "joinFrom": "País ou região: {{place}}. Aqui é possível criar conta a partir desta idade: {{age}} anos.",
+    "consentBelow": "Com menos de {{age}} anos, a mãe, o pai ou o responsável legal precisa dar o consentimento antes.",
+    "noConsent": "A partir da idade em que é possível criar conta, não é preciso o consentimento da mãe, do pai ou do responsável legal.",
+    "blockedBelow": "Com menos de {{age}} anos, não é possível criar conta lá, nem com o consentimento da mãe, do pai ou do responsável legal.",
+    "toVerify": "Um advogado ainda está verificando esta regra.",
+    "agesHeading": "Idades por país",
+    "agesIntro": "A idade para criar conta e a idade abaixo da qual a mãe, o pai ou o responsável legal dá o consentimento antes, por país. Uma região com lei própria tem uma linha própria. Os países que não estão na lista seguem a regra mais rigorosa.",
+    "defaultName": "Qualquer outro país",
+    "unknownRegion": "província ou estado não conhecido",
+    "never": "Nunca",
+    "columns": {
+      "place": "País ou região",
+      "join": "Criar conta a partir de",
+      "consent": "Consentimento da mãe, do pai ou do responsável legal abaixo de",
+      "blocked": "Conta não permitida abaixo de"
+    }
+  },
+  "questions": {
+    "heading": "Dúvidas ou uma denúncia?",
+    "report": "Quer denunciar conteúdo ilegal? Qualquer pessoa pode usar <report>o formulário de denúncia</report>."
+  },
+  "centreName": "Informações legais",
+  "sideColumnLabel": "Sobre este documento"
+}

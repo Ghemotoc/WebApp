@@ -1,0 +1,41 @@
+{
+  "visitorTitle": "Sieh dich um",
+  "newChapters": "Neue Kapitel",
+  "fromFollowed": "Von Schreibenden, denen du folgst",
+  "poemPlace": "{{writer}} · Gedicht {{number}}",
+  "joinLine": "Lesen ist kostenlos. Werde Mitglied, um Schreibenden zu folgen, zu schreiben und zu kommentieren.",
+  "ago": {
+    "now": "gerade eben",
+    "minutes_one": "vor {{count}} Minute",
+    "minutes_few": "vor {{count}} Minuten",
+    "minutes_other": "vor {{count}} Minuten",
+    "hours_one": "vor {{count}} Stunde",
+    "hours_few": "vor {{count}} Stunden",
+    "hours_other": "vor {{count}} Stunden",
+    "days_one": "vor {{count}} Tag",
+    "days_few": "vor {{count}} Tagen",
+    "days_other": "vor {{count}} Tagen",
+    "weeks_one": "vor {{count}} Woche",
+    "weeks_few": "vor {{count}} Wochen",
+    "weeks_other": "vor {{count}} Wochen",
+    "months_one": "vor {{count}} Monat",
+    "months_few": "vor {{count}} Monaten",
+    "months_other": "vor {{count}} Monaten",
+    "years_one": "vor {{count}} Jahr",
+    "years_few": "vor {{count}} Jahren",
+    "years_other": "vor {{count}} Jahren"
+  },
+  "agoShort": {
+    "now": "jetzt",
+    "minutes": "{{number}} Min.",
+    "hours": "{{number}} Std.",
+    "days": "{{number}} T.",
+    "weeks": "{{number}} Wo.",
+    "months_one": "{{count}} Mon.",
+    "months_other": "{{count}} Mon.",
+    "years_one": "{{count}} J.",
+    "years_other": "{{count}} J.",
+    "months_few": "{{count}} Mon.",
+    "years_few": "{{count}} J."
+  }
+}

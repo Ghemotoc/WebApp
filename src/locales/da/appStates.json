@@ -1,0 +1,18 @@
+{
+  "loading": "Henter {{page}}",
+  "headingPage": "Kunne ikke hente denne side",
+  "headingPart": "Kunne ikke hente denne del",
+  "pictureNotLoaded": "Kunne ikke hente billedet",
+  "problems": {
+    "offline": "Ingen forbindelse. Intet af det, du har skrevet, er gået tabt.",
+    "signedOut": "Du er blevet logget ud. Log ind igen for at se det her.",
+    "notAllowed": "Denne konto har ikke adgang til det her.",
+    "notFound": "Det er flyttet eller blevet privat.",
+    "refused": "{{productName}} afviste anmodningen. Prøv igen om lidt.",
+    "tooMany": "For mange forsøg på kort tid. Vent et minut, og prøv igen.",
+    "serverError": "{{productName}} svarede ikke. Tjek forbindelsen, og prøv igen."
+  },
+  "tryAgain": "Prøv igen",
+  "reportBug": "Rapportér en fejl",
+  "ageQuestion": "{{writer}} har skrevet dette til ældre læsere. Er du fyldt 18?"
+}

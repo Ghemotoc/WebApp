@@ -1,0 +1,177 @@
+{
+  "documentTitle": "Mensajes",
+  "chatDocumentTitle": "Mensajes con {{name}}",
+  "title": "Mensajes",
+  "lead": "Chats privados con quienes escriben y leen. Solo texto.",
+  "signedOut": "Inicia sesión para ver los mensajes.",
+  "logIn": "Iniciar sesión",
+  "list": {
+    "title": "Chats",
+    "tabsLabel": "Qué chats",
+    "all": "Chats",
+    "requests": "Solicitudes",
+    "requestsCount": "Solicitudes · {{number}}",
+    "empty": "Todavía no hay chats. Elige Mensaje en un perfil o empieza un chat nuevo.",
+    "requestsEmpty": "No hay solicitudes de mensaje.",
+    "requestsHint": "Los primeros mensajes de personas que no sigues esperan aquí hasta que los aceptes.",
+    "you": "Tú: {{text}}",
+    "removed": "[Retirado por el equipo de moderación]",
+    "waiting": "A la espera de que acepte",
+    "loadFailed": "No se pudieron cargar los chats. Inténtalo de nuevo.",
+    "saidNoThanks": "Dijo no, gracias por ahora",
+    "yesterday": "ayer",
+    "new": "Nuevo"
+  },
+  "rules": {
+    "minors": "Los adultos nunca pueden enviar mensajes a menores de 16 años. Si tienes 16 o 17 años, los mensajes de adultos están desactivados salvo que los actives.",
+    "audience": {
+      "everyone": "Ahora mismo, cualquiera puede escribirte.",
+      "people_i_follow": "Solo las personas que sigues pueden escribirte.",
+      "nobody": "Nadie puede empezar un chat nuevo contigo."
+    }
+  },
+  "chat": {
+    "pickTitle": "Elige un chat",
+    "pick": "Elige a alguien a la izquierda o empieza un chat con una persona que sigas.",
+    "newChat": "Chat nuevo",
+    "notFound": "No hay nadie a quien escribir con ese nombre de usuario.",
+    "loadFailed": "No se pudo cargar este chat. Inténtalo de nuevo.",
+    "messagesLabel": "Mensajes con {{name}}",
+    "you": "Tú",
+    "removed": "[Retirado por el equipo de moderación]",
+    "startHint": "Saluda. Si {{name}} no te sigue, el primer mensaje espera en sus solicitudes.",
+    "waiting": "En espera en las solicitudes de {{name}}. Podrás enviar más cuando acepte.",
+    "notTaking": "{{name}} no recibe mensajes por ahora.",
+    "composerLabel": "Mensaje para {{name}}",
+    "send": "Enviar",
+    "reportLabel": "el mensaje de {{name}} de las {{time}}",
+    "noThanksReply": "{{name}} respondió: “Gracias por escribir, pero prefiero no chatear por ahora”.",
+    "noThanksAgain": "Podrás enviar otra solicitud a partir del {{date}}.",
+    "missing": "Primero escribe un mensaje.",
+    "today": "Hoy",
+    "moreFor": "Más opciones del mensaje de {{name}} de las {{time}}",
+    "adultsOff": "Los mensajes de adultos están desactivados en la configuración, así que no puedes escribir a {{name}}."
+  },
+  "bar": {
+    "back": "Volver a Mensajes",
+    "more": "Más: bloquear o denunciar"
+  },
+  "header": {
+    "kind": {
+      "fiction": "Escribe ficción",
+      "poetry": "Escribe poesía",
+      "nonfiction_essays": "Escribe ensayos",
+      "other": "Escribe"
+    },
+    "story_one": "{{title}}, {{count}} capítulo",
+    "story_few": "{{title}}, {{count}} capítulos",
+    "story_many": "{{title}}, {{count}} de capítulos",
+    "story_other": "{{title}}, {{count}} capítulos"
+  },
+  "share": {
+    "pick": "Elige un chat, o empieza uno, para enviar este enlace.",
+    "ready": "Enlace agregado. Escribe unas palabras y pulsa Enviar.",
+    "cancel": "No enviar"
+  },
+  "request": {
+    "title": "{{name}} quiere escribirte",
+    "explain": "No puede enviar más hasta que aceptes. Si la eliminas, no se le avisa.",
+    "accept": "Aceptar la solicitud",
+    "delete": "Eliminar la solicitud",
+    "deleted": "Solicitud eliminada. {{name}} no recibe ningún aviso.",
+    "noThanks": "No, gracias",
+    "noThanksExplain": "“No, gracias” envía una respuesta breve y amable; no podrá volver a pedirlo en 30 días."
+  },
+  "block": {
+    "button": "Bloquear",
+    "open": "Bloquear a {{name}}",
+    "eyebrow": "Bloquear",
+    "title": "¿Bloquear a {{name}}?",
+    "body": "Ninguna de las dos personas puede escribir, mencionar ni seguir a la otra. {{name}} no recibe ningún aviso.",
+    "confirm": "Bloquear a {{name}}",
+    "saving": "Bloqueando…",
+    "cancel": "No bloquear",
+    "close": "Cerrar",
+    "failed": "No se pudo bloquear. Inténtalo de nuevo."
+  },
+  "about": {
+    "title": "Sobre este chat",
+    "viewProfile": "Ver el perfil de {{name}}",
+    "followEachOther": "se siguen mutuamente",
+    "iFollow": "sigues a esta persona",
+    "theyFollow": "esta persona te sigue",
+    "noFollow": "no se siguen",
+    "whoTitle": "Quién puede escribirte",
+    "audience": {
+      "everyone": "Cualquiera",
+      "people_i_follow": "Las personas que sigues",
+      "nobody": "Nadie"
+    },
+    "adultsTitle": "Mensajes de adultos",
+    "on": "Activados",
+    "off": "Desactivados",
+    "adultsHint": "Los adultos nunca pueden enviar mensajes a menores de 16 años. Si tienes 16 o 17 años, los mensajes de adultos están desactivados salvo que los actives. Solo tú puedes activarlos, en Configuración.",
+    "privacy": "Los mensajes no están cifrados de extremo a extremo. Nuestro equipo solo los lee cuando se denuncian o lo exige la ley.",
+    "profile": "Perfil",
+    "you": "Tú"
+  },
+  "newChat": {
+    "eyebrow": "Mensajes",
+    "title": "Empezar un chat nuevo",
+    "close": "Cerrar",
+    "intro": "Las personas que sigues y que pueden recibir mensajes. Abre una para chatear.",
+    "listLabel": "Las personas que sigues",
+    "empty": "Todavía no hay a quién escribir. Aquí aparecen las personas que sigues y a las que puedes enviar mensajes.",
+    "loadFailed": "No se pudieron cargar las personas que sigues. Inténtalo de nuevo."
+  },
+  "failures": {
+    "not_taking": "No recibe mensajes por ahora.",
+    "refused": "Escribe entre 1 y 2000 caracteres.",
+    "not_found": "No hay nadie con ese nombre de usuario.",
+    "too_many": "Llegaste al límite por hora. Inténtalo de nuevo en {{minutes}} minutos.",
+    "unreachable": "No se pudo hacer. Inténtalo de nuevo."
+  },
+  "settings": {
+    "pageLink": "Configuración de los mensajes",
+    "change": "Cambiar",
+    "changeWho": "Cambiar quién puede escribirte",
+    "changeAdults": "Cambiar los mensajes de adultos",
+    "heading": "Quién puede escribirte",
+    "intro": "Elige quién puede empezar un chat nuevo. Los chats que ya existen continúan.",
+    "whoLegend": "Quién puede empezar un chat contigo",
+    "adultHint": "Los adultos empiezan con “Cualquiera”. “Nadie” impide los chats nuevos.",
+    "under18Hint": "Si tienes menos de 18 años, empiezas con “Las personas que sigues”. “Nadie” impide los chats nuevos.",
+    "adultsLabel": "Permitir que los adultos me escriban",
+    "deleteNote": "Elimina un chat desde Sobre este chat. Cuando las dos personas lo eliminan, desaparece definitivamente.",
+    "loadFailed": "No se pudo cargar la configuración de los mensajes. Inténtalo de nuevo.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "on": "Activado",
+    "off": "Desactivado"
+  },
+  "deleteChat": {
+    "button": "Eliminar el chat",
+    "title": "¿Eliminar el chat con {{name}}?",
+    "body": "Sale ahora de la bandeja de entrada. {{name}} conserva una copia hasta que también lo elimine.",
+    "confirm": "Eliminar el chat",
+    "deleting": "Eliminando…",
+    "cancel": "Conservar el chat",
+    "close": "Cerrar",
+    "failed": "No se pudo eliminar el chat. Inténtalo de nuevo."
+  },
+  "emails": {
+    "heading": "Correos sobre mensajes",
+    "intro": "Recibe un correo cuando llegue un mensaje o una solicitud. Dice quién lo envía, nunca el texto, y espera 5 minutos para no llegar en mitad de un chat.",
+    "emailsLabel": "Enviarme un correo cuando llegue un mensaje",
+    "quietLabel": "Horas de silencio: guardar estos correos hasta la mañana",
+    "quietHint": "Los correos esperan hasta que terminen las horas de silencio.",
+    "under18Hint": "Si tienes menos de 18 años, las horas de silencio siguen activadas. Puedes moverlas, siempre que cubran de las 22:00 a las 07:00.",
+    "quietFrom": "Desde",
+    "quietUntil": "Hasta",
+    "save": "Guardar las opciones de correo",
+    "saved": "Guardado.",
+    "saveFailed": "No se pudo guardar. La hora de inicio y la de fin tienen que ser distintas.",
+    "under18Refused": "No se pudo guardar. Las horas de silencio tienen que empezar a las 22:00 como tarde y terminar a las 07:00 o después.",
+    "localClock": "Las horas siguen el reloj de tu dispositivo.",
+    "romanianClock": "Hora de Rumania."
+  }
+}

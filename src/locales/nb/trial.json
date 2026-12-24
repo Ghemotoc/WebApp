@@ -1,0 +1,34 @@
+{
+  "bugReport": {
+    "tab": "Rapporter en feil",
+    "title": "Rapporter en feil",
+    "kindLabel": "Hva gjelder det?",
+    "kinds": {
+      "broke": "Noe virker ikke",
+      "looks_wrong": "Noe ser feil ut",
+      "idea": "En idé"
+    },
+    "message": "Hva skjedde?",
+    "whatWeSend": "Adressen til siden, nettleseren og skjermstørrelsen sendes med. Bare tekst.",
+    "send": "Send",
+    "cancel": "Avbryt",
+    "sentTitle": "Takk, vi har fått rapporten",
+    "sentBody": "Teamet har fått den som en sak. Fanen kommer tilbake når du lukker dette.",
+    "close": "Lukk",
+    "limited": "For mange rapporter på kort tid. Teksten er her fortsatt. Prøv igjen om en time.",
+    "unsent": "Kunne ikke sende rapporten. Teksten er her fortsatt. Prøv igjen om noen minutter.",
+    "missing": "Skriv først hva som skjedde."
+  },
+  "computerOnly": {
+    "documentTitle": "Appene er på vei · {{productName}}",
+    "heading": "Appene er på vei.",
+    "lead": "Telefoner og nettbrett får egne apper. Til da kan du åpne lenken på en hvilken som helst datamaskin.",
+    "cardTitle": "Åpne den på en datamaskin",
+    "cardBody": "Nettstedet er laget for datamaskiner. På telefon og nettbrett kommer {{productName}} som app.",
+    "linkLabel": "Lenke",
+    "copyLink": "Kopier lenken",
+    "copied": "Kopiert.",
+    "copyFailed": "Kunne ikke kopiere lenken. Kopier den fra feltet ovenfor.",
+    "later": "Appene for iPhone, iPad og Android kommer innen mars 2027."
+  }
+}

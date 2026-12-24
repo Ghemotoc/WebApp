@@ -1,0 +1,18 @@
+{
+  "loading": "{{page}} wird geladen",
+  "headingPage": "Diese Seite konnte nicht geladen werden",
+  "headingPart": "Dieser Teil konnte nicht geladen werden",
+  "pictureNotLoaded": "Dieses Bild konnte nicht geladen werden",
+  "problems": {
+    "offline": "Keine Verbindung. Was du geschrieben hast, geht nicht verloren.",
+    "signedOut": "Du bist nicht mehr eingeloggt. Logge dich wieder ein, um das zu sehen.",
+    "notAllowed": "Dieses Konto hat darauf keinen Zugriff.",
+    "notFound": "Es wurde verschoben oder ist jetzt privat.",
+    "refused": "{{productName}} hat die Anfrage abgelehnt. Versuche es gleich noch einmal.",
+    "tooMany": "Zu viele Versuche in kurzer Zeit. Warte eine Minute und versuche es dann noch einmal.",
+    "serverError": "{{productName}} hat nicht geantwortet. Prüfe die Verbindung und versuche es noch einmal."
+  },
+  "tryAgain": "Noch einmal versuchen",
+  "reportBug": "Fehler melden",
+  "ageQuestion": "{{writer}} hat das für ein erwachsenes Publikum geschrieben. Bist du 18 oder älter?"
+}

@@ -1,0 +1,124 @@
+{
+  "page": {
+    "documentTitle": "Suche · {{productName}}",
+    "heading": "Suche",
+    "tooShort": "Gib mindestens 2 Buchstaben ein.",
+    "loadFailed": "Die Suche funktioniert gerade nicht. Versuche es gleich noch einmal.",
+    "writersToTry": "Schreibende, die du kennenlernen kannst",
+    "sideLabel": "Schreibende, die du kennenlernen kannst",
+    "start": "Suche nach Titel, Schlagwort oder Namen."
+  },
+  "form": {
+    "label": "Geschichten, Schreibende und Gemeinsam durchsuchen",
+    "placeholder": "Titel, Name, Schlagwort",
+    "submit": "Suchen",
+    "clear": "Leeren",
+    "clearLabel": "Suche leeren"
+  },
+  "results": {
+    "stories_one": "{{count}} Geschichte",
+    "stories_few": "{{count}} Geschichten",
+    "stories_other": "{{count}} Geschichten",
+    "chapters_one": "{{count}} Kapitel",
+    "chapters_few": "{{count}} Kapitel",
+    "chapters_other": "{{count}} Kapitel",
+    "writerHandle": "@{{handle}}",
+    "reads_one": "{{value}} Aufruf",
+    "reads_few": "{{value}} Aufrufe",
+    "reads_other": "{{value}} Aufrufe",
+    "state": {
+      "ongoing": "Wird fortgesetzt",
+      "completed": "Abgeschlossen",
+      "completedWhen": "Abgeschlossen {{when}}",
+      "updatedWhen": "Aktualisiert {{when}}"
+    }
+  },
+  "seeAll": {
+    "writersEyebrow": "Suche",
+    "writersTitle": "Schreibende zu „{{term}}“",
+    "tagsEyebrow": "Suche",
+    "tagsTitle": "Schlagwörter zu „{{term}}“",
+    "backToSearch": "Zurück zur Suche",
+    "loadMore": "Mehr laden",
+    "loadingMore": "Wird geladen …",
+    "none": "Nichts gefunden.",
+    "count": "Ergebnisse: {{count}}"
+  },
+  "recent": {
+    "heading": "Letzte Suchen",
+    "clear": "Leeren",
+    "remove": "„{{term}}“ aus den letzten Suchen entfernen",
+    "note": "In diesem Browser gespeichert. Nur du siehst sie."
+  },
+  "tabs": {
+    "label": "Ergebnisse",
+    "stories": "Geschichten",
+    "writers": "Schreibende",
+    "together": "Gemeinsam",
+    "spaces": "Räume",
+    "noneWriters": "Keine Schreibenden zu „{{term}}“ gefunden.",
+    "noneTogether": "Keine Threads oder Beiträge zu „{{term}}“ gefunden.",
+    "noneSpaces": "Keine Räume zu „{{term}}“ gefunden."
+  },
+  "filters": {
+    "title": "Filtern und sortieren",
+    "titleWithCount": "Filtern und sortieren · {{count}}",
+    "sortBy": "Sortieren nach",
+    "sort": {
+      "relevance": "Beste Treffer",
+      "popular": "Meistgelesen",
+      "updated": "Neuestes Kapitel"
+    },
+    "status": "Status",
+    "language": "Sprache",
+    "both": "Beides",
+    "anyLanguage": "Jede Sprache",
+    "mood": "Stimmung",
+    "anyMood": "Jede Stimmung",
+    "rating": "Altersfreigabe",
+    "anyRating": "Jede Altersfreigabe",
+    "ratingHint": "Was erst für ein höheres Alter freigegeben ist, siehst du nie.",
+    "ratingHiddenFact": "Wegen des Alters ausgeblendet",
+    "ratingHiddenTipLabel": "Über ausgeblendete Altersfreigaben",
+    "length": "Länge",
+    "anyLength": "Jede Länge",
+    "lengths": {
+      "short": "Unter 10 Kapiteln",
+      "long": "10 Kapitel oder mehr"
+    },
+    "clear": "Filter löschen",
+    "done": "Fertig"
+  },
+  "stories": {
+    "heading_one": "{{count}} Geschichte zu „{{term}}“",
+    "heading_few": "{{count}} Geschichten zu „{{term}}“",
+    "heading_other": "{{count}} Geschichten zu „{{term}}“",
+    "showMore": "Mehr Ergebnisse anzeigen",
+    "none": "Keine Geschichten zu „{{term}}“ gefunden",
+    "noneWithFilters": "Mit diesen Filtern keine Geschichten zu „{{term}}“ gefunden",
+    "tipSpelling": "Prüfe die Schreibweise.",
+    "tipFewer": "Nimm weniger oder kürzere Wörter.",
+    "tipTag": "Versuche es mit einem Schlagwort, zum Beispiel „Fantasy“.",
+    "headingFiltered_one": "{{count}} Geschichte",
+    "headingFiltered_few": "{{count}} Geschichten",
+    "headingFiltered_other": "{{count}} Geschichten",
+    "noneFiltered": "Mit diesen Filtern keine Geschichten gefunden"
+  },
+  "scope": {
+    "label": "Suchen in"
+  },
+  "trending": {
+    "heading": "Gerade beliebte Schlagwörter",
+    "tag": "#{{tag}}"
+  },
+  "correction": {
+    "didYouMean": "Meintest du <go>{{suggestion}}</go>?",
+    "showing": "Ergebnisse für <strong>{{suggestion}}</strong>.",
+    "searchInstead": "Stattdessen nach <go>{{typed}}</go> suchen"
+  },
+  "understood": {
+    "label": "Aus der Suche erkannte Filter",
+    "title": "Filter:",
+    "remove": "Filter {{filter}} entfernen"
+  }
+}

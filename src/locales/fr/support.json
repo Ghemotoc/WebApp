@@ -1,0 +1,97 @@
+{
+  "signedOut": "Connecte-toi pour voir les demandes d’aide. Pas de compte ? Utilise le formulaire Nous contacter.",
+  "logIn": "Se connecter",
+  "contactUs": "Nous contacter",
+  "back": "Retour aux demandes d’aide",
+  "statuses": {
+    "new": "Nouvelle",
+    "open": "Ouverte",
+    "pending_on_user": "En attente de ta réponse",
+    "on_hold": "En pause",
+    "solved": "Résolue",
+    "closed": "Fermée"
+  },
+  "categories": {
+    "account": "Compte",
+    "writing": "Écriture",
+    "reading": "Lecture",
+    "safety_question": "Une question de sécurité",
+    "school_or_university": "École ou université",
+    "bug": "Quelque chose ne marche pas",
+    "other": "Autre chose"
+  },
+  "list": {
+    "documentTitle": "Demandes d’aide",
+    "title": "Demandes d’aide",
+    "intro": "De l’aide pour le compte, l’écriture, la lecture ou tout autre sujet. Une personne répond à chaque demande.",
+    "write": "Demander de l’aide",
+    "empty": "Tu n’as pas encore demandé d’aide.",
+    "loadFailed": "Impossible de charger tes demandes. Réessaie.",
+    "requestNumber": "Demande {{number}}",
+    "states": {
+      "answered": "Nous avons répondu",
+      "new": "Nouvelle",
+      "open": "Ouverte",
+      "pending_on_user": "En attente de ta réponse",
+      "on_hold": "En pause",
+      "solved": "Résolue",
+      "closed": "Fermée"
+    },
+    "reportText": "Pour signaler une histoire, un commentaire ou un contenu illégal, utilise Signaler à côté du contenu. Le signalement va directement à l’équipe de modération.",
+    "reportLink": "Signaler quelque chose",
+    "open": "Ouvrir",
+    "openRequest": "Ouvrir {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Demander de l’aide",
+    "title": "Demander de l’aide",
+    "intro": "Dis ce qui s’est passé. Pas de mots de passe ni d’informations privées sur d’autres personnes.",
+    "safety": "Appelle le numéro d’urgence local (le 112 dans l’UE). Pour signaler un contenu vu ici, utilise Signaler à côté du contenu.",
+    "category": "De quoi s’agit-il ?",
+    "subject": "Objet",
+    "body": "Message",
+    "bodyHint": "4 000 caractères au plus.",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sent": "Envoyé : c’est la demande n° {{number}}. Nous répondrons ici.",
+    "open": "Ouvrir une demande",
+    "cancel": "Annuler",
+    "safetyHeading": "Tu es en danger en ce moment ?",
+    "missingSubject": "Écris d’abord un objet.",
+    "missingBody": "Dis pour quoi tu as besoin d’aide."
+  },
+  "ticket": {
+    "documentTitle": "Demande d’aide n° {{number}}",
+    "messagesLabel": "Messages",
+    "you": "Toi",
+    "team": "L’équipe d’assistance",
+    "replyLabel": "Répondre",
+    "send": "Envoyer",
+    "closed": "La demande est fermée. Tu as encore besoin d’aide ? Fais une nouvelle demande et indique le n° {{number}}.",
+    "notFound": "Cette demande est introuvable sur ce compte.",
+    "loadFailed": "Impossible de charger cette demande. Réessaie.",
+    "mergedInto": "La suite est dans la demande n° {{number}} : elle a été réunie avec une autre sur le même sujet.",
+    "reopenNote": "Répondre à une demande résolue la rouvre.",
+    "replyHint": "Texte uniquement, pas de fichiers."
+  },
+  "failures": {
+    "refused": "Remplis tous les champs.",
+    "too_many": "Trop de demandes en une heure. Réessaie dans {{minutes}} minutes.",
+    "not_found": "Cette demande est introuvable sur ce compte.",
+    "not_allowed": "Tu ne peux pas faire cela.",
+    "unreachable": "Impossible d’envoyer. Réessaie."
+  },
+  "settings": {
+    "heading": "Demandes d’aide",
+    "intro": "Demande de l’aide à l’équipe et lis les réponses au même endroit.",
+    "open": "Voir les demandes d’aide"
+  },
+  "reply": {
+    "missing": "Écris d’abord quelque chose."
+  },
+  "breadcrumb": {
+    "label": "Où tu te trouves",
+    "settings": "Paramètres",
+    "account": "Compte"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "freeWhileTesting": "Gratuit pendant la phase de test.",
+  "whatPremiumAdds": "Ce que Premium ajoute",
+  "label": "Premium",
+  "limitMet": {
+    "characters": "Gratuit garde {{limit}} personnages par histoire. Premium n’a pas de limite.",
+    "world_entries": "Gratuit garde {{limit}} fiches de l’univers par histoire. Premium n’a pas de limite.",
+    "ideas": "Gratuit garde {{limit}} idées par histoire. Premium n’a pas de limite.",
+    "detail_groups": "Gratuit garde {{limit}} groupes de détails personnels par histoire. Premium n’a pas de limite.",
+    "acts": "Gratuit garde {{limit}} actes par histoire. Premium n’a pas de limite."
+  },
+  "nothingLost": "Tout ce qui existe déjà reste modifiable.",
+  "plan": {
+    "heading": "Formule",
+    "hint": "On ne peut encore rien acheter.",
+    "loadFailed": "Impossible de charger la formule. Actualise la page pour réessayer.",
+    "free": "Gratuit",
+    "pro": {
+      "invite_link": "Pro, gratuit pendant 24 mois",
+      "early_member": "Pro, gratuit pendant 12 mois"
+    },
+    "why": {
+      "invite_link": "Inscription avec une invitation · jusqu’au {{date}}",
+      "early_member": "Pour toute inscription jusqu’au 31 janvier 2027 inclus · jusqu’au {{date}}"
+    },
+    "openToAll": "Toutes les fonctions Premium sont gratuites pour tout le monde jusqu’au début des paiements.",
+    "compareTitle": "Comparer les formules",
+    "compareHint": "Gratuit, Pro et Premium, chacune pour lire, pour écrire ou pour les deux",
+    "compare": "Comparer les formules",
+    "caption": "Gratuit, Pro et Premium comparés",
+    "what": "Quoi",
+    "names": {
+      "free": "Gratuit",
+      "pro": "Pro",
+      "premium": "Premium"
+    },
+    "rows": {
+      "adverts": {
+        "label": "Publicités",
+        "free": "Oui, jamais selon les lectures",
+        "pro": "Oui, jamais selon les lectures",
+        "premium": "Aucune"
+      },
+      "shelves": {
+        "label": "Étagères",
+        "free": "3, avec dix livres chacune",
+        "pro": "10",
+        "premium": "Sans limite"
+      },
+      "price": {
+        "label": "Prix",
+        "free": "–",
+        "pro": "Publié avant l’ouverture des formules",
+        "premium": "Publié avant l’ouverture des formules"
+      }
+    }
+  }
+}

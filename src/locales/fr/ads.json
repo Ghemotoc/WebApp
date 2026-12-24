@@ -1,0 +1,46 @@
+{
+  "why": {
+    "button": "Pourquoi cette publicité ?",
+    "ours": "C’est une des pages du site lui-même.",
+    "matchesParts": "Elle correspond à cette page : {{parts}}.",
+    "matchesPage": "Elle est choisie d’après cette page.",
+    "category": "catégorie {{name}}",
+    "tag": "tag {{name}}",
+    "language": "langue {{name}}",
+    "promise": "Les publicités ne sont jamais personnalisées, pour personne : ni selon l’âge, ni selon les lectures, ni selon l’appareil.",
+    "sponsored": "{{name}} a payé cette publicité, et notre équipe a vérifié qu’elle convient à tous les publics.",
+    "network": "Elle vient du réseau publicitaire de Google, réglé pour ne jamais personnaliser et pour bloquer des catégories comme l’alcool et les jeux d’argent."
+  },
+  "house": {
+    "from": "De la part de {{productName}}",
+    "landing": {
+      "action": "Voir"
+    },
+    "staff": {
+      "action": "Voir"
+    },
+    "write": {
+      "title": "Chaque histoire commence par une ligne. Écris la tienne.",
+      "action": "Commencer à écrire"
+    },
+    "classics": {
+      "title": "Les classiques roumains et du monde entier, à lire gratuitement.",
+      "action": "Lire les classiques"
+    },
+    "forums": {
+      "title": "Parle de livres et d’écriture avec d’autres passionnés.",
+      "action": "Ouvrir les forums"
+    }
+  },
+  "sponsor": {
+    "from": "De la part de {{name}}",
+    "visit": "Visiter le site",
+    "newTab": "(s’ouvre dans un nouvel onglet)",
+    "code": "Code",
+    "copy": "Copier",
+    "copyLabel": "Copier le code {{code}}",
+    "copied": "C’est copié.",
+    "copyFailed": "Le navigateur a bloqué la copie. Sélectionne le code pour le copier.",
+    "by": "Sponsorisé par"
+  }
+}

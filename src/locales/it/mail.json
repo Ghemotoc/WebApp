@@ -1,0 +1,67 @@
+{
+  "signedOut": "Accedi per scrivere ai moderatori.",
+  "logIn": "Accedi",
+  "statuses": {
+    "open": "In attesa del team",
+    "waiting": "Con risposta",
+    "closed": "Chiusa"
+  },
+  "list": {
+    "documentTitle": "Messaggi ai moderatori",
+    "title": "Messaggi ai moderatori",
+    "intro": "Messaggi alla casella comune del team di moderazione. Risponde una persona.",
+    "write": "Scrivi ai moderatori",
+    "empty": "Ancora nessun messaggio ai moderatori.",
+    "loadFailed": "Impossibile caricare i tuoi messaggi. Riprova.",
+    "noAccount": "Non hai un account? Usa il <report>modulo di segnalazione pubblico</report> o <contact>Contattaci</contact>.",
+    "linkedTo": "sulla decisione {{decision}}",
+    "open": "Apri",
+    "openThread": "Apri {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Scrivi ai moderatori",
+    "title": "Scrivi ai moderatori",
+    "intro": "Di’ di che cosa si tratta. Niente password né dati privati di altre persone.",
+    "about": "Collegato alla decisione {{reference}}, così il team sa di quale si tratta.",
+    "subject": "Oggetto",
+    "body": "Messaggio",
+    "bodyHint": "Fino a 4.000 caratteri.",
+    "send": "Invia",
+    "sending": "Invio…",
+    "sent": "Inviato con il riferimento {{reference}}. Ricevi una notifica quando il team risponde.",
+    "open": "Apri la conversazione",
+    "suspendedNote": "Puoi scrivere anche con l’account sospeso. Per un reclamo formale, usa Contesta la decisione in <reports>Segnalazioni e decisioni</reports>.",
+    "cancel": "Annulla",
+    "missingSubject": "Prima scrivi un oggetto.",
+    "missingBody": "Prima scrivi un messaggio."
+  },
+  "thread": {
+    "documentTitle": "Messaggio {{reference}}",
+    "decision": "Sulla decisione {{reference}}",
+    "messagesLabel": "Messaggi",
+    "you": "Tu",
+    "team": "Il team di moderazione",
+    "member": "@{{handle}}",
+    "teamBy": "Il team di moderazione (@{{handle}})",
+    "note": "Nota interna di @{{handle}} (la vede solo il team)",
+    "replyLabel": "Rispondi",
+    "send": "Invia",
+    "notFound": "Impossibile trovare questa conversazione nell’account.",
+    "loadFailed": "Impossibile caricare questa conversazione. Riprova.",
+    "textOnly": "Solo testo, niente file.",
+    "reopens": "Rispondere a una conversazione chiusa la riapre.",
+    "aboutDecision": "sulla decisione {{reference}}"
+  },
+  "failures": {
+    "refused": "Compila tutti i campi.",
+    "too_many": "Troppi messaggi in quest’ora. Riprova tra {{minutes}} minuti.",
+    "not_found": "Impossibile trovare questa conversazione o decisione nell’account.",
+    "not_allowed": "Non puoi farlo.",
+    "unreachable": "Impossibile inviare. Riprova."
+  },
+  "breadcrumb": {
+    "label": "Dove sei",
+    "settings": "Impostazioni",
+    "privacy": "Privacy e sicurezza"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "title": "Statistikk for fortellingen",
+  "intro": "Bare totaler. Lesere blir aldri navngitt. Tall under 5 vises som «færre enn 5».",
+  "breadcrumbLabel": "Du er her",
+  "writing": "Skriv",
+  "everyStory": "Alle fortellinger",
+  "download": "Last ned CSV",
+  "fileName": "{{title}} statistikk {{first}} til {{last}}.csv",
+  "loadFailed": "Kunne ikke hente statistikken. Prøv igjen.",
+  "notFound": "Fant ikke fortellingen blant dem du skriver.",
+  "fewerThanFive": "færre enn 5",
+  "filters": {
+    "story": "Fortelling",
+    "period": "Periode",
+    "periods": {
+      "7d": "De siste 7 dagene",
+      "30d": "De siste 30 dagene",
+      "90d": "De siste 90 dagene",
+      "12m": "De siste 12 månedene",
+      "sinceStart": "Siden kapittel 1",
+      "twoDates": "To datoer"
+    },
+    "from": "Fra",
+    "to": "Til",
+    "compare": "Sammenlign med perioden før",
+    "range": "{{first}} til {{last}}",
+    "rangeCompared": "{{first}} til {{last}}, sammenlignet med {{beforeFirst}} til {{beforeLast}}",
+    "datesMissing": "Velg begge datoene. Den første kan ikke være senere enn den andre."
+  },
+  "totals": {
+    "heading": "Totaler",
+    "reads": "Lesninger",
+    "finished": "Lesere som leste ferdig",
+    "finishedPercent": "Lest til slutten",
+    "likes": "Likerklikk",
+    "comments": "Kommentarer",
+    "followers": "Nye følgere",
+    "followersFree": "Følgere",
+    "shares": "Delinger",
+    "up": "opp {{percent}} % fra perioden før",
+    "down": "ned {{percent}} % fra perioden før",
+    "same": "det samme som i perioden før"
+  },
+  "chapters": {
+    "heading": "Kapitler",
+    "note": "De samme tallene som i skribentoversikten, gratis for alle skribenter.",
+    "chapter": "Kapittel",
+    "chapterNumber": "Kapittel {{position}}",
+    "reads": "Lesninger",
+    "likes": "Likerklikk",
+    "comments": "Kommentarer",
+    "showEarlier": "Vis kapittel 1 til {{last}}",
+    "showFewer": "Vis de siste 5 kapitlene",
+    "empty": "Ingen kapitler er ute ennå."
+  },
+  "view": {
+    "label": "Vis {{section}} som",
+    "chart": "Diagram",
+    "table": "Tabell"
+  },
+  "readThrough": {
+    "heading": "Så langt leste de",
+    "note": "Andelen av leserne av kapittel 1 som kom fram til hvert kapittel.",
+    "oneStory": "Velg én fortelling for å se hvor langt leserne kom.",
+    "starters": "Begynte på kapittel 1 i perioden: {{value}}",
+    "reached": "Lesere som kom hit",
+    "percent": "Andel",
+    "endLabel": "{{percent}} kom til kapittel {{position}}",
+    "chartName": "Så langt leste de, kapittel for kapittel: {{summary}}"
+  },
+  "countries": {
+    "heading": "Land",
+    "note": "Lesninger etter land.",
+    "item": "Land",
+    "other": "Andre land"
+  },
+  "editions": {
+    "heading": "Utgaver på andre språk",
+    "note": "Lesninger for hver utgave av fortellingen.",
+    "item": "Utgave"
+  },
+  "hours": {
+    "heading": "Beste tid å publisere på",
+    "note": "Lesninger etter ukedag og time, rumensk tid (én time foran norsk tid).",
+    "best": "{{day}} kl. {{hour}} gir flest.",
+    "fewer": "Færre enn 5",
+    "most": "Flest lesninger",
+    "day": "Dag",
+    "hour": "Time",
+    "reads": "Lesninger",
+    "empty": "Ingen lesninger i denne perioden ennå."
+  },
+  "rates": {
+    "heading": "Likerklikk og kommentarer per 100 lesninger",
+    "note": "Per kapittel, så korte og lange kapitler kan sammenlignes rettferdig.",
+    "likes": "Likerklikk per 100 lesninger",
+    "comments": "Kommentarer per 100 lesninger"
+  },
+  "sources": {
+    "heading": "Hvor lesningene kommer fra",
+    "note": "Telles når noen begynner å lese. Vi lagrer ingen nettadresse.",
+    "item": "Begynte fra",
+    "names": {
+      "discover": "Les og Hjem",
+      "search": "Søk",
+      "tags": "Emneord",
+      "shared_link": "Delte lenker",
+      "profile": "Skribentens profil",
+      "other": "Annet"
+    }
+  },
+  "saves": {
+    "heading": "Lagringer og delinger",
+    "bookshelves": "Lagt i bokhyller",
+    "savedForLater": "Lagret til senere",
+    "library": "Lagt til i biblioteket",
+    "shares": "Delinger",
+    "quoteCards": "Sitatkort"
+  },
+  "supporters": {
+    "heading": "Støttespillere og inntekter",
+    "title": "Starter når skribenter kan få betalt",
+    "body": "Støttespillere, premiumlesninger og andelen av annonseinntektene vises her når skribenter kan få betalt."
+  },
+  "listEmpty": "Ingen lesninger i denne perioden ennå.",
+  "reads": "Lesninger",
+  "csv": {
+    "section": "Del",
+    "item": "Element",
+    "value": "Verdi",
+    "totals": "Totaler",
+    "chapters": "Kapitler",
+    "countries": "Land",
+    "editions": "Utgaver på andre språk",
+    "sources": "Hvor lesningene kommer fra",
+    "saves": "Lagringer og delinger"
+  },
+  "signedOut": "Logg inn for å se statistikk for fortellingene du skriver."
+}

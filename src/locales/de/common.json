@@ -1,0 +1,390 @@
+{
+  "yearBeforeChrist": "{{year}} v. Chr.",
+  "titleLimit": "Titel haben höchstens {{max}} Zeichen.",
+  "home": {
+    "documentTitle": "{{productName}}",
+    "eyebrow": "Für alle, die schreiben und lesen",
+    "welcome": "Willkommen bei {{productName}}",
+    "tagline": "Geschichten, Gedichte, Theaterstücke und Sachtexte.",
+    "comingSoon": "Fast fertig. Schau bald wieder vorbei."
+  },
+  "shell": {
+    "skipToContent": "Zum Inhalt springen",
+    "offerBanner": {
+      "label": "Angebot",
+      "seePlans": "Tarife ansehen",
+      "hide": "Diesen Hinweis ausblenden"
+    },
+    "pageTitle": "{{title}} · {{productName}}",
+    "mainNavigation": "Hauptmenü",
+    "footer": {
+      "about": "Schreib und lies Geschichten, Gedichte, Theaterstücke und Sachtexte. Kostenlos, ohne Tracking-Werbung.",
+      "trending": "Diese Woche gerade beliebt",
+      "writeAndTalk": "Schreiben und reden",
+      "startWriting": "Anfangen zu schreiben",
+      "firstStory": "Erste Geschichte beginnen",
+      "helpAndLegal": "Hilfe und Rechtliches",
+      "newWriters": "Neu dabei",
+      "joinClass": "Einer Klasse beitreten",
+      "legal": "Rechtliches",
+      "reportWithoutAccount": "Ohne Konto melden",
+      "aboutApps": "Über die Apps",
+      "forPartners": "Für Partner",
+      "aboutUs": "Über uns",
+      "contact": "Kontakt und Impressum",
+      "reportProblem": "Problem melden",
+      "terms": "Nutzungsbedingungen",
+      "privacy": "Datenschutz",
+      "cookies": "Cookies",
+      "communityRules": "Community-Richtlinien",
+      "storeBadge": {
+        "appStore": "Laden im App Store",
+        "googlePlay": "Jetzt bei Google Play"
+      },
+      "socialLink": "{{productName}} auf {{network}} (öffnet sich in einem neuen Tab)",
+      "plans": "Tarife",
+      "apps": "Apps"
+    },
+    "search": "Suchen",
+    "searchLabel": "Geschichten, Schreibende und „Gemeinsam“ durchsuchen",
+    "back": "Zurück",
+    "home": "{{productName}}, Startseite",
+    "accountTools": "Chats, Benachrichtigungen und Konto",
+    "focus": {
+      "newStory": "Neue Geschichte",
+      "editChapter": "Kapitel bearbeiten",
+      "character": "Figur",
+      "reading": "Lesen",
+      "newThread": "Neuer Thread",
+      "thread": "Thread"
+    }
+  },
+  "nav": {
+    "home": "Startseite",
+    "hub": "Hub",
+    "read": "Lesen",
+    "library": "Bibliothek",
+    "together": "Gemeinsam",
+    "messages": "Nachrichten",
+    "messagesUnread_one": "Nachrichten, {{count}} Chat mit neuen Nachrichten",
+    "messagesUnread_few": "Nachrichten, {{count}} Chats mit neuen Nachrichten",
+    "messagesUnread_other": "Nachrichten, {{count}} Chats mit neuen Nachrichten",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutz",
+    "guidelines": "Community-Richtlinien",
+    "viewProfile": "Öffentliches Profil ansehen",
+    "editProfile": "Profil bearbeiten",
+    "settings": "Einstellungen",
+    "resources": "Hilfreiches",
+    "accountWithInitials": "Konto und Einstellungen, {{initials}}",
+    "logOut": "Ausloggen",
+    "logOutFailed": "Das Ausloggen hat nicht geklappt. Versuche es noch einmal.",
+    "contact": "Kontakt und Impressum",
+    "contactUs": "Kontakt",
+    "reportContent": "Inhalte melden",
+    "notifications": "Benachrichtigungen",
+    "notificationsUnread_one": "Benachrichtigungen, {{count}} neu",
+    "notificationsUnread_other": "Benachrichtigungen, {{count}} neu",
+    "notificationsUnread_few": "Benachrichtigungen, {{count}} neu",
+    "accessibility": "Barrierefreiheit",
+    "help": "Hilfe",
+    "write": "Schreiben",
+    "notificationsManyUnread": "Benachrichtigungen, {{number}} neu",
+    "messagesManyUnread": "Nachrichten, {{number}} Chats mit neuen Nachrichten",
+    "inbox": "Postfach",
+    "inboxUnread_one": "Postfach, {{count}} neu",
+    "inboxUnread_few": "Postfach, {{count}} neu",
+    "inboxUnread_other": "Postfach, {{count}} neu",
+    "logIn": "Einloggen",
+    "joinFree": "Kostenlos Mitglied werden",
+    "search": "Suchen",
+    "classes": "Klassen",
+    "menu": {
+      "discover": "Entdecken",
+      "classics": "Klassiker",
+      "poetry": "Lyrik",
+      "startStory": "Geschichte beginnen",
+      "writingGuides": "Schreibratgeber",
+      "storyAtlas": "Story Atlas",
+      "forums": "Foren",
+      "spaces": "Räume",
+      "joinClass": "Einer Klasse beitreten",
+      "aboutReading": "Über das Lesen",
+      "aboutWriting": "Über das Schreiben",
+      "aboutTogether": "Über die Community",
+      "forTeachers": "Für Lehrkräfte",
+      "bookClubs": "Buchclubs und Schreibgruppen",
+      "plays": "Theaterstücke",
+      "cookbooks": "Kochbücher und Anleitungen"
+    }
+  },
+  "theme": {
+    "label": "Modus",
+    "device": "Gerät",
+    "light": "Hell",
+    "night": "Nacht",
+    "dayMode": "Tagmodus",
+    "nightMode": "Nachtmodus",
+    "day": "Tag"
+  },
+  "language": {
+    "label": "Sprache",
+    "en": "English",
+    "ro": "Română",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "nb": "Norsk bokmål",
+    "savedToAccount": "Sprache im Konto gespeichert.",
+    "keptOnDevice": "Nur auf diesem Gerät gespeichert. Versuche es noch einmal, um sie im Konto zu speichern.",
+    "settingsHeading": "Sprache",
+    "settingsIntro": "Schaltflächen, Menüs und E-Mails. Gilt auf jedem Gerät.",
+    "settingsLegend": "Sprache der Oberfläche",
+    "settingsNote": "Beim ersten Besuch öffnet sich die Website in der Sprache des Browsers, oder auf Englisch, wenn es die Website in dieser Sprache nicht gibt. Jede Geschichte behält die Sprache, in der sie geschrieben ist.",
+    "readingHeading": "Lesesprachen",
+    "readingIntro": "„Lesen“ und die Genreseiten zeigen Geschichten in diesen Sprachen. Wenn du keine wählst: {{interface}} und Englisch.",
+    "readingIntroEnglish": "„Lesen“ und die Genreseiten zeigen Geschichten in diesen Sprachen. Wenn du keine wählst: Englisch.",
+    "readingLegend": "Sprachen, in denen ich lese",
+    "readingSave": "Speichern",
+    "readingSaving": "Wird gespeichert …",
+    "readingSaved": "Gespeichert. Die Listen verwenden jetzt diese Sprachen.",
+    "readingSaveFailed": "Das konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "readingLoadFailed": "Die Lesesprachen konnten nicht geladen werden. Lade die Seite neu.",
+    "barLabel": "Sprache: {{language}}",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
+  },
+  "shelf": {
+    "rankNumber": "Nummer {{rank}},",
+    "regionLabel": "{{title}}, seitlich scrollbar",
+    "previousIn": "Zurück in {{title}}",
+    "nextIn": "Weiter in {{title}}",
+    "viewMore": "Mehr anzeigen",
+    "viewMoreHint": "{{count}} in {{title}}",
+    "viewCount": "{{count}} ansehen",
+    "inRow": "in {{title}}",
+    "percentRead": "{{percent}} % gelesen"
+  },
+  "ads": {
+    "regionLabel": "Werbung",
+    "labelAd": "Anzeige",
+    "labelSponsored": "Gesponsert",
+    "whyThisAd": "Warum diese Anzeige?",
+    "labelHouse": "Von uns"
+  },
+  "notFound": {
+    "documentTitle": "Seite nicht gefunden",
+    "titleLine1": "Den Faden",
+    "titleLine2": "verloren.",
+    "lead": "Unter dieser Adresse gibt es nichts. Alles andere ist einen Klick entfernt.",
+    "heading": "Diese Seite gibt es hier nicht",
+    "body": "Sie wurde verschoben, oder die Geschichte ist jetzt privat.",
+    "searchLabel": "{{productName}} durchsuchen",
+    "searchPlaceholder": "Geschichten, Schreibende und „Gemeinsam“ durchsuchen",
+    "goDiscover": "Zu „Lesen“",
+    "goHome": "Zur Startseite"
+  },
+  "errorPage": {
+    "documentTitle": "Etwas ist schiefgegangen",
+    "heading": "Bei uns ist etwas schiefgegangen",
+    "body": "Es liegt nicht an dir. Versuche es noch einmal. Wenn es wieder passiert, schreib uns und nenne den Fehlercode.",
+    "code": "Fehlercode {{code}}",
+    "tryAgain": "Noch einmal versuchen",
+    "goHome": "Zur Startseite",
+    "contactUs": "Kontakt",
+    "whatWeSendLabel": "Was wir an das Fehlerprotokoll senden:",
+    "whatWeSend": "die Art des Fehlers, die Seite und die App-Version. Nie eine E-Mail-Adresse, IP-Adresse oder etwas Geschriebenes."
+  },
+  "maintenance": {
+    "documentTitle": "{{productName}} wird aktualisiert",
+    "heading": "Wir aktualisieren {{productName}}",
+    "body": "Lesen und Posten machen kurz Pause. Alles Gespeicherte ist sicher.",
+    "checkAgain": "Noch einmal prüfen",
+    "checking": "Wird geprüft …"
+  },
+  "offline": {
+    "offline": "Offline. Seiten werden wieder geladen, sobald du online bist.",
+    "backOnline": "Du bist wieder online."
+  },
+  "actions": {
+    "report": "Melden",
+    "reportItem": "{{item}} melden"
+  },
+  "pictures": {
+    "beingChecked": "Bild wird geprüft",
+    "waitingForCheck": "Wartet auf die Prüfung",
+    "waitingForPerson": "Wartet auf einen Menschen",
+    "uploading": "Bild wird hochgeladen …",
+    "passed": "Bild hochgeladen.",
+    "held": "Jemand aus dem Moderationsteam prüft dieses Bild, bevor andere es sehen. Wir sagen dir Bescheid.",
+    "pending": "Hochgeladen. Bis die Prüfung fertig ist, siehst nur du es.",
+    "failed": {
+      "wrong_type": "Verwende ein Bild im Format JPEG, PNG oder WebP.",
+      "too_big": "Zu groß. Wähle ein kleineres Bild.",
+      "too_many": "Zu viele Bilder hochgeladen. Versuche es in {{minutes}} Minuten noch einmal.",
+      "not_allowed": "Du kannst dieses Bild im Moment nicht hochladen.",
+      "unreachable": "Das Bild konnte nicht hochgeladen werden. Versuche es noch einmal.",
+      "animated": "Bilder in der Signatur dürfen sich nicht bewegen. Wähle ein unbewegtes."
+    },
+    "coverLabel": "Bild hochladen",
+    "coverHint": "JPEG, PNG oder WebP bis 25 MB; Hochformat (5 zu 8) passt am besten.",
+    "coverPreview": "Hochgeladenes Cover",
+    "chapter": {
+      "figureLabel": "Bild in diesem Kapitel",
+      "beingChecked": "Bild wird geprüft",
+      "beingCheckedNote": "Erscheint hier nach der Bildprüfung.",
+      "removed": "[Vom Moderationsteam entfernt]",
+      "reportLabel": "das Bild „{{alt}}“",
+      "notLoaded": "Dieses Bild konnte nicht geladen werden. Lade die Seite neu."
+    },
+    "rules": {
+      "headline": "Jedes Bild, auf dem kein echter Mensch zu sehen ist.",
+      "infoLabel": "Welche Bilder erlaubt sind",
+      "allowed": "Erlaubt: {{kinds}}.",
+      "never": "Nie ein echter Mensch oder eine berühmte Person.",
+      "kinds": {
+        "drawing": "Zeichnungen und gezeichnete Figuren",
+        "illustration": "Illustrationen und Vektorgrafiken",
+        "photo_of_places_and_things": "Fotos von Orten und Dingen",
+        "non_photographic_ai": "KI-Bilder, die nicht wie ein echter Mensch aussehen"
+      }
+    }
+  },
+  "website": {
+    "trending": "Diese Woche gerade beliebt",
+    "completed": "Abgeschlossene Geschichten",
+    "readFailed": "Der Text dieser Seite konnte nicht geladen werden. Versuche es noch einmal.",
+    "noticeLabel": "Hinweis",
+    "noticeMore": "Mehr erfahren",
+    "noticeClose": "Diesen Hinweis schließen",
+    "help": {
+      "documentTitle": "Hilfe · {{productName}}",
+      "eyebrow": "Hilfe",
+      "heading": "Wie können wir helfen?",
+      "intro": "Kurze Anleitungen zum Schreiben, Lesen und zur Sicherheit, dazu die häufigsten Fragen.",
+      "questions": "Häufige Fragen",
+      "inThisPage": "Auf dieser Seite",
+      "back": "Hilfeseiten",
+      "notFoundHeading": "Wir finden diese Hilfeseite nicht",
+      "notFound": "Verschoben oder entfernt. Jede Hilfeseite steht auf der Seite „Hilfe“.",
+      "searchLabel": "Hilfe durchsuchen",
+      "searchPlaceholder": "Hilfe durchsuchen",
+      "searchResults_one": "{{count}} Hilfeseite oder Frage passt.",
+      "searchResults_few": "{{count}} Hilfeseiten und Fragen passen.",
+      "searchResults_other": "{{count}} Hilfeseiten und Fragen passen.",
+      "searchResults_zero": "Kein Treffer. Versuche andere Wörter oder frag uns unten.",
+      "breadcrumb": "Navigationspfad",
+      "updatedLine_one": "Aktualisiert am {{date}} · {{count}} Min. Lesezeit",
+      "updatedLine_few": "Aktualisiert am {{date}} · {{count}} Min. Lesezeit",
+      "updatedLine_other": "Aktualisiert am {{date}} · {{count}} Min. Lesezeit",
+      "stillStuck": {
+        "heading": "Kommst du nicht weiter?",
+        "line": "Jede Anfrage wird von einem Menschen beantwortet.",
+        "askForHelp": "Um Hilfe bitten",
+        "contact": "Kontakt",
+        "report": "Etwas melden",
+        "safetyLink": "Community-Richtlinien: wie wir hier sicher bleiben"
+      },
+      "plans": {
+        "heading": "Tarife",
+        "line": "Was Kostenlos, Pro und Premium jeweils bieten.",
+        "link": "Tarife ansehen"
+      }
+    },
+    "moreHelp": {
+      "label": "Mehr Hilfe, bevor du Mitglied wirst",
+      "anythingElse": "Alles andere geht an",
+      "help": "Weitere Fragen in der Hilfe",
+      "report": "Etwas ohne Konto melden"
+    },
+    "homeComment": {
+      "label": "Kommentar einer lesenden Person",
+      "onParagraph": "zu Absatz {{number}}",
+      "commented": "hat kommentiert",
+      "place": "{{story}} · Kapitel {{position}}"
+    },
+    "landing": {
+      "passageLabel": "Aus einem Klassiker",
+      "readFromHere": "Ab hier lesen",
+      "readFromHereLabel": "Ab hier lesen: {{title}}",
+      "anotherPassage": "Andere Stelle",
+      "writingNow_one": "{{count}} Person schreibt gerade",
+      "writingNow_few": "{{count}} Personen schreiben gerade",
+      "writingNow_other": "{{count}} Personen schreiben gerade",
+      "guessButton": "Welche Geschichte ist das?",
+      "guessHeading": "Welche Geschichte ist das?",
+      "guessRight": "Richtig: Es ist <b>{{title}}</b> von {{author}}.",
+      "guessWrong": "Die ist es nicht. Es ist <b>{{title}}</b> von {{author}}.",
+      "quoteMark": "„"
+    },
+    "allGenres": "Jedes Genre",
+    "genreChips": "Gerade beliebte Geschichten nach Genre zeigen",
+    "noTrending": "In diesem Genre ist gerade nichts beliebt. Versuche ein anderes.",
+    "noTrendingYet": "Diese Woche ist noch keine Geschichte besonders beliebt."
+  },
+  "sheet": {
+    "close": "Schließen"
+  },
+  "hiddenCountries": {
+    "groupLabel": "Länder, in denen diese Geschichte ausgeblendet ist",
+    "addLabel": "Land hinzufügen",
+    "choose": "Land wählen",
+    "hint": "Lesende in diesen Ländern können die Geschichte nicht finden oder öffnen und erfahren nicht, warum. Wähle ein Land noch einmal aus, um sie dort wieder zu zeigen."
+  },
+  "wizard": {
+    "back": "Zurück",
+    "next": "Weiter: {{step}}",
+    "skip": "Schritt überspringen",
+    "change": "Ändern",
+    "changeStep": "{{step}} ändern",
+    "done": ", fertig"
+  },
+  "loading": {
+    "page": "Seite wird geladen …",
+    "shelf": "Geschichten werden geladen …"
+  },
+  "undo": {
+    "undo": "Rückgängig",
+    "failed": "Das ließ sich nicht rückgängig machen. Versuche es noch einmal auf der Seite."
+  },
+  "chapterKinds": {
+    "numbered": "Kapitel {{number}}",
+    "numbered_poem": "Gedicht {{number}}",
+    "names": {
+      "chapter": "Kapitel",
+      "prologue": "Prolog",
+      "epilogue": "Epilog",
+      "foreword": "Geleitwort",
+      "preface": "Vorwort",
+      "introduction": "Einleitung",
+      "afterword": "Nachwort",
+      "authors_note": "Anmerkung zum Text",
+      "appendix": "Anhang",
+      "notes": "Anmerkungen",
+      "glossary": "Glossar",
+      "acknowledgements": "Danksagung",
+      "references": "Quellen",
+      "part": "Teil",
+      "interlude": "Zwischenspiel"
+    },
+    "inSentence": {
+      "chapter": "Kapitel",
+      "prologue": "Prolog",
+      "epilogue": "Epilog",
+      "foreword": "Geleitwort",
+      "preface": "Vorwort",
+      "introduction": "Einleitung",
+      "afterword": "Nachwort",
+      "authors_note": "Anmerkung zum Text",
+      "appendix": "Anhang",
+      "notes": "Anmerkungen",
+      "glossary": "Glossar",
+      "acknowledgements": "Danksagung",
+      "references": "Quellen",
+      "part": "Teil",
+      "interlude": "Zwischenspiel"
+    }
+  }
+}

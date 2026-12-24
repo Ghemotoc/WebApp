@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Conserva ogni storia che cominci",
+    "body": "Tieni il segno in ogni libro e segui chi scrive. Gratis, in un minuto.",
+    "join": "Iscriviti gratis",
+    "orJoinWith": "o iscriviti con",
+    "otherWays": "Iscriviti in un altro modo",
+    "joinWithGoogle": "Iscriviti con Google",
+    "joinWithApple": "Iscriviti con Apple",
+    "joinWithMicrosoft": "Iscriviti con Microsoft",
+    "joinWithDiscord": "Iscriviti con Discord",
+    "haveAccount": "Hai già un account?",
+    "logIn": "Accedi",
+    "notNow": "Non adesso",
+    "covers": "Storie da cominciare",
+    "coverName": "{{title}} di {{writer}}"
+  }
+}

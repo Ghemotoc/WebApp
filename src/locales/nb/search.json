@@ -1,0 +1,124 @@
+{
+  "page": {
+    "documentTitle": "Søk · {{productName}}",
+    "heading": "Søk",
+    "tooShort": "Skriv minst 2 bokstaver.",
+    "loadFailed": "Søket virker ikke. Prøv igjen om litt.",
+    "writersToTry": "Skribenter du kan prøve",
+    "sideLabel": "Skribenter du kan prøve",
+    "start": "Søk etter tittel, emneord eller skribent."
+  },
+  "form": {
+    "label": "Søk etter fortellinger, skribenter og i Sammen",
+    "placeholder": "Tittel, skribent, emneord",
+    "submit": "Søk",
+    "clear": "Tøm",
+    "clearLabel": "Tøm søkefeltet"
+  },
+  "results": {
+    "stories_one": "{{count}} fortelling",
+    "stories_few": "{{count}} fortellinger",
+    "stories_other": "{{count}} fortellinger",
+    "chapters_one": "{{count}} kapittel",
+    "chapters_few": "{{count}} kapitler",
+    "chapters_other": "{{count}} kapitler",
+    "writerHandle": "@{{handle}}",
+    "reads_one": "{{value}} lesning",
+    "reads_few": "{{value}} lesninger",
+    "reads_other": "{{value}} lesninger",
+    "state": {
+      "ongoing": "Pågår",
+      "completed": "Fullført",
+      "completedWhen": "Fullført {{when}}",
+      "updatedWhen": "Oppdatert {{when}}"
+    }
+  },
+  "seeAll": {
+    "writersEyebrow": "Søk",
+    "writersTitle": "Skribenter for «{{term}}»",
+    "tagsEyebrow": "Søk",
+    "tagsTitle": "Emneord for «{{term}}»",
+    "backToSearch": "Tilbake til søket",
+    "loadMore": "Last inn flere",
+    "loadingMore": "Laster inn …",
+    "none": "Ingen treff.",
+    "count": "Treff: {{count}}"
+  },
+  "recent": {
+    "heading": "Siste søk",
+    "clear": "Tøm",
+    "remove": "Fjern «{{term}}» fra de siste søkene",
+    "note": "Lagres i denne nettleseren. Bare du ser dem."
+  },
+  "tabs": {
+    "label": "Treff",
+    "stories": "Fortellinger",
+    "writers": "Skribenter",
+    "together": "Sammen",
+    "spaces": "Rom",
+    "noneWriters": "Ingen skribenter passer til «{{term}}».",
+    "noneTogether": "Ingen tråder eller innlegg passer til «{{term}}».",
+    "noneSpaces": "Ingen rom passer til «{{term}}»."
+  },
+  "filters": {
+    "title": "Filtrer og sorter",
+    "titleWithCount": "Filtrer og sorter · {{count}}",
+    "sortBy": "Sorter etter",
+    "sort": {
+      "relevance": "Beste treff",
+      "popular": "Mest lest",
+      "updated": "Nyeste kapittel"
+    },
+    "status": "Status",
+    "language": "Språk",
+    "both": "Begge",
+    "anyLanguage": "Alle språk",
+    "mood": "Stemning",
+    "anyMood": "Alle stemninger",
+    "rating": "Aldersgrense",
+    "anyRating": "Alle aldersgrenser",
+    "ratingHint": "Aldersgrenser over din egen alder vises aldri.",
+    "ratingHiddenFact": "Skjult på grunn av alder",
+    "ratingHiddenTipLabel": "Om skjulte aldersgrenser",
+    "length": "Lengde",
+    "anyLength": "Alle lengder",
+    "lengths": {
+      "short": "Under 10 kapitler",
+      "long": "10 kapitler eller flere"
+    },
+    "clear": "Fjern filtrene",
+    "done": "Ferdig"
+  },
+  "stories": {
+    "heading_one": "{{count}} fortelling for «{{term}}»",
+    "heading_few": "{{count}} fortellinger for «{{term}}»",
+    "heading_other": "{{count}} fortellinger for «{{term}}»",
+    "showMore": "Vis flere treff",
+    "none": "Ingen fortellinger passer til «{{term}}»",
+    "noneWithFilters": "Ingen fortellinger passer til «{{term}}» med disse filtrene",
+    "tipSpelling": "Sjekk stavemåten.",
+    "tipFewer": "Bruk færre eller kortere ord.",
+    "tipTag": "Prøv et emneord, for eksempel «fantasy».",
+    "headingFiltered_one": "{{count}} fortelling",
+    "headingFiltered_few": "{{count}} fortellinger",
+    "headingFiltered_other": "{{count}} fortellinger",
+    "noneFiltered": "Ingen fortellinger passer til disse filtrene"
+  },
+  "scope": {
+    "label": "Søk i"
+  },
+  "trending": {
+    "heading": "Populære emneord",
+    "tag": "#{{tag}}"
+  },
+  "correction": {
+    "didYouMean": "Mente du <go>{{suggestion}}</go>?",
+    "showing": "Viser treff for <strong>{{suggestion}}</strong>.",
+    "searchInstead": "Søk etter <go>{{typed}}</go> i stedet"
+  },
+  "understood": {
+    "label": "Filtre hentet fra søket",
+    "title": "Filtre:",
+    "remove": "Fjern filteret {{filter}}"
+  }
+}

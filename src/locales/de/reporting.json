@@ -1,0 +1,145 @@
+{
+  "dialog": {
+    "title": {
+      "profile": "Dieses Profil melden",
+      "story": "Diese Geschichte melden",
+      "chapter": "Dieses Kapitel melden",
+      "comment": "Diesen Kommentar melden",
+      "picture": "Dieses Bild melden",
+      "embed": "Diese Musik oder dieses Video melden",
+      "atlas_item": "Diesen Eintrag aus der Welt der Geschichte melden",
+      "message": "Diese Nachricht melden",
+      "forum_thread": "Diesen Thread melden",
+      "forum_post": "Diesen Beitrag melden",
+      "space": "Diesen Raum melden",
+      "space_join_note": "Diese Notiz melden",
+      "reading_list": "Diese Liste melden",
+      "class_point_note": "Diese Notiz zu Klassenpunkten melden",
+      "class_teacher_note": "Diese Notiz der Lehrkraft melden",
+      "class_competition": "Diesen Wettbewerb melden",
+      "story_series": "Diese Reihe melden"
+    },
+    "anonymous": "{{item}}. Die Person erfährt nicht, wer gemeldet hat.",
+    "whatIsWrong": "Warum?",
+    "pickOne": "Wähle den Grund, der am besten passt.",
+    "reasonMissing": "Wähle zuerst einen Grund aus.",
+    "details": "Noch etwas? (optional)",
+    "detailsHint": "Alles, was uns bei der Prüfung hilft. Höchstens {{max}} Zeichen.",
+    "detailsTooLong": "Schreibe höchstens 2.000 Zeichen.",
+    "aPersonReads": "Ein Mensch liest die Meldung und teilt dir die Entscheidung mit.",
+    "messageContext": "Wir senden diese Nachricht und bis zu 20 davor mit, damit bei der Prüfung zu sehen ist, was passiert ist.",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "send": "Meldung senden",
+    "sending": "Wird gesendet …",
+    "signedOut": "Um das zu melden, kannst du dich",
+    "logIn": "einloggen",
+    "orPublicForm": "oder",
+    "publicForm": "das öffentliche Meldeformular nutzen.",
+    "what": {
+      "legend": "Worum geht es?",
+      "whole": {
+        "story": "Die ganze Geschichte",
+        "profile": "Das ganze Profil",
+        "space": "Der ganze Raum",
+        "forum_post": "Der ganze Beitrag"
+      },
+      "pictures": {
+        "cover": "Das Cover",
+        "avatar": "Das Profilbild",
+        "space_banner": "Das Banner",
+        "space_logo": "Das Logo",
+        "signature_picture": "Das Bild in der Signatur"
+      }
+    }
+  },
+  "sent": {
+    "heading": "Meldung gesendet",
+    "body": "Ein Mensch liest die Meldung und teilt dir die Entscheidung mit.",
+    "reference": "Referenznummer: {{reference}}, eingegangen: {{receivedAt}}.",
+    "back": "Zurück"
+  },
+  "failures": {
+    "signed_out": "Logge dich ein, um das zu melden.",
+    "refused": "Diese Meldung konnte nicht angenommen werden. Eigenes kannst du nicht melden, oder es ist nicht mehr da.",
+    "too_many": "Du hast die Grenze für Meldungen pro Stunde erreicht. Versuche es später noch einmal.",
+    "unreachable": "Unser Server ist nicht erreichbar. Versuche es noch einmal.",
+    "paused": "Für dieses Konto ist das Melden pausiert. Lesen und schreiben kannst du weiterhin."
+  },
+  "reasons": {
+    "illegal_content": {
+      "label": "Rechtswidriger Inhalt",
+      "hint": "Verstößt auf andere Weise gegen das Gesetz."
+    },
+    "harassment": {
+      "label": "Belästigung",
+      "hint": "Mobbing, Drohungen oder gezieltes Vorgehen gegen eine Person."
+    },
+    "insults": {
+      "label": "Beleidigung",
+      "hint": "Beschimpft oder beleidigt jemanden."
+    },
+    "self_harm": {
+      "label": "Selbstverletzung",
+      "hint": "Ermutigt zu Selbstverletzung oder Suizid oder zeigt so etwas."
+    },
+    "child_sexual_content": {
+      "label": "Sexuelle Inhalte mit einer minderjährigen Person",
+      "hint": "Jeder sexuelle Inhalt mit einer Person unter 18. Darum kümmern wir uns zuerst."
+    },
+    "threat_to_minor": {
+      "label": "Bedrohung einer minderjährigen Person",
+      "hint": "Cybergrooming, Drohungen oder Druck gegen eine Person unter 18. Darum kümmern wir uns zuerst."
+    },
+    "terrorism": {
+      "label": "Terrorismus",
+      "hint": "Unterstützt oder fördert Terrorismus."
+    },
+    "hate": {
+      "label": "Hass",
+      "hint": "Greift Menschen dafür an, wer sie sind."
+    },
+    "spam": {
+      "label": "Spam",
+      "hint": "Werbung, Betrug oder immer wieder derselbe Beitrag."
+    },
+    "copyright": {
+      "label": "Urheberrecht",
+      "hint": "Nutzt ein Werk, vielleicht deines, ohne Erlaubnis."
+    },
+    "copied_published_work": {
+      "label": "Aus einem veröffentlichten Werk kopiert",
+      "hint": "Text aus einem veröffentlichten Buch oder Artikel."
+    },
+    "undisclosed_ai": {
+      "label": "KI-Kennzeichnung fehlt",
+      "hint": "Mit KI geschrieben, aber nicht als „mit Hilfe von KI“ gekennzeichnet."
+    },
+    "other": {
+      "label": "Anderer Grund",
+      "hint": "Etwas anderes. Beschreibe es unten."
+    }
+  },
+  "copied": {
+    "legend": "Woher wurde kopiert? (optional)",
+    "titleHelps": "Schon der Titel des veröffentlichten Werks hilft.",
+    "selected": "Die Stelle, die du markiert hast",
+    "removeSelected": "Ohne die markierte Stelle senden",
+    "title": "Titel des veröffentlichten Werks (optional)",
+    "author": "Autorin oder Autor (optional)",
+    "reference": "ISBN oder Link (optional)",
+    "passage": "Die entsprechende Stelle im veröffentlichten Werk (optional)",
+    "passageHint": "Füge die kopierten Zeilen ein, damit das Moderationsteam vergleichen kann."
+  },
+  "questions": {
+    "heading": "Fragen zu Meldungen",
+    "intro": "Das Moderationsteam braucht noch etwas mehr, um die Meldung zu prüfen. Nur dort ist die Antwort zu sehen.",
+    "about": "Zur Meldung {{reference}} ({{reason}})",
+    "answer": "Antwort",
+    "send": "Antwort senden",
+    "thanks": "Danke. Das Moderationsteam hat die Antwort.",
+    "loadFailed": "Die Fragen konnten nicht geladen werden. Versuche es später noch einmal.",
+    "answerFailed": "Deine Antwort konnte nicht gesendet werden. Versuche es noch einmal.",
+    "missing": "Schreibe zuerst eine Antwort."
+  }
+}

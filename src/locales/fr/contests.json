@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Concours",
+    "intro": "Inscris cette histoire à un concours ouvert en ce moment. Tu gardes tous tes droits sur elle.",
+    "closesOn": "Clôture des participations le {{date}}.",
+    "wordLimit": "Limite de mots : {{limit}}.",
+    "about": "À propos de {{name}}",
+    "enter": "Participer à {{name}}",
+    "entered": "Cette histoire participe.",
+    "withdraw": "Se retirer de {{name}}",
+    "disqualified": "« {{title}} » a été disqualifiée (décision {{reference}}). Lis pourquoi et fais une réclamation dans les six mois.",
+    "readDecision": "Lire la décision et faire une réclamation",
+    "otherStory": "Tu participes déjà avec « {{title}} ». Une seule histoire par personne.",
+    "cantEnter": "Cette histoire ne peut pas encore participer :",
+    "problems": {
+      "not_active": "Ce compte ne peut pas encore participer aux concours.",
+      "not_readable": "Le public ne peut pas encore l’ouvrir. Publie d’abord un chapitre.",
+      "class_only": "Elle est partagée seulement avec la classe.",
+      "fan_fiction": "Elle est marquée comme fan fiction. Les concours acceptent seulement les histoires originales.",
+      "language": "Sa langue n’est pas acceptée ici.",
+      "rating": "Le concours est ouvert aux moins de 16 ans : seules les histoires classées Tout public sont acceptées.",
+      "word_limit": "Les chapitres publiés dépassent la limite de mots."
+    },
+    "entrySaved": "L’histoire participe. Bonne chance !",
+    "withdrawn": "La participation est retirée. Tu peux participer de nouveau jusqu’à la clôture.",
+    "failures": {
+      "already_entered": "Tu as déjà une histoire ici. Retire-la pour en inscrire une autre.",
+      "closed": "Les participations sont closes. Rien ne peut donc changer.",
+      "no_contest": "Ce concours n’accepte plus cette participation.",
+      "no_story": "Cette histoire est introuvable.",
+      "no_entry": "Aucune participation à ce concours.",
+      "not_active": "Ce compte ne peut pas encore participer aux concours.",
+      "not_readable": "Le public ne peut pas encore ouvrir cette histoire. Publie d’abord un chapitre.",
+      "class_only": "Partagée seulement avec la classe.",
+      "fan_fiction": "Marquée comme fan fiction. Les concours acceptent seulement les histoires originales.",
+      "language": "Les histoires dans cette langue ne sont pas acceptées ici.",
+      "rating": "Seulement les histoires classées Tout public.",
+      "word_limit": "Elle dépasse la limite de mots.",
+      "failed": "Cela n’a pas fonctionné. Réessaie."
+    }
+  }
+}

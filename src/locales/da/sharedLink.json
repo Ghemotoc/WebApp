@@ -1,0 +1,29 @@
+{
+  "teaser": {
+    "shared": "Delt med dig · kapitel {{number}} af {{total}}",
+    "sharedNumberOnly": "Delt med dig · kapitel {{number}}",
+    "sharedNamed": "Delt med dig · {{kindInSentence}}",
+    "firstPart": "Du læser den første del",
+    "moreChapters_one": "{{count}} kapitel til",
+    "moreChapters_few": "{{count}} kapitler til",
+    "moreChapters_other": "{{count}} kapitler til",
+    "promptTitle": "Log ind for at læse videre",
+    "promptBody": "Det er gratis at læse og skrive på {{productName}}, og der er ingen annoncer, der sporer dig. Log ind, eller bliv medlem gratis.",
+    "appsNote": "{{productName}} findes på nettet indtil videre. Apps til computer og telefon kommer senere.",
+    "noPreviewTitle": "Fortællingen har ingen smagsprøve",
+    "noPreviewBody_16_plus": "Aldersgrænse: Unge voksne. Besøgende, der ikke er logget ind, ser oplysningerne, ikke teksten.",
+    "noPreviewBody_18_plus": "Aldersgrænse: Voksne. Besøgende, der ikke er logget ind, ser oplysningerne, ikke teksten.",
+    "noPreviewLogIn": "Log ind for at se, om du kan læse den"
+  },
+  "linkPreview": {
+    "byWriter": "af {{name}}",
+    "matureReaders": "For voksne læsere",
+    "picture": "Billede: {{alt}}",
+    "quoted": "»{{passage}}«",
+    "shareStory": "{{genre}} af {{name}}. Læs gratis på {{site}}.",
+    "shareStoryMature": "{{genre}} for voksne læsere af {{name}}. Læs på {{site}}.",
+    "shareChapter": "{{chapter}} af {{title}}, skrevet af {{name}}. Læs gratis på {{site}}.",
+    "shareClassic": "{{title}} af {{name}}. Læs hele klassikeren gratis på {{site}}.",
+    "storyWord": "fortælling"
+  }
+}

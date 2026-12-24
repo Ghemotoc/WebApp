@@ -1,0 +1,11 @@
+{
+  "placeholder": "Historias, autores, etiquetas",
+  "recent": "Recientes",
+  "browse": "Explorar",
+  "tag": "Etiqueta",
+  "checkSpelling": "Revisa la ortografía, o prueba con un autor o una #etiqueta.",
+  "searchFor": "Buscar “{{term}}”",
+  "kinds": "Tipos de textos",
+  "classicsNote": "Gratis para leer. Obras de dominio público, con la fuente indicada en cada una.",
+  "everyClassic": "Todos los clásicos"
+}

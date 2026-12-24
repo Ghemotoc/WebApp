@@ -1,0 +1,109 @@
+{
+  "listPages": {
+    "category": "{{name}}: {{forms}} kostenlos online lesen auf {{productName}}, Kapitel für Kapitel, ohne Download.",
+    "tag": "Geschichten und Gedichte mit dem Schlagwort #{{name}}: kostenlos online lesen auf {{productName}}, Kapitel für Kapitel.",
+    "genre": "{{name}}: {{forms}} kostenlos online lesen auf {{productName}}, Kapitel für Kapitel, ohne Download.",
+    "mood": "{{name}}: {{forms}} kostenlos online lesen auf {{productName}}, Kapitel für Kapitel.",
+    "newest": "Neu: {{titles}}.",
+    "storiesHeading": "Neu",
+    "formWords": {
+      "fiction": "Geschichten, Kurzgeschichten, Novellen, Romane und Bücher",
+      "poetry": "Gedichte, Verse, Lyrik und Gedichtbände",
+      "drama": "Theaterstücke, Skripte, Drehbücher und Monologe",
+      "nonfiction": "Essays, Memoiren, persönliche Texte, wahre Geschichten, Artikel und Tagebücher",
+      "any": "Geschichten und Gedichte"
+    },
+    "formWordsShort": {
+      "fiction": "Geschichten und Romane",
+      "poetry": "Gedichte und Verse",
+      "drama": "Theaterstücke und Skripte",
+      "nonfiction": "Essays und Memoiren",
+      "any": "Geschichten und Gedichte"
+    },
+    "genreWords": {
+      "action_adventure": "Abenteuergeschichten und Actionromane",
+      "bedtime_stories": "Gutenachtgeschichten und kurze Geschichten für Kinder",
+      "childrens_fiction": "Geschichten für Kinder und Kinderbücher",
+      "coming_of_age": "Coming-of-Age-Geschichten und Romane über das Erwachsenwerden",
+      "contemporary_romance": "moderne Liebesromane, Liebesgeschichten von heute und Bücher",
+      "crime": "Krimis und Kriminalromane",
+      "dark_romance": "Dark-Romance-Romane und Geschichten",
+      "detective_fiction": "Detektivgeschichten und Detektivromane",
+      "dystopian": "dystopische Romane und Geschichten",
+      "elegies": "Elegien, traurige Gedichte und Gedichte über Verlust",
+      "epic_fantasy": "epische Fantasyromane, lange Fantasyreihen und Geschichten",
+      "fairy_tale_retellings": "neu erzählte Märchen und Märchen mit Wendung",
+      "fairy_tales": "Märchen und Feengeschichten",
+      "fantasy": "Fantasygeschichten, Fantasyromane, kurze Fantasygeschichten und Bücher",
+      "fantasy_romance": "Fantasyromane und Geschichten mit Liebe",
+      "flash_fiction": "Flash Fiction, sehr kurze Geschichten und Mikrogeschichten",
+      "free_verse": "Gedichte in freien Versen und moderne Lyrik",
+      "ghost_stories": "Geistergeschichten, Gruselgeschichten und Geschichten aus Spukhäusern",
+      "haiku": "Haikus und kurze Gedichte",
+      "historical_fiction": "historische Romane und Geschichten",
+      "historical_romance": "historische Liebesromane und Liebesgeschichten aus früheren Zeiten",
+      "horror": "Horrorgeschichten, Gruselgeschichten, kurze Horrorgeschichten und Horrorromane",
+      "humorous_fiction": "lustige Geschichten und humorvolle Romane",
+      "literary_fiction": "literarische Romane, Kurzgeschichten und Bücher",
+      "love_poetry": "Liebesgedichte, romantische Gedichte und Liebeslyrik",
+      "memoir": "Memoiren und wahre Lebensgeschichten",
+      "monologues": "Monologe und Monologe zum Vorsprechen",
+      "mystery": "Rätselkrimis, Kriminalromane und Geschichten zum Miträtseln",
+      "nature_poetry": "Naturgedichte und Naturlyrik",
+      "paranormal": "paranormale Geschichten und Romane",
+      "personal_essays": "persönliche Essays und Texte aus dem Leben",
+      "plays": "Theaterstücke, Skripte und Dramen online",
+      "poetry_for_children": "Gedichte für Kinder und Kinderreime",
+      "romance": "Liebesromane, Liebesgeschichten, kurze Liebesgeschichten und Bücher",
+      "romantasy": "Romantasy-Romane, Liebesgeschichten mit Fantasy und Bücher",
+      "romantic_comedy": "romantische Komödien, lustige Liebesgeschichten und humorvolle Liebesromane",
+      "science_fiction": "Science-Fiction-Geschichten, Science-Fiction-Romane, kurze Sci-Fi und Bücher",
+      "screenplays": "Drehbücher, Filmskripte und Drehbücher für Kurzfilme",
+      "short_stories": "Kurzgeschichten, Sammlungen von Kurzgeschichten und Geschichten für zwischendurch",
+      "sonnets": "Sonette und Gedichte in Sonettform",
+      "spoken_word": "Spoken Word und Poetry-Slam-Texte",
+      "thriller": "Thriller, spannende Geschichten und Bücher, die man nicht weglegen kann",
+      "true_crime": "wahre Verbrechen und True Crime",
+      "urban_fantasy": "Urban-Fantasy-Romane und Geschichten",
+      "vampires": "Vampirgeschichten und Vampirromane",
+      "writing_and_craft": "Schreibtipps, Schreibratgeber und Essays über das Handwerk",
+      "ya_fantasy": "Fantasyromane und Geschichten für Jugendliche",
+      "ya_romance": "Liebesromane für Jugendliche und Geschichten über die erste Liebe",
+      "young_adult": "Jugendgeschichten, Jugendromane und Young Adult"
+    },
+    "moodFormShort": "Geschichten und Gedichte",
+    "moodWords": {
+      "feel_good": "Wohlfühlgeschichten, Bücher, die guttun, und fröhliche Gedichte",
+      "sad": "traurige Geschichten, traurige Gedichte, Bücher zum Weinen und Gedichte über Verlust",
+      "scary": "Gruselgeschichten, Horrorgeschichten, unheimliche Kurzgeschichten und Geistergeschichten",
+      "raw": "ehrliche, ungeschönte Geschichten und Gedichte über das echte Leben",
+      "twisty": "Geschichten mit überraschenden Wendungen, Krimis und Thriller, die man nicht kommen sieht",
+      "dark": "düstere Geschichten, Dark Fantasy, Dark Romance und düstere Gedichte",
+      "hopeful": "Geschichten voller Hoffnung, Gedichte, die Mut machen, und Bücher über Neuanfänge",
+      "cosy": "gemütliche Geschichten, Cosy Crime, Bücher zum Wohlfühlen und sanfte Bücher",
+      "funny": "lustige Geschichten, humorvolle Kurzgeschichten und witzige Gedichte",
+      "romantic": "romantische Geschichten, Liebesgeschichten, Liebesromane und Liebesgedichte",
+      "tense": "spannende Geschichten, Thriller und Bücher, die man nicht weglegen kann",
+      "nostalgic": "nostalgische Geschichten, Gedichte über Erinnerungen und Bücher über das Erwachsenwerden"
+    },
+    "saved": "{{name}} kostenlos online lesen auf {{productName}}: {{forms}}, Kapitel für Kapitel."
+  },
+  "plainPages": {
+    "search": {
+      "title": "Kostenlose Geschichten, Gedichte und Klassiker suchen",
+      "description": "Finde auf {{productName}} kostenlose Geschichten, Gedichte, Klassiker, Schreibende und Threads aus dem Forum. Gib einen Titel, einen Namen oder einfache Wörter wie „traurige Gedichte“ ein."
+    },
+    "series": {
+      "title": "{{seriesTitle}}: eine Reihe von {{author}}, kostenlos online",
+      "titleShort": "{{seriesTitle}}: eine Reihe von {{author}}",
+      "descriptionOne": "Lies {{seriesTitle}} von {{author}} kostenlos online, ohne Download. Bisher ein Buch, es beginnt mit Kapitel eins.",
+      "descriptionFew": "Lies {{seriesTitle}} von {{author}} in der richtigen Reihenfolge, kostenlos online, ohne Download. {{bookCount}} Bücher, jedes beginnt mit Kapitel eins.",
+      "descriptionMany": "Lies {{seriesTitle}} von {{author}} in der richtigen Reihenfolge, kostenlos online, ohne Download. {{bookCount}} Bücher, jedes beginnt mit Kapitel eins."
+    },
+    "sampleAtlas": {
+      "title": "{{title}}: Figuren, Orte und Karte der Geschichte",
+      "titleShort": "{{title}} · Story Atlas",
+      "description": "Die Figuren, Orte und Verbindungen in {{title}} von {{author}}, dargestellt im Story Atlas. Lies das ganze Buch kostenlos online auf {{productName}}."
+    }
+  }
+}

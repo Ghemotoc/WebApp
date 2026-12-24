@@ -1,0 +1,109 @@
+{
+  "listPages": {
+    "category": "{{name}}: {{forms}} du kan lese gratis på nett på {{productName}}, ett kapittel om gangen, uten nedlasting.",
+    "tag": "Fortellinger og dikt med emneordet #{{name}}: les gratis på nett på {{productName}}, ett kapittel om gangen.",
+    "genre": "{{name}}: {{forms}} du kan lese gratis på nett på {{productName}}, ett kapittel om gangen, uten nedlasting.",
+    "mood": "{{name}}: {{forms}} du kan lese gratis på nett på {{productName}}, ett kapittel om gangen.",
+    "newest": "Nyest: {{titles}}.",
+    "storiesHeading": "Nyest",
+    "formWords": {
+      "fiction": "fortellinger, noveller, romaner og bøker",
+      "poetry": "dikt, vers, poesi og diktsamlinger",
+      "drama": "skuespill, manus, filmmanus og monologer",
+      "nonfiction": "essay, memoarer, personlige essay, sanne historier, artikler og dagbøker",
+      "any": "fortellinger og dikt"
+    },
+    "formWordsShort": {
+      "fiction": "fortellinger og romaner",
+      "poetry": "dikt og vers",
+      "drama": "skuespill og manus",
+      "nonfiction": "essay og memoarer",
+      "any": "fortellinger og dikt"
+    },
+    "genreWords": {
+      "action_adventure": "eventyrlige fortellinger og actionromaner",
+      "bedtime_stories": "godnatthistorier og korte fortellinger for barn",
+      "childrens_fiction": "fortellinger for barn og barnebøker",
+      "coming_of_age": "fortellinger og romaner om å vokse opp",
+      "contemporary_romance": "romantiske samtidsromaner, moderne kjærlighetshistorier og bøker",
+      "crime": "krimfortellinger og krimromaner",
+      "dark_romance": "dark romance, mørke kjærlighetsromaner og fortellinger",
+      "detective_fiction": "detektivfortellinger og detektivromaner",
+      "dystopian": "dystopiske romaner og fortellinger",
+      "elegies": "elegier, triste dikt og dikt om sorg",
+      "epic_fantasy": "episk fantasy, lange fantasyserier og fortellinger",
+      "fairy_tale_retellings": "kjente eventyr fortalt på nytt og eventyr med en ny vri",
+      "fairy_tales": "eventyr og eventyrfortellinger",
+      "fantasy": "fantasyfortellinger, fantasyromaner, korte fantasyfortellinger og bøker",
+      "fantasy_romance": "romantiske fantasyromaner og fortellinger",
+      "flash_fiction": "flash fiction, svært korte fortellinger og kortprosa",
+      "free_verse": "dikt på frie vers og moderne poesi",
+      "ghost_stories": "spøkelseshistorier, skumle fortellinger og historier om hjemsøkte hus",
+      "haiku": "haiku og korte dikt",
+      "historical_fiction": "historiske romaner og fortellinger",
+      "historical_romance": "historiske kjærlighetsromaner og kjærlighetshistorier fra gamle dager",
+      "horror": "grøssere, skumle fortellinger, korte skrekkhistorier og skrekkromaner",
+      "humorous_fiction": "morsomme fortellinger og humoristiske romaner",
+      "literary_fiction": "skjønnlitterære romaner, noveller og bøker",
+      "love_poetry": "kjærlighetsdikt og romantiske dikt",
+      "memoir": "memoarer og sanne historier fra livet",
+      "monologues": "monologer og monologer til audition",
+      "mystery": "mysterier, mysterieromaner og fortellinger der du leter etter den skyldige",
+      "nature_poetry": "naturdikt og naturlyrikk",
+      "paranormal": "overnaturlige fortellinger og romaner",
+      "personal_essays": "personlige essay og tekster om eget liv",
+      "plays": "skuespill, manus og dramatikk å lese på nett",
+      "poetry_for_children": "dikt for barn, rim og regler",
+      "romance": "kjærlighetsromaner, kjærlighetshistorier, korte romantiske fortellinger og bøker",
+      "romantasy": "romantasy, kjærlighetshistorier i fantasyverdener og bøker",
+      "romantic_comedy": "romantiske komedier, morsomme kjærlighetshistorier og feelgoodromaner",
+      "science_fiction": "science fiction-fortellinger, science fiction-romaner, kort sci-fi og bøker",
+      "screenplays": "filmmanus og manus til kortfilm",
+      "short_stories": "noveller, novellesamlinger og fortellinger du leser i ett strekk",
+      "sonnets": "sonetter",
+      "spoken_word": "spoken word og slampoesi",
+      "thriller": "thrillere, spenningsromaner og bøker du ikke klarer å legge fra deg",
+      "true_crime": "true crime og sanne krimhistorier",
+      "urban_fantasy": "urban fantasy, romaner og fortellinger",
+      "vampires": "vampyrfortellinger og vampyrromaner",
+      "writing_and_craft": "skrivetips, skriveguider og essay om å skrive",
+      "ya_fantasy": "fantasy for unge, romaner og fortellinger",
+      "ya_romance": "kjærlighetsromaner for unge og fortellinger om ung kjærlighet",
+      "young_adult": "fortellinger for unge, ungdomsromaner og ungdomsbøker"
+    },
+    "moodFormShort": "fortellinger og dikt",
+    "moodWords": {
+      "feel_good": "feelgoodfortellinger, bøker som gjør deg glad, og glade dikt",
+      "sad": "triste fortellinger, triste dikt, bøker som får deg til å gråte, og dikt om sorg",
+      "scary": "skumle fortellinger, grøssere, korte nifse historier og spøkelseshistorier",
+      "raw": "rå, ærlige fortellinger og dikt om det virkelige livet",
+      "twisty": "fortellinger med uventede vendinger, mysterier og thrillere som overrasker deg",
+      "dark": "mørke fortellinger, mørk fantasy, dark romance og mørke dikt",
+      "hopeful": "fortellinger med håp, oppløftende dikt og bøker om nye begynnelser",
+      "cosy": "koselige fortellinger, kosekrim og varme bøker å slappe av med",
+      "funny": "morsomme fortellinger, humoristiske noveller og morsomme dikt",
+      "romantic": "romantiske fortellinger, kjærlighetshistorier, kjærlighetsromaner og kjærlighetsdikt",
+      "tense": "spennende fortellinger og thrillere du ikke klarer å legge fra deg",
+      "nostalgic": "nostalgiske fortellinger, dikt om minner og bøker om å vokse opp"
+    },
+    "saved": "{{name}} du kan lese gratis på nett på {{productName}}: {{forms}}, ett kapittel om gangen."
+  },
+  "plainPages": {
+    "search": {
+      "title": "Søk etter gratis fortellinger, dikt og klassikere",
+      "description": "Søk på {{productName}} etter gratis fortellinger, dikt, klassikere, skribenter og tråder i forumene. Skriv en tittel, et navn eller vanlige ord, for eksempel «triste dikt»."
+    },
+    "series": {
+      "title": "{{seriesTitle}}: en serie av {{author}}, gratis på nett",
+      "titleShort": "{{seriesTitle}}: en serie av {{author}}",
+      "descriptionOne": "Les {{seriesTitle}} av {{author}} gratis på nett, uten nedlasting. Én bok så langt, fra første kapittel.",
+      "descriptionFew": "Les {{seriesTitle}} av {{author}} i rekkefølge, gratis på nett, uten nedlasting. {{bookCount}} bøker, hver av dem fra første kapittel.",
+      "descriptionMany": "Les {{seriesTitle}} av {{author}} i rekkefølge, gratis på nett, uten nedlasting. {{bookCount}} bøker, hver av dem fra første kapittel."
+    },
+    "sampleAtlas": {
+      "title": "{{title}}: karakterer, steder og kart over fortellingen",
+      "titleShort": "{{title}} · Story Atlas",
+      "description": "Karakterene, stedene og relasjonene i {{title}} av {{author}}, samlet i Story Atlas. Les hele boka gratis på nett på {{productName}}."
+    }
+  }
+}

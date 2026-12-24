@@ -1,0 +1,43 @@
+{
+  "chapters": {
+    "heading": "So sehen Kapitel aus",
+    "intro": "Dieselben Einstellungen wie unter Aa beim Lesen, gleich auf jedem Gerät.",
+    "preview": "Vorschau",
+    "previewText": "Jeden Donnerstag fahren 14 Jugendliche mit dem Aufzug 200 Meter tief in ein altes Salzbergwerk, um zu proben. Ihre Chorleiterin zählt sie auf dem Weg nach unten."
+  },
+  "layout": {
+    "heading": "Ansicht beim Lesen",
+    "sidePanel": "Seitenleiste, wenn sich ein Kapitel öffnet",
+    "shown": "Sichtbar",
+    "hidden": "Ausgeblendet",
+    "hint": "Ausgeblendet bekommt das Kapitel die volle Breite. Die letzte Auswahl bleibt gespeichert."
+  },
+  "days": {
+    "heading": "Lesetage",
+    "intro": "Das siehst nur du. Die Minuten pro Tag bleiben zwei Wochen gespeichert. Das Diagramm steht in der Bibliothek.",
+    "targetHint": "1 bis 600 oder leer lassen für kein Ziel.",
+    "remindHint": "Eine Benachrichtigung an dem Tag zur gewählten Zeit, nie wegen eines verpassten Tages. Nicht zwischen 22:00 und 07:00 Uhr, der Ruhezeit für alle unter 18."
+  },
+  "writing": {
+    "heading": "Schreibtage",
+    "intro": "Das siehst nur du. Ein Tag zählt, wenn neue Wörter gespeichert werden. Die Startseite und der Schreib-Hub zeigen die Woche.",
+    "target": "Schreibtage pro Woche",
+    "noTarget": "Kein Ziel",
+    "daysOption_one": "{{count}} Tag",
+    "daysOption_few": "{{count}} Tage",
+    "daysOption_other": "{{count}} Tage",
+    "goal": "Ziel für den Schreibmonat",
+    "goalOption": "{{words}} Wörter",
+    "streak": "Tage in Folge zählen",
+    "streakHint": "Zwei Ruhetage pro Woche. Nach einer verpassten Woche beginnt die Zählung neu. Die letzte Serie bleibt sichtbar.",
+    "noStreakUnder18": "Unter 18: nur Tage und Ziel, keine Serie.",
+    "saved": "Gespeichert.",
+    "saveFailed": "Die Änderung wurde nicht gespeichert. Versuche es noch einmal.",
+    "loadFailed": "Die Schreibtage konnten nicht geladen werden. Versuche es noch einmal."
+  },
+  "offline": {
+    "heading": "Offline lesen",
+    "label": "Kommt mit den Apps",
+    "body": "Downloads, Speicherplatz und „nur über WLAN“ kommen mit den Apps für Computer und Handy."
+  }
+}

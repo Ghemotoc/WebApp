@@ -1,0 +1,56 @@
+{
+  "heading": "Måder at logge ind på",
+  "intro": "Log ind med en af disse. Hver af dem kan bruges i stedet for adgangskoden. Behold mindst én.",
+  "ageLine": "Alderskontrollen gælder stadig. Logintjenesterne deler ikke din alder.",
+  "listLabel": "Måder at logge ind på",
+  "loadFailed": "Kunne ikke hente loginmulighederne. Prøv igen.",
+  "connected": "Forbundet",
+  "notConnected": "Ikke forbundet",
+  "connect": "Forbind",
+  "connectNamed": "Forbind {{what}}",
+  "disconnect": "Fjern forbindelsen",
+  "disconnectNamed": "Fjern forbindelsen til {{what}}",
+  "lastWay": "Forbind en anden måde, før du fjerner den sidste.",
+  "count_one": "Du har {{count}} måde at logge ind på.",
+  "count_few": "Du har {{count}} måder at logge ind på.",
+  "count_other": "Du har {{count}} måder at logge ind på.",
+  "email": {
+    "name": "E-mail og adgangskode",
+    "detailOn": "E-mail og adgangskode. Skift adgangskoden med »Har du glemt adgangskoden?« på loginsiden.",
+    "detailOff": "Ingen adgangskode. Vælg en for også at kunne logge ind med e-mail.",
+    "setPassword": "Vælg en adgangskode"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Brug en Google-konto"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Brug en Apple-konto"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Brug en Outlook- eller Microsoft-konto"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Brug en Discord-konto"
+  },
+  "passkey": {
+    "name": "Adgangsnøgle",
+    "anotherName": "Endnu en adgangsnøgle",
+    "detail": "Fingeraftryk, ansigt eller enhedens pinkode",
+    "addedOn": "Tilføjet {{date}}",
+    "named": "adgangsnøgle, {{detail}}",
+    "add": "Tilføj en adgangsnøgle",
+    "addAnother": "Tilføj endnu en adgangsnøgle"
+  },
+  "notes": {
+    "lastWay": "Forbind en anden måde, før du fjerner den sidste.",
+    "actionFailed": "Det virkede ikke. Prøv igen.",
+    "passkeyAdded": "Adgangsnøglen er tilføjet. Næste gang vælger du »Brug en adgangsnøgle«.",
+    "passkeyCancelled": "Der blev ikke tilføjet nogen adgangsnøgle.",
+    "passwordLinkSent": "Et link til at vælge adgangskode er sendt på e-mail.",
+    "tooManyAttempts": "For mange forsøg. Vent et par minutter."
+  }
+}

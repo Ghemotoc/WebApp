@@ -1,0 +1,420 @@
+{
+  "hub": {
+    "documentTitle": "Hub · {{productName}}",
+    "heading": "Alles für das nächste Kapitel.",
+    "signedOut": "Logge dich ein, um Wettbewerbe, Schreibratgeber und Werkzeuge zu sehen.",
+    "logIn": "Einloggen",
+    "contests": {
+      "closesToday": "Endet heute",
+      "closesIn_one": "Endet in {{count}} Tag",
+      "closesIn_few": "Endet in {{count}} Tagen",
+      "closesIn_other": "Endet in {{count}} Tagen",
+      "wordLimit_one": "Bis zu {{words}} Wort",
+      "wordLimit_few": "Bis zu {{words}} Wörter",
+      "wordLimit_other": "Bis zu {{words}} Wörter",
+      "prize": "Preis: {{prize}}",
+      "entries_one": "{{count}} Beitrag",
+      "entries_few": "{{count}} Beiträge",
+      "entries_other": "{{count}} Beiträge",
+      "howToEnter": "Mitmachen kannst du in den Einstellungen einer Geschichte unter „Wettbewerbe“.",
+      "open": "Wettbewerb ansehen",
+      "openLabel": "Wettbewerb ansehen: {{name}}",
+      "none": "Keine offenen Wettbewerbe. Neue stehen hier.",
+      "loadFailed": "Die Wettbewerbe konnten nicht geladen werden. Versuche es noch einmal.",
+      "heading": "Jetzt offen",
+      "enter": "Beim Wettbewerb mitmachen",
+      "enterLabel": "Beim Wettbewerb mitmachen: {{name}}",
+      "rules": "Regeln und Preise",
+      "more": "Mehr Wettbewerbe",
+      "emptyHeading": "Wettbewerbe",
+      "empty": "Kein Wettbewerb offen. Neue stehen hier.",
+      "moreEmpty": "Im Moment sind keine anderen Wettbewerbe offen.",
+      "andResults": "Wettbewerbe und Ergebnisse",
+      "ourContest": "Wettbewerb von {{productName}}",
+      "sponsoredBy": "gesponsert von {{sponsor}}",
+      "classTitle": "{{className}}: {{contestName}}",
+      "classContest": "Klassenwettbewerb",
+      "classOnly": "nur die Klasse sieht ihn"
+    },
+    "prompt": {
+      "eyebrow": "Schreibimpuls der Woche",
+      "earlierEyebrow": "Früherer Schreibimpuls",
+      "tried_one": "{{count}} Person hat ihn ausprobiert",
+      "tried_few": "{{count}} Personen haben ihn ausprobiert",
+      "tried_other": "{{count}} Personen haben ihn ausprobiert",
+      "endsToday": "endet heute",
+      "endsIn_one": "endet in {{count}} Tag",
+      "endsIn_few": "endet in {{count}} Tagen",
+      "endsIn_other": "endet in {{count}} Tagen",
+      "write": "Zu diesem Impuls schreiben",
+      "another": "Anderer Schreibimpuls",
+      "writingFrom": "Du schreibst zu diesem Impuls",
+      "loadFailed": "Der Schreibimpuls konnte nicht geladen werden. Versuche es noch einmal.",
+      "empty": "Bald steht hier ein neuer Schreibimpuls.",
+      "bestThree": "die besten drei kommen in „Ausgewählte Texte“",
+      "bestThreeFirst": "Die besten drei kommen in „Ausgewählte Texte“"
+    },
+    "promptPicks": {
+      "heading": "Ausgewählte Texte",
+      "likes_one": "{{formatted}} Like",
+      "likes_few": "{{formatted}} Likes",
+      "likes_other": "{{formatted}} Likes",
+      "reads_one": "{{formatted}} Aufruf",
+      "reads_few": "{{formatted}} Aufrufe",
+      "reads_other": "{{formatted}} Aufrufe"
+    },
+    "guides": {
+      "eyebrow": "Schreibratgeber",
+      "kind": "Ratgeber",
+      "heading": "Schreibratgeber",
+      "minutes_one": "{{count}} Min. Lesezeit",
+      "minutes_few": "{{count}} Min. Lesezeit",
+      "minutes_other": "{{count}} Min. Lesezeit",
+      "minutesShort_one": "{{count}} Min.",
+      "minutesShort_few": "{{count}} Min.",
+      "minutesShort_other": "{{count}} Min."
+    },
+    "tools": {
+      "eyebrow": "Werkzeuge",
+      "atlasTitle": "Story Atlas",
+      "atlasLine": "Figuren, Orte und der Handlungsstrang",
+      "goalsTitle": "Wortziele",
+      "goalsLine": "Ziele für Tag und Monat",
+      "downloadTitle": "Export",
+      "downloadLine": "Eine Geschichte als PDF und EPUB",
+      "heading": "Werkzeuge für das nächste Kapitel",
+      "guidesLink": "Ratgeber",
+      "canvaTitle": "Cover in Canva",
+      "canvaLine": "Eine leere Vorlage in Covergröße"
+    },
+    "calls": {
+      "eyebrow": "Ausschreibungen",
+      "closesToday": "Endet heute",
+      "closesIn_one": "Endet in {{count}} Tag",
+      "closesIn_few": "Endet in {{count}} Tagen",
+      "closesIn_other": "Endet in {{count}} Tagen",
+      "paid": "Mit Honorar",
+      "openLabel": "{{title}} (öffnet die Seite der Veranstalter in einem neuen Tab)",
+      "outsideNote": "Von anderen Veranstaltern. Lies ihre Regeln, bevor du etwas einreichst.",
+      "loadFailed": "Die Ausschreibungen konnten nicht geladen werden. Versuche es noch einmal.",
+      "intro": "Zeitschriften und Anthologien, die Texte suchen.",
+      "empty": "Im Moment gibt es keine offenen Ausschreibungen."
+    },
+    "week": {
+      "eyebrow": "Diese Woche",
+      "chapters": "veröffentlichte Kapitel",
+      "reads": "neue Aufrufe",
+      "comments": "Anmerkungen",
+      "followers": "Follower",
+      "fewerThanFive": "weniger als 5",
+      "seeStatistics": "Alle Zahlen",
+      "loadFailed": "Die Zahlen dieser Woche konnten nicht geladen werden. Versuche es noch einmal.",
+      "commentsOnParagraphs": "Anmerkungen, {{paragraphs}} zu Absätzen",
+      "followersInTotal": "Follower, {{total}} insgesamt"
+    },
+    "spotlight": {
+      "heading": "Schreibtalent der Woche · von unserem Team ausgewählt",
+      "works_one": "{{count}} Geschichte",
+      "works_few": "{{count}} Geschichten",
+      "works_other": "{{count}} Geschichten",
+      "categoryWorks_one": "{{category}} · {{count}} Geschichte",
+      "categoryWorks_few": "{{category}} · {{count}} Geschichten",
+      "categoryWorks_other": "{{category}} · {{count}} Geschichten",
+      "interview": "Interview lesen",
+      "interviewLabel": "Interview mit {{name}} lesen",
+      "categories": {
+        "fiction": "Erzählungen",
+        "poetry": "Lyrik",
+        "nonfiction_essays": "Sachtexte",
+        "plays": "Theaterstücke"
+      },
+      "loadFailed": "Das Schreibtalent der Woche konnte nicht geladen werden. Versuche es noch einmal.",
+      "empty": "Noch kein Schreibtalent der Woche. Unser Team wählt jede Woche jemanden aus."
+    },
+    "writingDays": {
+      "heading": "Schreibtage",
+      "homeHeading": "Diese Woche",
+      "changeTarget": "Ziel ändern",
+      "ofTargetThisWeek": "{{count}} von {{target}} Schreibtagen diese Woche",
+      "noTargetThisWeek_one": "{{count}} Schreibtag diese Woche",
+      "noTargetThisWeek_few": "{{count}} Schreibtage diese Woche",
+      "noTargetThisWeek_other": "{{count}} Schreibtage diese Woche",
+      "ofTarget": "{{count}} von {{target}} Schreibtagen",
+      "noTarget_one": "{{count}} Schreibtag",
+      "noTarget_few": "{{count}} Schreibtage",
+      "noTarget_other": "{{count}} Schreibtage",
+      "stripLabel": "Schreibtage diese Woche",
+      "day": {
+        "wrote": "{{weekday}}, geschrieben",
+        "today": "{{weekday}}, heute",
+        "rest": "{{weekday}}, Ruhetag"
+      },
+      "missedDay": "Einen Tag verpasst? Fang heute wieder an.",
+      "homeNote": "Einen Tag verpasst? Fang heute wieder an.",
+      "streak_one": "{{count}} Tag in Folge, mit zwei Ruhetagen pro Woche",
+      "streak_few": "{{count}} Tage in Folge, mit zwei Ruhetagen pro Woche",
+      "streak_other": "{{count}} Tage in Folge, mit zwei Ruhetagen pro Woche",
+      "lastStreak_one": "Zuletzt {{count}} Tag in Folge",
+      "lastStreak_few": "Zuletzt {{count}} Tage in Folge",
+      "lastStreak_other": "Zuletzt {{count}} Tage in Folge",
+      "monthHeading": "Schreibmonat",
+      "closesIn_one": "endet in {{count}} Tag",
+      "closesIn_few": "endet in {{count}} Tagen",
+      "closesIn_other": "endet in {{count}} Tagen",
+      "closesToday": "endet heute",
+      "wordsOfGoal": "{{words}} von {{goal}} Wörtern",
+      "monthLine": "{{words}} von {{goal}} Wörtern · {{percent}} % des Ziels",
+      "loadFailed": "Die Schreibtage konnten nicht geladen werden. Versuche es noch einmal."
+    },
+    "milestones": {
+      "heading": "Meilensteine in diesem Monat",
+      "names": {
+        "first_5000": "Die ersten 5.000 Wörter",
+        "notes_10": "10 Anmerkungen zu einem Kapitel",
+        "contest_entry": "Zum ersten Mal bei einem Wettbewerb dabei",
+        "goal": "{{words}} Wörter"
+      },
+      "next": "als Nächstes",
+      "note": "Nur ein Vermerk als Text, keine Abzeichen zum Sammeln."
+    },
+    "invitation": {
+      "eyebrow": "Einladung",
+      "heading": "Unser Team hat dich als Schreibtalent der Woche ausgewählt",
+      "body": "Vom {{from}} bis {{to}} würde der Schreib-Hub Mitgliedern deinen Namen, deinen Avatar und den Link zum Profil mit diesem Satz zeigen:",
+      "status": {
+        "waiting": "Ohne dein Ja wird nichts gezeigt.",
+        "agreed": "Zugestimmt. An diesen Tagen sehen Mitglieder die Karte.",
+        "declined": "Du hast abgelehnt. Es wird nichts gezeigt."
+      },
+      "agree": "Zustimmen",
+      "decline": "Ablehnen",
+      "withdraw": "Karte entfernen",
+      "agreeAfterAll": "Doch zustimmen",
+      "failed": "Die Antwort konnte nicht gespeichert werden. Versuche es noch einmal."
+    },
+    "path": {
+      "eyebrow": "Lernpfad",
+      "heading": "In 7 Tagen zum ersten Kapitel",
+      "intro": "Jeden Tag eine kurze Lektion und eine kleine Aufgabe.",
+      "listLabel": "Die sieben Tage",
+      "dayNumber": "Tag {{day}}",
+      "done": "erledigt",
+      "start": "Mit Tag 1 beginnen",
+      "continue": "Mit Tag {{day}} weitermachen",
+      "readAgain": "Lernpfad noch einmal lesen",
+      "loadFailed": "Der Lernpfad konnte nicht geladen werden. Versuche es noch einmal.",
+      "next": "als Nächstes",
+      "notStarted": "noch nicht begonnen"
+    },
+    "sessions": {
+      "eyebrow": "Live-Termine",
+      "remind": "Erinnere mich",
+      "remindLabel": "Erinnere mich: {{title}}",
+      "reminderSet": "Die Erinnerung kommt eine Stunde vorher.",
+      "open": "Live-Termin öffnen",
+      "openLabel": "Live-Termin öffnen: {{title}} (öffnet sich in einem neuen Tab)",
+      "timeNote": "Die Zeiten richten sich nach der Uhr dieses Geräts.",
+      "language": {
+        "en": "Englisch",
+        "ro": "Rumänisch"
+      },
+      "rating": {
+        "all_ages": "Für alle",
+        "13_plus": "Für alle",
+        "16_plus": "Junge Erwachsene",
+        "18_plus": "Erwachsene"
+      },
+      "remindFailed": "Die Erinnerung konnte nicht geändert werden. Vielleicht hat der Termin schon begonnen.",
+      "loadFailed": "Die Live-Termine konnten nicht geladen werden. Versuche es noch einmal.",
+      "kind": "Live-Termin",
+      "liveTitle": "Live: {{title}}",
+      "empty": "Noch keine Live-Termine geplant."
+    },
+    "homeComment": {
+      "heading": "Unser Team möchte diesen Kommentar auf der Startseite zeigen",
+      "body": "Zu sehen wären dein Name, dein Avatar, der Kommentar und die Geschichte dazu:",
+      "place": "{{story}} · Kapitel {{position}}",
+      "status": {
+        "waiting": "Ohne dein Ja wird nichts gezeigt.",
+        "agreed": "Zugestimmt. Die Startseite darf ihn zeigen.",
+        "declined": "Du hast abgelehnt. Es wird nichts gezeigt."
+      },
+      "withdraw": "Kommentar entfernen"
+    },
+    "home": {
+      "sideLabel": "Schreiben und Lesen",
+      "greeting": {
+        "morning": "Guten Morgen, {{name}}.",
+        "morningNoName": "Guten Morgen.",
+        "afternoon": "Guten Tag, {{name}}.",
+        "afternoonNoName": "Guten Tag.",
+        "evening": "Guten Abend, {{name}}.",
+        "eveningNoName": "Guten Abend.",
+        "answered_one": "{{count}} Person hat geantwortet.",
+        "answered_few": "{{count}} Personen haben geantwortet.",
+        "answered_other": "{{count}} Personen haben geantwortet.",
+        "birthdayMonth": "Alles Gute im Geburtstagsmonat, {{name}}!",
+        "anniversary": "Alles Gute zum Jahrestag auf {{productName}}, {{name}}!"
+      },
+      "newChapter": {
+        "eyebrowNew": "Neues Kapitel von {{writer}}",
+        "progress": "{{percent}} % gelesen",
+        "finish": "Kapitel {{number}} zu Ende lesen",
+        "finishNamed": "Zu Ende lesen: {{kindInSentence}}",
+        "start": "Kapitel {{number}} beginnen",
+        "startNamed": "Beginnen: {{kindInSentence}}",
+        "continue": "Kapitel {{number}} weiterlesen",
+        "continueNamed": "Weiterlesen: {{kindInSentence}}",
+        "storyPage": "Seite der Geschichte",
+        "storyPageLabel": "Seite der Geschichte: {{title}}"
+      },
+      "saying": {
+        "heading": "Was andere sagen",
+        "view_one": "{{count}} ansehen",
+        "view_few": "{{count}} ansehen",
+        "view_other": "{{count}} ansehen",
+        "quote": "„{{words}}“",
+        "answer": "{{name}} antworten"
+      },
+      "since": {
+        "heading": "Seit deinem letzten Besuch",
+        "notifications": "Benachrichtigungen",
+        "comments_one": "{{count}} neuer Kommentar",
+        "comments_few": "{{count}} neue Kommentare",
+        "comments_other": "{{count}} neue Kommentare",
+        "commentsRest": "zu Kapiteln",
+        "followers_one": "{{count}} neuer Follower",
+        "followers_few": "{{count}} neue Follower",
+        "followers_other": "{{count}} neue Follower",
+        "followersRest": "diese Woche",
+        "newChapterRest": "hat ein neues Kapitel veröffentlicht"
+      },
+      "writing": {
+        "eyebrow": "Schreiben",
+        "title": "{{story}}, Kapitel {{number}}",
+        "titleNamed": "{{story}}, {{kindInSentence}}",
+        "words_one": "Entwurf · {{words}} Wort",
+        "words_few": "Entwurf · {{words}} Wörter",
+        "words_other": "Entwurf · {{words}} Wörter",
+        "readersWaiting_one": "{{readers}} Person wartet darauf",
+        "readersWaiting_few": "{{readers}} Personen warten darauf",
+        "readersWaiting_other": "{{readers}} Personen warten darauf",
+        "readersWaitingFew": "weniger als 5 Personen warten darauf",
+        "keepWriting": "Weiterschreiben",
+        "noneHeading": "Nichts in Arbeit",
+        "none": "Eine Geschichte, ein Gedicht oder ein Essay. Bis zur Veröffentlichung sieht es niemand.",
+        "newStory": "Geschichte beginnen",
+        "also": "Weitere Entwürfe:",
+        "and": "und",
+        "stateScheduled": "geplant",
+        "stateDraft": "noch nicht veröffentlicht",
+        "stateChapterDraft": "ein Kapitel im Entwurf",
+        "sketchHeading": "Der Entwurf von der Startseite",
+        "sketch": "Auf der Startseite geschrieben und aufgehoben. Daraus wird Kapitel 1 einer neuen Geschichte.",
+        "sketchAction": "Kapitel 1 daraus machen"
+      },
+      "sideContinue": {
+        "library": "Bibliothek",
+        "place": "Kap. {{number}} von {{total}}",
+        "placeNumberOnly": "Kap. {{number}}",
+        "placeNamed": "{{kind}}",
+        "label": "{{title}}, {{place}}"
+      },
+      "hubCard": {
+        "heading": "Schreib-Hub",
+        "open": "Öffnen",
+        "closesToday": "endet heute",
+        "closesIn_one": "endet in {{count}} Tag",
+        "closesIn_few": "endet in {{count}} Tagen",
+        "closesIn_other": "endet in {{count}} Tagen"
+      }
+    },
+    "continue": {
+      "heading": "Weiterlesen",
+      "place": "{{writer}} · Kapitel {{number}} von {{total}}",
+      "continueLabel": "{{title}} weiterlesen",
+      "placeNumberOnly": "{{writer}} · Kapitel {{number}}",
+      "placeNamed": "{{writer}} · {{kindInSentence}}"
+    },
+    "following": {
+      "heading": "Neu von Schreibenden, denen du folgst",
+      "read": "Lesen"
+    },
+    "talk": {
+      "heading": "Gespräche dieser Woche",
+      "together": "Gemeinsam",
+      "empty": "Seit deinem letzten Besuch gibt es unter „Gemeinsam“ nichts Neues.",
+      "loadFailed": "„Gemeinsam“ konnte nicht geladen werden. Versuche es noch einmal.",
+      "meta_one": "{{forum}} · {{count}} neuer Beitrag",
+      "meta_few": "{{forum}} · {{count}} neue Beiträge",
+      "meta_other": "{{forum}} · {{count}} neue Beiträge"
+    },
+    "homeDocumentTitle": "Startseite · {{productName}}",
+    "writersHub": {
+      "place": "Schreib-Hub",
+      "titleFirst": "Alles für das",
+      "titleSecond": "nächste Kapitel.",
+      "sideLabel": "Werkzeuge zum Schreiben"
+    },
+    "contestsPage": {
+      "documentTitle": "Wettbewerbe und Ergebnisse · {{productName}}",
+      "backToHub": "Zurück zum Schreib-Hub",
+      "intro": "Offene Wettbewerbe, Klassenwettbewerbe und Ergebnisse, jeweils mit Regeln und allen Platzierungen.",
+      "signedOut": "Logge dich ein, um offene Wettbewerbe zu sehen.",
+      "openHeading": "Offen zum Mitmachen",
+      "classesHeading": "In Klassen",
+      "resultsHeading": "Ergebnisse",
+      "resultsOn": "Ergebnisse am {{day}}",
+      "winner": "Gewonnen hat {{name}}",
+      "resultsEmpty": "Noch keine Ergebnisse. Sie stehen hier, sobald sie veröffentlicht sind.",
+      "resultsLoadFailed": "Die Ergebnisse konnten nicht geladen werden. Versuche es noch einmal."
+    },
+    "readingGoal": {
+      "progress_one": "{{done}} von {{count}} Geschichte in diesem Monat",
+      "progress_few": "{{done}} von {{count}} Geschichten in diesem Monat",
+      "progress_other": "{{done}} von {{count}} Geschichten in diesem Monat",
+      "note": "Leseziel · nur du siehst es"
+    }
+  },
+  "resources": {
+    "documentTitle": "Hilfreiches · {{productName}}",
+    "heading": "Hilfreiches",
+    "intro": "Rechte beim Schreiben, Anleitungen Schritt für Schritt und wo du Hilfe bekommst.",
+    "rights": {
+      "heading": "Deine Rechte beim Schreiben",
+      "body": "Wer schreibt, behält alle Rechte am eigenen Werk. Geschichten sind nur dort zu sehen, wo du es willst, und lassen sich jederzeit herunterladen.",
+      "link": "Alles über die Rechte beim Schreiben lesen"
+    },
+    "guides": {
+      "heading": "Anleitungen",
+      "intro": "Hilfe Schritt für Schritt zu {{productName}}.",
+      "none": "Anleitungen kommen noch. Bis dahin findest du Antworten im Hilfebereich.",
+      "loadFailed": "Die Anleitungen konnten nicht geladen werden. Versuche es noch einmal."
+    },
+    "more": {
+      "heading": "Mehr Hilfe",
+      "helpTitle": "Hilfebereich",
+      "helpLine": "Antworten auf häufige Fragen",
+      "guidelinesTitle": "Community-Richtlinien",
+      "guidelinesLine": "Was erlaubt ist und was nicht",
+      "contactTitle": "Kontakt",
+      "contactLine": "Schreib dem Team von {{productName}}",
+      "legalTitle": "Datenschutz und Nutzungsbedingungen",
+      "legalLine": "Wie wir mit Daten umgehen und welche Regeln hier gelten"
+    }
+  },
+  "path": {
+    "documentTitle": "Lernpfad · {{productName}}",
+    "backToHub": "Zurück zum Schreib-Hub",
+    "dayOf": "Tag {{day}} von {{total}}",
+    "task": "Aufgabe für heute",
+    "markDone": "Tag {{day}} als erledigt markieren",
+    "markNotDone": "Als nicht erledigt markieren",
+    "nextDay": "Weiter zu Tag {{day}}",
+    "goWrite": "Zu „Schreiben“",
+    "markFailed": "Das konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "loading": "Wird geladen …",
+    "daysLabel": "Tage des Lernpfads",
+    "signedOut": "Logge dich ein, um dem Lernpfad zu folgen."
+  }
+}

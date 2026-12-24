@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "close": "Luk læseindstillingerne",
+    "paper": "Papir",
+    "papers": {
+      "white": "Hvidt",
+      "sepia": "Sepia",
+      "grey": "Gråt",
+      "black": "Sort"
+    },
+    "nightMode": "Nattilstand",
+    "nightModeHint": "Gør hele siden mørk, også papiret.",
+    "typeface": "Skrifttype",
+    "typefaces": {
+      "serif": "Literata",
+      "sans": "Inter",
+      "dyslexia_friendly": "OpenDyslexic",
+      "atkinson_hyperlegible": "Atkinson"
+    },
+    "textSize": "Tekststørrelse",
+    "textSizeValue": "{{size}} px",
+    "textSizeFromDevice": "{{size}} px, fra enheden",
+    "followDevice": "Brug enhedens størrelse",
+    "lineSpacing": "Linjeafstand",
+    "spacings": {
+      "compact": "Tæt",
+      "normal": "Normal",
+      "wide": "Luftig"
+    },
+    "lineWidth": "Linjebredde",
+    "widths": {
+      "narrow": "Smal",
+      "medium": "Mellem",
+      "wide": "Bred"
+    },
+    "nightByClock": "Nat efter klokken",
+    "nightByClockHint": "Kapitler åbner på sort papir mellem to klokkeslæt, efter enhedens ur.",
+    "nightFrom": "Fra",
+    "nightUntil": "Til",
+    "nightWaiting": "Vælg begge klokkeslæt for at komme i gang.",
+    "nightNextChapter": "Kapitler, der åbnes mellem disse klokkeslæt, vises på sort papir. Papir, du selv har valgt, bliver til det næste kapitel.",
+    "ruler": "Læselineal",
+    "rulerHint": "Et blødt felt følger den linje, du læser. Flyt markøren hen over teksten, eller brug piletasterne op og ned.",
+    "saveFailed": "Kunne ikke gemme læseindstillingerne. De gælder stadig her. Ret en af dem igen for at prøve på ny.",
+    "timeLeft": "Tid tilbage",
+    "timeLeftBar": "I bjælken",
+    "timeLeftPage": "På siden",
+    "timeLeftHint": "Minutter tilbage af kapitlet",
+    "moreOptions": "Flere valg",
+    "smallerText": "Mindre tekst",
+    "largerText": "Større tekst",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "Gemt på alle enheder",
+    "savedHere": "Gemt i denne browser"
+  }
+}

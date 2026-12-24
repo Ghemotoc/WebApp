@@ -1,0 +1,36 @@
+{
+  "block": {
+    "heading": "Er noen i fare akkurat nå?",
+    "intro": "Ring disse først. Vi leser rapporter, men kan ikke hjelpe i en nødsituasjon.",
+    "forCountry": "Kontakter for {{country}}, fra offisielle kilder.",
+    "loading": "Finner kontaktene for dette landet …",
+    "fallbackCall": "Ring det lokale nødnummeret.",
+    "fallbackNoRow": "Vi har ingen kontrollerte kontakter for dette landet ennå. Velg et annet land nedenfor, eller bruk de internasjonale oversiktene.",
+    "fallbackUnknown": "Vi fant ikke ut hvilket land du er i. Velg det nedenfor.",
+    "international": "Internasjonale oversikter, kontrollert {{date}}:",
+    "notYourCountry": "Feil land?",
+    "chooseCountry": "Velg et land",
+    "call": "Ring {{label}} på {{number}}",
+    "officialSite": "Offisielt nettsted: {{label}} (åpnes i en ny fane)"
+  },
+  "kinds": {
+    "emergency": "Nødnummer",
+    "child_helpline": "Hjelpetelefon for barn",
+    "csam_hotline": "Rapporter materiale som viser seksuelle overgrep mot barn",
+    "crisis_youth": "Krisetelefon for unge",
+    "police_online_child": "Politi",
+    "regulator": "Tilsynsmyndighet"
+  },
+  "rulesWalkthrough": {
+    "intro": "Fire korte regler før den første kommentaren eller det første innlegget. Det du har skrevet, blir stående i feltet.",
+    "progress": "{{current}} av {{total}}",
+    "back": "Tilbake",
+    "next": "Neste",
+    "skip": "Hopp over reglene",
+    "done": "Ferdig",
+    "guidelines": "Retningslinjer for fellesskapet (åpnes i en ny fane)"
+  },
+  "notes": {
+    "line": "{{kind}}, {{country}}"
+  }
+}

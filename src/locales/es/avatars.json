@@ -1,0 +1,178 @@
+{
+  "builder": {
+    "heading": "Avatar",
+    "intro": "Crea un avatar dibujado: elige una pestaña y toca un dibujo o un color. No se sube nada. Se ven tus iniciales hasta que guardes.",
+    "previewAlt": "Vista previa del avatar que estás creando",
+    "showingInitials": "Los demás ven tus iniciales.",
+    "showingAvatar": "Los demás ven el avatar guardado.",
+    "surprise": "Sorpréndeme",
+    "undo": "Deshacer",
+    "save": "Guardar el avatar",
+    "useInitials": "Usar mis iniciales",
+    "outcomes": {
+      "saved": "Guardado. El avatar ya aparece en el perfil y en los mensajes.",
+      "initials": "Listo. Vuelven a verse las iniciales."
+    },
+    "failures": {
+      "not_allowed": "Esta cuenta no puede cambiar su perfil por ahora.",
+      "invalid": "No se pudo guardar ese avatar. Prueba con otra opción.",
+      "unreachable": "No se pudo conectar con nuestro servidor. Inténtalo de nuevo."
+    },
+    "tabsLabel": "Partes del avatar",
+    "tabs": {
+      "face": "Cara",
+      "hair": "Pelo",
+      "extras": "Lentes y aretes"
+    },
+    "choice": "{{part}}: {{choice}}",
+    "credit": "Dibujos de los avatares: “Avatar Illustration System” de Micah Lanier, CC BY 4.0, creados con DiceBear.",
+    "creditLink": "Sobre la licencia",
+    "unsaved": "Hay cambios sin guardar."
+  },
+  "parts": {
+    "hair": "Peinado",
+    "eyebrows": "Cejas",
+    "eyes": "Ojos",
+    "mouth": "Boca",
+    "nose": "Nariz",
+    "facialHair": "Barba",
+    "glasses": "Lentes",
+    "earrings": "Aretes",
+    "shirt": "Prenda de arriba",
+    "skin": "Tono de piel",
+    "hairColour": "Color del pelo",
+    "extrasColour": "Color de los lentes y aretes",
+    "shirtColour": "Color de la prenda",
+    "background": "Color de fondo"
+  },
+  "hair": {
+    "dannyPhantom": "Hacia un lado",
+    "fonze": "Tupé",
+    "full": "Largo y con volumen",
+    "pixie": "Corte recto",
+    "mrT": "Cresta",
+    "dougFunny": "Unos rizos",
+    "mrClean": "Rapado",
+    "turban": "Turbante"
+  },
+  "eyebrows": {
+    "up": "Levantadas",
+    "down": "Relajadas",
+    "eyelashesUp": "Levantadas, con pestañas",
+    "eyelashesDown": "Relajadas, con pestañas"
+  },
+  "eyes": {
+    "eyes": "Abiertos",
+    "round": "Redondos",
+    "smiling": "Sonrientes",
+    "eyesShadow": "Abiertos, con sombra de ojos",
+    "smilingShadow": "Sonrientes, con sombra de ojos"
+  },
+  "mouth": {
+    "smile": "Sonrisa",
+    "laughing": "Risa",
+    "smirk": "Media sonrisa",
+    "surprised": "Sorpresa",
+    "nervous": "Nervios",
+    "pucker": "Beso",
+    "sad": "Triste",
+    "frown": "Enfado"
+  },
+  "nose": {
+    "curve": "Curva",
+    "pointed": "Puntiaguda",
+    "tound": "Redonda"
+  },
+  "facialHair": {
+    "none": "Sin barba",
+    "scruff": "De pocos días",
+    "beard": "Barba"
+  },
+  "glasses": {
+    "none": "Sin lentes",
+    "round": "Redondos",
+    "square": "Cuadrados"
+  },
+  "earrings": {
+    "none": "Sin aretes",
+    "stud": "Pequeños",
+    "hoop": "De aro"
+  },
+  "shirt": {
+    "crew": "Cuello redondo",
+    "collared": "Con cuello",
+    "open": "Cuello abierto"
+  },
+  "skin": {
+    "ffdbb4": "Tono 1 (el más claro)",
+    "edb98a": "Tono 2",
+    "e0a370": "Tono 3",
+    "d08b5b": "Tono 4",
+    "b8743f": "Tono 5",
+    "ae5d29": "Tono 6",
+    "8a4b2a": "Tono 7",
+    "694d3d": "Tono 8",
+    "4b3328": "Tono 9 (el más oscuro)"
+  },
+  "hairColour": {
+    "724133": "Castaño",
+    "2c1b18": "Negro",
+    "4a312c": "Castaño oscuro",
+    "a55728": "Caoba",
+    "b58143": "Castaño claro",
+    "d6b370": "Rubio",
+    "ecdcbf": "Platino",
+    "e8e1e1": "Blanco",
+    "c93305": "Pelirrojo",
+    "f59797": "Rosa",
+    "5b7fd6": "Azul",
+    "8e5bb8": "Morado"
+  },
+  "extrasColour": {
+    "2c1b18": "Negro",
+    "815e18": "Bronce",
+    "e6c24c": "Dorado",
+    "c0c0c0": "Plateado",
+    "8e5bb8": "Morado",
+    "5b7fd6": "Azul",
+    "e78276": "Coral"
+  },
+  "shirtColour": {
+    "e78276": "Coral",
+    "ffcf77": "Albaricoque",
+    "fdea6b": "Amarillo",
+    "78e185": "Verde",
+    "9ddadb": "Turquesa claro",
+    "8fa7df": "Azul",
+    "e279c7": "Rosa",
+    "481c5f": "Ciruela",
+    "3b3b3b": "Gris oscuro",
+    "f4f0ec": "Crema"
+  },
+  "background": {
+    "f1eaf4": "Ciruela",
+    "e8f1ec": "Verde salvia",
+    "fbf3da": "Dorado",
+    "e6eef6": "Celeste",
+    "f6e9eb": "Rosa pálido",
+    "f4f0ec": "Neutro"
+  },
+  "initials": {
+    "heading": "Color de las iniciales",
+    "intro": "El círculo detrás de las iniciales. Se ve en el perfil, los comentarios y los mensajes hasta que guardes un avatar.",
+    "preview": "Los demás ven estas iniciales.",
+    "choicesLabel": "Color del círculo",
+    "save": "Guardar el color",
+    "buildAvatar": "Prefiero crear un avatar",
+    "saved": "Guardado. El círculo aparece en este color en todas partes.",
+    "colours": {
+      "plum": "Ciruela",
+      "violet": "Violeta",
+      "gold": "Dorado",
+      "lilac": "Lila",
+      "blush": "Rosa pálido",
+      "sky": "Celeste",
+      "sage": "Verde salvia"
+    }
+  }
+}

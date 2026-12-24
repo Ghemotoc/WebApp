@@ -1,0 +1,51 @@
+{
+  "documentTitle": "Diséñala en Canva · {{productName}}",
+  "backToWriting": "Volver a Escribir",
+  "backToSettings": "Volver a la configuración de la historia",
+  "opening": "Abriendo Canva…",
+  "signedOut": "Inicia sesión y pulsa otra vez “Diseñar en Canva” en la configuración de la historia.",
+  "working": "Hablando con Canva…",
+  "cancelled": "No se permitió el acceso a Canva, así que no se compartió nada y la portada sigue igual. Inténtalo cuando quieras desde la configuración de la historia.",
+  "saved": "La portada está guardada",
+  "savedChecking": "Ya la ves tú. Los lectores la verán después de la revisión de imágenes: suele tardar minutos, y hasta dos días si la mira nuestro equipo de moderación. Puedes cerrar esta pestaña.",
+  "savedVisible": "Los lectores ya la ven. Puedes cerrar esta pestaña.",
+  "design": "Diseñar en Canva",
+  "newTab": "(se abre en una pestaña nueva)",
+  "note": "Canva abre una portada en blanco del tamaño correcto; pulsa allí el botón para volver y tráela de regreso. Necesitas una cuenta de Canva y se aplican sus reglas. No se comparte nada hasta que te conectes.",
+  "failed": {
+    "switched_off": "Las portadas de Canva están desactivadas por ahora.",
+    "account": "Esta cuenta no puede cambiar portadas por ahora.",
+    "not_connected": "Canva está desconectado. Pulsa “Diseñar en Canva” en la configuración de la historia para volver a conectarlo.",
+    "declined": "Canva rechazó la conexión. Inténtalo de nuevo desde la configuración de la historia.",
+    "expired": "El enlace venció o no viene de Canva. Empieza de nuevo desde la configuración de la historia.",
+    "export_failed": "Canva no pudo exportar el diseño. Ábrelo en Canva y pulsa otra vez el botón para volver.",
+    "unavailable": "Canva todavía no está disponible. Inténtalo más tarde.",
+    "unreachable": "No se pudo conectar con Canva. Inténtalo de nuevo.",
+    "signed_out": "Primero inicia sesión e inténtalo de nuevo.",
+    "invalid": "Esta página solo sirve para ir a Canva y volver. Empieza desde la configuración de la historia.",
+    "storyNotFound": "No se encontró la historia en esta cuenta."
+  },
+  "settings": {
+    "heading": "Canva",
+    "notConnected": "Sin conectar. Canva se conecta la primera vez que pulsas “Diseñar en Canva” en la configuración de la portada.",
+    "connected": "Conectado desde el {{date}}. Solo se usa para abrir portadas en blanco y traer los diseños.",
+    "disconnect": "Desconectar Canva",
+    "disconnectFailed": "No se pudo desconectar Canva. Inténtalo de nuevo.",
+    "loadFailed": "No se pudo comprobar la conexión con Canva. Inténtalo de nuevo."
+  },
+  "arrived": "La nueva portada de Canva está aquí y guardada.",
+  "openingLine": "En Canva se abre una portada en blanco de 1600 × 2560. La primera vez, Canva te pide permiso para compartirla con {{productName}}.",
+  "stoppedHeading": "Algo salió mal",
+  "crumbCover": "Portada",
+  "workingLine": "Unos segundos. No cierres esta pestaña.",
+  "cancelledHeading": "No se compartió nada",
+  "waitingCheck": "Pendiente de revisión",
+  "stops": {
+    "heading": "Si algo no funciona",
+    "noAnswer": "Canva no respondió",
+    "noAnswerLine": "Inténtalo de nuevo en un minuto. La historia está a salvo.",
+    "tryAgain": "Intentar de nuevo",
+    "popUps": "Las ventanas emergentes están bloqueadas",
+    "popUpsLine": "Permite las ventanas emergentes de {{site}} y pulsa otra vez “Diseñar en Canva”."
+  }
+}

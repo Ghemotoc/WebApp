@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Legal",
+  "sideMeta": "Las reglas, en palabras sencillas",
+  "lead": "Cada parte empieza con una versión breve. Si te parece que las dos no coinciden, pregúntanos.",
+  "documentsNavLabel": "Documentos legales",
+  "documents": {
+    "terms": {
+      "tab": "Condiciones",
+      "name": "Condiciones de uso"
+    },
+    "privacy": {
+      "tab": "Política de privacidad",
+      "name": "Política de privacidad"
+    },
+    "guidelines": {
+      "tab": "Normas de la comunidad",
+      "name": "Normas de la comunidad"
+    },
+    "contact": {
+      "tab": "Contacto",
+      "name": "Contacto e información legal"
+    },
+    "accessibility": {
+      "tab": "Accesibilidad",
+      "name": "Declaración de accesibilidad"
+    }
+  },
+  "status": {
+    "label": "Estado del documento",
+    "version": "Versión {{version}}",
+    "updated": "Última actualización: {{date}}",
+    "inLanguages": "Idiomas: {{languages}}"
+  },
+  "fallbackLanguage": "Todavía sin traducir, así que se muestra en inglés.",
+  "summaryHeading": "En resumen",
+  "shortVersion": "En resumen",
+  "fullText": "Texto completo",
+  "loadFailed": {
+    "title": "No se pudo cargar esta página",
+    "body": "Comprueba la conexión e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
+  },
+  "notFound": {
+    "title": "No hay ningún documento en esta dirección",
+    "body": "Elige uno de los documentos de la lista."
+  },
+  "update": {
+    "regionLabel": "Reglas actualizadas",
+    "eyebrow": "Leer los cambios",
+    "titleOne": "Actualizamos este documento: {{document}}",
+    "titleMany": "Actualizamos nuestras reglas",
+    "change": "Versión {{version}} de {{document}}: {{summary}}",
+    "body": "Lee y acepta la nueva versión antes de volver a publicar. Mientras tanto puedes seguir leyendo.",
+    "read": "Leer qué cambió",
+    "accept": "Aceptar y continuar",
+    "accepting": "Guardando…",
+    "failed": "No funcionó. Inténtalo de nuevo."
+  },
+  "contactUs": {
+    "text": "¿Una pregunta o un problema con una cuenta?",
+    "link": "Escríbenos"
+  },
+  "reportForm": {
+    "orderLink": "Autoridades: enviar una orden de retirada"
+  },
+  "country": {
+    "heading": "País: {{place}}",
+    "yourCountry": "tu país",
+    "joinFrom": "En {{place}} puedes registrarte a partir de los {{age}} años.",
+    "consentBelow": "Por debajo de los {{age}} años, antes tiene que dar su consentimiento una madre, un padre o un tutor legal.",
+    "noConsent": "Si ya tienes edad para registrarte, no hace falta el consentimiento de una madre, un padre o un tutor legal.",
+    "blockedBelow": "Por debajo de los {{age}} años no es posible registrarse allí, ni siquiera con el consentimiento de una madre, un padre o un tutor legal.",
+    "toVerify": "Un abogado todavía está comprobando esta regla.",
+    "agesHeading": "Edades por país",
+    "agesIntro": "La edad para registrarse y la edad por debajo de la cual antes da su consentimiento una madre, un padre o un tutor legal, por país. Una región con su propia ley tiene su propia fila. Los países que no están en la lista siguen la regla más estricta.",
+    "defaultName": "Cualquier otro país",
+    "unknownRegion": "provincia o estado desconocido",
+    "never": "Nunca",
+    "columns": {
+      "place": "País o región",
+      "join": "Registro desde",
+      "consent": "Consentimiento de una madre, un padre o un tutor legal, menores de",
+      "blocked": "Sin registro, menores de"
+    }
+  },
+  "questions": {
+    "heading": "¿Preguntas o una denuncia?",
+    "report": "¿Quieres denunciar contenido ilegal? Cualquiera puede usar <report>el formulario de denuncia</report>."
+  },
+  "centreName": "Centro legal",
+  "sideColumnLabel": "Sobre este documento"
+}

@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Tips til nye medlemmer",
+      "heading": "Ny her? Tre ting, der er gode at vide",
+      "hide": "Skjul disse tips",
+      "genres": {
+        "title": "Find den næste yndlingsfortælling",
+        "text": "Læs har en hylde til hver genre, fra kærlighed til krimi. Følg en, så venter den i Bibliotek.",
+        "link": "Se genrerne"
+      },
+      "comments": {
+        "title": "Bestem, hvem der må kommentere",
+        "text": "Alle, kun følgere eller ingen: Vælg det for hver fortælling, og sæt nye kommentarer på pause, når du vil.",
+        "link": "Indstillinger for kommentarer"
+      },
+      "stats": {
+        "title": "Se læserne finde fortællingen",
+        "text": "Fortællingens statistik tæller læsninger, kommentarer og følgere for hvert kapitel. Små tal vises som Færre end 5, så ingen læser skiller sig ud.",
+        "link": "Åbn fortællingens statistik"
+      }
+    },
+    "hints": {
+      "gotIt": "Forstået",
+      "read_genres": {
+        "title": "Vælg en genre, find en hylde.",
+        "text": "Hver genre har en hylde, ligesom i en boghandel."
+      },
+      "story_comments": {
+        "title": "Hvem må kommentere?",
+        "text": "Vælg det for hver fortælling, og sæt nye kommentarer på pause, når du har brug for en pause."
+      },
+      "story_stats": {
+        "title": "Alle store fortællinger begyndte på nul.",
+        "text": "Tallene vokser langsomt i starten. Tal under 5 vises som Færre end 5, så ingen kan se, hvem der har læst."
+      },
+      "editor_drafts": {
+        "title": "Skriv frit. Intet er offentligt endnu.",
+        "text": "Kladden gemmes, mens du skriver. Læserne ser først et kapitel, når du trykker på Publicer, eller på det tidspunkt, du har planlagt."
+      },
+      "comment_box": {
+        "title": "Den kommentar, skribenter husker.",
+        "text": "Skriv, hvad der virkede, og hvilken linje der tabte dig. Venligt og konkret er bedre end langt.",
+        "link": "Retningslinjer for fællesskabet"
+      },
+      "profile_safety": {
+        "title": "Føles noget forkert? To knapper hjælper.",
+        "text": "Rapportér og Bloker findes på alle profiler, fortællinger og kommentarer."
+      },
+      "write_guides": {
+        "title": "Sidder du fast i en scene?",
+        "text": "Skriveguiderne går fra skriveblokering til synsvinkel, hver med en kort øvelse.",
+        "link": "Skriveguider"
+      }
+    }
+  }
+}

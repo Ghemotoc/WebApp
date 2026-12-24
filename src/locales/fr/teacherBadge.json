@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Comment vas-tu montrer que tu enseignes ?",
+  "ways": {
+    "school_email": {
+      "title": "Confirmer une adresse e-mail scolaire",
+      "text": "Le plus rapide. Ouvre le lien envoyé à l’adresse de l’école."
+    },
+    "proof": {
+      "title": "Importer un justificatif d’enseignement",
+      "text": "Une lettre de l’école ou une carte professionnelle. La vérification prend environ deux jours ouvrés."
+    }
+  },
+  "email": {
+    "label": "Adresse e-mail scolaire",
+    "placeholder": "nom@ecole.example",
+    "hint": "L’adresse donnée par l’école. Gmail et les autres adresses personnelles ne comptent pas.",
+    "send": "Envoyer le lien",
+    "sending": "Envoi…",
+    "status": {
+      "not_email": "Ce n’est pas encore une adresse e-mail.",
+      "personal": "C’est une adresse personnelle. Utilise celle de l’école ou importe un justificatif.",
+      "school": "Cela ressemble à une adresse e-mail scolaire.",
+      "other": "Nous vérifierons qu’elle appartient à une école."
+    }
+  },
+  "proof": {
+    "label": "Justificatif d’enseignement",
+    "hint": "Une lettre de l’école ou la photo d’une carte professionnelle. JPG, PNG ou PDF, 10 Mo au plus.",
+    "whatTitle": "Ce que nous en faisons",
+    "whatText": "Il sert seulement à vérifier que tu enseignes. Il est ensuite supprimé.",
+    "untilThen": "D’ici là, le compte fonctionne normalement et le badge s’affiche comme",
+    "send": "Envoyer le justificatif",
+    "sending": "Envoi…"
+  },
+  "pending": "Badge Enseignement · en attente",
+  "linkSent": "Le lien a été envoyé à {{email}}. Ouvre-le sur n’importe quel appareil. Rien reçu ? Regarde dans les courriers indésirables.",
+  "proofSent": "Bien reçu. Nous le vérifions en deux jours ouvrés environ et nous t’envoyons une notification. Le compte fonctionne normalement.",
+  "failures": {
+    "signed_out": "Reconnecte-toi, puis réessaie.",
+    "invalid": "Ce n’est pas encore une adresse e-mail.",
+    "personal_address": "C’est une adresse personnelle. Utilise celle de l’école ou importe un justificatif.",
+    "not_available": "Les demandes de badge Enseignement sont fermées pour le moment.",
+    "too_soon": "Attends une minute avant d’envoyer un autre lien.",
+    "unavailable": "L’envoi n’a pas fonctionné. Réessaie dans quelques minutes.",
+    "wrong_type": "Choisis un fichier JPG, PNG ou PDF.",
+    "too_big": "Le fichier dépasse 10 Mo. Choisis-en un plus petit.",
+    "no_file": "Choisis d’abord un fichier."
+  },
+  "settings": {
+    "heading": "Badge Enseignement",
+    "intro": "Ouvre des espaces de classe privés pour les élèves. Le profil affiche « Enseignement ».",
+    "have": "Tu as le badge Enseignement depuis le {{date}}.",
+    "waitingForStaff": "En cours de vérification. Nous te préviendrons.",
+    "linkWaiting": "Ouvre le lien envoyé à l’adresse {{domain}} au plus tard le {{date}}.",
+    "rejected": "La dernière demande n’a pas été acceptée. L’équipe a répondu : « {{reason}} »",
+    "tryAgain": "Réessaie avec une autre adresse e-mail scolaire ou un autre justificatif.",
+    "removed": "Le badge Enseignement a été retiré. Tu peux le redemander quand tu veux."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Badge",
+      "title2": "Enseignement.",
+      "lead": "Des espaces de classe privés, sans publicité, visibles seulement par la classe."
+    },
+    "documentTitle": "Adresse e-mail scolaire · {{productName}}",
+    "approved": "Il s’affiche sur le profil. Les espaces de classe sont ouverts.",
+    "waiting_for_staff": "Une personne de la modération vérifie que l’adresse appartient à une école. La réponse arrive dans les notifications.",
+    "expired": "Demandes-en un nouveau dans les Paramètres.",
+    "gone": "Il a déjà servi, ou un plus récent a été envoyé.",
+    "failed": "Réessaie dans quelques minutes.",
+    "goToSettings": "Aller aux Paramètres",
+    "headings": {
+      "checking": "Vérification du lien",
+      "approved": "Badge Enseignement ajouté",
+      "waiting_for_staff": "Adresse e-mail scolaire confirmée",
+      "expired": "Ce lien a expiré",
+      "gone": "Ce lien ne fonctionne plus",
+      "failed": "Impossible de vérifier le lien"
+    },
+    "nextHeading": "La suite",
+    "steps": {
+      "confirmedTitle": "Adresse e-mail scolaire confirmée",
+      "confirmedNote": "Fait",
+      "checkTitle": "Une personne de la modération la vérifie",
+      "checkNote": "Ensuite",
+      "badgeTitle": "Le badge Enseignement est sur le profil",
+      "badgeNote": "Tu peux alors ouvrir des espaces de classe"
+    },
+    "goToSpaces": "Aller aux Espaces"
+  },
+  "teacher": "Enseignement"
+}

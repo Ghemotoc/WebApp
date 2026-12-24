@@ -1,0 +1,38 @@
+{
+  "welcome": {
+    "readMore": "Leia mais.",
+    "writeMore": "Escreva mais.",
+    "talk": "Converse."
+  },
+  "paused": {
+    "heading": "O acesso está em pausa",
+    "body_one": "Erros demais seguidos. Tente de novo em {{count}} minuto, ou redefina a senha agora.",
+    "body_few": "Erros demais seguidos. Tente de novo em {{count}} minutos, ou redefina a senha agora.",
+    "body_many": "Erros demais seguidos. Tente de novo em {{count}} de minutos, ou redefina a senha agora.",
+    "body_other": "Erros demais seguidos. Tente de novo em {{count}} minutos, ou redefina a senha agora."
+  },
+  "websiteOnly": "Esta conta só funciona no site.",
+  "finish": {
+    "heading": "Quase lá",
+    "cancel": "Cancelar"
+  },
+  "logInAfter": "Já abriu o link? Entre aqui.",
+  "months": {
+    "january": "Janeiro",
+    "february": "Fevereiro",
+    "march": "Março",
+    "april": "Abril",
+    "may": "Maio",
+    "june": "Junho",
+    "july": "Julho",
+    "august": "Agosto",
+    "september": "Setembro",
+    "october": "Outubro",
+    "november": "Novembro",
+    "december": "Dezembro"
+  },
+  "company": {
+    "or": "ou",
+    "hasAccount": "Já existe uma conta com este e-mail. Entre com a senha dela ou com um código enviado por e-mail."
+  }
+}

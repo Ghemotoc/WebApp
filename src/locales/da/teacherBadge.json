@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Hvordan vil du vise, at du underviser?",
+  "ways": {
+    "school_email": {
+      "title": "Bekræft en skole-e-mail",
+      "text": "Hurtigst. Åbn det link, vi sender til skoleadressen."
+    },
+    "proof": {
+      "title": "Upload et bevis på, at du underviser",
+      "text": "Et brev fra skolen eller et medarbejderkort. Kontrolleret på cirka to arbejdsdage."
+    }
+  },
+  "email": {
+    "label": "Skolens e-mailadresse",
+    "placeholder": "navn@skolen.dk",
+    "hint": "Den adresse, skolen har givet dig, for eksempel en, der ender på skolens navn. Gmail og andre private adresser gælder ikke.",
+    "send": "Send link",
+    "sending": "Sender …",
+    "status": {
+      "not_email": "Det er ikke en e-mailadresse endnu.",
+      "personal": "Privat adresse. Brug den fra skolen, eller upload et bevis.",
+      "school": "Ligner en skoleadresse.",
+      "other": "Vi kontrollerer, at den hører til en skole."
+    }
+  },
+  "proof": {
+    "label": "Bevis på, at du underviser",
+    "hint": "Brev fra skolen eller foto af medarbejderkortet. JPG, PNG eller PDF, højst 10 MB.",
+    "whatTitle": "Det bruger vi det til",
+    "whatText": "Kun til at kontrollere, at du underviser. Derefter bliver det slettet.",
+    "untilThen": "Imens virker kontoen som normalt, og mærket vises som",
+    "send": "Send beviset",
+    "sending": "Sender …"
+  },
+  "pending": "Lærermærke · afventer",
+  "linkSent": "Linket er sendt til {{email}}. Åbn det på en hvilken som helst enhed. Kan du ikke finde det? Se i spam.",
+  "proofSent": "Modtaget. Vi kontrollerer det på cirka to arbejdsdage og sender en notifikation. Kontoen virker som normalt.",
+  "failures": {
+    "signed_out": "Log ind igen, og prøv en gang til.",
+    "invalid": "Det er ikke en e-mailadresse endnu.",
+    "personal_address": "Privat adresse. Brug den fra skolen, eller upload et bevis.",
+    "not_available": "Man kan ikke søge om lærermærket lige nu.",
+    "too_soon": "Vent et minut, før du sender et nyt link.",
+    "unavailable": "Ikke sendt. Prøv igen om et par minutter.",
+    "wrong_type": "Vælg en JPG-, PNG- eller PDF-fil.",
+    "too_big": "Over 10 MB. Vælg en mindre fil.",
+    "no_file": "Vælg først en fil."
+  },
+  "settings": {
+    "heading": "Lærermærke",
+    "intro": "Åbn private klasserum for elever. Profilen viser »Lærer«.",
+    "have": "Du har haft lærermærket siden {{date}}.",
+    "waitingForStaff": "Bliver kontrolleret. Vi giver dig besked.",
+    "linkWaiting": "Åbn det link, vi har sendt til {{domain}}-adressen, senest {{date}}.",
+    "rejected": "Den seneste ansøgning blev ikke godkendt. Teamet skrev: »{{reason}}«",
+    "tryAgain": "Prøv igen med en anden skoleadresse eller et andet bevis.",
+    "removed": "Lærermærket er fjernet. Du kan søge om det igen, når du vil."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Lærer",
+      "title2": "mærke.",
+      "lead": "Private klasserum uden annoncer, som kun klassen ser."
+    },
+    "documentTitle": "Skoleadresse · {{productName}}",
+    "approved": "Det vises på profilen. Klasserummene er åbne.",
+    "waiting_for_staff": "En moderator kontrollerer, at adressen hører til en skole. Svaret kommer som en notifikation.",
+    "expired": "Bed om et nyt i Indstillinger.",
+    "gone": "Allerede brugt, eller der er sendt et nyere.",
+    "failed": "Prøv igen om et par minutter.",
+    "goToSettings": "Gå til Indstillinger",
+    "headings": {
+      "checking": "Kontrollerer linket",
+      "approved": "Lærermærket er tilføjet",
+      "waiting_for_staff": "Skoleadressen er bekræftet",
+      "expired": "Linket er udløbet",
+      "gone": "Linket virker ikke længere",
+      "failed": "Kunne ikke kontrollere linket"
+    },
+    "nextHeading": "Det sker der nu",
+    "steps": {
+      "confirmedTitle": "Skoleadressen er bekræftet",
+      "confirmedNote": "Færdig",
+      "checkTitle": "En moderator kontrollerer den",
+      "checkNote": "Næste",
+      "badgeTitle": "Lærermærket kommer på profilen",
+      "badgeNote": "Derefter kan der åbnes klasserum"
+    },
+    "goToSpaces": "Gå til Rum"
+  },
+  "teacher": "Lærer"
+}

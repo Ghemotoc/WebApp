@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Ta vare på fortellingene du begynner på",
+    "body": "Husk hvor du er i hver bok, og følg skribenter. Gratis, og gjort på et minutt.",
+    "join": "Bli med gratis",
+    "orJoinWith": "eller bli med via",
+    "otherWays": "Bli med på en annen måte",
+    "joinWithGoogle": "Bli med via Google",
+    "joinWithApple": "Bli med via Apple",
+    "joinWithMicrosoft": "Bli med via Microsoft",
+    "joinWithDiscord": "Bli med via Discord",
+    "haveAccount": "Er du allerede medlem?",
+    "logIn": "Logg inn",
+    "notNow": "Ikke nå",
+    "covers": "Fortellinger å begynne på",
+    "coverName": "{{title}} av {{writer}}"
+  }
+}

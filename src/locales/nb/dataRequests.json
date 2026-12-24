@@ -1,0 +1,79 @@
+{
+  "mine": {
+    "heading": "Forespørsler om data",
+    "intro": "Forespørsler om å se, flytte, rette eller slette data, og når vi svarer.",
+    "loadFailed": "Kunne ikke hente forespørslene. Prøv igjen senere.",
+    "title": "{{reference}}: {{type}}",
+    "received": "Mottatt {{date}}",
+    "deadline": "Vi svarer innen {{date}}",
+    "extended": "Vi trenger mer tid: {{reason}}",
+    "answered": "Besvart",
+    "types": {
+      "copy": "en kopi av dataene",
+      "move": "flytting av dataene",
+      "correct": "retting av dataene",
+      "delete": "sletting av dataene",
+      "other": "noe annet om dataene"
+    },
+    "channels": {
+      "in_app": "i appen",
+      "email": "på e-post",
+      "post": "i posten"
+    },
+    "question": "Denne forespørselen kom til oss {{channel}}, ikke fra kontoen din. Var det deg?",
+    "yes": "Ja, det var meg",
+    "no": "Nei, det var ikke meg",
+    "yesLabel": "Ja, forespørsel {{reference}} var fra meg",
+    "noLabel": "Nei, forespørsel {{reference}} var ikke fra meg",
+    "confirmed": "Du har bekreftet at det var deg.",
+    "denied": "Du svarte at det ikke var deg. Vi gjør ikke det forespørselen ber om, og vi undersøker saken.",
+    "answerFailed": "Kunne ikke lagre svaret. Prøv igjen.",
+    "notWaiting": "Vi venter ikke lenger på svar her.",
+    "copyReady": "Kopien er klar. Last den ned innen {{date}}. Etter det slettes den.",
+    "download": "Last ned",
+    "downloadLabel": "Last ned {{name}}",
+    "fileLine": "{{name}}, {{size}}"
+  },
+  "parent": {
+    "band": {
+      "title1": "Var det dere",
+      "title2": "som spurte?",
+      "lead": "Før {{productName}} utleverer eller endrer dataene til et ungt medlem, svarer en forelder eller foresatt én gang.",
+      "checkLead": "Noen har bedt om {{what}} for kontoen @{{handle}}. Ett svar forteller {{productName}} om vi skal gå videre."
+    },
+    "documentTitle": "Forespørsel om barnets data",
+    "loading": "Laster inn …",
+    "loadFailed": "Kunne ikke laste inn denne siden. Prøv igjen.",
+    "goneHeading": "Denne lenken virker ikke lenger",
+    "goneBody": "Den kan være erstattet av en nyere e-post, eller forespørselen er lukket. Trenger du hjelp? Kontakt oss.",
+    "checkHeading": "Har du bedt om dataene til @{{handle}}?",
+    "checkIntro": "{{date}} mottok vi forespørsel {{reference}} om {{what}} for kontoen @{{handle}}. Du har godkjent denne kontoen som forelder eller foresatt, så vi spør deg før vi gjør noe.",
+    "what": {
+      "copy": "en kopi av dataene",
+      "move": "en kopi av dataene for å flytte dem et annet sted",
+      "correct": "retting av dataene",
+      "delete": "sletting av dataene",
+      "other": "noe om dataene"
+    },
+    "yes": "Ja, vi har bedt om det",
+    "no": "Nei, ingen i familien har bedt om det",
+    "answerFailed": "Svaret ble ikke lagret. Prøv igjen.",
+    "confirmedHeading": "Takk",
+    "confirmedBody": "Du har bekreftet forespørsel {{reference}}. Vi sender en e-post til denne samme adressen når det er gjort, aldri til en annen.",
+    "deniedHeading": "Takk for at du sa fra",
+    "deniedBody": "Du svarte at ingen i familien har sendt forespørsel {{reference}}, så vi sender ingenting. Tror du at noen er ute etter dataene til barnet? Kontakt oss.",
+    "copyHeading": "Kopien av dataene til @{{handle}}",
+    "copyIntro": "Dette er kopien for forespørsel {{reference}}: alt @{{handle}} har lagt inn her, som en maskinlesbar fil (data.json), hver fortelling som Word-fil og PDF, og biblioteket som regneark.",
+    "copyOnce": "Lenken virker én gang. Når du har trykket på Åpne filene, har du en time på å laste dem ned. Bruk en enhet du stoler på.",
+    "openButton": "Åpne filene",
+    "openFailed": "Kunne ikke åpne filene. Prøv igjen.",
+    "openUntil": "Du kan laste ned filene til {{time}}.",
+    "fileLine": "{{name}}, {{size}}",
+    "download": "Last ned",
+    "downloadLabel": "Last ned {{name}}",
+    "used": "Lenken er allerede brukt. Trenger du fortsatt filene? Kontakt oss for å få en ny lenke.",
+    "expired": "Filene er borte, de lagres i sju dager. Trenger du dem fortsatt? Kontakt oss.",
+    "questions": "Spørsmål?",
+    "contactUs": "Kontakt oss"
+  }
+}

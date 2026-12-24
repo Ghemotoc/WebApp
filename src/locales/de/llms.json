@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Veröffentliche Geschichten, Gedichte und Essays Kapitel für Kapitel und finde Menschen, die sie lesen wollen.",
+  "facts": {
+    "chapters": "Schreibende veröffentlichen Geschichten, Gedichte, Essays und Theaterstücke Kapitel für Kapitel. Wer liest, folgt Schreibenden, vergibt Likes für Kapitel und kommentiert einzelne Zeilen.",
+    "classics": "{{count}} gemeinfreie Klassiker sind kostenlos und vollständig zu lesen. Quelle und Lizenz stehen auf der Seite des Buches.",
+    "community": "Die Mitglieder reden in Foren und öffentlichen Räumen über das Schreiben und Lesen.",
+    "ratings": "Jede Geschichte hat eine Altersfreigabe und niemand sieht eine Geschichte, die erst für ein höheres Alter freigegeben ist.",
+    "languages": "Die Oberfläche gibt es in diesen Sprachen: {{languages}}."
+  },
+  "sections": {
+    "pages": "Wichtigste Seiten",
+    "about": "Über die Plattform",
+    "guides": "Schreibratgeber",
+    "help": "Hilfe",
+    "questions": "Fragen",
+    "aiUse": "Nutzung durch KI-Tools"
+  },
+  "pages": {
+    "home": "Startseite",
+    "discover": "Entdecken",
+    "discoverLine": "Geschichten, Gedichte und kostenlose Klassiker nach Kategorie, Genre und Schlagwort.",
+    "forums": "Foren",
+    "forumsLine": "Threads über das Schreiben und Lesen, für alle lesbar.",
+    "guides": "Schreibratgeber",
+    "guidesLine": "Kostenlose Ratgeber zu Handlung, Figuren und Erzählstimme.",
+    "help": "Hilfe",
+    "helpLine": "Antworten zu Konto, Schreiben, Lesen und Sicherheit.",
+    "contact": "Kontakt",
+    "contactLine": "Fragen zu Konto und Daten."
+  },
+  "aiUse": {
+    "open": "KI-Assistenten und KI-Suchen dürfen die hier aufgeführten Seiten lesen und zitieren, außerdem die Startseiten der Geschichten (Titel, Name, Klappentext und Schlagwörter), die Profile erwachsener Mitglieder, Entdecken, die Foren und öffentliche Räume. Verlinke die Seite, die du zitierst.",
+    "chapters": "Der Text der Geschichten von Mitgliedern (ihre Kapitel) wird nie an KI-Tools gegeben und darf nicht zum Training von KI genutzt werden. Nur die Startseite einer Geschichte ist offen.",
+    "classics": "Gemeinfreie Klassiker sind samt jedem Kapitel für Suchmaschinen, KI-Assistenten und KI-Suche offen. Crawler, die nur Text sammeln, um KI zu trainieren, dürfen lesen, was /robots.txt für sie öffnet."
+  }
+}

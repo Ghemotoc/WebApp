@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Jura",
+  "sideMeta": "Reglerne, med enkle ord",
+  "lead": "Hver del begynder med en kort version. Hvis de to ser ud til at sige noget forskelligt, så spørg os.",
+  "documentsNavLabel": "Juridiske dokumenter",
+  "documents": {
+    "terms": {
+      "tab": "Vilkår",
+      "name": "Vilkår"
+    },
+    "privacy": {
+      "tab": "Privatlivspolitik",
+      "name": "Privatlivspolitik"
+    },
+    "guidelines": {
+      "tab": "Retningslinjer for fællesskabet",
+      "name": "Retningslinjer for fællesskabet"
+    },
+    "contact": {
+      "tab": "Kontakt",
+      "name": "Kontakt og juridiske oplysninger"
+    },
+    "accessibility": {
+      "tab": "Tilgængelighed",
+      "name": "Tilgængelighedserklæring"
+    }
+  },
+  "status": {
+    "label": "Dokumentets status",
+    "version": "Version {{version}}",
+    "updated": "Sidst opdateret {{date}}",
+    "inLanguages": "På {{languages}}"
+  },
+  "fallbackLanguage": "Ikke oversat endnu, så teksten vises på engelsk.",
+  "summaryHeading": "Kort fortalt",
+  "shortVersion": "Kort fortalt",
+  "fullText": "Hele teksten",
+  "loadFailed": {
+    "title": "Kunne ikke hente siden",
+    "body": "Tjek forbindelsen, og prøv igen.",
+    "retry": "Prøv igen"
+  },
+  "notFound": {
+    "title": "Der er intet dokument på denne adresse",
+    "body": "Vælg et af dokumenterne på listen."
+  },
+  "update": {
+    "regionLabel": "Opdaterede regler",
+    "eyebrow": "Læs ændringerne",
+    "titleOne": "Vi har opdateret: {{document}}",
+    "titleMany": "Vi har opdateret vores regler",
+    "change": "{{document}}, version {{version}}: {{summary}}",
+    "body": "Læs og accepter den nye version, før du publicerer noget igen. Du kan læse videre imens.",
+    "read": "Læs, hvad der er ændret",
+    "accept": "Accepter og fortsæt",
+    "accepting": "Gemmer …",
+    "failed": "Det virkede ikke. Prøv igen."
+  },
+  "contactUs": {
+    "text": "Et spørgsmål eller et problem med en konto?",
+    "link": "Skriv til os"
+  },
+  "reportForm": {
+    "orderLink": "Myndigheder: send et påbud om fjernelse"
+  },
+  "country": {
+    "heading": "Land: {{place}}",
+    "yourCountry": "dit land",
+    "joinFrom": "{{place}}: Du kan blive medlem, fra du er {{age}} år.",
+    "consentBelow": "Er du under {{age}} år, skal en forælder eller værge give sit samtykke først.",
+    "noConsent": "Ingen forælder eller værge skal give samtykke, når du er gammel nok til at blive medlem.",
+    "blockedBelow": "Er du under {{age}} år, kan du ikke blive medlem dér, heller ikke med samtykke fra en forælder eller værge.",
+    "toVerify": "En jurist er stadig ved at kontrollere denne regel.",
+    "agesHeading": "Aldersgrænser i hvert land",
+    "agesIntro": "Alderen for at blive medlem, og den alder, man skal være under, for at en forælder eller værge først skal give samtykke, for hvert land. En region med sin egen lov har sin egen række. Lande, der ikke står på listen, følger den strengeste regel.",
+    "defaultName": "Alle andre lande",
+    "unknownRegion": "provins eller delstat ukendt",
+    "never": "Aldrig",
+    "columns": {
+      "place": "Land eller region",
+      "join": "Kan blive medlem fra",
+      "consent": "Forælder giver samtykke under",
+      "blocked": "Spærret under"
+    }
+  },
+  "questions": {
+    "heading": "Spørgsmål eller en rapport?",
+    "report": "Vil du rapportere ulovligt indhold? Alle kan bruge <report>rapportformularen</report>."
+  },
+  "centreName": "Juridisk center",
+  "sideColumnLabel": "Om dette dokument"
+}

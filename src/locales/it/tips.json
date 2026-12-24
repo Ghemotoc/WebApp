@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Consigli per chi è appena arrivato",
+      "heading": "È la prima volta qui? Tre cose da sapere",
+      "hide": "Nascondi questi consigli",
+      "genres": {
+        "title": "Trova la prossima storia preferita",
+        "text": "In Leggi c’è uno scaffale per ogni genere, dal romance al giallo. Seguine uno e ti aspetta in Biblioteca.",
+        "link": "Sfoglia i generi"
+      },
+      "comments": {
+        "title": "Decidi chi può commentare",
+        "text": "Tutti, solo i follower o nessuno: scegli per ogni storia, e metti in pausa i nuovi commenti quando vuoi.",
+        "link": "Impostazioni dei commenti"
+      },
+      "stats": {
+        "title": "Guarda i lettori che trovano la storia",
+        "text": "Le statistiche contano letture, commenti e follower per ogni capitolo. I numeri piccoli si vedono come Meno di 5, così nessun lettore si riconosce.",
+        "link": "Apri le statistiche"
+      }
+    },
+    "hints": {
+      "gotIt": "Ho capito",
+      "read_genres": {
+        "title": "Scegli un genere, trova uno scaffale.",
+        "text": "Ogni genere ha il suo scaffale, come in libreria."
+      },
+      "story_comments": {
+        "title": "Chi può commentare?",
+        "text": "Scegli per ogni storia, e metti in pausa i nuovi commenti quando ti serve un po’ di respiro."
+      },
+      "story_stats": {
+        "title": "Ogni grande storia è partita da zero.",
+        "text": "All’inizio i numeri crescono piano. Sotto 5 si vede Meno di 5, così nessuno può capire chi l’ha letta."
+      },
+      "editor_drafts": {
+        "title": "Scrivi in libertà. Per ora non è pubblico niente.",
+        "text": "Le bozze si salvano mentre scrivi. I lettori vedono un capitolo solo dopo Pubblica, o all’ora programmata."
+      },
+      "comment_box": {
+        "title": "Il commento che un autore ricorda.",
+        "text": "Di’ che cosa funziona e in quale punto hai perso il filo. Gentile e preciso vale più di lungo.",
+        "link": "Regole della community"
+      },
+      "profile_safety": {
+        "title": "Qualcosa non va? Due pulsanti ti aiutano.",
+        "text": "Segnala e Blocca sono su ogni profilo, storia e commento."
+      },
+      "write_guides": {
+        "title": "Una scena non va avanti?",
+        "text": "Le guide di scrittura vanno dal blocco dello scrittore al punto di vista, ognuna con un breve esercizio.",
+        "link": "Guide alla scrittura"
+      }
+    }
+  }
+}

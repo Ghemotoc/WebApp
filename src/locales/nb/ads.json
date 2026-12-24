@@ -1,0 +1,46 @@
+{
+  "why": {
+    "button": "Hvorfor ser jeg denne annonsen?",
+    "ours": "Dette er en av nettstedets egne sider.",
+    "matchesParts": "Den passer til denne siden: {{parts}}.",
+    "matchesPage": "Den er valgt ut fra denne siden.",
+    "category": "kategorien {{name}}",
+    "tag": "emneordet {{name}}",
+    "language": "språket {{name}}",
+    "promise": "Annonser blir aldri tilpasset personer: ikke etter alder, hva du har lest, eller hvilken enhet du bruker. Det gjelder alle.",
+    "sponsored": "{{name}} har betalt for annonsen, og teamet vårt har kontrollert at den passer for alle lesere.",
+    "network": "Fra annonsenettverket til Google. Det er stilt inn slik at annonsene aldri tilpasses deg, og slik at kategorier som alkohol og pengespill er sperret."
+  },
+  "house": {
+    "from": "Fra {{productName}}",
+    "landing": {
+      "action": "Ta en titt"
+    },
+    "staff": {
+      "action": "Ta en titt"
+    },
+    "write": {
+      "title": "Hver fortelling begynner med én linje. Skriv din.",
+      "action": "Begynn å skrive"
+    },
+    "classics": {
+      "title": "Rumenske klassikere og klassikere fra hele verden, gratis å lese.",
+      "action": "Les klassikerne"
+    },
+    "forums": {
+      "title": "Snakk om bøker og skriving med andre lesere.",
+      "action": "Åpne forumene"
+    }
+  },
+  "sponsor": {
+    "from": "Fra {{name}}",
+    "visit": "Gå til nettstedet",
+    "newTab": "(åpnes i en ny fane)",
+    "code": "Kode",
+    "copy": "Kopier",
+    "copyLabel": "Kopier koden {{code}}",
+    "copied": "Kopiert.",
+    "copyFailed": "Nettleseren stoppet kopieringen. Merk koden for å kopiere den.",
+    "by": "Sponset av"
+  }
+}

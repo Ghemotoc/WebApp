@@ -143,7 +143,8 @@ function AreaContent(props: {
       <div className="flex min-w-0 flex-col gap-10">
         <header {...languageAttributes(area.languageCode)} className="flex flex-col gap-3">
           <GuidesBreadcrumb steps={[{ label: title }]} isFromHub />
-          <h1 className="m-0 type-display text-ink-heading">{title}</h1>
+          {/* Smaller on phones: "Schreibratgeber" at 48 px is wider than the screen (S1-E18-08). */}
+          <h1 className="m-0 type-title text-ink-heading min-[600px]:type-display">{title}</h1>
           {/* The area's line, then how many guides and in which order (board A12's lead). */}
           <p className="m-0 type-lead text-ink">
             {withBrand(area.content.summary)} {t('guides.orderLine', { count: guides.length })}

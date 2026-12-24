@@ -1,0 +1,44 @@
+{
+  "chapters": {
+    "heading": "Aparência dos capítulos",
+    "intro": "As mesmas escolhas de Aa na página de leitura, em todos os dispositivos.",
+    "preview": "Prévia",
+    "previewText": "Toda quinta-feira, 14 adolescentes descem 200 metros de elevador até uma antiga mina de sal para ensaiar. A regente do coro conta um por um na descida."
+  },
+  "layout": {
+    "heading": "Página de leitura",
+    "sidePanel": "Painel lateral ao abrir um capítulo",
+    "shown": "Visível",
+    "hidden": "Oculto",
+    "hint": "Oculto deixa o capítulo com a largura toda. A página de leitura lembra a última escolha."
+  },
+  "days": {
+    "heading": "Dias de leitura",
+    "intro": "Só você vê isto. Os minutos de cada dia ficam guardados por duas semanas. O gráfico está na Biblioteca.",
+    "targetHint": "De 1 a 600, ou vazio para não ter meta.",
+    "remindHint": "Uma única notificação nesse dia, na hora escolhida, nunca sobre um dia perdido. Não entre 22:00 e 07:00, horas de silêncio para menores de 18 anos."
+  },
+  "writing": {
+    "heading": "Dias de escrita",
+    "intro": "Só você vê isto. Um dia conta quando palavras novas são salvas. O Início e o Cantinho da escrita mostram a semana.",
+    "target": "Dias de escrita por semana",
+    "noTarget": "Sem meta",
+    "daysOption_one": "{{count}} dia",
+    "daysOption_few": "{{count}} dias",
+    "daysOption_many": "{{count}} de dias",
+    "daysOption_other": "{{count}} dias",
+    "goal": "Meta do mês de escrita",
+    "goalOption": "{{words}} palavras",
+    "streak": "Manter uma sequência",
+    "streakHint": "Dois dias de descanso por semana. Uma semana perdida termina a sequência; a última continua à vista.",
+    "noStreakUnder18": "Menores de 18 anos: só dias e meta, sem sequência.",
+    "saved": "Salvo.",
+    "saveFailed": "A mudança não foi salva. Tente de novo.",
+    "loadFailed": "Não foi possível carregar os dias de escrita. Tente de novo."
+  },
+  "offline": {
+    "heading": "Leitura sem internet",
+    "label": "Chega com os aplicativos",
+    "body": "Downloads, espaço usado e a opção só com Wi-Fi chegam aqui com os aplicativos para computador e celular."
+  }
+}

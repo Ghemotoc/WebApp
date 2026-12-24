@@ -84,6 +84,10 @@ select is(
   (select name || ' / ' || description from public.forum_index('en') where slug = 'worldbuilding'),
   'Worldbuilding / Maps, magic systems and invented places',
   'forum_index gives the English name and description');
+-- French plays a language without forum names, so its real ones (S1-E18-09) go away for this test.
+reset role;
+delete from public.forum_names where language_code = 'fr';
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is((select name from public.forum_index('fr') where slug = 'worldbuilding'), 'Worldbuilding',
   'a language with no name falls back to English (S1-E18-05)');
 select is((select thread_count + post_count from public.forum_index('ro') where slug = 'worldbuilding'), 0::bigint,

@@ -1,0 +1,136 @@
+{
+  "breadcrumb": {
+    "languages": "Språk"
+  },
+  "page": {
+    "documentTitle": "{{story}} · Språk",
+    "heading": "Språk",
+    "intro": "Originalen og alle oversettelsene av denne fortellingen.",
+    "signedOut": "Logg inn for å administrere språkene til en fortelling.",
+    "notFound": "Denne kontoen har ingen slik fortelling.",
+    "loadFailed": "Kunne ikke hente språkene. Prøv igjen."
+  },
+  "table": {
+    "caption": "Språkene til denne fortellingen",
+    "language": "Språk",
+    "title": "Tittel",
+    "chapters": "Kapitler",
+    "status": "Status",
+    "actions": "Handlinger",
+    "original": "Original",
+    "chaptersOf": "{{count}} av {{total}}",
+    "published": "Publisert",
+    "draft": "Utkast",
+    "open": "Åpne",
+    "openLabel": "Åpne kapitlene i {{title}}",
+    "translate": "Oversett",
+    "translateLabel": "Oversett til {{language}}",
+    "translateOnBiggerScreen": "Oversett på et nettbrett eller en datamaskin"
+  },
+  "add": {
+    "heading": "Legg til et språk",
+    "language": "Språk",
+    "chooseLanguage": "Velg et språk",
+    "title": "Tittel på det språket",
+    "blurb": "Baksidetekst på det språket",
+    "note": "Bare du oversetter den, med originalen ved siden av. Kapitlene vises etter hvert som du publiserer dem. Til da får leserne en lenke til originalen.",
+    "cancel": "Avbryt",
+    "submit": "Legg til språket",
+    "adding": "Legger til …",
+    "problems": {
+      "languageMissing": "Velg et språk.",
+      "titleMissing": "Legg til en tittel på det språket.",
+      "languageTaken": "Fortellingen har allerede det språket.",
+      "tooMany": "En fortelling kan ha opptil {{max}} språk.",
+      "notActive": "Denne kontoen kan ikke publisere ennå.",
+      "failed": "Språket ble ikke lagt til. Prøv igjen."
+    }
+  },
+  "side": {
+    "heading": "Én fortelling, mange språk",
+    "body": "Hvert språk er en utgave av den samme fortellingen. Likerklikk og lesninger legges sammen, og leserne kan bytte språk i et hvilket som helst kapittel. Språkvalget vises når det finnes to språk."
+  },
+  "chapters": {
+    "documentTitle": "Oversett · {{story}}",
+    "eyebrow": "Oversettelse · {{language}}",
+    "intro": "Oversett ett kapittel om gangen, ved siden av originalen. Du kan publisere det når originalen er ute.",
+    "listHeading": "Kapitler",
+    "chapterNumber": "Kapittel {{number}}",
+    "untitled": "Kapittel uten tittel",
+    "empty": "Originalen har ingen kapitler ennå.",
+    "originalNotPublished": "Originalen er ikke publisert",
+    "status": {
+      "notStarted": "Ikke begynt",
+      "draft": "Utkast",
+      "scheduled": "Planlagt",
+      "published": "Publisert"
+    },
+    "start": "Oversett",
+    "startLabel": "Oversett kapittel {{number}}",
+    "continue": "Fortsett",
+    "continueLabel": "Fortsett på kapittel {{number}}",
+    "startFailed": "Kunne ikke starte oversettelsen. Prøv igjen.",
+    "notAnEdition": "Dette er originalen. Velg et språk å oversette til.",
+    "backToLanguages": "Språk",
+    "seePage": "Se siden til fortellingen"
+  },
+  "details": {
+    "heading": "Tittel og beskrivelse",
+    "title": "Tittel på {{language}}",
+    "blurb": "Beskrivelse på {{language}}",
+    "save": "Lagre",
+    "saving": "Lagrer …",
+    "saved": "Lagret.",
+    "titleMissing": "Legg til en tittel.",
+    "failed": "Ikke lagret. Prøv igjen."
+  },
+  "remove": {
+    "heading": "Fjern dette språket",
+    "body": "Sletter utgaven på {{language}} og kapitlene i den. Originalen og de andre språkene blir værende.",
+    "button": "Fjern {{language}}",
+    "confirm": "Fjerne {{language}}? Du kan gjenopprette utgaven innen 30 dager fra Nylig slettet i Skriv.",
+    "yes": "Ja, fjern",
+    "no": "Behold",
+    "failed": "Språket ble ikke fjernet. Prøv igjen."
+  },
+  "editor": {
+    "documentTitle": "Oversett kapittel {{number}} · {{story}}",
+    "place": "Kapittel {{number}} · {{title}}",
+    "saveDraft": "Lagre utkastet",
+    "publish": "Publiser på {{language}}",
+    "publishChanges": "Publiser endringene",
+    "working": "Arbeider …",
+    "progress": "{{count}} av {{total}} ord så langt",
+    "chapterTitle": "Tittel på kapittelet på {{language}}",
+    "translateParagraph": "Oversett avsnitt {{number}}",
+    "tip": "Oversett med dine egne ord, ikke avsnitt for avsnitt. Leserne ser originalen til du publiserer.",
+    "fullEditor": "Åpne i den fulle redigeringen",
+    "fullEditorHint": "For overskrifter, bilder, fotnoter og annen formatering.",
+    "noParagraphs": "Det originale kapittelet har ingen tekst ennå.",
+    "unsaved": "Endringer som ikke er lagret",
+    "notFound": "Denne kontoen har ikke noe slikt oversatt kapittel.",
+    "loadFailed": "Kunne ikke hente kapittelet. Prøv igjen.",
+    "outcomes": {
+      "saved": "Utkastet er lagret.",
+      "published": "Publisert på {{language}}.",
+      "conflict": "Lagret et annet sted etter at du åpnet det. Last inn siden på nytt for å se den nyeste teksten.",
+      "originalNotPublished": "Publiser det originale kapittelet først. Oversettelsen er lagret som utkast.",
+      "empty": "Oversett minst ett avsnitt for å publisere.",
+      "notActive": "Denne kontoen kan ikke publisere ennå.",
+      "adultNeeds18": "Aldersgrensen Voksne er for skribenter som er 18 år eller eldre. Vil du publisere, må du endre det som gjør at teksten trenger den, og så senke aldersgrensen.",
+      "tooLong": "For langt til å lagres.",
+      "failed": "Ikke lagret. Prøv igjen."
+    },
+    "originalHead": "Original",
+    "translationHead": "Oversettelse",
+    "wordCount_one": "{{count}} ord",
+    "wordCount_few": "{{count}} ord",
+    "wordCount_other": "{{count}} ord",
+    "scrollTogether": "Rull begge sidene samtidig",
+    "phone": {
+      "heading": "Oversett på en større skjerm",
+      "line": "Du trenger et nettbrett eller en datamaskin for å oversette, så det er plass til originalen ved siden av. Utkastet til kapittel {{number}} på {{language}} er lagret.",
+      "back": "Tilbake til språkene"
+    }
+  }
+}

@@ -45,10 +45,23 @@ function flatten(tree: LocaleTree, prefix: string, into: Map<string, string>): v
 }
 
 /**
+ * Says whether a key is the plural form for exact millions ("_many"), which French, Spanish, Italian
+ * and Portuguese need and English and Romanian don't have (S1-E18-09 to 12). The editor compares each
+ * text with the English and Romanian ones, so a key without them has no row.
+ *
+ * @param entry - the key
+ * @returns true when only those languages hold the key
+ */
+function isMillionsFormOfOtherLanguages(entry: CatalogueEntry): boolean {
+  const hasEnglishOrRomanian = 'en' in entry.fileTexts || 'ro' in entry.fileTexts;
+  return entry.path.endsWith('_many') && !hasEnglishOrRomanian;
+}
+
+/**
  * Builds the catalogue from the files the app bundles.
  *
  * @param files - the files by path (the bundled ones; tests pass their own)
- * @returns every key, sorted by namespace and path
+ * @returns every key except those forms, sorted by namespace and path
  */
 export function buildCatalogue(files: Record<string, LocaleTree> = localeFiles): CatalogueEntry[] {
   const entries = new Map<string, CatalogueEntry>();
@@ -67,7 +80,9 @@ export function buildCatalogue(files: Record<string, LocaleTree> = localeFiles):
       entries.set(textKey, entry);
     }
   }
-  return [...entries.values()].sort((first, second) => first.textKey.localeCompare(second.textKey));
+  // Step 3: leave out the plural form for exact millions, which English and Romanian don't have.
+  const listed = [...entries.values()].filter((entry) => !isMillionsFormOfOtherLanguages(entry));
+  return listed.sort((first, second) => first.textKey.localeCompare(second.textKey));
 }
 
 /**

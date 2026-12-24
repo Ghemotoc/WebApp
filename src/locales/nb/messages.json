@@ -1,0 +1,176 @@
+{
+  "documentTitle": "Meldinger",
+  "chatDocumentTitle": "Meldinger med {{name}}",
+  "title": "Meldinger",
+  "lead": "Private samtaler med skribenter og lesere. Bare tekst.",
+  "signedOut": "Logg inn for å se meldingene.",
+  "logIn": "Logg inn",
+  "list": {
+    "title": "Samtaler",
+    "tabsLabel": "Hvilke samtaler",
+    "all": "Samtaler",
+    "requests": "Forespørsler",
+    "requestsCount": "Forespørsler · {{number}}",
+    "empty": "Ingen samtaler ennå. Velg Melding på en profil, eller start en ny samtale.",
+    "requestsEmpty": "Ingen meldingsforespørsler.",
+    "requestsHint": "Den første meldingen fra folk du ikke følger, venter her til du godtar.",
+    "you": "Du: {{text}}",
+    "removed": "[Fjernet av moderatorene]",
+    "waiting": "Venter på at personen skal godta",
+    "loadFailed": "Kunne ikke hente samtalene. Prøv igjen.",
+    "saidNoThanks": "Takket nei foreløpig",
+    "yesterday": "i går",
+    "new": "Ny"
+  },
+  "rules": {
+    "minors": "Voksne kan aldri sende meldinger til noen under 16 år. Er du 16 eller 17 år, er meldinger fra voksne av til du slår dem på selv.",
+    "audience": {
+      "everyone": "Akkurat nå kan hvem som helst sende deg meldinger.",
+      "people_i_follow": "Bare folk du følger, kan sende deg meldinger.",
+      "nobody": "Ingen kan starte en ny samtale med deg."
+    }
+  },
+  "chat": {
+    "pickTitle": "Velg en samtale",
+    "pick": "Velg noen til venstre, eller start en samtale med en skribent du følger.",
+    "newChat": "Ny samtale",
+    "notFound": "Det finnes ingen med det brukernavnet å skrive til.",
+    "loadFailed": "Kunne ikke hente denne samtalen. Prøv igjen.",
+    "messagesLabel": "Meldinger med {{name}}",
+    "you": "Du",
+    "removed": "[Fjernet av moderatorene]",
+    "startHint": "Si hei. Hvis {{name}} ikke følger deg, havner den første meldingen blant forespørslene.",
+    "waiting": "Venter blant forespørslene til {{name}}. Du kan sende mer når forespørselen er godtatt.",
+    "notTaking": "{{name}} tar ikke imot meldinger akkurat nå.",
+    "composerLabel": "Melding til {{name}}",
+    "send": "Send",
+    "reportLabel": "meldingen fra {{name}} kl. {{time}}",
+    "noThanksReply": "{{name}} svarte: «Takk for at du skrev, men jeg vil helst ikke snakke akkurat nå.»",
+    "noThanksAgain": "Du kan sende en ny forespørsel fra {{date}}.",
+    "missing": "Skriv en melding først.",
+    "today": "I dag",
+    "moreFor": "Flere valg for meldingen fra {{name}} kl. {{time}}",
+    "adultsOff": "Meldinger fra voksne er av i innstillingene, så du kan ikke skrive til {{name}}."
+  },
+  "bar": {
+    "back": "Tilbake til Meldinger",
+    "more": "Mer: blokker eller rapporter"
+  },
+  "header": {
+    "kind": {
+      "fiction": "Skjønnlitterær skribent",
+      "poetry": "Poet",
+      "nonfiction_essays": "Essayist",
+      "other": "Skribent"
+    },
+    "story_one": "{{title}}, {{count}} kapittel",
+    "story_few": "{{title}}, {{count}} kapitler",
+    "story_other": "{{title}}, {{count}} kapitler"
+  },
+  "share": {
+    "pick": "Velg en samtale, eller start en ny, for å sende denne lenken.",
+    "ready": "Lenken er lagt til. Skriv noen ord, og trykk på Send.",
+    "cancel": "Ikke send"
+  },
+  "request": {
+    "title": "{{name}} vil sende deg meldinger",
+    "explain": "Personen kan ikke sende mer før du godtar. Sletter du forespørselen, får personen ikke vite det.",
+    "accept": "Godta forespørselen",
+    "delete": "Slett forespørselen",
+    "deleted": "Forespørselen er slettet. {{name}} får ikke vite det.",
+    "noThanks": "Nei takk",
+    "noThanksExplain": "«Nei takk» sender et kort og vennlig svar, og personen kan ikke spørre igjen på 30 dager."
+  },
+  "block": {
+    "button": "Blokker",
+    "open": "Blokker {{name}}",
+    "eyebrow": "Blokker",
+    "title": "Blokkere {{name}}?",
+    "body": "Ingen av dere kan sende meldinger til, nevne eller følge den andre. {{name}} får ikke vite det.",
+    "confirm": "Blokker {{name}}",
+    "saving": "Blokkerer …",
+    "cancel": "Ikke blokker",
+    "close": "Lukk",
+    "failed": "Kunne ikke blokkere personen. Prøv igjen."
+  },
+  "about": {
+    "title": "Om denne samtalen",
+    "viewProfile": "Se profilen til {{name}}",
+    "followEachOther": "følger hverandre",
+    "iFollow": "følger personen",
+    "theyFollow": "følges av personen",
+    "noFollow": "følger ikke hverandre",
+    "whoTitle": "Hvem kan sende deg meldinger",
+    "audience": {
+      "everyone": "Alle",
+      "people_i_follow": "Folk du følger",
+      "nobody": "Ingen"
+    },
+    "adultsTitle": "Meldinger fra voksne",
+    "on": "På",
+    "off": "Av",
+    "adultsHint": "Voksne kan aldri sende meldinger til noen under 16 år. Er du 16 eller 17 år, er meldinger fra voksne av til du slår dem på selv. Bare du kan slå dette på, i Innstillinger.",
+    "privacy": "Meldingene er ikke ende-til-ende-kryptert. Teamet vårt leser dem bare når de blir rapportert, eller når loven krever det.",
+    "profile": "Profil",
+    "you": "Du"
+  },
+  "newChat": {
+    "eyebrow": "Meldinger",
+    "title": "Start en ny samtale",
+    "close": "Lukk",
+    "intro": "Folk du følger som kan få meldinger. Åpne en for å starte samtalen.",
+    "listLabel": "Folk du følger",
+    "empty": "Ingen å skrive til ennå. Skribenter du følger og kan skrive til, vises her.",
+    "loadFailed": "Kunne ikke hente folk du følger. Prøv igjen."
+  },
+  "failures": {
+    "not_taking": "Personen tar ikke imot meldinger akkurat nå.",
+    "refused": "Skriv mellom 1 og 2 000 tegn.",
+    "not_found": "Det finnes ingen med det brukernavnet.",
+    "too_many": "Du har nådd grensen for meldinger i timen. Prøv igjen om {{minutes}} minutter.",
+    "unreachable": "Det gikk ikke. Prøv igjen."
+  },
+  "settings": {
+    "pageLink": "Innstillinger for meldinger",
+    "change": "Endre",
+    "changeWho": "Endre hvem som kan sende deg meldinger",
+    "changeAdults": "Endre meldinger fra voksne",
+    "heading": "Hvem kan sende deg meldinger",
+    "intro": "Velg hvem som kan starte en ny samtale. Samtaler du allerede har, fortsetter.",
+    "whoLegend": "Hvem kan starte en samtale med deg",
+    "adultHint": "For voksne er «Alle» valgt fra starten. «Ingen» stopper nye samtaler.",
+    "under18Hint": "For alle under 18 år er «Folk du følger» valgt fra starten. «Ingen» stopper nye samtaler.",
+    "adultsLabel": "La voksne sende meg meldinger",
+    "deleteNote": "Du sletter en samtale under Om denne samtalen. Når begge har slettet den, er den borte for godt.",
+    "loadFailed": "Kunne ikke hente innstillingene for meldinger. Prøv igjen.",
+    "saveFailed": "Kunne ikke lagre. Prøv igjen.",
+    "on": "På",
+    "off": "Av"
+  },
+  "deleteChat": {
+    "button": "Slett samtalen",
+    "title": "Slette samtalen med {{name}}?",
+    "body": "Den forsvinner fra innboksen nå. {{name}} beholder en kopi til samtalen er slettet der også.",
+    "confirm": "Slett samtalen",
+    "deleting": "Sletter …",
+    "cancel": "Behold samtalen",
+    "close": "Lukk",
+    "failed": "Kunne ikke slette samtalen. Prøv igjen."
+  },
+  "emails": {
+    "heading": "E-poster om meldinger",
+    "intro": "Få en e-post når du får en melding eller en forespørsel. Den sier hvem som skrev, aldri hva, og venter i 5 minutter, så du ikke får den midt i en samtale.",
+    "emailsLabel": "Send meg en e-post når jeg får en melding",
+    "quietLabel": "Stilletid: hold tilbake disse e-postene til morgenen",
+    "quietHint": "E-postene venter til stilletiden er over.",
+    "under18Hint": "For alle under 18 år er stilletiden alltid på. Du kan flytte den så lenge den dekker tiden fra 22.00 til 07.00.",
+    "quietFrom": "Fra",
+    "quietUntil": "Til",
+    "save": "Lagre valgene for e-post",
+    "saved": "Lagret.",
+    "saveFailed": "Kunne ikke lagre. Start og slutt kan ikke være på samme klokkeslett.",
+    "under18Refused": "Kunne ikke lagre. Stilletiden må begynne senest 22.00 og slutte tidligst 07.00.",
+    "localClock": "Tidene følger klokken på enheten din.",
+    "romanianClock": "Rumensk tid."
+  }
+}

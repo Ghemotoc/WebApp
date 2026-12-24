@@ -1,0 +1,56 @@
+{
+  "heading": "Måter å logge inn på",
+  "intro": "Logg inn med en av disse. Hver av dem kan brukes i stedet for passordet. Behold minst én.",
+  "ageLine": "Alderskontrollen gjelder fortsatt. Tjenestene du logger inn med, deler ikke alderen.",
+  "listLabel": "Måter å logge inn på",
+  "loadFailed": "Kunne ikke hente innloggingsmåtene. Prøv igjen.",
+  "connected": "Koblet til",
+  "notConnected": "Ikke koblet til",
+  "connect": "Koble til",
+  "connectNamed": "Koble til {{what}}",
+  "disconnect": "Koble fra",
+  "disconnectNamed": "Koble fra {{what}}",
+  "lastWay": "Koble til en annen måte før du fjerner den siste.",
+  "count_one": "Du har {{count}} måte å logge inn på.",
+  "count_few": "Du har {{count}} måter å logge inn på.",
+  "count_other": "Du har {{count}} måter å logge inn på.",
+  "email": {
+    "name": "E-post og passord",
+    "detailOn": "E-post og passord. Endre passordet med «Glemt passordet?» på innloggingssiden.",
+    "detailOff": "Ikke noe passord. Lag et for å kunne logge inn med e-post også.",
+    "setPassword": "Lag et passord"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Bruk en Google-konto"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Bruk en Apple-konto"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Bruk en Outlook- eller Microsoft-konto"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Bruk en Discord-konto"
+  },
+  "passkey": {
+    "name": "Passnøkkel",
+    "anotherName": "En annen passnøkkel",
+    "detail": "Fingeravtrykk, ansikt eller enhetens PIN-kode",
+    "addedOn": "Lagt til {{date}}",
+    "named": "passnøkkel, {{detail}}",
+    "add": "Legg til en passnøkkel",
+    "addAnother": "Legg til en passnøkkel til"
+  },
+  "notes": {
+    "lastWay": "Koble til en annen måte før du fjerner den siste.",
+    "actionFailed": "Det gikk ikke. Prøv igjen.",
+    "passkeyAdded": "Passnøkkelen er lagt til. Neste gang velger du «Bruk en passnøkkel».",
+    "passkeyCancelled": "Ingen passnøkkel ble lagt til.",
+    "passwordLinkSent": "En lenke til å lage passord er sendt på e-post.",
+    "tooManyAttempts": "For mange forsøk. Vent noen minutter."
+  }
+}

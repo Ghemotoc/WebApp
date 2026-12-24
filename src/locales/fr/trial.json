@@ -1,0 +1,34 @@
+{
+  "bugReport": {
+    "tab": "Signaler un bug",
+    "title": "Signaler un bug",
+    "kindLabel": "De quoi s’agit-il ?",
+    "kinds": {
+      "broke": "Quelque chose ne marche plus",
+      "looks_wrong": "L’affichage est bizarre",
+      "idea": "Une idée"
+    },
+    "message": "Que s’est-il passé ?",
+    "whatWeSend": "L’adresse de la page, le navigateur et la taille de l’écran sont joints. Texte uniquement.",
+    "send": "Envoyer",
+    "cancel": "Annuler",
+    "sentTitle": "Merci, le signalement est arrivé",
+    "sentBody": "L’équipe l’a reçu sous forme de ticket. L’onglet revient quand cette fenêtre se ferme.",
+    "close": "Fermer",
+    "limited": "Trop de signalements en peu de temps. Le texte est toujours là. Réessaie dans une heure.",
+    "unsent": "Impossible d’envoyer le signalement. Le texte est toujours là. Réessaie dans quelques minutes.",
+    "missing": "Dis d’abord ce qui s’est passé."
+  },
+  "computerOnly": {
+    "documentTitle": "Les applis arrivent · {{productName}}",
+    "heading": "Les applis arrivent.",
+    "lead": "Les téléphones et les tablettes auront leurs propres applis. D’ici là, ce lien s’ouvre sur n’importe quel ordinateur.",
+    "cardTitle": "Ouvre-le sur un ordinateur",
+    "cardBody": "Le site web est fait pour les ordinateurs. Sur téléphone ou tablette, {{productName}} sera une appli.",
+    "linkLabel": "Lien",
+    "copyLink": "Copier le lien",
+    "copied": "C’est copié.",
+    "copyFailed": "Impossible de copier le lien. Copie-le depuis le champ ci-dessus.",
+    "later": "Les applis pour iPhone, iPad et Android arrivent d’ici mars 2027."
+  }
+}

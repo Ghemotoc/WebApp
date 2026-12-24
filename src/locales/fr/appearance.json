@@ -1,0 +1,32 @@
+{
+  "eyebrow": "Apparence",
+  "heading": "Thème",
+  "intro": "Ce choix te suit sur tous tes appareils.",
+  "themeLegend": "Thème",
+  "looks": {
+    "lilac": "Brume lilas",
+    "sorbet": "Sorbet pêche",
+    "seaglass": "Verre de mer",
+    "pistachio": "Pistache et beurre",
+    "candy": "Barbe à papa",
+    "tmc": "Crème et cerise"
+  },
+  "modeLegend": "Mode",
+  "modes": {
+    "light": "Clair",
+    "night": "Nuit",
+    "device": "Comme l’appareil"
+  },
+  "lessMotionLabel": "Moins de mouvement",
+  "lessMotionHint": "Arrête les animations. Les pages changent d’un coup.",
+  "lessMotionDeviceHint": "Cet appareil demande déjà moins de mouvement. L’option reste donc activée.",
+  "highContrastLabel": "Contraste élevé",
+  "highContrastHint": "Des pages blanches unies (noires la nuit), avec un texte et des bords plus foncés. Les boutons et les liens gardent le thème.",
+  "highContrastDeviceHint": "Cet appareil demande déjà plus de contraste. L’option reste donc activée.",
+  "on": "Activé",
+  "off": "Désactivé",
+  "nightNote": "Le mode nuit garde la couleur du thème sur fond noir.",
+  "saving": "Enregistrement…",
+  "saved": "C’est enregistré sur tous les appareils où tu te connectes.",
+  "saveFailed": "Enregistré sur cet appareil seulement. Réessaie plus tard pour l’enregistrer dans le compte."
+}

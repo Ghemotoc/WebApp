@@ -1,0 +1,19 @@
+{
+  "matureGate": {
+    "title": "Quest’opera ha contenuti per adulti",
+    "work": "<work>{{title}}</work> di {{author}}.",
+    "adultsOnly": "È solo per adulti.",
+    "confirm": "Ho almeno 18 anni, apri",
+    "decline": "No, torna indietro",
+    "goBack": "Torna indietro",
+    "askedOnce": "Con questo account lo chiediamo una volta sola.",
+    "askedEachVisit": "Lo chiediamo di nuovo a ogni visita.",
+    "lawAsks": "Dove ti trovi, la legge ci chiede di verificare la tua età prima di aprirla.",
+    "logInFirst": "Accedi o iscriviti per confermare la tua età.",
+    "checkAge": "Verifica l’età",
+    "checkAgeMeta": "Con Didit, circa un minuto: un selfie. Conserviamo solo il risultato, mai la foto.",
+    "logIn": "Accedi",
+    "join": "Iscriviti gratis",
+    "saveFailed": "Impossibile salvare la risposta. Riprova tra un momento."
+  }
+}

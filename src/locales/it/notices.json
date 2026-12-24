@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Segnala contenuti illegali · {{productName}}",
+  "title": "Segnalalo.",
+  "lead": "Chiunque può usare questo modulo, con o senza un account. Di’ dove si trova il contenuto e perché viola la legge.",
+  "contactPoint": "Qualcuno è in pericolo in questo momento? Chiama prima questi numeri. Questo modulo è anche il punto di contatto per le autorità, compresi gli ordini di rimozione ai sensi del Regolamento (UE) 2021/784, in inglese e in rumeno.",
+  "form": {
+    "heading": "Segnala contenuti illegali",
+    "kind": "Che tipo di contenuto è?",
+    "required": "obbligatorio",
+    "optional": "facoltativo",
+    "removalOrder": "Ordine di rimozione di un’autorità",
+    "contentUrl": "Link esatto al contenuto",
+    "contentUrlHint": "Copialo dalla barra degli indirizzi del browser.",
+    "explanation": "Perché pensi che sia illegale?",
+    "explanationHint": "Spiegalo con parole tue. Se copia una tua opera, di’ quale e dove è stata pubblicata la prima volta.",
+    "name": "Nome",
+    "email": "Email",
+    "contactHint": "Qui inviamo una conferma di ricezione, poi la nostra decisione.",
+    "contactOptionalHint": "Per questo tipo di segnalazione nome ed email sono facoltativi. Senza un’email non possiamo inviare né la conferma di ricezione né la decisione.",
+    "goodFaith": "Ritengo in buona fede che le informazioni di questa segnalazione siano esatte e complete.",
+    "website": "Lascia vuoto questo campo",
+    "send": "Invia la segnalazione",
+    "sending": "Invio…",
+    "aPersonReads": "Una persona legge ogni segnalazione: prima arriva una conferma di ricezione, poi la decisione e come chiedere un riesame.",
+    "problems": {
+      "kind_missing": "Scegli il tipo di contenuto.",
+      "url_missing": "Incolla il link esatto al contenuto.",
+      "explanation_missing": "Di’ perché pensi che sia illegale.",
+      "explanation_too_long": "Non superare i {{max}} caratteri.",
+      "name_missing": "Scrivi un nome.",
+      "email_invalid": "Scrivi un’email a cui possiamo rispondere, come nome@example.com.",
+      "good_faith_missing": "Per inviare, spunta la dichiarazione di buona fede.",
+      "authority_missing": "Indica l’autorità che invia l’ordine."
+    },
+    "kindPlaceholder": "Scegli"
+  },
+  "order": {
+    "heading": "Ordine di rimozione",
+    "intro": "Per le autorità competenti che inviano un ordine di rimozione ai sensi del Regolamento (UE) 2021/784. Arriva subito alla persona di turno; agiamo entro un’ora dalla ricezione.",
+    "authority": "Autorità di emissione",
+    "orderReference": "Riferimento dell’ordine",
+    "orderText": "L’ordine o una sua sintesi",
+    "orderTextHint": "Incolli il testo dell’ordine, oppure lo riassuma e indichi dove si può leggere.",
+    "email": "Email per la conferma di ricezione",
+    "emailHint": "Confermiamo subito la ricezione, con l’ora.",
+    "send": "Invia l’ordine di rimozione"
+  },
+  "failures": {
+    "invalid": "Qualcosa non va. Controlla i campi e riprova.",
+    "unavailable": "Impossibile salvare la segnalazione. Riprova tra un minuto o scrivi a {{supportEmail}}.",
+    "unreachable": "Impossibile raggiungere il server. Riprova."
+  },
+  "received": {
+    "heading": "Segnalazione ricevuta",
+    "body": "Riferimento {{reference}}, ricevuta {{time}}.",
+    "emailed": "Conferma di ricezione inviata a {{email}}. Una persona leggerà la segnalazione e invierà la nostra decisione per email.",
+    "noEmail": "Una persona leggerà la segnalazione. Non hai indicato un’email, quindi non possiamo rispondere.",
+    "unsent": "La segnalazione è salvata, ma la conferma di ricezione non è partita. Conserva il riferimento qui sopra. Per aggiungere qualcosa, scrivi a {{supportEmail}}.",
+    "orderBody": "Riferimento {{reference}}. Ricevuto: {{time}}. La persona di turno è stata avvisata.",
+    "again": "Invia un’altra segnalazione",
+    "home": "Torna a {{productName}}"
+  },
+  "details": {
+    "body": "Usiamo il nome e l’email solo per gestire questa segnalazione, li conserviamo per 3 anni dopo la chiusura e poi li eliminiamo.",
+    "privacy": "Leggi l’Informativa sulla privacy"
+  }
+}

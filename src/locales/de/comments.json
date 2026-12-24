@@ -1,0 +1,147 @@
+{
+  "section": {
+    "eyebrow": "Kommentare",
+    "heading_one": "{{count}} Kommentar zum Kapitel",
+    "heading_few": "{{count}} Kommentare zum Kapitel",
+    "heading_other": "{{count}} Kommentare zum Kapitel",
+    "newestFirst": "Neueste zuerst",
+    "oldestFirst": "Älteste zuerst",
+    "order": "Reihenfolge der Kommentare",
+    "empty": "Noch keine Kommentare. Sag als Erste oder Erster, was du denkst.",
+    "off": "Kommentare sind bei dieser Geschichte ausgeschaltet.",
+    "followersOnly": "Nur wer der Person folgt, die hier schreibt, kann kommentieren.",
+    "paused": "Neue Kommentare sind bis {{when}} pausiert.",
+    "resumeNow": "Jetzt wieder öffnen",
+    "resumeFailed": "Die Kommentare konnten nicht wieder geöffnet werden. Versuche es noch einmal.",
+    "resumeNotActive": "Dieses Konto kann im Moment keine Geschichten ändern.",
+    "showMore": "Mehr Kommentare anzeigen",
+    "loadFailed": "Die Kommentare konnten nicht geladen werden. Versuche es noch einmal.",
+    "logIn": "Einloggen und kommentieren"
+  },
+  "composer": {
+    "label": "Kommentar schreiben",
+    "replyLabel": "{{name}} antworten",
+    "placeholder": "Was hat dieses Kapitel mit dir gemacht?",
+    "spoiler": "Als Spoiler verbergen",
+    "counter": "{{count}} / {{limit}}",
+    "counterLabel": "{{count}} von {{limit}} Zeichen",
+    "post": "Kommentar posten",
+    "postReply": "Antwort posten",
+    "postNote": "Anmerkung posten",
+    "cancel": "Abbrechen",
+    "kind": "Sei freundlich. Jede Meldung wird von einem Menschen gelesen.",
+    "posted": "Kommentar gepostet.",
+    "paragraphLabel": "Anmerkung schreiben · bis zu {{limit}} Zeichen",
+    "missing": "Schreib zuerst einen Kommentar."
+  },
+  "failures": {
+    "read_only": "Dieses Konto kann noch nicht kommentieren.",
+    "too_many_one": "Zu viele Kommentare. Warte {{count}} Minute.",
+    "too_many_few": "Zu viele Kommentare. Warte {{count}} Minuten.",
+    "too_many_other": "Zu viele Kommentare. Warte {{count}} Minuten.",
+    "too_many_unknown": "Zu viele Kommentare. Warte ein bisschen.",
+    "comments_off": "Kommentare sind bei dieser Geschichte ausgeschaltet.",
+    "paused": "Neue Kommentare sind bis {{when}} pausiert.",
+    "paused_unknown": "Neue Kommentare sind im Moment pausiert.",
+    "followers_only": "Nur Follower können kommentieren. Folge dem Profil, um mitzureden.",
+    "refused": "Das lässt sich nicht posten. Schreib ein paar Wörter, höchstens {{limit}} Zeichen, ohne HTML.",
+    "gone": "Diesen Kommentar gibt es nicht mehr.",
+    "unreachable": "Das konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "too_many_links": "Neue Konten können am ersten Tag einen Link pro Kommentar posten. Entferne einen und poste noch einmal.",
+    "too_long": "Kommentare zu einem Absatz haben höchstens {{limit}} Zeichen. Kürze den Text und poste noch einmal.",
+    "quote_too_long": "Wähle höchstens 1.000 Zeichen.",
+    "quote_gone": "Diese Wörter wurden geändert. Wähle sie noch einmal aus."
+  },
+  "comment": {
+    "writer": "Schreibt die Geschichte",
+    "spoilerNote": "Als Spoiler markiert.",
+    "showSpoiler": "Spoiler anzeigen",
+    "reply": "Antworten",
+    "delete": "Löschen",
+    "deleted": "Kommentar gelöscht.",
+    "removed": "[Vom Moderationsteam entfernt]",
+    "hiddenNote": "Vom Moderationsteam ausgeblendet. Nur du siehst ihn.",
+    "reportLabel": "den Kommentar von {{name}}",
+    "replies": "Antworten an {{name}}",
+    "onParagraph": "Zu Absatz {{number}}",
+    "onEarlierVersion": "Zu einer früheren Fassung",
+    "deletedUndo": "Kommentar gelöscht."
+  },
+  "reactions": {
+    "add": "Reagieren",
+    "pick": "Reaktion wählen",
+    "chip": "{{name}}, {{count}}",
+    "chipMine": "{{name}}, {{count}}, auch von dir",
+    "names": {
+      "heart": "Herz",
+      "fire": "Feuer",
+      "laugh": "Lachen",
+      "wow": "Wow",
+      "sad": "Traurig",
+      "star": "Stern"
+    },
+    "failures": {
+      "read_only": "Dieses Konto kann noch nicht reagieren.",
+      "other": "Deine Reaktion konnte nicht gespeichert werden. Versuche es noch einmal."
+    }
+  },
+  "downvote": {
+    "label": "Stimme dagegen",
+    "onlyModerators": "nur das Moderationsteam sieht sie",
+    "sent": "Stimme dagegen gesendet. Sie ist privat: Nur das Moderationsteam sieht sie, nicht einmal die Person, die den Kommentar geschrieben hat.",
+    "failures": {
+      "read_only": "Dieses Konto kann noch nicht dagegen stimmen.",
+      "other": "Deine Stimme konnte nicht gespeichert werden. Versuche es noch einmal."
+    }
+  },
+  "paragraph": {
+    "label": "Kommentare zu Absatz {{number}}",
+    "earlierLabel": "Kommentare zu einer früheren Fassung",
+    "loading": "Kommentare werden geladen …",
+    "emptyTitle": "Noch keine Kommentare zu diesem Absatz",
+    "earlierTitle_one": "{{count}} Kommentar zu einer früheren Fassung",
+    "earlierTitle_few": "{{count}} Kommentare zu einer früheren Fassung",
+    "earlierTitle_other": "{{count}} Kommentare zu einer früheren Fassung",
+    "earlierNote": "Diese Absätze wurden seitdem geändert.",
+    "close": "Schließen",
+    "notesTitle_one": "{{count}} Anmerkung",
+    "notesTitle_few": "{{count}} Anmerkungen",
+    "notesTitle_other": "{{count}} Anmerkungen",
+    "notesTitleLoading": "Anmerkungen",
+    "stanzaNumber": "Strophe {{number}}",
+    "paragraphNumber": "Absatz {{number}}",
+    "writerAnswered": "Hier gibt es eine Antwort von der Person, die die Geschichte schreibt.",
+    "quotedWords": "„{{words}}“"
+  },
+  "nudge": {
+    "question": "Wir unterstützen uns hier gegenseitig. Trotzdem senden?",
+    "explain": "Manche dieser Wörter können verletzen. Ändere sie oder sende den Text, wie er ist.",
+    "edit": "Bearbeiten",
+    "sendAnyway": "Trotzdem senden"
+  },
+  "part": {
+    "groupLabel": "Kommentare zu: {{words}}",
+    "showWords": "Diese Wörter im Text zeigen: {{words}}",
+    "pickLines": "Wähle die Zeilen",
+    "pickSentences": "Wähle die Sätze",
+    "chooseLines": "Zeilen wählen",
+    "chooseSentences": "Sätze wählen",
+    "wholeStanza": "Lieber die ganze Strophe",
+    "wholeParagraph": "Lieber den ganzen Absatz",
+    "commentingOn": "Kommentar zu „{{words}}“",
+    "pickHint": "Mit Tab zur Zahl einer Strophe, Enter, dann „Zeilen wählen“. Die Leertaste wählt eine Zeile aus.",
+    "pickHintProse": "Mit Tab zur Zahl eines Absatzes, Enter, dann „Sätze wählen“. Die Leertaste wählt einen Satz aus.",
+    "composerLabel": "Diese Stelle kommentieren",
+    "linesLabel": "Diese Zeilen kommentieren",
+    "sentencesLabel": "Diese Sätze kommentieren",
+    "addNoteOn": "Anmerkung zu „{{words}}“ schreiben",
+    "addNoteOnWords": "Anmerkung zu diesen Wörtern schreiben · bis zu {{limit}} Zeichen"
+  },
+  "note": {
+    "like": "Gefällt mir",
+    "likes_one": "{{count}} Like",
+    "likes_few": "{{count}} Likes",
+    "likes_other": "{{count}} Likes",
+    "likeLabel": "Gefällt mir: Anmerkung von {{name}}"
+  }
+}

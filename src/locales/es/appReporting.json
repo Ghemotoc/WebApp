@@ -1,0 +1,5 @@
+{
+  "backToReasons": "Volver a los motivos",
+  "reasonLine": "Motivo: {{reason}}",
+  "receivedNow": "Referencia: {{reference}}, recibida ahora mismo."
+}

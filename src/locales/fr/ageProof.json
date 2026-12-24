@@ -1,0 +1,135 @@
+{
+  "notes": {
+    "readTitle": "Continue à lire",
+    "readText": "La publication attend la vérification.",
+    "personTitle": "Une personne décide",
+    "personText": "Nous supprimons le fichier dès sa décision."
+  },
+  "needed": {
+    "heading": "Âge non confirmé",
+    "result": "Le visage et la date de naissance ne correspondent pas. Didit a supprimé la photo.",
+    "nextTitle": "Ensuite : un document",
+    "nextText": "Une personne le vérifie, en général en moins de 2 jours ouvrés.",
+    "send": "Envoyer un justificatif",
+    "readOnly": "Lecture seule jusque-là. Un document refusé ne ferme pas à lui seul le compte.",
+    "readOnlySend": "Lecture seule jusque-là. Envoie-le dans les 14 jours, sinon nous supprimons le compte.",
+    "readOnlyUntil": "Lecture seule jusque-là.",
+    "refusedTitle": "Non confirmé",
+    "sendAnother": "Envoyer un autre document",
+    "staysOpen": "Le compte reste comme il est jusque-là."
+  },
+  "page": {
+    "documentTitle": "Envoyer un justificatif d’âge",
+    "title1": "Montre la",
+    "title2": "date de naissance.",
+    "lead": "Une personne vérifie un document, puis nous le supprimons.",
+    "guardianTitle1": "Demande à un parent",
+    "guardianTitle2": "ou responsable légal.",
+    "guardianLead": "Cette personne envoie sa pièce d’identité et l’acte de naissance. Les deux sont supprimés après la vérification.",
+    "heading": "Envoyer un justificatif d’âge",
+    "intro": "Une photo ou un scan qui montre la date de naissance.",
+    "notNeeded": "Aucun justificatif d’âge n’est nécessaire maintenant.",
+    "backToCheck": "Vérification de l’âge",
+    "loadFailed": "La page ne s’est pas chargée. Réessaie bientôt."
+  },
+  "whose": {
+    "legend": "Le document de qui",
+    "own": "Le mien",
+    "ownLine": "Passeport, carte d’identité, permis de conduire, acte de naissance ou carte scolaire.",
+    "guardian": "Celui d’un parent ou responsable légal",
+    "guardianLine": "Cette personne envoie sa pièce d’identité et l’acte de naissance."
+  },
+  "kinds": {
+    "label": "Document",
+    "passport": "Passeport",
+    "id_card": "Carte d’identité",
+    "driving_licence": "Permis de conduire",
+    "birth_certificate": "Acte de naissance",
+    "school_card": "Carte scolaire avec la date de naissance"
+  },
+  "file": {
+    "label": "Le fichier",
+    "hint": "JPG, PNG ou PDF, 10 Mo au plus",
+    "whole": "Montre le document entier, sans rien cacher.",
+    "wholeBoth": "Montrez les deux documents entiers, sans rien cacher.",
+    "deleted": "Supprimé après la vérification",
+    "deletedTip": "Utilisé seulement pour cette vérification (RGPD) et supprimé au moment de la décision, dans les 30 jours. Seuls le résultat, la date et la méthode restent.",
+    "deletedTipButton": "Ce que devient le fichier"
+  },
+  "own": {
+    "send": "Envoyer le justificatif",
+    "sending": "Envoi…"
+  },
+  "failures": {
+    "wrong_type": "Choisis un fichier JPG, PNG ou PDF.",
+    "too_big": "Le fichier dépasse 10 Mo.",
+    "no_file": "Choisis un fichier.",
+    "unknown_kind": "Choisis le type de document.",
+    "not_available": "Aucun justificatif d’âge n’est nécessaire maintenant.",
+    "unavailable": "Ce n’est pas envoyé. Réessaie bientôt."
+  },
+  "guardianLink": {
+    "intro": "Nous lui envoyons un lien privé par e-mail. Pas besoin de compte.",
+    "emailLabel": "E-mail du parent ou responsable légal",
+    "languageLegend": "Langue de l’e-mail",
+    "send": "Envoyer le lien",
+    "sending": "Envoi…",
+    "sentTitle": "Envoyé à {{email}}",
+    "sentText": "Le lien fonctionne pendant 14 jours.",
+    "sendAgain": "Renvoyer",
+    "changeEmail": "Changer l’e-mail",
+    "declined": "{{email}} a choisi « Cela ne me concerne pas ». Envoie le lien à quelqu’un d’autre, ou envoie un document.",
+    "failures": {
+      "signed_out": "Reconnecte-toi, puis envoie le lien.",
+      "invalid": "Vérifie l’adresse e-mail.",
+      "own_email": "C’est l’adresse e-mail de ce compte. Utilise celle du parent ou responsable légal.",
+      "not_available": "Aucun justificatif d’âge n’est nécessaire maintenant.",
+      "too_soon": "Attends une minute avant de renvoyer.",
+      "unavailable": "Ce n’est pas envoyé. Réessaie bientôt."
+    }
+  },
+  "sent": {
+    "documentTitle": "Justificatif reçu",
+    "title1": "Merci",
+    "title2": "à toi.",
+    "lead": "Continue à lire pendant que nous vérifions.",
+    "heading": "C’est envoyé",
+    "receivedTitle": "Justificatif reçu",
+    "receivedText": "Vérifié en 2 jours ouvrés environ. La réponse arrive dans la boîte de réception et par e-mail.",
+    "fileTitle": "Le fichier",
+    "fileText": "Seule l’équipe le voit. Il est supprimé après la vérification, au plus tard le {{date}}.",
+    "keepReading": "Continuer à lire",
+    "sendAnother": "Envoyer un autre document"
+  },
+  "guardian": {
+    "documentTitle": "Justificatif d’âge",
+    "title1": "Une vérification",
+    "title2": "rapide.",
+    "lead": "{{name}} a besoin d’aide pour une vérification de l’âge sur {{productName}}, un site pour lire et écrire des histoires.",
+    "whyTitle": "Pourquoi cet e-mail",
+    "whyText": "{{name}} n’a pas de pièce d’identité. Un parent ou responsable légal peut donc aider.",
+    "deletedTitle": "Supprimés ensuite",
+    "deletedText": "Nous supprimons les deux fichiers après la vérification, dans les 30 jours.",
+    "heading": "Justificatif d’âge pour {{name}}",
+    "intro": "Envoyez deux fichiers. Une personne les vérifie.",
+    "idLabel": "Pièce d’identité du parent ou responsable légal",
+    "certificateLabel": "Acte de naissance de {{name}}",
+    "tick": "Je suis le parent ou responsable légal de {{name}}.",
+    "tickNeeded": "Cochez cette case pour envoyer.",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "notForMe": "Cela ne me concerne pas",
+    "doneHeading": "C’est envoyé",
+    "doneText": "Une personne de l’équipe vérifie les deux fichiers, en général en moins de 2 jours ouvrés. {{name}} reçoit la réponse dans sa boîte de réception et par e-mail.",
+    "declinedHeading": "Merci",
+    "declinedText": "Le lien ne fonctionne plus. L’équipe est au courant.",
+    "usedHeading": "Déjà envoyé",
+    "usedText": "Nous avons reçu les fichiers. Une personne de l’équipe les vérifie.",
+    "expiredHeading": "Le lien a expiré",
+    "expiredText": "Il était valable 14 jours. {{name}} peut en envoyer un nouveau.",
+    "goneHeading": "Ce lien ne fonctionne pas",
+    "goneText": "Il a été remplacé, ou le compte n’existe plus.",
+    "loadFailed": "La page ne s’est pas chargée. Réessayez bientôt.",
+    "noToken": "Ouvrez le lien complet depuis l’e-mail."
+  }
+}

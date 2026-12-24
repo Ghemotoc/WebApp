@@ -1,0 +1,137 @@
+{
+  "breadcrumb": {
+    "languages": "Idiomas"
+  },
+  "page": {
+    "documentTitle": "{{story}} · Idiomas",
+    "heading": "Idiomas",
+    "intro": "El original y todas las traducciones de esta historia.",
+    "signedOut": "Inicia sesión para administrar los idiomas de una historia.",
+    "notFound": "Esta cuenta no tiene esa historia.",
+    "loadFailed": "No se pudieron cargar los idiomas. Inténtalo de nuevo."
+  },
+  "table": {
+    "caption": "Idiomas de esta historia",
+    "language": "Idioma",
+    "title": "Título",
+    "chapters": "Capítulos",
+    "status": "Estado",
+    "actions": "Acciones",
+    "original": "Original",
+    "chaptersOf": "{{count}} de {{total}}",
+    "published": "Publicada",
+    "draft": "Borrador",
+    "open": "Abrir",
+    "openLabel": "Abrir los capítulos de {{title}}",
+    "translate": "Traducir",
+    "translateLabel": "Traducir al {{language}}",
+    "translateOnBiggerScreen": "La traducción se hace en una tableta o computadora"
+  },
+  "add": {
+    "heading": "Agregar un idioma",
+    "language": "Idioma",
+    "chooseLanguage": "Elige un idioma",
+    "title": "Título en ese idioma",
+    "blurb": "Sinopsis en ese idioma",
+    "note": "Solo la traduces tú, con el original al lado. Los capítulos aparecen a medida que los publicas; hasta entonces los lectores tienen un enlace al original.",
+    "cancel": "Cancelar",
+    "submit": "Agregar el idioma",
+    "adding": "Agregando…",
+    "problems": {
+      "languageMissing": "Elige un idioma.",
+      "titleMissing": "Agrega un título en ese idioma.",
+      "languageTaken": "Esta historia ya tiene ese idioma.",
+      "tooMany": "Una historia puede tener hasta {{max}} idiomas.",
+      "notActive": "Esta cuenta todavía no puede publicar.",
+      "failed": "No se agregó el idioma. Inténtalo de nuevo."
+    }
+  },
+  "side": {
+    "heading": "Una historia, muchos idiomas",
+    "body": "Cada idioma es una edición de la misma historia: los Me gusta y las lecturas se suman, y los lectores cambian de idioma en cualquier capítulo. El cambio de idioma aparece cuando hay dos."
+  },
+  "chapters": {
+    "documentTitle": "Traducir · {{story}}",
+    "eyebrow": "Traducción · {{language}}",
+    "intro": "Traduce capítulo a capítulo, junto al original. Publica la traducción cuando el original ya esté publicado.",
+    "listHeading": "Capítulos",
+    "chapterNumber": "Capítulo {{number}}",
+    "untitled": "Capítulo sin título",
+    "empty": "El original todavía no tiene capítulos.",
+    "originalNotPublished": "Original sin publicar",
+    "status": {
+      "notStarted": "Sin empezar",
+      "draft": "Borrador",
+      "scheduled": "Programado",
+      "published": "Publicado"
+    },
+    "start": "Traducir",
+    "startLabel": "Traducir el capítulo {{number}}",
+    "continue": "Continuar",
+    "continueLabel": "Continuar el capítulo {{number}}",
+    "startFailed": "No se pudo empezar la traducción. Inténtalo de nuevo.",
+    "notAnEdition": "Este es el original. Elige un idioma al que traducir.",
+    "backToLanguages": "Idiomas",
+    "seePage": "Ver la página de la historia"
+  },
+  "details": {
+    "heading": "Título y descripción",
+    "title": "Título en {{language}}",
+    "blurb": "Descripción en {{language}}",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado.",
+    "titleMissing": "Agrega un título.",
+    "failed": "No se guardó. Inténtalo de nuevo."
+  },
+  "remove": {
+    "heading": "Quitar este idioma",
+    "body": "Elimina la edición en {{language}} y sus capítulos. El original y los demás idiomas se quedan.",
+    "button": "Quitar {{language}}",
+    "confirm": "¿Quitar {{language}}? Durante 30 días se puede recuperar en Escribir, en Eliminadas hace poco.",
+    "yes": "Sí, quitarlo",
+    "no": "Conservarlo",
+    "failed": "No se quitó el idioma. Inténtalo de nuevo."
+  },
+  "editor": {
+    "documentTitle": "Traducir el capítulo {{number}} · {{story}}",
+    "place": "Capítulo {{number}} · {{title}}",
+    "saveDraft": "Guardar el borrador",
+    "publish": "Publicar en {{language}}",
+    "publishChanges": "Publicar los cambios",
+    "working": "Un momento…",
+    "progress": "{{count}} de {{total}} palabras hasta ahora",
+    "chapterTitle": "Título del capítulo en {{language}}",
+    "translateParagraph": "Traducir el párrafo {{number}}",
+    "tip": "Traduce con tus propias palabras, no párrafo por párrafo. Los lectores ven el original hasta que publiques.",
+    "fullEditor": "Abrir en el editor completo",
+    "fullEditorHint": "Para encabezados, imágenes, notas al pie y otros formatos.",
+    "noParagraphs": "El capítulo original todavía no tiene texto.",
+    "unsaved": "Cambios sin guardar",
+    "notFound": "Esta cuenta no tiene ese capítulo traducido.",
+    "loadFailed": "No se pudo cargar el capítulo. Inténtalo de nuevo.",
+    "outcomes": {
+      "saved": "Borrador guardado.",
+      "published": "Publicado en {{language}}.",
+      "conflict": "Se guardó desde otro lugar después de que lo abrieras. Vuelve a cargar la página para ver el texto más reciente.",
+      "originalNotPublished": "Publica primero el capítulo original. La traducción se guardó como borrador.",
+      "empty": "Traduce al menos un párrafo para publicar.",
+      "notActive": "Esta cuenta todavía no puede publicar.",
+      "adultNeeds18": "La clasificación Adultos es solo para quienes escriben con 18 años o más. Para publicar, cambia lo que la hace necesaria y después baja la clasificación.",
+      "tooLong": "Es demasiado largo para guardarlo.",
+      "failed": "No se guardó. Inténtalo de nuevo."
+    },
+    "originalHead": "Original",
+    "translationHead": "Traducción",
+    "wordCount_one": "{{count}} palabra",
+    "wordCount_few": "{{count}} palabras",
+    "wordCount_many": "{{count}} de palabras",
+    "wordCount_other": "{{count}} palabras",
+    "scrollTogether": "Desplazar los dos lados a la vez",
+    "phone": {
+      "heading": "Traduce en una pantalla más grande",
+      "line": "Para traducir hace falta una tableta o una computadora, para que el original quepa al lado. El borrador del capítulo {{number}} en {{language}} está guardado.",
+      "back": "Volver a los idiomas"
+    }
+  }
+}
