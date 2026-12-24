@@ -15,7 +15,8 @@
  *   differently).
  * The rules about who may read what stay in the database: the server asks as a visitor, with the
  * public key and the visitor's own signed country, never with more rights than the browser has.
- * Who calls it: src/lib/supabase.ts and src/features/auth/api/signupContext.ts.
+ * Who calls it: src/lib/supabase.ts, src/features/auth/api/signupContext.ts and src/main.tsx (the open
+ * languages).
  * What it calls: startDataFormat.ts.
  */
 import {
@@ -137,6 +138,24 @@ export function startAnswerFor(input: RequestInfo | URL, init: RequestInit = {})
  */
 export function startCountry(): StartCountry | null {
   return readStartData()?.country ?? null;
+}
+
+/** The app's own question for the open interface languages (fetchOpenInterfaceLanguages()). */
+const openLanguagesKey = startRequestKey(
+  // Only the path and the question count; startRequestKey() leaves the address's host out.
+  `${window.location.origin}/rest/v1/languages?select=code&is_interface=eq.true&status=eq.open`,
+);
+
+/**
+ * The open interface languages the page brought, for the moment before the app has a language
+ * (S1-E18-25).
+ *
+ * @returns their codes, or null when the page didn't bring them
+ */
+export function startOpenLanguages(): string[] | null {
+  const rows = readStartData()?.everyone[openLanguagesKey];
+  if (!Array.isArray(rows)) return null;
+  return (rows as { code: string }[]).map((row) => row.code);
 }
 
 /** For unit tests only: forgets what was read, so the next call reads the page again. */

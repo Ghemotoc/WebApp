@@ -55,8 +55,16 @@ describe('the language the app starts in (LANG-3)', () => {
   });
 
   it('is English when the browser prefers a language the site does not offer yet', () => {
-    expect(startingLanguageOf('/', ['fr-FR'])).toBe('en');
-    expect(startingLanguageOf('/', ['sv-SE'])).toBe('en');
+    expect(startingLanguageOf('/', ['nl-NL'])).toBe('en');
+    expect(startingLanguageOf('/', ['sv-SE'], ['en', 'ro'])).toBe('en');
+    expect(startingLanguageOf('/', ['sv-SE', 'ro'], ['en', 'ro'])).toBe('ro');
+  });
+
+  it('is every open language from the start, not only English and Romanian (S1-E18-27)', () => {
+    expect(startingLanguageOf('/', ['de-DE', 'en'], ['en', 'ro', 'de'])).toBe('de');
+    expect(startingLanguageOf('/help', ['nn-NO'], ['en', 'ro', 'nb'])).toBe('nb');
+    // The page didn't bring the open languages: the browser is trusted until they are known.
+    expect(startingLanguageOf('/settings', ['sv-SE'], null)).toBe('sv');
   });
 
   it('follows the address when it names its language', () => {
@@ -70,8 +78,24 @@ describe('the language the app starts in (LANG-3)', () => {
     expect(startingLanguageOf('/ro/ro/help', ['en-GB'])).toBe('ro');
   });
 
-  it('keeps the choice made in this browser over the address and the browser', () => {
+  it('keeps the choice made in this browser over the browser language', () => {
     saveDeviceLanguage('en');
-    expect(startingLanguageOf('/ro/help', ['ro-RO'])).toBe('en');
+    expect(startingLanguageOf('/help', ['ro-RO'])).toBe('en');
+  });
+
+  it('opens a link that names a language in it, whatever this browser chose (S1-E18-25)', () => {
+    saveDeviceLanguage('en');
+    expect(startingLanguageOf('/ro/help', ['en-GB'])).toBe('ro');
+    expect(startingLanguageOf('/sv', ['en-GB'], ['en', 'ro', 'sv'])).toBe('sv');
+    // The page didn't bring the open languages: the address is trusted until they are known.
+    expect(startingLanguageOf('/sv/help', ['en-GB'], null)).toBe('sv');
+    // Reading the link is not a choice, so the saved one stays.
+    expect(readDeviceLanguage()).toBe('en');
+  });
+
+  it('ignores a language in the address that staff have not opened', () => {
+    expect(startingLanguageOf('/sv', ['ro-RO'], ['en', 'ro'])).toBe('ro');
+    saveDeviceLanguage('en');
+    expect(startingLanguageOf('/sv', ['ro-RO'], ['en', 'ro'])).toBe('en');
   });
 });

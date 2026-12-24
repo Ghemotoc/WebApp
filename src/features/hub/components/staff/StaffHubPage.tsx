@@ -38,7 +38,8 @@ export function StaffHubPage() {
         <h1 className="m-0 type-title text-ink-heading">{t('hubStaff.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('hubStaff.intro')}</p>
       </div>
-      <PromptsSection />
+      <PromptsSection kind="weekly" />
+      <PromptsSection kind="campaign" />
       <PromptPicksSection />
       <CallsSection />
       <SpotlightsSection />

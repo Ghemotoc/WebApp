@@ -84,14 +84,14 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await expect(page.getByRole('heading', { name: 'This guide isn’t here' })).toBeVisible();
   });
 
-  test('an English guide area read at /ro keeps its whole tab title in English (S1-E11-61)', async ({
+  test('a guide area at /ro has its whole tab title in Romanian (S1-E11-61, S1-E18-17)', async ({
     browser,
   }) => {
     const context = await browser.newContext({ locale: 'ro-RO' });
     const page = await context.newPage();
     await page.goto('/ro/guides/characters');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page).toHaveTitle(/^Characters · Writing guides/);
+    await expect(page).toHaveTitle(/^Personaje · Ghiduri de scris/);
     await context.close();
   });
 
@@ -110,8 +110,30 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await page.goto('/ro/help/first-story-1-first-chapter');
     await expect(page).toHaveURL(/\/ro\/guides\/start\/your-first-chapter$/);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Primul capitol în 5 pași' }),
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Cum scrii primul capitol al unui roman sau al unei povești mai lungi',
+      }),
     ).toBeVisible();
+  });
+
+  test('the short show-then-tell guide forwards with a 301 to the full guide (S1-E11-69)', async ({
+    page,
+    request,
+  }) => {
+    // Step 1: the guide's old address and its older Help address each answer with one forward.
+    for (const oldAddress of [
+      '/guides/start/show-then-tell',
+      '/help/first-story-2-show-then-tell',
+    ]) {
+      const answer = await request.get(oldAddress, { maxRedirects: 0 });
+      expect(answer.status()).toBe(301);
+      expect(answer.headers()['location']).toBe('/guides/scenes-and-structure/show-and-tell');
+    }
+    // Step 2: a visitor who follows the old address reads the full guide.
+    await page.goto('/guides/start/show-then-tell');
+    await expect(page).toHaveURL(/\/guides\/scenes-and-structure\/show-and-tell$/);
+    await expect(page.getByRole('heading', { level: 1, name: /^Show, don/ })).toBeVisible();
   });
 
   for (const address of guidePages) {

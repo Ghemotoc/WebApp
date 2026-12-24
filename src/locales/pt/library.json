@@ -150,7 +150,7 @@
     "count_other": "{{count}} histórias",
     "seenBy": {
       "onlyYou": "Só você",
-      "public": "Qualquer pessoa com o link"
+      "public": "Pública"
     },
     "new": {
       "button": "Nova estante",
@@ -189,7 +189,7 @@
       "saveName": "Salvar nome",
       "saved": "Salvo",
       "audienceLabel": "Quem vê",
-      "audienceHint": "Uma estante pública mostra o nome, as histórias e o nome de usuário de quem a criou.",
+      "audienceHint": "Uma estante pública aparece no perfil, com o nome, as histórias e o nome de usuário.",
       "remove": "Tirar",
       "removeLabel": "Tirar {{title}} desta estante",
       "delete": "Excluir estante",

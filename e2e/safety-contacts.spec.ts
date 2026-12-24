@@ -7,12 +7,14 @@
  *   dialog, each from the database, with "Official site" links that open in a new tab;
  * - a signed-out visitor from Great Britain (faked connection) sees British contacts on
  *   /legal/contact, and "Wrong country?" switches to Romania;
- * - a visitor from a country with no row (France) sees "Call your local emergency number", the
+ * - a visitor from a country with no row (Japan) sees "Call your local emergency number", the
  *   two international directories (Child Helpline International, INHOPE) and
  *   the gap is counted for staff;
+ * - "Wrong country?" on /report offers exactly the countries that have contacts in the database,
+ *   by name after Romania, and each one shows its own emergency number (S1-E10-38);
  * - on a phone the number is a tel: link, on a desktop plain text;
  * - /legal/contact with the block passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
- * Test data: seed personas; the France gap row is removed afterwards.
+ * Test data: seed personas; the Japan gap row is removed afterwards.
  */
 import { type Page } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -100,6 +102,52 @@ test.describe('safety contacts (S1-E10-13a)', () => {
       )
       .toBe(before + 1);
   });
+
+  for (const language of ['en', 'ro']) {
+    test(`every country with contacts can be picked on /report and shows its emergency number, ${language}`, async ({
+      page,
+    }) => {
+      // Step 1: what the database has: "SE|112", one line per country, its first emergency number.
+      // ZZ holds the international directories, which are not a country.
+      const rows = runSql(`select distinct on (country_code) country_code,
+          coalesce(phone_number, '') from public.safety_contacts
+        where country_code <> 'ZZ'
+        order by country_code, (kind = 'emergency' and phone_number is not null) desc, position`);
+      const numberByCountry = new Map(
+        rows.split('\n').map((row) => row.split('|') as [string, string]),
+      );
+
+      // Step 2: the list offers the same countries, Romania first and the others by name.
+      await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+        LANGUAGE_STORAGE_KEY,
+        language,
+      ] as const);
+      await page.goto('/report');
+      const picker = page.locator('#safety-country');
+      await expect(picker).toBeVisible();
+      const options = await picker.locator('option:not([value=""])').evaluateAll((list) =>
+        list.map((option) => ({
+          code: (option as HTMLOptionElement).value,
+          name: option.textContent ?? '',
+        })),
+      );
+      expect(options.map((option) => option.code).sort()).toEqual([...numberByCountry.keys()]);
+      expect(options[0]?.code).toBe('RO');
+      const otherNames = options.slice(1).map((option) => option.name);
+      expect(otherNames).toEqual(
+        [...otherNames].sort((first, second) => first.localeCompare(second, language)),
+      );
+
+      // Step 3: each country shows its own emergency number, the first of the notes.
+      for (const { code, name } of options) {
+        await picker.selectOption(code);
+        const firstNote = page
+          .getByRole('listitem')
+          .filter({ hasText: new RegExp(`^${numberByCountry.get(code)}.*${name}`) });
+        await expect(firstNote.first(), `${code} shows its emergency number`).toBeVisible();
+      }
+    });
+  }
 
   test('on a phone the number is a tappable link', async ({ browser }) => {
     const phone = await browser.newContext({

@@ -56,8 +56,15 @@
       "writingFrom": "Stai scrivendo da questo spunto",
       "loadFailed": "Impossibile caricare lo spunto di scrittura. Riprova.",
       "empty": "Presto qui arriva un nuovo spunto.",
-      "bestThree": "le tre storie migliori vanno in Scelte dello spunto",
-      "bestThreeFirst": "Le tre storie migliori vanno in Scelte dello spunto"
+      "storyTag": "Dopo la pubblicazione, la storia porta il tag “{{name}}” e compare con le altre nate da questo spunto.",
+      "storiesHeading": "Storie nate da questo spunto",
+      "storiesOfNamed": "Storie nate dallo spunto “{{name}}”",
+      "noStories": "Ancora nessuna storia nata da questo spunto.",
+      "storiesFailed": "Impossibile caricare le storie nate da questo spunto. Riprova."
+    },
+    "campaign": {
+      "until": "Tema · ultimo giorno: {{date}}",
+      "openPage": "Informazioni sul tema"
     },
     "promptPicks": {
       "heading": "Scelte dello spunto",
@@ -428,6 +435,15 @@
       "legalTitle": "Privacy e condizioni",
       "legalLine": "Come trattiamo i dati, e le regole della piattaforma"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Storie nate dagli spunti",
+    "searchTitle": "Spunti di scrittura e le storie che ne sono nate",
+    "intro": "Ogni settimana c’è uno spunto nuovo per una storia, una poesia o un saggio. Scrivi il tuo testo o leggi che cosa ne hanno fatto gli altri.",
+    "empty": "Nessuno ha ancora scritto partendo da questo spunto. Cominci tu?",
+    "helpHeading": "Aiuto per scrivere",
+    "pathLine": "Una lezione breve e un piccolo esercizio al giorno",
+    "guidesLine": "Come progettare, scrivere e correggere"
   },
   "path": {
     "documentTitle": "Percorso di scrittura · {{productName}}",

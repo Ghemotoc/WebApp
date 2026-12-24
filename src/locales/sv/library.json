@@ -147,7 +147,7 @@
     "count_other": "{{count}} berättelser",
     "seenBy": {
       "onlyYou": "Bara du",
-      "public": "Alla som har länken"
+      "public": "Offentlig"
     },
     "new": {
       "button": "Ny bokhylla",
@@ -186,7 +186,7 @@
       "saveName": "Spara namnet",
       "saved": "Sparat",
       "audienceLabel": "Vem som ser den",
-      "audienceHint": "Om den är offentlig syns namnet, berättelserna och ditt användarnamn.",
+      "audienceHint": "En offentlig hylla syns på profilen, med namn, berättelser och användarnamn.",
       "remove": "Ta bort",
       "removeLabel": "Ta bort {{title}} från bokhyllan",
       "delete": "Radera bokhyllan",

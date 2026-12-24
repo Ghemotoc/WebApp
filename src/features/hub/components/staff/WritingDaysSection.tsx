@@ -4,11 +4,12 @@
  * writing days (Home's This week and the Writers' hub's Writing days box with the writing month),
  * Milestones this month, the reading goal (Home's This week and the Library, boards A01, C01) and
  * the tips for new members (board A16). The members' own numbers stay private: staff see no one's days.
- * Who shows it: StaffHubPage. What it calls: useFeatureFlags (what is on now) and
+ * Each row shows its switch's name and Shown or Hidden (SwitchRow, S1-E11-106).
+ * Who shows it: StaffHubPage. What it calls: SwitchRow, useFeatureFlags (what is on now) and
  * useSetWritingFeatureShown (admin_set_writing_feature_shown(), logged with before and after).
  */
 import { Notice } from '@/components/ui/Notice';
-import { Switch } from '@/components/ui/Switch';
+import { SwitchRow } from '@/components/ui/SwitchRow';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import { hubStaffFailureOf } from '../../api/hubStaffErrors';
@@ -40,19 +41,23 @@ export function WritingDaysSection() {
         {t('hubStaff.writingDays.heading')}
       </h2>
       <p className="m-0 text-ink-muted">{t('hubStaff.writingDays.intro')}</p>
-      {writingFeatures.map((feature) => {
-        const isShown = isOn(feature, true);
-        return (
-          <Switch
-            key={feature}
-            label={t(`hubStaff.writingDays.switches.${feature}`)}
-            stateWord={isShown ? t('hubStaff.writingDays.shown') : t('hubStaff.writingDays.hidden')}
-            isOn={isShown}
-            isDisabled={change.isPending}
-            onToggle={() => change.mutate({ feature, turnOn: !isShown })}
-          />
-        );
-      })}
+      <div className="flex flex-col divide-y divide-hairline">
+        {writingFeatures.map((feature) => {
+          const isShown = isOn(feature, true);
+          return (
+            <SwitchRow
+              key={feature}
+              label={t(`hubStaff.writingDays.switches.${feature}`)}
+              stateWord={
+                isShown ? t('hubStaff.writingDays.shown') : t('hubStaff.writingDays.hidden')
+              }
+              isOn={isShown}
+              isDisabled={change.isPending}
+              onToggle={() => change.mutate({ feature, turnOn: !isShown })}
+            />
+          );
+        })}
+      </div>
       <div aria-live="polite">
         {failure !== null && <Notice tone="error">{t(`hubStaff.failures.${failure}`)}</Notice>}
       </div>

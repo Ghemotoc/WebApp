@@ -4,13 +4,13 @@
  * off, pick a prompt, then choose up to three of its stories from the suggestions (most likes
  * first, reads breaking ties) and publish them with a reason for the audit log.
  * Who shows it: StaffHubPage. What it calls: useStaffPrompts (the prompts to choose from),
- * useStaffPromptPicks and useFeatureFlags (the switch), and PromptPicksForm.
+ * useStaffPromptPicks and useFeatureFlags (the switch), SwitchRow and PromptPicksForm.
  */
 import { useState } from 'react';
 
 import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
-import { Switch } from '@/components/ui/Switch';
+import { SwitchRow } from '@/components/ui/SwitchRow';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import type { StaffPromptPicks } from '../../api/hubPromptPicks';
@@ -48,7 +48,7 @@ function PromptChooser(props: {
       onChange={props.onChoose}
       options={props.prompts.map((prompt) => ({
         value: prompt.id,
-        label: `${prompt.startsOn} · ${prompt.promptEn}`,
+        label: `${prompt.startsOn} · ${prompt.words.en ?? ''}`,
       }))}
     />
   );
@@ -62,7 +62,7 @@ function PromptChooser(props: {
 function ShownSwitch(props: { isShown: boolean; isBusy: boolean; onToggle: () => void }) {
   const { t } = useHubTranslation();
   return (
-    <Switch
+    <SwitchRow
       label={t('hubStaff.promptPicks.switchLabel')}
       stateWord={props.isShown ? t('hubStaff.promptPicks.shown') : t('hubStaff.promptPicks.hidden')}
       isOn={props.isShown}

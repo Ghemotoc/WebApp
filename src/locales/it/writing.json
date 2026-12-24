@@ -2,43 +2,6 @@
   "nav": {
     "write": "Scrivi"
   },
-  "yourWriting": {
-    "documentTitle": "Scrivi · {{productName}}",
-    "heading": "Scrivi",
-    "newStory": "Nuova storia",
-    "storiesHeading": "Storia per storia",
-    "signedOut": "Accedi per vedere le storie.",
-    "empty": {
-      "filteredTitle": "Nessuna storia in questo stato"
-    },
-    "created": "Storia salvata. La vedi solo tu finché non esce il primo capitolo.",
-    "lead": {
-      "stories_one": "Una storia.",
-      "stories_few": "{{words}} storie.",
-      "stories_many": "{{words}} di storie.",
-      "stories_other": "{{words}} storie.",
-      "waiting": "Il capitolo {{number}} di {{title}} ti aspetta.",
-      "waitingWithReaders_one": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} lettore.",
-      "waitingWithReaders_few": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} lettori.",
-      "waitingWithReaders_many": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} di lettori.",
-      "waitingWithReaders_other": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} lettori.",
-      "numberWords": {
-        "2": "Due",
-        "3": "Tre",
-        "4": "Quattro",
-        "5": "Cinque",
-        "6": "Sei",
-        "7": "Sette",
-        "8": "Otto",
-        "9": "Nove",
-        "10": "Dieci"
-      }
-    },
-    "storyCountLabel_one": "{{count}} storia",
-    "storyCountLabel_few": "{{count}} storie",
-    "storyCountLabel_many": "{{count}} di storie",
-    "storyCountLabel_other": "{{count}} storie"
-  },
   "breadcrumb": {
     "label": "Dove sei",
     "writing": "Scrivi"
@@ -435,6 +398,7 @@
     "failed": "La storia non è stata eliminata. Riprova.",
     "undoFailed": "Impossibile ripristinare la storia. Riprova.",
     "dialogBody": "Sparisce subito, resta 30 giorni in Eliminati di recente, dove puoi annullare, poi viene eliminata definitivamente.",
+    "dialogAlso": "Se la storia è in una classe, sparisce anche da lì, con i suoi punti. Viene eliminata anche la partecipazione a un concorso.",
     "goesPublished_one": "{{count}} capitolo pubblicato",
     "goesPublished_few": "{{count}} capitoli pubblicati",
     "goesPublished_many": "{{count}} di capitoli pubblicati",
@@ -489,7 +453,7 @@
         "what": "Può contenere sesso esplicito tra adulti, violenza cruda e il genere Erotica, che imposta sempre la classificazione Adulti."
       }
     },
-    "guideRule": "Con qualsiasi classificazione: nessun contenuto sessuale che coinvolga una persona con meno di 18 anni, reale o inventata. Hai dubbi? Scegli la classificazione più alta; il nostro team può cambiarla se un lettore segnala la storia.",
+    "guideRule": "Con qualsiasi classificazione: nessun contenuto sessuale che coinvolga una persona con meno di 18 anni, reale o inventata. Hai dubbi? Scegli la classificazione più alta; il nostro team può alzarla se un lettore segnala la storia.",
     "reasons": "Perché la classificazione è {{rating}}?",
     "reasonsHint": "Spunta tutto quello che c’è nella storia.",
     "reasonNames": {
@@ -542,107 +506,6 @@
     "saved": "Salvato. I lettori vedono i badge entro qualche minuto.",
     "saveFailed": "Impossibile salvare i badge. Riprova."
   },
-  "dashboard": {
-    "fewerThanFive": "meno di 5",
-    "fewerShort": "< 5",
-    "loadFailed": "Impossibile caricare i numeri. Riprova.",
-    "totals": {
-      "heading": "Come reagiscono i lettori",
-      "periodLabel": "Periodo",
-      "last30Days": "Ultimi 30 giorni",
-      "allTime": "Dall’inizio",
-      "reads": "Letture",
-      "likes": "Mi piace",
-      "readers": "Lettori",
-      "notes": "Note",
-      "upFirst": "{{value}}% in più rispetto al mese prima",
-      "downFirst": "{{value}}% in meno rispetto al mese prima",
-      "up": "{{value}}% in più",
-      "down": "{{value}}% in meno",
-      "same": "come il mese prima",
-      "privacyLine": "Chi scrive non vede mai chi ha letto. Sotto 5 lettori si vede “meno di 5”.",
-      "privacyFact": "Solo totali",
-      "privacyTipLabel": "Che cosa vuol dire solo totali"
-    },
-    "followers": {
-      "rangeLabel": "Intervallo di tempo",
-      "rangesInSentence": {
-        "7": "ultimi 7 giorni",
-        "30": "ultimi 30 giorni",
-        "90": "ultimi 90 giorni",
-        "365": "ultimi 365 giorni"
-      },
-      "plotName": "Follower nel tempo, {{range}}",
-      "tableCaption": {
-        "day": "Follower alla fine di ogni giorno, {{range}}",
-        "week": "Follower alla fine di ogni settimana, {{range}}",
-        "month": "Follower alla fine di ogni mese, {{range}}"
-      },
-      "whenColumn": {
-        "day": "Giorno",
-        "week": "Settimana del",
-        "month": "Mese"
-      },
-      "totalColumn": "Follower",
-      "gainedColumn": {
-        "day": "Nuovi quel giorno",
-        "week": "Nuovi quella settimana",
-        "month": "Nuovi quel mese"
-      },
-      "tipTotal_one": "{{value}} follower",
-      "tipTotal_few": "{{value}} follower",
-      "tipTotal_many": "{{value}} di follower",
-      "tipTotal_other": "{{value}} follower",
-      "tipTotalFew": "meno di 5 follower",
-      "tipWhen": {
-        "day": "{{date}}",
-        "week": "settimana del {{date}}",
-        "month": "{{date}}"
-      },
-      "tipGained": "+{{value}}",
-      "tipGainedFew": "meno di 5 nuovi",
-      "loadFailed": "Impossibile caricare i follower. Riprova.",
-      "boxHeading": "Follower nel tempo",
-      "rangesShort": {
-        "7": "7 giorni",
-        "30": "30 giorni",
-        "90": "90 giorni",
-        "365": "12 mesi"
-      },
-      "viewLabel": "Mostra come",
-      "chart": "Grafico",
-      "table": "Tabella"
-    },
-    "notPublished": {
-      "heading": "Non ancora pubblicati",
-      "empty": "Niente in attesa: tutti i capitoli sono usciti.",
-      "savedWhen": "salvato {{when}}",
-      "edit": "Modifica",
-      "reschedule": "Cambia la data",
-      "rowTitle": "{{story}} · capitolo {{number}}"
-    },
-    "table": {
-      "regionLabel": "Numeri per capitolo di {{title}}. Sugli schermi piccoli scorri di lato.",
-      "caption": "Numeri per capitolo, dall’inizio.",
-      "chapter": "Capitolo",
-      "status": "Stato",
-      "reads": "Letture",
-      "likes": "Mi piace",
-      "comments": "Note",
-      "row": "{{number}} · {{title}}"
-    },
-    "comments": {
-      "onChapter": "sul capitolo {{number}} · {{when}}",
-      "reply": "Rispondi",
-      "replyLabel": "Rispondi a {{name}} sul capitolo {{number}}",
-      "empty": "Ancora nessun commento. Qui si vedono i commenti dei lettori ai capitoli.",
-      "onChapterOf": "sul capitolo {{number}} di {{title}} · {{when}}",
-      "boxHeading": "Note e commenti più recenti",
-      "inbox": "Posta in arrivo",
-      "rowMeta": "{{name}} · commento a {{title}}, capitolo {{number}} · {{when}}",
-      "quote": "“{{text}}”"
-    }
-  },
   "allComments": {
     "documentTitle": "Commenti ai capitoli",
     "back": "Scrivi",
@@ -687,37 +550,6 @@
     "loadFailed": "Impossibile caricare le atmosfere. Riprova.",
     "fromTag": "#{{tag}} ricorda l’atmosfera {{mood}}.",
     "tickFromTag": "Spunta {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Ancora niente di scritto",
-    "lead": "Qui si vedono storie, poesie e opere teatrali, con le reazioni dei lettori quando esce il primo capitolo.",
-    "newStory": "Nuova storia",
-    "plan": "Fai un piano prima di scrivere",
-    "joinClass": "Entra in una classe",
-    "box": {
-      "title": "Ogni storia comincia con un capitolo",
-      "line": "Scrivilo, pubblicalo quando è pronto, e i follower lo vengono a sapere."
-    },
-    "guides": {
-      "heading": "Guide per una prima storia",
-      "all": "Guide alla scrittura"
-    },
-    "steps": {
-      "label": "Che cosa succede dopo",
-      "kicker": "Tre passi verso il primo lettore",
-      "write": {
-        "title": "Scrivi il capitolo 1",
-        "line": "Le bozze si salvano mentre scrivi. Le vedi solo tu."
-      },
-      "publish": {
-        "title": "Pubblica subito o in un giorno scelto da te",
-        "line": "Classificazione e commenti si impostano una volta sola, sulla storia."
-      },
-      "readers": {
-        "title": "I lettori la trovano",
-        "line": "I follower ricevono un avviso; qui si vedono le loro note e i loro mi piace."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Frasi che i lettori hanno amato",
@@ -775,5 +607,14 @@
     "keep": "Tienila",
     "deleteFailed": "La bozza non è stata eliminata. Riprova.",
     "newStoryNote": "La bozza della pagina iniziale diventa il capitolo 1."
+  },
+  "storyPrompt": {
+    "notSaved": "La storia è salvata, ma non il legame con lo spunto, quindi non ha il tag dello spunto.",
+    "label": "Spunto di scrittura",
+    "hint": "La storia porta il tag “{{name}}” e compare con le altre nate da questo spunto.",
+    "takeOff": "Togli il tag",
+    "takenOff": "La storia non ha più il tag.",
+    "takeOffFailed": "Impossibile togliere il tag. Riprova.",
+    "weekly": "Spunto della settimana"
   }
 }
