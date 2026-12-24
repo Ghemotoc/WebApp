@@ -715,9 +715,14 @@ begin
     update public.chapters set deleted_at = now()
     where chapters.story_id = saved_story_id and chapters.position > total and chapters.deleted_at is null;
     get diagnostics removed = row_count;
-    update public.chapters set is_last = (chapters.position = total)
+    -- The old mark is cleared first: the unique last-chapter index is checked row by row, so one
+    -- statement that moves the mark can meet the old one (24 Dec 2026, a book that grows).
+    update public.chapters set is_last = false
     where chapters.story_id = saved_story_id and chapters.deleted_at is null
-      and chapters.status = 'published' and chapters.is_last <> (chapters.position = total);
+      and chapters.status = 'published' and chapters.is_last and chapters.position <> total;
+    update public.chapters set is_last = true
+    where chapters.story_id = saved_story_id and chapters.deleted_at is null
+      and chapters.status = 'published' and not chapters.is_last and chapters.position = total;
   end if;
   if repaired > 0 or removed > 0 then
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
@@ -746,8 +751,10 @@ begin
   if (select count(*) from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null) = total
      and exists (select 1 from public.chapters where chapters.story_id = saved_story_id
                  and chapters.deleted_at is null and chapters.status <> 'published') then
-    update public.chapters set is_last = (chapters.position = total)
-    where chapters.story_id = saved_story_id and chapters.deleted_at is null and chapters.is_last <> (chapters.position = total);
+    update public.chapters set is_last = false
+    where chapters.story_id = saved_story_id and chapters.deleted_at is null and chapters.is_last and chapters.position <> total;
+    update public.chapters set is_last = true
+    where chapters.story_id = saved_story_id and chapters.deleted_at is null and not chapters.is_last and chapters.position = total;
     for live_chapter in select * from public.chapters
       where chapters.story_id = saved_story_id and chapters.deleted_at is null and chapters.status <> 'published'
       order by chapters.position
