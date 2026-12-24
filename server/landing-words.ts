@@ -11,6 +11,16 @@
  * the recipe blocks' and the sample plan's readers and plainWordsOf, so the lines are read exactly as the page reads them.
  */
 import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
+import {
+  parsePointedChapters,
+  parseStudents,
+} from '../src/features/landing-pages/lib/classLines.ts';
+import { parseSampleThreads } from '../src/features/landing-pages/lib/spaceLines.ts';
+import {
+  parseListLink,
+  parseListRows,
+  parseTalkLines,
+} from '../src/features/landing-pages/lib/talkLines.ts';
 import { parseMoreLinks } from '../src/features/landing-pages/lib/moreLinkLines.ts';
 import { parsePictureCards } from '../src/features/landing-pages/lib/pictureCardLines.ts';
 import { planLines } from '../src/features/landing-pages/lib/planBlocks.ts';
@@ -131,6 +141,70 @@ function planParts(words: StoredWords): LandingTextPart[] {
 }
 
 /**
+ * The words of the Classes page's own blocks (S1-E11-96).
+ *
+ * @param words - the block's words
+ * @returns the assignment, the students, the chapters with points and what the certificate says
+ */
+function classParts(words: StoredWords): LandingTextPart[] {
+  return [
+    ...part('p', words.room_meta),
+    ...part('h3', words.task_title),
+    ...part('p', words.task_due),
+    ...part('p', words.task_reminder),
+    ...parseStudents(textOf(words.student_lines)).flatMap((student) =>
+      namedPart(student.name, student.state),
+    ),
+    ...parsePointedChapters(textOf(words.point_lines)).flatMap((chapter) =>
+      namedPart(chapter.title, chapter.writer),
+    ),
+    ...part('p', words.person_name),
+    ...part('p', words.programme_name),
+    ...part('p', words.class_name),
+    ...part('p', words.teacher_name),
+  ];
+}
+
+/**
+ * The words of the Book clubs page's space (S1-E11-98).
+ *
+ * @param words - the block's words
+ * @returns the owner, the threads with who started them, and the space's rules
+ */
+function spaceParts(words: StoredWords): LandingTextPart[] {
+  return [
+    ...part('p', words.owner_name),
+    ...parseSampleThreads(textOf(words.thread_lines)).flatMap((thread) =>
+      namedPart(thread.title, `${thread.starter}, ${thread.state}`),
+    ),
+    ...planLines(textOf(words.space_rules)).flatMap((rule) => part('p', rule)),
+  ];
+}
+
+/**
+ * The words of the Together page's own blocks (S1-E11-95), the comments of every line included.
+ *
+ * @param words - the block's words
+ * @returns each line of the story and its comments, then each list with its rows and link
+ */
+function togetherParts(words: StoredWords): LandingTextPart[] {
+  return [
+    ...parseTalkLines(textOf(words.talk_lines)).flatMap((line) => [
+      ...part('p', line.words),
+      ...line.comments.flatMap((comment) => namedPart(comment.name, comment.words)),
+    ]),
+    ...(['left', 'right'] as const).flatMap((side) => [
+      ...part('h3', words[`${side}_title`]),
+      ...part('p', words[`${side}_intro`]),
+      ...parseListRows(textOf(words[`${side}_lines`])).flatMap((row) =>
+        namedPart(row.title, row.words),
+      ),
+      ...part('p', parseListLink(textOf(words[`${side}_link`]))?.name),
+    ]),
+  ];
+}
+
+/**
  * The text of one block in one language.
  *
  * @param words - the block's words
@@ -180,6 +254,12 @@ function blockParts(words: StoredWords): LandingTextPart[] {
       ...part('p', opening.words),
       ...part('p', opening.book),
     ]),
+    // Step 10: a story's lines with every comment, and the two lists.
+    ...togetherParts(words),
+    // Step 11: the class, its points and the certificate's words.
+    ...classParts(words),
+    // Step 12: the space to name, with its threads and rules.
+    ...spaceParts(words),
   ];
 }
 

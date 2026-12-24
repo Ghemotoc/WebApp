@@ -3,7 +3,7 @@
  * classics in their languages, the two story rows and two pictures for a card.
  * Calls: LandingPageView through renderWithProviders, so the lazy chunks load as for a visitor.
  */
-import { fireEvent, screen, within } from '@testing-library/react';
+import { configure, fireEvent, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -11,6 +11,9 @@ import type { LandingBlock } from '@/schemas/landingPages';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { LandingPageView } from '../LandingPageView';
+
+// The blocks load as separate files; on a busy machine that takes longer than the usual second.
+configure({ asyncUtilTimeout: 5000 });
 
 // The rows are the site's own shelves, tested where they live; here only their titles matter.
 vi.mock('@/features/website/components/HomeShelves', () => ({

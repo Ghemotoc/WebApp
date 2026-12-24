@@ -94,6 +94,16 @@ export const landingBlockKinds = [
   'classics_languages',
   'trending_row',
   'completed_row',
+  // S1-E11-95 (Together): lines of a story with what readers said about each, and two lists side
+  // by side.
+  'try_comments',
+  'two_lists',
+  // S1-E11-96 (Classes): a class space, class points to give and a certificate to change.
+  'class_room',
+  'class_points',
+  'try_certificate',
+  // S1-E11-98 (Book clubs): a space to name and color.
+  'try_space',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -123,6 +133,10 @@ export const landingBlockFamilies = [
       'try_atlas',
       'plan_share',
       'try_reader',
+      'try_comments',
+      'class_points',
+      'try_certificate',
+      'try_space',
     ],
   },
   {
@@ -136,6 +150,8 @@ export const landingBlockFamilies = [
       'timeline',
       'facts_table',
       'noticeboard',
+      'two_lists',
+      'class_room',
       // ABOUT-3: the About us page's lists.
       'person_facts',
       'big_numbers',
@@ -383,6 +399,8 @@ export const landingFieldRules: Record<
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'body', longest: 300, isRequired: false },
     { field: 'second_label', longest: 40, isRequired: false },
+    // S1-E11-96: words here give the band its own main button, to the band's link.
+    { field: 'button_label', longest: 40, isRequired: false },
   ],
   try_play: [
     { field: 'heading', longest: 80, isRequired: true },
@@ -470,6 +488,54 @@ export const landingFieldRules: Record<
   ],
   trending_row: [{ field: 'heading', longest: 80, isRequired: true }],
   completed_row: [{ field: 'heading', longest: 80, isRequired: true }],
+  // S1-E11-95: the line formats are in lib/talkLines.ts and landing_together_problems().
+  // S1-E11-96: the line formats are in lib/classLines.ts and landing_class_problems().
+  class_room: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'room_meta', longest: 80, isRequired: false },
+    { field: 'task_title', longest: 80, isRequired: true },
+    { field: 'task_due', longest: 60, isRequired: true },
+    { field: 'task_reminder', longest: 80, isRequired: false },
+    { field: 'student_lines', longest: 400, isRequired: true },
+  ],
+  class_points: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'point_lines', longest: 400, isRequired: true },
+  ],
+  try_certificate: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'person_name', longest: 40, isRequired: true },
+    { field: 'programme_name', longest: 80, isRequired: true },
+    { field: 'class_name', longest: 60, isRequired: true },
+    { field: 'teacher_name', longest: 60, isRequired: true },
+  ],
+  // S1-E11-98: the line formats are in lib/spaceLines.ts and landing_space_problems().
+  try_space: [
+    { field: 'heading', longest: 60, isRequired: true },
+    { field: 'owner_name', longest: 40, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'thread_lines', longest: 600, isRequired: true },
+    { field: 'space_rules', longest: 400, isRequired: true },
+  ],
+  try_comments: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'talk_lines', longest: 1600, isRequired: true },
+    { field: 'note', longest: 80, isRequired: true },
+  ],
+  two_lists: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'left_title', longest: 80, isRequired: true },
+    { field: 'left_intro', longest: 120, isRequired: false },
+    { field: 'left_lines', longest: 800, isRequired: true },
+    { field: 'left_link', longest: 120, isRequired: true },
+    { field: 'right_title', longest: 80, isRequired: true },
+    { field: 'right_intro', longest: 120, isRequired: false },
+    { field: 'right_lines', longest: 800, isRequired: true },
+    { field: 'right_link', longest: 120, isRequired: true },
+  ],
 };
 
 /**
@@ -608,6 +674,13 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   // S1-E11-94 (landing_reading_sample_problems()).
   passage_lines: { fewest: 3, most: 8 },
   classic_lines: { fewest: 2, most: 6 },
+  // S1-E11-95 (landing_together_problems()).
+  talk_lines: { fewest: 2, most: 24 },
+  left_lines: { fewest: 2, most: 6 },
+  right_lines: { fewest: 2, most: 6 },
+  // S1-E11-96 (landing_class_problems()).
+  student_lines: { fewest: 2, most: 6 },
+  point_lines: { fewest: 2, most: 5 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 

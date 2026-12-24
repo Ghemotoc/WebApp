@@ -1,17 +1,22 @@
 /**
  * TermBlocks: the Classes page's two signature sections (bundle LANDING-FIX-1b; board A10gp, kit
- * termTimeline() and factsTable()): a term week by week on one line, and the facts a head teacher
+ * factsTable(); redrawn in S1-E11-96): the first weeks as numbered cards, and the facts a principal
  * asks first as a table of labels and values.
  *
  * Both are lists of entries (a title and a few words, the same editor as Cards and Steps): a
- * Timeline entry's title is "Week 1 · Set up the space" (the part before " · " is drawn as the
- * small week tag), a Facts table entry is a label and its value. Every word comes from the CMS.
- * Who shows it: SignatureBlockView. What it calls: wordsOf and entriesOf.
+ * Timeline entry's title is "Set up the class", numbered by its place, or "Week 1 · Set up the
+ * class" (the part before " · " stands in for the number), a Facts table entry is a label and its value. Every word comes from the CMS.
+ * Who shows it: SignatureBlockView. What it calls: wordsOf, entriesOf
+ * and tintClassOf.
  */
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
 import { wordsOf } from '../lib/blocks';
 import { entriesOf } from '../lib/entries';
+import { tintClassOf } from '../lib/tints';
+
+/** Both headings, in the product pages' sizes. */
+const headingClass = 'm-0 type-h2 text-balance text-ink-heading sm:type-title lg:type-display';
 
 /** What each block needs. */
 interface TermBlockProps {
@@ -31,30 +36,32 @@ function weekParts(title: string): { tag: string; name: string } {
   return { tag: title.slice(0, at), name: title.slice(at + 3) };
 }
 
+/** The steps' tints in order; they start again after the fourth. */
+const stepTints = ['sky', 'yellow', 'pink', 'green'] as const;
+
 /**
- * The term on one line: one card per week, four across from 1024 px, in order.
+ * The steps in order, four across from 1024 px: a tinted card each, with its number, or the short
+ * tag staff gave it (S1-E11-96, the drawing of 23 Dec 2026; one line with week tags before).
  *
  * @returns the section
  */
 export function TimelineBlock({ block, language }: TermBlockProps) {
   return (
-    <section className="flex flex-col gap-8">
-      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
-      {/* The weeks have an order, so they are a numbered list; a hairline above each joins them
-          into one line from 1024 px, as the board draws the term. */}
-      <ol className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+    <section className="flex flex-col gap-8 sm:gap-10">
+      <h2 className={headingClass}>{wordsOf(block, language, 'heading')}</h2>
+      <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         {entriesOf(block, language).map((entry, position) => {
           const parts = weekParts(entry.title);
           return (
             <li
               key={`${String(position)}-${entry.title}`}
-              className="flex min-w-0 flex-col gap-2 border-t-2 border-link pt-4"
+              className={`flex min-w-0 flex-col gap-2 rounded-card p-6 ${tintClassOf(stepTints[position % stepTints.length])}`}
             >
-              {parts.tag !== '' && (
-                <span className="type-meta font-semibold text-link">{parts.tag}</span>
-              )}
-              <h3 className="m-0 type-card-title text-ink-heading wrap-anywhere">{parts.name}</h3>
-              <p className="m-0 type-body text-ink-muted wrap-anywhere">{entry.body}</p>
+              <span className="pb-2 font-heading type-title text-ink-heading">
+                {parts.tag === '' ? position + 1 : parts.tag}
+              </span>
+              <h3 className="m-0 type-card-title wrap-anywhere text-ink-heading">{parts.name}</h3>
+              <p className="m-0 type-body wrap-anywhere text-on-card">{entry.body}</p>
             </li>
           );
         })}
@@ -64,15 +71,15 @@ export function TimelineBlock({ block, language }: TermBlockProps) {
 }
 
 /**
- * The facts a head teacher asks first: labels and values with a fine line between rows
+ * The facts a principal asks first: labels and values with a fine line between rows
  * (definition of done: label and value rows).
  *
  * @returns the section
  */
 export function FactsTableBlock({ block, language }: TermBlockProps) {
   return (
-    <section className="flex flex-col gap-6">
-      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
+    <section className="flex flex-col gap-8 sm:gap-10">
+      <h2 className={headingClass}>{wordsOf(block, language, 'heading')}</h2>
       <dl className="box-surface m-0 flex flex-col rounded-card border px-6">
         {entriesOf(block, language).map((entry, position) => (
           <div

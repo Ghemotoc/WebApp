@@ -34,6 +34,7 @@ export function ClosingBlock({
 }) {
   const linkTo = useWebsiteLink();
   const body = wordsOf(block, language, 'body');
+  const ownLabel = wordsOf(block, language, 'button_label');
   const secondLabel = wordsOf(block, language, 'second_label');
   return (
     <ClosingBand
@@ -49,7 +50,17 @@ export function ClosingBlock({
       }
       buttons={
         <>
-          {joinButton}
+          {/* The page's main button, or the band's own when staff gave it words (S1-E11-96). */}
+          {ownLabel === '' ? (
+            joinButton
+          ) : (
+            <a
+              href={linkTo(safeLandingLink(block.link))}
+              className={buttonClassName({ variant: 'primary', size: 'hero' })}
+            >
+              {ownLabel}
+            </a>
+          )}
           {secondLabel !== '' && (
             <a
               href={linkTo(safeLandingLink(block.link))}

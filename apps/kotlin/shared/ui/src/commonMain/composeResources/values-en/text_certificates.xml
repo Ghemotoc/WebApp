@@ -168,7 +168,7 @@
     <string name="certificates__settingsCard__body">Approve a programme’s results and each student gets a certificate under Certificates.</string>
     <string name="certificates__settingsCard__link">Open certificates</string>
     <string name="certificates__look__title">Look</string>
-    <string name="certificates__look__colour">Colour</string>
+    <string name="certificates__look__colour">Color</string>
     <string name="certificates__look__colours__plum">Plum</string>
     <string name="certificates__look__colours__ember">Ember</string>
     <string name="certificates__look__colours__sea_glass">Sea glass</string>

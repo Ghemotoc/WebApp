@@ -3,7 +3,7 @@
  *   Name | what waits there | /address
  * The address is a page of ours, without a language in front; the page adds "/ro" itself.
  * landing_tool_problems() checks the same format before publishing.
- * Who calls it: MoreLinksBlock and server/landing-words.ts. What it calls: planLines(), so every
+ * Who calls it: MoreLinksBlock, talkLines and server/landing-words.ts. What it calls: planLines(), so every
  * block reads lines the same way.
  */
 import { planLines } from './planBlocks';
