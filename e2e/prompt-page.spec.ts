@@ -32,7 +32,7 @@ function showFrom(firstDay: string) {
 test.describe('the page about The Wonderful Wizard of Oz', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => showFrom('public.romania_today()'));
-  test.afterAll(() => showFrom("date '2027-01-04'"));
+  test.afterAll(() => showFrom("date '2027-01-01'"));
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(
       ([key]) => {

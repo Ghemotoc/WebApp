@@ -1,6 +1,6 @@
 -- Database test: the page about retelling The Wizard of Oz (S1-E11-101), with
 -- the book's full title (S1-E11-109).
--- What it proves: the page waits for 4 January 2027, passes Publish, is a campaign page in the plum
+-- What it proves: the page waits for 1 January 2027 (S1-E11-111), passes Publish, is a campaign page in the plum
 -- theme and has every text in every language of the site; Prompt picks is off; and the page, its
 -- prompt and the guide on story structure name the book, never the film alone.
 -- Test data: the migration's own rows, only read.
@@ -19,8 +19,8 @@ create temporary table oz_page on commit drop as
   where pages.slug = 'retell-the-wonderful-wizard-of-oz';
 
 select is((select row(page_type, status, show_from, content ->> 'theme')::text from oz_page),
-  row('campaign', 'published', date '2027-01-04', 'plum')::text,
-  'the page is one published campaign version in plum that shows from 4 January 2027');
+  row('campaign', 'published', date '2027-01-01', 'plum')::text,
+  'the page is one published campaign version in plum that shows from 1 January 2027');
 select is((select public.landing_page_problems(page_type, content) from oz_page), '{}'::text[],
   'it passes Publish in the editor');
 select is((select array_agg(blocks.block ->> 'kind' order by blocks.place)
@@ -60,7 +60,7 @@ select is((select array_agg(languages.code)
              where blocks.block -> languages.code ->> 'body' like '%L. Frank Baum%1900%')), null,
   'every language names L. Frank Baum and 1900, so the usual title is clearly the book');
 select is((select row(campaign_slug, prompt_en like 'Reimagine The Wonderful Wizard of Oz in%Tin Woodman%')::text
-           from public.writing_prompts where prompt_kind = 'campaign' and starts_on = date '2027-01-04'),
+           from public.writing_prompts where prompt_kind = 'campaign' and starts_on = date '2027-01-01'),
   row('retell-the-wonderful-wizard-of-oz', true)::text,
   'the campaign prompt has the full title too, and its link follows the page');
 select is((select array[versions.content::text like '%The Wizard of Oz%',
