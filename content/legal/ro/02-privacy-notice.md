@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.5, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.4, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -123,7 +123,7 @@ Temei legal: contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR) și obliga�
 
 Verificarea vârstei. Legea cere o verificare reală a vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii din una dintre aceste țări, Didit îți verifică vârsta. Noi păstrăm rezultatul, cum s-a făcut și când. În alte țări nu există selfie. Folosim data nașterii pe care o dai. Dacă avem motive serioase să credem că e falsă, îți cerem o dovadă a vârstei (Termenii, secțiunea 2).
 
-Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit, pe care ți-l cerem înainte de selfie (art. 9 alin. (2) lit. (a) din GDPR). Poți spune nu. Atunci ne poți trimite în schimb o dovadă a vârstei, iar un om din echipa noastră o verifică.
+Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit pe ecranul Didit (art. 9 alin. (2) lit. (a) din GDPR).
 
 Dovada vârstei. Uneori trebuie să-ți verificăm vârsta de mână. De exemplu, o verificare a vârstei poate să nu se potrivească cu data nașterii pe care ai dat-o. Sau putem avea motive serioase să credem că o dată a nașterii e falsă. Atunci deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Până decidem, poți doar să citești.
 
@@ -297,7 +297,8 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele după inst
 - Brevo (trimiterea emailurilor noastre), în UE.
 - Google Workspace (căsuța noastră de email). Google primește emailurile pe care ni le trimiți. Este acoperit de Cadrul UE–SUA privind protecția datelor.
 
-- Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate în numere. Face la fel cu titlurile, descrierile și etichetele publice ale poveștilor. Așa găsim povești care înseamnă același lucru, chiar și când cuvintele diferă sau sunt scrise greșit. Cloudflare face asta doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
+- Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate în numere. Face la fel cu titlurile, descrierile și etichetele publice ale poveștilor. Așa găsim povești care înseamnă același lucru, chiar și când cuvintele diferă sau sunt scrise greșit. Cloudflare face asta doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Pentru căutare, nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
+- Cloudflare Workers AI (traducerea raportărilor). Când moderatorii noștri nu cunosc limba unei raportări, pot cere ca textul să fie tradus automat. Cloudflare primește textul raportat, notele celor care l-au raportat și contestația, dacă există. Dacă este raportat un mesaj privat, primește și cel mult cinci mesaje dinaintea lui. Nu adăugăm nume de utilizator, dar textul poate conține nume scrise de oameni. Cloudflare face asta doar pentru noi și nu antrenează niciodată modele cu el. Nu păstrează textul, decât dacă legea sau propriii termeni o cer. Decizia o ia întotdeauna o persoană. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
 
 Servicii pe care alegi să le folosești. Când te conectezi cu Google, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
 
