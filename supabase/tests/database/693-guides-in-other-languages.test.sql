@@ -4,7 +4,8 @@
 --   newest English text only starts on a later day;
 -- - every translated guide passes the checks Publish runs and has every text of the English guide on
 --   show and of the one still to come;
--- - the English guide on writer's block says how many kinds of stuck it lists;
+-- - the English guide on writer's block says how many kinds of stuck it lists, and the one
+--   on chapter endings has its corrected sentence;
 -- - the guide areas and the author's lines are in every language, Romanian too;
 -- - a guide's settings (picks, related, review day, an area's icon) never hide a translation, and a
 --   missing text still does.
@@ -15,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(13);
+select plan(17);
 
 /* ---------- The guides on the site ---------- */
 
@@ -98,6 +99,38 @@ select is(
    order by versions.show_from desc, versions.published_at desc limit 1),
   'Five kinds of stuck, how Mary Shelley got out of hers, a scene restarted step by step and a ten-minute way back in.',
   'the newest English guide on writer''s block counts as many kinds of stuck as it lists');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,3,body}', 'The day ends for us too, and we can sleep') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'hooks-at-the-end-of-a-chapter' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on chapter endings has the corrected sentence about the boy');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,3,body}', 'She left the papers there because') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'planning-without-a-plan' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on planning has the corrected sentence about the bell');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,3,body}', 'you will think that you failed on exactly those two days, and without Wednesday there would have been no Thursday.') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'keeping-a-writing-habit' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on the writing habit has the clearer sentence about Wednesday');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,6,body}', 'Go to Settings, then Reading and look, and find "Writing days".') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'keeping-a-writing-habit' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on the writing habit names the settings page as the site does');
 
 /* ---------- Settings are not words to translate ---------- */
 
