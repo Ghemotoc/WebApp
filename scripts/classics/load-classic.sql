@@ -24,9 +24,10 @@
 -- classic_works row gets one from the pack, and a row with an empty source takes the pack's source;
 -- a source staff already saved is never overwritten. A work with "details_only": true only has its
 -- details saved this way: it is never created and its chapters are left as they are.
--- A work with "delete": "<reason>" and "keep": {title, author, chapters} is a second copy of a book
--- (Robert, 19 Dec 2026). It is deleted only when another classic with the kept title, author and the
--- same language is live with exactly that many chapters; if not, the loader answers "NOT deleted"
+-- A work with "delete": "<reason>", "address", "copy_chapters" and "keep": {address, title, author,
+-- chapters} is a second copy of a book (Robert, 19 Dec 2026; by address since 24 Dec 2026). It is
+-- deleted only when its address holds exactly that book with that many live chapters and the kept
+-- address holds the kept book, live with exactly its chapters; if not, the loader answers "NOT deleted"
 -- and changes nothing. The story leaves the site at once and the nightly purge erases it for good.
 -- A work with "cover_colour" (one of the twelve new-look keys, such as "ink" for scripture) gives
 -- its Label cover that colour instead of the one from its ID (CLASSIC-COLOUR-1), also on a
@@ -289,6 +290,8 @@ declare
   clean_chapter_title text;
   repaired integer := 0;
   removed integer := 0;
+  matches integer;
+  live_count integer;
 begin
   -- Step 1: the owner account stands in as the staff member who adds the work.
   select staff_roles.user_id into owner_id from public.staff_roles
@@ -322,36 +325,62 @@ begin
   -- does it: gone for every reader at once, then erased for good by the nightly purge_deleted_stories()
   -- after content_purge_days, with its saves and comments. Its classic_works row goes now, because
   -- that row has no "on delete cascade" and would make the nightly purge fail.
+  -- DELETE-BY-ADDRESS (the coordinator, 24 Dec 2026): a title is not enough to find the copy, since
+  -- two pages can share one. Every delete row names the copy's address ("address") with its title,
+  -- author and language, and, for a second copy, its live chapters ("copy_chapters") and the page
+  -- that stays by address ("keep": {address, title, author, chapters}). Each must match exactly one
+  -- live classic; zero or two matches, or any count that differs, answers "NOT deleted".
   if work ? 'delete' then
+    if nullif(btrim(coalesce(work ->> 'address', '')), '') is null then
+      return clean_title || ': NOT deleted, the row names no address';
+    end if;
+    if exists (select 1 from public.stories where stories.slug = work ->> 'address' and stories.deleted_at is not null)
+       and not exists (select 1 from public.stories where stories.slug = work ->> 'address' and stories.deleted_at is null) then
+      return clean_title || ': already deleted';
+    end if;
+    select count(*) into matches from public.stories
+    join public.classic_works on classic_works.story_id = stories.id
+    join public.classic_authors on classic_authors.id = stories.classic_author_id
+    where stories.slug = work ->> 'address' and stories.deleted_at is null and stories.edition_of_story_id is null
+      and stories.title in (clean_title, old_title) and classic_authors.name = work ->> 'author'
+      and (stories.language_code = work ->> 'language'
+           or (stories.language_code in ('zh', 'lzh') and work ->> 'language' in ('zh', 'lzh')));
+    if matches <> 1 then
+      return clean_title || ': NOT deleted, ' || matches || ' pages match its address, title, author and language';
+    end if;
     select stories.id into saved_story_id from public.stories
     join public.classic_works on classic_works.story_id = stories.id
     join public.classic_authors on classic_authors.id = stories.classic_author_id
-    where classic_authors.name = work ->> 'author' and stories.title in (clean_title, old_title)
-      and stories.language_code = work ->> 'language'
-      and stories.deleted_at is null and stories.edition_of_story_id is null;
-    if saved_story_id is null and coalesce((work ->> 'hidden')::boolean, false) then
-      saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
-    end if;
-    if saved_story_id is null then
-      return clean_title || ': not loaded, nothing to delete';
-    end if;
+    where stories.slug = work ->> 'address' and stories.deleted_at is null and stories.edition_of_story_id is null
+      and stories.title in (clean_title, old_title) and classic_authors.name = work ->> 'author'
+      and (stories.language_code = work ->> 'language'
+           or (stories.language_code in ('zh', 'lzh') and work ->> 'language' in ('zh', 'lzh')));
+    select count(*) into live_count from public.chapters
+    where chapters.story_id = saved_story_id and chapters.status = 'published' and chapters.deleted_at is null;
     -- "hidden": true is the other case (Robert, 19 Dec 2026, 13:26 UTC): an incomplete book that was
     -- withdrawn and has no full source. There is no copy to keep, so it goes only while no chapter is live.
     if coalesce((work ->> 'hidden')::boolean, false) then
-      if exists (select 1 from public.chapters where chapters.story_id = saved_story_id
-                 and chapters.status = 'published' and chapters.deleted_at is null) then
+      if live_count > 0 then
         return clean_title || ': NOT deleted, it is live';
       end if;
-    elsif not exists (
-      select 1 from public.stories as kept
+    else
+      if (work ->> 'copy_chapters') is null or live_count <> (work ->> 'copy_chapters')::integer then
+        return clean_title || ': NOT deleted, it has ' || live_count || ' live chapters, not ' || coalesce(work ->> 'copy_chapters', 'a number given');
+      end if;
+      if nullif(btrim(coalesce(work #>> '{keep,address}', '')), '') is null then
+        return clean_title || ': NOT deleted, the page to keep has no address';
+      end if;
+      select count(*) into matches from public.stories as kept
       join public.classic_works on classic_works.story_id = kept.id
       join public.classic_authors on classic_authors.id = kept.classic_author_id
-      where classic_authors.name = work #>> '{keep,author}' and kept.title = work #>> '{keep,title}'
-        and kept.language_code = work ->> 'language' and kept.id <> saved_story_id and kept.deleted_at is null
+      where kept.slug = work #>> '{keep,address}' and kept.deleted_at is null and kept.id <> saved_story_id
+        and kept.title = work #>> '{keep,title}' and classic_authors.name = work #>> '{keep,author}'
+        and kept.language_code = work ->> 'language'
         and (select count(*) from public.chapters where chapters.story_id = kept.id
-             and chapters.status = 'published' and chapters.deleted_at is null) = (work #>> '{keep,chapters}')::integer
-    ) then
-      return clean_title || ': NOT deleted, the entry to keep is not complete on the site';
+             and chapters.status = 'published' and chapters.deleted_at is null) = (work #>> '{keep,chapters}')::integer;
+      if matches <> 1 then
+        return clean_title || ': NOT deleted, the page to keep is not live and complete under its address';
+      end if;
     end if;
     if exists (select 1 from public.stories as editions
                where editions.edition_of_story_id = saved_story_id and editions.deleted_at is null) then

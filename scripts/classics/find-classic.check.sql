@@ -12,7 +12,7 @@ insert into public.staff_roles values (gen_random_uuid(), 'owner');
 create table public.categories (id uuid default gen_random_uuid(), slug text);
 insert into public.categories (slug) values ('plays'), ('fiction');
 create table public.classic_authors (id uuid primary key default gen_random_uuid(), name text unique, died_year int, updated_at timestamptz);
-create table public.stories (id uuid primary key default gen_random_uuid(), title text, blurb text, language_code text,
+create table public.stories (id uuid primary key default gen_random_uuid(), slug text, title text, blurb text, language_code text,
   category_id uuid, rating public.story_rating, classic_author_id uuid, deleted_at timestamptz,
   edition_of_story_id uuid, hidden_in_countries text[], context_note text, context_note_views jsonb, mature_content boolean, created_at timestamptz default clock_timestamp());
 create table public.classic_works (story_id uuid primary key, kind public.classic_kind, original_language text, source_title text,
@@ -95,10 +95,13 @@ select pg_temp.expect('a withdrawal takes down only the edition it names',
   'english published, François-Victor Hugo published, Another Translator draft');
 select pg_temp.load_classic(pg_temp.edition('Hidden', 'en', null, 'half')), pg_temp.load_classic(pg_temp.edition('Live', 'en', null, 'whole'));
 select pg_temp.load_classic(pg_temp.edition('Hidden', 'en', null, 'half') || '{"withdraw":"test","chapters":[]}');
-select pg_temp.expect('a hidden book is deleted', pg_temp.load_classic(pg_temp.edition('Hidden', 'en', null, 'half') || '{"delete":"test","hidden":true,"chapters":[]}'), 'Hidden: deleted (1 chapters)');
+update public.stories set slug = 'hidden-' || md5(id::text) where slug is null;
+select pg_temp.expect('a hidden book is deleted', pg_temp.load_classic(pg_temp.edition('Hidden', 'en', null, 'half') || jsonb_build_object('delete', 'test', 'hidden', true, 'chapters', '[]'::jsonb, 'address', (select slug from public.stories where title = 'Hidden'))), 'Hidden: deleted (1 chapters)');
 select pg_temp.load_classic(pg_temp.edition('禮書', 'zh', null, 'half')), pg_temp.load_classic(pg_temp.edition('禮書', 'zh', null, 'half') || '{"withdraw":"test","chapters":[]}');
-select pg_temp.expect('a hidden book saved as zh is deleted by its lzh line', pg_temp.load_classic(pg_temp.edition('禮書', 'lzh', null, 'half') || '{"delete":"test","hidden":true,"chapters":[]}'), '禮書: deleted (1 chapters)');
-select pg_temp.expect('a live book is never deleted as a hidden one', pg_temp.load_classic(pg_temp.edition('Live', 'en', null, 'whole') || '{"delete":"test","hidden":true,"chapters":[]}'), 'Live: NOT deleted, it is live');
+update public.stories set slug = 'hidden-' || md5(id::text) where slug is null;
+select pg_temp.expect('a hidden book saved as zh is deleted by its lzh line', pg_temp.load_classic(pg_temp.edition('禮書', 'lzh', null, 'half') || jsonb_build_object('delete', 'test', 'hidden', true, 'chapters', '[]'::jsonb, 'address', (select slug from public.stories where title = '禮書' and deleted_at is null))), '禮書: deleted (1 chapters)');
+select pg_temp.expect('a delete row with no address is refused', pg_temp.load_classic(pg_temp.edition('Live', 'en', null, 'whole') || '{"delete":"test","hidden":true,"chapters":[]}'), 'Live: NOT deleted, the row names no address');
+select pg_temp.expect('a live book is never deleted as a hidden one', pg_temp.load_classic(pg_temp.edition('Live', 'en', null, 'whole') || jsonb_build_object('delete', 'test', 'hidden', true, 'chapters', '[]'::jsonb, 'address', (select slug from public.stories where title = 'Live'))), 'Live: NOT deleted, it is live');
 select pg_temp.load_classic(pg_temp.edition('Mutual Aid', 'en', null, 'text') || '{"author":"Pyotr Kropotkin"}');
 select pg_temp.load_classic(pg_temp.edition('Mutual Aid', 'en', null, 'text') || '{"author":"Peter Kropotkin","was_author":"Pyotr Kropotkin"}');
 select pg_temp.expect('a corrected author name moves the book and adds no copy',
