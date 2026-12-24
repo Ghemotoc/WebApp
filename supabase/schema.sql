@@ -65349,7 +65349,7 @@ begin
   -- Step 1: the filters; anything else has no head.
   select * into filters from public.saved_search_parts(list_key);
   if not found then return null; end if;
-  -- Step 2: the stories search engines may list with every filter.
+  -- Step 2: the stories search engines may list with every filter, checked in one go (S1-E5-19).
   listed_ids := public.searchable_stories_among(array(
     select stories.id
     from public.stories
@@ -65366,9 +65366,11 @@ begin
     'genre_group', (select genres.group_key from public.genres where genres.slug = filters.genre_slug),
     'genre_name_en', (select genres.name_en from public.genres where genres.slug = filters.genre_slug),
     'genre_name_ro', (select genres.name_ro from public.genres where genres.slug = filters.genre_slug),
+    'genre_names', (select genres.names from public.genres where genres.slug = filters.genre_slug),
     'mood_slug', filters.mood_slug,
     'mood_name_en', (select moods.name_en from public.moods where moods.slug = filters.mood_slug),
     'mood_name_ro', (select moods.name_ro from public.moods where moods.slug = filters.mood_slug),
+    'mood_names', (select moods.names from public.moods where moods.slug = filters.mood_slug),
     'story_count', cardinality(listed_ids),
     'is_listed', cardinality(listed_ids) >= 1,
     'stories', coalesce((
@@ -81613,22 +81615,34 @@ CREATE OR REPLACE FUNCTION "public"."website_places"() RETURNS TABLE("country_co
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select markets.country_code, markets.languages,
-    case when markets.is_open then coalesce((
+  with offered as (
+    -- Step 1: a market's own languages, then, while it is open, the open languages it doesn't name.
+    select markets.country_code, markets.is_open,
+      markets.languages || case when markets.is_open then coalesce((
+        select array_agg(languages.code order by languages.code)
+        from public.languages
+        where languages.is_interface and languages.status = 'open'
+          and not (languages.code = any (markets.languages))
+      ), array[]::text[]) else array[]::text[] end as languages
+    from public.markets
+  )
+  -- Step 2: of those, the open ones are the ones search engines hear about.
+  select offered.country_code, offered.languages,
+    case when offered.is_open then coalesce((
       select array_agg(spoken.language_code order by spoken.position)
-      from unnest(markets.languages) with ordinality as spoken (language_code, position)
+      from unnest(offered.languages) with ordinality as spoken (language_code, position)
       join public.languages on languages.code = spoken.language_code
       where languages.status = 'open'
     ), array[]::text[]) else array[]::text[] end
-  from public.markets
-  order by markets.country_code;
+  from offered
+  order by offered.country_code;
 $$;
 
 
 ALTER FUNCTION "public"."website_places"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."website_places"() IS 'The website''s places: each market with its languages and the ones search engines are told about (LOCALISE-1).';
+COMMENT ON FUNCTION "public"."website_places"() IS 'The languages the website can be read in, market by market, and the ones search engines are told about: every open interface language once a market is open (S1-E18-02; LOCALISE-1).';
 
 
 

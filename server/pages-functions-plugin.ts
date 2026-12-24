@@ -90,6 +90,7 @@ import { oembedLookup } from './embeds/oembed.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
+import { fetchOpenLanguages } from './open-languages.ts';
 import { withPageSearchOverride } from './page-search-override.ts';
 import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
 import {
@@ -354,11 +355,16 @@ function appOrListOrLegalAnswer(
   fetchIndexHtml: () => Promise<Response>,
 ): Promise<Response> | null {
   const pathname = new URL(request.url).pathname;
-  if (parseAppPageAddress(pathname) !== null) return handleAppPage(request, { fetchIndexHtml });
+  // Read fresh each time, so a test can open a language (Cloudflare keeps it ten minutes).
+  const findOpenLanguages = () => fetchOpenLanguages(settings);
+  if (parseAppPageAddress(pathname) !== null) {
+    return handleAppPage(request, { fetchIndexHtml, findOpenLanguages });
+  }
   if (parseListPageAddress(pathname) !== null) {
     return handleListPage(request, {
       fetchIndexHtml,
       findHead: (address) => fetchListPageHead(settings, address),
+      findOpenLanguages,
     });
   }
   if (parseLegalAddress(pathname) !== null) {
@@ -366,6 +372,7 @@ function appOrListOrLegalAnswer(
       fetchIndexHtml,
       findHead: (slug, language) => fetchLegalHead(settings, slug, language),
       brand: readBrand(process.env as BrandEnvironment),
+      findOpenLanguages,
     });
   }
   return null;
@@ -439,7 +446,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
  *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood>,
  *   a saved search such as /discover/poetry/sad (SAVED-1)
- *   (each also under /ro, LANG-2) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
+ *   (each also under /ro and every other language, LANG-2, S1-E18-02) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), /search, /series/<slug> and /s/<story>/atlas/<area>
  *   (FOOTER-SEO-1), / and /help/<address>, and for the
  *   home and help pages with a language in front ("/ro/help/<address>", LANG-1)
@@ -842,7 +849,9 @@ function sitemapHandlerFor(
     anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
   };
   return async (request) => {
-    const answer = await handleSitemapFiles(request, databaseSitemapHost(settings));
+    const host = databaseSitemapHost(settings);
+    host.findOpenLanguages = () => fetchOpenLanguages(settings);
+    const answer = await handleSitemapFiles(request, host);
     return answer ?? new Response('', { status: 404 });
   };
 }

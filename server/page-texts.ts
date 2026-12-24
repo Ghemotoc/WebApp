@@ -1,0 +1,79 @@
+/**
+ * The interface words the server writes into a page's first HTML, for the languages besides English
+ * and Romanian: titles, descriptions and headings that search engines read (story S1-E18-02).
+ *
+ * How a new language gets its search words: add one line to pageTextsByLanguage below, with these
+ * files of the language. Nothing else changes. Take only the named part of the three large files, so
+ * the server's own size stays small:
+ *
+ *   import { website as swedishWebsite } from '../src/locales/sv/common.json';
+ *   import { storyPage as swedishStoryPage } from '../src/locales/sv/reading.json';
+ *   import { categories as swedishCategories } from '../src/locales/sv/writing.json';
+ *   …
+ *   sv: {
+ *     discovery: swedishDiscovery, forums: swedishForums, contact: swedishContact,
+ *     searchPages: swedishSearchPages, seo: swedishSeo,
+ *     common: { website: swedishWebsite },
+ *     reading: { storyPage: swedishStoryPage },
+ *     writing: { categories: swedishCategories },
+ *   },
+ *
+ * page-texts.test.ts fails when a language has its files and no line here, so a finished translation
+ * can't be left out. A text the translation doesn't have yet is in English, never in Romanian.
+ * Who calls it: the head files in server/ (app-page-head.ts, list-page-head.ts, saved-search-head.ts,
+ * list-page-data.ts, help-home-head.ts, legal-head.ts). What it calls:
+ * src/lib/otherLanguageTexts.ts, which the word files shared with the screens read too.
+ */
+import {
+  rememberLanguageTexts,
+  textsInLanguage,
+  type LanguageTexts,
+} from '../src/lib/otherLanguageTexts';
+import type { InterfaceLanguage } from '../src/schemas/interfaceLanguages';
+
+/** The text files the first HTML reads, in one language. */
+export interface PageTexts extends LanguageTexts {
+  /** Discover's title, heading and introduction. */
+  discovery: object;
+  /** The forums list's. */
+  forums: object;
+  /** Contact us. */
+  contact: object;
+  /** The sentences of the list pages, Search and a series. */
+  searchPages: object;
+  /** The extra words in a search title. */
+  seo: object;
+  /** common.json, its "website" part: the help centre. */
+  common: object;
+  /** reading.json, its "storyPage" part: the word for Read in a page's breadcrumbs. */
+  reading: object;
+  /** writing.json, its "categories" part: the names of the forms. */
+  writing: object;
+}
+
+/** A language with search words of its own here. English and Romanian are in the head files. */
+type OtherLanguage = Exclude<InterfaceLanguage, 'en' | 'ro'>;
+
+/** Every language besides English and Romanian that has its words. */
+export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {};
+
+// The words are remembered once, when the server starts, for every page after it.
+for (const [language, texts] of Object.entries(pageTextsByLanguage)) {
+  rememberLanguageTexts(language, texts);
+}
+
+/**
+ * Whether the server has words of its own in a language.
+ *
+ * @param language - the page's language ("sv")
+ * @returns true for English, Romanian and every language in pageTextsByLanguage
+ */
+export function hasPageTexts(language: string): boolean {
+  return language === 'en' || language === 'ro' || Object.hasOwn(pageTextsByLanguage, language);
+}
+
+/**
+ * One text file in a page's language, for the head files in this folder. It is the same reader the
+ * screens use; the head files take it from here, so the words above are always remembered first.
+ */
+export const pageTextsIn = textsInLanguage;

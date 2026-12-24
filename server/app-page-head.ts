@@ -14,7 +14,8 @@
  * forums:title and intro). They are interface text, so they come from the locale files. LANG-2
  * (Robert, 17 Dec 2026: English is the default, other languages on top): the plain address is the
  * English page ("/discover") and "/ro/discover" the Romanian one, each naming itself canonical
- * with hreflang links to the other (server/app-page-language.ts). Staff overrides of interface text
+ * with hreflang links to the other; since S1-E18-02 the same goes for every open language, its
+ * words from server/page-texts.ts (server/app-page-language.ts). Staff overrides of interface text
  * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
  * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts, functions/contact.ts,
  * functions/classics.ts and functions/spaces/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
@@ -34,10 +35,14 @@ import {
   appPageAddressOf,
   appPageAlternates,
   appPagePathIn,
+  closedLanguageForward,
+  openLanguagesFrom,
   type AppPageLanguage,
+  type OpenLanguagesHost,
 } from './app-page-language.ts';
 import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import { injectIntoHead, injectIntoRoot, siteNameOf } from './link-preview.ts';
+import { pageTextsIn } from './page-texts.ts';
 import {
   documentTitleOf,
   visibleWordsHtml,
@@ -64,7 +69,7 @@ const appPagePaths: Record<AppPage, string> = {
 const englishOnlyPages: readonly AppPage[] = ['classics', 'spaces'];
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface AppPageHeadHost {
+export interface AppPageHeadHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
 }
@@ -78,7 +83,7 @@ export interface AppPageHeadHost {
  *   their own handling or none)
  */
 export function parseAppPageAddress(pathname: string): AppPage | null {
-  // The language in front, if any; a language with no app pages of its own has none.
+  // The language in front, if any.
   const address = appPageAddressOf(pathname);
   if (address === null) return null;
   // A trailing slash is the same page.
@@ -121,6 +126,16 @@ export function appPageHead(page: AppPage, language: AppPageLanguage): WebsiteHe
 }
 
 /**
+ * Discover's words, which the classics page takes its own from too.
+ *
+ * @param language - the page's language
+ * @returns discovery.json in that language, with English for a text it doesn't have
+ */
+function discoveryWordsIn(language: AppPageLanguage) {
+  return pageTextsIn(language, 'discovery', { en: englishDiscovery, ro: romanianDiscovery });
+}
+
+/**
  * The words one app page's own screen shows, from the locale files of its language.
  *
  * @param page - the app page
@@ -136,11 +151,8 @@ function appPageWords(
   intro: string;
   more: string[];
 } {
-  const isRomanian = language === 'ro';
-  const discovery = isRomanian ? romanianDiscovery : englishDiscovery;
-  const forums = isRomanian ? romanianForums : englishForums;
-  const contact = isRomanian ? romanianContact : englishContact;
   if (page === 'discover') {
+    const discovery = discoveryWordsIn(language);
     return {
       title: discovery.discover.title,
       heading: discovery.discover.heading,
@@ -149,12 +161,15 @@ function appPageWords(
     };
   }
   if (page === 'forums') {
-    const { title, intro } = forums;
+    const { title, intro } = pageTextsIn(language, 'forums', {
+      en: englishForums,
+      ro: romanianForums,
+    });
     return { title, heading: title, intro, more: [] };
   }
   // S1-E11-58: the spaces list went out with the site's name as its whole title.
   if (page === 'spaces') {
-    const { title, intro } = isRomanian ? romanianSpaces : englishSpaces;
+    const { title, intro } = language === 'ro' ? romanianSpaces : englishSpaces;
     return { title, heading: title, intro, more: [] };
   }
   // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
@@ -162,11 +177,12 @@ function appPageWords(
   // page knows ("Books free and complete"), and its lead line, in the page's language (English
   // at the plain address since LANG-1).
   if (page === 'classics') {
-    const words = discovery.classicsPage;
+    const words = discoveryWordsIn(language).classicsPage;
     return { title: words.kicker, heading: words.titleNoCount, intro: words.lead, more: [] };
   }
   // SEO-FIX-5: the contact page's name, its two-line heading as one and
   // its two notes (reporting and how long a reply takes), as ContactPage shows them.
+  const contact = pageTextsIn(language, 'contact', { en: englishContact, ro: romanianContact });
   const notes = contact.notes;
   return {
     title: contact.pageName,
@@ -195,15 +211,18 @@ function withSiteName(head: WebsiteHead, siteName: string): WebsiteHead {
  * @param request - the incoming GET request
  * @param host - how to read index.html
  * @returns the page with its title, description, canonical link, share tags, <html lang> and
- *   visible words; any other address, or an index.html that didn't load, goes out unchanged
+ *   visible words; an address in a closed language leads to the plain one (S1-E18-02); any other
+ *   address, or an index.html that didn't load, goes out unchanged
  */
 export async function handleAppPage(request: Request, host: AppPageHeadHost): Promise<Response> {
   // Step 1: the page itself; anything but these two addresses goes out as it is.
-  const page = await host.fetchIndexHtml();
   const url = new URL(request.url);
+  const [page, openLanguages] = await Promise.all([host.fetchIndexHtml(), openLanguagesFrom(host)]);
   const appPage = parseAppPageAddress(url.pathname);
   const language = appPageAddressOf(url.pathname)?.language ?? 'en';
   if (appPage === null || !page.ok) return page;
+  const forward = closedLanguageForward(url, openLanguages);
+  if (forward !== null) return forward;
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -213,7 +232,7 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   // Step 2: the tags. The canonical address carries no query (no tracking codes, S1-E4-05).
   const siteName = siteNameOf(html);
   const head = withSiteName(appPageHead(appPage, language), siteName);
-  // LANG-2: canonical in the page's own language, with hreflang links to the other where it has one.
+  // LANG-2: canonical in the page's own language, with hreflang links to every open one.
   const path = appPagePaths[appPage];
   const tags = websiteHeadTags(head, {
     url: `${url.origin}${appPagePathIn(language, path)}`,
@@ -222,7 +241,7 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
     // S1-E1-13: a page with no Romanian address must not name one.
     ...(englishOnlyPages.includes(appPage)
       ? {}
-      : { alternates: appPageAlternates(url.origin, path) }),
+      : { alternates: appPageAlternates(url.origin, path, openLanguages) }),
   });
   const titled = withMarkedTitle(
     withLanguage(html, head.language),

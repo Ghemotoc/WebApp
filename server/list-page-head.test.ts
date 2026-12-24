@@ -99,7 +99,11 @@ describe('parseListPageAddress', () => {
       key: 'poetry',
       language: 'ro',
     });
-    expect(parseListPageAddress('/sv/discover/c/poetry')).toBeNull();
+    expect(parseListPageAddress('/sv/discover/c/poetry')).toEqual({
+      kind: 'category',
+      key: 'poetry',
+      language: 'sv',
+    });
     expect(parseListPageAddress('/discover/t/set%20in%20Romania/')).toEqual({
       kind: 'tag',
       key: 'set in Romania',

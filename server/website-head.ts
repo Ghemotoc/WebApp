@@ -817,13 +817,13 @@ export async function fetchVerificationCodes(
  * use for the site's name and logo, with the name read from index.html (names are settings).
  *
  * @param extras - the verification codes
- * @param page - the site's name and origin, and the home page's description (GEO-1; left out of
- *   the data when empty)
+ * @param page - the site's name and origin, the home page's description (GEO-1; left out of the
+ *   data when empty) and the languages the site can be read in (English and Romanian when left out)
  * @returns the tags
  */
 export function homeExtraTags(
   extras: { googleCode: string; bingCode: string },
-  page: { siteName: string; origin: string; description?: string },
+  page: { siteName: string; origin: string; description?: string; languages?: string[] },
 ): string[] {
   const tags: string[] = [];
   // Step 1: a code goes in only when it looks like one, so a typo can't break the page.
@@ -835,8 +835,8 @@ export function homeExtraTags(
   }
   // Step 2: the organisation and the website (schema.org), in one block. GEO-1: both carry an
   // @id so AI search and search engines read them as one entity (the website is published by the
-  // organisation), the home page's description says what the site is, and the website names the
-  // interface's two languages (CLAUDE.md: Romanian and English). SEO-SAMEAS-1: the organisation
+  // organisation), the home page's description says what the site is, and the website names every
+  // language it is open in (S1-E18-02). SEO-SAMEAS-1: the organisation
   // names every official social profile as sameAs, from the one list in src/config/socialProfiles.ts.
   const home = `${page.origin}/`;
   const organisationId = `${home}#organization`;
@@ -859,7 +859,7 @@ export function homeExtraTags(
         '@id': `${home}#website`,
         name: page.siteName,
         url: home,
-        inLanguage: ['ro', 'en'],
+        inLanguage: page.languages ?? ['en', 'ro'],
         publisher: { '@id': organisationId },
         ...describedAs,
       },
@@ -910,12 +910,18 @@ export function sharePictureTags(page: { siteName: string; origin: string }): st
  *
  * @param head - the page's head
  * @param page - the page's address, the site's name, the site's origin and, when there are any,
- *   the other places the page can be read at
+ *   the other places the page can be read at and the site's open languages (for the home page's data)
  * @returns the tags as one HTML text
  */
 export function websiteHeadTags(
   head: WebsiteHead,
-  page: { url: string; siteName: string; origin: string; alternates?: PageAlternate[] },
+  page: {
+    url: string;
+    siteName: string;
+    origin: string;
+    alternates?: PageAlternate[];
+    languages?: string[];
+  },
 ): string {
   const tags = [
     `<link rel="canonical" href="${escapeHtml(page.url)}">`,
@@ -946,7 +952,8 @@ export function websiteHeadTags(
   }
   // Step 3: the home page's verification codes and organisation data (S1-E11-38).
   if (head.homeExtras !== null) {
-    tags.push(...homeExtraTags(head.homeExtras, { ...page, description: head.description }));
+    const { description } = head;
+    tags.push(...homeExtraTags(head.homeExtras, { ...page, description }));
   }
   // Step 4: a guide's Article and BreadcrumbList data (GUIDES-3).
   if (head.article !== undefined) {
@@ -1057,6 +1064,34 @@ function isListedForSearch(markets: WebsiteMarket[], language: string): boolean 
 }
 
 /**
+ * The head tags of a website page at its address. The canonical address names only the language and
+ * carries no query (no tracking codes, S1-E4-05).
+ *
+ * @param url - the request's address
+ * @param head - the page's head
+ * @param site - the site's name, the markets list and the place the address names
+ * @returns the tags
+ */
+function websiteTagsAt(
+  url: URL,
+  head: WebsiteHead,
+  site: { siteName: string; markets: WebsiteMarket[]; place: WebsitePlace },
+): string {
+  const ownPath = pathWithoutPlace(url.pathname.replace(/\/+$/, '')) || '/';
+  // S1-E18-02: a page not yet written in the address's language shows the English words, so it
+  // names the plain address as its own; search engines then list the English page once.
+  const isTranslated = head.language === site.place.language;
+  const listed = listedLanguagesOf(site.markets);
+  return websiteHeadTags(head, {
+    url: `${url.origin}${pathAtPlace({ country: '', language: head.language }, ownPath)}`,
+    siteName: site.siteName,
+    origin: url.origin,
+    ...(isTranslated ? { alternates: pageAlternates(site.markets, url.origin, ownPath) } : {}),
+    ...(listed.length > 0 ? { languages: listed } : {}),
+  });
+}
+
+/**
  * Answers a request for a website page with the app's page and its head tags.
  *
  * @param request - the incoming request
@@ -1098,17 +1133,10 @@ export async function handleWebsitePage(
     if (isHomeOfItsKind) return new Response(html, { status: page.status, headers });
     return missingPageAnswer(html, headers);
   }
-  // Step 4: the tags. The canonical address names only the language and carries no query (no
-  // tracking codes, S1-E4-05).
-  const ownPath = pathWithoutPlace(url.pathname.replace(/\/+$/, '')) || '/';
+  // Step 4: the tags.
   const siteName = siteNameOf(html);
   const head = withFilledWords(read.head, siteName);
-  const tags = websiteHeadTags(head, {
-    url: `${url.origin}${pathAtPlace(read.place, ownPath)}`,
-    siteName,
-    origin: url.origin,
-    alternates: pageAlternates(read.markets, url.origin, ownPath),
-  });
+  const tags = websiteTagsAt(url, head, { siteName, markets: read.markets, place: read.place });
   if (head.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const titled = withMarkedTitle(
     withLanguage(html, head.language),

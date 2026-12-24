@@ -10,7 +10,7 @@
  * - the title: the document's title, words for the legal pages and the site's name, about 50 to
  *   60 characters (src/lib/searchTitle.ts, SEO-FIX-4): "Termeni și condiții · Reguli, drepturi
  *   și date · SiteName";
- * - the description: the document's first sentences after the heading "In short", shortened at a
+ * - the description: the document's first sentences after its headings ("In short"), shortened at a
  *   word to about 155 characters;
  * - the canonical link, the hreflang links to the other language, <html lang> and the share tags;
  * - in the first HTML: the title and every paragraph of the text as plain words (no Markdown,
@@ -18,11 +18,12 @@
  *   in from the brand config, and no drafting notes (S1-E14-10). The words sit between Cloudflare's
  *   "email_off" marks, so the contact email stays readable without JavaScript (S1-E14-20).
  * Language: the address's own, English at "/legal/terms" and Romanian at "/ro/legal/terms", as on
- * the other app pages (LANG-2; S1-E14-10, 23 Dec 2026). A document without a version in that
- * language goes out in English.
+ * the other app pages (LANG-2; S1-E14-10, 23 Dec 2026), and every other open language behind its
+ * code (S1-E18-02). A document without a version in that language goes out in English and names the
+ * plain address as its own, so search engines list the English text once.
  * "/legal/cookies" was never a document: it forwards for good to the privacy notice's cookies
  * section (LEGAL, 23 Dec 2026).
- * Who calls it: functions/legal/[document].ts and functions/ro/[[path]].ts on Cloudflare Pages, and
+ * Who calls it: functions/legal/[document].ts and server/language-pages-function.ts on Cloudflare Pages, and
  * server/pages-functions-plugin.ts locally.
  * What it calls: the Supabase REST table legal_document_versions with the public anon key (its
  * policy shows visitors only versions already published), and the shared tag writers in
@@ -39,7 +40,10 @@ import {
   appPageAddressOf,
   appPageAlternates,
   appPagePathIn,
+  closedLanguageForward,
+  openLanguagesFrom,
   type AppPageLanguage,
+  type OpenLanguagesHost,
 } from './app-page-language.ts';
 import {
   injectIntoHead,
@@ -48,6 +52,8 @@ import {
   type DatabaseSettings,
 } from './link-preview.ts';
 import { readForPage, standInPage } from './page-read.ts';
+// Remembers the other languages' title words, which searchTitleExtras() reads.
+import './page-texts.ts';
 import {
   documentTitleOf,
   visibleWordsHtml,
@@ -69,7 +75,7 @@ export interface LegalHead {
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface LegalHeadHost {
+export interface LegalHeadHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
   /** The newest live version of a document in a language, or null when there is none. */
@@ -97,8 +103,8 @@ const documentSlugPattern = /^[a-z0-9][a-z0-9_-]{0,59}$/;
 const COOKIES_SLUG = 'cookies';
 const COOKIES_SECTION = '/legal/privacy#section-7';
 
-/** The headings that open every document and say nothing by themselves. */
-const summaryHeadings = ['In short.', 'Pe scurt.'];
+/** A block that is only a heading ("## In short"), which says nothing by itself. */
+const headingBlockPattern = /^#{1,6}\s[^\n]*$/;
 
 /**
  * Reads a legal document's slug and language from a path.
@@ -139,7 +145,7 @@ export async function fetchLegalHead(
   const query = new URLSearchParams({
     select: 'title,body_markdown,language,legal_documents!inner(slug)',
     'legal_documents.slug': `eq.${slug}`,
-    language: 'in.(ro,en)',
+    language: `in.(${[...new Set([language, 'en'])].join(',')})`,
     order: 'published_at.desc',
   });
   const response = await readForPage(
@@ -167,6 +173,16 @@ export async function fetchLegalHead(
 }
 
 /**
+ * The document's blocks between blank lines, without the drafters' notes.
+ *
+ * @param markdown - the document's text
+ * @returns the blocks, still in Markdown
+ */
+function blocksOf(markdown: string): string[] {
+  return withoutDraftingNotes(markdown).split(/\n\s*\n/);
+}
+
+/**
  * The document's paragraphs as plain words: each block between blank lines, its Markdown marks
  * removed (src/lib/searchWords.ts), empty ones and the drafters' notes left out.
  *
@@ -174,8 +190,7 @@ export async function fetchLegalHead(
  * @returns the paragraphs, at most PARAGRAPH_LIMIT
  */
 export function legalParagraphs(markdown: string): string[] {
-  return withoutDraftingNotes(markdown)
-    .split(/\n\s*\n/)
+  return blocksOf(markdown)
     .map((block) => plainWordsOf(block))
     .filter((words) => words !== '')
     .slice(0, PARAGRAPH_LIMIT);
@@ -189,13 +204,13 @@ export function legalParagraphs(markdown: string): string[] {
  */
 export function legalWebsiteHead(head: LegalHead): WebsiteHead {
   const paragraphs = legalParagraphs(head.bodyMarkdown);
-  // The description is the first real sentence: not the document's own title, and not the heading
-  // "In short" that every document starts with.
+  // The description is the first real sentence: not the document's own title, and not a heading
+  // such as "In short", which every document starts with, in whatever language.
   const opening =
-    paragraphs.find(
-      (paragraph) =>
-        paragraph.replace(/\.$/, '') !== head.title && !summaryHeadings.includes(paragraph),
-    ) ?? '';
+    blocksOf(head.bodyMarkdown)
+      .filter((block) => !headingBlockPattern.test(block.trim()))
+      .map((block) => plainWordsOf(block))
+      .find((words) => words !== '' && words.replace(/\.$/, '') !== head.title) ?? '';
   return {
     title: head.title,
     tabTitle: head.title,
@@ -264,8 +279,11 @@ export async function handleLegalPage(request: Request, host: LegalHeadHost): Pr
   const url = new URL(request.url);
   const address = parseLegalAddress(url.pathname);
   if (address?.slug === COOKIES_SLUG) return cookiesForward(address.language);
-  const page = await host.fetchIndexHtml();
+  const [page, openLanguages] = await Promise.all([host.fetchIndexHtml(), openLanguagesFrom(host)]);
   if (address === null || !page.ok) return page;
+  // A closed language's address leads to the plain one (S1-E18-02).
+  const forward = closedLanguageForward(url, openLanguages);
+  if (forward !== null) return forward;
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -293,10 +311,13 @@ export async function handleLegalPage(request: Request, host: LegalHeadHost): Pr
   const website = legalWebsiteHead(withBrandValues(head, { ...host.brand, productName: siteName }));
   const path = `/legal/${address.slug}`;
   const tags = websiteHeadTags(website, {
-    url: `${url.origin}${appPagePathIn(address.language, path)}`,
+    // The text's own language: English words at "/sv/legal/terms" belong to "/legal/terms".
+    url: `${url.origin}${appPagePathIn(head.language, path)}`,
     siteName,
     origin: url.origin,
-    alternates: appPageAlternates(url.origin, path),
+    ...(head.language === address.language
+      ? { alternates: appPageAlternates(url.origin, path, openLanguages) }
+      : {}),
   });
   const title = documentTitleOf(website, siteName, searchTitleExtras('legal', website.language));
   const titled = withMarkedTitle(withLanguage(html, website.language), title, siteName);

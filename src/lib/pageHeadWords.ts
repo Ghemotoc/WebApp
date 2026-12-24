@@ -12,10 +12,12 @@
  * Where the words live: src/locales/<language>/searchPages.json (plainPages), a website-only locale file (search
  * text never reaches the apps). Both languages are read here, so the server needs no i18next.
  * Who calls it: the three server head files above and the two screens.
- * What it calls: fitSearchTitle (src/lib/searchTitle.ts) for the 60-character rule.
+ * What it calls: fitSearchTitle (src/lib/searchTitle.ts) for the 60-character rule and
+ * otherLanguageTexts.ts for the languages besides these two.
  */
 import englishSearchPages from '../locales/en/searchPages.json';
 import romanianSearchPages from '../locales/ro/searchPages.json';
+import { textsInLanguage } from './otherLanguageTexts';
 import { firstTitleThatFits, fitSearchTitle } from './searchTitle';
 
 /** A page's search words: the full <title> and the description. */
@@ -28,11 +30,12 @@ export interface PageHeadWords {
   heading: string;
 }
 
-/** The words file for a language: Romanian for "ro" (and "ro-RO"), English for every other. */
+/** The words for a language, with English for a text it doesn't have (S1-E18-02). */
 function wordsFor(language: string) {
-  return language.toLowerCase().startsWith('ro')
-    ? romanianSearchPages.plainPages
-    : englishSearchPages.plainPages;
+  return textsInLanguage(language, 'searchPages', {
+    en: englishSearchPages,
+    ro: romanianSearchPages,
+  }).plainPages;
 }
 
 /**

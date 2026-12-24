@@ -10,6 +10,7 @@
  * with (see functions/s/[[path]].ts). Without them the page goes out unchanged.
  */
 import { fetchListPageHead, handleListPage } from '../../../../server/list-page-head';
+import { openLanguagesOf } from '../../../../server/open-languages';
 import { withPageSearchOverride } from '../../../../server/page-search-override';
 import { withSecurityHeaders } from '../../../../server/security-headers';
 import { pageReadLimit } from '../../../../server/page-read';
@@ -45,6 +46,8 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
       // The app's index.html, the page every address of the single-page app starts from.
       fetchIndexHtml: () =>
         context.env.ASSETS.fetch(new Request(new URL('/', context.request.url))),
+      // S1-E18-02: the languages with a page of their own.
+      findOpenLanguages: () => openLanguagesOf(settings),
       findHead: (address) => fetchListPageHead(settings, address),
     }),
   );

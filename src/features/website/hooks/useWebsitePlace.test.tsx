@@ -47,8 +47,8 @@ describe('links that keep the language of the page', () => {
     expect(linkFrom('/library', '/contact')).toBe('/contact');
   });
 
-  it('a language without a contact page of its own keeps the plain address', () => {
-    expect(linkFrom('/sv/c/about', '/contact')).toBe('/contact');
+  it('every other language keeps its reader the same way (S1-E18-02)', () => {
+    expect(linkFrom('/sv/c/about', '/contact')).toBe('/sv/contact');
     expect(linkFrom('/sv/c/about', '/help')).toBe('/sv/help');
   });
 });

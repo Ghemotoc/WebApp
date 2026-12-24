@@ -227,7 +227,7 @@ describe('handleLandingLink', () => {
     expect(asked).toEqual(['en', 'en']);
     expect(await english.text()).toContain('<html lang="en">');
     expect(await swedish.text()).toContain(
-      '<link rel="canonical" href="https://example.test/sv/c/apps">',
+      '<link rel="canonical" href="https://example.test/c/apps">',
     );
   });
 });

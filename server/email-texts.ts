@@ -10,13 +10,14 @@
  * English is the site's default). A text the translation doesn't have yet is in English too, so no
  * email ever has an empty line.
  * Who calls it: every email builder in server/, most of them through server/email-reader.ts.
- * What it calls: nothing outside the locale files.
+ * What it calls: src/lib/withEnglishBehind.ts; the rest is the locale files.
  */
 import { dateLocaleFor } from '../src/lib/romania-time';
 import englishEmail from '../src/locales/en/email.json';
 import englishStatements from '../src/locales/en/statements.json';
 import romanianEmail from '../src/locales/ro/email.json';
 import romanianStatements from '../src/locales/ro/statements.json';
+import { withEnglishBehind } from '../src/lib/withEnglishBehind';
 import { isInterfaceLanguage, type InterfaceLanguage } from '../src/schemas/interfaceLanguages';
 
 /** The texts of one language, as in email.json. */
@@ -57,25 +58,6 @@ export function emailLanguageFor(language: string | null | undefined): Interface
  */
 export function emailDateLocale(language: string | null | undefined): string {
   return dateLocaleFor(emailLanguageFor(language));
-}
-
-/**
- * Lays one language's texts over the English ones, group by group.
- *
- * @param own - the language's texts
- * @param english - the English texts, which have every key
- * @returns every key, in the language where it has the text
- */
-function withEnglishBehind(own: object, english: object): Record<string, unknown> {
-  const merged: Record<string, unknown> = { ...english, ...own };
-  for (const [key, englishValue] of Object.entries(english)) {
-    const ownValue = (own as Record<string, unknown>)[key];
-    // Only a group of texts is merged further; a single text is taken whole.
-    if (typeof englishValue === 'object' && typeof ownValue === 'object' && ownValue !== null) {
-      merged[key] = withEnglishBehind(ownValue, englishValue as object);
-    }
-  }
-  return merged;
 }
 
 /**

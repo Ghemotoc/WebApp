@@ -30,10 +30,11 @@ describe('parseAppPageAddress', () => {
     expect(parseAppPageAddress('/contact')).toBe('contact');
   });
 
-  it('knows the same pages under /ro, and none under a language without app pages', () => {
+  it('knows the same pages under every language, and none under a code that isn’t one', () => {
     expect(parseAppPageAddress('/ro/discover')).toBe('discover');
     expect(parseAppPageAddress('/ro/forums/')).toBe('forums');
-    expect(parseAppPageAddress('/sv/discover')).toBeNull();
+    expect(parseAppPageAddress('/sv/discover')).toBe('discover');
+    expect(parseAppPageAddress('/xx/discover')).toBeNull();
   });
 
   it('leaves every address below them alone', () => {

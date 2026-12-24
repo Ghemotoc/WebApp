@@ -8,10 +8,12 @@
  *
  * Who calls it: server/list-page-head.ts (the first HTML) and StoryListPage (the title the browser
  * shows once the app runs), so both write the same title.
- * What it calls: the searchPages locale files, where the words live in English and Romanian.
+ * What it calls: the searchPages locale files, in English and Romanian here and in every other
+ * language through otherLanguageTexts.ts (S1-E18-02).
  */
 import englishSearchPages from '../locales/en/searchPages.json';
 import romanianSearchPages from '../locales/ro/searchPages.json';
+import { textsInLanguage } from './otherLanguageTexts';
 
 /** The forms a list page can name; "any" for a tag page or a genre of unknown group. */
 export type ListPageForm = 'fiction' | 'poetry' | 'drama' | 'nonfiction' | 'any';
@@ -57,11 +59,14 @@ export function genreForm(groupKey: string | null): ListPageForm {
 /**
  * The list page words in one language.
  *
- * @param language - "ro" for Romanian; anything else reads English
- * @returns the listPages part of searchPages.json
+ * @param language - the page's language
+ * @returns the listPages part of its searchPages.json; English for a text it doesn't have
  */
 export function listPageWordsIn(language: string) {
-  return (language === 'ro' ? romanianSearchPages : englishSearchPages).listPages;
+  return textsInLanguage(language, 'searchPages', {
+    en: englishSearchPages,
+    ro: romanianSearchPages,
+  }).listPages;
 }
 
 /**
@@ -119,8 +124,8 @@ export function savedSearchHeading(labels: SavedSearchLabels): string {
  * A saved-search page's name for search results (SAVED-1; Robert, 17 Dec 2026: "sad poems" and
  * "romance novels" should find the page): in English the words people type, mood first, then
  * the genre and the form's short words ("Sad poems and verse", "Sad romance stories and
- * novels"); in Romanian the form's words, then the labels ("Poezii și versuri: Trist"), because
- * a Romanian adjective would have to agree with its noun.
+ * novels"); in every other language the form's words, then the labels ("Poezii și versuri:
+ * Trist"), because there an adjective would have to agree with its noun (S1-E18-02).
  *
  * @param labels - the page's labels
  * @param language - the page's language
@@ -131,7 +136,7 @@ export function savedSearchName(labels: SavedSearchLabels, language: string): st
   const named = [labels.genreName, labels.moodName].filter(
     (label): label is string => label !== null && label !== '',
   );
-  if (language === 'ro') {
+  if (!language.startsWith('en')) {
     const capitalised = formWords.charAt(0).toUpperCase() + formWords.slice(1);
     return named.length === 0 ? capitalised : `${capitalised}: ${named.join(', ')}`;
   }

@@ -12,10 +12,12 @@
  * Who calls it: the server's head writers (server/website-head.ts, app-page-head.ts,
  * list-page-head.ts, legal-head.ts, profile-head.ts), useSearchTitle() and Staff › Website ›
  * Search and sharing (src/features/website/lib/searchPageReport.ts).
- * What it calls: nothing but the two locale files.
+ * What it calls: the two locale files, and otherLanguageTexts.ts for every other language
+ * (S1-E18-02).
  */
 import englishSeo from '../locales/en/seo.json';
 import romanianSeo from '../locales/ro/seo.json';
+import { textsInLanguage } from './otherLanguageTexts';
 
 /** The kinds of public page that get extra words in their title. */
 export type SearchTitleKind = keyof typeof englishSeo.titleExtras;
@@ -32,8 +34,8 @@ export type SearchTitleKind = keyof typeof englishSeo.titleExtras;
  *   full form fits, the short one no longer does and fitSearchTitle() leaves it out.
  */
 export function searchTitleExtras(kind: SearchTitleKind, language: string): string[] {
-  // Step 1: the locale file for the language; English for any other.
-  const seo = language === 'ro' ? romanianSeo : englishSeo;
+  // Step 1: the words in the page's language; English for a text it doesn't have.
+  const seo = textsInLanguage(language, 'seo', { en: englishSeo, ro: romanianSeo });
   // Step 2: the full words, then the short form when the kind has one.
   const shortForms: Partial<Record<SearchTitleKind, string>> = seo.titleExtrasShort;
   return [seo.titleExtras[kind], shortForms[kind] ?? ''].filter((extra) => extra !== '');

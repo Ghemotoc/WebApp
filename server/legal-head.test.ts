@@ -85,6 +85,7 @@ describe('the description', () => {
   it.each([
     ['In short', 'These terms are the agreement.'],
     ['Pe scurt', 'Acești termeni sunt acordul.'],
+    ['Kort sagt', 'Villkoren är avtalet.'],
   ])('starts with the first sentence after "%s"', (heading, sentence) => {
     const bodyMarkdown = `## ${heading}\n\n- ${sentence}\n\n## 1. Who can join\n\nWords.`;
     expect(legalWebsiteHead({ ...terms, bodyMarkdown }).description).toBe(sentence);
@@ -135,14 +136,36 @@ describe('handleLegalPage', () => {
   });
 
   it('asks for the address’s language and links the two languages to each other', async () => {
-    const findHead = vi.fn(async () => terms);
-    const host = { ...hostWith(terms), findHead };
+    const english = { ...terms, language: 'en' as const };
+    const findHead = vi.fn(async () => english);
+    const host = { ...hostWith(english), findHead };
     const response = await handleLegalPage(new Request('https://example.test/legal/terms'), host);
     expect(findHead).toHaveBeenCalledWith('terms', 'en');
     const html = await response.text();
     expect(html).toContain('hreflang="en" href="https://example.test/legal/terms"');
     expect(html).toContain('hreflang="ro" href="https://example.test/ro/legal/terms"');
     expect(html).toContain('hreflang="x-default" href="https://example.test/legal/terms"');
+  });
+
+  it('names the plain address when a document has no version in the address’s language', async () => {
+    const english = { ...terms, language: 'en' as const };
+    const openLanguages: AppPageLanguage[] = ['en', 'ro', 'sv'];
+    const host = { ...hostWith(english), findOpenLanguages: async () => openLanguages };
+    const response = await handleLegalPage(
+      new Request('https://example.test/sv/legal/terms'),
+      host,
+    );
+    const html = await response.text();
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/legal/terms">');
+    expect(html).not.toContain('hreflang');
+  });
+
+  it('leads a closed language to the plain address', async () => {
+    const request = new Request('https://example.test/sv/legal/terms?ref=x');
+    const response = await handleLegalPage(request, hostWith(terms));
+    expect(response.status).toBe(302);
+    expect(response.headers.get('Location')).toBe('/legal/terms?ref=x');
   });
 
   it('fills in the operator, the address and the email, and hides the drafting notes', async () => {

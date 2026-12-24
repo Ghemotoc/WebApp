@@ -1,0 +1,8 @@
+/**
+ * Cloudflare Pages Function for every address under /pt/: the pages in this language, such as
+ * "/pt/discover" and "/pt/help" (LANG-1, LANG-2; every language since S1-E18-02).
+ *
+ * The file's name is what makes Cloudflare run it for this language's addresses only; the work is
+ * in server/language-pages-function.ts, shared by every language's file.
+ */
+export { onRequestGet } from '../../server/language-pages-function';
