@@ -144,7 +144,7 @@
     "progressLabel": "Progress to {{level}}, {{percent}} per cent",
     "top": "{{name}} has reached the top reading level.",
     "hiddenNote": "Only you see this. Show it on the profile from Settings › Privacy › Reading level.",
-    "hiddenLink": "Open Privacy settings"
+    "hiddenLink": "Privacy settings"
   },
   "share": {
     "button": "Share",

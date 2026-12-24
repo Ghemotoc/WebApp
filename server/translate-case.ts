@@ -4,7 +4,8 @@
  * POST /api/translate-case { caseId }, with the moderator's own sign-in:
  * 1. admin_case_texts_to_translate() decides whether this moderator may, logs the read and returns the
  *    texts, without usernames;
- * 2. each text goes to the service twice, into English and into Romanian, both from the original;
+ * 2. each text goes to the service in a call of its own, into English, and gets a warning when its
+ *    translation may leave something out (translation-gaps.ts);
  * 3. admin_mark_case_translated() remembers it, so a ban asks for a second yes and the notice says that
  *    a machine translated the text. Without that nothing is shown.
  * Nothing is stored or logged here (CLAUDE.md rule 12), and no service key is used (rule 2). When any
@@ -23,6 +24,7 @@ import {
 
 import type { TranslateText } from './case-translator';
 import { bearerToken } from './picture-check';
+import { mayLeaveSomethingOut } from './translation-gaps';
 
 /** How long the service may take before the page says that it didn't answer. */
 const longestWaitMs = 45_000;
@@ -97,22 +99,22 @@ async function askDatabase(
 }
 
 /**
- * Translates every text into both languages.
+ * Translates every text into English.
  *
  * @param texts - the case's texts
  * @param translate - the service
- * @returns each text with its translations
+ * @returns each text with its translation
  * Errors: rejects when one translation fails, so a moderator never decides on half of a case.
  */
 function translateAll(texts: CaseText[], translate: TranslateText): Promise<TranslatedText[]> {
   return Promise.all(
     texts.map(async (text) => {
-      const [en, ro] = await Promise.all([translate(text.text, 'en'), translate(text.text, 'ro')]);
+      const en = await translate(text.text);
       return {
         kind: text.kind,
         original: text.text,
         en,
-        ro,
+        mayBeIncomplete: mayLeaveSomethingOut(text.text, en),
         isReported: text.is_reported,
         isCut: text.is_cut,
       };
@@ -165,7 +167,7 @@ export async function handleTranslateCase(
   if ('failure' in answer) return fail(answer.failure);
   const texts = caseTextsSchema.safeParse(answer.value);
   if (!texts.success) return fail('unavailable');
-  // Step 3: both languages, all of it or nothing.
+  // Step 3: all of the texts or nothing.
   const translated = await translationsInTime(
     translateAll(texts.data, options.translate),
     options.waitMs ?? longestWaitMs,

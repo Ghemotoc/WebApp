@@ -500,7 +500,7 @@
     "picked_few": "Si vedono i {{count}} tag scelti da te.",
     "picked_many": "Si vedono i {{count}} di tag scelti da te.",
     "picked_other": "Si vedono i {{count}} tag scelti da te.",
-    "useBest": "Mostra invece le 3 posizioni migliori",
+    "useBest": "Mostra le 3 posizioni migliori",
     "full": "Ne hai scelti 3. Togline uno per sceglierne un altro.",
     "noTags": "I tag approvati compaiono qui quando la storia è salvata con dei tag.",
     "saved": "Salvato. I lettori vedono i badge entro qualche minuto.",

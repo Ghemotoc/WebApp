@@ -104,7 +104,7 @@
     "chapterTitle": "Titre du chapitre en {{language}}",
     "translateParagraph": "Traduire le paragraphe {{number}}",
     "tip": "Traduis avec tes propres mots, pas paragraphe par paragraphe. Le public voit l’original jusqu’à la publication.",
-    "fullEditor": "Ouvrir dans l’éditeur complet",
+    "fullEditor": "Ouvrir l’éditeur complet",
     "fullEditorHint": "Pour les intertitres, les images, les notes de bas de page et le reste de la mise en forme.",
     "noParagraphs": "Le chapitre original n’a pas encore de texte.",
     "unsaved": "Modifications non enregistrées",

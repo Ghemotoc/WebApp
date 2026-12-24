@@ -19,10 +19,10 @@
     "mainNavigation": "Main",
     "footer": {
       "about": "Write and read stories, poems, plays and non-fiction. Free, no tracking ads.",
-      "trending": "Trending this week",
+      "trending": "Trending",
       "writeAndTalk": "Write and talk",
       "startWriting": "Start writing",
-      "firstStory": "Start a first story",
+      "firstStory": "Start a story",
       "helpAndLegal": "Help and legal",
       "newWriters": "New writers",
       "joinClass": "Join a class",
@@ -72,7 +72,7 @@
     "terms": "Terms",
     "privacy": "Privacy",
     "guidelines": "Community guidelines",
-    "viewProfile": "View public profile",
+    "viewProfile": "Public profile",
     "editProfile": "Edit profile",
     "settings": "Settings",
     "resources": "Resources",
@@ -112,10 +112,10 @@
       "aboutReading": "About reading",
       "aboutWriting": "About writing",
       "aboutTogether": "About the community",
-      "bookClubs": "Book clubs and writing groups",
+      "bookClubs": "Book and writing clubs",
       "forTeachers": "For teachers",
       "plays": "Plays",
-      "cookbooks": "Cookbooks and how-to guides"
+      "cookbooks": "Recipes and how-tos"
     }
   },
   "theme": {
@@ -196,7 +196,7 @@
     "heading": "This page isn’t here",
     "body": "It moved, or the story is now private.",
     "searchLabel": "Search {{productName}}",
-    "searchPlaceholder": "Search stories, writers and Together",
+    "searchPlaceholder": "Search",
     "goDiscover": "Go to Read",
     "goHome": "Go to Home"
   },
@@ -269,8 +269,8 @@
     }
   },
   "website": {
-    "trending": "Trending this week",
-    "completed": "Completed stories",
+    "trending": "Trending",
+    "completed": "Completed",
     "readFailed": "Couldn’t load this page’s text. Try again.",
     "noticeLabel": "Notice",
     "noticeMore": "Find out more",
@@ -283,10 +283,10 @@
       "questions": "Popular questions",
       "inThisPage": "In this page",
       "back": "Help pages",
-      "notFoundHeading": "We can’t find that help page",
+      "notFoundHeading": "Help page not found",
       "notFound": "Moved or taken down. Every help page is on the Help page.",
       "searchLabel": "Search help",
-      "searchPlaceholder": "Search help pages and questions",
+      "searchPlaceholder": "Search Help",
       "searchResults_one": "{{count}} help page or question matches.",
       "searchResults_few": "{{count}} help pages and questions match.",
       "searchResults_other": "{{count}} help pages and questions match.",
@@ -312,7 +312,7 @@
     "moreHelp": {
       "label": "More help before joining",
       "anythingElse": "Anything else goes to",
-      "help": "More questions in Help",
+      "help": "More in Help",
       "report": "Report something without an account"
     },
     "homeComment": {
@@ -325,14 +325,14 @@
       "passageLabel": "From a classic",
       "readFromHere": "Read from here",
       "readFromHereLabel": "Read from here: {{title}}",
-      "anotherPassage": "Another passage",
+      "anotherPassage": "Another one",
       "writingNow_one": "{{count}} person writing right now",
       "writingNow_few": "{{count}} people writing right now",
       "writingNow_other": "{{count}} people writing right now",
-      "guessButton": "Which story is this?",
+      "guessButton": "Guess the title",
       "guessHeading": "Which story is this?",
-      "guessRight": "Right: it is <b>{{title}}</b> by {{author}}.",
-      "guessWrong": "Not this one. It is <b>{{title}}</b> by {{author}}.",
+      "guessRight": "That’s right!",
+      "guessWrong": "Not this one. It’s <b>{{title}}</b>.",
       "quoteMark": "“"
     },
     "allGenres": "Every genre",

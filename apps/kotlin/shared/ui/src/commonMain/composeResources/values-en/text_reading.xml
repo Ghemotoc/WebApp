@@ -210,9 +210,9 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="reading__storyPage__authorClassics">
-        <item quantity="one">%1$s classic in the library</item>
-        <item quantity="few">%1$s classics in the library</item>
-        <item quantity="other">%1$s classics in the library</item>
+        <item quantity="one">%1$s classic</item>
+        <item quantity="few">%1$s classics</item>
+        <item quantity="other">%1$s classics</item>
     </plurals>
     <!-- %1 = value -->
     <plurals name="reading__storyPage__writerFollowers">
@@ -524,7 +524,7 @@
     <string name="reading__missingParts__whyHeading">Why some are missing</string>
     <!-- %1 = have, %2 = count -->
     <string name="reading__missingParts__whyText">This edition has %1$s of %2$s parts. The rest have no free edition here yet.</string>
-    <string name="reading__missingParts__tellUs">Tell us about a free edition</string>
+    <string name="reading__missingParts__tellUs">Suggest a free edition</string>
     <string name="reading__missingParts__reading">Reading</string>
     <!-- %1 = number, %2 = count -->
     <string name="reading__missingParts__navigationPlace">%1$s of %2$s in the library</string>

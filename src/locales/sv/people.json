@@ -144,7 +144,7 @@
     "progressLabel": "På väg mot {{level}}, {{percent}} procent",
     "top": "{{name}} har nått den högsta läsnivån.",
     "hiddenNote": "Bara du ser det här. Visa det på profilen via Inställningar › Integritet › Läsnivå.",
-    "hiddenLink": "Öppna integritetsinställningarna"
+    "hiddenLink": "Integritetsinställningar"
   },
   "share": {
     "button": "Dela",

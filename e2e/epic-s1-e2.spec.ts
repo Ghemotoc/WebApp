@@ -125,7 +125,7 @@ test.describe('epic S1-E2 journeys', () => {
       await page.goto(appPathFromEmail((await waitForEmail(address, 15_000, 'Reset')).HTML));
       await page.getByLabel('New password', { exact: true }).fill(newPassword);
       await page.getByLabel('Confirm new password').fill(newPassword);
-      await page.getByRole('button', { name: 'Save new password' }).click();
+      await page.getByRole('button', { name: 'Save password' }).click();
       await expect(page.getByRole('heading', { name: 'New password saved.' })).toBeVisible();
       await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('button', { name: 'Log out' }).click();

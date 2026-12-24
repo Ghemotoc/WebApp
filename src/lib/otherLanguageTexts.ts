@@ -29,6 +29,17 @@ export function rememberLanguageTexts(language: string, texts: LanguageTexts): v
 }
 
 /**
+ * A namespace's texts exactly as they were remembered.
+ *
+ * @param language - the page's language ("sv", "ro")
+ * @param namespace - the text file's name ("authorNames")
+ * @returns the texts, or undefined when the language's file isn't here (always so for English)
+ */
+export function rememberedTexts(language: string, namespace: string): object | undefined {
+  return knownTexts.get(language)?.[namespace];
+}
+
+/**
  * One namespace's texts in a language.
  *
  * @param language - the page's language ("sv", "ro-RO")

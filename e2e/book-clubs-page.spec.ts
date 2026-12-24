@@ -89,9 +89,10 @@ test.describe('the Book clubs page', () => {
       ).toHaveAttribute('href', '/c/book-clubs');
     }
     await page.getByRole('banner').getByRole('button', { name: 'Together' }).click();
-    await expect(
-      page.getByRole('menuitem', { name: 'Book clubs and writing groups' }),
-    ).toHaveAttribute('href', '/c/book-clubs');
+    await expect(page.getByRole('menuitem', { name: 'Book and writing clubs' })).toHaveAttribute(
+      'href',
+      '/c/book-clubs',
+    );
   });
 
   test('the first HTML holds every text in the language of its address', async ({ request }) => {

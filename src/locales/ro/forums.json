@@ -295,7 +295,7 @@
     },
     "reasonHintSpace": "Intră în jurnalul de moderare al spațiului, citit de proprietar și de echipa noastră. La închidere, toți văd motivul.",
     "rules": "Fă-o discuția cu regulile",
-    "unrules": "Nu mai e discuția cu regulile",
+    "unrules": "Nu o mai folosi ca reguli",
     "next": {
       "label": "Discuția care continuă",
       "hint": "Numărul sau adresa unei discuții. Cititorii de aici primesc un link spre ea.",

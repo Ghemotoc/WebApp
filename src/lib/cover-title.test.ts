@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { coverTitleFit, coverTitleSize, coverWriterFit } from './cover-title';
+import { coverTitleFit, coverTitleFits, coverTitleSize, coverWriterFit } from './cover-title';
 
 /** The break-test titles: a short one, one long word, and the 120-character maximum. */
 const shortTitle = 'Ion';
@@ -69,6 +69,41 @@ describe('coverTitleFit', () => {
 
   it('never returns less than 0.3', () => {
     expect(coverTitleFit('a'.repeat(400), 'initial', 'hand')).toBe(0.3);
+  });
+});
+
+describe('coverTitleFits', () => {
+  const darwin =
+    'Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron';
+
+  it('a short title keeps the one size at every width, with or without a writer', () => {
+    const oneSize = { wide: 1, small: 1, tiny: 1, alone: 1 };
+    expect(coverTitleFits(shortTitle, 'label', 'reading')).toEqual(oneSize);
+    expect(coverTitleFits(shortTitle, 'label', 'reading', 'Ana Pop')).toEqual(oneSize);
+  });
+
+  it('a long word shrinks under the old 11 px stop instead of breaking on a 108 px cover', () => {
+    // 12% of 108 px is 13 px; "Yttrandefrihet" needs about 9.
+    const { small } = coverTitleFits('Yttrandefrihet', 'label', 'reading', 'Viktor Rydberg');
+    expect(small * 0.12 * 108).toBeLessThan(11);
+    expect(small * 0.12 * 108).toBeGreaterThan(8);
+  });
+
+  it('the writer takes room from a long title, more on a smaller cover', () => {
+    const alone = coverTitleFits(darwin, 'label', 'reading');
+    const withWriter = coverTitleFits(darwin, 'label', 'reading', 'Charles Darwin');
+    expect(withWriter.wide).toBeLessThan(alone.wide);
+    expect(withWriter.tiny * 80).toBeLessThan(withWriter.wide * 150);
+  });
+
+  it('counts wide Cyrillic letters, so a word in Ukrainian shrinks more than one in English', () => {
+    expect(coverTitleFit('Вишневецький', 'label', 'reading')).toBeLessThan(
+      coverTitleFit('Vyshnevetsky', 'label', 'reading'),
+    );
+  });
+
+  it('lets a Chinese title wrap after any character instead of shrinking it to one line', () => {
+    expect(coverTitleFit('金剛般若波羅蜜經', 'label', 'reading')).toBe(1);
   });
 });
 

@@ -86,7 +86,7 @@ test.describe('reader levels (G7a)', () => {
     const card = page.getByRole('region', { name: 'Writing rank and reading level' });
     await expect(card.getByText('New reader · 1 of 4')).toBeVisible();
     await expect(card.getByText('Only you see this.', { exact: false })).toBeVisible();
-    await expect(card.getByRole('link', { name: 'Open Privacy settings' })).toHaveAttribute(
+    await expect(card.getByRole('link', { name: 'Privacy settings' })).toHaveAttribute(
       'href',
       '/settings#privacy',
     );

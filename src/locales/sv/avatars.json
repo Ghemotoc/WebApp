@@ -8,7 +8,7 @@
     "surprise": "Överraska mig",
     "undo": "Ångra",
     "save": "Spara profilbilden",
-    "useInitials": "Använd initialer i stället",
+    "useInitials": "Använd initialer",
     "outcomes": {
       "saved": "Sparat. Profilbilden visas nu på profilen och i meddelanden.",
       "initials": "Klart. Initialerna visas igen."
@@ -163,7 +163,7 @@
     "preview": "Andra ser de här initialerna.",
     "choicesLabel": "Cirkelns färg",
     "save": "Spara färgen",
-    "buildAvatar": "Skapa en profilbild i stället",
+    "buildAvatar": "Skapa en profilbild",
     "saved": "Sparat. Cirkeln visas i den här färgen överallt.",
     "colours": {
       "plum": "Plommon",

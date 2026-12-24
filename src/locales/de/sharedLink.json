@@ -13,7 +13,7 @@
     "noPreviewTitle": "Keine Vorschau für diese Geschichte",
     "noPreviewBody_16_plus": "Freigabe: Junge Erwachsene. Wer nicht eingeloggt ist, sieht die Angaben, nicht den Text.",
     "noPreviewBody_18_plus": "Freigabe: Erwachsene. Wer nicht eingeloggt ist, sieht die Angaben, nicht den Text.",
-    "noPreviewLogIn": "Logge dich ein, um zu sehen, ob du sie lesen kannst"
+    "noPreviewLogIn": "Einloggen und Zugang prüfen"
   },
   "linkPreview": {
     "byWriter": "von {{name}}",

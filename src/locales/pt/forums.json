@@ -307,7 +307,7 @@
     },
     "reasonHintSpace": "Vai para o registro de moderação do espaço, lido pelo responsável e pela nossa equipe. Em um bloqueio, todos veem o motivo.",
     "rules": "Tornar tópico de regras",
-    "unrules": "Deixar de ser tópico de regras",
+    "unrules": "Não usar mais como regras",
     "next": {
       "label": "Tópico em que a conversa continua",
       "hint": "O número ou o endereço de um tópico. Quem lê aqui recebe um link para ele.",
