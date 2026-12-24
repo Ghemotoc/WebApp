@@ -105,6 +105,22 @@ never draws a row of its own.
 - `stories/CoverCells.kt`: a grid of covers from margin to margin, at least three in a line.
 - `stories/ShelfSection.kt`: a section title with one line of covers, for Home and Browse.
 
+## Buttons, fields and chips (S1-E16-17b)
+
+They live in `shared/ui/.../ui/components/`. A screen never uses Material's own.
+
+- `MainButton`: the one main thing to do on a page. `QuietButton`: the others, and a state that is on,
+  such as Following. Both have `isSmall` for a card or a row. A button is as wide as `buttonWidest`
+  (`contracts/app-sizes.json`) at most and stands in the middle.
+- `ButtonGroup`: two buttons that belong together. They share the line when both texts fit in one
+  line, and stand under each other when they don't.
+- `LinkButton`: words only, starting on the page's margin. In the top bar it is `BarLink`.
+- `IconButton`: an icon only, always with a spoken name; `isFramed` draws the edge.
+- `TextField`: the label above, the hint or the problem under it, and `PickField` for a list.
+- `ChipRow` with `Chip` (on or off) and `MenuChip` (opens a list).
+
+`PartsPage.kt` in the picture test draws them together (`parts*.png`).
+
 ## Database types (APPS-2a)
 
 `npm run apps:database` writes `shared/core/.../tech/ghemotoc/core/database/` from
@@ -258,6 +274,8 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
 - No typed sizes: `16.dp` and `12.sp` stay out of the screens (S1-E16-16). The few places that may
   still hold a number are `allowedPaths` in `scripts/contracts/app-size-guard.ts`; that list only
   gets shorter.
+- No Material buttons, text fields or chips in a screen (S1-E16-17b): the same guard fails on their
+  import outside `materialPaths`.
 - Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps). CI runs
   `npm run apps:staff-guard` (APPS-2e), which fails on any staff or admin name in this folder's code
   or texts; comments may mention staff, and member names such as `story_changed_by_staff` pass.

@@ -35,8 +35,8 @@ import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
-import tech.ghemotoc.ui.components.BarButton
-import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.BarLink
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -168,12 +168,12 @@ private fun ShelfPage(
 @Composable
 private fun ShelfButtons(actions: ShelfActions) {
     actions.share?.let {
-        BarButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = it)
+        IconButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = it)
     }
     actions.report?.let {
-        BarButton(GhemotocIcons.Flag, stringResource(Res.string.reading__storyPage__reportShort), onClick = it)
+        IconButton(GhemotocIcons.Flag, stringResource(Res.string.reading__storyPage__reportShort), onClick = it)
     }
-    actions.edit?.let { LinkButton(stringResource(Res.string.appLibrary__edit), it) }
+    actions.edit?.let { BarLink(stringResource(Res.string.appLibrary__edit), it) }
 }
 
 /** The facts, and a line when nothing is on it. */

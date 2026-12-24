@@ -10,7 +10,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -22,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageFoot
@@ -68,11 +68,12 @@ fun WriteRoot(modifier: Modifier = Modifier) {
 private fun OpenEditor() {
     val browser = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MainButton(
-            stringResource(Res.string.appWrite__openEditor),
-            onClick = { browser.openUri("${GhemotocBrand.siteUrl}/write") },
-            Modifier.fillMaxWidth(),
-        )
+        ButtonGroup {
+            MainButton(
+                stringResource(Res.string.appWrite__openEditor),
+                onClick = { browser.openUri("${GhemotocBrand.siteUrl}/write") },
+            )
+        }
         HintLine(stringResource(Res.string.appProfile__opensInBrowser))
     }
 }

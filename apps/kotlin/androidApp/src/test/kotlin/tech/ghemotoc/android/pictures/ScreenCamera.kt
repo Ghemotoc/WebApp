@@ -53,7 +53,12 @@ enum class Device(val qualifiers: String) {
     Tablet("w1024dp-h768dp-notnight-hdpi"),
 }
 
-/** One picture to take. @property searchFor typed into the screen's field and sent, for Search's results. */
+/**
+ * One picture to take.
+ *
+ * @property searchFor typed into the screen's field and sent, for Search's results.
+ * @property isPartsPage the shared parts instead of the app.
+ */
 data class Shot(
     val name: String,
     val tab: TopLevelDestination = TopLevelDestination.Home,
@@ -62,6 +67,7 @@ data class Shot(
     val language: String = "en",
     val textSize: Float = 1f,
     val searchFor: String? = null,
+    val isPartsPage: Boolean = false,
 )
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
@@ -77,7 +83,9 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     lateinit var navigation: NavHostController
     activity.setContent {
         navigation = rememberNavController()
-        CompositionLocalProvider(LocalGhemotocBackend provides backend) { GhemotocTheme { PhoneFrame(navigation) } }
+        CompositionLocalProvider(LocalGhemotocBackend provides backend) {
+            GhemotocTheme { if (shot.isPartsPage) PartsPage() else PhoneFrame(navigation) }
+        }
     }
     letItSettle()
 

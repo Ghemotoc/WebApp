@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.settings
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +25,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
@@ -161,17 +161,18 @@ private fun LogOut() {
     val scope = rememberCoroutineScope()
     var isLeaving by remember { mutableStateOf(false) }
     var hasFailed by remember { mutableStateOf(false) }
-    QuietButton(
-        stringResource(Res.string.common__nav__logOut),
-        onClick = {
-            isLeaving = true
-            scope.launch {
-                hasFailed = session.signOut() is DataResult.Failure
-                isLeaving = false
-            }
-        },
-        Modifier.fillMaxWidth().padding(top = GhemotocSpace.large),
-        isResting = isLeaving,
-    )
+    ButtonGroup(Modifier.padding(top = GhemotocSpace.large)) {
+        QuietButton(
+            stringResource(Res.string.common__nav__logOut),
+            onClick = {
+                isLeaving = true
+                scope.launch {
+                    hasFailed = session.signOut() is DataResult.Failure
+                    isLeaving = false
+                }
+            },
+            isResting = isLeaving,
+        )
+    }
     if (hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))
 }

@@ -28,12 +28,13 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LabelledField
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__close
 import tech.ghemotoc.ui.resources.appLibrary__create
@@ -74,7 +75,7 @@ internal fun NewShelfSheet(model: NewShelfModel, onClose: () -> Unit) {
                 hint = stringResource(Res.string.appLibrary__newShelfHint),
                 onDone = model::create,
             )
-            MainButton(stringResource(Res.string.appLibrary__create), model::create, isResting = form.isBusy)
+            ButtonGroup { MainButton(stringResource(Res.string.appLibrary__create), model::create, isResting = form.isBusy) }
         }
     }
 }
@@ -92,7 +93,7 @@ internal fun ShelfNameField(
     val reason = refusal?.let { stringResource(it.words) }
     val isAboutName = refusal?.isAboutName == true
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-        LabelledField(
+        TextField(
             label = stringResource(Res.string.appLibrary__nameLabel),
             value = name,
             onValueChange = onChange,

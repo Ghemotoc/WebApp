@@ -6,30 +6,20 @@
  */
 package tech.ghemotoc.ui.reader
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.Chip
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
@@ -47,10 +37,7 @@ import tech.ghemotoc.ui.resources.sharedLink__teaser__promptBody
 import tech.ghemotoc.ui.resources.sharedLink__teaser__promptTitle
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -72,7 +59,7 @@ internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) 
         if (like != null && chapter.isOwner != true) LikeButton(like, actions.like)
         WhatComesNext(chapter, actions)
         chapter.previousCode?.let { code ->
-            LinkButton(stringResource(Res.string.reading__reader__previousChapter)) { actions.openChapter(code) }
+            LinkButton(stringResource(Res.string.reading__reader__previousChapter), onClick = { actions.openChapter(code) })
         }
     }
 }
@@ -82,16 +69,16 @@ internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) 
 private fun WhatComesNext(chapter: ChapterAnswer, actions: ReaderActions) {
     val next = chapter.nextCode
     when {
-        next != null -> MainButton(nextWords(chapter), onClick = { actions.openChapter(next) }, Modifier.fillMaxWidth())
+        next != null -> ButtonGroup { MainButton(nextWords(chapter), onClick = { actions.openChapter(next) }) }
         chapter.isStoryEnd -> {
             SectionTitle(stringResource(Res.string.appReader__theEnd))
             val count = if (chapter.isAPoem) Res.plurals.reading__storyPage__poemCountFact else Res.plurals.discovery__card__chapters
             QuietLine(metaLine(chapter.story.title, pluralStringResource(count, chapter.total, chapter.total)))
-            MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory, Modifier.fillMaxWidth())
+            ButtonGroup { MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory) }
         }
         else -> {
             QuietLine(stringResource(Res.string.reading__reader__latestChapter))
-            MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory, Modifier.fillMaxWidth())
+            ButtonGroup { MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory) }
         }
     }
 }
@@ -117,26 +104,9 @@ private fun QuietLine(words: String) {
 /** "Like · 214"; pressed, it turns to the selected colours, says Liked and shows a tick. */
 @Composable
 private fun LikeButton(like: ChapterLike, onLike: (Boolean) -> Unit) {
-    val colors = GhemotocTokens.colors
     val count = pluralStringResource(Res.plurals.reading__likes__count, like.likeCount, like.likeCount)
     val spokenName = "${stringResource(Res.string.reading__likes__like)}, $count"
     val word = stringResource(if (like.liked) Res.string.reading__likes__liked else Res.string.reading__likes__likeWord)
-    OutlinedButton(
-        onClick = { onLike(!like.liked) },
-        modifier = Modifier.heightIn(min = GhemotocSize.button).semantics {
-            contentDescription = spokenName
-            toggleableState = ToggleableState(like.liked)
-        },
-        shape = RoundedCornerShape(GhemotocRadii.field),
-        border = BorderStroke(GhemotocFixed.line, if (like.liked) colors.chipOn else colors.controlBorder),
-        colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = if (like.liked) colors.chipOn else Color.Transparent,
-            contentColor = if (like.liked) colors.chipOnText else colors.heading,
-        ),
-        contentPadding = PaddingValues(horizontal = GhemotocSpace.buttonSides, vertical = GhemotocSpace.buttonEnds),
-    ) {
-        Icon(if (like.liked) GhemotocIcons.Check else GhemotocIcons.Heart, null, Modifier.size(GhemotocSize.icon))
-        val words = if (like.likeCount > 0) metaLine(word, like.likeCount.toString()) else word
-        Text(words, Modifier.padding(start = GhemotocSpace.small), style = GhemotocText.button)
-    }
+    val words = if (like.likeCount > 0) metaLine(word, like.likeCount.toString()) else word
+    Chip(words, isOn = like.liked, icon = GhemotocIcons.Heart, spokenName = spokenName) { onLike(!like.liked) }
 }

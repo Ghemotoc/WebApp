@@ -34,12 +34,12 @@ import tech.ghemotoc.data.LONGEST_BIO
 import tech.ghemotoc.data.LONGEST_HEADLINE
 import tech.ghemotoc.data.NameOutcome
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BarLink
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LabelledField
-import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
 import tech.ghemotoc.ui.library.PushedPage
@@ -126,7 +126,7 @@ internal fun EditProfileScreen(modifier: Modifier) {
 private fun SaveButton(isBusy: Boolean, onSave: () -> Unit) {
     val words = if (isBusy) Res.string.account__settings__saving else Res.string.account__settings__save
     // While a save is on its way another press does nothing, as the model checks.
-    LinkButton(stringResource(words), onSave)
+    BarLink(stringResource(words), onSave)
 }
 
 /** The five fields. */
@@ -139,7 +139,7 @@ private fun ProfileFields(content: EditProfileContent, form: EditProfileState, m
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide)) {
         pageProblem(problems)?.let { ProblemLine(stringResource(it)) }
         NameFields(words, content, problems, focus, model)
-        LabelledField(
+        TextField(
             stringResource(Res.string.people__settings__headlineLabel),
             words.headline,
             { typed -> model.type { it.copy(headline = typed) } },
@@ -148,7 +148,7 @@ private fun ProfileFields(content: EditProfileContent, form: EditProfileState, m
                 .takeIf { problems.isHeadlineTooLong },
             hint = stringResource(Res.string.people__settings__headlineHint, LONGEST_HEADLINE),
         )
-        LabelledField(
+        TextField(
             stringResource(Res.string.people__settings__websiteLabel),
             words.website,
             { typed -> model.type { it.copy(website = typed) } },
@@ -159,7 +159,7 @@ private fun ProfileFields(content: EditProfileContent, form: EditProfileState, m
             problem = stringResource(Res.string.people__settings__websiteInvalid).takeIf { problems.isWebsiteWrong },
             hint = stringResource(Res.string.people__settings__websiteHint),
         )
-        LabelledField(
+        TextField(
             stringResource(Res.string.people__settings__bioLabel),
             words.bio,
             { typed -> model.type { it.copy(bio = typed) } },
@@ -182,7 +182,7 @@ private fun NameFields(
     model: EditProfileModel,
 ) {
     val days = content.changeDays
-    LabelledField(
+    TextField(
         stringResource(Res.string.account__penName__label),
         words.penName,
         { typed -> model.type { it.copy(penName = typed) } },
@@ -190,7 +190,7 @@ private fun NameFields(
         problem = problems.penName?.let { stringResource(penNameProblem(it), days.penName) },
         hint = stringResource(Res.string.account__settings__penNameHint, days.penName),
     )
-    LabelledField(
+    TextField(
         stringResource(Res.string.account__handle__label),
         words.handle,
         { typed -> model.type { it.copy(handle = typed) } },

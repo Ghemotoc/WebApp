@@ -19,8 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.StatusBarStrip
@@ -129,13 +128,7 @@ private fun LazyListScope.memberPart(part: LibraryPart, member: LibraryContent.M
 /** The round plus on the title's band. */
 @Composable
 private fun NewShelfButton(onClick: () -> Unit) {
-    IconButton(onClick) {
-        Icon(
-            GhemotocIcons.Plus,
-            contentDescription = stringResource(Res.string.appLibrary__newShelf),
-            tint = GhemotocTokens.colors.heading,
-        )
-    }
+    IconButton(GhemotocIcons.Plus, stringResource(Res.string.appLibrary__newShelf), onClick)
 }
 
 /** Grey blocks in the shape of the picker and two shelves. */

@@ -23,6 +23,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.QuietButton
@@ -133,10 +134,12 @@ private fun LazyListScope.trendingSection(trending: StoryShelfContent, navigator
     if (trending.hasMore) {
         item(key = "trending-more") {
             PageSection {
-                QuietButton(
-                    stringResource(Res.string.common__shelf__viewMore),
-                    onClick = { navigator.openWholeList(trending.request) },
-                )
+                ButtonGroup {
+                    QuietButton(
+                        stringResource(Res.string.common__shelf__viewMore),
+                        onClick = { navigator.openWholeList(trending.request) },
+                    )
+                }
             }
         }
     }

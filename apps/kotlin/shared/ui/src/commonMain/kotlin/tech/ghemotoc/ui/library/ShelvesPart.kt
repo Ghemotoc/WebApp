@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -31,6 +32,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ForwardArrow
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
@@ -83,7 +85,7 @@ private fun NoShelves(onMake: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         SectionTitle(stringResource(Res.string.library__start__heading))
         PageText(stringResource(Res.string.library__start__body))
-        MainButton(stringResource(Res.string.library__start__makeBookshelf), onMake)
+        ButtonGroup { MainButton(stringResource(Res.string.library__start__makeBookshelf), onMake) }
     }
 }
 

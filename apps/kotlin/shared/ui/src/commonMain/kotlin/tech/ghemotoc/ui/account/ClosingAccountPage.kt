@@ -32,6 +32,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
@@ -63,18 +64,18 @@ internal fun ClosingAccountPage(deleteAfter: Instant, modifier: Modifier) {
     SettingsFrame(stringResource(Res.string.accountDeletion__closing__heading), modifier, hasBack = false) {
         ClosingState(deleteAfter)
         actions.problem?.let { ProblemLine(stringResource(it)) }
-        MainButton(
-            stringResource(Res.string.accountDeletion__closing__keep),
-            actions::keep,
-            Modifier.fillMaxWidth(),
-            isResting = actions.isBusy,
-        )
-        QuietButton(
-            stringResource(Res.string.accountDeletion__closing__logOut),
-            actions::logOut,
-            Modifier.fillMaxWidth(),
-            isResting = actions.isBusy,
-        )
+        ButtonGroup {
+            MainButton(
+                stringResource(Res.string.accountDeletion__closing__keep),
+                actions::keep,
+                isResting = actions.isBusy,
+            )
+            QuietButton(
+                stringResource(Res.string.accountDeletion__closing__logOut),
+                actions::logOut,
+                isResting = actions.isBusy,
+            )
+        }
         DownloadDataLink()
     }
 }
@@ -147,5 +148,5 @@ private fun ReopeningLine() {
 @Composable
 private fun ColumnScope.ReopeningFailed(onTryAgain: () -> Unit) {
     ProblemLine(stringResource(Res.string.accountDeletion__closing__keepFailed))
-    MainButton(stringResource(Res.string.accountDeletion__closing__keep), onTryAgain, Modifier.fillMaxWidth())
+    ButtonGroup { MainButton(stringResource(Res.string.accountDeletion__closing__keep), onTryAgain) }
 }

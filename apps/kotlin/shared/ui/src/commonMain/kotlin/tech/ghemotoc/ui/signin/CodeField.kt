@@ -38,8 +38,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LabelledField
 import tech.ghemotoc.ui.components.ProblemLine
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -66,7 +66,7 @@ internal fun CodeField(label: String, code: String, onChange: (String) -> Unit, 
     LaunchedEffect(Unit) { focus.requestFocus() }
     if (LocalDensity.current.fontScale >= LARGE_TEXT) {
         val typing = FieldTyping(codeKeyboard, onDone, ContentType.SmsOtpCode)
-        LabelledField(
+        TextField(
             label,
             code,
             onChange,

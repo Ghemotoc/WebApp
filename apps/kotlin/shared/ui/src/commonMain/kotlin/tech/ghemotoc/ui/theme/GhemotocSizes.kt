@@ -93,13 +93,13 @@ object GhemotocText {
     val button: TextStyle
         @Composable get() = GhemotocTypeScale.label.toTextStyle()
 
-    /** The words on a text link. */
+    /** The words on a small button and on a text link. */
     val buttonSmall: TextStyle
         @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Body, 14, 20, 600, 0.0, false), smallTablet = GhemotocTypeScale.label, tablet = GhemotocTypeScale.label).toTextStyle()
 
     /** The words on a filter chip. */
     val chip: TextStyle
-        @Composable get() = GhemotocTypeScale.meta.toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 13, 18, 600, 0.0, false).toTextStyle()
 
     /** The number on the Inbox button. */
     val badge: TextStyle
@@ -200,13 +200,41 @@ object GhemotocSpace {
     val panel: Dp
         @Composable get() = 16.dp
 
-    /** Beside the words on a button. */
+    /** Beside the words on a button that is as wide as its words. */
     val buttonSides: Dp
+        @Composable get() = 20.dp
+
+    /** The same in a button group, where the group sets the width. */
+    val buttonSidesInGroup: Dp
+        @Composable get() = 12.dp
+
+    /** The same on a small button. */
+    val buttonSidesSmall: Dp
         @Composable get() = 16.dp
 
     /** Above and below the words on a button. */
     val buttonEnds: Dp
+        @Composable get() = 10.dp
+
+    /** The same on a small button. */
+    val buttonEndsSmall: Dp
+        @Composable get() = 8.dp
+
+    /** Beside the words on a chip. */
+    val chipSides: Dp
         @Composable get() = 12.dp
+
+    /** Above and below the words on a chip. */
+    val chipEnds: Dp
+        @Composable get() = 8.dp
+
+    /** Beside the words in a text field. */
+    val fieldSides: Dp
+        @Composable get() = 12.dp
+
+    /** Above and below the words in a text field. */
+    val fieldEnds: Dp
+        @Composable get() = 10.dp
 
     /** Above and below the words in a row. */
     val rowEnds: Dp
@@ -238,6 +266,18 @@ object GhemotocSize {
     /** The least height of a button. */
     val button: Dp
         @Composable get() = forWindow(phone = 44.dp, smallTablet = 48.dp, tablet = 48.dp)
+
+    /** The least height of a small button; the finger still has 48. */
+    val buttonSmall: Dp
+        @Composable get() = 36.dp
+
+    /** The width of a button in a group, less on a narrower page. */
+    val buttonWidest: Dp
+        @Composable get() = 300.dp
+
+    /** The least height of a chip; the finger still has 48. */
+    val chip: Dp
+        @Composable get() = 36.dp
 
     /** The least height of a text field. */
     val field: Dp

@@ -201,10 +201,15 @@
         "smallTablet": "label",
         "tablet": "label"
       },
-      "use": "The words on a text link."
+      "use": "The words on a small button and on a text link."
     },
     "chip": {
-      "value": "meta",
+      "value": {
+        "font": "Body",
+        "size": 13,
+        "lineHeight": 18,
+        "weight": 600
+      },
       "use": "The words on a filter chip."
     },
     "badge": {
@@ -326,12 +331,40 @@
       "use": "Around the page's panel beside the side menu."
     },
     "buttonSides": {
+      "value": 20,
+      "use": "Beside the words on a button that is as wide as its words."
+    },
+    "buttonSidesInGroup": {
+      "value": 12,
+      "use": "The same in a button group, where the group sets the width."
+    },
+    "buttonSidesSmall": {
       "value": 16,
-      "use": "Beside the words on a button."
+      "use": "The same on a small button."
     },
     "buttonEnds": {
-      "value": 12,
+      "value": 10,
       "use": "Above and below the words on a button."
+    },
+    "buttonEndsSmall": {
+      "value": 8,
+      "use": "The same on a small button."
+    },
+    "chipSides": {
+      "value": 12,
+      "use": "Beside the words on a chip."
+    },
+    "chipEnds": {
+      "value": 8,
+      "use": "Above and below the words on a chip."
+    },
+    "fieldSides": {
+      "value": 12,
+      "use": "Beside the words in a text field."
+    },
+    "fieldEnds": {
+      "value": 10,
+      "use": "Above and below the words in a text field."
     },
     "rowEnds": {
       "value": {
@@ -370,6 +403,18 @@
         "tablet": 48
       },
       "use": "The least height of a button."
+    },
+    "buttonSmall": {
+      "value": 36,
+      "use": "The least height of a small button; the finger still has 48."
+    },
+    "buttonWidest": {
+      "value": 300,
+      "use": "The width of a button in a group, less on a narrower page."
+    },
+    "chip": {
+      "value": 36,
+      "use": "The least height of a chip; the finger still has 48."
     },
     "field": {
       "value": {

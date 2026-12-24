@@ -27,6 +27,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.MyProfile
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.SectionTitle
@@ -65,11 +66,12 @@ internal fun MyProfilePage(page: MyProfile) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         WhoIAm(page)
         Spacer(Modifier.height(GhemotocSpace.large))
-        QuietButton(
-            stringResource(Res.string.common__nav__editProfile),
-            onClick = { navigator.open(AppRoute.SettingsPart(SettingsPage.EditProfile)) },
-            Modifier.fillMaxWidth(),
-        )
+        ButtonGroup {
+            QuietButton(
+                stringResource(Res.string.common__nav__editProfile),
+                onClick = { navigator.open(AppRoute.SettingsPart(SettingsPage.EditProfile)) },
+            )
+        }
         Spacer(Modifier.height(GhemotocSpace.huge))
         SectionTitle(stringResource(Res.string.appProfile__stories))
         if (page.stories.isEmpty()) NoStories()

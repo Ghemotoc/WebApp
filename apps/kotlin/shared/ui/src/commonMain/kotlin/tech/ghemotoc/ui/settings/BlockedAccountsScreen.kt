@@ -6,12 +6,9 @@
 package tech.ghemotoc.ui.settings
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.BlockedAccount
@@ -55,10 +52,6 @@ private fun AccountRow(account: BlockedAccount, onUnblock: () -> Unit) {
     val label = stringResource(Res.string.people__settings__unblockLabel, account.handle)
     PersonRow(account.displayName, account.handle, line = "@${account.handle}", onOpen = null) {
         // Read with the username: a list of buttons that only say Unblock can't be told apart.
-        QuietButton(
-            stringResource(Res.string.people__settings__unblock),
-            onUnblock,
-            Modifier.semantics { contentDescription = label },
-        )
+        QuietButton(stringResource(Res.string.people__settings__unblock), onUnblock, spokenText = label, isSmall = true)
     }
 }

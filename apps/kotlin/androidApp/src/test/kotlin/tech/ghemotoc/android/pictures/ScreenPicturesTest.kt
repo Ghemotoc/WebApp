@@ -31,7 +31,7 @@ class ScreenPicturesTest {
      */
     @Test
     fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
-        photograph(person = null, visitorShots())
+        photograph(person = null, visitorShots() + partsShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks())
     }
 
@@ -47,6 +47,15 @@ class ScreenPicturesTest {
         Shot("visitor-join", route = AppRoute.Join),
         Shot("visitor-story", route = AppRoute.Story("sample-1")),
         Shot("visitor-reader", route = AppRoute.Chapter("sample-1", "smp00101")),
+    )
+
+    /** The shared parts on one page, on each size, at night and with the largest text. */
+    private fun partsShots(): List<Shot> = listOf(
+        Shot("parts", isPartsPage = true),
+        Shot("parts-night", isPartsPage = true, device = Device.PhoneNight),
+        Shot("parts-small", isPartsPage = true, device = Device.SmallPhone),
+        Shot("parts-tablet", isPartsPage = true, device = Device.Tablet),
+        Shot("parts-large", isPartsPage = true, textSize = LARGEST_TEXT),
     )
 
     /** The main screens at night, on a small phone, on a tablet, in Romanian and with the largest text. */

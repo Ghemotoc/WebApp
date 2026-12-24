@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.signin
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
@@ -117,12 +117,13 @@ private fun LogInForm(state: LogInState, flow: LogInFlow, company: CompanySignIn
     )
     FormMessage(state.message)
     BusyButton(Res.string.auth__signIn__submit, Res.string.auth__signIn__submitting, state.isBusy, flow::submitPassword)
-    QuietButton(
-        stringResource(Res.string.auth__signIn__emailMeCode),
-        flow::sendCode,
-        Modifier.fillMaxWidth(),
-        isResting = state.isBusy || secondsUntil(state.canSendAgainAt) > 0,
-    )
+    ButtonGroup {
+        QuietButton(
+            stringResource(Res.string.auth__signIn__emailMeCode),
+            flow::sendCode,
+            isResting = state.isBusy || secondsUntil(state.canSendAgainAt) > 0,
+        )
+    }
     LinkButton(stringResource(Res.string.auth__signIn__forgot), flow::openReset)
     OtherWay(stringResource(Res.string.auth__signIn__newHere), stringResource(Res.string.auth__signIn__join), onJoin)
 }
@@ -155,7 +156,7 @@ private fun CodeStep(state: LogInState, flow: LogInFlow) {
 private fun PausedStep(state: LogInState, flow: LogInFlow) {
     PageHeading(stringResource(Res.string.appSignIn__paused__heading))
     PageText(pluralStringResource(Res.plurals.appSignIn__paused__body, state.pausedMinutes, state.pausedMinutes))
-    MainButton(stringResource(Res.string.auth__signIn__resetPassword), flow::openReset, Modifier.fillMaxWidth())
+    ButtonGroup { MainButton(stringResource(Res.string.auth__signIn__resetPassword), flow::openReset) }
     LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
 }
 
@@ -184,7 +185,7 @@ private fun ResetSentStep(state: LogInState, flow: LogInFlow) {
     PageText(stringResource(Res.string.auth__forgot__sentBody, state.email.trim()))
     PageText(stringResource(Res.string.auth__forgot__spam))
     FormMessage(state.message)
-    MainButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm, Modifier.fillMaxWidth())
+    ButtonGroup { MainButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm) }
     SendAgainButton(
         stringResource(Res.string.auth__forgot__resend),
         state.canSendAgainAt,
@@ -196,7 +197,7 @@ private fun ResetSentStep(state: LogInState, flow: LogInFlow) {
 /** The step's main button, saying what it is doing while it rests. */
 @Composable
 internal fun BusyButton(text: StringResource, busyText: StringResource, isBusy: Boolean, onClick: () -> Unit) {
-    MainButton(stringResource(if (isBusy) busyText else text), onClick, Modifier.fillMaxWidth(), isResting = isBusy)
+    ButtonGroup { MainButton(stringResource(if (isBusy) busyText else text), onClick, isResting = isBusy) }
 }
 
 /** Messages shown at a field instead of above the button. */

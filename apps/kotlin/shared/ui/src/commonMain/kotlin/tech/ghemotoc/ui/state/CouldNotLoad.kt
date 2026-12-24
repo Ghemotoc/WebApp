@@ -17,22 +17,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStates__headingPage
 import tech.ghemotoc.ui.resources.appStates__headingPart
@@ -111,16 +111,8 @@ private fun StateActions(problem: DataProblem, failedTries: Int, onTryAgain: () 
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {
-        if (showsTryAgain) {
-            Button(onClick = onTryAgain, modifier = Modifier.heightIn(min = GhemotocSize.button)) {
-                Text(stringResource(Res.string.appStates__tryAgain))
-            }
-        }
-        if (showsReportBug && onReportBug != null) {
-            OutlinedButton(onClick = onReportBug, modifier = Modifier.heightIn(min = GhemotocSize.button)) {
-                Text(stringResource(Res.string.appStates__reportBug))
-            }
-        }
+        if (showsTryAgain) MainButton(stringResource(Res.string.appStates__tryAgain), onTryAgain)
+        if (showsReportBug && onReportBug != null) QuietButton(stringResource(Res.string.appStates__reportBug), onReportBug)
     }
 }
 
