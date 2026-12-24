@@ -18,7 +18,7 @@ select plan(12);
 
 /* ---------- The guides on the site ---------- */
 
--- The newest version of every guide in a language other than English. Three guides of
+-- The newest version of every guide in a language other than English. Two guides of
 -- 2026 have an older Romanian text than their new English one, so they are not counted here.
 create temporary table translated_guides on commit drop as
 select distinct on (versions.entry_key, versions.language_code)
@@ -26,7 +26,7 @@ select distinct on (versions.entry_key, versions.language_code)
 from public.cms_versions as versions
 where versions.content_kind = 'guide' and versions.status = 'published'
   and versions.market_code is null and versions.language_code <> 'en'
-  and versions.entry_key not in ('show-then-tell', 'your-first-chapter', 'keeping-the-work-yours')
+  and versions.entry_key not in ('show-then-tell', 'keeping-the-work-yours')
 order by versions.entry_key, versions.language_code, versions.show_from desc, versions.published_at desc;
 
 select cmp_ok((select count(*) from translated_guides), '>', 0::bigint,

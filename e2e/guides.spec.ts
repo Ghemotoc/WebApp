@@ -110,7 +110,10 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await page.goto('/ro/help/first-story-1-first-chapter');
     await expect(page).toHaveURL(/\/ro\/guides\/start\/your-first-chapter$/);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Primul capitol în 5 pași' }),
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Cum scrii primul capitol al unui roman sau al unei povești mai lungi',
+      }),
     ).toBeVisible();
   });
 
