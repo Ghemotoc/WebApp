@@ -11,6 +11,8 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { classicAuthorName } from '@/lib/classicAuthorName';
+
 import type { ClassicAuthor } from '../api/storyPage';
 
 /**
@@ -21,7 +23,8 @@ import type { ClassicAuthor } from '../api/storyPage';
  */
 export function ClassicAuthorCard({ author }: { author: ClassicAuthor }) {
   const { t } = useTranslation('reading');
-  // The library count links to every story the search finds under the author's name.
+  // The library count links to every story the search finds under the author's name, as the
+  // database writes it: a description that is translated on screen (S1-E18-29) finds nothing.
   const searchAddress = `/search/stories?q=${encodeURIComponent(author.name)}`;
   const count = author.classicsCount ?? null;
 
@@ -35,7 +38,7 @@ export function ClassicAuthorCard({ author }: { author: ClassicAuthor }) {
       </h2>
       <div className="flex min-w-0 flex-col">
         <p className="m-0 font-heading type-subheading break-words text-ink-heading">
-          {author.name}
+          {classicAuthorName(author.name)}
         </p>
         {author.diedYear !== null && (
           <p className="m-0 type-meta text-ink-muted">

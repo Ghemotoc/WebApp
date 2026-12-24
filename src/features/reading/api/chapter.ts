@@ -23,6 +23,7 @@ import { pictureViewsFromJson, type PictureView } from '@/features/pictures/api/
 import { chapterLayoutOf, type ChapterLayout } from '@/features/writing/api/chapters';
 import type { Json } from '@/lib/database.types';
 import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
+import { writerNameOnPage } from '@/lib/classicAuthorName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { readStoredCast, type CastMember } from '@/schemas/playCast';
 import type {
@@ -247,7 +248,7 @@ function storyFrom(story: ChapterAnswer['story']): ReaderChapter['story'] {
     slug: story.slug,
     title: story.title,
     languageCode: story.language_code,
-    writer: { displayName: story.writer.display_name, handle: story.writer.handle },
+    writer: { displayName: writerNameOnPage(story.writer), handle: story.writer.handle },
     // A classic's record is null for a member's story, and missing from older cached answers.
     isClassic: classicAuthor !== null && classicAuthor !== undefined,
     translatorName: classicAuthor?.translator_name ?? null,

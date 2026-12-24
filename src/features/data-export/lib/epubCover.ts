@@ -115,11 +115,14 @@ function drawArtwork(context: CanvasRenderingContext2D, choice: DrawnCoverChoice
 function measureWords(context: CanvasRenderingContext2D, words: DrawnCoverWords) {
   const innerWidth = coverWidth - padding * 3;
   // The title keeps its one size and shrinks only when its lines would rise past 12% from the
-  // cover's top (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC: no size steps by length).
+  // cover's top (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC: no size steps by length) or its
+  // longest word is wider than the line (S1-E3-21: a long word ran past the picture's edge).
   const titleRoom = coverHeight * 0.76 - padding * 2 - lineGap - nameSize - accentBar.height;
   const titleSize = coverTitleSize(titleBaseSize, (size) => {
     context.font = titleFont(size);
-    return wrapText(context, words.title, innerWidth).length * size * 1.05 <= titleRoom;
+    const lines = wrapText(context, words.title, innerWidth);
+    const widest = Math.max(...lines.map((line) => context.measureText(line).width));
+    return widest <= innerWidth && lines.length * size * 1.05 <= titleRoom;
   });
   context.font = titleFont(titleSize);
   const titleLines = wrapText(context, words.title, innerWidth);

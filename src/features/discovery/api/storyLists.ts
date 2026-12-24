@@ -15,6 +15,7 @@ import type {
   CoverDesignKey,
   DrawnCoverChoice,
 } from '@/components/covers/coverDesigns';
+import { writerNameOnPage } from '@/lib/classicAuthorName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { isForEveryone, type StoryRating, type StoryRatingReason } from '@/schemas/story';
 import type { WriterRank } from '@/features/forums/lib/writerRanks';
@@ -366,7 +367,7 @@ export function toListedStory(row: ListedStoryRow): ListedStory {
     blurb: row.blurb,
     writer: {
       handle: row.writer.handle,
-      displayName: row.writer.display_name,
+      displayName: writerNameOnPage(row.writer),
       rank: row.writer.rank ?? null,
     },
     categorySlug: row.category_slug,
