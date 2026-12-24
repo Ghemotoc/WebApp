@@ -1,200 +1,383 @@
 pack	state	title	author	language	chapters now	first chapter title now	why not fixed yet
-ancient	live	Protagoras	Plato	en	2	Protagoras (part 1)	source not on disk (standardebooks.org)
-ancient	live	Cratylus	Plato	en	2	Cratylus (part 1)	source not on disk (standardebooks.org)
-ancient	live	Phaedrus	Plato	en	2	Phaedrus (part 1)	source not on disk (standardebooks.org)
-ancient	live	Symposium	Plato	en	2	Symposium (part 1)	source not on disk (standardebooks.org)
-ancient	live	Phaedo	Plato	en	2	Phaedo (part 1)	source not on disk (standardebooks.org)
-ancient	live	Gorgias	Plato	en	3	Gorgias (part 1)	source not on disk (standardebooks.org)
-ancient	live	Timaeus	Plato	en	2	Timaeus (part 1)	source not on disk (standardebooks.org)
-ancient	live	Parmenides	Plato	en	2	Parmenides (part 1)	source not on disk (standardebooks.org)
-ancient	live	Theaetetus	Plato	en	2	Theaetetus (part 1)	source not on disk (standardebooks.org)
-ancient	live	Sophist	Plato	en	2	Sophist (part 1)	source not on disk (standardebooks.org)
-ancient	live	Statesman	Plato	en	2	Statesman (part 1)	source not on disk (standardebooks.org)
-ancient	live	Philebus	Plato	en	2	Philebus (part 1)	source not on disk (standardebooks.org)
-decancient	live	Aristoteles' Poetik	Aristotle	de	2	ALFRED FREIHERRN VON BERGER. (Teil 1)	partial: 2 of 11 source headings placed
-decancient	live	Die Vögel	Aristophanes	de	2	Text (Teil 1)	word check failed on applying
-decancient	live	Aesop's Fables: A New Revised Version From Original Sources	Aesop	en	2	ÆSOP'S FABLES. (part 1)	partial: 12 of 245 source headings placed
-decancient	live	An Account of Egypt	Herodotus	en	3	BEING THE SECOND BOOK OF HIS HISTORIES CALLED EUTERPE (part 	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Protagoras	Plato	en	2	Protagoras (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Cratylus	Plato	en	2	Cratylus (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Phaedrus	Plato	en	2	Phaedrus (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Symposium	Plato	en	2	Symposium (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Phaedo	Plato	en	2	Phaedo (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Gorgias	Plato	en	3	Gorgias (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Timaeus	Plato	en	2	Timaeus (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Parmenides	Plato	en	2	Parmenides (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Theaetetus	Plato	en	2	Theaetetus (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Sophist	Plato	en	2	Sophist (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Statesman	Plato	en	2	Statesman (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ancient	live	Philebus	Plato	en	2	Philebus (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ar	live	البيان والتبيين	al-Jahiz	ar	9	البيان والتبيين (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ar	live	حي بن يقظان	Ibn Tufayl	ar	2	حي بن يقظان (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Aquis submersus	Theodor Storm	de	2	Aquis submersus (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Bracke	Klabund	de	3	Bracke (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Traumnovelle	Arthur Schnitzler	de	2	Traumnovelle (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Emilia Galotti	Gotthold Ephraim Lessing	de	2	Emilia Galotti (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Faust. Der Tragödie erster Teil	Johann Wolfgang von Goethe	de	3	Faust. Der Tragödie erster Teil (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Faust. Der Tragödie zweiter Teil	Johann Wolfgang von Goethe	de	4	Faust. Der Tragödie zweiter Teil (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Fräulein Else	Arthur Schnitzler	de	2	Fräulein Else (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Götz von Berlichingen mit der eisernen Hand	Johann Wolfgang von Goethe	de	2	Götz von Berlichingen mit der eisernen Hand (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Goldelse	Eugenie Marlitt	de	7	Goldelse (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Jozef Filsers Briefwexel	Ludwig Thoma	de	2	Jozef Filsers Briefwexel (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Aus dem Leben eines Taugenichts	Joseph von Eichendorff	de	2	Aus dem Leben eines Taugenichts (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Mozart auf der Reise nach Prag	Eduard Mörike	de	2	Mozart auf der Reise nach Prag (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Pole Poppenspäler	Theodor Storm	de	2	Pole Poppenspäler (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Unruhige Gäste	Wilhelm Raabe	de	4	Unruhige Gäste (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Die schwarze Spinne	Jeremias Gotthelf	de	2	Die schwarze Spinne (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Der goldne Topf	E. T. A. Hoffmann	de	3	Der goldne Topf (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Die Judenbuche	Annette von Droste-Hülshoff	de	2	Die Judenbuche (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Die Verwandlung	Franz Kafka	de	2	Die Verwandlung (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Herrn Dames Aufzeichnungen	Franziska zu Reventlow	de	3	Herrn Dames Aufzeichnungen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Der Pfarrer von Kirchfeld	Ludwig Anzengruber	de	2	Der Pfarrer von Kirchfeld (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Der Schimmelreiter	Theodor Storm	de	3	Der Schimmelreiter (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Das Schweigen im Walde	Ludwig Ganghofer	de	8	Das Schweigen im Walde (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Das Stuttgarter Hutzelmännlein	Eduard Mörike	de	3	Das Stuttgarter Hutzelmännlein (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+de	live	Unterm Birnbaum	Theodor Fontane	de	3	Unterm Birnbaum (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decalsofind	live	Politik als Beruf	Max Weber	de	2	Politik als Beruf (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
 decancient	live	Asser's Life of King Alfred	Asser	en	2	ASSER’S LIFE OF KING ALFRED (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decancient	live	Conspiracy of Catiline and the Jurgurthine War	Sallust	en	5	THE ARGUMENT. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decancient	live	The Birds	Aristophanes	en	2	DRAMATIS PERSONAE (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decancient	live	The Life of Flavius Josephus	Flavius Josephus	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decancient	live	Three hundred Aesop’s fables	Aesop	en	2	AESOP’S FABLES (part 1)	partial: 4 of 317 source headings placed
-decancient	live	Odysseia	Homer	sv	8	FÖRSTA SÅNGEN. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decasiaa	live	পারস্য-যাত্রী	রবীন্দ্রনাথ ঠাকুর	bn	3	পারস্য-যাত্রী (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decarabic	live	صب العذاب على من سب الأصحاب	Mahmud Shukri al-Alusi	ar	2	صب العذاب على من سب الأصحاب (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decarabic	live	انجیل متی	متی	fa	2	انجیل متی (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decarabic	live	انجیل لوقا	لوقا	fa	2	انجیل لوقا (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decarabic	live	فیدون	افلاطون	fa	2	فیدون (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decarabic	live	اعمال رسولان	لوقا	fa	2	اعمال رسولان (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decarabic	live	First Book of Samuel	ناتان (پیامبر)	fa	2	First Book of Samuel (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	কঃ পন্থাঃ	কমলাকান্ত ভট্টাচাৰ্য্য	as	2	কঃ পন্থাঃ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	অৰণ্য কাণ্ড	অনন্ত কন্দলী	as	2	অৰণ্য কাণ্ড (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	পাঠ-মালা	হেমচন্দ্ৰ বৰুৱা	as	2	পাঠ-মালা (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	শঙ্খচুড় বধ	গোপালদেৱ	as	3	শঙ্খচুড় বধ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	কৃষ্ণ লীলা	নবীনচন্দ্ৰ বৰদলৈ	as	2	কৃষ্ণ লীলা (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	সাহিত্য-বিচাৰ	সত্যনাথ বৰা	as	2	সাহিত্য-বিচাৰ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	Bilator Chithi	Jnanadabhiram Barua	as	2	Bilator Chithi (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	নামঘোষা	মাধৱদেৱ	as	2	নামঘোষা (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	Mahapurush Sankardevar Bani	Kaliram Medhi	as	3	Mahapurush Sankardevar Bani (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	Satyanath Borar Jiwan Charit	Sarbeswar Sarma Kataki	as	2	Satyanath Borar Jiwan Charit (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	গীতাসাৰ	পদ্মনাথ গোহাঞি বৰুৱা	as	2	গীতাসাৰ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	Bharatiya Prachin Chitrakala	Surendranath Dasgupta	bn	3	Bharatiya Prachin Chitrakala (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	Athoijal	Bibhutibhushan Bandyopadhyay	bn	3	Athoijal (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	Buxa Camp	Amalendu Das Gupta	bn	4	Buxa Camp (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	Japan (1922 Encyclopædia Britannica)	Hiroshi Saitō	en	2	Japan (1922 Encyclopædia Britannica) (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiaa	live	The Diary of Lady Murasaki	Murasaki Shikibu	en	2	The Diary of Lady Murasaki (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
 decasiab	live	מלחמות ה'	Yiḥyah Qafiḥ	he	5	מלחמות ה' (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decasiab	live	திவான் லொடபட சிங் பகதூர்	வடுவூர் துரைசாமி அய்யங்கார்	ta	2	பூலோக விந்தை (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	ബാലവ്യാകരണം	ശേഷഗിരിപ്രഭു	ml	2	ബാലവ്യാകരണം (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	ഫുൽമോനി എന്നും കോരുണ എന്നും പേരായ രണ്ട സ്ത്രീകളുടെ കഥ	ഹന കാതറീൻ മുള്ളൻസ്	ml	3	ഫുൽമോനി എന്നും കോരുണ എന്നും പേരായ രണ്ട സ്ത്രീകളുടെ കഥ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	കുന്ദലതാ, എന്നൊരു പുതുമാതിരി കഥ	അപ്പു നെടുങ്ങാടി	ml	3	കുന്ദലതാ, എന്നൊരു പുതുമാതിരി കഥ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	കെരള ഭാഷാവ്യാകരണം	വൈക്കത്തു പാച്ചുമൂത്തത്	ml	2	കെരള ഭാഷാവ്യാകരണം (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	ചിന്താരത്നവും കൈവല്യനവനീതവും മുകുന്ദമാലയും	തുഞ്ചത്തെഴുത്തച്ഛൻ	ml	2	ചിന്താരത്നവും കൈവല്യനവനീതവും മുകുന്ദമാലയും (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	വ്യാകരണമിത്രം	ശേഷഗിരിപ്രഭു	ml	3	വ്യാകരണമിത്രം (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	Panchavadi Standard 5	C. V. Kunhiraman	ml	2	Panchavadi Standard 5 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	കേരള പഴമ	ഹെർമൻ ഗുണ്ടർട്ട്	ml	3	കേരള പഴമ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	പവിത്രലേഖകൾ 2nd Ed. (1881)	ഹെർമൻ ഗുണ്ടർട്ട്	ml	6	പവിത്രലേഖകൾ 2nd Ed. (1881) (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	സുവിശേഷസംഗ്രഹം	ഹെർമൻ ഗുണ്ടർട്ട്	ml	4	സുവിശേഷസംഗ്രഹം (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	സങ്കീർത്തനങ്ങൾ (1881)	Christian scripture	ml	3	സങ്കീർത്തനങ്ങൾ (1881) (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	മലയാളഭാഷാ വ്യാകരണം (1851)	ഹെർമൻ ഗുണ്ടർട്ട്	ml	3	മലയാളഭാഷാ വ്യാകരണം (1851) (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	लंकेचे वर्णन व वृतांत	गोविंद चिमणाजी भाटे	mr	4	लंकेचे वर्णन व वृतांत (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	सिंध प्रांताचे वर्णन व वृतांत	गोविंद चिमणाजी भाटे	mr	3	सिंध प्रांताचे वर्णन व वृतांत (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	स्वामी विवेकानंद यांचे समग्र ग्रंथ नवम खंड	स्वामी विवेकानंद	mr	7	स्वामी विवेकानंद यांचे समग्र ग्रंथ नवम खंड (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	काशी-रामेश्वर यात्रा	गोविंद चिमणाजी भाटे	mr	4	काशी-रामेश्वर यात्रा (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	निवेदन	धर्मानंद दामोदर कोसंबी	mr	5	निवेदन (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	इचलकरंजी संस्थानाचा इतिहास	वासुदेव वामन खरे	mr	3	इचलकरंजी संस्थानाचा इतिहास (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	समाजशास्त्रावरील व्याख्याने	गोविंद चिमणाजी भाटे	mr	3	समाजशास्त्रावरील व्याख्याने (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	Maza Janmabharacha Ek Udyog	Narasimha Chintaman Kelkar	mr	4	Maza Janmabharacha Ek Udyog (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	Puratatvabhushan kai. Itihasacharya Rajwade yanche Charitra	Pandurang Sadashiv Sane	mr	2	Puratatvabhushan kai. Itihasacharya Rajwade yanche Charitra (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	Islami Sanskruti Khand Pahila Muhammad Paigambar Charitra	Pandurang Sadashiv Sane	mr	3	Islami Sanskruti Khand Pahila Muhammad Paigambar Charitra (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	Na. Gokhale Charitra	Pandurang Sadashiv Sane	mr	7	Na. Gokhale Charitra (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	ਕਾਫ਼ੀਆਂ ਬੁੱਲ੍ਹੇ ਸ਼ਾਹ	ਬੁੱਲ੍ਹੇ ਸ਼ਾਹ	pa	2	ਕਾਫ਼ੀਆਂ ਬੁੱਲ੍ਹੇ ਸ਼ਾਹ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	ਲਾਲਾਂ ਦੀਆਂ ਲੜੀਆਂ	ਫ਼ੀਰੋਜ਼ਦੀਨ ਸ਼ਰਫ਼	pa	2	ਲਾਲਾਂ ਦੀਆਂ ਲੜੀਆਂ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	ਸ਼ੀਰੀਂ ਫ਼ਰਿਹਾਦ	ਕਿਸ਼ਨ ਸਿੰਘ ਆਰਿਫ਼	pa	3	ਸ਼ੀਰੀਂ ਫ਼ਰਿਹਾਦ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	Dongeng-dongeng Pieunteungeun	Muhamad Musa	su	2	Dongeng-dongeng Pieunteungeun (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiab	live	Wawatjan Pandji Woeloeng	Muhamad Musa	su	3	Wawatjan Pandji Woeloeng (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiac	live	Amsumathi	Adivi Bapiraju	te	2	Amsumathi (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiac	live	కవి జీవితములు/శ్రీకృష్ణదేవరాయలు	గురజాడ శ్రీరామమూర్తి	te	2	కవి జీవితములు/శ్రీకృష్ణదేవరాయలు (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiac	live	Madonna in a Fur Coat	Sabahattin Ali	tr	4	Madonna in a Fur Coat (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiac	live	The Tale of Kieu	Nguyễn Du	vi	2	The Tale of Kieu (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiac	live	楊氏家藏方	楊倓	zh	2	楊氏家藏方 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiad	live	傷寒類證活人書	朱肱	zh	2	傷寒類證活人書 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiad	live	易因	李贽	lzh	2	易因 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiad	live	李溫陵集	李贽	lzh	3	李溫陵集 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiad	live	平閩紀	楊捷	zh	3	平閩紀 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiad	live	大乘廣百論釋論	护法	lzh	3	大乘廣百論釋論 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decasiad	live	幼科證治准繩	王肯堂	zh	7	幼科證治准繩 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
 decasiaf	live	文山集	文天祥	lzh	3	文山集 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decfairy	live	Die dreizehn Bücher der deutschen Seele	Wilhelm Schäfer	de	10	Preface (Teil 1)	word check failed on applying
-decfairy	live	Siegfried, der Held	Rudolf Herzog	de	2	Text (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decfairy	live	Old French Romances, Done into English	William Morris	en	2	JOSEPH JACOBS. (part 1)	partial: 4 of 13 source headings placed
 decfairy	live	Suomalaisten runojen uskonto	Kaarle Krohn	fi	9	SUOMALAISTEN RUNOJEN USKONTO (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decfairy	live	A magyar népköltés gyöngyei: A legszebb népdalok gyüjteménye	Elek Benedek	hu	4	AZ ATHENAEUM R. TÁRS. KIADÁSA	word check failed on applying
-decfairy	live	Nippon-ország naposkertje	Ignácz Kúnos	hu	4	KIADÁSA	word check failed on applying
-decfairy	live	Elias Lönnrots svenska skrifter. 1. Uppsatser och översättningar	Elias Lönnrot	sv	8	FÖRORD. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decgallica	live	De Leeuw van Vlaenderen of de Slag der Gulden Sporen	Hendrik Conscience	nl	10	Text (deel 1)	source not on disk (www.dbnl.org)
-decgallica	live	De stille kracht	Louis Couperus	nl	5	Text (deel 1)	source not on disk (www.dbnl.org)
-decgallica	live	Eline Vere	Louis Couperus	nl	12	Text (deel 1)	source not on disk (www.dbnl.org)
-decgallica	live	Het gulden cabinet	Cornelis de Bie	nl	11	Text (deel 1)	source not on disk (www.dbnl.org)
-decgallica	live	Schilder-boeck	Karel van Mander	nl	33	Text (deel 1)	source not on disk (www.dbnl.org)
-dechymns	live	Dr. Martin Luther's Deutsche Geistliche Lieder	Martin Luther	en	2	LEONARD WOOLSEY BACON (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-deckidsa	waiting	Mother Goose in Prose	L. Frank Baum	en	4	L. FRANK BAUM	catalogue HTML not on disk
-deckidsa	waiting	Hans Brinker; or, The Silver Skates	Mary Mapes Dodge	en	7	OR THE SILVER SKATES	catalogue HTML not on disk
-deckidsb	waiting	Wigwam Evenings: Sioux Folk Tales Retold	Charles A. Eastman and Elaine Goodale Eastman	en	3	INDIAN HEROES AND GREAT CHIEFTAINS	catalogue HTML not on disk
-deckidsb	waiting	Otto of the Silver Hand	Howard Pyle	en	2	FOREWORD. (part 1)	catalogue HTML not on disk
-deckidsb	waiting	The Magic of Oz	L. Frank Baum	en	3	Text (part 1)	catalogue HTML not on disk
-deckidsc	waiting	Ludwig Bechsteins Märchenbuch	Ludwig Bechstein	de	7	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Ehstnische Märchen (erste Hälfte)	Friedrich Reinhold Kreutzwald	de	6	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Ehstnische Märchen, zweite Hälfte	Friedrich Reinhold Kreutzwald	de	5	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Japanische Märchen	Anonymous (Japanese folk tales)	de	2	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Peterchens Mondfahrt: Ein Märchenspiel	Gerdt von Bassewitz	de	2	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Die Biene Maja und ihre Abenteuer	Waldemar Bonsels	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Himmelsvolk: Ein Buch von Blumen, Tieren und Gott	Waldemar Bonsels	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Heidis Lehr- und Wanderjahre	Johanna Spyri	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Heidi kann brauchen, was es gelernt hat	Johanna Spyri	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Wo Gritlis Kinder hingekommen sind	Johanna Spyri	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Der Trotzkopf	Emmy von Rhoden	de	5	VORWORT (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Das Lämmchen	Christoph von Schmid	de	2	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Der Weihnachtsabend (Christoph von Schmid)	Christoph von Schmid	de	2	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Mümmelmann: Ein Tierbuch	Hermann Löns	de	3	MÜMMELMANN (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Drei Erzählungen für junge Mädchen	Clementine Helm	de	6	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Das erste Schuljahr	Agnes Sapper	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Gretchen Reinwalds letztes Schuljahr	Agnes Sapper	de	5	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Schulmädelgeschichten	Marie Beeg	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Des Waldbauern Friedel	Margarete Lenk	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Emma und Bertha oder die Zwillingsschwestern	Caroline Reinhold	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Das Lagerkind: Geschichte aus dem deutschen Krieg	Charlotte Niese	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Percy Wynn oder ein seltsames Kind der Neuen Welt	Francis J. Finn	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Als ich noch der Waldbauernbub war, Band 1	Peter Rosegger	de	2	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Als ich noch der Waldbauernbub war, Band 2	Peter Rosegger	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Als ich noch der Waldbauernbub war, Band 3	Peter Rosegger	de	2	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Die fünf Waldstädte	Paul Keller	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Hans und Suse in der Stadt	Trude Bruns	de	5	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Röschen, Jaköble und andere kleine Leute	Anna Schieber	de	5	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Hannis Heimkehr	Anna Schaeder	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Fabeln und Erzählungen (Gellert)	Christian Fürchtegott Gellert	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Der Weihnachtsabend: Eine Geistergeschichte	Charles Dickens	de	2	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	In der Mondnacht: Märchen	Hans Wachenhusen	de	2	Preface (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Kasperle auf Reisen	Josephine Siebe	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Kasperle auf Burg Himmelhoch	Josephine Siebe	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Oberheudorfer Buben- und Mädelgeschichten	Josephine Siebe	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Neue Kindergeschichten aus Oberheudorf	Josephine Siebe	de	3	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Die Oberheudorfer in der Stadt	Josephine Siebe	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Kleinstadtkinder	Josephine Siebe	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Die Sternbuben in der Großstadt	Josephine Siebe	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Die Schelme von Steinach	Josephine Siebe	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	Rose, Linde und Silberner Stern	Josephine Siebe	de	4	Text (Teil 1)	catalogue HTML not on disk
-deckidsc	waiting	De Zoon van Dik Trom	C. Joh. Kieviet	nl	3	Text (deel 1)	catalogue HTML not on disk
-deckidsc	waiting	Dik Trom en zijn Dorpsgenooten	C. Joh. Kieviet	nl	4	BOEKDRUKKERIJ -- GEBR. KLUITMAN -- ALKMAAR (deel 1)	catalogue HTML not on disk
-deckidsc	waiting	Der Jungbrunnen: Neue Märchen von einem fahrenden Schüler	Paul Heyse	de	3	DER JUNGBRUNNEN. (Teil 1)	catalogue HTML not on disk
-deckidsf	waiting	Barnen ifrån Frostmofjället	Laura Fitinghoff	sv	4	Text (part 1)	catalogue HTML not on disk
-deckidsf	waiting	Helena Nybloms Sagor	Helena Nyblom	sv	3	ALB. BONNIERS BOKTRYCKERI 1907 (part 1)	catalogue HTML not on disk
-deckidsf	waiting	Sagor af Z. Topelius	Zacharias Topelius	sv	2	Text (part 1)	catalogue HTML not on disk
-deckidsf	waiting	I utvecklingstid: En berättelse om flickor	Toini Topelius	sv	3	I: Utvecklingstid. (part 1)	catalogue HTML not on disk
-deckidsf	waiting	Fra Mindebo: Jyske Folkeæventyr	Evald Tang Kristensen	da	3	Text (part 1)	catalogue HTML not on disk
-deckidsf	waiting	Satuja	August Strindberg	fi	2	Text (part 1)	catalogue HTML not on disk
-deckidsf	waiting	Irlantilaisia satuja	Anonymous (Irish folk tales)	fi	2	IRLANTILAISIA SATUJA (part 1)	catalogue HTML not on disk
-deckidsf	waiting	Satuja ja runoja lapsille	Tyko Hagman	fi	2	SISÄLLYS: (part 1)	catalogue HTML not on disk
-deckidsg	waiting	Ibong Adarna	Anonymous (Tagalog)	tl	2	IBONG ADARNA (part 1)	catalogue HTML not on disk
-deckidsg	waiting	Kék mesekönyv	Elek Benedek	hu	5	_A CSODALÁMPA._ (part 1)	catalogue HTML not on disk
-deckidsg	waiting	Arany mesekönyv	Elek Benedek	hu	6	AZ ATHENAEUM IRODALMI ÉS NYOMDAI R.-T. KIADÁSA (part 1)	catalogue HTML not on disk
-deckidsg	waiting	Török népmesék	Ignácz Kúnos	hu	3	ELŐSZÓ. (part 1)	catalogue HTML not on disk
-decmythsa	waiting	Der Teufel und die Hölle	Alfred Köppen	de	2	DER TEUFEL UND DIE HÖLLE (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decmythsa	waiting	1000 Mythological Characters Briefly Described	Edward Sylvester Ellis	en	3	INTRODUCTION	no heading of the source stands as its own line in the text, and no chapter start found
-decmythsa	waiting	Eastern Stories and Legends	Marie L. Shedlock	en	3	EDITOR’S PREFACE	word check failed on applying
-decmythsa	waiting	Fiends, Ghosts, and Sprites	John Netten Radcliffe	en	6	FIENDS, GHOSTS, AND SPRITES. (part 1)	partial: 2 of 5 source headings placed
-decmythsa	waiting	Old-World Japan: Legends of the Land of the Gods	Frank Rinder	en	3	Preface	word check failed on applying
-decnonfictiona	waiting	Charles Fourier: Sein Leben und seine Theorien	August Bebel	de	6	Text (Teil 1)	partial: 3 of 9 source headings placed
-decnonfictiona	waiting	Grundfragen der Soziologie	Georg Simmel	de	3	Text (Teil 1)	partial: 2 of 5 source headings placed
-decnonfictiona	waiting	Haarmann. Die Geschichte eines Werwolfs	Theodor Lessing	de	4	VERLAG DIE SCHMIEDE BERLIN (Teil 1)	partial: 21 of 61 source headings placed
-decnonfictiona	waiting	Macchiavellis Buch vom Fürsten	Niccolò Machiavelli	de	2	DAS BUCH VOM FÜRSTEN. (Teil 1)	partial: 10 of 53 source headings placed
-decnonfictiona	waiting	God and the State	Mikhail Bakunin	en	3	GOD AND THE STATE (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictiona	waiting	Meditations on the Actual State of Christianity, and on the Attacks Which Are Now Being Made Upon It	François Guizot	en	5	Text (part 1)	partial: 6 of 18 source headings placed
-decnonfictiona	waiting	Miscellaneous Aphorisms; The Soul of Man	Oscar Wilde	en	3	Miscellaneous Aphorisms; The Soul of Man (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionb	live	The Advancement of Learning	Francis Bacon	en	6	INTRODUCTION. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decfairy	live	Virvatulten tarinoita: Kertomus	Marie Petersen	fi	3	Virvatulten tarinoita: Kertomus (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decgallica	live	Diario de la primera navegación	Cristóbal Colón	es	4	Diario de la primera navegación (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+deckidsc	live	Heimatlos (Am Silser- und am Gardasee; Wie Wiselis Weg gefunden wird)	Johanna Spyri	de	4	Heimatlos (Am Silser- und am Gardasee; Wie Wiselis Weg gefunden wird) (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+deckidsc	live	Heidi kann brauchen, was es gelernt hat	Johanna Spyri	de	3	Text (Teil 1)	catalogue HTML not on disk
+deckidsc	live	Der Trotzkopf	Emmy von Rhoden	de	5	VORWORT (Teil 1)	catalogue HTML not on disk
+deckidsc	live	Fabeln und Erzählungen (Gellert)	Christian Fürchtegott Gellert	de	3	Text (Teil 1)	catalogue HTML not on disk
+deckidsf	live	Barnen ifrån Frostmofjället	Laura Fitinghoff	sv	4	Text (part 1)	catalogue HTML not on disk
+deckidsf	live	Satuja	August Strindberg	fi	2	Text (part 1)	catalogue HTML not on disk
+deckidsf	live	Irlantilaisia satuja	Anonymous (Irish folk tales)	fi	2	IRLANTILAISIA SATUJA (part 1)	catalogue HTML not on disk
+deckidsf	live	Satuja ja runoja lapsille	Tyko Hagman	fi	2	SISÄLLYS: (part 1)	catalogue HTML not on disk
+deckidsg	live	Ibong Adarna	Anonymous (Tagalog)	tl	2	IBONG ADARNA (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+declatam	live	El tungsteno	César Vallejo	es	3	El tungsteno (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+declatam	live	Conferencia sobre el Dr. Guillermo Rawson	Eliseo Cantón	es	2	Conferencia sobre el Dr. Guillermo Rawson (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+declatam	live	Desde Júpiter	Francisco Miralles	es	2	Desde Júpiter (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+declatam	live	Fracaso de la instrucción primaria	Estanislao Zeballos	es	2	Fracaso de la instrucción primaria (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+declatam	live	Antígona	Roberto Payró	es	3	Antígona (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+declatam	live	Viaje de exploración en la Patagonia Austral	Luis Jorge Fontana	es	2	Viaje de exploración en la Patagonia Austral (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decmythsa	live	Der Teufel und die Hölle	Alfred Köppen	de	2	DER TEUFEL UND DIE HÖLLE (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decmythsb	live	Den finska Sampo-myten	Carl Axel Gottlund	sv	2	DEN FINSKA SAMPO-MYTEN (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
 decnonfictionb	live	The Education of the Child	Ellen Key	en	2	THE EDUCATION OF THE CHILD (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionb	live	Zones of the Spirit: A Book of Thoughts	August Strindberg	en	5	THE HISTORY OF THE BLUE BOOK	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Faidoni	Plato	fi	3	Text (part 1)	partial: 3 of 10 source headings placed
-decnonfictionc	waiting	Keskinäinen ihmisyys	John Ruskin	fi	3	SISÄLLYS: (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Muutamia mietteitä kasvatuksesta	John Locke	fi	7	EDWARD CLARKELLE, CHIPLEYN HERRALLE[1]	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Phaidros	Plato	fi	2	PHAIDROS. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Pidot (Symposion)	Plato	fi	2	PIDOT. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Rameaun veljenpoika: Filosofinen vuorokeskustelu	Denis Diderot	fi	3	RAMEAUN VELJENPOIKA. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Ruhtinas	Niccolò Machiavelli	fi	2	OMISTUS. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Fra Contadini	Errico Malatesta	it	2	FRA CONTADINI (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Aristoteles' Zielkunde	Aristotle	nl	2	ARISTOTELES’ ZIELKUNDE. (deel 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decnonfictionc	waiting	Platoons Phaidoon	Plato	nl	3	PERSONEN	no heading of the source stands as its own line in the text, and no chapter start found
-decreligiousa	waiting	A Biblical and Theological Dictionary	Richard Watson	en	71	PREFACE BY THE AUTHOR.	no heading of the source stands as its own line in the text, and no chapter start found
-decreligiousa	waiting	A Treatise on Good Works	Martin Luther	en	4	JESUS	partial: 4 of 13 source headings placed
-decreligiousa	waiting	Bible history and brief outline of church history	Volrath Vogt	en	3	THE OLD TESTAMENT	partial: 57 of 126 source headings placed
-decreligiousa	waiting	Gleanings among the Sheaves	Charles Haddon Spurgeon	en	3	THE SHEAVES ARE BOUND TOGETHER ONCE A YEAR:	partial: 28 of 147 source headings placed
-decreligiousa	waiting	Pistis Sophia	Gnostic scripture	en	7	LITERAL TRANSLATION OF PISTIS SOPHIA THE FIRST DOCUMENT (par	partial: 3 of 16 source headings placed
-decreligiousb	waiting	The Existence of God	François de Salignac de La Mothe Fénelon	en	3	SECTION I.  Metaphysical Proofs of the Existence of God are 	partial: 25 of 93 source headings placed
-decrepairc	waiting	Berge Meere und Giganten	Alfred Döblin	de	13	Text (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	A Slave is a Slave	H. Beam Piper	en	3	A Slave is a Slave (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Anchorite	Randall Garrett	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Industrial Revolution	Poul Anderson	en	2	INDUSTRIAL REVOLUTION (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Lion Loose	James H. Schmitz	en	2	LOOSE (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Millennium	Everett B. Cole	en	2	Millennium (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Ministry of Disturbance	H. Beam Piper	en	2	Ministry of Disturbance (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Naudsonce	H. Beam Piper	en	2	NAUDSONCE (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Oomphel in the Sky	H. Beam Piper	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	Take the Reason Prisoner	John J. McGuire	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	The Ambassador	Sam Merwin Jr.	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepairc	waiting	The Best Made Plans	Everett B. Cole	en	3	The Best Made Plans (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepaird	waiting	The Highest Treason	Randall Garrett	en	2	The Highest Treason (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepaird	waiting	The Mad Planet	Murray Leinster	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepaird	waiting	The Time Mirror	Clark South	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrepaird	waiting	Where I Wasn't Going	Walt Richmond	en	4	ILLUSTRATED BY JOHN SCHOENHERR	no heading of the source stands as its own line in the text, and no chapter start found
-decrepaird	waiting	Ellen Olestjerne	Franziska zu Reventlow	de	4	Personen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decrussiana	live	血笑記	Leonid Andreyev	ja	2	Text (part 1)	partial: 2 of 23 source headings placed
+decnonfictionb	live	The Praise of Folly	Desiderius Erasmus	en	4	THE PRAISE OF FOLLY	no heading of the source stands as its own line in the text, and no chapter start found
+decnonfictionc	live	Phaidros	Plato	fi	2	PHAIDROS. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decnonfictionc	live	Fra Contadini	Errico Malatesta	it	2	FRA CONTADINI (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decnonfictionc	live	Aristoteles' Zielkunde	Aristotle	nl	2	ARISTOTELES’ ZIELKUNDE. (deel 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decowntext	live	Тарас Бульба	Nikolai Gogol	be	3	Тарас Бульба (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Prithikaradurga	Changampuzha Krishna Pillai	ml	5	Prithikaradurga (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Aquis submersus	Theodor Storm	de	2	Aquis submersus (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Bracke	Klabund	de	3	Bracke (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Faust. Der Tragödie zweiter Teil	Johann Wolfgang von Goethe	de	4	Faust. Der Tragödie zweiter Teil (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Götz von Berlichingen mit der eisernen Hand	Johann Wolfgang von Goethe	de	2	Götz von Berlichingen mit der eisernen Hand (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Jozef Filsers Briefwexel	Ludwig Thoma	de	2	Jozef Filsers Briefwexel (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Mozart auf der Reise nach Prag	Eduard Mörike	de	2	Mozart auf der Reise nach Prag (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Pole Poppenspäler	Theodor Storm	de	2	Pole Poppenspäler (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Unruhige Gäste	Wilhelm Raabe	de	4	Unruhige Gäste (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Die Judenbuche	Annette von Droste-Hülshoff	de	2	Die Judenbuche (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Herrn Dames Aufzeichnungen	Franziska zu Reventlow	de	3	Herrn Dames Aufzeichnungen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Der Pfarrer von Kirchfeld	Ludwig Anzengruber	de	2	Der Pfarrer von Kirchfeld (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Der Schimmelreiter	Theodor Storm	de	3	Der Schimmelreiter (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Das Schweigen im Walde	Ludwig Ganghofer	de	8	Das Schweigen im Walde (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Das Stuttgarter Hutzelmännlein	Eduard Mörike	de	3	Das Stuttgarter Hutzelmännlein (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Asser's Life of King Alfred	Asser	en	2	ASSER’S LIFE OF KING ALFRED (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	গীতাসাৰ	পদ্মনাথ গোহাঞি বৰুৱা	as	2	গীতাসাৰ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	Panchavadi Standard 5	C. V. Kunhiraman	ml	2	Panchavadi Standard 5 (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepair	live	പവിത്രലേഖകൾ 2nd Ed. (1881)	ഹെർമൻ ഗുണ്ടർട്ട്	ml	6	പവിത്രലേഖകൾ 2nd Ed. (1881) (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairb	live	इचलकरंजी संस्थानाचा इतिहास	वासुदेव वामन खरे	mr	3	इचलकरंजी संस्थानाचा इतिहास (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairb	live	Dongeng-dongeng Pieunteungeun	Muhamad Musa	su	2	Dongeng-dongeng Pieunteungeun (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairb	live	Wawatjan Pandji Woeloeng	Muhamad Musa	su	3	Wawatjan Pandji Woeloeng (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairb	live	Suomalaisten runojen uskonto	Kaarle Krohn	fi	9	SUOMALAISTEN RUNOJEN USKONTO (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairb	live	Virvatulten tarinoita: Kertomus	Marie Petersen	fi	3	Virvatulten tarinoita: Kertomus (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	Den finska Sampo-myten	Carl Axel Gottlund	sv	2	DEN FINSKA SAMPO-MYTEN (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	A Slave is a Slave	H. Beam Piper	en	3	A Slave is a Slave (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	Industrial Revolution	Poul Anderson	en	2	INDUSTRIAL REVOLUTION (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	Millennium	Everett B. Cole	en	2	Millennium (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	Ministry of Disturbance	H. Beam Piper	en	2	Ministry of Disturbance (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	Naudsonce	H. Beam Piper	en	2	NAUDSONCE (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	Needler	Randall Garrett	en	2	Needler (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	The Best Made Plans	Everett B. Cole	en	3	The Best Made Plans (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepairc	live	The Catspaw	George O. Smith	en	2	The Catspaw (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	The Highest Treason	Randall Garrett	en	2	The Highest Treason (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Der Unfried	Ludwig Ganghofer	de	6	Der Unfried (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Josias. Eine Geschichte aus alter Zeit	Fanny Lewald	de	2	Josias. Eine Geschichte aus alter Zeit (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Der Klosterjäger	Ludwig Ganghofer	de	7	Der Klosterjäger (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Der laufende Berg	Ludwig Ganghofer	de	7	Der laufende Berg (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Was die Schwalbe sang	Friedrich Spielhagen	de	7	Was die Schwalbe sang (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Was will das werden?	Friedrich Spielhagen	de	15	Was will das werden? (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Պայքար	Նար-Դոս	hy	4	Պայքար (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Da Quarto al Volturno	Giuseppe Cesare Abba	it	3	Da Quarto al Volturno (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	De Hertog van Alba in Spanje	Anna Louisa Geertruida Bosboom-Toussaint	nl	2	De Hertog van Alba in Spanje (deel 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Записки Кирпатого Мефістофеля	Володимир Винниченко	uk	5	Записки Кирпатого Мефістофеля (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrepaird	live	Dzieje jednego pocisku	Andrzej Strug	pl	5	Dzieje jednego pocisku (część 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Adela	Garabet Ibrăileanu	ro	3	Adela (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Ciulinii Bărăganului	Panait Istrati	ro	2	Ciulinii Bărăganului (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Codin	Panait Istrati	ro	2	Codin (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Corigent la limba română	Ion Minulescu	ro	4	Corigent la limba română (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Dorințele partidei naționale în Moldova	Mihail Kogălniceanu	ro	2	Dorințele partidei naționale în Moldova (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Femeia de ciocolată	Gib Mihăescu	ro	2	Femeia de ciocolată (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	La Grandiflora	Gib Mihăescu	ro	2	La Grandiflora (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Mihail	Panait Istrati	ro	3	Mihail (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	O moarte care nu dovedește nimic	Anton Holban	ro	3	O moarte care nu dovedește nimic (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Parada dascălilor	Anton Holban	ro	2	Parada dascălilor (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Romanul lui Mirel	Anton Holban	ro	2	Romanul lui Mirel (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decromanian	live	Rusoaica	Gib Mihăescu	ro	6	Rusoaica (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Тарас Бульба	Nikolai Gogol	be	3	Тарас Бульба (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Borís Godunóv	Alexander Pushkin	en	2	Borís Godunóv (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Historia de mi vida	Anton Chekhov	es	3	Historia de mi vida (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	La sala número seis	Anton Chekhov	es	2	La sala número seis (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Majatalo	Ivan Turgenev	fi	2	MAJATALO (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Տարաս Բուլբա	Nikolai Gogol	hy	3	Տարաս Բուլբա (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Брусин	Mikhail Saltykov-Shchedrin	ru	2	Брусин (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Скверный анекдот	Fyodor Dostoevsky	ru	2	Скверный анекдот (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussiana	live	Городок Окуров	Maxim Gorky	ru	2	Городок Окуров (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
 decrussianb	live	Княжна Мери	Mikhail Lermontov	ru	2	Княжна Мери (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decsciencea	waiting	Geologische Beobachtungen über die Vulcanischen Inseln Mit kurzen Bemerkungen über die Geologie von Australien und dem C	Charles Darwin	de	5	Text (Teil 1)	partial: 30 of 61 source headings placed
-decsciencea	waiting	Über die spezielle und die allgemeine Relativitätstheorie	Albert Einstein	de	2	Text (Teil 1)	word check failed on applying
-decsciencea	waiting	A Preliminary Dissertation on the Mechanisms of the Heavens	Mary Somerville	en	2	PRELIMINARY DISSERTATION (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decsciencea	waiting	Experiments with Alternate Currents of High Potential and High Frequency A Lecture Delivered before the Institution of E	Nikola Tesla	en	3	Text (part 1)	partial: 2 of 13 source headings placed
-decsciencea	waiting	On the Relations of Man to the Lower Animals	Thomas Henry Huxley	en	3	Text (part 1) (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decsciencea	waiting	The Advance of Science in the Last Half-Century	Thomas Henry Huxley	en	2	THE ADVANCE OF SCIENCE IN THE LAST HALF-CENTURY (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decsciencea	waiting	The celestial worlds discover'd	Christiaan Huygens	en	3	BOOK the Firſt. (part 1)	partial: 2 of 11 source headings placed
-decsciencea	waiting	The Evolution of Theology: an Anthropological Study Essay #8 from "Science and Hebrew Tradition"	Thomas Henry Huxley	en	3	ESSAY #8 FROM "SCIENCE AND HEBREW TRADITION" (part 1) (part 	no heading of the source stands as its own line in the text, and no chapter start found
-decscifib	live	The Description of a New World, Called the Blazing-World	Margaret Cavendish, Duchess of Newcastle	en	3	THE DESCRIPTION OF A NEW WORLD, CALLED THE BLAZING-WORLD (pa	partial: 3 of 14 source headings placed
+decrussianb	live	Повесть о Сонечке	Marina Tsvetaeva	ru	3	Повесть о Сонечке (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussianb	live	Драма на охоте	Anton Chekhov	ru	4	Драма на охоте (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussianb	live	Eine Beichte	Maxim Gorky	ru	4	Eine Beichte (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussianb	live	Два приятеля	Ivan Turgenev	ru	2	Два приятеля (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decrussianb	live	Жидкое солнце	Alexander Kuprin	ru	2	Жидкое солнце (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decsciencea	live	The Advance of Science in the Last Half-Century	Thomas Henry Huxley	en	2	THE ADVANCE OF SCIENCE IN THE LAST HALF-CENTURY (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decsciencea	live	Discorso intorno alle cose che stanno in su l'acqua o che in quella si muovono	Galileo Galilei	it	3	Discorso intorno alle cose che stanno in su l'acqua o che in quella si muovono (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decscifib	live	The Description of a New World, Called the Blazing-World	Margaret Cavendish, Duchess of Newcastle	en	3	THE DESCRIPTION OF A NEW WORLD, CALLED THE BLAZING-WORLD (part 1)	partial: 3 of 14 source headings placed
 decscifib	live	The Great War Syndicate	Frank R. Stockton	en	3	THE GREAT WAR SYNDICATE. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decscific	live	Somnium	Johannes Kepler	la	4	Somnium (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
 decscripturea	live	Hethadenee waunauyaunee vadan Luke Vanenāna (Parts)	Christian scripture	arp	2	Luke (part 1)	source not on disk (raw.githubusercontent.com)
 decscripturea	live	EUANGELION UNNI TA JESU-ÚBA CHRIST-KO-BA UPATOARA LUKA-UMBA (Parts)	Christian scripture	awk	2	Luke (part 1)	source not on disk (raw.githubusercontent.com)
 decscripturea	live	ŎKHS' I TSĬN IK SĬN NI ST. MATTHEW OT SĬN AI PI. (Parts)	Christian scripture	bla	2	Matthew (part 1)	source not on disk (raw.githubusercontent.com)
-decscriptureb	live	Gothic Bible	Christian scripture	got	6	Das Neue Testament (part 1)	word check failed on applying
 decscripturec	live	Worrorra Mark & Luke (Parts)	Christian scripture	wro	3	Mark	source not on disk (raw.githubusercontent.com)
-decspain	live	Ordenanza de Intendentes del Río de la Plata	Carlos III de España	es	5	Ordenanza de Intendentes del Río de la Plata (parte 1)	partial: 4 of 281 source headings placed
-decwidea	live	Wandlungen und Symbole der Libido	Carl Gustav Jung	de	11	Text (Teil 1)	source not on disk (archive.org)
-decwidea	live	Accidental Flight	F. L. Wallace	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwidea	live	Code Three	Rick Raphael	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decspain	live	Colón y la historia póstuma	Cesáreo Fernández Duro	es	4	Colón y la historia póstuma (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decspain	live	El Anacronópete	Enrique Gaspar y Rimbau	es	4	El Anacronópete (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decspain	live	El loco amor	Ramón María Tenreiro	es	2	El loco amor (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decspain	live	Interiores	Emilia Pardo Bazán	es	2	Interiores (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	A Slave is a Slave	H. Beam Piper	en	3	A Slave is a Slave (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	Industrial Revolution	Poul Anderson	en	2	INDUSTRIAL REVOLUTION (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	Invaders of the Forbidden Moon	Raymond Z. Gallun	en	2	INVADERS OF THE FORBIDDEN MOON (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
 decwidea	live	Make Mine Homogenized	Rick Raphael	en	2	MAKE MINE HOMOGENIZED (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwidea	live	Null-ABC	H. Beam Piper	en	3	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwidea	live	Tangle Hold	F. L. Wallace	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwidea	live	The Golden Amazons of Venus	John Murray Reynolds	en	3	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwidea	live	The Great Gray Plague	Raymond F. Jones	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwidea	live	The Old Die Rich	H. L. Gold	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwidea	live	The Planet Savers	Marion Zimmer Bradley	en	2	A SHORT NOVEL (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwideb	live	The Thirst Quenchers	Rick Raphael	en	2	ILLUSTRATED BY GEORGE SCHELLING (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwideb	live	The Weakling	Everett B. Cole	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwideb	live	We're Friends, Now	Henry Hasse	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwideb	live	World of the Drone	Robert Abernathy	en	2	Text (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
-decwomena	waiting	Ratsumies Peter Halket Mashonamaasta	Olive Schreiner	fi	3	I. (part 1)	partial: 2 of 5 source headings placed
-en	live	Mrs Dalloway	Virginia Woolf	en	4	Mrs Dalloway (part 1)	source not on disk (standardebooks.org)
-newca	live	La muntanya d'ametistes	Guerau de Liost (Jaume Bofill i Mates)	ca	2	La muntanya d'ametistes (part 1)	word check failed on applying
+decwidea	live	Millennium	Everett B. Cole	en	2	Millennium (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	Ministry of Disturbance	H. Beam Piper	en	2	Ministry of Disturbance (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	Naudsonce	H. Beam Piper	en	2	NAUDSONCE (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	Needler	Randall Garrett	en	2	Needler (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	The Best Made Plans	Everett B. Cole	en	3	The Best Made Plans (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	The Catspaw	George O. Smith	en	2	The Catspaw (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwidea	live	The Highest Treason	Randall Garrett	en	2	The Highest Treason (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+decwomena	live	An altruist	Ouida	en	2	AN ALTRUIST. (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+en	live	Mrs Dalloway	Virginia Woolf	en	4	Mrs Dalloway (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+histdoc	live	România a Românilor	Octavian Goga	ro	2	România a Românilor (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+it	live	Un matrimonio in provincia	Marchesa Colombi (Maria Antonietta Torriani)	it	2	Un matrimonio in provincia (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+it	live	Con gli occhi chiusi	Federigo Tozzi	it	3	Con gli occhi chiusi (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newca	live	Els habitants de la lluna	Josep Morató i Grau	ca	2	Els habitants de la lluna (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newca	live	La neboda	Teodor Baró	ca	2	La neboda (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newca	live	La tramontana	Teodor Baró	ca	2	La tramontana (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newca	live	Els vells	Ignasi Iglésias	ca	2	Els vells (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newca	live	L'escanya-pobres	Narcís Oller	ca	2	L'escanya-pobres (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Ein verlorener Posten	Rudolf Lavant (Richard Cramer)	de	8	Ein verlorener Posten (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Ein Mann	Hermann Heiberg	de	5	Ein Mann (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Ein Polterabend	Jodocus Donatus Hubertus Temme	de	2	Ein Polterabend (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Almenrausch und Edelweiß	Hermann von Schmid	de	3	Almenrausch und Edelweiß (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Ein Götzenbild	Marie Bernhard	de	7	Ein Götzenbild (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Um hohen Preis	E. Werner (Elisabeth Bürstenbinder)	de	7	Um hohen Preis (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Baronin Müller	Karl August von Heigel	de	3	Baronin Müller (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Beate und Mareile	Eduard von Keyserling	de	3	Beate und Mareile (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Gesprengte Fesseln	E. Werner (Elisabeth Bürstenbinder)	de	6	Gesprengte Fesseln (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Gräfin Trixchen	Walther August Gottfried Kabel	de	2	Gräfin Trixchen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Herzenskrisen	W. Heimburg (Bertha Behrens)	de	5	Herzenskrisen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Trotzige Herzen	W. Heimburg (Bertha Behrens)	de	7	Trotzige Herzen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Der Unfried	Ludwig Ganghofer	de	6	Der Unfried (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Glück auf!	E. Werner (Elisabeth Bürstenbinder)	de	7	Glück auf! (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Frühlingsboten	E. Werner (Elisabeth Bürstenbinder)	de	5	Frühlingsboten (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Josias. Eine Geschichte aus alter Zeit	Fanny Lewald	de	2	Josias. Eine Geschichte aus alter Zeit (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Lea und Rahel	Ida Boy-Ed	de	5	Lea und Rahel (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Lore von Tollen	W. Heimburg (Bertha Behrens)	de	6	Lore von Tollen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Liebe	Hennie Raché	de	2	Liebe (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Lumpenmüllers Lieschen	W. Heimburg (Bertha Behrens)	de	5	Lumpenmüllers Lieschen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Montblanc	Rudolph Stratz	de	5	Montblanc (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Nicht im Geleise	Ida Boy-Ed	de	5	Nicht im Geleise (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Nur ein Mensch	Ida Boy-Ed	de	6	Nur ein Mensch (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Getrennt	Marie Zedelius	de	2	Getrennt (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Gebannt und erlöst	E. Werner (Elisabeth Bürstenbinder)	de	4	Gebannt und erlöst (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Alpenfee	E. Werner (Elisabeth Bürstenbinder)	de	8	Die Alpenfee (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Antenne im fünften Stock	Walther August Gottfried Kabel	de	2	Die Antenne im fünften Stock (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Brautschau	Hermann von Schmid	de	2	Die Brautschau (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Das Kind	Adolf von Wilbrandt	de	3	Das Kind (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Der Teufel	Jodocus Donatus Hubertus Temme	de	2	Der Teufel (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
 newde	live	Das Auge des Brahma	Walther August Gottfried Kabel	de	2	Das Auge des Brahma (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Tochter des Fälschers	Karl August von Heigel	de	2	Die Tochter des Fälschers (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
 newde	live	Die Goldkarawane	Walther August Gottfried Kabel	de	4	Die Goldkarawane (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
-newit	live	Le piacevoli e ridicolose semplicità di Bertoldino	Giulio Cesare Croce	it	3	Proemio	no heading of the source stands as its own line in the text, and no chapter start found
-newit	live	Le sottilissime astuzie di Bertoldo	Giulio Cesare Croce	it	3	Proemio	no heading of the source stands as its own line in the text, and no chapter start found
-nonfiction	live	Reflections on the Revolution in France	Edmund Burke	en	6	Reflections on the Revolution in France (part 1)	source not on disk (standardebooks.org)
-ro	live	Povestea lui Harap-Alb	Ion Creangă	ro	2	Povestea lui Harap-Alb (partea 1)	Wikisource page not on disk
-ro	live	Geniu pustiu	Mihai Eminescu	ro	3	Geniu pustiu (partea 1)	Wikisource page not on disk
-ro	live	Sânziana și Pepelea	Vasile Alecsandri	ro	2	Sânziana și Pepelea (partea 1)	Wikisource page not on disk
-ro	live	Brațul Andromedei	Gib Mihăescu	ro	4	Brațul Andromedei (partea 1)	Wikisource page not on disk
-ru	live	Двойная жизнь	Каролина Павлова	ru	2	Двойная жизнь (часть 1)	Wikisource page not on disk
-ru	live	Аэлита	Алексей Николаевич Толстой	ru	3	Аэлита (часть 1)	Wikisource page not on disk
-ru	live	Мои университеты	Максим Горький	ru	3	Мои университеты (часть 1)	Wikisource page not on disk
-ru	live	Алые паруса	Александр Грин	ru	2	Алые паруса (часть 1)	Wikisource page not on disk
-ru	live	Казаки	Лев Толстой	ru	4	Казаки (часть 1)	Wikisource page not on disk
-ru	live	Снегурочка	Александр Островский	ru	2	Снегурочка (часть 1)	Wikisource page not on disk
-ru	live	Детские годы Багрова-внука	Сергей Аксаков	ru	8	Детские годы Багрова-внука (часть 1)	Wikisource page not on disk
+newde	live	Die größte Sünde	Otto Ernst	de	2	Die größte Sünde (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Hansebrüder	Ernst Muellenbach	de	3	Die Hansebrüder (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Der König der Bernina	Jakob Christoph Heer	de	5	Der König der Bernina (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Lampe der Psyche	Ida Boy-Ed	de	5	Die Lampe der Psyche (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Der Klosterjäger	Ludwig Ganghofer	de	7	Der Klosterjäger (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Das bemooste Haupt oder Der lange Israël	Roderich Benedix	de	2	Das bemooste Haupt oder Der lange Israël (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Andere	W. Heimburg (Bertha Behrens)	de	5	Die Andere (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Das Eulenhaus	E. Marlitt (Eugenie John)	de	7	Das Eulenhaus (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Perle	Marie Bernhard	de	6	Die Perle (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Der laufende Berg	Ludwig Ganghofer	de	7	Der laufende Berg (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die zweite Frau	E. Marlitt (Eugenie John)	de	7	Die zweite Frau (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Das Geheimnis eines Lebens	Walther August Gottfried Kabel	de	2	Das Geheimnis eines Lebens (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Der Stein der Wangorows	Walther August Gottfried Kabel	de	2	Der Stein der Wangorows (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Die Hexe von Glaustädt	Ernst Eckstein	de	6	Die Hexe von Glaustädt (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Thomas Bruck, der Sträfling	Walther August Gottfried Kabel	de	2	Thomas Bruck, der Sträfling (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Trudchens Heirath	W. Heimburg (Bertha Behrens)	de	4	Trudchens Heirath (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Zwei Taschentücher	Walther August Gottfried Kabel	de	3	Zwei Taschentücher (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Zwei Frauen	Ida von Hahn-Hahn	de	3	Zwei Frauen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Irrende Seelen	Walther August Gottfried Kabel	de	2	Irrende Seelen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Wellen	Eduard von Keyserling	de	3	Wellen (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Was die Schwalbe sang	Friedrich Spielhagen	de	7	Was die Schwalbe sang (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Was will das werden?	Friedrich Spielhagen	de	15	Was will das werden? (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newde	live	Yoshiwara	Hermione von Preuschen	de	2	Yoshiwara (Teil 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newel	live	Ο Μοσκώβ-Σελήμ	Γεώργιος Βιζυηνός	el	2	Ο Μοσκώβ-Σελήμ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	De sobremesa	José Asunción Silva	es	5	De sobremesa (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Camila o la virtud triunfante	Estanislao del Campo	es	2	Camila o la virtud triunfante (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Pasado amor	Horacio Quiroga	es	2	Pasado amor (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Sonata de primavera	Ramón del Valle-Inclán	es	2	Sonata de primavera (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Cuentos	Joaquín V. González	es	2	Cuentos (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Historia de un amor turbio	Horacio Quiroga	es	2	Historia de un amor turbio (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Sonata de estío	Ramón del Valle-Inclán	es	2	Sonata de estío (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	La bolsa de huesos	Eduardo Ladislao Holmberg	es	2	La bolsa de huesos (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Los favores del mundo o Ganar perdiendo	Juan Ruiz de Alarcón	es	2	Los favores del mundo o Ganar perdiendo (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newes	live	Sonata de invierno	Ramón del Valle-Inclán	es	2	Sonata de invierno (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newet	live	Varjundid	A. H. Tammsaare	et	2	Varjundid (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newgl	live	Maxina ou a filla espúrea	Marcial Valladares	gl	2	Maxina ou a filla espúrea (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newgl	live	¡Non máis emigración!	Ramón Armada Teixeiro	gl	2	¡Non máis emigración! (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newgl	live	O Castelo de Pambre	Antonio López Ferreiro	gl	3	O Castelo de Pambre (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newgl	live	O niño de pombas	Antonio López Ferreiro	gl	2	O niño de pombas (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newgv	live	Carvalyn Gailckagh	A. W. Moore (editor)	gv	3	Carvalyn Gailckagh (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhr	live	Pjesni razlike	Dinko Ranjina	hr	4	Pjesni razlike (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhu	live	Az aranypolgár	Lovik Károly	hu	3	Az aranypolgár (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhu	live	A kertelő agár	Lovik Károly	hu	3	A kertelő agár (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhu	live	A nap lovagja	Bródy Sándor	hu	3	A nap lovagja (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Պտույտ մը Պոլսո թաղերու մեջ	Հակոբ Պարոնյան	hy	2	Պտույտ մը Պոլսո թաղերու մեջ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Աննա Սարոյան	Նար-Դոս	hy	2	Աննա Սարոյան (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Արաքսիա կամ վարժուհին	Սրբուհի Տյուսաբ	hy	4	Արաքսիա կամ վարժուհին (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Արություն և Մանվել	Ղազարոս Աղայան	hy	3	Արություն և Մանվել (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Ջալալեդդին	Րաֆֆի	hy	2	Ջալալեդդին (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Մայտա	Սրբուհի Տյուսաբ	hy	3	Մայտա (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Սալբի	Րաֆֆի	hy	7	Սալբի (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Սիրանույշ	Սրբուհի Տյուսաբ	hy	5	Սիրանույշ (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Պայքար	Նար-Դոս	hy	4	Պայքար (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Չար ոգին	Շիրվանզադե	hy	2	Չար ոգին (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Խենթը	Րաֆֆի	hy	6	Խենթը (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Մեծապատիվ մուրացկանները	Հակոբ Պարոնյան	hy	2	Մեծապատիվ մուրացկանները (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newhy	live	Սպանված աղավնին	Նար-Դոս	hy	3	Սպանված աղավնին (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Duello d'anime	Neera	it	4	Duello d'anime (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Una nobile follia	Iginio Ugo Tarchetti	it	4	Una nobile follia (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Annalena Bilsini	Grazia Deledda	it	4	Annalena Bilsini (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Vecchie catene	Neera	it	2	Vecchie catene (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Paolina	Iginio Ugo Tarchetti	it	3	Paolina (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Senio	Neera	it	3	Senio (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	L'amuleto	Neera	it	2	L'amuleto (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	L'indomani	Neera	it	2	L'indomani (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Da Quarto al Volturno	Giuseppe Cesare Abba	it	3	Da Quarto al Volturno (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	La fuga in Egitto	Grazia Deledda	it	4	La fuga in Egitto (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Il marito dell'amica	Neera	it	3	Il marito dell'amica (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Il vecchio e i fanciulli	Grazia Deledda	it	3	Il vecchio e i fanciulli (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newit	live	Il segreto dell'uomo solitario	Grazia Deledda	it	3	Il segreto dell'uomo solitario (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	გლახის ნაამბობი	ილია ჭავჭავაძე	ka	2	გლახის ნაამბობი (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	ბაში-აჩუკი	აკაკი წერეთელი	ka	2	ბაში-აჩუკი (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	ელგუჯა	ალექსანდრე ყაზბეგი	ka	3	ელგუჯა (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	კაცია-ადამიანი?!	ილია ჭავჭავაძე	ka	2	კაცია-ადამიანი?! (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	ჯაყოს ხიზნები	მიხეილ ჯავახიშვილი	ka	4	ჯაყოს ხიზნები (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	ქამუშაძის გაჭირვება	დავით კლდიაშვილი	ka	3	ქამუშაძის გაჭირვება (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	ხევის ბერი გოჩა	ალექსანდრე ყაზბეგი	ka	2	ხევის ბერი გოჩა (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	ოთარაანთ ქვრივი	ილია ჭავჭავაძე	ka	2	ოთარაანთ ქვრივი (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newka	live	მამის მკვლელი	ალექსანდრე ყაზბეგი	ka	5	მამის მკვლელი (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newla	live	De consolatione philosophiae	Anicius Manlius Severinus Boethius	la	3	De consolatione philosophiae (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlt	live	Sename dvare	Šatrijos Ragana	lt	4	Sename dvare (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlt	live	Viršininkai	Vincas Kudirka	lt	2	Viršininkai (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlv	live	Spēlēju, dancoju	Rainis	lv	2	Spēlēju, dancoju (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlv	live	Iļja Muromietis	Rainis	lv	2	Iļja Muromietis (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlv	live	Indulis un Ārija	Rainis	lv	3	Indulis un Ārija (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlv	live	Jāzeps un viņa brāļi	Rainis	lv	2	Jāzeps un viņa brāļi (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlv	live	Bagātie radi	Apsīšu Jēkabs (Jānis Jaunzemis)	lv	2	Bagātie radi (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newlv	live	Zelta zirgs	Rainis	lv	2	Zelta zirgs (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newnl	live	De Hertog van Alba in Spanje	Anna Louisa Geertruida Bosboom-Toussaint	nl	2	De Hertog van Alba in Spanje (deel 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newpt	live	A Fada Loira	Maria O'Neill	pt	2	A Fada Loira (parte 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newsl	live	Janez Sonce	Ivan Tavčar	sl	4	Janez Sonce (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newsl	live	Zmote in konec gospodične Pavle	Ivan Zorec	sl	3	Zmote in konec gospodične Pavle (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Гармонія і свинушник	Борис Тенета	uk	2	Гармонія і свинушник (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Катіна любов	Михайло Яловий	uk	2	Катіна любов (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Гарміоне	Юліан Опільський	uk	2	Гарміоне (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Людина	Ольга Кобилянська	uk	2	Людина (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Сентиментальна історія	Микола Хвильовий	uk	2	Сентиментальна історія (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Дорогою ціною	Михайло Коцюбинський	uk	2	Дорогою ціною (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Fata morgana	Михайло Коцюбинський	uk	2	Fata morgana (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Маруся	Григорій Квітка-Основ'яненко	uk	2	Маруся (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Записки Кирпатого Мефістофеля	Володимир Винниченко	uk	5	Записки Кирпатого Мефістофеля (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Тіні забутих предків	Михайло Коцюбинський	uk	2	Тіні забутих предків (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Чорний ангел	Олекса Слісаренко	uk	4	Чорний ангел (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Великий Луг запорожський	Адріан Кащенко	uk	2	Великий Луг запорожський (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+newuk	live	Конотопська відьма	Григорій Квітка-Основ'яненко	uk	2	Конотопська відьма (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+nl	live	Een nagelaten bekentenis	Marcellus Emants	nl	5	Een nagelaten bekentenis (deel 1)	no heading of the source stands as its own line in the text, and no chapter start found
+nonfiction	live	Reflections on the Revolution in France	Edmund Burke	en	6	Reflections on the Revolution in France (part 1)	no heading of the source stands as its own line in the text, and no chapter start found
+pl	live	Dzieje jednego pocisku	Andrzej Strug	pl	5	Dzieje jednego pocisku (część 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ro	live	Povestea lui Harap-Alb	Ion Creangă	ro	2	Povestea lui Harap-Alb (partea 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ro	live	Brațul Andromedei	Gib Mihăescu	ro	4	Brațul Andromedei (partea 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ru	live	Мои университеты	Максим Горький	ru	3	Мои университеты (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ru	live	Алые паруса	Александр Грин	ru	2	Алые паруса (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ru	live	Казаки	Лев Толстой	ru	4	Казаки (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
+ru	live	Детские годы Багрова-внука	Сергей Аксаков	ru	8	Детские годы Багрова-внука (часть 1)	no heading of the source stands as its own line in the text, and no chapter start found
