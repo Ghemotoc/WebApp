@@ -1,24 +1,23 @@
 /*
- * A story's contents: every chapter, opening at the one being read (APPS-HUB-2; board B22).
+ * A story's contents: every chapter, opening at the one being read (APPS-HUB-2; S1-E16-18c;
+ * board B22).
  * Who calls it: RouteScreen, for AppRoute.StoryContents.
  * What it calls next: StoryFrame for the story; the reader through a row.
  */
 package tech.ghemotoc.ui.story
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.FactsText
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__contents__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
@@ -67,21 +66,27 @@ fun firstRowFor(content: StoryPageContent): Int {
 internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: String) -> Unit) {
     val story = content.story
     val list = rememberLazyListState(initialFirstVisibleItemIndex = firstRowFor(content))
-    LazyColumn(Modifier.fillMaxSize(), state = list) {
+    PageList(list) {
         item(key = "facts") {
             PageSection {
-                Text(
+                FactsText(
                     metaLine(chapterCountLine(story), wordCountLine(story), stringResource(statusName(story.completionStatus))),
                     style = GhemotocText.meta,
                     color = GhemotocTokens.colors.meta,
                 )
             }
         }
-        items(story.chapters, key = { it.code }) { chapter ->
-            PageSection(top = GhemotocSpace.none) {
-                ChapterRow(chapter, story, chapter.code == content.currentChapterCode, onOpen = { onOpen(chapter.code) })
-            }
+        // Folding is for the story's page: here every chapter shows.
+        val rows = chapterListRows(story.chapters, content.currentChapterCode, isOpen = true)
+        pageRows(rows.filterIsInstance<ChapterListRow.One>(), key = { it.chapter.code }) { row ->
+            ChapterRow(row.chapter, story, placeInContents(row, content.currentChapterCode), onOpen = { onOpen(row.chapter.code) })
         }
-        item(key = "foot") { PageFoot() }
     }
+}
+
+/** The reader's own chapter is marked here, so that they find it in a long list. */
+private fun placeInContents(row: ChapterListRow.One, currentCode: String?): ChapterPlace = when {
+    row.chapter.code == currentCode -> ChapterPlace.HERE
+    row.isRead -> ChapterPlace.READ
+    else -> ChapterPlace.AHEAD
 }

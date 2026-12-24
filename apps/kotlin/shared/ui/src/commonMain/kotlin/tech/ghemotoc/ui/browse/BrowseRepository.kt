@@ -1,64 +1,85 @@
 /*
- * Gathers the lists of Browse and of Classics (APPS-HUB-5).
+ * Gathers the lists of Browse and of Classics (APPS-HUB-5; S1-E16-18b).
  * Who calls it: BrowseViewModel and ClassicsViewModel.
- * What it calls next: StoryListRepository, one question a list, all at the same time.
+ * What it calls next: StoryListRepository and featured_stories_now(), every question at the same time.
  */
 package tech.ghemotoc.ui.browse
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.builtins.ListSerializer
+import tech.ghemotoc.core.database.FeaturedStoriesNowRpc
 import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.stories.SHELF_SIZE
+import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.stories.StoryShelfContent
+import tech.ghemotoc.ui.stories.StorySort
 import tech.ghemotoc.ui.stories.shelfOf
 
-/** Browse shows the first few trending stories; the rest are one tap away. */
-private const val TRENDING_ROWS = 5
+/** Classics shows the last few that were added. */
+private const val NEWEST_CLASSICS = 3
 
-/** Browse. @property picks the stories picked for a member, or new and rising ones. */
-data class BrowseContent(val picks: StoryShelfContent, val trending: StoryShelfContent)
+/**
+ * Browse.
+ *
+ * @property featured the story the team put first this week, or null.
+ * @property shelves the member's own picks, Trending, Completed and Classics, without the empty ones.
+ */
+data class BrowseContent(val featured: StoryCardAnswer?, val shelves: List<StoryShelfContent>)
 
-/** Classics. @property shelves one a language and one for the world, without the empty ones. */
-data class ClassicsContent(val shelves: List<StoryShelfContent>, val total: Int)
+/**
+ * Classics.
+ *
+ * @property shelves one a language and one for the world, without the empty ones.
+ * @property newest the last ones added, newest first.
+ */
+data class ClassicsContent(val shelves: List<StoryShelfContent>, val newest: List<StoryCardAnswer>)
 
 /** Reads both pages. */
-class BrowseRepository(private val lists: StoryListRepository) {
+class BrowseRepository(private val calls: DatabaseCalls, private val lists: StoryListRepository) {
     /** Browse for a member or a visitor. */
     suspend fun browse(isMember: Boolean): DataResult<BrowseContent> = coroutineScope {
-        val trending = async { shelf(StoryListRequest(StoryListKind.Trending), isMember, TRENDING_ROWS) }
-        val picks = picks(isMember)
-        val trendingAnswer = trending.await()
-        if (picks is DataResult.Failure) return@coroutineScope picks
-        trendingAnswer.map { BrowseContent((picks as DataResult.Success).value, it) }
+        // Step 1: everything at once. Only a member has picks: they come from the genres chosen on joining.
+        val featured = async { featured() }
+        val kinds = listOf(StoryListKind.Picked, StoryListKind.Trending, StoryListKind.Completed, StoryListKind.Classics)
+        val shelves = shelves(kinds.filter { isMember || it != StoryListKind.Picked }.map { StoryListRequest(it) }, isMember)
+        // Step 2: a shelf that didn't come is a problem for the page, never a silent gap.
+        shelves.map { BrowseContent(featured.await(), it) }
     }
 
-    /** What a member's own likes and genres pick; a visitor, or a member with none yet, gets rising stories. */
-    private suspend fun picks(isMember: Boolean): DataResult<StoryShelfContent> {
-        if (isMember) {
-            val picked = shelf(StoryListRequest(StoryListKind.Picked), isMember = true)
-            val hasPicks = picked is DataResult.Success && picked.value.stories.isNotEmpty()
-            if (hasPicks) return picked
-        }
-        return shelf(StoryListRequest(StoryListKind.Rising), isMember)
+    /** The first featured story; a page is whole without it, so a problem means none. */
+    private suspend fun featured(): StoryCardAnswer? {
+        val answer = calls.call(FeaturedStoriesNowRpc.NAME, null, ListSerializer(StoryCardAnswer.serializer()))
+        return if (answer is DataResult.Success) answer.value.firstOrNull() else null
     }
 
-    /** Romanian, English and every language's classics, as on the website. */
+    /** Romanian, English and every language's classics, as on the website, and the newest ones. */
     suspend fun classics(isMember: Boolean): DataResult<ClassicsContent> = coroutineScope {
-        val answers = listOf("ro", "en", null)
-            .map { language -> async { shelf(StoryListRequest(StoryListKind.Classics, language = language), isMember) } }
-            .awaitAll()
-        val problem = answers.firstOrNull { it is DataResult.Failure }
-        if (problem is DataResult.Failure) return@coroutineScope problem
-        val shelves = answers.filterIsInstance<DataResult.Success<StoryShelfContent>>().map { it.value }
-        DataResult.Success(ClassicsContent(shelves.filter { it.stories.isNotEmpty() }, total = shelves.last().total))
+        val newestFirst = StoryListRequest(StoryListKind.Classics, sort = StorySort.NewestStory)
+        val newest = async { lists.page(newestFirst, isMember, size = NEWEST_CLASSICS) }
+        val shelves = shelves(listOf("ro", "en", null).map { StoryListRequest(StoryListKind.Classics, language = it) }, isMember)
+        val newestAnswer = newest.await()
+        if (shelves is DataResult.Failure) return@coroutineScope shelves
+        newestAnswer.map { ClassicsContent((shelves as DataResult.Success).value, it.stories) }
     }
+
+    /** The starts of several lists, without the empty ones, or the first problem. */
+    private suspend fun shelves(requests: List<StoryListRequest>, isMember: Boolean): DataResult<List<StoryShelfContent>> =
+        coroutineScope {
+            val answers = requests.map { async { shelf(it, isMember) } }.awaitAll()
+            val problem = answers.firstOrNull { it is DataResult.Failure }
+            if (problem is DataResult.Failure) return@coroutineScope problem
+            val read = answers.filterIsInstance<DataResult.Success<StoryShelfContent>>().map { it.value }
+            DataResult.Success(read.filter { it.stories.isNotEmpty() })
+        }
 
     /** The start of one list. */
-    private suspend fun shelf(request: StoryListRequest, isMember: Boolean, size: Int = SHELF_SIZE): DataResult<StoryShelfContent> =
-        lists.page(request, isMember, size = size).map { shelfOf(request, it) }
+    private suspend fun shelf(request: StoryListRequest, isMember: Boolean): DataResult<StoryShelfContent> =
+        lists.page(request, isMember, size = SHELF_SIZE).map { shelfOf(request, it) }
 }

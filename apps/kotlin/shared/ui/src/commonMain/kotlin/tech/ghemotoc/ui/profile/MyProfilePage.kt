@@ -27,6 +27,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.MyProfile
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.SectionTitle
@@ -46,6 +47,7 @@ import tech.ghemotoc.ui.resources.people__profile__storyMeta
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.completionName
+import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -101,11 +103,11 @@ private fun ColumnScope.WhoIAm(page: MyProfile) {
     )
     val followers = page.followerCount?.let { pluralStringResource(Res.plurals.appProfile__followerCount, it, it) }
     val stories = page.stories.size
-    Text(
+    FactsText(
         metaLine(
             profile.handle?.let { "@$it" },
-            pluralStringResource(Res.plurals.appProfile__storyCount, stories, stories),
-            followers,
+            pluralStringResource(Res.plurals.appProfile__storyCount, stories, stories).keptTogether(),
+            followers?.keptTogether(),
         ),
         Modifier.padding(top = GhemotocSpace.tiny),
         style = GhemotocText.meta,

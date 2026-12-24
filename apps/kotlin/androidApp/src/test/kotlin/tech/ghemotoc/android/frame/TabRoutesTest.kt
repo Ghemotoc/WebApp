@@ -79,7 +79,6 @@ class TabLabelResourceTest {
 class PushedScreenTest {
     private val sampleRoutes = listOf(
         AppRoute.Story(storySlug = "the-salt-mine-choir"),
-        AppRoute.StoryAbout(storySlug = "the-salt-mine-choir"),
         AppRoute.StoryContents(storySlug = "the-salt-mine-choir"),
         AppRoute.Chapter(storySlug = "the-salt-mine-choir", chapterCode = "c-2"),
         AppRoute.Writer(handle = "inkwolf"),

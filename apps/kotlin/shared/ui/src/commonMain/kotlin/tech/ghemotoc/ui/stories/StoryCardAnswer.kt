@@ -49,6 +49,7 @@ data class StoryCoverAnswer(
  *
  * @property id picks the automatic cover; never shown.
  * @property slug the story's address, for AppRoute.Story.
+ * @property completionStatus "ongoing" or "completed".
  * @property chapterCount every published part, prologues and epilogues included.
  * @property rating "all_ages", "13_plus", "16_plus" or "18_plus".
  */
@@ -62,6 +63,7 @@ data class StoryCardAnswer(
     @SerialName("category_slug") val categorySlug: String? = null,
     @SerialName("language_code") val languageCode: String? = null,
     val rating: String? = null,
+    @SerialName("completion_status") val completionStatus: String? = null,
     @SerialName("chapter_count") val chapterCount: Int = 0,
     @SerialName("last_chapter_published_at") val lastChapterPublishedAt: String? = null,
 ) {

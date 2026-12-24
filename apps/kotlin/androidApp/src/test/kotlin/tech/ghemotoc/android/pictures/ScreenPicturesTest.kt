@@ -33,6 +33,8 @@ class ScreenPicturesTest {
     fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
+        photograph("story-pages", storyPageShots())
+        photograph("reader-pages", readerShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
     }
 
@@ -58,6 +60,50 @@ class ScreenPicturesTest {
         Shot("home-new-member"),
         Shot("home-new-member-large", textSize = LARGEST_TEXT),
     )
+
+    /** The other forms of a story's page and its windows (answers/story-pages.json, written by hand). */
+    private fun storyPageShots(): List<Shot> {
+        val long = Shot("story-long", route = AppRoute.Story("long"))
+        val gate = Shot("gate-mature", route = AppRoute.Story("mature"))
+        return listOf(
+            long,
+            long.copy(name = "story-long-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            long.copy(name = "story-unfolded", taps = listOf("Chapters 3 to 12")),
+            long.copy(name = "story-menu", taps = listOf("More options")),
+            long.copy(name = "window-details", taps = listOf(DETAILS_OF_LONG)),
+            long.copy(name = "window-details-large", taps = listOf(DETAILS_OF_LONG), textSize = LARGEST_TEXT),
+            Shot("story-contents-long", route = AppRoute.StoryContents("long")),
+            Shot("story-two-languages", route = AppRoute.Story("two-languages")),
+            Shot("story-poems", route = AppRoute.Story("poems")),
+            Shot("story-not-here", route = AppRoute.Story("not-here")),
+            gate,
+            gate.copy(name = "gate-mature-night", device = Device.PhoneNight),
+            gate.copy(name = "gate-mature-by-law", route = AppRoute.Story("mature-by-law")),
+            gate.copy(name = "gate-historical", route = AppRoute.Story("historical")),
+            gate.copy(name = "gate-historical-large", route = AppRoute.Story("historical"), textSize = LARGEST_TEXT),
+        )
+    }
+
+    /** The other forms of a chapter and its windows (answers/reader-pages.json, written by hand). */
+    private fun readerShots(): List<Shot> {
+        fun chapterOf(story: String) = AppRoute.Chapter(story, "rdr1")
+        val ends = Shot("reader-end", route = chapterOf("ends"))
+        val translated = Shot("reader-translated", route = chapterOf("translated"))
+        val historical = Shot("reader-historical", route = chapterOf("historical"))
+        return listOf(
+            ends,
+            ends.copy(name = "reader-end-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            ends.copy(name = "reader-end-night", device = Device.PhoneNight),
+            Shot("reader-story-end", route = chapterOf("last")),
+            Shot("reader-latest", route = chapterOf("latest")),
+            translated,
+            translated.copy(name = "window-read-in", taps = listOf("More options", "Read in")),
+            Shot("reader-classic", route = chapterOf("classic")),
+            Shot("reader-missing-language", route = chapterOf("missing")),
+            historical,
+            historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
+        )
+    }
 
     /** The shared parts on one page, on each size, at night and with the largest text. */
     private fun partsShots(): List<Shot> = listOf(
@@ -87,7 +133,6 @@ class ScreenPicturesTest {
         Shot("write", TopLevelDestination.Write),
         Shot("profile", TopLevelDestination.Profile),
         Shot("story", route = AppRoute.Story("sample-1")),
-        Shot("story-about", route = AppRoute.StoryAbout("sample-1")),
         Shot("story-contents", route = AppRoute.StoryContents("sample-1")),
         Shot("reader", route = AppRoute.Chapter("sample-1", "smp00101")),
         Shot("reader-poem", route = AppRoute.Chapter("sample-7", "smp00701")),
@@ -99,10 +144,21 @@ class ScreenPicturesTest {
         Shot("classics", route = AppRoute.Classics),
         Shot("search", route = AppRoute.Search),
         Shot("search-results", route = AppRoute.Search, searchFor = "salt"),
+        Shot("search-results-large", route = AppRoute.Search, searchFor = "salt", textSize = LARGEST_TEXT),
+        Shot("window-filter", route = AppRoute.Search, searchFor = "salt", taps = listOf("Filter")),
+        Shot(
+            "search-results-filtered",
+            route = AppRoute.Search,
+            searchFor = "salt",
+            taps = listOf("Filter", "Status", "Completed", "Show 1 story"),
+        ),
+        Shot("search-nothing-found", route = AppRoute.Search, searchFor = "zzz"),
+        Shot("list-trending-large", route = AppRoute.StoryList(StoryListKind.Trending), textSize = LARGEST_TEXT),
         Shot("search-results-night", route = AppRoute.Search, searchFor = "salt", device = Device.PhoneNight),
         Shot("search-results-ro-small", route = AppRoute.Search, searchFor = "salt", language = "ro", device = Device.SmallPhone),
         Shot("shelf", TopLevelDestination.Library, AppRoute.Shelf(SHELF)),
         Shot("shelf-edit", TopLevelDestination.Library, AppRoute.EditShelf(SHELF)),
+        Shot("library-history", TopLevelDestination.Library, taps = listOf("History")),
         Shot("library-reading", TopLevelDestination.Library, AppRoute.LibraryList("reading")),
         Shot("following", TopLevelDestination.Library, AppRoute.Following),
         Shot("settings", TopLevelDestination.Profile, AppRoute.Settings),
@@ -113,6 +169,7 @@ class ScreenPicturesTest {
     /** The windows that come from the bottom, opened as a member opens them. */
     private fun windowShots(): List<Shot> {
         val writer = Shot("window-report", route = AppRoute.Writer("adult_writer"), taps = listOf("More options", "Report"))
+        val text = Shot("window-text", route = AppRoute.Chapter("sample-1", "smp00101"), taps = listOf("Text size, page and font"))
         val shelf = Shot("window-new-shelf", TopLevelDestination.Library, taps = listOf("New shelf"))
         return listOf(
             writer,
@@ -120,7 +177,8 @@ class ScreenPicturesTest {
             writer.copy(name = "window-report-details", taps = writer.taps + "Other"),
             writer.copy(name = "window-report-large", taps = writer.taps + "Other", textSize = LARGEST_TEXT),
             writer.copy(name = "window-block", taps = listOf("More options", "Block @adult_writer")),
-            Shot("window-text", route = AppRoute.Chapter("sample-1", "smp00101"), taps = listOf("Text size, page and font")),
+            text,
+            text.copy(name = "window-text-large", textSize = LARGEST_TEXT),
             shelf,
             shelf.copy(name = "window-new-shelf-tablet", device = Device.Tablet),
             Shot("window-delete-shelf", TopLevelDestination.Library, AppRoute.EditShelf(SHELF), taps = listOf("Delete shelf")),
@@ -138,6 +196,9 @@ class ScreenPicturesTest {
     }
 
     private companion object {
+        /** The first words of the blurb that opens Details. */
+        const val DETAILS_OF_LONG = "A choir sings 300 meters under Slănic…"
+
         val MAIN_SCREENS = setOf("home", "library", "write", "profile", "story", "reader", "writer", "search", "settings", "shelf")
     }
 }

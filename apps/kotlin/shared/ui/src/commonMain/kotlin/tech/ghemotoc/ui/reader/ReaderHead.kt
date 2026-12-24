@@ -6,24 +6,20 @@
  */
 package tech.ghemotoc.ui.reader
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__noteBody
@@ -33,7 +29,6 @@ import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__whyWePubli
 import tech.ghemotoc.ui.resources.reading__reader__goToSavedPlace
 import tech.ghemotoc.ui.resources.reading__reader__savedPlace
 import tech.ghemotoc.ui.resources.reading__reader__savedPlace_poem
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -41,14 +36,15 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** Where the Terms explain why historical documents are published. */
 private const val WHY_ADDRESS = "${GhemotocBrand.siteUrl}/legal/terms#section-16"
 
-/** Whose story it is and who translated it. The chapter's title is in the bar, so it isn't repeated here (board B02). */
+/** Whose classic it is, or whose translation, in the middle over the text. */
 @Composable
 internal fun ChapterCredit(chapter: ChapterAnswer) =
-    Text(
+    FactsText(
         creditLine(chapter),
-        Modifier.padding(top = GhemotocSpace.large),
+        Modifier.fillMaxWidth(),
         style = GhemotocText.meta,
         color = GhemotocTokens.colors.meta,
+        textAlign = TextAlign.Center,
     )
 
 /** The note above a historical document: in full on the first chapter, one line on the others. */
@@ -60,19 +56,17 @@ internal fun HistoricalNote(isFirstChapter: Boolean) {
     } else {
         Res.string.historicalDocument__historicalGate__side
     }
-    QuietBox {
-        Column(Modifier.fillMaxWidth().padding(GhemotocSpace.cardInside)) {
-            if (isFirstChapter) {
-                Text(
-                    stringResource(Res.string.historicalDocument__historicalGate__noteTitle),
-                    Modifier.semantics { heading() }.padding(bottom = GhemotocSpace.tiny),
-                    style = GhemotocText.label,
-                    color = GhemotocTokens.colors.heading,
-                )
-            }
-            Text(stringResource(body), style = GhemotocText.body, color = GhemotocTokens.colors.body)
-            LinkButton(stringResource(Res.string.historicalDocument__historicalGate__whyWePublish), onClick = { browser.openUri(WHY_ADDRESS) })
+    ContentCard(gap = GhemotocSpace.tiny) {
+        if (isFirstChapter) {
+            Text(
+                stringResource(Res.string.historicalDocument__historicalGate__noteTitle),
+                Modifier.semantics { heading() },
+                style = GhemotocText.label,
+                color = GhemotocTokens.colors.heading,
+            )
         }
+        Text(stringResource(body), style = GhemotocText.body, color = GhemotocTokens.colors.body)
+        LinkButton(stringResource(Res.string.historicalDocument__historicalGate__whyWePublish), onClick = { browser.openUri(WHY_ADDRESS) })
     }
 }
 
@@ -80,25 +74,8 @@ internal fun HistoricalNote(isFirstChapter: Boolean) {
 @Composable
 internal fun SavedPlaceOffer(percent: Double, isPoem: Boolean, onGo: () -> Unit) {
     val words = if (isPoem) Res.string.reading__reader__savedPlace_poem else Res.string.reading__reader__savedPlace
-    QuietBox {
-        Row(
-            Modifier.fillMaxWidth().padding(start = GhemotocSpace.large, end = GhemotocSpace.tiny),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                stringResource(words, percent.roundToInt()),
-                Modifier.weight(1f).padding(vertical = GhemotocSpace.medium),
-                style = GhemotocText.body,
-                color = GhemotocTokens.colors.body,
-            )
-            LinkButton(stringResource(Res.string.reading__reader__goToSavedPlace), onGo)
-        }
+    ContentCard(gap = GhemotocSpace.tiny) {
+        Text(stringResource(words, percent.roundToInt()), style = GhemotocText.body, color = GhemotocTokens.colors.body)
+        LinkButton(stringResource(Res.string.reading__reader__goToSavedPlace), onGo)
     }
-}
-
-/** A flat box on the page. */
-@Composable
-private fun QuietBox(content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(GhemotocRadii.card)
-    Column(Modifier.fillMaxWidth().clip(shape).background(GhemotocTokens.colors.surfaceBox)) { content() }
 }

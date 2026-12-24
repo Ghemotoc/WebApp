@@ -22,8 +22,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
@@ -32,17 +34,28 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.PullToRefresh
 import tech.ghemotoc.ui.components.StartPage
+import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appLibrary__lists
 import tech.ghemotoc.ui.resources.appLibrary__newShelf
+import tech.ghemotoc.ui.resources.library__tabs__history
+import tech.ghemotoc.ui.resources.library__tabs__shelves
 import tech.ghemotoc.ui.resources.library__title
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
+
+/** The Library's three parts. */
+internal enum class LibraryPart(val title: StringResource) {
+    Shelves(Res.string.library__tabs__shelves),
+    Lists(Res.string.appLibrary__lists),
+    History(Res.string.library__tabs__history),
+}
 
 /** What a tap in the Library can do. */
 internal class LibraryActions(
@@ -98,7 +111,9 @@ private fun MemberLibrary(
     onPick: (LibraryPart) -> Unit,
     actions: LibraryActions,
 ) = PageList {
-    item(key = "parts") { PageSection { PartPicker(part, onPick) } }
+    item(key = "parts") { PageSection {
+            TabsRow(LibraryPart.entries.map { stringResource(it.title) }, part.ordinal, onPick = { onPick(LibraryPart.entries[it]) })
+        } }
     memberPart(part, member, actions)
 }
 

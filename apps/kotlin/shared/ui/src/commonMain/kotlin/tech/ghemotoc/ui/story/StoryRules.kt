@@ -1,7 +1,7 @@
 /*
  * What the story page decides from the story and the reader's place in it (APPS-HUB-2; Kotlin
  * port of the website's src/features/library/lib/places.ts and the story page's own rules).
- * Who calls it: StoryScreen, AboutStoryScreen and ContentsScreen.
+ * Who calls it: the story page, its Details and Contents.
  * What it calls next: nothing; every function here is plain and tested in StoryRulesTest.
  */
 package tech.ghemotoc.ui.story
@@ -13,9 +13,6 @@ import tech.ghemotoc.core.api.StoryPageChapterAnswer
 import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.home.ContinueTarget
 import tech.ghemotoc.ui.home.continueTarget
-
-/** How many chapters the story page lists; Contents has the rest (board B01). */
-private const val NEWEST_CHAPTERS = 3
 
 /** A chapter says "New" for its first week, as on the website. */
 private val NEW_FOR = 7.days
@@ -47,10 +44,6 @@ val StoryPageAnswer.isClassic: Boolean get() = writer.classicAuthor != null
 /** The chapters readers can open, in reading order. */
 val StoryPageAnswer.publishedChapters: List<StoryPageChapterAnswer>
     get() = chapters.filter { it.status == StoryPageChapterAnswer.Status.PUBLISHED }
-
-/** The last chapters of the story, newest first. */
-val StoryPageAnswer.newestChapters: List<StoryPageChapterAnswer>
-    get() = publishedChapters.takeLast(NEWEST_CHAPTERS).reversed()
 
 /** The words in the published chapters, or null when one of them has no count yet. */
 val StoryPageAnswer.totalWords: Int?

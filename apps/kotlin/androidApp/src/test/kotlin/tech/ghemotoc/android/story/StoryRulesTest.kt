@@ -22,7 +22,7 @@ import tech.ghemotoc.ui.story.firstPublishedYear
 import tech.ghemotoc.ui.story.firstRowFor
 import tech.ghemotoc.ui.story.groupedNumber
 import tech.ghemotoc.ui.story.isNewChapter
-import tech.ghemotoc.ui.story.newestChapters
+import tech.ghemotoc.ui.story.publishedChapters
 import tech.ghemotoc.ui.story.readingStep
 import tech.ghemotoc.ui.story.totalWords
 
@@ -42,14 +42,8 @@ class StoryRulesTest {
     fun `a story with only drafts has nothing to read`() {
         val drafts = story.copy(chapters = story.chapters.map { it.copy(status = Status.DRAFT) })
         assertNull(readingStep(drafts, null))
-        assertEquals(emptyList(), drafts.newestChapters)
+        assertEquals(emptyList(), drafts.publishedChapters)
         assertNull(drafts.totalWords)
-    }
-
-    @Test
-    fun `the page lists the three newest published chapters, newest first`() {
-        val lastIsDraft = story.withChapter(5) { it.copy(status = Status.DRAFT) }
-        assertEquals(listOf("c-4", "c-3", "c-2"), lastIsDraft.newestChapters.map { it.code })
     }
 
     @Test

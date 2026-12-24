@@ -30,11 +30,6 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY/$storySlug"
     }
 
-    /** About this story: the blurb and the facts. @property storySlug the story. */
-    data class StoryAbout(val storySlug: String) : AppRoute {
-        override val key: String get() = "$STORY_ABOUT/$storySlug"
-    }
-
     /** A story's contents: every chapter. @property storySlug the story. */
     data class StoryContents(val storySlug: String) : AppRoute {
         override val key: String get() = "$STORY_CONTENTS/$storySlug"
@@ -128,7 +123,6 @@ sealed interface AppRoute {
 
     companion object {
         private const val STORY = "story"
-        private const val STORY_ABOUT = "story-about"
         private const val STORY_CONTENTS = "story-contents"
         private const val CHAPTER = "chapter"
         private const val WRITER = "writer"
@@ -187,7 +181,6 @@ sealed interface AppRoute {
         /** The routes made of their kind and one part. */
         private fun routeWithOnePart(kind: String, value: String): AppRoute? = when (kind) {
             STORY -> Story(storySlug = value)
-            STORY_ABOUT -> StoryAbout(storySlug = value)
             STORY_CONTENTS -> StoryContents(storySlug = value)
             WRITER -> Writer(handle = value)
             WRITER_SHELVES -> WriterShelves(handle = value)

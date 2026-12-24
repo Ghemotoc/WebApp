@@ -1,6 +1,6 @@
 /*
- * What a search found: stories, writers, a tag's stories, or nothing (APPS-HUB-5; boards A08, X09
- * and X41). The Forums tab joins them once the app has forums.
+ * What a search found: stories, writers, a tag's stories, or nothing (APPS-HUB-5; S1-E16-18b;
+ * boards A08, X09, B26d and X41). The Forums tab joins them once the app has forums.
  * Who calls it: SearchPage.
  * What it calls next: SearchActions; the story and writer pages through them.
  */
@@ -14,25 +14,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.TabsRow
+import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.people.PersonRow
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appSearch__browse
 import tech.ghemotoc.ui.resources.appSearch__checkSpelling
 import tech.ghemotoc.ui.resources.appSearch__searchFor
-import tech.ghemotoc.ui.resources.appSearch__tag
 import tech.ghemotoc.ui.resources.discovery__seeAll__clearFilters
 import tech.ghemotoc.ui.resources.discovery__seeAll__tagEmpty
 import tech.ghemotoc.ui.resources.search__page__heading
@@ -48,36 +43,32 @@ import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.state.SkeletonBlock
-import tech.ghemotoc.ui.stories.SortMenu
-import tech.ghemotoc.ui.stories.StoryListControls
+import tech.ghemotoc.ui.stories.StoryListHead
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.stories.storyFacts
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The results of a search, tab by tab. A tag has stories only, so it has no tabs. */
-internal fun LazyListScope.searchResults(results: SearchResults, actions: SearchActions) {
-    if (results.searched.isTag) {
-        item(key = "tag") { TagHead(results) }
-        item(key = "sort") {
-            PageSection(top = GhemotocSpace.tiny) { results.request?.let { SortMenu(it, actions.changeStories) } }
-        }
-        foundStories(results, actions)
-        return
-    }
-    item(key = "tabs") { ResultTabs(results.tab, actions.openTab) }
+/**
+ * The results of a search, tab by tab. A tag has stories only, so it has no tabs.
+ *
+ * @param onOpenFilter opens the Filter window.
+ */
+internal fun LazyListScope.searchResults(results: SearchResults, actions: SearchActions, onOpenFilter: () -> Unit) {
+    if (!results.searched.isTag) item(key = "tabs") { PageSection { ResultTabs(results.tab, actions.openTab) } }
     when (results.tab) {
         SearchTab.Stories -> {
-            item(key = "filters") {
-                PageSection(top = GhemotocSpace.small) {
-                    results.request?.let { StoryListControls(it, actions.changeStories, results.moods) }
+            // A search without a story has nothing to filter; one that filters left empty has.
+            val hasFilter = results.storyTotal != 0 || results.request?.isFiltered == true
+            if (hasFilter) item(key = "head") {
+                PageSection(top = GhemotocSpace.tiny) {
+                    results.filter(actions)?.let { StoryListHead(it, results.storyTotal, onOpenFilter) }
                 }
             }
             foundStories(results, actions)
+            if (!hasFilter) browseChips(actions)
         }
         SearchTab.Writers -> foundWriters(results, actions)
     }
@@ -86,47 +77,8 @@ internal fun LazyListScope.searchResults(results: SearchResults, actions: Search
 /** Stories | Writers. */
 @Composable
 private fun ResultTabs(open: SearchTab, onOpen: (SearchTab) -> Unit) {
-    PageSection(top = GhemotocSpace.none) {
-        PrimaryTabRow(selectedTabIndex = open.ordinal, containerColor = GhemotocTokens.colors.paper) {
-            SearchTab.entries.forEach { tab ->
-                val name = when (tab) {
-                    SearchTab.Stories -> Res.string.search__tabs__stories
-                    SearchTab.Writers -> Res.string.search__tabs__writers
-                }
-                Tab(
-                    selected = tab == open,
-                    onClick = { onOpen(tab) },
-                    text = { Text(stringResource(name), style = GhemotocText.button) },
-                    // The main button's raspberry is too dark for words on black, so the link colour.
-                    selectedContentColor = GhemotocTokens.colors.link,
-                    unselectedContentColor = GhemotocTokens.colors.meta,
-                )
-            }
-        }
-    }
-}
-
-/** "Tag", its name and how many stories use it. */
-@Composable
-private fun TagHead(results: SearchResults) {
-    PageSection {
-        Column {
-            Text(
-                stringResource(Res.string.appSearch__tag),
-                style = GhemotocText.meta,
-                color = GhemotocTokens.colors.meta,
-            )
-            SectionTitle(results.searched.words)
-            val stories = results.stories
-            if (stories is ScreenState.Ready) {
-                Text(
-                    storyCount(stories.value.total),
-                    style = GhemotocText.meta,
-                    color = GhemotocTokens.colors.meta,
-                )
-            }
-        }
-    }
+    val names = listOf(stringResource(Res.string.search__tabs__stories), stringResource(Res.string.search__tabs__writers))
+    TabsRow(names, open.ordinal, onPick = { onOpen(SearchTab.entries[it]) })
 }
 
 /** The stories, or why there are none. */
@@ -134,8 +86,8 @@ private fun LazyListScope.foundStories(results: SearchResults, actions: SearchAc
     foundItems(results.stories, results.failedTries, "stories", actions.tryStoriesAgain, actions.moreStories, empty = {
         NoStories(results, actions)
     }) { listed ->
-        items(listed.items, key = { it.id }) { story ->
-            PageSection(top = GhemotocSpace.none) { StoryRow(story, storyFacts(story), onOpen = { actions.openStory(story.slug) }) }
+        pageRows(listed.items, key = { it.id }) { story ->
+            StoryRow(story, storyFacts(story), onOpen = { actions.openStory(story.slug) })
         }
     }
 
@@ -146,12 +98,10 @@ private fun LazyListScope.foundWriters(results: SearchResults, actions: SearchAc
             stringResource(Res.string.search__tabs__noneWriters, results.searched.words),
             stringResource(Res.string.appSearch__checkSpelling),
             Modifier.padding(top = GhemotocSpace.section),
-        ) { QuietButton(stringResource(Res.string.appSearch__browse), actions.browse) }
+        )
     }) { listed ->
-        items(listed.items, key = { "writer-${it.handle}" }) { writer ->
-            PageSection(top = GhemotocSpace.none) {
-                PersonRow(writer.shownName, writer.handle, writerFacts(writer), onOpen = { actions.openWriter(writer.handle) })
-            }
+        pageRows(listed.items, key = { "writer-${it.handle}" }) { writer ->
+            PersonRow(writer.shownName, writer.handle, writerFacts(writer), onOpen = { actions.openWriter(writer.handle) })
         }
     }
 
@@ -188,7 +138,7 @@ private fun <Item> LazyListScope.foundItems(
     }
 }
 
-/** Nothing found: the words it may have meant, the filters to take off, or Browse. */
+/** Nothing found: the words it may have meant, or the filters to take off. */
 @Composable
 private fun NoStories(results: SearchResults, actions: SearchActions) {
     val words = results.searched.words
@@ -209,12 +159,11 @@ private fun NoStories(results: SearchResults, actions: SearchActions) {
         Modifier.padding(top = GhemotocSpace.section),
     ) {
         if (results.suggestion != null) {
-            MainButton(
+            QuietButton(
                 stringResource(Res.string.appSearch__searchFor, results.suggestion),
                 onClick = { actions.searchFor(results.suggestion) },
             )
         }
-        QuietButton(stringResource(Res.string.appSearch__browse), actions.browse)
     }
 }
 

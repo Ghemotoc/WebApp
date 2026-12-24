@@ -1,12 +1,11 @@
 /*
  * The words the story screens write for the database's values (APPS-HUB-2).
- * Who calls it: StoryScreen, AboutStoryScreen, ContentsScreen and StoryGate.
+ * Who calls it: the story page, its Details, Contents and StoryGate.
  * What it calls next: the website's own texts, plus src/locales appStory.json.
  */
 package tech.ghemotoc.ui.story
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.intl.Locale
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.StringResource
@@ -24,10 +23,10 @@ import tech.ghemotoc.ui.home.interfaceLanguageFor
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__chapterKinds__numbered_poem
 import tech.ghemotoc.ui.resources.discovery__card__chapters
+import tech.ghemotoc.ui.resources.library__button__readAgain
 import tech.ghemotoc.ui.resources.library__continueChapter
 import tech.ghemotoc.ui.resources.library__continueChapterNamed
 import tech.ghemotoc.ui.resources.library__continueChapter_poem
-import tech.ghemotoc.ui.resources.library__button__readAgain
 import tech.ghemotoc.ui.resources.library__shelves__finished
 import tech.ghemotoc.ui.resources.library__shelves__mine__completed
 import tech.ghemotoc.ui.resources.library__shelves__mine__ongoing
@@ -59,7 +58,6 @@ import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.stories.chapterNameInSentence
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
-import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** "en" or "ro", for the values the database sends in both. */
 @Composable
@@ -123,26 +121,12 @@ internal fun shelfName(shelf: LibraryShelf): StringResource = when (shelf) {
 /** A mood's name in the app's language. */
 internal fun StoryMoodAnswer.nameIn(language: String): String = if (language == "ro") nameRo else nameEn
 
-/** The line icon of each mood; a mood newer than this version shows its name alone. */
-private val moodIcons: Map<String, ImageVector> by lazy {
-    mapOf(
-        "feel_good" to GhemotocIcons.MoodFeelGood,
-        "sad" to GhemotocIcons.MoodSad,
-        "scary" to GhemotocIcons.MoodScary,
-        "raw" to GhemotocIcons.MoodRaw,
-        "twisty" to GhemotocIcons.MoodTwisty,
-        "dark" to GhemotocIcons.MoodDark,
-        "hopeful" to GhemotocIcons.MoodHopeful,
-        "cosy" to GhemotocIcons.MoodCosy,
-        "funny" to GhemotocIcons.MoodFunny,
-        "romantic" to GhemotocIcons.MoodRomantic,
-        "tense" to GhemotocIcons.MoodTense,
-        "nostalgic" to GhemotocIcons.MoodNostalgic,
-    )
+/** The moods' names in the app's language, in the writer's order. */
+@Composable
+internal fun moodNames(story: StoryPageAnswer): List<String> {
+    val language = interfaceLanguage()
+    return story.moods.map { it.nameIn(language) }
 }
-
-/** The icon of [moodSlug], or null when there is none. */
-internal fun moodIcon(moodSlug: String): ImageVector? = moodIcons[moodSlug]
 
 /** "15 chapters" or "15 poems", or null before the first one. */
 @Composable

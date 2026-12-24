@@ -1,11 +1,10 @@
 {
   "text": "Text",
   "textButton": "Textstorlek, sida och typsnitt",
-  "chapterDone": "Kapitlet är läst",
-  "poemDone": "Dikten är läst",
-  "storyDone": "Berättelsen är läst",
   "theEnd": "Slut",
-  "contents": "Innehåll",
-  "about": "Om berättelsen",
-  "newerApp": "Sidan har detaljer som den här versionen av appen inte kan visa. Uppdatera appen för att läsa den."
+  "newerApp": "Sidan har detaljer som den här versionen av appen inte kan visa. Uppdatera appen för att läsa den.",
+  "endOfChapter": "Slut på kapitel {{number}}",
+  "font": "Typsnitt",
+  "joinToRead": "Gå med gratis för att läsa vidare",
+  "readItIn": "Läs på {{language}}"
 }

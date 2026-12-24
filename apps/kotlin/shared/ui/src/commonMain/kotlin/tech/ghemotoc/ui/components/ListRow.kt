@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +46,10 @@ class RowEnd(val text: String, val spoken: String = text)
 
 /** False for the last row of a list, which has no line under it (Sasha's rules, 23 Dec 2026). */
 internal val LocalHasLineUnder = compositionLocalOf { true }
+
+/** The last row of a short group that isn't drawn with pageRows: no line under it. */
+@Composable
+internal fun LastRow(row: @Composable () -> Unit) = CompositionLocalProvider(LocalHasLineUnder provides false, content = row)
 
 /**
  * How the words of a row look.
@@ -111,13 +116,7 @@ private fun RowWords(title: String, line: String?, look: RowLook, isLarge: Boole
         overflow = TextOverflow.Ellipsis,
     )
     if (line.isNullOrBlank()) return
-    Text(
-        line,
-        style = look.line,
-        color = GhemotocTokens.colors.meta,
-        maxLines = look.linesUnder,
-        overflow = TextOverflow.Ellipsis,
-    )
+    FactsText(line, style = look.line, color = GhemotocTokens.colors.meta, maxLines = look.linesUnder)
 }
 
 /** The fact; a screen reader hears its full words. */

@@ -77,7 +77,7 @@ private fun CardWords(title: String, facts: String, languageCode: String?, isLar
             maxLines = if (isLarge) Int.MAX_VALUE else TITLE_LINES,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(facts, style = GhemotocText.meta, color = color)
+        FactsText(facts, style = GhemotocText.meta, color = color)
     }
 }
 

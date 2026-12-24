@@ -1,11 +1,17 @@
 {
-  "placeholder": "Storie, autori, tag",
+  "placeholder": "Storie, autori, #tag",
   "recent": "Recenti",
   "browse": "Sfoglia",
-  "tag": "Tag",
   "checkSpelling": "Controlla come hai scritto, o prova con un autore o un #tag.",
   "searchFor": "Cerca “{{term}}”",
-  "kinds": "Tipi di testo",
-  "classicsNote": "Da leggere gratis. Opere di pubblico dominio, ognuna con la sua fonte.",
-  "everyClassic": "Tutti i classici"
+  "todaysPicks": "Le scelte di oggi",
+  "filter": "Filtri",
+  "showStories_one": "Mostra {{count}} storia",
+  "showStories_many": "Mostra {{count}} di storie",
+  "showStories_other": "Mostra {{count}} storie",
+  "any": "Qualsiasi",
+  "recentlyAdded": "Aggiunte di recente",
+  "storiesBy": "Storie di {{name}}",
+  "read": "Leggi",
+  "readStory": "Leggi {{title}}"
 }

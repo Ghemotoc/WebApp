@@ -9,7 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,13 +41,11 @@ import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appReader__about
-import tech.ghemotoc.ui.resources.appReader__contents
 import tech.ghemotoc.ui.resources.appReader__textButton
+import tech.ghemotoc.ui.resources.editions__readInList
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocFixed
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -57,8 +55,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 class ReaderActions(
     val openChapter: (String) -> Unit,
     val openText: () -> Unit,
-    val openContents: () -> Unit,
-    val openAbout: () -> Unit,
+    val openLanguages: () -> Unit,
     val openStory: () -> Unit,
     val share: () -> Unit,
     val report: () -> Unit,
@@ -71,7 +68,7 @@ private const val TEXT_SIGN = "Aa"
 /** Back, the chapter's name, the text settings and the menu. */
 @Composable
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions) {
-    ScreenTopBar(titleOf(chapter), chapter.story.title, chapter.story.languageCode, pageColour) {
+    ScreenTopBar(titleOf(chapter), titleLanguage = chapter.story.languageCode, background = pageColour) {
         val spokenName = stringResource(Res.string.appReader__textButton)
         IconButtonBox(actions.openText, Modifier.semantics { contentDescription = spokenName }) {
             Text(
@@ -85,7 +82,7 @@ internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: Reade
     }
 }
 
-/** Contents, About this story, Share and Report. */
+/** Read in, Share and Report. The list of chapters is on the story's page. */
 @Composable
 private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
     var isOpen by remember { mutableStateOf(false) }
@@ -93,49 +90,53 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
-            MenuLine(stringResource(Res.string.appReader__contents), GhemotocIcons.List, close, onPick = actions.openContents)
-            MenuLine(stringResource(Res.string.appReader__about), GhemotocIcons.Info, close, onPick = actions.openAbout)
-            MenuLine(stringResource(Res.string.sharing__button__button), GhemotocIcons.Share, close, onPick = actions.share)
+            if (chapter.readableEditions.size > 1) {
+                MenuLine(stringResource(Res.string.editions__readInList), close, onPick = actions.openLanguages)
+            }
+            MenuLine(stringResource(Res.string.sharing__button__button), close, onPick = actions.share)
             // Writers can't report their own chapter.
             if (chapter.isOwner != true) {
-                MenuLine(stringResource(Res.string.reading__storyPage__reportShort), GhemotocIcons.Flag, close, onPick = actions.report)
+                MenuLine(stringResource(Res.string.reading__storyPage__reportShort), close, onPick = actions.report)
             }
         }
     }
 }
 
 /**
- * The line that fills as the reader goes, with the minutes left beside it.
+ * The line that fills as the reader goes, with the minutes left under it.
+ *
+ * Once the text is read, and under a first part, only the strip behind the phone's own bar stays:
+ * there is nothing left to count.
  *
  * @param isWhole false while the bars are hidden: only a thin line at the edge stays (board X11).
  */
 @Composable
 internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color, isWhole: Boolean, modifier: Modifier = Modifier) {
-    // Empty over a first part: the end of what a visitor can read is not the end of the chapter.
-    val shownPercent = if (chapter.isFirstPartOnly) 0 else percent
+    val words = progressWords(chapter, percent)
     Box(modifier.fillMaxWidth().background(pageColour).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
+        if (words == null) return@Box
         if (isWhole) {
-            Row(
+            Column(
                 Modifier.fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                     .heightIn(min = GhemotocSize.progressBar).padding(horizontal = GhemotocSpace.section, vertical = GhemotocSpace.small),
-                horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                ProgressLine(shownPercent, Modifier.weight(1f).clip(RoundedCornerShape(GhemotocFixed.cornerProgress)))
-                Text(progressWords(chapter, percent), style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+                ProgressLine(percent, Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocFixed.cornerProgress)))
+                Text(words, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
             }
         } else {
-            ProgressLine(shownPercent, Modifier.fillMaxWidth())
+            ProgressLine(percent, Modifier.fillMaxWidth())
         }
     }
 }
 
-/** The line, filled as far as the reader has come. */
+/** The line, filled as far as the reader has come, in the main button's raspberry by day and at night. */
 @Composable
 private fun ProgressLine(percent: Int, modifier: Modifier) {
     val colors = GhemotocTokens.colors
     Box(modifier.height(GhemotocFixed.progressLine).background(colors.border)) {
-        Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(GhemotocFixed.progressLine).background(colors.progressFrom))
+        Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(GhemotocFixed.progressLine).background(colors.plumFrom))
     }
 }

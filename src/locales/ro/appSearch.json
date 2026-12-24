@@ -1,11 +1,17 @@
 {
-  "placeholder": "Povești, scriitori, etichete",
+  "placeholder": "Povești, scriitori, #etichete",
   "recent": "Recente",
   "browse": "Răsfoiește",
-  "tag": "Etichetă",
   "checkSpelling": "Verifică ortografia sau încearcă un scriitor ori o #etichetă.",
   "searchFor": "Caută „{{term}}”",
-  "kinds": "Feluri de scrieri",
-  "classicsNote": "Gratuite. Opere din domeniul public, fiecare cu sursa indicată.",
-  "everyClassic": "Toate operele clasice"
+  "todaysPicks": "Alegerile de azi",
+  "filter": "Filtre",
+  "showStories_one": "Arată {{count}} poveste",
+  "showStories_few": "Arată {{count}} povești",
+  "showStories_other": "Arată {{count}} de povești",
+  "any": "Oricare",
+  "recentlyAdded": "Adăugate recent",
+  "storiesBy": "Povești de {{name}}",
+  "read": "Citește",
+  "readStory": "Citește {{title}}"
 }

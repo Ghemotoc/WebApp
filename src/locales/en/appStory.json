@@ -1,12 +1,16 @@
 {
   "back": "Back",
   "moreOptions": "More options",
-  "newestChapters": "Chapters",
-  "newestPoems": "Poems",
   "onShelf": "In library: {{shelf}}",
   "removeFromLibrary": "Remove from library",
   "moods": "Moods",
   "status": "Status",
   "length": "Length",
-  "category": "Category"
+  "category": "Category",
+  "story": "Story",
+  "details": "Details",
+  "addToShelf": "Add to shelf",
+  "reportStory": "Report story",
+  "gone": "It was removed or made private, or the link is wrong.",
+  "onlyIn": "Chapter {{number}} is only in {{language}}"
 }

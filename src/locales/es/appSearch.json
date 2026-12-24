@@ -1,11 +1,17 @@
 {
-  "placeholder": "Historias, autores, etiquetas",
+  "placeholder": "Historias, autores, #etiquetas",
   "recent": "Recientes",
   "browse": "Explorar",
-  "tag": "Etiqueta",
   "checkSpelling": "Revisa la ortografía, o prueba con un autor o una #etiqueta.",
   "searchFor": "Buscar “{{term}}”",
-  "kinds": "Tipos de textos",
-  "classicsNote": "Gratis para leer. Obras de dominio público, con la fuente indicada en cada una.",
-  "everyClassic": "Todos los clásicos"
+  "todaysPicks": "La selección de hoy",
+  "filter": "Filtros",
+  "showStories_one": "Ver {{count}} historia",
+  "showStories_many": "Ver {{count}} de historias",
+  "showStories_other": "Ver {{count}} historias",
+  "any": "Cualquiera",
+  "recentlyAdded": "Agregadas hace poco",
+  "storiesBy": "Historias de {{name}}",
+  "read": "Leer",
+  "readStory": "Leer {{title}}"
 }

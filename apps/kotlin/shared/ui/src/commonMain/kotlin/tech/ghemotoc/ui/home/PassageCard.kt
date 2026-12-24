@@ -7,13 +7,13 @@
 package tech.ghemotoc.ui.home
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.classCompetitions__winner__readChapter
@@ -48,7 +48,7 @@ internal fun PassageCard(passage: PassageAnswer, onRead: (storySlug: String, cha
     val colors = GhemotocTokens.colors
     ContentCard(color = colors.cardSky) {
         PassageText(passage.passage, colors.onCard)
-        Text(
+        FactsText(
             metaLine(passage.storyTitle, passage.author, passage.chapterTitle),
             style = GhemotocText.meta,
             color = colors.onCard,

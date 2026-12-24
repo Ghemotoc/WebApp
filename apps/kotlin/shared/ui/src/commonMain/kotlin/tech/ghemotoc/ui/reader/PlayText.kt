@@ -17,14 +17,12 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.em
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** A name's size beside the line's words, and the space between its capitals. */
-private const val NAME_SIZE = 0.7f
-private const val NAME_SPACING = 0.08
+/** A name's size beside the line's words. */
+private const val NAME_SIZE = 0.78f
 
 /** The level of an act; a scene is one below. */
 private const val ACT_LEVEL = 2
@@ -39,10 +37,7 @@ fun PlayPartView(part: PlayPart, chapter: ChapterAnswer, look: TextLook) {
             part.runs,
             look,
             Modifier.fillMaxWidth(),
-            style = look.body.copy(
-                color = GhemotocTokens.colors.meta,
-                textAlign = if (part.isSetting) TextAlign.Center else TextAlign.Start,
-            ),
+            style = look.body.copy(color = GhemotocTokens.colors.meta),
         )
         is PlayPart.Other -> when (val other = part.part) {
             is ChapterPart.Heading -> ActHeading(other, look)
@@ -58,12 +53,10 @@ private fun SpeechView(speech: PlayPart.Speech, look: TextLook) {
         Modifier.fillMaxWidth().semantics(mergeDescendants = true) { },
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
-        // Capitals are drawn here, so the writer's own spelling of the name stays as it is.
         Text(
-            speech.name.uppercase(),
+            speech.name,
             style = look.scaled(NAME_SIZE, FontWeight.SemiBold).copy(
                 fontFamily = GhemotocTokens.fonts.body,
-                letterSpacing = NAME_SPACING.em,
                 color = GhemotocTokens.colors.heading,
             ),
         )

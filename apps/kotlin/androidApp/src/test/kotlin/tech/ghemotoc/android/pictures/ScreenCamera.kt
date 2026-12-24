@@ -47,6 +47,10 @@ private const val PICTURES_FOLDER = "build/screen-pictures"
 
 /** How often and how long the screen gets to load, move and settle. */
 private const val STEPS = 25
+
+/** How often, and how many milliseconds apart, a control that isn't there yet is looked for. */
+private const val TRIES = 40
+private const val PAUSE_MILLIS = 50L
 private val STEP: Duration = Duration.ofMillis(100)
 
 /** How long one picture of a moving screen lasts, as on a phone. */
@@ -143,13 +147,28 @@ private fun typeAndSend(screen: View, words: String) {
 
 /** Presses the control called [words], in the window on top when it is there twice. */
 private fun tapOn(words: String) {
-    val controls = WindowInspector.getGlobalWindowViews().flatMap { window ->
-        everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
+    // A busy computer can still be reading the page, so the control gets a few moments to appear.
+    var triesLeft = TRIES
+    while (controlCalled(words) == null && triesLeft > 0) {
+        Thread.sleep(PAUSE_MILLIS)
+        letItSettle()
+        triesLeft -= 1
     }
-    val control = checkNotNull(controls.lastOrNull { nameOf(it) == words }) {
-        "No control called \"$words\"; there are: ${controls.map(::nameOf)}"
+    val control = checkNotNull(controlCalled(words)) {
+        "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
     }
     control.config[SemanticsActions.OnClick].action?.invoke()
+}
+
+/** The control called [words], or null while there is none; words that end in "…" are the start of a longer text. */
+private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().lastOrNull { control ->
+    val names = listOf(nameOf(control), firstWordsOf(control))
+    if (words.endsWith("…")) names.any { it?.startsWith(words.dropLast(1)) == true } else words in names
+}
+
+/** Everything that can be pressed, the window on top last. */
+private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().flatMap { window ->
+    everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
 }
 
 /** What a control is called: its spoken name, or else the first words in it. */
@@ -158,6 +177,10 @@ private fun nameOf(node: SemanticsNode): String? =
         part.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
             ?: part.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
     }
+
+/** The first words drawn in a control: the name of a row that also says a fact at its end. */
+private fun firstWordsOf(node: SemanticsNode): String? =
+    everythingIn(node).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
 
 /** The view Compose draws the app in. */
 private fun composeRoot(view: View): RootForTest =

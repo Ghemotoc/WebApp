@@ -1,12 +1,16 @@
 {
   "back": "Înapoi",
   "moreOptions": "Mai multe opțiuni",
-  "newestChapters": "Capitole",
-  "newestPoems": "Poezii",
   "onShelf": "În bibliotecă: {{shelf}}",
   "removeFromLibrary": "Scoate din bibliotecă",
   "moods": "Stări",
   "status": "Stadiu",
   "length": "Lungime",
-  "category": "Categorie"
+  "category": "Categorie",
+  "story": "Poveste",
+  "details": "Detalii",
+  "addToShelf": "Adaugă pe un raft",
+  "reportStory": "Raportează povestea",
+  "gone": "A fost ștearsă sau făcută privată ori linkul e greșit.",
+  "onlyIn": "Capitolul {{number}} există doar în {{language}}"
 }

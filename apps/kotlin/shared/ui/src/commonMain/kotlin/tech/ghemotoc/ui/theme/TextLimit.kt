@@ -19,6 +19,12 @@ import androidx.compose.ui.unit.Density
 /** The most interface text grows, in times its normal size. */
 const val LARGEST_INTERFACE_TEXT_SCALE = 2f
 
+/** The name in a page's top bar grows from 17 to 22, so that a long one isn't cut so early (Sasha, 23 Dec 2026). */
+const val LARGEST_BAR_TITLE_SCALE = 22f / 17f
+
+/** The words under the tabs grow from 12 to 16 (Sasha, 23 Dec 2026). */
+const val LARGEST_TAB_NAME_SCALE = 16f / 12f
+
 /** The phone's own text scale, before the limit; null outside GhemotocTheme. */
 private val LocalPhoneTextScale: ProvidableCompositionLocal<Float?> = compositionLocalOf { null }
 
@@ -29,13 +35,16 @@ fun phoneTextScale(): Float = LocalPhoneTextScale.current ?: LocalDensity.curren
 /**
  * Stops the text inside [content] at the limit. A theme inside a theme, such as the reader's own
  * paper, keeps the phone's scale that the outer one read.
+ *
+ * @param largest the most the text grows, in times its normal size; less than usual only in a bar,
+ *   which has one line for its words.
  */
 @Composable
-internal fun WithTextLimit(content: @Composable () -> Unit) {
+fun WithTextLimit(largest: Float = LARGEST_INTERFACE_TEXT_SCALE, content: @Composable () -> Unit) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalPhoneTextScale provides phoneTextScale(),
-        LocalDensity provides withTextLimit(density),
+        LocalDensity provides withTextLimit(density, largest),
         content = content,
     )
 }
@@ -44,5 +53,17 @@ internal fun WithTextLimit(content: @Composable () -> Unit) {
  * [density] with its text scale at the limit or under it. Up to the limit it stays the phone's own,
  * because Android lets small text grow more than large text and a new one would lose that.
  */
-fun withTextLimit(density: Density): Density =
-    if (density.fontScale <= LARGEST_INTERFACE_TEXT_SCALE) density else Density(density.density, LARGEST_INTERFACE_TEXT_SCALE)
+fun withTextLimit(density: Density, largest: Float = LARGEST_INTERFACE_TEXT_SCALE): Density =
+    if (density.fontScale <= largest) density else Density(density.density, largest)
+
+/**
+ * The one size for words that stand beside each other, such as the names of the tabs: when one
+ * doesn't fit, all of them get smaller together.
+ *
+ * @param size the size they would like, in pixels.
+ * @param widest how wide the longest one is at that size.
+ * @param room how wide it may be.
+ * @param smallest the size they never go under.
+ */
+fun sharedTextSize(size: Float, widest: Float, room: Float, smallest: Float): Float =
+    if (widest <= room) size else (size * room / widest).coerceAtLeast(smallest)

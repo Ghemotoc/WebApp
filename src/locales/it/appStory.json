@@ -1,12 +1,16 @@
 {
   "back": "Indietro",
   "moreOptions": "Altre opzioni",
-  "newestChapters": "Capitoli",
-  "newestPoems": "Poesie",
   "onShelf": "In biblioteca: {{shelf}}",
   "removeFromLibrary": "Togli dalla biblioteca",
   "moods": "Atmosfere",
   "status": "Stato",
   "length": "Lunghezza",
-  "category": "Categoria"
+  "category": "Categoria",
+  "story": "Storia",
+  "details": "Dettagli",
+  "addToShelf": "Aggiungi a una libreria",
+  "reportStory": "Segnala la storia",
+  "gone": "È stata tolta o resa privata, oppure il link è sbagliato.",
+  "onlyIn": "Il capitolo {{number}} è solo in {{language}}"
 }

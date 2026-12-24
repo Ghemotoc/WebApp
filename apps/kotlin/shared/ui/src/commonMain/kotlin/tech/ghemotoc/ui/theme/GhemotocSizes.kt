@@ -45,10 +45,6 @@ object GhemotocText {
     val titleStrip: TextStyle
         @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
 
-    /** The name on a colored tile, such as Poetry in Browse. */
-    val titleTile: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 16, 20, 600, 0.0, false), smallTablet = GhemotocTypeScale.cardTitle, tablet = GhemotocTypeScale.cardTitle).toTextStyle()
-
     /** The heading inside a box, such as the safety contacts. */
     val titleBox: TextStyle
         @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false), smallTablet = GhemotocTypeScale.cardTitle, tablet = GhemotocTypeScale.cardTitle).toTextStyle()
@@ -108,6 +104,10 @@ object GhemotocText {
     /** The number on the Inbox button. */
     val badge: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 12, 16, 400, 0.0, false).toTextStyle()
+
+    /** The words under the tabs. */
+    val tabName: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 12, 16, 600, 0.0, false).toTextStyle()
 
     /** The number beside a line of a poem. */
     val lineNumber: TextStyle
@@ -191,10 +191,6 @@ object GhemotocSpace {
     /** Between a card's or a box's edge and what it holds. */
     val cardInside: Dp
         @Composable get() = 16.dp
-
-    /** The same in a dialog. */
-    val dialogInside: Dp
-        @Composable get() = 24.dp
 
     /** Around the page's panel beside the side menu. */
     val panel: Dp
@@ -287,10 +283,6 @@ object GhemotocSize {
     val fieldTall: Dp
         @Composable get() = 56.dp
 
-    /** One choice of paper or font in the text sheet. */
-    val choice: Dp
-        @Composable get() = 56.dp
-
     /** The least height of a row with two lines. */
     val row: Dp
         @Composable get() = forWindow(phone = 56.dp, smallTablet = 72.dp, tablet = 72.dp)
@@ -318,10 +310,6 @@ object GhemotocSize {
     /** The Continue reading strip. */
     val continueStrip: Dp
         @Composable get() = 60.dp
-
-    /** A colored tile in Browse. */
-    val tile: Dp
-        @Composable get() = 72.dp
 
     /** The width of the cover on a story's page. */
     val coverStory: Dp
@@ -358,10 +346,6 @@ object GhemotocSize {
     /** An icon that is a button, and the arrow at the end of a row. */
     val iconLarge: Dp
         @Composable get() = 24.dp
-
-    /** The shield over a gate's question. */
-    val iconHero: Dp
-        @Composable get() = 32.dp
 
     /** The least size of the badge on the Inbox button. */
     val badge: Dp

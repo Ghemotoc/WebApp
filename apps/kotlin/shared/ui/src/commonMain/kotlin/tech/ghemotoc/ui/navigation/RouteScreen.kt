@@ -25,7 +25,6 @@ import tech.ghemotoc.ui.settings.SettingsPartScreen
 import tech.ghemotoc.ui.settings.SettingsScreen
 import tech.ghemotoc.ui.signin.SignInPage
 import tech.ghemotoc.ui.signin.SignInScreen
-import tech.ghemotoc.ui.story.AboutStoryScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
 import tech.ghemotoc.ui.writer.WriterScreen
@@ -57,7 +56,6 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
     // Each branch is the entry point an area builder replaces with its screen.
     when (route) {
         is AppRoute.Story -> StoryScreen(route.storySlug, modifier)
-        is AppRoute.StoryAbout -> AboutStoryScreen(route.storySlug, modifier)
         is AppRoute.StoryContents -> ContentsScreen(route.storySlug, modifier)
         is AppRoute.Chapter -> ReaderScreen(route.storySlug, route.chapterCode, modifier)
         is AppRoute.Writer -> WriterScreen(route.handle, modifier)

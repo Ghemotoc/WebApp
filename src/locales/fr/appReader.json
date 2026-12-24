@@ -1,11 +1,10 @@
 {
   "text": "Texte",
   "textButton": "Taille du texte, page et police",
-  "chapterDone": "Chapitre lu",
-  "poemDone": "Poème lu",
-  "storyDone": "Histoire lue",
   "theEnd": "Fin",
-  "contents": "Sommaire",
-  "about": "À propos de cette histoire",
-  "newerApp": "Cette page contient des éléments que cette version de l’appli ne peut pas afficher. Mets l’appli à jour pour la lire."
+  "newerApp": "Cette page contient des éléments que cette version de l’appli ne peut pas afficher. Mets l’appli à jour pour la lire.",
+  "endOfChapter": "Fin du chapitre {{number}}",
+  "font": "Police",
+  "joinToRead": "Inscris-toi gratuitement pour lire la suite",
+  "readItIn": "Lire en {{language}}"
 }

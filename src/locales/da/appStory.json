@@ -1,12 +1,16 @@
 {
   "back": "Tilbage",
   "moreOptions": "Flere valg",
-  "newestChapters": "Kapitler",
-  "newestPoems": "Digte",
   "onShelf": "I biblioteket: {{shelf}}",
   "removeFromLibrary": "Fjern fra biblioteket",
   "moods": "Stemninger",
   "status": "Status",
   "length": "Længde",
-  "category": "Kategori"
+  "category": "Kategori",
+  "story": "Fortælling",
+  "details": "Oplysninger",
+  "addToShelf": "Føj til en hylde",
+  "reportStory": "Rapportér fortællingen",
+  "gone": "Den er fjernet eller gjort privat, eller også er linket forkert.",
+  "onlyIn": "Kapitel {{number}} findes kun på {{language}}"
 }

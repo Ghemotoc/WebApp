@@ -1,11 +1,10 @@
 {
   "text": "Testo",
   "textButton": "Dimensione del testo, pagina e carattere",
-  "chapterDone": "Capitolo finito",
-  "poemDone": "Poesia finita",
-  "storyDone": "Storia finita",
   "theEnd": "Fine",
-  "contents": "Indice",
-  "about": "Informazioni sulla storia",
-  "newerApp": "Questa pagina ha dettagli che questa versione dell’app non può mostrare. Aggiorna l’app per leggerla."
+  "newerApp": "Questa pagina ha dettagli che questa versione dell’app non può mostrare. Aggiorna l’app per leggerla.",
+  "endOfChapter": "Fine del capitolo {{number}}",
+  "font": "Carattere",
+  "joinToRead": "Iscriviti gratis per continuare a leggere",
+  "readItIn": "Leggi in {{language}}"
 }

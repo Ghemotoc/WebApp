@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,11 +27,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.pluralStringResource
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.profile.PersonCircle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__band__followers
 import tech.ghemotoc.ui.resources.people__band__stories
+import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.groupedNumber
 import tech.ghemotoc.ui.story.interfaceLanguage
@@ -75,7 +76,7 @@ internal fun WriterHead(content: WriterContent) {
 /** One centred line of the band. */
 @Composable
 private fun HeadLine(text: String, style: TextStyle, modifier: Modifier = Modifier) {
-    Text(
+    FactsText(
         text,
         modifier = modifier.widthIn(max = GhemotocSize.widestText),
         style = style,
@@ -100,8 +101,8 @@ private fun writerNumbers(content: WriterContent): String {
     val storyWords = pluralStringResource(Res.plurals.people__band__stories, stories, groupedNumber(stories, language))
     return metaLine(
         username,
-        storyWords.takeUnless { profile.iBlocked },
-        pluralStringResource(Res.plurals.people__band__followers, followers, groupedNumber(followers, language)),
+        storyWords.keptTogether().takeUnless { profile.iBlocked },
+        pluralStringResource(Res.plurals.people__band__followers, followers, groupedNumber(followers, language)).keptTogether(),
     )
 }
 

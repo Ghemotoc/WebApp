@@ -17,8 +17,8 @@ import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.MissingTranslationAnswer
 import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
@@ -26,68 +26,47 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.editions__missing__body
-import tech.ghemotoc.ui.resources.editions__missing__bodyNamed
-import tech.ghemotoc.ui.resources.editions__missing__readOriginal
-import tech.ghemotoc.ui.resources.editions__missing__readOriginalNamed
+import tech.ghemotoc.ui.resources.appReader__readItIn
+import tech.ghemotoc.ui.resources.appStory__onlyIn
 import tech.ghemotoc.ui.resources.editions__missing__title
-import tech.ghemotoc.ui.resources.reading__reader__previousChapter
+import tech.ghemotoc.ui.resources.reading__reader__backToStory
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
-import tech.ghemotoc.ui.stories.chapterNameInSentence
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
-/** Says so, and opens the original. */
+/**
+ * Says which language has it, and opens it there.
+ *
+ * @param onOpenOriginal opens the chapter in its own language, in place of this page.
+ */
 @Composable
-internal fun MissingTranslationPage(answer: MissingTranslationAnswer, pageColour: Color, onOpenChapter: (String) -> Unit) {
+internal fun MissingTranslationPage(answer: MissingTranslationAnswer, pageColour: Color, onOpenOriginal: () -> Unit) {
     val navigator = LocalAppNavigator.current
-    val original = answer.original
-    val language = languageName(answer.story.languageCode, interfaceLanguage())
+    val original = languageName(answer.original.languageCode, interfaceLanguage())
     Column {
-        ScreenTopBar(answer.story.title, background = pageColour)
+        ScreenTopBar(answer.story.title, titleLanguage = answer.story.languageCode, background = pageColour)
         StartPage {
-            StartMessage(
-                stringResource(Res.string.editions__missing__title, language),
-                missingBody(answer, language),
-                isWholePage = true,
-            ) {
+            StartMessage(missingWords(answer, original), isWholePage = true) {
                 ButtonGroup {
-                    MainButton(
-                        readOriginalWords(answer),
-                        onClick = { navigator.open(AppRoute.Chapter(original.slug, original.code)) },
+                    MainButton(stringResource(Res.string.appReader__readItIn, original), onOpenOriginal)
+                    QuietButton(
+                        stringResource(Res.string.reading__reader__backToStory),
+                        onClick = { navigator.open(AppRoute.Story(answer.story.slug)) },
                     )
-                }
-                answer.previousCode?.let { code ->
-                    LinkButton(stringResource(Res.string.reading__reader__previousChapter), onClick = { onOpenChapter(code) })
                 }
             }
         }
     }
 }
 
-/** "Read chapter 5 in the original Romanian, then come back to English." */
+/** "Chapter 15 is only in English", or for a prologue that this language doesn't have it yet. */
 @Composable
-private fun missingBody(answer: MissingTranslationAnswer, language: String): String {
-    val original = languageName(answer.original.languageCode, interfaceLanguage())
+private fun missingWords(answer: MissingTranslationAnswer, original: String): String {
     val kind = answer.kind ?: NUMBERED_CHAPTER
-    if (kind != NUMBERED_CHAPTER) {
-        val name = stringResource(chapterNameInSentence(kind))
-        return stringResource(Res.string.editions__missing__bodyNamed, name, original, language)
-    }
-    return stringResource(Res.string.editions__missing__body, answer.kindNumber ?: answer.number, original, language)
-}
-
-/** "Read chapter 5 in Romanian". */
-@Composable
-private fun readOriginalWords(answer: MissingTranslationAnswer): String {
-    val original = languageName(answer.original.languageCode, interfaceLanguage())
-    val kind = answer.kind ?: NUMBERED_CHAPTER
-    if (kind != NUMBERED_CHAPTER) {
-        return stringResource(Res.string.editions__missing__readOriginalNamed, stringResource(chapterNameInSentence(kind)), original)
-    }
-    return stringResource(Res.string.editions__missing__readOriginal, answer.kindNumber ?: answer.number, original)
+    if (kind == NUMBERED_CHAPTER) return stringResource(Res.string.appStory__onlyIn, answer.kindNumber ?: answer.number, original)
+    return stringResource(Res.string.editions__missing__title, languageName(answer.story.languageCode, interfaceLanguage()))
 }
 
 /** How wide each grey line is: a title, then a paragraph with a short last line. */

@@ -13,10 +13,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,12 +26,19 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -55,6 +64,9 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param onClose it was closed; the screen stops drawing it.
  * @param onBack one step back inside the window, or null when it has one step.
  * @param buttons its buttons, the main one first; null when picking something closes it.
+ * @param mustAnswer true for a question in front of a page that is closed: there is no cross and a
+ *   tap outside does nothing. Swiping it down and Back still call [onClose], which leaves the page.
+ * @param darkensPage false when the reader looks at the page while choosing, as in the text window.
  * @param contentKey the step on screen, so that the next one starts at its top.
  * @param content what it holds; it scrolls when it is taller than the screen.
  */
@@ -65,24 +77,66 @@ fun WindowPage(
     onClose: () -> Unit,
     onBack: (() -> Unit)? = null,
     buttons: (@Composable () -> Unit)? = null,
+    mustAnswer: Boolean = false,
+    darkensPage: Boolean = true,
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // Only Android's screens draw their own Back button, so that tells the two phones apart.
-    val isAndroid = LocalDrawsBackButton.current
     ModalBottomSheet(
         onDismissRequest = onClose,
         // Open or closed, never half: the button must stay above the keyboard.
         sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
-        shape = if (isAndroid) BottomSheetDefaults.ExpandedShape else IphoneShape,
-        containerColor = GhemotocTokens.colors.surfaceDialog,
-        // Apple's windows have no handle.
-        dragHandle = if (isAndroid) ({ Handle() }) else null,
+        // WindowBox draws the window: Material's own sheet can't cast a shadow.
+        shape = RectangleShape,
+        containerColor = Color.Transparent,
+        dragHandle = null,
+        contentWindowInsets = { WindowInsets(0) },
+        // The page behind a question is closed already, so it isn't darkened as well.
+        scrimColor = when {
+            mustAnswer -> Color.Transparent
+            darkensPage -> BottomSheetDefaults.ScrimColor
+            else -> BottomSheetDefaults.ScrimColor.copy(alpha = FAINT_SCRIM)
+        },
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
     ) {
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
-        WithTextLimit { WindowContent(title, onClose, onBack, buttons, contentKey, content) }
+        WithTextLimit {
+            WindowBox(hasShadow = mustAnswer) {
+                WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, buttons, contentKey, content)
+            }
+        }
     }
 }
+
+/**
+ * The white window itself, down to the screen's edge.
+ *
+ * @param hasShadow true where the page behind isn't darkened: the shadow shows where the window starts.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun WindowBox(hasShadow: Boolean, content: @Composable ColumnScope.() -> Unit) {
+    // Only Android's screens draw their own Back button, so that tells the two phones apart.
+    val isAndroid = LocalDrawsBackButton.current
+    val shape = if (isAndroid) BottomSheetDefaults.ExpandedShape else IphoneShape
+    val shadow = Shadow(radius = GhemotocSpace.wide, color = BottomSheetDefaults.ScrimColor)
+    Column(
+        Modifier
+            // Room above the window for its shadow.
+            .then(if (hasShadow) Modifier.padding(top = GhemotocSpace.wide).dropShadow(shape, shadow) else Modifier)
+            .clip(shape)
+            .background(GhemotocTokens.colors.surfaceDialog)
+            .windowInsetsPadding(BottomSheetDefaults.modalWindowInsets),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // Apple's windows have no handle.
+        if (isAndroid) Handle()
+        content()
+    }
+}
+
+/** Enough to see where a white window starts on a white page, and no more. */
+private const val FAINT_SCRIM = 0.1f
 
 /** The corners at the top of a window on iPhone. */
 private val IphoneShape = RoundedCornerShape(topStart = GhemotocRadii.dialog, topEnd = GhemotocRadii.dialog)
@@ -102,7 +156,7 @@ private fun Handle() {
 @Composable
 private fun WindowContent(
     title: String,
-    onClose: () -> Unit,
+    onClose: (() -> Unit)?,
     onBack: (() -> Unit)?,
     buttons: (@Composable () -> Unit)?,
     contentKey: Any?,
@@ -121,16 +175,16 @@ private fun WindowContent(
     }
 }
 
-/** Close, or Back in a later step, and the name between them; each phone has Close on its own side. */
+/** Close, unless there is none, or Back in a later step, and the name between them; each phone has Close on its own side. */
 @Composable
-private fun WindowBar(title: String, onClose: () -> Unit, onBack: (() -> Unit)?) {
+private fun WindowBar(title: String, onClose: (() -> Unit)?, onBack: (() -> Unit)?) {
     val closesAtEnd = LocalDrawsBackButton.current
     CenteredBar(
         start = {
             if (onBack != null) IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack)
-            if (onBack == null && !closesAtEnd) CloseButton(onClose)
+            if (onBack == null && onClose != null && !closesAtEnd) CloseButton(onClose)
         },
-        end = { if (closesAtEnd) CloseButton(onClose) },
+        end = { if (onClose != null && closesAtEnd) CloseButton(onClose) },
     ) {
         // A question may be long, so it wraps instead of ending in "…". A new step is read out.
         Text(

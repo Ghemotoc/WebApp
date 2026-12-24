@@ -29,6 +29,7 @@ import tech.ghemotoc.ui.search.SearchRepository
 import tech.ghemotoc.ui.search.SearchTab
 import tech.ghemotoc.ui.search.Searched
 import tech.ghemotoc.ui.search.searchIn
+import tech.ghemotoc.ui.stories.FilterChoicesLoader
 import tech.ghemotoc.ui.stories.StoryListRepository
 
 private const val WRITERS = """{"total":1,"writers":[{"handle":"saltminer","display_name":"saltminer","bio":null,"story_count":3}]}"""
@@ -61,12 +62,15 @@ class SearchLoaderTest {
         }
     }
     private val moods = FakeMoods()
+
+    /** Its own stand-in, so that the questions above are only the search's. */
+    private val choicesDatabase = FakeListDatabase { """["en","ro"]""" }
     private val loader = SearchLoader(
         scope,
         signIn,
         StoryListRepository(database, "en"),
         SearchRepository(database),
-        MoodsRepository(moods),
+        FilterChoicesLoader(scope, MoodsRepository(moods), choicesDatabase),
         RecentSearches(FakeNotes()),
     )
 
@@ -158,13 +162,21 @@ class SearchLoaderTest {
     }
 
     @Test
+    fun `the languages stories are written in are read with the moods, once`() {
+        loader.submit("salt")
+        loader.submit("wind")
+        assertEquals(listOf("en", "ro"), loader.filterChoices.value.languages)
+        assertEquals("story_languages_written_in", choicesDatabase.questions.single().name)
+    }
+
+    @Test
     fun `the moods are read once, in their order, with a name in each language`() {
         assertEquals(0, moods.timesAsked)
         loader.submit("salt")
         loader.submit("wind")
         assertEquals(1, moods.timesAsked)
-        assertEquals(listOf("sad", "scary"), loader.moods.value.map { it.slug })
-        assertEquals(listOf("Trist", "Sad", "Sad"), listOf("ro", "en", "sv").map { loader.moods.value.first().nameIn(it) })
+        assertEquals(listOf("sad", "scary"), loader.filterChoices.value.moods.map { it.slug })
+        assertEquals(listOf("Trist", "Sad", "Sad"), listOf("ro", "en", "sv").map { loader.filterChoices.value.moods.first().nameIn(it) })
     }
 
     @Test
@@ -172,10 +184,10 @@ class SearchLoaderTest {
         moods.isOffline = true
         loader.submit("salt")
         assertEquals(listOf("salt", "wind"), shownSlugs())
-        assertEquals(emptyList(), loader.moods.value)
+        assertEquals(emptyList(), loader.filterChoices.value.moods)
         moods.isOffline = false
         loader.submit("wind")
-        assertEquals(2, loader.moods.value.size)
+        assertEquals(2, loader.filterChoices.value.moods.size)
     }
 
     @Test

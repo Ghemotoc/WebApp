@@ -7,12 +7,12 @@ package tech.ghemotoc.ui.library
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__onDevice__computer
@@ -36,15 +36,13 @@ internal fun LazyListScope.historyPart(member: LibraryContent.Member, open: (App
     }
     val stories = member.overview.readLately
     item(key = "lately") { PageSection(top = GhemotocSpace.section) { ReadLatelyHeading(isEmpty = stories.isEmpty()) } }
-    items(stories, key = { it.story.id }) { recent ->
-        PageSection(top = GhemotocSpace.none) {
-            StoryRow(
-                recent.story,
-                meta = stoppedLine(recent),
-                onOpen = { open(AppRoute.Chapter(recent.story.slug, recent.place.chapterCode)) },
-                end = timeAtEnd(recent.place.savedAt),
-            )
-        }
+    pageRows(stories, key = { it.story.id }) { recent ->
+        StoryRow(
+            recent.story,
+            meta = stoppedLine(recent),
+            onOpen = { open(AppRoute.Chapter(recent.story.slug, recent.place.chapterCode)) },
+            end = timeAtEnd(recent.place.savedAt),
+        )
     }
 }
 

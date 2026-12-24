@@ -1,11 +1,16 @@
 {
-  "placeholder": "Geschichten, Schreibende, Schlagwörter",
+  "placeholder": "Geschichten, Schreibende, #Schlagwörter",
   "recent": "Zuletzt gesucht",
   "browse": "Stöbern",
-  "tag": "Schlagwort",
   "checkSpelling": "Prüfe die Schreibweise oder suche nach einem Namen oder #Schlagwort.",
   "searchFor": "Nach „{{term}}“ suchen",
-  "kinds": "Textarten",
-  "classicsNote": "Kostenlos lesen. Gemeinfreie Werke, bei jedem steht die Quelle.",
-  "everyClassic": "Zu den Klassikern"
+  "todaysPicks": "Auswahl des Tages",
+  "filter": "Filter",
+  "showStories_one": "{{count}} Geschichte anzeigen",
+  "showStories_other": "{{count}} Geschichten anzeigen",
+  "any": "Egal",
+  "recentlyAdded": "Neu dazugekommen",
+  "storiesBy": "Geschichten von {{name}}",
+  "read": "Lesen",
+  "readStory": "{{title}} lesen"
 }

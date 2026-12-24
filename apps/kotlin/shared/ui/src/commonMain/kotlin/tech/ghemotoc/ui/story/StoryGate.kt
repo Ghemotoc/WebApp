@@ -1,34 +1,24 @@
 /*
- * The question in front of a work for adults (APPS-HUB-2; boards B23 and B23b for mature content,
- * B25 to B25e for a historical document; the website's MatureGate and HistoricalGateParts).
+ * The question in front of a work for adults (APPS-HUB-2; S1-E16-18c; boards B23 and B23b for
+ * mature content, B25 to B25e for a historical document; the website's MatureGate and HistoricalGateParts).
  * Who calls it: StoryFrame, over the frosted page. The reader uses it too.
  * What it calls next: onAccept → StoryPageLoader.openWork(); onGoBack leaves the page.
  *
- * Where the law asks for a real age check the box explains why and offers Go back alone, until
+ * Where the law asks for a real age check the window explains why and offers Go back alone, until
  * the apps have the check.
  */
 package tech.ghemotoc.ui.story
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -40,14 +30,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.HistoricalDocumentAnswer
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.adultGate__adultGate__title
 import tech.ghemotoc.ui.resources.appStates__ageQuestion
@@ -69,9 +58,6 @@ import tech.ghemotoc.ui.resources.matureGate__matureGate__logInFirst
 import tech.ghemotoc.ui.resources.matureGate__matureGate__saveFailed
 import tech.ghemotoc.ui.resources.matureGate__matureGate__title
 import tech.ghemotoc.ui.resources.matureGate__matureGate__work
-import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -80,7 +66,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 private const val TERMS_ADDRESS = "${GhemotocBrand.siteUrl}/legal/terms#section-16"
 
 /**
- * What the box says about the work.
+ * What the window says about the work.
  *
  * @property contentNote the writer's own note, or blank.
  * @property asksAgeOnly true for the question before a Young Adult or Adult text, which isn't mature content.
@@ -96,7 +82,7 @@ data class GateWork(
     val asksAgeOnly: Boolean = false,
 )
 
-/** What a tap in the box does. */
+/** What a tap in the window does. */
 class GateActions(val accept: (HistoricalAcceptance?) -> Unit, val goBack: () -> Unit)
 
 /** The words around a marked part of a text: "before <mark>inside</mark> after". */
@@ -132,17 +118,9 @@ fun shownAcceptance(acceptanceLine: String, confirmWords: String): String {
 fun viewLine(historical: HistoricalDocumentAnswer, language: String): String =
     historical.views?.let { it[language] ?: it["en"] }.orEmpty()
 
-/** The box. The system's back leaves the page; a tap beside it does nothing. */
+/** The question, in a window over the frosted page. Swiping it down or Back leaves the page. */
 @Composable
 fun StoryGate(work: GateWork, step: GateStep, actions: GateActions) {
-    Dialog(onDismissRequest = actions.goBack, properties = DialogProperties(dismissOnClickOutside = false)) {
-        GateBox(work, step, actions)
-    }
-}
-
-/** The box's content; it scrolls when large text makes it taller than the phone. */
-@Composable
-fun GateBox(work: GateWork, step: GateStep, actions: GateActions) {
     val title = stringResource(
         when {
             work.historical != null -> Res.string.historicalDocument__historicalGate__title
@@ -150,31 +128,14 @@ fun GateBox(work: GateWork, step: GateStep, actions: GateActions) {
             else -> Res.string.matureGate__matureGate__title
         },
     )
-    Column(
-        Modifier
-            .semantics { paneTitle = title }
-            .widthIn(max = GhemotocSize.widestText)
-            .fillMaxWidth()
-            .background(GhemotocTokens.colors.paper, RoundedCornerShape(GhemotocRadii.dialog))
-            .verticalScroll(rememberScrollState())
-            .padding(GhemotocSpace.dialogInside),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-    ) {
-        Icon(GhemotocIcons.Shield, null, Modifier.size(GhemotocSize.iconHero), tint = GhemotocTokens.colors.heading)
-        Text(
-            title,
-            modifier = Modifier.semantics { heading() },
-            style = GhemotocText.titleMessage,
-            color = GhemotocTokens.colors.heading,
-            textAlign = TextAlign.Center,
-        )
+    WindowPage(title, onClose = actions.goBack, mustAnswer = true) {
         when {
             work.historical != null -> HistoricalWords(work, work.historical)
             work.asksAgeOnly -> GateText(AnnotatedString(stringResource(Res.string.appStates__ageQuestion, work.author)))
             else -> MatureWords(work)
         }
-        GateButtons(work, step, actions)
+        if (step == GateStep.Failed) SaveFailed(isHistorical = work.historical != null)
+        GateButtons(work, actions)
     }
 }
 
@@ -236,28 +197,30 @@ private fun withBoldWork(sentence: String, rest: String): AnnotatedString = buil
     if (rest.isNotEmpty()) append(" $rest")
 }
 
-/** A paragraph of the box. */
+/** A paragraph of the window. */
 @Composable
 private fun GateText(text: AnnotatedString) {
     Text(
         text,
         style = GhemotocText.body,
         color = GhemotocTokens.colors.body,
-        textAlign = TextAlign.Center,
     )
 }
 
-/** The answer, Go back, what went wrong and how long the answer lasts. */
+/** The answer, Go back and how long the answer lasts. */
 @Composable
-private fun GateButtons(work: GateWork, step: GateStep, actions: GateActions) {
+private fun GateButtons(work: GateWork, actions: GateActions) {
     val asksAnswer = work.question == GateQuestion.ANSWER
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-        ButtonGroup {
+    Column(
+        Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
+    ) {
+        ButtonGroup(isStacked = true) {
             if (asksAnswer) AcceptButton(work.historical, actions.accept)
             val no = if (asksAnswer) Res.string.matureGate__matureGate__decline else Res.string.matureGate__matureGate__goBack
             QuietButton(stringResource(no), actions.goBack)
         }
-        if (step == GateStep.Failed) SaveFailed(isHistorical = work.historical != null)
         if (asksAnswer) {
             val lasts = when {
                 work.isMember -> Res.string.matureGate__matureGate__askedOnce
@@ -300,6 +263,5 @@ private fun SaveFailed(isHistorical: Boolean) {
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         style = GhemotocText.body,
         color = MaterialTheme.colorScheme.error,
-        textAlign = TextAlign.Center,
     )
 }

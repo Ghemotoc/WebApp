@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
+import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.titleLook
@@ -20,7 +21,12 @@ fun TextStyle.inLanguage(languageCode: String?): TextStyle =
     if (languageCode.isNullOrBlank()) this else copy(localeList = LocaleList(languageCode))
 
 /** Facts joined by middots, without the missing ones. */
-fun metaLine(vararg facts: String?): String = facts.filterNot { it.isNullOrBlank() }.joinToString(" · ")
+fun metaLine(vararg facts: String?): String = facts.filterNot { it.isNullOrBlank() }.joinToString(FACT_DOT)
+
+/** Words that stay on one line together, such as "All ages": the spaces between them don't break. */
+fun String.keptTogether(): String = replace(' ', NO_BREAK_SPACE)
+
+private const val NO_BREAK_SPACE = '\u00A0'
 
 /**
  * A row that opens a story; the whole row is one button.

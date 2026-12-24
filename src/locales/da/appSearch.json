@@ -1,11 +1,16 @@
 {
-  "placeholder": "Fortællinger, skribenter, emneord",
+  "placeholder": "Fortællinger, skribenter, #emneord",
   "recent": "Seneste",
   "browse": "Gå på opdagelse",
-  "tag": "Emneord",
   "checkSpelling": "Tjek stavningen, eller prøv en forfatter eller et #emneord.",
   "searchFor": "Søg efter »{{term}}«",
-  "kinds": "Typer af tekster",
-  "classicsNote": "Gratis at læse. Værker, der er fri af ophavsret, med kilden angivet ved hvert enkelt.",
-  "everyClassic": "Alle klassikere"
+  "todaysPicks": "Dagens udvalg",
+  "filter": "Filter",
+  "showStories_one": "Vis {{count}} fortælling",
+  "showStories_other": "Vis {{count}} fortællinger",
+  "any": "Alle",
+  "recentlyAdded": "Tilføjet for nylig",
+  "storiesBy": "Fortællinger af {{name}}",
+  "read": "Læs",
+  "readStory": "Læs {{title}}"
 }

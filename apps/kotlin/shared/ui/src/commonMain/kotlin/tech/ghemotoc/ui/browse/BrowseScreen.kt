@@ -1,17 +1,10 @@
 /*
- * Browse: a shelf of picks, the kinds of writing, trending stories and the classics (APPS-HUB-5;
- * board A04).
+ * Browse: this week's featured story, then a shelf of each list (APPS-HUB-5; S1-E16-18b; board A04).
  * Who calls it: RouteScreen, for AppRoute.Browse.
  * What it calls next: BrowseViewModel; the lists, Classics and story pages through LocalAppNavigator.
  */
 package tech.ghemotoc.ui.browse
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,39 +16,32 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.ActionCard
+import tech.ghemotoc.ui.components.CardAction
+import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SectionTitle
-import tech.ghemotoc.ui.components.SettingRow
-import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
-import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSearch__browse
-import tech.ghemotoc.ui.resources.appSearch__kinds
-import tech.ghemotoc.ui.resources.common__shelf__viewMore
-import tech.ghemotoc.ui.state.CouldNotLoad
-import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.resources.appSearch__read
+import tech.ghemotoc.ui.resources.appSearch__readStory
+import tech.ghemotoc.ui.resources.discovery__featured__label
 import tech.ghemotoc.ui.state.PageLoader
-import tech.ghemotoc.ui.state.rememberFailedTries
-import tech.ghemotoc.ui.stories.StoryListKind
+import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryListRepository
-import tech.ghemotoc.ui.stories.StoryRow
-import tech.ghemotoc.ui.stories.StoryShelfContent
 import tech.ghemotoc.ui.stories.listTitle
-import tech.ghemotoc.ui.stories.storyFacts
+import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps Browse while a story is open on top. */
 class BrowseViewModel(backend: GhemotocBackend, language: String) : ViewModel() {
-    private val repository = BrowseRepository(StoryListRepository(backend.calls, language))
+    private val repository = BrowseRepository(backend.calls, StoryListRepository(backend.calls, language))
 
     /** Loads the page. */
     val loader = PageLoader(viewModelScope, backend.session.signInState, repository::browse)
@@ -74,73 +60,29 @@ fun BrowseScreen(modifier: Modifier = Modifier) {
 /** Browse for a given [state], with no database: what previews and tests draw. */
 @Composable
 fun BrowsePage(state: ScreenState<BrowseContent>, onTryAgain: () -> Unit, modifier: Modifier = Modifier) {
-    val navigator = LocalAppNavigator.current
     val title = stringResource(Res.string.appSearch__browse)
-    val failedTries = rememberFailedTries(state)
-    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
-        StatusBarStrip()
-        ScreenTopBar(title)
-        LazyColumn(Modifier.fillMaxSize()) {
-            // The kinds of writing need no database, so they are there in every state.
-            when (state) {
-                ScreenState.Loading, ScreenState.Empty -> {
-                    kindsSection(navigator)
-                    item(key = "loading") { PageSection { LoadingPlaceholder(title) { ShelvesSkeleton() } } }
-                }
-                is ScreenState.Problem -> {
-                    kindsSection(navigator)
-                    item(key = "problem") { PageSection { CouldNotLoad(state.problem, failedTries, onTryAgain) } }
-                }
-                is ScreenState.Ready -> browseSections(state.value, navigator)
-            }
-            item(key = "foot") { PageFoot() }
-        }
-    }
-}
-
-/** The page once it is there. */
-private fun LazyListScope.browseSections(content: BrowseContent, navigator: AppNavigator) {
-    if (content.picks.stories.isNotEmpty()) {
-        item(key = "picks") { BrowseShelf(listTitle(content.picks.request), content.picks) }
-    }
-    kindsSection(navigator)
-    trendingSection(content.trending, navigator)
-    item(key = "classics") {
-        PageSection(top = GhemotocSpace.section) {
-            SettingRow(listTitle(StoryListKind.Classics), onOpen = { navigator.open(AppRoute.Classics) })
-        }
-    }
-}
-
-/** "Kinds of writing" and its tiles. */
-private fun LazyListScope.kindsSection(navigator: AppNavigator) = item(key = "kinds") {
-    PageSection(top = GhemotocSpace.section) {
-        Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
-            SectionTitle(stringResource(Res.string.appSearch__kinds))
-            KindTiles(onOpen = { navigator.open(AppRoute.StoryList(StoryListKind.Category, it)) })
-        }
-    }
-}
-
-/** The first trending stories as rows, and the way to the rest. */
-private fun LazyListScope.trendingSection(trending: StoryShelfContent, navigator: AppNavigator) {
-    if (trending.stories.isEmpty()) return
-    item(key = "trending") { PageSection(top = GhemotocSpace.section) { SectionTitle(listTitle(StoryListKind.Trending)) } }
-    items(trending.stories, key = { it.id }) { story ->
-        PageSection(top = GhemotocSpace.none) {
-            StoryRow(story, storyFacts(story), onOpen = { navigator.open(AppRoute.Story(story.slug)) })
-        }
-    }
-    if (trending.hasMore) {
-        item(key = "trending-more") {
-            PageSection {
-                ButtonGroup {
-                    QuietButton(
-                        stringResource(Res.string.common__shelf__viewMore),
-                        onClick = { navigator.openWholeList(trending.request) },
-                    )
-                }
+    ListPage(modifier, bar = { ScreenTopBar(title) }) {
+        ListPageState(state, title, onTryAgain, { ShelvesSkeleton() }) { content ->
+            PageList {
+                if (content.featured != null) item(key = "featured") { PageSection { FeaturedCard(content.featured) } }
+                items(content.shelves, key = { it.request.kind.key }) { BrowseShelf(listTitle(it.request), it) }
             }
         }
     }
+}
+
+/** The team's story of the week. */
+@Composable
+private fun FeaturedCard(story: StoryCardAnswer) {
+    val navigator = LocalAppNavigator.current
+    ActionCard(
+        story.title,
+        facts = metaLine(stringResource(Res.string.discovery__featured__label), story.writer.shownName),
+        action = CardAction(
+            stringResource(Res.string.appSearch__read),
+            stringResource(Res.string.appSearch__readStory, story.title),
+        ) { navigator.open(AppRoute.Story(story.slug)) },
+        color = GhemotocTokens.colors.cardSky,
+        languageCode = story.languageCode,
+    )
 }
