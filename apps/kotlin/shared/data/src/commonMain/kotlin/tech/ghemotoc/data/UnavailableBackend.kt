@@ -60,6 +60,14 @@ internal object UnavailableAuthCalls : AuthCalls {
 internal object UnavailableTableReads : TableReads {
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
         DataResult.Failure(DataProblem.ServerError)
+
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = DataResult.Failure(DataProblem.ServerError)
 }
 
 /** Private files that can't be reached. */

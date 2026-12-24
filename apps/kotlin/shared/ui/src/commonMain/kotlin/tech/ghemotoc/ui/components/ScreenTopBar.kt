@@ -139,12 +139,16 @@ fun BarLink(text: String, onClick: () -> Unit) {
     LinkButton(text, onClick, room)
 }
 
-/** The button that opens a screen's menu: three dots, upright on Android and in a line on iPhone. */
+/**
+ * The button that opens a menu: three dots, upright on Android and in a line on iPhone.
+ *
+ * @param name what a screen reader says; a row's own menu names its row.
+ */
 @Composable
-fun MoreOptionsButton(onClick: () -> Unit) {
+fun MoreOptionsButton(name: String = stringResource(Res.string.appStory__moreOptions), onClick: () -> Unit) {
     // Only Android's screens draw their own Back button, so that tells the two apart.
     val turn = if (LocalDrawsBackButton.current) 90f else 0f
     Box(Modifier.rotate(turn)) {
-        IconButton(GhemotocIcons.More, stringResource(Res.string.appStory__moreOptions), onClick)
+        IconButton(GhemotocIcons.More, name, onClick)
     }
 }

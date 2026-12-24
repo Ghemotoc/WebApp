@@ -1,5 +1,63 @@
 {
-  "editorOnWebsite": "The editor is on {{siteDomain}}",
-  "sameAccount": "Log in there with the same account.",
-  "openEditor": "Open the editor"
+  "keepWriting": "Continue",
+  "keepWritingLabel": "Continue {{story}}",
+  "start": {
+    "title": "A story, a book of poems or a play starts here.",
+    "body": "Drafts stay private until a chapter is published."
+  },
+  "kept": {
+    "heading": "On this device",
+    "body": "These texts are sent when the connection is back."
+  },
+  "note": {
+    "onDevice": "Offline. Saved on this device.",
+    "conflict": "Choose a version to keep.",
+    "notActive": "Writing is off for this account. The text stays on this device.",
+    "gone": "This chapter was deleted. Copy the text to keep it.",
+    "published": "Changes save as a draft. Readers see them after Update.",
+    "conflictTitle": "Changed on another device"
+  },
+  "websitePart": "This part changes on {{siteDomain}}.",
+  "websiteLayout": "Recipes and how-to guides open on {{siteDomain}}.",
+  "openEditor": "Open the editor",
+  "emptyText": "No text yet",
+  "off": {
+    "staffTitle": "Staff accounts only read",
+    "staffBody": "Write with a personal account.",
+    "waitlistBody": "Writing opens with the place. An email says when.",
+    "suspendedTitle": "Account suspended",
+    "decision": "See the decision"
+  },
+  "compare": {
+    "copy": "Copy text",
+    "other": "Other device",
+    "failedTitle": "This version didn’t load",
+    "failedBody": "Check the connection and try again."
+  },
+  "notPublished": "Not published",
+  "empty": {
+    "title": "No stories yet",
+    "body": "Private until the first chapter is published."
+  },
+  "dayAndMonth": "{{day}} {{month}}",
+  "earlierChapters": "Earlier chapters",
+  "earlierPoems": "Earlier poems",
+  "poems": "Poems",
+  "noPoems": "No poems yet",
+  "publishing": {
+    "time": "Time",
+    "lastChapter": "Last chapter",
+    "tell_one": "Tell {{formatted}} follower",
+    "tell_few": "Tell {{formatted}} followers",
+    "tell_other": "Tell {{formatted}} followers",
+    "update": "Update",
+    "weekday": "{{weekday}}, {{day}} {{month}}",
+    "at": "{{day}}, {{time}}"
+  },
+  "row": {
+    "menu": "Options for {{chapter}}",
+    "moveEarlier": "Move earlier",
+    "moveLater": "Move later",
+    "deleteBody": "Hidden from readers at once. Deleted for good after 30 days. Restore it before then on {{siteDomain}}."
+  }
 }

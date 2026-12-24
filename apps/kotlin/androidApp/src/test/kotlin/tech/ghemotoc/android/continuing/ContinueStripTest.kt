@@ -52,9 +52,10 @@ class ContinueStripRulesTest {
     }
 
     @Test
-    fun `it stays away from the reader and from forms`() {
+    fun `it stays away from the reader, the editor and forms`() {
         val away = listOf(
             AppRoute.Chapter("poppy", "c-1"),
+            AppRoute.ChapterEditor("c-1"),
             AppRoute.EditShelf("1"),
             AppRoute.LogIn,
             AppRoute.Join,

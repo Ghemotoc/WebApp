@@ -27,6 +27,8 @@ import tech.ghemotoc.ui.signin.SignInPage
 import tech.ghemotoc.ui.signin.SignInScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
+import tech.ghemotoc.ui.write.ChapterEditorScreen
+import tech.ghemotoc.ui.write.StoryChaptersScreen
 import tech.ghemotoc.ui.writer.WriterScreen
 import tech.ghemotoc.ui.writer.WriterShelvesScreen
 
@@ -73,6 +75,8 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.EditShelf -> EditShelfScreen(route.shelfId, modifier)
         is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)
         AppRoute.Following -> FollowingScreen(modifier)
+        is AppRoute.StoryChapters -> StoryChaptersScreen(route.storySlug, modifier)
+        is AppRoute.ChapterEditor -> ChapterEditorScreen(route.chapterCode, modifier)
     }
 }
 

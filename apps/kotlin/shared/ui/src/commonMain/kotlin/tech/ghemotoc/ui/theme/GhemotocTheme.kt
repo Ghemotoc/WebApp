@@ -13,6 +13,7 @@ package tech.ghemotoc.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalTonalElevationEnabled
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -100,7 +101,12 @@ fun ghemotocColorScheme(colors: GhemotocColors, night: Boolean): ColorScheme {
 fun GhemotocTheme(night: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colors = if (night) GhemotocNightColors else GhemotocLightColors
     val fonts = bundledFonts()
-    CompositionLocalProvider(LocalGhemotocColors provides colors, LocalGhemotocFonts provides fonts) {
+    CompositionLocalProvider(
+        LocalGhemotocColors provides colors,
+        LocalGhemotocFonts provides fonts,
+        // Material tints raised white boxes; here a box keeps the colour the tokens give it.
+        LocalTonalElevationEnabled provides false,
+    ) {
         MaterialTheme(
             colorScheme = ghemotocColorScheme(colors, night),
             typography = ghemotocTypography(fonts),

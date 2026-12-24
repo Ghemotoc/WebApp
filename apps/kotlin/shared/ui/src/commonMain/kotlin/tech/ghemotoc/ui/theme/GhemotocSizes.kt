@@ -251,6 +251,10 @@ object GhemotocSpace {
     /** Before the words of a quote. */
     val quoteIndent: Dp
         @Composable get() = 24.dp
+
+    /** Under the last line a writer types, so it can stand above the keyboard. */
+    val belowTyping: Dp
+        @Composable get() = 96.dp
 }
 
 /** Every height, width and icon. A height is always a least height, so large text fits. */
@@ -450,6 +454,14 @@ object GhemotocSize {
     /** In place of the Continue reading card. */
     val placeholderCard: Dp
         @Composable get() = 64.dp
+
+    /** Apple's month calendar, which has a height of its own. */
+    val pickerCalendar: Dp
+        @Composable get() = 340.dp
+
+    /** Apple's wheels for a time. */
+    val pickerWheels: Dp
+        @Composable get() = 216.dp
 }
 
 /** Lines, corners and the widths where a layout changes: the same in every window. */

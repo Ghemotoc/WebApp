@@ -97,6 +97,28 @@ class GhemotocBackend private constructor(services: BackendServices) {
         AccountDeletionKeeper(AccountDeletionRepository(calls), session)
     }
 
+    /** The member's own stories, drafts and chapters. */
+    val writing: WritingRepository = WritingRepository(calls, services.tables)
+
+    /** Moves, unpublishes and deletes the member's own chapters. */
+    val chapterList: ChapterListRepository = ChapterListRepository(calls)
+
+    /** Whether the member can write now, and if not, why. */
+    val writeAccess: WriteAccessRepository = WriteAccessRepository(calls, services.tables)
+
+    /**
+     * Saves the chapters being written, for as long as the app runs: a save must not stop because
+     * its screen closed. Made on first use, because it follows the sign-in state from then on.
+     */
+    val writingDesk: WritingDesk by lazy {
+        WritingDesk(
+            repository = writing,
+            kept = KeptDrafts(services.device),
+            session = session,
+            publishing = PublishingRepository(calls, services.tables),
+        )
+    }
+
     /** Blocks. */
     val blocks: BlockRepository = BlockRepository(calls)
 
@@ -123,7 +145,8 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 visitor = visitor,
                 device = PhoneDeviceStore(),
             )
-            return GhemotocBackend(services)
+            // Text a member wrote without a connection goes to their account as soon as there is one.
+            return GhemotocBackend(services).also { it.writingDesk.sendKeptDrafts() }
         }
 
         /**

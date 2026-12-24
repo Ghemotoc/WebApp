@@ -43,6 +43,17 @@ class SampleDatabase(private val person: String, private val live: LocalDatabase
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
         answer("$table?$columns", kotlinx.serialization.builtins.ListSerializer(row)) { it.readTable(table, columns) }
 
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> =
+        answer("$table?$columns&$column=$value", kotlinx.serialization.builtins.ListSerializer(row)) {
+            it.readTable(table, columns, "&$column=eq.$value")
+        }
+
     /** Writes what was recorded, sorted, so a new recording shows only real changes. */
     fun save() {
         if (live == null) return

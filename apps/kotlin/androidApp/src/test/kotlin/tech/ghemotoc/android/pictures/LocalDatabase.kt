@@ -26,8 +26,8 @@ class LocalDatabase private constructor(private val publicKey: String, private v
     fun callFunction(name: String, args: JsonObject?): JsonElement? = ask("rest/v1/rpc/$name", (args ?: JsonObject(emptyMap())).toString())
 
     /** The rows of a table this person may read, or null when it refuses. */
-    fun readTable(table: String, columns: String): JsonElement? =
-        ask("rest/v1/$table?select=${URLEncoder.encode(columns, "UTF-8")}", body = null)
+    fun readTable(table: String, columns: String, filter: String = ""): JsonElement? =
+        ask("rest/v1/$table?select=${URLEncoder.encode(columns, "UTF-8")}$filter", body = null)
 
     private fun ask(path: String, body: String?): JsonElement? {
         val connection = URI("$ADDRESS/$path").toURL().openConnection() as HttpURLConnection

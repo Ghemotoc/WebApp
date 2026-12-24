@@ -44,6 +44,14 @@ private class FakeMoods : TableReads {
     var isOffline = false
     var timesAsked = 0
 
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = rows(table, columns, row)
+
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> {
         timesAsked++
         if (isOffline) return DataResult.Failure(DataProblem.Offline)

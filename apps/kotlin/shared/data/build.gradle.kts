@@ -45,7 +45,8 @@ kotlin {
             implementation(libs.okio)
             // A visitor's reading settings on the device, and the device's clock for night hours.
             implementation(libs.multiplatform.settings)
-            implementation(libs.kotlinx.datetime)
+            // The time zone is in the functions other parts call, so they see it too.
+            api(libs.kotlinx.datetime)
         }
         // Each platform brings its own HTTP engine for Ktor.
         androidMain.dependencies {

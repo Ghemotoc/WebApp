@@ -22,8 +22,8 @@ import tech.ghemotoc.ui.stories.StoryListKind
 sealed interface AppRoute {
     val key: String
 
-    /** True for a screen that takes the whole phone: the frame hides its tab bar (board B02). */
-    val isFullScreen: Boolean get() = this is Chapter
+    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02 and D05). */
+    val isFullScreen: Boolean get() = this is Chapter || this is ChapterEditor
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
@@ -121,6 +121,16 @@ sealed interface AppRoute {
         override val key: String get() = FOLLOWING
     }
 
+    /** One of the member's own stories, with its chapters to write in. @property storySlug the story. */
+    data class StoryChapters(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_CHAPTERS/$storySlug"
+    }
+
+    /** The chapter editor. @property chapterCode the member's own chapter. */
+    data class ChapterEditor(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
@@ -139,6 +149,8 @@ sealed interface AppRoute {
         private const val EDIT_SHELF = "edit-shelf"
         private const val LIBRARY_LIST = "library-list"
         private const val FOLLOWING = "following"
+        private const val STORY_CHAPTERS = "story-chapters"
+        private const val CHAPTER_EDITOR = "chapter-editor"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
@@ -187,6 +199,8 @@ sealed interface AppRoute {
             SHELF -> Shelf(shelfId = value)
             EDIT_SHELF -> EditShelf(shelfId = value)
             LIBRARY_LIST -> LibraryList(listName = value)
+            STORY_CHAPTERS -> StoryChapters(storySlug = value)
+            CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }

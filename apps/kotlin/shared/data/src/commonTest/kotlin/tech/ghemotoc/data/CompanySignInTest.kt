@@ -29,6 +29,14 @@ class CompanySignInTest {
         val tables = object : TableReads {
             override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>) =
                 DataResult.Success(DataJson.decodeFromString(ListSerializer(row), rows))
+
+            override suspend fun <R> rowsWhere(
+                table: String,
+                columns: String,
+                column: String,
+                value: String,
+                row: KSerializer<R>,
+            ) = rows(table, columns, row)
         }
         return SignInCompaniesRepository(tables).switchedOn()
     }

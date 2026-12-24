@@ -1,0 +1,304 @@
+/*
+ * The member's own stories, drafts and chapters (S1-E16-13; stories S1-E3-01, S1-E3-02a and S1-E3-07
+ * on the website, src/features/writing/api/).
+ * Who calls it: the Write tab, a story's chapters and ChapterSaver, through GhemotocBackend.writing.
+ * What it calls next: the member's own rows of stories and chapters (row-level security gives nobody
+ * else's), create_chapter() and save_chapter_draft(), which hold every rule about a chapter's text.
+ */
+package tech.ghemotoc.data
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import tech.ghemotoc.core.database.CreateChapterRpc
+import tech.ghemotoc.core.database.KeepUnpickedChapterVersionRpc
+import tech.ghemotoc.core.database.SaveChapterDraftRpc
+
+/** The columns of a chapter that lists show; never its text, which can be long. */
+private const val LISTED_CHAPTER =
+    "code,position,kind,layout,draft_title,published_title,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at"
+
+/** A story's columns, with its chapters inside. */
+private const val STORY_COLUMNS =
+    "slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters($LISTED_CHAPTER)"
+
+/** A chapter's columns for the editor. */
+private const val EDITOR_COLUMNS =
+    "code,position,kind,layout,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,chapters(position,kind,deleted_at))"
+
+/** What a chapter's status is called in the database. */
+private const val DRAFT = "draft"
+private const val PUBLISHED = "published"
+private const val SCHEDULED = "scheduled"
+
+/** Where a chapter stands. */
+enum class ChapterStage { Draft, Scheduled, Published, Unpublished }
+
+/** Where a chapter with this [status] stands; one that was out before counts as unpublished. */
+internal fun chapterStageOf(status: String, unpublishedAt: String?): ChapterStage = when {
+    status == PUBLISHED -> ChapterStage.Published
+    status == SCHEDULED -> ChapterStage.Scheduled
+    unpublishedAt != null -> ChapterStage.Unpublished
+    else -> ChapterStage.Draft
+}
+
+/** One of the member's chapters, as lists show it. */
+@Serializable
+data class MyChapter(
+    val code: String,
+    val position: Int = 0,
+    val kind: String = "chapter",
+    val layout: String = "prose",
+    @SerialName("draft_title") private val draftTitle: String? = null,
+    @SerialName("published_title") private val publishedTitle: String? = null,
+    private val status: String = DRAFT,
+    @SerialName("word_count") val wordCount: Int = 0,
+    @SerialName("draft_saved_at") private val draftSavedAt: String? = null,
+    @SerialName("updated_at") private val updatedAt: String? = null,
+    @SerialName("published_at") val publishedAt: String? = null,
+    @SerialName("unpublished_at") private val unpublishedAt: String? = null,
+    @SerialName("deleted_at") internal val deletedAt: String? = null,
+) {
+    /** The title the writer gave it last; empty when it has none. */
+    val title: String get() = draftTitle?.takeIf { it.isNotBlank() } ?: publishedTitle.orEmpty()
+
+    /** When its text was last saved (ISO 8601); a chapter never typed in counts from its making. */
+    val editedAt: String? get() = draftSavedAt ?: updatedAt
+
+    /** Where it stands. */
+    val stage: ChapterStage get() = chapterStageOf(status, unpublishedAt)
+}
+
+/** One of the member's stories. @property chapters in reading order, without deleted ones. */
+data class MyStory(
+    val slug: String,
+    val title: String,
+    val categorySlug: String?,
+    val isCompleted: Boolean,
+    val chapters: List<MyChapter>,
+    private val createdAt: String,
+) {
+    /** When the writer last worked on it, for the order of the list. */
+    val editedAt: String get() = chapters.mapNotNull { it.editedAt }.maxOrNull() ?: createdAt
+
+    /** The chapter being drafted: the draft saved last, or null when nothing waits. */
+    val latestDraft: MyChapter?
+        get() = chapters.filter { it.stage == ChapterStage.Draft }.maxByOrNull { it.editedAt.orEmpty() }
+
+    /** The number of [chapter] among the chapters of its kind. */
+    fun numberOf(chapter: MyChapter): Int = chapters.count { it.kind == chapter.kind && it.position < chapter.position } + 1
+}
+
+/** A story as the database sends it. */
+@Serializable
+private data class StoryRow(
+    val slug: String,
+    val title: String,
+    @SerialName("completion_status") val completionStatus: String? = null,
+    @SerialName("created_at") val createdAt: String = "",
+    @SerialName("deleted_at") val deletedAt: String? = null,
+    @SerialName("edition_of_story_id") val editionOf: String? = null,
+    val categories: CategoryRow? = null,
+    val chapters: List<MyChapter> = emptyList(),
+) {
+    fun toStory() = MyStory(
+        slug = slug,
+        title = title,
+        categorySlug = categories?.slug,
+        isCompleted = completionStatus == "completed",
+        chapters = chapters.filter { it.deletedAt == null }.sortedBy { it.position },
+        createdAt = createdAt,
+    )
+}
+
+/** A story's category. */
+@Serializable
+private data class CategoryRow(val slug: String)
+
+/** What a writer types: the title and the text, in the Markdown the website stores. */
+@Serializable
+data class ChapterWords(val title: String = "", val body: String = "") {
+    /**
+     * The same words as the database keeps them: the title on one line, and the Romanian letters
+     * with a comma below (CLAUDE.md rule 4), so two texts can be compared.
+     */
+    fun asStored() = ChapterWords(title.trim().replace(Regex("\\s+"), " ").withCommaLetters(), body.withCommaLetters())
+}
+
+/** Cedilla letters from old keyboards become the right Romanian ones. */
+private fun String.withCommaLetters(): String =
+    replace('\u015F', '\u0219').replace('\u015E', '\u0218').replace('\u0163', '\u021B').replace('\u0162', '\u021A')
+
+/**
+ * What the editor shows about a chapter besides its words.
+ *
+ * @property number its number among the chapters of its kind: a prologue in front doesn't make
+ *   chapter 1 the second one.
+ */
+@Serializable
+data class ChapterPlace(
+    val code: String,
+    val storySlug: String,
+    val storyTitle: String,
+    val position: Int,
+    val kind: String = "chapter",
+    val layout: String = "prose",
+    val isPublished: Boolean = false,
+    val number: Int = position,
+)
+
+/** A chapter as the account holds it. @property version goes up with each save. */
+data class SavedChapter(val place: ChapterPlace, val words: ChapterWords, val version: Int, val savedAt: String?)
+
+/** A chapter's row for the editor. */
+@Serializable
+private data class EditorRow(
+    val code: String,
+    val position: Int = 0,
+    val kind: String = "chapter",
+    val layout: String = "prose",
+    val status: String = DRAFT,
+    @SerialName("draft_title") val title: String? = null,
+    @SerialName("draft_body") val body: String? = null,
+    @SerialName("draft_version") val version: Int = 0,
+    @SerialName("draft_saved_at") val savedAt: String? = null,
+    @SerialName("deleted_at") val deletedAt: String? = null,
+    val stories: StoryName,
+) {
+    fun toChapter() = SavedChapter(
+        place = ChapterPlace(
+            code,
+            stories.slug,
+            stories.title,
+            position,
+            kind,
+            layout,
+            isPublished = status == PUBLISHED,
+            number = stories.chapters.count { it.deletedAt == null && it.kind == kind && it.position < position } + 1,
+        ),
+        words = ChapterWords(title.orEmpty(), body.orEmpty()),
+        version = version,
+        savedAt = savedAt,
+    )
+}
+
+/** The story a chapter belongs to. */
+@Serializable
+private data class StoryName(val slug: String, val title: String, val chapters: List<ChapterSpot> = emptyList())
+
+/** One chapter beside the one being edited, for counting. */
+@Serializable
+private data class ChapterSpot(
+    val position: Int = 0,
+    val kind: String = "chapter",
+    @SerialName("deleted_at") val deletedAt: String? = null,
+)
+
+/** What the database did with a save. */
+sealed interface SaveAnswer {
+    /** Saved as [version]. */
+    data class Saved(val version: Int, val wordCount: Int) : SaveAnswer
+
+    /** Another device saved [version] first, so nothing changed. */
+    data class Conflict(val version: Int) : SaveAnswer
+
+    /** This account can't write now. */
+    data object NotActive : SaveAnswer
+
+    /** The chapter is deleted, or belongs to someone else. */
+    data object Gone : SaveAnswer
+}
+
+/** save_chapter_draft()'s answer. */
+@Serializable
+private data class SaveRow(val status: String, val version: Int = 0, @SerialName("word_count") val wordCount: Int = 0) {
+    fun toAnswer(): SaveAnswer = when (status) {
+        "saved" -> SaveAnswer.Saved(version, wordCount)
+        "conflict" -> SaveAnswer.Conflict(version)
+        "not_active" -> SaveAnswer.NotActive
+        else -> SaveAnswer.Gone
+    }
+}
+
+/** The answers of keep_unpicked_chapter_version() after which a pick may go on (S1-E3-16). */
+private val safeInHistory = setOf("kept", "already_kept", "nothing_to_keep")
+
+/** keep_unpicked_chapter_version()'s answer. */
+@Serializable
+private data class KeepRow(val status: String)
+
+/** create_chapter()'s answer. */
+@Serializable
+private data class NewChapterRow(val outcome: String, val code: String? = null)
+
+/** Reads and saves the member's own writing. */
+class WritingRepository(private val calls: DatabaseCalls, private val tables: TableReads) {
+    /**
+     * The member's stories, the one worked on last first. A story's other languages stay on the
+     * website, where the original is beside them (TRANSLATE-1c).
+     */
+    suspend fun stories(): DataResult<List<MyStory>> =
+        tables.rows("stories", STORY_COLUMNS, StoryRow.serializer()).map { rows ->
+            rows.filter { it.deletedAt == null && it.editionOf == null }
+                .map { it.toStory() }
+                .sortedByDescending { it.editedAt }
+        }
+
+    /** One of the member's chapters with its text; NotFound for a deleted or unknown one. */
+    suspend fun chapter(code: String): DataResult<SavedChapter> =
+        when (val rows = tables.rowsWhere("chapters", EDITOR_COLUMNS, "code", code, EditorRow.serializer())) {
+            is DataResult.Failure -> rows
+            is DataResult.Success -> {
+                val row = rows.value.firstOrNull { it.deletedAt == null }
+                if (row == null) DataResult.Failure(DataProblem.NotFound) else DataResult.Success(row.toChapter())
+            }
+        }
+
+    /**
+     * Adds an empty chapter after the story's last one.
+     * @return its code; NotAllowed when this account can't write now.
+     */
+    suspend fun createChapter(storySlug: String): DataResult<String> {
+        val answer = calls.call(
+            CreateChapterRpc.NAME,
+            CreateChapterRpc.Args(storySlug),
+            CreateChapterRpc.Args.serializer(),
+            NewChapterRow.serializer(),
+        )
+        if (answer is DataResult.Failure) return answer
+        val row = (answer as DataResult.Success).value
+        return when {
+            row.code != null -> DataResult.Success(row.code)
+            row.outcome == "not_active" -> DataResult.Failure(DataProblem.NotAllowed)
+            else -> DataResult.Failure(DataProblem.NotFound)
+        }
+    }
+
+    /**
+     * Saves a draft, unless another device saved after [expectedVersion].
+     * Refused means a rule of the text was broken (length, a link, a picture without words).
+     */
+    suspend fun saveDraft(code: String, words: ChapterWords, expectedVersion: Int): DataResult<SaveAnswer> =
+        calls.call(
+            SaveChapterDraftRpc.NAME,
+            SaveChapterDraftRpc.Args(words.body, code, expectedVersion.toDouble(), words.title),
+            SaveChapterDraftRpc.Args.serializer(),
+            SaveRow.serializer(),
+        ).map { it.toAnswer() }
+
+    /**
+     * Puts the text the writer didn't pick in the chapter's History, before the pick is applied
+     * (S1-E3-16).
+     *
+     * @param unpicked this device's words, or null when the text in the account is the one that loses.
+     * @return true when it is safe there, so the pick may go on.
+     */
+    suspend fun keepUnpicked(code: String, unpicked: ChapterWords?): Boolean {
+        val answer = calls.call(
+            KeepUnpickedChapterVersionRpc.NAME,
+            KeepUnpickedChapterVersionRpc.Args(code, unpicked?.body, unpicked?.title),
+            KeepUnpickedChapterVersionRpc.Args.serializer(),
+            KeepRow.serializer(),
+        )
+        return answer is DataResult.Success && answer.value.status in safeInHistory
+    }
+}

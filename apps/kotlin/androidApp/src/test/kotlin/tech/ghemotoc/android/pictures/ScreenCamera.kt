@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.flowOf
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.shadows.ShadowChoreographer
 import tech.ghemotoc.android.frame.PhoneFrame
 import tech.ghemotoc.android.frame.pushedScreenRoute
@@ -68,6 +69,7 @@ enum class Device(val qualifiers: String) {
  * One picture to take.
  *
  * @property searchFor typed into the screen's field and sent, for Search's results.
+ * @property taps the names of the controls to press before the picture, in order.
  * @property isPartsPage the shared parts instead of the app.
  */
 data class Shot(
@@ -84,6 +86,17 @@ data class Shot(
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
+    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database)
+    val app = openApp(shot, backend)
+    shot.searchFor?.let { app.typeAndSend(it) }
+    if (shot.taps.isNotEmpty()) app.measureParts()
+    shot.taps.forEach(app::tapOn)
+    app.savePicture(shot.name)
+    app.close()
+}
+
+/** Starts the app on [shot]'s screen, over [backend]. */
+fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     // Step 1: the device, before the app starts.
     RuntimeEnvironment.setQualifiers("${shot.language}-${shot.device.qualifiers}")
     RuntimeEnvironment.setFontScale(shot.textSize)
@@ -92,12 +105,10 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     ShadowChoreographer.setPaused(true)
     ShadowChoreographer.setFrameDelay(FRAME)
 
-    // Step 2: the app, as MainActivity starts it, over the recorded answers.
-    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database)
+    // Step 2: the app, as MainActivity starts it.
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
-    val activity = controller.get()
     lateinit var navigation: NavHostController
-    activity.setContent {
+    controller.get().setContent {
         navigation = rememberNavController()
         CompositionLocalProvider(LocalGhemotocBackend provides backend) {
             GhemotocTheme { if (shot.isPartsPage) PartsPage() else PhoneFrame(navigation) }
@@ -109,56 +120,81 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
     shot.route?.let { navigation.navigate(pushedScreenRoute(shot.tab, it)) }
     letItSettle()
+    return OpenApp(controller)
+}
 
-    shot.searchFor?.let { words ->
-        typeAndSend(activity.window.decorView, words)
+/** The running app, ready to be pictured or used. */
+class OpenApp(private val controller: ActivityController<ComponentActivity>) {
+    /** The front window: a sheet or a dialog when one is open, else the screen. */
+    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown }
+
+    /** Everything a screen reader finds in the front window. */
+    val nodes: Sequence<SemanticsNode> get() = everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode)
+
+    /** Takes the cursor out of a text field, as closing the keyboard does. */
+    fun leaveTheField() {
+        window.clearFocus()
         letItSettle()
     }
 
-    // Robolectric measures a new screen only when it is drawn, so its parts are there after one drawing.
-    val view = activity.window.decorView
-    val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-    view.draw(Canvas(picture))
-    letItSettle()
-    shot.taps.forEach { words ->
-        tapOn(words)
+    /** Draws the screen once: Robolectric measures a new screen only then, so its parts are there after it. */
+    fun measureParts() {
+        val canvas = Canvas(emptyPicture())
+        WindowInspector.getGlobalWindowViews().forEach { it.draw(canvas) }
         letItSettle()
     }
 
-    // Step 4: the picture, drawn over the first one: a page that places itself by the size of its bars
-    // is only right the second time.
-    // A menu or a window from the bottom is a view of its own over the page.
-    WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
-    val file = File(PICTURES_FOLDER, "${shot.name}.png").apply { parentFile.mkdirs() }
-    file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    controller.pause().stop().destroy()
+    /**
+     * Saves the screen, with an open window or menu over it. A page that places itself by the size of
+     * its bars is only right the second time it is drawn.
+     */
+    fun savePicture(name: String) {
+        measureParts()
+        val picture = emptyPicture()
+        WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
+        val file = File(PICTURES_FOLDER, "$name.png").apply { parentFile.mkdirs() }
+        file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** As large as the screen. */
+    private fun emptyPicture(): Bitmap {
+        val screen = controller.get().window.decorView
+        return Bitmap.createBitmap(screen.width, screen.height, Bitmap.Config.ARGB_8888)
+    }
+
+    /** Presses the control called [words], in the window on top when it is there twice. */
+    fun tapOn(words: String) {
+        // A busy computer can still be reading the page, so the control gets a few moments to appear.
+        var triesLeft = TRIES
+        while (controlCalled(words) == null && triesLeft > 0) {
+            Thread.sleep(PAUSE_MILLIS)
+            letItSettle()
+            triesLeft -= 1
+        }
+        val control = checkNotNull(controlCalled(words)) {
+            "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
+        }
+        control.config[SemanticsActions.OnClick].action?.invoke()
+        letItSettle()
+    }
+
+    /** Types [words] into the one text field on screen and presses the keyboard's Search key. */
+    fun typeAndSend(words: String) {
+        val field = { nodes.first { SemanticsActions.SetText in it.config } }
+        field().config[SemanticsActions.SetText].action?.invoke(AnnotatedString(words))
+        letItSettle()
+        field().config[SemanticsActions.OnImeAction].action?.invoke()
+        letItSettle()
+    }
+
+    /** Leaves the app. */
+    fun close() {
+        controller.pause().stop().destroy()
+    }
 }
 
 /** Runs the app's own clock forward, so loading and page changes finish. */
-private fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).idleFor(STEP) }
-
-/** Types [words] into the one text field on screen and presses the keyboard's Search key. */
-private fun typeAndSend(screen: View, words: String) {
-    val field = { everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode).first { SemanticsActions.SetText in it.config } }
-    field().config[SemanticsActions.SetText].action?.invoke(AnnotatedString(words))
-    letItSettle()
-    field().config[SemanticsActions.OnImeAction].action?.invoke()
-}
-
-/** Presses the control called [words], in the window on top when it is there twice. */
-private fun tapOn(words: String) {
-    // A busy computer can still be reading the page, so the control gets a few moments to appear.
-    var triesLeft = TRIES
-    while (controlCalled(words) == null && triesLeft > 0) {
-        Thread.sleep(PAUSE_MILLIS)
-        letItSettle()
-        triesLeft -= 1
-    }
-    val control = checkNotNull(controlCalled(words)) {
-        "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
-    }
-    control.config[SemanticsActions.OnClick].action?.invoke()
-}
+internal fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).idleFor(STEP) }
 
 /** The control called [words], or null while there is none; words that end in "…" are the start of a longer text. */
 private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().lastOrNull { control ->
@@ -191,7 +227,7 @@ private fun everythingIn(node: SemanticsNode): Sequence<SemanticsNode> =
     sequenceOf(node) + node.children.asSequence().flatMap(::everythingIn)
 
 /** A person who is signed in, or not, for the whole picture. */
-private class FixedSession(isSignedIn: Boolean) : SessionRepository {
+internal class FixedSession(isSignedIn: Boolean) : SessionRepository {
     override val signInState: Flow<SignInState> = flowOf(if (isSignedIn) SignInState.SignedIn else SignInState.SignedOut)
 
     override suspend fun signOut(): DataResult<Unit> = DataResult.Success(Unit)

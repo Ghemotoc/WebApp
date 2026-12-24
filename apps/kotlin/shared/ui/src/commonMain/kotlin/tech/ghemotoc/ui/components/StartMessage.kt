@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -57,18 +56,16 @@ fun StartMessage(
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
-            style = if (isWholePage) GhemotocText.titleMessage else GhemotocText.titleEmpty,
+            style = if (isWholePage) GhemotocText.titleMessage.centered() else GhemotocText.titleEmpty.centered(),
             color = colors.heading,
-            textAlign = TextAlign.Center,
         )
         if (line != null) {
             Text(
                 line,
                 Modifier.padding(top = GhemotocSpace.small).widthIn(max = GhemotocSize.widestMessage),
-                style = GhemotocText.body,
+                style = GhemotocText.body.centered(),
                 color = colors.body,
-                textAlign = TextAlign.Center,
-            )
+                )
         }
         if (buttons != null) {
             Column(
@@ -85,16 +82,20 @@ fun StartMessage(
  * A page with one message in the middle of the room under the bar. With large text or on a low
  * window it scrolls instead of being cut.
  *
+ * @param foot what stands at the foot of the page, such as a row to another page.
  * @param content the message, a StartMessage or CouldNotLoad.
  */
 @Composable
-fun StartPage(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun StartPage(modifier: Modifier = Modifier, foot: (@Composable () -> Unit)? = null, content: @Composable () -> Unit) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val room = maxHeight
-        Column(Modifier.verticalScroll(rememberScrollState())) {
-            // As tall as the room, so a short message stands in the middle and a long one scrolls.
-            Box(Modifier.fillMaxWidth().heightIn(min = room), contentAlignment = Alignment.Center) {
-                Box(Modifier.padding(bottom = GhemotocSpace.large)) { PageSection { content() } }
+        // At least as tall as the room, so a short message stands in the middle and a long one scrolls.
+        Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight)) {
+            Box(Modifier.fillMaxWidth().weight(1f).padding(bottom = GhemotocSpace.large), contentAlignment = Alignment.Center) {
+                PageSection { content() }
+            }
+            if (foot != null) {
+                PageSection(top = GhemotocSpace.none, content = foot)
+                PageFoot()
             }
         }
     }

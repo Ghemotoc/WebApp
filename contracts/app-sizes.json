@@ -385,6 +385,10 @@
     "quoteIndent": {
       "value": 24,
       "use": "Before the words of a quote."
+    },
+    "belowTyping": {
+      "value": 96,
+      "use": "Under the last line a writer types, so it can stand above the keyboard."
     }
   },
   "size": {
@@ -641,6 +645,14 @@
     "placeholderCard": {
       "value": 64,
       "use": "In place of the Continue reading card."
+    },
+    "pickerCalendar": {
+      "value": 340,
+      "use": "Apple's month calendar, which has a height of its own."
+    },
+    "pickerWheels": {
+      "value": 216,
+      "use": "Apple's wheels for a time."
     }
   },
   "fixed": {

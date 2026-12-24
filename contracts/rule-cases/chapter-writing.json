@@ -1,0 +1,53 @@
+{
+  "$comment": "Chapters as they are stored (S1-E16-13). The website's editor and the app's editor both read each one and write it back; it must come out exactly the same, so a chapter can go from one to the other. What the app can't change (lists, pictures) it keeps as it is.",
+  "unchanged": [
+    { "name": "an empty chapter", "markdown": "" },
+    { "name": "two paragraphs", "markdown": "The lift stopped.\n\nNobody spoke." },
+    { "name": "bold and italic", "markdown": "She **ran** and *ran* and ***ran***." },
+    { "name": "bold inside a word", "markdown": "un**believ**able" },
+    { "name": "bold beside italic", "markdown": "**one***two*" },
+    { "name": "a scene break", "markdown": "He slept.\n\n* * *\n\nMorning came." },
+    {
+      "name": "a scene break at the start and at the end",
+      "markdown": "* * *\n\nMorning came.\n\n* * *"
+    },
+    { "name": "Romanian letters", "markdown": "Și *ținea* **mâna** pe buton." },
+    { "name": "an emoji and a dash", "markdown": "Well 🙂 — **yes** 🙂" },
+    {
+      "name": "a line break inside a paragraph",
+      "markdown": "Salt on the stair,  \nsalt on the *door*."
+    },
+    {
+      "name": "an indented line of a poem",
+      "markdown": "Salt on the stair,  \n\u00a0\u00a0\u00a0\u00a0salt on the door."
+    },
+    { "name": "headings", "markdown": "## The night porter\n\nHe waited.\n\n### Later" },
+    { "name": "a quote", "markdown": "> Mind the *doors*.\n\nHe read it twice." },
+    {
+      "name": "a link",
+      "markdown": "Read [the rules](https://example.org/a) and [**more**](https://example.org/b)."
+    },
+    {
+      "name": "a footnote",
+      "markdown": "Painted green again[The lifts are painted every spring.](footnote:), he said."
+    },
+    {
+      "name": "signs that are not marks",
+      "markdown": "2 \\* 3 \\< 7, \\[sic\\] and snake\\_case\\~"
+    },
+    {
+      "name": "a line that is not a list",
+      "markdown": "\\- No, he said.\n\n1987\\. A good year.\n\n\\# One"
+    },
+    { "name": "a play", "markdown": "**ANA:** Is it down?\n\n*She presses the button.*" },
+    {
+      "name": "a list between paragraphs",
+      "markdown": "He had:\n\n- a key\n- a lamp\n\nNothing else."
+    },
+    { "name": "a numbered list", "markdown": "1. Lock up\n2. Go home" },
+    {
+      "name": "a picture",
+      "markdown": "Look.\n\n![A lift](picture:0b0e7a52-6f0a-4c5e-9d65-1f2b3c4d5e6f)\n\nThere."
+    }
+  ]
+}

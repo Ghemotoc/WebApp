@@ -21,6 +21,10 @@ private const val READER = "teacher"
 private const val SHELF = "00000000-0000-4000-9200-000000000001"
 private const val LARGEST_TEXT = 2f
 
+/** A member without a story, and one whose parent hasn't agreed yet. */
+private const val NEW_WRITER = "blocker"
+private const val WAITING_MEMBER = "kid_14_waiting"
+
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], application = android.app.Application::class)
@@ -36,6 +40,12 @@ class ScreenPicturesTest {
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
+        photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
+        photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
+        walkThroughTheEditor()
+        compareOnOtherScreens()
+        walkThroughPublishing()
+        publishOnOtherScreens()
     }
 
     /** What a person without an account can open. */
@@ -131,6 +141,13 @@ class ScreenPicturesTest {
         Shot("home"),
         Shot("library", TopLevelDestination.Library),
         Shot("write", TopLevelDestination.Write),
+        Shot("write-chapters", TopLevelDestination.Write, AppRoute.StoryChapters("sample-5")),
+        chapterMenu,
+        chapterMenu.copy(name = "write-chapter-menu-draft", taps = listOf(MENU_OF_DRAFT)),
+        chapterMenu.copy(name = "write-chapter-delete", taps = listOf(MENU_OF_DRAFT, "Delete chapter")),
+        chapterMenu.copy(name = "write-chapter-move", taps = chapterMenu.taps + "Move later"),
+        Shot("editor", TopLevelDestination.Write, AppRoute.ChapterEditor("smp00507")),
+        Shot("editor-list", TopLevelDestination.Write, AppRoute.ChapterEditor("smp01007")),
         Shot("profile", TopLevelDestination.Profile),
         Shot("story", route = AppRoute.Story("sample-1")),
         Shot("story-contents", route = AppRoute.StoryContents("sample-1")),
@@ -195,10 +212,17 @@ class ScreenPicturesTest {
         assertEquals(emptySet(), database.missing, "Questions without a recorded answer")
     }
 
+    /** The menu of a chapter that readers have. */
+    private val chapterMenu =
+        Shot("write-chapter-menu", TopLevelDestination.Write, AppRoute.StoryChapters("sample-5"), taps = listOf(MENU_OF_PUBLISHED))
+
     private companion object {
+        const val MENU_OF_PUBLISHED = "Options for 2. What the walls said"
+        const val MENU_OF_DRAFT = "Options for 7. The night porter"
+
         /** The first words of the blurb that opens Details. */
         const val DETAILS_OF_LONG = "A choir sings 300 meters under Slănic…"
 
-        val MAIN_SCREENS = setOf("home", "library", "write", "profile", "story", "reader", "writer", "search", "settings", "shelf")
+        val MAIN_SCREENS = setOf("home", "library", "write", "editor", "profile", "story", "reader", "writer", "search", "settings", "shelf")
     }
 }
