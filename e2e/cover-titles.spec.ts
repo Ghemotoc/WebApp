@@ -114,6 +114,7 @@ test.describe('titles on covers', () => {
   for (const [language, titles] of Object.entries(hardTitles)) {
     test(`fit at every width, look and font: ${language}`, async ({ page }) => {
       await page.goto('/help');
+      await page.waitForLoadState('networkidle');
       const covers = titles.flatMap(([title, writer]) =>
         looks.flatMap((look) =>
           fonts.flatMap((font) => widths.map((width) => ({ title, writer, look, font, width }))),

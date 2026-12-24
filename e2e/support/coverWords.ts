@@ -16,6 +16,8 @@ import {
   type CoverTitleLook,
 } from '../../src/lib/cover-title';
 
+import { expect } from './test';
+
 /** One cover to draw. */
 export interface CoverToDraw {
   title: string;
@@ -108,6 +110,16 @@ export async function drawCovers(page: Page, covers: CoverToDraw[]): Promise<voi
       box.append(words);
       return box;
     });
-    document.body.replaceChildren(...covers);
+    // The page's stylesheet sits in the body too: without it the covers have no size and no font.
+    const parts = [...document.body.children];
+    parts
+      .filter((part) => !part.matches('link[rel="stylesheet"]'))
+      .forEach((part) => part.remove());
+    document.body.append(...covers);
   }, drawn);
+  // The covers must have their real widths, or the checks on their words would prove nothing.
+  const widths = await page
+    .locator('.cover-book')
+    .evaluateAll((all) => all.map((cover) => cover.getBoundingClientRect().width));
+  expect(widths).toEqual(covers.map((cover) => cover.width));
 }
