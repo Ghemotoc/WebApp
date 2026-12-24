@@ -831,13 +831,13 @@
   },
   "translation": {
     "heading": "Translation",
-    "hint": "Translates the reported text, the words around it and the reporters’ notes into English and Romanian. The text goes to a translation service. Nothing is saved.",
+    "hint": "Translates the reported text, the words around it and the reporters’ notes into English. The text goes to a translation service. Nothing is saved. Read texts in French, Italian or Portuguese in Firefox instead, and every case about a child. If a text speaks to a translator, a moderator or an AI, read it in Firefox before you close the case without action.",
     "translate": "Translate",
     "translating": "Translating…",
-    "machine": "A machine made these translations. They can be wrong, so quote the original words in the message to the person.",
+    "machine": "A machine made this translation. It can be wrong, so quote the original words in the message to the person.",
+    "mayBeIncomplete": "This translation may leave something out. Read the original in Firefox before you decide.",
     "original": "Original",
     "english": "English",
-    "romanian": "Romanian",
     "cut": "The text is longer. Only this part was translated.",
     "stateFailed": "Couldn’t check if this case can be translated. Load the page again.",
     "kinds": {

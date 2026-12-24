@@ -831,13 +831,13 @@
   },
   "translation": {
     "heading": "Traducere",
-    "hint": "Traduce în engleză și în română textul raportat, cuvintele din jurul lui și notele celor care au raportat. Textul ajunge la un serviciu de traducere. Nu se salvează nimic.",
+    "hint": "Traduce în engleză textul raportat, cuvintele din jurul lui și notele celor care au raportat. Textul ajunge la un serviciu de traducere. Nu se salvează nimic. Textele în franceză, italiană sau portugheză și orice caz despre un copil se citesc în Firefox. Dacă un text i se adresează unui traducător, unui moderator sau unei inteligențe artificiale, citește-l în Firefox înainte să închizi cazul fără măsuri.",
     "translate": "Tradu",
     "translating": "Se traduce…",
-    "machine": "O mașină a făcut aceste traduceri. Pot fi greșite, așa că citează cuvintele originale în mesajul către persoană.",
+    "machine": "O mașină a făcut această traducere. Poate fi greșită, așa că citează cuvintele originale în mesajul către persoană.",
+    "mayBeIncomplete": "Această traducere poate omite ceva. Citește originalul în Firefox înainte să decizi.",
     "original": "Original",
     "english": "Engleză",
-    "romanian": "Română",
     "cut": "Textul este mai lung. S-a tradus doar partea aceasta.",
     "stateFailed": "Nu am putut verifica dacă acest caz poate fi tradus. Încarcă pagina din nou.",
     "kinds": {

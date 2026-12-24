@@ -1,9 +1,10 @@
 /**
- * CaseTranslationPanel: "Translate" on a case page, and the original with its English and Romanian
- * translations side by side (story S1-E18-04, part 2).
+ * CaseTranslationPanel: "Translate" on a case page, and the original with its English
+ * translation side by side (story S1-E18-04, part 2).
  *
- * Nothing is translated until the moderator presses the button. Both translations come from the
- * original, which stays on the page, and the panel says that a machine made them. When the service
+ * Nothing is translated until the moderator presses the button. The original stays on the page, and the
+ * panel says that a machine made the translation and warns when it may leave something out (Sam,
+ * SECURITY, 24 Dec 2026: a member's text can give the model an order). When the service
  * doesn't answer, it says so: the case can still be decided. The button is hidden while the switch
  * case_translation is off, and on a case about children's safety until that has its own switch.
  * "I read this in Firefox" (S1-E18-22) shows while the setting reports_read_in_firefox is on, on every
@@ -22,7 +23,7 @@ import type { CaseTranslation } from '../hooks/useCaseTranslation';
 /**
  * One version of a text under its name.
  *
- * @param props.name - "Original", "English" or "Romanian"
+ * @param props.name - "Original" or "English"
  * @param props.words - the text
  * @param props.language - the language, so a screen reader reads it right; unknown for the original
  * @returns the block
@@ -43,7 +44,7 @@ function Version({ name, words, language }: { name: string; words: string; langu
 }
 
 /**
- * One text of the case with its three versions.
+ * One text of the case with its two versions.
  *
  * @returns a list item
  */
@@ -60,11 +61,11 @@ function TranslatedItem({ text }: { text: TranslatedText }) {
             : `translation.kinds.${text.kind}`,
         )}
       </p>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-2">
         <Version name={t('translation.original')} words={text.original} />
         <Version name={t('translation.english')} words={text.en} language="en" />
-        <Version name={t('translation.romanian')} words={text.ro} language="ro" />
       </div>
+      {text.mayBeIncomplete && <Notice tone="warning">{t('translation.mayBeIncomplete')}</Notice>}
       {text.isCut && <p className="m-0 type-meta text-ink-muted">{t('translation.cut')}</p>}
     </li>
   );

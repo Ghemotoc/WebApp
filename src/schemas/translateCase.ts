@@ -26,12 +26,13 @@ export const caseTextsSchema = z.array(
 );
 export type CaseText = z.infer<typeof caseTextsSchema>[number];
 
-/** One text with its two translations, each made from the original. */
+/** One text with its English translation. */
 export const translatedTextSchema = z.object({
   kind: z.enum(caseTextKinds),
   original: z.string(),
   en: z.string(),
-  ro: z.string(),
+  /** Whether the translation may leave something out, so the original is read in Firefox. */
+  mayBeIncomplete: z.boolean(),
   /** Whether these are the reported words, or only what was around them. */
   isReported: z.boolean(),
   /** Whether only a part of a long text was translated. */
