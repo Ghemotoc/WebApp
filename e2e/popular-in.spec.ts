@@ -8,6 +8,7 @@
  * - the Popular See all page keeps the country in its address, and a country with too few ranked
  *   stories says it shows the overall ranking;
  * - a member's drop-down starts on the country on their profile;
+ * - on a phone the shelf's heading never touches the drop-down, in every open language;
  * - the Popular See all page passes axe and doesn't scroll sideways at 390, 768 and 1440 px,
  *   light and night, Romanian and English.
  * How the country is faked: the local server reads an X-Fake-Country header (never on Cloudflare).
@@ -125,6 +126,50 @@ async function openAsVisitorFrom(browser: Browser, country: string, address: str
   return page;
 }
 
+/**
+ * The free room between the Popular heading's words and the drop-down with its label.
+ *
+ * @param page - Discover, with the Popular shelf drawn
+ * @returns the room in px, sideways or up and down, whichever is larger; below 0 they cross
+ */
+async function headingGap(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const dropDown = document.querySelector('#discover-popular-in');
+    const label = document.querySelector('label[for="discover-popular-in"]');
+    const heading = dropDown?.closest('section')?.querySelector('h2');
+    if (!dropDown || !label || !heading) throw new Error('the Popular shelf is not drawn');
+    // The words themselves, since the heading's own box can be narrower than its text.
+    const range = document.createRange();
+    range.selectNodeContents(heading);
+    const words = range.getBoundingClientRect();
+    const controls = [dropDown, label]
+      .map((element) => element.getBoundingClientRect())
+      // A label only for screen readers is a 1 px box and can't cross anything.
+      .filter((box) => box.width > 1);
+    const left = Math.min(...controls.map((box) => box.left));
+    const top = Math.min(...controls.map((box) => box.top));
+    return Math.max(left - words.right, top - words.bottom);
+  });
+}
+
+/**
+ * One public story in a language: a visitor's lists hold only stories in the page's language, and
+ * an empty Popular shelf has no drop-down. cleanUp() removes it.
+ *
+ * @param language - the story's language code
+ */
+function addStoryIn(language: string) {
+  runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
+      completion_status, rating, first_published_at, last_chapter_published_at)
+    values ('${adultWriterId}', 'pop-e2e-in-${language}', 'Story ${language}', 'x', '${language}',
+      (select id from public.categories where slug = 'fiction'), 'ongoing', 'all_ages', now(), now());
+    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+      word_count, status, published_title, published_body, published_word_count, first_published_at)
+    select id, user_id, 'pope2e${language}', 1, 'One', 'x', 1, 'published', 'One', 'Text.', 1, now()
+    from public.stories where slug = 'pop-e2e-in-${language}';
+    select public.compute_story_scores();`);
+}
+
 test.describe('"Popular in" a country (MARKETS-2d)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(seedStories);
@@ -202,6 +247,30 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
     ).toHaveValue('RO');
     await context.close();
   });
+
+  // S1-E18-22: "Populært" ran into its own drop-down's label on a phone in Norwegian and Danish.
+  for (const language of ['en', 'ro', 'sv', 'nb', 'da']) {
+    test(`the heading never touches the drop-down on a phone: ${language}`, async ({ browser }) => {
+      addStoryIn(language);
+      const context = await browser.newContext({
+        extraHTTPHeaders: { 'X-Fake-Country': 'GB' },
+        viewport: { width: 390, height: 844 },
+      });
+      await context.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+        LANGUAGE_STORAGE_KEY,
+        language,
+      ] as const);
+      const page = await context.newPage();
+      await page.goto('/discover');
+      const dropDown = page.locator('#discover-popular-in');
+      await expect(dropDown).toBeVisible();
+      for (const width of [320, 360, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        expect(await headingGap(page), `the gap at ${width} px`).toBeGreaterThanOrEqual(8);
+      }
+      await context.close();
+    });
+  }
 
   for (const view of everyView(['/discover/all/popular?country=SE'])) {
     test(`axe, Popular See all: ${view.width} px, ${view.theme}, ${view.language}`, async ({
