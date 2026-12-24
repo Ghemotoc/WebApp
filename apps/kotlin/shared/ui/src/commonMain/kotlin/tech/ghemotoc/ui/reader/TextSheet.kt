@@ -11,30 +11,23 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -54,7 +47,7 @@ import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsChange
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProblemLine
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.reading.fontName
 import tech.ghemotoc.ui.reading.fontsInOrder
@@ -78,6 +71,7 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTheme
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.phoneTextScale
 
 /** Two choices a line, so each name fits at large text. */
 private const val CHOICES_IN_A_LINE = 2
@@ -105,9 +99,8 @@ internal fun TextSheet(
     actions: TextSheetActions,
 ) {
     val window = windowSize()
-    val size = readingTextSize(settings, LocalDensity.current.fontScale, window)
-    ReaderSheet(actions.close) {
-        SectionHeading(stringResource(Res.string.appReader__text))
+    val size = readingTextSize(settings, phoneTextScale(), window)
+    WindowPage(stringResource(Res.string.appReader__text), actions.close) {
         if (couldNotSave) ProblemLine(stringResource(Res.string.readingSettings__settings__saveFailed))
         SizeSlider(size) { picked -> actions.change { it.copy(textSize = picked) } }
         ChoiceGroup(Res.string.readingSettings__settings__paper, ReadingPaper.entries) { paper, modifier ->
@@ -126,30 +119,9 @@ internal fun TextSheet(
 /** A note from the writer, or from the classic's editor. */
 @Composable
 internal fun FootnoteSheet(footnote: TextRun.Footnote, look: TextLook, onClose: () -> Unit) {
-    ReaderSheet(onClose) {
-        SectionHeading(stringResource(Res.string.reading__footnote__heading, footnote.number))
+    WindowPage(stringResource(Res.string.reading__footnote__heading, footnote.number), onClose) {
         val runs = remember(footnote) { inlineRuns(footnote.note, FootnoteCounter()) }
         RunsText(runs, look, style = look.body.copy(color = GhemotocTokens.colors.body))
-    }
-}
-
-/** The sheet itself: it closes by swiping down, tapping outside or Back. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun ReaderSheet(onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    ModalBottomSheet(
-        onDismissRequest = onClose,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = GhemotocTokens.colors.paper,
-    ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(start = GhemotocSpace.sheetEdgeWide, end = GhemotocSpace.sheetEdgeWide, bottom = GhemotocSpace.sheetFoot),
-            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide),
-            content = content,
-        )
     }
 }
 

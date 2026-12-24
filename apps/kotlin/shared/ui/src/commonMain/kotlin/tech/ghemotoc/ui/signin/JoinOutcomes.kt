@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
@@ -77,7 +78,7 @@ private fun EmailSentStep(email: String, state: JoinState, flow: JoinFlow, onLog
     PageText(stringResource(Res.string.auth__signUp__sent__body, email))
     PageText(stringResource(Res.string.auth__signUp__sent__spam))
     PageText(stringResource(Res.string.appSignIn__logInAfter))
-    MainButton(stringResource(Res.string.joinPrompt__dialog__logIn), onLogIn, Modifier.fillMaxWidth())
+    ButtonGroup { MainButton(stringResource(Res.string.joinPrompt__dialog__logIn), onLogIn) }
     SendAgainButton(
         stringResource(Res.string.auth__signUp__sent__resend),
         state.canSendAgainAt,

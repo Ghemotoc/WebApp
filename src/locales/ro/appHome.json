@@ -27,15 +27,15 @@
   },
   "agoShort": {
     "now": "acum",
-    "minutes": "{{count}} min",
-    "hours": "{{count}} h",
-    "days": "{{count}} z",
-    "weeks": "{{count}} săpt.",
+    "minutes": "{{number}} min",
+    "hours": "{{number}} h",
+    "days": "{{number}} z",
+    "weeks": "{{number}} săpt.",
     "months_one": "{{count}} lună",
     "months_few": "{{count}} luni",
-    "months_other": "{{count}} luni",
+    "months_other": "{{count}} de luni",
     "years_one": "{{count}} an",
     "years_few": "{{count}} ani",
-    "years_other": "{{count}} ani"
+    "years_other": "{{count}} de ani"
   }
 }

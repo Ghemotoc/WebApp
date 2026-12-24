@@ -6,6 +6,9 @@
  * GhemotocSpace, GhemotocSize, GhemotocFixed or GhemotocRadii. The numbers live in one file,
  * contracts/app-sizes.json, so a new size there reaches every screen at once.
  *
+ * Second rule (S1-E16-17b): a screen takes its buttons, fields and chips from the shared parts in
+ * `components/`, never from Material itself, so one change there reaches every screen too.
+ *
  * Who runs it: `npm run apps:size-guard` (CI, job "checks", and scripts/run-all-checks.sh).
  * What it reads: the Kotlin screens (shared/ui and the Android frame), comments left out, never
  * tests. What it reports: each file, line and text that breaks the rule; it exits with 1.
@@ -36,6 +39,21 @@ export const allowedPaths = [
   // The writing screens change in S1-E16-13; they move to the names once that is in main.
   `${sharedScreens}/write/`,
 ];
+
+/**
+ * Where Material's own buttons, fields and chips may be used: the shared parts, and the Google and
+ * Apple buttons, which keep the companies' own look (DoD, third-party buttons).
+ */
+export const materialPaths = [
+  `${sharedScreens}/components/`,
+  `${sharedScreens}/signin/CompanyButtons.kt`,
+  // The writing screens move to the shared parts with S1-E16-13.
+  `${sharedScreens}/write/`,
+];
+
+/** Material's controls that have a shared part. */
+const materialControl =
+  /import androidx\.compose\.material3\.(?:\w*Button|\w*TextField|\w*Chip|\*)(?!\w)/g;
 
 /** What a screen may not type. */
 const patterns: ReadonlyArray<{ pattern: RegExp; reason: string }> = [
@@ -93,33 +111,56 @@ export function checkScreen(file: string, code: string): SizeFinding[] {
     );
 }
 
-/** Says whether a file stands on the list of exceptions. */
-export function isAllowedPath(file: string): boolean {
-  return allowedPaths.some((path) => (path.endsWith('/') ? file.startsWith(path) : file === path));
+/**
+ * Finds Material's own buttons, fields and chips in one screen file.
+ *
+ * @param file the file's path from the repository root.
+ * @param code its contents.
+ * @returns the controls that should be a shared part; none in the files that may use them.
+ */
+export function checkControls(file: string, code: string): SizeFinding[] {
+  if (isAllowedPath(file, materialPaths)) return [];
+  return withoutCommentText(code)
+    .split('\n')
+    .flatMap((line, index) =>
+      (line.match(materialControl) ?? []).map((text) => ({
+        file,
+        line: index + 1,
+        text,
+        reason: 'a Material control instead of a shared part from components/',
+      })),
+    );
+}
+
+/** Says whether a file stands on a list of exceptions; a path that ends in "/" is a folder. */
+export function isAllowedPath(file: string, paths: readonly string[] = allowedPaths): boolean {
+  return paths.some((path) => (path.endsWith('/') ? file.startsWith(path) : file === path));
 }
 
 /**
  * Checks every screen.
  *
  * @param root the repository root.
- * @returns the typed sizes outside the exceptions, and the exceptions no longer needed.
+ * @returns the typed sizes and Material controls outside the exceptions, and the exceptions no longer needed.
  */
 export function checkScreens(root: string): { findings: SizeFinding[]; unused: string[] } {
   // Step 1: read every Kotlin file with screens.
-  const all = screenFolders
+  const screens = screenFolders
     .flatMap((folder) => filesToCheck(join(root, folder)))
     .filter((path) => path.endsWith('.kt'))
-    .flatMap((path) => checkScreen(relative(root, path), readFileSync(path, 'utf8')));
+    .map((path) => ({ file: relative(root, path), code: readFileSync(path, 'utf8') }));
+  const all = screens.flatMap(({ file, code }) => checkScreen(file, code));
+  const controls = screens.flatMap(({ file, code }) => checkControls(file, code));
   // Step 2: an exception that covers nothing any more has to leave the list.
   const unused = allowedPaths.filter((path) => !all.some(({ file }) => file.startsWith(path)));
-  return { findings: all.filter(({ file }) => !isAllowedPath(file)), unused };
+  return { findings: [...all.filter(({ file }) => !isAllowedPath(file)), ...controls], unused };
 }
 
 /** Runs from the command line and fails when a screen types a size. */
 function main(): void {
   const { findings, unused } = checkScreens(process.cwd());
   if (findings.length === 0 && unused.length === 0) {
-    console.log('Every app screen takes its sizes from contracts/app-sizes.json.');
+    console.log('Every app screen takes its sizes and its controls from the shared system.');
     return;
   }
   for (const { file, line, text, reason } of findings) {
@@ -130,6 +171,9 @@ function main(): void {
   }
   if (findings.length > 0) {
     console.error('Give each size a name in contracts/app-sizes.json, then npm run apps:theme.');
+    console.error(
+      'Use the shared buttons, fields and chips in ui/components (apps/kotlin/README.md).',
+    );
   }
   process.exit(1);
 }

@@ -5,7 +5,6 @@
  */
 package tech.ghemotoc.ui.profile
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
@@ -27,9 +26,11 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.MyProfile
-import tech.ghemotoc.data.ProfileStory
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.library.LibraryPageLoader
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -38,15 +39,13 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appProfile__followerCount
 import tech.ghemotoc.ui.resources.appProfile__stories
 import tech.ghemotoc.ui.resources.appProfile__storyCount
-import tech.ghemotoc.ui.resources.chapterEndAbout__status__completed
-import tech.ghemotoc.ui.resources.chapterEndAbout__status__ongoing
 import tech.ghemotoc.ui.resources.common__nav__editProfile
 import tech.ghemotoc.ui.resources.people__profile__noStoriesMine
 import tech.ghemotoc.ui.resources.people__profile__noStoriesTitle
 import tech.ghemotoc.ui.resources.people__profile__storyMeta
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.TitleRow
+import tech.ghemotoc.ui.stories.completionName
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -66,16 +65,22 @@ internal fun MyProfilePage(page: MyProfile) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         WhoIAm(page)
         Spacer(Modifier.height(GhemotocSpace.large))
-        QuietButton(
-            stringResource(Res.string.common__nav__editProfile),
-            onClick = { navigator.open(AppRoute.SettingsPart(SettingsPage.EditProfile)) },
-            Modifier.fillMaxWidth(),
-        )
+        ButtonGroup {
+            QuietButton(
+                stringResource(Res.string.common__nav__editProfile),
+                onClick = { navigator.open(AppRoute.SettingsPart(SettingsPage.EditProfile)) },
+            )
+        }
         Spacer(Modifier.height(GhemotocSpace.huge))
-        SectionHeading(stringResource(Res.string.appProfile__stories))
+        SectionTitle(stringResource(Res.string.appProfile__stories))
         if (page.stories.isEmpty()) NoStories()
         page.stories.forEach { story ->
-            TitleRow(story.title, storyFacts(story), onOpen = { navigator.open(AppRoute.Story(story.slug)) })
+            TitleRow(
+                story.title,
+                pluralStringResource(Res.plurals.people__profile__storyMeta, story.chapterCount, story.chapterCount),
+                onOpen = { navigator.open(AppRoute.Story(story.slug)) },
+                end = completionName(story.completionStatus)?.let { RowEnd(stringResource(it)) },
+            )
         }
     }
 }
@@ -119,28 +124,14 @@ private fun ColumnScope.WhoIAm(page: MyProfile) {
     }
 }
 
-/** "3 chapters · Ongoing". */
-@Composable
-private fun storyFacts(story: ProfileStory): String = metaLine(
-    pluralStringResource(Res.plurals.people__profile__storyMeta, story.chapterCount, story.chapterCount),
-    when (story.completionStatus) {
-        "ongoing" -> stringResource(Res.string.chapterEndAbout__status__ongoing)
-        "completed" -> stringResource(Res.string.chapterEndAbout__status__completed)
-        else -> null
-    },
-)
-
 /** Nothing published yet, and what puts something here. */
 @Composable
 private fun NoStories() {
-    Column(Modifier.fillMaxWidth().padding(top = GhemotocSpace.small), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-        Text(
-            stringResource(Res.string.people__profile__noStoriesTitle),
-            style = GhemotocText.label,
-            color = GhemotocTokens.colors.heading,
-        )
-        PageText(stringResource(Res.string.people__profile__noStoriesMine))
-    }
+    StartMessage(
+        stringResource(Res.string.people__profile__noStoriesTitle),
+        stringResource(Res.string.people__profile__noStoriesMine),
+        Modifier.padding(top = GhemotocSpace.wide),
+    )
 }
 
 /** Grey blocks in the shape of the circle, the name, the button and two stories. */

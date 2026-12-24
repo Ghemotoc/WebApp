@@ -5,7 +5,6 @@
  */
 package tech.ghemotoc.ui.library
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,12 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__shelves__newChapter
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.StoryCardAnswer
@@ -60,26 +60,31 @@ private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> U
     val navigator = LocalAppNavigator.current
     LazyColumn {
         if (content.pile.stories.isEmpty()) {
-            item(key = "empty") { Box(Modifier.padding(top = GhemotocSpace.section)) { PageText(emptyLine) } }
+            item(key = "empty") { StartMessage(emptyLine, modifier = Modifier.padding(top = GhemotocSpace.section)) }
         }
         items(content.pile.stories, key = { it.id }) { story ->
             StoryRow(
                 story,
                 meta = placeLine(story, content.places[story.slug]),
                 onOpen = { navigator.open(AppRoute.Story(story.slug)) },
+                end = newChapterEnd(content.places[story.slug]),
             )
         }
         if (content.pile.hasMore) item(key = "more") { MoreFoot(content.pile.stories.size, content.pile.hasMoreFailed, onMore) }
     }
 }
 
-/** "inkwolf · Chapter 3 · new chapter"; only the writer when there is no place to name. */
+/** "inkwolf · Chapter 3"; only the writer when there is no place to name. */
 @Composable
 private fun placeLine(story: StoryCardAnswer, place: CardPlaceAnswer?): String = metaLine(
     story.writer.shownName,
     place?.let { chapterWords(story, it.kind, it.kindNumber) },
-    if (place?.hasNewChapter == true) stringResource(Res.string.library__shelves__newChapter) else null,
 )
+
+/** "new chapter" at the row's end, once one came out after the reader stopped. */
+@Composable
+private fun newChapterEnd(place: CardPlaceAnswer?): RowEnd? =
+    if (place?.hasNewChapter == true) RowEnd(stringResource(Res.string.library__shelves__newChapter)) else null
 
 /** Grey blocks in the shape of the title and four rows. */
 @Composable

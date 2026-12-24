@@ -35,9 +35,9 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.UsernameAnswer
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.HintLine
-import tech.ghemotoc.ui.components.LabelledField
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProblemLine
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__handle__checkFailed
 import tech.ghemotoc.ui.resources.account__handle__checking
@@ -185,7 +185,7 @@ private fun UsernameField(state: JoinState, focus: JoinFocus, onChange: (JoinFie
         answer == UsernameAnswer.Free -> stringResource(Res.string.account__handle__free, typed)
         else -> null
     }
-    LabelledField(
+    TextField(
         stringResource(Res.string.account__handle__label),
         state.form.username,
         { onChange(JoinField.Username, it) },

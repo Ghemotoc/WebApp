@@ -49,7 +49,10 @@ data class CoverChoice(
     val look: CoverTitleLook = CoverTitleLook.LABEL,
     val font: CoverTitleFont = CoverTitleFont.READING,
     val upload: CoverUpload? = null,
-)
+) {
+    /** False for a picture alone; the title then stands under the cover as text. */
+    val drawsTitle: Boolean get() = upload == null || upload.hasLabel
+}
 
 /** The hash's starting value and multiplier (FNV-1a, 32 bits), the website's hashText(). */
 private const val HASH_START = 0x811C9DC5u

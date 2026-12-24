@@ -3,7 +3,13 @@
  * scripts/contracts/app-size-guard.ts.
  */
 import { describe, expect, it } from 'vitest';
-import { allowedPaths, checkScreen, checkScreens, isAllowedPath } from './app-size-guard';
+import {
+  allowedPaths,
+  checkControls,
+  checkScreen,
+  checkScreens,
+  isAllowedPath,
+} from './app-size-guard';
 
 /** What the guard finds in a line of code. */
 function foundIn(code: string): string[] {
@@ -39,6 +45,22 @@ describe('the size guard', () => {
     ['import androidx.compose.ui.unit.dp'],
   ])('lets %s pass', (code) => {
     expect(foundIn(code)).toEqual([]);
+  });
+
+  it.each(['OutlinedButton', 'IconButton', 'OutlinedTextField', 'FilterChip', '*'])(
+    "finds Material's own %s in a screen",
+    (control) => {
+      const code = `import androidx.compose.material3.${control}`;
+      expect(checkControls('Screen.kt', code)).toHaveLength(1);
+    },
+  );
+
+  it('lets the shared parts use Material, and screens use the shared parts', () => {
+    const material = 'import androidx.compose.material3.Button';
+    const parts = 'apps/kotlin/shared/ui/src/commonMain/kotlin/tech/ghemotoc/ui/components/';
+    expect(checkControls(`${parts}ButtonBody.kt`, material)).toEqual([]);
+    expect(checkControls('Screen.kt', 'import tech.ghemotoc.ui.components.IconButton')).toEqual([]);
+    expect(checkControls('Screen.kt', 'import androidx.compose.material3.Text')).toEqual([]);
   });
 
   it('names the right line under a long comment', () => {

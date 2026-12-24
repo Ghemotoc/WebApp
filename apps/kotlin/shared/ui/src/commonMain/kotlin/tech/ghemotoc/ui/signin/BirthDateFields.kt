@@ -6,23 +6,15 @@
  */
 package tech.ghemotoc.ui.signin
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,18 +23,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LabelledField
+import tech.ghemotoc.ui.components.PickField
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__months__april
 import tech.ghemotoc.ui.resources.appSignIn__months__august
@@ -61,11 +50,8 @@ import tech.ghemotoc.ui.resources.auth__signUp__birthDate__month
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__monthPlaceholder
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__year
 import tech.ghemotoc.ui.theme.GhemotocFixed
-import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** January to December. */
 internal val monthNames: List<StringResource> = listOf(
@@ -114,7 +100,7 @@ internal fun BirthDateFields(form: JoinForm, focus: JoinFocus, onChange: (JoinFi
 /** The day, one or two digits. */
 @Composable
 private fun DayField(form: JoinForm, focus: JoinFocus, onChange: (JoinField, String) -> Unit, modifier: Modifier) {
-    LabelledField(
+    TextField(
         stringResource(Res.string.auth__signUp__birthDate__day),
         form.day,
         { onChange(JoinField.Day, it) },
@@ -127,7 +113,7 @@ private fun DayField(form: JoinForm, focus: JoinFocus, onChange: (JoinField, Str
 /** The year, four digits. */
 @Composable
 private fun YearField(form: JoinForm, focus: JoinFocus, onChange: (JoinField, String) -> Unit, modifier: Modifier) {
-    LabelledField(
+    TextField(
         stringResource(Res.string.auth__signUp__birthDate__year),
         form.year,
         { onChange(JoinField.Year, it) },
@@ -149,11 +135,7 @@ private fun MonthField(month: String, focus: JoinFocus, onChange: (JoinField, St
         Box {
             // "Month" before a choice, "Month, March" after it.
             val spoken = if (chosen == null) label else "$label, $shown"
-            MonthButton(
-                shown,
-                isChosen = chosen != null,
-                Modifier.focusRequester(focus.of(JoinField.Month)).semantics { contentDescription = spoken },
-            ) { isOpen = true }
+            PickField(shown, isChosen = chosen != null, spoken, Modifier.focusRequester(focus.of(JoinField.Month))) { isOpen = true }
             DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
                 monthNames.forEachIndexed { index, name ->
                     DropdownMenuItem(
@@ -166,39 +148,5 @@ private fun MonthField(month: String, focus: JoinFocus, onChange: (JoinField, St
                 }
             }
         }
-    }
-}
-
-/** The closed menu: it looks like the fields beside it, with an arrow at the end. */
-@Composable
-private fun MonthButton(text: String, isChosen: Boolean, modifier: Modifier, onOpen: () -> Unit) {
-    val colors = GhemotocTokens.colors
-    OutlinedButton(
-        onClick = onOpen,
-        modifier = modifier.fillMaxWidth().heightIn(min = GhemotocSize.fieldTall),
-        shape = RoundedCornerShape(GhemotocRadii.field),
-        border = BorderStroke(GhemotocFixed.line, colors.controlBorder),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = colors.field),
-        contentPadding = PaddingValues(horizontal = GhemotocSpace.medium),
-    ) {
-        Text(
-            text,
-            Modifier.weight(1f),
-            style = GhemotocText.long,
-            color = if (isChosen) colors.ink else colors.meta,
-        )
-        DownArrow()
-    }
-}
-
-/** The menu's arrow, drawn as the website's drop-downs draw theirs. */
-@Composable
-private fun DownArrow() {
-    val colour = GhemotocTokens.colors.heading
-    Canvas(Modifier.size(GhemotocSize.iconArrow)) {
-        val tip = Offset(size.width * 0.5f, size.height * 0.68f)
-        val line = GhemotocFixed.lineThick.toPx()
-        drawLine(colour, Offset(size.width * 0.14f, size.height * 0.32f), tip, line, StrokeCap.Round)
-        drawLine(colour, tip, Offset(size.width * 0.86f, size.height * 0.32f), line, StrokeCap.Round)
     }
 }

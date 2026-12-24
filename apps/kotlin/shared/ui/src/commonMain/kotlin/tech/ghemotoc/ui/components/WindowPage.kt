@@ -1,0 +1,164 @@
+/*
+ * A window that comes up from the foot of the screen, as tall as what it holds (S1-E16-17c;
+ * WindowPage on the design boards). It carries a short task or a question: a new shelf, a report,
+ * the text settings, "Delete this shelf?".
+ * Who calls it: every sheet and every question of the apps.
+ * What it calls next: Material's bottom sheet, on both phones. Swiping it down, a tap outside, the
+ * system's Back and VoiceOver's escape close it, and so does its own button.
+ */
+package tech.ghemotoc.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appLibrary__close
+import tech.ghemotoc.ui.resources.appStory__back
+import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
+import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.WithTextLimit
+
+/**
+ * The window over the page that opened it.
+ *
+ * @param title its name or its question, in the middle of its bar.
+ * @param onClose it was closed; the screen stops drawing it.
+ * @param onBack one step back inside the window, or null when it has one step.
+ * @param buttons its buttons, the main one first; null when picking something closes it.
+ * @param contentKey the step on screen, so that the next one starts at its top.
+ * @param content what it holds; it scrolls when it is taller than the screen.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WindowPage(
+    title: String,
+    onClose: () -> Unit,
+    onBack: (() -> Unit)? = null,
+    buttons: (@Composable () -> Unit)? = null,
+    contentKey: Any? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    // Only Android's screens draw their own Back button, so that tells the two phones apart.
+    val isAndroid = LocalDrawsBackButton.current
+    ModalBottomSheet(
+        onDismissRequest = onClose,
+        // Open or closed, never half: the button must stay above the keyboard.
+        sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
+        shape = if (isAndroid) BottomSheetDefaults.ExpandedShape else IphoneShape,
+        containerColor = GhemotocTokens.colors.surfaceDialog,
+        // Apple's windows have no handle.
+        dragHandle = if (isAndroid) ({ Handle() }) else null,
+    ) {
+        // A window is outside the page's theme on some phones, so the limit on large text is set again.
+        WithTextLimit { WindowContent(title, onClose, onBack, buttons, contentKey, content) }
+    }
+}
+
+/** The corners at the top of a window on iPhone. */
+private val IphoneShape = RoundedCornerShape(topStart = GhemotocRadii.dialog, topEnd = GhemotocRadii.dialog)
+
+/** Android's handle. Material's own stands in more room, which pushes the name down. */
+@Composable
+private fun Handle() {
+    Box(
+        Modifier
+            .padding(top = GhemotocSpace.medium)
+            .size(GhemotocSize.windowHandle, GhemotocSpace.tiny)
+            .background(GhemotocTokens.colors.controlBorder, CircleShape),
+    )
+}
+
+/** What stands in the window: its bar, what it holds and its buttons under that. */
+@Composable
+private fun WindowContent(
+    title: String,
+    onClose: () -> Unit,
+    onBack: (() -> Unit)?,
+    buttons: (@Composable () -> Unit)?,
+    contentKey: Any?,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().imePadding()) {
+        WindowBar(title, onClose, onBack)
+        Column(
+            Modifier
+                .verticalScroll(key(contentKey) { rememberScrollState() })
+                .padding(start = GhemotocSpace.sheetEdge, end = GhemotocSpace.sheetEdge, bottom = GhemotocSpace.sheetFoot),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large), content = content)
+            if (buttons != null) ButtonGroup(Modifier.padding(top = GhemotocSpace.wide), buttons = buttons)
+        }
+    }
+}
+
+/** Close, or Back in a later step, and the name between them; each phone has Close on its own side. */
+@Composable
+private fun WindowBar(title: String, onClose: () -> Unit, onBack: (() -> Unit)?) {
+    val closesAtEnd = LocalDrawsBackButton.current
+    CenteredBar(
+        start = {
+            if (onBack != null) IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack)
+            if (onBack == null && !closesAtEnd) CloseButton(onClose)
+        },
+        end = { if (closesAtEnd) CloseButton(onClose) },
+    ) {
+        // A question may be long, so it wraps instead of ending in "…". A new step is read out.
+        Text(
+            title,
+            Modifier.padding(vertical = GhemotocSpace.small).semantics {
+                heading()
+                liveRegion = LiveRegionMode.Polite
+            },
+            style = GhemotocText.titleWindow,
+            color = GhemotocTokens.colors.heading,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** The cross. */
+@Composable
+private fun CloseButton(onClose: () -> Unit) =
+    IconButton(GhemotocIcons.Close, stringResource(Res.string.appLibrary__close), onClose)
+
+/** The words of a question or an answer, in the middle of the window. */
+@Composable
+fun WindowText(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier.fillMaxWidth(),
+        style = GhemotocText.body,
+        color = GhemotocTokens.colors.body,
+        textAlign = TextAlign.Center,
+    )
+}

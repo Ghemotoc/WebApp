@@ -16,8 +16,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import kotlin.math.roundToInt
 import tech.ghemotoc.core.database.ReadingFont
-import tech.ghemotoc.core.rules.clampTextSize
+import tech.ghemotoc.core.rules.SMALLEST_TEXT_SIZE
 import tech.ghemotoc.core.rules.deviceTextSize
 import tech.ghemotoc.core.rules.readingColumnWidth
 import tech.ghemotoc.core.rules.readingLineHeight
@@ -26,6 +27,7 @@ import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocFonts
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.WindowWidth
+import tech.ghemotoc.ui.theme.phoneTextScale
 import tech.ghemotoc.ui.theme.windowWidthOf
 
 /** The device's normal text size, which its font scale multiplies. */
@@ -38,13 +40,14 @@ private val dyslexiaLetterSpacing = 0.04.em
  * The style for chapter text; the page's colour is the paper's, so none is set here.
  *
  * A size the reader picked is that size whatever the device's own text setting is, because the
- * reader chose it by eye. With none picked the text follows the device, up to the slider's largest.
+ * reader chose it by eye. With none picked the text follows the device, with no limit on a phone
+ * (Sasha's rules, "Largest text", 23 Dec 2026).
  * @param window the window's size; on a phone the text starts smaller.
  */
 @Composable
 fun readingTextStyle(settings: ReadingSettings, window: DpSize): TextStyle {
     val density = LocalDensity.current
-    val size = readingTextSize(settings, density.fontScale, window)
+    val size = readingTextSize(settings, phoneTextScale(), window)
     // Dp to sp undoes the device's font scale, which readingTextSize has counted already.
     val fontSize = with(density) { size.dp.toSp() }
     return TextStyle(
@@ -67,10 +70,14 @@ fun readingTextSize(settings: ReadingSettings, fontScale: Float, window: DpSize)
     val picked = settings.textSize
     return when {
         picked != null -> picked
-        windowWidthOf(window) == WindowWidth.PHONE -> clampTextSize(GhemotocFixed.readerTextOnPhone.value.toDouble() * fontScale)
+        windowWidthOf(window) == WindowWidth.PHONE -> phoneTextSize(fontScale)
         else -> deviceTextSize(NORMAL_ROOT_SIZE * fontScale, window.width.value.toDouble())
     }
 }
+
+/** The phone's start size times its text setting: past the slider's largest too, never under its smallest. */
+private fun phoneTextSize(fontScale: Float): Int =
+    (GhemotocFixed.readerTextOnPhone.value * fontScale).roundToInt().coerceAtLeast(SMALLEST_TEXT_SIZE)
 
 /** The widest the chapter's column grows. */
 fun readingColumn(settings: ReadingSettings): Dp = readingColumnWidth(settings.lineWidth).dp

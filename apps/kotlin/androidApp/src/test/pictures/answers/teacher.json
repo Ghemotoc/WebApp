@@ -3780,6 +3780,44 @@
     "record_chapter_read {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": true,
     "record_chapter_read {\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": true,
     "record_chapter_read {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": true,
+    "safety_contacts_for {}": [
+        {
+            "country_code": "RO",
+            "kind": "emergency",
+            "label": "Număr unic de urgență 112",
+            "phone_number": "112",
+            "link": "https://www.ancom.ro/reglementare-ro-10001/comunicatii-electronice/112-4/",
+            "opening_hours": "24/7",
+            "opening_hours_ro": null
+        },
+        {
+            "country_code": "RO",
+            "kind": "child_helpline",
+            "label": "Telefonul Copilului",
+            "phone_number": "116 111",
+            "link": "https://www.telefonulcopilului.ro",
+            "opening_hours": "Mon to Fri 10:00 to 20:00",
+            "opening_hours_ro": null
+        },
+        {
+            "country_code": "RO",
+            "kind": "csam_hotline",
+            "label": "Ora de Net esc_Abuz reporting line (Salvați Copiii, INHOPE member)",
+            "phone_number": null,
+            "link": "https://oradenet.ro/esc-abuz",
+            "opening_hours": "Online",
+            "opening_hours_ro": null
+        },
+        {
+            "country_code": "RO",
+            "kind": "crisis_youth",
+            "label": "Telefonul Copilului (children and teens)",
+            "phone_number": "116 111",
+            "link": "https://www.telefonulcopilului.ro",
+            "opening_hours": "Mon to Fri 10:00 to 20:00",
+            "opening_hours_ro": null
+        }
+    ],
     "settings?key,value": [
         {
             "key": "handle_change_days",

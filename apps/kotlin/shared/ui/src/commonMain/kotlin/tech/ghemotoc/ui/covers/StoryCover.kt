@@ -48,8 +48,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
@@ -65,17 +67,21 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
-/** From this width the title keeps its 11 px floor; under it the title stands beside the cover. */
+/** From this width the title grows with the cover and the writer's name stands under it. */
 private val FULL_WORDS_WIDTH = GhemotocFixed.coverFullWordsFrom
 
 /** Under this width a cover draws no words (design books, item 19). */
 private val NO_WORDS_WIDTH = GhemotocFixed.coverWordsFrom
 
-/** The paper label's margin beside its words, as a share of the cover's width. */
-private const val LABEL_EDGE = 4.0
+/** Where the paper label starts, and the room above and under its words, as shares of the width. */
+private const val LABEL_TOP = 18.0
+private const val LABEL_ENDS = 5.0
 
-/** The same margin when the title can't shrink any more. */
-private const val TIGHT_LABEL_EDGE = 1.0
+/** The height of a line of the title on the label. */
+private const val LABEL_LINE = 1.25f
+
+/** A cover is half as tall again as it is wide. */
+private const val COVER_HEIGHT = 150.0
 
 /** The smallest size of the writer's name (index.css .cover-words-by). */
 private val SMALLEST_WRITER = GhemotocFixed.coverSmallestWriter
@@ -185,19 +191,45 @@ private fun DrawScope.drawArtwork(fill: Path, stroke: Path, strokeWidth: Float, 
 private fun BoxScope.PaperLabel(words: CoverWords) {
     val fit = coverTitleFit(words.title, words.choice.look, words.choice.font)
     val titleSize = words.titleSize(12.0 * fit)
-    // A long word at the smallest size gets the label's margin too, or it would split in two.
-    val isAtSmallestSize = titleSize > words.share(12.0 * fit)
+    val title = measuredTitle(words, coverTextStyle(words.choice.font, titleSize, LABEL_LINE))
+    val room = labelRoomFor(title.longestWord) { room ->
+        title.height(room.words) <= COVER_HEIGHT - LABEL_TOP - 2 * LABEL_ENDS
+    }
+    // A very long title at the smallest size starts higher, so its last line stays on the cover.
+    val top = (COVER_HEIGHT - 2 * LABEL_ENDS - title.height(room.words)).coerceIn(0.0, LABEL_TOP)
     Column(
         Modifier
             .align(Alignment.TopCenter)
-            .padding(top = words.share(12.0 * 1.5))
-            .width(words.share(80.8))
+            .padding(top = words.share(top))
+            .width(words.share(room.width))
             .background(CoverPaper, RoundedCornerShape(GhemotocRadii.tail))
-            .padding(horizontal = words.share(if (isAtSmallestSize) TIGHT_LABEL_EDGE else LABEL_EDGE), vertical = words.share(5.0)),
+            .padding(horizontal = words.share(room.edge), vertical = words.share(LABEL_ENDS)),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        CoverTitle(words, titleSize, lineHeight = 1.25f, colour = CoverDarkInk, align = TextAlign.Center)
+        CoverTitle(words, titleSize, lineHeight = LABEL_LINE, colour = CoverDarkInk, align = TextAlign.Center)
         WriterLine(words, baseSize = 6.0, colour = CoverDarkInk, lineColour = CoverRaspberry)
+    }
+}
+
+/**
+ * The title as the font draws it, in shares of the cover's width.
+ *
+ * @property longestWord how wide the widest word is.
+ * @property height how tall the title is when its lines are as wide as the number given.
+ */
+private class MeasuredTitle(val longestWord: Double, val height: (Double) -> Double)
+
+/** Measures the title in [style]; the estimate in CoverTitle.kt is too rough for a narrow cover. */
+@Composable
+private fun measuredTitle(words: CoverWords, style: TextStyle): MeasuredTitle {
+    val measurer = rememberTextMeasurer()
+    val pixels = with(LocalDensity.current) { words.width.toPx() }
+    return remember(words.title, style, pixels) {
+        val longest = words.title.split(' ').maxOf { measurer.measure(it, style, softWrap = false).size.width }
+        MeasuredTitle(longest * 100.0 / pixels) { lineWidth ->
+            val line = Constraints(maxWidth = (pixels * lineWidth / 100).toInt())
+            measurer.measure(words.title, style, constraints = line).size.height * 100.0 / pixels
+        }
     }
 }
 
@@ -242,10 +274,13 @@ internal fun firstLetter(title: String): String {
     return trimmed.take(if (isPair) 2 else 1)
 }
 
-/** The title's size: its share of the width, never under 11 on a cover that stands alone. */
+/**
+ * The title's size: its share of the width, never under 11. A narrow cover always takes 11, so
+ * neighbours on a shelf have titles of one size.
+ */
 private fun CoverWords.titleSize(percent: Double): Dp {
-    val size = share(percent)
-    return if (width >= FULL_WORDS_WIDTH) max(MINIMUM_COVER_TITLE_SIZE.dp, size) else size
+    val smallest = MINIMUM_COVER_TITLE_SIZE.dp
+    return if (width >= FULL_WORDS_WIDTH) max(smallest, share(percent)) else smallest
 }
 
 /** The whole title, wrapped on spaces. */
