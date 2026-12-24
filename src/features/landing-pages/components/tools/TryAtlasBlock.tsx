@@ -44,7 +44,7 @@ export function TryAtlasBlock({
   return (
     <section
       aria-labelledby={`${idPrefix}-heading`}
-      className="grid min-h-[720px] min-w-0 content-start gap-4 rounded-card bg-paper p-2 sm:p-4 lg:min-h-[580px] lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-6"
+      className="grid min-h-[720px] min-w-0 content-start gap-4 rounded-card bg-paper p-2 sm:p-4 lg:min-h-[580px] lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-3"
     >
       <h2 id={`${idPrefix}-heading`} className="sr-only">
         {heading}

@@ -269,7 +269,7 @@ select is(pg_temp.status_of('4'), 'removed, removed', 'the picture stays removed
 reset role;
 select is((select count(*)::integer from public.storage_files_to_sweep(1000) where name = 'r635/4.png'), 1,
   'and its file still goes');
-select is((select status::text || ' ' || (message_to_person like '%someone else%Change the password%')::text
+select is((select status::text || ' ' || (message_to_person like '%someone else%old password no longer works%')::text
            from public.appeals where reference = 'A-635001'), 'overturned true', 'the open appeal is accepted with the answer');
 select is((select message_to_person ~* 'police' from public.appeals where reference = 'A-635001'), false,
   'which doesn''t mention the police');
