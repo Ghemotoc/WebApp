@@ -42,7 +42,10 @@ private const val FLAGS =
 private const val AGES =
     """[{"id":"1","country_code":"AU","region_code":"","minimum_age":13,
       "parental_consent_below":16,"signup_blocked_below":16},
-    {"id":"2","country_code":"ZZ","region_code":"","minimum_age":13,"parental_consent_below":16}]"""
+    {"id":"2","country_code":"ZZ","region_code":"","minimum_age":13,"parental_consent_below":16},
+    {"id":"3","country_code":"US","region_code":"","minimum_age":13,"parental_consent_below":13},
+    {"id":"4","country_code":"US","region_code":"FL","minimum_age":14,"parental_consent_below":16},
+    {"id":"5","country_code":"US","region_code":"ZZ","minimum_age":14,"parental_consent_below":18}]"""
 
 class JoinRulesRepositoryTest {
     private val everything = mapOf(
@@ -52,8 +55,27 @@ class JoinRulesRepositoryTest {
         "settings" to """[{"key":"age_check_countries","value":["au"]},{"key":"other","value":3}]""",
     )
 
-    private suspend fun rulesFrom(country: String?, tables: Map<String, String> = everything): DataResult<JoinRules> =
-        JoinRulesRepository(FakeTables(tables)) { SignUpConnection(country = country) }.read("ro")
+    private suspend fun rulesFrom(
+        country: String?,
+        tables: Map<String, String> = everything,
+        region: String? = null,
+    ): DataResult<JoinRules> =
+        JoinRulesRepository(FakeTables(tables)) { SignUpConnection(country = country, region = region) }.read("ro")
+
+    /** The id of the age rule for a connection from [region] of the US. */
+    private suspend fun ruleInTheUs(region: String?): String? =
+        assertIs<DataResult.Success<JoinRules>>(rulesFrom("US", region = region)).value.ageRule?.id
+
+    @Test
+    fun aStateWithAgesOfItsOwnUsesThem() = runTest {
+        assertEquals("4", ruleInTheUs("FL"))
+        assertEquals("3", ruleInTheUs("TX"))
+    }
+
+    @Test
+    fun anUnknownStateUsesTheStrictestAgesOfTheCountry() = runTest {
+        assertEquals("5", ruleInTheUs(null))
+    }
 
     @Test
     fun theNewestLegalTextsAreUsedInTheReadersLanguageOrElseInEnglish() = runTest {

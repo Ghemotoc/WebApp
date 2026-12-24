@@ -16,6 +16,12 @@ package tech.ghemotoc.core.rules
 const val DEFAULT_RULE_COUNTRY: String = "ZZ"
 
 /**
+ * The region code of "province or state not known" (REGION-1): Canada and the US have a rule under
+ * it with their strictest ages; elsewhere there is none, so the country's own rule applies.
+ */
+const val UNKNOWN_REGION: String = "ZZ"
+
+/**
  * One country's (or region's) ages: the fields the rules read from public.country_age_rules.
  *
  * @property regionCode "" for the whole country; a region code (QC, FL) for a region with its

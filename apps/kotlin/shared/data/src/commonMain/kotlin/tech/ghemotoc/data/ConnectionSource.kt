@@ -1,5 +1,5 @@
 /*
- * The country a person joins from, signed by the website (APPS-3c).
+ * The country a person joins from, with the province or state in Canada and the US (REGION-1), signed by the website (APPS-3c).
  * Who calls it: SignUpRepository. What it calls next: GET /api/signup-context on the website
  * (functions/api/signup-context.ts), the only place that can see and sign the country.
  *
@@ -23,12 +23,16 @@ private const val CONNECTION_TIMEOUT_MILLIS = 10_000L
  * What the website says about this connection; every part is null when it isn't known.
  * @property country the two-letter country code.
  * @property token the signed country, sent with the sign-up.
+ * @property region the province or state in Canada and the US, where some have ages of their own.
+ * @property regionToken the signed province or state, sent with the sign-up.
  * @property ipToken the signed, scrambled address, kept 30 days to spot a returning banned account.
  */
 @Serializable
 data class SignUpConnection(
     val country: String? = null,
     val token: String? = null,
+    val region: String? = null,
+    val regionToken: String? = null,
     val ipToken: String? = null,
 )
 
