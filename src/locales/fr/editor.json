@@ -46,6 +46,7 @@
   },
   "wordCount_one": "{{count}} mot",
   "wordCount_few": "{{count}} mots",
+  "wordCount_many": "{{count}} mots",
   "wordCount_other": "{{count}} mots",
   "pasteNote": "Colle depuis Word ou Google Docs : les intertitres, le gras, l’italique, les citations, les listes, les changements de scène et les liens restent.",
   "rights": "Le texte reste à toi. Tu peux le publier ailleurs, quand tu veux.",
@@ -112,6 +113,7 @@
     "tellSwitch": "Prévenir les abonnés",
     "tellHint_one": "{{formatted}} personne reçoit une notification.",
     "tellHint_few": "{{formatted}} personnes reçoivent une notification.",
+    "tellHint_many": "{{formatted}} personnes reçoivent une notification.",
     "tellHint_other": "{{formatted}} personnes reçoivent une notification.",
     "tellHintNone": "Pas encore d’abonnés, donc pas de notifications.",
     "staysCompleted": "Le public voit « Chapitre {{number}} sur {{number}} ». L’histoire reste Terminée.",
@@ -306,6 +308,7 @@
     "sheetHint": "Dessine à la souris, au doigt ou au stylet. Au clavier : les flèches dessinent, Maj avec une flèche déplace le stylo.",
     "lineCount_one": "{{count}} trait dessiné",
     "lineCount_few": "{{count}} traits dessinés",
+    "lineCount_many": "{{count}} traits dessinés",
     "lineCount_other": "{{count}} traits dessinés",
     "altHint": "Décris le dessin pour les personnes qui utilisent un lecteur d’écran.",
     "savedNote": "Enregistré comme image dans le chapitre.",
@@ -377,6 +380,7 @@
     "title": "Note {{number}}",
     "notes_one": "{{count}} note",
     "notes_few": "{{count}} notes",
+    "notes_many": "{{count}} notes",
     "notes_other": "{{count}} notes"
   },
   "play": {
@@ -404,9 +408,11 @@
     "namePlaceholder": "Nom",
     "lines_one": "{{count}} réplique",
     "lines_few": "{{count}} répliques",
+    "lines_many": "{{count}} répliques",
     "lines_other": "{{count}} répliques",
     "directions_one": "{{count}} didascalie",
     "directions_few": "{{count}} didascalies",
+    "directions_many": "{{count}} didascalies",
     "directions_other": "{{count}} didascalies",
     "cast": {
       "heading": "Personnages",
@@ -424,6 +430,7 @@
       "remove": "Retirer",
       "renamed_one": "{{count}} réplique de ce chapitre porte maintenant le nom {{name}}.",
       "renamed_few": "{{count}} répliques de ce chapitre portent maintenant le nom {{name}}.",
+      "renamed_many": "{{count}} répliques de ce chapitre portent maintenant le nom {{name}}.",
       "renamed_other": "{{count}} répliques de ce chapitre portent maintenant le nom {{name}}.",
       "problems": {
         "too_many": "60 personnages au plus par pièce.",
@@ -476,12 +483,15 @@
     "ratingFailed": "Impossible de changer la classification. Réessaie.",
     "lines_one": "{{count}} vers",
     "lines_few": "{{count}} vers",
+    "lines_many": "{{count}} vers",
     "lines_other": "{{count}} vers",
     "stanzas_one": "{{count}} strophe",
     "stanzas_few": "{{count}} strophes",
+    "stanzas_many": "{{count}} strophes",
     "stanzas_other": "{{count}} strophes",
     "words_one": "{{count}} mot",
     "words_few": "{{count}} mots",
+    "words_many": "{{count}} mots",
     "words_other": "{{count}} mots",
     "keysLabel": "Touches",
     "keys": {
@@ -520,6 +530,7 @@
   "waiting": {
     "heading_one": "{{count}} personne attend la suite",
     "heading_few": "{{count}} personnes attendent la suite",
+    "heading_many": "{{count}} personnes attendent la suite",
     "heading_other": "{{count}} personnes attendent la suite",
     "ping": "Elles reçoivent une notification à la parution de : {{chapter}}."
   },
@@ -527,16 +538,19 @@
     "heading": "Aujourd’hui",
     "words_one": "mot écrit",
     "words_few": "mots écrits",
+    "words_many": "mots écrits",
     "words_other": "mots écrits"
   },
   "addChapter": "Ajouter un chapitre",
   "paper": {
     "minutes_one": "{{count}} min de lecture",
     "minutes_few": "{{count}} min de lecture",
+    "minutes_many": "{{count}} min de lecture",
     "minutes_other": "{{count}} min de lecture",
     "typeface": "Literata · 20 px",
     "words_one": "{{formatted}} mot",
     "words_few": "{{formatted}} mots",
+    "words_many": "{{formatted}} mots",
     "words_other": "{{formatted}} mots"
   },
   "addChapter_poem": "Ajouter un poème",

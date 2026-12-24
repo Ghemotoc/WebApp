@@ -46,6 +46,7 @@
   },
   "wordCount_one": "{{count}} palabra",
   "wordCount_few": "{{count}} palabras",
+  "wordCount_many": "{{count}} palabras",
   "wordCount_other": "{{count}} palabras",
   "pasteNote": "Pega desde Word o Google Docs: se conservan los títulos, la negrita, la cursiva, las citas, las listas, los cambios de escena y los enlaces.",
   "rights": "La obra sigue siendo tuya. Publícala donde quieras, cuando quieras.",
@@ -112,6 +113,7 @@
     "tellSwitch": "Avisar a los seguidores",
     "tellHint_one": "{{formatted}} seguidor recibe una notificación.",
     "tellHint_few": "{{formatted}} seguidores reciben una notificación.",
+    "tellHint_many": "{{formatted}} seguidores reciben una notificación.",
     "tellHint_other": "{{formatted}} seguidores reciben una notificación.",
     "tellHintNone": "Todavía no hay seguidores, así que no se envían notificaciones.",
     "staysCompleted": "Los lectores ven “Capítulo {{number}} de {{number}}”; la historia sigue como Terminada.",
@@ -306,6 +308,7 @@
     "sheetHint": "Dibuja con el ratón, el dedo o un lápiz. Con el teclado: las flechas dibujan, Mayús con una flecha mueve.",
     "lineCount_one": "{{count}} línea dibujada",
     "lineCount_few": "{{count}} líneas dibujadas",
+    "lineCount_many": "{{count}} líneas dibujadas",
     "lineCount_other": "{{count}} líneas dibujadas",
     "altHint": "Describe el dibujo para quienes usan un lector de pantalla.",
     "savedNote": "Se guarda como imagen en el capítulo.",
@@ -377,6 +380,7 @@
     "title": "Nota {{number}}",
     "notes_one": "{{count}} nota",
     "notes_few": "{{count}} notas",
+    "notes_many": "{{count}} notas",
     "notes_other": "{{count}} notas"
   },
   "play": {
@@ -404,9 +408,11 @@
     "namePlaceholder": "Nombre",
     "lines_one": "{{count}} parlamento",
     "lines_few": "{{count}} parlamentos",
+    "lines_many": "{{count}} parlamentos",
     "lines_other": "{{count}} parlamentos",
     "directions_one": "{{count}} acotación",
     "directions_few": "{{count}} acotaciones",
+    "directions_many": "{{count}} acotaciones",
     "directions_other": "{{count}} acotaciones",
     "cast": {
       "heading": "Personajes",
@@ -424,6 +430,7 @@
       "remove": "Quitar",
       "renamed_one": "{{count}} parlamento de este capítulo ahora es de {{name}}.",
       "renamed_few": "{{count}} parlamentos de este capítulo ahora son de {{name}}.",
+      "renamed_many": "{{count}} parlamentos de este capítulo ahora son de {{name}}.",
       "renamed_other": "{{count}} parlamentos de este capítulo ahora son de {{name}}.",
       "problems": {
         "too_many": "Hasta 60 personajes por obra.",
@@ -476,12 +483,15 @@
     "ratingFailed": "No se pudo cambiar la clasificación. Inténtalo de nuevo.",
     "lines_one": "{{count}} verso",
     "lines_few": "{{count}} versos",
+    "lines_many": "{{count}} versos",
     "lines_other": "{{count}} versos",
     "stanzas_one": "{{count}} estrofa",
     "stanzas_few": "{{count}} estrofas",
+    "stanzas_many": "{{count}} estrofas",
     "stanzas_other": "{{count}} estrofas",
     "words_one": "{{count}} palabra",
     "words_few": "{{count}} palabras",
+    "words_many": "{{count}} palabras",
     "words_other": "{{count}} palabras",
     "keysLabel": "Teclas",
     "keys": {
@@ -520,6 +530,7 @@
   "waiting": {
     "heading_one": "{{count}} lector esperando",
     "heading_few": "{{count}} lectores esperando",
+    "heading_many": "{{count}} lectores esperando",
     "heading_other": "{{count}} lectores esperando",
     "ping": "Recibirán un aviso cuando salga {{chapter}}."
   },
@@ -527,16 +538,19 @@
     "heading": "Hoy",
     "words_one": "palabra escrita",
     "words_few": "palabras escritas",
+    "words_many": "palabras escritas",
     "words_other": "palabras escritas"
   },
   "addChapter": "Agregar un capítulo",
   "paper": {
     "minutes_one": "{{count}} min de lectura",
     "minutes_few": "{{count}} min de lectura",
+    "minutes_many": "{{count}} min de lectura",
     "minutes_other": "{{count}} min de lectura",
     "typeface": "Literata · 20 px",
     "words_one": "{{formatted}} palabra",
     "words_few": "{{formatted}} palabras",
+    "words_many": "{{formatted}} palabras",
     "words_other": "{{formatted}} palabras"
   },
   "addChapter_poem": "Agregar un poema",

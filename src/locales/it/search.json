@@ -18,13 +18,16 @@
   "results": {
     "stories_one": "{{count}} storia",
     "stories_few": "{{count}} storie",
+    "stories_many": "{{count}} storie",
     "stories_other": "{{count}} storie",
     "chapters_one": "{{count}} capitolo",
     "chapters_few": "{{count}} capitoli",
+    "chapters_many": "{{count}} capitoli",
     "chapters_other": "{{count}} capitoli",
     "writerHandle": "@{{handle}}",
     "reads_one": "{{value}} lettura",
     "reads_few": "{{value}} letture",
+    "reads_many": "{{value}} letture",
     "reads_other": "{{value}} letture",
     "state": {
       "ongoing": "In corso",
@@ -92,6 +95,7 @@
   "stories": {
     "heading_one": "{{count}} storia per “{{term}}”",
     "heading_few": "{{count}} storie per “{{term}}”",
+    "heading_many": "{{count}} storie per “{{term}}”",
     "heading_other": "{{count}} storie per “{{term}}”",
     "showMore": "Mostra altri risultati",
     "none": "Nessuna storia corrisponde a “{{term}}”",
@@ -101,6 +105,7 @@
     "tipTag": "Prova un tag, come “fantasy”.",
     "headingFiltered_one": "{{count}} storia",
     "headingFiltered_few": "{{count}} storie",
+    "headingFiltered_many": "{{count}} storie",
     "headingFiltered_other": "{{count}} storie",
     "noneFiltered": "Nessuna storia corrisponde a questi filtri"
   },

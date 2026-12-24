@@ -11,6 +11,7 @@
   "lists": "Listes",
   "shelfCount_one": "{{count}} étagère",
   "shelfCount_few": "{{count}} étagères",
+  "shelfCount_many": "{{count}} étagères",
   "shelfCount_other": "{{count}} étagères",
   "onlyYouSeeThem": "Personne d’autre ne peut les voir",
   "listsNote": "Personne d’autre ne voit ces listes.",

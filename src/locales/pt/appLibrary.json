@@ -11,6 +11,7 @@
   "lists": "Listas",
   "shelfCount_one": "{{count}} estante",
   "shelfCount_few": "{{count}} estantes",
+  "shelfCount_many": "{{count}} estantes",
   "shelfCount_other": "{{count}} estantes",
   "onlyYouSeeThem": "Só você pode ver",
   "listsNote": "Só você vê estas listas.",

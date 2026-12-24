@@ -99,6 +99,7 @@
     "approve": "Aprobar y firmar",
     "approved_one": "Firmado: {{count}} diploma creado o cambiado.",
     "approved_few": "Firmado: {{count}} diplomas creados o cambiados.",
+    "approved_many": "Firmado: {{count}} diplomas creados o cambiados.",
     "approved_other": "Firmado: {{count}} diplomas creados o cambiados.",
     "nothingChanged": "No cambió nada: todos los resultados ya estaban firmados.",
     "noStudents": "Todavía no hay estudiantes.",

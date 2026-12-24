@@ -125,6 +125,7 @@
     "translationHead": "Traduction",
     "wordCount_one": "{{count}} mot",
     "wordCount_few": "{{count}} mots",
+    "wordCount_many": "{{count}} mots",
     "wordCount_other": "{{count}} mots",
     "scrollTogether": "Faire défiler les deux côtés ensemble",
     "phone": {

@@ -15,10 +15,12 @@
     "lead": {
       "stories_one": "Une histoire.",
       "stories_few": "{{words}} histoires.",
+      "stories_many": "{{words}} histoires.",
       "stories_other": "{{words}} histoires.",
       "waiting": "Le chapitre {{number}} de {{title}} attend.",
       "waitingWithReaders_one": "Le chapitre {{number}} de {{title}} attend, et {{readers}} personne qui te lit aussi.",
       "waitingWithReaders_few": "Le chapitre {{number}} de {{title}} attend, et {{readers}} personnes qui te lisent aussi.",
+      "waitingWithReaders_many": "Le chapitre {{number}} de {{title}} attend, et {{readers}} personnes qui te lisent aussi.",
       "waitingWithReaders_other": "Le chapitre {{number}} de {{title}} attend, et {{readers}} personnes qui te lisent aussi.",
       "numberWords": {
         "2": "Deux",
@@ -34,6 +36,7 @@
     },
     "storyCountLabel_one": "{{count}} histoire",
     "storyCountLabel_few": "{{count}} histoires",
+    "storyCountLabel_many": "{{count}} histoires",
     "storyCountLabel_other": "{{count}} histoires"
   },
   "breadcrumb": {
@@ -55,6 +58,7 @@
     "languageSearch": "Chercher une langue",
     "languageMatches_one": "{{count}} langue",
     "languageMatches_few": "{{count}} langues",
+    "languageMatches_many": "{{count}} langues",
     "languageMatches_other": "{{count}} langues",
     "languageNoMatch": "Aucune langue ne correspond à « {{text}} ».",
     "languageRemove": "Retirer {{language}}",
@@ -76,6 +80,7 @@
     "addSuggestedTag": "Ajouter le tag {{tag}}",
     "allSuggestions_one": "Afficher {{count}} suggestion",
     "allSuggestions_few": "Afficher les {{count}} suggestions",
+    "allSuggestions_many": "Afficher les {{count}} suggestions",
     "allSuggestions_other": "Afficher les {{count}} suggestions",
     "fewerSuggestions": "Afficher moins de suggestions",
     "stepsLabel": "Étapes pour commencer une histoire",
@@ -126,6 +131,7 @@
       "coverNote": "La couverture automatique a le style Étiquette. L’étape 3 en propose quatre autres ; la classification vient à l’étape 5.",
       "poems_one": "{{count}} poème",
       "poems_few": "{{count}} poèmes",
+      "poems_many": "{{count}} poèmes",
       "poems_other": "{{count}} poèmes",
       "changesTitle": "Ce que change chaque choix",
       "changesText": "Le théâtre utilise des scènes et une distribution. La poésie utilise la mise en page Poème. Changer la catégorie plus tard garde le texte."
@@ -319,6 +325,7 @@
     "atlas": "Story Atlas",
     "chaptersOut_one": "{{count}} chapitre paru",
     "chaptersOut_few": "{{count}} chapitres parus",
+    "chaptersOut_many": "{{count}} chapitres parus",
     "chaptersOut_other": "{{count}} chapitres parus",
     "inDraft": "chapitre {{number}} en brouillon",
     "nothingPublished": "rien de publié pour l’instant",
@@ -327,6 +334,7 @@
     "open": "Ouvrir",
     "reads_one": "{{value}} lecture",
     "reads_few": "{{value}} lectures",
+    "reads_many": "{{value}} lectures",
     "reads_other": "{{value}} lectures"
   },
   "status": {
@@ -429,9 +437,11 @@
     "dialogBody": "Masquée aussitôt, gardée 30 jours dans Supprimés récemment, où tu peux la récupérer, puis supprimée définitivement.",
     "goesPublished_one": "{{count}} chapitre publié",
     "goesPublished_few": "{{count}} chapitres publiés",
+    "goesPublished_many": "{{count}} chapitres publiés",
     "goesPublished_other": "{{count}} chapitres publiés",
     "goesDrafts_one": "{{count}} brouillon",
     "goesDrafts_few": "{{count}} brouillons",
+    "goesDrafts_many": "{{count}} brouillons",
     "goesDrafts_other": "{{count}} brouillons",
     "goesComments": "tous leurs commentaires",
     "goesWith": "Disparaît aussi : {{list}}.",
@@ -524,6 +534,7 @@
     "automatic": "Les 3 meilleures places s’affichent.",
     "picked_one": "Le {{count}} tag choisi s’affiche.",
     "picked_few": "Les {{count}} tags choisis s’affichent.",
+    "picked_many": "Les {{count}} tags choisis s’affichent.",
     "picked_other": "Les {{count}} tags choisis s’affichent.",
     "useBest": "Montrer plutôt les 3 meilleures places",
     "full": "3 tags choisis. Désactives-en un pour en choisir un autre.",
@@ -580,6 +591,7 @@
       },
       "tipTotal_one": "{{value}} abonné",
       "tipTotal_few": "{{value}} abonnés",
+      "tipTotal_many": "{{value}} abonnés",
       "tipTotal_other": "{{value}} abonnés",
       "tipTotalFew": "moins de 5 abonnés",
       "tipWhen": {
@@ -731,12 +743,14 @@
     "previewNote": "L’aperçu montre les modifications avant l’enregistrement.",
     "chapterCount_one": "{{count}} chapitre",
     "chapterCount_few": "{{count}} chapitres",
+    "chapterCount_many": "{{count}} chapitres",
     "chapterCount_other": "{{count}} chapitres",
     "languagesLabel": "Langues",
     "manageLanguages": "Gérer les langues",
     "original": "{{language}}, l’original",
     "edition_one": "Édition en {{language}}, chapitres traduits : {{published}} sur {{count}}",
     "edition_few": "Édition en {{language}}, chapitres traduits : {{published}} sur {{count}}",
+    "edition_many": "Édition en {{language}}, chapitres traduits : {{published}} sur {{count}}",
     "edition_other": "Édition en {{language}}, chapitres traduits : {{published}} sur {{count}}"
   },
   "keptSketch": {
@@ -749,6 +763,7 @@
     },
     "words_one": "{{count}} mot",
     "words_few": "{{count}} mots",
+    "words_many": "{{count}} mots",
     "words_other": "{{count}} mots",
     "savedWhenJoined": "enregistré à ton inscription",
     "line": "Devient le chapitre 1 d’une nouvelle histoire dès qu’elle a une catégorie, une classification et une langue.",

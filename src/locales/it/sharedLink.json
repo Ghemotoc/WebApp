@@ -6,6 +6,7 @@
     "firstPart": "Stai leggendo la prima parte",
     "moreChapters_one": "ancora {{count}} capitolo",
     "moreChapters_few": "ancora {{count}} capitoli",
+    "moreChapters_many": "ancora {{count}} capitoli",
     "moreChapters_other": "ancora {{count}} capitoli",
     "promptTitle": "Accedi per continuare a leggere",
     "promptBody": "Leggere e scrivere su {{productName}} è gratis, senza pubblicità che ti traccia. Accedi o iscriviti gratis.",

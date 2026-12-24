@@ -56,9 +56,11 @@
     "units": {
       "days_one": "{{count}} día",
       "days_few": "{{count}} días",
+      "days_many": "{{count}} días",
       "days_other": "{{count}} días",
       "years_one": "{{count}} año",
       "years_few": "{{count}} años",
+      "years_many": "{{count}} años",
       "years_other": "{{count}} años"
     },
     "kinds": {

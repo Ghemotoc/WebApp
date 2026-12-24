@@ -19,6 +19,7 @@
   "textPlaceholder": "Empieza a escribir aquí. Regístrate para guardarlo.",
   "words_one": "{{count}} palabra",
   "words_few": "{{count}} palabras",
+  "words_many": "{{count}} palabras",
   "words_other": "{{count}} palabras",
   "toolbarLabel": "Formato del texto",
   "more": "Más formato",

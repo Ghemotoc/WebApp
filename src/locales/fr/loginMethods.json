@@ -13,6 +13,7 @@
   "lastWay": "Associe un autre moyen avant de retirer le dernier.",
   "count_one": "Tu as {{count}} moyen de connexion.",
   "count_few": "Tu as {{count}} moyens de connexion.",
+  "count_many": "Tu as {{count}} moyens de connexion.",
   "count_other": "Tu as {{count}} moyens de connexion.",
   "email": {
     "name": "E-mail et mot de passe",

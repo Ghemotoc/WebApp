@@ -119,9 +119,11 @@
     "count": {
       "recipes_one": "{{count}} receita",
       "recipes_few": "{{count}} receitas",
+      "recipes_many": "{{count}} receitas",
       "recipes_other": "{{count}} receitas",
       "steps_one": "{{count}} guia",
       "steps_few": "{{count}} guias",
+      "steps_many": "{{count}} guias",
       "steps_other": "{{count}} guias"
     },
     "filters": {
@@ -143,6 +145,7 @@
     },
     "showMore_one": "Mostrar mais {{count}}",
     "showMore_few": "Mostrar mais {{count}}",
+    "showMore_many": "Mostrar mais {{count}}",
     "showMore_other": "Mostrar mais {{count}}"
   },
   "book": {
@@ -150,11 +153,13 @@
     "print": "Imprimir o livro",
     "preparing_one": "Preparando {{count}} página",
     "preparing_few": "Preparando {{count}} páginas",
+    "preparing_many": "Preparando {{count}} páginas",
     "preparing_other": "Preparando {{count}} páginas",
     "printFailed": "Não foi possível preparar o livro para impressão. Tente de novo.",
     "contents": "Sumário",
     "pages_one": "{{count}} página",
     "pages_few": "{{count}} páginas",
+    "pages_many": "{{count}} páginas",
     "pages_other": "{{count}} páginas",
     "guidePlace": "{{book}} · Guia {{number}}",
     "safety": "Notas de segurança: {{notes}}"

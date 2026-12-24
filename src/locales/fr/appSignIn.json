@@ -8,6 +8,7 @@
     "heading": "La connexion est en pause",
     "body_one": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minute ou change le mot de passe maintenant.",
     "body_few": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minutes ou change le mot de passe maintenant.",
+    "body_many": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minutes ou change le mot de passe maintenant.",
     "body_other": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minutes ou change le mot de passe maintenant."
   },
   "websiteOnly": "Ce compte fonctionne uniquement sur le site web.",

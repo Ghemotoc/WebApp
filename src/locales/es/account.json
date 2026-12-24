@@ -274,6 +274,7 @@
       "topics": "Temas",
       "picked_one": "{{count}} elegido",
       "picked_few": "{{count}} elegidos",
+      "picked_many": "{{count}} elegidos",
       "picked_other": "{{count}} elegidos",
       "noTopics": "Todavía no hay temas para elegir."
     },

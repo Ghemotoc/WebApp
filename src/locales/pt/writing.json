@@ -15,10 +15,12 @@
     "lead": {
       "stories_one": "Uma história.",
       "stories_few": "{{words}} histórias.",
+      "stories_many": "{{words}} histórias.",
       "stories_other": "{{words}} histórias.",
       "waiting": "O capítulo {{number}} de {{title}} está esperando.",
       "waitingWithReaders_one": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} leitor também.",
       "waitingWithReaders_few": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} leitores também.",
+      "waitingWithReaders_many": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} leitores também.",
       "waitingWithReaders_other": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} leitores também.",
       "numberWords": {
         "2": "Duas",
@@ -34,6 +36,7 @@
     },
     "storyCountLabel_one": "{{count}} história",
     "storyCountLabel_few": "{{count}} histórias",
+    "storyCountLabel_many": "{{count}} histórias",
     "storyCountLabel_other": "{{count}} histórias"
   },
   "breadcrumb": {
@@ -55,6 +58,7 @@
     "languageSearch": "Encontrar um idioma",
     "languageMatches_one": "{{count}} idioma",
     "languageMatches_few": "{{count}} idiomas",
+    "languageMatches_many": "{{count}} idiomas",
     "languageMatches_other": "{{count}} idiomas",
     "languageNoMatch": "Nenhum idioma corresponde a “{{text}}”.",
     "languageRemove": "Tirar {{language}}",
@@ -76,6 +80,7 @@
     "addSuggestedTag": "Adicionar a tag {{tag}}",
     "allSuggestions_one": "Mostrar {{count}} sugestão",
     "allSuggestions_few": "Mostrar as {{count}} sugestões",
+    "allSuggestions_many": "Mostrar as {{count}} sugestões",
     "allSuggestions_other": "Mostrar as {{count}} sugestões",
     "fewerSuggestions": "Mostrar menos sugestões",
     "stepsLabel": "Passos para começar uma história",
@@ -126,6 +131,7 @@
       "coverNote": "A capa automática é uma Etiqueta. O passo 3 tem mais quatro estilos; a classificação vem no passo 5.",
       "poems_one": "{{count}} poema",
       "poems_few": "{{count}} poemas",
+      "poems_many": "{{count}} poemas",
       "poems_other": "{{count}} poemas",
       "changesTitle": "O que cada escolha muda",
       "changesText": "As peças usam cenas e um elenco. A poesia usa o formato de poema. Mudar a categoria depois mantém o texto."
@@ -319,6 +325,7 @@
     "atlas": "Story Atlas",
     "chaptersOut_one": "{{count}} capítulo publicado",
     "chaptersOut_few": "{{count}} capítulos publicados",
+    "chaptersOut_many": "{{count}} capítulos publicados",
     "chaptersOut_other": "{{count}} capítulos publicados",
     "inDraft": "capítulo {{number}} em rascunho",
     "nothingPublished": "nada publicado ainda",
@@ -327,6 +334,7 @@
     "open": "Abrir",
     "reads_one": "{{value}} leitura",
     "reads_few": "{{value}} leituras",
+    "reads_many": "{{value}} leituras",
     "reads_other": "{{value}} leituras"
   },
   "status": {
@@ -429,9 +437,11 @@
     "dialogBody": "Fica oculta na hora, passa 30 dias em Excluídas recentemente com a opção Desfazer e depois é excluída definitivamente.",
     "goesPublished_one": "{{count}} capítulo publicado",
     "goesPublished_few": "{{count}} capítulos publicados",
+    "goesPublished_many": "{{count}} capítulos publicados",
     "goesPublished_other": "{{count}} capítulos publicados",
     "goesDrafts_one": "{{count}} rascunho",
     "goesDrafts_few": "{{count}} rascunhos",
+    "goesDrafts_many": "{{count}} rascunhos",
     "goesDrafts_other": "{{count}} rascunhos",
     "goesComments": "os comentários e as notas dos capítulos",
     "goesWith": "Também some: {{list}}.",
@@ -524,6 +534,7 @@
     "automatic": "Mostrando as 3 melhores posições.",
     "picked_one": "Mostrando a {{count}} tag que você escolheu.",
     "picked_few": "Mostrando as {{count}} tags que você escolheu.",
+    "picked_many": "Mostrando as {{count}} tags que você escolheu.",
     "picked_other": "Mostrando as {{count}} tags que você escolheu.",
     "useBest": "Mostrar as 3 melhores posições",
     "full": "3 escolhidas. Desative uma para escolher outra.",
@@ -580,6 +591,7 @@
       },
       "tipTotal_one": "{{value}} seguidor",
       "tipTotal_few": "{{value}} seguidores",
+      "tipTotal_many": "{{value}} seguidores",
       "tipTotal_other": "{{value}} seguidores",
       "tipTotalFew": "menos de 5 seguidores",
       "tipWhen": {
@@ -731,12 +743,14 @@
     "previewNote": "As mudanças aparecem aqui antes de você salvar.",
     "chapterCount_one": "{{count}} capítulo",
     "chapterCount_few": "{{count}} capítulos",
+    "chapterCount_many": "{{count}} capítulos",
     "chapterCount_other": "{{count}} capítulos",
     "languagesLabel": "Idiomas",
     "manageLanguages": "Administrar idiomas",
     "original": "{{language}}, o original",
     "edition_one": "Edição em {{language}}, {{published}} de {{count}} capítulo traduzido",
     "edition_few": "Edição em {{language}}, {{published}} de {{count}} capítulos traduzidos",
+    "edition_many": "Edição em {{language}}, {{published}} de {{count}} capítulos traduzidos",
     "edition_other": "Edição em {{language}}, {{published}} de {{count}} capítulos traduzidos"
   },
   "keptSketch": {
@@ -749,6 +763,7 @@
     },
     "words_one": "{{count}} palavra",
     "words_few": "{{count}} palavras",
+    "words_many": "{{count}} palavras",
     "words_other": "{{count}} palavras",
     "savedWhenJoined": "salvo quando você criou a conta",
     "line": "Vira o capítulo 1 de uma nova história quando tiver categoria, classificação e idioma.",

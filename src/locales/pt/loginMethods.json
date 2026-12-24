@@ -13,6 +13,7 @@
   "lastWay": "Conecte outra forma antes de tirar a última.",
   "count_one": "Você tem {{count}} forma de entrar.",
   "count_few": "Você tem {{count}} formas de entrar.",
+  "count_many": "Você tem {{count}} formas de entrar.",
   "count_other": "Você tem {{count}} formas de entrar.",
   "email": {
     "name": "E-mail e senha",

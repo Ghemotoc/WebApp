@@ -46,6 +46,7 @@
   },
   "wordCount_one": "{{count}} palavra",
   "wordCount_few": "{{count}} palavras",
+  "wordCount_many": "{{count}} palavras",
   "wordCount_other": "{{count}} palavras",
   "pasteNote": "Cole do Word ou do Google Docs: títulos, negrito, itálico, citações, listas, quebras de cena e links ficam.",
   "rights": "A obra continua sendo sua. Publique onde quiser, quando quiser.",
@@ -112,6 +113,7 @@
     "tellSwitch": "Avisar seguidores",
     "tellHint_one": "{{formatted}} seguidor recebe uma notificação.",
     "tellHint_few": "{{formatted}} seguidores recebem uma notificação.",
+    "tellHint_many": "{{formatted}} seguidores recebem uma notificação.",
     "tellHint_other": "{{formatted}} seguidores recebem uma notificação.",
     "tellHintNone": "Ainda não há seguidores, por isso não há notificações.",
     "staysCompleted": "Os leitores veem “Capítulo {{number}} de {{number}}”; a história continua Concluída.",
@@ -306,6 +308,7 @@
     "sheetHint": "Desenhe com o mouse, o dedo ou uma caneta. Teclado: as setas desenham, Shift com uma seta move.",
     "lineCount_one": "{{count}} linha desenhada",
     "lineCount_few": "{{count}} linhas desenhadas",
+    "lineCount_many": "{{count}} linhas desenhadas",
     "lineCount_other": "{{count}} linhas desenhadas",
     "altHint": "Descreva o desenho para quem usa leitor de tela.",
     "savedNote": "Salvo como imagem no capítulo.",
@@ -377,6 +380,7 @@
     "title": "Nota {{number}}",
     "notes_one": "{{count}} nota",
     "notes_few": "{{count}} notas",
+    "notes_many": "{{count}} notas",
     "notes_other": "{{count}} notas"
   },
   "play": {
@@ -404,9 +408,11 @@
     "namePlaceholder": "Nome",
     "lines_one": "{{count}} fala",
     "lines_few": "{{count}} falas",
+    "lines_many": "{{count}} falas",
     "lines_other": "{{count}} falas",
     "directions_one": "{{count}} rubrica",
     "directions_few": "{{count}} rubricas",
+    "directions_many": "{{count}} rubricas",
     "directions_other": "{{count}} rubricas",
     "cast": {
       "heading": "Elenco",
@@ -424,6 +430,7 @@
       "remove": "Tirar",
       "renamed_one": "{{count}} fala deste capítulo agora é de {{name}}.",
       "renamed_few": "{{count}} falas deste capítulo agora são de {{name}}.",
+      "renamed_many": "{{count}} falas deste capítulo agora são de {{name}}.",
       "renamed_other": "{{count}} falas deste capítulo agora são de {{name}}.",
       "problems": {
         "too_many": "Até 60 personagens por peça.",
@@ -476,12 +483,15 @@
     "ratingFailed": "Não foi possível mudar a classificação. Tente de novo.",
     "lines_one": "{{count}} verso",
     "lines_few": "{{count}} versos",
+    "lines_many": "{{count}} versos",
     "lines_other": "{{count}} versos",
     "stanzas_one": "{{count}} estrofe",
     "stanzas_few": "{{count}} estrofes",
+    "stanzas_many": "{{count}} estrofes",
     "stanzas_other": "{{count}} estrofes",
     "words_one": "{{count}} palavra",
     "words_few": "{{count}} palavras",
+    "words_many": "{{count}} palavras",
     "words_other": "{{count}} palavras",
     "keysLabel": "Teclas",
     "keys": {
@@ -520,6 +530,7 @@
   "waiting": {
     "heading_one": "{{count}} leitor esperando",
     "heading_few": "{{count}} leitores esperando",
+    "heading_many": "{{count}} leitores esperando",
     "heading_other": "{{count}} leitores esperando",
     "ping": "Recebem um aviso quando sair: {{chapter}}."
   },
@@ -527,16 +538,19 @@
     "heading": "Hoje",
     "words_one": "palavra escrita",
     "words_few": "palavras escritas",
+    "words_many": "palavras escritas",
     "words_other": "palavras escritas"
   },
   "addChapter": "Adicionar capítulo",
   "paper": {
     "minutes_one": "{{count}} min de leitura",
     "minutes_few": "{{count}} min de leitura",
+    "minutes_many": "{{count}} min de leitura",
     "minutes_other": "{{count}} min de leitura",
     "typeface": "Literata · 20 px",
     "words_one": "{{formatted}} palavra",
     "words_few": "{{formatted}} palavras",
+    "words_many": "{{formatted}} palavras",
     "words_other": "{{formatted}} palavras"
   },
   "addChapter_poem": "Adicionar poema",

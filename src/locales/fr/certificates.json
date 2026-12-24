@@ -99,6 +99,7 @@
     "approve": "Approuver et signer",
     "approved_one": "C’est signé : {{count}} diplôme créé ou modifié.",
     "approved_few": "C’est signé : {{count}} diplômes créés ou modifiés.",
+    "approved_many": "C’est signé : {{count}} diplômes créés ou modifiés.",
     "approved_other": "C’est signé : {{count}} diplômes créés ou modifiés.",
     "nothingChanged": "Rien n’a changé : tous les résultats étaient déjà signés.",
     "noStudents": "Aucun élève n’a encore rejoint la classe.",

@@ -65,6 +65,7 @@
     },
     "story_one": "{{title}}, {{count}} capítulo",
     "story_few": "{{title}}, {{count}} capítulos",
+    "story_many": "{{title}}, {{count}} capítulos",
     "story_other": "{{title}}, {{count}} capítulos"
   },
   "share": {

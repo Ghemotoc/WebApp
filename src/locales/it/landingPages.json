@@ -46,6 +46,7 @@
     "wordsSoFar": "parole scritte finora questo mese",
     "writersLine_one": "{{writers}} persona scrive · aggiornato ogni minuto",
     "writersLine_few": "{{writers}} persone scrivono · aggiornato ogni minuto",
+    "writersLine_many": "{{writers}} persone scrivono · aggiornato ogni minuto",
     "writersLine_other": "{{writers}} persone scrivono · aggiornato ogni minuto"
   },
   "questions": {
@@ -95,11 +96,13 @@
   },
   "tryComments": {
     "count_one": "{{count}} commento",
+    "count_many": "{{count}} commenti",
     "count_other": "{{count}} commenti",
     "count_few": "{{count}} commenti"
   },
   "classPoints": {
     "left_one": "punto da dare questa settimana",
+    "left_many": "punti da dare questa settimana",
     "left_other": "punti da dare questa settimana",
     "fewer": "Meno punti per {{name}}",
     "more": "Più punti per {{name}}",
