@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Dicas para novos membros",
+      "heading": "Primeira vez aqui? Três coisas que vale a pena saber",
+      "hide": "Ocultar estas dicas",
+      "genres": {
+        "title": "Encontre a próxima história favorita",
+        "text": "A página Ler tem uma prateleira para cada gênero, do romance ao mistério. Siga um, e ele espera por você na Biblioteca.",
+        "link": "Ver os gêneros"
+      },
+      "comments": {
+        "title": "Decida quem pode comentar",
+        "text": "Todos, só seguidores ou ninguém: escolha para cada história e pause novos comentários quando quiser.",
+        "link": "Configurações de comentários"
+      },
+      "stats": {
+        "title": "Veja os leitores encontrarem a história",
+        "text": "As estatísticas contam leituras, comentários e seguidores de cada capítulo. Números pequenos aparecem como Menos de 5, para que nenhum leitor seja reconhecido.",
+        "link": "Abrir as estatísticas da história"
+      }
+    },
+    "hints": {
+      "gotIt": "Entendi",
+      "read_genres": {
+        "title": "Escolha um gênero, encontre uma prateleira.",
+        "text": "Cada gênero tem uma prateleira, como em uma livraria."
+      },
+      "story_comments": {
+        "title": "Quem pode comentar?",
+        "text": "Escolha para cada história e pause novos comentários quando precisar de uma folga."
+      },
+      "story_stats": {
+        "title": "Toda grande história começou do zero.",
+        "text": "Os números crescem devagar no começo. Abaixo de 5, aparecem como Menos de 5, para que ninguém descubra quem leu."
+      },
+      "editor_drafts": {
+        "title": "Escreva sem medo. Nada é público ainda.",
+        "text": "Os rascunhos são salvos enquanto você digita. Os leitores só veem um capítulo depois de Publicar ou na hora programada."
+      },
+      "comment_box": {
+        "title": "O comentário que quem escreve não esquece.",
+        "text": "Diga o que funcionou e em que linha você se perdeu. Gentil e específico vale mais que longo.",
+        "link": "Regras da comunidade"
+      },
+      "profile_safety": {
+        "title": "Algo não parece certo? Dois botões ajudam.",
+        "text": "Denunciar e Bloquear estão em todo perfil, história e comentário."
+      },
+      "write_guides": {
+        "title": "Travou em uma cena?",
+        "text": "Os guias de escrita vão do bloqueio criativo ao ponto de vista, cada um com um exercício curto.",
+        "link": "Guias de escrita"
+      }
+    }
+  }
+}

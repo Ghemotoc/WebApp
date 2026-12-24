@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Denunciar conteúdo ilegal · {{productName}}",
+  "title": "Denuncie.",
+  "lead": "Qualquer pessoa pode usar este formulário, com ou sem conta. Diga onde está o conteúdo e por que ele viola a lei.",
+  "contactPoint": "Alguém está em perigo agora? Ligue primeiro para estes números. Este formulário também é o ponto de contato para as autoridades, inclusive para ordens de remoção nos termos do Regulamento (UE) 2021/784, em inglês e em romeno.",
+  "form": {
+    "heading": "Denunciar conteúdo ilegal",
+    "kind": "Que tipo de conteúdo é?",
+    "required": "obrigatório",
+    "optional": "opcional",
+    "removalOrder": "Ordem de remoção de uma autoridade",
+    "contentUrl": "Link exato do conteúdo",
+    "contentUrlHint": "Copie da barra de endereço do navegador.",
+    "explanation": "Por que você acha que é ilegal?",
+    "explanationHint": "Explique com suas palavras. Se o conteúdo copia uma obra sua, diga o nome dela e onde foi publicada pela primeira vez.",
+    "name": "Nome",
+    "email": "E-mail",
+    "contactHint": "Enviamos para cá uma confirmação de recebimento e depois a nossa decisão.",
+    "contactOptionalHint": "O nome e o e-mail são opcionais neste tipo de denúncia. Sem um e-mail, não podemos enviar a confirmação nem a decisão.",
+    "goodFaith": "Acredito, de boa-fé, que as informações desta denúncia são exatas e completas.",
+    "website": "Deixe este campo vazio",
+    "send": "Enviar denúncia",
+    "sending": "Enviando…",
+    "aPersonReads": "Uma pessoa lê cada denúncia: primeiro chega uma confirmação, depois a decisão e como pedir uma nova análise.",
+    "problems": {
+      "kind_missing": "Escolha o tipo de conteúdo.",
+      "url_missing": "Cole o link exato do conteúdo.",
+      "explanation_missing": "Diga por que você acha que é ilegal.",
+      "explanation_too_long": "Use no máximo {{max}} caracteres.",
+      "name_missing": "Escreva um nome.",
+      "email_invalid": "Escreva um e-mail para o qual possamos responder, como nome@example.com.",
+      "good_faith_missing": "Marque a declaração de boa-fé para enviar.",
+      "authority_missing": "Diga qual autoridade envia a ordem."
+    },
+    "kindPlaceholder": "Escolha uma opção"
+  },
+  "order": {
+    "heading": "Ordem de remoção",
+    "intro": "Para autoridades competentes que enviam uma ordem de remoção nos termos do Regulamento (UE) 2021/784. Ela chega na hora à pessoa de plantão; agimos em até uma hora depois do recebimento.",
+    "authority": "Autoridade emissora",
+    "orderReference": "Referência da ordem",
+    "orderText": "A ordem, ou um resumo dela",
+    "orderTextHint": "Cole o texto da ordem, ou resuma e diga onde pode ser lida.",
+    "email": "E-mail para a confirmação de recebimento",
+    "emailHint": "Confirmamos o recebimento na hora, com o horário.",
+    "send": "Enviar ordem de remoção"
+  },
+  "failures": {
+    "invalid": "Algo não está certo. Verifique os campos e tente de novo.",
+    "unavailable": "Não foi possível salvar a denúncia. Tente de novo em um minuto ou escreva para {{supportEmail}}.",
+    "unreachable": "Não foi possível falar com o servidor. Tente de novo."
+  },
+  "received": {
+    "heading": "Denúncia recebida",
+    "body": "Referência {{reference}}, recebida em {{time}}.",
+    "emailed": "Confirmação enviada para {{email}}. Uma pessoa vai ler a denúncia e enviar a nossa decisão por e-mail.",
+    "noEmail": "Uma pessoa vai ler a denúncia. Sem um e-mail, não podemos responder.",
+    "unsent": "A denúncia foi salva, mas a confirmação não foi enviada. Guarde a referência acima. Para acrescentar algo, escreva para {{supportEmail}}.",
+    "orderBody": "Referência {{reference}}. Recebida em: {{time}}. A pessoa de plantão foi avisada.",
+    "again": "Enviar outra denúncia",
+    "home": "Voltar ao {{productName}}"
+  },
+  "details": {
+    "body": "Usamos o nome e o e-mail só para tratar desta denúncia, guardamos por 3 anos depois que ela é encerrada e então excluímos.",
+    "privacy": "Ler o Aviso de privacidade"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "bugReport": {
+    "tab": "Relatar um erro",
+    "title": "Relatar um erro",
+    "kindLabel": "O que é?",
+    "kinds": {
+      "broke": "Algo parou de funcionar",
+      "looks_wrong": "Aparece errado",
+      "idea": "Uma ideia"
+    },
+    "message": "O que aconteceu?",
+    "whatWeSend": "O endereço da página, o navegador e o tamanho da tela vão junto. Só texto.",
+    "send": "Enviar",
+    "cancel": "Cancelar",
+    "sentTitle": "Obrigado, o relato chegou",
+    "sentBody": "O relato chegou à equipe como um pedido. A aba volta quando você fechar esta janela.",
+    "close": "Fechar",
+    "limited": "Muitos relatos em pouco tempo. O texto continua aqui. Tente de novo em uma hora.",
+    "unsent": "Não foi possível enviar o relato. O texto continua aqui. Tente de novo em alguns minutos.",
+    "missing": "Diga primeiro o que aconteceu."
+  },
+  "computerOnly": {
+    "documentTitle": "Os aplicativos vêm aí · {{productName}}",
+    "heading": "Os aplicativos vêm aí.",
+    "lead": "Celulares e tablets terão seus próprios aplicativos. Até lá, este link abre em qualquer computador.",
+    "cardTitle": "Abra em um computador",
+    "cardBody": "O site é feito para computadores. No celular ou no tablet, o {{productName}} vem como aplicativo.",
+    "linkLabel": "Link",
+    "copyLink": "Copiar link",
+    "copied": "Copiado.",
+    "copyFailed": "Não foi possível copiar o link. Copie do campo acima.",
+    "later": "Os aplicativos para iPhone, iPad e Android chegam até março de 2027."
+  }
+}

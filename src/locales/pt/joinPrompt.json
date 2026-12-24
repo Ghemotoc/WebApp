@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Guarde cada história que começar",
+    "body": "Marque a página em cada livro e siga quem escreve. Grátis, em um minuto.",
+    "join": "Criar conta grátis",
+    "orJoinWith": "ou crie a conta com",
+    "otherWays": "Outras formas de criar conta",
+    "joinWithGoogle": "Criar conta com Google",
+    "joinWithApple": "Criar conta com Apple",
+    "joinWithMicrosoft": "Criar conta com Microsoft",
+    "joinWithDiscord": "Criar conta com Discord",
+    "haveAccount": "Já tem conta?",
+    "logIn": "Entrar",
+    "notNow": "Agora não",
+    "covers": "Histórias para começar",
+    "coverName": "{{title}}, de {{writer}}"
+  }
+}

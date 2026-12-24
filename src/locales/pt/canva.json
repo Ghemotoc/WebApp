@@ -1,0 +1,51 @@
+{
+  "documentTitle": "Criar no Canva · {{productName}}",
+  "backToWriting": "Voltar a Escrever",
+  "backToSettings": "Voltar às configurações da história",
+  "opening": "Abrindo o Canva…",
+  "signedOut": "Entre e depois use “Criar no Canva” de novo nas configurações da história.",
+  "working": "Falando com o Canva…",
+  "cancelled": "O acesso ao Canva foi recusado, por isso nada foi compartilhado e a capa não mudou. Tente de novo quando quiser nas configurações da história.",
+  "saved": "A capa está salva",
+  "savedChecking": "Você já a vê. Os leitores a veem depois da verificação da imagem: em geral minutos, até dois dias se um moderador precisar olhar. Pode fechar esta aba.",
+  "savedVisible": "Os leitores já a veem. Pode fechar esta aba.",
+  "design": "Criar no Canva",
+  "newTab": "(abre uma nova aba)",
+  "note": "O Canva abre uma capa em branco no tamanho certo; lá, use Voltar para trazê-la. Precisa de uma conta no Canva, com as regras do Canva. Nada é compartilhado até você conectar.",
+  "failed": {
+    "switched_off": "As capas do Canva estão desativadas por enquanto.",
+    "account": "Esta conta não pode mudar capas agora.",
+    "not_connected": "O Canva está desconectado. Use “Criar no Canva” nas configurações da história para conectar de novo.",
+    "declined": "O Canva recusou a conexão. Tente de novo nas configurações da história.",
+    "expired": "O link venceu ou não veio do Canva. Comece de novo nas configurações da história.",
+    "export_failed": "O Canva não conseguiu exportar a criação. Abra no Canva e use Voltar de novo.",
+    "unavailable": "O Canva ainda não está configurado. Tente mais tarde.",
+    "unreachable": "Não foi possível falar com o Canva. Tente de novo.",
+    "signed_out": "Entre primeiro e tente de novo.",
+    "invalid": "Esta página só funciona no caminho de ida e volta do Canva. Comece nas configurações da história.",
+    "storyNotFound": "História não encontrada nesta conta."
+  },
+  "settings": {
+    "heading": "Canva",
+    "notConnected": "Não conectado. O Canva conecta na primeira vez que “Criar no Canva” é usado nas configurações da capa.",
+    "connected": "Conectado desde {{date}}. Usado só para abrir capas em branco e trazer as criações de volta.",
+    "disconnect": "Desconectar o Canva",
+    "disconnectFailed": "Não foi possível desconectar o Canva. Tente de novo.",
+    "loadFailed": "Não foi possível verificar a conexão com o Canva. Tente de novo."
+  },
+  "arrived": "A nova capa do Canva chegou e está salva.",
+  "openingLine": "Uma capa em branco de 1600 × 2560 abre no Canva. Na primeira vez, o Canva pede para compartilhá-la com o {{productName}}.",
+  "stoppedHeading": "Algo deu errado",
+  "crumbCover": "Capa",
+  "workingLine": "Alguns segundos. Mantenha esta aba aberta.",
+  "cancelledHeading": "Nada foi compartilhado",
+  "waitingCheck": "Esperando a verificação",
+  "stops": {
+    "heading": "Se algo impedir",
+    "noAnswer": "O Canva não respondeu",
+    "noAnswerLine": "Tente de novo em um minuto. A história está segura.",
+    "tryAgain": "Tentar de novo",
+    "popUps": "As janelas pop-up estão bloqueadas",
+    "popUpsLine": "Permita pop-ups para {{site}} e use “Criar no Canva” de novo."
+  }
+}

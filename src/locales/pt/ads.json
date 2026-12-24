@@ -1,0 +1,46 @@
+{
+  "why": {
+    "button": "Por que este anúncio?",
+    "ours": "Esta é uma das páginas do próprio site.",
+    "matchesParts": "Combina com esta página: {{parts}}.",
+    "matchesPage": "É escolhido a partir desta página.",
+    "category": "categoria {{name}}",
+    "tag": "tag {{name}}",
+    "language": "idioma {{name}}",
+    "promise": "Os anúncios nunca são personalizados, para ninguém: nem pela idade, nem pelo que leu, nem pelo dispositivo.",
+    "sponsored": "{{name}} pagou por este anúncio, e nossa equipe conferiu que ele serve para todos os leitores.",
+    "network": "Da rede de anúncios do Google, configurada para nunca personalizar e para bloquear categorias como álcool e jogos de azar."
+  },
+  "house": {
+    "from": "Do {{productName}}",
+    "landing": {
+      "action": "Dar uma olhada"
+    },
+    "staff": {
+      "action": "Dar uma olhada"
+    },
+    "write": {
+      "title": "Toda história começa com uma linha. Escreva a sua.",
+      "action": "Começar a escrever"
+    },
+    "classics": {
+      "title": "Clássicos romenos e do mundo todo, grátis para ler.",
+      "action": "Ler os clássicos"
+    },
+    "forums": {
+      "title": "Fale de livros e de escrita com outros leitores.",
+      "action": "Abrir os fóruns"
+    }
+  },
+  "sponsor": {
+    "from": "De {{name}}",
+    "visit": "Visitar o site",
+    "newTab": "(abre em uma nova aba)",
+    "code": "Código",
+    "copy": "Copiar",
+    "copyLabel": "Copiar o código {{code}}",
+    "copied": "Copiado.",
+    "copyFailed": "O navegador bloqueou a cópia. Selecione o código para copiar.",
+    "by": "Patrocinado por"
+  }
+}

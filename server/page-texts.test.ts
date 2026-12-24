@@ -42,13 +42,12 @@ describe('the search words of a new language', () => {
     expect(head.language).toBe('sv');
   });
 
-  it('reads English, never Romanian, while nothing is written', () => {
-    // Swedish without its texts plays the language that has none; afterEach puts them back.
-    rememberLanguageTexts('sv', {});
+  it('reads English, never Romanian, for a language with no texts', () => {
+    // Finnish: a language the site has no texts for.
     const forums = { en: englishForums, ro: romanianForums };
-    expect(pageTextsIn('sv', 'forums', forums).title).toBe(englishForums.title);
+    expect(pageTextsIn('fi', 'forums', forums).title).toBe(englishForums.title);
     expect(pageTextsIn('ro', 'forums', forums).title).toBe(romanianForums.title);
-    expect(helpCentreWordsFor('sv').code).toBe('en');
-    expect(searchTitleExtras('legal', 'sv')).toEqual(searchTitleExtras('legal', 'en'));
+    expect(helpCentreWordsFor('fi').code).toBe('en');
+    expect(searchTitleExtras('legal', 'fi')).toEqual(searchTitleExtras('legal', 'en'));
   });
 });

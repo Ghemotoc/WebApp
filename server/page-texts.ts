@@ -80,6 +80,14 @@ import { storyPage as italianStoryPage } from '../src/locales/it/reading.json';
 import italianSearchPages from '../src/locales/it/searchPages.json';
 import italianSeo from '../src/locales/it/seo.json';
 import { categories as italianCategories } from '../src/locales/it/writing.json';
+import { website as portugueseWebsite } from '../src/locales/pt/common.json';
+import portugueseContact from '../src/locales/pt/contact.json';
+import portugueseDiscovery from '../src/locales/pt/discovery.json';
+import portugueseForums from '../src/locales/pt/forums.json';
+import { storyPage as portugueseStoryPage } from '../src/locales/pt/reading.json';
+import portugueseSearchPages from '../src/locales/pt/searchPages.json';
+import portugueseSeo from '../src/locales/pt/seo.json';
+import { categories as portugueseCategories } from '../src/locales/pt/writing.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -188,6 +196,17 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     common: { website: italianWebsite },
     reading: { storyPage: italianStoryPage },
     writing: { categories: italianCategories },
+  },
+  // Portuguese (S1-E18-12).
+  pt: {
+    discovery: portugueseDiscovery,
+    forums: portugueseForums,
+    contact: portugueseContact,
+    searchPages: portugueseSearchPages,
+    seo: portugueseSeo,
+    common: { website: portugueseWebsite },
+    reading: { storyPage: portugueseStoryPage },
+    writing: { categories: portugueseCategories },
   },
 };
 

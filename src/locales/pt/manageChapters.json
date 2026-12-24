@@ -1,0 +1,145 @@
+{
+  "documentTitle": "{{title}} · Capítulos",
+  "documentTitleLoading": "Capítulos",
+  "newChapter": "Novo capítulo",
+  "noChapters": "Ainda não há capítulos",
+  "note": "Arraste uma linha ou use Antes e Depois",
+  "noteTip": "Mover um capítulo publicado pede confirmação: os leitores veem a nova ordem.",
+  "noteTipLabel": "Sobre mover capítulos",
+  "listLabel": "Capítulos na ordem de leitura",
+  "moveUp": "Mover o capítulo {{number}} para antes",
+  "moveDown": "Mover o capítulo {{number}} para depois",
+  "rename": "Renomear",
+  "renameLabel": "Novo título para o capítulo {{number}}",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "unpublish": "Tirar do ar",
+  "publishAgain": "Publicar de novo",
+  "delete": "Excluir",
+  "untitled": "Capítulo sem título",
+  "summary": {
+    "published_one": "{{count}} publicado",
+    "published_few": "{{count}} publicados",
+    "published_other": "{{count}} publicados",
+    "draft_one": "{{count}} rascunho",
+    "draft_few": "{{count}} rascunhos",
+    "draft_other": "{{count}} rascunhos",
+    "scheduled_one": "{{count}} programado",
+    "scheduled_few": "{{count}} programados",
+    "scheduled_other": "{{count}} programados",
+    "unpublished_one": "{{count}} fora do ar",
+    "unpublished_few": "{{count}} fora do ar",
+    "unpublished_other": "{{count}} fora do ar"
+  },
+  "state": {
+    "published": "Publicado",
+    "draft": "Rascunho",
+    "scheduled": "Programado",
+    "unpublished": "Fora do ar"
+  },
+  "meta": {
+    "edited": "os leitores veem “Editado em {{date}}”",
+    "words_one": "{{count, number}} palavra",
+    "words_few": "{{count, number}} palavras",
+    "words_other": "{{count, number}} palavras",
+    "saved": "salvo {{date}}"
+  },
+  "deleteDialog": {
+    "title": "Excluir “{{title}}”?",
+    "body": "Oculto dos leitores na hora, excluído definitivamente depois de 30 dias. Até lá, dá para recuperar em Excluídos recentemente.",
+    "keep": "Manter o capítulo",
+    "confirm": "Excluir o capítulo"
+  },
+  "deleted": {
+    "heading": "Excluídos recentemente",
+    "intro": "Os capítulos excluídos ficam aqui 30 dias e depois somem definitivamente.",
+    "undo": "Restaurar",
+    "empty": "Nada excluído nos últimos 30 dias.",
+    "restoreLabel": "Restaurar “{{title}}”",
+    "deletedOn": "Excluído em {{date}}",
+    "daysLeft_one": "falta {{count}} dia",
+    "daysLeft_few": "faltam {{count}} dias",
+    "daysLeft_other": "faltam {{count}} dias"
+  },
+  "problems": {
+    "notActive": "Confirme o e-mail e escolha um nome de usuário para mudar capítulos.",
+    "empty": "Escreva algo primeiro; capítulos vazios não podem ser publicados.",
+    "outOfDate": "Mudou em outra aba ou dispositivo. A lista está atualizada; tente de novo.",
+    "adultNeeds18": "Adultos é só para quem escreve e tem 18 anos ou mais. Para publicar, mude o que torna a história Adultos e depois baixe a classificação.",
+    "failed": "Não funcionou. Tente de novo."
+  },
+  "drag": {
+    "pickedUp": "Capítulo {{position}}, {{title}}, selecionado para mover.",
+    "over": "{{title}} agora é {{position}} de {{total}}.",
+    "dropped": "{{title}} ficou na posição {{position}} de {{total}}.",
+    "cancelled": "Mudança cancelada. {{title}} fica onde estava."
+  },
+  "namedRowTitle": "{{kind}}: {{title}}",
+  "moveDialog": {
+    "title": "Mudar a ordem que os leitores veem?",
+    "body": "“{{title}}” passa a ser o capítulo {{number}}. Os leitores veem os novos números na hora; os pontos de leitura salvos ficam.",
+    "keep": "Manter a ordem",
+    "confirm": "Mover"
+  },
+  "earlier": "Antes",
+  "later": "Depois",
+  "more": "Mais opções do capítulo {{number}}",
+  "preview": "Prévia",
+  "schedule": "Programar",
+  "changeSchedule": "Mudar a programação",
+  "copyLink": "Copiar link",
+  "linkCopied": "Link do capítulo {{number}} copiado.",
+  "copyFailed": "Não foi possível copiar o link. Abra o capítulo como leitor e copie o endereço.",
+  "showEarlier": "Mostrar os capítulos 1 a {{last}}",
+  "row": {
+    "today": "hoje",
+    "goesLive": "vai ao ar {{when}}, hora local",
+    "notOpen": "os leitores não podem abrir",
+    "commentsKept": "comentários ocultos, mas guardados",
+    "movedFrom": "movido para cá; era o capítulo {{number}}",
+    "wasChapter": "era o capítulo {{number}}",
+    "lastChapter": "o último capítulo"
+  },
+  "download": "Baixar",
+  "openPlan": "Abrir o plano",
+  "lead": {
+    "chaptersOut_one": "{{count}} capítulo no ar",
+    "chaptersOut_few": "{{count}} capítulos no ar",
+    "chaptersOut_other": "{{count}} capítulos no ar",
+    "noneOut": "Ainda não há capítulos no ar",
+    "inDraft": "capítulo {{number}} em rascunho"
+  },
+  "numbers": {
+    "notOutYet": "Ainda não saiu",
+    "reads_one": "{{count, number}} leitura",
+    "reads_few": "{{count, number}} leituras",
+    "reads_other": "{{count, number}} leituras",
+    "likes_one": "{{count, number}} curtida",
+    "likes_few": "{{count, number}} curtidas",
+    "likes_other": "{{count, number}} curtidas",
+    "notes_one": "{{count, number}} nota",
+    "notes_few": "{{count, number}} notas",
+    "notes_other": "{{count, number}} notas"
+  },
+  "side": {
+    "label": "Sobre esta história",
+    "waiting_one": "{{count}} leitor esperando",
+    "waiting_few": "{{count}} leitores esperando",
+    "waiting_other": "{{count}} leitores esperando",
+    "ping": "Eles recebem um aviso quando o capítulo {{number}} for ao ar.",
+    "planHeading": "O plano",
+    "planText": "Os personagens, os lugares e as cenas da história no Story Atlas."
+  },
+  "bookOfPoems": "Um livro de poemas",
+  "newPoem": "Novo poema",
+  "bookSettings": "Configurações do livro",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} poema no ar",
+    "chaptersOut_few": "{{count}} poemas no ar",
+    "chaptersOut_other": "{{count}} poemas no ar",
+    "noneOut": "Ainda não há poemas no ar",
+    "inDraft": "poema {{number}} em rascunho"
+  },
+  "storyPage": "Página da história",
+  "storyPage_poem": "Página do livro"
+}

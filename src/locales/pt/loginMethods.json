@@ -1,0 +1,56 @@
+{
+  "heading": "Formas de entrar",
+  "intro": "Entre com qualquer uma destas. Cada uma substitui a senha. Mantenha pelo menos uma.",
+  "ageLine": "A verificação de idade continua valendo. Os serviços de login não informam a idade.",
+  "listLabel": "Formas de entrar",
+  "loadFailed": "Não foi possível carregar as formas de entrar. Tente de novo.",
+  "connected": "Conectado",
+  "notConnected": "Não conectado",
+  "connect": "Conectar",
+  "connectNamed": "Conectar {{what}}",
+  "disconnect": "Desconectar",
+  "disconnectNamed": "Desconectar {{what}}",
+  "lastWay": "Conecte outra forma antes de tirar a última.",
+  "count_one": "Você tem {{count}} forma de entrar.",
+  "count_few": "Você tem {{count}} formas de entrar.",
+  "count_other": "Você tem {{count}} formas de entrar.",
+  "email": {
+    "name": "E-mail e senha",
+    "detailOn": "E-mail e senha. Mude a senha com “Esqueceu a senha?” na página de acesso.",
+    "detailOff": "Sem senha. Defina uma para entrar também com o e-mail.",
+    "setPassword": "Definir uma senha"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Usar uma conta Google"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Usar uma conta Apple"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Usar uma conta Outlook ou Microsoft"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Usar uma conta Discord"
+  },
+  "passkey": {
+    "name": "Chave de acesso",
+    "anotherName": "Outra chave de acesso",
+    "detail": "Impressão digital, rosto ou PIN do dispositivo",
+    "addedOn": "Adicionada em {{date}}",
+    "named": "chave de acesso, {{detail}}",
+    "add": "Adicionar uma chave de acesso",
+    "addAnother": "Adicionar outra chave de acesso"
+  },
+  "notes": {
+    "lastWay": "Conecte outra forma antes de tirar a última.",
+    "actionFailed": "Não funcionou. Tente de novo.",
+    "passkeyAdded": "Chave de acesso adicionada. Da próxima vez, escolha “Usar uma chave de acesso”.",
+    "passkeyCancelled": "Nenhuma chave de acesso foi adicionada.",
+    "passwordLinkSent": "Link da senha enviado por e-mail.",
+    "tooManyAttempts": "Tentativas demais. Espere alguns minutos."
+  }
+}

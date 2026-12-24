@@ -1,0 +1,41 @@
+{
+  "visitorTitle": "Dê uma olhada",
+  "newChapters": "Capítulos novos",
+  "fromFollowed": "De quem você segue",
+  "poemPlace": "{{writer}} · poema {{number}}",
+  "joinLine": "Ler é grátis. Crie uma conta para seguir escritores, escrever e deixar comentários.",
+  "ago": {
+    "now": "agora mesmo",
+    "minutes_one": "há {{count}} minuto",
+    "minutes_few": "há {{count}} minutos",
+    "minutes_other": "há {{count}} minutos",
+    "hours_one": "há {{count}} hora",
+    "hours_few": "há {{count}} horas",
+    "hours_other": "há {{count}} horas",
+    "days_one": "há {{count}} dia",
+    "days_few": "há {{count}} dias",
+    "days_other": "há {{count}} dias",
+    "weeks_one": "há {{count}} semana",
+    "weeks_few": "há {{count}} semanas",
+    "weeks_other": "há {{count}} semanas",
+    "months_one": "há {{count}} mês",
+    "months_few": "há {{count}} meses",
+    "months_other": "há {{count}} meses",
+    "years_one": "há {{count}} ano",
+    "years_few": "há {{count}} anos",
+    "years_other": "há {{count}} anos"
+  },
+  "agoShort": {
+    "now": "agora",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days": "{{count}} d",
+    "weeks": "{{count}} sem.",
+    "months_one": "{{count}} mês",
+    "months_other": "{{count}} meses",
+    "years_one": "{{count}} ano",
+    "years_other": "{{count}} anos",
+    "months_few": "{{count}} meses",
+    "years_few": "{{count}} anos"
+  }
+}

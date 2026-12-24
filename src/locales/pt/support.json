@@ -1,0 +1,97 @@
+{
+  "signedOut": "Entre para ver os pedidos de ajuda. Não tem conta? Use o formulário Fale conosco.",
+  "logIn": "Entrar",
+  "contactUs": "Fale conosco",
+  "back": "Voltar aos pedidos de ajuda",
+  "statuses": {
+    "new": "Novo",
+    "open": "Aberto",
+    "pending_on_user": "Esperando a sua resposta",
+    "on_hold": "Em espera",
+    "solved": "Resolvido",
+    "closed": "Encerrado"
+  },
+  "categories": {
+    "account": "Conta",
+    "writing": "Escrita",
+    "reading": "Leitura",
+    "safety_question": "Uma pergunta sobre segurança",
+    "school_or_university": "Escola ou universidade",
+    "bug": "Algo não funciona",
+    "other": "Outra coisa"
+  },
+  "list": {
+    "documentTitle": "Pedidos de ajuda",
+    "title": "Pedidos de ajuda",
+    "intro": "Ajuda com a conta, a escrita, a leitura ou qualquer outra coisa. Uma pessoa responde a cada pedido.",
+    "write": "Pedir ajuda",
+    "empty": "Você ainda não pediu ajuda.",
+    "loadFailed": "Não foi possível carregar os pedidos. Tente de novo.",
+    "requestNumber": "Pedido {{number}}",
+    "states": {
+      "answered": "Respondemos",
+      "new": "Novo",
+      "open": "Aberto",
+      "pending_on_user": "Esperando você",
+      "on_hold": "Em espera",
+      "solved": "Resolvido",
+      "closed": "Encerrado"
+    },
+    "reportText": "Para denunciar uma história, um comentário ou algo ilegal, use Denunciar no próprio conteúdo: vai direto para os moderadores.",
+    "reportLink": "Fazer uma denúncia",
+    "open": "Abrir",
+    "openRequest": "Abrir {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Pedir ajuda",
+    "title": "Pedir ajuda",
+    "intro": "Conte o que aconteceu. Não inclua senhas nem dados privados de outras pessoas.",
+    "safety": "Ligue para o número de emergência local (112 na UE). Para denunciar algo que você viu aqui, use Denunciar no próprio conteúdo.",
+    "category": "Sobre o que é?",
+    "subject": "Assunto",
+    "body": "Mensagem",
+    "bodyHint": "Até 4.000 caracteres.",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sent": "Enviado como pedido nº {{number}}. Vamos responder aqui.",
+    "open": "Abrir um pedido",
+    "cancel": "Cancelar",
+    "safetyHeading": "Você está em perigo agora?",
+    "missingSubject": "Escreva primeiro um assunto.",
+    "missingBody": "Diga com o que você precisa de ajuda."
+  },
+  "ticket": {
+    "documentTitle": "Pedido de ajuda nº {{number}}",
+    "messagesLabel": "Mensagens",
+    "you": "Você",
+    "team": "A equipe de suporte",
+    "replyLabel": "Resposta",
+    "send": "Enviar",
+    "closed": "Encerrado. Precisa de mais ajuda? Peça de novo e mencione o nº {{number}}.",
+    "notFound": "Este pedido não foi encontrado na conta.",
+    "loadFailed": "Não foi possível carregar este pedido. Tente de novo.",
+    "mergedInto": "Continua como nº {{number}}: foi unido a outro sobre o mesmo assunto.",
+    "reopenNote": "Responder a um pedido resolvido o reabre.",
+    "replyHint": "Só texto, sem arquivos."
+  },
+  "failures": {
+    "refused": "Preencha todos os campos.",
+    "too_many": "Muitos pedidos nesta hora. Tente de novo em {{minutes}} minutos.",
+    "not_found": "Este pedido não foi encontrado na conta.",
+    "not_allowed": "Você não pode fazer isto.",
+    "unreachable": "Não foi possível enviar. Tente de novo."
+  },
+  "settings": {
+    "heading": "Pedidos de ajuda",
+    "intro": "Peça ajuda ao suporte e leia as respostas em um só lugar.",
+    "open": "Ver pedidos de ajuda"
+  },
+  "reply": {
+    "missing": "Escreva algo primeiro."
+  },
+  "breadcrumb": {
+    "label": "Onde você está",
+    "settings": "Configurações",
+    "account": "Conta"
+  }
+}
