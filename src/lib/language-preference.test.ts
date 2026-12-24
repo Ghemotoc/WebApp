@@ -55,8 +55,16 @@ describe('the language the app starts in (LANG-3)', () => {
   });
 
   it('is English when the browser prefers a language the site does not offer yet', () => {
-    expect(startingLanguageOf('/', ['fr-FR'])).toBe('en');
-    expect(startingLanguageOf('/', ['sv-SE'])).toBe('en');
+    expect(startingLanguageOf('/', ['nl-NL'])).toBe('en');
+    expect(startingLanguageOf('/', ['sv-SE'], ['en', 'ro'])).toBe('en');
+    expect(startingLanguageOf('/', ['sv-SE', 'ro'], ['en', 'ro'])).toBe('ro');
+  });
+
+  it('is every open language from the start, not only English and Romanian (S1-E18-27)', () => {
+    expect(startingLanguageOf('/', ['de-DE', 'en'], ['en', 'ro', 'de'])).toBe('de');
+    expect(startingLanguageOf('/help', ['nn-NO'], ['en', 'ro', 'nb'])).toBe('nb');
+    // The page didn't bring the open languages: the browser is trusted until they are known.
+    expect(startingLanguageOf('/settings', ['sv-SE'], null)).toBe('sv');
   });
 
   it('follows the address when it names its language', () => {
