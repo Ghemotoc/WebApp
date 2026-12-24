@@ -719,7 +719,7 @@
     <string name="spaces__handover__offerTitle">%1$s bietet dir %2$s an</string>
     <!-- %1 = name -->
     <string name="spaces__handover__offerText">Wenn du annimmst, leitest du den Raum; %1$s bleibt mit allen Rechten in der Moderation.</string>
-    <string name="spaces__handover__accept">Annehmen und Leitung übernehmen</string>
+    <string name="spaces__handover__accept">Annehmen und Raum übernehmen</string>
     <string name="spaces__handover__decline">Ablehnen</string>
     <string name="spaces__logo__title">Logo (optional)</string>
     <string name="spaces__logo__intro">Quadratisch, mindestens 512 px. Jedes Bild außer einer echten Person: Zeichnungen, Symbole, Schriftzüge, Orte oder Dinge.</string>

@@ -140,7 +140,7 @@
         <item quantity="few">Lästa minuter i dag: %1$s</item>
         <item quantity="other">Lästa minuter i dag: %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Berätta för skribenten att du har läst klart</string>
+    <string name="library__thanks__button">Tacka skribenten</string>
     <string name="library__thanks__sent">Skickat</string>
     <string name="library__thanks__hint">Skribenten ser ditt namn och att du har läst klart. Inget meddelande, bara ett tack.</string>
     <string name="library__thanks__sentNote">Skickat. Skribenten får se att du har läst klart.</string>

@@ -210,9 +210,9 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="reading__storyPage__authorClassics">
-        <item quantity="one">%1$s klassiker i biblioteket</item>
-        <item quantity="few">%1$s klassikere i biblioteket</item>
-        <item quantity="other">%1$s klassikere i biblioteket</item>
+        <item quantity="one">%1$s klassiker</item>
+        <item quantity="few">%1$s klassikere</item>
+        <item quantity="other">%1$s klassikere</item>
     </plurals>
     <!-- %1 = value -->
     <plurals name="reading__storyPage__writerFollowers">

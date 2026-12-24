@@ -142,7 +142,7 @@
         <item quantity="many">Minutos de leitura hoje: %1$s</item>
         <item quantity="other">Minutos de leitura hoje: %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Contar a quem escreveu que você terminou</string>
+    <string name="library__thanks__button">Agradecer a quem escreveu</string>
     <string name="library__thanks__sent">Enviado</string>
     <string name="library__thanks__hint">Quem escreveu vê seu nome e que você terminou. Sem mensagem, só um agradecimento.</string>
     <string name="library__thanks__sentNote">Enviado. Quem escreveu vai ver que você terminou.</string>

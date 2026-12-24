@@ -257,7 +257,7 @@
     <string name="atlas__characters__firstAppearsFact">aparece pela primeira vez no capítulo %1$s</string>
     <string name="atlas__characters__custom__heading">Campos do personagem</string>
     <string name="atlas__characters__custom__none">Ainda não há campos próprios.</string>
-    <string name="atlas__characters__custom__manage">Adicione ou tire campos em Visão geral</string>
+    <string name="atlas__characters__custom__manage">Adicione ou tire campos</string>
     <string name="atlas__characters__details__add">Adicionar detalhe</string>
     <!-- %1 = group -->
     <string name="atlas__characters__details__addTo">Adicionar detalhe a %1$s</string>
@@ -1039,7 +1039,7 @@
     <string name="atlas__readers__item__heading">O que os leitores veem</string>
     <string name="atlas__readers__item__characterHint">Os leitores veem este personagem enquanto Personagens, o mapa ou a árvore for público, só com as partes abertas abaixo.</string>
     <string name="atlas__readers__item__entryHint">Os leitores veem esta ficha enquanto o mundo da história estiver compartilhado.</string>
-    <string name="atlas__readers__item__settingsLink">Escolher o que os leitores podem ver</string>
+    <string name="atlas__readers__item__settingsLink">Escolher o que os leitores veem</string>
     <string name="atlas__readers__item__keepPrivate">Manter privado</string>
     <!-- %1 = name -->
     <string name="atlas__readers__item__keepPrivateNamed">Manter privado: %1$s</string>

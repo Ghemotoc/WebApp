@@ -20,10 +20,10 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Principale</string>
     <string name="common__shell__footer__about">Scrivi e leggi storie, poesie, opere teatrali e saggistica. Gratis, senza pubblicità che ti traccia.</string>
-    <string name="common__shell__footer__trending">Di tendenza questa settimana</string>
+    <string name="common__shell__footer__trending">Di tendenza</string>
     <string name="common__shell__footer__writeAndTalk">Scrivi e parla</string>
     <string name="common__shell__footer__startWriting">Comincia a scrivere</string>
-    <string name="common__shell__footer__firstStory">Comincia una prima storia</string>
+    <string name="common__shell__footer__firstStory">Inizia una storia</string>
     <string name="common__shell__footer__helpAndLegal">Aiuto e note legali</string>
     <string name="common__shell__footer__newWriters">Nuovi autori</string>
     <string name="common__shell__footer__joinClass">Entra in una classe</string>
@@ -65,7 +65,7 @@
     <string name="common__nav__terms">Condizioni</string>
     <string name="common__nav__privacy">Privacy</string>
     <string name="common__nav__guidelines">Regole della community</string>
-    <string name="common__nav__viewProfile">Vedi il profilo pubblico</string>
+    <string name="common__nav__viewProfile">Profilo pubblico</string>
     <string name="common__nav__editProfile">Modifica il profilo</string>
     <string name="common__nav__settings">Impostazioni</string>
     <string name="common__nav__resources">Risorse</string>
@@ -98,13 +98,13 @@
     <string name="common__nav__menu__forums">Forum</string>
     <string name="common__nav__menu__spaces">Spazi</string>
     <string name="common__nav__menu__joinClass">Entra in una classe</string>
-    <string name="common__nav__menu__aboutReading">Informazioni sulla lettura</string>
-    <string name="common__nav__menu__aboutWriting">Informazioni sulla scrittura</string>
-    <string name="common__nav__menu__aboutTogether">Informazioni sulla community</string>
+    <string name="common__nav__menu__aboutReading">Sulla lettura</string>
+    <string name="common__nav__menu__aboutWriting">Sulla scrittura</string>
+    <string name="common__nav__menu__aboutTogether">Sulla community</string>
     <string name="common__nav__menu__forTeachers">Per i docenti</string>
-    <string name="common__nav__menu__bookClubs">Gruppi di lettura e di scrittura</string>
+    <string name="common__nav__menu__bookClubs">Club di lettura e scrittura</string>
     <string name="common__nav__menu__plays">Teatro</string>
-    <string name="common__nav__menu__cookbooks">Ricettari e guide pratiche</string>
+    <string name="common__nav__menu__cookbooks">Ricette e guide</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Messaggi, %1$s conversazione con nuovi messaggi</item>
@@ -192,7 +192,7 @@
     <string name="common__notFound__body">È stata spostata, o ora la storia è privata.</string>
     <!-- %1 = productName -->
     <string name="common__notFound__searchLabel">Cerca su %1$s</string>
-    <string name="common__notFound__searchPlaceholder">Cerca storie, autori e in Insieme</string>
+    <string name="common__notFound__searchPlaceholder">Cerca</string>
     <string name="common__notFound__goDiscover">Vai a Leggi</string>
     <string name="common__notFound__goHome">Vai alla pagina iniziale</string>
     <string name="common__errorPage__documentTitle">Qualcosa non ha funzionato</string>
@@ -250,7 +250,7 @@
     <string name="common__pictures__rules__kinds__illustration">illustrazioni e immagini vettoriali</string>
     <string name="common__pictures__rules__kinds__photo_of_places_and_things">foto di luoghi e oggetti</string>
     <string name="common__pictures__rules__kinds__non_photographic_ai">immagini create con l’IA che non sembrano una persona reale</string>
-    <string name="common__website__trending">Di tendenza questa settimana</string>
+    <string name="common__website__trending">Di tendenza</string>
     <string name="common__website__completed">Storie concluse</string>
     <string name="common__website__readFailed">Impossibile caricare il testo di questa pagina. Riprova.</string>
     <string name="common__website__noticeLabel">Avviso</string>
@@ -264,7 +264,7 @@
     <string name="common__website__help__questions">Domande frequenti</string>
     <string name="common__website__help__inThisPage">In questa pagina</string>
     <string name="common__website__help__back">Pagine di aiuto</string>
-    <string name="common__website__help__notFoundHeading">Impossibile trovare questa pagina di aiuto</string>
+    <string name="common__website__help__notFoundHeading">Pagina di aiuto non trovata</string>
     <string name="common__website__help__notFound">È stata spostata o tolta. Trovi tutte le pagine di aiuto in Aiuto.</string>
     <string name="common__website__help__searchLabel">Cerca nell’aiuto</string>
     <string name="common__website__help__searchPlaceholder">Cerca nell’aiuto</string>
@@ -296,7 +296,7 @@
     </plurals>
     <string name="common__website__moreHelp__label">Altro aiuto prima di iscriverti</string>
     <string name="common__website__moreHelp__anythingElse">Per qualsiasi altra cosa, scrivi a</string>
-    <string name="common__website__moreHelp__help">Altre domande in Aiuto</string>
+    <string name="common__website__moreHelp__help">Altro in Aiuto</string>
     <string name="common__website__moreHelp__report">Segnala qualcosa senza un account</string>
     <string name="common__website__homeComment__label">Il commento di un lettore</string>
     <!-- %1 = number -->
@@ -308,13 +308,12 @@
     <string name="common__website__landing__readFromHere">Leggi da qui</string>
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Leggi da qui: %1$s</string>
-    <string name="common__website__landing__anotherPassage">Un altro passaggio</string>
-    <string name="common__website__landing__guessButton">Che storia è?</string>
+    <string name="common__website__landing__anotherPassage">Altro brano</string>
+    <string name="common__website__landing__guessButton">Indovina il titolo</string>
     <string name="common__website__landing__guessHeading">Che storia è?</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessRight">Giusto: è &lt;b&gt;%1$s&lt;/b&gt; di %2$s.</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessWrong">Non è questa. È &lt;b&gt;%1$s&lt;/b&gt; di %2$s.</string>
+    <string name="common__website__landing__guessRight">Esatto!</string>
+    <!-- %1 = title -->
+    <string name="common__website__landing__guessWrong">Non è questo. È &lt;b&gt;%1$s&lt;/b&gt;.</string>
     <string name="common__website__landing__quoteMark">“</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">

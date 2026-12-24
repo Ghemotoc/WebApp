@@ -144,7 +144,7 @@
     "progressLabel": "Progres spre {{level}}, {{percent}} la sută",
     "top": "{{name}} a atins cel mai înalt nivel de cititor.",
     "hiddenNote": "Doar tu vezi asta. O arăți pe profil din Setări › Confidențialitate › Nivel de cititor.",
-    "hiddenLink": "Deschide setările de confidențialitate"
+    "hiddenLink": "Setări de confidențialitate"
   },
   "share": {
     "button": "Distribuie",

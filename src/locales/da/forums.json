@@ -26,7 +26,7 @@
     "first": "Kommenter teksten, ikke skribenten.",
     "second": "Skriv ikke til nogen, der har bedt dig lade være.",
     "third": "Alle indlæg har Rapportér. Et menneske læser hver rapport.",
-    "guidelines": "Læs retningslinjerne for fællesskabet"
+    "guidelines": "Retningslinjer for fællesskabet"
   },
   "forum": {
     "breadcrumb": "Her er du",
@@ -295,7 +295,7 @@
     },
     "reasonHintSpace": "Kommer i rummets moderationslog, som ejeren og vores team læser. Alle ser begrundelsen, når en tråd er låst.",
     "rules": "Gør til regeltråd",
-    "unrules": "Skal ikke længere være regeltråd",
+    "unrules": "Ikke længere regeltråd",
     "next": {
       "label": "Tråden, der fortsætter",
       "hint": "Et trådnummer eller en adresse. Læserne her får et link til den.",

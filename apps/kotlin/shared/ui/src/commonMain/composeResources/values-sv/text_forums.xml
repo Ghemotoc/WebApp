@@ -15,7 +15,7 @@
     <string name="forums__rules__first">Kommentera texten, inte skribenten.</string>
     <string name="forums__rules__second">Skriv inte till den som har bett dig låta bli.</string>
     <string name="forums__rules__third">Varje inlägg har Anmäl. En människa läser varje anmälan.</string>
-    <string name="forums__rules__guidelines">Läs riktlinjerna för gemenskapen</string>
+    <string name="forums__rules__guidelines">Riktlinjer för gemenskapen</string>
     <string name="forums__forum__breadcrumb">Var du är</string>
     <string name="forums__forum__inside">Underforum</string>
     <string name="forums__forum__noThreads">Inga trådar här än.</string>

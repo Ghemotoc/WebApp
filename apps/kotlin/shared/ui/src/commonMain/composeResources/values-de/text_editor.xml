@@ -126,7 +126,7 @@
     <string name="editor__publish__scheduleNumbered_poem">Gedicht %1$s planen</string>
     <string name="editor__publish__updateButton_poem">Gedicht aktualisieren</string>
     <string name="editor__publish__updateNote_poem">Änderungen werden als Entwurf gespeichert. Lesende sehen sie, wenn du „Gedicht aktualisieren“ drückst.</string>
-    <string name="editor__publish__unpublish_poem">Veröffentlichung des Gedichts zurücknehmen</string>
+    <string name="editor__publish__unpublish_poem">Veröffentlichung zurücknehmen</string>
     <!-- %1 = number -->
     <string name="editor__publish__headingNumbered_poem">Gedicht %1$s veröffentlichen</string>
     <!-- %1 = number -->

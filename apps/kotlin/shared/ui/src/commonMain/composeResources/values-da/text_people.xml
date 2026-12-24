@@ -158,7 +158,7 @@
     <!-- %1 = name -->
     <string name="people__readerLevel__top">%1$s har nået det højeste læseniveau.</string>
     <string name="people__readerLevel__hiddenNote">Kun du ser dette. Vis det på profilen under Indstillinger › Privatliv › Læseniveau.</string>
-    <string name="people__readerLevel__hiddenLink">Åbn indstillingerne for privatliv</string>
+    <string name="people__readerLevel__hiddenLink">Indstillinger for privatliv</string>
     <!-- %1 = have, %2 = need, %3 = level -->
     <plurals name="people__readerLevel__progressChapters">
         <item quantity="one">%1$s af %2$s kapitel læst for at nå %3$s</item>

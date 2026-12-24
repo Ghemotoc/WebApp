@@ -8,7 +8,7 @@
     "surprise": "Überrasch mich",
     "undo": "Rückgängig",
     "save": "Avatar speichern",
-    "useInitials": "Stattdessen Initialen verwenden",
+    "useInitials": "Initialen verwenden",
     "outcomes": {
       "saved": "Gespeichert. Der Avatar ist jetzt im Profil und in Nachrichten zu sehen.",
       "initials": "Fertig. Die Initialen sind wieder zu sehen."
@@ -163,7 +163,7 @@
     "preview": "Andere sehen diese Initialen.",
     "choicesLabel": "Farbe des Kreises",
     "save": "Farbe speichern",
-    "buildAvatar": "Stattdessen einen Avatar gestalten",
+    "buildAvatar": "Avatar gestalten",
     "saved": "Gespeichert. Der Kreis hat jetzt überall diese Farbe.",
     "colours": {
       "plum": "Pflaume",

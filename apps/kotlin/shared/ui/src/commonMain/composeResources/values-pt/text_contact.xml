@@ -42,6 +42,6 @@
     <string name="contact__failures__unreachable">Não foi possível falar com o nosso servidor. Tente de novo.</string>
     <string name="contact__otherWays__heading">Outros caminhos</string>
     <string name="contact__otherWays__report">Denunciar algo, sem precisar de conta</string>
-    <string name="contact__otherWays__help">Ajuda: respostas às perguntas frequentes</string>
+    <string name="contact__otherWays__help">Ajuda: perguntas frequentes</string>
     <string name="contact__otherWays__bug">Informar um erro: conte o que não funciona</string>
 </resources>

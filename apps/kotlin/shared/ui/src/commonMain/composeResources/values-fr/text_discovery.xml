@@ -303,7 +303,7 @@
     <string name="discovery__classicsPage__kicker">Classiques</string>
     <string name="discovery__classicsPage__titleNoCount">Des livres gratuits et complets</string>
     <string name="discovery__classicsPage__lead">À lire en entier, gratuitement, avec la source et la licence indiquées sur chacun.</string>
-    <string name="discovery__classicsPage__howLink">Comment nous choisissons les classiques</string>
+    <string name="discovery__classicsPage__howLink">Le choix des classiques</string>
     <string name="discovery__classicsPage__passageLabel">Un passage des classiques</string>
     <string name="discovery__classicsPage__readFromHere">Lire à partir d’ici</string>
     <!-- %1 = title -->

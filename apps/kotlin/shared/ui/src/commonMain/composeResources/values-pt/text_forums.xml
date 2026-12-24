@@ -295,7 +295,7 @@
     <string name="forums__moderation__failures__next_same">Um tópico não pode levar a si mesmo.</string>
     <string name="forums__moderation__reasonHintSpace">Vai para o registro de moderação do espaço, lido pelo responsável e pela nossa equipe. Em um bloqueio, todos veem o motivo.</string>
     <string name="forums__moderation__rules">Tornar tópico de regras</string>
-    <string name="forums__moderation__unrules">Deixar de ser tópico de regras</string>
+    <string name="forums__moderation__unrules">Não usar mais como regras</string>
     <string name="forums__moderation__next__label">Tópico em que a conversa continua</string>
     <string name="forums__moderation__next__hint">O número ou o endereço de um tópico. Quem lê aqui recebe um link para ele.</string>
     <string name="forums__moderation__next__set">Levar a esse tópico</string>

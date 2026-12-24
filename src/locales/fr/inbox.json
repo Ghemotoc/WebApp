@@ -53,7 +53,7 @@
     "moreFor": "Plus d’options pour la conversation avec {{name}}"
   },
   "note": {
-    "openIn": "Ouvrir dans le chapitre {{number}}",
+    "openIn": "Ouvrir au chapitre {{number}}",
     "openNote": "Ouvrir dans le chapitre",
     "replyLabel": "Répondre à {{name}}",
     "replyHint": "Les réponses vont dans les commentaires du chapitre, pas dans Messages.",

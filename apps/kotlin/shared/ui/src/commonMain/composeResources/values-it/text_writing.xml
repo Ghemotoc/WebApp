@@ -463,7 +463,7 @@
     <!-- %1 = tag -->
     <string name="writing__rankBadges__noRank">%1$s · ancora nessuna posizione</string>
     <string name="writing__rankBadges__automatic">Si vedono le 3 posizioni migliori.</string>
-    <string name="writing__rankBadges__useBest">Mostra invece le 3 posizioni migliori</string>
+    <string name="writing__rankBadges__useBest">Mostra le 3 posizioni migliori</string>
     <string name="writing__rankBadges__full">Ne hai scelti 3. Togline uno per sceglierne un altro.</string>
     <string name="writing__rankBadges__noTags">I tag approvati compaiono qui quando la storia è salvata con dei tag.</string>
     <string name="writing__rankBadges__saved">Salvato. I lettori vedono i badge entro qualche minuto.</string>

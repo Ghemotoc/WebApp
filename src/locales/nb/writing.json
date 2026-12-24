@@ -492,7 +492,7 @@
     "picked_one": "Viser det {{count}} emneordet du har valgt.",
     "picked_few": "Viser de {{count}} emneordene du har valgt.",
     "picked_other": "Viser de {{count}} emneordene du har valgt.",
-    "useBest": "Vis de 3 beste plasseringene i stedet",
+    "useBest": "Vis de 3 beste plasseringene",
     "full": "3 er valgt. Slå av ett for å velge et annet.",
     "noTags": "Godkjente emneord vises her når fortellingen er lagret med emneord.",
     "saved": "Lagret. Leserne ser merkene om noen minutter.",

@@ -456,7 +456,7 @@
     <!-- %1 = tag -->
     <string name="writing__rankBadges__noRank">%1$s · ingen placering än</string>
     <string name="writing__rankBadges__automatic">Visar de 3 bästa placeringarna.</string>
-    <string name="writing__rankBadges__useBest">Visa de 3 bästa placeringarna i stället</string>
+    <string name="writing__rankBadges__useBest">Visa de 3 bästa placeringarna</string>
     <string name="writing__rankBadges__full">3 är valda. Stäng av en för att välja en annan.</string>
     <string name="writing__rankBadges__noTags">Godkända taggar visas här när berättelsen är sparad med taggar.</string>
     <string name="writing__rankBadges__saved">Sparat. Läsare ser märkena inom några minuter.</string>

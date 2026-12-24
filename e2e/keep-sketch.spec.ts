@@ -6,7 +6,7 @@
  *
  * What it proves, the whole way through, as a visitor would do it:
  * - a visitor types a chapter title and text in the home page's small editor, picks Poem and
- *   presses "Keep it: join free";
+ *   presses "Join to keep it";
  * - they sign up with email and password and confirm the email from Mailpit;
  * - the sketch is now kept with the account in the database, and no longer in the sign-up data
  *   or in that browser;
@@ -52,7 +52,7 @@ function removeAccount(address: string) {
 }
 
 /**
- * Types the sketch into the home page's small editor and presses "Keep it: join free".
+ * Types the sketch into the home page's small editor and presses "Join to keep it".
  *
  * @param page - a visitor's page, in English
  */
@@ -73,7 +73,7 @@ async function keepSketchFromHome(page: Page) {
     'aria-pressed',
     'true',
   );
-  await page.getByRole('link', { name: 'Keep it: join free' }).click();
+  await page.getByRole('link', { name: 'Join to keep it' }).click();
   await expect(page).toHaveURL(/\/sign-up/);
 }
 

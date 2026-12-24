@@ -158,7 +158,7 @@
     <!-- %1 = name -->
     <string name="people__readerLevel__top">%1$s hat die höchste Lesestufe erreicht.</string>
     <string name="people__readerLevel__hiddenNote">Nur du siehst das. Im Profil zeigst du es unter Einstellungen › Privatsphäre › Lesestufe.</string>
-    <string name="people__readerLevel__hiddenLink">Einstellungen zur Privatsphäre öffnen</string>
+    <string name="people__readerLevel__hiddenLink">Privatsphäre-Einstellungen</string>
     <!-- %1 = have, %2 = need, %3 = level -->
     <plurals name="people__readerLevel__progressChapters">
         <item quantity="one">%1$s von %2$s Kapitel bis %3$s gelesen</item>

@@ -6,7 +6,7 @@
     <string name="discovery__discover__loadFailed">Impossibile caricare le storie. Riprova.</string>
     <string name="discovery__discover__empty">Nessuna storia per ora. Scrivi la prima.</string>
     <string name="discovery__discover__writeLink">Comincia a scrivere</string>
-    <string name="discovery__discover__howRanking">Come funziona l’ordine</string>
+    <string name="discovery__discover__howRanking">Come sono ordinate</string>
     <!-- %1 = date -->
     <string name="discovery__discover__eyebrow">Leggi · %1$s</string>
     <string name="discovery__discover__heading">Storie, poesie, opere teatrali e saggi.</string>

@@ -106,7 +106,7 @@
     <!-- %1 = number -->
     <string name="storyLanguages__editor__translateParagraph">Översätt stycke %1$s</string>
     <string name="storyLanguages__editor__tip">Översätt med dina egna ord, inte stycke för stycke. Läsarna ser originalet tills du publicerar.</string>
-    <string name="storyLanguages__editor__fullEditor">Öppna i den fullständiga redigeraren</string>
+    <string name="storyLanguages__editor__fullEditor">Öppna hela redigeraren</string>
     <string name="storyLanguages__editor__fullEditorHint">För rubriker, bilder, fotnoter och annan formatering.</string>
     <string name="storyLanguages__editor__noParagraphs">Originalkapitlet har ingen text än.</string>
     <string name="storyLanguages__editor__unsaved">Osparade ändringar</string>

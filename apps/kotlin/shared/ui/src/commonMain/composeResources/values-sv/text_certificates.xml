@@ -137,7 +137,7 @@
     <string name="certificates__class__failures__competition_result">Programmet är en bekräftad tävling, så varje diplom visar det bekräftade resultatet. Öppna det från vinnarkortet.</string>
     <string name="certificates__class__competitionIntro">Godkännandet undertecknar ett diplom för varje deltagare, och ett till för Läsarnas val. Det är en elektronisk underskrift: lärarens namn trycks som andra undertecknare, med ”elektroniskt undertecknat” och datumet.</string>
     <string name="certificates__class__noEntrants">Ingen deltog, så det finns inget att underteckna.</string>
-    <string name="certificates__class__otherProgramme">Underteckna för ett annat program</string>
+    <string name="certificates__class__otherProgramme">Underteckna ett annat program</string>
     <string name="certificates__class__pageIntro">Diplomen bygger på en tävlings resultat och undertecknas med ditt och skolans namn.</string>
     <!-- %1 = name -->
     <string name="certificates__class__fromCompetitionTitle">Från %1$s</string>

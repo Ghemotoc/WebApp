@@ -45,7 +45,7 @@ select ok(pg_temp.home('en') #>> '{search,description}' like 'Read free stories,
 select ok(pg_temp.home('ro') #>> '{search,description}' like 'Citește gratuit online povești, poezii și cărți clasice.%',
   'the Romanian search description says what people can do (S1-E11-85)');
 select is(pg_temp.home('ro') #>> '{steps,items,2,body}',
-  'Citește unul sau începe unul. Publici când e gata.',
+  'Citește un capitol sau începe unul. Publici când e gata.',
   'step 3 on the Romanian home page agrees with its title');
 
 select * from finish();

@@ -454,7 +454,7 @@
     <string name="hub__resources__intro">Skribenters rettigheder, guider trin for trin, og hvor du kan få hjælp.</string>
     <string name="hub__resources__rights__heading">Skribenters rettigheder</string>
     <string name="hub__resources__rights__body">Skribenter beholder alle rettigheder til deres værker. Fortællinger vises kun dér, hvor skribenten vælger det, og kan altid downloades.</string>
-    <string name="hub__resources__rights__link">Læs om alle skribenters rettigheder</string>
+    <string name="hub__resources__rights__link">Læs om alle rettigheder</string>
     <string name="hub__resources__guides__heading">Sådan gør du</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Hjælp trin for trin til at bruge %1$s.</string>

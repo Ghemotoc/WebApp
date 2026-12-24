@@ -165,7 +165,7 @@
     <string name="auth__signIn__codeCard__newCode">Skicka en ny kod</string>
     <!-- %1 = time -->
     <string name="auth__signIn__codeCard__newCodeIn">Skicka en ny kod om %1$s</string>
-    <string name="auth__signIn__codeCard__useLink">Mejla mig en länk i stället</string>
+    <string name="auth__signIn__codeCard__useLink">Mejla en länk</string>
     <string name="auth__signIn__codeCard__paste">Du kan också klistra in den.</string>
     <string name="auth__signIn__codeCard__wrong">Fel kod. Titta i det senaste mejlet.</string>
     <string name="auth__signIn__codeCard__expired">Koden gäller inte längre. En kod gäller i en timme.</string>

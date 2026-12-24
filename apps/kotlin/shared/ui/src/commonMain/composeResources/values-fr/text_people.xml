@@ -135,7 +135,7 @@
     <string name="people__settings__headlineHint">Public. %1$s caractères au plus.</string>
     <!-- %1 = max -->
     <string name="people__settings__headlineTooLong">Accroche : %1$s caractères au plus.</string>
-    <string name="people__settings__headlineSave">Enregistrer l’accroche et le site web</string>
+    <string name="people__settings__headlineSave">Enregistrer accroche et site</string>
     <string name="people__settings__headlineFailed">Impossible d’enregistrer l’accroche et le site web. Réessaie.</string>
     <string name="people__settings__websiteLabel">Site web</string>
     <string name="people__settings__websiteHint">Un site web, par exemple inkwolf.ro. Public sur le profil.</string>
@@ -162,7 +162,7 @@
     <!-- %1 = name -->
     <string name="people__readerLevel__top">%1$s a atteint le plus haut niveau de lecture.</string>
     <string name="people__readerLevel__hiddenNote">Personne d’autre ne le voit. Pour l’afficher sur le profil : Paramètres › Confidentialité › Niveau de lecture.</string>
-    <string name="people__readerLevel__hiddenLink">Ouvrir les réglages de confidentialité</string>
+    <string name="people__readerLevel__hiddenLink">Réglages de confidentialité</string>
     <!-- %1 = have, %2 = need, %3 = level -->
     <plurals name="people__readerLevel__progressChapters">
         <item quantity="one">%1$s chapitre lu sur %2$s pour atteindre %3$s</item>

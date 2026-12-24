@@ -142,7 +142,7 @@
         <item quantity="many">Minutos leídos hoy: %1$s</item>
         <item quantity="other">Minutos leídos hoy: %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Contarle que la terminaste</string>
+    <string name="library__thanks__button">Agradecer la historia</string>
     <string name="library__thanks__sent">Enviado</string>
     <string name="library__thanks__hint">Quien la escribió ve tu nombre y que la terminaste. No es un mensaje, solo un agradecimiento.</string>
     <string name="library__thanks__sentNote">Enviado. Quien la escribió verá que la terminaste.</string>
@@ -211,7 +211,7 @@
     <string name="library__lists__page__chapterNamed">%1$s</string>
     <!-- %1 = title, %2 = penName -->
     <string name="library__lists__coverLink">%1$s, %2$s</string>
-    <string name="library__lists__rename">Cambiar el nombre de la estantería</string>
+    <string name="library__lists__rename">Renombrar la estantería</string>
     <!-- %1 = name -->
     <string name="library__lists__renameLabel">Cambiar el nombre de la estantería: %1$s</string>
     <string name="library__lists__addStory">Agregar una historia</string>

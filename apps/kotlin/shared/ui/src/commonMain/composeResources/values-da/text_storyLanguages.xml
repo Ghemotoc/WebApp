@@ -106,7 +106,7 @@
     <!-- %1 = number -->
     <string name="storyLanguages__editor__translateParagraph">Oversæt afsnit %1$s</string>
     <string name="storyLanguages__editor__tip">Oversæt med dine egne ord, ikke afsnit for afsnit. Læserne ser originalen, indtil du publicerer.</string>
-    <string name="storyLanguages__editor__fullEditor">Åbn med alle redigeringsværktøjer</string>
+    <string name="storyLanguages__editor__fullEditor">Åbn den fulde editor</string>
     <string name="storyLanguages__editor__fullEditorHint">Til overskrifter, billeder, fodnoter og anden formatering.</string>
     <string name="storyLanguages__editor__noParagraphs">Det originale kapitel har ingen tekst endnu.</string>
     <string name="storyLanguages__editor__unsaved">Ændringer, der ikke er gemt</string>

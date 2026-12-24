@@ -214,7 +214,7 @@
     <string name="auth__reset__body">Choisis un mot de passe que tu n’utilises nulle part ailleurs.</string>
     <string name="auth__reset__newPassword">Nouveau mot de passe</string>
     <string name="auth__reset__confirmPassword">Confirmer le nouveau mot de passe</string>
-    <string name="auth__reset__submit">Enregistrer le nouveau mot de passe</string>
+    <string name="auth__reset__submit">Enregistrer le mot de passe</string>
     <string name="auth__reset__submitting">Enregistrement…</string>
     <string name="auth__reset__samePassword">C’est le mot de passe actuel. Choisis-en un autre.</string>
     <string name="auth__reset__expiredHeading">Ce lien ne fonctionne plus</string>

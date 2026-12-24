@@ -492,7 +492,7 @@
     "picked_one": "Visar {{count}} tagg som du har valt.",
     "picked_few": "Visar {{count}} taggar som du har valt.",
     "picked_other": "Visar {{count}} taggar som du har valt.",
-    "useBest": "Visa de 3 bästa placeringarna i stället",
+    "useBest": "Visa de 3 bästa placeringarna",
     "full": "3 är valda. Stäng av en för att välja en annan.",
     "noTags": "Godkända taggar visas här när berättelsen är sparad med taggar.",
     "saved": "Sparat. Läsare ser märkena inom några minuter.",

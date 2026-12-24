@@ -456,7 +456,7 @@
     <!-- %1 = tag -->
     <string name="writing__rankBadges__noRank">%1$s · noch kein Platz</string>
     <string name="writing__rankBadges__automatic">Die 3 besten Plätze werden gezeigt.</string>
-    <string name="writing__rankBadges__useBest">Stattdessen die 3 besten Plätze zeigen</string>
+    <string name="writing__rankBadges__useBest">Die 3 besten Plätze zeigen</string>
     <string name="writing__rankBadges__full">3 ausgewählt. Schalte eins aus, um ein anderes zu wählen.</string>
     <string name="writing__rankBadges__noTags">Freigegebene Schlagwörter stehen hier, sobald die Geschichte mit Schlagwörtern gespeichert ist.</string>
     <string name="writing__rankBadges__saved">Gespeichert. Lesende sehen die Plaketten in wenigen Minuten.</string>

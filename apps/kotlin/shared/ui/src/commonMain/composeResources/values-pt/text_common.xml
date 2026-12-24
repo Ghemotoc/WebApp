@@ -23,7 +23,7 @@
     <string name="common__shell__footer__trending">Em alta esta semana</string>
     <string name="common__shell__footer__writeAndTalk">Escrever e conversar</string>
     <string name="common__shell__footer__startWriting">Começar a escrever</string>
-    <string name="common__shell__footer__firstStory">Começar a primeira história</string>
+    <string name="common__shell__footer__firstStory">Começar uma história</string>
     <string name="common__shell__footer__helpAndLegal">Ajuda e informações legais</string>
     <string name="common__shell__footer__newWriters">Novas vozes</string>
     <string name="common__shell__footer__joinClass">Entrar em uma turma</string>
@@ -102,9 +102,9 @@
     <string name="common__nav__menu__aboutWriting">Sobre escrever</string>
     <string name="common__nav__menu__aboutTogether">Sobre a comunidade</string>
     <string name="common__nav__menu__forTeachers">Para docentes</string>
-    <string name="common__nav__menu__bookClubs">Clubes do livro e grupos de escrita</string>
+    <string name="common__nav__menu__bookClubs">Clubes de leitura e escrita</string>
     <string name="common__nav__menu__plays">Peças</string>
-    <string name="common__nav__menu__cookbooks">Livros de receitas e guias práticos</string>
+    <string name="common__nav__menu__cookbooks">Receitas e guias</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Mensagens, %1$s conversa com mensagens novas</item>
@@ -192,7 +192,7 @@
     <string name="common__notFound__body">Mudou de lugar, ou a história agora é privada.</string>
     <!-- %1 = productName -->
     <string name="common__notFound__searchLabel">Buscar no %1$s</string>
-    <string name="common__notFound__searchPlaceholder">Buscar histórias, escritores e Comunidade</string>
+    <string name="common__notFound__searchPlaceholder">Buscar</string>
     <string name="common__notFound__goDiscover">Ir para Ler</string>
     <string name="common__notFound__goHome">Ir para o início</string>
     <string name="common__errorPage__documentTitle">Algo deu errado</string>
@@ -251,7 +251,7 @@
     <string name="common__pictures__rules__kinds__photo_of_places_and_things">fotos de lugares e coisas</string>
     <string name="common__pictures__rules__kinds__non_photographic_ai">imagens de IA que não pareçam uma pessoa real</string>
     <string name="common__website__trending">Em alta esta semana</string>
-    <string name="common__website__completed">Histórias concluídas</string>
+    <string name="common__website__completed">Concluídas</string>
     <string name="common__website__readFailed">Não foi possível carregar o texto desta página. Tente de novo.</string>
     <string name="common__website__noticeLabel">Aviso</string>
     <string name="common__website__noticeMore">Saiba mais</string>
@@ -264,7 +264,7 @@
     <string name="common__website__help__questions">Perguntas frequentes</string>
     <string name="common__website__help__inThisPage">Nesta página</string>
     <string name="common__website__help__back">Páginas de ajuda</string>
-    <string name="common__website__help__notFoundHeading">Não encontramos esta página de ajuda</string>
+    <string name="common__website__help__notFoundHeading">Página de ajuda não encontrada</string>
     <string name="common__website__help__notFound">Mudou de lugar ou foi retirada. Todas as páginas de ajuda estão em Ajuda.</string>
     <string name="common__website__help__searchLabel">Buscar na ajuda</string>
     <string name="common__website__help__searchPlaceholder">Buscar na ajuda</string>
@@ -296,7 +296,7 @@
     </plurals>
     <string name="common__website__moreHelp__label">Mais ajuda antes de criar a conta</string>
     <string name="common__website__moreHelp__anythingElse">Qualquer outra coisa vai para</string>
-    <string name="common__website__moreHelp__help">Mais perguntas em Ajuda</string>
+    <string name="common__website__moreHelp__help">Mais em Ajuda</string>
     <string name="common__website__moreHelp__report">Denunciar algo sem conta</string>
     <string name="common__website__homeComment__label">O comentário de um leitor</string>
     <!-- %1 = number -->
@@ -309,12 +309,11 @@
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Ler a partir daqui: %1$s</string>
     <string name="common__website__landing__anotherPassage">Outro trecho</string>
-    <string name="common__website__landing__guessButton">Que história é esta?</string>
+    <string name="common__website__landing__guessButton">Adivinhe o título</string>
     <string name="common__website__landing__guessHeading">Que história é esta?</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessRight">Certo: é &lt;b&gt;%1$s&lt;/b&gt;, de %2$s.</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessWrong">Não é esta. É &lt;b&gt;%1$s&lt;/b&gt;, de %2$s.</string>
+    <string name="common__website__landing__guessRight">Acertou!</string>
+    <!-- %1 = title -->
+    <string name="common__website__landing__guessWrong">Não é este. É &lt;b&gt;%1$s&lt;/b&gt;.</string>
     <string name="common__website__landing__quoteMark">“</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">

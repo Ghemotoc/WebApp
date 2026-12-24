@@ -106,7 +106,7 @@
     <!-- %1 = number -->
     <string name="storyLanguages__editor__translateParagraph">Absatz %1$s übersetzen</string>
     <string name="storyLanguages__editor__tip">Übersetze mit eigenen Worten, nicht Absatz für Absatz. Bis du veröffentlichst, sehen Lesende das Original.</string>
-    <string name="storyLanguages__editor__fullEditor">Im vollständigen Editor öffnen</string>
+    <string name="storyLanguages__editor__fullEditor">Vollen Editor öffnen</string>
     <string name="storyLanguages__editor__fullEditorHint">Für Überschriften, Bilder, Fußnoten und andere Formatierungen.</string>
     <string name="storyLanguages__editor__noParagraphs">Das Originalkapitel hat noch keinen Text.</string>
     <string name="storyLanguages__editor__unsaved">Nicht gespeicherte Änderungen</string>

@@ -217,10 +217,10 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="reading__storyPage__authorClassics">
-        <item quantity="one">%1$s classico nella biblioteca</item>
-        <item quantity="few">%1$s classici nella biblioteca</item>
+        <item quantity="one">%1$s classico</item>
+        <item quantity="few">%1$s classici</item>
         <item quantity="many">%1$s di classici nella biblioteca</item>
-        <item quantity="other">%1$s classici nella biblioteca</item>
+        <item quantity="other">%1$s classici</item>
     </plurals>
     <!-- %1 = value -->
     <plurals name="reading__storyPage__writerFollowers">

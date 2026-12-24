@@ -23,7 +23,7 @@
     <string name="common__shell__footer__trending">Populært denne uken</string>
     <string name="common__shell__footer__writeAndTalk">Skriv og snakk sammen</string>
     <string name="common__shell__footer__startWriting">Begynn å skrive</string>
-    <string name="common__shell__footer__firstStory">Begynn på en første fortelling</string>
+    <string name="common__shell__footer__firstStory">Skriv en fortelling</string>
     <string name="common__shell__footer__helpAndLegal">Hjelp og juridisk</string>
     <string name="common__shell__footer__newWriters">Nye skribenter</string>
     <string name="common__shell__footer__joinClass">Bli med i en klasse</string>
@@ -65,7 +65,7 @@
     <string name="common__nav__terms">Vilkår</string>
     <string name="common__nav__privacy">Personvern</string>
     <string name="common__nav__guidelines">Retningslinjer for fellesskapet</string>
-    <string name="common__nav__viewProfile">Se den offentlige profilen</string>
+    <string name="common__nav__viewProfile">Offentlig profil</string>
     <string name="common__nav__editProfile">Rediger profilen</string>
     <string name="common__nav__settings">Innstillinger</string>
     <string name="common__nav__resources">Ressurser</string>
@@ -102,9 +102,9 @@
     <string name="common__nav__menu__aboutWriting">Om å skrive</string>
     <string name="common__nav__menu__aboutTogether">Om fellesskapet</string>
     <string name="common__nav__menu__forTeachers">For lærere</string>
-    <string name="common__nav__menu__bookClubs">Bokklubber og skrivegrupper</string>
+    <string name="common__nav__menu__bookClubs">Bok- og skriveklubber</string>
     <string name="common__nav__menu__plays">Skuespill</string>
-    <string name="common__nav__menu__cookbooks">Kokebøker og veiledninger</string>
+    <string name="common__nav__menu__cookbooks">Oppskrifter og guider</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Meldinger, %1$s samtale med nye meldinger</item>
@@ -189,7 +189,7 @@
     <string name="common__notFound__body">Den er flyttet, eller fortellingen er blitt privat.</string>
     <!-- %1 = productName -->
     <string name="common__notFound__searchLabel">Søk på %1$s</string>
-    <string name="common__notFound__searchPlaceholder">Søk etter fortellinger, skribenter og i Sammen</string>
+    <string name="common__notFound__searchPlaceholder">Søk</string>
     <string name="common__notFound__goDiscover">Gå til Les</string>
     <string name="common__notFound__goHome">Gå til Hjem</string>
     <string name="common__errorPage__documentTitle">Noe gikk galt</string>
@@ -261,7 +261,7 @@
     <string name="common__website__help__questions">Vanlige spørsmål</string>
     <string name="common__website__help__inThisPage">På denne siden</string>
     <string name="common__website__help__back">Hjelpesider</string>
-    <string name="common__website__help__notFoundHeading">Vi finner ikke den hjelpesiden</string>
+    <string name="common__website__help__notFoundHeading">Vi finner ikke hjelpesiden</string>
     <string name="common__website__help__notFound">Den er flyttet eller tatt bort. Alle hjelpesidene finner du under Hjelp.</string>
     <string name="common__website__help__searchLabel">Søk i Hjelp</string>
     <string name="common__website__help__searchPlaceholder">Søk i Hjelp</string>
@@ -291,7 +291,7 @@
     </plurals>
     <string name="common__website__moreHelp__label">Mer hjelp før du blir med</string>
     <string name="common__website__moreHelp__anythingElse">Alt annet kan du sende til</string>
-    <string name="common__website__moreHelp__help">Flere spørsmål i Hjelp</string>
+    <string name="common__website__moreHelp__help">Mer i Hjelp</string>
     <string name="common__website__moreHelp__report">Rapporter noe uten konto</string>
     <string name="common__website__homeComment__label">En kommentar fra en leser</string>
     <!-- %1 = number -->
@@ -303,13 +303,12 @@
     <string name="common__website__landing__readFromHere">Les herfra</string>
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Les herfra: %1$s</string>
-    <string name="common__website__landing__anotherPassage">En annen tekstbit</string>
-    <string name="common__website__landing__guessButton">Hvilken fortelling er dette?</string>
+    <string name="common__website__landing__anotherPassage">Nytt utdrag</string>
+    <string name="common__website__landing__guessButton">Gjett tittelen</string>
     <string name="common__website__landing__guessHeading">Hvilken fortelling er dette?</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessRight">Riktig: Det er &lt;b&gt;%1$s&lt;/b&gt; av %2$s.</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessWrong">Ikke den. Det er &lt;b&gt;%1$s&lt;/b&gt; av %2$s.</string>
+    <string name="common__website__landing__guessRight">Helt riktig!</string>
+    <!-- %1 = title -->
+    <string name="common__website__landing__guessWrong">Ikke den. Det er &lt;b&gt;%1$s&lt;/b&gt;.</string>
     <string name="common__website__landing__quoteMark">«</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">

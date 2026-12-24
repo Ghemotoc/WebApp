@@ -158,7 +158,7 @@
     <!-- %1 = name -->
     <string name="people__readerLevel__top">%1$s har nått den högsta läsnivån.</string>
     <string name="people__readerLevel__hiddenNote">Bara du ser det här. Visa det på profilen via Inställningar › Integritet › Läsnivå.</string>
-    <string name="people__readerLevel__hiddenLink">Öppna integritetsinställningarna</string>
+    <string name="people__readerLevel__hiddenLink">Integritetsinställningar</string>
     <!-- %1 = have, %2 = need, %3 = level -->
     <plurals name="people__readerLevel__progressChapters">
         <item quantity="one">%1$s av %2$s kapitel läst till %3$s</item>

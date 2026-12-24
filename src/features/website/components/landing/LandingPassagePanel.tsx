@@ -70,7 +70,7 @@ function PassageCard({ passage, onAnother }: { passage: LandingPassage; onAnothe
   return (
     <article
       aria-labelledby="landing-passage-label"
-      className="@container relative overflow-hidden rounded-card bg-story-paper px-4 py-6 sm:p-8"
+      className="@container relative overflow-hidden rounded-card bg-story-paper px-5 py-6 sm:p-8"
     >
       {/* The bookmark: small, its notch on the card's top edge (the cover ribbon rule). */}
       <span
@@ -87,7 +87,7 @@ function PassageCard({ passage, onAnother }: { passage: LandingPassage; onAnothe
         {t('website.landing.quoteMark')}
       </span>
       <blockquote
-        className="landing-passage relative m-0 mb-6 min-h-40 px-2 pt-8 font-story text-ink-heading sm:min-h-44 sm:px-5"
+        className="landing-passage relative m-0 mb-6 min-h-40 pt-8 font-story text-ink-heading sm:min-h-44"
         data-look-exempt
       >
         <PassageLines passage={passage.passage} />

@@ -15,7 +15,7 @@
     <string name="forums__rules__first">Kommenter teksten, ikke skribenten.</string>
     <string name="forums__rules__second">Skriv ikke til nogen, der har bedt dig lade være.</string>
     <string name="forums__rules__third">Alle indlæg har Rapportér. Et menneske læser hver rapport.</string>
-    <string name="forums__rules__guidelines">Læs retningslinjerne for fællesskabet</string>
+    <string name="forums__rules__guidelines">Retningslinjer for fællesskabet</string>
     <string name="forums__forum__breadcrumb">Her er du</string>
     <string name="forums__forum__inside">Underforummer</string>
     <string name="forums__forum__noThreads">Ingen tråde her endnu.</string>
@@ -287,7 +287,7 @@
     <string name="forums__moderation__failures__next_same">En tråd kan ikke henvise til sig selv.</string>
     <string name="forums__moderation__reasonHintSpace">Kommer i rummets moderationslog, som ejeren og vores team læser. Alle ser begrundelsen, når en tråd er låst.</string>
     <string name="forums__moderation__rules">Gør til regeltråd</string>
-    <string name="forums__moderation__unrules">Skal ikke længere være regeltråd</string>
+    <string name="forums__moderation__unrules">Ikke længere regeltråd</string>
     <string name="forums__moderation__next__label">Tråden, der fortsætter</string>
     <string name="forums__moderation__next__hint">Et trådnummer eller en adresse. Læserne her får et link til den.</string>
     <string name="forums__moderation__next__set">Henvis til den tråd</string>

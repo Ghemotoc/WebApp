@@ -26,7 +26,7 @@
     <string name="forums__list__start">Lancer une discussion</string>
     <string name="forums__list__showMore">Afficher plus de discussions</string>
     <string name="forums__list__loadFailed">Impossible de charger les discussions. Réessaie.</string>
-    <string name="forums__list__logInToStart">Se connecter pour lancer une discussion</string>
+    <string name="forums__list__logInToStart">Se connecter pour discuter</string>
     <string name="forums__list__categoryNote">Les discussions sont dans les forums de cette catégorie.</string>
     <string name="forums__list__pinned">Épinglée</string>
     <string name="forums__list__locked">Verrouillée</string>
@@ -295,7 +295,7 @@
     <string name="forums__moderation__failures__next_same">Une discussion ne peut pas renvoyer à elle-même.</string>
     <string name="forums__moderation__reasonHintSpace">Elle est notée dans le journal de modération de l’espace, lu par la personne responsable et par notre équipe. Pour un verrouillage, tout le monde voit la raison.</string>
     <string name="forums__moderation__rules">En faire la discussion des règles</string>
-    <string name="forums__moderation__unrules">Ne plus en faire la discussion des règles</string>
+    <string name="forums__moderation__unrules">Ne plus utiliser pour les règles</string>
     <string name="forums__moderation__next__label">Discussion qui prend la suite</string>
     <string name="forums__moderation__next__hint">Le numéro ou l’adresse d’une discussion. On voit ici un lien vers elle.</string>
     <string name="forums__moderation__next__set">Renvoyer à cette discussion</string>

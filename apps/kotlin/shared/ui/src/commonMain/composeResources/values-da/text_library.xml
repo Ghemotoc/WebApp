@@ -140,7 +140,7 @@
         <item quantity="few">Læste minutter i dag: %1$s</item>
         <item quantity="other">Læste minutter i dag: %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Fortæl skribenten, at du har læst den færdig</string>
+    <string name="library__thanks__button">Sig tak til skribenten</string>
     <string name="library__thanks__sent">Sendt</string>
     <string name="library__thanks__hint">Skribenten ser dit navn, og at du har læst den færdig. Ingen besked, kun et tak.</string>
     <string name="library__thanks__sentNote">Sendt. Skribenten kan se, at du har læst den færdig.</string>

@@ -6,7 +6,7 @@
     <string name="discovery__discover__loadFailed">Kunne ikke hente fortællingerne. Prøv igen.</string>
     <string name="discovery__discover__empty">Ingen fortællinger endnu. Skriv den første.</string>
     <string name="discovery__discover__writeLink">Begynd at skrive</string>
-    <string name="discovery__discover__howRanking">Sådan fungerer rækkefølgen</string>
+    <string name="discovery__discover__howRanking">Sådan sorterer vi</string>
     <!-- %1 = date -->
     <string name="discovery__discover__eyebrow">Læs · %1$s</string>
     <string name="discovery__discover__heading">Fortællinger, digte, skuespil og essays.</string>

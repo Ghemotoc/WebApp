@@ -295,7 +295,7 @@
     <string name="forums__moderation__failures__next_same">Un hilo no puede enlazar consigo mismo.</string>
     <string name="forums__moderation__reasonHintSpace">Queda en el registro de moderación del espacio, que leen su responsable y nuestro equipo. Si cierras un hilo, todos ven el motivo.</string>
     <string name="forums__moderation__rules">Convertir en hilo de reglas</string>
-    <string name="forums__moderation__unrules">Dejar de ser el hilo de reglas</string>
+    <string name="forums__moderation__unrules">Quitar como hilo de reglas</string>
     <string name="forums__moderation__next__label">Hilo donde continúa</string>
     <string name="forums__moderation__next__hint">El número o la dirección de un hilo. Quien lea aquí verá un enlace a él.</string>
     <string name="forums__moderation__next__set">Enlazar con ese hilo</string>

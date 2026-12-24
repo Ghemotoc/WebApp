@@ -56,7 +56,7 @@
     <!-- %1 = name -->
     <string name="inbox__panel__moreFor">Plus d’options pour la conversation avec %1$s</string>
     <!-- %1 = number -->
-    <string name="inbox__note__openIn">Ouvrir dans le chapitre %1$s</string>
+    <string name="inbox__note__openIn">Ouvrir au chapitre %1$s</string>
     <string name="inbox__note__openNote">Ouvrir dans le chapitre</string>
     <!-- %1 = name -->
     <string name="inbox__note__replyLabel">Répondre à %1$s</string>

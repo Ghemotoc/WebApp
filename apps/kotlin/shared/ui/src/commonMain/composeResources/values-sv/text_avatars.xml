@@ -9,7 +9,7 @@
     <string name="avatars__builder__surprise">Överraska mig</string>
     <string name="avatars__builder__undo">Ångra</string>
     <string name="avatars__builder__save">Spara profilbilden</string>
-    <string name="avatars__builder__useInitials">Använd initialer i stället</string>
+    <string name="avatars__builder__useInitials">Använd initialer</string>
     <string name="avatars__builder__outcomes__saved">Sparat. Profilbilden visas nu på profilen och i meddelanden.</string>
     <string name="avatars__builder__outcomes__initials">Klart. Initialerna visas igen.</string>
     <string name="avatars__builder__failures__not_allowed">Det här kontot kan inte ändra sin profil just nu.</string>
@@ -127,7 +127,7 @@
     <string name="avatars__initials__preview">Andra ser de här initialerna.</string>
     <string name="avatars__initials__choicesLabel">Cirkelns färg</string>
     <string name="avatars__initials__save">Spara färgen</string>
-    <string name="avatars__initials__buildAvatar">Skapa en profilbild i stället</string>
+    <string name="avatars__initials__buildAvatar">Skapa en profilbild</string>
     <string name="avatars__initials__saved">Sparat. Cirkeln visas i den här färgen överallt.</string>
     <string name="avatars__initials__colours__plum">Plommon</string>
     <string name="avatars__initials__colours__violet">Violett</string>

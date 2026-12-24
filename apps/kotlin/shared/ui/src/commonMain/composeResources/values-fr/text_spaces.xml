@@ -343,7 +343,7 @@
     <string name="spaces__log__intro">Demandes acceptées, retraits, messages masqués avec la raison, changements de règles, discussions épinglées et droits.</string>
     <string name="spaces__log__empty">Il ne s’est encore rien passé.</string>
     <string name="spaces__log__loadFailed">Impossible de charger le journal.</string>
-    <string name="spaces__log__showMore">Afficher 50 actions plus anciennes</string>
+    <string name="spaces__log__showMore">Voir 50 plus anciennes</string>
     <string name="spaces__log__notAllowed">Seule la personne responsable lit le journal de modération.</string>
     <string name="spaces__log__team">L’équipe de modération</string>
     <!-- %1 = reason -->
@@ -637,7 +637,7 @@
     <string name="spaces__storyClass__intro">Partage cette histoire avec une de tes classes. Ensuite, à part toi, seules la classe et notre modération peuvent la lire, et elle quitte les listes publiques et le profil. Personne d’autre que toi ne peut la rendre de nouveau publique.</string>
     <string name="spaces__storyClass__publicNow">Tout le monde peut la lire maintenant, dans la limite de sa classification.</string>
     <string name="spaces__storyClass__pick">Classe</string>
-    <string name="spaces__storyClass__share">Partager seulement avec cette classe</string>
+    <string name="spaces__storyClass__share">Montrer à cette seule classe</string>
     <!-- %1 = name -->
     <string name="spaces__storyClass__sharedWith">Seule la classe %1$s peut la lire maintenant.</string>
     <string name="spaces__storyClass__sharedWithDeleted">Sa classe a été supprimée. Personne d’autre que toi ne peut donc la lire.</string>
@@ -841,7 +841,7 @@
     <string name="spaces__classPage__share">Partager une histoire</string>
     <string name="spaces__classPage__shareLabel">Histoire à partager</string>
     <string name="spaces__classPage__shareNote">Ensuite, seule la classe la lit, jusqu’à ce que l’auteur ou l’autrice la rende publique dans les paramètres de l’histoire.</string>
-    <string name="spaces__classPage__shareConfirm">Partager seulement avec cette classe</string>
+    <string name="spaces__classPage__shareConfirm">Montrer à cette seule classe</string>
     <string name="spaces__classPage__shareCancel">Annuler</string>
     <string name="spaces__classPage__shareNone">Pas encore d’histoire à partager.</string>
     <string name="spaces__classPage__shareWrite">En commencer une</string>

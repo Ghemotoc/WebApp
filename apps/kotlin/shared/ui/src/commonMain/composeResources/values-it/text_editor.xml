@@ -87,7 +87,7 @@
     <string name="editor__publish__published">Pubblicato il %1$s.</string>
     <string name="editor__publish__updateButton">Aggiorna il capitolo</string>
     <string name="editor__publish__updateNote">Le modifiche si salvano come bozza. I lettori le vedono dopo Aggiorna il capitolo.</string>
-    <string name="editor__publish__unpublish">Togli il capitolo dalla pubblicazione</string>
+    <string name="editor__publish__unpublish">Ritira il capitolo</string>
     <string name="editor__publish__unpublishNotePublished">I lettori non possono più aprirlo. I commenti sono nascosti, non eliminati.</string>
     <string name="editor__publish__unpublishNoteDraft">Disponibile dopo la pubblicazione. Da quel momento i lettori non possono aprirlo, e i commenti sono nascosti, non eliminati.</string>
     <string name="editor__publish__working">Un attimo…</string>
@@ -126,7 +126,7 @@
     <string name="editor__publish__scheduleNumbered_poem">Programma la poesia %1$s</string>
     <string name="editor__publish__updateButton_poem">Aggiorna la poesia</string>
     <string name="editor__publish__updateNote_poem">Le modifiche si salvano come bozza. I lettori le vedono dopo Aggiorna la poesia.</string>
-    <string name="editor__publish__unpublish_poem">Togli la poesia dalla pubblicazione</string>
+    <string name="editor__publish__unpublish_poem">Ritira la poesia</string>
     <!-- %1 = number -->
     <string name="editor__publish__headingNumbered_poem">Pubblica la poesia %1$s</string>
     <!-- %1 = number -->

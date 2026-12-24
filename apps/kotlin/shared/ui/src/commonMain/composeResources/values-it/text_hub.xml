@@ -480,7 +480,7 @@
     <string name="hub__resources__intro">I diritti di chi scrive, guide passo per passo e dove trovare aiuto.</string>
     <string name="hub__resources__rights__heading">I diritti di chi scrive</string>
     <string name="hub__resources__rights__body">Chi scrive conserva ogni diritto sulle proprie opere. Le storie si vedono solo dove decide l’autore, e si possono scaricare quando si vuole.</string>
-    <string name="hub__resources__rights__link">Leggi per intero i diritti di chi scrive</string>
+    <string name="hub__resources__rights__link">Leggi per intero i diritti</string>
     <string name="hub__resources__guides__heading">Guide pratiche</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Aiuto passo per passo per usare %1$s.</string>

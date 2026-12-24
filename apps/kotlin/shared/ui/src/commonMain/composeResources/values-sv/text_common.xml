@@ -20,10 +20,10 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Huvudmeny</string>
     <string name="common__shell__footer__about">Skriv och läs berättelser, dikter, pjäser och facklitteratur. Gratis, och utan annonser som spårar dig.</string>
-    <string name="common__shell__footer__trending">Populärt den här veckan</string>
+    <string name="common__shell__footer__trending">Populärt nu</string>
     <string name="common__shell__footer__writeAndTalk">Skriv och prata</string>
     <string name="common__shell__footer__startWriting">Börja skriva</string>
-    <string name="common__shell__footer__firstStory">Börja på en första berättelse</string>
+    <string name="common__shell__footer__firstStory">Skriv en berättelse</string>
     <string name="common__shell__footer__helpAndLegal">Hjälp och juridik</string>
     <string name="common__shell__footer__newWriters">Nya skribenter</string>
     <string name="common__shell__footer__joinClass">Gå med i en klass</string>
@@ -65,7 +65,7 @@
     <string name="common__nav__terms">Villkor</string>
     <string name="common__nav__privacy">Integritet</string>
     <string name="common__nav__guidelines">Riktlinjer för gemenskapen</string>
-    <string name="common__nav__viewProfile">Visa offentlig profil</string>
+    <string name="common__nav__viewProfile">Offentlig profil</string>
     <string name="common__nav__editProfile">Redigera profilen</string>
     <string name="common__nav__settings">Inställningar</string>
     <string name="common__nav__resources">Resurser</string>
@@ -102,9 +102,9 @@
     <string name="common__nav__menu__aboutWriting">Om att skriva</string>
     <string name="common__nav__menu__aboutTogether">Om gemenskapen</string>
     <string name="common__nav__menu__forTeachers">För lärare</string>
-    <string name="common__nav__menu__bookClubs">Bokcirklar och skrivgrupper</string>
+    <string name="common__nav__menu__bookClubs">Bok- och skrivklubbar</string>
     <string name="common__nav__menu__plays">Pjäser</string>
-    <string name="common__nav__menu__cookbooks">Kokböcker och instruktioner</string>
+    <string name="common__nav__menu__cookbooks">Recept och guider</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Meddelanden, %1$s chatt med nya meddelanden</item>
@@ -189,7 +189,7 @@
     <string name="common__notFound__body">Den har flyttats, eller så är berättelsen privat nu.</string>
     <!-- %1 = productName -->
     <string name="common__notFound__searchLabel">Sök på %1$s</string>
-    <string name="common__notFound__searchPlaceholder">Sök bland berättelser, skribenter och Tillsammans</string>
+    <string name="common__notFound__searchPlaceholder">Sök</string>
     <string name="common__notFound__goDiscover">Gå till Läs</string>
     <string name="common__notFound__goHome">Gå till Hem</string>
     <string name="common__errorPage__documentTitle">Något gick fel</string>
@@ -247,8 +247,8 @@
     <string name="common__pictures__rules__kinds__illustration">illustrationer och vektorbilder</string>
     <string name="common__pictures__rules__kinds__photo_of_places_and_things">foton av platser och saker</string>
     <string name="common__pictures__rules__kinds__non_photographic_ai">AI-bilder som inte liknar en verklig person</string>
-    <string name="common__website__trending">Populärt den här veckan</string>
-    <string name="common__website__completed">Avslutade berättelser</string>
+    <string name="common__website__trending">Populärt nu</string>
+    <string name="common__website__completed">Avslutade</string>
     <string name="common__website__readFailed">Det gick inte att ladda sidans text. Försök igen.</string>
     <string name="common__website__noticeLabel">Meddelande</string>
     <string name="common__website__noticeMore">Läs mer</string>
@@ -303,13 +303,12 @@
     <string name="common__website__landing__readFromHere">Läs härifrån</string>
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Läs härifrån: %1$s</string>
-    <string name="common__website__landing__anotherPassage">Ett annat avsnitt</string>
-    <string name="common__website__landing__guessButton">Vilken berättelse är det här?</string>
+    <string name="common__website__landing__anotherPassage">Nytt utdrag</string>
+    <string name="common__website__landing__guessButton">Gissa titeln</string>
     <string name="common__website__landing__guessHeading">Vilken berättelse är det här?</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessRight">Rätt: det är &lt;b&gt;%1$s&lt;/b&gt; av %2$s.</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessWrong">Inte den här. Det är &lt;b&gt;%1$s&lt;/b&gt; av %2$s.</string>
+    <string name="common__website__landing__guessRight">Helt rätt!</string>
+    <!-- %1 = title -->
+    <string name="common__website__landing__guessWrong">Inte den här. Det är &lt;b&gt;%1$s&lt;/b&gt;.</string>
     <string name="common__website__landing__quoteMark">”</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">

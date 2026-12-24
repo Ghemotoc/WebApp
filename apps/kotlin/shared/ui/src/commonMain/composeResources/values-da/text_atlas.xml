@@ -247,7 +247,7 @@
     <string name="atlas__characters__firstAppearsFact">optræder første gang i kapitel %1$s</string>
     <string name="atlas__characters__custom__heading">Felter til karakterer</string>
     <string name="atlas__characters__custom__none">Ingen egne felter endnu.</string>
-    <string name="atlas__characters__custom__manage">Tilføj eller fjern felter i Kort overblik</string>
+    <string name="atlas__characters__custom__manage">Tilføj eller fjern felter</string>
     <string name="atlas__characters__details__add">Tilføj en oplysning</string>
     <!-- %1 = group -->
     <string name="atlas__characters__details__addTo">Tilføj en oplysning til %1$s</string>

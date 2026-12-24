@@ -247,7 +247,7 @@
     <string name="atlas__characters__firstAppearsFact">apare prima dată în capitolul %1$s</string>
     <string name="atlas__characters__custom__heading">Câmpuri pentru personaje</string>
     <string name="atlas__characters__custom__none">Încă nu ai câmpuri proprii.</string>
-    <string name="atlas__characters__custom__manage">Adaugă sau scoate câmpuri pe pagina Pe scurt</string>
+    <string name="atlas__characters__custom__manage">Adaugă sau scoate câmpuri</string>
     <string name="atlas__characters__details__add">Adaugă un detaliu</string>
     <!-- %1 = group -->
     <string name="atlas__characters__details__addTo">Adaugă un detaliu la %1$s</string>

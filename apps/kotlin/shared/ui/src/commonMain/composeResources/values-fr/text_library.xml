@@ -142,7 +142,7 @@
         <item quantity="many">Minutes de lecture aujourd’hui : %1$s</item>
         <item quantity="other">Minutes de lecture aujourd’hui : %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Dire que tu l’as lue jusqu’à la fin</string>
+    <string name="library__thanks__button">Dire merci pour l’histoire</string>
     <string name="library__thanks__sent">Envoyé</string>
     <string name="library__thanks__hint">L’auteur ou l’autrice voit ton nom et sait que tu as tout lu. Pas de message, seulement un merci.</string>
     <string name="library__thanks__sentNote">Envoyé. L’auteur ou l’autrice verra que tu as tout lu.</string>

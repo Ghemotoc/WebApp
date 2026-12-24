@@ -16,7 +16,7 @@
     <string name="sharedLink__teaser__noPreviewTitle">Pas d’aperçu pour cette histoire</string>
     <string name="sharedLink__teaser__noPreviewBody_16_plus">Classée Jeunes adultes. Sans compte, on voit les informations, pas le texte.</string>
     <string name="sharedLink__teaser__noPreviewBody_18_plus">Classée Adultes. Sans compte, on voit les informations, pas le texte.</string>
-    <string name="sharedLink__teaser__noPreviewLogIn">Connecte-toi pour savoir si tu peux la lire</string>
+    <string name="sharedLink__teaser__noPreviewLogIn">Se connecter et vérifier l’accès</string>
     <!-- %1 = count -->
     <plurals name="sharedLink__teaser__moreChapters">
         <item quantity="one">Encore %1$s chapitre</item>

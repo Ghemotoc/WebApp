@@ -247,7 +247,7 @@
     <string name="atlas__characters__firstAppearsFact">dyker först upp i kapitel %1$s</string>
     <string name="atlas__characters__custom__heading">Fält för karaktärer</string>
     <string name="atlas__characters__custom__none">Inga egna fält än.</string>
-    <string name="atlas__characters__custom__manage">Lägg till eller ta bort fält under Översikt</string>
+    <string name="atlas__characters__custom__manage">Lägg till eller ta bort fält</string>
     <string name="atlas__characters__details__add">Lägg till en uppgift</string>
     <!-- %1 = group -->
     <string name="atlas__characters__details__addTo">Lägg till en uppgift i %1$s</string>
@@ -1517,7 +1517,7 @@
         <item quantity="other">%1$s dikter</item>
     </plurals>
     <string name="atlas__poetry__notes__heading">Anteckningar</string>
-    <string name="atlas__poetry__notes__add">Lägg till en avdelning med anteckningar</string>
+    <string name="atlas__poetry__notes__add">Ny avdelning med anteckningar</string>
     <!-- %1 = count -->
     <plurals name="atlas__poetry__notes__count">
         <item quantity="one">%1$s anteckning</item>

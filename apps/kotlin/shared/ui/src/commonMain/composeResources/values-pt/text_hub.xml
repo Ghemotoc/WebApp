@@ -480,7 +480,7 @@
     <string name="hub__resources__intro">Direitos de quem escreve, guias passo a passo e onde pedir ajuda.</string>
     <string name="hub__resources__rights__heading">Direitos de quem escreve</string>
     <string name="hub__resources__rights__body">Quem escreve mantém todos os direitos sobre a própria obra. As histórias aparecem só onde quem escreve escolher, e podem ser baixadas a qualquer momento.</string>
-    <string name="hub__resources__rights__link">Ler os direitos de quem escreve na íntegra</string>
+    <string name="hub__resources__rights__link">Ler os direitos na íntegra</string>
     <string name="hub__resources__guides__heading">Guias passo a passo</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Ajuda passo a passo para usar o %1$s.</string>

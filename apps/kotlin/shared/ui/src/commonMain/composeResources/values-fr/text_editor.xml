@@ -87,7 +87,7 @@
     <string name="editor__publish__published">Publié %1$s.</string>
     <string name="editor__publish__updateButton">Mettre à jour le chapitre</string>
     <string name="editor__publish__updateNote">Les modifications restent en brouillon. Le public les voit après Mettre à jour le chapitre.</string>
-    <string name="editor__publish__unpublish">Retirer le chapitre de la publication</string>
+    <string name="editor__publish__unpublish">Retirer de la publication</string>
     <string name="editor__publish__unpublishNotePublished">On ne peut plus l’ouvrir. Les commentaires sont masqués, pas supprimés.</string>
     <string name="editor__publish__unpublishNoteDraft">Possible après la publication. On ne peut alors plus l’ouvrir, et les commentaires sont masqués, pas supprimés.</string>
     <string name="editor__publish__working">En cours…</string>
@@ -126,7 +126,7 @@
     <string name="editor__publish__scheduleNumbered_poem">Programmer le poème %1$s</string>
     <string name="editor__publish__updateButton_poem">Mettre à jour le poème</string>
     <string name="editor__publish__updateNote_poem">Les modifications restent en brouillon. Le public les voit après Mettre à jour le poème.</string>
-    <string name="editor__publish__unpublish_poem">Retirer le poème de la publication</string>
+    <string name="editor__publish__unpublish_poem">Retirer de la publication</string>
     <!-- %1 = number -->
     <string name="editor__publish__headingNumbered_poem">Publier le poème %1$s</string>
     <!-- %1 = number -->

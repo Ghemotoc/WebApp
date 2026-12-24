@@ -134,7 +134,7 @@
     "targetLine": "{{count}} min"
   },
   "thanks": {
-    "button": "Dire que tu l’as lue jusqu’à la fin",
+    "button": "Dire merci pour l’histoire",
     "sent": "Envoyé",
     "hint": "L’auteur ou l’autrice voit ton nom et sait que tu as tout lu. Pas de message, seulement un merci.",
     "sentNote": "Envoyé. L’auteur ou l’autrice verra que tu as tout lu.",

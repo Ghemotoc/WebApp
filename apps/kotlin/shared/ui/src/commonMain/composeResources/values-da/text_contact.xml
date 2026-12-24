@@ -42,6 +42,6 @@
     <string name="contact__failures__unreachable">Kunne ikke få forbindelse til vores server. Prøv igen.</string>
     <string name="contact__otherWays__heading">Andre måder</string>
     <string name="contact__otherWays__report">Rapportér noget, uden konto</string>
-    <string name="contact__otherWays__help">Hjælp: svar på almindelige spørgsmål</string>
+    <string name="contact__otherWays__help">Hjælp: almindelige spørgsmål</string>
     <string name="contact__otherWays__bug">Rapportér en fejl: fortæl os, hvad der ikke virker</string>
 </resources>

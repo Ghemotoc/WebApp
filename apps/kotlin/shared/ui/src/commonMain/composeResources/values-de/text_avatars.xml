@@ -9,7 +9,7 @@
     <string name="avatars__builder__surprise">Überrasch mich</string>
     <string name="avatars__builder__undo">Rückgängig</string>
     <string name="avatars__builder__save">Avatar speichern</string>
-    <string name="avatars__builder__useInitials">Stattdessen Initialen verwenden</string>
+    <string name="avatars__builder__useInitials">Initialen verwenden</string>
     <string name="avatars__builder__outcomes__saved">Gespeichert. Der Avatar ist jetzt im Profil und in Nachrichten zu sehen.</string>
     <string name="avatars__builder__outcomes__initials">Fertig. Die Initialen sind wieder zu sehen.</string>
     <string name="avatars__builder__failures__not_allowed">Dieses Konto kann sein Profil gerade nicht ändern.</string>
@@ -127,7 +127,7 @@
     <string name="avatars__initials__preview">Andere sehen diese Initialen.</string>
     <string name="avatars__initials__choicesLabel">Farbe des Kreises</string>
     <string name="avatars__initials__save">Farbe speichern</string>
-    <string name="avatars__initials__buildAvatar">Stattdessen einen Avatar gestalten</string>
+    <string name="avatars__initials__buildAvatar">Avatar gestalten</string>
     <string name="avatars__initials__saved">Gespeichert. Der Kreis hat jetzt überall diese Farbe.</string>
     <string name="avatars__initials__colours__plum">Pflaume</string>
     <string name="avatars__initials__colours__violet">Violett</string>

@@ -456,7 +456,7 @@
     <!-- %1 = tag -->
     <string name="writing__rankBadges__noRank">%1$s · ingen plassering ennå</string>
     <string name="writing__rankBadges__automatic">Viser de 3 beste plasseringene.</string>
-    <string name="writing__rankBadges__useBest">Vis de 3 beste plasseringene i stedet</string>
+    <string name="writing__rankBadges__useBest">Vis de 3 beste plasseringene</string>
     <string name="writing__rankBadges__full">3 er valgt. Slå av ett for å velge et annet.</string>
     <string name="writing__rankBadges__noTags">Godkjente emneord vises her når fortellingen er lagret med emneord.</string>
     <string name="writing__rankBadges__saved">Lagret. Leserne ser merkene om noen minutter.</string>

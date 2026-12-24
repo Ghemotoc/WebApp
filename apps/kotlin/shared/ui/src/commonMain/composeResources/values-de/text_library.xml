@@ -79,7 +79,7 @@
     <string name="library__following__noWriters">Du folgst noch keinen Schreibenden. Drücke in einem Profil „Folgen“.</string>
     <string name="library__following__noStories">Du folgst noch keinen Geschichten. Drücke auf der Seite einer Geschichte „Geschichte folgen“.</string>
     <string name="library__following__new">Neu</string>
-    <string name="library__following__notificationSettings">Einstellungen für Benachrichtigungen</string>
+    <string name="library__following__notificationSettings">Benachrichtigungen einstellen</string>
     <string name="library__following__empty">Folge Schreibenden und Geschichten, um zu erfahren, wenn etwas Neues erscheint.</string>
     <!-- %1 = count -->
     <string name="library__following__topics">Genres und Schlagwörter · %1$s</string>
@@ -140,7 +140,7 @@
         <item quantity="few">Heute gelesene Minuten: %1$s</item>
         <item quantity="other">Heute gelesene Minuten: %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Sag Bescheid, dass du sie zu Ende gelesen hast</string>
+    <string name="library__thanks__button">Für die Geschichte danken</string>
     <string name="library__thanks__sent">Gesendet</string>
     <string name="library__thanks__hint">Die Person, die sie geschrieben hat, sieht deinen Namen und dass du zu Ende gelesen hast. Keine Nachricht, nur ein Dankeschön.</string>
     <string name="library__thanks__sentNote">Gesendet. Die Person, die sie geschrieben hat, sieht, dass du zu Ende gelesen hast.</string>

@@ -456,7 +456,7 @@
     <!-- %1 = tag -->
     <string name="writing__rankBadges__noRank">%1$s · încă fără loc</string>
     <string name="writing__rankBadges__automatic">Se văd cele mai bune 3 locuri.</string>
-    <string name="writing__rankBadges__useBest">Arată în schimb cele mai bune 3 locuri</string>
+    <string name="writing__rankBadges__useBest">Arată cele mai bune 3 locuri</string>
     <string name="writing__rankBadges__full">3 alese. Debifează una ca să alegi alta.</string>
     <string name="writing__rankBadges__noTags">Etichetele aprobate apar aici după ce salvezi povestea cu etichete.</string>
     <string name="writing__rankBadges__saved">Salvat. Cititorii văd insignele în câteva minute.</string>

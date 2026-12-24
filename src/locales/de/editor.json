@@ -126,7 +126,7 @@
     "scheduleNumbered_poem": "Gedicht {{number}} planen",
     "updateButton_poem": "Gedicht aktualisieren",
     "updateNote_poem": "Änderungen werden als Entwurf gespeichert. Lesende sehen sie, wenn du „Gedicht aktualisieren“ drückst.",
-    "unpublish_poem": "Veröffentlichung des Gedichts zurücknehmen",
+    "unpublish_poem": "Veröffentlichung zurücknehmen",
     "headingNumbered_poem": "Gedicht {{number}} veröffentlichen",
     "headingOut": "Kapitel {{number}} ist veröffentlicht",
     "headingOut_poem": "Gedicht {{number}} ist veröffentlicht",

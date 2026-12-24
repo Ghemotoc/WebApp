@@ -135,7 +135,7 @@
     <string name="people__settings__headlineHint">Público. Hasta %1$s caracteres.</string>
     <!-- %1 = max -->
     <string name="people__settings__headlineTooLong">Frase de presentación: %1$s caracteres como máximo.</string>
-    <string name="people__settings__headlineSave">Guardar la frase de presentación y el sitio web</string>
+    <string name="people__settings__headlineSave">Guardar frase y sitio web</string>
     <string name="people__settings__headlineFailed">No se pudieron guardar la frase y el sitio web. Inténtalo de nuevo.</string>
     <string name="people__settings__websiteLabel">Sitio web</string>
     <string name="people__settings__websiteHint">Un sitio web, como inkwolf.ro. Público en el perfil.</string>
@@ -162,7 +162,7 @@
     <!-- %1 = name -->
     <string name="people__readerLevel__top">%1$s alcanzó el nivel de lectura más alto.</string>
     <string name="people__readerLevel__hiddenNote">Solo tú ves esto. Muéstralo en el perfil desde Configuración › Privacidad › Nivel de lectura.</string>
-    <string name="people__readerLevel__hiddenLink">Abrir la configuración de privacidad</string>
+    <string name="people__readerLevel__hiddenLink">Configuración de privacidad</string>
     <!-- %1 = have, %2 = need, %3 = level -->
     <plurals name="people__readerLevel__progressChapters">
         <item quantity="one">%1$s de %2$s capítulo leído para %3$s</item>

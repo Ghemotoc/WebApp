@@ -247,7 +247,7 @@
     <string name="atlas__characters__firstAppearsFact">erster Auftritt in Kapitel %1$s</string>
     <string name="atlas__characters__custom__heading">Felder für Figuren</string>
     <string name="atlas__characters__custom__none">Noch keine eigenen Felder.</string>
-    <string name="atlas__characters__custom__manage">Felder unter „Auf einen Blick“ hinzufügen oder entfernen</string>
+    <string name="atlas__characters__custom__manage">Felder hinzufügen oder entfernen</string>
     <string name="atlas__characters__details__add">Angabe hinzufügen</string>
     <!-- %1 = group -->
     <string name="atlas__characters__details__addTo">Angabe zu %1$s hinzufügen</string>

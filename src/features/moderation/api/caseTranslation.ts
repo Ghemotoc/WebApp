@@ -93,7 +93,7 @@ export async function markCaseReadInFirefox(
 }
 
 /**
- * Has the texts of a case translated into English and Romanian.
+ * Has the texts of a case translated into English.
  *
  * @param client - the shared Supabase client, for the moderator's own sign-in
  * @param caseId - the case's ID

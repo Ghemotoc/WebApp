@@ -19,10 +19,10 @@
     "mainNavigation": "Principal",
     "footer": {
       "about": "Escribe y lee historias, poemas, obras de teatro y no ficción. Gratis, sin anuncios que te rastreen.",
-      "trending": "Tendencias de la semana",
+      "trending": "Tendencias",
       "writeAndTalk": "Escribir y conversar",
       "startWriting": "Empezar a escribir",
-      "firstStory": "Empezar una primera historia",
+      "firstStory": "Empezar una historia",
       "helpAndLegal": "Ayuda e información legal",
       "newWriters": "Para empezar a escribir",
       "joinClass": "Unirse a una clase",
@@ -73,7 +73,7 @@
     "terms": "Condiciones",
     "privacy": "Privacidad",
     "guidelines": "Normas de la comunidad",
-    "viewProfile": "Ver el perfil público",
+    "viewProfile": "Perfil público",
     "editProfile": "Editar el perfil",
     "settings": "Configuración",
     "resources": "Recursos",
@@ -116,9 +116,9 @@
       "aboutWriting": "Sobre la escritura",
       "aboutTogether": "Sobre la comunidad",
       "forTeachers": "Para docentes",
-      "bookClubs": "Clubes de lectura y grupos de escritura",
+      "bookClubs": "Clubes de lectura y escritura",
       "plays": "Teatro",
-      "cookbooks": "Recetarios y guías prácticas"
+      "cookbooks": "Recetas y guías"
     }
   },
   "theme": {
@@ -185,7 +185,7 @@
     "heading": "Esta página no está aquí",
     "body": "Cambió de lugar o la historia ahora es privada.",
     "searchLabel": "Buscar en {{productName}}",
-    "searchPlaceholder": "Buscar historias, autores y en Comunidad",
+    "searchPlaceholder": "Buscar",
     "goDiscover": "Ir a Leer",
     "goHome": "Ir al inicio"
   },
@@ -256,8 +256,8 @@
     }
   },
   "website": {
-    "trending": "Tendencias de la semana",
-    "completed": "Historias terminadas",
+    "trending": "Tendencias",
+    "completed": "Terminadas",
     "readFailed": "No se pudo cargar el texto de esta página. Inténtalo de nuevo.",
     "noticeLabel": "Aviso",
     "noticeMore": "Saber más",
@@ -270,7 +270,7 @@
       "questions": "Preguntas frecuentes",
       "inThisPage": "En esta página",
       "back": "Páginas de ayuda",
-      "notFoundHeading": "No encontramos esa página de ayuda",
+      "notFoundHeading": "Página de ayuda no encontrada",
       "notFound": "Cambió de lugar o ya no está. Todas las páginas de ayuda están en Ayuda.",
       "searchLabel": "Buscar en la ayuda",
       "searchPlaceholder": "Buscar en la ayuda",
@@ -301,7 +301,7 @@
     "moreHelp": {
       "label": "Más ayuda antes de registrarte",
       "anythingElse": "Para cualquier otra cosa, escribe a",
-      "help": "Más preguntas en Ayuda",
+      "help": "Más en Ayuda",
       "report": "Denunciar algo sin cuenta"
     },
     "homeComment": {
@@ -319,10 +319,10 @@
       "writingNow_few": "{{count}} personas escribiendo ahora mismo",
       "writingNow_many": "{{count}} de personas escribiendo ahora mismo",
       "writingNow_other": "{{count}} personas escribiendo ahora mismo",
-      "guessButton": "¿Qué historia es?",
+      "guessButton": "Adivina el título",
       "guessHeading": "¿Qué historia es?",
-      "guessRight": "Correcto: es <b>{{title}}</b>, de {{author}}.",
-      "guessWrong": "No es esa. Es <b>{{title}}</b>, de {{author}}.",
+      "guessRight": "¡Acertaste!",
+      "guessWrong": "No es ese. Es <b>{{title}}</b>.",
       "quoteMark": "“"
     },
     "allGenres": "Todos los géneros",

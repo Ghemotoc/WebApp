@@ -84,7 +84,7 @@
     <string name="account__devices__signOut">Cerrar sesión</string>
     <!-- %1 = device -->
     <string name="account__devices__signOutLabel">Cerrar la sesión de %1$s</string>
-    <string name="account__devices__signOutOthers">Cerrar sesión en los demás dispositivos</string>
+    <string name="account__devices__signOutOthers">Cerrar las demás sesiones</string>
     <string name="account__devices__signedOutOthers">La sesión se cerró en los demás dispositivos.</string>
     <string name="account__devices__privacy">Solo el navegador y el tipo de dispositivo. Ni dirección IP ni ubicación.</string>
     <string name="account__devices__loadFailed">No se pudieron cargar tus dispositivos. Inténtalo de nuevo.</string>

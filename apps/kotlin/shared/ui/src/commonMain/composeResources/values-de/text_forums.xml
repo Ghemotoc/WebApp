@@ -26,7 +26,7 @@
     <string name="forums__list__start">Thread beginnen</string>
     <string name="forums__list__showMore">Mehr Threads anzeigen</string>
     <string name="forums__list__loadFailed">Die Threads konnten nicht geladen werden. Versuche es noch einmal.</string>
-    <string name="forums__list__logInToStart">Einloggen, um einen Thread zu beginnen</string>
+    <string name="forums__list__logInToStart">Einloggen und Thread beginnen</string>
     <string name="forums__list__categoryNote">Die Threads stehen in den Foren dieser Kategorie.</string>
     <string name="forums__list__pinned">Angepinnt</string>
     <string name="forums__list__locked">Gesperrt</string>
@@ -286,8 +286,8 @@
     <string name="forums__moderation__failures__next_missing">Diesen Thread gibt es nicht.</string>
     <string name="forums__moderation__failures__next_same">Ein Thread kann nicht auf sich selbst verweisen.</string>
     <string name="forums__moderation__reasonHintSpace">Steht im Moderationsprotokoll des Raums, das die Leitung des Raums und unser Team lesen. Bei einer Sperre sehen alle den Grund.</string>
-    <string name="forums__moderation__rules">Zum Thread mit den Regeln machen</string>
-    <string name="forums__moderation__unrules">Nicht mehr als Regeln verwenden</string>
+    <string name="forums__moderation__rules">Als Regel-Thread festlegen</string>
+    <string name="forums__moderation__unrules">Regel-Thread aufheben</string>
     <string name="forums__moderation__next__label">Thread, in dem es weitergeht</string>
     <string name="forums__moderation__next__hint">Nummer oder Adresse eines Threads. Wer hier liest, bekommt einen Link dorthin.</string>
     <string name="forums__moderation__next__set">Auf diesen Thread verweisen</string>

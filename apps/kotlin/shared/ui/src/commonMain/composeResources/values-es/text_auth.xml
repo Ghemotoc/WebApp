@@ -165,7 +165,7 @@
     <string name="auth__signIn__codeCard__newCode">Enviar un código nuevo</string>
     <!-- %1 = time -->
     <string name="auth__signIn__codeCard__newCodeIn">Enviar un código nuevo en %1$s</string>
-    <string name="auth__signIn__codeCard__useLink">Prefiero un enlace por correo</string>
+    <string name="auth__signIn__codeCard__useLink">Recibir enlace por correo</string>
     <string name="auth__signIn__codeCard__paste">También puedes pegarlo.</string>
     <string name="auth__signIn__codeCard__wrong">Código incorrecto. Mira el último correo.</string>
     <string name="auth__signIn__codeCard__expired">El código caducó. Cada código dura una hora.</string>

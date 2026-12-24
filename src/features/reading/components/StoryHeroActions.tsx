@@ -2,7 +2,7 @@
  * StoryHeroActions: the right-hand column of the story page's hero (NEWLOOK-5a; board B01
  * `.shero .acts`): the 52 px main button ("Start reading", "Continue chapter 14" or "Read again"),
  * the reader's thread under it (a 4 px bar and "Chapter 14 · 93% · 1 min left"), then "Add to
- * library", "Follow story" and, once finished, "Tell the writer you finished it".
+ * library", "Follow story" and, once finished, "Thank the writer".
  *
  * Follow story (StoryFollowButton) is drawn on board B01 since canvas Version 35 (Robert, 6 Dec
  * 2026, 07:49 UTC): under Add to library, only while the story is Ongoing and never on a classic.

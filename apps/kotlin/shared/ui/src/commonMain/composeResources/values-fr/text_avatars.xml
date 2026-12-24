@@ -9,7 +9,7 @@
     <string name="avatars__builder__surprise">Au hasard</string>
     <string name="avatars__builder__undo">Annuler</string>
     <string name="avatars__builder__save">Enregistrer l’avatar</string>
-    <string name="avatars__builder__useInitials">Utiliser plutôt les initiales</string>
+    <string name="avatars__builder__useInitials">Utiliser les initiales</string>
     <string name="avatars__builder__outcomes__saved">C’est enregistré. L’avatar s’affiche maintenant sur le profil et dans les messages.</string>
     <string name="avatars__builder__outcomes__initials">C’est fait. Les initiales sont de retour.</string>
     <string name="avatars__builder__failures__not_allowed">Ce compte ne peut pas changer son profil pour le moment.</string>

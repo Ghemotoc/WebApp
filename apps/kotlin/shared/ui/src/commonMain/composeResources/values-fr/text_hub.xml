@@ -510,7 +510,7 @@
     <string name="hub__path__dayOf">Jour %1$s sur %2$s</string>
     <string name="hub__path__task">La tâche du jour</string>
     <!-- %1 = day -->
-    <string name="hub__path__markDone">Marquer le jour %1$s comme fait</string>
+    <string name="hub__path__markDone">Cocher le jour %1$s</string>
     <string name="hub__path__markNotDone">Marquer comme non fait</string>
     <!-- %1 = day -->
     <string name="hub__path__nextDay">Passer au jour %1$s</string>

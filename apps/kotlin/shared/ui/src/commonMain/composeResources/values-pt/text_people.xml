@@ -162,7 +162,7 @@
     <!-- %1 = name -->
     <string name="people__readerLevel__top">%1$s alcançou o nível de leitura mais alto.</string>
     <string name="people__readerLevel__hiddenNote">Só você vê isto. Para mostrar no perfil: Configurações › Privacidade › Nível de leitura.</string>
-    <string name="people__readerLevel__hiddenLink">Abrir configurações de privacidade</string>
+    <string name="people__readerLevel__hiddenLink">Configurações de privacidade</string>
     <!-- %1 = have, %2 = need, %3 = level -->
     <plurals name="people__readerLevel__progressChapters">
         <item quantity="one">%1$s de %2$s capítulo lido para %3$s</item>

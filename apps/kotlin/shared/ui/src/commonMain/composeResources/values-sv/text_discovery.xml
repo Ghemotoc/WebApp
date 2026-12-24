@@ -6,7 +6,7 @@
     <string name="discovery__discover__loadFailed">Det gick inte att ladda berättelserna. Försök igen.</string>
     <string name="discovery__discover__empty">Inga berättelser än. Skriv den första.</string>
     <string name="discovery__discover__writeLink">Börja skriva</string>
-    <string name="discovery__discover__howRanking">Så fungerar ordningen</string>
+    <string name="discovery__discover__howRanking">Så sorterar vi</string>
     <!-- %1 = date -->
     <string name="discovery__discover__eyebrow">Läs · %1$s</string>
     <string name="discovery__discover__heading">Berättelser, dikter, pjäser och essäer.</string>

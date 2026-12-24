@@ -42,6 +42,6 @@
     <string name="contact__failures__unreachable">Impossible de joindre notre serveur. Réessaie.</string>
     <string name="contact__otherWays__heading">Autres moyens</string>
     <string name="contact__otherWays__report">Signaler quelque chose, sans compte</string>
-    <string name="contact__otherWays__help">Aide : les réponses aux questions fréquentes</string>
+    <string name="contact__otherWays__help">Aide : questions fréquentes</string>
     <string name="contact__otherWays__bug">Signaler un bug : dis-nous ce qui ne marche pas</string>
 </resources>

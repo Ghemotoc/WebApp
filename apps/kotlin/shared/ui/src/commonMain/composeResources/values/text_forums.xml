@@ -15,7 +15,7 @@
     <string name="forums__rules__first">Comment on the writing, not the writer.</string>
     <string name="forums__rules__second">Don’t message people who asked you not to.</string>
     <string name="forums__rules__third">Every post has Report. A person reads every report.</string>
-    <string name="forums__rules__guidelines">Read the community guidelines</string>
+    <string name="forums__rules__guidelines">Community guidelines</string>
     <string name="forums__forum__breadcrumb">Where you are</string>
     <string name="forums__forum__inside">Subforums</string>
     <string name="forums__forum__noThreads">No threads here yet.</string>
@@ -287,7 +287,7 @@
     <string name="forums__moderation__failures__next_same">A thread can’t point to itself.</string>
     <string name="forums__moderation__reasonHintSpace">Goes in the space’s moderation log, read by its owner and our team. Everyone sees the reason on a lock.</string>
     <string name="forums__moderation__rules">Make rules thread</string>
-    <string name="forums__moderation__unrules">Stop being rules thread</string>
+    <string name="forums__moderation__unrules">Undo rules thread</string>
     <string name="forums__moderation__next__label">Thread that carries on</string>
     <string name="forums__moderation__next__hint">A thread number or address. Readers here get a link to it.</string>
     <string name="forums__moderation__next__set">Point to that thread</string>

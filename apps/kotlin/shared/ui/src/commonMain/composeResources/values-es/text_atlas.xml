@@ -257,7 +257,7 @@
     <string name="atlas__characters__firstAppearsFact">aparece por primera vez en el capítulo %1$s</string>
     <string name="atlas__characters__custom__heading">Campos de los personajes</string>
     <string name="atlas__characters__custom__none">Todavía no hay campos propios.</string>
-    <string name="atlas__characters__custom__manage">Agrega o quita campos en De un vistazo</string>
+    <string name="atlas__characters__custom__manage">Agrega o quita campos</string>
     <string name="atlas__characters__details__add">Agregar un detalle</string>
     <!-- %1 = group -->
     <string name="atlas__characters__details__addTo">Agregar un detalle a %1$s</string>

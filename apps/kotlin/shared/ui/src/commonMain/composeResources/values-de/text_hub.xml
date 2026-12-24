@@ -454,7 +454,7 @@
     <string name="hub__resources__intro">Rechte beim Schreiben, Anleitungen Schritt für Schritt und wo du Hilfe bekommst.</string>
     <string name="hub__resources__rights__heading">Deine Rechte beim Schreiben</string>
     <string name="hub__resources__rights__body">Wer schreibt, behält alle Rechte am eigenen Werk. Geschichten sind nur dort zu sehen, wo du es willst, und lassen sich jederzeit herunterladen.</string>
-    <string name="hub__resources__rights__link">Alles über die Rechte beim Schreiben lesen</string>
+    <string name="hub__resources__rights__link">Alles über die Rechte lesen</string>
     <string name="hub__resources__guides__heading">Anleitungen</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Hilfe Schritt für Schritt zu %1$s.</string>

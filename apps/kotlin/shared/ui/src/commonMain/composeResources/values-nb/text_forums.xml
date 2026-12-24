@@ -15,7 +15,7 @@
     <string name="forums__rules__first">Kommenter teksten, ikke den som skrev den.</string>
     <string name="forums__rules__second">Ikke send meldinger til folk som har bedt deg la være.</string>
     <string name="forums__rules__third">Alle innlegg har Rapporter. Et menneske leser hver rapport.</string>
-    <string name="forums__rules__guidelines">Les retningslinjene for fellesskapet</string>
+    <string name="forums__rules__guidelines">Retningslinjer for fellesskapet</string>
     <string name="forums__forum__breadcrumb">Du er her</string>
     <string name="forums__forum__inside">Underforum</string>
     <string name="forums__forum__noThreads">Ingen tråder her ennå.</string>

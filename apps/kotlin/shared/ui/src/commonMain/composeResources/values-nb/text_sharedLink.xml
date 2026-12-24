@@ -16,7 +16,7 @@
     <string name="sharedLink__teaser__noPreviewTitle">Ingen forhåndsvisning av denne fortellingen</string>
     <string name="sharedLink__teaser__noPreviewBody_16_plus">Aldersgrense: Unge voksne. Den som ikke er logget inn, ser informasjonen, men ikke teksten.</string>
     <string name="sharedLink__teaser__noPreviewBody_18_plus">Aldersgrense: Voksne. Den som ikke er logget inn, ser informasjonen, men ikke teksten.</string>
-    <string name="sharedLink__teaser__noPreviewLogIn">Logg inn for å se om du kan lese den</string>
+    <string name="sharedLink__teaser__noPreviewLogIn">Logg inn og sjekk tilgangen</string>
     <!-- %1 = count -->
     <plurals name="sharedLink__teaser__moreChapters">
         <item quantity="one">%1$s kapittel til</item>

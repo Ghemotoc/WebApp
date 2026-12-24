@@ -153,7 +153,7 @@
     <string name="auth__signIn__linkCard__sendAgain">Noch einmal senden</string>
     <!-- %1 = time -->
     <string name="auth__signIn__linkCard__sendAgainIn">Noch einmal senden in %1$s</string>
-    <string name="auth__signIn__linkCard__useCode">Stattdessen einen Code verwenden</string>
+    <string name="auth__signIn__linkCard__useCode">Einen Code verwenden</string>
     <string name="auth__signIn__linkCard__spam">Nichts da? Schau unter Spam oder Werbung nach.</string>
     <string name="auth__signIn__linkCard__back">Zurück zum Login</string>
     <string name="auth__signIn__codeCard__heading">Code eingeben</string>
@@ -165,7 +165,7 @@
     <string name="auth__signIn__codeCard__newCode">Neuen Code senden</string>
     <!-- %1 = time -->
     <string name="auth__signIn__codeCard__newCodeIn">Neuen Code senden in %1$s</string>
-    <string name="auth__signIn__codeCard__useLink">Stattdessen Link per E-Mail senden</string>
+    <string name="auth__signIn__codeCard__useLink">Link per E-Mail senden</string>
     <string name="auth__signIn__codeCard__paste">Einfügen geht auch.</string>
     <string name="auth__signIn__codeCard__wrong">Falscher Code. Schau in die neueste E-Mail.</string>
     <string name="auth__signIn__codeCard__expired">Der Code ist abgelaufen. Codes gelten eine Stunde.</string>
