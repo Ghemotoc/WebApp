@@ -1,8 +1,8 @@
 /**
- * EntryItemsFields: the cards of a Cards block or the steps of a Steps block, Romanian and English
- * side by side, with "Add a card" (or step) and "Remove" (story S1-E11-34; bundle CMS-2b).
+ * EntryItemsFields: the cards of a Cards block or the steps of a Steps block, two languages side by
+ * side (S1-E18-21), with "Add a card" (or step) and "Remove" (story S1-E11-34; bundle CMS-2b).
  *
- * An entry is added or removed in both languages at once, and the buttons stop at the fewest and
+ * An entry is added or removed in every language at once, and the buttons stop at the fewest and
  * most the block may hold (2 to 4 cards, 2 to 6 steps), the same limits the database checks.
  * Who shows it: BlockCard for a Cards or Steps block. What it calls: the helpers in lib/entries.ts
  * and CountedField.
@@ -13,15 +13,16 @@ import { CountedField } from '@/features/website/components/staff/CountedField';
 import {
   landingEntryCounts,
   landingEntryLimits,
-  landingLanguages,
   type LandingBlock,
   type LandingEntryKind,
   type LandingLanguage,
 } from '@/schemas/landingPages';
 
 import { addEntry, entriesOf, removeEntry, withEntryPart } from '../../lib/entries';
+import { useEditedLanguages } from '../../lib/editedLanguages';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageOwnName } from '@/lib/language-names';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the fields need. */
@@ -56,7 +57,7 @@ function EntryLanguageFields(props: EntryFieldsProps) {
       <legend className="mb-2 p-0 type-body font-semibold text-ink">
         {t(`editor.entries.${kind}.legend`, {
           number: entryIndex + 1,
-          language: t(`languages.${language}`),
+          language: languageOwnName(language),
         })}
       </legend>
       <CountedField
@@ -83,16 +84,17 @@ function EntryLanguageFields(props: EntryFieldsProps) {
 }
 
 /**
- * One entry's fields in both languages, with its Remove button.
+ * One entry's fields in the two languages being edited, with its Remove button.
  *
  * @returns the list item
  */
 function EntryRow(props: EntryItemsFieldsProps & { entryIndex: number; canRemove: boolean }) {
   const { t } = useLandingPageTranslation();
+  const editedLanguages = useEditedLanguages();
   return (
     <li className="flex flex-col gap-3 border-t border-hairline pt-3">
       <div className="grid gap-4 md:grid-cols-2">
-        {landingLanguages.map((language) => (
+        {editedLanguages.map((language) => (
           <EntryLanguageFields key={language} {...props} language={language} />
         ))}
       </div>
@@ -116,7 +118,7 @@ function EntryRow(props: EntryItemsFieldsProps & { entryIndex: number; canRemove
  */
 export function EntryItemsFields(props: EntryItemsFieldsProps) {
   const { t } = useLandingPageTranslation();
-  const count = entriesOf(props.block, 'ro').length;
+  const count = entriesOf(props.block, 'en').length;
   const limits = landingEntryCounts[props.kind];
   const listProblem = problemFor(props.problems, `blocks.${props.index}.entries`);
   return (

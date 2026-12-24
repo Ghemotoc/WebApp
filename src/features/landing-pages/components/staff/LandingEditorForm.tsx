@@ -10,6 +10,7 @@
  *
  * The form starts from the version it is given and keeps its own copy; LandingPageEditor gives it
  * a new key when another version becomes the draft (after Restore), so it starts again from that.
+ * Since S1-E18-21 staff pick which language stands beside English in every group of fields.
  * Who shows it: LandingPageEditor. What it calls: the block helpers in lib/blocks.ts,
  * BlockListRow, BlockCard, AddBlockRow, LandingPreview, LandingSearchFields (S1-E11-38) and
  * LandingPublishBar.
@@ -17,19 +18,22 @@
 import { useState } from 'react';
 
 import { ChoiceChips } from '@/components/ui/ChoiceChips';
+import type { PictureView } from '@/features/pictures/api/pictures';
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
-import { landingThemes, type LandingContent } from '@/schemas/landingPages';
+import { landingThemes, type LandingContent, type LandingLanguage } from '@/schemas/landingPages';
 
 import type { LandingDraftInput } from '../../api/landingPages';
 import type { LandingEditorState } from '../../hooks/useLandingPageEditor';
 import { useLandingPictureStates } from '../../hooks/useLandingPictures';
 import { addBlock, copyBlock, moveBlock, removeBlock, updateBlock } from '../../lib/blocks';
+import { EditedLanguagesContext } from '../../lib/editedLanguages';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
 
 import { AddBlockRow } from './AddBlockRow';
 import { BlockCard } from './BlockCard';
 import { BlockListRow } from './BlockListRow';
+import { EditedLanguagePicker } from './EditedLanguagePicker';
 import { LandingPreview } from './LandingPreview';
 import { LandingPublishBar } from './LandingPublishBar';
 import { LandingSearchFields } from './LandingSearchFields';
@@ -44,6 +48,9 @@ interface LandingEditorFormProps {
   pageType: string;
   today: string;
   state: LandingEditorState;
+  /** The language the fields show beside English (S1-E18-21); picking one changes nothing in the page. */
+  besideEnglish: LandingLanguage;
+  onBesideEnglishChange: (language: LandingLanguage) => void;
 }
 
 /**
@@ -157,71 +164,106 @@ function ThemeChips({
   );
 }
 
+/** What the blocks and the open block's fields need. */
+interface BlocksEditorProps {
+  draft: LandingDraftInput;
+  problems: readonly FieldProblem[];
+  pictures: Record<string, PictureView>;
+  onContentChange: (content: LandingContent) => void;
+}
+
 /**
- * Renders the form.
+ * The list of blocks on one side and the open block's fields on the other (G12c).
  *
- * @returns the editing area
+ * @returns the two cards, under what is wrong with the page as a whole
  */
-export function LandingEditorForm({ initial, pageType, today, state }: LandingEditorFormProps) {
+function BlocksEditor({ draft, problems, pictures, onContentChange }: BlocksEditorProps) {
   const { t } = useLandingPageTranslation();
-  const [draft, setDraft] = useState<LandingDraftInput>(initial);
-  // Step 1: which block is open, by position; the hero (position 0) is open first.
+  // Which block is open, by position; the hero (position 0) is open first.
   const [openIndex, setOpenIndex] = useState(0);
-  const problems = state.failure?.problems ?? [];
-  // Part a2a: the page's pictures and their check states, for the fields and the preview.
-  const pictures = useLandingPictureStates(draft.pageId).data ?? {};
-  /** Replaces the content, keeping the dates. */
-  const setContent = (content: LandingContent) => setDraft((current) => ({ ...current, content }));
+  const { content } = draft;
   const pageProblem = problemFor(problems, 'blocks');
-  const safeOpenIndex = Math.min(openIndex, draft.content.blocks.length - 1);
+  const safeOpenIndex = Math.min(openIndex, content.blocks.length - 1);
   return (
-    <div className="flex flex-col gap-6">
-      <ThemeChips
-        content={draft.content}
-        onChange={(theme) => setContent({ ...draft.content, theme })}
-      />
+    <>
       {pageProblem !== null && (
         <p className="m-0 type-body text-destructive">{t(`editor.problems.${pageProblem}`)}</p>
       )}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <BlockList
-          content={draft.content}
+          content={content}
           openIndex={safeOpenIndex}
           problems={problems}
           onOpen={setOpenIndex}
-          onContentChange={(content, nextOpen) => {
-            setContent(content);
+          onContentChange={(changed, nextOpen) => {
+            onContentChange(changed);
             setOpenIndex(nextOpen);
           }}
         />
         <BlockCard
-          key={draft.content.blocks[safeOpenIndex]?.id}
+          key={content.blocks[safeOpenIndex]?.id}
           pageId={draft.pageId}
           editorId={editorId}
           pictures={pictures}
-          content={draft.content}
+          content={content}
           index={safeOpenIndex}
           problems={problems}
           onChange={(changed) =>
-            setContent(updateBlock(draft.content, safeOpenIndex, () => changed))
+            onContentChange(updateBlock(content, safeOpenIndex, () => changed))
           }
           onNext={() => setOpenIndex(safeOpenIndex + 1)}
         />
       </div>
-      <LandingPreview content={draft.content} pageType={pageType} pictures={pictures} />
-      <LandingSearchFields
-        search={draft.content.search}
-        problems={problems}
-        onChange={(search) => setContent({ ...draft.content, search })}
-      />
-      <LandingPublishBar
-        draft={draft}
-        today={today}
-        state={state}
-        onDatesChange={(showFrom, takeDownOn) =>
-          setDraft((current) => ({ ...current, showFrom, takeDownOn }))
-        }
-      />
-    </div>
+    </>
+  );
+}
+
+/**
+ * Renders the form.
+ *
+ * @returns the editing area
+ */
+export function LandingEditorForm(props: LandingEditorFormProps) {
+  const { initial, pageType, today, state, besideEnglish } = props;
+  const [draft, setDraft] = useState<LandingDraftInput>(initial);
+  const problems = state.failure?.problems ?? [];
+  // Part a2a: the page's pictures and their check states, for the fields and the preview.
+  const pictures = useLandingPictureStates(draft.pageId).data ?? {};
+  /** Replaces the content, keeping the dates. */
+  const setContent = (content: LandingContent) => setDraft((current) => ({ ...current, content }));
+  return (
+    <EditedLanguagesContext value={[besideEnglish, 'en']}>
+      <div className="flex flex-col gap-6">
+        <ThemeChips
+          content={draft.content}
+          onChange={(theme) => setContent({ ...draft.content, theme })}
+        />
+        <EditedLanguagePicker
+          content={draft.content}
+          language={besideEnglish}
+          onChange={props.onBesideEnglishChange}
+        />
+        <BlocksEditor
+          draft={draft}
+          problems={problems}
+          pictures={pictures}
+          onContentChange={setContent}
+        />
+        <LandingPreview content={draft.content} pageType={pageType} pictures={pictures} />
+        <LandingSearchFields
+          search={draft.content.search}
+          problems={problems}
+          onChange={(search) => setContent({ ...draft.content, search })}
+        />
+        <LandingPublishBar
+          draft={draft}
+          today={today}
+          state={state}
+          onDatesChange={(showFrom, takeDownOn) =>
+            setDraft((current) => ({ ...current, showFrom, takeDownOn }))
+          }
+        />
+      </div>
+    </EditedLanguagesContext>
   );
 }

@@ -252,6 +252,8 @@ select ok(public.purge_class_points() > 0, '30 days after archiving the purge de
 select is(exists (select 1 from public.class_teacher_points where space_id = pg_temp.kept_id('space'))
           or exists (select 1 from public.class_chapter_opens where space_id = pg_temp.kept_id('space')),
   false, 'and the points, notes and opens of that class are gone');
+-- The database's own clock runs this job at night too: its rows go first, so only this run counts.
+delete from public.retention_runs;
 select public.run_retention_jobs();
 select is((select array_agg(job_name order by job_name) from public.retention_runs
            where job_name in ('purge_class_points', 'purge_old_reading_minutes')),

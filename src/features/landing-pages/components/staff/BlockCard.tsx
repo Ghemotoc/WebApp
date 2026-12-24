@@ -1,6 +1,6 @@
 /**
  * BlockCard: the editor panel for the one open block of a landing page: "Editing block 2 of 5",
- * its Romanian and English fields side by side, the fields both languages share and "Next block"
+ * its fields in two languages side by side (Romanian or another one, and English, S1-E18-21), the fields both languages share and "Next block"
  * (story S1-E11-14 criteria 3 and 4; bundle CONTESTS-13a1; one block at a time beside the list
  * since bundle G12c, the canvas's StaffWebsiteLandingEdit board).
  *
@@ -13,12 +13,12 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import type { PictureView } from '@/features/pictures/api/pictures';
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
 import {
-  landingLanguages,
   landingPictureKinds,
   type LandingBlock,
   type LandingContent,
 } from '@/schemas/landingPages';
 
+import { useEditedLanguages } from '../../lib/editedLanguages';
 import { isEntryKind } from '../../lib/entries';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
@@ -89,6 +89,7 @@ function BlockCardHeader({ content, index, onNext }: BlockCardProps) {
 export function BlockCard(props: BlockCardProps) {
   const { t } = useLandingPageTranslation();
   const { content, index, problems, onChange } = props;
+  const editedLanguages = useEditedLanguages();
   const block = content.blocks[index];
   if (block === undefined) return null;
   const blockProblem = problemFor(problems, `blocks.${index}`);
@@ -103,7 +104,7 @@ export function BlockCard(props: BlockCardProps) {
         <p className="m-0 type-body text-destructive">{t(`editor.problems.${blockProblem}`)}</p>
       )}
       <div className="grid gap-6 md:grid-cols-2">
-        {landingLanguages.map((language) => (
+        {editedLanguages.map((language) => (
           <BlockLanguageColumn
             key={language}
             block={block}

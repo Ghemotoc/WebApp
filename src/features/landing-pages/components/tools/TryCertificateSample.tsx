@@ -23,6 +23,7 @@ import {
   type CertificateLook,
 } from '@/features/certificates/lib/certificateLook';
 import { useCertificatesTranslation } from '@/features/certificates/registerCertificatesTranslations';
+import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
 import type { LandingLanguage } from '@/schemas/landingPages';
 
 import { useTriedValue } from '../../hooks/useTriedValue';
@@ -163,7 +164,8 @@ export default function TryCertificateSample(props: TryCertificateSampleProps) {
       </div>
       <CertificateSheet
         certificate={sampleCertificateOf(props, result, look)}
-        language={props.language}
+        // The certificate's own lines exist in Romanian and English (S1-E8-12).
+        language={writtenLanguageFor(props.language)}
         // An empty field keeps the line's height, so the sheet doesn't jump while someone types.
         awardedName={name.trim() === '' ? '\u00a0' : name}
         sample={{ crestUrl: standInCrest }}

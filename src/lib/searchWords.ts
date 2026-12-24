@@ -14,8 +14,9 @@
  * characters and a description of about 70 to 160 show whole in search results, every page needs
  * a share picture with alt text, and every page has exactly one main heading.
  * Who calls it: the two server handlers above, and src/features/website/lib/searchPageReport.ts.
- * What it calls: nothing; plain functions with no imports.
+ * What it calls: nothing; plain functions, and one type of the site's languages.
  */
+import type { InterfaceLanguage } from '../schemas/interfaceLanguages';
 
 /** The longest description written from a website page's own words; longer text is cut at a word. */
 export const WEBSITE_DESCRIPTION_LONGEST = 160;
@@ -145,19 +146,20 @@ export function websitePageWords(
 /** The parts of a landing page's content the words read. */
 interface LandingContentForWords {
   blocks?: unknown;
-  search?: { hidden?: unknown; ro?: unknown; en?: unknown };
+  search?: { hidden?: unknown } & Partial<Record<LandingLanguage, unknown>>;
 }
 
-/** The two languages a landing page is written in (S1-E11-14). */
-export type LandingLanguage = 'ro' | 'en';
+/** A language a landing page may have words in: any the site knows (S1-E18-21). */
+export type LandingLanguage = InterfaceLanguage;
+
+/** What the words read from one language of a hero. */
+type HeroWordsForSearch = { title?: unknown; intro?: unknown; alt?: unknown } | null;
 
 /** One block of a landing page, as far as the words read it. */
-export interface LandingBlockForWords {
+export type LandingBlockForWords = {
   kind?: unknown;
   picture_id?: unknown;
-  ro?: { title?: unknown; intro?: unknown; alt?: unknown } | null;
-  en?: { title?: unknown; intro?: unknown; alt?: unknown } | null;
-}
+} & Partial<Record<LandingLanguage, HeroWordsForSearch>>;
 
 /**
  * A landing page's blocks, keeping only the ones that are objects. Stored content is checked on
@@ -175,11 +177,12 @@ export function landingBlocksOf(blocks: unknown): LandingBlockForWords[] {
 }
 
 /**
- * The words for a landing page in one of its two languages: its hero's title and introduction, or
+ * The words for a landing page in one of its languages: its hero's title and introduction, or
  * staff's search fields in that language (S1-E11-38). Romanian by default, as the interface opens
  * in Romanian for everyone (decided 17 Oct 2026); the page's English address uses the English
  * words (SEO-FIX-1: "/ro/en/c/apps" went out with a Romanian title before). An English hero with
- * no title falls back to the Romanian words, as the page itself does.
+ * no title falls back to the Romanian words, as the page itself does. Any other language without a
+ * title reads the English ones (S1-E18-21).
  *
  * @param content - the live version's content
  * @param language - which language's words to read ("ro" when left out)
@@ -191,8 +194,9 @@ export function landingPageWords(
 ): PageSearchWords {
   // Step 1: the hero's own words, in the wanted language when the hero has a title in it.
   const hero = landingBlocksOf(content.blocks).find((block) => block.kind === 'hero');
-  const wantedHero = hero?.[language];
-  const heroWords = textOf(wantedHero?.title) === '' ? hero?.ro : wantedHero;
+  const heroWords = [hero?.[language], hero?.en, hero?.ro].find(
+    (words) => textOf(words?.title) !== '',
+  );
   const ownWords = {
     title: textOf(heroWords?.title),
     description: shortenedAtWord(textOf(heroWords?.intro), LANDING_DESCRIPTION_LONGEST),

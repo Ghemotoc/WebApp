@@ -18,6 +18,8 @@
  */
 import { z } from 'zod';
 
+import { interfaceLanguages, type InterfaceLanguage } from './interfaceLanguages';
+
 /** The three kinds of page (criterion 1). */
 export const landingPageTypes = ['contest', 'campaign', 'information'] as const;
 export type LandingPageType = (typeof landingPageTypes)[number];
@@ -173,9 +175,24 @@ export const landingBlockFamilies = [
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
 export type LandingBlockFamily = (typeof landingBlockFamilies)[number]['family'];
 
-/** The two languages a page is written in, side by side (criterion 3). */
-export const landingLanguages = ['ro', 'en'] as const;
-export type LandingLanguage = (typeof landingLanguages)[number];
+/**
+ * The two languages every page is written in (criterion 3): publishing needs both. The database checks
+ * the same pair in landing_two_language_problems().
+ */
+export const landingRequiredLanguages = ['ro', 'en'] as const;
+
+/**
+ * A language a page may hold words in: any the site knows (S1-E18-21), so a new language needs no
+ * change here. A page is read in one of the others only when it has every text in it; until then
+ * its reader gets the English page (LOCALISE-2; landing_complete_languages() in the database).
+ */
+export type LandingLanguage = InterfaceLanguage;
+
+/** The languages a page may have beside Romanian and English. */
+export type LandingOtherLanguage = Exclude<LandingLanguage, 'ro' | 'en'>;
+export const landingOtherLanguages = interfaceLanguages.filter(
+  (language): language is LandingOtherLanguage => language !== 'ro' && language !== 'en',
+);
 
 /** The platform age groups who can enter (S1-E11-15). */
 export const landingAgeGroups = ['13_to_15', '16_to_17', '18_and_over'] as const;
@@ -720,6 +737,11 @@ const blockWordsSchema = z
   .catchall(z.union([z.string(), z.array(questionItemSchema), z.array(entryItemSchema)]));
 export type LandingBlockWords = z.infer<typeof blockWordsSchema>;
 
+/** The words in every other language, each of which a block may leave out (S1-E18-21). */
+const otherLanguagesWords = Object.fromEntries(
+  landingOtherLanguages.map((language) => [language, blockWordsSchema.optional()]),
+) as Record<LandingOtherLanguage, z.ZodOptional<typeof blockWordsSchema>>;
+
 /** The key dates, shared by both languages (ISO dates, empty while not chosen). */
 const keyDatesSchema = z.object({
   entries_open: z.string(),
@@ -734,6 +756,7 @@ export const landingBlockSchema = z.object({
   kind: z.enum(landingBlockKinds),
   ro: blockWordsSchema,
   en: blockWordsSchema,
+  ...otherLanguagesWords,
   /** key_dates only. */
   dates: keyDatesSchema.optional(),
   /** who_can_enter only. */
@@ -777,11 +800,17 @@ const landingSearchWordsSchema = z.object({
   description: z.string().default(''),
 });
 
+/** The search fields in every other language, each of which a page may leave out (S1-E18-21). */
+const otherLanguagesSearch = Object.fromEntries(
+  landingOtherLanguages.map((language) => [language, landingSearchWordsSchema.optional()]),
+) as Record<LandingOtherLanguage, z.ZodOptional<typeof landingSearchWordsSchema>>;
+
 /** A landing page's search fields: the words in each language, and the "hide" switch. */
 export const landingSearchSchema = z.object({
   hidden: z.boolean().default(false),
   ro: landingSearchWordsSchema.default({ title: '', description: '' }),
   en: landingSearchWordsSchema.default({ title: '', description: '' }),
+  ...otherLanguagesSearch,
 });
 export type LandingSearch = z.infer<typeof landingSearchSchema>;
 
@@ -830,6 +859,9 @@ export const publicLandingPageSchema = z.object({
   state: z.enum(['live', 'ended']),
   show_from: z.string(),
   take_down_on: z.string().nullable(),
+  /** The languages the page can be read in from start to end, today (S1-E18-21). */
+  languages: z.array(z.string()).default(['en', 'ro']),
+  /** The words in Romanian, in English and, when it is on that list, in the reader's language. */
   content: landingContentSchema,
   /** Part a2a: the pictures the visitor may see, by picture ID. */
   pictures: z.record(z.string(), storedPictureSchema).default({}),

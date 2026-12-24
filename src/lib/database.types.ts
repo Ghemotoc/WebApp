@@ -6053,6 +6053,7 @@ export type Database = {
           content: NonNullable<Json>;
           created_at: string;
           id: string;
+          languages: string[];
           page_id: string;
           published_at: string | null;
           show_from: string | null;
@@ -6066,6 +6067,7 @@ export type Database = {
           content?: NonNullable<Json>;
           created_at?: string;
           id?: string;
+          languages?: string[];
           page_id: string;
           published_at?: string | null;
           show_from?: string | null;
@@ -6078,6 +6080,7 @@ export type Database = {
           content?: NonNullable<Json>;
           created_at?: string;
           id?: string;
+          languages?: string[];
           page_id?: string;
           published_at?: string | null;
           show_from?: string | null;
@@ -18861,6 +18864,12 @@ export type Database = {
       };
       landing_class_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_classics_count: { Args: Record<PropertyKey, never>; Returns: number };
+      landing_complete_languages: { Args: { content: Json }; Returns: string[] };
+      landing_content_beside_english: {
+        Args: { content: Json; wanted_language: string };
+        Returns: Json;
+      };
+      landing_content_in: { Args: { content: Json; kept_languages: string[] }; Returns: Json };
       landing_entries_open_on: { Args: { content: Json }; Returns: string };
       landing_entry_text_ok: { Args: { longest: number; value: Json }; Returns: boolean };
       landing_featured_cards: { Args: { content: Json }; Returns: Json };
@@ -18870,18 +18879,29 @@ export type Database = {
         Returns: Json;
       };
       landing_json_list: { Args: { value: Json }; Returns: Json };
+      landing_language_problems: {
+        Args: { content: Json; wanted_language: string };
+        Returns: string[];
+      };
       landing_lines_problem: {
         Args: { block: Json; block_path: string; fewest: number; field_name: string; most: number };
         Returns: string;
       };
       landing_link_card: { Args: { page_slug: string; wanted_language?: string }; Returns: Json };
-      landing_page: { Args: { page_slug: string }; Returns: Json };
+      landing_missing_words: {
+        Args: { content: Json; wanted_language: string };
+        Returns: string[];
+      };
+      landing_open_languages: { Args: { complete_languages: string[] }; Returns: string[] };
+      landing_other_languages: { Args: { content: Json }; Returns: string[] };
+      landing_page: { Args: { page_slug: string; wanted_language?: string }; Returns: Json };
       landing_page_live_version: {
         Args: { target_page_id: string };
         Returns: {
           content: NonNullable<Json>;
           created_at: string;
           id: string;
+          languages: string[];
           page_id: string;
           published_at: string | null;
           show_from: string | null;
@@ -18948,6 +18968,18 @@ export type Database = {
         }[];
       };
       landing_tool_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
+      landing_two_language_problems: {
+        Args: { content: Json; page_type: string };
+        Returns: string[];
+      };
+      landing_unknown_languages: { Args: { content: Json }; Returns: string[] };
+      landing_words_places: {
+        Args: { content: Json };
+        Returns: {
+          holder: Json;
+          path: string;
+        }[];
+      };
       landing_words_this_month: { Args: Record<PropertyKey, never>; Returns: number };
       landing_writers_this_month: { Args: Record<PropertyKey, never>; Returns: number };
       landing_youngest_ratings: {

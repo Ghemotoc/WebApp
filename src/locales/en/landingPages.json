@@ -63,10 +63,6 @@
     "try_certificate": "Certificate to try",
     "try_space": "Space to try"
   },
-  "languages": {
-    "ro": "Română",
-    "en": "English"
-  },
   "dates": {
     "entriesOpen": "Entries open",
     "entriesClose": "Entries close",
@@ -118,6 +114,14 @@
       "gold": "Gold",
       "sage": "Sage",
       "sky": "Sky"
+    },
+    "language": {
+      "label": "Language beside English",
+      "hint": "Visitors read a language only when every text of the page is in it. Until then they read the page in English.",
+      "missing_one": "{{count}} text is missing in {{language}}.",
+      "missing_few": "{{count}} texts are missing in {{language}}.",
+      "missing_other": "{{count}} texts are missing in {{language}}.",
+      "complete": "Every text is here in {{language}}."
     },
     "blocks": "Blocks",
     "blocksHint": "Every block is edited the same way: press Edit on a block and its fields open beside this list.",

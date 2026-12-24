@@ -30,6 +30,7 @@
  * What it calls: the database's REST endpoint, start-data-gate.ts, signup-context.ts and
  * signup-ip.ts.
  */
+import { landingPageArguments } from '../src/lib/landingPageRead.ts';
 import {
   START_DATA_ELEMENT_ID,
   startRequestKey,
@@ -167,10 +168,10 @@ function homeReads(page: StartPage): StartRead[] {
 }
 
 /** A landing page (LandingPageScreen); About us also shows a wall of covers. */
-function landingReads(slug: string): StartRead[] {
+function landingReads(slug: string, language: string): StartRead[] {
   const reads: StartRead[] = [
     websitePlaces,
-    { target: 'rpc/landing_page', body: { page_slug: slug } },
+    { target: 'rpc/landing_page', body: landingPageArguments(slug, language) },
     { target: 'rpc/landing_classics_count', body: {} },
   ];
   if (slug === 'about') reads.push({ target: 'rpc/about_cover_wall', body: {} });
@@ -253,7 +254,7 @@ const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefi
 function namedPageReads(path: string, page: StartPage): StartRead[] | null {
   const [, area, name] = /^\/(c|help|s)\/([^/]+)$/.exec(path) ?? [];
   if (name === undefined) return null;
-  if (area === 'c') return landingReads(name);
+  if (area === 'c') return landingReads(name, page.language);
   if (area === 'help') return helpReads(page);
   return [{ target: 'rpc/get_story_page', body: { story_slug: name } }];
 }

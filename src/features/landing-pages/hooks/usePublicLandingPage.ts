@@ -8,6 +8,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { useSession } from '@/features/auth/hooks/useSession';
+import { landingPageArguments } from '@/lib/landingPageRead';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import { fetchPublicLandingPage } from '../api/landingPages';
@@ -19,21 +20,23 @@ const pageFreshMilliseconds = 60 * 1000;
  * Reads one page.
  *
  * @param slug - the address part after /c/
+ * @param language - the reader's language (S1-E18-21)
  * @returns the query: data is the page, or null when there is none to show
  */
-export function usePublicLandingPage(slug: string) {
+export function usePublicLandingPage(slug: string, language: string) {
   // The Remind me state is the reader's own, so the cache is kept per signed-in person and the
   // read waits until Supabase knows who that is (part a2b).
   const session = useSession();
   return useQuery({
-    queryKey: ['landing-page', slug, session.userId],
+    // Romanian and English readers share one answer, which holds both languages.
+    queryKey: ['landing-page', slug, session.userId, landingPageArguments(slug, language)],
     enabled: session.isKnown,
     staleTime: pageFreshMilliseconds,
     retry: 1,
     queryFn: async () => {
       const client = await getSupabaseClient();
       if (client === null) throw new Error('The app is not connected to its database.');
-      return fetchPublicLandingPage(client, slug);
+      return fetchPublicLandingPage(client, slug, language);
     },
   });
 }

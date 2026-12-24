@@ -2,8 +2,8 @@
  * LandingPageScreen: the public page at /c/<slug>, for contests and campaigns (story S1-E11-14;
  * bundle CONTESTS-13a1).
  *
- * It shows the live version in the visitor's interface language (Romanian or English; the page
- * is always written in both), "has ended" from the take-down date, and the app's own Not found
+ * It shows the live version in the visitor's interface language when the page has every text in it,
+ * and in English otherwise (LOCALISE-2, S1-E18-21), "has ended" from the take-down date, and the app's own Not found
  * page when there is no page to show (none, archived or not live yet).
  * A contest's page also says "Sponsored by" when a sponsor's campaign credits the contest (bundle
  * SPONSORS-b3; S1-E12-02 criterion 3).
@@ -19,6 +19,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SponsoredByLine } from '@/features/ads/components/SponsoredByLine';
+import { landingLanguageShown } from '@/lib/landingPageRead';
 
 import { usePublicLandingPage } from '../hooks/usePublicLandingPage';
 import { wordsOf } from '../lib/blocks';
@@ -35,9 +36,7 @@ export function LandingPageScreen() {
   const { slug = '' } = useParams();
   const { i18n } = useTranslation();
   const { t } = useLandingPageTranslation();
-  const page = usePublicLandingPage(slug);
-  // Every page is written in Romanian and English; any other interface language reads English.
-  const language = i18n.language.startsWith('ro') ? 'ro' : 'en';
+  const page = usePublicLandingPage(slug, i18n.language);
   if (page.isError) {
     return (
       <PageContainer className="pt-12 pb-6">
@@ -49,6 +48,8 @@ export function LandingPageScreen() {
   if (page.data === undefined) return <PagePlaceholder />;
   if (page.data === null) return <NotFoundPage />;
   const { page: published, extras } = page.data;
+  // The reader's own language when the page is complete in it, the whole English page otherwise.
+  const language = landingLanguageShown(published.languages, i18n.language);
   const hero = published.content.blocks.find((block) => block.kind === 'hero');
   return (
     <PageContainer className="flex flex-col gap-4 pt-8 pb-12">
@@ -59,7 +60,7 @@ export function LandingPageScreen() {
       ) : (
         <SearchTitle
           title={
-            published.content.search?.[language].title.trim() || wordsOf(hero, language, 'title')
+            published.content.search?.[language]?.title.trim() || wordsOf(hero, language, 'title')
           }
         />
       )}

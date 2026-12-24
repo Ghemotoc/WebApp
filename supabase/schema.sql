@@ -42510,6 +42510,87 @@ COMMENT ON FUNCTION "public"."landing_classics_count"() IS 'How many classics a 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_complete_languages"("content" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select array['en', 'ro'] || coalesce((
+    select array_agg(others.code order by others.place)
+    from unnest(public.landing_other_languages(content)) with ordinality as others (code, place)
+    where cardinality(public.landing_missing_words(content, others.code)) = 0
+      and cardinality(public.landing_language_problems(content, others.code)) = 0
+  ), '{}');
+$$;
+
+
+ALTER FUNCTION "public"."landing_complete_languages"("content" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_complete_languages"("content" "jsonb") IS 'Internal: the languages a landing page is complete in, English and Romanian first (S1-E18-21).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_content_beside_english"("content" "jsonb", "wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select content
+    || jsonb_build_object('blocks', coalesce((
+      select jsonb_agg(
+        case when jsonb_typeof(blocks.block) = 'object'
+          then (blocks.block - public.interface_language_codes()) || jsonb_build_object(
+            'en', blocks.block -> 'en', 'ro', coalesce(blocks.block -> wanted_language, '{}'))
+          else blocks.block end
+        order by blocks.place)
+      from jsonb_array_elements(public.landing_json_list(content -> 'blocks'))
+        with ordinality as blocks (block, place)
+    ), '[]'))
+    || case when jsonb_typeof(content -> 'search') = 'object'
+      then jsonb_build_object('search', ((content -> 'search') - public.interface_language_codes())
+        || jsonb_build_object('en', content -> 'search' -> 'en',
+             'ro', coalesce(content -> 'search' -> wanted_language, '{}')))
+      else '{}' end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_content_beside_english"("content" "jsonb", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_content_beside_english"("content" "jsonb", "wanted_language" "text") IS 'Internal: a landing page with one language''s words where Romanian''s are, for the shared checks (S1-E18-21).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_content_in"("content" "jsonb", "kept_languages" "text"[]) RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  with dropped as (
+    select array(select unnest(public.interface_language_codes())
+                 except select unnest(kept_languages)) as codes
+  )
+  select case
+    -- Nothing to leave out: the content goes as it is.
+    when public.landing_other_languages(content) <@ kept_languages then content
+    else content
+      || jsonb_build_object('blocks', (
+        select coalesce(jsonb_agg(case when jsonb_typeof(blocks.block) = 'object'
+                 then blocks.block - dropped.codes else blocks.block end order by blocks.place), '[]')
+        from jsonb_array_elements(public.landing_json_list(content -> 'blocks'))
+          with ordinality as blocks (block, place)))
+      || case when jsonb_typeof(content -> 'search') = 'object'
+           then jsonb_build_object('search', (content -> 'search') - dropped.codes) else '{}' end
+  end
+  from dropped;
+$$;
+
+
+ALTER FUNCTION "public"."landing_content_in"("content" "jsonb", "kept_languages" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_content_in"("content" "jsonb", "kept_languages" "text"[]) IS 'Internal: a landing page''s content with only the named languages'' words (S1-E18-21).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_entries_open_on"("content" "jsonb") RETURNS "date"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -42666,6 +42747,43 @@ COMMENT ON FUNCTION "public"."landing_json_list"("value" "jsonb") IS 'A landing 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_language_problems"("content" "jsonb", "wanted_language" "text") RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  with checked as (
+    select unnest(public.landing_two_language_problems('information',
+      public.landing_content_beside_english(content, wanted_language))) as problem
+  ),
+  named as (
+    -- Step 1: name the language, in a text's path ("blocks.0.ro.title") and in a list's
+    -- ("blocks.3.entries"). A problem the page has without this language isn't this language's.
+    select case
+        when checked.problem ~ '^(blocks\.\d+|search)\.ro\.'
+          then regexp_replace(checked.problem, '^(blocks\.\d+|search)\.ro\.', '\1.' || wanted_language || '.')
+        else regexp_replace(checked.problem, '^(blocks\.\d+)', '\1.' || wanted_language)
+      end as problem
+    from checked
+    where checked.problem ~ '^(blocks\.\d+|search)\.ro\.'
+      or (checked.problem ~ '^blocks\.\d+' and checked.problem !~ '^blocks\.\d+\.en\.'
+          and not checked.problem = any (public.landing_two_language_problems('information',
+            public.landing_content_beside_english(content, 'ro'))))
+  )
+  -- Step 2: a language that isn't finished yet may wait with its missing texts.
+  select coalesce(array_agg(named.problem), '{}')
+  from named
+  where cardinality(public.landing_missing_words(content, wanted_language)) = 0
+    or named.problem ~ ':(too_long|invalid)$';
+$_$;
+
+
+ALTER FUNCTION "public"."landing_language_problems"("content" "jsonb", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_language_problems"("content" "jsonb", "wanted_language" "text") IS 'Internal: what is wrong with a landing page''s words in one language besides Romanian and English (S1-E18-21).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -42706,7 +42824,89 @@ COMMENT ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_lan
 
 
 
-CREATE OR REPLACE FUNCTION "public"."landing_page"("page_slug" "text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."landing_missing_words"("content" "jsonb", "wanted_language" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  with english as (
+    select places.path, places.holder, field.key, field.value
+    from public.landing_words_places(content) as places
+    cross join lateral jsonb_each(
+      case when jsonb_typeof(places.holder -> 'en') = 'object' then places.holder -> 'en' else '{}' end
+    ) as field (key, value)
+    where places.path <> 'search'
+  )
+  select coalesce(array_agg(missing.path order by missing.path), '{}')
+  from (
+    -- Step 1: the single texts: a title, a paragraph, a button.
+    select english.path || '.' || wanted_language || '.' || english.key as path
+    from english
+    where jsonb_typeof(english.value) = 'string'
+      and btrim(english.value #>> '{}') <> ''
+      and btrim(coalesce(english.holder #>> array[wanted_language, english.key], '')) = ''
+    union
+    -- Step 2: the lists: questions with their answers, cards and steps.
+    select english.path || '.' || wanted_language || '.' || english.key || '.' || (items.place - 1)
+    from english
+    cross join lateral jsonb_array_elements(public.landing_json_list(english.value))
+      with ordinality as items (item, place)
+    cross join lateral jsonb_each_text(
+      case when jsonb_typeof(items.item) = 'object' then items.item else '{}' end
+    ) as part (key, words)
+    where btrim(coalesce(part.words, '')) <> ''
+      and btrim(coalesce(english.holder
+            #>> array[wanted_language, english.key, (items.place - 1)::text, part.key], '')) = ''
+  ) as missing;
+$$;
+
+
+ALTER FUNCTION "public"."landing_missing_words"("content" "jsonb", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_missing_words"("content" "jsonb", "wanted_language" "text") IS 'Internal: the texts a landing page has in English and not in one other language (S1-E18-21; LOCALISE-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_open_languages"("complete_languages" "text"[]) RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(array_agg(complete.code order by complete.place), '{}')
+  from unnest(complete_languages) with ordinality as complete (code, place)
+  where complete.code in ('en', 'ro')
+    or exists (select 1 from public.languages
+               where languages.code = complete.code and languages.is_interface
+                 and languages.status = 'open');
+$$;
+
+
+ALTER FUNCTION "public"."landing_open_languages"("complete_languages" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_open_languages"("complete_languages" "text"[]) IS 'Internal: the open languages among those a landing page is complete in (S1-E18-21).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_other_languages"("content" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(array_agg(known.code order by known.place), '{}')
+  from unnest(public.interface_language_codes()) with ordinality as known (code, place)
+  where known.code not in ('ro', 'en')
+    and exists (select 1 from public.landing_words_places(content) as places
+                where places.holder ? known.code);
+$$;
+
+
+ALTER FUNCTION "public"."landing_other_languages"("content" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_other_languages"("content" "jsonb") IS 'Internal: the languages a landing page holds words in besides Romanian and English (S1-E18-21).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_page"("page_slug" "text", "wanted_language" "text" DEFAULT NULL::"text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -42717,7 +42917,11 @@ CREATE OR REPLACE FUNCTION "public"."landing_page"("page_slug" "text") RETURNS "
                   then 'ended' else 'live' end,
     'show_from', live.show_from,
     'take_down_on', live.take_down_on,
-    'content', live.content,
+    -- S1-E18-21: the languages it can be read in, and the words of the reader's own.
+    'languages', to_jsonb(readable.languages),
+    'content', public.landing_content_in(live.content, array['en', 'ro']
+      || case when wanted_language = any (readable.languages) then array[wanted_language]
+              else '{}'::text[] end),
     -- Part a2a: the pictures visitors may see, and each Featured stories block's story cards.
     'pictures', public.landing_page_pictures(live.content),
     'featured', public.landing_featured_cards(live.content),
@@ -42727,14 +42931,15 @@ CREATE OR REPLACE FUNCTION "public"."landing_page"("page_slug" "text") RETURNS "
     'results', public.contest_results_json(pages.id, live.content))
   from public.landing_pages as pages
   cross join lateral public.landing_page_live_version(pages.id) as live
+  cross join lateral (select public.landing_open_languages(live.languages) as languages) as readable
   where pages.slug = lower(btrim(page_slug)) and pages.archived_at is null and live.id is not null;
 $$;
 
 
-ALTER FUNCTION "public"."landing_page"("page_slug" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."landing_page"("page_slug" "text", "wanted_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_page"("page_slug" "text") IS 'The public read of a landing page at /c/<slug>: live or ended, never a draft (S1-E11-14).';
+COMMENT ON FUNCTION "public"."landing_page"("page_slug" "text", "wanted_language" "text") IS 'The public read of a landing page at /c/<slug>: live or ended, never a draft, with the words of the reader''s language when the page is complete in it (S1-E11-14, S1-E18-21).';
 
 
 
@@ -42749,6 +42954,7 @@ CREATE TABLE IF NOT EXISTS "public"."landing_page_versions" (
     "published_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "languages" "text"[] DEFAULT ARRAY['en'::"text", 'ro'::"text"] NOT NULL,
     CONSTRAINT "landing_page_versions_down_after_up" CHECK ((("take_down_on" IS NULL) OR ("show_from" IS NULL) OR ("take_down_on" > "show_from"))),
     CONSTRAINT "landing_page_versions_published_has_a_date" CHECK ((("status" = 'draft'::"text") OR (("show_from" IS NOT NULL) AND ("published_at" IS NOT NULL)))),
     CONSTRAINT "landing_page_versions_status_is_known" CHECK (("status" = ANY (ARRAY['draft'::"text", 'published'::"text"])))
@@ -42760,6 +42966,10 @@ ALTER TABLE "public"."landing_page_versions" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."landing_page_versions" IS 'kind: platform
 Every version of a landing page: its theme and blocks in Romanian and English, draft or published, with show-from and take-down dates (S1-E11-14). user_id is the admin who saved it.';
+
+
+
+COMMENT ON COLUMN "public"."landing_page_versions"."languages" IS 'The languages this version is complete in; a reader in any other gets the English page. Worked out by a trigger, never sent by a client (S1-E18-21).';
 
 
 
@@ -42804,69 +43014,21 @@ COMMENT ON FUNCTION "public"."landing_page_pictures"("content" "jsonb") IS 'Inte
 
 
 CREATE OR REPLACE FUNCTION "public"."landing_page_problems"("page_type" "text", "content" "jsonb") RETURNS "text"[]
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-declare
-  problems text[] := '{}';
-  blocks jsonb := coalesce(content -> 'blocks', '[]'::jsonb);
-  block jsonb;
-  block_number integer := 0;
-  rule record;
-  language_code text;
-  text_problem text;
-begin
-  -- Step 1: the page as a whole.
-  if coalesce(content ->> 'theme', '') not in ('plum', 'gold', 'sage', 'sky') then
-    problems := problems || 'theme:unknown'::text;
-  end if;
-  if jsonb_typeof(blocks) <> 'array' or jsonb_array_length(blocks) not between 2 and 30 then
-    return problems || 'blocks:count'::text;
-  end if;
-  if blocks -> 0 ->> 'kind' is distinct from 'hero'
-     or (select count(*) from jsonb_array_elements(blocks) as each_block where each_block ->> 'kind' = 'hero') <> 1 then
-    problems := problems || 'blocks:hero_first'::text;
-  end if;
-  -- Part a2b: one Remind me block at most, and only on a page with key dates to remind about.
-  if (select count(*) from jsonb_array_elements(blocks) as each_block where each_block ->> 'kind' = 'remind_me') > 1 then
-    problems := problems || 'blocks:one_remind_me'::text;
-  elsif blocks @> '[{"kind": "remind_me"}]' and not blocks @> '[{"kind": "key_dates"}]' then
-    problems := problems || 'blocks:remind_me_needs_dates'::text;
-  end if;
-  if page_type = 'contest' and not (blocks @> '[{"kind": "key_dates"}]' and blocks @> '[{"kind": "rules"}]') then
-    problems := problems || 'blocks:contest_needs_dates_and_rules'::text;
-  end if;
-  -- Step 2: every block, its text in both languages and its own rules.
-  for block in select value from jsonb_array_elements(blocks) loop
-    if not exists (select 1 from public.landing_block_field_rules() as rules where rules.block_kind = block ->> 'kind') then
-      problems := problems || ('blocks.' || block_number || ':unknown_kind');
-    end if;
-    for rule in select * from public.landing_block_field_rules() as rules where rules.block_kind = block ->> 'kind' loop
-      foreach language_code in array array['ro', 'en'] loop
-        text_problem := public.landing_text_problem(block, language_code, rule.field_name,
-          'blocks.' || block_number, rule.longest, rule.is_required);
-        if text_problem is not null then
-          problems := problems || text_problem;
-        end if;
-      end loop;
-    end loop;
-    problems := problems || public.landing_block_extra_problems(block, 'blocks.' || block_number);
-    -- Part a2a: a picture's alt text and check, and a Featured stories block's picks.
-    problems := problems || public.landing_picture_problems(block, 'blocks.' || block_number)
-      || public.landing_featured_problems(block, 'blocks.' || block_number);
-    block_number := block_number + 1;
-  end loop;
-  -- S1-E11-38: the page's search fields, in both languages.
-  problems := problems || public.landing_search_problems(content -> 'search');
-  return problems;
-end;
+  select public.landing_two_language_problems(page_type, content) || coalesce((
+    select array_agg(own.problem)
+    from unnest(public.landing_other_languages(content)) as others (code)
+    cross join lateral unnest(public.landing_language_problems(content, others.code)) as own (problem)
+  ), '{}');
 $$;
 
 
 ALTER FUNCTION "public"."landing_page_problems"("page_type" "text", "content" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_page_problems"("page_type" "text", "content" "jsonb") IS 'What stops a landing page version from being published (S1-E11-14 criterion 9; search fields S1-E11-38).';
+COMMENT ON FUNCTION "public"."landing_page_problems"("page_type" "text", "content" "jsonb") IS 'What stops a landing page version from being published, in every language it has (S1-E11-14 criterion 9; S1-E18-21).';
 
 
 
@@ -43707,6 +43869,117 @@ ALTER FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "t
 
 
 COMMENT ON FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a product page block''s problems beyond its text fields: line formats, tint, picture and link (S1-E11-92, S1-E11-93).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_two_language_problems"("page_type" "text", "content" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := '{}';
+  blocks jsonb := coalesce(content -> 'blocks', '[]'::jsonb);
+  block jsonb;
+  block_number integer := 0;
+  rule record;
+  language_code text;
+  text_problem text;
+begin
+  -- Step 1: the page as a whole.
+  if coalesce(content ->> 'theme', '') not in ('plum', 'gold', 'sage', 'sky') then
+    problems := problems || 'theme:unknown'::text;
+  end if;
+  if jsonb_typeof(blocks) <> 'array' or jsonb_array_length(blocks) not between 2 and 30 then
+    return problems || 'blocks:count'::text;
+  end if;
+  if blocks -> 0 ->> 'kind' is distinct from 'hero'
+     or (select count(*) from jsonb_array_elements(blocks) as each_block where each_block ->> 'kind' = 'hero') <> 1 then
+    problems := problems || 'blocks:hero_first'::text;
+  end if;
+  -- Part a2b: one Remind me block at most, and only on a page with key dates to remind about.
+  if (select count(*) from jsonb_array_elements(blocks) as each_block where each_block ->> 'kind' = 'remind_me') > 1 then
+    problems := problems || 'blocks:one_remind_me'::text;
+  elsif blocks @> '[{"kind": "remind_me"}]' and not blocks @> '[{"kind": "key_dates"}]' then
+    problems := problems || 'blocks:remind_me_needs_dates'::text;
+  end if;
+  if page_type = 'contest' and not (blocks @> '[{"kind": "key_dates"}]' and blocks @> '[{"kind": "rules"}]') then
+    problems := problems || 'blocks:contest_needs_dates_and_rules'::text;
+  end if;
+  -- Step 2: every block, its text in both languages and its own rules.
+  for block in select value from jsonb_array_elements(blocks) loop
+    if not exists (select 1 from public.landing_block_field_rules() as rules where rules.block_kind = block ->> 'kind') then
+      problems := problems || ('blocks.' || block_number || ':unknown_kind');
+    end if;
+    for rule in select * from public.landing_block_field_rules() as rules where rules.block_kind = block ->> 'kind' loop
+      foreach language_code in array array['ro', 'en'] loop
+        text_problem := public.landing_text_problem(block, language_code, rule.field_name,
+          'blocks.' || block_number, rule.longest, rule.is_required);
+        if text_problem is not null then
+          problems := problems || text_problem;
+        end if;
+      end loop;
+    end loop;
+    problems := problems || public.landing_block_extra_problems(block, 'blocks.' || block_number);
+    -- Part a2a: a picture's alt text and check, and a Featured stories block's picks.
+    problems := problems || public.landing_picture_problems(block, 'blocks.' || block_number)
+      || public.landing_featured_problems(block, 'blocks.' || block_number);
+    block_number := block_number + 1;
+  end loop;
+  -- S1-E11-38: the page's search fields, in both languages.
+  problems := problems || public.landing_search_problems(content -> 'search');
+  return problems;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_two_language_problems"("page_type" "text", "content" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_two_language_problems"("page_type" "text", "content" "jsonb") IS 'Internal: what stops a landing page from being published in Romanian and English (S1-E11-14 criterion 9; search fields S1-E11-38; renamed by S1-E18-21).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_unknown_languages"("content" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(array_agg(places.path || '.' || held.key order by places.path, held.key), '{}')
+  from public.landing_words_places(content) as places
+  cross join lateral jsonb_each(places.holder) as held (key, value)
+  where held.key not in ('ro', 'en')
+    and case when held.key = any (public.interface_language_codes())
+          -- A known language must hold a group of words.
+          then jsonb_typeof(held.value) <> 'object'
+          -- Anything else that looks like a language code and holds a group of words.
+          else jsonb_typeof(held.value) = 'object' and held.key ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+        end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_unknown_languages"("content" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_unknown_languages"("content" "jsonb") IS 'Internal: the places of a landing page that hold a language the site doesn''t know (S1-E18-21).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_words_places"("content" "jsonb") RETURNS TABLE("path" "text", "holder" "jsonb")
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 'blocks.' || (blocks.place - 1), blocks.block
+  from jsonb_array_elements(public.landing_json_list(content -> 'blocks'))
+    with ordinality as blocks (block, place)
+  where jsonb_typeof(blocks.block) = 'object'
+  union all
+  select 'search', content -> 'search' where jsonb_typeof(content -> 'search') = 'object';
+$$;
+
+
+ALTER FUNCTION "public"."landing_words_places"("content" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_words_places"("content" "jsonb") IS 'Internal: the places of a landing page that hold words by language: its blocks and its search fields (S1-E18-21).';
 
 
 
@@ -68108,6 +68381,30 @@ COMMENT ON FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uui
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_landing_page_languages"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: only the languages the site knows.
+  if cardinality(public.landing_unknown_languages(new.content)) > 0 then
+    raise exception 'The page has words in a language the site doesn''t have.'
+      using errcode = 'check_violation', hint = 'unknown_language';
+  end if;
+  -- Step 2: the ones a reader can have.
+  new.languages := public.landing_complete_languages(new.content);
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_landing_page_languages"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_landing_page_languages"() IS 'Trigger: refuses an unknown language and keeps landing_page_versions.languages right (S1-E18-21).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_landing_reminder"("page_slug" "text", "wanted" boolean) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -70944,6 +71241,8 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     cross join lateral public.landing_page_live_version(pages.id) as live
     where pages.archived_at is null and live.id is not null
       and (live.content -> 'search' -> 'hidden') is distinct from 'true'::jsonb
+      -- S1-E18-21: only at the addresses of the languages the page is complete in.
+      and places.language_code = any (live.languages)
     union all
     -- Step 4: public stories: published once, public, for everyone (not a class's), readable on
     -- the web, not deleted and not hidden by a moderator. Every rating alike (S1-E11-36).
@@ -92415,6 +92714,10 @@ CREATE OR REPLACE TRIGGER "join_prompt_promotions_set_updated_at" BEFORE UPDATE 
 
 
 
+CREATE OR REPLACE TRIGGER "landing_page_versions_set_languages" BEFORE INSERT OR UPDATE OF "content", "languages" ON "public"."landing_page_versions" FOR EACH ROW EXECUTE FUNCTION "public"."set_landing_page_languages"();
+
+
+
 CREATE OR REPLACE TRIGGER "landing_page_versions_set_updated_at" BEFORE UPDATE ON "public"."landing_page_versions" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -104046,6 +104349,18 @@ GRANT ALL ON FUNCTION "public"."landing_classics_count"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_complete_languages"("content" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_content_beside_english"("content" "jsonb", "wanted_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_content_in"("content" "jsonb", "kept_languages" "text"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_entries_open_on"("content" "jsonb") FROM PUBLIC;
 
 
@@ -104074,6 +104389,10 @@ GRANT ALL ON FUNCTION "public"."landing_json_list"("value" "jsonb") TO "authenti
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_language_problems"("content" "jsonb", "wanted_language" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) FROM PUBLIC;
 
 
@@ -104084,9 +104403,21 @@ GRANT ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_l
 
 
 
-REVOKE ALL ON FUNCTION "public"."landing_page"("page_slug" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."landing_page"("page_slug" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."landing_page"("page_slug" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."landing_missing_words"("content" "jsonb", "wanted_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_open_languages"("complete_languages" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_other_languages"("content" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_page"("page_slug" "text", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."landing_page"("page_slug" "text", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."landing_page"("page_slug" "text", "wanted_language" "text") TO "authenticated";
 
 
 
@@ -104184,6 +104515,18 @@ REVOKE ALL ON FUNCTION "public"."landing_tool_field_rules"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_two_language_problems"("page_type" "text", "content" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_unknown_languages"("content" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_words_places"("content" "jsonb") FROM PUBLIC;
 
 
 
@@ -107528,6 +107871,10 @@ REVOKE ALL ON FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uu
 
 REVOKE ALL ON FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_landing_page_languages"() FROM PUBLIC;
 
 
 
