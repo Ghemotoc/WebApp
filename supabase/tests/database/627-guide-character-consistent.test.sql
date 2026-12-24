@@ -65,22 +65,23 @@ select is(
 
 select is(
   (select count(*) from public.cms_live_versions('guide') as live
-   where live.entry_key = 'keeping-a-character-consistent'
+   where live.entry_key = 'keeping-a-character-consistent' and live.language_code = 'en'
      and cardinality(public.cms_content_problems(live)) > 0),
   0::bigint, 'it passes the checks Publish runs, so staff can edit it without a fix first');
 
 select is(
   (select count(*) from public.cms_live_versions('guide') as live
    cross join lateral jsonb_array_elements_text(live.content -> 'related') as related (entry_key)
-   where live.entry_key = 'keeping-a-character-consistent'
+   where live.entry_key = 'keeping-a-character-consistent' and live.language_code = 'en'
      and exists (select 1 from public.cms_live_versions('guide') as target
                  where target.entry_key = related.entry_key)),
   3::bigint, 'its three related guides are live');
 
 select is(
   (select count(*) from public.cms_versions as versions
-   where versions.content_kind = 'guide' and versions.entry_key = 'keeping-a-character-consistent'),
-  1::bigint, 'there is one version of the guide');
+   where versions.content_kind = 'guide' and versions.entry_key = 'keeping-a-character-consistent'
+     and versions.language_code = 'en'),
+  1::bigint, 'there is one English version of the guide');
 
 select * from finish();
 rollback;

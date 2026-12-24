@@ -64,14 +64,14 @@ select is(
 
 select is(
   (select count(*) from public.cms_live_versions('guide') as live
-   where live.entry_key = 'how-to-start-a-story'
+   where live.entry_key = 'how-to-start-a-story' and live.language_code = 'en'
      and cardinality(public.cms_content_problems(live)) > 0),
   0::bigint, 'the new text passes the checks Publish runs, its links included');
 
 select is(
   (select count(*) from public.cms_live_versions('guide') as live
    cross join lateral jsonb_array_elements_text(live.content -> 'related') as related (entry_key)
-   where live.entry_key = 'how-to-start-a-story'
+   where live.entry_key = 'how-to-start-a-story' and live.language_code = 'en'
      and exists (select 1 from public.cms_live_versions('guide') as target
                  where target.entry_key = related.entry_key)),
   3::bigint, 'its three related guides are live on that day');

@@ -29258,7 +29258,13 @@ declare
   retired_home_parts constant text[] := array['points', 'rightsCard', 'whyHeading', 'whyCards',
     'safetyHeading', 'safetyLines', 'writeBand', 'communityBand', 'firstStoryBand', 'appsBand',
     'underlinedWord'];
+  -- A guide's settings: where it is picked to show, what to read next, its review day and, on an
+  -- area, its icon. They hold addresses, dates and names in the code, never words a reader sees.
+  guide_settings constant text[] := array['picks', 'related', 'reviewBy', 'icon'];
   is_home_page boolean := jsonb_typeof(english_page) = 'object' and english_page ? 'headlineFirst';
+  -- Only guides and guide areas have a place in an order beside their card line.
+  is_guide boolean := jsonb_typeof(english_page) = 'object' and english_page ? 'order'
+    and english_page ? 'summary';
 begin
   -- Step 1: nothing in English to compare with: nothing is missing.
   if english_page is null or english_page = 'null'::jsonb then return true; end if;
@@ -29272,13 +29278,14 @@ begin
   -- Step 3: an object is checked field by field. A translation of another shape has no fields.
   -- The search fields ("search", SEO-1b) are optional extras with defaults of their own, the
   -- footer note ("footerNote") is no longer shown or edited, and a home page's retired parts
-  -- (NEWLOOK-3b) are not drawn; none of them holds a translation back.
+  -- (NEWLOOK-3b) are not drawn; a guide's settings hold no words. None of them holds a translation back.
   if jsonb_typeof(english_page) = 'object' then
     return not exists (
       select 1
       from jsonb_each(english_page) as fields (name, english_value)
       where fields.name not in ('search', 'footerNote')
         and not (is_home_page and fields.name = any(retired_home_parts))
+        and not (is_guide and fields.name = any(guide_settings))
         and not public.cms_is_fully_translated(
         case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
         fields.english_value)
@@ -29303,7 +29310,7 @@ $$;
 ALTER FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields, the retired footer note and a home page''s retired parts (LOCALISE-2, tidy-up, NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields, the retired footer note, a home page''s retired parts and a guide''s settings (LOCALISE-2, tidy-up, NEWLOOK-3b, S1-E18-17).';
 
 
 

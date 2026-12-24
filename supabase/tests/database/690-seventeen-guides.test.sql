@@ -40,16 +40,18 @@ insert into expected_guides values
   ('keeping-the-work-yours', '2027-05-14',
    'Copyright and A Christmas Carol: what happened to Dickens');
 
--- A guide's new text is the version whose first step has the new heading.
+-- A guide's new text is the version whose first step has the new heading; a corrected line makes one
+-- more version of it (S1-E18-17, third group), so the newest one counts.
 create temporary table new_texts as
-select expected.entry_key, expected.first_day, versions.id, versions.show_from, versions.content
+select distinct on (expected.entry_key) expected.entry_key, expected.first_day, versions.id, versions.show_from, versions.content
 from expected_guides as expected
 join public.cms_versions as versions
   on versions.content_kind = 'guide' and versions.entry_key = expected.entry_key
   and versions.language_code = 'en'
-  and versions.content -> 'steps' -> 0 ->> 'heading' = expected.first_heading;
+  and versions.content -> 'steps' -> 0 ->> 'heading' = expected.first_heading
+order by expected.entry_key, versions.published_at desc;
 
-select is((select count(*) from new_texts), 17::bigint, 'each of the seventeen new texts was added once');
+select is((select count(*) from new_texts), 17::bigint, 'each of the seventeen new texts is there');
 
 select is(
   (select count(*) from expected_guides where extract(isodow from first_day) <> 5),
@@ -63,10 +65,14 @@ select is(
         and versions.language_code = 'en' and versions.id <> new_texts.id))),
   null, 'each new text starts on its own day, or on the day a later database was built');
 
--- Every other guide text goes back to a day before the first Friday.
+-- Every version of a new text gets that text's own day; every other guide text goes back to a day
+-- before the first Friday.
 update public.cms_versions as versions
 set show_from = coalesce(
-  (select new_texts.first_day from new_texts where new_texts.id = versions.id), date '2026-12-01')
+  (select expected.first_day from expected_guides as expected
+   where versions.language_code = 'en' and versions.entry_key = expected.entry_key
+     and versions.content -> 'steps' -> 0 ->> 'heading' = expected.first_heading),
+  date '2026-12-01')
 where versions.content_kind in ('guide', 'guide_area', 'guide_author');
 
 create or replace function public.romania_today() returns date
