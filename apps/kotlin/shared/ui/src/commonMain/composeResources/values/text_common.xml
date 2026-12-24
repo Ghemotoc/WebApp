@@ -20,10 +20,10 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Principal</string>
     <string name="common__shell__footer__about">Scrie și citește povești, poezii, piese și non-ficțiune. Gratuit, fără reclame care urmăresc.</string>
-    <string name="common__shell__footer__trending">În tendințe săptămâna aceasta</string>
+    <string name="common__shell__footer__trending">Populare acum</string>
     <string name="common__shell__footer__writeAndTalk">Scrie și discută</string>
     <string name="common__shell__footer__startWriting">Începe să scrii</string>
-    <string name="common__shell__footer__firstStory">Începe prima poveste</string>
+    <string name="common__shell__footer__firstStory">Începe o poveste</string>
     <string name="common__shell__footer__helpAndLegal">Ajutor și informații legale</string>
     <string name="common__shell__footer__newWriters">Scriitori noi</string>
     <string name="common__shell__footer__joinClass">Intră într-o clasă</string>
@@ -104,7 +104,7 @@
     <string name="common__nav__menu__bookClubs">Cluburi de carte și grupuri de scris</string>
     <string name="common__nav__menu__forTeachers">Pentru profesori</string>
     <string name="common__nav__menu__plays">Piese de teatru</string>
-    <string name="common__nav__menu__cookbooks">Cărți de bucate și ghiduri</string>
+    <string name="common__nav__menu__cookbooks">Rețete și ghiduri</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Mesaje, %1$s conversație cu mesaje noi</item>
@@ -189,7 +189,7 @@
     <string name="common__notFound__body">S-a mutat sau povestea e acum privată.</string>
     <!-- %1 = productName -->
     <string name="common__notFound__searchLabel">Caută pe %1$s</string>
-    <string name="common__notFound__searchPlaceholder">Caută povești, scriitori și Împreună</string>
+    <string name="common__notFound__searchPlaceholder">Caută</string>
     <string name="common__notFound__goDiscover">Mergi la Citește</string>
     <string name="common__notFound__goHome">Mergi la Acasă</string>
     <string name="common__errorPage__documentTitle">A apărut o problemă</string>
@@ -247,7 +247,7 @@
     <string name="common__pictures__rules__kinds__illustration">ilustrații și grafică vectorială</string>
     <string name="common__pictures__rules__kinds__photo_of_places_and_things">fotografii cu locuri și obiecte</string>
     <string name="common__pictures__rules__kinds__non_photographic_ai">imagini AI care nu arată ca o persoană reală</string>
-    <string name="common__website__trending">Populare săptămâna asta</string>
+    <string name="common__website__trending">Populare acum</string>
     <string name="common__website__completed">Povești terminate</string>
     <string name="common__website__readFailed">Nu am putut încărca textul acestei pagini. Încearcă din nou.</string>
     <string name="common__website__noticeLabel">Anunț</string>
@@ -261,10 +261,10 @@
     <string name="common__website__help__questions">Întrebări frecvente</string>
     <string name="common__website__help__inThisPage">Pe această pagină</string>
     <string name="common__website__help__back">Pagini de ajutor</string>
-    <string name="common__website__help__notFoundHeading">Nu găsim această pagină de ajutor</string>
+    <string name="common__website__help__notFoundHeading">Nu găsim pagina de ajutor</string>
     <string name="common__website__help__notFound">Mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.</string>
     <string name="common__website__help__searchLabel">Caută în ajutor</string>
-    <string name="common__website__help__searchPlaceholder">Caută în paginile de ajutor și în întrebări</string>
+    <string name="common__website__help__searchPlaceholder">Caută în Ajutor</string>
     <string name="common__website__help__searchResults_zero">Nicio potrivire. Încearcă alte cuvinte sau scrie-ne mai jos.</string>
     <string name="common__website__help__breadcrumb">Firul de navigare</string>
     <string name="common__website__help__stillStuck__heading">Tot nu ai găsit?</string>
@@ -291,7 +291,7 @@
     </plurals>
     <string name="common__website__moreHelp__label">Mai mult ajutor înainte de înscriere</string>
     <string name="common__website__moreHelp__anythingElse">Pentru orice altceva, scrie la</string>
-    <string name="common__website__moreHelp__help">Mai multe întrebări în Ajutor</string>
+    <string name="common__website__moreHelp__help">Mai multe în Ajutor</string>
     <string name="common__website__moreHelp__report">Raportează ceva fără cont</string>
     <string name="common__website__homeComment__label">Comentariul unui cititor</string>
     <!-- %1 = number -->

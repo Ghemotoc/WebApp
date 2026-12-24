@@ -22,7 +22,7 @@
       "trending": "Populært denne uken",
       "writeAndTalk": "Skriv og snakk sammen",
       "startWriting": "Begynn å skrive",
-      "firstStory": "Begynn på en første fortelling",
+      "firstStory": "Skriv en fortelling",
       "helpAndLegal": "Hjelp og juridisk",
       "newWriters": "Nye skribenter",
       "joinClass": "Bli med i en klasse",
@@ -72,7 +72,7 @@
     "terms": "Vilkår",
     "privacy": "Personvern",
     "guidelines": "Retningslinjer for fellesskapet",
-    "viewProfile": "Se den offentlige profilen",
+    "viewProfile": "Offentlig profil",
     "editProfile": "Rediger profilen",
     "settings": "Innstillinger",
     "resources": "Ressurser",
@@ -113,9 +113,9 @@
       "aboutWriting": "Om å skrive",
       "aboutTogether": "Om fellesskapet",
       "forTeachers": "For lærere",
-      "bookClubs": "Bokklubber og skrivegrupper",
+      "bookClubs": "Bok- og skriveklubber",
       "plays": "Skuespill",
-      "cookbooks": "Kokebøker og veiledninger"
+      "cookbooks": "Oppskrifter og guider"
     }
   },
   "theme": {
@@ -182,7 +182,7 @@
     "heading": "Siden er ikke her",
     "body": "Den er flyttet, eller fortellingen er blitt privat.",
     "searchLabel": "Søk på {{productName}}",
-    "searchPlaceholder": "Søk etter fortellinger, skribenter og i Sammen",
+    "searchPlaceholder": "Søk",
     "goDiscover": "Gå til Les",
     "goHome": "Gå til Hjem"
   },
@@ -267,7 +267,7 @@
       "questions": "Vanlige spørsmål",
       "inThisPage": "På denne siden",
       "back": "Hjelpesider",
-      "notFoundHeading": "Vi finner ikke den hjelpesiden",
+      "notFoundHeading": "Vi finner ikke hjelpesiden",
       "notFound": "Den er flyttet eller tatt bort. Alle hjelpesidene finner du under Hjelp.",
       "searchLabel": "Søk i Hjelp",
       "searchPlaceholder": "Søk i Hjelp",
@@ -296,7 +296,7 @@
     "moreHelp": {
       "label": "Mer hjelp før du blir med",
       "anythingElse": "Alt annet kan du sende til",
-      "help": "Flere spørsmål i Hjelp",
+      "help": "Mer i Hjelp",
       "report": "Rapporter noe uten konto"
     },
     "homeComment": {

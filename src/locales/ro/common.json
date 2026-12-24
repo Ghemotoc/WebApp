@@ -19,10 +19,10 @@
     "mainNavigation": "Principal",
     "footer": {
       "about": "Scrie și citește povești, poezii, piese și non-ficțiune. Gratuit, fără reclame care urmăresc.",
-      "trending": "În tendințe săptămâna aceasta",
+      "trending": "Populare acum",
       "writeAndTalk": "Scrie și discută",
       "startWriting": "Începe să scrii",
-      "firstStory": "Începe prima poveste",
+      "firstStory": "Începe o poveste",
       "helpAndLegal": "Ajutor și informații legale",
       "newWriters": "Scriitori noi",
       "joinClass": "Intră într-o clasă",
@@ -112,10 +112,10 @@
       "aboutReading": "Despre citit",
       "aboutWriting": "Despre scris",
       "aboutTogether": "Despre comunitate",
-      "bookClubs": "Cluburi de carte și grupuri de scris",
+      "bookClubs": "Cluburi de carte și scris",
       "forTeachers": "Pentru profesori",
       "plays": "Piese de teatru",
-      "cookbooks": "Cărți de bucate și ghiduri"
+      "cookbooks": "Rețete și ghiduri"
     }
   },
   "theme": {
@@ -196,7 +196,7 @@
     "heading": "Pagina asta nu e aici",
     "body": "S-a mutat sau povestea e acum privată.",
     "searchLabel": "Caută pe {{productName}}",
-    "searchPlaceholder": "Caută povești, scriitori și Împreună",
+    "searchPlaceholder": "Caută",
     "goDiscover": "Mergi la Citește",
     "goHome": "Mergi la Acasă"
   },
@@ -269,7 +269,7 @@
     }
   },
   "website": {
-    "trending": "Populare săptămâna asta",
+    "trending": "Populare acum",
     "completed": "Povești terminate",
     "readFailed": "Nu am putut încărca textul acestei pagini. Încearcă din nou.",
     "noticeLabel": "Anunț",
@@ -283,10 +283,10 @@
       "questions": "Întrebări frecvente",
       "inThisPage": "Pe această pagină",
       "back": "Pagini de ajutor",
-      "notFoundHeading": "Nu găsim această pagină de ajutor",
+      "notFoundHeading": "Nu găsim pagina de ajutor",
       "notFound": "Mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.",
       "searchLabel": "Caută în ajutor",
-      "searchPlaceholder": "Caută în paginile de ajutor și în întrebări",
+      "searchPlaceholder": "Caută în Ajutor",
       "searchResults_one": "Se potrivește {{count}} pagină de ajutor sau întrebare.",
       "searchResults_few": "Se potrivesc {{count}} pagini de ajutor și întrebări.",
       "searchResults_other": "Se potrivesc {{count}} de pagini de ajutor și întrebări.",
@@ -312,7 +312,7 @@
     "moreHelp": {
       "label": "Mai mult ajutor înainte de înscriere",
       "anythingElse": "Pentru orice altceva, scrie la",
-      "help": "Mai multe întrebări în Ajutor",
+      "help": "Mai multe în Ajutor",
       "report": "Raportează ceva fără cont"
     },
     "homeComment": {

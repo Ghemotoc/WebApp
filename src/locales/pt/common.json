@@ -22,7 +22,7 @@
       "trending": "Em alta esta semana",
       "writeAndTalk": "Escrever e conversar",
       "startWriting": "Começar a escrever",
-      "firstStory": "Começar a primeira história",
+      "firstStory": "Começar uma história",
       "helpAndLegal": "Ajuda e informações legais",
       "newWriters": "Novas vozes",
       "joinClass": "Entrar em uma turma",
@@ -116,9 +116,9 @@
       "aboutWriting": "Sobre escrever",
       "aboutTogether": "Sobre a comunidade",
       "forTeachers": "Para docentes",
-      "bookClubs": "Clubes do livro e grupos de escrita",
+      "bookClubs": "Clubes de leitura e escrita",
       "plays": "Peças",
-      "cookbooks": "Livros de receitas e guias práticos"
+      "cookbooks": "Receitas e guias"
     }
   },
   "theme": {
@@ -185,7 +185,7 @@
     "heading": "Esta página não está aqui",
     "body": "Mudou de lugar, ou a história agora é privada.",
     "searchLabel": "Buscar no {{productName}}",
-    "searchPlaceholder": "Buscar histórias, escritores e Comunidade",
+    "searchPlaceholder": "Buscar",
     "goDiscover": "Ir para Ler",
     "goHome": "Ir para o início"
   },
@@ -257,7 +257,7 @@
   },
   "website": {
     "trending": "Em alta esta semana",
-    "completed": "Histórias concluídas",
+    "completed": "Concluídas",
     "readFailed": "Não foi possível carregar o texto desta página. Tente de novo.",
     "noticeLabel": "Aviso",
     "noticeMore": "Saiba mais",
@@ -270,7 +270,7 @@
       "questions": "Perguntas frequentes",
       "inThisPage": "Nesta página",
       "back": "Páginas de ajuda",
-      "notFoundHeading": "Não encontramos esta página de ajuda",
+      "notFoundHeading": "Página de ajuda não encontrada",
       "notFound": "Mudou de lugar ou foi retirada. Todas as páginas de ajuda estão em Ajuda.",
       "searchLabel": "Buscar na ajuda",
       "searchPlaceholder": "Buscar na ajuda",
@@ -301,7 +301,7 @@
     "moreHelp": {
       "label": "Mais ajuda antes de criar a conta",
       "anythingElse": "Qualquer outra coisa vai para",
-      "help": "Mais perguntas em Ajuda",
+      "help": "Mais em Ajuda",
       "report": "Denunciar algo sem conta"
     },
     "homeComment": {

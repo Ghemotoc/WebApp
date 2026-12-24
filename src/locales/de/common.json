@@ -19,10 +19,10 @@
     "mainNavigation": "Hauptmenü",
     "footer": {
       "about": "Schreib und lies Geschichten, Gedichte, Theaterstücke und Sachtexte. Kostenlos, ohne Tracking-Werbung.",
-      "trending": "Diese Woche gerade beliebt",
+      "trending": "Gerade beliebt",
       "writeAndTalk": "Schreiben und reden",
       "startWriting": "Anfangen zu schreiben",
-      "firstStory": "Erste Geschichte beginnen",
+      "firstStory": "Geschichte beginnen",
       "helpAndLegal": "Hilfe und Rechtliches",
       "newWriters": "Neu dabei",
       "joinClass": "Einer Klasse beitreten",
@@ -72,7 +72,7 @@
     "terms": "Nutzungsbedingungen",
     "privacy": "Datenschutz",
     "guidelines": "Community-Richtlinien",
-    "viewProfile": "Öffentliches Profil ansehen",
+    "viewProfile": "Öffentliches Profil",
     "editProfile": "Profil bearbeiten",
     "settings": "Einstellungen",
     "resources": "Hilfreiches",
@@ -96,7 +96,7 @@
     "inboxUnread_few": "Postfach, {{count}} neu",
     "inboxUnread_other": "Postfach, {{count}} neu",
     "logIn": "Einloggen",
-    "joinFree": "Kostenlos Mitglied werden",
+    "joinFree": "Kostenlos mitmachen",
     "search": "Suchen",
     "classes": "Klassen",
     "menu": {
@@ -113,9 +113,9 @@
       "aboutWriting": "Über das Schreiben",
       "aboutTogether": "Über die Community",
       "forTeachers": "Für Lehrkräfte",
-      "bookClubs": "Buchclubs und Schreibgruppen",
+      "bookClubs": "Buch- und Schreibclubs",
       "plays": "Theaterstücke",
-      "cookbooks": "Kochbücher und Anleitungen"
+      "cookbooks": "Rezepte und Anleitungen"
     }
   },
   "theme": {
@@ -182,7 +182,7 @@
     "heading": "Diese Seite gibt es hier nicht",
     "body": "Sie wurde verschoben, oder die Geschichte ist jetzt privat.",
     "searchLabel": "{{productName}} durchsuchen",
-    "searchPlaceholder": "Geschichten, Schreibende und „Gemeinsam“ durchsuchen",
+    "searchPlaceholder": "Suchen",
     "goDiscover": "Zu „Lesen“",
     "goHome": "Zur Startseite"
   },
@@ -253,8 +253,8 @@
     }
   },
   "website": {
-    "trending": "Diese Woche gerade beliebt",
-    "completed": "Abgeschlossene Geschichten",
+    "trending": "Gerade beliebt",
+    "completed": "Abgeschlossen",
     "readFailed": "Der Text dieser Seite konnte nicht geladen werden. Versuche es noch einmal.",
     "noticeLabel": "Hinweis",
     "noticeMore": "Mehr erfahren",
@@ -267,7 +267,7 @@
       "questions": "Häufige Fragen",
       "inThisPage": "Auf dieser Seite",
       "back": "Hilfeseiten",
-      "notFoundHeading": "Wir finden diese Hilfeseite nicht",
+      "notFoundHeading": "Hilfeseite nicht gefunden",
       "notFound": "Verschoben oder entfernt. Jede Hilfeseite steht auf der Seite „Hilfe“.",
       "searchLabel": "Hilfe durchsuchen",
       "searchPlaceholder": "Hilfe durchsuchen",
@@ -296,7 +296,7 @@
     "moreHelp": {
       "label": "Mehr Hilfe, bevor du Mitglied wirst",
       "anythingElse": "Alles andere geht an",
-      "help": "Weitere Fragen in der Hilfe",
+      "help": "Mehr in der Hilfe",
       "report": "Etwas ohne Konto melden"
     },
     "homeComment": {

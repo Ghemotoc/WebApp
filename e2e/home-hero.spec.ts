@@ -161,7 +161,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     await expect(headings.filter({ hasText: 'Ce primești, gratuit' })).toBeVisible();
     const expectedOrder = [
       'Tot ce-i trebuie unei povești',
-      'Populare săptămâna asta',
+      'Populare acum',
       'Începe în 3 pași',
       'Povești terminate',
       'Ce primești, gratuit',
@@ -272,7 +272,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       'href',
       `mailto:${brand.contactEmail}`,
     );
-    await expect(help.getByRole('link', { name: 'Mai multe întrebări în Ajutor' })).toHaveAttribute(
+    await expect(help.getByRole('link', { name: 'Mai multe în Ajutor' })).toHaveAttribute(
       'href',
       '/help',
     );

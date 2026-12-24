@@ -19,10 +19,10 @@
     "mainNavigation": "Principale",
     "footer": {
       "about": "Scrivi e leggi storie, poesie, opere teatrali e saggistica. Gratis, senza pubblicità che ti traccia.",
-      "trending": "Di tendenza questa settimana",
+      "trending": "Di tendenza",
       "writeAndTalk": "Scrivi e parla",
       "startWriting": "Comincia a scrivere",
-      "firstStory": "Comincia una prima storia",
+      "firstStory": "Inizia una storia",
       "helpAndLegal": "Aiuto e note legali",
       "newWriters": "Nuovi autori",
       "joinClass": "Entra in una classe",
@@ -73,7 +73,7 @@
     "terms": "Condizioni",
     "privacy": "Privacy",
     "guidelines": "Regole della community",
-    "viewProfile": "Vedi il profilo pubblico",
+    "viewProfile": "Profilo pubblico",
     "editProfile": "Modifica il profilo",
     "settings": "Impostazioni",
     "resources": "Risorse",
@@ -112,13 +112,13 @@
       "forums": "Forum",
       "spaces": "Spazi",
       "joinClass": "Entra in una classe",
-      "aboutReading": "Informazioni sulla lettura",
-      "aboutWriting": "Informazioni sulla scrittura",
-      "aboutTogether": "Informazioni sulla community",
+      "aboutReading": "Sulla lettura",
+      "aboutWriting": "Sulla scrittura",
+      "aboutTogether": "Sulla community",
       "forTeachers": "Per i docenti",
-      "bookClubs": "Gruppi di lettura e di scrittura",
+      "bookClubs": "Club di lettura e scrittura",
       "plays": "Teatro",
-      "cookbooks": "Ricettari e guide pratiche"
+      "cookbooks": "Ricette e guide"
     }
   },
   "theme": {
@@ -185,7 +185,7 @@
     "heading": "Questa pagina qui non c’è",
     "body": "È stata spostata, o ora la storia è privata.",
     "searchLabel": "Cerca su {{productName}}",
-    "searchPlaceholder": "Cerca storie, autori e in Insieme",
+    "searchPlaceholder": "Cerca",
     "goDiscover": "Vai a Leggi",
     "goHome": "Vai alla pagina iniziale"
   },
@@ -256,7 +256,7 @@
     }
   },
   "website": {
-    "trending": "Di tendenza questa settimana",
+    "trending": "Di tendenza",
     "completed": "Storie concluse",
     "readFailed": "Impossibile caricare il testo di questa pagina. Riprova.",
     "noticeLabel": "Avviso",
@@ -270,7 +270,7 @@
       "questions": "Domande frequenti",
       "inThisPage": "In questa pagina",
       "back": "Pagine di aiuto",
-      "notFoundHeading": "Impossibile trovare questa pagina di aiuto",
+      "notFoundHeading": "Pagina di aiuto non trovata",
       "notFound": "È stata spostata o tolta. Trovi tutte le pagine di aiuto in Aiuto.",
       "searchLabel": "Cerca nell’aiuto",
       "searchPlaceholder": "Cerca nell’aiuto",
@@ -301,7 +301,7 @@
     "moreHelp": {
       "label": "Altro aiuto prima di iscriverti",
       "anythingElse": "Per qualsiasi altra cosa, scrivi a",
-      "help": "Altre domande in Aiuto",
+      "help": "Altro in Aiuto",
       "report": "Segnala qualcosa senza un account"
     },
     "homeComment": {

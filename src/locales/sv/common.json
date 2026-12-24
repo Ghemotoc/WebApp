@@ -19,10 +19,10 @@
     "mainNavigation": "Huvudmeny",
     "footer": {
       "about": "Skriv och läs berättelser, dikter, pjäser och facklitteratur. Gratis, och utan annonser som spårar dig.",
-      "trending": "Populärt den här veckan",
+      "trending": "Populärt nu",
       "writeAndTalk": "Skriv och prata",
       "startWriting": "Börja skriva",
-      "firstStory": "Börja på en första berättelse",
+      "firstStory": "Skriv en berättelse",
       "helpAndLegal": "Hjälp och juridik",
       "newWriters": "Nya skribenter",
       "joinClass": "Gå med i en klass",
@@ -72,7 +72,7 @@
     "terms": "Villkor",
     "privacy": "Integritet",
     "guidelines": "Riktlinjer för gemenskapen",
-    "viewProfile": "Visa offentlig profil",
+    "viewProfile": "Offentlig profil",
     "editProfile": "Redigera profilen",
     "settings": "Inställningar",
     "resources": "Resurser",
@@ -113,9 +113,9 @@
       "aboutWriting": "Om att skriva",
       "aboutTogether": "Om gemenskapen",
       "forTeachers": "För lärare",
-      "bookClubs": "Bokcirklar och skrivgrupper",
+      "bookClubs": "Bok- och skrivklubbar",
       "plays": "Pjäser",
-      "cookbooks": "Kokböcker och instruktioner"
+      "cookbooks": "Recept och guider"
     }
   },
   "theme": {
@@ -182,7 +182,7 @@
     "heading": "Sidan finns inte här",
     "body": "Den har flyttats, eller så är berättelsen privat nu.",
     "searchLabel": "Sök på {{productName}}",
-    "searchPlaceholder": "Sök bland berättelser, skribenter och Tillsammans",
+    "searchPlaceholder": "Sök",
     "goDiscover": "Gå till Läs",
     "goHome": "Gå till Hem"
   },
@@ -253,8 +253,8 @@
     }
   },
   "website": {
-    "trending": "Populärt den här veckan",
-    "completed": "Avslutade berättelser",
+    "trending": "Populärt nu",
+    "completed": "Avslutade",
     "readFailed": "Det gick inte att ladda sidans text. Försök igen.",
     "noticeLabel": "Meddelande",
     "noticeMore": "Läs mer",

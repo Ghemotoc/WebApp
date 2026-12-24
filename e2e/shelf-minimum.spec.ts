@@ -26,7 +26,7 @@ const oneIsRomanianSql = `
 
 /** The row on the home page, by its Romanian title. */
 function popularRow(page: Page) {
-  return page.getByRole('region', { name: 'Populare săptămâna asta', exact: true });
+  return page.getByRole('region', { name: 'Populare acum', exact: true });
 }
 
 /** Opens an address as a visitor who reads the site in Romanian. */

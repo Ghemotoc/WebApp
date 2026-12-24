@@ -22,7 +22,7 @@
       "trending": "Populært denne uge",
       "writeAndTalk": "Skriv og snak",
       "startWriting": "Begynd at skrive",
-      "firstStory": "Begynd på en første fortælling",
+      "firstStory": "Skriv en fortælling",
       "helpAndLegal": "Hjælp og jura",
       "newWriters": "Nye skribenter",
       "joinClass": "Kom med i en klasse",
@@ -72,7 +72,7 @@
     "terms": "Vilkår",
     "privacy": "Privatliv",
     "guidelines": "Retningslinjer for fællesskabet",
-    "viewProfile": "Se den offentlige profil",
+    "viewProfile": "Offentlig profil",
     "editProfile": "Rediger profilen",
     "settings": "Indstillinger",
     "resources": "Ressourcer",
@@ -96,7 +96,7 @@
     "inboxUnread_few": "Indbakke, {{count}} nye",
     "inboxUnread_other": "Indbakke, {{count}} nye",
     "logIn": "Log ind",
-    "joinFree": "Bliv medlem gratis",
+    "joinFree": "Vær med gratis",
     "search": "Søg",
     "classes": "Klasser",
     "menu": {
@@ -113,9 +113,9 @@
       "aboutWriting": "Om at skrive",
       "aboutTogether": "Om fællesskabet",
       "forTeachers": "For lærere",
-      "bookClubs": "Bogklubber og skrivegrupper",
+      "bookClubs": "Bog- og skriveklubber",
       "plays": "Skuespil",
-      "cookbooks": "Kogebøger og vejledninger"
+      "cookbooks": "Opskrifter og guides"
     }
   },
   "theme": {
@@ -182,7 +182,7 @@
     "heading": "Siden er her ikke",
     "body": "Den er flyttet, eller fortællingen er blevet privat.",
     "searchLabel": "Søg på {{productName}}",
-    "searchPlaceholder": "Søg efter fortællinger, skribenter og i Sammen",
+    "searchPlaceholder": "Søg",
     "goDiscover": "Gå til Læs",
     "goHome": "Gå til Hjem"
   },
@@ -254,7 +254,7 @@
   },
   "website": {
     "trending": "Populært denne uge",
-    "completed": "Afsluttede fortællinger",
+    "completed": "Afsluttede",
     "readFailed": "Kunne ikke hente sidens tekst. Prøv igen.",
     "noticeLabel": "Meddelelse",
     "noticeMore": "Læs mere",
@@ -296,7 +296,7 @@
     "moreHelp": {
       "label": "Mere hjælp, før du bliver medlem",
       "anythingElse": "Alt andet kan du sende til",
-      "help": "Flere spørgsmål i Hjælp",
+      "help": "Mere i Hjælp",
       "report": "Rapportér noget uden konto"
     },
     "homeComment": {

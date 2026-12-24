@@ -22,7 +22,7 @@
       "trending": "En vue cette semaine",
       "writeAndTalk": "Écrire et échanger",
       "startWriting": "Commencer à écrire",
-      "firstStory": "Commencer une première histoire",
+      "firstStory": "Commencer une histoire",
       "helpAndLegal": "Aide et mentions légales",
       "newWriters": "Débuter en écriture",
       "joinClass": "Rejoindre une classe",
@@ -73,7 +73,7 @@
     "terms": "Conditions",
     "privacy": "Confidentialité",
     "guidelines": "Règles de la communauté",
-    "viewProfile": "Voir le profil public",
+    "viewProfile": "Profil public",
     "editProfile": "Modifier le profil",
     "settings": "Paramètres",
     "resources": "Ressources",
@@ -99,7 +99,7 @@
     "inboxUnread_many": "Boîte de réception, {{count}} nouveaux",
     "inboxUnread_other": "Boîte de réception, {{count}} nouveaux",
     "logIn": "Se connecter",
-    "joinFree": "S’inscrire gratuitement",
+    "joinFree": "Inscription gratuite",
     "search": "Rechercher",
     "classes": "Classes",
     "menu": {
@@ -112,13 +112,13 @@
       "forums": "Forums",
       "spaces": "Espaces",
       "joinClass": "Rejoindre une classe",
-      "aboutReading": "La lecture sur le site",
-      "aboutWriting": "L’écriture sur le site",
+      "aboutReading": "Lire sur le site",
+      "aboutWriting": "Écrire sur le site",
       "aboutTogether": "La communauté",
       "forTeachers": "Pour les enseignants",
-      "bookClubs": "Clubs de lecture et groupes d’écriture",
+      "bookClubs": "Clubs lecture et écriture",
       "plays": "Théâtre",
-      "cookbooks": "Livres de cuisine et guides pratiques"
+      "cookbooks": "Recettes et tutos"
     }
   },
   "theme": {
@@ -185,7 +185,7 @@
     "heading": "Cette page n’est pas ici",
     "body": "Elle a changé d’adresse, ou l’histoire est devenue privée.",
     "searchLabel": "Rechercher sur {{productName}}",
-    "searchPlaceholder": "Histoires, auteurs, discussions",
+    "searchPlaceholder": "Rechercher",
     "goDiscover": "Aller à Lire",
     "goHome": "Aller à l’accueil"
   },
@@ -257,7 +257,7 @@
   },
   "website": {
     "trending": "En vue cette semaine",
-    "completed": "Histoires terminées",
+    "completed": "Terminées",
     "readFailed": "Impossible de charger le texte de cette page. Réessaie.",
     "noticeLabel": "Annonce",
     "noticeMore": "En savoir plus",
@@ -270,7 +270,7 @@
       "questions": "Questions fréquentes",
       "inThisPage": "Sur cette page",
       "back": "Pages d’aide",
-      "notFoundHeading": "Cette page d’aide est introuvable",
+      "notFoundHeading": "Page d’aide introuvable",
       "notFound": "Elle a été déplacée ou retirée. Toutes les pages d’aide sont dans l’Aide.",
       "searchLabel": "Rechercher dans l’aide",
       "searchPlaceholder": "Rechercher dans l’aide",
@@ -301,7 +301,7 @@
     "moreHelp": {
       "label": "Plus d’aide avant de créer un compte",
       "anythingElse": "Pour tout le reste, écris à",
-      "help": "Plus de questions dans l’Aide",
+      "help": "Plus dans l’Aide",
       "report": "Signaler quelque chose sans compte"
     },
     "homeComment": {
