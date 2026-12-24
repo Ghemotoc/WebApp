@@ -82,6 +82,7 @@ function ContactLine({ language }: { language: LandingLanguage }) {
  */
 export function LandingQuestions({ block, language }: LandingQuestionsProps) {
   const items = block[language].items ?? [];
+  const note = wordsOf(block, language, 'note');
   return (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
       <div className="flex flex-col gap-3">
@@ -90,6 +91,8 @@ export function LandingQuestions({ block, language }: LandingQuestionsProps) {
           <SplitHeadingWords heading={wordsOf(block, language, 'heading')} />
         </h2>
         <ContactLine language={language} />
+        {/* S1-E11-97: a line of the page's own under it, such as a link to a Help page. */}
+        {note !== '' && <CmsMarkdown markdown={note} language={language} />}
       </div>
       <div className="flex min-w-0 flex-col border-t border-hairline">
         {items.map((item, position) => (

@@ -7,7 +7,7 @@
  * link and decides whether to open it.
  */
 import type { Json } from '@/lib/database.types';
-import { isEmbedService, type EmbedService } from '@/lib/embed-links';
+import { isEmbedService, type EmbedService } from '@/lib/embed-services';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import { failureFromCode, ModerationError } from './moderationQueue';

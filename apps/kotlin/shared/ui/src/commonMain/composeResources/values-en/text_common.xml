@@ -103,6 +103,7 @@
     <string name="common__nav__menu__aboutTogether">About the community</string>
     <string name="common__nav__menu__forTeachers">For teachers</string>
     <string name="common__nav__menu__plays">Plays</string>
+    <string name="common__nav__menu__cookbooks">Cookbooks and how-to guides</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Messages, %1$s chat with new messages</item>

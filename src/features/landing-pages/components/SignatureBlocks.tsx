@@ -47,6 +47,19 @@ function StoryShelvesBlock({ block, language, isPreview }: SignatureBlockProps) 
 }
 
 /**
+ * One row of real stories on its own, with the page's own title (S1-E11-94): the Read page puts
+ * Trending and Completed apart. The rules are the shelves' own, the same as on Home.
+ *
+ * @returns the row; the editor's preview shows its title only
+ */
+function StoryRowBlock({ block, language, isPreview }: SignatureBlockProps) {
+  const title = wordsOf(block, language, 'heading');
+  if (isPreview === true) return <h2 className="m-0 type-h2 text-ink-heading">{title}</h2>;
+  if (block.kind === 'trending_row') return <TrendingShelf title={title} />;
+  return <CompletedShelf title={title} />;
+}
+
+/**
  * Renders one signature block by its kind.
  *
  * @returns the block, or null for any other kind
@@ -55,6 +68,9 @@ export function SignatureBlockView(props: SignatureBlockProps) {
   const { block, language } = props;
   if (block.kind === 'three_ways') return <ThreeWaysBlock block={block} language={language} />;
   if (block.kind === 'story_shelves') return <StoryShelvesBlock {...props} />;
+  if (block.kind === 'trending_row' || block.kind === 'completed_row') {
+    return <StoryRowBlock {...props} />;
+  }
   if (block.kind === 'noticeboard') return <NoticeboardBlock block={block} language={language} />;
   if (block.kind === 'timeline') return <TimelineBlock block={block} language={language} />;
   if (block.kind === 'facts_table') return <FactsTableBlock block={block} language={language} />;

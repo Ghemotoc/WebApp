@@ -16,7 +16,7 @@ function storyAtlasAddress(isSignedIn: boolean): string | undefined {
 describe('the menu and the footer', () => {
   it('opens the planner for a member and the page about it for a visitor', () => {
     expect(storyAtlasAddress(true)).toBe('/plan');
-    expect(storyAtlasAddress(false)).toBe('/help/how-to-story-atlas');
+    expect(storyAtlasAddress(false)).toBe('/c/story-atlas');
   });
 
   it('shows the same Write links in the menu and in the footer', () => {

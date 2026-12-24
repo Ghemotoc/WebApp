@@ -4,12 +4,12 @@
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
- * - the passage box on the home page, on Classics and on the Read page shows each line of a poem on
+ * - the passage box on the home page and on Classics shows each line of a poem on
  *   its own line, without the stanza's number; a line too long for a phone goes on under itself, set
  *   in; prose stays one paragraph;
  * - "Discuss in the forums" quotes a stanza with its lines, and the posted thread shows them;
  * - a quote card takes the lines the reader selected, with the empty line between two stanzas;
- * - the three pages pass axe and don't scroll sideways at 390, 768 and 1440 px, day and night, in
+ * - the two pages pass axe and don't scroll sideways at 390, 768 and 1440 px, day and night, in
  *   Romanian and English.
  * Test data: adult_writer's poem "Râul de test" (two stanzas, stored as the public-domain poems are:
  *   two spaces end a line) and one Book talk thread by teacher; removed before and after. The passage
@@ -36,7 +36,7 @@ const secondStanza = ['The miller counts them one by one', 'and keeps the last f
 const chapterBody = `I  \n${firstStanza.join('  \n')}\n\n${secondStanza.join('  \n')}`;
 
 /**
- * A robot's name for the three pages. The server sends a person's browser the first passage inside
+ * A robot's name for the two pages. The server sends a person's browser the first passage inside
  * the page (server/start-data.ts), so the browser never asks for it; a robot's page has to ask, and
  * showPassage() can answer with the poem.
  */
@@ -148,7 +148,7 @@ test.describe('a passage of a poem looks like a poem (S1-E5-20)', () => {
   test.afterAll(cleanUp);
   test.use({ userAgent: robotName });
 
-  for (const address of ['/', '/classics', '/c/read']) {
+  for (const address of ['/', '/classics']) {
     test(`each line stands on its own line on ${address}`, async ({ page }) => {
       await showPassage(page, firstPassage());
       await page.setViewportSize({ width: 390, height: 844 });
@@ -201,12 +201,12 @@ test.describe('a passage of a poem looks like a poem (S1-E5-20)', () => {
     await page.context().close();
   });
 
-  test('axe: the three pages with a poem', async ({ browser }) => {
+  test('axe: the two pages with a poem', async ({ browser }) => {
     test.setTimeout(240_000);
     const context = await browser.newContext({ userAgent: robotName });
     const page = await context.newPage();
     await showPassage(page, firstPassage());
-    for (const view of everyView(['/', '/classics', '/c/read'])) {
+    for (const view of everyView(['/', '/classics'])) {
       await checkScreen(page, view, async (opened) => {
         await expect(passageBox(opened, 'until the evening bell is still')).toBeVisible();
       });

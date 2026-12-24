@@ -266,8 +266,8 @@ export function BlockSharedFields(props: BlockSharedFieldsProps) {
   if (props.block.kind === 'who_can_enter') return <AgeGroupFields {...props} />;
   if (props.block.kind === 'hero') return <HeroFields {...props} />;
   if (props.block.kind === 'closing') return <ClosingFields {...props} />;
-  // The Atlas map (S1-E11-93): where its link goes, then its tint.
-  if (props.block.kind === 'atlas_map') {
+  // The Atlas map (S1-E11-93) and the classics (S1-E11-94): where the link goes, then the tint.
+  if (props.block.kind === 'atlas_map' || props.block.kind === 'classics_languages') {
     return (
       <div className="flex flex-col gap-3">
         <LinkField {...props} />

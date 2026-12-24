@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { parsePictureCards } from './pictureCardLines';
+import { parsePictureCards, splitNameMarks } from './pictureCardLines';
 
 describe('parsePictureCards', () => {
   it('reads the title, the words, the picture and its items', () => {
@@ -25,7 +25,19 @@ describe('parsePictureCards', () => {
     expect(cards[1]?.items).toEqual(['F', 'G']);
   });
 
+  it('reads a list with ticks (S1-E11-99)', () => {
+    expect(parsePictureCards('A | B | checks | C ; D')[0]?.picture).toBe('checks');
+  });
+
   it('leaves out a line with no title or with a picture the page can’t draw', () => {
     expect(parsePictureCards(' | Words | list | One\nTitle | Words | film | One\n')).toEqual([]);
+  });
+
+  it('finds the name a sentence links to (S1-E11-97)', () => {
+    expect(splitNameMarks('Is [[Mara Rus]] ever wrong?')).toEqual([
+      { words: 'Is ', isName: false },
+      { words: 'Mara Rus', isName: true },
+      { words: ' ever wrong?', isName: false },
+    ]);
   });
 });

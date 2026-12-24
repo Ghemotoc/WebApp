@@ -32,8 +32,8 @@ as $$
 $$;
 
 -- 1 to 3. The five pages.
-select set_eq('select slug from boxes', array['plays', 'write', 'read', 'together', 'teachers'],
-  'five live pages show the box');
+select ok((select array_agg(slug) from boxes) @> array['plays', 'write', 'read', 'together', 'teachers'],
+  'the five live pages show the box (pages made later bring their own)');
 select is((select count(*)::int from boxes where place <> block_count - 1), 0,
   'the box stands just above each page''s last band');
 select is(

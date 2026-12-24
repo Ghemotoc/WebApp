@@ -3,17 +3,16 @@
  * A10d Write, A10e Read, A10f Together and A10g Classes; migration
  * 20270205101123_landing_pages_write_read_together_classes). Since LANDING-FIX-1b (boards A10dp
  * to A10gp, migration …101133_landing_fix_1b_one_look_per_page) each page has its own hero: the
- * Write hero is the try-it editor, the Read hero a page of a first chapter with a Night switch,
+ * Write hero is the try-it editor, the Read hero a passage to try the reader with (S1-E11-94; its
+ * own tests are in read-page.spec.ts),
  * and Together and Classes keep their product picture beside the words.
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - each page opens with its h1, its own hero (the try-it editor, a first chapter, or a product
+ * - each page opens with its h1, its own hero (the try-it editor, a passage, or a product
  *   picture with its description as the alt text) and the main button that goes where the board
  *   says: Join free to Sign up for Write and Together, Start reading straight to Discover, Write to us straight to Contact us;
  * - the Write page's small editor, in the hero, takes typing and counts the words, saving nothing;
- * - the Read page's hero shows a first chapter from a classic, with its link, "Another one" and a
- *   Night switch that darkens only the paper;
  * - Together pins threads and spaces on a noticeboard; Classes shows the term and a facts table;
  * - the visitor's menus open each page;
  * - each page follows the look rules and passes axe at 390, 768 and 1440 px, light and night,
@@ -43,7 +42,7 @@ const pages = [
   {
     slug: 'read',
     title: /^Read stories online, free\.\s*For the ride in and the ride home\.$/,
-    hero: { region: 'Read a first chapter now' },
+    hero: { region: 'Marley’s Ghost' },
     button: 'Start reading',
     href: '/discover',
   },
@@ -143,23 +142,6 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
       'href',
       '/sign-up',
     );
-  });
-
-  test('the Read hero offers a first chapter of a classic, another one and Night', async ({
-    page,
-  }) => {
-    await page.goto('/c/read');
-    const paper = page.getByRole('region', { name: 'Read a first chapter now' });
-    const chapterLink = paper.getByRole('link', { name: /^Read chapter 1: / });
-    await expect(chapterLink).toHaveAttribute('href', /^\/s\/[^/]+\/[^/]+$/);
-    await paper.getByRole('button', { name: 'Another one' }).click();
-    await expect(chapterLink).toBeVisible();
-    // Night darkens the paper only; the page keeps its day look.
-    const night = paper.getByRole('button', { name: 'Night' });
-    await night.click();
-    await expect(night).toHaveAttribute('aria-pressed', 'true');
-    await expect(paper.locator('[data-theme="night"]')).toHaveCount(1);
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'night');
   });
 
   test('Together pins threads and spaces; Classes shows the term and the facts', async ({

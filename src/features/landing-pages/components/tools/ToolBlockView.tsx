@@ -10,12 +10,19 @@ import type { ComponentType, ReactNode } from 'react';
 import type { LandingBlock, LandingBlockKind, LandingLanguage } from '@/schemas/landingPages';
 
 import { AtlasMapBlock } from './AtlasMapBlock';
+import { ClassicsLanguagesBlock } from './ClassicsLanguagesBlock';
 import { ClosingBlock } from './ClosingBlock';
+import { CookViewBlock } from './CookViewBlock';
+import { GuideCardBlock } from './GuideCardBlock';
 import { MoreLinksBlock } from './MoreLinksBlock';
 import { PictureCardsBlock } from './PictureCardsBlock';
 import { RenameCastBlock } from './RenameCastBlock';
+import { PlanShareBlock } from './PlanShareBlock';
+import { TryAtlasBlock } from './TryAtlasBlock';
 import { TryEditorTool } from './TryEditorTool';
 import { TryPlayBlock } from './TryPlayBlock';
+import { TryReaderBlock } from './TryReaderBlock';
+import { TryRecipeBlock } from './TryRecipeBlock';
 
 /** What every block needs; only the closing band draws the main button. */
 interface ToolBlockProps {
@@ -32,6 +39,13 @@ const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>
   rename_cast: RenameCastBlock,
   more_links: MoreLinksBlock,
   atlas_map: AtlasMapBlock,
+  try_recipe: TryRecipeBlock,
+  cook_view: CookViewBlock,
+  guide_card: GuideCardBlock,
+  try_atlas: TryAtlasBlock,
+  plan_share: PlanShareBlock,
+  try_reader: TryReaderBlock,
+  classics_languages: ClassicsLanguagesBlock,
   // Only inside a product page's hero (S1-E11-93); anywhere else it is TryEditorBlock.
   try_editor: TryEditorTool,
 };
