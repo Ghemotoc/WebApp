@@ -10,7 +10,7 @@
 --   campaign that runs today, with a link only while the page is live; a visitor gets nothing;
 -- - writers_hub_prompts(), which the apps read, never shows a campaign and never misses a text;
 -- - a story can start from a campaign prompt; a deleted campaign leaves the hub;
--- - the first campaign, The Wizard of Oz, has its days and words in every language of the site.
+-- - the first campaign, The Wonderful Wizard of Oz, has its days and words in every language of the site.
 -- Personas: adult_writer (…01), admin (…09), moderator (…10). Rolled back.
 begin;
 
@@ -50,12 +50,12 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 /* ---------- 1. The first campaign, as the migration loads it ---------- */
 
 select is((select row(starts_on, ends_on)::text from public.writing_prompts
-           where prompt_kind = 'campaign' and deleted_at is null and prompt_en like 'Reimagine The Wizard of Oz%'),
+           where prompt_kind = 'campaign' and deleted_at is null and prompt_en like 'Reimagine The Wonderful Wizard of Oz%'),
   row(date '2027-01-04', date '2027-02-28')::text,
-  'the Wizard of Oz campaign runs from 4 January to 28 February 2027');
+  'the Oz campaign runs from 4 January to 28 February 2027');
 select is((select count(*)::integer from public.writing_prompts,
              unnest(public.interface_language_codes()) as codes (code)
-           where prompt_en like 'Reimagine The Wizard of Oz%' and prompt_kind = 'campaign'
+           where prompt_en like 'Reimagine The Wonderful Wizard of Oz%' and prompt_kind = 'campaign'
              and (coalesce(case codes.code when 'en' then prompt_en when 'ro' then prompt_ro
                else other_words ->> codes.code end, '') = '' or not tag_names ? codes.code)), 0,
   'and has its words and its short name in every language of the site');
