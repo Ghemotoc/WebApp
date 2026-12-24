@@ -1,0 +1,126 @@
+{
+  "settings": {
+    "heading": "Integritet",
+    "intro": "Välj vad andra ser. Sparas direkt.",
+    "under18": "Du är under 18 år, så allt börjar på det mest privata valet. Du kan ändra vad du vill.",
+    "defaultForUnder18": "Förvalt under 18 år",
+    "loadFailed": "Det gick inte att ladda integritetsinställningarna. Försök igen om en stund.",
+    "saveFailed": "Det sparades inte. Försök igen.",
+    "on": "På",
+    "off": "Av"
+  },
+  "profile": {
+    "legend": "Vem som kan se profilen",
+    "everyone": "Alla, även personer utan konto",
+    "members": "Bara personer med konto",
+    "people_i_follow": "Bara personer jag följer",
+    "hint": "Pseudonymen visas alltid på publicerade berättelser. Presentationen och månaden du gick med följer det här valet."
+  },
+  "messages": {
+    "legend": "Vem som kan skriva till dig",
+    "change": "Ändra",
+    "changeLabel": "Ändra vem som kan skriva till dig"
+  },
+  "online": {
+    "label": "Visa när jag är online",
+    "hint": "Av från början. När det är på ser personer du följer en prick vid namnet medan du är aktiv.",
+    "dot": "Online"
+  },
+  "library": {
+    "legend": "Vem som kan se biblioteket",
+    "only_me": "Bara jag",
+    "people_i_follow": "Personer jag följer",
+    "everyone": "Alla",
+    "hint": "Hyllorna Läser, Sparat till senare och Läst klart. Om andra får se dem visas de på profilen.",
+    "publicFrom18": "”Alla” går att välja från 18 år."
+  },
+  "libraryNote": {
+    "only_me": {
+      "lead": "Privat",
+      "body": "Bara du kan se det här biblioteket"
+    },
+    "people_i_follow": {
+      "lead": "Delat",
+      "body": "Personer du följer ser biblioteket på profilen"
+    },
+    "everyone": {
+      "lead": "Offentligt",
+      "body": "Alla ser biblioteket på profilen"
+    },
+    "change": "Ändra",
+    "changeLabel": "Ändra vem som kan se biblioteket"
+  },
+  "keep": {
+    "heading": "Hur länge vi sparar saker",
+    "intro": "Daglig rensning raderar varje typ av uppgifter efter de här tiderna.",
+    "units": {
+      "days_one": "{{count}} dag",
+      "days_few": "{{count}} dagar",
+      "days_other": "{{count}} dagar",
+      "years_one": "{{count}} år",
+      "years_few": "{{count}} år",
+      "years_other": "{{count}} år"
+    },
+    "kinds": {
+      "notifications": "Notiser: {{length}} efter den senaste händelsen.",
+      "deleted_content": "Raderade berättelser, kapitel, kommentarer och inlägg: {{length}} efter raderingen, ingen annan kan se dem.",
+      "reported_messages": "Ett anmält privat meddelande: {{length}} efter beslutet.",
+      "moderator_mail": "Meddelanden med moderatorerna: {{length}} efter det sista.",
+      "support_tickets": "Meddelanden till supporten: {{length}} efter att ärendet avslutats.",
+      "reading_minutes": "Lästa minuter per dag, för den privata sviten: {{length}}.",
+      "scrambled_ip": "Omkodad IP-adress från registreringen: {{length}}. Aldrig själva adressen.",
+      "invites": "Inbjudningar du har skapat: {{length}} efter att de slutat gälla.",
+      "account_deletion": "Kontot efter en begäran om radering: {{length}}, så att du hinner ändra dig."
+    },
+    "messages": "Privata meddelanden: tills båda har raderat chatten.",
+    "fullList": "Hela listan i integritetspolicyn",
+    "loadFailed": "Det gick inte att ladda listan. Försök igen om en minut."
+  },
+  "suggest": {
+    "label": "Föreslå mig och mina berättelser för andra",
+    "hint": "Var med i Skribenter att följa och Nya skribenter på väg upp. Om du stänger av det tas du bort direkt. På för vuxna, av under 18 år.",
+    "askParent": "En förälder eller vårdnadshavare måste också säga ja. Vi mejlar dem en fråga.",
+    "askButton": "Fråga en förälder",
+    "waiting": "Väntar på förälderns ja.",
+    "askAgain": "Skicka mejlet igen",
+    "sent": "Skickat. Vi har mejlat din förälder eller vårdnadshavare.",
+    "parentAgreed": "En förälder eller vårdnadshavare har sagt ja. Läsare kan se dig bland förslagen.",
+    "failures": {
+      "signed_out": "Logga in igen och försök en gång till.",
+      "not_needed": "Det finns inget att fråga om just nu.",
+      "too_soon": "Vi mejlade för mindre än en timme sedan. Försök senare.",
+      "unavailable": "Mejlet skickades inte. Försök igen om en stund.",
+      "invalid": "Något gick fel. Försök igen om en stund.",
+      "own_email": "Något gick fel. Försök igen om en stund.",
+      "gone": "Något gick fel. Försök igen om en stund.",
+      "already_answered": "Din förälder eller vårdnadshavare har redan svarat."
+    }
+  },
+  "readerLevel": {
+    "legend": "Läsnivå",
+    "hint": "Bygger på lästa kapitel och utlästa berättelser. Dold: bara du ser den.",
+    "hidden": "Dold",
+    "shown": "Visa den på profilen"
+  },
+  "personalDetails": {
+    "label": "Fråga innan jag delar kontaktuppgifter",
+    "hint": "Innan en kommentar, ett inlägg, ett meddelande eller en presentation skickas letar webbläsaren efter telefonnummer, e-post, gatuadress eller skolnamn och frågar först. Inget sparas eller skickas.",
+    "hintUnder18": "På för alla under 18 år. Innan något skickas letar webbläsaren efter kontaktuppgifter och frågar först. Inget sparas eller skickas.",
+    "question": "Det ser ut som kontaktuppgifter. Vill du skicka ändå?",
+    "explain": "Ett telefonnummer, en e-postadress, en gatuadress eller ett skolnamn gör det lättare att hitta dig. Bara du ser det här.",
+    "change": "Ändra",
+    "postAnyway": "Skicka ändå"
+  },
+  "readingSuggestions": {
+    "label": "Förslag utifrån läsning",
+    "hint": "Utlästa berättelser räknas in i ”Liknande berättelser” som summor utan namn, och Läs visar ”För att du har läst”. Av under 18 år."
+  },
+  "writingNow": {
+    "label": "Visa mig i Skriver just nu",
+    "hint": "Medan du skriver kan profilbilden och namnet visas på startsidan. Från 18 år, med offentlig profil. Texten visas aldrig."
+  },
+  "storiesInSearch": {
+    "label": "Visa mina berättelser i sökmotorer",
+    "hint": "Berättelsernas förstasidor (titel, baksidestext och namn) kan visas i Google och andra sökmotorer. Kapitlen visas aldrig. Under 18 år är det av tills du slår på det."
+  }
+}

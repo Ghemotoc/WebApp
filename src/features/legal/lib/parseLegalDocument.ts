@@ -38,8 +38,29 @@ export interface ParsedLegalDocument {
 }
 
 /** The lines that start the short version and the full text, in each language of the drafts. */
-const shortVersionStarts = ['**In short**', '**Pe scurt**'];
-const fullTextStarts = ['**Full text**', '**Text complet**', '**Textul complet**'];
+const shortVersionStarts = [
+  '**In short**',
+  '**Pe scurt**',
+  '**I korthet**',
+  '**Kort sagt**',
+  '**Kort fortalt**',
+  '**Kurz gesagt**',
+  '**En bref**',
+  '**En resumen**',
+  '**In breve**',
+  '**Em resumo**',
+];
+const fullTextStarts = [
+  '**Full text**',
+  '**Text complet**',
+  '**Textul complet**',
+  '**Hela texten**',
+  '**Hele teksten**',
+  '**Vollständiger Text**',
+  '**Texte complet**',
+  '**Texto completo**',
+  '**Testo completo**',
+];
 
 /** How the drafts' only drafting note begins, in each language of the drafts. */
 const draftingNoteStarts = ['Proposed additional sections', 'Secțiuni suplimentare propuse'];

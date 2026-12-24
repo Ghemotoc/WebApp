@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Tappa inte bort berättelserna du börjar på",
+    "body": "Spara var du är i varje bok och följ skribenter. Gratis, och klart på en minut.",
+    "join": "Gå med gratis",
+    "orJoinWith": "eller gå med via",
+    "otherWays": "Gå med på ett annat sätt",
+    "joinWithGoogle": "Gå med via Google",
+    "joinWithApple": "Gå med via Apple",
+    "joinWithMicrosoft": "Gå med via Microsoft",
+    "joinWithDiscord": "Gå med via Discord",
+    "haveAccount": "Redan medlem?",
+    "logIn": "Logga in",
+    "notNow": "Inte nu",
+    "covers": "Berättelser att börja med",
+    "coverName": "{{title}} av {{writer}}"
+  }
+}

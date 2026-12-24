@@ -1,0 +1,352 @@
+{
+  "setup": {
+    "documentTitle": "Fyll i profilen · {{productName}}",
+    "eyebrow": "Välkommen",
+    "heading": "Fyll i profilen",
+    "intro": "Bara användarnamnet krävs. Du kan ändra båda senare i Inställningar.",
+    "save": "Spara och fortsätt",
+    "saving": "Sparar …",
+    "penNameNotSaved": "Användarnamnet är sparat, men inte pseudonymen. Lägg till den i Inställningar."
+  },
+  "handle": {
+    "label": "Användarnamn",
+    "hint": "3 till 30 tecken. Andra hittar och nämner dig med det. Svordomar, namn som liknar teamets och tecken som härmar andra är spärrade.",
+    "checking": "Kontrollerar …",
+    "free": "@{{handle}} är ledigt.",
+    "checkFailed": "Det gick inte att kontrollera nu. Vi kontrollerar när du sparar.",
+    "outcomes": {
+      "too_short": "Använd 3 till 30 tecken.",
+      "too_long": "Använd 3 till 30 tecken.",
+      "invisible_characters": "Ta bort de osynliga tecknen. De används för att härma namn.",
+      "spaces": "Inga mellanslag. Använd punkt eller understreck.",
+      "looks_like_staff": "Det liknar ett namn i teamet. Prova ett annat.",
+      "reserved": "En av våra sidor använder det. Prova ett annat.",
+      "not_allowed": "Användarnamnet är inte tillåtet. Prova ett annat.",
+      "taken": "Användarnamnet är upptaget, eller för likt ett som är det.",
+      "too_soon": "Användarnamnet kan ändras en gång var {{days}}:e dag."
+    }
+  },
+  "penName": {
+    "label": "Pseudonym (valfritt)",
+    "hint": "Visas på berättelser i stället för användarnamnet. Kan ändras en gång var {{days}}:e dag. Vi frågar aldrig efter ditt riktiga namn.",
+    "outcomes": {
+      "too_long": "Använd högst 50 tecken.",
+      "invisible_characters": "Ta bort de osynliga tecknen. De används för att härma namn.",
+      "looks_like_staff": "Det liknar ett namn i teamet. Prova ett annat.",
+      "not_allowed": "Inte tillåtet. Prova något annat.",
+      "too_soon": "Pseudonymen kan ändras en gång var {{days}}:e dag."
+    }
+  },
+  "falseHit": {
+    "text": "Blev det fel, till exempel med ett efternamn?",
+    "link": "Be en moderator kontrollera det",
+    "emailSubject": "Kontrollera ett användarnamn"
+  },
+  "settings": {
+    "documentTitle": "Inställningar · {{productName}}",
+    "heading": "Inställningar",
+    "signedInAs": "Inloggad som {{name}} · @{{handle}}",
+    "accountHeading": "Konto",
+    "usernameHint": "Kan ändras en gång var {{days}}:e dag.",
+    "penNameHint": "Visas i stället för användarnamnet. Kan ändras en gång var {{days}}:e dag.",
+    "nextChange": "Du kan ändra igen {{date}}.",
+    "save": "Spara",
+    "saving": "Sparar …",
+    "saved": "Sparat.",
+    "legalHeading": "Villkor och integritet",
+    "legalText": "Villkor, integritetspolicy och riktlinjer för gemenskapen, med tidigare versioner.",
+    "legalLink": "Öppna de juridiska sidorna",
+    "noHandle": "Välj ett användarnamn först.",
+    "contactLink": "Kontakt och juridiska uppgifter",
+    "contactUsLink": "Kontakta oss",
+    "groupsLabel": "Delar av inställningarna",
+    "myReportsLink": "Skickade anmälningar",
+    "groups": {
+      "account": "Konto",
+      "profile": "Profil",
+      "reading": "Läsning och utseende",
+      "privacy": "Integritet och trygghet",
+      "notifications": "Notiser",
+      "plan": "Abonnemang",
+      "download-my-data": "Uppgifter och nedladdningar"
+    },
+    "certificatesLink": "Diplom"
+  },
+  "notice": {
+    "heading": "Välj ett användarnamn",
+    "body": "Välj ett användarnamn för att publicera, kommentera och skriva inlägg. Det går fort.",
+    "action": "Fyll i profilen"
+  },
+  "errors": {
+    "loadFailed": "Det gick inte att ladda kontot. Försök igen.",
+    "saveFailed": "Det gick inte att spara. Försök igen."
+  },
+  "devices": {
+    "heading": "Inloggade enheter",
+    "body": "Inloggade här just nu. Känner du inte igen en enhet? Logga ut den och byt lösenord.",
+    "unknownBrowser": "En webbläsare",
+    "deviceName": "{{browser}} på {{system}}",
+    "thisDevice": "Den här enheten",
+    "lastActive": "Senast aktiv {{date}}",
+    "signOut": "Logga ut",
+    "signOutLabel": "Logga ut {{device}}",
+    "signOutOthers": "Logga ut från andra enheter",
+    "signedOutOthers": "Andra enheter är utloggade.",
+    "privacy": "Bara typ av webbläsare och enhet. Ingen IP-adress, ingen plats.",
+    "loadFailed": "Det gick inte att ladda enheterna. Försök igen.",
+    "actionFailed": "Det fungerade inte. Försök igen.",
+    "lagNote": "En utloggad enhet kan vara öppen i upp till en timme."
+  },
+  "sanction": {
+    "suspension": {
+      "title": "Kontot är tillfälligt avstängt till {{until}}.",
+      "body": "Du kan fortfarande läsa och ladda ner dina uppgifter. Publicering, kommentarer och meddelanden är pausade till dess."
+    },
+    "reporting_pause": {
+      "title": "Dina anmälningar är pausade till {{until}}.",
+      "body": "Du har gjort för många ogrundade anmälningar, så de är pausade ett tag. Det går fortfarande att läsa och skriva."
+    }
+  },
+  "email": {
+    "heading": "E-postadress",
+    "current": "E-post:",
+    "private": "Bara du ser den. Den visas aldrig på profilen.",
+    "pending": "Ändras till {{email}}. Skriv båda koderna för att bli klar.",
+    "newLabel": "Ny e-postadress",
+    "newHint": "Varje adress får en kod med 6 siffror. Skriv båda för att byta.",
+    "change": "Byt e-post",
+    "sending": "Skickar …",
+    "sent": "Koderna är skickade till {{email}} och till den nuvarande adressen. Den nuvarande gäller tills du har skrivit båda.",
+    "sameAddress": "Kontot har redan den adressen.",
+    "invalidAddress": "Det är ingen e-postadress. Kontrollera den.",
+    "addressInUse": "Ett annat konto använder redan adressen.",
+    "tooManyAttempts": "För många försök. Vänta några minuter.",
+    "changeFailed": "Det gick inte att skicka koderna. Försök igen.",
+    "codesHeading": "Skriv de två koderna",
+    "currentCodeLabel": "Koden från den nuvarande adressen",
+    "newCodeLabel": "Koden från den nya adressen",
+    "codeHint": "Skickad till {{email}}.",
+    "confirmCodes": "Bekräfta ändringen",
+    "checkingCodes": "Kontrollerar …",
+    "codeAccepted": "Koden är rätt.",
+    "wrongCode": "Koden är fel eller gäller inte längre. Kontrollera den eller skicka nya koder.",
+    "sendNewCodes": "Skicka nya koder",
+    "codesCheckFailed": "Det gick inte att kontrollera koderna. Försök igen.",
+    "changed": "Klart. E-postadressen är nu {{email}}.",
+    "missing": "Skriv den nya e-postadressen först."
+  },
+  "birthday": {
+    "heading": "Födelsedag",
+    "intro": "Lägg till din födelsemånad så får du en hälsning hela månaden. Bara månaden, aldrig dagen.",
+    "private": "Bara du ser den. Året du angav när du gick med kan inte ändras.",
+    "month": "Månad",
+    "noMonth": "Inte vald",
+    "save": "Spara födelsedagen",
+    "saving": "Sparar …",
+    "saved": "Sparat.",
+    "saveFailed": "Det gick inte att spara födelsedagen. Försök igen."
+  },
+  "ageCheck": {
+    "band": {
+      "title1": "En snabb",
+      "title2": "kontroll.",
+      "lead": "Bekräfta åldern en gång för att få rätt trygghetsinställningar. Vi ser aldrig bilden."
+    },
+    "documentTitle": "Bekräfta åldern",
+    "heading": "Bekräfta åldern",
+    "intro13": "Bekräftar att du har fyllt 13, och om du är under 18, för att du ska få rätt trygghetsinställningar.",
+    "intro18": "Bekräftar att du är 18 år eller äldre, för inställningarna för vuxna.",
+    "methodsHeading": "En snabb selfie",
+    "selfieBody": "Didit uppskattar åldern från en bild och raderar den sedan. Ingen id-handling behövs.",
+    "start": "Fortsätt med Didit",
+    "starting": "Öppnar Didit …",
+    "startHint": "Öppnar Didits sida och tar dig sedan tillbaka hit.",
+    "keptLabel": "Det här sparar vi:",
+    "keptBody": "resultatet (till exempel ”13 år eller äldre”), datumet och metoden. Aldrig bilden.",
+    "howEyebrow": "Så går det till",
+    "howHeading": "Tre korta steg",
+    "step1": "Didits sida öppnas.",
+    "step2": "Ta en selfie.",
+    "step3": "Kom tillbaka och se resultatet.",
+    "readOnly": "Du kan bara läsa tills kontrollen är klar.",
+    "byDidit": "Ålderskontroll av Didit",
+    "signedOut": "Logga in för att kontrollera åldern.",
+    "logIn": "Logga in",
+    "loadFailed": "Det gick inte att ladda ålderskontrollen. Försök igen om en stund.",
+    "nothingToDo": "Ingen ålderskontroll behövs nu.",
+    "birthYearInSettings": "Födelsedatumet finns i Inställningar.",
+    "openSettings": "Öppna Inställningar",
+    "confirmed": "Åldern är bekräftad: {{result}}",
+    "confirmedMeta": "{{date}} · {{method}}",
+    "photoDeleted": "Didit raderade bilden efter kontrollen.",
+    "continue": "Fortsätt",
+    "results": {
+      "18_or_over": "18 år eller äldre",
+      "13_or_over": "13 år eller äldre"
+    },
+    "methods": {
+      "facial_estimation": "Selfie",
+      "id_document": "Id-handling",
+      "manual": "Manuell kontroll"
+    },
+    "errors": {
+      "signed_out": "Du är inte längre inloggad. Logga in igen för att fortsätta.",
+      "not_needed": "Ingen ålderskontroll behövs nu.",
+      "unavailable": "Ålderskontrollen fungerar inte just nu. Försök senare.",
+      "unreachable": "Vi fick ingen kontakt med ålderskontrollen. Försök igen."
+    },
+    "return": {
+      "band": {
+        "title1": "Tillbaka från",
+        "title2": "kontrollen.",
+        "lead": "Resultatet kommer hit om några sekunder. Du kan läsa under tiden."
+      },
+      "documentTitle": "Ålderskontroll",
+      "checkingHeading": "Kontrollerar åldern",
+      "checkingBody": "Väntar på resultatet från Didit. Låt sidan vara öppen.",
+      "failedHeading": "Det gick inte att bekräfta åldern",
+      "failedBody": "Inget tydligt resultat. Försök igen.",
+      "tryAgain": "Försök igen",
+      "notFinishedHeading": "Kontrollen blev inte klar",
+      "notFinishedBody": "Didits sida stängdes eller tog för lång tid. Inget är sparat. Börja om när du är redo.",
+      "cancelledHeading": "Du avbröt kontrollen",
+      "cancelledBody": "Du lämnade Didit innan kontrollen var klar. Inget är sparat. Börja om när du är redo.",
+      "startAgain": "Börja om"
+    },
+    "notice": {
+      "heading": "Bekräfta åldern",
+      "body": "Du kan bara läsa tills åldern är bekräftad.",
+      "action": "Kontrollera åldern"
+    },
+    "fourteenDays": "Är det inte gjort inom 14 dagar efter att du gick med raderas kontot och födelsedatumet.",
+    "manual": {
+      "stillNotWorking": "Fungerar det fortfarande inte?",
+      "askLine": "Be om en manuell kontroll. En person svarar inom 5 arbetsdagar och kan be om ett åldersbevis.",
+      "ask": "Be om en manuell kontroll",
+      "askFailed": "Begäran skickades inte. Försök igen om en stund.",
+      "openTitle": "En människa kontrollerar åldern.",
+      "openBody": "Du får svar inom 5 arbetsdagar. Du kan bara läsa till dess.",
+      "refusedTitle": "Vi kunde inte bekräfta åldern manuellt.",
+      "refusedBody": "Skäl: {{reason}} Gör en ny kontroll med Didit."
+    },
+    "birthDateNotice": {
+      "heading": "Skicka ett dokument",
+      "body": "Supporten behöver det för att rätta födelsedatumet. Inget annat ändras under tiden.",
+      "action": "Skicka dokumentet"
+    }
+  },
+  "parentConsent": {
+    "withdrawnHeading": "Din förälder eller vårdnadshavare har dragit tillbaka sitt samtycke",
+    "notice": {
+      "heading": "Fråga en förälder eller vårdnadshavare",
+      "body": "En förälder eller vårdnadshavare måste säga ja innan du kan publicera, kommentera, skriva inlägg och skicka meddelanden. Det beror på din ålder och ditt land.",
+      "action": "Fråga dem",
+      "withdrawnBody": "Från och med nu kan du bara läsa. Du kan fortfarande läsa, använda biblioteket, göra anmälningar och ladda ner dina uppgifter, och berättelserna är sparade. För att publicera, kommentera, skriva inlägg och skicka meddelanden behöver en förälder eller vårdnadshavare säga ja igen.",
+      "withdrawnAction": "Det här kan du fortfarande göra",
+      "graceBody": "Reglerna där du bor kräver nu att en förälder eller vårdnadshavare säger ja. Fråga dem senast {{date}}. Du kan skriva till dess. Efter det kan du bara läsa tills de säger ja."
+    }
+  },
+  "onboarding": {
+    "documentTitle": "Fyll i profilen · {{productName}}",
+    "heading": "Fyll i profilen",
+    "intro": "Några korta steg. Allt går att ändra senare i Inställningar.",
+    "stepOf": "Steg {{step}} av {{total}}",
+    "next": "Nästa",
+    "skip": "Hoppa över",
+    "saving": "Sparar …",
+    "goToDiscover": "Gå till Läs",
+    "saveFailed": "Inte sparat. Försök igen om en stund.",
+    "loadFailed": "Det gick inte att ladda profilen. Försök igen om en stund.",
+    "name": {
+      "heading": "Namn och språk",
+      "languageLabel": "Webbplatsens språk",
+      "languageHint": "Menyer och knappar, på alla enheter. Ändra det här eller i språkmenyn.",
+      "regionLabel": "Region (valfritt)",
+      "regionNone": "Jag vill inte svara",
+      "regionHint": "Valfritt. Används bara för hyllan ”Populärt nära dig”. Spåras aldrig.",
+      "headingLanguage": "Språk"
+    },
+    "likes": {
+      "heading": "Vad gillar du?",
+      "intro": "Välj så många du vill. De fyller ”Utvalt för dig” på Läs. Ändra dem i Inställningar.",
+      "read": "Jag gillar att läsa",
+      "write": "Jag vill skriva",
+      "topics": "Ämnen",
+      "picked_one": "{{count}} vald",
+      "picked_few": "{{count}} valda",
+      "picked_other": "{{count}} valda",
+      "noTopics": "Det finns inga ämnen att välja än."
+    },
+    "safety": {
+      "heading": "Så är du trygg här",
+      "stepLine": "Steg {{step}} av {{total}} · för dig under 18 år",
+      "blockHeading": "Blockera någon",
+      "blockBody": "Tryck på Blockera på en profil eller i en chatt. Personen kan inte skicka meddelanden till dig, nämna dig eller följa dig, och får inte veta det.",
+      "reportHeading": "Anmäl vad som helst",
+      "reportBody": "På varje berättelse, kommentar, inlägg och meddelande finns Anmäl. En människa läser varje anmälan.",
+      "messagesHeading": "Vem som kan skicka meddelanden till dig",
+      "messagesUnder16": "Vuxna kan aldrig skicka meddelanden till någon under 16 år.",
+      "messagesSwitch": "Låt vuxna skicka meddelanden till mig",
+      "messagesTeenBody": "Är du 16 eller 17 år är meddelanden från vuxna avstängda tills du slår på dem i Inställningar.",
+      "guidelinesHeading": "Riktlinjerna för gemenskapen i korthet",
+      "guidelineKind": "Var snäll. Ingen mobbning, inga hot och inget hat.",
+      "guidelineOwnWork": "Publicera bara det du själv har gjort. Du ansvarar för det.",
+      "guidelinePrivate": "Håll adress, skola och telefonnummer hemliga.",
+      "guidelineRate": "Välj åldersgräns för varje berättelse: För alla, Unga vuxna eller Vuxna.",
+      "fullGuidelines": "Läs riktlinjerna"
+    },
+    "notice": {
+      "heading": "Fyll i resten av profilen",
+      "body": "Välj språk och favoritgenrer för en bättre lässida. En minut, och alla steg är valfria.",
+      "action": "Fortsätt fylla i"
+    },
+    "settings": {
+      "heading": "Vad du gillar",
+      "intro": "Regionen och valen bakom ”Valt för dig” på Läs. Bara du ser dem.",
+      "save": "Spara",
+      "saved": "Sparat."
+    },
+    "back": "Tillbaka"
+  },
+  "waitlist": {
+    "foundingMember": "Grundande medlem",
+    "interest": {
+      "write": "Skriva",
+      "read": "Läsa",
+      "both": "Både och"
+    },
+    "holding": {
+      "documentTitle": "Du står på listan · {{productName}}",
+      "heading": "Du står på listan",
+      "joined": "Du gick med {{date}}",
+      "next": "Vi öppnar några platser i taget, skribenter först, och mejlar när det är din tur. Fyll i profilen under tiden, i tre valfria steg.",
+      "nextClosed": "Vi har inte öppnat i {{country}} än. Vi mejlar när det är klart. Fyll i profilen under tiden, i tre valfria steg.",
+      "nextClosedUnknown": "Vi har inte öppnat i det här landet än. Vi mejlar när det är klart. Fyll i profilen under tiden, i tre valfria steg.",
+      "interestLabel": "Vad vill du göra här?",
+      "saved": "Sparat.",
+      "saveFailed": "Det gick inte att spara. Försök igen.",
+      "settingsLink": "Inställningar: mejl, nyheter och konto",
+      "logOut": "Logga ut",
+      "logOutFailed": "Det gick inte att logga ut. Försök igen.",
+      "identityNote": "Vi kan be dig bekräfta vem du är senare."
+    },
+    "steps": {
+      "label": "Steg för att göra profilen klar",
+      "interest": "Vad du vill göra här",
+      "avatar": "Din avatar",
+      "likes": "Vad du gillar",
+      "done": "Klart",
+      "finished": "Profilen är klar. Ändra ett steg här eller i Inställningar.",
+      "summary": {
+        "avatarSaved": "Avataren är sparad",
+        "initials": "Initialerna visas så länge",
+        "likes": "Valen kan ändras när som helst"
+      }
+    }
+  },
+  "finishAccountNotice": {
+    "heading": "Gör klart kontot för att skriva",
+    "body": "Du kan läsa nu. Gör klart kontot för att skriva inlägg, kommentera, gilla, följa och skicka meddelanden.",
+    "action": "Gör klart kontot"
+  }
+}

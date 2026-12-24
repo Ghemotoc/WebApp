@@ -1,0 +1,21 @@
+{
+  "storyCount_one": "{{count}} berättelse",
+  "storyCount_few": "{{count}} berättelser",
+  "storyCount_other": "{{count}} berättelser",
+  "followerCount_one": "{{count}} följare",
+  "followerCount_few": "{{count}} följare",
+  "followerCount_other": "{{count}} följare",
+  "stories": "Berättelser",
+  "backToEditing": "Ändra",
+  "accountAndData": "E-post, lösenord och uppgifter",
+  "onWebsite": "På {{siteDomain}}",
+  "opensInBrowser": "Öppnas i webbläsaren",
+  "contactDetailsHint": "Innan en presentation, en kommentar, ett inlägg eller ett meddelande skickas letar appen efter telefonnummer, e-post, gatuadress och skolnamn, och frågar först. Inget sparas eller skickas.",
+  "contactDetailsHintUnder18": "Alltid på under 18 år. Letar efter kontaktuppgifter innan ett inlägg skickas.",
+  "askParentOnWebsite": "En förälder eller vårdnadshavare måste också säga ja. Fråga dem i Inställningar på {{siteDomain}}.",
+  "contactDetailsQuestion": "Det ser ut som kontaktuppgifter. Spara ändå?",
+  "saveAnyway": "Spara ändå",
+  "notEverythingSaved": "Allt sparades inte. Kontrollera fälten nedan.",
+  "longDate": "{{day}} {{month}} {{year}}",
+  "codeOnItsWay": "En kod med 6 siffror är skickad till kontots e-post. Den gäller i en timme."
+}

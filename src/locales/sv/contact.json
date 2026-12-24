@@ -1,0 +1,51 @@
+{
+  "pageName": "Kontakta oss",
+  "titleLine1": "Skriv",
+  "titleLine2": "till oss.",
+  "lead": "Frågor om ett konto eller uppgifter? En människa läser varje meddelande och svarar via mejl.",
+  "notes": {
+    "reportTitle": "Vill du anmäla något?",
+    "reportText": "Använd Anmäl bredvid det. Då går det direkt till moderatorerna.",
+    "timeTitle": "Inom en månad",
+    "timeText": "Oftast mycket snabbare."
+  },
+  "form": {
+    "heading": "Skicka ett meddelande",
+    "topic": "Vad gäller det?",
+    "topics": {
+      "question": "En fråga",
+      "account": "Ett problem med ett konto",
+      "data_request": "Personuppgifter (se, rätta, ladda ner eller radera)",
+      "other": "Något annat"
+    },
+    "message": "Meddelande",
+    "messageHint": "Högst {{max}} tecken.",
+    "messageMissing": "Skriv meddelandet först.",
+    "messageTooLong": "För långt. Skriv högst 4 000 tecken.",
+    "email": "E-post",
+    "emailHint": "Svaret och en referens skickas till den här adressen.",
+    "emailInvalid": "Kontrollera e-postadressen.",
+    "signedInAs": "Svaret skickas till {{email}}. Användarnamn och användar-id följer med meddelandet, men aldrig födelsedatum och ålderskontroll.",
+    "website": "Lämna fältet tomt",
+    "send": "Skicka meddelande",
+    "sending": "Skickar …"
+  },
+  "sent": {
+    "heading": "Meddelandet är skickat",
+    "body": "Ett kvitto med referensen {{reference}} är på väg. Spara den om du vill höra av dig igen.",
+    "bodyWithoutReceipt": "Meddelandet har kommit fram, men inget kvitto skickades. Spara referensen {{reference}} om du vill höra av dig igen.",
+    "again": "Skicka ett till meddelande"
+  },
+  "failures": {
+    "invalid": "Meddelandet gick inte igenom. Kontrollera fälten och försök igen.",
+    "limited": "För många meddelanden på kort tid. Försök igen om en timme eller mejla {{supportEmail}}.",
+    "unsent": "Det gick inte att skicka. Försök igen om några minuter eller mejla {{supportEmail}}.",
+    "unreachable": "Vi fick ingen kontakt med servern. Försök igen."
+  },
+  "otherWays": {
+    "heading": "Andra sätt",
+    "report": "Anmäl något, inget konto behövs",
+    "help": "Hjälp: svar på vanliga frågor",
+    "bug": "Rapportera ett fel: berätta vad som inte fungerar"
+  }
+}

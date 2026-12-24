@@ -28,6 +28,7 @@ import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import type { ChapterUnit } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
+import { headingInSentence } from '@/lib/wordInSentence';
 
 import type { ChapterLayout, ChapterStatus } from '../api/chapters';
 import type { MyStory } from '../api/stories';
@@ -123,13 +124,13 @@ function ChapterSettingsBox(props: EditorSettingsColumnProps) {
 
 /** The sky box: the followers waiting for this chapter (kit .edwait). */
 function ReadersWaitingBox(props: EditorSettingsColumnProps) {
-  const { t } = useEditorTranslation();
+  const { t, i18n } = useEditorTranslation();
   const count = props.followersToTell;
   // Only before the chapter is out, and only when someone is waiting.
   if (props.chapterStatus === 'published' || count === null || count === 0) return null;
   // "chapter 4" inside the sentence: the heading's first letter in lower case.
   const heading = props.chapterHeading;
-  const chapter = heading.charAt(0).toLocaleLowerCase() + heading.slice(1);
+  const chapter = headingInSentence(heading, i18n.language);
   return (
     <section
       aria-labelledby="editor-waiting-heading"

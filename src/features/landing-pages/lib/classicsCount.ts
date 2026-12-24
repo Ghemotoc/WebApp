@@ -14,21 +14,32 @@
 export const classicsCountToken = '{{classicsCount}}';
 
 /** What the token says while the number is unknown or zero, by language. */
-const wordsWithoutANumber: Record<string, string> = { en: 'thousands of', ro: 'mii de' };
+const wordsWithoutANumber: Record<string, string> = {
+  en: 'thousands of',
+  ro: 'mii de',
+  sv: 'tusentals',
+  nb: 'tusenvis av',
+  da: 'tusindvis af',
+  de: 'Tausende',
+  fr: 'des milliers de',
+  es: 'miles de',
+  it: 'migliaia di',
+  pt: 'milhares de',
+};
 
 /**
  * The number as the language writes it before a noun. Romanian puts "de" after a number whose
  * last two digits are 00 or 20 to 99, once it is 20 or more ("4.475 de clasici", "19 clasici").
  *
  * @param count - how many classics
- * @param language - the copy's language ("en", "ro")
+ * @param language - the copy's language ("en", "ro", "sv")
  * @returns the words that replace the token
  */
 export function classicsCountWords(count: number | null, language: string): string {
   // Step 1: no number yet: say "thousands of" rather than "0" or a raw token.
   if (count === null || count <= 0) return wordsWithoutANumber[language] ?? 'thousands of';
   // Step 2: the number with the language's thousands separator.
-  const number = new Intl.NumberFormat(language === 'ro' ? 'ro-RO' : 'en-GB').format(count);
+  const number = new Intl.NumberFormat(language === 'en' ? 'en-GB' : language).format(count);
   if (language !== 'ro') return number;
   // Step 3: the Romanian "de" (grammar rule for numbers before a noun).
   const lastTwo = count % 100;

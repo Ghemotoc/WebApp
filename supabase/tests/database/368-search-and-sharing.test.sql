@@ -37,8 +37,8 @@ select ok(exists (select 1 from seen where page_kind = 'landing_page' and addres
   'an admin sees a live landing page, in Romanian, with no market');
 select ok(not exists (select 1 from seen where address in ('/c/search-draft-test', '/c/search-archived-test')),
   'a landing page that is only a draft, or archived, is not listed');
-select ok((select count(*) from seen where page_kind = 'home_page') = 2,
-  'one home page for each live market and language');
+select ok((select count(*) from seen where page_kind = 'home_page' and language_code in ('en', 'ro')) = 2,
+  'one home page for each open language');
 
 -- 2. The owner (allowed) too.
 reset role;

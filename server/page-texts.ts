@@ -24,6 +24,14 @@
  * list-page-data.ts, help-home-head.ts, legal-head.ts). What it calls:
  * src/lib/otherLanguageTexts.ts, which the word files shared with the screens read too.
  */
+import { website as swedishWebsite } from '../src/locales/sv/common.json';
+import swedishContact from '../src/locales/sv/contact.json';
+import swedishDiscovery from '../src/locales/sv/discovery.json';
+import swedishForums from '../src/locales/sv/forums.json';
+import { storyPage as swedishStoryPage } from '../src/locales/sv/reading.json';
+import swedishSearchPages from '../src/locales/sv/searchPages.json';
+import swedishSeo from '../src/locales/sv/seo.json';
+import { categories as swedishCategories } from '../src/locales/sv/writing.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -55,7 +63,19 @@ export interface PageTexts extends LanguageTexts {
 type OtherLanguage = Exclude<InterfaceLanguage, 'en' | 'ro'>;
 
 /** Every language besides English and Romanian that has its words. */
-export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {};
+export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
+  // Swedish (S1-E18-05).
+  sv: {
+    discovery: swedishDiscovery,
+    forums: swedishForums,
+    contact: swedishContact,
+    searchPages: swedishSearchPages,
+    seo: swedishSeo,
+    common: { website: swedishWebsite },
+    reading: { storyPage: swedishStoryPage },
+    writing: { categories: swedishCategories },
+  },
+};
 
 // The words are remembered once, when the server starts, for every page after it.
 for (const [language, texts] of Object.entries(pageTextsByLanguage)) {

@@ -1,0 +1,56 @@
+{
+  "heading": "Inloggningssätt",
+  "intro": "Logga in med något av de här sätten. Vart och ett ersätter lösenordet. Behåll minst ett.",
+  "ageLine": "Ålderskontrollen gäller ändå. Inloggningstjänsterna lämnar inte ut ålder.",
+  "listLabel": "Inloggningssätt",
+  "loadFailed": "Det gick inte att ladda inloggningssätten. Försök igen.",
+  "connected": "Anslutet",
+  "notConnected": "Inte anslutet",
+  "connect": "Anslut",
+  "connectNamed": "Anslut {{what}}",
+  "disconnect": "Koppla bort",
+  "disconnectNamed": "Koppla bort {{what}}",
+  "lastWay": "Anslut ett annat sätt innan du tar bort det sista.",
+  "count_one": "Du har {{count}} inloggningssätt.",
+  "count_few": "Du har {{count}} inloggningssätt.",
+  "count_other": "Du har {{count}} inloggningssätt.",
+  "email": {
+    "name": "E-post och lösenord",
+    "detailOn": "E-post och lösenord. Byt lösenordet med ”Har du glömt lösenordet?” på inloggningssidan.",
+    "detailOff": "Inget lösenord. Välj ett för att också kunna logga in med e-post.",
+    "setPassword": "Välj ett lösenord"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Använd ett Google-konto"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Använd ett Apple-konto"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Använd ett Outlook- eller Microsoft-konto"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Använd ett Discord-konto"
+  },
+  "passkey": {
+    "name": "Lösennyckel",
+    "anotherName": "En till lösennyckel",
+    "detail": "Fingeravtryck, ansikte eller enhetens pinkod",
+    "addedOn": "Tillagd {{date}}",
+    "named": "lösennyckel, {{detail}}",
+    "add": "Lägg till en lösennyckel",
+    "addAnother": "Lägg till en till lösennyckel"
+  },
+  "notes": {
+    "lastWay": "Anslut ett annat sätt innan du tar bort det sista.",
+    "actionFailed": "Det fungerade inte. Försök igen.",
+    "passkeyAdded": "Lösennyckeln är tillagd. Nästa gång väljer du ”Använd en lösennyckel”.",
+    "passkeyCancelled": "Ingen lösennyckel lades till.",
+    "passwordLinkSent": "Länken för lösenordet är skickad med e-post.",
+    "tooManyAttempts": "För många försök. Vänta några minuter."
+  }
+}

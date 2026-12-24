@@ -4,7 +4,7 @@
  * Who runs it: `npm run apps:texts` writes the files; `npm run apps:texts:check` (CI, job
  * "checks") fails when the committed files no longer match the locale files, so the apps never
  * drift from the website's words (CLAUDE.md, section Apps: one source of truth).
- * What it reads: src/locales/<language>/<file>.json.
+ * What it reads: src/locales/<language>/<file>.json, for the languages in appLanguages.
  * What it writes: one Compose Multiplatform strings file per locale file, in
  * apps/kotlin/shared/ui/src/commonMain/composeResources/values[-<language>]/text_<file>.xml,
  * and the iPhone shell's string catalog (iosApp/iosApp/Localizable.xcstrings) for the few texts
@@ -30,6 +30,12 @@ export const composeResourcesFolder = 'apps/kotlin/shared/ui/src/commonMain/comp
 
 /** The language whose texts are the app default (`values/`). */
 export const defaultLanguage = 'ro';
+
+/**
+ * The languages the apps have. A new website language joins here with the app story S1-E18-15, not on
+ * its own: a phone picks its language by itself, so its texts would show before the language opens.
+ */
+export const appLanguages: readonly string[] = ['en', 'ro'];
 
 /**
  * Website-only locale files: emails, search-engine text, the website's design-system page,
@@ -381,8 +387,7 @@ function textsOfFile(
  */
 export function buildAppTextFiles(root: string): Map<string, string> {
   const files = new Map<string, string>();
-  const languages = readdirSync(join(root, localesFolder)).filter((entry) => !entry.includes('.'));
-  for (const language of languages) {
+  for (const language of appLanguages) {
     const folderName = language === defaultLanguage ? 'values' : `values-${language}`;
     const fileNames = readdirSync(join(root, localesFolder, language))
       .filter((entry) => entry.endsWith('.json'))
@@ -398,7 +403,7 @@ export function buildAppTextFiles(root: string): Map<string, string> {
       );
     }
   }
-  files.set(iosStringCatalog, iosStringCatalogFile(root, languages));
+  files.set(iosStringCatalog, iosStringCatalogFile(root, appLanguages));
   return files;
 }
 
@@ -430,10 +435,10 @@ export function lookUpText(root: string, language: string, key: string): string 
  * Romanian is the source language, so iOS falls back to it, like the Compose texts.
  *
  * @param root the repository root.
- * @param languages the language folders in src/locales.
+ * @param languages the languages the apps have.
  * @returns the catalog's contents.
  */
-export function iosStringCatalogFile(root: string, languages: string[]): string {
+export function iosStringCatalogFile(root: string, languages: readonly string[]): string {
   const strings: Record<string, unknown> = {};
   for (const key of iosShellKeys) {
     const localizations: Record<string, unknown> = {};

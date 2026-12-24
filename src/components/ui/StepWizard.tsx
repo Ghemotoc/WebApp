@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { cn } from '@/lib/utils';
+import { headingInSentence } from '@/lib/wordInSentence';
 
 import { Button } from './Button';
 
@@ -74,17 +75,6 @@ function StepNumber({ number, state }: { number: number; state: 'open' | 'done' 
   );
 }
 
-/**
- * The next step's title as "Next: cover" says it: its first letter small, because it follows a
- * colon in the middle of a sentence (board D02).
- *
- * @param title - the next step's title ("Cover")
- * @returns the title with a small first letter ("cover")
- */
-function inSentence(title: string): string {
-  return title.charAt(0).toLocaleLowerCase() + title.slice(1);
-}
-
 /** "Back" on the left of an open step's row, or an empty space on the first step. */
 function BackButton({ isShown, onBack }: { isShown: boolean; onBack: () => void }) {
   const { t } = useTranslation('common');
@@ -113,7 +103,7 @@ function StepActions({
   onSkip: () => void;
   onBack: () => void;
 }) {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-2">
       <BackButton isShown={hasBack} onBack={onBack} />
@@ -128,7 +118,7 @@ function StepActions({
           className="h-auto min-h-11 py-2 text-left whitespace-normal"
           onClick={onNext}
         >
-          {t('wizard.next', { step: inSentence(nextTitle) })}
+          {t('wizard.next', { step: headingInSentence(nextTitle, i18n.language) })}
         </Button>
       </div>
     </div>

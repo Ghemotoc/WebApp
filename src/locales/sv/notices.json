@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Anmäl olagligt innehåll · {{productName}}",
+  "title": "Anmäl det.",
+  "lead": "Alla kan använda formuläret, med eller utan konto. Skriv var innehållet finns och varför det bryter mot lagen.",
+  "contactPoint": "Är någon i fara just nu? Ring de här numren först. Formuläret är också kontaktpunkt för myndigheter, även för avlägsnandeordrar enligt förordning (EU) 2021/784, på engelska och rumänska.",
+  "form": {
+    "heading": "Anmäl olagligt innehåll",
+    "kind": "Vad är det för slags innehåll?",
+    "required": "obligatoriskt",
+    "optional": "valfritt",
+    "removalOrder": "Avlägsnandeorder från en myndighet",
+    "contentUrl": "Exakt länk till innehållet",
+    "contentUrlHint": "Kopiera den från webbläsarens adressfält.",
+    "explanation": "Varför tror du att det är olagligt?",
+    "explanationHint": "Förklara med egna ord. Om det kopierar ditt verk, skriv vad verket heter och var det först publicerades.",
+    "name": "Namn",
+    "email": "E-post",
+    "contactHint": "Hit skickar vi ett kvitto och sedan vårt beslut.",
+    "contactOptionalHint": "Namn och e-post är valfria för den här typen av anmälan. Utan e-post kan vi inte skicka något kvitto eller beslut.",
+    "goodFaith": "Jag är i god tro övertygad om att uppgifterna i anmälan är korrekta och fullständiga.",
+    "website": "Lämna fältet tomt",
+    "send": "Skicka anmälan",
+    "sending": "Skickar …",
+    "aPersonReads": "En människa läser varje anmälan: först kommer ett kvitto, sedan beslutet och hur du ber om en ny granskning.",
+    "problems": {
+      "kind_missing": "Välj typ av innehåll.",
+      "url_missing": "Klistra in den exakta länken till innehållet.",
+      "explanation_missing": "Skriv varför du tror att det är olagligt.",
+      "explanation_too_long": "Skriv högst {{max}} tecken.",
+      "name_missing": "Skriv ett namn.",
+      "email_invalid": "Skriv en e-postadress som vi kan svara till, till exempel namn@example.com.",
+      "good_faith_missing": "Kryssa i intyget om god tro för att skicka.",
+      "authority_missing": "Skriv vilken myndighet som skickar ordern."
+    },
+    "kindPlaceholder": "Välj"
+  },
+  "order": {
+    "heading": "Avlägsnandeorder",
+    "intro": "För behöriga myndigheter som skickar en avlägsnandeorder enligt förordning (EU) 2021/784. Den når den som har jour direkt; vi agerar inom en timme från mottagandet.",
+    "authority": "Utfärdande myndighet",
+    "orderReference": "Orderns referens",
+    "orderText": "Ordern, eller en sammanfattning av den",
+    "orderTextHint": "Klistra in orderns text, eller sammanfatta den och skriv var den finns att läsa.",
+    "email": "E-post för mottagningsbekräftelsen",
+    "emailHint": "Vi bekräftar genast mottagandet, med tidpunkt.",
+    "send": "Skicka avlägsnandeorder"
+  },
+  "failures": {
+    "invalid": "Något stämmer inte. Kontrollera fälten och försök igen.",
+    "unavailable": "Det gick inte att spara anmälan. Försök igen om en minut, eller mejla {{supportEmail}}.",
+    "unreachable": "Det gick inte att nå servern. Försök igen."
+  },
+  "received": {
+    "heading": "Anmälan är mottagen",
+    "body": "Referens {{reference}}, mottagen {{time}}.",
+    "emailed": "Kvittot är skickat till {{email}}. En människa läser anmälan och mejlar vårt beslut.",
+    "noEmail": "En människa läser anmälan. Du angav ingen e-post, så vi kan inte svara dig.",
+    "unsent": "Anmälan är sparad, men kvittot gick inte att skicka. Spara referensen ovan. Vill du lägga till något, mejla {{supportEmail}}.",
+    "orderBody": "Referens {{reference}}. Mottaget: {{time}}. Den som har jour är larmad.",
+    "again": "Skicka en till anmälan",
+    "home": "Tillbaka till {{productName}}"
+  },
+  "details": {
+    "body": "Vi använder namnet och e-postadressen bara för att hantera anmälan, sparar dem i 3 år efter att den har avslutats och raderar dem sedan.",
+    "privacy": "Läs integritetspolicyn"
+  }
+}

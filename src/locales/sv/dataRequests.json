@@ -1,0 +1,79 @@
+{
+  "mine": {
+    "heading": "Begäranden om uppgifter",
+    "intro": "När någon ber om att få se, flytta, rätta eller radera uppgifter, och när vi svarar.",
+    "loadFailed": "Det gick inte att ladda begäranden om uppgifter. Försök igen senare.",
+    "title": "{{reference}}: {{type}}",
+    "received": "Mottagen {{date}}",
+    "deadline": "Vi svarar senast {{date}}",
+    "extended": "Vi behöver mer tid: {{reason}}",
+    "answered": "Besvarad",
+    "types": {
+      "copy": "en kopia av uppgifterna",
+      "move": "flytt av uppgifterna",
+      "correct": "rättelse av uppgifterna",
+      "delete": "radering av uppgifterna",
+      "other": "något annat om uppgifterna"
+    },
+    "channels": {
+      "in_app": "i appen",
+      "email": "via mejl",
+      "post": "via brev"
+    },
+    "question": "Den här begäran kom till oss {{channel}}, inte från ditt konto. Var det du?",
+    "yes": "Ja, det var jag",
+    "no": "Nej, det var inte jag",
+    "yesLabel": "Ja, begäran {{reference}} var från mig",
+    "noLabel": "Nej, begäran {{reference}} var inte från mig",
+    "confirmed": "Du har bekräftat att det var du.",
+    "denied": "Du har svarat att det inte var du. Vi gör inget med begäran, och vi undersöker saken.",
+    "answerFailed": "Det gick inte att spara svaret. Försök igen.",
+    "notWaiting": "Väntar inte längre på svar här.",
+    "copyReady": "Kopian är klar. Ladda ner den senast {{date}}, sedan raderas den.",
+    "download": "Ladda ner",
+    "downloadLabel": "Ladda ner {{name}}",
+    "fileLine": "{{name}}, {{size}}"
+  },
+  "parent": {
+    "band": {
+      "title1": "Har ni bett",
+      "title2": "om det här?",
+      "lead": "Innan {{productName}} lämnar ut eller ändrar uppgifter om en ung medlem svarar en förälder eller vårdnadshavare en gång.",
+      "checkLead": "Någon har begärt {{what}} för kontot @{{handle}}. Ett svar talar om för {{productName}} om vi ska gå vidare."
+    },
+    "documentTitle": "Begäran om ditt barns uppgifter",
+    "loading": "Laddar …",
+    "loadFailed": "Det gick inte att ladda sidan. Försök igen.",
+    "goneHeading": "Länken fungerar inte längre",
+    "goneBody": "Ett nyare mejl kan ha ersatt den, eller så är begäran avslutad. Behöver du hjälp? Kontakta oss.",
+    "checkHeading": "Bad du om uppgifterna för @{{handle}}?",
+    "checkIntro": "Den {{date}} fick vi begäran {{reference}} om {{what}} för kontot @{{handle}}. Du har godkänt kontot som förälder eller vårdnadshavare, så vi frågar dig innan vi gör något.",
+    "what": {
+      "copy": "en kopia av uppgifterna",
+      "move": "en kopia av uppgifterna för att flytta dem",
+      "correct": "en rättelse av uppgifterna",
+      "delete": "en radering av uppgifterna",
+      "other": "något om uppgifterna"
+    },
+    "yes": "Ja, vi bad om det",
+    "no": "Nej, ingen i familjen bad om det",
+    "answerFailed": "Svaret sparades inte. Försök igen.",
+    "confirmedHeading": "Tack",
+    "confirmedBody": "Du har bekräftat begäran {{reference}}. När det är klart mejlar vi till samma adress som nu, aldrig till någon annan.",
+    "deniedHeading": "Tack för att du berättade",
+    "deniedBody": "Du har svarat att ingen i familjen gjorde begäran {{reference}}, så vi skickar ingenting. Tror du att någon är ute efter ditt barns uppgifter? Kontakta oss.",
+    "copyHeading": "Kopian av uppgifterna för @{{handle}}",
+    "copyIntro": "Det här är kopian för begäran {{reference}}: allt som @{{handle}} har lagt in här som en maskinläsbar fil (data.json), varje berättelse som Word-fil och PDF och biblioteket som kalkylblad.",
+    "copyOnce": "Länken fungerar en gång: när du har tryckt på Öppna filerna har du en timme på dig att ladda ner. Använd en enhet du litar på.",
+    "openButton": "Öppna filerna",
+    "openFailed": "Det gick inte att öppna filerna. Försök igen.",
+    "openUntil": "Du kan ladda ner filerna till {{time}}.",
+    "fileLine": "{{name}}, {{size}}",
+    "download": "Ladda ner",
+    "downloadLabel": "Ladda ner {{name}}",
+    "used": "Länken är redan använd. Behöver du fortfarande filerna? Kontakta oss för en ny länk.",
+    "expired": "Filerna är borta: de finns kvar i sju dagar. Behöver du dem fortfarande? Kontakta oss.",
+    "questions": "Frågor?",
+    "contactUs": "Kontakta oss"
+  }
+}

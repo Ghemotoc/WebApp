@@ -1,0 +1,178 @@
+{
+  "builder": {
+    "heading": "Profilbild",
+    "intro": "Skapa en tecknad profilbild: välj en flik och tryck sedan på en bild eller färg. Inget laddas upp. Initialerna visas tills du sparar.",
+    "previewAlt": "Förhandsvisning av profilbilden du skapar",
+    "showingInitials": "Andra ser initialerna.",
+    "showingAvatar": "Andra ser den sparade profilbilden.",
+    "surprise": "Överraska mig",
+    "undo": "Ångra",
+    "save": "Spara profilbilden",
+    "useInitials": "Använd initialer i stället",
+    "outcomes": {
+      "saved": "Sparat. Profilbilden visas nu på profilen och i meddelanden.",
+      "initials": "Klart. Initialerna visas igen."
+    },
+    "failures": {
+      "not_allowed": "Det här kontot kan inte ändra sin profil just nu.",
+      "invalid": "Det gick inte att spara profilbilden. Prova ett annat val.",
+      "unreachable": "Vi fick ingen kontakt med servern. Försök igen."
+    },
+    "tabsLabel": "Profilbildens delar",
+    "tabs": {
+      "face": "Ansikte",
+      "hair": "Hår",
+      "extras": "Glasögon och örhängen"
+    },
+    "choice": "{{part}}: {{choice}}",
+    "credit": "Profilbildernas teckningar: ”Avatar Illustration System” av Micah Lanier, CC BY 4.0, ritade med DiceBear.",
+    "creditLink": "Om licensen",
+    "unsaved": "Ändrad, inte sparad än."
+  },
+  "parts": {
+    "hair": "Frisyr",
+    "eyebrows": "Ögonbryn",
+    "eyes": "Ögon",
+    "mouth": "Mun",
+    "nose": "Näsa",
+    "facialHair": "Skägg",
+    "glasses": "Glasögon",
+    "earrings": "Örhängen",
+    "shirt": "Tröja",
+    "skin": "Hudton",
+    "hairColour": "Hårfärg",
+    "extrasColour": "Färg på glasögon och örhängen",
+    "shirtColour": "Färg på tröjan",
+    "background": "Bakgrundsfärg"
+  },
+  "hair": {
+    "dannyPhantom": "Snedkammat",
+    "fonze": "Uppkammad lugg",
+    "full": "Långt och tjockt",
+    "pixie": "Page",
+    "mrT": "Tuppkam",
+    "dougFunny": "Några lockar",
+    "mrClean": "Rakat",
+    "turban": "Huvudduk"
+  },
+  "eyebrows": {
+    "up": "Höjda",
+    "down": "Avslappnade",
+    "eyelashesUp": "Höjda, med ögonfransar",
+    "eyelashesDown": "Avslappnade, med ögonfransar"
+  },
+  "eyes": {
+    "eyes": "Öppna",
+    "round": "Runda",
+    "smiling": "Leende",
+    "eyesShadow": "Öppna, med ögonskugga",
+    "smilingShadow": "Leende, med ögonskugga"
+  },
+  "mouth": {
+    "smile": "Leende",
+    "laughing": "Skrattande",
+    "smirk": "Snett leende",
+    "surprised": "Förvånad",
+    "nervous": "Nervös",
+    "pucker": "Plutande",
+    "sad": "Ledsen",
+    "frown": "Sur"
+  },
+  "nose": {
+    "curve": "Böjd",
+    "pointed": "Spetsig",
+    "tound": "Rund"
+  },
+  "facialHair": {
+    "none": "Inget",
+    "scruff": "Skäggstubb",
+    "beard": "Skägg"
+  },
+  "glasses": {
+    "none": "Inga",
+    "round": "Runda",
+    "square": "Fyrkantiga"
+  },
+  "earrings": {
+    "none": "Inga",
+    "stud": "Små",
+    "hoop": "Ringar"
+  },
+  "shirt": {
+    "crew": "Rund halsringning",
+    "collared": "Krage",
+    "open": "Öppen halsringning"
+  },
+  "skin": {
+    "ffdbb4": "Ton 1 (ljusast)",
+    "edb98a": "Ton 2",
+    "e0a370": "Ton 3",
+    "d08b5b": "Ton 4",
+    "b8743f": "Ton 5",
+    "ae5d29": "Ton 6",
+    "8a4b2a": "Ton 7",
+    "694d3d": "Ton 8",
+    "4b3328": "Ton 9 (mörkast)"
+  },
+  "hairColour": {
+    "724133": "Brunt",
+    "2c1b18": "Svart",
+    "4a312c": "Mörkbrunt",
+    "a55728": "Kastanjebrunt",
+    "b58143": "Ljusbrunt",
+    "d6b370": "Blont",
+    "ecdcbf": "Platinablont",
+    "e8e1e1": "Vitt",
+    "c93305": "Rött",
+    "f59797": "Rosa",
+    "5b7fd6": "Blått",
+    "8e5bb8": "Lila"
+  },
+  "extrasColour": {
+    "2c1b18": "Svart",
+    "815e18": "Brons",
+    "e6c24c": "Guld",
+    "c0c0c0": "Silver",
+    "8e5bb8": "Lila",
+    "5b7fd6": "Blå",
+    "e78276": "Korall"
+  },
+  "shirtColour": {
+    "e78276": "Korall",
+    "ffcf77": "Aprikos",
+    "fdea6b": "Gul",
+    "78e185": "Grön",
+    "9ddadb": "Turkos",
+    "8fa7df": "Blå",
+    "e279c7": "Rosa",
+    "481c5f": "Plommon",
+    "3b3b3b": "Kolgrå",
+    "f4f0ec": "Gräddvit"
+  },
+  "background": {
+    "f1eaf4": "Plommon",
+    "e8f1ec": "Salvia",
+    "fbf3da": "Guld",
+    "e6eef6": "Himmel",
+    "f6e9eb": "Puder",
+    "f4f0ec": "Neutral"
+  },
+  "initials": {
+    "heading": "Initialernas färg",
+    "intro": "Cirkeln bakom initialerna visas på profilen, i kommentarer, inlägg och meddelanden tills en profilbild är sparad.",
+    "preview": "Andra ser de här initialerna.",
+    "choicesLabel": "Cirkelns färg",
+    "save": "Spara färgen",
+    "buildAvatar": "Skapa en profilbild i stället",
+    "saved": "Sparat. Cirkeln visas i den här färgen överallt.",
+    "colours": {
+      "plum": "Plommon",
+      "violet": "Violett",
+      "gold": "Guld",
+      "lilac": "Lila",
+      "blush": "Puder",
+      "sky": "Himmel",
+      "sage": "Salvia"
+    }
+  }
+}

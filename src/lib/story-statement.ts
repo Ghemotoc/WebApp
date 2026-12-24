@@ -26,6 +26,8 @@
  * Nothing here imports with "@" paths: server code loads this file too.
  */
 
+import { wordsInSentence } from './wordInSentence';
+
 /** What kind of writing a story is, from its category. */
 export type StoryType = 'story' | 'poem' | 'essay' | 'play';
 
@@ -170,7 +172,7 @@ export function statementSentence(
 ): StatementPiece[] {
   // Step 1: the type and, when the story has one, the genre in lower case ("mystery").
   const type = storyTypeOf(facts.categorySlug);
-  const genre = facts.genre === null ? null : facts.genre.toLocaleLowerCase(facts.languageCode);
+  const genre = facts.genre === null ? null : wordsInSentence(facts.genre, facts.languageCode);
   const template = genre === null ? words[type] : words[`${type}Genre`];
   // Step 2: the English article agrees with the word after it ("an essay", "a mystery story");
   // languages without one leave {{article}} out of their sentences.

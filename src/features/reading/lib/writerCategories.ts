@@ -9,6 +9,7 @@
 import type { TFunction } from 'i18next';
 
 import type { ProfileStory } from '@/features/people/api/writerProfile';
+import { wordsInSentence } from '@/lib/wordInSentence';
 
 /**
  * The two categories the writer uses most, most used first.
@@ -37,7 +38,7 @@ export function topCategories(stories: ProfileStory[]): string[] {
  */
 export function writesLine(stories: ProfileStory[], t: TFunction<'reading'>, language: string) {
   const names = topCategories(stories).map((slug) =>
-    t(`categories.${slug}`, { ns: 'writing', defaultValue: slug }).toLocaleLowerCase(language),
+    wordsInSentence(t(`categories.${slug}`, { ns: 'writing', defaultValue: slug }), language),
   );
   if (names.length === 0) return null;
   if (names.length === 1) return t('storyPage.writesOne', { first: names[0] });

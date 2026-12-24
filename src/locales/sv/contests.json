@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Tävlingar",
+    "intro": "Skicka in berättelsen till en tävling som är öppen för bidrag nu. Du behåller alla rättigheter till den.",
+    "closesOn": "Sista dag för bidrag: {{date}}.",
+    "wordLimit": "Ordgräns: {{limit}}.",
+    "about": "Om {{name}}",
+    "enter": "Delta i {{name}}",
+    "entered": "Berättelsen är med i tävlingen.",
+    "withdraw": "Dra tillbaka från {{name}}",
+    "disqualified": "”{{title}}” har diskvalificerats (beslut {{reference}}). Läs varför och överklaga inom sex månader.",
+    "readDecision": "Läs beslutet och överklaga",
+    "otherStory": "Du deltar med ”{{title}}”. En berättelse per skribent.",
+    "cantEnter": "Berättelsen kan inte delta än:",
+    "problems": {
+      "not_active": "Det här kontot kan inte delta i tävlingar än.",
+      "not_readable": "Läsarna kan inte öppna den än. Publicera ett kapitel först.",
+      "class_only": "Den delas bara med klassen.",
+      "fan_fiction": "Märkt som fanfiction. Tävlingar tar bara emot egna berättelser.",
+      "language": "Språket godtas inte här.",
+      "rating": "Öppen för skribenter under 16 år, så bara berättelser med åldersgränsen För alla.",
+      "word_limit": "De publicerade kapitlen är längre än ordgränsen."
+    },
+    "entrySaved": "Berättelsen är med. Lycka till!",
+    "withdrawn": "Bidraget är tillbakadraget. Du kan delta igen tills tävlingen stänger för bidrag.",
+    "failures": {
+      "already_entered": "Du har redan en berättelse här. Dra tillbaka den för att delta med en annan.",
+      "closed": "Tävlingen är stängd för bidrag, så bidraget kan inte ändras.",
+      "no_contest": "Tävlingen tar inte längre emot bidraget.",
+      "no_story": "Berättelsen hittades inte.",
+      "no_entry": "Inget bidrag i den här tävlingen.",
+      "not_active": "Det här kontot kan inte delta i tävlingar än.",
+      "not_readable": "Läsarna kan inte öppna berättelsen än. Publicera ett kapitel först.",
+      "class_only": "Delas bara med klassen.",
+      "fan_fiction": "Märkt som fanfiction. Tävlingar tar bara emot egna berättelser.",
+      "language": "Berättelser på det här språket godtas inte här.",
+      "rating": "Bara berättelser med åldersgränsen För alla.",
+      "word_limit": "Längre än ordgränsen.",
+      "failed": "Det fungerade inte. Försök igen."
+    }
+  }
+}

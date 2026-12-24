@@ -37063,7 +37063,8 @@ CREATE OR REPLACE FUNCTION "public"."forum_name_in"("target_forum_id" "uuid", "w
   from public.forum_names
   where forum_names.forum_id = target_forum_id
   order by (forum_names.language_code = wanted_language) desc,
-    (forum_names.language_code = 'ro') desc, forum_names.language_code
+    (forum_names.language_code = 'en') desc, (forum_names.language_code = 'ro') desc,
+    forum_names.language_code
   limit 1;
 $$;
 
@@ -37071,7 +37072,7 @@ $$;
 ALTER FUNCTION "public"."forum_name_in"("target_forum_id" "uuid", "wanted_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."forum_name_in"("target_forum_id" "uuid", "wanted_language" "text") IS 'A forum''s name and description in a language, else Romanian, else any (FORUMS-1a).';
+COMMENT ON FUNCTION "public"."forum_name_in"("target_forum_id" "uuid", "wanted_language" "text") IS 'A forum''s name and description in a language, else English, else Romanian, else any (FORUMS-1a, S1-E18-05).';
 
 
 
@@ -37432,7 +37433,8 @@ CREATE OR REPLACE FUNCTION "public"."forum_posting_rules"("forum_slug" "text", "
     'hint', coalesce((select forum_names.posting_hint from public.forum_names
       where forum_names.forum_id = forums.id and forum_names.posting_hint <> ''
       order by (forum_names.language_code = forum_posting_rules.language_code) desc,
-        (forum_names.language_code = 'ro') desc, forum_names.language_code
+        (forum_names.language_code = 'en') desc, (forum_names.language_code = 'ro') desc,
+        forum_names.language_code
       limit 1), ''),
     'word_limit', forums.post_word_limit)
   from public.forums

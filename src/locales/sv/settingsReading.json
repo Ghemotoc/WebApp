@@ -1,0 +1,43 @@
+{
+  "chapters": {
+    "heading": "Hur kapitlen ser ut",
+    "intro": "Samma val som Aa i läsaren, lika på alla enheter.",
+    "preview": "Förhandsvisning",
+    "previewText": "Varje torsdag tar 14 tonåringar hissen 155 meter ner i en gammal silvergruva för att repetera. Körledaren räknar dem på vägen ner."
+  },
+  "layout": {
+    "heading": "Läsarens layout",
+    "sidePanel": "Sidopanelen när ett kapitel öppnas",
+    "shown": "Synlig",
+    "hidden": "Dold",
+    "hint": "Dold ger kapitlet full bredd. Läsaren minns det senaste valet."
+  },
+  "days": {
+    "heading": "Läsdagar",
+    "intro": "Bara du ser det här. Minuter per dag sparas i två veckor. Diagrammet finns i Biblioteket.",
+    "targetHint": "1 till 600, eller tomt för inget mål.",
+    "remindHint": "En notis den dagen på vald tid, aldrig om en missad dag. Inte mellan 22.00 och 07.00, som är tysta timmar för den som är under 18."
+  },
+  "writing": {
+    "heading": "Skrivdagar",
+    "intro": "Bara du ser det här. En dag räknas när nya ord sparas. Hem och Skribenthubben visar veckan.",
+    "target": "Skrivdagar i veckan",
+    "noTarget": "Inget mål",
+    "daysOption_one": "{{count}} dag",
+    "daysOption_few": "{{count}} dagar",
+    "daysOption_other": "{{count}} dagar",
+    "goal": "Mål för skrivmånaden",
+    "goalOption": "{{words}} ord",
+    "streak": "Håll en svit",
+    "streakHint": "Två vilodagar i veckan. En missad vecka avslutar den, men den senaste sviten fortsätter att visas.",
+    "noStreakUnder18": "Under 18: bara dagar och mål, ingen svit.",
+    "saved": "Sparat.",
+    "saveFailed": "Ändringen sparades inte. Försök igen.",
+    "loadFailed": "Det gick inte att ladda skrivdagarna. Försök igen."
+  },
+  "offline": {
+    "heading": "Läsa offline",
+    "label": "Kommer med apparna",
+    "body": "Nedladdningar, lagring och bara wifi kommer hit med apparna för datorer och telefoner."
+  }
+}

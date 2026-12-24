@@ -1,0 +1,120 @@
+{
+  "documentTitle": "Landningssida",
+  "loading": "Laddar sidan …",
+  "loadFailed": "Det gick inte att ladda sidan. Försök igen.",
+  "dates": {
+    "entriesOpen": "Öppnar för bidrag",
+    "entriesClose": "Stänger för bidrag",
+    "results": "Resultat"
+  },
+  "ageGroupsLabel": "Vem som kan delta",
+  "ageGroups": {
+    "13_to_15": "13 till 15 år",
+    "16_to_17": "16 till 17 år",
+    "18_and_over": "18 år och äldre"
+  },
+  "ended": {
+    "contest": "Tävlingen är avslutad.",
+    "campaign": "Kampanjen är avslutad.",
+    "information": "Sidan är inte längre aktuell.",
+    "on": "Avslutades {{date}}."
+  },
+  "featured": {
+    "previewNote": "Berättelserna visas här när sidan är publicerad: bara berättelser med en åldersgräns som passar de yngsta läsarna som sidan är till för.",
+    "none": "Inga berättelser att visa än."
+  },
+  "remindMe": {
+    "offer": "Öppnar för bidrag {{date}}. Få en notis den dagen, inget annat.",
+    "isSet": "Vi påminner dig {{date}}, med en notis.",
+    "ask": "Påminn mig",
+    "cancel": "Påminn mig inte",
+    "open": "Öppet för bidrag.",
+    "signIn": "Öppnar för bidrag {{date}}. Logga in för att få en påminnelse den dagen.",
+    "signInLink": "Logga in",
+    "failed": "Det gick inte att spara. Försök igen.",
+    "previewNote": "Inloggade läsare kan be om en notis här den dag det öppnar för bidrag."
+  },
+  "results": {
+    "heading": "Resultat",
+    "winners": "Vinnare",
+    "finalists": "Finalister",
+    "with": " med "
+  },
+  "hero": {
+    "howItWorks": "Så fungerar det",
+    "liveCount": "Räknas live",
+    "wordsSoFar": "ord skrivna hittills den här månaden",
+    "writersLine_one": "{{writers}} skribent · uppdateras varje minut",
+    "writersLine_few": "{{writers}} skribenter · uppdateras varje minut",
+    "writersLine_other": "{{writers}} skribenter · uppdateras varje minut"
+  },
+  "questions": {
+    "contact": "Skicka andra frågor till {{email}}."
+  },
+  "plans": {
+    "featureColumn": "Funktion",
+    "included": "Ingår",
+    "notIncluded": "Ingår inte",
+    "tipLabel": "Om {{feature}}"
+  },
+  "showcase": {
+    "bold": "F",
+    "italic": "K",
+    "quote": "” ”",
+    "textSize": "Aa",
+    "smaller": "A−",
+    "larger": "A+",
+    "publish": "Publicera"
+  },
+  "firstChapter": {
+    "another": "Ett annat",
+    "loading": "Letar efter ett första kapitel …",
+    "none": "Det finns inget första kapitel att visa just nu. Försök igen senare.",
+    "readLabel": "{{label}}: {{title}}",
+    "night": "Natt"
+  },
+  "threeWays": {
+    "saved": "Sparat"
+  },
+  "noticeboard": {
+    "thread": "Tråd",
+    "space": "Rum"
+  },
+  "about": {
+    "pause": "Pausa",
+    "play": "Spela upp",
+    "meaningsLabel": "Vad namnet betyder",
+    "waysLabel": "Sätt att hjälpa till",
+    "sources": "Källor"
+  },
+  "atlasAreas": "Delar av Story Atlas",
+  "planShare": {
+    "chapter": "Kapitel {{number}}",
+    "fromStart": "Från början",
+    "fromChapter": "Från kapitel {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} kommentar",
+    "count_other": "{{count}} kommentarer",
+    "count_few": "{{count}} kommentarer"
+  },
+  "classPoints": {
+    "left_one": "poäng kvar den här veckan",
+    "left_other": "poäng kvar den här veckan",
+    "fewer": "Färre poäng till {{name}}",
+    "more": "Fler poäng till {{name}}",
+    "left_few": "poäng kvar den här veckan"
+  },
+  "tryCertificate": {
+    "name": "Namn på diplomet",
+    "result": "Resultat"
+  },
+  "trySpace": {
+    "name": "Namn",
+    "banner": "Banner",
+    "atOnce": "Direkt",
+    "byRequest": "Efter förfrågan",
+    "threads": "Trådar",
+    "by": "av {{name}}"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "bugReport": {
+    "tab": "Rapportera ett fel",
+    "title": "Rapportera ett fel",
+    "kindLabel": "Vad gäller det?",
+    "kinds": {
+      "broke": "Något slutade fungera",
+      "looks_wrong": "Något ser fel ut",
+      "idea": "En idé"
+    },
+    "message": "Vad hände?",
+    "whatWeSend": "Sidans adress, webbläsaren och skärmens storlek skickas med. Bara text.",
+    "send": "Skicka",
+    "cancel": "Avbryt",
+    "sentTitle": "Tack, rapporten är framme",
+    "sentBody": "Teamet har fått den som ett ärende. Fliken kommer tillbaka när du stänger rutan.",
+    "close": "Stäng",
+    "limited": "För många rapporter på kort tid. Texten finns kvar här. Försök igen om en timme.",
+    "unsent": "Det gick inte att skicka rapporten. Texten finns kvar här. Försök igen om några minuter.",
+    "missing": "Berätta vad som hände först."
+  },
+  "computerOnly": {
+    "documentTitle": "Apparna är på väg · {{productName}}",
+    "heading": "Apparna är på väg.",
+    "lead": "Telefoner och surfplattor får egna appar. Till dess öppnas länken på vilken dator som helst.",
+    "cardTitle": "Öppna den på en dator",
+    "cardBody": "Webbplatsen är gjord för datorer. På telefoner och surfplattor kommer {{productName}} som app.",
+    "linkLabel": "Länk",
+    "copyLink": "Kopiera länken",
+    "copied": "Kopierad.",
+    "copyFailed": "Det gick inte att kopiera länken. Kopiera den från fältet ovanför.",
+    "later": "Apparna för iPhone, iPad och Android kommer senast i mars 2027."
+  }
+}
