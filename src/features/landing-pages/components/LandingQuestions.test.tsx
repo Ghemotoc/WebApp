@@ -31,6 +31,8 @@ describe('LandingQuestions', () => {
   it('names the contact address inside its mail link, in Romanian', () => {
     renderWithProviders(<LandingQuestions block={questionsBlock} language="ro" />, 'ro');
     const link = screen.getByRole('link', { name: brand.contactEmail });
-    expect(link.parentElement).toHaveTextContent(`Orice altceva trimite la ${brand.contactEmail}.`);
+    expect(link.parentElement).toHaveTextContent(
+      `Pentru orice altceva, scrie la ${brand.contactEmail}.`,
+    );
   });
 });

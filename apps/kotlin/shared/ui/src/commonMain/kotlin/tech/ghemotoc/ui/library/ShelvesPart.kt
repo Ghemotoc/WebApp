@@ -125,7 +125,7 @@ private fun ShelfBand(shelf: ShelfAnswer, color: Color, open: (AppRoute) -> Unit
     }
 }
 
-/** "6 stories", and "Anyone with the link" on a public shelf. */
+/** "6 stories", and "Public" on a public shelf. */
 @Composable
 internal fun shelfFacts(shelf: ShelfAnswer): String = metaLine(
     pluralStringResource(Res.plurals.library__lists__count, shelf.storyCount, shelf.storyCount),

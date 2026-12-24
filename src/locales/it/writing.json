@@ -435,6 +435,7 @@
     "failed": "La storia non è stata eliminata. Riprova.",
     "undoFailed": "Impossibile ripristinare la storia. Riprova.",
     "dialogBody": "Sparisce subito, resta 30 giorni in Eliminati di recente, dove puoi annullare, poi viene eliminata definitivamente.",
+    "dialogAlso": "Se la storia è in una classe, sparisce anche da lì, con i suoi punti. Viene eliminata anche la partecipazione a un concorso.",
     "goesPublished_one": "{{count}} capitolo pubblicato",
     "goesPublished_few": "{{count}} capitoli pubblicati",
     "goesPublished_many": "{{count}} di capitoli pubblicati",
@@ -489,7 +490,7 @@
         "what": "Può contenere sesso esplicito tra adulti, violenza cruda e il genere Erotica, che imposta sempre la classificazione Adulti."
       }
     },
-    "guideRule": "Con qualsiasi classificazione: nessun contenuto sessuale che coinvolga una persona con meno di 18 anni, reale o inventata. Hai dubbi? Scegli la classificazione più alta; il nostro team può cambiarla se un lettore segnala la storia.",
+    "guideRule": "Con qualsiasi classificazione: nessun contenuto sessuale che coinvolga una persona con meno di 18 anni, reale o inventata. Hai dubbi? Scegli la classificazione più alta; il nostro team può alzarla se un lettore segnala la storia.",
     "reasons": "Perché la classificazione è {{rating}}?",
     "reasonsHint": "Spunta tutto quello che c’è nella storia.",
     "reasonNames": {
@@ -775,5 +776,14 @@
     "keep": "Tienila",
     "deleteFailed": "La bozza non è stata eliminata. Riprova.",
     "newStoryNote": "La bozza della pagina iniziale diventa il capitolo 1."
+  },
+  "storyPrompt": {
+    "notSaved": "La storia è salvata, ma non il legame con lo spunto, quindi non ha il tag dello spunto.",
+    "label": "Spunto di scrittura",
+    "hint": "La storia porta il tag “{{name}}” e compare con le altre nate da questo spunto.",
+    "takeOff": "Togli il tag",
+    "takenOff": "La storia non ha più il tag.",
+    "takeOffFailed": "Impossibile togliere il tag. Riprova.",
+    "weekly": "Spunto della settimana"
   }
 }

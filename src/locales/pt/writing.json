@@ -435,6 +435,7 @@
     "failed": "A história não foi excluída. Tente de novo.",
     "undoFailed": "Não foi possível recuperar a história. Tente de novo.",
     "dialogBody": "Fica oculta na hora, passa 30 dias em Excluídas recentemente com a opção Desfazer e depois é excluída definitivamente.",
+    "dialogAlso": "Se a história estiver em uma turma, ela sai de lá também, com os pontos dela. Uma participação em concurso também é excluída.",
     "goesPublished_one": "{{count}} capítulo publicado",
     "goesPublished_few": "{{count}} capítulos publicados",
     "goesPublished_many": "{{count}} de capítulos publicados",
@@ -489,7 +490,7 @@
         "what": "Pode ter sexo explícito entre adultos, violência explícita e o gênero Erótico, que sempre define a classificação Adultos."
       }
     },
-    "guideRule": "Em qualquer classificação: nenhum conteúdo sexual que envolva alguém com menos de 18 anos, real ou fictício. Em dúvida? Escolha a classificação mais alta; a nossa equipe pode mudá-la se um leitor denunciar.",
+    "guideRule": "Em qualquer classificação: nenhum conteúdo sexual que envolva alguém com menos de 18 anos, real ou fictício. Em dúvida? Escolha a classificação mais alta; a nossa equipe pode aumentá-la se um leitor denunciar.",
     "reasons": "Por que a classificação é {{rating}}?",
     "reasonsHint": "Marque tudo o que se aplica.",
     "reasonNames": {
@@ -775,5 +776,14 @@
     "keep": "Manter",
     "deleteFailed": "O rascunho não foi excluído. Tente de novo.",
     "newStoryNote": "O rascunho da página inicial vira o capítulo 1."
+  },
+  "storyPrompt": {
+    "notSaved": "A história está salva, mas a ligação com a ideia não, por isso ela não tem a tag da ideia.",
+    "label": "Ideia para escrever",
+    "hint": "A história leva a tag “{{name}}” e aparece com as outras desta ideia.",
+    "takeOff": "Tirar a tag",
+    "takenOff": "A história não tem mais a tag.",
+    "takeOffFailed": "Não foi possível tirar a tag. Tente de novo.",
+    "weekly": "Ideia da semana"
   }
 }

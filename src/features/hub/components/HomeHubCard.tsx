@@ -6,7 +6,7 @@
  * A short pointer to /hub, not the hub itself: the prompt is quoted, never answered here, and the
  * one way in is "Open". With no prompt yet the card says a new one comes soon; with no contest
  * open the contest line is left out.
- * Who shows it: MemberHomePage. What it calls: useHubPrompts (writers_hub_prompts()),
+ * Who shows it: MemberHomePage. What it calls: useHubPrompts (hub_writing_prompts()),
  * useHubContests (writers_hub_contests()) and daysUntilClose.
  */
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -88,8 +88,11 @@ export function HomeHubCard({ now }: { now: Date }) {
       ) : (
         <>
           <blockquote className="m-0">
-            <p className="m-0 font-story type-subheading font-normal text-ink-heading">
-              {isRomanian ? prompt.promptRo : prompt.promptEn}
+            <p
+              lang={prompt.wordsLanguage}
+              className="m-0 font-story type-subheading font-normal text-ink-heading"
+            >
+              {prompt.words}
             </p>
           </blockquote>
           {prompt.writerCount > 0 && (

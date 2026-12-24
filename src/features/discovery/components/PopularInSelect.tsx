@@ -22,6 +22,8 @@ export interface PopularInSelectProps {
   /** A country code or everywhereRanking. */
   value: string;
   onChange: (value: string) => void;
+  /** True beside the row's own heading "Popular": phones then show the drop-down alone. */
+  isBesideHeading?: boolean;
 }
 
 /**
@@ -29,7 +31,12 @@ export interface PopularInSelectProps {
  *
  * @returns the labelled drop-down
  */
-export function PopularInSelect({ id, value, onChange }: PopularInSelectProps) {
+export function PopularInSelect({
+  id,
+  value,
+  onChange,
+  isBesideHeading = false,
+}: PopularInSelectProps) {
   const { t } = useDiscoveryTranslation();
   const { i18n } = useTranslation();
   const countries = usePopularInCountries();
@@ -46,7 +53,7 @@ export function PopularInSelect({ id, value, onChange }: PopularInSelectProps) {
     <Select
       id={id}
       label={t('popularIn.label')}
-      isLabelVisible
+      isLabelVisible={isBesideHeading ? 'from-tablet' : true}
       options={options}
       value={value}
       onChange={onChange}

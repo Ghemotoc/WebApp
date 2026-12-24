@@ -783,7 +783,7 @@
     },
     "results": {
       "not_abuse_image": "The record, the addresses and the fingerprint are deleted, and the account works again. If the police asked us to keep the record, it stays until the legal hold ends. The picture comes back only if its file still exists.",
-      "other_uploader": "The account works again and the member is asked to change the password. The picture stays removed and the record stays for the police."
+      "other_uploader": "The account works again, but the old password, passkeys and open sessions stop working. The member gets an email and chooses a new password from the log-in page. The picture stays removed and the record stays for the police."
     },
     "reasonLabel": "Why was the decision wrong?",
     "reasonHint": "For the team only. Don’t describe the image and don’t name anyone.",

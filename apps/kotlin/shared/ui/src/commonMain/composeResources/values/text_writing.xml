@@ -406,6 +406,7 @@
     <string name="writing__deleteStory__failed">Povestea nu a fost ștearsă. Încearcă din nou.</string>
     <string name="writing__deleteStory__undoFailed">Nu am putut aduce povestea înapoi. Încearcă din nou.</string>
     <string name="writing__deleteStory__dialogBody">Ascunsă imediat, păstrată 30 de zile la Șterse recent, cu Anulează, apoi ștearsă definitiv.</string>
+    <string name="writing__deleteStory__dialogAlso">Dacă povestea e la o clasă, dispare și din clasă, cu punctele ei. Dispare și orice înscriere la concurs.</string>
     <string name="writing__deleteStory__goesComments">comentariile și notele lor</string>
     <!-- %1 = list -->
     <string name="writing__deleteStory__goesWith">Pleacă odată cu ea %1$s.</string>
@@ -455,7 +456,7 @@
     <string name="writing__labels__guide__16_plus__what">Poate include înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.</string>
     <string name="writing__labels__guide__18_plus__who">Pentru cititori de 18 ani și peste</string>
     <string name="writing__labels__guide__18_plus__what">Poate include sex explicit între adulți, violență explicită și genul Erotica, care setează mereu Adulți.</string>
-    <string name="writing__labels__guideRule">La orice clasificare: fără conținut sexual cu persoane sub 18 ani, reale sau fictive. Nu ești sigur? Alege clasificarea mai mare; echipa noastră o poate schimba dacă un cititor o raportează.</string>
+    <string name="writing__labels__guideRule">La orice clasificare: fără conținut sexual cu persoane sub 18 ani, reale sau fictive. Nu ești sigur? Alege clasificarea mai mare; echipa noastră o poate ridica dacă un cititor o raportează.</string>
     <!-- %1 = rating -->
     <string name="writing__labels__reasons">De ce este %1$s?</string>
     <string name="writing__labels__reasonsHint">Bifează tot ce se potrivește.</string>
@@ -726,4 +727,12 @@
         <item quantity="few">%1$s cuvinte</item>
         <item quantity="other">%1$s de cuvinte</item>
     </plurals>
+    <string name="writing__storyPrompt__notSaved">Povestea e salvată, dar legătura cu tema nu, așa că nu are eticheta temei.</string>
+    <string name="writing__storyPrompt__label">Temă de scris</string>
+    <!-- %1 = name -->
+    <string name="writing__storyPrompt__hint">Povestea poartă eticheta „%1$s” și apare lângă celelalte pornite de la tema asta.</string>
+    <string name="writing__storyPrompt__takeOff">Scoate eticheta</string>
+    <string name="writing__storyPrompt__takenOff">Povestea nu mai are eticheta.</string>
+    <string name="writing__storyPrompt__takeOffFailed">Eticheta nu s-a putut scoate. Încearcă din nou.</string>
+    <string name="writing__storyPrompt__weekly">Tema săptămânii</string>
 </resources>

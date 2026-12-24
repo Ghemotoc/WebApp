@@ -15,6 +15,9 @@
  * The rules. The headline takes 188 / its longest line's letters percent of the column, at most
  * 72 px, so three short sentences stay on three lines at every width and in every language; a
  * line too long for its smallest size wraps instead of running out of the page.
+ * The quotation mark is the one each language uses. The German one („) sits on the line and the
+ * French, Norwegian and Danish ones («, ») in the middle of it, so they move up to where the
+ * English one is and stay clear of the words (S1-E18-22).
  */
 const landingRules = `
 .landing-headline { container-type: inline-size; min-width: 0; }
@@ -23,6 +26,8 @@ const landingRules = `
 .landing-passage { font-size: 21px; line-height: 33px; }
 .landing-quote-mark { position: absolute; top: -10px; left: 6px; font: 600 220px/1 var(--font-story); color: var(--link); opacity: 0.16; pointer-events: none; user-select: none; }
 [data-theme='night'] .landing-quote-mark { opacity: 0.26; }
+.landing-quote-mark:lang(de) { translate: 0 -0.66em; }
+.landing-quote-mark:is(:lang(fr), :lang(nb), :lang(da)) { translate: 0 -0.3em; }
 @media (min-width: 640px) {
   .landing-lead { font-size: 22px; line-height: 34px; }
   .landing-passage { font-size: 26px; line-height: 40px; }

@@ -56,8 +56,15 @@
       "writingFrom": "Texte écrit à partir de cette idée",
       "loadFailed": "Impossible de charger l’idée d’écriture. Réessaie.",
       "empty": "Une nouvelle idée s’affichera bientôt ici.",
-      "bestThree": "les trois meilleurs textes vont dans Idées, la sélection",
-      "bestThreeFirst": "Les trois meilleurs textes vont dans Idées, la sélection"
+      "storyTag": "Une fois publiée, l’histoire porte le tag « {{name}} » et s’affiche avec les autres nées de cette idée.",
+      "storiesHeading": "Histoires nées de cette idée",
+      "storiesOfNamed": "Histoires nées de l’idée « {{name}} »",
+      "noStories": "Aucune histoire née de cette idée pour l’instant.",
+      "storiesFailed": "Impossible de charger les histoires nées de cette idée. Réessaie."
+    },
+    "campaign": {
+      "until": "Thème · jusqu’au {{date}}",
+      "openPage": "À propos de ce thème"
     },
     "promptPicks": {
       "heading": "Idées, la sélection",
@@ -428,6 +435,15 @@
       "legalTitle": "Confidentialité et conditions",
       "legalLine": "Comment nous traitons les données, et les règles de la plateforme"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Histoires nées d’une idée",
+    "searchTitle": "Des idées d’écriture et les histoires qu’elles ont inspirées",
+    "intro": "Chaque semaine, une nouvelle idée pour une histoire, un poème ou un essai. Écris ton texte, ou lis ce que d’autres en ont fait.",
+    "empty": "Personne n’a encore écrit à partir de cette idée. Tu commences ?",
+    "helpHeading": "De l’aide pour écrire",
+    "pathLine": "Une courte leçon et une petite tâche chaque jour",
+    "guidesLine": "Planifier, écrire et corriger"
   },
   "path": {
     "documentTitle": "Parcours d’apprentissage · {{productName}}",

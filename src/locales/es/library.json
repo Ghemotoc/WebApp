@@ -150,7 +150,7 @@
     "count_other": "{{count}} historias",
     "seenBy": {
       "onlyYou": "Solo tú",
-      "public": "Cualquiera con el enlace"
+      "public": "Pública"
     },
     "new": {
       "button": "Estantería nueva",
@@ -189,7 +189,7 @@
       "saveName": "Guardar el nombre",
       "saved": "Guardado",
       "audienceLabel": "Quién la ve",
-      "audienceHint": "Pública muestra el nombre, las historias y el nombre de usuario de quien la hizo.",
+      "audienceHint": "Una estantería pública aparece en el perfil, con su nombre, sus historias y el nombre de usuario.",
       "remove": "Quitar",
       "removeLabel": "Quitar {{title}} de esta estantería",
       "delete": "Eliminar la estantería",

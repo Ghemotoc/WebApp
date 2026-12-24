@@ -783,7 +783,7 @@
     },
     "results": {
       "not_abuse_image": "Dovada, adresele și amprenta se șterg, iar contul funcționează din nou. Dacă poliția ne-a cerut să păstrăm dovada, ea rămâne până la sfârșitul păstrării legale. Imaginea revine doar dacă fișierul ei mai există.",
-      "other_uploader": "Contul funcționează din nou, iar membrului i se cere să schimbe parola. Imaginea rămâne eliminată, iar dovada rămâne pentru poliție."
+      "other_uploader": "Contul funcționează din nou, dar parola veche, cheile de acces și sesiunile deschise nu mai merg. Membrul primește un email și alege o parolă nouă de pe pagina de conectare. Imaginea rămâne eliminată, iar dovada rămâne pentru poliție."
     },
     "reasonLabel": "De ce a fost greșită decizia?",
     "reasonHint": "Doar pentru echipă. Nu descrie imaginea și nu numi pe nimeni.",

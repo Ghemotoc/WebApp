@@ -481,6 +481,7 @@ data class StoriesRow(
     @SerialName("running_comment_pause") val runningCommentPause: String? = null,
     @SerialName("story_as_shown") val storyAsShown: StoriesRowStoryAsShown? = null,
     @SerialName("story_edition_json") val storyEditionJson: JsonElement? = null,
+    @SerialName("story_prompt_json") val storyPromptJson: JsonElement? = null,
     @SerialName("story_public_editions") val storyPublicEditions: JsonElement? = null,
 )
 
@@ -533,12 +534,18 @@ data class UsernameWordListsRow(
 /** A row of the writing_prompts table. */
 @Serializable
 data class WritingPromptsRow(
+    @SerialName("campaign_slug") val campaignSlug: String? = null,
     @SerialName("created_at") val createdAt: String,
     @SerialName("deleted_at") val deletedAt: String? = null,
+    @SerialName("ends_on") val endsOn: String? = null,
     @SerialName("id") val id: String,
+    @SerialName("other_words") val otherWords: JsonElement,
     @SerialName("prompt_en") val promptEn: String,
-    @SerialName("prompt_ro") val promptRo: String,
+    @SerialName("prompt_kind") val promptKind: String,
+    @SerialName("prompt_ro") val promptRo: String? = null,
     @SerialName("starts_on") val startsOn: String,
+    @SerialName("tag_names") val tagNames: JsonElement,
     @SerialName("updated_at") val updatedAt: String,
     @SerialName("updated_by_user_id") val updatedByUserId: String? = null,
+    @SerialName("writing_prompt_log_values") val writingPromptLogValues: JsonElement? = null,
 )

@@ -96,6 +96,8 @@ const exactPages: Readonly<Record<string, FooterPageKey>> = {
   '/forums/search': 'forums',
   '/forums/new': 'newThread',
   '/spaces': 'spaces',
+  // The prompts are a way to start writing (S1-E11-107).
+  '/prompts': 'write',
   '/spaces/new': 'newSpace',
   '/search': 'search',
   '/help': 'help',

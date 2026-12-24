@@ -427,6 +427,7 @@
     "failed": "Fortellingen ble ikke slettet. Prøv igjen.",
     "undoFailed": "Kunne ikke hente tilbake fortellingen. Prøv igjen.",
     "dialogBody": "Den skjules med en gang og ligger 30 dager under Nylig slettet, der du kan angre. Deretter slettes den for godt.",
+    "dialogAlso": "Hvis fortellingen er i en klasse, forsvinner den også der, sammen med poengene sine. Eventuelle konkurransebidrag forsvinner også.",
     "goesPublished_one": "{{count}} publisert kapittel",
     "goesPublished_few": "{{count}} publiserte kapitler",
     "goesPublished_other": "{{count}} publiserte kapitler",
@@ -479,7 +480,7 @@
         "what": "Kan inneholde detaljert sex mellom voksne, grafisk vold og sjangeren Erotikk, som alltid gir aldersgrensen Voksne."
       }
     },
-    "guideRule": "Ved alle aldersgrenser: ikke noe seksuelt innhold som involverer noen under 18 år, virkelige eller oppdiktede. Usikker? Velg den høyeste aldersgrensen. Teamet vårt kan endre den hvis en leser rapporterer det.",
+    "guideRule": "Ved alle aldersgrenser: ikke noe seksuelt innhold som involverer noen under 18 år, virkelige eller oppdiktede. Usikker? Velg den høyeste aldersgrensen. Teamet vårt kan heve den hvis en leser rapporterer det.",
     "reasons": "Hvorfor er den {{rating}}?",
     "reasonsHint": "Kryss av for alt som passer.",
     "reasonNames": {
@@ -760,5 +761,14 @@
     "keep": "Behold det",
     "deleteFailed": "Utkastet ble ikke slettet. Prøv igjen.",
     "newStoryNote": "Utkastet fra forsiden blir kapittel 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Fortellingen er lagret, men ikke koblingen til skriveøvelsen, så den har ikke noe emneord fra øvelsen.",
+    "label": "Skriveøvelse",
+    "hint": "Fortellingen har emneordet «{{name}}» og vises sammen med de andre fra denne øvelsen.",
+    "takeOff": "Fjern emneordet",
+    "takenOff": "Emneordet er fjernet fra fortellingen.",
+    "takeOffFailed": "Kunne ikke fjerne emneordet. Prøv igjen.",
+    "weekly": "Ukas skriveøvelse"
   }
 }

@@ -147,7 +147,7 @@
     "count_other": "{{count}} fortellinger",
     "seenBy": {
       "onlyYou": "Bare du",
-      "public": "Alle som har lenken"
+      "public": "Offentlig"
     },
     "new": {
       "button": "Ny bokhylle",
@@ -186,7 +186,7 @@
       "saveName": "Lagre navnet",
       "saved": "Lagret",
       "audienceLabel": "Hvem ser den",
-      "audienceHint": "En offentlig bokhylle viser navnet, fortellingene og brukernavnet til den som laget den.",
+      "audienceHint": "En offentlig hylle vises på profilen, med navn, fortellinger og brukernavn.",
       "remove": "Fjern",
       "removeLabel": "Fjern {{title}} fra denne bokhylla",
       "delete": "Slett bokhylla",

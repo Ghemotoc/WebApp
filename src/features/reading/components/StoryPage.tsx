@@ -248,7 +248,7 @@ function StoryLowerRow({ story }: { story: StoryPageData }) {
       <div className="grid min-w-0 content-start gap-12">
         {story.writer.classicAuthor !== null && <AboutEditionCard story={story} />}
         {story.writer.classicAuthor !== null && <MissingPartsBox story={story} />}
-        <StoryTagChips tags={story.tags} />
+        <StoryTagChips tags={story.tags} prompt={story.writingPrompt ?? null} />
         {/* MORELINKS-1: the saved-search pages the story's labels lead to ("Sad poems"). */}
         <StoryMoreLinks storySlug={story.slug} />
         <RankBadges slug={story.slug} />

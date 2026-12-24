@@ -7454,17 +7454,19 @@ CREATE OR REPLACE FUNCTION "public"."admin_delete_writing_prompt"("prompt_id" "u
 declare
   deleted public.writing_prompts;
 begin
+  -- Step 1: staff with the contests area only.
   if not public.staff_may('contests', 'act') then
     raise exception 'Only contest staff can change writing prompts.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: a soft delete, so a story keeps the prompt it was started from.
   update public.writing_prompts set deleted_at = now(), updated_by_user_id = (select auth.uid())
   where id = prompt_id and deleted_at is null returning * into deleted;
   if deleted.id is null then
     raise exception 'There is no such writing prompt.' using errcode = 'no_data_found';
   end if;
+  -- Step 3: the audit log keeps what it said.
   perform public.log_staff_action('writing_prompt.deleted', 'writing_prompts', deleted.id::text, null, null,
-    jsonb_build_object('prompt_ro', deleted.prompt_ro, 'prompt_en', deleted.prompt_en, 'starts_on', deleted.starts_on),
-    null);
+    public.writing_prompt_log_values(deleted), null);
   return true;
 end;
 $$;
@@ -13703,13 +13705,17 @@ COMMENT ON FUNCTION "public"."admin_save_submission_call"("call_id" "uuid", "cal
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb" DEFAULT NULL::"jsonb", "prompt_kind" "text" DEFAULT 'weekly'::"text", "ends_on" "date" DEFAULT NULL::"date", "campaign_slug" "text" DEFAULT NULL::"text", "tag_names" "jsonb" DEFAULT NULL::"jsonb") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   before_row public.writing_prompts;
   saved public.writing_prompts;
+  romanian_words text := nullif(btrim(coalesce(admin_save_writing_prompt.prompt_ro, '')), '');
+  page_slug text := nullif(btrim(coalesce(admin_save_writing_prompt.campaign_slug, '')), '');
+  tidy_words jsonb;
+  tidy_tags jsonb;
 begin
   -- Step 1: staff with the contests area only (the server decides, architecture 1.8.1).
   if not public.staff_may('contests', 'act') then
@@ -13718,10 +13724,16 @@ begin
   if starts_on is null then
     raise exception 'A prompt needs a start day.' using errcode = 'check_violation';
   end if;
-  -- Step 2: a new prompt, or the change to one that exists.
+  -- Step 2: the other languages and the short names, without the empty ones.
+  tidy_words := public.tidy_texts_by_language(other_words);
+  tidy_tags := public.tidy_texts_by_language(tag_names);
+  -- Step 3: a new prompt, or the change to one that exists. The table's own checks refuse a
+  -- value that doesn't fit.
   if prompt_id is null then
-    insert into public.writing_prompts (prompt_ro, prompt_en, starts_on, updated_by_user_id)
-    values (btrim(prompt_ro), btrim(prompt_en), starts_on, (select auth.uid()))
+    insert into public.writing_prompts (prompt_ro, prompt_en, starts_on, other_words, tag_names,
+      prompt_kind, ends_on, campaign_slug, updated_by_user_id)
+    values (romanian_words, btrim(coalesce(prompt_en, '')), starts_on, tidy_words,
+      tidy_tags, prompt_kind, ends_on, page_slug, (select auth.uid()))
     returning * into saved;
   else
     select * into before_row from public.writing_prompts
@@ -13729,27 +13741,31 @@ begin
     if before_row.id is null then
       raise exception 'There is no such writing prompt.' using errcode = 'no_data_found';
     end if;
-    update public.writing_prompts set prompt_ro = btrim(admin_save_writing_prompt.prompt_ro),
-      prompt_en = btrim(admin_save_writing_prompt.prompt_en),
+    update public.writing_prompts set prompt_ro = romanian_words,
+      prompt_en = btrim(coalesce(admin_save_writing_prompt.prompt_en, '')),
       starts_on = admin_save_writing_prompt.starts_on,
+      other_words = case when admin_save_writing_prompt.other_words is null
+        then before_row.other_words else tidy_words end,
+      tag_names = case when admin_save_writing_prompt.tag_names is null
+        then before_row.tag_names else tidy_tags end,
+      ends_on = admin_save_writing_prompt.ends_on,
+      campaign_slug = page_slug,
       updated_by_user_id = (select auth.uid())
     where id = prompt_id returning * into saved;
   end if;
-  -- Step 3: the audit log keeps what changed, in the same transaction.
+  -- Step 4: the audit log keeps what changed, in the same transaction.
   perform public.log_staff_action('writing_prompt.saved', 'writing_prompts', saved.id::text, null, null,
-    case when before_row.id is null then null
-         else jsonb_build_object('prompt_ro', before_row.prompt_ro, 'prompt_en', before_row.prompt_en,
-                                 'starts_on', before_row.starts_on) end,
-    jsonb_build_object('prompt_ro', saved.prompt_ro, 'prompt_en', saved.prompt_en, 'starts_on', saved.starts_on));
+    case when before_row.id is null then null else public.writing_prompt_log_values(before_row) end,
+    public.writing_prompt_log_values(saved));
   return saved.id;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") IS 'Contest staff add or change a writing prompt; logged with before and after (GAPS-12c).';
+COMMENT ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") IS 'Contest staff add or change a weekly or campaign writing prompt, in any language of the site; logged with before and after (GAPS-12c, S1-E11-104).';
 
 
 
@@ -18921,8 +18937,10 @@ begin
     where id = appeal.id;
     perform public.notify(appeal.user_id, 'appeal_decided', null,
       jsonb_build_object('appeal_id', appeal.id, 'statement_id', appeal.statement_id));
-    -- The account may still be closed for something else, so the answer also goes by email then.
-    if appeal.recorded_by_user_id is not null or reversal.account_opened is false then
+    -- The account may still be closed for something else, or need a new password first (S1-E10-34), so the
+    -- answer also goes by email then.
+    if appeal.recorded_by_user_id is not null or reversal.account_opened is false
+       or reversal.outcome = 'other_uploader' then
       perform public.queue_appeal_outcome(appeal);
     end if;
     answered := answered + 1;
@@ -19181,7 +19199,7 @@ CREATE TABLE IF NOT EXISTS "public"."email_outbox" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "conversation_id" "uuid",
     "send_after" timestamp with time zone,
-    CONSTRAINT "email_outbox_delivery_is_known" CHECK (("delivery" = ANY (ARRAY['instant'::"text", 'daily'::"text", 'required'::"text", 'message'::"text", 'account_copy'::"text", 'account_deletion'::"text", 'account_deletion_parent'::"text", 'appeal_outcome'::"text"]))),
+    CONSTRAINT "email_outbox_delivery_is_known" CHECK (("delivery" = ANY (ARRAY['instant'::"text", 'daily'::"text", 'required'::"text", 'message'::"text", 'account_copy'::"text", 'account_deletion'::"text", 'account_deletion_parent'::"text", 'appeal_outcome'::"text", 'decision_reversed'::"text"]))),
     CONSTRAINT "email_outbox_message_has_chat" CHECK ((("delivery" = 'message'::"text") = ("conversation_id" IS NOT NULL)))
 );
 
@@ -22805,13 +22823,18 @@ begin
     police_to_tell = public.is_reported_to_police(reversal.case_id) or police_wait_until is not null
   where id = reversal.id returning * into reversal;
   perform public.clear_abuse_image_record(found.id);
+  -- Someone else used the account, so nothing they know or hold opens it again (S1-E10-34). Also when the
+  -- account stays closed for something else: it may open later in another way.
+  if reversal.outcome = 'other_uploader' then
+    perform public.close_known_ways_in(reversal.user_id);
+  end if;
   -- Step 3: the member, then the staff log: who, when and which case.
   perform public.tell_member_about_reversal(reversal);
   perform public.log_staff_action('safeguarding.decision_reversed', 'cases', reversal.case_id::text,
     reversal.user_id, log_reason, null,
     jsonb_build_object('case_reference', target.reference, 'outcome', reversal.outcome,
       'asked_by', reversal.asked_by_user_id, 'confirmed_alone', is_alone,
-      'account_opened', reversal.account_opened, 'police_to_tell', reversal.police_to_tell));
+      'account_opened', reversal.account_opened, 'password_ended', reversal.outcome = 'other_uploader', 'police_to_tell', reversal.police_to_tell));
 end;
 $$;
 
@@ -28489,6 +28512,40 @@ COMMENT ON FUNCTION "public"."close_finished_safety_checks"("target_country" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: the password, and an email change that the other person may have started. An empty password
+  -- matches nothing in Supabase Auth, as for a closed account (erase_closed_account()).
+  update auth.users
+  set encrypted_password = '', recovery_token = '', confirmation_token = '', reauthentication_token = '',
+      email_change = '', email_change_token_new = '', email_change_token_current = '',
+      email_change_confirm_status = 0
+  where users.id = target_user_id;
+  -- Step 2: links and codes already sent, and log-ins that are half done.
+  delete from auth.one_time_tokens where one_time_tokens.user_id = target_user_id;
+  delete from auth.flow_state where flow_state.user_id = target_user_id;
+  -- Step 3: passkeys and provider logins; it keeps only logins with a confirmed address.
+  delete from auth.webauthn_credentials where webauthn_credentials.user_id = target_user_id;
+  delete from public.identity_link_requests where identity_link_requests.user_id = target_user_id;
+  delete from auth.identities
+  where identities.user_id = target_user_id and identities.provider not in ('email', 'phone')
+    and not public.provider_email_verified_for_link(identities.provider, target_user_id, identities.identity_data);
+  -- Step 4: every open session; its refresh tokens go with it (on delete cascade).
+  perform public.sign_out_everywhere(target_user_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") IS 'Internal: ends the password, sessions, links, passkeys and unconfirmed logins of an account that someone else used (S1-E10-34).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."close_member_hint"("wanted_key" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -29217,7 +29274,13 @@ declare
   retired_home_parts constant text[] := array['points', 'rightsCard', 'whyHeading', 'whyCards',
     'safetyHeading', 'safetyLines', 'writeBand', 'communityBand', 'firstStoryBand', 'appsBand',
     'underlinedWord'];
+  -- A guide's settings: where it is picked to show, what to read next, its review day and, on an
+  -- area, its icon. They hold addresses, dates and names in the code, never words a reader sees.
+  guide_settings constant text[] := array['picks', 'related', 'reviewBy', 'icon'];
   is_home_page boolean := jsonb_typeof(english_page) = 'object' and english_page ? 'headlineFirst';
+  -- Only guides and guide areas have a place in an order beside their card line.
+  is_guide boolean := jsonb_typeof(english_page) = 'object' and english_page ? 'order'
+    and english_page ? 'summary';
 begin
   -- Step 1: nothing in English to compare with: nothing is missing.
   if english_page is null or english_page = 'null'::jsonb then return true; end if;
@@ -29231,13 +29294,14 @@ begin
   -- Step 3: an object is checked field by field. A translation of another shape has no fields.
   -- The search fields ("search", SEO-1b) are optional extras with defaults of their own, the
   -- footer note ("footerNote") is no longer shown or edited, and a home page's retired parts
-  -- (NEWLOOK-3b) are not drawn; none of them holds a translation back.
+  -- (NEWLOOK-3b) are not drawn; a guide's settings hold no words. None of them holds a translation back.
   if jsonb_typeof(english_page) = 'object' then
     return not exists (
       select 1
       from jsonb_each(english_page) as fields (name, english_value)
       where fields.name not in ('search', 'footerNote')
         and not (is_home_page and fields.name = any(retired_home_parts))
+        and not (is_guide and fields.name = any(guide_settings))
         and not public.cms_is_fully_translated(
         case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
         fields.english_value)
@@ -29262,7 +29326,7 @@ $$;
 ALTER FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields, the retired footer note and a home page''s retired parts (LOCALISE-2, tidy-up, NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields, the retired footer note, a home page''s retired parts and a guide''s settings (LOCALISE-2, tidy-up, NEWLOOK-3b, S1-E18-17).';
 
 
 
@@ -34559,12 +34623,14 @@ begin
     where profiles.id = queued.user_id
       and (profiles.deleted_at is null or public.is_account_closed_email(queued)
            -- The outcome of an appeal, also when it just ended the ban of a person who was leaving (S1-E10-30).
-           or queued.delivery = 'appeal_outcome'
+           -- The same for a reversed decision after which the member needs a new password (S1-E10-34).
+           or queued.delivery in ('appeal_outcome', 'decision_reversed')
            -- A person who was already leaving when the ban came still gets the letters about it (S1-E13-11).
            or (queued.delivery in ('required', 'account_copy', 'account_deletion', 'account_deletion_parent')
                and (public.live_ban_with_copy(queued.user_id)).id is not null))
       and (users.email_confirmed_at is not null
-           or queued.delivery in ('account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome'));
+           or queued.delivery in ('account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome',
+             'decision_reversed'));
     if queued.delivery = 'account_deletion_parent' then
       -- The parent's own letter goes to the address in their agreement, in their language (S1-E13-11).
       select consent.parent_email::character varying as email, consent.language as locale into recipient
@@ -34580,6 +34646,8 @@ begin
       items := public.banned_deletion_email_items(queued.user_id, queued.delivery = 'account_deletion_parent');
     elsif queued.delivery = 'appeal_outcome' then
       items := public.appeal_outcome_email_items(queued);
+    elsif queued.delivery = 'decision_reversed' then
+      items := public.reversal_email_items(queued);
     else
       items := public.email_worker_items(queued);
     end if;
@@ -34594,7 +34662,8 @@ begin
     update public.email_outbox set claimed_at = now(), attempts = queued.attempts + 1
     where email_outbox.id = queued.id;
     is_always_sent := queued.delivery in
-      ('required', 'account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome');
+      ('required', 'account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome',
+       'decision_reversed');
     claimed := claimed || jsonb_build_object(
       'outbox_id', queued.id, 'to', recipient.email, 'language', coalesce(recipient.locale, 'ro'),
       'delivery', case when is_always_sent then 'required' else queued.delivery end, 'items', items,
@@ -38670,6 +38739,8 @@ begin
         'name_ro', moods.name_ro, 'names', public.names_by_language(moods.name_en, moods.name_ro, moods.names))
         order by moods.position)
       from public.moods where moods.slug = any (story.mood_slugs)), '[]'::jsonb),
+    -- S1-E11-105: the prompt the story was started from, for its tag; null without one.
+    'writing_prompt', public.story_prompt_json(story),
     'completion_status', story.completion_status,
     -- CALM-6: "of N" only while a last chapter is marked, and the next scheduled chapter.
     'last_chapter_number', public.story_last_chapter_number(story.id),
@@ -39825,7 +39896,9 @@ CREATE OR REPLACE FUNCTION "public"."hub_prompt_picks"() RETURNS "jsonb"
   ),
   latest_prompt as (
     -- The newest prompt that has started and still has picks.
-    select writing_prompts.id, writing_prompts.prompt_ro, writing_prompts.prompt_en
+    select writing_prompts.id, writing_prompts.prompt_en,
+      -- S1-E11-104: a prompt without Romanian words is read in English.
+      coalesce(writing_prompts.prompt_ro, writing_prompts.prompt_en) as prompt_ro
     from public.writing_prompts
     where writing_prompts.deleted_at is null
       and writing_prompts.starts_on <= public.romania_today()
@@ -39869,6 +39942,55 @@ ALTER FUNCTION "public"."hub_prompt_picks"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."hub_prompt_picks"() IS 'Members: the most recent prompt''s picks this member may see (rating, blocks, country), or null while the switch is off or nothing shows (NEWLOOK-3c, board A03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."hub_writing_prompts"("wanted_language" "text" DEFAULT 'en'::"text", "wanted_prompt_id" "uuid" DEFAULT NULL::"uuid") RETURNS TABLE("prompt_id" "uuid", "prompt_kind" "text", "words" "text", "words_language" "text", "tag_name" "text", "starts_on" "date", "ends_on" "date", "is_current" boolean, "writer_count" integer, "campaign_slug" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with weekly as (
+    -- Step 1: the weekly prompts, exactly the ones the apps show.
+    select listed.prompt_id as id, listed.ends_on, listed.is_current, listed.writer_count
+    from public.writers_hub_prompts() as listed
+  ),
+  shown as (
+    select weekly.id, weekly.ends_on, weekly.is_current, weekly.writer_count from weekly
+    union all
+    -- Step 2: the campaign prompt that runs today, and the prompt a link asks for.
+    select writing_prompts.id, last_day.ends_on, public.romania_today() <= last_day.ends_on,
+      (select count(distinct stories.user_id)::integer from public.stories
+        where stories.writing_prompt_id = writing_prompts.id and stories.deleted_at is null)
+    from public.writing_prompts
+    cross join lateral (
+      select coalesce(writing_prompts.ends_on, writing_prompts.starts_on + 6) as ends_on) as last_day
+    where (select auth.uid()) is not null
+      and writing_prompts.deleted_at is null
+      and writing_prompts.starts_on <= public.romania_today()
+      and ((writing_prompts.prompt_kind = 'campaign' and public.romania_today() <= writing_prompts.ends_on)
+        or writing_prompts.id = wanted_prompt_id)
+      and writing_prompts.id not in (select weekly.id from weekly)
+  )
+  -- Step 3: the reader's own words, or the English ones.
+  select prompts.id, prompts.prompt_kind,
+    coalesce(own.words, prompts.prompt_en),
+    case when own.words is null then 'en' else wanted_language end,
+    coalesce(prompts.tag_names ->> wanted_language, prompts.tag_names ->> 'en'),
+    prompts.starts_on, shown.ends_on, shown.is_current, shown.writer_count,
+    -- Step 4: the link to the page only while the page is there to open.
+    public.open_campaign_slug(prompts.campaign_slug)
+  from shown
+  join public.writing_prompts as prompts on prompts.id = shown.id
+  cross join lateral (select case when wanted_language = 'ro' then prompts.prompt_ro
+    else prompts.other_words ->> wanted_language end as words) as own
+  order by prompts.prompt_kind desc, prompts.starts_on desc;
+$$;
+
+
+ALTER FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") IS 'The started weekly prompts and the campaign prompt that runs today, in the reader''s language or in English, for the website (S1-E11-104).';
 
 
 
@@ -44745,6 +44867,32 @@ ALTER FUNCTION "public"."leave_space"("slug" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."leave_space"("slug" "text") IS 'Leaves a space or takes back a request; never the owner (S1-E8-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."leave_story_prompt"("story_slug" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed_rows integer;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Log in to change a story.' using errcode = 'insufficient_privilege';
+  end if;
+  update public.stories set writing_prompt_id = null
+  where stories.slug = story_slug and stories.user_id = (select auth.uid())
+    and stories.deleted_at is null and stories.writing_prompt_id is not null;
+  get diagnostics changed_rows = row_count;
+  return changed_rows = 1;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."leave_story_prompt"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."leave_story_prompt"("story_slug" "text") IS 'The writer takes a prompt''s tag off their own story (S1-E11-105).';
 
 
 
@@ -50855,6 +51003,23 @@ COMMENT ON FUNCTION "public"."my_story_plans"() IS 'The caller''s story plans fo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_story_prompt"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.story_prompt_json(stories) from public.stories
+  where stories.slug = story_slug and stories.user_id = (select auth.uid())
+    and stories.deleted_at is null and stories.writing_prompt_id is not null;
+$$;
+
+
+ALTER FUNCTION "public"."my_story_prompt"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_story_prompt"("story_slug" "text") IS 'The prompt the caller''s own story was started from, or null (S1-E11-105).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") RETURNS integer
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -53222,6 +53387,24 @@ ALTER FUNCTION "public"."open_banned_copy"("token" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."open_banned_copy"("token" "text") IS 'A banned person''s data file, after the button press, signed out (S1-E13-10).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select pages.slug from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  where pages.slug = wanted_slug and pages.archived_at is null and live.id is not null
+    and (live.take_down_on is null or live.take_down_on > public.romania_today());
+$$;
+
+
+ALTER FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") IS 'Internal: a campaign prompt''s landing page, only while visitors can open it (S1-E11-107).';
 
 
 
@@ -55879,6 +56062,109 @@ COMMENT ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "t
 
 
 
+CREATE OR REPLACE FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer DEFAULT 21) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with seen as (
+    -- Step 1: the stories this reader may see, if the prompt is one the site shows.
+    select stories.id, stories.first_published_at, stories.slug
+    from public.writing_prompts as prompts
+    cross join lateral public.prompt_story_ids(prompts.id) as listed
+    join public.stories on stories.id = listed.story_id
+    where prompts.id = prompt_stories.prompt_id and prompts.deleted_at is null
+      and prompts.starts_on <= public.romania_today()
+  ),
+  shown as (
+    -- Step 2: the newest of them.
+    select seen.* from seen
+    order by seen.first_published_at desc nulls last, seen.slug
+    limit least(greatest(coalesce(page_size, 21), 1), 21)
+  )
+  -- Step 3: their cards, and how many there are in all.
+  select jsonb_build_object('total', (select count(*) from seen),
+    'stories', coalesce((select jsonb_agg(public.story_card_json(shown.id)
+      order by shown.first_published_at desc nulls last, shown.slug) from shown), '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) IS 'The stories written from a prompt that this reader may see, newest first, with their number (S1-E11-105).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") RETURNS TABLE("story_id" "uuid")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select found.story_id from public.stories_by_prompt(array[target_prompt_id]) as found;
+$$;
+
+
+ALTER FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") IS 'Internal: which stories written from a prompt this reader may see, by the rules of every public list (S1-E11-105).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompts_page"("wanted_language" "text" DEFAULT 'en'::"text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with started as (
+    -- Step 1: the prompts the site shows, with their last day.
+    select prompts.*, coalesce(prompts.ends_on, prompts.starts_on + 6) as last_day,
+      public.romania_today() <= coalesce(prompts.ends_on, prompts.starts_on + 6) as is_running,
+      case when wanted_language = 'ro' then prompts.prompt_ro
+        else prompts.other_words ->> wanted_language end as own_words
+    from public.writing_prompts as prompts
+    where prompts.deleted_at is null and prompts.starts_on <= public.romania_today()
+  ),
+  seen as (
+    -- Step 2: the stories this reader may see, numbered in each prompt, the newest first.
+    select found.prompt_id, found.story_id,
+      row_number() over (partition by found.prompt_id
+        order by stories.first_published_at desc nulls last, stories.slug) as place
+    from public.stories_by_prompt(array(select started.id from started)) as found
+    join public.stories on stories.id = found.story_id
+  ),
+  row_of_prompt as (
+    -- Step 3: each prompt's number of stories and its row, at most 20 cards (CLAUDE.md rule 20).
+    select seen.prompt_id, count(*) as total,
+      jsonb_agg(public.story_card_json(seen.story_id) order by seen.place)
+        filter (where seen.place <= 20) as cards
+    from seen group by seen.prompt_id
+  )
+  -- Step 4: the reader's own words, or the English ones; what runs today first, weekly before campaign.
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'prompt_id', started.id,
+      'prompt_kind', started.prompt_kind,
+      'words', coalesce(started.own_words, started.prompt_en),
+      'words_language', case when started.own_words is null then 'en' else wanted_language end,
+      'tag_name', coalesce(started.tag_names ->> wanted_language, started.tag_names ->> 'en'),
+      'starts_on', started.starts_on,
+      'ends_on', started.last_day,
+      'is_current', started.is_running,
+      'campaign_slug', public.open_campaign_slug(started.campaign_slug),
+      'total', coalesce(row_of_prompt.total, 0),
+      'stories', coalesce(row_of_prompt.cards, '[]'::jsonb))
+    order by started.is_running desc,
+      case when started.is_running and started.prompt_kind = 'weekly' then 0 else 1 end,
+      started.starts_on desc, started.prompt_kind desc), '[]'::jsonb)
+  from started left join row_of_prompt on row_of_prompt.prompt_id = started.id;
+$$;
+
+
+ALTER FUNCTION "public"."prompts_page"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompts_page"("wanted_language" "text") IS 'Every writing prompt that has started, with the stories this reader may see, for the page /prompts (S1-E11-107).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."provider_email_verified_for_link"("provider_name" "text", "target_user_id" "uuid", "identity_data" "jsonb") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -57788,6 +58074,26 @@ ALTER FUNCTION "public"."queue_message_email"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."queue_message_email"() IS 'Internal trigger: queues one email per chat for a new private message (IDEAS-2 idea 6).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  insert into public.email_outbox (user_id, delivery, notification_ids)
+  select target_user_id, 'decision_reversed', array[notifications.id]
+  from public.notifications
+  where notifications.user_id = target_user_id and notifications.mail_thread_id = target_thread_id
+    and public.account_has_email(target_user_id)
+  order by notifications.created_at desc limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") IS 'Internal: queues the email about a reversed decision, for a member who needs a new password first (S1-E10-34).';
 
 
 
@@ -64198,6 +64504,31 @@ ALTER FUNCTION "public"."reusable_stories_export"("owner_id" "uuid", "wanted" "p
 
 
 COMMENT ON FUNCTION "public"."reusable_stories_export"("owner_id" "uuid", "wanted" "public"."exports", "current_fingerprint" "text") IS 'Internal: the writer''s unchanged copy of the same choices and format from the last 24 hours (S1-E13-05, ADMIN-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('kind', 'decision_reversed', 'actors', '[]'::jsonb,
+    'actor_count', 0, 'story', null, 'chapter', null, 'comment_excerpt', null,
+    'decision_reversed', jsonb_build_object('subject', threads.subject, 'message', first_message.body,
+      'is_open', (public.active_sanction(threads.user_id, 'ban')).id is null))), '[]'::jsonb)
+  from public.notifications
+  join public.moderator_mail_threads as threads on threads.id = notifications.mail_thread_id
+  cross join lateral (
+    select messages.body from public.moderator_mail_messages as messages
+    where messages.thread_id = threads.id and messages.from_team
+    order by messages.created_at limit 1) as first_message
+  where notifications.id = any (queued.notification_ids) and notifications.user_id = queued.user_id;
+$$;
+
+
+ALTER FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") IS 'Internal: the message about a reversed decision for its email (S1-E10-34).';
 
 
 
@@ -71428,6 +71759,13 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     -- Step 16 (SAVED-1): each saved-search page with at least one listed story.
     select saved.path, public.romania_today()
     from public.saved_search_paths() as saved
+    union all
+    -- Step 17 (S1-E11-107): the page of every writing prompt, once a prompt has started. It changes
+    -- when a new prompt starts.
+    select '/prompts', max(prompts.starts_on)
+    from public.writing_prompts as prompts
+    where prompts.deleted_at is null and prompts.starts_on <= public.romania_today()
+    having count(*) > 0
   );
 $$;
 
@@ -74815,6 +75153,31 @@ COMMENT ON FUNCTION "public"."storage_reads_one_file"() IS 'True while Storage r
 
 
 
+CREATE OR REPLACE FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) RETURNS TABLE("prompt_id" "uuid", "story_id" "uuid")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(stories.writing_prompt_id, written.writing_prompt_id), stories.id
+  from public.listed_story_ids('new', null, null, null, null, null, array(
+    select started.id from public.stories as started where started.writing_prompt_id = any (prompt_ids)
+    union
+    -- The other languages of those stories, because the list shows the reader's own edition.
+    select editions.id from public.stories as editions
+    join public.stories as original on original.id = editions.edition_of_story_id
+    where original.writing_prompt_id = any (prompt_ids))) as listed
+  join public.stories on stories.id = listed.story_id
+  -- Another language of a story carries the story's prompt.
+  left join public.stories as written on written.id = stories.edition_of_story_id;
+$$;
+
+
+ALTER FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) IS 'Internal: which stories written from these prompts this reader may see, by the rules of every public list (S1-E11-107).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."stories_classic_cover"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -77165,6 +77528,26 @@ ALTER FUNCTION "public"."story_plan_visibility"("story_slug" "text") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."story_plan_visibility"("story_slug" "text") IS 'The writer''s own "What readers can see" switches for one story (S1-E17-32; story 6.14).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_prompt_json"("story" "public"."stories") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('prompt_id', prompts.id, 'prompt_kind', prompts.prompt_kind,
+    'names', prompts.tag_names)
+  from public.writing_prompts as prompts
+  where prompts.deleted_at is null and prompts.id = coalesce(story.writing_prompt_id,
+    (select written.writing_prompt_id from public.stories as written
+      where written.id = story.edition_of_story_id));
+$$;
+
+
+ALTER FUNCTION "public"."story_prompt_json"("story" "public"."stories") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_prompt_json"("story" "public"."stories") IS 'Internal: the prompt a story was started from, with its short names, for the tag on the story page (S1-E11-105).';
 
 
 
@@ -79596,6 +79979,10 @@ begin
   values (new_thread_id, (select auth.uid()), member_text, true);
   perform public.notify(reversal.user_id, 'moderator_mail_reply', null,
     jsonb_build_object('mail_thread_id', new_thread_id));
+  -- The old password has ended, so the member can't read this in the app before they know it (S1-E10-34).
+  if reversal.outcome = 'other_uploader' then
+    perform public.queue_reversal_email(reversal.user_id, new_thread_id);
+  end if;
 end;
 $$;
 
@@ -79639,6 +80026,28 @@ ALTER FUNCTION "public"."text_placeholders"("value" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."text_placeholders"("value" "text") IS 'Internal: the sorted {{placeholders}} in a text (S1-E11-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  if texts is not null and jsonb_typeof(texts) <> 'object' then
+    raise exception 'The texts must be listed by language.' using errcode = 'check_violation';
+  end if;
+  return (select coalesce(jsonb_object_agg(held.code, btrim(held.words)), '{}')
+    from jsonb_each_text(coalesce(texts, '{}')) as held (code, words)
+    where btrim(coalesce(held.words, '')) <> '');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") IS 'Internal: texts by language without the empty ones and without spaces around them (S1-E11-104).';
 
 
 
@@ -83757,7 +84166,7 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_prompts"() RETURNS TABLE("promp
     AS $$
   select
     writing_prompts.id,
-    writing_prompts.prompt_ro,
+    coalesce(writing_prompts.prompt_ro, writing_prompts.prompt_en),
     writing_prompts.prompt_en,
     writing_prompts.starts_on,
     writing_prompts.starts_on + 6,
@@ -83767,6 +84176,7 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_prompts"() RETURNS TABLE("promp
   from public.writing_prompts
   where (select auth.uid()) is not null
     and writing_prompts.deleted_at is null
+    and writing_prompts.prompt_kind = 'weekly'
     -- An upcoming prompt stays hidden until its first day.
     and writing_prompts.starts_on <= public.romania_today()
   order by writing_prompts.starts_on desc
@@ -83777,7 +84187,7 @@ $$;
 ALTER FUNCTION "public"."writers_hub_prompts"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."writers_hub_prompts"() IS 'The writing prompts that have started, newest first, each with how many writers started a story from it, for the Writers'' hub (GAPS-12c).';
+COMMENT ON FUNCTION "public"."writers_hub_prompts"() IS 'The weekly writing prompts that have started, newest first, each with how many writers started a story from it, in Romanian and English; the apps read it (GAPS-12c, S1-E11-104).';
 
 
 
@@ -84006,6 +84416,119 @@ ALTER FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start
 
 
 COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) IS 'Internal: the writer''s milestones this month (First 5,000 words, 10 notes on one chapter, first contest entry, the goal) and the day each was reached (NEWLOOK-3c, board A03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when jsonb_typeof(tag_names) <> 'object' then false else not exists (
+    select 1 from jsonb_each(tag_names) as held (code, name)
+    where not held.code = any (public.interface_language_codes())
+      or jsonb_typeof(held.name) <> 'string'
+      or char_length(btrim(held.name #>> '{}')) not between 1 and 30
+  ) end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") IS 'Internal: whether a writing prompt''s short names, the tag its stories carry, may be saved (S1-E11-104).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when jsonb_typeof(other_words) <> 'object' then false else not exists (
+    select 1 from jsonb_each(other_words) as held (code, words)
+    where held.code in ('en', 'ro')
+      or not held.code = any (public.interface_language_codes())
+      or jsonb_typeof(held.words) <> 'string'
+      or char_length(btrim(held.words #>> '{}')) not between 1 and 300
+  ) end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") IS 'Internal: whether a writing prompt''s words in the languages after English and Romanian may be saved (S1-E11-104).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "prompt_ro" "text",
+    "prompt_en" "text" NOT NULL,
+    "starts_on" "date" NOT NULL,
+    "updated_by_user_id" "uuid",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "other_words" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "tag_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "prompt_kind" "text" DEFAULT 'weekly'::"text" NOT NULL,
+    "ends_on" "date",
+    "campaign_slug" "text",
+    CONSTRAINT "writing_prompts_days_fit_the_kind" CHECK (
+CASE "prompt_kind"
+    WHEN 'campaign'::"text" THEN (("ends_on" IS NOT NULL) AND ("ends_on" >= "starts_on"))
+    ELSE (("ends_on" IS NULL) AND ("campaign_slug" IS NULL))
+END),
+    CONSTRAINT "writing_prompts_kind_is_known" CHECK (("prompt_kind" = ANY (ARRAY['weekly'::"text", 'campaign'::"text"]))),
+    CONSTRAINT "writing_prompts_other_words_valid" CHECK ("public"."writing_prompt_words_are_valid"("other_words")),
+    CONSTRAINT "writing_prompts_prompt_en_length" CHECK ((("char_length"("btrim"("prompt_en")) >= 1) AND ("char_length"("btrim"("prompt_en")) <= 300))),
+    CONSTRAINT "writing_prompts_prompt_ro_length" CHECK ((("char_length"("btrim"("prompt_ro")) >= 1) AND ("char_length"("btrim"("prompt_ro")) <= 300))),
+    CONSTRAINT "writing_prompts_tag_names_valid" CHECK ("public"."writing_prompt_tags_are_valid"("tag_names"))
+);
+
+
+ALTER TABLE "public"."writing_prompts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."writing_prompts" IS 'kind: platform
+The writing prompts on the Writers'' hub: staff-written words in the site''s languages. A weekly prompt runs 7 days from its start day (GAPS-12c); a campaign prompt runs from its first to its last day (S1-E11-104). No personal data.';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."other_words" IS 'The words in the languages after English and Romanian, by code: {"sv": "…"}. A missing one is read in English (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."tag_names" IS 'The prompt''s short name in each language, {"en": "The suitcase"}: the tag its stories carry (S1-E11-104, S1-E11-105).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."prompt_kind" IS 'weekly: 7 days, the prompt of the week. campaign: from starts_on to ends_on, beside the weekly one (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."ends_on" IS 'A campaign prompt''s last day, included, in Romanian time. Null for a weekly prompt, which always runs 7 days (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."campaign_slug" IS 'The campaign''s page at /c/<slug>, or null when it has none (S1-E11-104).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('prompt_kind', prompt.prompt_kind, 'prompt_ro', prompt.prompt_ro,
+    'prompt_en', prompt.prompt_en, 'other_words', prompt.other_words, 'tag_names', prompt.tag_names, 'starts_on', prompt.starts_on,
+    'ends_on', prompt.ends_on, 'campaign_slug', prompt.campaign_slug);
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") IS 'Internal: a writing prompt as the audit log keeps it (S1-E11-104).';
 
 
 
@@ -88588,28 +89111,6 @@ COMMENT ON COLUMN "public"."writing_habits"."shows_streak" IS 'Whether the membe
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "prompt_ro" "text" NOT NULL,
-    "prompt_en" "text" NOT NULL,
-    "starts_on" "date" NOT NULL,
-    "updated_by_user_id" "uuid",
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "deleted_at" timestamp with time zone,
-    CONSTRAINT "writing_prompts_prompt_en_length" CHECK ((("char_length"("btrim"("prompt_en")) >= 1) AND ("char_length"("btrim"("prompt_en")) <= 300))),
-    CONSTRAINT "writing_prompts_prompt_ro_length" CHECK ((("char_length"("btrim"("prompt_ro")) >= 1) AND ("char_length"("btrim"("prompt_ro")) <= 300)))
-);
-
-
-ALTER TABLE "public"."writing_prompts" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."writing_prompts" IS 'kind: platform
-The prompt of the week on the Writers'' hub: staff-written words in Romanian and English with a start day (GAPS-12c). No personal data.';
-
-
-
 ALTER TABLE ONLY "public"."abuse_image_addresses"
     ADD CONSTRAINT "abuse_image_addresses_pkey" PRIMARY KEY ("evidence_id");
 
@@ -90471,6 +90972,11 @@ ALTER TABLE ONLY "public"."writing_habits"
 
 
 ALTER TABLE ONLY "public"."writing_prompts"
+    ADD CONSTRAINT "writing_prompts_one_campaign_at_a_time" EXCLUDE USING "gist" ("daterange"("starts_on", "ends_on", '[]'::"text") WITH &&) WHERE ((("prompt_kind" = 'campaign'::"text") AND ("deleted_at" IS NULL)));
+
+
+
+ALTER TABLE ONLY "public"."writing_prompts"
     ADD CONSTRAINT "writing_prompts_pkey" PRIMARY KEY ("id");
 
 
@@ -92147,7 +92653,11 @@ CREATE UNIQUE INDEX "writer_spotlights_one_per_day" ON "public"."writer_spotligh
 
 
 
-CREATE UNIQUE INDEX "writing_prompts_one_per_start_day" ON "public"."writing_prompts" USING "btree" ("starts_on") WHERE ("deleted_at" IS NULL);
+CREATE INDEX "writing_prompts_campaign_slug" ON "public"."writing_prompts" USING "btree" ("campaign_slug") WHERE ("campaign_slug" IS NOT NULL);
+
+
+
+CREATE UNIQUE INDEX "writing_prompts_one_per_start_day" ON "public"."writing_prompts" USING "btree" ("starts_on") WHERE (("deleted_at" IS NULL) AND ("prompt_kind" = 'weekly'::"text"));
 
 
 
@@ -96222,6 +96732,11 @@ ALTER TABLE ONLY "public"."writing_days"
 
 ALTER TABLE ONLY "public"."writing_habits"
     ADD CONSTRAINT "writing_habits_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."writing_prompts"
+    ADD CONSTRAINT "writing_prompts_campaign_slug_fkey" FOREIGN KEY ("campaign_slug") REFERENCES "public"."landing_pages"("slug") ON UPDATE CASCADE ON DELETE SET NULL;
 
 
 
@@ -100406,8 +100921,8 @@ GRANT ALL ON FUNCTION "public"."admin_save_submission_call"("call_id" "uuid", "c
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") TO "authenticated";
 
 
 
@@ -102482,6 +102997,10 @@ REVOKE ALL ON FUNCTION "public"."close_finished_safety_checks"("target_country" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") TO "authenticated";
 
@@ -104066,6 +104585,11 @@ GRANT ALL ON FUNCTION "public"."hub_prompt_picks"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."initials_colour_from_retired"("colour" "text") FROM PUBLIC;
 
 
@@ -104733,6 +105257,11 @@ GRANT ALL ON FUNCTION "public"."leave_class_competition"("target_competition_id"
 
 REVOKE ALL ON FUNCTION "public"."leave_space"("slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."leave_space"("slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."leave_story_prompt"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."leave_story_prompt"("story_slug" "text") TO "authenticated";
 
 
 
@@ -105666,6 +106195,11 @@ GRANT ALL ON FUNCTION "public"."my_story_plans"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_story_prompt"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_story_prompt"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") TO "authenticated";
 
@@ -105942,6 +106476,10 @@ REVOKE ALL ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_
 REVOKE ALL ON FUNCTION "public"."open_banned_copy"("token" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."open_banned_copy"("token" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."open_banned_copy"("token" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") FROM PUBLIC;
 
 
 
@@ -106356,6 +106894,21 @@ REVOKE ALL ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid",
 
 
 
+REVOKE ALL ON FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompts_page"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prompts_page"("wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."prompts_page"("wanted_language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."provider_email_verified_for_link"("provider_name" "text", "target_user_id" "uuid", "identity_data" "jsonb") FROM PUBLIC;
 
 
@@ -106617,6 +107170,10 @@ REVOKE ALL ON FUNCTION "public"."queue_instant_email"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."queue_message_email"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") FROM PUBLIC;
 
 
 
@@ -107419,6 +107976,10 @@ GRANT SELECT ON TABLE "public"."exports" TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."reusable_stories_export"("owner_id" "uuid", "wanted" "public"."exports", "current_fingerprint" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") FROM PUBLIC;
 
 
 
@@ -108852,6 +109413,10 @@ GRANT ALL ON FUNCTION "public"."storage_reads_one_file"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."stories_classic_cover"() FROM PUBLIC;
 
 
@@ -109169,6 +109734,10 @@ REVOKE ALL ON FUNCTION "public"."story_plan_chapters"("plan_story_id" "uuid") FR
 
 REVOKE ALL ON FUNCTION "public"."story_plan_visibility"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."story_plan_visibility"("story_slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_prompt_json"("story" "public"."stories") FROM PUBLIC;
 
 
 
@@ -109500,6 +110069,10 @@ REVOKE ALL ON FUNCTION "public"."tell_member_about_reversal"("reversal" "public"
 
 
 REVOKE ALL ON FUNCTION "public"."text_around_passage"("whole_text" "text", "passage" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") FROM PUBLIC;
 
 
 
@@ -110009,6 +110582,23 @@ GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_prompts" TO "service_role";
+GRANT SELECT ON TABLE "public"."writing_prompts" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") FROM PUBLIC;
 
 
 
@@ -111310,11 +111900,6 @@ GRANT SELECT ON TABLE "public"."writing_days" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_habits" TO "service_role";
 GRANT SELECT ON TABLE "public"."writing_habits" TO "authenticated";
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_prompts" TO "service_role";
-GRANT SELECT ON TABLE "public"."writing_prompts" TO "authenticated";
 
 
 

@@ -26,11 +26,11 @@ select is_empty(
   'every country of the research file is seeded');
 select results_eq(
   $$ select kind::text, link, last_checked_on::text from public.safety_contacts where country_code = 'ZZ' order by kind $$,
-  $$ values ('child_helpline', 'https://childhelplineinternational.org/helplines/', '2026-10-24'),
-            ('csam_hotline', 'https://inhope.org', '2026-10-24') $$,
-  'the international fallback is the two directories the CTO checked on 24 Oct 2026 (Q9c)');
+  $$ values ('child_helpline', 'https://childhelplineinternational.org/helplines/', '2026-12-24'),
+            ('csam_hotline', 'https://inhope.org', '2026-12-24') $$,
+  'the international fallback is the two directories of 24 Oct 2026 (Q9c), checked again on 24 Dec 2026');
 select is((select min(last_checked_on)::text from public.safety_contacts where country_code <> 'ZZ'), '2026-10-17',
-  'every seeded row carries the research''s check date');
+  'a row that nobody could confirm again keeps the research''s check date');
 select is_empty($$ select 1 from public.safety_contacts where link is null and phone_number is null $$,
   'every row has a number or a link');
 select results_eq(

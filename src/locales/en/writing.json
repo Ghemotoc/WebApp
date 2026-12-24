@@ -427,6 +427,7 @@
     "failed": "The story wasn’t deleted. Try again.",
     "undoFailed": "Couldn’t bring the story back. Try again.",
     "dialogBody": "Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.",
+    "dialogAlso": "If a class has the story, the class loses it too, with its points. Any contest entry goes too.",
     "goesPublished_one": "{{count}} published chapter",
     "goesPublished_few": "{{count}} published chapters",
     "goesPublished_other": "{{count}} published chapters",
@@ -479,7 +480,7 @@
         "what": "Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult."
       }
     },
-    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.",
+    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can raise it if a reader reports it.",
     "reasons": "Why is it {{rating}}?",
     "reasonsHint": "Select everything that applies.",
     "reasonNames": {
@@ -760,5 +761,14 @@
     "keep": "Keep it",
     "deleteFailed": "The draft wasn't deleted. Try again.",
     "newStoryNote": "The home page draft becomes chapter 1."
+  },
+  "storyPrompt": {
+    "notSaved": "The story is saved, but its prompt isn’t, so it has no prompt tag.",
+    "label": "Writing prompt",
+    "hint": "The story carries the tag “{{name}}” and shows with the others from this prompt.",
+    "takeOff": "Take the tag off",
+    "takenOff": "The tag is off the story.",
+    "takeOffFailed": "Couldn’t take the tag off. Try again.",
+    "weekly": "Prompt of the week"
   }
 }

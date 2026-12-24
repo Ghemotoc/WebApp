@@ -150,7 +150,7 @@
     "count_other": "{{count}} storie",
     "seenBy": {
       "onlyYou": "Solo tu",
-      "public": "Chiunque abbia il link"
+      "public": "Pubblica"
     },
     "new": {
       "button": "Nuova libreria",
@@ -189,7 +189,7 @@
       "saveName": "Salva il nome",
       "saved": "Salvato",
       "audienceLabel": "Chi la vede",
-      "audienceHint": "Se è pubblica, si vedono il nome, le storie e il nome utente di chi l’ha creata.",
+      "audienceHint": "Una libreria pubblica compare sul profilo, con il nome, le storie e il nome utente.",
       "remove": "Togli",
       "removeLabel": "Togli {{title}} da questa libreria",
       "delete": "Elimina la libreria",

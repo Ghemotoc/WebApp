@@ -406,6 +406,7 @@
     <string name="writing__deleteStory__failed">The story wasn’t deleted. Try again.</string>
     <string name="writing__deleteStory__undoFailed">Couldn’t bring the story back. Try again.</string>
     <string name="writing__deleteStory__dialogBody">Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.</string>
+    <string name="writing__deleteStory__dialogAlso">If a class has the story, the class loses it too, with its points. Any contest entry goes too.</string>
     <string name="writing__deleteStory__goesComments">their comments and notes</string>
     <!-- %1 = list -->
     <string name="writing__deleteStory__goesWith">%1$s go with it.</string>
@@ -455,7 +456,7 @@
     <string name="writing__labels__guide__16_plus__what">Can include strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.</string>
     <string name="writing__labels__guide__18_plus__who">For readers of 18 and over</string>
     <string name="writing__labels__guide__18_plus__what">Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult.</string>
-    <string name="writing__labels__guideRule">At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.</string>
+    <string name="writing__labels__guideRule">At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can raise it if a reader reports it.</string>
     <!-- %1 = rating -->
     <string name="writing__labels__reasons">Why is it %1$s?</string>
     <string name="writing__labels__reasonsHint">Select everything that applies.</string>
@@ -726,4 +727,12 @@
         <item quantity="few">%1$s words</item>
         <item quantity="other">%1$s words</item>
     </plurals>
+    <string name="writing__storyPrompt__notSaved">The story is saved, but its prompt isn’t, so it has no prompt tag.</string>
+    <string name="writing__storyPrompt__label">Writing prompt</string>
+    <!-- %1 = name -->
+    <string name="writing__storyPrompt__hint">The story carries the tag “%1$s” and shows with the others from this prompt.</string>
+    <string name="writing__storyPrompt__takeOff">Take the tag off</string>
+    <string name="writing__storyPrompt__takenOff">The tag is off the story.</string>
+    <string name="writing__storyPrompt__takeOffFailed">Couldn’t take the tag off. Try again.</string>
+    <string name="writing__storyPrompt__weekly">Prompt of the week</string>
 </resources>

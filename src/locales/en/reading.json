@@ -169,7 +169,10 @@
     "partsInLibraryFact_few": "{{have}} of {{count}} parts",
     "partsInLibraryFact_other": "{{have}} of {{count}} parts",
     "visitorPrompt": "Log in to follow, like or save.",
-    "moreLikeThis": "More like this"
+    "moreLikeThis": "More like this",
+    "promptTagLabel": "Stories from the prompt “{{name}}”",
+    "weeklyPrompt": "Prompt of the week",
+    "campaignPrompt": "Writing prompt"
   },
   "reader": {
     "next": "Next chapter",

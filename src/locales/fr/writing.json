@@ -435,6 +435,7 @@
     "failed": "Impossible de supprimer l’histoire. Réessaie.",
     "undoFailed": "Impossible de récupérer l’histoire. Réessaie.",
     "dialogBody": "Masquée aussitôt, gardée 30 jours dans Supprimés récemment, où tu peux la récupérer, puis supprimée définitivement.",
+    "dialogAlso": "Si l’histoire est dans une classe, elle disparaît de la classe aussi, avec ses points. Sa participation à un concours est supprimée également.",
     "goesPublished_one": "{{count}} chapitre publié",
     "goesPublished_few": "{{count}} chapitres publiés",
     "goesPublished_many": "{{count}} de chapitres publiés",
@@ -489,7 +490,7 @@
         "what": "Peut contenir du sexe explicite entre adultes, une violence crue et le genre Érotique, qui entraîne toujours la classification Adultes."
       }
     },
-    "guideRule": "Pour toutes les classifications : aucun contenu sexuel avec une personne de moins de 18 ans, réelle ou fictive. Un doute ? Choisis la classification la plus haute ; notre équipe peut la changer si quelqu’un signale l’histoire.",
+    "guideRule": "Pour toutes les classifications : aucun contenu sexuel avec une personne de moins de 18 ans, réelle ou fictive. Un doute ? Choisis la classification la plus haute ; notre équipe peut la relever si quelqu’un signale l’histoire.",
     "reasons": "Pourquoi {{rating}} ?",
     "reasonsHint": "Coche tout ce qui s’applique.",
     "reasonNames": {
@@ -775,5 +776,14 @@
     "keep": "Le garder",
     "deleteFailed": "Impossible de supprimer le brouillon. Réessaie.",
     "newStoryNote": "Le brouillon de la page d’accueil devient le chapitre 1."
+  },
+  "storyPrompt": {
+    "notSaved": "L’histoire est enregistrée, mais pas son lien avec l’idée. Elle n’a donc pas le tag de l’idée.",
+    "label": "Idée d’écriture",
+    "hint": "L’histoire porte le tag « {{name}} » et s’affiche avec les autres nées de cette idée.",
+    "takeOff": "Retirer le tag",
+    "takenOff": "Le tag est retiré de l’histoire.",
+    "takeOffFailed": "Impossible de retirer le tag. Réessaie.",
+    "weekly": "Idée de la semaine"
   }
 }

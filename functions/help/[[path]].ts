@@ -8,7 +8,7 @@
  * server/guide-forwards.ts).
  * Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, as functions/index.ts.
  */
-import { movedHelpPageForward } from '../../server/guide-forwards';
+import { movedPageForward } from '../../server/guide-forwards';
 import { withSecurityHeaders } from '../../server/security-headers';
 import { websitePageAnswer, type WebsitePagesContext } from '../../server/website-head-function';
 
@@ -20,7 +20,7 @@ import { websitePageAnswer, type WebsitePagesContext } from '../../server/websit
  */
 export const onRequestGet = async (context: WebsitePagesContext): Promise<Response> => {
   // Step 1: a moved page forwards for good; everything else is the page with its tags.
-  const answer = movedHelpPageForward(context.request) ?? (await websitePageAnswer(context));
+  const answer = movedPageForward(context.request) ?? (await websitePageAnswer(context));
   // Step 2: the security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's
   // answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');

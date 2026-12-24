@@ -43,6 +43,7 @@ export const plainPageStarts: ReadonlySet<string> = new Set([
   'notifications',
   'parent-consent',
   'plan',
+  'prompts',
   'report',
   'reset-password',
   'resources',

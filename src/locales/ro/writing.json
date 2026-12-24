@@ -427,6 +427,7 @@
     "failed": "Povestea nu a fost ștearsă. Încearcă din nou.",
     "undoFailed": "Nu am putut aduce povestea înapoi. Încearcă din nou.",
     "dialogBody": "Ascunsă imediat, păstrată 30 de zile la Șterse recent, cu Anulează, apoi ștearsă definitiv.",
+    "dialogAlso": "Dacă povestea e la o clasă, dispare și din clasă, cu punctele ei. Dispare și orice înscriere la concurs.",
     "goesPublished_one": "{{count}} capitol publicat",
     "goesPublished_few": "{{count}} capitole publicate",
     "goesPublished_other": "{{count}} de capitole publicate",
@@ -479,7 +480,7 @@
         "what": "Poate include sex explicit între adulți, violență explicită și genul Erotica, care setează mereu Adulți."
       }
     },
-    "guideRule": "La orice clasificare: fără conținut sexual cu persoane sub 18 ani, reale sau fictive. Nu ești sigur? Alege clasificarea mai mare; echipa noastră o poate schimba dacă un cititor o raportează.",
+    "guideRule": "La orice clasificare: fără conținut sexual cu persoane sub 18 ani, reale sau fictive. Nu ești sigur? Alege clasificarea mai mare; echipa noastră o poate ridica dacă un cititor o raportează.",
     "reasons": "De ce este {{rating}}?",
     "reasonsHint": "Bifează tot ce se potrivește.",
     "reasonNames": {
@@ -760,5 +761,14 @@
     "keep": "Păstrează",
     "deleteFailed": "Ciorna nu s-a șters. Încearcă din nou.",
     "newStoryNote": "Ciorna de pe prima pagină devine capitolul 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Povestea e salvată, dar legătura cu tema nu, așa că nu are eticheta temei.",
+    "label": "Temă de scris",
+    "hint": "Povestea poartă eticheta „{{name}}” și apare lângă celelalte pornite de la tema asta.",
+    "takeOff": "Scoate eticheta",
+    "takenOff": "Povestea nu mai are eticheta.",
+    "takeOffFailed": "Eticheta nu s-a putut scoate. Încearcă din nou.",
+    "weekly": "Tema săptămânii"
   }
 }
