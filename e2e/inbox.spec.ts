@@ -30,8 +30,12 @@ import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './su
 /** The seeded chat between teacher and adult_writer (supabase/seed.sql). */
 const seededChatId = '00000000-0000-4000-a000-000000000901';
 
-/** The blocker persona: the account the moderation decision in E17's test is about. */
-const blockerId = '00000000-0000-4000-8000-000000000015';
+/**
+ * The teacher persona: the account the moderation decision in E17's test is about. It must have no
+ * open case in the seed: a report joins the open case about the same profile, so deciding and
+ * deleting it would take the seeded case away from the moderation queue's test (S1-E1-18).
+ */
+const teacherId = '00000000-0000-4000-8000-000000000007';
 
 /** Whether adults_only was on before this file, so it is put back as it was. */
 let wasAdultsOnly = 'true';
@@ -77,12 +81,12 @@ function resetChats() {
       where handle in ('adult_writer', 'teacher', 'blocker', 'teen_17');`);
 }
 
-/** Takes away the report, case, decision and notes E17's test made about blocker. */
+/** Takes away the report, case, decision and notes E17's test made about teacher. */
 function resetDecision() {
   runSql(`
-    delete from public.notifications where user_id = '${blockerId}';
-    delete from public.appeals where user_id = '${blockerId}';
-    delete from public.sanctions where user_id = '${blockerId}'
+    delete from public.notifications where user_id = '${teacherId}' and kind = 'moderation_decision';
+    delete from public.appeals where user_id = '${teacherId}';
+    delete from public.sanctions where user_id = '${teacherId}'
       and case_id in (select case_id from public.reports where details = 'e2e inbox decision');
     delete from public.case_actions
       where case_id in (select case_id from public.reports where details = 'e2e inbox decision');
@@ -90,20 +94,20 @@ function resetDecision() {
       delete from public.reports where details = 'e2e inbox decision' returning case_id
     )
     delete from public.cases where id in (select case_id from made);
-    delete from public.rate_limit_events where user_id = '${blockerId}';`);
+    delete from public.rate_limit_events where user_id = '${teacherId}';`);
 }
 
 /**
- * Warns blocker through a report by adult_writer and a moderator's decision, which sends blocker
+ * Warns teacher through a report by adult_writer and a moderator's decision, which sends teacher
  * a moderation_decision note (S1-E10-04).
  *
  * @returns the note's id and the statement's reference
  */
-async function warnTheBlocker(): Promise<{ noteId: string; reference: string }> {
+async function warnTheTeacher(): Promise<{ noteId: string; reference: string }> {
   const { client: reporter } = await signInPersona('adult_writer');
   const reported = await reporter.rpc('report_item', {
     item_type: 'profile',
-    item_reference: 'blocker',
+    item_reference: 'teacher',
     reason: 'spam',
     details: 'e2e inbox decision',
   });
@@ -122,11 +126,11 @@ async function warnTheBlocker(): Promise<{ noteId: string; reference: string }> 
   expect(decided.error).toBeNull();
   return {
     noteId: runSql(
-      `select id from public.notifications where user_id = '${blockerId}'
+      `select id from public.notifications where user_id = '${teacherId}'
          and kind = 'moderation_decision' order by created_at desc limit 1`,
     ),
     reference: runSql(
-      `select reference from public.statements_of_reasons where user_id = '${blockerId}'
+      `select reference from public.statements_of_reasons where user_id = '${teacherId}'
          order by created_at desc limit 1`,
     ),
   };
@@ -293,8 +297,8 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
   });
 
   test('a decision about a post opens in the panel with its reasons (E17)', async ({ browser }) => {
-    const { noteId, reference } = await warnTheBlocker();
-    const page = await openAs(browser, 'blocker', `/inbox?show=notes&note=${noteId}`);
+    const { noteId, reference } = await warnTheTeacher();
+    const page = await openAs(browser, 'teacher', `/inbox?show=notes&note=${noteId}`);
     await expect(page.getByRole('heading', { name: 'Decision about the profile' })).toBeVisible();
     await expect(page.getByText('From the moderation team · always sent')).toBeVisible();
     await expect(page.getByText(/^A person on the team, /)).toBeVisible();
