@@ -2779,15 +2779,17 @@ from public.legal_documents where legal_documents.slug = 'contact';
 /* ---------- Help, "Writers' rights" ---------- */
 
 /**
- * pg_temp.correct_live_text: publishes, from today, one new version of a live website entry with
+ * pg_temp.correct_writers_rights_page: publishes, from today, one new version of a live website entry with
  * several exact passages of one text field replaced. A temporary function.
  * Inputs: the content kind ('help_page'), the entry key, the language, the field
  * ('body') and the passages, as pairs of the words now live and the new words.
  * It does nothing when the entry isn't live, when staff wrote the live version, or when none of
  * the old words are there. A passage that is no longer there is skipped.
+ * It has a name of its own because an older migration leaves a function named correct_live_text
+ * behind in the same session.
  * Errors: none of its own; the cms_versions checks refuse content that breaks an entry's limits.
  */
-create function pg_temp.correct_live_text(wanted_kind text, wanted_key text, wanted_language text,
+create function pg_temp.correct_writers_rights_page(wanted_kind text, wanted_key text, wanted_language text,
   field_name text, passages text[])
 returns void
 language plpgsql
@@ -2829,12 +2831,15 @@ begin
 end;
 $$;
 
-select pg_temp.correct_live_text('help_page', 'writers-rights', 'en', 'body', array[
+select pg_temp.correct_writers_rights_page('help_page', 'writers-rights', 'en', 'body', array[
   [$w$use it in our advertising outside the app or give it to anyone else. We don't use it$w$,
    $w$use it in our advertising outside the app or give it to anyone else. One exception: if a story is reported and our moderators can't read its language, a machine may translate it for them, only to decide on the report. We don't use it$w$]
 ]);
 
-select pg_temp.correct_live_text('help_page', 'writers-rights', 'ro', 'body', array[
+select pg_temp.correct_writers_rights_page('help_page', 'writers-rights', 'ro', 'body', array[
   [$w$folosi în reclamele noastre în afara aplicației și nici da altcuiva. Nu o folosim$w$,
    $w$folosi în reclamele noastre în afara aplicației și nici da altcuiva. O singură excepție: dacă o poveste este raportată și moderatorii noștri nu îi cunosc limba, textul poate fi tradus automat pentru ei, doar ca să poată decide asupra raportării. Nu o folosim$w$]
 ]);
+
+-- The temporary function has done its work.
+drop function pg_temp.correct_writers_rights_page(text, text, text, text, text[]);
