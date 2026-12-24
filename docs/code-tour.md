@@ -541,6 +541,8 @@ Our server talks to Yoti; the browser only follows links, and the database keeps
   → Yoti's hosted page: a selfie or an ID document
 Yoti → POST /api/age-check/webhook → Yoti's signature checked → the result fetched from Yoti
   → record_age_check_result(), signed → profiles.age_check_result, age_checked_at, age_check_method
+Yoti → /age-check/app-return for a check started in an app ({"from":"app"} in the start's body, S1-E16-21):
+  server/age-check/app-return.ts opens tech.ghemotoc.app://age-check, and the app asks my_age_check() itself
 Yoti → /age-check/return (AgeCheckReturnPage) → my_age_check() every 2 s → the message (lib/returnOutcome.ts)
 ```
 

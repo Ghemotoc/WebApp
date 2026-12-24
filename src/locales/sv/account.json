@@ -213,6 +213,11 @@
       "cancelledBody": "Du lämnade Didit innan kontrollen var klar. Inget är sparat. Börja om när du är redo.",
       "startAgain": "Börja om"
     },
+    "appReturn": {
+      "heading": "Tillbaka till appen",
+      "body": "Appen visar vad som händer nu.",
+      "action": "Öppna appen"
+    },
     "notice": {
       "heading": "Bekräfta åldern",
       "body": "Du kan bara läsa tills åldern är bekräftad.",
