@@ -127,3 +127,5 @@ decrufix
 decanthems
 decnonfictionb
 deckidsrating
+decnonfictionc
+decreligiousc
