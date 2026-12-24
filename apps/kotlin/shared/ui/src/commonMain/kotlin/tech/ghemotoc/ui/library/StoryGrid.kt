@@ -8,9 +8,8 @@ package tech.ghemotoc.ui.library
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
@@ -28,8 +27,8 @@ import tech.ghemotoc.ui.covers.CoverChoice
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.state.MoreFoot
+import tech.ghemotoc.ui.stories.CoverColumns
 import tech.ghemotoc.ui.stories.StoryCardAnswer
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -57,9 +56,8 @@ internal fun StoryGrid(
 ) {
     val covers = remember(pile.stories) { coversForRow(pile.stories.map { it.coverSource }) }
     LazyVerticalGrid(
-        // As many covers of the one size as fit; three on most phones.
-        columns = GridCells.Adaptive(GhemotocSize.coverShelf),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+        columns = CoverColumns,
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide),
     ) {
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header() }
@@ -84,7 +82,7 @@ private fun GridCover(
 ) {
     var isMenuOpen by remember { mutableStateOf(false) }
     val openMenu: (() -> Unit)? = if (choices.isEmpty()) null else ({ isMenuOpen = true })
-    Box(
+    BoxWithConstraints(
         Modifier.combinedClickable(
             role = Role.Button,
             onLongClickLabel = menuLabel,
@@ -96,7 +94,8 @@ private fun GridCover(
             story.title,
             story.writer.shownName,
             cover,
-            GhemotocSize.coverShelf,
+            // The width its column has: a narrow phone's covers are a little smaller.
+            maxWidth,
             spokenName = spokenCover(story),
         )
         DropdownMenu(isMenuOpen, onDismissRequest = { isMenuOpen = false }) {

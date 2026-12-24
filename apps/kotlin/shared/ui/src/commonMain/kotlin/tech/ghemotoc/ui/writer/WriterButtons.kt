@@ -6,16 +6,15 @@
 package tech.ghemotoc.ui.writer
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.ui.components.BarButton
+import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
@@ -36,33 +35,35 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 @Composable
 internal fun FollowButton(isFollowing: Boolean, name: String, onFollow: (Boolean) -> Unit) {
     if (isFollowing) {
-        QuietButton(
-            stringResource(Res.string.people__follow__following),
-            onClick = { onFollow(false) },
-            modifier = Modifier.fillMaxWidth(),
-            icon = GhemotocIcons.Check,
-            isSelected = true,
-            spokenText = stringResource(Res.string.people__follow__followingNamed, name),
-        )
+        ButtonGroup {
+            QuietButton(
+                stringResource(Res.string.people__follow__following),
+                onClick = { onFollow(false) },
+                icon = GhemotocIcons.Check,
+                isSelected = true,
+                spokenText = stringResource(Res.string.people__follow__followingNamed, name),
+            )
+        }
     } else {
-        MainButton(
-            stringResource(Res.string.people__follow__follow),
-            onClick = { onFollow(true) },
-            modifier = Modifier.fillMaxWidth(),
-            spokenText = stringResource(Res.string.people__follow__followNamed, name),
-        )
+        ButtonGroup {
+            MainButton(
+                stringResource(Res.string.people__follow__follow),
+                onClick = { onFollow(true) },
+                spokenText = stringResource(Res.string.people__follow__followNamed, name),
+            )
+        }
     }
 }
 
 /** Ends the block. */
 @Composable
 internal fun UnblockButton(name: String, onUnblock: () -> Unit) =
-    QuietButton(stringResource(Res.string.people__safety__unblock, name), onClick = onUnblock, modifier = Modifier.fillMaxWidth())
+    ButtonGroup { QuietButton(stringResource(Res.string.people__safety__unblock, name), onClick = onUnblock) }
 
 /** Share and the three dots. Nobody can report or block themselves, so the own page has no menu. */
 @Composable
 internal fun WriterMenuButtons(content: WriterContent, actions: WriterActions) {
-    BarButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = actions.share)
+    IconButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = actions.share)
     if (content.profile.isMe) return
     var isOpen by remember { mutableStateOf(false) }
     val close = { isOpen = false }

@@ -87,6 +87,52 @@ the apps' own list of sizes (`contracts/app-sizes.json`):
 
 CI (`npm run apps:theme:check`) fails when they drift.
 
+## Rows, section titles and covers (S1-E16-17a)
+
+A list on a screen is built from these shared parts in `shared/ui/.../ui/`. A new list uses them, and
+never draws a row of its own.
+
+- `components/SectionTitle.kt`: the name of a part of a page. With a count and `onOpen` the whole
+  title opens the full list, with an arrow at the end.
+- `components/ListRow.kt`: the row under the others: something before (a cover, a circle), a title of
+  up to two lines, one quiet line, and one short fact at the end (`RowEnd`: what is drawn and what a
+  screen reader says). With large text the fact moves under the line, so the title keeps its room.
+  - `stories/StoryRow.kt`: a story with its cover. `people/PersonRow.kt`: a member with a circle.
+  - `components/SettingRow.kt`: a setting with what is chosen, or a button.
+- `covers/StoryCover.kt`: a cover's title is never under 11, and the paper label grows to hold a long
+  word (`PaperLabelRoom.kt`). Words under a cover only show when the cover itself draws no title, or
+  with large text.
+- `stories/CoverCells.kt`: a grid of covers from margin to margin, at least three in a line.
+- `stories/ShelfSection.kt`: a section title with one line of covers, for Home and Browse.
+
+## Buttons, fields and chips (S1-E16-17b)
+
+They live in `shared/ui/.../ui/components/`. A screen never uses Material's own.
+
+- `MainButton`: the one main thing to do on a page. `QuietButton`: the others, and a state that is on,
+  such as Following. Both have `isSmall` for a card or a row. A button is as wide as `buttonWidest`
+  (`contracts/app-sizes.json`) at most and stands in the middle.
+- `ButtonGroup`: two buttons that belong together. They share the line when both texts fit in one
+  line, and stand under each other when they don't.
+- `LinkButton`: words only, starting on the page's margin. In the top bar it is `BarLink`.
+- `IconButton`: an icon only, always with a spoken name; `isFramed` draws the edge.
+- `TextField`: the label above, the hint or the problem under it, and `PickField` for a list.
+- `ChipRow` with `Chip` (on or off) and `MenuChip` (opens a list).
+
+`PartsPage.kt` in the picture test draws them together (`parts*.png`).
+
+## Windows, cards, empty pages and notices (S1-E16-17c)
+
+- `WindowPage`: a window from the bottom, for a short task or a question. It draws the name, Close (at
+  the start on iPhone, at the end on Android), Back in a later step (`onBack`) and the buttons. Words
+  in the middle of it are `WindowText`. In a question the main button comes first.
+- `StartMessage`: what stands where a list or a page has nothing to show, with the next step under it.
+  `StartPage` puts it in the middle of the room under the bar; `isWholePage` takes the larger title.
+- `ContentCard`: the box with one fill and 16 px corners. A page never paints its own.
+- `Notice`: the bar at the foot that says what happened, with one action such as Undo.
+
+To see a window in the pictures, give its `Shot` the words to press in `taps`.
+
 ## Database types (APPS-2a)
 
 `npm run apps:database` writes `shared/core/.../tech/ghemotoc/core/database/` from
@@ -234,9 +280,14 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
 - No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d), and rules ported from the website are tested
   against the shared cases.
+- Largest text (S1-E16-19): interface text follows the phone's text setting up to 2 times its normal
+  size, set once in `GhemotocTheme` (`TextLimit.kt`). Android's own curve is kept, so its largest
+  headings grow a little less. Story text has no limit: it asks `phoneTextScale()`, never the density.
 - No typed sizes: `16.dp` and `12.sp` stay out of the screens (S1-E16-16). The few places that may
   still hold a number are `allowedPaths` in `scripts/contracts/app-size-guard.ts`; that list only
   gets shorter.
+- No Material buttons, text fields or chips in a screen (S1-E16-17b): the same guard fails on their
+  import outside `materialPaths`.
 - Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps). CI runs
   `npm run apps:staff-guard` (APPS-2e), which fails on any staff or admin name in this folder's code
   or texts; comments may mention staff, and member names such as `story_changed_by_staff` pass.

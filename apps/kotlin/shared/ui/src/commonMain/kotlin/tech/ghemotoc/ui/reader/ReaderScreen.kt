@@ -13,14 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,8 +43,10 @@ import tech.ghemotoc.data.ReadingSettingsState
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.chapterPaper
 import tech.ghemotoc.data.minutesIntoTheDay
+import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -186,9 +181,7 @@ private fun ReaderBody(
                     LoadingPlaceholder(stringResource(Res.string.reading__reader__chapterBar)) { ReaderSkeleton() }
                 }
                 state is ScreenState.Problem && state.problem != DataProblem.NotFound ->
-                    Column(Modifier.verticalScroll(rememberScrollState())) {
-                        PageSection { CouldNotLoad(state.problem, failedTries, reader.loader::tryAgain) }
-                    }
+                    StartPage { CouldNotLoad(state.problem, failedTries, reader.loader::tryAgain) }
                 else -> ChapterUnavailable()
             }
         }
@@ -347,17 +340,10 @@ private fun GateOver(reader: ReaderLoader, content: ReaderContent.Chapter) {
 @Composable
 private fun ReaderNoticeLine(reader: ReaderLoader, modifier: Modifier) {
     val notice by reader.notice.collectAsStateWithLifecycle()
-    val host = remember { SnackbarHostState() }
     val words = when (notice) {
         null -> null
         ReaderNotice.LikeNotSaved -> stringResource(Res.string.reading__likes__failed)
         ReaderNotice.LikeNotAllowed -> stringResource(Res.string.reading__likes__readOnly)
     }
-    LaunchedEffect(words) {
-        if (words != null) {
-            host.showSnackbar(words)
-            reader.noticeShown()
-        }
-    }
-    SnackbarHost(host, modifier.windowInsetsPadding(WindowInsets.safeDrawing))
+    Notice(words, reader::noticeShown, modifier)
 }

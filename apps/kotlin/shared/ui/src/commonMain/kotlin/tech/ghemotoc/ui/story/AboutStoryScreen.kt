@@ -20,7 +20,7 @@ import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__storyPage__contentNoteHeading
 import tech.ghemotoc.ui.resources.reading__storyPage__sideColumnLabel
@@ -59,7 +59,7 @@ internal fun AboutPage(story: StoryPageAnswer) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         if (story.blurb.isNotBlank()) PageSection { StoryText(story.blurb, story.languageCode) }
         if (note.isNotEmpty()) {
-            PageSection(top = GhemotocSpace.section) { SectionHeading(stringResource(Res.string.reading__storyPage__contentNoteHeading)) }
+            PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.reading__storyPage__contentNoteHeading)) }
             PageSection(top = GhemotocSpace.small) { StoryText(note, story.languageCode) }
         }
         PageSection { AboutFacts(story) }

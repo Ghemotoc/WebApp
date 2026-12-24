@@ -45,13 +45,13 @@
         <item quantity="other">%1$s years ago</item>
     </plurals>
     <string name="appHome__agoShort__now">now</string>
-    <!-- %1 = count -->
+    <!-- %1 = number -->
     <string name="appHome__agoShort__minutes">%1$s min</string>
-    <!-- %1 = count -->
+    <!-- %1 = number -->
     <string name="appHome__agoShort__hours">%1$s h</string>
-    <!-- %1 = count -->
+    <!-- %1 = number -->
     <string name="appHome__agoShort__days">%1$s d</string>
-    <!-- %1 = count -->
+    <!-- %1 = number -->
     <string name="appHome__agoShort__weeks">%1$s w</string>
     <!-- %1 = count -->
     <plurals name="appHome__agoShort__months">

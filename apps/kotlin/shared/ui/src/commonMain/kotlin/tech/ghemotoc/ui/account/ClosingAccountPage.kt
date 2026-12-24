@@ -7,11 +7,7 @@
  */
 package tech.ghemotoc.ui.account
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,12 +26,13 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
-import tech.ghemotoc.ui.library.RowsBox
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.accountDeletion__closing__heading
 import tech.ghemotoc.ui.resources.accountDeletion__closing__keep
@@ -48,7 +45,6 @@ import tech.ghemotoc.ui.resources.common__nav__logOutFailed
 import tech.ghemotoc.ui.settings.DownloadDataLink
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.signin.PageText
-import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -61,18 +57,18 @@ internal fun ClosingAccountPage(deleteAfter: Instant, modifier: Modifier) {
     SettingsFrame(stringResource(Res.string.accountDeletion__closing__heading), modifier, hasBack = false) {
         ClosingState(deleteAfter)
         actions.problem?.let { ProblemLine(stringResource(it)) }
-        MainButton(
-            stringResource(Res.string.accountDeletion__closing__keep),
-            actions::keep,
-            Modifier.fillMaxWidth(),
-            isResting = actions.isBusy,
-        )
-        QuietButton(
-            stringResource(Res.string.accountDeletion__closing__logOut),
-            actions::logOut,
-            Modifier.fillMaxWidth(),
-            isResting = actions.isBusy,
-        )
+        ButtonGroup {
+            MainButton(
+                stringResource(Res.string.accountDeletion__closing__keep),
+                actions::keep,
+                isResting = actions.isBusy,
+            )
+            QuietButton(
+                stringResource(Res.string.accountDeletion__closing__logOut),
+                actions::logOut,
+                isResting = actions.isBusy,
+            )
+        }
         DownloadDataLink()
     }
 }
@@ -103,15 +99,13 @@ private class ClosingActions(private val backend: GhemotocBackend, private val s
 /** The date, and what it means until then. */
 @Composable
 private fun ClosingState(deleteAfter: Instant) {
-    RowsBox {
-        Column(Modifier.padding(GhemotocSpace.cardInside), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-            Text(
-                stringResource(Res.string.accountDeletion__closing__stateTitle, longDate(deleteAfter)),
-                style = GhemotocText.label,
-                color = GhemotocTokens.colors.heading,
-            )
-            PageText(stringResource(Res.string.accountDeletion__closing__stateText))
-        }
+    ContentCard {
+        Text(
+            stringResource(Res.string.accountDeletion__closing__stateTitle, longDate(deleteAfter)),
+            style = GhemotocText.label,
+            color = GhemotocTokens.colors.heading,
+        )
+        PageText(stringResource(Res.string.accountDeletion__closing__stateText))
     }
 }
 
@@ -141,5 +135,5 @@ private fun ReopeningLine() {
 @Composable
 private fun ColumnScope.ReopeningFailed(onTryAgain: () -> Unit) {
     ProblemLine(stringResource(Res.string.accountDeletion__closing__keepFailed))
-    MainButton(stringResource(Res.string.accountDeletion__closing__keep), onTryAgain, Modifier.fillMaxWidth())
+    ButtonGroup { MainButton(stringResource(Res.string.accountDeletion__closing__keep), onTryAgain) }
 }

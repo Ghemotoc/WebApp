@@ -26,11 +26,17 @@ class ReadingTextStyleTest {
     }
 
     @Test
-    fun `with no size picked the text grows with the device, up to the largest size`() {
+    fun `with no size picked the text grows with the phone, without a limit`() {
         assertEquals(18, readingTextSize(ReadingSettings(), fontScale = 1f, window = phone))
         assertEquals(27, readingTextSize(ReadingSettings(), fontScale = 1.5f, window = phone))
-        assertEquals(28, readingTextSize(ReadingSettings(), fontScale = 2f, window = phone))
+        assertEquals(36, readingTextSize(ReadingSettings(), fontScale = 2f, window = phone))
+        assertEquals(56, readingTextSize(ReadingSettings(), fontScale = 3.1f, window = phone))
         assertEquals(20, readingTextSize(ReadingSettings(), fontScale = 1f, window = DpSize(840.dp, 1100.dp)))
+    }
+
+    @Test
+    fun `text on a small setting stays readable`() {
+        assertEquals(14, readingTextSize(ReadingSettings(), fontScale = 0.5f, window = phone))
     }
 
     @Test
