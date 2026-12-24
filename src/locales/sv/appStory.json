@@ -1,0 +1,12 @@
+{
+  "back": "Tillbaka",
+  "moreOptions": "Fler val",
+  "newestChapters": "Kapitel",
+  "newestPoems": "Dikter",
+  "onShelf": "I biblioteket: {{shelf}}",
+  "removeFromLibrary": "Ta bort från biblioteket",
+  "moods": "Stämningar",
+  "status": "Status",
+  "length": "Längd",
+  "category": "Kategori"
+}

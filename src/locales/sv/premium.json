@@ -1,0 +1,58 @@
+{
+  "freeWhileTesting": "Gratis medan vi testar.",
+  "whatPremiumAdds": "Vad Premium lägger till",
+  "label": "Premium",
+  "limitMet": {
+    "characters": "Gratis har plats för {{limit}} karaktärer per berättelse. Premium har ingen gräns.",
+    "world_entries": "Gratis har plats för {{limit}} poster i Berättelsens värld per berättelse. Premium har ingen gräns.",
+    "ideas": "Gratis har plats för {{limit}} idéer per berättelse. Premium har ingen gräns.",
+    "detail_groups": "Gratis har plats för {{limit}} grupper med egna uppgifter per berättelse. Premium har ingen gräns.",
+    "acts": "Gratis har plats för {{limit}} akter per berättelse. Premium har ingen gräns."
+  },
+  "nothingLost": "Allt som redan finns går att redigera som vanligt.",
+  "plan": {
+    "heading": "Abonnemang",
+    "hint": "Inget går att köpa än.",
+    "loadFailed": "Det gick inte att ladda abonnemanget. Ladda om sidan för att försöka igen.",
+    "free": "Gratis",
+    "pro": {
+      "invite_link": "Pro, gratis i 24 månader",
+      "early_member": "Pro, gratis i 12 månader"
+    },
+    "why": {
+      "invite_link": "Gick med genom en inbjudan · till {{date}}",
+      "early_member": "Alla som går med senast den 31 januari 2027 · till {{date}}"
+    },
+    "openToAll": "Alla Premium-funktioner är gratis för alla tills betalningarna börjar.",
+    "compareTitle": "Jämför abonnemangen",
+    "compareHint": "Gratis, Pro och Premium, för läsare, skribenter eller båda",
+    "compare": "Jämför abonnemang",
+    "caption": "Jämförelse av Gratis, Pro och Premium",
+    "what": "Vad",
+    "names": {
+      "free": "Gratis",
+      "pro": "Pro",
+      "premium": "Premium"
+    },
+    "rows": {
+      "adverts": {
+        "label": "Annonser",
+        "free": "Ja, aldrig utifrån vad du läser",
+        "pro": "Ja, aldrig utifrån vad du läser",
+        "premium": "Inga"
+      },
+      "shelves": {
+        "label": "Bokhyllor",
+        "free": "3, med tio böcker i varje",
+        "pro": "10",
+        "premium": "Ingen gräns"
+      },
+      "price": {
+        "label": "Pris",
+        "free": "–",
+        "pro": "Publiceras innan abonnemangen öppnar",
+        "premium": "Publiceras innan abonnemangen öppnar"
+      }
+    }
+  }
+}

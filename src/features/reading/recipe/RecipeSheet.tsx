@@ -8,6 +8,7 @@
  * the book, from the story page). What it calls: useRecipeFacts() and ingredientAmountText().
  */
 import type { RecipeFields } from '@/schemas/layoutFields';
+import { wordsInSentence } from '@/lib/wordInSentence';
 
 import { useRecipeTranslation } from '../registerRecipeTranslations';
 
@@ -82,7 +83,7 @@ function PrintSteps({ steps }: { steps: RecipeFields['steps'] }) {
 
 /** "Contains: gluten, eggs · Vegetarian", or nothing when the writer ticked none. */
 function containsText(fields: RecipeFields, t: (key: string) => string, locale: string): string {
-  const allergens = fields.allergens.map((one) => t(`allergens.${one}`).toLocaleLowerCase(locale));
+  const allergens = fields.allergens.map((one) => wordsInSentence(t(`allergens.${one}`), locale));
   const parts = [
     allergens.length > 0 ? `${t('contains')} ${allergens.join(', ')}` : '',
     ...fields.diet.map((diet) => t(`diets.${diet}`)),

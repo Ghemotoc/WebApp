@@ -59,10 +59,13 @@ function SentencePiece({
  * @returns the paragraphs
  */
 export function StoryFooterAbout({ statement }: { statement: StoryStatement }) {
-  const { t } = useTranslation('reading');
+  const { t, i18n } = useTranslation('reading');
   // The sentence's words in the interface language (the reading namespace's storyFooter keys).
   const words = t('storyFooter', { returnObjects: true }) as StoryStatementWords;
-  const pieces = statementSentence(statement.facts, words, brand.productName);
+  // The genre comes in the story's own language, so a sentence in another language leaves it out.
+  const isInStoryLanguage = statement.facts.languageCode === i18n.language;
+  const facts = { ...statement.facts, genre: isInStoryLanguage ? statement.facts.genre : null };
+  const pieces = statementSentence(facts, words, brand.productName);
 
   return (
     // overflow-wrap anywhere and min-w-0: a title or name that is one long word wraps inside a 390 px screen instead of widening the footer.

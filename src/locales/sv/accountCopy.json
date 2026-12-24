@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Ladda ner uppgifterna · {{productName}}",
+  "title1": "Kontot är stängt.",
+  "title2": "Uppgifterna går fortfarande att ladda ner.",
+  "lead": "En fil med uppgifterna i kontot: berättelser, kapitel, kommentarer, inlägg, meddelanden och inställningar.",
+  "loading": "Laddar …",
+  "loadFailed": "Det gick inte att ladda sidan. Försök igen om en stund.",
+  "readyHeading": "Ladda ner en kopia",
+  "readyBody": "Berättelserna kommer som Word- och PDF-filer, resten som en datafil. Filen skapas på den här enheten och det kan ta några minuter.",
+  "until": "Länken fungerar till {{time}}. Efter första trycket på knappen fungerar den i {{minutes}} minuter till.",
+  "openUntil": "Länken fungerar till {{time}}.",
+  "download": "Ladda ner kopian",
+  "again": "Ladda ner igen",
+  "making": "Filen skapas. Låt sidan vara öppen.",
+  "done": "Filen finns i mappen för nedladdningar.",
+  "failed": "Det gick inte att skapa filen. Tryck på knappen för att försöka igen.",
+  "leftOutHeading": "Finns inte med i kopian",
+  "leftOutBody": "Det här är olagligt att dela, så det finns inte med i kopian:",
+  "usedHeading": "Länken är använd",
+  "usedBody": "Länken kan öppnas en gång, och tiden har gått ut.",
+  "expiredHeading": "Länken har gått ut",
+  "expiredBody": "Länken öppnades inte i tid.",
+  "goneHeading": "Länken fungerar inte",
+  "goneBody": "En nyare länk har ersatt den, kontot är öppet igen eller så är adressen inte fullständig. Kopiera hela adressen från mejlet.",
+  "newLink": "Vill du ha en ny länk, skriv till {{email}} från kontots e-postadress.",
+  "item": {
+    "line": "{{item}}: {{reason}} (ärende {{reference}})",
+    "story": "Berättelsen ”{{story}}”",
+    "chapter": "Kapitel {{position}} i ”{{story}}”",
+    "comment": "En kommentar till kapitel {{position}} i ”{{story}}”",
+    "picture": "En bild",
+    "other": "Ett objekt"
+  },
+  "reason": {
+    "terrorism": "terrorisminnehåll",
+    "child_sexual_content": "en sexuell bild av ett barn, eller text som visar ett barn på ett sexuellt sätt",
+    "authority_order": "en myndighet har beslutat att det ska tas bort"
+  }
+}

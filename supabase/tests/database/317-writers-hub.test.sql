@@ -150,7 +150,8 @@ insert into guide_keys values
 select is(
   (select count(distinct (versions.entry_key, versions.language_code))
    from public.cms_versions as versions join guide_keys using (entry_key)
-   where versions.content_kind = 'help_page' and versions.market_code is null and versions.status = 'published'),
+   where versions.content_kind = 'help_page' and versions.market_code is null and versions.status = 'published'
+     and versions.language_code in ('en', 'ro')),
   30::bigint, 'each of the fifteen guides is published in English and Romanian');
 select is(
   (select count(distinct content ->> 'section') from public.cms_versions as versions join guide_keys using (entry_key)
@@ -158,7 +159,8 @@ select is(
   1::bigint, 'the guides share one section, so the Resources page and the Help centre group them');
 select is(
   (select count(distinct language_code) from public.cms_versions
-   where content_kind = 'help_page' and entry_key = 'writers-rights' and status = 'published'),
+   where content_kind = 'help_page' and entry_key = 'writers-rights' and status = 'published'
+     and language_code in ('en', 'ro')),
   2::bigint, 'the rights page is published in English and Romanian');
 select is(
   (select count(*) from public.cms_versions as versions

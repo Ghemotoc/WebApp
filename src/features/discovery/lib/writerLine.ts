@@ -7,6 +7,7 @@
  * calls: nothing; the words are in discovery.json ("risingWriters.writes") and writing.json.
  */
 import type { RisingWriter } from '../api/risingWriters';
+import { wordsInSentence } from '@/lib/wordInSentence';
 import type { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 /** The discovery namespace's translate function. */
@@ -26,5 +27,5 @@ export function writerLine(writer: RisingWriter, t: Translate, language: string)
   // Step 2: otherwise the main category, "Writes fiction".
   if (writer.categorySlug === null) return null;
   const category = t(`categories.${writer.categorySlug}`, { ns: 'writing' });
-  return t('risingWriters.writes', { category: category.toLocaleLowerCase(language) });
+  return t('risingWriters.writes', { category: wordsInSentence(category, language) });
 }

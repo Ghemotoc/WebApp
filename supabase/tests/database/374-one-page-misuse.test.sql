@@ -54,6 +54,9 @@ reset role;
 
 /* ---------- Drafts and scheduled translations stay unseen ---------- */
 
+-- Swedish plays a language without this page, so its real one (S1-E18-05) goes away for this test.
+delete from public.cms_versions where entry_key = 'getting-started' and language_code = 'sv';
+
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select public.admin_save_cms_draft('help_page', 'getting-started', '', 'sv',
   '{"title": "Utkast", "section": "", "body": "", "isLegal": false}'::jsonb);

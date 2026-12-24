@@ -25,6 +25,7 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import type { StoryPageData } from '@/features/reading/api/storyPage';
 import { useStoryPage } from '@/features/reading/hooks/useStoryPage';
 import { chapterHeading } from '@/lib/chapter-kinds';
+import { headingInSentence } from '@/lib/wordInSentence';
 
 import type { PublicPlan } from '../api/publicPlan';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
@@ -88,10 +89,10 @@ function ReaderPlace({
   story: StoryPageData | null;
   place: StoryPlace;
 }) {
-  const { t } = useAtlasTranslation();
+  const { t, i18n } = useAtlasTranslation();
   // "Chapter 14" becomes "chapter 14" inside the sentence ("Reading chapter 14").
   const heading = chapterHeading(t, place.kindPlace);
-  const inSentence = heading.charAt(0).toLocaleLowerCase() + heading.slice(1);
+  const inSentence = headingInSentence(heading, i18n.language);
   const chapterTitle =
     story?.chapters.find((chapter) => chapter.code === place.chapterCode)?.title ?? '';
   return (

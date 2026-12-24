@@ -1,0 +1,9 @@
+{
+  "status": {
+    "ongoing": "Pågående",
+    "completed": "Avslutad"
+  },
+  "storyPage": "Berättelsens sida",
+  "classic": "Klassiker",
+  "inLanguage": "{{count}} på {{language}}"
+}

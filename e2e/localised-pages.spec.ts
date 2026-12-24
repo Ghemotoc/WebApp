@@ -19,7 +19,8 @@
  *   per listed language plus x-default (English), an older address answers 301, and a language
  *   no market offers is noindex.
  * Test data: the seeded version 1 (Romania open, in ro and en; Sweden a market, not open yet).
- * What this spec publishes is deleted afterwards.
+ * What this spec publishes is deleted afterwards. The real Swedish home page (S1-E18-05) is put aside
+ * in the schema e2e_home_page while the spec runs, and comes back afterwards.
  */
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -52,12 +53,32 @@ async function openWithChoice(browser: Browser, address: string, language: strin
   return page;
 }
 
+/**
+ * Puts the real Swedish home page (S1-E18-05) aside, so an admin can start one from nothing. A run
+ * that broke off left it aside already: that copy stays.
+ */
+function keepSwedishHomePage() {
+  runSql(`create schema if not exists e2e_home_page;
+    create table if not exists e2e_home_page.versions as
+      select * from public.cms_versions where content_kind = 'home_page' and language_code = 'sv';
+    delete from public.cms_versions where content_kind = 'home_page' and language_code = 'sv';`);
+}
+
+/** Puts the real Swedish home page back, for the specs that run after this one. */
+function returnSwedishHomePage() {
+  runSql(`insert into public.cms_versions select * from e2e_home_page.versions;
+    drop table e2e_home_page.versions;
+    drop schema e2e_home_page;`);
+}
+
 test.describe('Website pages by language (LANG-1)', () => {
   test.describe.configure({ mode: 'serial' });
+  test.beforeAll(keepSwedishHomePage);
   test.afterAll(() => {
     runSql(`
       delete from public.cms_versions where user_id is not null or is_removal;
       update public.profiles set locale = 'ro' where handle = 'admin';`);
+    returnSwedishHomePage();
   });
 
   test('the plain address is the English page, and links keep the language', async ({

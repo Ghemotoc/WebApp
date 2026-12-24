@@ -26,7 +26,7 @@ create temporary table current_pages on commit drop as
 -- Step 1: the five pages went on together, in both languages.
 select results_eq(
   $$ select slug || ' ' || language || ' ' || version_label from current_pages
-     order by slug, language $$,
+     where language in ('en', 'ro') order by slug, language $$,
   array['accessibility en 1.1', 'accessibility ro 1.1', 'contact en 1.2', 'contact ro 1.2',
         'guidelines en 1.1', 'guidelines ro 1.1', 'privacy en 1.4', 'privacy ro 1.4',
         'terms en 1.1', 'terms ro 1.1'],

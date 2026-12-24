@@ -1,0 +1,11 @@
+{
+  "placeholder": "Berättelser, skribenter, taggar",
+  "recent": "Senaste",
+  "browse": "Bläddra",
+  "tag": "Tagg",
+  "checkSpelling": "Kontrollera stavningen, eller prova en skribent eller #tagg.",
+  "searchFor": "Sök efter ”{{term}}”",
+  "kinds": "Typer av texter",
+  "classicsNote": "Gratis att läsa. Verk fria från upphovsrätt, med källan angiven för varje verk.",
+  "everyClassic": "Alla klassiker"
+}

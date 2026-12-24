@@ -22,7 +22,7 @@ set local request.jwt.claims to '{"role": "anon"}';
 select is(
   public.get_story_page((select slug from seen_story)) -> 'moods',
   (select jsonb_agg(jsonb_build_object('slug', slug, 'name_en', name_en, 'name_ro', name_ro,
-     'names', jsonb_build_object('en', name_en, 'ro', name_ro)) order by position)
+     'names', names || jsonb_build_object('en', name_en, 'ro', name_ro)) order by position)
    from public.moods where slug in ('sad', 'hopeful')),
   'a visitor sees both moods with their names, in the list''s order');
 

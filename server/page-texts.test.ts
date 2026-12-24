@@ -13,15 +13,17 @@ import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import englishDiscovery from '../src/locales/en/discovery.json';
 import englishForums from '../src/locales/en/forums.json';
 import romanianForums from '../src/locales/ro/forums.json';
+import { interfaceLanguages } from '../src/schemas/interfaceLanguages';
 import { appPageHead } from './app-page-head';
 import { helpCentreWordsFor } from './help-home-head';
-import { pageTextsByLanguage, pageTextsIn } from './page-texts';
+import { hasPageTexts, pageTextsByLanguage, pageTextsIn } from './page-texts';
 
 /** Where the text files are, one folder a language. */
 const localesFolder = join(import.meta.dirname, '..', 'src', 'locales');
 
+// The made-up words go away after each test, and the real ones come back (S1-E18-05).
 afterEach(() => {
-  rememberLanguageTexts('sv', {});
+  rememberLanguageTexts('sv', pageTextsByLanguage.sv ?? {});
 });
 
 describe('the search words of a new language', () => {
@@ -41,11 +43,17 @@ describe('the search words of a new language', () => {
     expect(head.language).toBe('sv');
   });
 
-  it('reads English, never Romanian, while nothing is written', () => {
-    const forums = { en: englishForums, ro: romanianForums };
-    expect(pageTextsIn('sv', 'forums', forums).title).toBe(englishForums.title);
-    expect(pageTextsIn('ro', 'forums', forums).title).toBe(romanianForums.title);
-    expect(helpCentreWordsFor('sv').code).toBe('en');
-    expect(searchTitleExtras('legal', 'sv')).toEqual(searchTitleExtras('legal', 'en'));
-  });
+  // A language that has no texts yet; the test is skipped once every language has them.
+  const unwritten = interfaceLanguages.find((language) => !hasPageTexts(language));
+  it.skipIf(unwritten === undefined)(
+    'reads English, never Romanian, while nothing is written',
+    () => {
+      const language = unwritten ?? 'en';
+      const forums = { en: englishForums, ro: romanianForums };
+      expect(pageTextsIn(language, 'forums', forums).title).toBe(englishForums.title);
+      expect(pageTextsIn('ro', 'forums', forums).title).toBe(romanianForums.title);
+      expect(helpCentreWordsFor(language).code).toBe('en');
+      expect(searchTitleExtras('legal', language)).toEqual(searchTitleExtras('legal', 'en'));
+    },
+  );
 });

@@ -4,7 +4,8 @@
     "sections": [],
     "passages": {
       "en": [],
-      "ro": []
+      "ro": [],
+      "sv": []
     },
     "hidden": [
       {
@@ -16,6 +17,9 @@
           ],
           "ro": [
             "Unele lucruri de pe ghemotoc vin de la alte servicii"
+          ],
+          "sv": [
+            "Vissa saker på ghemotoc kommer från andra tjänster. Exempel är musik och video som du väljer att spela, eller inloggning med Google, Microsoft eller Discord. Deras egna villkor och åldersregler gäller när du använder dem. Vi ansvarar inte för vad de gör."
           ]
         }
       }
@@ -25,7 +29,8 @@
     "sections": [],
     "passages": {
       "en": [],
-      "ro": []
+      "ro": [],
+      "sv": []
     },
     "hidden": [
       {
@@ -37,6 +42,9 @@
           ],
           "ro": [
             "Județul pe care îl alegi, dacă alegi unul."
+          ],
+          "sv": [
+            "Länet eller regionen du väljer, om du väljer en."
           ]
         }
       },
@@ -51,6 +59,10 @@
           "ro": [
             "Muzică și video. Melodiile și videoclipurile de la alte servicii",
             "Playere de muzică și video. Când apeși play"
+          ],
+          "sv": [
+            "Musik och video. Låtar och videor från andra tjänster laddas bara när du trycker på spela. Innan dess laddas inget från dem. När du trycker på spela kan tjänsten använda sina egna cookies. För YouTube använder vi deras spelare med extra integritetsskydd.",
+            "Spelare för musik och video. När du trycker på spela för musik eller en video får företaget bakom den uppgifter enligt sina egna integritetsregler. Företagen är Spotify, Apple Music, YouTube, Vimeo och Loom. Inget laddas från dem förrän du trycker på spela."
           ]
         }
       },
@@ -63,6 +75,9 @@
           ],
           "ro": [
             "Reclame. Când reclamele sunt pornite, Google AdSense arată doar reclame nepersonalizate"
+          ],
+          "sv": [
+            "Annonser. När annonser är på visar Google AdSense bara annonser som inte är personanpassade. Google använder cookies för att begränsa hur ofta du ser samma annons och för att stoppa bedrägerier. Google lagrar dem bara om du säger ja i cookierutan, som Google tillhandahåller åt oss. Om du säger nej ser du begränsade annonser, som inte använder cookies och inte lagrar något på din enhet. Du kan ändra ditt val när som helst via länken längst ner på varje sida. I båda fallen får Google veta vilken sida du är på och din anslutnings ip-adress. Google använder dem för en ungefärlig plats och för att stoppa bedrägerier, enligt sin egen integritetspolicy."
           ]
         }
       },
@@ -83,6 +98,13 @@
             "Să-ți spunem când deschidem în țara ta.",
             "„Anunță-mă când vă deschideți aici”",
             "Înscrierea dintr-o țară în care încă nu ne-am deschis"
+          ],
+          "sv": [
+            "Innan du går med",
+            "Innan du går med, om du ber oss att berätta när vi öppnar i ditt land: din e-postadress, ditt land och sidans språk. Vi läser av landet från din anslutning.",
+            "Berätta för dig när vi öppnar i ditt land. Innan du har ett konto kan du lämna din e-postadress på sidan ”Vi har inte öppnat i ditt land än”. Vi skickar ett mejl för att bekräfta den och, när du har bekräftat, ett mejl den dag vi öppnar där. Rättslig grund: ditt samtycke, som du ger genom att bekräfta adressen och kan ta tillbaka när som helst med länken i mejlet.",
+            "”Berätta när ni öppnar här”: om du inte bekräftar din adress raderar vi den efter 7 dagar. När den är bekräftad sparar vi den tills vi mejlar dig att vi har öppnat, och raderar den 7 dagar senare. Du kan när som helst ta bort den från listan med länken i mejlet.",
+            "Om du skapar ett konto från ett land där vi inte har öppnat än: ditt konto väntar på listan med ditt land och din e-postadress. Det väntar tills landet öppnar och vi släpper in dig. Om du inte bekräftar din e-postadress raderar vi kontot efter 7 dagar. Du kan när som helst radera det i Inställningar."
           ]
         }
       },
@@ -97,6 +119,10 @@
           "ro": [
             "Amintirea pentru profesori semestrul viitor. Dacă ne ceri",
             "Amintirea pentru semestrul viitor: adresa de email a școlii"
+          ],
+          "sv": [
+            "Påminna lärare nästa termin. Om du på sidan Klasser ber oss att påminna dig nästa termin sparar vi e-postadressen på skolan som du ger oss. Vi skickar dig en påminnelse den första veckan nästa termin, och sedan raderar vi adressen. Om du inte bekräftar adressen raderar vi den efter 30 dagar. Vi använder den inte till något annat. Rättslig grund: ditt samtycke. Du kan ta tillbaka det när som helst via länken i vårt mejl eller Kontakta oss.",
+            "Påminn mig nästa termin: e-postadressen på skolan raderas när påminnelsen har skickats. Om du inte bekräftar adressen raderar vi den efter 30 dagar."
           ]
         }
       },
@@ -111,6 +137,10 @@
           "ro": [
             "Cuvintele tale pe paginile noastre. Uneori întrebăm",
             "Citatele de pe paginile noastre: scoase"
+          ],
+          "sv": [
+            "Dina ord på våra sidor. Ibland ber vi en läsare om ett kort citat ur en av läsarens kommentarer. Vi vill då visa det på våra sidor, till exempel en landningssida. Vi frågar bara medlemmar som är gamla nog att själva säga ja i sitt land (se ”Åldersgränser per land”). Vi visar citatet först när du har sagt ja i notisen vi skickar dig, med ditt användarnamn eller din pseudonym och din avatar. Medlemmar under 18 år visas aldrig med namn eller ansikte. Du kan ta tillbaka det när som helst från notisen eller via Kontakta oss, och då försvinner citatet från våra sidor inom en minut. Rättslig grund: ditt samtycke.",
+            "Citat på våra sidor: tas bort inom en minut från att du tar tillbaka ditt ja. Vi sparar ditt ja eller nej så länge ditt konto finns."
           ]
         }
       },
@@ -129,6 +159,12 @@
             "Arachnid Shield, care verifică fiecare imagine când este încărcată.",
             "Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.",
             "Imaginile în Canada. Arachnid Shield verifică imaginile în Canada, despre care Comisia Europeană a decis că protejează datele cum trebuie."
+          ],
+          "sv": [
+            "Bildkontrollen. En flaggad bild hålls bara tillbaka. En moderator bestämmer vad som händer med den.",
+            "Arachnid Shield, som kontrollerar varje bild när den laddas upp.",
+            "Arachnid Shield, som drivs av Canadian Centre for Child Protection (bildkontroll mot kända bilder av sexuella övergrepp mot barn). Bilderna kontrolleras i Kanada.",
+            "Bilder i Kanada. Arachnid Shield kontrollerar bilder i Kanada, och Europeiska kommissionen har beslutat att landet skyddar uppgifter ordentligt."
           ]
         }
       }
@@ -138,7 +174,8 @@
     "sections": [],
     "passages": {
       "en": [],
-      "ro": []
+      "ro": [],
+      "sv": []
     },
     "hidden": []
   },
@@ -146,7 +183,8 @@
     "sections": [],
     "passages": {
       "en": [],
-      "ro": []
+      "ro": [],
+      "sv": []
     },
     "hidden": [
       {
@@ -158,6 +196,9 @@
           ],
           "ro": [
             "Muzica și videoclipurile pe care alegi să le pornești vin tot de la alte servicii."
+          ],
+          "sv": [
+            "Musik och video som du väljer att spela kommer också från andra tjänster."
           ]
         }
       }

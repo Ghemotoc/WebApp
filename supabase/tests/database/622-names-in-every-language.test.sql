@@ -46,6 +46,11 @@ grant select on tag_ids to authenticated;
 -- S1-E18-04: it also opens only with help numbers where it is read and checked report texts.
 update public.languages set reader_countries = '{RO}', are_report_texts_checked = true where code = 'sv';
 
+-- Swedish plays a language without names, so its real ones (S1-E18-05) go away for this test.
+update public.genres set names = names - 'sv';
+update public.moods set names = names - 'sv';
+delete from public.tag_names where language_code = 'sv';
+
 /* ---------- Who may write names ---------- */
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');

@@ -1,0 +1,145 @@
+{
+  "dialog": {
+    "title": {
+      "profile": "Anmäl profilen",
+      "story": "Anmäl berättelsen",
+      "chapter": "Anmäl kapitlet",
+      "comment": "Anmäl kommentaren",
+      "picture": "Anmäl bilden",
+      "embed": "Anmäl musiken eller videon",
+      "atlas_item": "Anmäl det här från berättelsens värld",
+      "message": "Anmäl meddelandet",
+      "forum_thread": "Anmäl tråden",
+      "forum_post": "Anmäl inlägget",
+      "space": "Anmäl rummet",
+      "space_join_note": "Anmäl anteckningen",
+      "reading_list": "Anmäl listan",
+      "class_point_note": "Anmäl anteckningen",
+      "class_teacher_note": "Anmäl anteckningen",
+      "class_competition": "Anmäl tävlingen",
+      "story_series": "Anmäl serien"
+    },
+    "anonymous": "{{item}}. Personen får inte veta vem som anmälde.",
+    "whatIsWrong": "Varför?",
+    "pickOne": "Välj det skäl som passar bäst.",
+    "reasonMissing": "Välj ett skäl först.",
+    "details": "Något mer? (valfritt)",
+    "detailsHint": "Allt som hjälper oss att kontrollera. Högst {{max}} tecken.",
+    "detailsTooLong": "Skriv högst 2 000 tecken.",
+    "aPersonReads": "En människa läser anmälan och berättar vad beslutet blev.",
+    "messageContext": "Vi skickar det här meddelandet och upp till 20 meddelanden före det, så att den som kontrollerar ser vad som hände.",
+    "close": "Stäng",
+    "cancel": "Avbryt",
+    "send": "Skicka anmälan",
+    "sending": "Skickar …",
+    "signedOut": "För att anmäla det här,",
+    "logIn": "logga in",
+    "orPublicForm": "eller använd",
+    "publicForm": "det öppna formuläret för anmälningar.",
+    "what": {
+      "legend": "Vad gäller det?",
+      "whole": {
+        "story": "Hela berättelsen",
+        "profile": "Hela profilen",
+        "space": "Hela rummet",
+        "forum_post": "Hela inlägget"
+      },
+      "pictures": {
+        "cover": "Omslaget",
+        "avatar": "Profilbilden",
+        "space_banner": "Bannern",
+        "space_logo": "Logotypen",
+        "signature_picture": "Signaturbilden"
+      }
+    }
+  },
+  "sent": {
+    "heading": "Anmälan är skickad",
+    "body": "En människa läser anmälan och berättar vad beslutet blev.",
+    "reference": "Referens: {{reference}}, mottagen {{receivedAt}}.",
+    "back": "Tillbaka"
+  },
+  "failures": {
+    "signed_out": "Logga in för att anmäla det här.",
+    "refused": "Vi kunde inte ta emot anmälan. Det går inte att anmäla något eget, eller så finns det inte kvar.",
+    "too_many": "Gränsen för anmälningar per timme är nådd. Försök igen senare.",
+    "unreachable": "Vi fick ingen kontakt med servern. Försök igen.",
+    "paused": "Det här kontot kan inte göra anmälningar just nu. Det går fortfarande att läsa och skriva."
+  },
+  "reasons": {
+    "illegal_content": {
+      "label": "Olagligt innehåll",
+      "hint": "Bryter mot lagen på ett annat sätt."
+    },
+    "harassment": {
+      "label": "Trakasserier",
+      "hint": "Mobbning, hot eller angrepp mot en person."
+    },
+    "insults": {
+      "label": "Förolämpningar",
+      "hint": "Öknamn eller elaka ord om någon."
+    },
+    "self_harm": {
+      "label": "Självskada",
+      "hint": "Uppmuntrar till eller visar självskada eller självmord."
+    },
+    "child_sexual_content": {
+      "label": "Sexuellt innehåll som rör en minderårig",
+      "hint": "Allt sexuellt innehåll som rör någon under 18 år. Det här tar vi först."
+    },
+    "threat_to_minor": {
+      "label": "Hot mot en minderårig",
+      "hint": "Grooming, hot eller press mot någon under 18 år. Det här tar vi först."
+    },
+    "terrorism": {
+      "label": "Terrorism",
+      "hint": "Stödjer eller främjar terrorism."
+    },
+    "hate": {
+      "label": "Hat",
+      "hint": "Angriper människor för den de är."
+    },
+    "spam": {
+      "label": "Spam",
+      "hint": "Reklam, bedrägeri eller samma inlägg om och om igen."
+    },
+    "copyright": {
+      "label": "Upphovsrätt",
+      "hint": "Använder någons verk, kanske ditt, utan tillstånd."
+    },
+    "copied_published_work": {
+      "label": "Kopierat från ett utgivet verk",
+      "hint": "Text tagen ur en utgiven bok eller artikel."
+    },
+    "undisclosed_ai": {
+      "label": "AI-märkning saknas",
+      "hint": "Skrivet med AI men inte märkt med det."
+    },
+    "other": {
+      "label": "Annat",
+      "hint": "Något annat. Berätta här nedanför."
+    }
+  },
+  "copied": {
+    "legend": "Varifrån är det kopierat? (valfritt)",
+    "titleHelps": "Det hjälper även om du bara vet verkets titel.",
+    "selected": "Avsnittet du markerade",
+    "removeSelected": "Ta inte med det markerade avsnittet",
+    "title": "Det utgivna verkets titel (valfritt)",
+    "author": "Författare (valfritt)",
+    "reference": "ISBN eller länk (valfritt)",
+    "passage": "Samma avsnitt i det utgivna verket (valfritt)",
+    "passageHint": "Klistra in de kopierade raderna så att en moderator kan jämföra."
+  },
+  "questions": {
+    "heading": "Frågor om anmälningar",
+    "intro": "Moderatorerna behöver veta lite mer för att kontrollera anmälan. Bara de ser svaret.",
+    "about": "Om anmälan {{reference}} ({{reason}})",
+    "answer": "Svar",
+    "send": "Skicka svaret",
+    "thanks": "Tack. Moderatorerna har fått svaret.",
+    "loadFailed": "Det gick inte att ladda frågorna. Försök igen senare.",
+    "answerFailed": "Det gick inte att skicka svaret. Försök igen.",
+    "missing": "Skriv ett svar först."
+  }
+}

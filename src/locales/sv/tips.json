@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Tips för nya medlemmar",
+      "heading": "Ny här? Tre saker som är bra att veta",
+      "hide": "Dölj tipsen",
+      "genres": {
+        "title": "Hitta nästa favoritberättelse",
+        "text": "Läs har en hylla för varje genre, från romance till mysterier. Följ en så väntar den i Biblioteket.",
+        "link": "Bläddra bland genrer"
+      },
+      "comments": {
+        "title": "Bestäm vem som får kommentera",
+        "text": "Alla, bara följare eller ingen: välj för varje berättelse, och pausa nya kommentarer när du vill.",
+        "link": "Inställningar för kommentarer"
+      },
+      "stats": {
+        "title": "Se läsarna hitta berättelsen",
+        "text": "Statistiken räknar läsningar, kommentarer och följare för varje kapitel. Små tal visas som Färre än 5, så att ingen läsare pekas ut.",
+        "link": "Öppna statistiken"
+      }
+    },
+    "hints": {
+      "gotIt": "Okej",
+      "read_genres": {
+        "title": "Välj en genre, hitta en hylla.",
+        "text": "Varje genre har en hylla, som i en bokhandel."
+      },
+      "story_comments": {
+        "title": "Vem får kommentera?",
+        "text": "Välj för varje berättelse, och pausa nya kommentarer när du behöver en paus."
+      },
+      "story_stats": {
+        "title": "Alla stora berättelser började på noll.",
+        "text": "Siffrorna växer långsamt i början. Tal under 5 visas som Färre än 5, så att ingen kan se vem som har läst."
+      },
+      "editor_drafts": {
+        "title": "Skriv fritt. Inget är offentligt än.",
+        "text": "Utkast sparas medan du skriver. Läsarna ser ett kapitel först när du trycker på Publicera, eller på den tid det är schemalagt till."
+      },
+      "comment_box": {
+        "title": "Kommentaren som skribenten minns.",
+        "text": "Berätta vad som fungerade och var en rad tappade dig. Vänligt och konkret slår långt.",
+        "link": "Riktlinjer för gemenskapen"
+      },
+      "profile_safety": {
+        "title": "Känns något fel? Två knappar hjälper.",
+        "text": "Anmäl och Blockera finns på varje profil, berättelse och kommentar."
+      },
+      "write_guides": {
+        "title": "Har du fastnat i en scen?",
+        "text": "Skrivguiderna handlar om allt från skrivkramp till berättarperspektiv, var och en med en kort övning.",
+        "link": "Skrivguider"
+      }
+    }
+  }
+}

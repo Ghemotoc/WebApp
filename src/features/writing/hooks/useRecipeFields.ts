@@ -13,6 +13,7 @@
 import { useRef, useState } from 'react';
 
 import type { Json } from '@/lib/database.types';
+import { wordsInSentence } from '@/lib/wordInSentence';
 
 import {
   isRecipeEmpty,
@@ -66,7 +67,8 @@ function useRecipeTextLabels(): () => RecipeTextLabels {
     unit: (unit) => t(`recipe.units.${unit}`, { defaultValue: unit }),
     // "Contains: gluten, eggs": allergens and diets read in lower case inside the sentence.
     tick: (key) =>
-      t(`recipe.allergens.${key}`, { defaultValue: t(`recipe.diets.${key}`) }).toLocaleLowerCase(
+      wordsInSentence(
+        t(`recipe.allergens.${key}`, { defaultValue: t(`recipe.diets.${key}`) }),
         i18n.language,
       ),
     locale: i18n.language,

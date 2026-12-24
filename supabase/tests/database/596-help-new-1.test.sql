@@ -38,7 +38,8 @@ select is(
 select is(
   (select array_agg(live.language_code || ':' || (live.content ->> 'section') order by live.language_code)
    from public.cms_live_versions('help_page') as live
-   where live.entry_key = 'warnings-limits-and-appeals' and live.content ->> 'isLegal' = 'true'),
+   where live.entry_key = 'warnings-limits-and-appeals' and live.content ->> 'isLegal' = 'true'
+     and live.language_code in ('en', 'ro')),
   array['en:Safety', 'ro:Siguranță'],
   'Warnings, limits and appeals sits under Safety, marked as legal text');
 

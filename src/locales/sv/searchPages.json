@@ -1,0 +1,109 @@
+{
+  "listPages": {
+    "category": "{{name}}: {{forms}} att läsa gratis på nätet på {{productName}}, ett kapitel i taget, utan nedladdning.",
+    "tag": "Berättelser och dikter med taggen #{{name}}: läs gratis på nätet på {{productName}}, ett kapitel i taget.",
+    "genre": "{{name}}: {{forms}} att läsa gratis på nätet på {{productName}}, ett kapitel i taget, utan nedladdning.",
+    "mood": "{{name}}: {{forms}}, att läsa gratis på nätet på {{productName}}, ett kapitel i taget.",
+    "newest": "Nyast: {{titles}}.",
+    "storiesHeading": "Nyast",
+    "formWords": {
+      "fiction": "berättelser, noveller, kortromaner, romaner och böcker",
+      "poetry": "dikter, vers, poesi och diktsamlingar",
+      "drama": "pjäser, manus, filmmanus och monologer",
+      "nonfiction": "essäer, memoarer, personliga essäer, sanna berättelser, artiklar och dagböcker",
+      "any": "berättelser och dikter"
+    },
+    "formWordsShort": {
+      "fiction": "berättelser och romaner",
+      "poetry": "dikter och vers",
+      "drama": "pjäser och manus",
+      "nonfiction": "essäer och memoarer",
+      "any": "berättelser och dikter"
+    },
+    "genreWords": {
+      "action_adventure": "äventyrsberättelser och actionromaner",
+      "bedtime_stories": "godnattsagor och korta berättelser för barn",
+      "childrens_fiction": "berättelser för barn och barnböcker",
+      "coming_of_age": "berättelser och romaner om att växa upp",
+      "contemporary_romance": "samtida romance, moderna kärleksberättelser och böcker",
+      "crime": "kriminalberättelser och deckare",
+      "dark_romance": "dark romance, romaner och berättelser",
+      "detective_fiction": "detektivberättelser och detektivromaner",
+      "dystopian": "dystopiska romaner och berättelser",
+      "elegies": "elegier, sorgliga dikter och dikter om förlust",
+      "epic_fantasy": "episk fantasy, långa fantasyserier och berättelser",
+      "fairy_tale_retellings": "sagor i ny tappning och omskrivna sagor",
+      "fairy_tales": "sagor och folksagor",
+      "fantasy": "fantasyberättelser, fantasyromaner, fantasynoveller och böcker",
+      "fantasy_romance": "fantasy med romantik, romaner och berättelser",
+      "flash_fiction": "kortprosa, mycket korta berättelser och mikronoveller",
+      "free_verse": "dikter på fri vers och modern poesi",
+      "ghost_stories": "spökhistorier, läskiga berättelser och historier om hemsökta hus",
+      "haiku": "haiku och korta dikter",
+      "historical_fiction": "historiska romaner och berättelser",
+      "historical_romance": "historisk romance och kärleksberättelser från förr",
+      "horror": "skräckberättelser, läskiga berättelser, skräcknoveller och skräckromaner",
+      "humorous_fiction": "roliga berättelser och humoristiska romaner",
+      "literary_fiction": "litterära romaner, noveller och böcker",
+      "love_poetry": "kärleksdikter, romantiska dikter och kärlekspoesi",
+      "memoir": "memoarer och sanna livsberättelser",
+      "monologues": "monologer, även för provspelning",
+      "mystery": "mysterier, mysterieromaner och pusseldeckare",
+      "nature_poetry": "naturdikter och naturlyrik",
+      "paranormal": "övernaturliga berättelser och romaner",
+      "personal_essays": "personliga essäer och texter om livet",
+      "plays": "pjäser, manus och dramatik att läsa på nätet",
+      "poetry_for_children": "dikter för barn och barnverser",
+      "romance": "romance, kärleksberättelser, romantiska noveller och böcker",
+      "romantasy": "romantasy, kärleksberättelser i fantasymiljö och böcker",
+      "romantic_comedy": "romantiska komedier, roliga kärleksberättelser och feelgoodromaner",
+      "science_fiction": "sci-fi-berättelser, science fiction-romaner, sci-fi-noveller och böcker",
+      "screenplays": "filmmanus och kortfilmsmanus",
+      "short_stories": "noveller, novellsamlingar och berättelser att läsa i ett svep",
+      "sonnets": "sonetter och dikter i sonettform",
+      "spoken_word": "spoken word-dikter och poetry slam",
+      "thriller": "thrillrar, spänningsberättelser och bladvändare",
+      "true_crime": "sanna kriminalfall",
+      "urban_fantasy": "urban fantasy, romaner och berättelser",
+      "vampires": "vampyrberättelser och vampyrromaner",
+      "writing_and_craft": "skrivtips, skrivguider och essäer om hantverket",
+      "ya_fantasy": "fantasyromaner och fantasyberättelser för unga vuxna",
+      "ya_romance": "romance för unga vuxna och kärleksberättelser för tonåringar",
+      "young_adult": "berättelser för unga vuxna, ungdomsromaner och ungdomsböcker"
+    },
+    "moodFormShort": "berättelser och dikter",
+    "moodWords": {
+      "feel_good": "feelgoodberättelser, upplyftande böcker och glada dikter",
+      "sad": "sorgliga berättelser, sorgliga dikter, böcker som får dig att gråta och dikter om förlust",
+      "scary": "läskiga berättelser, skräckberättelser, kusliga noveller och spökhistorier",
+      "raw": "råa, ärliga berättelser och dikter om verkliga livet",
+      "twisty": "berättelser med oväntade vändningar, mysterier och thrillrar som överraskar",
+      "dark": "mörka berättelser, dark fantasy, dark romance och mörka dikter",
+      "hopeful": "hoppfulla berättelser, upplyftande dikter och böcker om att börja om",
+      "cosy": "mysiga berättelser, mysdeckare, trösteläsning och stillsamma böcker",
+      "funny": "roliga berättelser, humoristiska noveller och roliga dikter",
+      "romantic": "romantiska berättelser, kärleksberättelser, romance och kärleksdikter",
+      "tense": "spännande berättelser, thrillrar och böcker som är svåra att lägga ifrån sig",
+      "nostalgic": "nostalgiska berättelser, dikter om minnen och böcker om att växa upp"
+    },
+    "saved": "{{name}} att läsa gratis på nätet på {{productName}}: {{forms}}, ett kapitel i taget."
+  },
+  "plainPages": {
+    "search": {
+      "title": "Sök bland gratis berättelser, dikter och klassiker",
+      "description": "Sök på {{productName}} efter gratis berättelser, dikter, klassiker, skribenter och forumtrådar. Skriv en titel, ett namn eller vanliga ord som ”sorgliga dikter”."
+    },
+    "series": {
+      "title": "{{seriesTitle}}: en serie av {{author}}, gratis på nätet",
+      "titleShort": "{{seriesTitle}}: en serie av {{author}}",
+      "descriptionOne": "Läs {{seriesTitle}} av {{author}} gratis på nätet utan nedladdning. En bok hittills, som öppnas vid kapitel ett.",
+      "descriptionFew": "Läs {{seriesTitle}} av {{author}} i ordning, gratis på nätet utan nedladdning. {{bookCount}} böcker, som alla öppnas vid kapitel ett.",
+      "descriptionMany": "Läs {{seriesTitle}} av {{author}} i ordning, gratis på nätet utan nedladdning. {{bookCount}} böcker, som alla öppnas vid kapitel ett."
+    },
+    "sampleAtlas": {
+      "title": "{{title}}: karaktärer, platser och karta över berättelsen",
+      "titleShort": "{{title}} · Story Atlas",
+      "description": "Karaktärerna, platserna och relationerna i {{title}} av {{author}}, kartlagda i Story Atlas. Läs hela boken gratis på nätet på {{productName}}."
+    }
+  }
+}

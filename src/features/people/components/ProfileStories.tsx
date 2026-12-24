@@ -19,6 +19,7 @@ import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { wordsInSentence } from '@/lib/wordInSentence';
 
 import type { ProfileStory, WriterProfile } from '../api/writerProfile';
 import { useProfileBookshelves } from '../hooks/useProfileActivity';
@@ -30,7 +31,7 @@ const placesGrid = 'm-0 grid list-none grid-cols-2 items-start gap-5 p-0 min-[60
 /** One story: its cover as a link, the title and "Young Adult · ongoing". */
 function StoryPlace({ story, cover }: { story: ProfileStory; cover: DrawnCoverChoice }) {
   const { t, i18n } = useTranslation('writing');
-  const status = t(`status.${story.completionStatus}`).toLocaleLowerCase(i18n.language);
+  const status = wordsInSentence(t(`status.${story.completionStatus}`), i18n.language);
   return (
     <li className="flex min-w-0 flex-col">
       <Link to={`/s/${encodeURIComponent(story.slug)}`} className="block no-underline">

@@ -1,10 +1,10 @@
 /**
  * Unit tests for the emails' languages (story S1-E18-03): a language's emails are used as soon as its
  * files have a line in emailTextsByLanguage, English stands in for a language or a text that isn't
- * there, and no finished translation is left out. A made-up set of Swedish texts stands in for a new
- * language. Who runs it: `npm test`.
+ * there, and no finished translation is left out. Swedish plays the new language: each test starts
+ * without its real texts (S1-E18-05) and adds a made-up set. Who runs it: `npm test`.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ageCheckEmail } from './age-check-emails';
 import { acknowledgementEmails } from './notice';
@@ -36,8 +36,15 @@ function addSwedish() {
   };
 }
 
-afterEach(() => {
+/** The languages with real emails, kept so each test can put them back. */
+const writtenEmails = { ...emailTextsByLanguage };
+
+beforeEach(() => {
   delete emailTextsByLanguage.sv;
+});
+
+afterEach(() => {
+  Object.assign(emailTextsByLanguage, writtenEmails);
 });
 
 const names = { productName: 'Example', companyName: 'Example' };
@@ -101,7 +108,7 @@ describe('the language of an email', () => {
     // A translation that lands in src/locales without its line here would never be sent.
     const files = import.meta.glob('../src/locales/*/email.json');
     const written = Object.keys(files).map((path) => path.split('/').at(-2));
-    expect(Object.keys(emailTextsByLanguage).sort()).toEqual(written.sort());
+    expect(Object.keys(writtenEmails).sort()).toEqual(written.sort());
   });
 });
 

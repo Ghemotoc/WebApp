@@ -10,7 +10,8 @@
  * - a reader who picks Swedish sees a genre and a tag in Swedish, and the address stays the same;
  * - the Languages view passes axe at 390, 768 and 1440 px, by day and at night, ro and en.
  * Test data: a story of the spec's own by adult_writer and Swedish names, removed afterwards.
- * Swedish is opened by SQL and closed again; the workers run one at a time.
+ * Swedish is opened by SQL and closed again; the workers run one at a time. The real Swedish names
+ * (S1-E18-05) are put aside in the schema e2e_names while the spec runs, and come back afterwards.
  */
 import { type Browser, type Page } from '@playwright/test';
 
@@ -20,6 +21,28 @@ import { signInPersona, useSessionInBrowser } from './support/personas';
 import { expect, test } from './support/test';
 
 const slug = 'names-e2e-story';
+
+/** Puts the real Swedish names aside. A run that broke off left them there already: they stay. */
+function keepSwedishNames() {
+  runSql(`create schema if not exists e2e_names;
+    create table if not exists e2e_names.tags as
+      select * from public.tag_names where language_code = 'sv';
+    create table if not exists e2e_names.genres as
+      select slug, names ->> 'sv' as name from public.genres where names ? 'sv';
+    create table if not exists e2e_names.moods as
+      select slug, names ->> 'sv' as name from public.moods where names ? 'sv';`);
+}
+
+/** Puts the real Swedish names back, for the specs that run after this one. */
+function returnSwedishNames() {
+  runSql(`insert into public.tag_names select * from e2e_names.tags;
+    update public.genres set names = genres.names || jsonb_build_object('sv', kept.name)
+      from e2e_names.genres as kept where kept.slug = genres.slug;
+    update public.moods set names = moods.names || jsonb_build_object('sv', kept.name)
+      from e2e_names.moods as kept where kept.slug = moods.slug;
+    drop table e2e_names.tags, e2e_names.genres, e2e_names.moods;
+    drop schema e2e_names;`);
+}
 
 /** Removes the story and every Swedish name, and closes Swedish. */
 function cleanUp() {
@@ -70,10 +93,14 @@ async function loadList(page: Page, text: string) {
 test.describe('Names in every language (S1-E18-16)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => {
+    keepSwedishNames();
     cleanUp();
     seedStory();
   });
-  test.afterAll(cleanUp);
+  test.afterAll(() => {
+    cleanUp();
+    returnSwedishNames();
+  });
 
   test('a moderator types a Swedish name and loads a list of names', async ({ browser }) => {
     const page = await openAsStaff(browser, 'moderator', '/staff/tags/languages');

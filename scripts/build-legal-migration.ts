@@ -7,9 +7,12 @@
  * the history of these files. Example (one line):
  *   npx tsx scripts/build-legal-migration.ts --version 0.1 --published-at 2026-10-17T18:00:00Z
  *     --material --documents terms,privacy,guidelines --output supabase/migrations/<time>_<name>.sql
- * What it reads: content/legal/<file>.md (English), content/legal/ro/<file>.md (Romanian) and
- * content/legal/after-the-invited-test.json. Each draft is prepared by
- * scripts/legal/prepare-legal-text.ts (lawyer-only sections left out, lines about switched-off
+ * A new language gets the version that is live already with "--languages sv", the live version's own
+ * --version, and no --published-at and no --material: each row then takes the time of the English
+ * row, so every language counts the same (S1-E18-05).
+ * What it reads: content/legal/<file>.md (English), content/legal/<language>/<file>.md (every
+ * other language that has the draft) and content/legal/after-the-invited-test.json. Each draft is
+ * prepared by scripts/legal/prepare-legal-text.ts (lawyer-only sections left out, lines about switched-off
  * features left out, after-the-test lines marked, brand values swapped for tokens).
  * What it writes: one SQL file that inserts a row per document and language into
  * public.legal_document_versions (supabase/migrations/…_s1_e14_01_legal_documents.sql).
@@ -20,6 +23,12 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+
+import {
+  interfaceLanguages,
+  isInterfaceLanguage,
+  type InterfaceLanguage,
+} from '../src/schemas/interfaceLanguages';
 
 import { prepareLegalText, type AfterTheTestMarks } from './legal/prepare-legal-text';
 
@@ -32,8 +41,15 @@ export const legalDraftFiles: Record<string, string> = {
   accessibility: '05-accessibility-statement.md',
 };
 
-/** Where each language's drafts live, relative to content/legal/. */
-const languageFolders: Record<string, string> = { en: '', ro: 'ro/' };
+/**
+ * Where one language's drafts live, relative to content/legal/.
+ *
+ * @param language - a language of the site, for example 'sv'
+ * @returns '' for English, else the language's own folder, for example 'sv/'
+ */
+export function legalDraftFolder(language: InterfaceLanguage): string {
+  return language === 'en' ? '' : `${language}/`;
+}
 
 /** The SQL quote used around the texts; the build stops if a text ever contains it. */
 const sqlQuoteTag = '$legal_text$';
@@ -41,9 +57,12 @@ const sqlQuoteTag = '$legal_text$';
 /** What the person running the script asked for. */
 export interface MigrationRequest {
   versionLabel: string;
-  publishedAt: string;
+  /** The time the version starts to count; left out, each row takes the English row's time. */
+  publishedAt?: string;
   isMaterial: boolean;
   documentSlugs: string[];
+  /** Only these languages; every language that has the draft when left out. */
+  languages?: readonly InterfaceLanguage[];
 }
 
 /** One switched-off feature's lines in a document, left out until the feature is switched on. */
@@ -68,7 +87,7 @@ type AfterTheTestFile = Record<
  *
  * @param marksFile - the parsed after-the-invited-test.json
  * @param slug - the document, for example 'terms'
- * @param language - 'en' or 'ro'
+ * @param language - a language of the site, for example 'ro'
  * @returns the sections and passages to mark and to hide (none when the file doesn't list the
  *   document)
  */
@@ -101,11 +120,28 @@ function quoteForSql(text: string): string {
 }
 
 /**
+ * The time a row starts to count, as SQL.
+ *
+ * @param request - the version being stored
+ * @returns the given time, or a query for the time of the English row of the same version. Without
+ *   that row the time is empty and the table refuses the insert, so a translation never goes first.
+ */
+function publishedAtSql(request: MigrationRequest): string {
+  if (request.publishedAt !== undefined) return `'${request.publishedAt}'`;
+  return [
+    '(',
+    '    select english.published_at from public.legal_document_versions as english',
+    "    where english.document_id = legal_documents.id and english.language = 'en'",
+    `      and english.version_label = '${request.versionLabel}')`,
+  ].join('\n');
+}
+
+/**
  * Builds the insert for one document in one language.
  *
  * @param request - the version being stored
  * @param slug - the document
- * @param language - 'en' or 'ro'
+ * @param language - a language of the site, for example 'ro'
  * @param draftText - the draft file's contents, already prepared
  * @returns one SQL statement
  */
@@ -123,7 +159,7 @@ function buildInsert(
     'select',
     `  legal_documents.id, '${request.versionLabel}', '${language}', ${quoteForSql(draftText.title)},`,
     `  ${quoteForSql(draftText.bodyMarkdown)},`,
-    `  ${String(request.isMaterial)}, false, '${request.publishedAt}'`,
+    `  ${String(request.isMaterial)}, false, ${publishedAtSql(request)}`,
     `from public.legal_documents where legal_documents.slug = '${slug}';`,
   ].join('\n');
 }
@@ -141,13 +177,15 @@ export function buildLegalMigration(request: MigrationRequest, contentFolder: st
     readFileSync(`${contentFolder}/after-the-invited-test.json`, 'utf8'),
   ) as AfterTheTestFile;
   const statements: string[] = [];
-  // One insert per document and language that has a draft; English must always exist.
+  // One insert per document and language that has a draft. A missing English draft, or a missing
+  // draft of a language that was asked for by name, stops the build when the file is read.
   for (const slug of request.documentSlugs) {
     const fileName = legalDraftFiles[slug];
     if (fileName === undefined) throw new Error(`Unknown legal document "${slug}".`);
-    for (const [language, folder] of Object.entries(languageFolders)) {
-      const draftPath = `${contentFolder}/${folder}${fileName}`;
-      if (!existsSync(draftPath) && language !== 'en') continue;
+    for (const language of request.languages ?? interfaceLanguages) {
+      const draftPath = `${contentFolder}/${legalDraftFolder(language)}${fileName}`;
+      const mayBeMissing = request.languages === undefined && language !== 'en';
+      if (mayBeMissing && !existsSync(draftPath)) continue;
       const prepared = prepareLegalText(
         readFileSync(draftPath, 'utf8'),
         marksFor(marksFile, slug, language),
@@ -167,14 +205,28 @@ export function buildLegalMigration(request: MigrationRequest, contentFolder: st
 function migrationHeader(request: MigrationRequest): string {
   return [
     `-- Legal documents, version ${request.versionLabel}: ${request.documentSlugs.join(', ')} (story S1-E14-01).`,
-    '-- Generated by scripts/build-legal-migration.ts from content/legal/ (English) and',
-    '-- content/legal/ro/ (Romanian). Do not edit by hand: change the drafts and make a new version.',
+    '-- Generated by scripts/build-legal-migration.ts from content/legal/ (English) and one folder for',
+    '-- each other language. Do not edit by hand: change the drafts and make a new version.',
     '-- Brand values are stored as {{tokens}} that the Legal centre fills in from src/config/brand.ts;',
     '-- {{afterTheInvitedTest}} marks lines that start only after the invited March test.',
     `-- Important change (everyone accepts again before posting): ${String(request.isMaterial)}.`,
     '-- Drafts, not checked by a lawyer yet (is_lawyer_reviewed = false).',
     '',
   ].join('\n');
+}
+
+/**
+ * Reads the --languages option.
+ *
+ * @param option - for example 'sv' or 'sv,nb'
+ * @returns the languages asked for
+ * Errors: throws for a code the site doesn't have, so a typo never leaves a language out.
+ */
+function languagesFrom(option: string): InterfaceLanguage[] {
+  return option.split(',').map((language) => {
+    if (!isInterfaceLanguage(language)) throw new Error(`Unknown language "${language}".`);
+    return language;
+  });
 }
 
 /** Reads the command line, builds the migration and writes it. */
@@ -185,17 +237,20 @@ function main(): void {
       'published-at': { type: 'string' },
       material: { type: 'boolean', default: false },
       documents: { type: 'string' },
+      languages: { type: 'string' },
       output: { type: 'string' },
     },
   });
-  if (!values.version || !values['published-at'] || !values.documents || !values.output) {
+  const isTimeKnown = values['published-at'] !== undefined || values.languages !== undefined;
+  if (!values.version || !isTimeKnown || !values.documents || !values.output) {
     throw new Error('Give --version, --published-at, --documents and --output (see the header).');
   }
   const request: MigrationRequest = {
     versionLabel: values.version,
-    publishedAt: values['published-at'],
     isMaterial: values.material,
     documentSlugs: values.documents.split(','),
+    ...(values['published-at'] === undefined ? {} : { publishedAt: values['published-at'] }),
+    ...(values.languages === undefined ? {} : { languages: languagesFrom(values.languages) }),
   };
   const contentFolder = fileURLToPath(new URL('../content/legal', import.meta.url));
   writeFileSync(values.output, buildLegalMigration(request, contentFolder));

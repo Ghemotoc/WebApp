@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Hur vill du visa att du är lärare?",
+  "ways": {
+    "school_email": {
+      "title": "Bekräfta en e-postadress från skolan",
+      "text": "Snabbast. Öppna länken som skickas till skolans adress."
+    },
+    "proof": {
+      "title": "Ladda upp ett bevis på att du är lärare",
+      "text": "Ett intyg från skolan eller ett personalkort. Kontrolleras inom ungefär två arbetsdagar."
+    }
+  },
+  "email": {
+    "label": "E-postadress från skolan",
+    "placeholder": "namn@dinskola.se",
+    "hint": "Adressen du har fått av skolan eller kommunen. Gmail och andra privata adresser räknas inte.",
+    "send": "Skicka länken",
+    "sending": "Skickar …",
+    "status": {
+      "not_email": "Inte en e-postadress än.",
+      "personal": "Privat adress. Använd skolans, eller ladda upp ett bevis.",
+      "school": "Ser ut som en skoladress.",
+      "other": "Vi kontrollerar att den tillhör en skola."
+    }
+  },
+  "proof": {
+    "label": "Bevis på att du är lärare",
+    "hint": "Foto av intyg från skolan eller personalkort. JPG, PNG eller PDF, högst 10 MB.",
+    "whatTitle": "Vad vi gör med det",
+    "whatText": "Används bara för att kontrollera att du är lärare och raderas sedan.",
+    "untilThen": "Under tiden fungerar kontot som vanligt och märket visas som",
+    "send": "Skicka beviset",
+    "sending": "Skickar …"
+  },
+  "pending": "Lärarmärke · väntar",
+  "linkSent": "Länken är skickad till {{email}}. Öppna den på vilken enhet du vill. Hittar du den inte? Titta i skräpposten.",
+  "proofSent": "Mottaget. Vi kontrollerar det inom ungefär två arbetsdagar och skickar en notis. Kontot fungerar som vanligt.",
+  "failures": {
+    "signed_out": "Logga in igen och försök sedan en gång till.",
+    "invalid": "Inte en e-postadress än.",
+    "personal_address": "Privat adress. Använd skolans, eller ladda upp ett bevis.",
+    "not_available": "Det går inte att ansöka om Lärarmärket just nu.",
+    "too_soon": "Vänta en minut innan du skickar en ny länk.",
+    "unavailable": "Inte skickat. Försök igen om några minuter.",
+    "wrong_type": "Välj en JPG-, PNG- eller PDF-fil.",
+    "too_big": "Över 10 MB. Välj en mindre fil.",
+    "no_file": "Välj en fil först."
+  },
+  "settings": {
+    "heading": "Lärarmärke",
+    "intro": "Öppna privata klassrum för elever. Profilen visar ”Lärare”.",
+    "have": "Du har haft Lärarmärket sedan {{date}}.",
+    "waitingForStaff": "Kontrolleras. Vi skickar en notis.",
+    "linkWaiting": "Öppna länken som skickades till adressen på {{domain}} senast {{date}}.",
+    "rejected": "Den senaste ansökan godkändes inte. Teamet skrev: ”{{reason}}”",
+    "tryAgain": "Försök igen med en annan skoladress eller ett annat bevis.",
+    "removed": "Lärarmärket är borttaget. Du kan ansöka om det igen när som helst."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Lärar-",
+      "title2": "märke.",
+      "lead": "Privata klassrum, inga annonser, bara klassen ser dem."
+    },
+    "documentTitle": "Skoladress · {{productName}}",
+    "approved": "Det visas på profilen. Klassrummen är öppna.",
+    "waiting_for_staff": "En moderator kontrollerar att adressen tillhör en skola. Svaret kommer som en notis.",
+    "expired": "Be om en ny i Inställningar.",
+    "gone": "Den är redan använd, eller så har en nyare skickats.",
+    "failed": "Försök igen om några minuter.",
+    "goToSettings": "Gå till Inställningar",
+    "headings": {
+      "checking": "Kontrollerar länken",
+      "approved": "Lärarmärket är tillagt",
+      "waiting_for_staff": "Skoladressen är bekräftad",
+      "expired": "Länken har gått ut",
+      "gone": "Länken fungerar inte längre",
+      "failed": "Det gick inte att kontrollera länken"
+    },
+    "nextHeading": "Vad som händer nu",
+    "steps": {
+      "confirmedTitle": "Skoladressen är bekräftad",
+      "confirmedNote": "Klart",
+      "checkTitle": "En moderator kontrollerar den",
+      "checkNote": "Nästa",
+      "badgeTitle": "Lärarmärket på profilen",
+      "badgeNote": "Sedan går det att öppna klassrum"
+    },
+    "goToSpaces": "Gå till Rum"
+  },
+  "teacher": "Lärare"
+}

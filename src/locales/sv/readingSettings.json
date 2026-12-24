@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "close": "Stäng läsinställningarna",
+    "paper": "Papper",
+    "papers": {
+      "white": "Vitt",
+      "sepia": "Sepia",
+      "grey": "Grått",
+      "black": "Svart"
+    },
+    "nightMode": "Nattläge",
+    "nightModeHint": "Gör hela sidan mörk, även papperet.",
+    "typeface": "Typsnitt",
+    "typefaces": {
+      "serif": "Literata",
+      "sans": "Inter",
+      "dyslexia_friendly": "OpenDyslexic",
+      "atkinson_hyperlegible": "Atkinson"
+    },
+    "textSize": "Textstorlek",
+    "textSizeValue": "{{size}} px",
+    "textSizeFromDevice": "{{size}} px, från enheten",
+    "followDevice": "Använd enhetens storlek",
+    "lineSpacing": "Radavstånd",
+    "spacings": {
+      "compact": "Tätt",
+      "normal": "Normalt",
+      "wide": "Luftigt"
+    },
+    "lineWidth": "Radbredd",
+    "widths": {
+      "narrow": "Smal",
+      "medium": "Medel",
+      "wide": "Bred"
+    },
+    "nightByClock": "Natt efter klockan",
+    "nightByClockHint": "Kapitlen öppnas på svart papper mellan två tider, efter den här enhetens klocka.",
+    "nightFrom": "Från",
+    "nightUntil": "Till",
+    "nightWaiting": "Välj båda tiderna för att börja.",
+    "nightNextChapter": "Kapitel som öppnas mellan tiderna visas på svart papper. Ett papper du själv väljer ligger kvar till nästa kapitel.",
+    "ruler": "Läslinjal",
+    "rulerHint": "Ett mjukt band följer raden du läser. Flytta pekaren över texten eller använd piltangenterna upp och ner.",
+    "saveFailed": "Det gick inte att spara läsinställningarna. De gäller ändå här. Ändra en igen för att försöka på nytt.",
+    "timeLeft": "Tid kvar",
+    "timeLeftBar": "I fältet",
+    "timeLeftPage": "På sidan",
+    "timeLeftHint": "Minuter kvar av kapitlet",
+    "moreOptions": "Fler alternativ",
+    "smallerText": "Mindre text",
+    "largerText": "Större text",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "Sparat på alla enheter",
+    "savedHere": "Sparat i den här webbläsaren"
+  }
+}

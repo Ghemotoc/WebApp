@@ -80,7 +80,7 @@ function PartTabs({
     <div
       role="tablist"
       aria-labelledby="landing-parts-heading"
-      className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-4 sm:flex sm:flex-wrap sm:justify-center"
+      className="flex flex-wrap justify-center gap-2"
     >
       {storyPartNames.map((name, place) => {
         const isSelected = name === selected;
@@ -98,7 +98,7 @@ function PartTabs({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onSelect(name)}
             onKeyDown={onKeyDown}
-            className={`inline-flex min-h-11 items-center justify-center rounded-field border px-1 py-2 type-label sm:px-5 font-semibold ${
+            className={`inline-flex min-h-11 grow items-center justify-center rounded-field border px-1 py-2 type-label sm:grow-0 sm:px-5 font-semibold ${
               isSelected
                 ? 'border-chip-on bg-chip-on text-chip-on-text'
                 : 'border-control-border bg-paper text-ink-heading hover:bg-tint'

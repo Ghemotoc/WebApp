@@ -1,0 +1,390 @@
+{
+  "yearBeforeChrist": "{{year}} f.Kr.",
+  "titleLimit": "Titeln får vara högst {{max}} tecken.",
+  "home": {
+    "documentTitle": "{{productName}}",
+    "eyebrow": "För skribenter och läsare",
+    "welcome": "Välkommen till {{productName}}",
+    "tagline": "Berättelser, dikter, pjäser och facklitteratur.",
+    "comingSoon": "Snart klart. Kom tillbaka om en stund."
+  },
+  "shell": {
+    "skipToContent": "Hoppa till innehållet",
+    "offerBanner": {
+      "label": "Erbjudande",
+      "seePlans": "Visa abonnemang",
+      "hide": "Dölj meddelandet"
+    },
+    "pageTitle": "{{title}} · {{productName}}",
+    "mainNavigation": "Huvudmeny",
+    "footer": {
+      "about": "Skriv och läs berättelser, dikter, pjäser och facklitteratur. Gratis, och utan annonser som spårar dig.",
+      "trending": "Populärt den här veckan",
+      "writeAndTalk": "Skriv och prata",
+      "startWriting": "Börja skriva",
+      "firstStory": "Börja på en första berättelse",
+      "helpAndLegal": "Hjälp och juridik",
+      "newWriters": "Nya skribenter",
+      "joinClass": "Gå med i en klass",
+      "legal": "Juridik",
+      "reportWithoutAccount": "Anmäl utan konto",
+      "aboutApps": "Om apparna",
+      "forPartners": "För partner",
+      "aboutUs": "Om oss",
+      "contact": "Kontakt",
+      "reportProblem": "Anmäl ett problem",
+      "terms": "Villkor",
+      "privacy": "Integritet",
+      "cookies": "Cookies",
+      "communityRules": "Gemenskapens regler",
+      "storeBadge": {
+        "appStore": "Hämta i App Store",
+        "googlePlay": "Ladda ned på Google Play"
+      },
+      "socialLink": "{{productName}} på {{network}} (öppnas i en ny flik)",
+      "plans": "Abonnemang",
+      "apps": "Appar"
+    },
+    "search": "Sök",
+    "searchLabel": "Sök bland berättelser, skribenter och Tillsammans",
+    "back": "Tillbaka",
+    "home": "{{productName}}, Hem",
+    "accountTools": "Chattar, notiser och konto",
+    "focus": {
+      "newStory": "Ny berättelse",
+      "editChapter": "Redigera kapitel",
+      "character": "Karaktär",
+      "reading": "Läsning",
+      "newThread": "Ny tråd",
+      "thread": "Tråd"
+    }
+  },
+  "nav": {
+    "home": "Hem",
+    "hub": "Hubb",
+    "read": "Läs",
+    "library": "Bibliotek",
+    "together": "Tillsammans",
+    "messages": "Meddelanden",
+    "messagesUnread_one": "Meddelanden, {{count}} chatt med nya meddelanden",
+    "messagesUnread_few": "Meddelanden, {{count}} chattar med nya meddelanden",
+    "messagesUnread_other": "Meddelanden, {{count}} chattar med nya meddelanden",
+    "terms": "Villkor",
+    "privacy": "Integritet",
+    "guidelines": "Riktlinjer för gemenskapen",
+    "viewProfile": "Visa offentlig profil",
+    "editProfile": "Redigera profilen",
+    "settings": "Inställningar",
+    "resources": "Resurser",
+    "accountWithInitials": "Konto och inställningar, {{initials}}",
+    "logOut": "Logga ut",
+    "logOutFailed": "Det gick inte att logga ut. Försök igen.",
+    "contact": "Företagsuppgifter och juridisk kontakt",
+    "contactUs": "Kontakta oss",
+    "reportContent": "Anmäl innehåll",
+    "notifications": "Notiser",
+    "notificationsUnread_one": "Notiser, {{count}} ny",
+    "notificationsUnread_other": "Notiser, {{count}} nya",
+    "notificationsUnread_few": "Notiser, {{count}} nya",
+    "accessibility": "Tillgänglighet",
+    "help": "Hjälp",
+    "write": "Skriv",
+    "notificationsManyUnread": "Notiser, {{number}} nya",
+    "messagesManyUnread": "Meddelanden, {{number}} chattar med nya meddelanden",
+    "inbox": "Inkorg",
+    "inboxUnread_one": "Inkorg, {{count}} nytt",
+    "inboxUnread_few": "Inkorg, {{count}} nya",
+    "inboxUnread_other": "Inkorg, {{count}} nya",
+    "logIn": "Logga in",
+    "joinFree": "Gå med gratis",
+    "search": "Sök",
+    "classes": "Klasser",
+    "menu": {
+      "discover": "Upptäck",
+      "classics": "Klassiker",
+      "poetry": "Poesi",
+      "startStory": "Börja på en berättelse",
+      "writingGuides": "Skrivguider",
+      "storyAtlas": "Story Atlas",
+      "forums": "Forum",
+      "spaces": "Rum",
+      "joinClass": "Gå med i en klass",
+      "aboutReading": "Om att läsa",
+      "aboutWriting": "Om att skriva",
+      "aboutTogether": "Om gemenskapen",
+      "forTeachers": "För lärare",
+      "bookClubs": "Bokcirklar och skrivgrupper",
+      "plays": "Pjäser",
+      "cookbooks": "Kokböcker och instruktioner"
+    }
+  },
+  "theme": {
+    "label": "Läge",
+    "device": "Enhetens",
+    "light": "Ljust",
+    "night": "Natt",
+    "dayMode": "Dagläge",
+    "nightMode": "Nattläge",
+    "day": "Dag"
+  },
+  "language": {
+    "label": "Språk",
+    "en": "English",
+    "ro": "Română",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "nb": "Norsk bokmål",
+    "savedToAccount": "Språket är sparat på kontot.",
+    "keptOnDevice": "Sparat bara på den här enheten. Försök igen för att spara det på kontot.",
+    "settingsHeading": "Språk",
+    "settingsIntro": "Knappar, menyer och mejl. Gäller på alla enheter.",
+    "settingsLegend": "Webbplatsens språk",
+    "settingsNote": "Vid det första besöket öppnas webbplatsen på webbläsarens språk, eller på engelska om webbplatsen inte har det språket. Varje berättelse behåller språket som skribenten har valt.",
+    "readingHeading": "Lässpråk",
+    "readingIntro": "Lässidan och genresidorna visar berättelser på de här språken. Inget valt: {{interface}} och engelska.",
+    "readingIntroEnglish": "Lässidan och genresidorna visar berättelser på de här språken. Inget valt: engelska.",
+    "readingLegend": "Språk jag läser",
+    "readingSave": "Spara",
+    "readingSaving": "Sparar …",
+    "readingSaved": "Sparat. Listorna med berättelser använder nu de här språken.",
+    "readingSaveFailed": "Det gick inte att spara. Försök igen.",
+    "readingLoadFailed": "Det gick inte att ladda lässpråken. Ladda om sidan.",
+    "barLabel": "Språk: {{language}}",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
+  },
+  "shelf": {
+    "rankNumber": "Nummer {{rank}},",
+    "regionLabel": "{{title}}, rullas i sidled",
+    "previousIn": "Föregående i {{title}}",
+    "nextIn": "Nästa i {{title}}",
+    "viewMore": "Visa fler",
+    "viewMoreHint": "{{count}} i {{title}}",
+    "viewCount": "Visa {{count}}",
+    "inRow": "i {{title}}",
+    "percentRead": "{{percent}} % läst"
+  },
+  "ads": {
+    "regionLabel": "Annons",
+    "labelAd": "Annons",
+    "labelSponsored": "Sponsrat",
+    "whyThisAd": "Varför den här annonsen?",
+    "labelHouse": "Från oss"
+  },
+  "notFound": {
+    "documentTitle": "Sidan finns inte",
+    "titleLine1": "Tappade",
+    "titleLine2": "tråden.",
+    "lead": "Det finns inget på den här adressen. Allt annat är ett klick bort.",
+    "heading": "Sidan finns inte här",
+    "body": "Den har flyttats, eller så är berättelsen privat nu.",
+    "searchLabel": "Sök på {{productName}}",
+    "searchPlaceholder": "Sök bland berättelser, skribenter och Tillsammans",
+    "goDiscover": "Gå till Läs",
+    "goHome": "Gå till Hem"
+  },
+  "errorPage": {
+    "documentTitle": "Något gick fel",
+    "heading": "Något gick fel hos oss",
+    "body": "Det är inte ditt fel. Försök igen. Händer det flera gånger, skriv till oss och skicka med felkoden.",
+    "code": "Felkod {{code}}",
+    "tryAgain": "Försök igen",
+    "goHome": "Gå till Hem",
+    "contactUs": "Kontakta oss",
+    "whatWeSendLabel": "Det här skickar vi till felloggen:",
+    "whatWeSend": "typen av fel, sidan och appens version. Aldrig en e-postadress, en IP-adress eller något du har skrivit."
+  },
+  "maintenance": {
+    "documentTitle": "{{productName}} uppdateras",
+    "heading": "Vi uppdaterar {{productName}}",
+    "body": "Det går inte att läsa eller skriva just nu, men pausen är kort. Allt som är sparat finns kvar.",
+    "checkAgain": "Kontrollera igen",
+    "checking": "Kontrollerar …"
+  },
+  "offline": {
+    "offline": "Offline. Sidorna laddas igen när du är online.",
+    "backOnline": "Du är online igen."
+  },
+  "actions": {
+    "report": "Anmäl",
+    "reportItem": "Anmäl {{item}}"
+  },
+  "pictures": {
+    "beingChecked": "Bilden kontrolleras",
+    "waitingForCheck": "Väntar på kontroll",
+    "waitingForPerson": "Väntar på granskning",
+    "uploading": "Laddar upp bilden …",
+    "passed": "Bilden är uppladdad.",
+    "held": "En moderator tittar på bilden innan andra ser den. Vi hör av oss.",
+    "pending": "Uppladdad. Bara du ser den tills kontrollen är klar.",
+    "failed": {
+      "wrong_type": "Använd en bild i JPEG, PNG eller WebP.",
+      "too_big": "För stor. Välj en mindre bild.",
+      "too_many": "Gränsen för uppladdningar är nådd. Försök igen om {{minutes}} minuter.",
+      "not_allowed": "Du kan inte ladda upp den här bilden just nu.",
+      "unreachable": "Det gick inte att ladda upp bilden. Försök igen.",
+      "animated": "Bilder i signaturen får inte röra sig. Välj en stillbild."
+    },
+    "coverLabel": "Ladda upp en bild",
+    "coverHint": "JPEG, PNG eller WebP, högst 25 MB. En hög bild i formatet 5:8 passar bäst.",
+    "coverPreview": "Uppladdat omslag",
+    "chapter": {
+      "figureLabel": "Bild i det här kapitlet",
+      "beingChecked": "Bilden kontrolleras",
+      "beingCheckedNote": "Visas här efter bildkontrollen.",
+      "removed": "[Borttaget av moderatorerna]",
+      "reportLabel": "bilden ”{{alt}}”",
+      "notLoaded": "Det gick inte att ladda bilden. Ladda om sidan."
+    },
+    "rules": {
+      "headline": "Alla bilder utan en verklig person.",
+      "infoLabel": "Vilka bilder som är tillåtna",
+      "allowed": "Tillåtet: {{kinds}}.",
+      "never": "Aldrig en verklig person eller en kändis.",
+      "kinds": {
+        "drawing": "teckningar och tecknade karaktärer",
+        "illustration": "illustrationer och vektorbilder",
+        "photo_of_places_and_things": "foton av platser och saker",
+        "non_photographic_ai": "AI-bilder som inte liknar en verklig person"
+      }
+    }
+  },
+  "website": {
+    "trending": "Populärt den här veckan",
+    "completed": "Avslutade berättelser",
+    "readFailed": "Det gick inte att ladda sidans text. Försök igen.",
+    "noticeLabel": "Meddelande",
+    "noticeMore": "Läs mer",
+    "noticeClose": "Stäng meddelandet",
+    "help": {
+      "documentTitle": "Hjälp · {{productName}}",
+      "eyebrow": "Hjälp",
+      "heading": "Vad behöver du hjälp med?",
+      "intro": "Korta guider om att skriva, läsa och vara trygg, och svar på de vanligaste frågorna.",
+      "questions": "Vanliga frågor",
+      "inThisPage": "På den här sidan",
+      "back": "Hjälpsidor",
+      "notFoundHeading": "Vi hittar inte den hjälpsidan",
+      "notFound": "Den har flyttats eller tagits bort. Alla hjälpsidor finns på sidan Hjälp.",
+      "searchLabel": "Sök i hjälpen",
+      "searchPlaceholder": "Sök hjälpsidor och frågor",
+      "searchResults_one": "{{count}} hjälpsida eller fråga passar.",
+      "searchResults_few": "{{count}} hjälpsidor och frågor passar.",
+      "searchResults_other": "{{count}} hjälpsidor och frågor passar.",
+      "searchResults_zero": "Ingen träff. Prova andra ord eller fråga oss här nedanför.",
+      "breadcrumb": "Sökväg",
+      "updatedLine_one": "Uppdaterad {{date}} · {{count}} min läsning",
+      "updatedLine_few": "Uppdaterad {{date}} · {{count}} min läsning",
+      "updatedLine_other": "Uppdaterad {{date}} · {{count}} min läsning",
+      "stillStuck": {
+        "heading": "Behöver du mer hjälp?",
+        "line": "En person svarar på varje fråga.",
+        "askForHelp": "Be om hjälp",
+        "contact": "Kontakta oss",
+        "report": "Anmäl något",
+        "safetyLink": "Riktlinjer för gemenskapen: så håller vi varandra trygga"
+      },
+      "plans": {
+        "heading": "Abonnemang",
+        "line": "Vad Gratis, Pro och Premium ger.",
+        "link": "Visa abonnemang"
+      }
+    },
+    "moreHelp": {
+      "label": "Mer hjälp innan du går med",
+      "anythingElse": "Allt annat går till",
+      "help": "Fler frågor i Hjälp",
+      "report": "Anmäl något utan konto"
+    },
+    "homeComment": {
+      "label": "En läsares kommentar",
+      "onParagraph": "om stycke {{number}}",
+      "commented": "kommenterade",
+      "place": "{{story}} · Kapitel {{position}}"
+    },
+    "landing": {
+      "passageLabel": "Ur en klassiker",
+      "readFromHere": "Läs härifrån",
+      "readFromHereLabel": "Läs härifrån: {{title}}",
+      "anotherPassage": "Ett annat avsnitt",
+      "writingNow_one": "{{count}} person skriver just nu",
+      "writingNow_few": "{{count}} personer skriver just nu",
+      "writingNow_other": "{{count}} personer skriver just nu",
+      "guessButton": "Vilken berättelse är det här?",
+      "guessHeading": "Vilken berättelse är det här?",
+      "guessRight": "Rätt: det är <b>{{title}}</b> av {{author}}.",
+      "guessWrong": "Inte den här. Det är <b>{{title}}</b> av {{author}}.",
+      "quoteMark": "”"
+    },
+    "allGenres": "Alla genrer",
+    "genreChips": "Visa populära berättelser per genre",
+    "noTrending": "Inget är populärt just nu i den här genren. Prova en annan.",
+    "noTrendingYet": "Inga berättelser är populära den här veckan än."
+  },
+  "sheet": {
+    "close": "Stäng"
+  },
+  "hiddenCountries": {
+    "groupLabel": "Länder där berättelsen är dold",
+    "addLabel": "Lägg till ett land",
+    "choose": "Välj ett land",
+    "hint": "Läsare i de här länderna kan inte hitta eller öppna berättelsen, och de får inte veta varför. Välj landet igen för att visa den där."
+  },
+  "wizard": {
+    "back": "Tillbaka",
+    "next": "Nästa: {{step}}",
+    "skip": "Hoppa över steget",
+    "change": "Ändra",
+    "changeStep": "Ändra {{step}}",
+    "done": ", klart"
+  },
+  "loading": {
+    "page": "Laddar sidan …",
+    "shelf": "Laddar berättelserna …"
+  },
+  "undo": {
+    "undo": "Ångra",
+    "failed": "Det gick inte att ångra. Försök igen från sidan."
+  },
+  "chapterKinds": {
+    "numbered": "Kapitel {{number}}",
+    "numbered_poem": "Dikt {{number}}",
+    "names": {
+      "chapter": "Kapitel",
+      "prologue": "Prolog",
+      "epilogue": "Epilog",
+      "foreword": "Förord",
+      "preface": "Inledande ord",
+      "introduction": "Inledning",
+      "afterword": "Efterord",
+      "authors_note": "Författarens anmärkning",
+      "appendix": "Bilaga",
+      "notes": "Noter",
+      "glossary": "Ordlista",
+      "acknowledgements": "Tack",
+      "references": "Källor",
+      "part": "Del",
+      "interlude": "Mellanspel"
+    },
+    "inSentence": {
+      "chapter": "kapitlet",
+      "prologue": "prologen",
+      "epilogue": "epilogen",
+      "foreword": "förordet",
+      "preface": "de inledande orden",
+      "introduction": "inledningen",
+      "afterword": "efterordet",
+      "authors_note": "författarens anmärkning",
+      "appendix": "bilagan",
+      "notes": "noterna",
+      "glossary": "ordlistan",
+      "acknowledgements": "tacket",
+      "references": "källorna",
+      "part": "delen",
+      "interlude": "mellanspelet"
+    }
+  }
+}

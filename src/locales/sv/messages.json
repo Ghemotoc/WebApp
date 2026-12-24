@@ -1,0 +1,176 @@
+{
+  "documentTitle": "Meddelanden",
+  "chatDocumentTitle": "Meddelanden med {{name}}",
+  "title": "Meddelanden",
+  "lead": "Privata chattar med skribenter och läsare. Bara text.",
+  "signedOut": "Logga in för att se meddelanden.",
+  "logIn": "Logga in",
+  "list": {
+    "title": "Chattar",
+    "tabsLabel": "Vilka chattar",
+    "all": "Chattar",
+    "requests": "Förfrågningar",
+    "requestsCount": "Förfrågningar · {{number}}",
+    "empty": "Inga chattar än. Välj Meddelande på en profil eller starta en ny chatt.",
+    "requestsEmpty": "Inga meddelandeförfrågningar.",
+    "requestsHint": "Första meddelandet från någon du inte följer väntar här tills du godkänner det.",
+    "you": "Du: {{text}}",
+    "removed": "[Borttaget av moderatorerna]",
+    "waiting": "Väntar på att personen godkänner",
+    "loadFailed": "Det gick inte att ladda chattarna. Försök igen.",
+    "saidNoThanks": "Tackade nej just nu",
+    "yesterday": "i går",
+    "new": "Ny"
+  },
+  "rules": {
+    "minors": "Vuxna kan aldrig skicka meddelanden till någon under 16. Är du 16 eller 17 är meddelanden från vuxna avstängda tills du själv slår på dem.",
+    "audience": {
+      "everyone": "Just nu kan vem som helst skicka meddelanden till dig.",
+      "people_i_follow": "Bara personer du följer kan skicka meddelanden till dig.",
+      "nobody": "Ingen kan starta en ny chatt med dig."
+    }
+  },
+  "chat": {
+    "pickTitle": "Välj en chatt",
+    "pick": "Välj någon till vänster, eller starta en chatt med en skribent du följer.",
+    "newChat": "Ny chatt",
+    "notFound": "Det finns ingen att skriva till med det användarnamnet.",
+    "loadFailed": "Det gick inte att ladda chatten. Försök igen.",
+    "messagesLabel": "Meddelanden med {{name}}",
+    "you": "Du",
+    "removed": "[Borttaget av moderatorerna]",
+    "startHint": "Säg hej. Om {{name}} inte följer dig väntar det första meddelandet bland personens förfrågningar.",
+    "waiting": "Väntar bland förfrågningarna hos {{name}}. Du kan skriva mer när den har godkänts.",
+    "notTaking": "{{name}} tar inte emot meddelanden just nu.",
+    "composerLabel": "Meddelande till {{name}}",
+    "send": "Skicka",
+    "reportLabel": "meddelandet från {{name}} klockan {{time}}",
+    "noThanksReply": "{{name}} svarade: ”Tack för att du skrev, men jag vill helst inte chatta just nu.”",
+    "noThanksAgain": "Du kan skicka en ny förfrågan från {{date}}.",
+    "missing": "Skriv ett meddelande först.",
+    "today": "I dag",
+    "moreFor": "Mer för meddelandet från {{name}} klockan {{time}}",
+    "adultsOff": "Meddelanden från vuxna är avstängda i inställningarna, så du kan inte skriva till {{name}}."
+  },
+  "bar": {
+    "back": "Tillbaka till Meddelanden",
+    "more": "Mer: blockera eller anmäl"
+  },
+  "header": {
+    "kind": {
+      "fiction": "Skriver skönlitteratur",
+      "poetry": "Poet",
+      "nonfiction_essays": "Essäist",
+      "other": "Skribent"
+    },
+    "story_one": "{{title}}, {{count}} kapitel",
+    "story_few": "{{title}}, {{count}} kapitel",
+    "story_other": "{{title}}, {{count}} kapitel"
+  },
+  "share": {
+    "pick": "Välj en chatt, eller starta en, för att skicka länken.",
+    "ready": "Länken är tillagd. Skriv några ord och tryck sedan på Skicka.",
+    "cancel": "Skicka inte"
+  },
+  "request": {
+    "title": "{{name}} vill skriva till dig",
+    "explain": "Personen kan inte skicka mer förrän du godkänner. Om du raderar förfrågan får personen inte veta det.",
+    "accept": "Godkänn förfrågan",
+    "delete": "Radera förfrågan",
+    "deleted": "Förfrågan är raderad. {{name}} får inte veta det.",
+    "noThanks": "Nej tack",
+    "noThanksExplain": "”Nej tack” skickar ett kort och vänligt svar. Personen kan inte fråga igen på 30 dagar."
+  },
+  "block": {
+    "button": "Blockera",
+    "open": "Blockera {{name}}",
+    "eyebrow": "Blockera",
+    "title": "Blockera {{name}}?",
+    "body": "Ingen av er kan skicka meddelanden till, nämna eller följa den andra. {{name}} får inte veta det.",
+    "confirm": "Blockera {{name}}",
+    "saving": "Blockerar …",
+    "cancel": "Blockera inte",
+    "close": "Stäng",
+    "failed": "Det gick inte att blockera. Försök igen."
+  },
+  "about": {
+    "title": "Om chatten",
+    "viewProfile": "Se profilen för {{name}}",
+    "followEachOther": "följer varandra",
+    "iFollow": "du följer personen",
+    "theyFollow": "personen följer dig",
+    "noFollow": "följer inte varandra",
+    "whoTitle": "Vem som kan skriva till dig",
+    "audience": {
+      "everyone": "Alla",
+      "people_i_follow": "Personer du följer",
+      "nobody": "Ingen"
+    },
+    "adultsTitle": "Meddelanden från vuxna",
+    "on": "På",
+    "off": "Av",
+    "adultsHint": "Vuxna kan aldrig skicka meddelanden till någon under 16. Är du 16 eller 17 är meddelanden från vuxna avstängda tills du själv slår på dem. Bara du kan slå på dem, i Inställningar.",
+    "privacy": "Meddelanden är inte totalsträckskrypterade. Vårt team läser dem bara när de anmäls eller när lagen kräver det.",
+    "profile": "Profil",
+    "you": "Du"
+  },
+  "newChat": {
+    "eyebrow": "Meddelanden",
+    "title": "Starta en ny chatt",
+    "close": "Stäng",
+    "intro": "Personer du följer som kan få meddelanden. Öppna en för att chatta.",
+    "listLabel": "Personer du följer",
+    "empty": "Det finns ingen att skriva till än. Skribenter du följer och kan skriva till visas här.",
+    "loadFailed": "Det gick inte att ladda personer du följer. Försök igen."
+  },
+  "failures": {
+    "not_taking": "Personen tar inte emot meddelanden just nu.",
+    "refused": "Skriv mellan 1 och 2 000 tecken.",
+    "not_found": "Det finns ingen med det användarnamnet.",
+    "too_many": "Du har nått timgränsen. Försök igen om {{minutes}} minuter.",
+    "unreachable": "Det gick inte. Försök igen."
+  },
+  "settings": {
+    "pageLink": "Inställningar för meddelanden",
+    "change": "Ändra",
+    "changeWho": "Ändra vem som kan skriva till dig",
+    "changeAdults": "Ändra meddelanden från vuxna",
+    "heading": "Vem som kan skriva till dig",
+    "intro": "Välj vem som kan starta en ny chatt. Chattar du redan har påverkas inte.",
+    "whoLegend": "Vem som kan starta en chatt med dig",
+    "adultHint": "För vuxna är ”Alla” valt från början. ”Ingen” stoppar nya chattar.",
+    "under18Hint": "Under 18 år är ”Personer du följer” valt från början. ”Ingen” stoppar nya chattar.",
+    "adultsLabel": "Låt vuxna skicka meddelanden till mig",
+    "deleteNote": "Radera en chatt under Om chatten. När båda har raderat den är den borta för gott.",
+    "loadFailed": "Det gick inte att ladda inställningarna för meddelanden. Försök igen.",
+    "saveFailed": "Det gick inte att spara. Försök igen.",
+    "on": "På",
+    "off": "Av"
+  },
+  "deleteChat": {
+    "button": "Radera chatten",
+    "title": "Radera chatten med {{name}}?",
+    "body": "Den försvinner från Inkorgen nu. {{name}} har kvar en kopia tills chatten raderas även där.",
+    "confirm": "Radera chatten",
+    "deleting": "Raderar …",
+    "cancel": "Behåll chatten",
+    "close": "Stäng",
+    "failed": "Det gick inte att radera chatten. Försök igen."
+  },
+  "emails": {
+    "heading": "Mejl om meddelanden",
+    "intro": "Få ett mejl när ett meddelande eller en förfrågan kommer. Det visar avsändaren, aldrig texten, och väntar i 5 minuter så att inget kommer mitt i en chatt.",
+    "emailsLabel": "Mejla mig när ett meddelande kommer",
+    "quietLabel": "Tysta timmar: vänta med mejlen till morgonen",
+    "quietHint": "Mejlen väntar tills de tysta timmarna är slut.",
+    "under18Hint": "Under 18 år är tysta timmar alltid på. Du kan flytta dem så länge de täcker 22.00 till 07.00.",
+    "quietFrom": "Från",
+    "quietUntil": "Till",
+    "save": "Spara mejlval",
+    "saved": "Sparat.",
+    "saveFailed": "Det gick inte att spara. Start- och sluttiden måste vara olika.",
+    "under18Refused": "Det gick inte att spara. Tysta timmar måste börja senast 22.00 och sluta 07.00 eller senare.",
+    "localClock": "Tiderna följer klockan på din enhet.",
+    "romanianClock": "Rumänsk tid."
+  }
+}

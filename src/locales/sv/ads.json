@@ -1,0 +1,46 @@
+{
+  "why": {
+    "button": "Varför den här annonsen?",
+    "ours": "Det är en av webbplatsens egna sidor.",
+    "matchesParts": "Den passar sidan: {{parts}}.",
+    "matchesPage": "Den har valts utifrån sidan.",
+    "category": "kategorin {{name}}",
+    "tag": "taggen {{name}}",
+    "language": "språket {{name}}",
+    "promise": "Ingen får personanpassade annonser. Vi utgår aldrig från ålder, vad du har läst eller vilken enhet du använder.",
+    "sponsored": "{{name}} har betalat för annonsen, och vårt team har kontrollerat att den passar alla läsare.",
+    "network": "Från Googles annonsnätverk, inställt på att aldrig personanpassa och på att blockera kategorier som alkohol och spel om pengar."
+  },
+  "house": {
+    "from": "Från {{productName}}",
+    "landing": {
+      "action": "Ta en titt"
+    },
+    "staff": {
+      "action": "Ta en titt"
+    },
+    "write": {
+      "title": "Varje berättelse börjar med en rad. Skriv din.",
+      "action": "Börja skriva"
+    },
+    "classics": {
+      "title": "Klassiker från Rumänien och hela världen, gratis att läsa.",
+      "action": "Läs klassikerna"
+    },
+    "forums": {
+      "title": "Prata om böcker och skrivande med andra läsare.",
+      "action": "Öppna forumen"
+    }
+  },
+  "sponsor": {
+    "from": "Från {{name}}",
+    "visit": "Besök webbplatsen",
+    "newTab": "(öppnas i en ny flik)",
+    "code": "Kod",
+    "copy": "Kopiera",
+    "copyLabel": "Kopiera koden {{code}}",
+    "copied": "Kopierad.",
+    "copyFailed": "Webbläsaren hindrade kopieringen. Markera koden för att kopiera den.",
+    "by": "Sponsrat av"
+  }
+}

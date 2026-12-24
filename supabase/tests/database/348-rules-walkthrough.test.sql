@@ -66,7 +66,7 @@ reset role;
 select is(
   (select count(distinct (entry_key, language_code)) from public.cms_versions
    where content_kind = 'help_page' and market_code is null and status = 'published'
-     and entry_key like 'rules-walkthrough-%'),
+     and entry_key like 'rules-walkthrough-%' and language_code in ('en', 'ro')),
   8::bigint, 'the four cards are published in English and Romanian');
 select is(
   (select count(*) from public.cms_versions as versions

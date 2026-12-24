@@ -18,11 +18,12 @@ describe('the check on the other languages', () => {
     expect(otherLanguages).toEqual(['sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt']);
   });
 
-  it('a Swedish file that is only part done gives a warning, not a failure', () => {
+  it('a file that is only part done gives a warning until its language is complete', () => {
     const findings = compareLanguage(
       'sv',
       files('common', { save: 'Spara' }),
       files('common', { save: 'Save', cancel: 'Cancel' }),
+      false,
     );
 
     expect(findings.problems).toEqual([]);

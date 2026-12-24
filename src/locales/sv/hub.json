@@ -1,0 +1,420 @@
+{
+  "hub": {
+    "documentTitle": "Hubb · {{productName}}",
+    "heading": "Allt för nästa kapitel.",
+    "signedOut": "Logga in för tävlingar, guider och skrivverktyg.",
+    "logIn": "Logga in",
+    "contests": {
+      "closesToday": "Stänger i dag",
+      "closesIn_one": "Stänger om {{count}} dag",
+      "closesIn_few": "Stänger om {{count}} dagar",
+      "closesIn_other": "Stänger om {{count}} dagar",
+      "wordLimit_one": "Högst {{words}} ord",
+      "wordLimit_few": "Högst {{words}} ord",
+      "wordLimit_other": "Högst {{words}} ord",
+      "prize": "Pris: {{prize}}",
+      "entries_one": "{{count}} bidrag",
+      "entries_few": "{{count}} bidrag",
+      "entries_other": "{{count}} bidrag",
+      "howToEnter": "Skicka in ett bidrag från berättelsens inställningar, under Tävlingar.",
+      "open": "Se tävlingen",
+      "openLabel": "Se tävlingen: {{name}}",
+      "none": "Inga öppna tävlingar. Nya visas här.",
+      "loadFailed": "Det gick inte att ladda tävlingarna. Försök igen.",
+      "heading": "Öppna för bidrag nu",
+      "enter": "Delta i tävlingen",
+      "enterLabel": "Delta i tävlingen: {{name}}",
+      "rules": "Regler och priser",
+      "more": "Fler tävlingar",
+      "emptyHeading": "Tävlingar",
+      "empty": "Ingen tävling är öppen. Nya visas här.",
+      "moreEmpty": "Inga andra tävlingar är öppna just nu.",
+      "andResults": "Tävlingar och resultat",
+      "ourContest": "Tävling från {{productName}}",
+      "sponsoredBy": "sponsrad av {{sponsor}}",
+      "classTitle": "{{className}}: {{contestName}}",
+      "classContest": "Klasstävling",
+      "classOnly": "bara klassen ser den"
+    },
+    "prompt": {
+      "eyebrow": "Veckans skrivövning",
+      "earlierEyebrow": "Tidigare skrivövning",
+      "tried_one": "{{count}} skribent har provat",
+      "tried_few": "{{count}} skribenter har provat",
+      "tried_other": "{{count}} skribenter har provat",
+      "endsToday": "slutar i dag",
+      "endsIn_one": "slutar om {{count}} dag",
+      "endsIn_few": "slutar om {{count}} dagar",
+      "endsIn_other": "slutar om {{count}} dagar",
+      "write": "Skriv utifrån övningen",
+      "another": "En annan skrivövning",
+      "writingFrom": "Skriver utifrån övningen",
+      "loadFailed": "Det gick inte att ladda skrivövningen. Försök igen.",
+      "empty": "En ny skrivövning visas här snart.",
+      "bestThree": "de tre bästa hamnar i Bäst från skrivövningarna",
+      "bestThreeFirst": "De tre bästa hamnar i Bäst från skrivövningarna"
+    },
+    "promptPicks": {
+      "heading": "Bäst från skrivövningarna",
+      "likes_one": "{{formatted}} gilla-markering",
+      "likes_few": "{{formatted}} gilla-markeringar",
+      "likes_other": "{{formatted}} gilla-markeringar",
+      "reads_one": "{{formatted}} läsning",
+      "reads_few": "{{formatted}} läsningar",
+      "reads_other": "{{formatted}} läsningar"
+    },
+    "guides": {
+      "eyebrow": "Skrivguider",
+      "kind": "Guide",
+      "heading": "Skrivguider",
+      "minutes_one": "{{count}} min läsning",
+      "minutes_few": "{{count}} min läsning",
+      "minutes_other": "{{count}} min läsning",
+      "minutesShort_one": "{{count}} min",
+      "minutesShort_few": "{{count}} min",
+      "minutesShort_other": "{{count}} min"
+    },
+    "tools": {
+      "eyebrow": "Verktyg",
+      "atlasTitle": "Story Atlas",
+      "atlasLine": "Karaktärer, platser och handlingen",
+      "goalsTitle": "Ordmål",
+      "goalsLine": "Mål per dag och månad",
+      "downloadTitle": "Exportera",
+      "downloadLine": "En berättelse som PDF och EPUB",
+      "heading": "Verktyg för nästa kapitel",
+      "guidesLink": "Guider",
+      "canvaTitle": "Omslag i Canva",
+      "canvaLine": "En tom design i omslagets storlek"
+    },
+    "calls": {
+      "eyebrow": "Bidrag sökes",
+      "closesToday": "Stänger i dag",
+      "closesIn_one": "Stänger om {{count}} dag",
+      "closesIn_few": "Stänger om {{count}} dagar",
+      "closesIn_other": "Stänger om {{count}} dagar",
+      "paid": "Betalt",
+      "openLabel": "{{title}} (öppnar arrangörens sida i en ny flik)",
+      "outsideNote": "Från arrangörer utanför plattformen. Läs deras regler innan du skickar något.",
+      "loadFailed": "Det gick inte att ladda utlysningarna. Försök igen.",
+      "intro": "Tidskrifter och antologier som söker skribenter.",
+      "empty": "Inga öppna utlysningar just nu."
+    },
+    "week": {
+      "eyebrow": "Den här veckan",
+      "chapters": "publicerade kapitel",
+      "reads": "nya läsningar",
+      "comments": "kommentarer",
+      "followers": "följare",
+      "fewerThanFive": "färre än 5",
+      "seeStatistics": "Se all statistik",
+      "loadFailed": "Det gick inte att ladda veckans siffror. Försök igen.",
+      "commentsOnParagraphs": "kommentarer, {{paragraphs}} på stycken",
+      "followersInTotal": "följare, {{total}} totalt"
+    },
+    "spotlight": {
+      "heading": "Veckans skribent · redaktionens val",
+      "works_one": "{{count}} berättelse",
+      "works_few": "{{count}} berättelser",
+      "works_other": "{{count}} berättelser",
+      "categoryWorks_one": "{{category}} · {{count}} berättelse",
+      "categoryWorks_few": "{{category}} · {{count}} berättelser",
+      "categoryWorks_other": "{{category}} · {{count}} berättelser",
+      "interview": "Läs intervjun",
+      "interviewLabel": "Läs intervjun med {{name}}",
+      "categories": {
+        "fiction": "Skönlitteratur",
+        "poetry": "Poesi",
+        "nonfiction_essays": "Facklitteratur",
+        "plays": "Pjäser"
+      },
+      "loadFailed": "Det gick inte att ladda veckans skribent. Försök igen.",
+      "empty": "Veckans skribent är inte utsedd än. Teamet väljer en varje vecka."
+    },
+    "writingDays": {
+      "heading": "Skrivdagar",
+      "homeHeading": "Den här veckan",
+      "changeTarget": "Ändra målet",
+      "ofTargetThisWeek": "{{count}} av {{target}} skrivdagar den här veckan",
+      "noTargetThisWeek_one": "{{count}} skrivdag den här veckan",
+      "noTargetThisWeek_few": "{{count}} skrivdagar den här veckan",
+      "noTargetThisWeek_other": "{{count}} skrivdagar den här veckan",
+      "ofTarget": "{{count}} av {{target}} skrivdagar",
+      "noTarget_one": "{{count}} skrivdag",
+      "noTarget_few": "{{count}} skrivdagar",
+      "noTarget_other": "{{count}} skrivdagar",
+      "stripLabel": "Skrivdagar den här veckan",
+      "day": {
+        "wrote": "{{weekday}}, skrev",
+        "today": "{{weekday}}, i dag",
+        "rest": "{{weekday}}, vilodag"
+      },
+      "missedDay": "Missade du en dag? Börja om i dag.",
+      "homeNote": "Missade du en dag? Börja om i dag.",
+      "streak_one": "{{count}} dags svit, med två vilodagar i veckan",
+      "streak_few": "{{count}} dagars svit, med två vilodagar i veckan",
+      "streak_other": "{{count}} dagars svit, med två vilodagar i veckan",
+      "lastStreak_one": "Senaste sviten: {{count}} dag",
+      "lastStreak_few": "Senaste sviten: {{count}} dagar",
+      "lastStreak_other": "Senaste sviten: {{count}} dagar",
+      "monthHeading": "Skrivmånad",
+      "closesIn_one": "slutar om {{count}} dag",
+      "closesIn_few": "slutar om {{count}} dagar",
+      "closesIn_other": "slutar om {{count}} dagar",
+      "closesToday": "slutar i dag",
+      "wordsOfGoal": "{{words}} av {{goal}} ord",
+      "monthLine": "{{words}} av {{goal}} ord · {{percent}} % av målet",
+      "loadFailed": "Det gick inte att ladda skrivdagarna. Försök igen."
+    },
+    "milestones": {
+      "heading": "Milstolpar den här månaden",
+      "names": {
+        "first_5000": "De första 5 000 orden",
+        "notes_10": "10 kommentarer på ett kapitel",
+        "contest_entry": "Första tävlingsbidraget",
+        "goal": "{{words}} ord"
+      },
+      "next": "nästa",
+      "note": "Det här visas bara som text. Det finns inga märken att samla på."
+    },
+    "invitation": {
+      "eyebrow": "Inbjudan",
+      "heading": "Teamet har valt dig till veckans skribent",
+      "body": "Från {{from}} till {{to}} visar Skribenthubben ditt namn, din profilbild och en länk till profilen för medlemmar, med den här raden:",
+      "status": {
+        "waiting": "Inget visas förrän du säger ja.",
+        "agreed": "Du har sagt ja. Medlemmar ser kortet de dagarna.",
+        "declined": "Du tackade nej. Inget visas."
+      },
+      "agree": "Säg ja",
+      "decline": "Tacka nej",
+      "withdraw": "Ta ner kortet",
+      "agreeAfterAll": "Säg ja ändå",
+      "failed": "Det gick inte att spara svaret. Försök igen."
+    },
+    "path": {
+      "eyebrow": "Skrivkurs",
+      "heading": "Ett första kapitel på 7 dagar",
+      "intro": "En kort lektion och en liten uppgift varje dag.",
+      "listLabel": "De sju dagarna",
+      "dayNumber": "Dag {{day}}",
+      "done": "klar",
+      "start": "Börja med dag 1",
+      "continue": "Fortsätt med dag {{day}}",
+      "readAgain": "Läs kursen igen",
+      "loadFailed": "Det gick inte att ladda skrivkursen. Försök igen.",
+      "next": "nästa",
+      "notStarted": "inte påbörjad"
+    },
+    "sessions": {
+      "eyebrow": "Livesändningar",
+      "remind": "Påminn mig",
+      "remindLabel": "Påminn mig: {{title}}",
+      "reminderSet": "Påminnelsen kommer en timme innan.",
+      "open": "Öppna sändningen",
+      "openLabel": "Öppna sändningen: {{title}} (öppnas i en ny flik)",
+      "timeNote": "Tiderna följer klockan på den här enheten.",
+      "language": {
+        "en": "Engelska",
+        "ro": "Rumänska"
+      },
+      "rating": {
+        "all_ages": "För alla",
+        "13_plus": "För alla",
+        "16_plus": "Unga vuxna",
+        "18_plus": "Vuxna"
+      },
+      "remindFailed": "Det gick inte att ändra påminnelsen. Sändningen kan ha börjat.",
+      "loadFailed": "Det gick inte att ladda livesändningarna. Försök igen.",
+      "kind": "Sändning",
+      "liveTitle": "Live: {{title}}",
+      "empty": "Inga livesändningar är planerade än."
+    },
+    "homeComment": {
+      "heading": "Teamet vill visa kommentaren på startsidan",
+      "body": "Besökare ser ditt namn, din profilbild, kommentaren och berättelsen den hör till:",
+      "place": "{{story}} · Kapitel {{position}}",
+      "status": {
+        "waiting": "Inget visas förrän du säger ja.",
+        "agreed": "Du har sagt ja. Startsidan kan visa den.",
+        "declined": "Du tackade nej. Inget visas."
+      },
+      "withdraw": "Ta ner kommentaren"
+    },
+    "home": {
+      "sideLabel": "Skriva och läsa",
+      "greeting": {
+        "morning": "God morgon, {{name}}.",
+        "morningNoName": "God morgon.",
+        "afternoon": "God eftermiddag, {{name}}.",
+        "afternoonNoName": "God eftermiddag.",
+        "evening": "God kväll, {{name}}.",
+        "eveningNoName": "God kväll.",
+        "answered_one": "{{count}} läsare har svarat.",
+        "answered_few": "{{count}} läsare har svarat.",
+        "answered_other": "{{count}} läsare har svarat.",
+        "birthdayMonth": "Grattis till födelsedagsmånaden, {{name}}!",
+        "anniversary": "Grattis till årsdagen på {{productName}}, {{name}}!"
+      },
+      "newChapter": {
+        "eyebrowNew": "Nytt kapitel från {{writer}}",
+        "progress": "{{percent}} % läst",
+        "finish": "Läs klart kapitel {{number}}",
+        "finishNamed": "Läs klart {{kindInSentence}}",
+        "start": "Börja på kapitel {{number}}",
+        "startNamed": "Börja på {{kindInSentence}}",
+        "continue": "Fortsätt med kapitel {{number}}",
+        "continueNamed": "Fortsätt med {{kindInSentence}}",
+        "storyPage": "Berättelsens sida",
+        "storyPageLabel": "Berättelsens sida: {{title}}"
+      },
+      "saying": {
+        "heading": "Vad andra säger",
+        "view_one": "Visa {{count}}",
+        "view_few": "Visa {{count}}",
+        "view_other": "Visa {{count}}",
+        "quote": "”{{words}}”",
+        "answer": "Svara {{name}}"
+      },
+      "since": {
+        "heading": "Sedan förra besöket",
+        "notifications": "Notiser",
+        "comments_one": "{{count}} ny kommentar",
+        "comments_few": "{{count}} nya kommentarer",
+        "comments_other": "{{count}} nya kommentarer",
+        "commentsRest": "på kapitel",
+        "followers_one": "{{count}} ny följare",
+        "followers_few": "{{count}} nya följare",
+        "followers_other": "{{count}} nya följare",
+        "followersRest": "den här veckan",
+        "newChapterRest": "har publicerat ett nytt kapitel"
+      },
+      "writing": {
+        "eyebrow": "Skriva",
+        "title": "{{story}}, kapitel {{number}}",
+        "titleNamed": "{{story}}, {{kindInSentence}}",
+        "words_one": "Utkast · {{words}} ord",
+        "words_few": "Utkast · {{words}} ord",
+        "words_other": "Utkast · {{words}} ord",
+        "readersWaiting_one": "{{readers}} läsare väntar",
+        "readersWaiting_few": "{{readers}} läsare väntar",
+        "readersWaiting_other": "{{readers}} läsare väntar",
+        "readersWaitingFew": "färre än 5 läsare väntar",
+        "keepWriting": "Fortsätt skriva",
+        "noneHeading": "Inget på gång",
+        "none": "En berättelse, dikt eller essä. Ingen ser den förrän den publiceras.",
+        "newStory": "Börja på en berättelse",
+        "also": "Också bland utkasten:",
+        "and": "och",
+        "stateScheduled": "schemalagt",
+        "stateDraft": "inte publicerat än",
+        "stateChapterDraft": "ett kapitel som utkast",
+        "sketchHeading": "Utkastet från startsidan",
+        "sketch": "Sparat från startsidan. Det blir kapitel 1 i en ny berättelse.",
+        "sketchAction": "Gör det till kapitel 1"
+      },
+      "sideContinue": {
+        "library": "Bibliotek",
+        "place": "Kap. {{number}} av {{total}}",
+        "placeNumberOnly": "Kap. {{number}}",
+        "placeNamed": "{{kind}}",
+        "label": "{{title}}, {{place}}"
+      },
+      "hubCard": {
+        "heading": "Skribenthubben",
+        "open": "Öppna",
+        "closesToday": "stänger i dag",
+        "closesIn_one": "stänger om {{count}} dag",
+        "closesIn_few": "stänger om {{count}} dagar",
+        "closesIn_other": "stänger om {{count}} dagar"
+      }
+    },
+    "continue": {
+      "heading": "Fortsätt läsa",
+      "place": "{{writer}} · kapitel {{number}} av {{total}}",
+      "continueLabel": "Fortsätt läsa {{title}}",
+      "placeNumberOnly": "{{writer}} · kapitel {{number}}",
+      "placeNamed": "{{writer}} · {{kindInSentence}}"
+    },
+    "following": {
+      "heading": "Nytt från skribenter du följer",
+      "read": "Läs"
+    },
+    "talk": {
+      "heading": "Veckans samtal",
+      "together": "Tillsammans",
+      "empty": "Inget nytt i Tillsammans sedan förra besöket.",
+      "loadFailed": "Det gick inte att ladda Tillsammans. Försök igen.",
+      "meta_one": "{{forum}} · {{count}} nytt inlägg",
+      "meta_few": "{{forum}} · {{count}} nya inlägg",
+      "meta_other": "{{forum}} · {{count}} nya inlägg"
+    },
+    "homeDocumentTitle": "Hem · {{productName}}",
+    "writersHub": {
+      "place": "Skribenthubben",
+      "titleFirst": "Allt för",
+      "titleSecond": "nästa kapitel.",
+      "sideLabel": "Skrivverktyg"
+    },
+    "contestsPage": {
+      "documentTitle": "Tävlingar och resultat · {{productName}}",
+      "backToHub": "Tillbaka till Skribenthubben",
+      "intro": "Öppna tävlingar, klasstävlingar och resultat, med regler och alla placeringar.",
+      "signedOut": "Logga in för att se öppna tävlingar.",
+      "openHeading": "Öppna för bidrag",
+      "classesHeading": "I klasser",
+      "resultsHeading": "Resultat",
+      "resultsOn": "Resultat {{day}}",
+      "winner": "Vinnare: {{name}}",
+      "resultsEmpty": "Inga resultat än. De visas här när de är publicerade.",
+      "resultsLoadFailed": "Det gick inte att ladda resultaten. Försök igen."
+    },
+    "readingGoal": {
+      "progress_one": "{{done}} av {{count}} berättelse den här månaden",
+      "progress_few": "{{done}} av {{count}} berättelser den här månaden",
+      "progress_other": "{{done}} av {{count}} berättelser den här månaden",
+      "note": "Läsmål · bara du ser det"
+    }
+  },
+  "resources": {
+    "documentTitle": "Resurser · {{productName}}",
+    "heading": "Resurser",
+    "intro": "Skribenters rättigheter, guider steg för steg och var du får hjälp.",
+    "rights": {
+      "heading": "Skribenters rättigheter",
+      "body": "Skribenter behåller alla rättigheter till sina verk. Berättelserna visas bara där skribenten vill och kan laddas ner när som helst.",
+      "link": "Läs allt om skribenters rättigheter"
+    },
+    "guides": {
+      "heading": "Så gör du",
+      "intro": "Hjälp steg för steg med att använda {{productName}}.",
+      "none": "Guiderna är på väg. Tills dess finns svaren i Hjälpcentret.",
+      "loadFailed": "Det gick inte att ladda guiderna. Försök igen."
+    },
+    "more": {
+      "heading": "Mer hjälp",
+      "helpTitle": "Hjälpcenter",
+      "helpLine": "Svar på vanliga frågor",
+      "guidelinesTitle": "Riktlinjer för gemenskapen",
+      "guidelinesLine": "Vad som är tillåtet och vad som inte är det",
+      "contactTitle": "Kontakta oss",
+      "contactLine": "Skriv till teamet bakom {{productName}}",
+      "legalTitle": "Integritet och villkor",
+      "legalLine": "Så hanterar vi uppgifter, och plattformens regler"
+    }
+  },
+  "path": {
+    "documentTitle": "Skrivkurs · {{productName}}",
+    "backToHub": "Tillbaka till Skribenthubben",
+    "dayOf": "Dag {{day}} av {{total}}",
+    "task": "Dagens uppgift",
+    "markDone": "Markera dag {{day}} som klar",
+    "markNotDone": "Markera som inte klar",
+    "nextDay": "Vidare till dag {{day}}",
+    "goWrite": "Öppna Skriva",
+    "markFailed": "Det gick inte att spara. Försök igen.",
+    "loading": "Laddar …",
+    "daysLabel": "Skrivkursens dagar",
+    "signedOut": "Logga in för att följa skrivkursen."
+  }
+}

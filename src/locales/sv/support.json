@@ -1,0 +1,97 @@
+{
+  "signedOut": "Logga in för att se supportärenden. Inget konto? Använd formuläret Kontakta oss.",
+  "logIn": "Logga in",
+  "contactUs": "Kontakta oss",
+  "back": "Tillbaka till supportärenden",
+  "statuses": {
+    "new": "Nytt",
+    "open": "Öppet",
+    "pending_on_user": "Väntar på svar från dig",
+    "on_hold": "Pausat",
+    "solved": "Löst",
+    "closed": "Avslutat"
+  },
+  "categories": {
+    "account": "Konto",
+    "writing": "Skriva",
+    "reading": "Läsa",
+    "safety_question": "En fråga om trygghet",
+    "school_or_university": "Skola eller universitet",
+    "bug": "Något fungerar inte",
+    "other": "Något annat"
+  },
+  "list": {
+    "documentTitle": "Supportärenden",
+    "title": "Supportärenden",
+    "intro": "Hjälp med kontot, att skriva, att läsa eller något annat. En människa svarar på varje ärende.",
+    "write": "Be om hjälp",
+    "empty": "Du har inte bett om hjälp än.",
+    "loadFailed": "Det gick inte att ladda dina ärenden. Försök igen.",
+    "requestNumber": "Ärende {{number}}",
+    "states": {
+      "answered": "Vi har svarat",
+      "new": "Nytt",
+      "open": "Öppet",
+      "pending_on_user": "Väntar på dig",
+      "on_hold": "Pausat",
+      "solved": "Löst",
+      "closed": "Avslutat"
+    },
+    "reportText": "Vill du anmäla en berättelse, en kommentar eller något olagligt, använd Anmäl där det finns. Då går det direkt till moderatorerna.",
+    "reportLink": "Anmäl något",
+    "open": "Öppna",
+    "openRequest": "Öppna {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Be om hjälp",
+    "title": "Be om hjälp",
+    "intro": "Berätta vad som hände. Inga lösenord eller andras privata uppgifter.",
+    "safety": "Ring det lokala nödnumret (112 i EU). Vill du anmäla något du har sett här, använd Anmäl där det finns.",
+    "category": "Vad gäller det?",
+    "subject": "Ämne",
+    "body": "Meddelande",
+    "bodyHint": "Högst 4 000 tecken.",
+    "send": "Skicka",
+    "sending": "Skickar …",
+    "sent": "Skickat som ärende #{{number}}. Vi svarar här.",
+    "open": "Öppna ett ärende",
+    "cancel": "Avbryt",
+    "safetyHeading": "I fara just nu?",
+    "missingSubject": "Skriv ett ämne först.",
+    "missingBody": "Skriv vad du behöver hjälp med."
+  },
+  "ticket": {
+    "documentTitle": "Supportärende #{{number}}",
+    "messagesLabel": "Meddelanden",
+    "you": "Du",
+    "team": "Supporten",
+    "replyLabel": "Svar",
+    "send": "Skicka",
+    "closed": "Avslutat. Behöver du mer hjälp? Skriv igen och nämn #{{number}}.",
+    "notFound": "Det gick inte att hitta ärendet på kontot.",
+    "loadFailed": "Det gick inte att ladda ärendet. Försök igen.",
+    "mergedInto": "Fortsätter som #{{number}}: ihopslaget med ett annat om samma sak.",
+    "reopenNote": "Om du svarar på ett löst ärende öppnas det igen.",
+    "replyHint": "Bara text, inga filer."
+  },
+  "failures": {
+    "refused": "Fyll i alla fält.",
+    "too_many": "För många ärenden den här timmen. Försök igen om {{minutes}} minuter.",
+    "not_found": "Det gick inte att hitta ärendet på kontot.",
+    "not_allowed": "Du kan inte göra det här.",
+    "unreachable": "Det gick inte att skicka. Försök igen."
+  },
+  "settings": {
+    "heading": "Supportärenden",
+    "intro": "Be supporten om hjälp och läs svaren på ett ställe.",
+    "open": "Se supportärenden"
+  },
+  "reply": {
+    "missing": "Skriv något först."
+  },
+  "breadcrumb": {
+    "label": "Var du är",
+    "settings": "Inställningar",
+    "account": "Konto"
+  }
+}

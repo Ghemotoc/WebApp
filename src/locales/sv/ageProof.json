@@ -1,0 +1,135 @@
+{
+  "notes": {
+    "readTitle": "Fortsätt läsa",
+    "readText": "Du kan skriva inlägg när kontrollen är klar.",
+    "personTitle": "En person beslutar",
+    "personText": "Vi raderar filen när beslutet är taget."
+  },
+  "needed": {
+    "heading": "Åldern är inte bekräftad",
+    "result": "Ansiktet och födelsedatumet stämmer inte överens. Didit har raderat bilden.",
+    "nextTitle": "Nästa steg: ett dokument",
+    "nextText": "En människa kontrollerar den, oftast inom 2 arbetsdagar.",
+    "send": "Skicka åldersbevis",
+    "readOnly": "Du kan bara läsa till dess. Att ett dokument inte godkänns räcker inte för att kontot ska stängas.",
+    "readOnlySend": "Du kan bara läsa till dess. Skicka det inom 14 dagar, annars raderar vi kontot.",
+    "readOnlyUntil": "Du kan bara läsa till dess.",
+    "refusedTitle": "Inte bekräftad",
+    "sendAnother": "Skicka ett annat dokument",
+    "staysOpen": "Kontot är som vanligt till dess."
+  },
+  "page": {
+    "documentTitle": "Skicka åldersbevis",
+    "title1": "Visa",
+    "title2": "födelsedatum.",
+    "lead": "En människa kontrollerar ett dokument, och sedan raderar vi det.",
+    "guardianTitle1": "Fråga en förälder",
+    "guardianTitle2": "eller vårdnadshavare.",
+    "guardianLead": "De skickar sin id-handling och ditt födelsebevis eller personbevis. Båda raderas efter kontrollen.",
+    "heading": "Skicka åldersbevis",
+    "intro": "Ett foto eller en skanning där födelsedatumet syns.",
+    "notNeeded": "Inget åldersbevis behövs nu.",
+    "backToCheck": "Ålderskontroll",
+    "loadFailed": "Sidan laddades inte. Försök igen om en stund."
+  },
+  "whose": {
+    "legend": "Vems id-handling",
+    "own": "Min egen",
+    "ownLine": "Pass, id-kort, körkort, födelsebevis eller skolkort.",
+    "guardian": "En förälders eller vårdnadshavares",
+    "guardianLine": "De skickar sin id-handling och ditt födelsebevis eller personbevis."
+  },
+  "kinds": {
+    "label": "Dokument",
+    "passport": "Pass",
+    "id_card": "Id-kort",
+    "driving_licence": "Körkort",
+    "birth_certificate": "Födelsebevis eller personbevis",
+    "school_card": "Skolkort med födelsedatum"
+  },
+  "file": {
+    "label": "Filen",
+    "hint": "JPG, PNG eller PDF, högst 10 MB",
+    "whole": "Visa hela dokumentet, utan att täcka något.",
+    "wholeBoth": "Visa båda dokumenten i sin helhet, utan att täcka något.",
+    "deleted": "Raderas efter kontrollen",
+    "deletedTip": "Används bara för den här kontrollen (GDPR) och raderas när beslutet är taget, inom 30 dagar. Bara resultatet, datumet och metoden sparas.",
+    "deletedTipButton": "Vad som händer med filen"
+  },
+  "own": {
+    "send": "Skicka åldersbevis",
+    "sending": "Skickar …"
+  },
+  "failures": {
+    "wrong_type": "Välj en fil i JPG, PNG eller PDF.",
+    "too_big": "Filen är större än 10 MB.",
+    "no_file": "Välj en fil.",
+    "unknown_kind": "Välj typ av dokument.",
+    "not_available": "Åldersbevis behövs inte nu.",
+    "unavailable": "Inte skickat. Försök igen om en stund."
+  },
+  "guardianLink": {
+    "intro": "Vi mejlar dem en privat länk. De behöver inget konto.",
+    "emailLabel": "Förälderns eller vårdnadshavarens e-post",
+    "languageLegend": "Mejlets språk",
+    "send": "Skicka länken",
+    "sending": "Skickar …",
+    "sentTitle": "Skickad till {{email}}",
+    "sentText": "Länken fungerar i 14 dagar.",
+    "sendAgain": "Skicka igen",
+    "changeEmail": "Ändra e-postadressen",
+    "declined": "{{email}} valde ”Det gäller inte mig”. Skicka länken till någon annan eller skicka ett dokument.",
+    "failures": {
+      "signed_out": "Logga in igen och skicka sedan länken.",
+      "invalid": "Kontrollera e-postadressen.",
+      "own_email": "Det är kontots egen e-post. Använd förälderns eller vårdnadshavarens.",
+      "not_available": "Åldersbevis behövs inte nu.",
+      "too_soon": "Vänta en minut innan du skickar igen.",
+      "unavailable": "Inte skickat. Försök igen om en stund."
+    }
+  },
+  "sent": {
+    "documentTitle": "Åldersbeviset är mottaget",
+    "title1": "Tack",
+    "title2": "så mycket.",
+    "lead": "Fortsätt läsa medan vi kontrollerar.",
+    "heading": "Skickat",
+    "receivedTitle": "Åldersbeviset är mottaget",
+    "receivedText": "Kontrolleras inom ungefär 2 arbetsdagar. Svaret kommer till inkorgen och med e-post.",
+    "fileTitle": "Filen",
+    "fileText": "Bara teamet ser den. Den raderas efter kontrollen, senast {{date}}.",
+    "keepReading": "Fortsätt läsa",
+    "sendAnother": "Skicka ett annat dokument"
+  },
+  "guardian": {
+    "documentTitle": "Åldersbevis",
+    "title1": "En snabb",
+    "title2": "kontroll.",
+    "lead": "{{name}} behöver hjälp med en ålderskontroll på {{productName}}, en webbplats för att läsa och skriva berättelser.",
+    "whyTitle": "Varför du får mejlet",
+    "whyText": "{{name}} har ingen id-handling, så en förälder eller vårdnadshavare hjälper till.",
+    "deletedTitle": "Raderas efteråt",
+    "deletedText": "Vi raderar båda filerna efter kontrollen, inom 30 dagar.",
+    "heading": "Åldersbevis för {{name}}",
+    "intro": "Skicka två filer. En människa kontrollerar dem.",
+    "idLabel": "Förälderns eller vårdnadshavarens id-handling",
+    "certificateLabel": "Födelsebevis eller personbevis för {{name}}",
+    "tick": "Jag är förälder eller vårdnadshavare till {{name}}.",
+    "tickNeeded": "Kryssa i rutan för att skicka.",
+    "send": "Skicka",
+    "sending": "Skickar …",
+    "notForMe": "Det gäller inte mig",
+    "doneHeading": "Skickat",
+    "doneText": "En person i teamet kontrollerar båda filerna, oftast inom 2 arbetsdagar. {{name}} får svar i inkorgen och med e-post.",
+    "declinedHeading": "Tack",
+    "declinedText": "Länken fungerar inte längre. Teamet vet om det.",
+    "usedHeading": "Redan skickat",
+    "usedText": "Filerna är mottagna. En person i teamet kontrollerar dem.",
+    "expiredHeading": "Länken gäller inte längre",
+    "expiredText": "Den gällde i 14 dagar. {{name}} kan skicka en ny.",
+    "goneHeading": "Länken fungerar inte",
+    "goneText": "Den är ersatt, eller så finns kontot inte kvar.",
+    "loadFailed": "Sidan laddades inte. Försök igen om en stund.",
+    "noToken": "Öppna hela länken från mejlet."
+  }
+}
