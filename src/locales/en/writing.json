@@ -479,7 +479,7 @@
         "what": "Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult."
       }
     },
-    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can raise it if a reader reports it.",
+    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.",
     "reasons": "Why is it {{rating}}?",
     "reasonsHint": "Select everything that applies.",
     "reasonNames": {

@@ -147,7 +147,7 @@
     "count_other": "{{count}} Geschichten",
     "seenBy": {
       "onlyYou": "Nur du",
-      "public": "Öffentlich"
+      "public": "Alle, die den Link haben"
     },
     "new": {
       "button": "Neues Bücherregal",
@@ -186,7 +186,7 @@
       "saveName": "Name speichern",
       "saved": "Gespeichert",
       "audienceLabel": "Wer es sieht",
-      "audienceHint": "Ein öffentliches Regal steht im Profil, mit Namen, Geschichten und Benutzernamen.",
+      "audienceHint": "Öffentlich heißt: Der Name, die Geschichten und dein Benutzername sind zu sehen.",
       "remove": "Entfernen",
       "removeLabel": "{{title}} aus diesem Bücherregal nehmen",
       "delete": "Bücherregal löschen",

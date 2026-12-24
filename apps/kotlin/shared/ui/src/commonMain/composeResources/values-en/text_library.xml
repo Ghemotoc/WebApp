@@ -149,7 +149,7 @@
     <string name="library__lists__heading">Bookshelves</string>
     <string name="library__lists__loadFailed">Couldn’t load the bookshelves. Try again.</string>
     <string name="library__lists__seenBy__onlyYou">Only you</string>
-    <string name="library__lists__seenBy__public">Public</string>
+    <string name="library__lists__seenBy__public">Anyone with the link</string>
     <string name="library__lists__new__button">New bookshelf</string>
     <string name="library__lists__new__nameLabel">Bookshelf name</string>
     <string name="library__lists__new__nameHint">Up to 60 characters.</string>
@@ -185,7 +185,7 @@
     <string name="library__lists__page__saveName">Save name</string>
     <string name="library__lists__page__saved">Saved</string>
     <string name="library__lists__page__audienceLabel">Who sees it</string>
-    <string name="library__lists__page__audienceHint">Public shows the shelf on the profile, with its name, its stories and the username.</string>
+    <string name="library__lists__page__audienceHint">Public shows the name, the stories and the maker’s username.</string>
     <string name="library__lists__page__remove">Remove</string>
     <!-- %1 = title -->
     <string name="library__lists__page__removeLabel">Remove %1$s from this bookshelf</string>

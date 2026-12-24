@@ -374,7 +374,7 @@
     <string name="editor__play__namePlaceholder">Nume</string>
     <string name="editor__play__cast__heading">Distribuția</string>
     <string name="editor__play__cast__add">Adaugă în distribuție</string>
-    <string name="editor__play__cast__intro">Cititorii văd distribuția la începutul capitolului.</string>
+    <string name="editor__play__cast__intro">Cititorii văd distribuția pe pagina poveștii.</string>
     <string name="editor__play__cast__empty">Încă nu sunt personaje. Adaugă-le aici sau scrie un nume urmat de două puncte.</string>
     <string name="editor__play__cast__newHeading">Personaj nou</string>
     <!-- %1 = name -->

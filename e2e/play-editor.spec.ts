@@ -173,9 +173,7 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     const page = await openEditor(browser);
     // Board D14 (NEWLOOK-7b): "Cast", the rows, then "Add to the cast" and who sees the list.
     const panel = page.getByRole('region', { name: 'Cast' });
-    await expect(
-      panel.getByText('Readers see the cast at the start of the chapter.'),
-    ).toBeVisible();
+    await expect(panel.getByText('Readers see the cast on the story page.')).toBeVisible();
     await expect(page.getByText('9 words · 1 line · 1 direction')).toBeVisible();
     await panel.getByRole('button', { name: 'Add to the cast' }).click();
     // Save stays pressable and says what is missing (design books item 9).

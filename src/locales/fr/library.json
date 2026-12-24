@@ -150,7 +150,7 @@
     "count_other": "{{count}} histoires",
     "seenBy": {
       "onlyYou": "Toi seulement",
-      "public": "Publique"
+      "public": "Toute personne qui a le lien"
     },
     "new": {
       "button": "Nouvelle étagère",
@@ -189,7 +189,7 @@
       "saveName": "Enregistrer le nom",
       "saved": "C’est enregistré",
       "audienceLabel": "Qui la voit",
-      "audienceHint": "Une étagère publique s’affiche sur le profil, avec son nom, ses histoires et le nom d’utilisateur.",
+      "audienceHint": "Publique, elle montre son nom, les histoires et le nom d’utilisateur de la personne qui l’a créée.",
       "remove": "Retirer",
       "removeLabel": "Retirer {{title}} de cette étagère",
       "delete": "Supprimer l’étagère",

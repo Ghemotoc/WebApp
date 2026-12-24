@@ -147,7 +147,7 @@
     "count_other": "{{count}} stories",
     "seenBy": {
       "onlyYou": "Only you",
-      "public": "Public"
+      "public": "Anyone with the link"
     },
     "new": {
       "button": "New bookshelf",
@@ -186,7 +186,7 @@
       "saveName": "Save name",
       "saved": "Saved",
       "audienceLabel": "Who sees it",
-      "audienceHint": "Public shows the shelf on the profile, with its name, its stories and the username.",
+      "audienceHint": "Public shows the name, the stories and the maker’s username.",
       "remove": "Remove",
       "removeLabel": "Remove {{title}} from this bookshelf",
       "delete": "Delete bookshelf",

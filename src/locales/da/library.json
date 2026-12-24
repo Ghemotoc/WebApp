@@ -147,7 +147,7 @@
     "count_other": "{{count}} fortællinger",
     "seenBy": {
       "onlyYou": "Kun du",
-      "public": "Offentlig"
+      "public": "Alle, der har linket"
     },
     "new": {
       "button": "Ny boghylde",
@@ -186,7 +186,7 @@
       "saveName": "Gem navnet",
       "saved": "Gemt",
       "audienceLabel": "Hvem ser den",
-      "audienceHint": "En offentlig hylde vises på profilen med navn, fortællinger og brugernavn.",
+      "audienceHint": "Offentlig viser navnet, fortællingerne og brugernavnet på den, der har lavet den.",
       "remove": "Fjern",
       "removeLabel": "Fjern {{title}} fra denne boghylde",
       "delete": "Slet boghylden",

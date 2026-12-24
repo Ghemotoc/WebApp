@@ -1,5 +1,5 @@
--- Database tests for the ten corrected Help lines (story S1-E11-102; migration
--- 20270205101517_s1_e11_102_help_lines).
+-- Database tests for the nine corrected Help lines (story S1-E11-102; migration
+-- 20270205101523_s1_e11_102_help_lines).
 -- What it proves:
 -- - each corrected page shows its new words, in every language the line changed in;
 -- - no live Help page still shows an old line;
@@ -99,26 +99,6 @@ insert into new_words (entry_key, language_code, words) values
    $h$uscire. Hai già il testo? Incollalo da Word o Google Docs. Titoli, grassetto, corsivo, citazioni, elenchi, stacchi di scena e link restano.$h$),
   ('how-to-start-a-story', 'pt',
    $h$“Salvo”. Já tem o texto? Cole do Word ou do Google Docs. Títulos, negrito, itálico, citações, listas, quebras de cena e links continuam lá.$h$),
-  ('how-to-use-the-library', 'en',
-   $h$private. **Public** shows$h$),
-  ('how-to-use-the-library', 'ro',
-   $h$privat. **Public** arată$h$),
-  ('how-to-use-the-library', 'sv',
-   $h$privat. **Offentlig** visar$h$),
-  ('how-to-use-the-library', 'nb',
-   $h$privat. **Offentlig** viser$h$),
-  ('how-to-use-the-library', 'da',
-   $h$privat. **Offentlig** viser$h$),
-  ('how-to-use-the-library', 'de',
-   $h$Bei **Öffentlich** sind$h$),
-  ('how-to-use-the-library', 'fr',
-   $h$privée. **Publique** montre$h$),
-  ('how-to-use-the-library', 'es',
-   $h$privada. **Pública** muestra$h$),
-  ('how-to-use-the-library', 'it',
-   $h$privata. **Pubblica** mostra$h$),
-  ('how-to-use-the-library', 'pt',
-   $h$privada. **Pública** mostra$h$),
   ('how-to-write-poems-plays-and-translations', 'en',
    $h$cast at the start of the chapter.$h$),
   ('how-to-write-poems-plays-and-translations', 'ro',
@@ -222,7 +202,7 @@ select is(
    from public.cms_live_versions('help_page') as live
    where live.content ->> 'body' ~ (
      'Nobody sees a story rated|Nimeni nu vede o poveste clasificată|07:00, Romanian time|07:00, ora României|'
-     || 'was written by a real person|Anyone with the link[*][*]|Oricine are linkul[*][*]|'
+     || 'was written by a real person|'
      || 'cast on the story page|distribuția pe pagina poveștii|la [*][*]Certificate[*][*]')),
   null, 'no live Help page holds one of the old lines');
 select ok(

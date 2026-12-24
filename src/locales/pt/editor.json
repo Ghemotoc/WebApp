@@ -417,7 +417,7 @@
     "cast": {
       "heading": "Elenco",
       "add": "Adicionar ao elenco",
-      "intro": "Os leitores veem o elenco no início do capítulo.",
+      "intro": "Os leitores veem o elenco na página da história.",
       "empty": "Ainda não há personagens. Adicione aqui, ou digite um nome e dois-pontos.",
       "newHeading": "Novo personagem",
       "changeHeading": "Mudar {{name}}",

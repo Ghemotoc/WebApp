@@ -149,7 +149,7 @@
     <string name="library__lists__heading">Rafturi</string>
     <string name="library__lists__loadFailed">Nu am putut încărca rafturile. Încearcă din nou.</string>
     <string name="library__lists__seenBy__onlyYou">Doar tu</string>
-    <string name="library__lists__seenBy__public">Public</string>
+    <string name="library__lists__seenBy__public">Oricine are linkul</string>
     <string name="library__lists__new__button">Raft nou</string>
     <string name="library__lists__new__nameLabel">Numele raftului</string>
     <string name="library__lists__new__nameHint">Cel mult 60 de caractere.</string>
@@ -185,7 +185,7 @@
     <string name="library__lists__page__saveName">Salvează numele</string>
     <string name="library__lists__page__saved">Salvat</string>
     <string name="library__lists__page__audienceLabel">Cine îl vede</string>
-    <string name="library__lists__page__audienceHint">Public arată raftul pe profil, cu numele lui, poveștile și numele de utilizator.</string>
+    <string name="library__lists__page__audienceHint">Public arată numele, poveștile și numele de utilizator al celui care l-a făcut.</string>
     <string name="library__lists__page__remove">Scoate</string>
     <!-- %1 = title -->
     <string name="library__lists__page__removeLabel">Scoate %1$s de pe acest raft</string>

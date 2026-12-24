@@ -489,7 +489,7 @@
         "what": "Può contenere sesso esplicito tra adulti, violenza cruda e il genere Erotica, che imposta sempre la classificazione Adulti."
       }
     },
-    "guideRule": "Con qualsiasi classificazione: nessun contenuto sessuale che coinvolga una persona con meno di 18 anni, reale o inventata. Hai dubbi? Scegli la classificazione più alta; il nostro team può alzarla se un lettore segnala la storia.",
+    "guideRule": "Con qualsiasi classificazione: nessun contenuto sessuale che coinvolga una persona con meno di 18 anni, reale o inventata. Hai dubbi? Scegli la classificazione più alta; il nostro team può cambiarla se un lettore segnala la storia.",
     "reasons": "Perché la classificazione è {{rating}}?",
     "reasonsHint": "Spunta tutto quello che c’è nella storia.",
     "reasonNames": {

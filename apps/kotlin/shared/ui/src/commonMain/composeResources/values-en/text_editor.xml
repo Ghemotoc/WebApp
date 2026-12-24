@@ -374,7 +374,7 @@
     <string name="editor__play__namePlaceholder">Name</string>
     <string name="editor__play__cast__heading">Cast</string>
     <string name="editor__play__cast__add">Add to the cast</string>
-    <string name="editor__play__cast__intro">Readers see the cast at the start of the chapter.</string>
+    <string name="editor__play__cast__intro">Readers see the cast on the story page.</string>
     <string name="editor__play__cast__empty">No characters yet. Add them here, or type a name and a colon.</string>
     <string name="editor__play__cast__newHeading">New character</string>
     <!-- %1 = name -->

@@ -489,7 +489,7 @@
         "what": "Puede incluir sexo explícito entre adultos, violencia gráfica y el género Erótica, que siempre lleva la clasificación Adultos."
       }
     },
-    "guideRule": "En todas las clasificaciones: ningún contenido sexual con alguien menor de 18 años, real o ficticio. ¿Tienes dudas? Elige la clasificación más alta; nuestro equipo puede subirla si un lector la denuncia.",
+    "guideRule": "En todas las clasificaciones: ningún contenido sexual con alguien menor de 18 años, real o ficticio. ¿Tienes dudas? Elige la clasificación más alta; nuestro equipo puede cambiarla si un lector la denuncia.",
     "reasons": "¿Por qué es {{rating}}?",
     "reasonsHint": "Marca todo lo que corresponda.",
     "reasonNames": {

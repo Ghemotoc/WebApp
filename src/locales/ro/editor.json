@@ -418,7 +418,7 @@
     "cast": {
       "heading": "Distribuția",
       "add": "Adaugă în distribuție",
-      "intro": "Cititorii văd distribuția la începutul capitolului.",
+      "intro": "Cititorii văd distribuția pe pagina poveștii.",
       "empty": "Încă nu sunt personaje. Adaugă-le aici sau scrie un nume urmat de două puncte.",
       "newHeading": "Personaj nou",
       "changeHeading": "Schimbă {{name}}",

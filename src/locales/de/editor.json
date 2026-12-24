@@ -411,7 +411,7 @@
     "cast": {
       "heading": "Besetzung",
       "add": "Zur Besetzung hinzufügen",
-      "intro": "Lesende sehen die Besetzung am Anfang des Kapitels.",
+      "intro": "Lesende sehen die Besetzung auf der Seite der Geschichte.",
       "empty": "Noch keine Figuren. Füge sie hier hinzu oder schreib einen Namen und einen Doppelpunkt.",
       "newHeading": "Neue Figur",
       "changeHeading": "{{name}} ändern",

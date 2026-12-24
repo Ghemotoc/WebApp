@@ -1,5 +1,5 @@
 -- Database test for the Romanian button under the home page's small editor (story S1-E11-103;
--- migration 20270205101518_s1_e11_103_home_editor_button).
+-- migration 20270205101524_s1_e11_103_home_editor_button).
 -- What it proves: the live Romanian home page has the new words and still passes the checks that
 -- Publish runs, so staff can edit it without a fix first; the English button stays as it was.
 -- Who runs it: CI's database job. Personas: none. Test data: none; reads only.
