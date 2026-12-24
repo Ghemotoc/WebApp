@@ -50,7 +50,12 @@ function PopularRow({
       cardLines="reads"
       holdsSpace
       headerAction={
-        <PopularInSelect id="discover-popular-in" value={country} onChange={onChange} />
+        <PopularInSelect
+          id="discover-popular-in"
+          value={country}
+          onChange={onChange}
+          isBesideHeading
+        />
       }
       // The note gets the answer it speaks about, so it doesn't ask for the list again.
       toolbar={

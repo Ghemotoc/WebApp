@@ -19,6 +19,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { addEnoughStories, removeEnoughStories } from './support/enoughStories';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
@@ -39,6 +40,7 @@ const stories = [
 
 /** Removes this spec's stories, chapters, comments, shares and notifications. */
 function cleanUp() {
+  removeEnoughStories();
   runSql(`delete from public.notifications where chapter_id in
       (select id from public.chapters where code like 'plnke%');
     delete from public.comments where chapter_id in (select id from public.chapters where code like 'plnke%');
@@ -52,6 +54,8 @@ function cleanUp() {
 /** The stories, a chapter of three paragraphs, teacher's comments and the shares. */
 function seedData() {
   cleanUp();
+  // A row shows from five stories on (S1-E5-24); these five were shared once each.
+  addEnoughStories();
   const rows = stories.map(
     ([slug, title, rating]) =>
       `('${adultWriterId}', '${slug}', '${title}', 'x', 'en',
@@ -77,7 +81,9 @@ function seedData() {
     from public.comments join public.chapters on chapters.id = comments.chapter_id
     where chapters.code = 'plnke001';
     insert into public.chapter_shares (chapter_id, shared_on, total)
-    select id, (now() at time zone 'Europe/Bucharest')::date, 500 from public.chapters where code like 'plnke%';`);
+    select id, (now() at time zone 'Europe/Bucharest')::date, 500 from public.chapters where code like 'plnke%'
+    union all
+    select id, (now() at time zone 'Europe/Bucharest')::date, 1 from public.chapters where code like 'enough%';`);
 }
 
 /** A page signed in as a persona, in English (the profile's language wins), with motion reduced. */
