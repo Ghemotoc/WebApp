@@ -5565,6 +5565,7 @@ begin
   return jsonb_build_object(
     'is_offered', public.may_translate_case(target)
       and jsonb_array_length(public.case_translation_parts(target)) > 0,
+    'is_firefox_offered', public.may_read_case_in_firefox(target),
     'translated_at', target.translated_at,
     'ban_asked_at', case when target.status = 'open' then target.ban_asked_at end,
     'may_confirm_ban', public.may_confirm_ban(target),
@@ -9513,6 +9514,37 @@ ALTER FUNCTION "public"."admin_mark_appeal_reviewed"("target_appeal_id" "uuid") 
 
 
 COMMENT ON FUNCTION "public"."admin_mark_appeal_reviewed"("target_appeal_id" "uuid") IS 'The owner marks a same-moderator appeal decision as reviewed, logged (QA-7; DSA art. 20(6)).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") RETURNS timestamp with time zone
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.cases;
+begin
+  select * into target from public.cases where id = target_case_id for update;
+  if target.id is null or not public.may_read_case_in_firefox(target) then
+    raise exception 'You can''t decide this case.' using errcode = 'insufficient_privilege';
+  end if;
+  if target.status <> 'open' then
+    raise exception 'This case is already decided.' using errcode = 'check_violation';
+  end if;
+  if target.translated_at is not null then
+    return target.translated_at;
+  end if;
+  update public.cases set translated_at = now() where id = target.id;
+  perform public.log_staff_action('case.read_in_firefox', 'cases', target.id::text, target.user_id);
+  return now();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") IS 'Remembers that a case was read in Firefox: a ban then needs a second yes and the notice says it (S1-E18-22).';
 
 
 
@@ -14719,10 +14751,10 @@ begin
     raise exception 'The interface is in this language, so it stays open.' using errcode = 'check_violation', hint = 'interface_language';
   end if;
   -- Step 2: criterion 2: a language opens only with a moderator who reads it, or once moderators can
-  -- have a reported text translated on the case page (S1-E18-04).
+  -- have a reported text translated: with the button, or in Firefox (S1-E18-04, S1-E18-22).
   select moderators into moderator_count from public.language_moderator_counts() where code = language_code;
   if new_status <> 'closed' and coalesce(moderator_count, 0) = 0
-     and not public.is_feature_enabled('case_translation') then
+     and not public.reports_can_be_translated() then
     raise exception 'No moderator who reads this language is on the rota yet.' using errcode = 'check_violation', hint = 'no_moderator';
   end if;
   -- Step 3 (S1-E18-16): an interface language opens only when every approved tag, genre and mood
@@ -47537,6 +47569,23 @@ COMMENT ON FUNCTION "public"."may_keep_writing"("writer_id" "uuid", "other_id" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select target.id is not null
+    and public.staff_may('moderation', 'act') and public.may_see_case(target.is_safeguarding)
+    and public.is_feature_enabled('reports_read_in_firefox');
+$$;
+
+
+ALTER FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") IS 'Whether the signed-in moderator may say that they read this case in Firefox (S1-E18-22).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."may_review_pictures"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -62267,6 +62316,21 @@ COMMENT ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reporta
 
 
 
+CREATE OR REPLACE FUNCTION "public"."reports_can_be_translated"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.is_feature_enabled('case_translation') or public.is_feature_enabled('reports_read_in_firefox');
+$$;
+
+
+ALTER FUNCTION "public"."reports_can_be_translated"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reports_can_be_translated"() IS 'Whether moderators can read a report in a language nobody of them reads: the Translate button or Firefox (S1-E18-22).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."request_account_deletion"() RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -64151,22 +64215,31 @@ CREATE OR REPLACE FUNCTION "public"."rising_writers"("page_size" integer DEFAULT
   ),
   -- SWITCHFIX-1: only writers with a public story first published inside the rising window can
   -- be rising, so find them from plain columns first and run the costly checks below on their
-  -- stories alone (the classics account's thousands of stories timed out on the live site).
-  cutoff as (
+  -- stories alone. Worked out once, not once per story (S1-E5-23).
+  cutoff as materialized (
     select now() - make_interval(days => (public.setting_value('rising_writer_days'))::text::integer) as at
   ),
-  candidates as (
-    select distinct stories.user_id from public.stories, cutoff
-    where stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
-      and stories.first_published_at >= cutoff.at
-      -- The classics account isn't a member who is rising: its books were loaded recently, so
-      -- without this it would count as new and bring back its thousands of stories (SWITCHFIX-1).
-      and not public.is_classics_account(stories.user_id)
+  -- S1-E5-23: start from the people, not from the stories. The classics account isn't a member
+  -- who is rising, so it is left out here, before any of its thousands of books is read. The same
+  -- rule as is_classics_account(), with the setting read once instead of once per person.
+  members as materialized (
+    select profiles.id from public.profiles
+    where profiles.deleted_at is null
+      and profiles.handle is distinct from
+        (select public.setting_value('classics_account_handle') #>> '{}')
+  ),
+  candidates as materialized (
+    select members.id as user_id from members
+    where exists (select 1 from public.stories
+      where stories.user_id = members.id and stories.deleted_at is null
+        and stories.visibility = 'public' and not stories.class_only
+        and stories.first_published_at >= (select cutoff.at from cutoff))
   ),
   -- Stories anyone may find: public, not class-only, readable, not moderated or restricted.
+  -- The writers go in as one ready list, so the database opens only their stories, by index.
   open_stories as (
     select stories.* from public.stories
-    where stories.user_id in (select candidates.user_id from candidates)
+    where stories.user_id = any (array(select candidates.user_id from candidates))
       and stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
       and public.story_has_readable_chapter(stories.id)
       and not public.is_moderated_away('story', stories.id)
@@ -64221,7 +64294,7 @@ $$;
 ALTER FUNCTION "public"."rising_writers"("page_size" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."rising_writers"("page_size" integer) IS 'New and rising writers: first chapter within rising_writer_days, best first, for this reader, with headline and totals; never a user ID (S1-E5-11, NEWLOOK-4a).';
+COMMENT ON FUNCTION "public"."rising_writers"("page_size" integer) IS 'New and rising writers: first chapter within rising_writer_days, best first, for this reader, with headline and totals; never a user ID (S1-E5-11, NEWLOOK-4a, S1-E5-23).';
 
 
 
@@ -91178,6 +91251,14 @@ CREATE INDEX "link_cards_due_index" ON "public"."link_cards" USING "btree" ("upd
 
 
 
+CREATE INDEX "link_cards_file_path_index" ON "public"."link_cards" USING "btree" ("file_path");
+
+
+
+CREATE INDEX "link_cards_previous_file_path_index" ON "public"."link_cards" USING "btree" ("previous_file_path") WHERE ("previous_file_path" IS NOT NULL);
+
+
+
 CREATE INDEX "list_page_backgrounds_tag_id_idx" ON "public"."list_page_backgrounds" USING "btree" ("tag_id");
 
 
@@ -91355,6 +91436,10 @@ CREATE UNIQUE INDEX "parental_consents_spotlight_token_idx" ON "public"."parenta
 
 
 CREATE INDEX "parental_consents_user_id" ON "public"."parental_consents" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "picture_checks_bucket_path_index" ON "public"."picture_checks" USING "btree" ("bucket", "path");
 
 
 
@@ -99790,6 +99875,11 @@ GRANT ALL ON FUNCTION "public"."admin_mark_appeal_reviewed"("target_appeal_id" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_mark_case_translated"("target_case_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_mark_case_translated"("target_case_id" "uuid") TO "authenticated";
 
@@ -105053,6 +105143,10 @@ REVOKE ALL ON FUNCTION "public"."may_keep_writing"("writer_id" "uuid", "other_id
 
 
 
+REVOKE ALL ON FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."may_review_pictures"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."may_review_pictures"() TO "authenticated";
 
@@ -107074,6 +107168,10 @@ REVOKE ALL ON FUNCTION "public"."reportable_item_summary"("item_type" "public"."
 
 REVOKE ALL ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."reports_can_be_translated"() FROM PUBLIC;
 
 
 

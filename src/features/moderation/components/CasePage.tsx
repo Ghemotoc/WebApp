@@ -19,8 +19,9 @@
  * On an open picture case the Decide section also offers "Sexual image of a minor"
  * (OpenPictureDecision, S1-E10-18). While a suspected abuse image's file is not deleted yet,
  * UndeletedAbuseFiles says so at the top (S1-E10-28).
- * Reported content also has the Translate button (CaseTranslationPanel), and Decide says when a ban waits
- * for a second yes (BanHoldNotice, S1-E18-04); both show nothing while the switch case_translation is off.
+ * Reported content also has the Translate button and "I read this in Firefox" (CaseTranslationPanel), and
+ * Decide says when a ban waits for a second yes (BanHoldNotice, S1-E18-04). They show nothing while
+ * case_translation and reports_read_in_firefox (S1-E18-22) are both off.
  * Who shows it: the router, inside StaffLayout. The database refuses anyone outside moderation
  * staff, and hides a safeguarding case from staff without the permission (Q6): to them the page
  * says there is no case here.

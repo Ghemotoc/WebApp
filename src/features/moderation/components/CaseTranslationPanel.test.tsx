@@ -40,6 +40,9 @@ function translationWith(changes: Partial<CaseTranslation>): CaseTranslation {
     hasStateFailed: false,
     translate: vi.fn(),
     isTranslating: false,
+    markReadInFirefox: vi.fn(),
+    isMarkingFirefox: false,
+    hasMarkingFailed: false,
     texts: null,
     failure: null,
     ...changes,
@@ -84,6 +87,33 @@ describe('the Translate button', () => {
   it('says that the case can be decided without it when the service doesn’t answer', () => {
     draw(<CaseTranslationPanel translation={translationWith({ failure: 'unavailable' })} />);
     expect(screen.getByRole('alert')).toHaveTextContent('decide without it');
+  });
+});
+
+describe('“I read this in Firefox” (S1-E18-22)', () => {
+  /** A case page while staff read reports in Firefox and the Translate button is off. */
+  const inFirefox = caseTranslationFrom({ is_offered: false, is_firefox_offered: true });
+
+  it('is there without the Translate button, and notes it only when pressed', () => {
+    const translation = translationWith({ state: inFirefox });
+    draw(<CaseTranslationPanel translation={translation} />);
+    expect(screen.queryByRole('button', { name: 'Translate' })).not.toBeInTheDocument();
+    expect(translation.markReadInFirefox).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'I read this in Firefox' }));
+    expect(translation.markReadInFirefox).toHaveBeenCalledOnce();
+  });
+
+  it('becomes a sentence once it is noted', () => {
+    const noted = { ...inFirefox, translatedAt: '2026-12-24T07:00:00Z' };
+    draw(<CaseTranslationPanel translation={translationWith({ state: noted })} />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(screen.getByText('This case was read with a machine translation.')).toBeVisible();
+  });
+
+  it('says so when it could not be saved', () => {
+    const failed = translationWith({ state: inFirefox, hasMarkingFailed: true });
+    draw(<CaseTranslationPanel translation={failed} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('before you decide');
   });
 });
 
