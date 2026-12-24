@@ -206,7 +206,8 @@ class RuleCasesTest {
     fun coverTitleFitMatchesTheWebsite() {
         val cases = casesOf(RuleCases.COVER_TITLE)
         for (case in listOf(cases, "titleFit")) {
-            val fit = coverTitleFit(text(case, "title"), lookOf(text(case, "look")), fontOf(text(case, "font")))
+            val writerHeight = case["writerHeight"]?.jsonPrimitive?.double ?: 0.0
+            val fit = coverTitleFit(text(case, "title"), lookOf(text(case, "look")), fontOf(text(case, "font")), writerHeight)
             assertEquals(case.getValue("expected").jsonPrimitive.double, fit, "titleFit $case")
         }
     }

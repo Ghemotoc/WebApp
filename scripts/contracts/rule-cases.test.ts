@@ -144,7 +144,14 @@ describe('the shared chapter picture cases', () => {
 });
 
 type CoverCases = {
-  titleFit: { title: string; look: CoverTitleLook; font: CoverTitleFontKey; expected: number }[];
+  titleFit: {
+    title: string;
+    look: CoverTitleLook;
+    font: CoverTitleFontKey;
+    /** How tall the writer's line is under the title, in cqi; left out for none (S1-E3-21). */
+    writerHeight?: number;
+    expected: number;
+  }[];
   writerFit: { name: string; look: CoverTitleLook; expected: number }[];
 };
 
@@ -152,7 +159,8 @@ describe('the shared cover title cases', () => {
   const file = cases<CoverCases>('cover-title');
 
   it.each(file.titleFit)('fits "$title" on a $look cover in $font at $expected', (testCase) => {
-    expect(coverTitleFit(testCase.title, testCase.look, testCase.font)).toBe(testCase.expected);
+    const { title, look, font, writerHeight, expected } = testCase;
+    expect(coverTitleFit(title, look, font, writerHeight)).toBe(expected);
   });
 
   it.each(file.writerFit)('fits "$name" on a $look cover at $expected', (testCase) => {

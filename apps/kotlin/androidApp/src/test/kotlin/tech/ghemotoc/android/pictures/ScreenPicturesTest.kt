@@ -168,11 +168,12 @@ class ScreenPicturesTest {
 
     /** The shared parts on one page, on each size, at night and with the largest text. */
     private fun partsShots(): List<Shot> = listOf(
-        Shot("parts", isPartsPage = true),
-        Shot("parts-night", isPartsPage = true, device = Device.PhoneNight),
-        Shot("parts-small", isPartsPage = true, device = Device.SmallPhone),
-        Shot("parts-tablet", isPartsPage = true, device = Device.Tablet),
-        Shot("parts-large", isPartsPage = true, textSize = LARGEST_TEXT),
+        Shot("parts", testPage = TestPage.Parts),
+        Shot("parts-night", testPage = TestPage.Parts, device = Device.PhoneNight),
+        Shot("parts-small", testPage = TestPage.Parts, device = Device.SmallPhone),
+        Shot("parts-tablet", testPage = TestPage.Parts, device = Device.Tablet),
+        Shot("parts-large", testPage = TestPage.Parts, textSize = LARGEST_TEXT),
+        Shot("covers-hard-titles", testPage = TestPage.Covers, device = Device.Tablet),
     )
 
     /** The main screens at night, on a small phone, on a tablet, in Romanian and with the largest text. */

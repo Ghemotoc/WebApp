@@ -92,7 +92,7 @@ enum class Device(val qualifiers: String) {
  * @property taps the names of the controls to press before the picture, in order.
  * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
  * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
- * @property isPartsPage the shared parts instead of the app.
+ * @property testPage a page of shared parts instead of the app.
  * @property hasPhoto waits for a photo, which is read once the page is drawn.
  */
 data class Shot(
@@ -107,7 +107,7 @@ data class Shot(
     val taps: List<String> = emptyList(),
     val scrolledTo: String? = null,
     val isAfterAWait: Boolean = false,
-    val isPartsPage: Boolean = false,
+    val testPage: TestPage? = null,
     val hasPhoto: Boolean = false,
 )
 
@@ -144,7 +144,13 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     controller.get().setContent {
         navigation = rememberNavController()
         CompositionLocalProvider(LocalGhemotocBackend provides backend) {
-            GhemotocTheme { if (shot.isPartsPage) PartsPage() else PhoneFrame(navigation) }
+            GhemotocTheme {
+                when (shot.testPage) {
+                    TestPage.Parts -> PartsPage()
+                    TestPage.Covers -> CoversPage()
+                    null -> PhoneFrame(navigation)
+                }
+            }
         }
     }
     letItSettle()

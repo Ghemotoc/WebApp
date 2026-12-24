@@ -100,8 +100,8 @@ never draws a row of its own.
   screen reader says). With large text the fact moves under the line, so the title keeps its room.
   - `stories/StoryRow.kt`: a story with its cover. `people/PersonRow.kt`: a member with a circle.
   - `components/SettingRow.kt`: a setting with what is chosen, or a button.
-- `covers/StoryCover.kt`: a cover's title is never under 11, and the paper label grows to hold a long
-  word (`PaperLabelRoom.kt`). Words under a cover only show when the cover itself draws no title, or
+- `covers/StoryCover.kt`: a cover's title is 11 or more, and the paper label grows to hold a long word;
+  a title that still doesn't fit gets smaller, and a word never breaks (`PaperLabelRoom.kt`). Words under a cover only show when the cover itself draws no title, or
   with large text.
 - `stories/CoverCells.kt`: a grid of covers from margin to margin, at least three in a line.
 - `stories/ShelfSection.kt`: a section title with one line of covers, for Home and Browse.
