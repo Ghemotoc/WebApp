@@ -61,8 +61,26 @@ decmythsa	en-dec-legends-of-the-gods-the-egyptian-texts	Legends of the Gods: The
 decmythsa	en-dec-legends-of-the-gods-the-egyptian-texts	Legends of the Gods: The Egyptian Texts	32	2	25	author's notes 342 and 343 dropped by an older build
 decmythsa	en-dec-legends-of-the-gods-the-egyptian-texts	Legends of the Gods: The Egyptian Texts	33	2	27	author's notes 344 and 345 dropped by an older build
 decmythsa	en-dec-pygmalion-and-the-image	Pygmalion and the Image	1	4	235	the argument and three stanzas that open with a pictured capital, dropped by the build (the capital comes from the source's own letter)
-# 40 books, 304 paragraphs, 11,390 words. Same source, same revision, whole books; chapter counts unchanged, so no chapter moves.
-# Read by hand and left out on purpose: magazine blurbs, synopses, editors' and translators' prefaces, notes and arguments, contents, indexes, adverts, transcriber notes.
-# Held books, done: Nouvelles lettres d'un voyageur corrected in decrepaird and the Luther Disputation in decreligiousa (both not loaded yet); Legends of the Gods and Pygmalion added here.
-# Held books checked and not faults: en-dec-the-return (the pack holds another wording of the same lines), en-dec-through-the-sun-in-an-airship (dedication and publisher's adverts only), nl-dec-prometheus-geboeid (the line is there).
-# Checked and not faults: fr-dec-les-tribulations-dun-chinois-en-chine and de-dec-w-u-r (the lines are there in another spelling), en-dec-indian-legends-retold (the lost foreword is not the author's), Bible and Weymouth verses (present, numbered differently).
+fr	fr-the-red-and-the-black	Le Rouge et le Noir	75	1	77	paragraph dropped by an older build (pre-December or Wikisource check)
+it	it-six-characters-in-search-of-an-author	Sei personaggi in cerca d'autore	2	2	61	paragraph dropped by an older build (pre-December or Wikisource check)
+newpt	pt-the-normal-school-girl	A Normalista	14	1	27	a sentence of the author's taken for a licence line
+newit	it-odes-and-hymns	Odi e inni	47	1	12	paragraph dropped by an older build (pre-December or Wikisource check)
+newfra	fr-office-people	Les Gens de bureau	21	3	29	paragraph dropped by an older build (pre-December or Wikisource check)
+decscific	fr-dec-les-forceurs-de-blocus	Les Forceurs de blocus	6	1	29	paragraph dropped by an older build (pre-December or Wikisource check)
+declatam	es-dec-el-escudo-y-los-colores-nacionales	El escudo y los colores nacionales	1	1	40	paragraph dropped by an older build (pre-December or Wikisource check)
+declatam	es-dec-simulacion-de-la-locura	Simulación de la locura	39	1	54	a sentence of the author's taken for a licence line
+declatam	pt-dec-lima-barreto-selected-works-b3c9464c	O Cemitério dos Vivos	12	1	34	a sentence of the author's taken for a licence line
+newes	es-the-novel-on-the-tram	La novela en el tranvía	1	1	75	a sentence of the author's taken for a licence line
+decasiab	ja-dec-karafuto-ainu-sowa	Karafuto Ainu Sōwa	1	1	95	paragraph dropped by an older build (pre-December or Wikisource check)
+decasiaa	as-dec-4e468d0af3	অসম সাহিত্য সভাৰ ষষ্ঠদশ বাৰ্ষিকসন্মিলনৰ অভ্যৰ্থনা সমিতিৰসভাপতিৰ অভিভাষণ	1	4	567	paragraph dropped by an older build (pre-December or Wikisource check)
+decasiaa	bn-dec-6983e08a01	নূতনের সন্ধান	1	1	43	paragraph dropped by an older build (pre-December or Wikisource check)
+decrepair	bn-dec-brajendranath-bandyopadhyay-selected-works	Brajendranath Bandyopadhyay: selected works	1	3	75	corrected in the waiting repair pack: paragraph dropped by an older build (pre-December or Wikisource check)
+decrepairb	mr-dec-b95bc7e339	इचलकरंजी संस्थानाचा इतिहास	1	1	71	corrected in the waiting repair pack: paragraph dropped by an older build (pre-December or Wikisource check)
+decrepairb	zh-dec-6bd9488cad	三朝聖諭錄	2	4	541	corrected in the waiting repair pack: paragraph dropped by an older build (pre-December or Wikisource check)
+# decrepairg: 53 books, 323 paragraphs, about 12,533 words (for Chinese and Japanese, characters / 2). Same source, same revision, whole books; chapter counts unchanged, so no chapter moves.
+# The rows marked decrepair or decrepairb were corrected in those waiting repair packs instead (3 books).
+# Read by hand and left out on purpose: magazine blurbs, synopses, editors' and translators' prefaces, notes and arguments, contents, indexes, adverts, transcriber notes, picture captions, site notices, other scholars' comments and colophons.
+# Held books, done: Nouvelles lettres d'un voyageur (decrepaird) and the Luther Disputation (decreligiousa) corrected in their packs; Legends of the Gods and Pygmalion added here.
+# Checked and not faults: en-dec-the-return (another wording), en-dec-through-the-sun-in-an-airship (dedication and adverts), nl-dec-prometheus-geboeid (the line is there), fr-dec-les-tribulations-dun-chinois-en-chine and de-dec-w-u-r (another spelling), en-dec-indian-legends-retold (foreword not the author's), Bible and Weymouth verses (numbered differently).
+# Left as they are, order or authorship not clear from the source: fa-the-masnavi-book-one and -three (11 section headings in the contents with no heading in the pack), bn-dec-brajendranath-bandyopadhyay-selected-works (numbered bibliography entries; 3 clear paragraphs were put back), zh-dec-6bd9488cad para 41, zh-dec-selected-works-23-842caf89 and zh-dec-201064d4f1 (the paragraph after is missing too), es-dec-el-socialismo (a list of newspapers), es-sotileza (the author's glossary, a whole section), th-dec-37acd3f9e8 (English paragraphs in a Thai translation).
+# A separate kind, not patched: chapter summaries under chapter titles (Twenty Years After, Tartarin de Tarascon, Echoes of Paris, La novia del hereje, Gero and others) that the packs show only as 'Chapitre N'; a title change, not a text change.
