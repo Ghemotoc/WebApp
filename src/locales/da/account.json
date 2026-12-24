@@ -213,6 +213,11 @@
       "cancelledBody": "Du forlod Didit, før kontrollen var færdig. Intet er gemt. Begynd igen, når du er klar.",
       "startAgain": "Begynd igen"
     },
+    "appReturn": {
+      "heading": "Tilbage til appen",
+      "body": "Appen viser, hvad der sker nu.",
+      "action": "Åbn appen"
+    },
     "notice": {
       "heading": "Bekræft alderen",
       "body": "Du kan kun læse, indtil alderen er bekræftet.",

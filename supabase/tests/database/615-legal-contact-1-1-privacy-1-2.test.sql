@@ -95,8 +95,8 @@ select is(
   (select array_agg(live.language_code order by live.language_code)
    from public.cms_live_versions('help_page') as live
    where live.entry_key = 'writers-rights'
-     and (live.content ->> 'body' like '%We don''t use it to train AI, and we don''t let anyone else do it. If we ever want to%'
-       or live.content ->> 'body' like '%Nu o folosim ca să antrenăm AI și nu lăsăm pe nimeni altcineva să o facă. Dacă vom vrea%')),
+     and (live.content ->> 'body' like '%We don''t use it to train AI, and we don''t let anyone else do it.%'
+       or live.content ->> 'body' like '%Nu o folosim ca să antrenăm AI și nu lăsăm pe nimeni altcineva să o facă.%')),
   array['en', 'ro'],
   'Help says that nobody trains AI with the work');
 

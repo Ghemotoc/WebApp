@@ -65,6 +65,11 @@ interface StartRead {
    * members, as the app does (usePopularIn.ts); the database refuses any other country.
    */
   popularIn?: string;
+  /**
+   * True for a public shelf, which the app reads again in every language when the page's language
+   * holds fewer than five stories (S1-E5-24; src/features/discovery/lib/shelfMinimum.ts).
+   */
+  fillsUp?: boolean;
 }
 
 /** What a page's reads depend on. */
@@ -101,6 +106,30 @@ export interface StartDataRun {
 /** A list of stories as the shelves ask for it (src/features/discovery/api/storyLists.ts). */
 function shelf(wanted: Record<string, unknown>): StartRead {
   return { target: 'rpc/browse_stories', body: { ...wanted, page_size: 21, page_offset: 0 } };
+}
+
+/** A public shelf in the page's language, which fills up with other languages (S1-E5-24). */
+function publicShelf(listKind: string, language: string): StartRead {
+  return { ...shelf({ list_kind: listKind, language }), fillsUp: true };
+}
+
+/** The fewest stories a public shelf shows, as in src/features/discovery/lib/shelfMinimum.ts. */
+const SHELF_MINIMUM = 5;
+
+/**
+ * The second read of a public shelf that holds too few stories: every language, the page's first.
+ *
+ * @param read - the first read, with its arguments worked out
+ * @param data - the answers so far, this read's own among them
+ * @returns the second read, or null when the row is full enough or the first read failed
+ */
+function fillingRead(read: StartRead, data: StartData): StartRead | null {
+  if (read.fillsUp !== true || read.body === undefined) return null;
+  const { language, ...wanted } = read.body;
+  const key = startRequestKey(`https://site/rest/v1/${read.target}`, JSON.stringify(read.body));
+  const page = data.visitors[key] as { total?: number } | undefined;
+  if (typeof page?.total !== 'number' || page.total >= SHELF_MINIMUM) return null;
+  return { target: read.target, body: { ...wanted, languages_first: language } };
 }
 
 /** The live website content of one kind (src/features/website/api/websiteContentStore.ts). */
@@ -161,8 +190,8 @@ function homeReads(page: StartPage): StartRead[] {
     { target: 'rpc/landing_classics_count', body: {} },
     { target: 'rpc/home_comment_card', body: {} },
     { target: 'categories?select=slug,position&order=position.asc' },
-    shelf({ list_kind: 'trending', language: page.language }),
-    shelf({ list_kind: 'completed', language: page.language }),
+    publicShelf('trending', page.language),
+    publicShelf('completed', page.language),
     shelf({ list_kind: 'classics', languages_first: page.language }),
   ];
 }
@@ -201,7 +230,7 @@ function discoverReads(page: StartPage): StartRead[] {
     { target: 'rpc/page_ads', body: { page_key: 'discover', context: {} } },
     // The first row (S1-E4-14), for the reader's own country when it has members.
     {
-      ...shelf({ list_kind: 'popular', language: page.language }),
+      ...publicShelf('popular', page.language),
       ...(page.country === null ? {} : { popularIn: page.country }),
     },
     // The classics count in the lead line, and the second row.
@@ -509,6 +538,9 @@ function beginReads(
     data.country = await countryFor(request, host);
     const keep = async (read: StartRead) => {
       if (await keepAnswer(read, data, settings)) underWay.answered += 1;
+      // A nearly empty shelf is read once more in every language, as the app does (S1-E5-24).
+      const second = fillingRead(read, data);
+      if (second !== null) await keepAnswer(second, data, settings);
     };
     // Read's Popular row needs the list of countries first; every other read starts at once.
     const countriesAreIn = reads.includes(countriesWithMembers)

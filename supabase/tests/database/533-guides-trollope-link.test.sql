@@ -2,6 +2,8 @@
 -- guides9b_trollope_link). What it proves: the guide still passes the checks Publish runs, and
 -- every story link in it leads to a published classic. The book itself is loaded only on the
 -- hosted databases, so here the guide keeps the plain name; the second test covers both cases.
+-- Only the versions from before 15 January 2027 count: the later text (S1-E11-67) links to classics
+-- that only the hosted databases hold, and its links were opened on the live site.
 -- Personas: none. Test data: none; reads only.
 begin;
 
@@ -15,9 +17,10 @@ select is(
   0, 'Keeping a writing habit passes the checks Publish runs');
 
 select is(
-  (select count(*) from public.cms_live_versions('guide') as live
+  (select count(*) from public.cms_versions as live
    cross join lateral regexp_matches(live.content::text, '\]\(/s/([a-z0-9-]+)\)', 'g') as found (parts)
-   where live.entry_key = 'keeping-a-writing-habit'
+   where live.content_kind = 'guide' and live.entry_key = 'keeping-a-writing-habit'
+     and live.show_from < date '2027-01-15'
      and not exists (select 1 from public.stories as stories
                      where stories.slug = found.parts[1] and stories.deleted_at is null)),
   0::bigint, 'every story link in Keeping a writing habit leads to a story that exists');

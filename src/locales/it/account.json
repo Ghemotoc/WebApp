@@ -213,6 +213,11 @@
       "cancelledBody": "Didit è stato chiuso prima della fine. Non abbiamo conservato niente. Ricomincia quando vuoi.",
       "startAgain": "Ricomincia"
     },
+    "appReturn": {
+      "heading": "Torna all’app",
+      "body": "L’app mostra il prossimo passo.",
+      "action": "Apri l’app"
+    },
     "notice": {
       "heading": "Conferma l’età",
       "body": "Puoi solo leggere finché l’età non è confermata.",

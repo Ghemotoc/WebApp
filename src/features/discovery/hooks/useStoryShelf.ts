@@ -4,26 +4,66 @@
  * Who calls it: DiscoverShelf. What it calls: api/storyLists.ts → browse_stories(). A shelf shows
  * 20 and ends with "View more" when the list holds more (CLAUDE.md rule 20); asking for 21 is how
  * it knows, and the total names the count ("View all 54 in Recently updated").
+ * A public shelf with fewer than five stories in the reader's languages is read once more in every
+ * language, theirs first (S1-E5-24; lib/shelfMinimum.ts).
  */
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useReadingLanguageFilter } from '@/features/language/hooks/useReadingLanguages';
-import { getSupabaseClient } from '@/lib/supabase';
+import { getSupabaseClient, type AppSupabaseClient } from '@/lib/supabase';
 
 import {
+  everyLanguage,
   fetchStoryList,
   languagesFirstFor,
   type ListRequest,
+  type ReaderLanguages,
   type StoryListPage,
 } from '../api/storyLists';
+import { hasShelfMinimum, isUnderShelfMinimum } from '../lib/shelfMinimum';
 
 /** The first part of every list's cache key, so a block or a follow can refresh them all. */
 export const storyListQueryKey = 'story-list';
 
 /** One more than a shelf shows, so it knows there are more. */
 const shelfRows = 21;
+
+/**
+ * Reads a shelf's stories, filled up with other languages when the reader's hold too few.
+ *
+ * The database applies the same rules to both reads: ratings, blocks, moderation and the countries
+ * a work may not show in. The list keeps its own order, so "Popular" fills up with popular stories.
+ *
+ * @param client - the shared Supabase client
+ * @param request - the list
+ * @param reading - the languages the reader reads, and whether they are only the default
+ * @returns the page; isFilledUp says that it holds every language
+ * Errors: throws when the database can't be reached or refuses the list.
+ */
+async function fetchShelf(
+  client: AppSupabaseClient,
+  request: ListRequest,
+  reading: ReaderLanguages,
+): Promise<StoryListPage> {
+  const firstRows = { pageSize: shelfRows, offset: 0 };
+  // Step 1: the list in the reader's languages.
+  const page = await fetchStoryList(client, request, {
+    ...firstRows,
+    readingLanguages: reading.languages,
+    // CLASSICS-ORDER: on the classics list, the reader's languages come first.
+    languagesFirst: languagesFirstFor(request, reading),
+  });
+  if (!hasShelfMinimum(request) || !isUnderShelfMinimum(page.stories)) return page;
+  // Step 2: too few for a shelf, so the same list in every language, the reader's first.
+  const filled = await fetchStoryList(
+    client,
+    { ...request, languageCode: everyLanguage },
+    { ...firstRows, languagesFirst: reading.languages.join(',') },
+  );
+  return { ...filled, isFilledUp: true };
+}
 
 /**
  * Loads a shelf.
@@ -56,16 +96,10 @@ export function useStoryShelf(request: ListRequest) {
     queryFn: async () => {
       const client = await getSupabaseClient();
       if (client === null) throw new Error('The app is not connected to its database.');
-      return fetchStoryList(client, request, {
-        pageSize: shelfRows,
-        offset: 0,
-        readingLanguages: reading.languages ?? [],
-        // CLASSICS-ORDER: on the classics list, the reader's languages come first.
-        languagesFirst: languagesFirstFor(request, {
-          languages: reading.languages ?? [],
-          isDefault: reading.isDefault,
-          interfaceLanguage: i18n.language,
-        }),
+      return fetchShelf(client, request, {
+        languages: reading.languages ?? [],
+        isDefault: reading.isDefault,
+        interfaceLanguage: i18n.language,
       });
     },
   });

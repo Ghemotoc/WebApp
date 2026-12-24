@@ -26,6 +26,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { rememberAdReaderLanguage, signInAdReader } from './support/adReader';
 import { runSql } from './support/database';
+import { addEnoughStories, removeEnoughStories } from './support/enoughStories';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
 /** The seed story's public page. */
@@ -38,9 +39,8 @@ const cleanUpSql = `
   where slug = 'statia-meteo-seed01';`;
 
 /**
- * One published chapter, so the seed story is public and Discover has something to show. The
- * story gets the date publishing gives it, which also makes its writer new and rising, so Read's
- * rows have something to show and its second banner shows (board A04).
+ * One published chapter, so the seed story is public. The
+ * story gets the date publishing gives it, which also makes its writer new and rising (board A04).
  */
 const setUpSql = `
   insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
@@ -79,6 +79,7 @@ test.describe('Ad slots', () => {
     putLanguageBack = rememberAdReaderLanguage();
   });
   test.afterAll(() => {
+    removeEnoughStories();
     runSql(cleanUpSql);
     putLanguageBack();
   });
@@ -111,7 +112,9 @@ test.describe('Ad slots', () => {
     // Board A04 (user story 1.4, NEWLOOK-4): the second banner sits between two rows, after the
     // third of the board's rows (following, popular, classics, writers, categories), so it is
     // never next to the first. The rows follow the reader's languages (MARKETS-2c) and the seed
-    // story is Romanian, so this reader reads Romanian (the interface stays English).
+    // story is Romanian, so this reader reads Romanian (the interface stays English). A row needs
+    // five stories to show (S1-E5-24).
+    addEnoughStories({ language: 'ro' });
     await signInReader(page, 'ro');
     await openInEnglish(page, '/discover');
     const banners = page.locator('[data-ad="wide"]');
@@ -119,6 +122,7 @@ test.describe('Ad slots', () => {
     const firstTop = await banners.nth(0).evaluate((ad) => ad.getBoundingClientRect().top);
     const secondTop = await banners.nth(1).evaluate((ad) => ad.getBoundingClientRect().top);
     expect(secondTop - firstTop).toBeGreaterThan(400);
+    removeEnoughStories();
   });
 
   test('a story shared only with a class shows no ad', async ({ page }) => {

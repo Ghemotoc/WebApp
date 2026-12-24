@@ -876,3 +876,39 @@ describe('the outcome of an appeal, to a person who can’t sign in (S1-E10-30)'
     expect(email?.text).not.toContain('prima decizie');
   });
 });
+describe('the email about a reversed decision (S1-E10-34)', () => {
+  /** Writes the email for an account that is open again, or still closed. */
+  async function reversal(isOpen: boolean) {
+    const item: EmailNotificationItem = {
+      kind: 'decision_reversed',
+      actors: [],
+      actor_count: 0,
+      story: null,
+      chapter: null,
+      comment_excerpt: null,
+      decision_reversed: {
+        subject: 'A decision was reversed',
+        message: 'Someone else used the account.\n\nChoose a new password.',
+        is_open: isOpen,
+      },
+    };
+    const [email] = await sendOnce([
+      claimed({ language: 'en', delivery: 'required', unsubscribe_key: null, items: [item] }),
+    ]);
+    return email;
+  }
+
+  it('holds the team’s message under its own subject, with the log-in page', async () => {
+    const email = await reversal(true);
+    expect(email?.subject).toBe('A decision was reversed');
+    expect(email?.text).toContain('Someone else used the account.\n\nChoose a new password.');
+    expect(email?.text).toContain('Log in: https://site.test/sign-in');
+    expect(email?.text).not.toContain('/unsubscribe');
+  });
+
+  it('never sends a member to log in while the account stays closed', async () => {
+    const email = await reversal(false);
+    expect(email?.text).toContain('https://site.test/legal/terms');
+    expect(email?.text).not.toContain('/sign-in');
+  });
+});
