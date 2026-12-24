@@ -4,7 +4,7 @@
 -- - a visitor is offered them, and search engines hear about their addresses;
 -- - the audit log says that a release did it, not a member of staff;
 -- - staff can close one of them and open it again on Settings, with the same checks.
--- Who runs it: CI's database job. What it checks: migration 20270205101511.
+-- Who runs it: CI's database job. What it checks: migration 20270205101516.
 -- Personas: admin (…09). Test data: none of its own.
 begin;
 

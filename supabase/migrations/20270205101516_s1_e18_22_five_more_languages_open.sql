@@ -17,9 +17,10 @@
 --      the reason, because no staff member pressed a button.
 --
 -- Who decided: Robert, 24 Dec 2026, 01:44 UTC ("I actually want the languages to go out as soon as
--- possible"). Swedish, Norwegian and Danish have their own file (101510), so a fault in one group
--- doesn't close the other. To close one language again: Staff › Settings › Markets and languages.
--- Its readers then get English.
+-- possible") and 12:30 UTC, when these five were waiting ("all the languages that I decided should
+-- go live as soon as possible, without delay"). Swedish, Norwegian and Danish have their own file
+-- (101510), so a fault in one group doesn't close the other. To close one language again: Staff ›
+-- Settings › Markets and languages. Its readers then get English.
 -- Where it fits: useOpenInterfaceLanguages() reads the open languages for the language menus, and
 -- website_places() for the addresses, hreflang and the sitemap (S1-E18-02).
 
