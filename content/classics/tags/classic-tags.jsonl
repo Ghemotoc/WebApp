@@ -24692,7 +24692,7 @@
 {"id": "de-dec-die-biene-maja-und-ihre-abenteuer", "author": "Waldemar Bonsels", "title": "Die Biene Maja und ihre Abenteuer", "genres": ["childrens_fiction", "animal_stories", "childrens_adventure"], "tags": ["20th century"]}
 {"id": "de-dec-himmelsvolk-ein-buch-von-blumen-tieren-und-gott", "author": "Waldemar Bonsels", "title": "Himmelsvolk: Ein Buch von Blumen, Tieren und Gott", "genres": ["childrens_fantasy", "animal_stories", "nature_writing"], "tags": ["20th century"]}
 {"id": "de-dec-wunderbare-reise-des-kleinen-nils-holgersson-mit-den-wildgan", "author": "Selma Lagerlöf", "title": "Wunderbare Reise des kleinen Nils Holgersson mit den Wildgänsen", "genres": ["childrens_fantasy", "childrens_adventure"], "tags": ["20th century"]}
-{"id": "de-dec-christuslegenden", "author": "Selma Lagerlöf", "title": "Christuslegenden", "genres": ["religious_fiction", "short_stories", "folklore"], "tags": ["20th century"]}
+{"id": "de-dec-christuslegenden", "author": "Selma Lagerlöf", "title": "Christuslegenden", "genres": ["religious_fiction", "short_stories", "folklore"], "tags": ["20th century"], "language": "de"}
 {"id": "de-dec-geschichten-vom-lieben-gott", "author": "Rainer Maria Rilke", "title": "Geschichten vom lieben Gott", "genres": ["short_stories", "literary_fiction", "religious_fiction"], "tags": ["19th century"]}
 {"id": "de-dec-heidis-lehr-und-wanderjahre", "author": "Johanna Spyri", "title": "Heidis Lehr- und Wanderjahre", "genres": ["childrens_fiction"], "tags": ["19th century"]}
 {"id": "de-dec-heidi-kann-brauchen-was-es-gelernt-hat", "author": "Johanna Spyri", "title": "Heidi kann brauchen, was es gelernt hat", "genres": ["childrens_fiction"], "tags": ["19th century"]}
@@ -24908,7 +24908,7 @@
 {"id": "nl-dec-de-zilveren-schaatsen", "author": "Mary Mapes Dodge", "title": "De zilveren schaatsen", "genres": ["childrens_fiction"], "tags": ["20th century"]}
 {"id": "nl-dec-niels-holgerssons-wonderbare-reis", "author": "Selma Lagerlöf", "title": "Niels Holgersson's Wonderbare Reis", "genres": ["childrens_fantasy", "childrens_adventure"], "tags": ["20th century"]}
 {"id": "nl-dec-alleen-op-de-wereld", "author": "Hector Malot", "title": "Alleen op de Wereld", "genres": ["childrens_fiction", "childrens_adventure"], "tags": ["19th century"]}
-{"id": "nl-dec-christuslegenden", "author": "Selma Lagerlöf", "title": "Christuslegenden", "genres": ["religious_fiction", "folklore"], "tags": ["20th century"]}
+{"id": "nl-dec-christuslegenden", "author": "Selma Lagerlöf", "title": "Christuslegenden", "genres": ["religious_fiction", "folklore"], "tags": ["20th century"], "language": "nl"}
 {"id": "el-dec-9ee41166fb", "author": "Ιωάννης Βηλαράς", "title": "Μύθοι", "genres": ["fables", "narrative_poetry"], "tags": ["19th century"]}
 {"id": "la-dec-fabulae-virginibus-puerisque-aut-narrandae-aut-recitandae", "author": "R. B. Appleton", "title": "Fabulae, virginibus puerisque aut narrandae aut recitandae", "genres": ["myth_retellings", "folklore"], "tags": ["20th century"]}
 {"id": "ca-dec-tradicions-religiosas-de-catalunya", "author": "Agna de Valldaura", "title": "Tradicions religiosas de Catalunya", "genres": ["folklore"], "tags": ["20th century"]}
