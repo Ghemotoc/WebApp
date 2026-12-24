@@ -5,6 +5,8 @@
   "genresInSearch": "Genres: unter Suchen",
   "commentsTip": "Kommentare schaltest du in den Einstellungen der Geschichte ein oder aus.",
   "statsTip": "In der Statistik siehst du, wie oft jedes Kapitel gelesen wurde.",
+  "openMenu": "Menü öffnen",
+  "closeMenu": "Menü schließen",
   "ago": {
     "now": "gerade eben",
     "minutes_one": "vor {{count}} Minute",

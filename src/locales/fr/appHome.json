@@ -5,6 +5,8 @@
   "genresInSearch": "Genres : dans Rechercher",
   "commentsTip": "Active ou désactive les commentaires dans les paramètres de l’histoire.",
   "statsTip": "Vois les lectures de chaque chapitre dans les statistiques.",
+  "openMenu": "Ouvrir le menu",
+  "closeMenu": "Fermer le menu",
   "ago": {
     "now": "à l’instant",
     "minutes_one": "il y a {{count}} minute",
