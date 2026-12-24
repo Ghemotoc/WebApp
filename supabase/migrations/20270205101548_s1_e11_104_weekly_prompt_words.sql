@@ -7,7 +7,7 @@
  * Where the words come from: the COMMUNITY, COPY and LANGUAGES threads (English and Romanian first,
  * then the other eight). `about` in the comment above each row says what the idea is.
  *
- * Before it: 20270205101537 (S1-E11-104) added the columns `other_words` and `tag_names`.
+ * Before it: 20270205101546 (S1-E11-104) added the columns `other_words` and `tag_names`.
  * After it: hub_writing_prompts() shows the row whose week it is, in the language of the page. Staff can
  * change every word on the staff page of the Writers' hub, without a release.
  *
