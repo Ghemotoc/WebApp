@@ -44,7 +44,7 @@ data class WriterContent(
     val hasMoreStories: Boolean get() = profile.stories.size > STORIES_ON_PROFILE
 }
 
-/** Reads and changes one writer's page. @param interfaceLanguage "ro" or "en". */
+/** Reads and changes one writer's page. @param interfaceLanguage the app's language. */
 class WriterRepository(private val calls: DatabaseCalls, private val interfaceLanguage: String) {
     private val blocks = BlockRepository(calls)
 

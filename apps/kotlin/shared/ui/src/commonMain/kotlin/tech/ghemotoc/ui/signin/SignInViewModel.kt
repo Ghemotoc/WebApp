@@ -22,7 +22,7 @@ enum class SignInPage { LogIn, Join, Finish }
 /**
  * Holds the open [page] and its flow.
  *
- * @param language "ro" or "en".
+ * @param language the app's language.
  * @param firstPage the page the screen was opened on.
  */
 class SignInViewModel(

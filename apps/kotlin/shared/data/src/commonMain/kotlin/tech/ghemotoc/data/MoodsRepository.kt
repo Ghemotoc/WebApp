@@ -20,9 +20,10 @@ data class Mood(
     @SerialName("name_en") private val nameEn: String,
     @SerialName("name_ro") private val nameRo: String,
     private val position: Double,
+    private val names: Map<String, String> = emptyMap(),
 ) {
     /** Its name in [language]; English for a language it has no name in yet, as on the website. */
-    fun nameIn(language: String): String = if (language == ROMANIAN) nameRo else nameEn
+    fun nameIn(language: String): String = if (language == ROMANIAN) nameRo else names[language] ?: nameEn
 
     internal companion object {
         /** The order staff gave the moods. */
@@ -34,5 +35,5 @@ data class Mood(
 class MoodsRepository(private val tables: TableReads) {
     /** Every mood, in the list's order. */
     suspend fun all(): DataResult<List<Mood>> =
-        tables.rows("moods", "slug,name_en,name_ro,position", Mood.serializer()).map { it.sortedWith(Mood.inOrder) }
+        tables.rows("moods", "slug,name_en,name_ro,position,names", Mood.serializer()).map { it.sortedWith(Mood.inOrder) }
 }

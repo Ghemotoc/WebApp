@@ -21,8 +21,11 @@
 	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundleLocalizations</key>
 	<array>
-		<string>ro</string>
 		<string>en</string>
+		<string>ro</string>
+		<string>sv</string>
+		<string>nb</string>
+		<string>da</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

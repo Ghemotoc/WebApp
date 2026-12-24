@@ -9,8 +9,9 @@
  * apps/kotlin/shared/ui/src/commonMain/composeResources/values[-<language>]/text_<file>.xml,
  * and the iPhone shell's string catalog (iosApp/iosApp/Localizable.xcstrings) for the few texts
  * SwiftUI draws itself, such as the tab bar.
- * Romanian is the default folder (`values/`), because an app opens in the phone's language when we
- * have it and in Romanian otherwise (Robert, 4 Dec 2026).
+ * English is the default folder (`values/`), because an app opens in the phone's language when we
+ * have it and in English otherwise, like the website (LANG-3; S1-E18-15). The list of languages and
+ * the files that name them come from app-languages.ts.
  *
  * Staff never reach an app (Robert, 1 Dec 2026): staff files are left out by name, any subtree
  * named `staff` or `admin…` is dropped, and a locale file must be listed below as app text or as
@@ -20,6 +21,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { appLanguages, buildLanguageFiles, defaultLanguage } from './app-languages';
 import { isStaffPath, staffFiles } from './staff-texts';
 
 /** Where the website's locale files live. */
@@ -27,15 +29,6 @@ export const localesFolder = 'src/locales';
 
 /** Where the generated app text files go. */
 export const composeResourcesFolder = 'apps/kotlin/shared/ui/src/commonMain/composeResources';
-
-/** The language whose texts are the app default (`values/`). */
-export const defaultLanguage = 'ro';
-
-/**
- * The languages the apps have. A new website language joins here with the app story S1-E18-15, not on
- * its own: a phone picks its language by itself, so its texts would show before the language opens.
- */
-export const appLanguages: readonly string[] = ['en', 'ro'];
 
 /** The language whose word order numbers the placeholders of a text in every language. */
 const numberingLanguage = 'en';
@@ -443,7 +436,7 @@ function englishPlaceholderOrders(root: string): Map<string, string[]> {
  * @throws Error when two texts in one language get the same resource name.
  */
 export function buildAppTextFiles(root: string): Map<string, string> {
-  const files = new Map<string, string>();
+  const files = buildLanguageFiles();
   const orders = englishPlaceholderOrders(root);
   for (const language of appLanguages) {
     const folderName = language === defaultLanguage ? 'values' : `values-${language}`;
@@ -490,7 +483,7 @@ export function lookUpText(root: string, language: string, key: string): string 
 
 /**
  * Builds the iPhone shell's string catalog (Localizable.xcstrings) from the shell keys.
- * Romanian is the source language, so iOS falls back to it, like the Compose texts.
+ * English is the source language, so iOS falls back to it, like the Compose texts.
  *
  * @param root the repository root.
  * @param languages the languages the apps have.

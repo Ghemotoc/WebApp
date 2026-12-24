@@ -12,6 +12,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.ChapterStage
 import tech.ghemotoc.data.LONGEST_CHAPTER
@@ -50,7 +51,6 @@ import tech.ghemotoc.ui.signin.monthNames
 import tech.ghemotoc.ui.stories.partCount
 import tech.ghemotoc.ui.story.categoryName
 import tech.ghemotoc.ui.story.chapterTitle
-import tech.ghemotoc.ui.story.groupedNumber
 import tech.ghemotoc.ui.story.interfaceLanguage
 
 /** The kind of a chapter with a number; the others go by a name, such as Prologue. */

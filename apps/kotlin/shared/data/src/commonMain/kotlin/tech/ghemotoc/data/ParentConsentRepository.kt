@@ -31,7 +31,7 @@ enum class ConsentStatus {
  *
  * @property needsConsent a parent has to agree, now or once [graceUntil] has passed.
  * @property status the latest request, or null before the first email.
- * @property language "ro" or "en": the language of the last email.
+ * @property language the language of the last email, such as "ro".
  * @property deadline when the account is deleted if nobody agrees (ISO 8601), or null.
  */
 @Serializable

@@ -17,6 +17,7 @@ import tech.ghemotoc.core.api.StoryPageAnswer.Labels.AiDisclosure
 import tech.ghemotoc.core.api.StoryPageAnswer.Labels.Rating
 import tech.ghemotoc.core.api.StoryPageChapterAnswer
 import tech.ghemotoc.core.database.LibraryShelf
+import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.ui.covers.CoverSource
 import tech.ghemotoc.ui.covers.coverWriterName
 import tech.ghemotoc.ui.home.interfaceLanguageFor
@@ -59,7 +60,7 @@ import tech.ghemotoc.ui.stories.chapterNameInSentence
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
 
-/** "en" or "ro", for the values the database sends in both. */
+/** The app's language, such as "sv", for the values the database sends in each. */
 @Composable
 internal fun interfaceLanguage(): String = interfaceLanguageFor(Locale.current.language)
 
@@ -118,8 +119,9 @@ internal fun shelfName(shelf: LibraryShelf): StringResource = when (shelf) {
     LibraryShelf.FINISHED -> Res.string.library__shelves__finished
 }
 
-/** A mood's name in the app's language. */
-internal fun StoryMoodAnswer.nameIn(language: String): String = if (language == "ro") nameRo else nameEn
+/** A mood's name in [language]; English for a language it has no name in yet. */
+internal fun StoryMoodAnswer.nameIn(language: String): String =
+    if (language == "ro") nameRo else names?.get(language) ?: nameEn
 
 /** The moods' names in the app's language, in the writer's order. */
 @Composable

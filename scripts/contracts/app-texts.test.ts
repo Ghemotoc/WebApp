@@ -108,16 +108,17 @@ describe('app texts', () => {
     ]);
   });
 
-  it('writes Romanian as the default folder, English beside it and the iPhone catalog', () => {
+  it('writes English as the default folder, the other languages beside it and the iPhone catalog', () => {
     const files = buildAppTextFiles(root);
     const paths = [...files.keys()];
     expect(paths.some((path) => path.endsWith('/values/text_common.xml'))).toBe(true);
-    expect(paths.some((path) => path.endsWith('/values-en/text_common.xml'))).toBe(true);
+    expect(paths.some((path) => path.endsWith('/values-ro/text_common.xml'))).toBe(true);
+    expect(paths.some((path) => path.endsWith('/values-nb/text_common.xml'))).toBe(true);
     expect(paths.some((path) => /text_(staff|moderation|websiteAdmin)\.xml$/.test(path))).toBe(
       false,
     );
     const catalog = JSON.parse(files.get(iosStringCatalog) ?? '{}');
-    expect(catalog.sourceLanguage).toBe('ro');
+    expect(catalog.sourceLanguage).toBe('en');
     expect(catalog.strings['common:nav.home'].localizations.en.stringUnit.value).toBe('Home');
   });
 

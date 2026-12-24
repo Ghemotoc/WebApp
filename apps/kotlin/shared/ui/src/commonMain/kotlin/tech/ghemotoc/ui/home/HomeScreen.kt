@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.core.rules.appLanguageFor
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.ListPage
@@ -48,8 +49,8 @@ class HomeActions(
     val openStep: (AppRoute) -> Unit = {},
 )
 
-/** The app's two languages: English on an English phone, Romanian otherwise (Robert, 4 Dec 2026). */
-internal fun interfaceLanguageFor(phoneLanguage: String): String = if (phoneLanguage == "en") "en" else "ro"
+/** The app's language for a page drawn in [pageLanguage]; English for a language the app doesn't have (S1-E18-15). */
+internal fun interfaceLanguageFor(pageLanguage: String): String = appLanguageFor(listOf(pageLanguage))
 
 /**
  * Home, connected to the database.

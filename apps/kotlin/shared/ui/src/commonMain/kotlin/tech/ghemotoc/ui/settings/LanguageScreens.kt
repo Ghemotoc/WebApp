@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.AppLanguages
 import tech.ghemotoc.core.database.StoryLanguagesWrittenInRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -31,7 +32,6 @@ import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
-import tech.ghemotoc.ui.home.interfaceLanguageFor
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
@@ -45,16 +45,35 @@ import tech.ghemotoc.ui.resources.appSettings__languageOnIphone
 import tech.ghemotoc.ui.resources.appSettings__languages
 import tech.ghemotoc.ui.resources.appSettings__languagesFirst
 import tech.ghemotoc.ui.resources.appSettings__samePhone
+import tech.ghemotoc.ui.resources.common__language__da
+import tech.ghemotoc.ui.resources.common__language__de
 import tech.ghemotoc.ui.resources.common__language__en
+import tech.ghemotoc.ui.resources.common__language__es
+import tech.ghemotoc.ui.resources.common__language__fr
+import tech.ghemotoc.ui.resources.common__language__it
 import tech.ghemotoc.ui.resources.common__language__keptOnDevice
+import tech.ghemotoc.ui.resources.common__language__nb
+import tech.ghemotoc.ui.resources.common__language__pt
 import tech.ghemotoc.ui.resources.common__language__readingSaveFailed
 import tech.ghemotoc.ui.resources.common__language__ro
 import tech.ghemotoc.ui.resources.common__language__settingsHeading
+import tech.ghemotoc.ui.resources.common__language__sv
 import tech.ghemotoc.ui.stories.defaultLanguages
 import tech.ghemotoc.ui.story.interfaceLanguage
 
-/** The languages the app's texts exist in. */
-private val appLanguages = listOf("en", "ro")
+/** The name of each language in its own words; one line for every language of the website. */
+private val languageNames = mapOf(
+    "en" to Res.string.common__language__en,
+    "ro" to Res.string.common__language__ro,
+    "sv" to Res.string.common__language__sv,
+    "nb" to Res.string.common__language__nb,
+    "da" to Res.string.common__language__da,
+    "de" to Res.string.common__language__de,
+    "fr" to Res.string.common__language__fr,
+    "es" to Res.string.common__language__es,
+    "it" to Res.string.common__language__it,
+    "pt" to Res.string.common__language__pt,
+)
 
 /** Keeps the language of the emails in step with the app's. */
 class LanguageViewModel(private val backend: GhemotocBackend) : ViewModel() {
@@ -91,7 +110,7 @@ internal fun LanguageScreen(modifier: Modifier) {
                 SettingRow(
                     stringResource(Res.string.appSettings__languages),
                     onOpen = { navigator.open(AppRoute.SettingsPart(SettingsPage.StoryLanguages)) },
-                    line = read?.let { languageNames(it) },
+                    line = read?.let { namesOf(it) },
                 )
             }
         }
@@ -110,9 +129,9 @@ private fun AppLanguageGroup(onSave: (String) -> Unit) {
             if (isApplePhone) {
                 SettingRow(appLanguageName(interfaceLanguage()), onOpen = { choices.pickLanguage(null) })
             } else {
-                val phoneLanguage = interfaceLanguageFor(choices.phoneLanguage)
+                val phoneLanguage = choices.phoneLanguage
                 ChoiceRows(
-                    listOf(null) + appLanguages,
+                    listOf(null) + AppLanguages.codes,
                     choices.language,
                     nameOf = { if (it == null) stringResource(Res.string.appSettings__samePhone) else appLanguageName(it) },
                     hintOf = { if (it == null) appLanguageName(phoneLanguage) else null },
@@ -129,11 +148,11 @@ private fun AppLanguageGroup(onSave: (String) -> Unit) {
 /** A language of the app in its own words, so everyone finds theirs. */
 @Composable
 internal fun appLanguageName(language: String): String =
-    stringResource(if (language == "ro") Res.string.common__language__ro else Res.string.common__language__en)
+    stringResource(languageNames[language] ?: Res.string.common__language__en)
 
 /** "English, Romanian", or the default's names when nothing was picked. */
 @Composable
-private fun languageNames(picked: List<String>): String {
+private fun namesOf(picked: List<String>): String {
     val appLanguage = interfaceLanguage()
     return languagesOrDefault(picked, appLanguage).joinToString(", ") { languageName(it, appLanguage) }
 }
@@ -153,7 +172,7 @@ data class StoryLanguageChoice(val offered: List<String>, val picked: List<Strin
         copy(picked = if (isOn) (picked + language).distinct() else picked - language)
 }
 
-/** Keeps the page of story languages. @param appLanguage "en" or "ro", for a member who picked none. */
+/** Keeps the page of story languages. @param appLanguage the app's language, for a member who picked none. */
 class StoryLanguagesViewModel(private val backend: GhemotocBackend, private val appLanguage: String) : ViewModel() {
     /** Its state and changes. */
     val model = SettingsPageModel(viewModelScope, backend.session.signInState) { read() }

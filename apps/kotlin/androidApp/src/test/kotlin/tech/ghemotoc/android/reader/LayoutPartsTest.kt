@@ -21,7 +21,10 @@ class LayoutPartsTest {
     }
 
     @Test
-    fun `Romanian amounts use a comma`() = assertEquals("0,25", quantityText(0.25, "ro"))
+    fun `amounts use a comma in every language but English`() {
+        assertEquals("0,25", quantityText(0.25, "ro"))
+        assertEquals("1,5", quantityText(1.5, "sv"))
+    }
 
     @Test
     fun `a long time is split into days, hours and minutes`() {

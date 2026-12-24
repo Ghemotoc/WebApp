@@ -34,7 +34,7 @@ interface AppChoices {
     /** The language picked here, such as "ro", or null for the phone's. Always null on an iPhone. */
     val language: String?
 
-    /** The language the phone is in. */
+    /** The app's language when it follows the phone (appLanguageFor() in :shared:core). */
     val phoneLanguage: String
 
     /** Changes the look. */

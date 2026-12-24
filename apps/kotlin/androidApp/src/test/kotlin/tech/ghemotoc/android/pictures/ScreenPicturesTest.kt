@@ -33,13 +33,13 @@ class ScreenPicturesTest {
      * Robolectric replaces the clock between tests, so a second test would only ever draw Home.
      */
     @Test
-    fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
+    fun `every screen opens for a visitor and a member, on each size, at night and in other languages`() {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNordicLanguages() + windowShots())
         photograph("settings-pages", settingsShots())
         photograph("atlas-pages", atlasShots())
         photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
@@ -55,6 +55,8 @@ class ScreenPicturesTest {
         Shot("visitor-home"),
         Shot("visitor-home-large", textSize = LARGEST_TEXT),
         Shot("visitor-home-ro", language = "ro"),
+        Shot("visitor-home-sv", language = "sv"),
+        Shot("visitor-join-nb-large", route = AppRoute.Join, language = "nb", textSize = LARGEST_TEXT),
         Shot("visitor-home-night", device = Device.PhoneNight),
         Shot("visitor-library", TopLevelDestination.Library),
         Shot("visitor-write", TopLevelDestination.Write),
@@ -144,6 +146,19 @@ class ScreenPicturesTest {
                 shot.copy(name = "${shot.name}-tablet", device = Device.Tablet),
                 shot.copy(name = "${shot.name}-ro", language = "ro"),
                 shot.copy(name = "${shot.name}-large", textSize = LARGEST_TEXT),
+            )
+        }
+
+    /**
+     * The main screens in the languages of S1-E18-15. Swedish and Norwegian have long words in one
+     * piece, so they are also drawn on the smallest phone and with the largest text.
+     */
+    private fun mainScreensInNordicLanguages(): List<Shot> =
+        memberShots().filter { it.name in MAIN_SCREENS }.flatMap { shot ->
+            listOf(
+                shot.copy(name = "${shot.name}-sv-large", language = "sv", textSize = LARGEST_TEXT),
+                shot.copy(name = "${shot.name}-nb-small", language = "nb", device = Device.SmallPhone),
+                shot.copy(name = "${shot.name}-da", language = "da"),
             )
         }
 

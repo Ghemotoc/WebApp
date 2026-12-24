@@ -26,6 +26,7 @@ internal fun settingsShots(): List<Shot> {
     val request = pushed("support-request", AppRoute.SupportRequest(1042))
     val delete = shotOf(SettingsPage.DeleteAccount)
     return SettingsPage.entries.map(::shotOf) + listOf(
+        shotOf(SettingsPage.Language).copy(name = "settings-language-sv", language = "sv"),
         settings.copy(name = "settings-list-large", textSize = LARGEST),
         shotOf(SettingsPage.Messages).copy(name = "settings-messages-night", device = Device.PhoneNight),
         shotOf(SettingsPage.Language).copy(name = "settings-language-ro", language = "ro"),

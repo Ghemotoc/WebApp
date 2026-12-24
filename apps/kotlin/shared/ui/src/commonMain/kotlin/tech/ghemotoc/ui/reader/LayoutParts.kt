@@ -17,6 +17,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.HowToFields
 import tech.ghemotoc.core.api.RecipeFields
+import tech.ghemotoc.core.rules.decimalText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.recipes__allergens__celery
 import tech.ghemotoc.ui.resources.recipes__allergens__crustaceans
@@ -228,7 +229,7 @@ fun timeParts(totalMinutes: Int): TimeParts = TimeParts(
 )
 
 /**
- * An amount as a cook reads it: 250, 1.5 or 0.25, with a comma in Romanian (formatQuantity() on
+ * An amount as a cook reads it: 250, 1.5 or 0.25, with a comma in most languages (formatQuantity() on
  * the website: no decimals from 10, one from 1, two under 1).
  */
 fun quantityText(quantity: Double, language: String): String {
@@ -236,7 +237,7 @@ fun quantityText(quantity: Double, language: String): String {
     val scale = 10.0.pow(digits)
     val rounded = (quantity * scale).roundToLong() / scale
     val text = if (rounded % 1.0 == 0.0) rounded.toLong().toString() else rounded.toString()
-    return if (language == "ro") text.replace('.', ',') else text
+    return decimalText(text, language)
 }
 
 /** The name of a unit the editor offers, or null for one the writer typed. */

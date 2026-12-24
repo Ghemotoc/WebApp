@@ -12,6 +12,7 @@ import kotlinx.serialization.json.jsonObject
 import tech.ghemotoc.core.api.ContactRequest
 import tech.ghemotoc.core.api.ContactResponse
 import tech.ghemotoc.core.api.PageContext
+import tech.ghemotoc.core.rules.formLanguageOf
 
 /** The website's word for too many messages in a short time. */
 private const val LIMITED = "limited"
@@ -48,7 +49,7 @@ class BugReportRepository internal constructor(
      * Sends [message].
      *
      * @param device sent only when the member left the switch on; null says "not shared".
-     * @param language "en" or "ro", for the email with the reference.
+     * @param language the app's language, for the email with the reference.
      * @return the reference to quote.
      */
     suspend fun send(message: String, device: DeviceDetails?, language: String): DataResult<String> {
@@ -64,7 +65,7 @@ class BugReportRepository internal constructor(
             topic = ContactRequest.Topic.BUG_REPORT,
             message = message.trim(),
             email = email,
-            language = if (language == "ro") ContactRequest.Language.RO else ContactRequest.Language.EN,
+            language = formLanguageOf(language),
             handle = sender?.handle,
             userId = sender?.id,
             bugKind = ContactRequest.BugKind.BROKE,

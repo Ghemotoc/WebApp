@@ -2,7 +2,7 @@
  * Where the Android frame gets each tab's name and icon (APPS-ANDROID-1).
  * Who calls it: PhoneFrame's bottom bar.
  * What it calls next: the generated texts in :shared:ui (APPS-2b, Res in tech.ghemotoc.ui.resources),
- * Romanian by default and English in values-en, following the app language.
+ * English by default and a folder for each other language, following the app language.
  *
  * The words are generated from src/locales, never typed here (CLAUDE.md rule 4); each tab's
  * resource is the one named by TopLevelDestination.labelKey (file__key path). The icons are the

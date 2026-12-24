@@ -16,7 +16,7 @@ import tech.ghemotoc.ui.state.PageLoader
  * @param scope runs the calls; cancelling it stops them.
  * @param signInState from SessionRepository.
  * @param repository reads the lists.
- * @param interfaceLanguage "ro" or "en".
+ * @param interfaceLanguage the app's language.
  */
 class HomeLoader(
     scope: CoroutineScope,

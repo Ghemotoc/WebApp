@@ -36,8 +36,9 @@ with APPS-2 and the builders.
 
 `npm run apps:texts` (from the repository root) writes the texts from `src/locales`:
 
-- `shared/ui/src/commonMain/composeResources/values/` holds Romanian, the default, and `values-en/`
-  holds English, one `text_<file>.xml` per locale file. Screens read them with
+- `shared/ui/src/commonMain/composeResources/values/` holds English, the default, and `values-ro/`,
+  `values-sv/` and so on hold the other languages, one `text_<file>.xml` per locale file. The list of
+  languages is `scripts/contracts/app-languages.ts`: its header says how to open one (S1-E18-15). Screens read them with
   `stringResource(Res.string.common__nav__home)` (package `tech.ghemotoc.ui.resources`): the name is
   the locale file and the key path joined by two underscores. Plurals are `Res.plurals.<name>` with
   `pluralStringResource`; an i18next `_zero` text is also its own string, `<name>_zero`, for a count of 0.

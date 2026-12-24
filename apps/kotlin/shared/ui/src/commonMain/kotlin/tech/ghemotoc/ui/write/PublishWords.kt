@@ -6,10 +6,13 @@
 package tech.ghemotoc.ui.write
 
 import androidx.compose.runtime.Composable
+import kotlin.time.Clock
+import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.rules.CalendarDay
+import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.ChapterChangeAnswer
 import tech.ghemotoc.data.ChapterStage
 import tech.ghemotoc.data.ChapterStanding
@@ -49,10 +52,7 @@ import tech.ghemotoc.ui.resources.manageChapters__problems__failed
 import tech.ghemotoc.ui.resources.manageChapters__problems__notActive
 import tech.ghemotoc.ui.resources.manageChapters__problems__outOfDate
 import tech.ghemotoc.ui.signin.monthNames
-import tech.ghemotoc.ui.story.groupedNumber
 import tech.ghemotoc.ui.story.interfaceLanguage
-import kotlin.time.Clock
-import kotlin.time.Instant
 
 /** The days of a week, Monday first, as weekdayOf() counts them. */
 private val weekdayNames = listOf(

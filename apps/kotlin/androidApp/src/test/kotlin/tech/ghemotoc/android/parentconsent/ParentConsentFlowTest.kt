@@ -51,9 +51,9 @@ class ParentConsentFlowTest {
     @Test
     fun `the email goes out in the picked language, and the page says so`() {
         flow.changeEmail(" $PARENT ")
-        flow.pickLanguage(ConsentRequest.Language.RO)
+        flow.pickLanguage(ConsentRequest.Language.SV)
         flow.send()
-        assertEquals(listOf(ConsentRequest(PARENT, ConsentRequest.Language.RO)), sent)
+        assertEquals(listOf(ConsentRequest(PARENT, ConsentRequest.Language.SV)), sent)
         assertEquals(ScreenState.Ready(waiting), flow.state.value.consent)
         assertFalse(flow.state.value.wasSentAgain)
     }

@@ -206,7 +206,7 @@ class MemberSettingsRepository(private val calls: DatabaseCalls) {
             }
         }
 
-    /** The language of the emails and notifications: "en" or "ro". */
+    /** The language of the emails and notifications, such as "sv". */
     suspend fun setInterfaceLanguage(language: String): DataResult<Unit> =
         calls.call(SetMyLocaleRpc.NAME, SetMyLocaleRpc.Args(language), SetMyLocaleRpc.Args.serializer(), SetMyLocaleRpc.result).map { }
 

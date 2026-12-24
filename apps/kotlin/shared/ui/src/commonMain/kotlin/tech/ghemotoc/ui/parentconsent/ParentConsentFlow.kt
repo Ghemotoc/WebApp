@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tech.ghemotoc.core.api.ConsentFailure
 import tech.ghemotoc.core.api.ConsentRequest
+import tech.ghemotoc.core.rules.formLanguageOf
 import tech.ghemotoc.data.ConsentStatus
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -123,8 +124,7 @@ class ParentConsentFlow(
     /** "Send the email again": what was [sent] before, to the same address in the same language. */
     fun sendAgain(sent: ParentConsent) {
         val email = sent.parentEmail ?: return openForm()
-        val language = if (sent.language == "ro") ConsentRequest.Language.RO else ConsentRequest.Language.EN
-        send(ConsentRequest(email, language), isAgain = true)
+        send(ConsentRequest(email, formLanguageOf(sent.language.orEmpty())), isAgain = true)
     }
 
     /** Sends one email and shows how it went. */
@@ -154,13 +154,13 @@ class ParentConsentFlow(
     }
 }
 
-/** Keeps the page while the phone turns. @param language "ro" or "en". */
+/** Keeps the page while the phone turns. @param language the app's language. */
 class ParentConsentViewModel(backend: GhemotocBackend, language: String) : ViewModel() {
     /** The page. */
     val flow = ParentConsentFlow(
         scope = viewModelScope,
         read = backend.parentConsent::read,
         ask = backend.parentConsent::ask,
-        language = if (language == "ro") ConsentRequest.Language.RO else ConsentRequest.Language.EN,
+        language = formLanguageOf(language),
     )
 }

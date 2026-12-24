@@ -1,13 +1,25 @@
 {
-  "sourceLanguage": "ro",
+  "sourceLanguage": "en",
   "strings": {
     "common:nav.home": {
       "extractionState": "manual",
       "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjem"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Home"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjem"
           }
         },
         "ro": {
@@ -15,16 +27,34 @@
             "state": "translated",
             "value": "Acasă"
           }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hem"
+          }
         }
       }
     },
     "common:nav.library": {
       "extractionState": "manual",
       "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliotek"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Library"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliotek"
           }
         },
         "ro": {
@@ -32,16 +62,34 @@
             "state": "translated",
             "value": "Biblioteca"
           }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliotek"
+          }
         }
       }
     },
     "common:nav.write": {
       "extractionState": "manual",
       "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Write"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv"
           }
         },
         "ro": {
@@ -49,19 +97,43 @@
             "state": "translated",
             "value": "Scrie"
           }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv"
+          }
         }
       }
     },
     "account:settings.groups.profile": {
       "extractionState": "manual",
       "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Profile"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
+        },
         "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
+        },
+        "sv": {
           "stringUnit": {
             "state": "translated",
             "value": "Profil"
@@ -72,10 +144,22 @@
     "common:nav.search": {
       "extractionState": "manual",
       "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søg"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Search"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søk"
           }
         },
         "ro": {
@@ -83,16 +167,34 @@
             "state": "translated",
             "value": "Caută"
           }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sök"
+          }
         }
       }
     },
     "common:nav.together": {
       "extractionState": "manual",
       "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Together"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammen"
           }
         },
         "ro": {
@@ -100,22 +202,46 @@
             "state": "translated",
             "value": "Împreună"
           }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillsammans"
+          }
         }
       }
     },
     "common:nav.inbox": {
       "extractionState": "manual",
       "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indbakke"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Inbox"
           }
         },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innboks"
+          }
+        },
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Inbox"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inkorg"
           }
         }
       }

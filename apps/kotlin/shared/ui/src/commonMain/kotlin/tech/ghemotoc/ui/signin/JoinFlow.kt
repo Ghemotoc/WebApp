@@ -102,7 +102,7 @@ data class JoinState(
  *
  * @param scope runs the calls; cancelling it stops them.
  * @param readRules JoinRulesRepository.read() for the interface language.
- * @param language "ro" or "en", kept as the account's language.
+ * @param language the app's language, kept as the account's language.
  * @param now the time, from the phone's clock.
  * @param isFinishing true for an account made with Google or Apple that hasn't joined yet.
  * @param onFinished the account has joined, or was dropped: the screen can close.

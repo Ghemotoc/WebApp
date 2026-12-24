@@ -20,7 +20,6 @@ import tech.ghemotoc.ui.story.canBlockWriter
 import tech.ghemotoc.ui.story.canFollowStory
 import tech.ghemotoc.ui.story.firstPublishedYear
 import tech.ghemotoc.ui.story.firstRowFor
-import tech.ghemotoc.ui.story.groupedNumber
 import tech.ghemotoc.ui.story.isNewChapter
 import tech.ghemotoc.ui.story.publishedChapters
 import tech.ghemotoc.ui.story.readingStep
@@ -87,12 +86,5 @@ class StoryRulesTest {
     fun `a story shows the year of its first chapter`() {
         assertEquals(2025, firstPublishedYear(story))
         assertNull(firstPublishedYear(story.copy(firstPublishedAt = null)))
-    }
-
-    @Test
-    fun `long numbers are grouped the way each language does it`() {
-        assertEquals("32,400", groupedNumber(32_400, "en"))
-        assertEquals("1.032.400", groupedNumber(1_032_400, "ro"))
-        assertEquals("400", groupedNumber(400, "en"))
     }
 }

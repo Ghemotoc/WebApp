@@ -43,7 +43,7 @@ private fun parentShots(): List<Pair<Map<String, String>, List<Shot>>> {
     val page = Shot("ask-parent", route = AppRoute.AskParent)
     val home = Shot("home-ask-parent")
     return listOf(
-        parent() to page.inOtherLooks() + home + page.copy(name = "ask-parent-problem", taps = listOf("Send the email")),
+        parent() to page.inOtherLooks() + page.copy(name = "ask-parent-sv", language = "sv") + home + page.copy(name = "ask-parent-problem", taps = listOf("Send the email")),
         parent(EMAIL_SENT) to listOf(
             page.copy(name = "ask-parent-sent"),
             home.copy(name = "home-parent-asked"),

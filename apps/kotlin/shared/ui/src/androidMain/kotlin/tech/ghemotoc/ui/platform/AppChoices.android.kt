@@ -18,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import java.util.Locale
+import tech.ghemotoc.core.rules.appLanguageFor
+import tech.ghemotoc.core.rules.languageCodeOf
 
 private const val CHOICES_FILE = "app-choices"
 private const val LOOK = "look"
@@ -28,22 +30,38 @@ private fun Context.choices(): SharedPreferences = getSharedPreferences(CHOICES_
 /** The phone's own languages, whatever the app was told. */
 private val phoneLocales: LocaleList get() = Resources.getSystem().configuration.locales
 
+/** The app's language on this phone when none was picked here. */
+private val languageOfPhone: String
+    get() = appLanguageFor(List(phoneLocales.size()) { phoneLocales[it].toLanguageTag() })
+
+/**
+ * The locale for [language]. It keeps the phone's country where the phone has that language, because
+ * the country decides how a date is written. Texts, dates and screen readers all read the first one,
+ * so a Finnish phone with Swedish second needs Swedish in front.
+ */
+private fun localeFor(language: String): Locale {
+    val ofPhone = List(phoneLocales.size()) { phoneLocales[it] }
+    val sameLanguage = ofPhone.firstOrNull { languageCodeOf(it.toLanguageTag()) == language }
+    return Locale.Builder().setLanguage(language).setRegion(sameLanguage?.country.orEmpty()).build()
+}
+
 /**
  * The part of the phone's settings the app does differently, for Activity.applyOverrideConfiguration().
- * It also sets the language that dates and texts read, back to the phone's when none was picked.
+ * It also sets the language that dates and texts read: the one picked here, else the phone's first
+ * language the app has, else English.
  */
 fun appChoicesFor(context: Context): Configuration {
     val kept = context.choices()
-    val language = kept.getString(LANGUAGE, null)
+    val language = kept.getString(LANGUAGE, null) ?: languageOfPhone
     val changes = Configuration()
     when (LookChoice.of(kept.getString(LOOK, null))) {
         LookChoice.SameAsPhone -> Unit
         LookChoice.Day -> changes.uiMode = Configuration.UI_MODE_NIGHT_NO
         LookChoice.Night -> changes.uiMode = Configuration.UI_MODE_NIGHT_YES
     }
-    val locales = if (language == null) phoneLocales else LocaleList(Locale.forLanguageTag(language))
+    val locales = LocaleList(localeFor(language))
     LocaleList.setDefault(locales)
-    if (language != null) changes.setLocales(locales)
+    changes.setLocales(locales)
     return changes
 }
 
@@ -55,7 +73,7 @@ private class AndroidAppChoices(private val context: Context) : AppChoices {
 
     override val language: String? get() = kept.getString(LANGUAGE, null)
 
-    override val phoneLanguage: String get() = phoneLocales[0].language
+    override val phoneLanguage: String get() = languageOfPhone
 
     override fun pickLook(look: LookChoice) = keep(LOOK, look.key)
 

@@ -38,7 +38,7 @@ class HomeRepository(private val calls: DatabaseCalls, private val readNotice: s
     /**
      * Home for the signed-in member.
      *
-     * @param interfaceLanguage the app's language, "ro" or "en".
+     * @param interfaceLanguage the app's language.
      * @return the content, or the first problem: a page missing a part without saying so would
      *   look as if the member had stopped reading or followed nobody.
      */

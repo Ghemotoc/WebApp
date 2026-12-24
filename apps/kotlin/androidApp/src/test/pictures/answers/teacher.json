@@ -3931,6 +3931,9 @@
     "needs_adult_answer": false,
     "last_chapter_number": null
   },
+  "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
+    "outcome": "not_found"
+  },
   "get_story_page {\"story_slug\":\"sample-1\"}": {
     "id": "00000000-0000-4000-9100-000000000001",
     "slug": "sample-1",
@@ -4662,7 +4665,7 @@
     "library_audience": "only_me",
     "is_founding_member": false
   },
-  "moods?slug,name_en,name_ro,position": [
+  "moods?slug,name_en,name_ro,position,names": [
     {
       "slug": "feel_good",
       "name_en": "Feel-good",
@@ -5233,6 +5236,18 @@
   "my_waitlist {}": {
     "on_list": false
   },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"da\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
   "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"en\"}": {
     "spaces": [
       {
@@ -5245,7 +5260,31 @@
     "recent_posts": [],
     "public_bookshelves": 0
   },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"nb\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
   "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"ro\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"sv\"}": {
     "spaces": [
       {
         "name": "Fantasy writers’ circle",
@@ -6075,8 +6114,5 @@
   "writer_follow_state {\"wanted_handle\":\"teacher\"}": {
     "following": false,
     "follower_count": 0
-  },
-  "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
-    "outcome": "not_found"
   }
 }

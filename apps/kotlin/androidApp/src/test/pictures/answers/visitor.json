@@ -707,6 +707,14 @@
         ],
         "popular_in": null
     },
+    "browse_stories {\"language\":\"nb\",\"list_kind\":\"completed\"}": {
+        "total": 0,
+        "stories": []
+    },
+    "browse_stories {\"language\":\"nb\",\"list_kind\":\"trending\"}": {
+        "total": 0,
+        "stories": []
+    },
     "browse_stories {\"language\":\"ro\",\"list_kind\":\"completed\"}": {
         "total": 3,
         "stories": [
@@ -1037,6 +1045,14 @@
             }
         ],
         "popular_in": null
+    },
+    "browse_stories {\"language\":\"sv\",\"list_kind\":\"completed\"}": {
+        "total": 0,
+        "stories": []
+    },
+    "browse_stories {\"language\":\"sv\",\"list_kind\":\"trending\"}": {
+        "total": 0,
+        "stories": []
     },
     "country_age_rules?id,country_code,region_code,minimum_age,parental_consent_below,signup_blocked_below": [
         {
@@ -1699,6 +1715,9 @@
         "needs_adult_answer": false,
         "last_chapter_number": null
     },
+    "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
+        "outcome": "not_found"
+    },
     "get_story_page {\"story_slug\":\"sample-1\"}": {
         "id": "00000000-0000-4000-9100-000000000001",
         "slug": "sample-1",
@@ -1859,6 +1878,15 @@
         "chapter_title": "Chapter 23",
         "choices": []
     },
+    "landing_passage {\"wanted_language\":\"nb\"}": {
+        "passage": "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
+        "story_slug": "jane-eyre",
+        "story_title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "chapter_code": "smp00101",
+        "chapter_title": "Chapter 23",
+        "choices": []
+    },
     "landing_passage {\"wanted_language\":\"ro\"}": {
         "passage": "Somnoroase păsărele\nPe la cuiburi se adună,\nSe ascund în rămurele -\nNoapte bună!",
         "story_slug": "poezii",
@@ -1866,6 +1894,15 @@
         "author": "Mihai Eminescu",
         "chapter_code": "smp00101",
         "chapter_title": "",
+        "choices": []
+    },
+    "landing_passage {\"wanted_language\":\"sv\"}": {
+        "passage": "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
+        "story_slug": "jane-eyre",
+        "story_title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "chapter_code": "smp00101",
+        "chapter_title": "Chapter 23",
         "choices": []
     },
     "legal_document_versions?id,language,published_at,version_label,legal_documents!inner(slug)": [
@@ -2607,8 +2644,5 @@
                 "BR"
             ]
         }
-    ],
-    "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
-        "outcome": "not_found"
-    }
+    ]
 }

@@ -63,8 +63,8 @@ kotlin {
     }
 }
 
-// Generated texts (APPS-2b): scripts/contracts/app-texts.ts writes composeResources/values (Romanian,
-// the default) and values-en. The Res class is public so the Android and iPhone frames can read it.
+// Generated texts (APPS-2b): scripts/contracts/app-texts.ts writes composeResources/values (English,
+// the default) and a folder for each other language (S1-E18-15). The Res class is public so the Android and iPhone frames can read it.
 compose.resources {
     publicResClass = true
     packageOfResClass = "tech.ghemotoc.ui.resources"

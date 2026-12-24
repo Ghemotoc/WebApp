@@ -16,8 +16,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.AppLanguages
 import tech.ghemotoc.core.api.ConsentFailure
 import tech.ghemotoc.core.api.ConsentRequest
+import tech.ghemotoc.core.rules.formLanguageOf
 import tech.ghemotoc.data.ParentConsent
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -38,8 +40,6 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__parentConsent__notice__action
 import tech.ghemotoc.ui.resources.account__parentConsent__notice__withdrawnBody
 import tech.ghemotoc.ui.resources.account__parentConsent__withdrawnHeading
-import tech.ghemotoc.ui.resources.common__language__en
-import tech.ghemotoc.ui.resources.common__language__ro
 import tech.ghemotoc.ui.resources.parentConsent__agreedBody
 import tech.ghemotoc.ui.resources.parentConsent__agreedHeading
 import tech.ghemotoc.ui.resources.parentConsent__changeEmail
@@ -66,6 +66,7 @@ import tech.ghemotoc.ui.resources.parentConsent__sending
 import tech.ghemotoc.ui.resources.parentConsent__sentAgain
 import tech.ghemotoc.ui.resources.parentConsent__sentBody
 import tech.ghemotoc.ui.resources.parentConsent__sentHeading
+import tech.ghemotoc.ui.settings.appLanguageName
 import tech.ghemotoc.ui.signin.BusyButton
 import tech.ghemotoc.ui.signin.EmailField
 import tech.ghemotoc.ui.signin.PageText
@@ -179,12 +180,10 @@ private fun WithdrawnPage(flow: ParentConsentFlow, modifier: Modifier) = Message
 private fun ReadStoriesButton(onLeave: () -> Unit) =
     ButtonGroup { MainButton(stringResource(Res.string.parentConsent__readStories), onLeave) }
 
-/** The two languages of the email, each in its own words. */
+/** The languages of the email, each in its own words. */
 @Composable
-private fun emailLanguages(): List<PickChoice<ConsentRequest.Language>> = listOf(
-    PickChoice(ConsentRequest.Language.EN, stringResource(Res.string.common__language__en)),
-    PickChoice(ConsentRequest.Language.RO, stringResource(Res.string.common__language__ro)),
-)
+private fun emailLanguages(): List<PickChoice<ConsentRequest.Language>> =
+    AppLanguages.codes.map { PickChoice(formLanguageOf<ConsentRequest.Language>(it), appLanguageName(it)) }
 
 /** "No yes by 6 January 2027? The account and its data are deleted.", or null without a date. */
 @Composable

@@ -17,6 +17,7 @@ import platform.Foundation.NSUserDefaults
 import platform.Foundation.preferredLanguages
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
+import tech.ghemotoc.core.rules.appLanguageFor
 
 /** The same name as in ContentView.swift. */
 private const val LOOK = "app-look"
@@ -30,7 +31,7 @@ private class IphoneAppChoices : AppChoices {
 
     override val language: String? = null
 
-    override val phoneLanguage: String get() = NSLocale.preferredLanguages.firstOrNull().toString().substringBefore('-')
+    override val phoneLanguage: String get() = appLanguageFor(NSLocale.preferredLanguages.map { it.toString() })
 
     override fun pickLook(look: LookChoice) {
         picked = look
