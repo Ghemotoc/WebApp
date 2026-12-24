@@ -288,6 +288,11 @@ export interface StoryListPage {
    * too few ranked stories falls back to it, and the page says so (MARKETS-2d).
    */
   popularIn: string | null;
+  /**
+   * True when the reader's languages held too few stories for a shelf, so this is the list in
+   * every language with theirs first (S1-E5-24; lib/shelfMinimum.ts). Left out otherwise.
+   */
+  isFilledUp?: boolean;
 }
 
 /** One story as browse_stories() answers it. */
