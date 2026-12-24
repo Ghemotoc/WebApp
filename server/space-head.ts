@@ -23,6 +23,7 @@
  * Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/space_search_head with the public anon
  * key, and injectIntoHead() in server/link-preview.ts.
+ * A thread's sentence is in the language the link asks for, else the space owner's (S1-E18-35).
  * Never logged: the request, the visitor or any space's name (CLAUDE.md rule 12).
  */
 import englishCards from '../src/locales/en/linkCards.json';
@@ -38,13 +39,20 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import {
+  isAppPageLanguage,
+  type AppPageLanguage,
+  type OpenLanguagesHost,
+} from './app-page-language.ts';
 import { readForPage } from './page-read.ts';
+import { pageTextsIn } from './page-texts.ts';
+import { previewLanguageFor } from './preview-language.ts';
 
 /** A public thread's words for its page's description: its title, its space and their language. */
 export interface SpaceHeadThread {
   title: string;
   spaceName: string;
-  language: 'ro' | 'en';
+  language: AppPageLanguage;
 }
 
 /**
@@ -60,7 +68,7 @@ export interface SpaceHead {
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface SpaceHeadHost {
+export interface SpaceHeadHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
   /**
@@ -173,7 +181,10 @@ function threadFrom(thread: SpaceHeadRow['thread']): SpaceHeadThread | null {
   return {
     title: thread.title,
     spaceName: thread.space_name,
-    language: thread.language === 'ro' ? 'ro' : 'en',
+    language:
+      typeof thread.language === 'string' && isAppPageLanguage(thread.language)
+        ? thread.language
+        : 'en',
   };
 }
 
@@ -189,7 +200,8 @@ function threadFrom(thread: SpaceHeadRow['thread']): SpaceHeadThread | null {
 export async function handleSpacePage(request: Request, host: SpaceHeadHost): Promise<Response> {
   // Step 1: the page itself; a staff forum or any other address goes out as it is.
   const page = await host.fetchIndexHtml();
-  const pathname = new URL(request.url).pathname;
+  const url = new URL(request.url);
+  const pathname = url.pathname;
   const spaceSlug = parseSpaceAddress(pathname);
   if (spaceSlug === null || !page.ok) return page;
   // Step 2: ask about the space; an error counts as "not listed" with no card.
@@ -205,7 +217,8 @@ export async function handleSpacePage(request: Request, host: SpaceHeadHost): Pr
   // Step 3: the page with its tags. Its text changes, so the static file's length and version
   // tag no longer apply.
   const html = await page.text();
-  const tags = headTags(head, siteNameOf(html));
+  const language = await previewLanguageFor(url, host, head.thread?.language ?? null);
+  const tags = headTags(head, siteNameOf(html), language);
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
   headers.delete('Content-Length');
@@ -251,27 +264,37 @@ function changesHead(head: SpaceHead): boolean {
  *
  * @param head - what the database says about the address
  * @param siteName - the product's name, from the page's <title>
+ * @param language - the language of the site's own words
  * @returns the tags
  */
-function headTags(head: SpaceHead, siteName: string): string[] {
+function headTags(head: SpaceHead, siteName: string, language: AppPageLanguage): string[] {
   const tags = head.card === null ? [] : linkCardTags(head.card);
   if (!head.indexable) return ['<meta name="robots" content="noindex">', ...tags];
-  if (head.thread !== null) tags.push(...descriptionTags(threadDescription(head.thread, siteName)));
-  else if (head.description !== null) tags.push(...descriptionTags(head.description));
+  if (head.thread !== null) {
+    tags.push(...descriptionTags(threadDescription(head.thread, siteName, language)));
+  } else if (head.description !== null) tags.push(...descriptionTags(head.description));
   return tags;
 }
 
 /**
  * A public thread's page description (board P04): "<title> Join the talk in <space> on <site>.",
- * in the space owner's language like the thread's card. A title with no closing mark gets a
+ * in the language the link asks for, else the space owner's like the thread's card. A title with no closing mark gets a
  * full stop, so the two sentences stay apart.
  *
  * @param thread - the thread's title, space and language
  * @param siteName - the product's name
+ * @param language - the sentence's language
  * @returns the description
  */
-export function threadDescription(thread: SpaceHeadThread, siteName: string): string {
-  const template = (thread.language === 'ro' ? romanianCards : englishCards).pageDescription.thread;
+export function threadDescription(
+  thread: SpaceHeadThread,
+  siteName: string,
+  language: AppPageLanguage = thread.language,
+): string {
+  const template = pageTextsIn(language, 'linkCards', {
+    en: { pageDescription: englishCards.pageDescription },
+    ro: { pageDescription: romanianCards.pageDescription },
+  }).pageDescription.thread;
   const title = thread.title.trim();
   const closedTitle = /[.?!…]$/u.test(title) ? title : `${title}.`;
   return template

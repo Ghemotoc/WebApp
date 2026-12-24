@@ -18,6 +18,7 @@
  *   page (it is for the team only), and a canonical link on the two pages search may list.
  * Language (Robert, 12 Dec 2026): previews are in English by default; an invite link is in the
  * language the member who made it uses (their profile's locale, read by invite_link_language()).
+ * A link that names an open language ("?lang=sv") is worded in that one first (S1-E18-35).
  * If the database can't be reached, or no card is drawn yet, the page still goes out with its
  * words (English, and the share picture on the log-in page); it always loads.
  * Who calls it: functions/sign-up.ts, functions/join/[[path]].ts, functions/sign-in.ts and
@@ -33,6 +34,11 @@ import romanianPageHeads from '../src/locales/ro/pageHeads.json';
 import englishAuth from '../src/locales/en/auth.json';
 import romanianAuth from '../src/locales/ro/auth.json';
 import {
+  isAppPageLanguage,
+  type AppPageLanguage,
+  type OpenLanguagesHost,
+} from './app-page-language.ts';
+import {
   escapeHtml,
   injectIntoHead,
   injectIntoRoot,
@@ -43,13 +49,15 @@ import {
   type LinkCard,
 } from './link-preview.ts';
 import { readForPage } from './page-read.ts';
+import { pageTextsIn } from './page-texts.ts';
+import { previewLanguageFor, withLanguageInSharedAddress } from './preview-language.ts';
 import { sharePictureTags, withMarkedTitle } from './website-head.ts';
 
 /** The pages this file writes a head for. */
 export type JoinPage = 'join' | 'invite' | 'signIn' | 'staffSignIn';
 
-/** The languages the page words and the cards exist in. */
-export type HeadLanguage = 'en' | 'ro';
+/** The languages the page words exist in; the cards are drawn in English and Romanian. */
+export type HeadLanguage = AppPageLanguage;
 
 /** The drawn cards these pages show: the join card, the invitation card and the site card. */
 export type JoinCardKind = 'join' | 'invite' | 'home_page';
@@ -62,7 +70,7 @@ export interface JoinAddress {
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface JoinHeadHost {
+export interface JoinHeadHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
   /** A drawn card in one language, or null while none is drawn. */
@@ -83,7 +91,7 @@ const inviteCodePattern = /^[A-Za-z0-9_-]{1,64}$/;
 /** Previews are in English unless a page says otherwise (Robert, 12 Dec 2026). */
 const DEFAULT_LANGUAGE: HeadLanguage = 'en';
 
-/** Each page's own address, for its canonical link and og:url (never a copy with a query). */
+/** Each page's own address, for its canonical link and og:url (which may add the link's language). */
 const pagePaths: Record<Exclude<JoinPage, 'invite'>, string> = {
   join: '/sign-up',
   signIn: '/sign-in',
@@ -107,7 +115,18 @@ const pageCards: Record<JoinPage, JoinCardKind | null> = {
 };
 
 /** Open Graph's name for each language (og:locale). */
-const openGraphLocales: Record<HeadLanguage, string> = { en: 'en_US', ro: 'ro_RO' };
+const openGraphLocales: Record<HeadLanguage, string> = {
+  en: 'en_US',
+  ro: 'ro_RO',
+  sv: 'sv_SE',
+  nb: 'nb_NO',
+  da: 'da_DK',
+  de: 'de_DE',
+  fr: 'fr_FR',
+  es: 'es_ES',
+  it: 'it_IT',
+  pt: 'pt_PT',
+};
 
 /**
  * Reads which joining page a path is.
@@ -130,13 +149,13 @@ export function parseJoinAddress(pathname: string): JoinAddress | null {
 }
 
 /**
- * Reads a language as one of the two the pages exist in.
+ * Reads a language as one of those the pages exist in.
  *
  * @param value - what the database answered
- * @returns "ro" or "en", or null for anything else
+ * @returns the language, or null for anything else
  */
 function headLanguageOf(value: unknown): HeadLanguage | null {
-  return value === 'ro' || value === 'en' ? value : null;
+  return typeof value === 'string' && isAppPageLanguage(value) ? value : null;
 }
 
 /**
@@ -233,7 +252,11 @@ export function joinHeadHostFor(
  * @returns the words
  */
 export function joinPageWords(page: JoinPage, language: HeadLanguage, siteName: string): PageWords {
-  const words = (language === 'ro' ? romanianPageHeads : englishPageHeads)[pageWordKeys[page]];
+  const heads = pageTextsIn(language, 'pageHeads', {
+    en: englishPageHeads,
+    ro: romanianPageHeads,
+  });
+  const words = heads[pageWordKeys[page]];
   const named = (text: string) => text.replaceAll('{{productName}}', siteName);
   return { title: named(words.title), description: named(words.description) };
 }
@@ -307,20 +330,42 @@ export function joinHeadTags(input: JoinHeadInput): string[] {
 }
 
 /**
- * The language of a page's words and card: English, or the invite maker's language on an
- * invite link (Robert, 12 Dec 2026).
+ * The language of a page's words and card: the one the link asks for (S1-E18-35), else the invite
+ * maker's on an invite link, else English (Robert, 12 Dec 2026).
  *
- * @param address - the joining page's address
+ * @param url - the request's address
+ * @param address - the joining page it names
  * @param host - how to read the invite's language
  * @returns the language; English when the code is unknown or the database can't be reached
  */
-async function languageFor(address: JoinAddress, host: JoinHeadHost): Promise<HeadLanguage> {
-  if (address.inviteCode === null) return DEFAULT_LANGUAGE;
+async function languageFor(
+  url: URL,
+  address: JoinAddress,
+  host: JoinHeadHost,
+): Promise<HeadLanguage> {
+  // The staff page has words in English and Romanian only, and nobody shares it.
+  if (address.page === 'staffSignIn') return DEFAULT_LANGUAGE;
+  const inviteLanguage =
+    address.inviteCode === null ? null : await inviteLanguageOf(address.inviteCode, host);
+  return previewLanguageFor(url, host, inviteLanguage);
+}
+
+/**
+ * The language of the member who made an invite.
+ *
+ * @param inviteCode - the code from the link
+ * @param host - how to read it
+ * @returns the language; null when the code is unknown or the database can't be reached
+ */
+async function inviteLanguageOf(
+  inviteCode: string,
+  host: JoinHeadHost,
+): Promise<HeadLanguage | null> {
   try {
-    return (await host.findInviteLanguage(address.inviteCode)) ?? DEFAULT_LANGUAGE;
+    return await host.findInviteLanguage(inviteCode);
   } catch {
     console.warn('Join head: the invite language could not be read; the page is in English.');
-    return DEFAULT_LANGUAGE;
+    return null;
   }
 }
 
@@ -370,7 +415,7 @@ export async function handleJoinPage(request: Request, host: JoinHeadHost): Prom
   headers.delete('ETag');
   if (!isListedPage(address.page)) headers.set('X-Robots-Tag', 'noindex');
   // Step 2: the language, then the card in that language.
-  const language = await languageFor(address, host);
+  const language = await languageFor(url, address, host);
   const card = await cardFor(address.page, language, host);
   // Step 3: the title (marked, so the app puts the site's name back on the next screen) and tags.
   const siteName = siteNameOf(html);
@@ -379,7 +424,8 @@ export async function handleJoinPage(request: Request, host: JoinHeadHost): Prom
   const title = joinPageWords(address.page, language, siteName).title;
   const titled = withMarkedTitle(html, title, siteName);
   // Step 4: the page's own heading and lead line as real text (H1-1), on the listed pages only.
-  const withHead = injectIntoHead(titled, null, tags.join('\n    '));
+  const headTags = withLanguageInSharedAddress(tags.join('\n    '), url, language);
+  const withHead = injectIntoHead(titled, null, headTags);
   return new Response(injectIntoRoot(withHead, joinVisibleHtml(address.page, language)), {
     status: page.status,
     headers,
@@ -401,7 +447,10 @@ export function joinVisibleHtml(page: JoinPage, language: HeadLanguage): string 
   // Step 1: only the sign-up and log-in pages; the others say noindex anyway.
   if (!isListedPage(page)) return '';
   // Step 2: the screen's own heading lines and lead, in the page's language.
-  const auth = language === 'ro' ? romanianAuth : englishAuth;
+  const auth = pageTextsIn(language, 'auth', {
+    en: { signUp: englishAuth.signUp, signIn: englishAuth.signIn },
+    ro: { signUp: romanianAuth.signUp, signIn: romanianAuth.signIn },
+  });
   const band = page === 'join' ? auth.signUp.band : auth.signIn.band;
   const lines =
     page === 'join'

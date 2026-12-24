@@ -2,9 +2,39 @@
  * Tests for the chapter share link (story S1-E4-05, second criterion and the no-tracking rule)
  * and the whole story's link (IDEAS-1c).
  */
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-import { chapterShareLink, passageShareLink, printedLink, storyShareLink } from './shareLink';
+import {
+  chapterShareLink,
+  passageShareLink,
+  plainLink,
+  printedLink,
+  storyShareLink,
+} from './shareLink';
+
+// The page's language, as src/lib/i18n.ts writes it; English unless a test says otherwise.
+beforeEach(() => {
+  document.documentElement.lang = 'en';
+});
+
+describe('the preview’s language in a share link (S1-E18-35)', () => {
+  const address = { storySlug: 'ploaia', chapterCode: 'abcd1234' };
+
+  it('is the sharer’s own, after a chapter, a story and a passage alike', () => {
+    document.documentElement.lang = 'sv';
+    const site = 'https://example.org';
+    expect(chapterShareLink(address, site)).toBe(`${site}/s/ploaia/abcd1234?lang=sv`);
+    expect(storyShareLink('ploaia', site)).toBe(`${site}/s/ploaia?lang=sv`);
+    expect(passageShareLink(address, { first: 3, last: 5 }, site)).toBe(
+      `${site}/s/ploaia/abcd1234/p3-5?lang=sv`,
+    );
+  });
+
+  it('stays off a printed card and a forum post', () => {
+    expect(printedLink('https://example.org/s/a/b?lang=sv')).toBe('example.org/s/a/b');
+    expect(plainLink('https://example.org/s/a/b?lang=sv')).toBe('https://example.org/s/a/b');
+  });
+});
 
 describe('chapterShareLink', () => {
   it("is the chapter's public address and nothing else", () => {

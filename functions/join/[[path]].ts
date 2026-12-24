@@ -12,6 +12,7 @@
  * with (see functions/s/[[path]].ts). Without them the page goes out in English, without the card.
  */
 import { handleJoinPage, joinHeadHostFor } from '../../server/join-head';
+import { openLanguagesOf } from '../../server/open-languages';
 import { withSecurityHeaders } from '../../server/security-headers';
 import { pageReadLimit } from '../../server/page-read';
 
@@ -41,7 +42,12 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   // The app's index.html, the page every address of the single-page app starts from.
   const fetchIndexHtml = () =>
     context.env.ASSETS.fetch(new Request(new URL('/', context.request.url)));
-  const answer = await handleJoinPage(context.request, joinHeadHostFor(settings, fetchIndexHtml));
+  // S1-E18-35: the languages a link may ask its preview for.
+  const joinHost = {
+    ...joinHeadHostFor(settings, fetchIndexHtml),
+    findOpenLanguages: () => openLanguagesOf(settings),
+  };
+  const answer = await handleJoinPage(context.request, joinHost);
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');
 };

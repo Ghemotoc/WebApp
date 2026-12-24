@@ -16,6 +16,7 @@ import romanianReading from '../src/locales/ro/reading.json';
 import { appPagePathIn, type AppPageLanguage } from './app-page-language.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
 import { readForPage } from './page-read.ts';
+import { pageTextsIn } from './page-texts.ts';
 import { fetchSavedSearchAnswer } from './saved-search-head.ts';
 
 /** One "More like this" link: its address in the page's language and its search name. */
@@ -96,7 +97,10 @@ export async function fetchStoryMoreLinks(
  */
 export function moreLinksHtml(links: MoreLink[], language: AppPageLanguage): string {
   if (links.length === 0) return '';
-  const heading = (language === 'ro' ? romanianReading : englishReading).storyPage.moreLikeThis;
+  const heading = pageTextsIn(language, 'reading', {
+    en: { storyPage: englishReading.storyPage },
+    ro: { storyPage: romanianReading.storyPage },
+  }).storyPage.moreLikeThis;
   const items = links
     .map((link) => `<li><a href="${escapeHtml(link.path)}">${escapeHtml(link.name)}</a></li>`)
     .join('');

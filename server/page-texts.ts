@@ -3,8 +3,9 @@
  * and Romanian: titles, descriptions and headings that search engines read (story S1-E18-02).
  *
  * How a new language gets its search words: add one line to pageTextsByLanguage below, with these
- * files of the language. Nothing else changes. Take only the named part of the four large files, so
- * the server's own size stays small:
+ * files of the language. Nothing else changes. Take only the named part of a large file, so the
+ * server's own size stays small. The Swedish lines below show every file, the link previews' words
+ * included (S1-E18-35); for example:
  *
  *   import { website as swedishWebsite } from '../src/locales/sv/common.json';
  *   import { promptsPage as swedishPrompts } from '../src/locales/sv/hub.json';
@@ -16,88 +17,158 @@
  *     searchPages: swedishSearchPages, seo: swedishSeo,
  *     common: { website: swedishWebsite },
  *     hub: { promptsPage: swedishPrompts },
- *     reading: { storyPage: swedishStoryPage },
+ *     reading: { storyPage: swedishStoryPage, storyFooter: swedishStoryFooter },
  *     writing: { categories: swedishCategories },
+ *     …
  *   },
  *
  * page-texts.test.ts fails when a language has its files and no line here, so a finished translation
  * can't be left out. A text the translation doesn't have yet is in English, never in Romanian.
  * Who calls it: the head files in server/ (app-page-head.ts, list-page-head.ts, saved-search-head.ts,
- * list-page-data.ts, help-home-head.ts, legal-head.ts). What it calls:
+ * list-page-data.ts, help-home-head.ts, legal-head.ts, link-preview.ts, profile-head.ts, space-head.ts,
+ * join-head.ts, series-head.ts). What it calls:
  * src/lib/otherLanguageTexts.ts, which the word files shared with the screens read too.
  */
+import { signIn as swedishSignIn, signUp as swedishSignUp } from '../src/locales/sv/auth.json';
+import swedishAuthorNames from '../src/locales/sv/authorNames.json';
 import { website as swedishWebsite } from '../src/locales/sv/common.json';
 import swedishContact from '../src/locales/sv/contact.json';
 import swedishDiscovery from '../src/locales/sv/discovery.json';
 import swedishForums from '../src/locales/sv/forums.json';
 import { promptsPage as swedishPrompts } from '../src/locales/sv/hub.json';
-import { storyPage as swedishStoryPage } from '../src/locales/sv/reading.json';
+import { pageDescription as swedishCardPageDescription } from '../src/locales/sv/linkCards.json';
+import swedishPageHeads from '../src/locales/sv/pageHeads.json';
+import {
+  storyFooter as swedishStoryFooter,
+  storyPage as swedishStoryPage,
+} from '../src/locales/sv/reading.json';
 import swedishSearchPages from '../src/locales/sv/searchPages.json';
 import swedishSeo from '../src/locales/sv/seo.json';
+import { linkPreview as swedishLinkPreview } from '../src/locales/sv/sharedLink.json';
 import { categories as swedishCategories } from '../src/locales/sv/writing.json';
+import { signIn as norwegianSignIn, signUp as norwegianSignUp } from '../src/locales/nb/auth.json';
+import norwegianAuthorNames from '../src/locales/nb/authorNames.json';
 import { website as norwegianWebsite } from '../src/locales/nb/common.json';
 import norwegianContact from '../src/locales/nb/contact.json';
 import norwegianDiscovery from '../src/locales/nb/discovery.json';
 import norwegianForums from '../src/locales/nb/forums.json';
 import { promptsPage as norwegianPrompts } from '../src/locales/nb/hub.json';
-import { storyPage as norwegianStoryPage } from '../src/locales/nb/reading.json';
+import { pageDescription as norwegianCardPageDescription } from '../src/locales/nb/linkCards.json';
+import norwegianPageHeads from '../src/locales/nb/pageHeads.json';
+import {
+  storyFooter as norwegianStoryFooter,
+  storyPage as norwegianStoryPage,
+} from '../src/locales/nb/reading.json';
 import norwegianSearchPages from '../src/locales/nb/searchPages.json';
 import norwegianSeo from '../src/locales/nb/seo.json';
+import { linkPreview as norwegianLinkPreview } from '../src/locales/nb/sharedLink.json';
 import { categories as norwegianCategories } from '../src/locales/nb/writing.json';
+import { signIn as danishSignIn, signUp as danishSignUp } from '../src/locales/da/auth.json';
+import danishAuthorNames from '../src/locales/da/authorNames.json';
 import { website as danishWebsite } from '../src/locales/da/common.json';
 import danishContact from '../src/locales/da/contact.json';
 import danishDiscovery from '../src/locales/da/discovery.json';
 import danishForums from '../src/locales/da/forums.json';
 import { promptsPage as danishPrompts } from '../src/locales/da/hub.json';
-import { storyPage as danishStoryPage } from '../src/locales/da/reading.json';
+import { pageDescription as danishCardPageDescription } from '../src/locales/da/linkCards.json';
+import danishPageHeads from '../src/locales/da/pageHeads.json';
+import {
+  storyFooter as danishStoryFooter,
+  storyPage as danishStoryPage,
+} from '../src/locales/da/reading.json';
 import danishSearchPages from '../src/locales/da/searchPages.json';
 import danishSeo from '../src/locales/da/seo.json';
+import { linkPreview as danishLinkPreview } from '../src/locales/da/sharedLink.json';
 import { categories as danishCategories } from '../src/locales/da/writing.json';
+import { signIn as germanSignIn, signUp as germanSignUp } from '../src/locales/de/auth.json';
+import germanAuthorNames from '../src/locales/de/authorNames.json';
 import { website as germanWebsite } from '../src/locales/de/common.json';
 import germanContact from '../src/locales/de/contact.json';
 import germanDiscovery from '../src/locales/de/discovery.json';
 import germanForums from '../src/locales/de/forums.json';
 import { promptsPage as germanPrompts } from '../src/locales/de/hub.json';
-import { storyPage as germanStoryPage } from '../src/locales/de/reading.json';
+import { pageDescription as germanCardPageDescription } from '../src/locales/de/linkCards.json';
+import germanPageHeads from '../src/locales/de/pageHeads.json';
+import {
+  storyFooter as germanStoryFooter,
+  storyPage as germanStoryPage,
+} from '../src/locales/de/reading.json';
 import germanSearchPages from '../src/locales/de/searchPages.json';
 import germanSeo from '../src/locales/de/seo.json';
+import { linkPreview as germanLinkPreview } from '../src/locales/de/sharedLink.json';
 import { categories as germanCategories } from '../src/locales/de/writing.json';
+import { signIn as frenchSignIn, signUp as frenchSignUp } from '../src/locales/fr/auth.json';
+import frenchAuthorNames from '../src/locales/fr/authorNames.json';
 import { website as frenchWebsite } from '../src/locales/fr/common.json';
 import frenchContact from '../src/locales/fr/contact.json';
 import frenchDiscovery from '../src/locales/fr/discovery.json';
 import frenchForums from '../src/locales/fr/forums.json';
 import { promptsPage as frenchPrompts } from '../src/locales/fr/hub.json';
-import { storyPage as frenchStoryPage } from '../src/locales/fr/reading.json';
+import { pageDescription as frenchCardPageDescription } from '../src/locales/fr/linkCards.json';
+import frenchPageHeads from '../src/locales/fr/pageHeads.json';
+import {
+  storyFooter as frenchStoryFooter,
+  storyPage as frenchStoryPage,
+} from '../src/locales/fr/reading.json';
 import frenchSearchPages from '../src/locales/fr/searchPages.json';
 import frenchSeo from '../src/locales/fr/seo.json';
+import { linkPreview as frenchLinkPreview } from '../src/locales/fr/sharedLink.json';
 import { categories as frenchCategories } from '../src/locales/fr/writing.json';
+import { signIn as spanishSignIn, signUp as spanishSignUp } from '../src/locales/es/auth.json';
+import spanishAuthorNames from '../src/locales/es/authorNames.json';
 import { website as spanishWebsite } from '../src/locales/es/common.json';
 import spanishContact from '../src/locales/es/contact.json';
 import spanishDiscovery from '../src/locales/es/discovery.json';
 import spanishForums from '../src/locales/es/forums.json';
 import { promptsPage as spanishPrompts } from '../src/locales/es/hub.json';
-import { storyPage as spanishStoryPage } from '../src/locales/es/reading.json';
+import { pageDescription as spanishCardPageDescription } from '../src/locales/es/linkCards.json';
+import spanishPageHeads from '../src/locales/es/pageHeads.json';
+import {
+  storyFooter as spanishStoryFooter,
+  storyPage as spanishStoryPage,
+} from '../src/locales/es/reading.json';
 import spanishSearchPages from '../src/locales/es/searchPages.json';
 import spanishSeo from '../src/locales/es/seo.json';
+import { linkPreview as spanishLinkPreview } from '../src/locales/es/sharedLink.json';
 import { categories as spanishCategories } from '../src/locales/es/writing.json';
+import { signIn as italianSignIn, signUp as italianSignUp } from '../src/locales/it/auth.json';
+import italianAuthorNames from '../src/locales/it/authorNames.json';
 import { website as italianWebsite } from '../src/locales/it/common.json';
 import italianContact from '../src/locales/it/contact.json';
 import italianDiscovery from '../src/locales/it/discovery.json';
 import italianForums from '../src/locales/it/forums.json';
 import { promptsPage as italianPrompts } from '../src/locales/it/hub.json';
-import { storyPage as italianStoryPage } from '../src/locales/it/reading.json';
+import { pageDescription as italianCardPageDescription } from '../src/locales/it/linkCards.json';
+import italianPageHeads from '../src/locales/it/pageHeads.json';
+import {
+  storyFooter as italianStoryFooter,
+  storyPage as italianStoryPage,
+} from '../src/locales/it/reading.json';
 import italianSearchPages from '../src/locales/it/searchPages.json';
 import italianSeo from '../src/locales/it/seo.json';
+import { linkPreview as italianLinkPreview } from '../src/locales/it/sharedLink.json';
 import { categories as italianCategories } from '../src/locales/it/writing.json';
+import {
+  signIn as portugueseSignIn,
+  signUp as portugueseSignUp,
+} from '../src/locales/pt/auth.json';
+import portugueseAuthorNames from '../src/locales/pt/authorNames.json';
 import { website as portugueseWebsite } from '../src/locales/pt/common.json';
 import portugueseContact from '../src/locales/pt/contact.json';
 import portugueseDiscovery from '../src/locales/pt/discovery.json';
 import portugueseForums from '../src/locales/pt/forums.json';
 import { promptsPage as portuguesePrompts } from '../src/locales/pt/hub.json';
-import { storyPage as portugueseStoryPage } from '../src/locales/pt/reading.json';
+import { pageDescription as portugueseCardPageDescription } from '../src/locales/pt/linkCards.json';
+import portuguesePageHeads from '../src/locales/pt/pageHeads.json';
+import {
+  storyFooter as portugueseStoryFooter,
+  storyPage as portugueseStoryPage,
+} from '../src/locales/pt/reading.json';
 import portugueseSearchPages from '../src/locales/pt/searchPages.json';
 import portugueseSeo from '../src/locales/pt/seo.json';
+import { linkPreview as portugueseLinkPreview } from '../src/locales/pt/sharedLink.json';
 import { categories as portugueseCategories } from '../src/locales/pt/writing.json';
+import romanianAuthorNames from '../src/locales/ro/authorNames.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -121,10 +192,23 @@ export interface PageTexts extends LanguageTexts {
   common: object;
   /** hub.json, its "promptsPage" part: the writing prompts' page (S1-E11-107). */
   hub: object;
-  /** reading.json, its "storyPage" part: the word for Read in a page's breadcrumbs. */
+  /**
+   * reading.json, two parts: "storyPage" (the word for Read in a page's breadcrumbs) and
+   * "storyFooter" (the sentence about a story, S1-E18-35).
+   */
   reading: object;
   /** writing.json, its "categories" part: the names of the forms. */
   writing: object;
+  /** sharedLink.json, its "linkPreview" part: a shared story's words in a chat (S1-E18-35). */
+  sharedLink: object;
+  /** linkCards.json, its "pageDescription" part: the line under a shared thread (S1-E18-35). */
+  linkCards: object;
+  /** Joining, an invite and logging in: their titles and descriptions (S1-E18-35). */
+  pageHeads: object;
+  /** auth.json, the headings of the sign-up and log-in pages (S1-E18-35). */
+  auth: object;
+  /** What stands for a classic's unknown author, "Traditional" (S1-E18-35). */
+  authorNames: object;
 }
 
 /** A language with search words of its own here. English and Romanian are in the head files. */
@@ -141,8 +225,13 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: swedishSeo,
     common: { website: swedishWebsite },
     hub: { promptsPage: swedishPrompts },
-    reading: { storyPage: swedishStoryPage },
+    reading: { storyPage: swedishStoryPage, storyFooter: swedishStoryFooter },
     writing: { categories: swedishCategories },
+    sharedLink: { linkPreview: swedishLinkPreview },
+    linkCards: { pageDescription: swedishCardPageDescription },
+    pageHeads: swedishPageHeads,
+    auth: { signUp: swedishSignUp, signIn: swedishSignIn },
+    authorNames: swedishAuthorNames,
   },
   // Norwegian (S1-E18-06).
   nb: {
@@ -153,8 +242,13 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: norwegianSeo,
     common: { website: norwegianWebsite },
     hub: { promptsPage: norwegianPrompts },
-    reading: { storyPage: norwegianStoryPage },
+    reading: { storyPage: norwegianStoryPage, storyFooter: norwegianStoryFooter },
     writing: { categories: norwegianCategories },
+    sharedLink: { linkPreview: norwegianLinkPreview },
+    linkCards: { pageDescription: norwegianCardPageDescription },
+    pageHeads: norwegianPageHeads,
+    auth: { signUp: norwegianSignUp, signIn: norwegianSignIn },
+    authorNames: norwegianAuthorNames,
   },
   // Danish (S1-E18-07).
   da: {
@@ -165,8 +259,13 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: danishSeo,
     common: { website: danishWebsite },
     hub: { promptsPage: danishPrompts },
-    reading: { storyPage: danishStoryPage },
+    reading: { storyPage: danishStoryPage, storyFooter: danishStoryFooter },
     writing: { categories: danishCategories },
+    sharedLink: { linkPreview: danishLinkPreview },
+    linkCards: { pageDescription: danishCardPageDescription },
+    pageHeads: danishPageHeads,
+    auth: { signUp: danishSignUp, signIn: danishSignIn },
+    authorNames: danishAuthorNames,
   },
   // German (S1-E18-08).
   de: {
@@ -177,8 +276,13 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: germanSeo,
     common: { website: germanWebsite },
     hub: { promptsPage: germanPrompts },
-    reading: { storyPage: germanStoryPage },
+    reading: { storyPage: germanStoryPage, storyFooter: germanStoryFooter },
     writing: { categories: germanCategories },
+    sharedLink: { linkPreview: germanLinkPreview },
+    linkCards: { pageDescription: germanCardPageDescription },
+    pageHeads: germanPageHeads,
+    auth: { signUp: germanSignUp, signIn: germanSignIn },
+    authorNames: germanAuthorNames,
   },
   // French (S1-E18-09).
   fr: {
@@ -189,8 +293,13 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: frenchSeo,
     common: { website: frenchWebsite },
     hub: { promptsPage: frenchPrompts },
-    reading: { storyPage: frenchStoryPage },
+    reading: { storyPage: frenchStoryPage, storyFooter: frenchStoryFooter },
     writing: { categories: frenchCategories },
+    sharedLink: { linkPreview: frenchLinkPreview },
+    linkCards: { pageDescription: frenchCardPageDescription },
+    pageHeads: frenchPageHeads,
+    auth: { signUp: frenchSignUp, signIn: frenchSignIn },
+    authorNames: frenchAuthorNames,
   },
   // Spanish (S1-E18-10).
   es: {
@@ -201,8 +310,13 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: spanishSeo,
     common: { website: spanishWebsite },
     hub: { promptsPage: spanishPrompts },
-    reading: { storyPage: spanishStoryPage },
+    reading: { storyPage: spanishStoryPage, storyFooter: spanishStoryFooter },
     writing: { categories: spanishCategories },
+    sharedLink: { linkPreview: spanishLinkPreview },
+    linkCards: { pageDescription: spanishCardPageDescription },
+    pageHeads: spanishPageHeads,
+    auth: { signUp: spanishSignUp, signIn: spanishSignIn },
+    authorNames: spanishAuthorNames,
   },
   // Italian (S1-E18-11).
   it: {
@@ -213,8 +327,13 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: italianSeo,
     common: { website: italianWebsite },
     hub: { promptsPage: italianPrompts },
-    reading: { storyPage: italianStoryPage },
+    reading: { storyPage: italianStoryPage, storyFooter: italianStoryFooter },
     writing: { categories: italianCategories },
+    sharedLink: { linkPreview: italianLinkPreview },
+    linkCards: { pageDescription: italianCardPageDescription },
+    pageHeads: italianPageHeads,
+    auth: { signUp: italianSignUp, signIn: italianSignIn },
+    authorNames: italianAuthorNames,
   },
   // Portuguese (S1-E18-12).
   pt: {
@@ -225,12 +344,20 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     seo: portugueseSeo,
     common: { website: portugueseWebsite },
     hub: { promptsPage: portuguesePrompts },
-    reading: { storyPage: portugueseStoryPage },
+    reading: { storyPage: portugueseStoryPage, storyFooter: portugueseStoryFooter },
     writing: { categories: portugueseCategories },
+    sharedLink: { linkPreview: portugueseLinkPreview },
+    linkCards: { pageDescription: portugueseCardPageDescription },
+    pageHeads: portuguesePageHeads,
+    auth: { signUp: portugueseSignUp, signIn: portugueseSignIn },
+    authorNames: portugueseAuthorNames,
   },
 };
 
-// The words are remembered once, when the server starts, for every page after it.
+// The words are remembered once, when the server starts, for every page after it. Romanian's texts are
+// in the head files; only what stands for a classic's unknown author is asked for by name here
+// (src/lib/classicAuthorName.ts; S1-E18-35).
+rememberLanguageTexts('ro', { authorNames: romanianAuthorNames });
 for (const [language, texts] of Object.entries(pageTextsByLanguage)) {
   rememberLanguageTexts(language, texts);
 }

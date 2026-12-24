@@ -2005,9 +2005,10 @@ Someone pastes `/s/<story>/<chapter>` into WhatsApp. Two things read it:
        ("Read for free <Title>, a <genre> <type> by <writer>, on <site>." + the blurb) as its
        description and og:description, the title "<Title> by <writer>, <genre>, <site>", JSON-LD
        Book (CreativeWork for poems and essays) plus a BreadcrumbList, hreflang per edition, and
-       the same words as visible text in the page before the app starts. The words are Romanian
-       for a story in Romanian and English for every other language, with the book's own title
-       and blurb marked lang="<its language>" (isWordedInRomanian(), server/link-preview.ts).
+       the same words as visible text in the page before the app starts. The words are in
+       the language the link asks for (`?lang=sv`), else the story's own, else English
+       (`previewLanguageFor()`, server/preview-language.ts, S1-E18-35), with the book's own title
+       and blurb marked lang="<its language>" (wordsLanguageOf(), server/link-preview.ts).
        Unlisted and app-only
        stories get noindex, no statement and no sitemap row. A story hidden in some countries
        keeps its book page, statement and sitemap row, but its chapters are noindex and never in
@@ -2740,6 +2741,18 @@ A tag is one idea with a name in each language (Fantasy, Fantezie). A name nobod
   page's language as the database's answer comes in, with the words in
   `src/locales/<language>/authorNames.json`; `src/app/useNamesInNewLanguage.ts` asks again when the
   reader switches language. A new kind of description needs a key there and in every language's file.
+- **Link previews in every language (S1-E18-35):** an app such as WhatsApp fetches a preview once for
+  the whole chat and never says who reads it, so the share buttons name the sharer's language in the
+  link: `linkInLanguage()` (`src/lib/linkLanguage.ts`) adds `?lang=sv`, and nothing in English. On the
+  server `previewLanguageFor()` (`server/preview-language.ts`) picks the language: the link's, else
+  the shared story's or space's own, else English, and only an open one. `link-preview.ts`,
+  `profile-head.ts`, `series-head.ts`, `space-head.ts` and `join-head.ts` word the title, the
+  description and the first HTML in it, with the texts in `server/page-texts.ts`. A writer's title and
+  text stay as written, the canonical address stays plain (og:url keeps the language, because Facebook
+  reads the preview from there), and whoever opens the link reads the site
+  in their own language. A printed card and a forum post carry the plain link. Tests:
+  `server/preview-language.test.ts`, `src/lib/linkLanguage.test.ts`,
+  `e2e/translated-link-previews.spec.ts`.
 - **Tests:** `supabase/tests/database/175-tags.test.sql`, `e2e/tags.spec.ts`, `src/features/tags/lib/tagCatalogue.test.ts`.
 
 ### Rank badges on the cover (CMS-1g)

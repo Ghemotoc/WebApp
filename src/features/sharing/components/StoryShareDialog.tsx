@@ -3,7 +3,8 @@
  * IDEA-20261031-11), the whole-story twin of the chapter's ShareDialog (board 3.6 Share).
  *
  * The Share button has already copied the link when this opens; "Copy link" copies it again. The
- * link is the story page's own address with nothing added (no sharer, no tracking). "How the link
+ * link is the story page's own address, plus the sharer's language when it isn't English (S1-E18-35; no
+ * sharer, no tracking). "How the link
  * looks in a chat" copies what the link preview really sends (lib/sharedStory.ts): the cover
  * colour, the title, "by <pen name>" and the blurb; for a Young Adult or Adult story only the title and the
  * rating, as for chapters.

@@ -11,7 +11,7 @@ import type { SpotRange } from '@/lib/chapter-blocks';
 
 import type { ChapterAddress } from '../api/sharing';
 
-import { passageShareLink } from './shareLink';
+import { passageShareLink, plainLink } from './shareLink';
 
 /** The forum a passage goes to: "Book talk", in Reading. */
 export const passageForumSlug = 'book-talk';
@@ -53,7 +53,7 @@ export function passageThreadBody(
 ): string {
   // Square brackets would end the link's words early, so they become round ones.
   const safeLinkText = linkText.replace(/\[/g, '(').replace(/\]/g, ')');
-  return `${quoteInMarkdown(passage)}\n\n[${safeLinkText}](${passageShareLink(link.address, link.blocks)})\n\n`;
+  return `${quoteInMarkdown(passage)}\n\n[${safeLinkText}](${plainLink(passageShareLink(link.address, link.blocks))})\n\n`;
 }
 
 /**
