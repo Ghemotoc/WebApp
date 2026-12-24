@@ -19,7 +19,6 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.ReportReceipt
-import tech.ghemotoc.data.SafetyContacts
 import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.TextField
@@ -45,8 +44,8 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The form: what is reported, who to call in danger, why, and anything else. */
 @Composable
-internal fun FormStep(item: ReportedItem, contacts: SafetyContacts?, state: ReportState, actions: ReportActions) {
-    SafetyContactsBlock(contacts)
+internal fun FormStep(item: ReportedItem, help: HelpNumbers, state: ReportState, actions: ReportActions) {
+    SafetyContactsBlock(help, actions.pickCountry)
     MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
     ChoiceRows(
         ReportReason.entries,

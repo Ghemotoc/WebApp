@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -32,8 +33,10 @@ import tech.ghemotoc.ui.resources.appLibrary__done
 import tech.ghemotoc.ui.resources.reporting__sent__heading
 
 /** Keeps a report and the safety contacts while the phone turns. */
-class ReportViewModel(reports: ReportRepository, safetyContacts: SafetyContactRepository) : ViewModel() {
+class ReportViewModel(reports: ReportRepository, private val safetyContacts: SafetyContactRepository) : ViewModel() {
     private val currentContacts = MutableStateFlow<SafetyContacts?>(null)
+    private val currentCountry = MutableStateFlow<String?>(null)
+    private var reading: Job? = null
 
     /** The steps of the report. */
     val flow = ReportFlow(viewModelScope, reports)
@@ -41,16 +44,43 @@ class ReportViewModel(reports: ReportRepository, safetyContacts: SafetyContactRe
     /** Who to call in danger; null until they arrive, or when they can't be read. */
     val contacts: StateFlow<SafetyContacts?> = currentContacts.asStateFlow()
 
+    /** The country picked under "Wrong country?", or null while nobody picked one. */
+    val pickedCountry: StateFlow<String?> = currentCountry.asStateFlow()
+
     init {
-        viewModelScope.launch {
-            val answer = safetyContacts.forReader()
+        readContacts(country = null)
+    }
+
+    /** Shows the contacts of [country] in place of the reader's own (S1-E16-30). */
+    fun pickCountry(country: String) {
+        currentCountry.value = country
+        // The numbers of the country before must never stand under the new one's name.
+        currentContacts.value = null
+        readContacts(country)
+    }
+
+    /** Reads the contacts of [country], or of the reader's own; a slower answer from before is dropped. */
+    private fun readContacts(country: String?) {
+        reading?.cancel()
+        reading = viewModelScope.launch {
+            val answer = safetyContacts.forReader(country)
             if (answer is DataResult.Success) currentContacts.value = answer.value
         }
     }
 }
 
+/**
+ * Who to call in danger.
+ *
+ * @property country the country picked, else the one the contacts are for.
+ */
+internal class HelpNumbers(val contacts: SafetyContacts?, picked: String?) {
+    val country: String? = picked ?: contacts?.countryCode
+}
+
 /** What a tap in the sheet can do. */
 class ReportActions(
+    val pickCountry: (String) -> Unit,
     val pickReason: (ReportReason) -> Unit,
     val backToForm: () -> Unit,
     val writeDetails: (String) -> Unit,
@@ -74,12 +104,14 @@ fun ReportSheet(item: ReportedItem, onClose: () -> Unit) {
     }
     val flow = model.flow
     val contacts by model.contacts.collectAsStateWithLifecycle()
+    val pickedCountry by model.pickedCountry.collectAsStateWithLifecycle()
     val state by flow.state.collectAsStateWithLifecycle()
     val close = {
         flow.close()
         onClose()
     }
     val actions = ReportActions(
+        pickCountry = model::pickCountry,
         pickReason = flow::pickReason,
         backToForm = flow::backToForm,
         writeDetails = flow::writeDetails,
@@ -87,12 +119,12 @@ fun ReportSheet(item: ReportedItem, onClose: () -> Unit) {
         send = { flow.send(item) },
         close = close,
     )
-    ReportWindow(item, state, contacts, actions)
+    ReportWindow(item, state, HelpNumbers(contacts, pickedCountry), actions)
 }
 
 /** The step on screen in its window. */
 @Composable
-private fun ReportWindow(item: ReportedItem, state: ReportState, contacts: SafetyContacts?, actions: ReportActions) {
+private fun ReportWindow(item: ReportedItem, state: ReportState, help: HelpNumbers, actions: ReportActions) {
     val step = state.step
     // The form is one step back, except while the report is on its way.
     val back = actions.backToForm.takeIf { step == ReportStep.CopiedText && !state.isSending }
@@ -105,7 +137,7 @@ private fun ReportWindow(item: ReportedItem, state: ReportState, contacts: Safet
     // A new key for each step: the next one starts at its top, not where the last was scrolled to.
     WindowPage(titleOf(step, item), actions.close, onBack = back, buttons = buttons, problem = problem, contentKey = step) {
         when (step) {
-            ReportStep.Form -> FormStep(item, contacts, state, actions)
+            ReportStep.Form -> FormStep(item, help, state, actions)
             ReportStep.CopiedText -> CopiedTextStep(state, actions)
             is ReportStep.Sent -> SentStep(step.receipt)
         }

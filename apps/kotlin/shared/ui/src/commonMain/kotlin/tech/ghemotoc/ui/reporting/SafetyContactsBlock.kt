@@ -3,8 +3,8 @@
  * (APPS-HUB-2; S1-E10-13a on the website).
  * Who calls it: ReasonsStep.
  * What it calls next: SafetyContactRepository, whose numbers come only from the database.
- *
- * "Wrong country?" isn't here yet: the contacts are those of the account's country.
+ * The contacts are those of the account's country, or of the connection's when signed out;
+ * SafetyCountryPicker shows another country's (S1-E16-30).
  */
 package tech.ghemotoc.ui.reporting
 
@@ -25,7 +25,6 @@ import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextDecoration
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SafetyContact
-import tech.ghemotoc.data.SafetyContacts
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.home.interfaceLanguageFor
 import tech.ghemotoc.ui.resources.Res
@@ -53,11 +52,13 @@ fun openingHoursFor(contact: SafetyContact, language: String): String? =
 /**
  * The block.
  *
- * @param contacts the contacts, or null while they load or when they couldn't be read; the line to
+ * @param help the contacts, which are null while they load or when they couldn't be read; the line to
  *   call the local emergency number then stands on its own, so the block never waits.
+ * @param onPickCountry gets the country picked under "Wrong country?".
  */
 @Composable
-internal fun SafetyContactsBlock(contacts: SafetyContacts?) {
+internal fun SafetyContactsBlock(help: HelpNumbers, onPickCountry: (String) -> Unit) {
+    val contacts = help.contacts
     ContentCard(color = GhemotocTokens.colors.warningBg, gap = GhemotocSpace.tiny) {
         Text(
             stringResource(Res.string.safety__block__heading),
@@ -66,9 +67,10 @@ internal fun SafetyContactsBlock(contacts: SafetyContacts?) {
             color = GhemotocTokens.colors.warningText,
         )
         BlockLine(stringResource(Res.string.safety__block__intro))
-        // No contacts of this country: the local number first, then the international directories.
-        if (contacts?.countryCode == null) BlockLine(stringResource(Res.string.safety__block__fallbackCall))
+        // Without an emergency number of this country, the local one comes first (S1-E10-24).
+        if (contacts?.hasEmergencyNumber != true) BlockLine(stringResource(Res.string.safety__block__fallbackCall))
         contacts?.contacts?.forEach { ContactLine(it) }
+        SafetyCountryPicker(help.country, onPickCountry)
     }
 }
 

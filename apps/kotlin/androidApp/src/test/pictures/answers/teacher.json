@@ -4451,6 +4451,35 @@
             "opening_hours_ro": null
         }
     ],
+    "safety_contacts_for {\"wanted_country\":\"BR\"}": [
+        {
+            "country_code": "BR",
+            "kind": "emergency",
+            "label": "Polícia Militar",
+            "phone_number": "190",
+            "link": "https://www.unicef.org/brazil/media/33476/file",
+            "opening_hours": null,
+            "opening_hours_ro": null
+        },
+        {
+            "country_code": "BR",
+            "kind": "emergency",
+            "label": "SAMU",
+            "phone_number": "192",
+            "link": "https://www.unicef.org/brazil/media/33476/file",
+            "opening_hours": null,
+            "opening_hours_ro": null
+        },
+        {
+            "country_code": "BR",
+            "kind": "child_helpline",
+            "label": "Disque 100",
+            "phone_number": "100",
+            "link": "https://www.gov.br/mdh/pt-br/acesso-a-informacao/disque-100",
+            "opening_hours": "24/7",
+            "opening_hours_ro": "24/7"
+        }
+    ],
     "search_suggestion {\"term\":\"zzz\"}": null,
     "settings?key,value": [
         {

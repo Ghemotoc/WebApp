@@ -274,6 +274,8 @@ class ScreenPicturesTest {
         return listOf(
             writer,
             writer.copy(name = "window-report-night", device = Device.PhoneNight),
+            writer.copy(name = "window-report-other-country", taps = writer.taps + listOf("Wrong country? Romania", "Brazil")),
+            writer.copy(name = "window-report-countries", taps = writer.taps + "Wrong country? Romania"),
             writer.copy(name = "window-report-no-reason", taps = writer.taps + "Send report"),
             writer.copy(name = "window-report-copied", taps = writer.taps + listOf("Copied from a published work", "Continue")),
             writer.copy(name = "window-report-large", taps = writer.taps + "Other", textSize = LARGEST_TEXT),
