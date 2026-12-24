@@ -8,21 +8,23 @@
  * country or the connection's (useVisitorCountry); "Wrong country?" under the notes offers every
  * covered country, Romania first (Q9b). Every contact shows its hours (S1-E10-13a), so a note
  * carries them in the small meta size, which the board leaves out (docs/board-fixes.md, J11).
+ * Where the first emergency number is the police only (Brazil, Norway, Singapore, South Africa), the
+ * white note shows a second number too, each with its own name (S1-E10-39, lib/noteContacts.ts).
  * A country with a helpline but no emergency number starts with "Call the local emergency number."
  * A country with no phone line, or none known, falls back to the compact SafetyContactsSection for
  * the same country, which says that line too. There is one country list, always under the contacts,
  * and it keeps the choice (S1-E10-24).
  * Who shows it: NoticePage (the band's left column). What it calls: useVisitorCountry,
- * useSafetyContacts, PhoneNumber from SafetyContactRow, openingHoursFor, CountryPicker.
+ * useSafetyContacts, pickNoteContacts, PhoneNumber from SafetyContactRow, openingHoursFor, CountryPicker.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { SafetyContact } from '../api/safetyContacts';
 import { useSafetyContacts } from '../hooks/useSafetyContacts';
 import { useVisitorCountry } from '../hooks/useVisitorCountry';
 import { countryName } from '../lib/countries';
 import { hasEmergencyNumber } from '../lib/emergencyNumber';
+import { type PhoneContact, pickNoteContacts } from '../lib/noteContacts';
 import { openingHoursFor } from '../lib/openingHours';
 import { registerSafetyTranslations } from '../registerSafetyTranslations';
 
@@ -31,70 +33,104 @@ import { LocalEmergencyLine } from './LocalEmergencyLine';
 import { PhoneNumber } from './SafetyContactRow';
 import { SafetyContactsSection } from './SafetyContactsSection';
 
-/** The kinds the board draws as notes, in order: the emergency number, then the children's
- * helpline. A country lists several lines of a kind (999, its text service, 101), so each note
- * takes the first one with a number. */
-const noteKinds = ['emergency', 'child_helpline'] as const;
-
-/** A contact that has a phone number. */
-type PhoneContact = SafetyContact & { phoneNumber: string };
-
-/**
- * Picks the note for each kind: the first line of that kind with a number.
- *
- * @param contacts - the country's contacts, in the order staff keep them
- * @returns one contact per kind that has a phone line, emergency first
- */
-function pickNoteContacts(contacts: SafetyContact[]): PhoneContact[] {
-  const picked: PhoneContact[] = [];
-  for (const kind of noteKinds) {
-    const first = contacts.find(
-      (contact): contact is PhoneContact => contact.kind === kind && contact.phoneNumber !== null,
-    );
-    if (first !== undefined) picked.push(first);
-  }
-  return picked;
-}
-
 /** A note's box, as JoinNotes draws it: 232 px on a desktop, the box corner and the lift. */
 const noteClasses =
   'm-0 flex w-full flex-col rounded-card px-4 py-3 type-body shadow-popover min-[600px]:w-[232px]';
 
 /**
- * One note: the number, the kind and country, then the hours.
+ * One number in the big heading type (the kit's Funnel Display is the wordmark's only).
  *
  * @param props.contact - a contact with a phone number
+ * @returns the number, a tappable link on a phone
+ */
+function NoteNumber({ contact }: { contact: PhoneContact }) {
+  return (
+    <PhoneNumber
+      phoneNumber={contact.phoneNumber}
+      label={contact.label}
+      classes="block font-heading type-title"
+    />
+  );
+}
+
+/**
+ * The words of a note with one number: the number, the kind and country, then the hours.
+ *
+ * @param props.contact - the contact
+ * @param props.kindLine - the kind and country, "Emergency, Romania"
+ * @returns the words
+ */
+function OneNumber({ contact, kindLine }: { contact: PhoneContact; kindLine: string }) {
+  const { i18n } = useTranslation('safety');
+  const openingHours = openingHoursFor(contact, i18n.language);
+  return (
+    <>
+      <NoteNumber contact={contact} />
+      <span>{kindLine}</span>
+      {openingHours !== null && <span className="type-meta">{openingHours}</span>}
+    </>
+  );
+}
+
+/**
+ * The words of a note with two numbers (S1-E10-39): each number with its own name, so nobody calls
+ * the police for an ambulance, then the kind and country once.
+ *
+ * @param props.contacts - the contacts
+ * @param props.kindLine - the kind and country, "Emergency, Brazil"
+ * @returns the words
+ */
+function SeveralNumbers({ contacts, kindLine }: { contacts: PhoneContact[]; kindLine: string }) {
+  const { i18n } = useTranslation('safety');
+  return (
+    <>
+      {contacts.map((contact) => {
+        const openingHours = openingHoursFor(contact, i18n.language);
+        return (
+          <span key={contact.id} className="mb-2 flex flex-col wrap-anywhere">
+            <NoteNumber contact={contact} />
+            <span>{contact.label}</span>
+            {openingHours !== null && <span className="type-meta">{openingHours}</span>}
+          </span>
+        );
+      })}
+      <span>{kindLine}</span>
+    </>
+  );
+}
+
+/**
+ * One note.
+ *
+ * @param props.contacts - the note's contacts, one or two of the same kind
  * @param props.countryCode - the country the contacts are for
  * @param props.isYellow - true for the second note, yellow and set lower
- * @returns the list item
+ * @returns the list item, or nothing without a contact
  */
 function ContactNote({
-  contact,
+  contacts,
   countryCode,
   isYellow,
 }: {
-  contact: PhoneContact;
+  contacts: PhoneContact[];
   countryCode: string;
   isYellow: boolean;
 }) {
   const { t, i18n } = useTranslation('safety');
-  const openingHours = openingHoursFor(contact, i18n.language);
+  const [first] = contacts;
+  if (first === undefined) return null;
   const colour = isYellow ? 'bg-card-yellow text-on-card min-[600px]:mt-8' : 'bg-paper text-ink';
+  const kindLine = t('notes.line', {
+    kind: t(`kinds.${first.kind}`),
+    country: countryName(countryCode, i18n.language),
+  });
   return (
     <li className={`${noteClasses} ${colour}`}>
-      {/* The number in the big heading type (the kit's Funnel Display is the wordmark's only). */}
-      <PhoneNumber
-        phoneNumber={contact.phoneNumber}
-        label={contact.label}
-        classes="block font-heading type-title"
-      />
-      <span>
-        {t('notes.line', {
-          kind: t(`kinds.${contact.kind}`),
-          country: countryName(countryCode, i18n.language),
-        })}
-      </span>
-      {openingHours !== null && <span className="type-meta">{openingHours}</span>}
+      {contacts.length === 1 ? (
+        <OneNumber contact={first} kindLine={kindLine} />
+      ) : (
+        <SeveralNumbers contacts={contacts} kindLine={kindLine} />
+      )}
     </li>
   );
 }
@@ -110,9 +146,9 @@ function NotesForCountry({ countryCode }: { countryCode: string | null }) {
   const { contacts, isLoading } = useSafetyContacts(countryCode);
   if (isLoading) return <p className="m-0 type-body text-ink-muted">{t('block.loading')}</p>;
   // Step 1: one note per kind, from lines with a number; online lines stay in the full block.
-  const phoneLines = pickNoteContacts(contacts);
+  const notes = countryCode === null ? [] : pickNoteContacts(countryCode, contacts);
   // Step 2: a country with neither line (or no country) gets the compact section.
-  if (countryCode === null || phoneLines.length === 0)
+  if (countryCode === null || notes.length === 0)
     return <SafetyContactsSection countryCode={countryCode} isCompact />;
   // Step 3: the notes, the emergency number first, or the line that says to call it.
   return (
@@ -122,10 +158,10 @@ function NotesForCountry({ countryCode }: { countryCode: string | null }) {
         aria-label={t('block.heading')}
         className="m-0 flex list-none flex-wrap items-start gap-4 p-0"
       >
-        {phoneLines.map((contact, index) => (
+        {notes.map((noteContacts, index) => (
           <ContactNote
-            key={contact.id}
-            contact={contact}
+            key={noteContacts[0]?.id}
+            contacts={noteContacts}
             countryCode={countryCode}
             isYellow={index > 0}
           />

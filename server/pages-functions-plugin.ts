@@ -122,7 +122,7 @@ import {
   handleWebsitePage,
   parseWebsiteAddress,
 } from './website-head.ts';
-import { movedHelpPageForward } from './guide-forwards.ts';
+import { movedPageForward } from './guide-forwards.ts';
 import { handlePicturePreview } from './picture-preview.ts';
 import { handleNotice } from './notice.ts';
 import { handleWaitlistAlerts } from './waitlist-alerts.ts';
@@ -220,7 +220,7 @@ function earlyAnswer(
   if (new URL(request.url).pathname === '/llms.txt') {
     return handleLlmsTxt(request, databaseLlmsHost(settings, fetchIndexHtml));
   }
-  const forward = movedHelpPageForward(request);
+  const forward = movedPageForward(request);
   return forward === null ? null : Promise.resolve(forward);
 }
 

@@ -411,7 +411,7 @@
     "cast": {
       "heading": "Personer",
       "add": "Legg til en person",
-      "intro": "Leserne ser personlisten på siden til fortellingen.",
+      "intro": "Leserne ser personlisten i begynnelsen av kapittelet.",
       "empty": "Ingen personer ennå. Legg dem til her, eller skriv et navn og et kolon.",
       "newHeading": "Ny person",
       "changeHeading": "Endre {{name}}",

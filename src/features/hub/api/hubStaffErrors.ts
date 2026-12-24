@@ -7,7 +7,8 @@
  */
 
 /** The messages the staff page can show. */
-export type HubStaffFailure = 'not_allowed' | 'day_taken' | 'refused' | 'failed';
+export type HubStaffFailure =
+  'not_allowed' | 'day_taken' | 'campaign_overlaps' | 'page_unknown' | 'refused' | 'failed';
 
 /** A refused staff change, carrying which message to show. */
 export class HubStaffError extends Error {
@@ -19,6 +20,20 @@ export class HubStaffError extends Error {
   }
 }
 
+/** Which message each SQLSTATE of the database needs; any other one is "failed". */
+const failureByCode: Partial<Record<string, HubStaffFailure>> = {
+  // Not contest staff.
+  '42501': 'not_allowed',
+  // Another weekly prompt starts that day.
+  '23505': 'day_taken',
+  // Another campaign has one of the days (S1-E11-104).
+  '23P01': 'campaign_overlaps',
+  // The campaign names a page that doesn't exist (S1-E11-104).
+  '23503': 'page_unknown',
+  // An empty, long or unsafe value.
+  '23514': 'refused',
+};
+
 /**
  * Turns the database's refusal into the error to throw.
  *
@@ -26,11 +41,8 @@ export class HubStaffError extends Error {
  * @returns the error, with the message to show
  */
 export function hubStaffErrorFrom(error: { code?: string; message: string }): HubStaffError {
-  // 42501: not contest staff. 23505: the day is taken. 23514: an empty, long or unsafe value.
-  if (error.code === '42501') return new HubStaffError('not_allowed', error.message);
-  if (error.code === '23505') return new HubStaffError('day_taken', error.message);
-  if (error.code === '23514') return new HubStaffError('refused', error.message);
-  return new HubStaffError('failed', error.message);
+  const failure = failureByCode[error.code ?? ''] ?? 'failed';
+  return new HubStaffError(failure, error.message);
 }
 
 /**

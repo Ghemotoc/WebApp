@@ -116,7 +116,7 @@ const plainDateInputExceptions = [
   '/src/features/guides/components/staff/GuideActions.tsx',
   '/src/features/guides/components/staff/GuideBasicsFields.tsx',
   '/src/features/hub/components/staff/CallForm.tsx',
-  '/src/features/hub/components/staff/PromptForm.tsx',
+  '/src/features/hub/components/staff/PromptDayFields.tsx',
   '/src/features/hub/components/staff/SessionForm.tsx',
   '/src/features/hub/components/staff/SpotlightForm.tsx',
   '/src/features/landing-pages/components/staff/BlockSharedFields.tsx',

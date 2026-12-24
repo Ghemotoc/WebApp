@@ -2,40 +2,6 @@
   "nav": {
     "write": "Write"
   },
-  "yourWriting": {
-    "documentTitle": "Writing · {{productName}}",
-    "heading": "Writing",
-    "newStory": "New story",
-    "storiesHeading": "Story by story",
-    "signedOut": "Log in to see stories.",
-    "empty": {
-      "filteredTitle": "No stories with this status"
-    },
-    "created": "Story saved. Only you see it until chapter one is out.",
-    "lead": {
-      "stories_one": "One story.",
-      "stories_few": "{{words}} stories.",
-      "stories_other": "{{words}} stories.",
-      "waiting": "Chapter {{number}} of {{title}} is waiting.",
-      "waitingWithReaders_one": "Chapter {{number}} of {{title}} is waiting, and {{readers}} reader with it.",
-      "waitingWithReaders_few": "Chapter {{number}} of {{title}} is waiting, and {{readers}} readers with it.",
-      "waitingWithReaders_other": "Chapter {{number}} of {{title}} is waiting, and {{readers}} readers with it.",
-      "numberWords": {
-        "2": "Two",
-        "3": "Three",
-        "4": "Four",
-        "5": "Five",
-        "6": "Six",
-        "7": "Seven",
-        "8": "Eight",
-        "9": "Nine",
-        "10": "Ten"
-      }
-    },
-    "storyCountLabel_one": "{{count}} story",
-    "storyCountLabel_few": "{{count}} stories",
-    "storyCountLabel_other": "{{count}} stories"
-  },
   "breadcrumb": {
     "label": "Where you are",
     "writing": "Writing"
@@ -427,6 +393,7 @@
     "failed": "The story wasn’t deleted. Try again.",
     "undoFailed": "Couldn’t bring the story back. Try again.",
     "dialogBody": "Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.",
+    "dialogAlso": "If a class has the story, the class loses it too, with its points. Any contest entry goes too.",
     "goesPublished_one": "{{count}} published chapter",
     "goesPublished_few": "{{count}} published chapters",
     "goesPublished_other": "{{count}} published chapters",
@@ -479,7 +446,7 @@
         "what": "Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult."
       }
     },
-    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.",
+    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can raise it if a reader reports it.",
     "reasons": "Why is it {{rating}}?",
     "reasonsHint": "Select everything that applies.",
     "reasonNames": {
@@ -531,106 +498,6 @@
     "saved": "Saved. Readers see the badges within minutes.",
     "saveFailed": "Couldn’t save the badges. Try again."
   },
-  "dashboard": {
-    "fewerThanFive": "fewer than 5",
-    "fewerShort": "< 5",
-    "loadFailed": "Couldn’t load the numbers. Try again.",
-    "totals": {
-      "heading": "How readers respond",
-      "periodLabel": "Time period",
-      "last30Days": "Last 30 days",
-      "allTime": "All time",
-      "reads": "Reads",
-      "likes": "Likes",
-      "readers": "Readers",
-      "notes": "Notes",
-      "upFirst": "up {{value}}% on the month before",
-      "downFirst": "down {{value}}% on the month before",
-      "up": "up {{value}}%",
-      "down": "down {{value}}%",
-      "same": "same as the month before",
-      "privacyLine": "Writers never see who read. Under 5 readers shows as “fewer than 5”.",
-      "privacyFact": "Totals only",
-      "privacyTipLabel": "About totals only"
-    },
-    "followers": {
-      "rangeLabel": "Time range",
-      "rangesInSentence": {
-        "7": "last 7 days",
-        "30": "last 30 days",
-        "90": "last 90 days",
-        "365": "last 365 days"
-      },
-      "plotName": "Followers over time, {{range}}",
-      "tableCaption": {
-        "day": "Followers at the end of each day, {{range}}",
-        "week": "Followers at the end of each week, {{range}}",
-        "month": "Followers at the end of each month, {{range}}"
-      },
-      "whenColumn": {
-        "day": "Day",
-        "week": "Week of",
-        "month": "Month"
-      },
-      "totalColumn": "Followers",
-      "gainedColumn": {
-        "day": "New that day",
-        "week": "New that week",
-        "month": "New that month"
-      },
-      "tipTotal_one": "{{value}} follower",
-      "tipTotal_few": "{{value}} followers",
-      "tipTotal_other": "{{value}} followers",
-      "tipTotalFew": "fewer than 5 followers",
-      "tipWhen": {
-        "day": "{{date}}",
-        "week": "week of {{date}}",
-        "month": "{{date}}"
-      },
-      "tipGained": "+{{value}}",
-      "tipGainedFew": "fewer than 5 new",
-      "loadFailed": "Couldn’t load followers. Try again.",
-      "boxHeading": "Followers over time",
-      "rangesShort": {
-        "7": "7 days",
-        "30": "30 days",
-        "90": "90 days",
-        "365": "12 months"
-      },
-      "viewLabel": "Show as",
-      "chart": "Chart",
-      "table": "Table"
-    },
-    "notPublished": {
-      "heading": "Not published yet",
-      "empty": "Nothing waiting: every chapter is out.",
-      "savedWhen": "saved {{when}}",
-      "edit": "Edit",
-      "reschedule": "Reschedule",
-      "rowTitle": "{{story}} · chapter {{number}}"
-    },
-    "table": {
-      "regionLabel": "Numbers per chapter for {{title}}. Scroll sideways on small screens.",
-      "caption": "Numbers per chapter, all time.",
-      "chapter": "Chapter",
-      "status": "State",
-      "reads": "Reads",
-      "likes": "Likes",
-      "comments": "Notes",
-      "row": "{{number}} · {{title}}"
-    },
-    "comments": {
-      "onChapter": "on chapter {{number}} · {{when}}",
-      "reply": "Reply",
-      "replyLabel": "Reply to {{name}} on chapter {{number}}",
-      "empty": "No comments yet. Readers’ comments on chapters show here.",
-      "onChapterOf": "on chapter {{number}} of {{title}} · {{when}}",
-      "boxHeading": "Latest notes and comments",
-      "inbox": "Inbox",
-      "rowMeta": "{{name}} · comment on {{title}}, chapter {{number}} · {{when}}",
-      "quote": "“{{text}}”"
-    }
-  },
   "allComments": {
     "documentTitle": "Comments on the chapters",
     "back": "Write",
@@ -675,37 +542,6 @@
     "loadFailed": "Couldn't load the moods. Try again.",
     "fromTag": "#{{tag}} sounds like the mood {{mood}}.",
     "tickFromTag": "Select {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Nothing written yet",
-    "lead": "Stories, poems and plays show here, with readers’ responses once chapter one is out.",
-    "newStory": "New story",
-    "plan": "Plan before you write",
-    "joinClass": "Join a class",
-    "box": {
-      "title": "Every story starts with one chapter",
-      "line": "Write it, publish when ready, and followers hear about it."
-    },
-    "guides": {
-      "heading": "Guides for a first story",
-      "all": "Writing guides"
-    },
-    "steps": {
-      "label": "What happens next",
-      "kicker": "Three steps to a first reader",
-      "write": {
-        "title": "Write chapter 1",
-        "line": "Drafts save as you type. Only you see them."
-      },
-      "publish": {
-        "title": "Publish now or on a chosen day",
-        "line": "Set rating and comments once, on the story."
-      },
-      "readers": {
-        "title": "Readers find it",
-        "line": "Followers get a ping; their notes and likes show here."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Lines readers loved",
@@ -760,5 +596,14 @@
     "keep": "Keep it",
     "deleteFailed": "The draft wasn't deleted. Try again.",
     "newStoryNote": "The home page draft becomes chapter 1."
+  },
+  "storyPrompt": {
+    "notSaved": "The story is saved, but its prompt isn’t, so it has no prompt tag.",
+    "label": "Writing prompt",
+    "hint": "The story carries the tag “{{name}}” and shows with the others from this prompt.",
+    "takeOff": "Take the tag off",
+    "takenOff": "The tag is off the story.",
+    "takeOffFailed": "Couldn’t take the tag off. Try again.",
+    "weekly": "Prompt of the week"
   }
 }

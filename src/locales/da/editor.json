@@ -411,7 +411,7 @@
     "cast": {
       "heading": "Rolleliste",
       "add": "Føj til rollelisten",
-      "intro": "Læserne ser rollelisten på fortællingens side.",
+      "intro": "Læserne ser rollelisten i begyndelsen af kapitlet.",
       "empty": "Ingen karakterer endnu. Tilføj dem her, eller skriv et navn og et kolon.",
       "newHeading": "Ny karakter",
       "changeHeading": "Ret {{name}}",

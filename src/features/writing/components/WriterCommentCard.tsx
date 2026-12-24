@@ -10,13 +10,13 @@
  * Who uses it: ChapterCommentsPage. What it calls: PersonAvatar and
  * timeAgo.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 
 import type { LatestComment } from '../api/dashboard';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** What the card needs. */
 export interface WriterCommentCardProps {
@@ -41,12 +41,12 @@ export function WriterCommentCard({
   storyTitle,
   isShortened = false,
 }: WriterCommentCardProps) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useYourWritingTranslation();
   const when = timeAgo(comment.createdAt, i18n.language);
   const where =
     storyTitle === undefined
-      ? t('dashboard.comments.onChapter', { number: comment.chapterPosition, when })
-      : t('dashboard.comments.onChapterOf', {
+      ? t('yourWriting:dashboard.comments.onChapter', { number: comment.chapterPosition, when })
+      : t('yourWriting:dashboard.comments.onChapterOf', {
           number: comment.chapterPosition,
           title: storyTitle,
           when,
@@ -71,13 +71,13 @@ export function WriterCommentCard({
       </p>
       <Link
         to={`/s/${comment.storySlug}/${comment.chapterCode}#comments-heading`}
-        aria-label={t('dashboard.comments.replyLabel', {
+        aria-label={t('yourWriting:dashboard.comments.replyLabel', {
           name: comment.displayName,
           number: comment.chapterPosition,
         })}
         className="inline-flex min-h-6 items-center self-start type-body font-semibold"
       >
-        {t('dashboard.comments.reply')}
+        {t('yourWriting:dashboard.comments.reply')}
       </Link>
     </li>
   );

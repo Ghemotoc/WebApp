@@ -56,6 +56,8 @@ const openPathPrefixes = [
   '/library/lists/',
   // GROWTH-4: the forums, their threads and forum search (posts only from what visitors may read).
   '/forums',
+  // S1-E11-107: the writing prompts and the stories from them, each story as Read shows it.
+  '/prompts',
 ];
 
 /**
