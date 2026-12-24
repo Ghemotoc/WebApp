@@ -15,12 +15,6 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(37);
 
--- This test is about closed languages. The site's own ones opened with S1-E18-22, so they are closed
--- again here, inside the test's transaction.
-update public.languages set status = 'closed' where is_interface and code not in ('en', 'ro');
--- The switch that S1-E18-22 turned on is off again here, so a language needs a moderator who reads it.
-update public.feature_flags set is_enabled = false where key = 'case_translation';
-
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', '{"sub": "' || persona_id || '", "role": "authenticated"}', true);
@@ -81,7 +75,7 @@ insert into made values
 
 select results_eq($$ select key, is_enabled, is_public from public.feature_flags where key like 'case_translation%' order by key $$,
   $$ values ('case_translation', false, false), ('case_translation_safeguarding', false, false) $$,
-  'both switches can be off, and neither is public');
+  'both switches start off and are not public');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
 select is(public.admin_case_translation((select id from made where label = 'threat')) -> 'is_offered', 'false'::jsonb,
   'with the switch off the page offers no button');

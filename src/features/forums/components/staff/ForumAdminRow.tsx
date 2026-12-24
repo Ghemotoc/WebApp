@@ -3,15 +3,13 @@
  * pin, with Change, Add a forum inside and Remove (bundle FORUMS-1, part a; S1-E8-01).
  *
  * Who shows it: ForumsAdminPage, in tree order, indented by level. What it calls: ForumForm and
- * RemoveForumForm, which call the page's act(), and
- * useOpenInterfaceLanguages for the languages a form asks a name in. Only one form is open in a row at a time.
+ * RemoveForumForm, which call the page's act(). Only one form is open in a row at a time.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { InfoPill } from '@/components/ui/InfoPill';
-import { useOpenInterfaceLanguages } from '@/features/language/hooks/useOpenInterfaceLanguages';
 import { cn } from '@/lib/utils';
 
 import type { StaffForum } from '../../api/forumAdmin';
@@ -86,7 +84,6 @@ function RowButtons({
 export function ForumAdminRow({ forum, forums, admin }: ForumAdminRowProps) {
   const { t, i18n } = useTranslation('forumsAdmin');
   const [openForm, setOpenForm] = useState<OpenForm>('none');
-  const openLanguages = useOpenInterfaceLanguages();
   const name = staffForumName(forum, i18n.language);
   const close = () => setOpenForm('none');
   return (
@@ -103,7 +100,7 @@ export function ForumAdminRow({ forum, forums, admin }: ForumAdminRowProps) {
       {openForm === 'change' && (
         <ForumForm
           formKey={forum.id}
-          initial={startingValues(forum, null, openLanguages)}
+          initial={startingValues(forum, null)}
           forums={forums}
           admin={admin}
           onClose={close}
@@ -112,7 +109,7 @@ export function ForumAdminRow({ forum, forums, admin }: ForumAdminRowProps) {
       {openForm === 'addInside' && (
         <ForumForm
           formKey="new"
-          initial={startingValues(null, forum.id, openLanguages)}
+          initial={startingValues(null, forum.id)}
           forums={forums}
           admin={admin}
           onClose={close}

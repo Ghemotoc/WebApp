@@ -17,7 +17,7 @@ select is((select array_agg(name_en order by slug) from public.genres where slug
 select is((select name_en from public.moods where slug = 'cosy'), 'Cozy', 'so does the mood');
 select is((select count(*)::integer from public.tags where normalised_name in ('humour', 'honour', 'neighbours')), 0,
   'no tag keeps the old spelling');
-select is((select array_agg(name) from public.tag_names where language_code = 'en' and normalised_name in ('humor', 'humour')), array['Humor'],
+select is((select array_agg(name) from public.tag_names where normalised_name in ('humor', 'humour')), array['Humor'],
   'the tag''s English name is Humor');
 
 /* ---------- 2. One word, two spellings ---------- */

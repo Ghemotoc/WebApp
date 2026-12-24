@@ -10,10 +10,6 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(10);
 
--- This test is about closed languages. The site's own ones opened with S1-E18-22, so they are closed
--- again here, inside the test's transaction.
-update public.languages set status = 'closed' where is_interface and code not in ('en', 'ro');
-
 -- Every seeded account starts in Romanian (decided 17 Oct 2026, 11:48).
 select is_empty(
   $$ select id from public.profiles where locale <> 'ro' $$,

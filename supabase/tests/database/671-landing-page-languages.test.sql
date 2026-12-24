@@ -13,10 +13,6 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(24);
 
--- This test is about closed languages. The site's own ones opened with S1-E18-22, so they are closed
--- again here, inside the test's transaction.
-update public.languages set status = 'closed' where is_interface and code not in ('en', 'ro');
-
 -- The live version of the About us page, which the migrations load.
 create function pg_temp.live() returns public.landing_page_versions language sql as $$
   select live from public.landing_pages as pages

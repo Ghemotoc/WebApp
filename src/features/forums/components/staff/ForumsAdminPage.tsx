@@ -5,8 +5,7 @@
  *
  * Plain staff components, no doodles. The database refuses everyone but the owner and admins
  * anyway, and logs every change.
- * Who shows it: the router, at /staff/forums inside StaffLayout. What it calls: useForumAdmin()
- * and useOpenInterfaceLanguages().
+ * Who shows it: the router, at /staff/forums inside StaffLayout. What it calls: useForumAdmin().
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +13,6 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { useOpenInterfaceLanguages } from '@/features/language/hooks/useOpenInterfaceLanguages';
 
 import { useForumAdmin, type ForumAdmin } from '../../hooks/useForumAdmin';
 import { inTreeOrder, startingValues } from '../../lib/forumForm';
@@ -49,7 +47,6 @@ export function ForumsAdminPage() {
   registerForumsAdminTranslations(i18n);
   const { t } = useTranslation('forumsAdmin');
   const admin = useForumAdmin();
-  const openLanguages = useOpenInterfaceLanguages();
   const [isAddingCategory, setIsAddingCategory] = useState(false);
   const isEmpty = !admin.isLoading && admin.loadFailure === null && admin.forums.length === 0;
   return (
@@ -63,7 +60,7 @@ export function ForumsAdminPage() {
       {isAddingCategory ? (
         <ForumForm
           formKey="new"
-          initial={startingValues(null, null, openLanguages)}
+          initial={startingValues(null, null)}
           forums={admin.forums}
           admin={admin}
           onClose={() => setIsAddingCategory(false)}
