@@ -7,22 +7,25 @@
  * - while Danish is closed its addresses lead to the plain ones and nothing names them;
  * - once it is open, Discover, a genre list, a legal page and Help have a Danish address, the
  *   English pages and the sitemap name it, and a genre has its Danish name;
+ * - a legal page and a Help page read in Danish at their Danish address (S1-E18-07);
  * - a page not yet written in Danish shows the English words and names the English address;
  * - in a Danish browser the Danish address stays once the app starts.
- * Test data: opens Danish and names one genre in the local database, and puts both back.
+ * Test data: opens Danish and hides one Danish Help page for one test, and puts both back.
  */
 import { runSql } from './support/database';
 import { expect, test } from './support/test';
 
-/**
- * Opens or closes Danish and gives or takes the genre's Danish name, then rebuilds the sitemap's copy,
- * which the database does every hour by itself (SITEMAP-1).
- */
-function setDanish(status: 'open' | 'closed', romance: string) {
+/** Opens or closes Danish, then rebuilds the sitemap's copy, as the database does every hour (SITEMAP-1). */
+function setDanish(status: 'open' | 'closed') {
   runSql(`
     update public.languages set status = '${status}' where code = 'da';
-    update public.genres set names = ${romance} where slug = 'romance';
     select public.refresh_sitemap_rows();`);
+}
+
+/** Hides or shows the Danish Help page "Getting started", so Danish lacks a page for one test. */
+function setDanishHelpPage(status: 'draft' | 'published') {
+  runSql(`update public.cms_versions set status = '${status}'
+    where content_kind = 'help_page' and entry_key = 'getting-started' and language_code = 'da';`);
 }
 
 test.describe('a language in search (S1-E18-02)', () => {
@@ -33,7 +36,8 @@ test.describe('a language in search (S1-E18-02)', () => {
     statusBefore = runSql(`select status from public.languages where code = 'da'`).trim();
   });
   test.afterAll(() => {
-    setDanish(statusBefore === 'open' ? 'open' : 'closed', `names - 'da'`);
+    setDanishHelpPage('published');
+    setDanish(statusBefore === 'open' ? 'open' : 'closed');
   });
 
   test('a closed language has no pages, and nothing names it', async ({ request }) => {
@@ -45,25 +49,33 @@ test.describe('a language in search (S1-E18-02)', () => {
   });
 
   test('an open language has pages of its own, named by the others', async ({ request }) => {
-    setDanish('open', `names || '{"da": "Kærlighed"}'`);
+    setDanish('open');
     const english = await (await request.get('/discover')).text();
     expect(english).toMatch(/hreflang="da" href="http:\/\/[^"]+\/da\/discover"/);
     const genre = await (await request.get('/da/discover/g/romance')).text();
     expect(genre).toContain('<html lang="da">');
     expect(genre).toMatch(/<link rel="canonical" href="http:\/\/[^"]+\/da\/discover\/g\/romance">/);
-    expect(genre).toContain('Kærlighed');
+    expect(genre).toContain('Romantik');
     const sitemap = await (await request.get('/sitemaps/1.xml')).text();
     expect(sitemap).toContain('/da/discover</loc>');
     expect(sitemap).toContain('/da/help</loc>');
   });
 
-  test('a page without Danish words names the English address', async ({ request }) => {
+  test('a page with Danish words reads in Danish at its own address', async ({ request }) => {
     for (const path of ['/legal/terms', '/help/getting-started']) {
       const html = await (await request.get(`/da${path}`)).text();
-      expect(html).toContain('<html lang="en">');
-      expect(html).toMatch(new RegExp(`<link rel="canonical" href="http://[^"/]+${path}">`));
-      expect(html).not.toContain('hreflang');
+      expect(html).toContain('<html lang="da">');
+      expect(html).toMatch(new RegExp(`<link rel="canonical" href="http://[^"/]+/da${path}">`));
     }
+  });
+
+  test('a page without Danish words names the English address', async ({ request }) => {
+    setDanishHelpPage('draft');
+    const html = await (await request.get('/da/help/getting-started')).text();
+    expect(html).toContain('<html lang="en">');
+    expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"/]+\/help\/getting-started">/);
+    expect(html).not.toContain('hreflang');
+    setDanishHelpPage('published');
   });
 
   test('the address stays when the app starts', async ({ browser }) => {

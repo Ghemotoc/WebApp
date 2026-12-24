@@ -1,0 +1,28 @@
+{
+  "titleExtras": {
+    "help_home": "Konto, skrivning, læsning og tryghed",
+    "help_page": "Hjælp til skribenter og læsere",
+    "guides_home": "Handling, karakterer og fortællestemme",
+    "guide_area": "Skriveguider",
+    "guide": "Skriveguider",
+    "guide_author": "Forfatter til skriveguider",
+    "discover": "Gratis fortællinger, digte og klassikere på nettet",
+    "forums": "Skrivefællesskab og forum på nettet",
+    "category": "Læs gratis på nettet",
+    "tag": "Fortællinger og digte, du kan læse gratis på nettet",
+    "legal": "Regler, rettigheder og privatliv",
+    "contact": "Spørgsmål om konto og data",
+    "profile": "Fortællinger, digte og læselister",
+    "classics": "Gratis bøger, der er fri af ophavsret, i fuld længde",
+    "genre": "Læs gratis på nettet",
+    "mood": "Læs gratis på nettet",
+    "saved": "Læs gratis på nettet",
+    "spaces": "Bogklubber og skrivegrupper"
+  },
+  "titleExtrasShort": {
+    "category": "Gratis på nettet",
+    "genre": "Gratis på nettet",
+    "mood": "Gratis på nettet",
+    "saved": "Gratis på nettet"
+  }
+}

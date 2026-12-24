@@ -1,0 +1,162 @@
+{
+  "label": "Opskrift",
+  "facts": {
+    "serves": "Personer",
+    "prep": "Forberedelse",
+    "cook": "Tilberedning",
+    "rest": "Hvile",
+    "total": "I alt"
+  },
+  "time": {
+    "days": "{{count}} d.",
+    "hours": "{{count}} t.",
+    "minutes": "{{count}} min."
+  },
+  "servings": {
+    "label": "Portioner",
+    "fewer": "Færre portioner",
+    "more": "Flere portioner",
+    "recipeServes": "Opskriften er til {{count}}",
+    "reset": "Nulstil",
+    "now": "{{count}} portioner"
+  },
+  "ingredients": {
+    "heading": "Ingredienser",
+    "gotIt": "Har det: {{item}}",
+    "ticksLine": "Krydserne bliver på denne enhed.",
+    "clearTicks": "Fjern krydserne"
+  },
+  "steps": {
+    "heading": "Fremgangsmåde"
+  },
+  "timer": {
+    "start": "Start {{time}}",
+    "pause": "Sæt på pause, {{time}} tilbage",
+    "resume": "Fortsæt, {{time}} tilbage",
+    "done": "{{time}} er gået",
+    "finished": "Trin {{number}}: {{time}} er gået."
+  },
+  "cook": {
+    "open": "Åbn køkkenvisning",
+    "exit": "Luk køkkenvisning",
+    "stepOf": "Trin {{number}} af {{count}}",
+    "previous": "Forrige",
+    "next": "Næste trin",
+    "keys": "Piletasterne skifter mellem trinene.",
+    "screenOn": "Skærmen bliver tændt.",
+    "otherTimer": "Trin {{number}}: {{timer}}"
+  },
+  "print": {
+    "button": "Udskriv",
+    "place": "{{book}} · Opskrift {{number}}",
+    "quote": "»{{text}}«"
+  },
+  "tips": "Tips",
+  "storyBehind": "Historien bag",
+  "contains": "Indeholder:",
+  "safety": {
+    "title": "Laver du mad til andre?",
+    "line": "Tjek allergener og tilberedningstider for dem, der skal spise med. {{productName}} afprøver ikke opskrifter.",
+    "short": "Tjek allergener og tilberedningstider for dem, der skal spise med."
+  },
+  "howTo": {
+    "label": "Sådan gør du",
+    "facts": {
+      "difficulty": "Sværhedsgrad",
+      "time": "Tid",
+      "makes": "Giver"
+    },
+    "levels": {
+      "easy": "Let",
+      "some_practice": "Kræver lidt øvelse",
+      "advanced": "Svær"
+    },
+    "materials": "Materialer",
+    "tools": "Værktøj",
+    "safetyNotes": "Sikkerhed",
+    "steps": "Trin",
+    "stepDone": "Færdig: trin {{number}}",
+    "check": "Tjek: {{check}}"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "dl": "dl",
+    "l": "l",
+    "tsp": "tsk.",
+    "tbsp": "spsk.",
+    "cup": "kop",
+    "piece": "stk.",
+    "to_taste": "efter smag"
+  },
+  "allergens": {
+    "celery": "Selleri",
+    "gluten": "Gluten",
+    "crustaceans": "Krebsdyr",
+    "eggs": "Æg",
+    "fish": "Fisk",
+    "lupin": "Lupin",
+    "milk": "Mælk",
+    "molluscs": "Bløddyr",
+    "mustard": "Sennep",
+    "nuts": "Nødder",
+    "peanuts": "Jordnødder",
+    "sesame": "Sesam",
+    "soya": "Soja",
+    "sulphites": "Sulfitter"
+  },
+  "diets": {
+    "vegetarian": "Vegetarisk",
+    "vegan": "Vegansk",
+    "gluten_free": "Glutenfri"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Opskrifter",
+      "steps": "Trin"
+    },
+    "count": {
+      "recipes_one": "{{count}} opskrift",
+      "recipes_few": "{{count}} opskrifter",
+      "recipes_other": "{{count}} opskrifter",
+      "steps_one": "{{count}} vejledning",
+      "steps_few": "{{count}} vejledninger",
+      "steps_other": "{{count}} vejledninger"
+    },
+    "filters": {
+      "recipes": "Filtrér opskrifter",
+      "steps": "Filtrér vejledninger"
+    },
+    "under30": "Under 30 min.",
+    "number": "Nummer",
+    "titleColumn": {
+      "recipes": "Opskrift",
+      "steps": "Vejledning"
+    },
+    "total": "I alt",
+    "diet": "Kost",
+    "notGiven": "Ikke oplyst",
+    "noMatch": {
+      "recipes": "Ingen opskrift passer til filtrene.",
+      "steps": "Ingen vejledning passer til filteret."
+    },
+    "showMore_one": "Vis {{count}} til",
+    "showMore_few": "Vis {{count}} til",
+    "showMore_other": "Vis {{count}} til"
+  },
+  "book": {
+    "startCooking": "Gå i gang med at lave mad",
+    "print": "Udskriv bogen",
+    "preparing_one": "Gør {{count}} side klar",
+    "preparing_few": "Gør {{count}} sider klar",
+    "preparing_other": "Gør {{count}} sider klar",
+    "printFailed": "Bogen kunne ikke gøres klar til udskrivning. Prøv igen.",
+    "contents": "Indhold",
+    "pages_one": "{{count}} side",
+    "pages_few": "{{count}} sider",
+    "pages_other": "{{count}} sider",
+    "guidePlace": "{{book}} · Vejledning {{number}}",
+    "safety": "Sikkerhed: {{notes}}"
+  }
+}

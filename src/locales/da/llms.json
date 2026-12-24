@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Publicer fortællinger, digte og essays ét kapitel ad gangen, og find dem, der har lyst til at læse dem.",
+  "facts": {
+    "chapters": "Skribenter publicerer fortællinger, digte, essays og skuespil ét kapitel ad gangen. Læsere følger skribenter, synes godt om kapitler og kommenterer en enkelt linje.",
+    "classics": "{{count}} klassikere, der er fri af ophavsret, kan læses gratis i fuld længde, hver med kilde og licens på bogens side.",
+    "community": "Medlemmer taler om at skrive og læse i forummer og offentlige rum.",
+    "ratings": "Alle fortællinger har en aldersgrænse, og læserne ser aldrig en fortælling med en højere aldersgrænse end deres egen alder.",
+    "languages": "Brugerfladen findes på disse sprog: {{languages}}."
+  },
+  "sections": {
+    "pages": "Hovedsider",
+    "about": "Om platformen",
+    "guides": "Skriveguider",
+    "help": "Hjælp",
+    "questions": "Spørgsmål",
+    "aiUse": "Brug i AI-værktøjer"
+  },
+  "pages": {
+    "home": "Hjem",
+    "discover": "Opdag",
+    "discoverLine": "Fortællinger, digte og gratis klassikere efter kategori, genre og emneord.",
+    "forums": "Forummer",
+    "forumsLine": "Tråde om at skrive og læse, åbne for alle, der vil læse med.",
+    "guides": "Skriveguider",
+    "guidesLine": "Gratis guider om handling, karakterer og fortællestemme.",
+    "help": "Hjælpecenter",
+    "helpLine": "Svar om konto, skrivning, læsning og tryghed.",
+    "contact": "Kontakt",
+    "contactLine": "Spørgsmål om konto og data."
+  },
+  "aiUse": {
+    "open": "AI-assistenter og AI-søgning må læse og citere de sider, der er nævnt her, fortællingernes forsider (titel, skribent, bagsidetekst og emneord), voksne medlemmers profiler, Opdag, forummerne og de offentlige rum. Link til den side, du citerer.",
+    "chapters": "Teksten i medlemmernes fortællinger (kapitlerne) bliver aldrig givet til AI-værktøjer og må ikke bruges til at træne AI. Kun fortællingens forside er åben.",
+    "classics": "Klassikere, der er fri af ophavsret, er med alle kapitler åbne for søgemaskiner, AI-assistenter og AI-søgning. Robotter, der kun indsamler tekst for at træne AI, må læse det, som /robots.txt åbner for dem."
+  }
+}

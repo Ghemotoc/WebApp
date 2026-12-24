@@ -1,0 +1,46 @@
+{
+  "why": {
+    "button": "Hvorfor denne annonce?",
+    "ours": "Det er en af webstedets egne sider.",
+    "matchesParts": "Den passer til siden: {{parts}}.",
+    "matchesPage": "Den er valgt ud fra denne side.",
+    "category": "kategorien {{name}}",
+    "tag": "emneordet {{name}}",
+    "language": "sproget {{name}}",
+    "promise": "Annoncer bliver aldrig tilpasset nogen personligt: ikke efter alder, læsehistorik eller enhed.",
+    "sponsored": "{{name}} har betalt for annoncen, og vores team har kontrolleret, at den egner sig til alle læsere.",
+    "network": "Fra Googles annoncenetværk, indstillet til aldrig at tilpasse annoncer personligt og til at blokere kategorier som alkohol og pengespil."
+  },
+  "house": {
+    "from": "Fra {{productName}}",
+    "landing": {
+      "action": "Se nærmere"
+    },
+    "staff": {
+      "action": "Se nærmere"
+    },
+    "write": {
+      "title": "Alle fortællinger begynder med én linje. Skriv din.",
+      "action": "Begynd at skrive"
+    },
+    "classics": {
+      "title": "Rumænske klassikere og verdens klassikere, gratis at læse.",
+      "action": "Læs klassikerne"
+    },
+    "forums": {
+      "title": "Tal om bøger og om at skrive med andre læsere.",
+      "action": "Åbn forummerne"
+    }
+  },
+  "sponsor": {
+    "from": "Fra {{name}}",
+    "visit": "Besøg webstedet",
+    "newTab": "(åbner i en ny fane)",
+    "code": "Kode",
+    "copy": "Kopiér",
+    "copyLabel": "Kopiér koden {{code}}",
+    "copied": "Kopieret.",
+    "copyFailed": "Browseren blokerede kopieringen. Marker koden for at kopiere den.",
+    "by": "Sponsoreret af"
+  }
+}

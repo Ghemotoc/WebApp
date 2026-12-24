@@ -40,6 +40,14 @@ import { storyPage as norwegianStoryPage } from '../src/locales/nb/reading.json'
 import norwegianSearchPages from '../src/locales/nb/searchPages.json';
 import norwegianSeo from '../src/locales/nb/seo.json';
 import { categories as norwegianCategories } from '../src/locales/nb/writing.json';
+import { website as danishWebsite } from '../src/locales/da/common.json';
+import danishContact from '../src/locales/da/contact.json';
+import danishDiscovery from '../src/locales/da/discovery.json';
+import danishForums from '../src/locales/da/forums.json';
+import { storyPage as danishStoryPage } from '../src/locales/da/reading.json';
+import danishSearchPages from '../src/locales/da/searchPages.json';
+import danishSeo from '../src/locales/da/seo.json';
+import { categories as danishCategories } from '../src/locales/da/writing.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -93,6 +101,17 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     common: { website: norwegianWebsite },
     reading: { storyPage: norwegianStoryPage },
     writing: { categories: norwegianCategories },
+  },
+  // Danish (S1-E18-07).
+  da: {
+    discovery: danishDiscovery,
+    forums: danishForums,
+    contact: danishContact,
+    searchPages: danishSearchPages,
+    seo: danishSeo,
+    common: { website: danishWebsite },
+    reading: { storyPage: danishStoryPage },
+    writing: { categories: danishCategories },
   },
 };
 

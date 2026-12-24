@@ -1,0 +1,32 @@
+{
+  "eyebrow": "Udseende",
+  "heading": "Tema",
+  "intro": "Valget følger med dig på alle enheder.",
+  "themeLegend": "Tema",
+  "looks": {
+    "lilac": "Lilla dis",
+    "sorbet": "Ferskensorbet",
+    "seaglass": "Havglas",
+    "pistachio": "Pistacie og smør",
+    "candy": "Candyfloss",
+    "tmc": "Fløde og kirsebær"
+  },
+  "modeLegend": "Tilstand",
+  "modes": {
+    "light": "Lys",
+    "night": "Nat",
+    "device": "Følg enheden"
+  },
+  "lessMotionLabel": "Mindre bevægelse",
+  "lessMotionHint": "Stopper animationer. Siderne skifter med det samme.",
+  "lessMotionDeviceHint": "Enheden beder allerede om mindre bevægelse, så valget bliver ved med at være slået til.",
+  "highContrastLabel": "Høj kontrast",
+  "highContrastHint": "Helt hvide sider (sorte om natten) med mørkere tekst og kanter. Knapper og links beholder temaet.",
+  "highContrastDeviceHint": "Enheden beder allerede om mere kontrast, så valget bliver ved med at være slået til.",
+  "on": "Til",
+  "off": "Fra",
+  "nightNote": "Nattilstand beholder temaets farve på sort.",
+  "saving": "Gemmer …",
+  "saved": "Gemt på alle enheder, du logger ind på.",
+  "saveFailed": "Kun gemt på denne enhed. Prøv igen senere for at gemme det på kontoen."
+}

@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "readMore": "Læs mere.",
+    "writeMore": "Skriv mere.",
+    "talk": "Tal om det."
+  },
+  "paused": {
+    "heading": "Login er sat på pause",
+    "body_one": "For mange forkerte forsøg i træk. Prøv igen om {{count}} minut, eller lav en ny adgangskode nu.",
+    "body_few": "For mange forkerte forsøg i træk. Prøv igen om {{count}} minutter, eller lav en ny adgangskode nu.",
+    "body_other": "For mange forkerte forsøg i træk. Prøv igen om {{count}} minutter, eller lav en ny adgangskode nu."
+  },
+  "websiteOnly": "Denne konto virker kun på webstedet.",
+  "finish": {
+    "heading": "Næsten færdig",
+    "cancel": "Annuller"
+  },
+  "logInAfter": "Har du åbnet linket? Log ind her.",
+  "months": {
+    "january": "januar",
+    "february": "februar",
+    "march": "marts",
+    "april": "april",
+    "may": "maj",
+    "june": "juni",
+    "july": "juli",
+    "august": "august",
+    "september": "september",
+    "october": "oktober",
+    "november": "november",
+    "december": "december"
+  },
+  "company": {
+    "or": "eller",
+    "hasAccount": "Der findes allerede en konto med denne e-mailadresse. Log ind med adgangskoden eller med en kode på e-mail."
+  }
+}
