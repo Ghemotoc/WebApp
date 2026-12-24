@@ -1,50 +1,40 @@
 /*
- * Home's scrolling page: the title, then the sections of the state on screen (APPS-HUB-1).
+ * Home's content under its bar, for the state on screen (APPS-HUB-1; template and boards A01, A16
+ * and X06 of S1-E16-18a).
  * Who calls it: HomePage.
- * What it calls next: the card, rows and shelves in ui/home and ui/stories, and the shared
- * Loading and Could not load states in ui/state.
+ * What it calls next: the cards, rows and shelves in ui/home and ui/stories, inside the shared page
+ * parts of ui/components/ListPage.
  */
 package tech.ghemotoc.ui.home
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.IconButton
-import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.ListPageState
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.TwoColumnPage
+import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.inbox.InboxButton
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appHome__fromFollowed
-import tech.ghemotoc.ui.resources.appHome__joinLine
 import tech.ghemotoc.ui.resources.appHome__newChapters
 import tech.ghemotoc.ui.resources.common__website__completed
 import tech.ghemotoc.ui.resources.common__website__noTrendingYet
 import tech.ghemotoc.ui.resources.common__website__trending
 import tech.ghemotoc.ui.resources.search__page__heading
-import tech.ghemotoc.ui.signin.JoinOrLogIn
-import tech.ghemotoc.ui.state.CouldNotLoad
-import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
-import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.ShelfSection
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
@@ -56,40 +46,13 @@ import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The page for [state], always under its [title], so the title never jumps while content loads. */
-@Composable
-internal fun HomeList(state: ScreenState<HomeContent>, title: String, inboxCount: Int?, actions: HomeActions) {
-    val member = (state as? ScreenState.Ready)?.value as? HomeContent.Member
-    if (member?.continueReading != null && member.newChapters.isNotEmpty()) {
-        return MemberHome(member, member.continueReading, title, inboxCount, actions)
-    }
-    val failedTries = rememberFailedTries(state)
-    LazyColumn(Modifier.fillMaxSize()) {
-        item(key = "title") { HomeTitle(title, inboxCount, actions) }
-        when (state) {
-            ScreenState.Loading -> item(key = "loading") {
-                PageSection { LoadingPlaceholder(pageName = title) { HomeSkeleton() } }
-            }
-            is ScreenState.Problem -> item(key = "problem") {
-                PageSection { CouldNotLoad(state.problem, failedTries, onTryAgain = actions.tryAgain) }
-            }
-            // Home always has something to say, so the loader never sends Empty.
-            ScreenState.Empty -> item(key = "nothing") { NothingTrending() }
-            is ScreenState.Ready -> when (val content = state.value) {
-                is HomeContent.Member -> memberSections(content, actions)
-                is HomeContent.Visitor -> visitorSections(content, actions)
-            }
-        }
-        item(key = "foot") { PageFoot() }
-    }
-}
+/** How many rows stand in for the new chapters while they load: about a phone's height. */
+private const val WAITING_ROWS = 6
 
-/** The title, with Search on Android and, for a member, the Inbox above it (boards A01 and K09). */
+/** The bar: the title, with Search on Android and, for a member, the Inbox (boards A01 and K09). */
 @Composable
-private fun HomeTitle(title: String, inboxCount: Int?, actions: HomeActions) {
+internal fun HomeBar(title: String, inboxCount: Int?, actions: HomeActions) {
     val openSearch = actions.openSearch
     if (openSearch == null && inboxCount == null) return PageTitle(title)
     PageTitle(title) {
@@ -100,82 +63,73 @@ private fun HomeTitle(title: String, inboxCount: Int?, actions: HomeActions) {
     }
 }
 
-/** The card and the new chapters: one under the other, or side by side on a wide window. */
+/** The page for [state]. @param title for a screen reader's "Loading Home". */
 @Composable
-private fun MemberHome(
-    content: HomeContent.Member,
-    reading: ContinueReadingAnswer,
-    title: String,
-    inboxCount: Int?,
-    actions: HomeActions,
-) = TwoColumnPage(
-    head = {
-        item(key = "title") { HomeTitle(title, inboxCount, actions) }
-        item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
-    },
-    rest = { newChapters(content.newChapters, actions) },
-)
-
-/** A member's sections when one half is missing: the card or new chapters or, with none, trending stories. */
-private fun LazyListScope.memberSections(content: HomeContent.Member, actions: HomeActions) {
-    if (content.continueReading != null) {
-        item(key = "continue") {
-            PageSection { ContinueReadingCard(content.continueReading, actions.openChapter) }
+internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: HomeActions) =
+    ListPageState(state, title, actions.tryAgain, loading = { HomeSkeleton() }) { content ->
+        when (content) {
+            is HomeContent.Member -> MemberHome(content, actions)
+            is HomeContent.Visitor -> VisitorHome(content, actions)
         }
     }
-    if (content.newChapters.isEmpty()) {
-        content.trending?.let { trendingSection(it, actions) }
-    } else {
-        newChapters(content.newChapters, actions)
+
+/** The cards and the new chapters: one under the other, or side by side on a wide window. */
+@Composable
+private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
+    val hasCards = content.hasTips || content.continueReading != null
+    val shelves = content.shelves
+    when {
+        shelves != null -> PageList {
+            memberCards(content, actions)
+            homeShelves(shelves, actions)
+        }
+        hasCards -> TwoColumnPage(head = { memberCards(content, actions) }, rest = { newChapters(content.newChapters, actions) })
+        else -> PageList { newChapters(content.newChapters, actions) }
     }
+}
+
+/** The tips of the first two weeks, then the story to go on with. */
+private fun LazyListScope.memberCards(content: HomeContent.Member, actions: HomeActions) {
+    if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
+    val reading = content.continueReading ?: return
+    item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
 }
 
 /** The newest chapters of followed writers and stories. */
 private fun LazyListScope.newChapters(stories: List<StoryCardAnswer>, actions: HomeActions) {
-    item(key = "new-heading") { NewChaptersHeading() }
-    items(stories, key = { it.id }) { story ->
-        PageSection(top = GhemotocSpace.none) {
-            StoryRow(
-                story,
-                meta = metaLine(story.writer.shownName, partCount(story)),
-                onOpen = { actions.openStory(story.slug) },
-                end = timeAtEnd(story.lastChapterPublishedAt),
-            )
-        }
+    item(key = "new-heading") {
+        PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.appHome__newChapters)) }
+    }
+    pageRows(stories, key = { it.id }) { story ->
+        StoryRow(
+            story,
+            meta = metaLine(story.writer.shownName, partCount(story)),
+            onOpen = { actions.openStory(story.slug) },
+            end = timeAtEnd(story.lastChapterPublishedAt),
+        )
     }
 }
 
-/** A visitor's sections: trending, completed, and what joining adds. */
-private fun LazyListScope.visitorSections(content: HomeContent.Visitor, actions: HomeActions) {
-    trendingSection(content.trending, actions)
-    if (content.completed.stories.isNotEmpty()) {
-        item(key = "completed") {
-            HomeShelf(stringResource(Res.string.common__website__completed), content.completed, actions)
-        }
+/** A visitor's page: the passage and the two shelves. The ways in stand in the bar at the foot. */
+@Composable
+private fun VisitorHome(content: HomeContent.Visitor, actions: HomeActions) = PageList {
+    if (content.passage != null) {
+        item(key = "passage") { PageSection { PassageCard(content.passage, actions.openChapter) } }
     }
-    item(key = "join") {
-        PageSection(top = GhemotocSpace.huge) {
-            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-                Text(
-                    stringResource(Res.string.appHome__joinLine),
-                    style = GhemotocText.body,
-                    color = GhemotocTokens.colors.body,
-                )
-                JoinOrLogIn()
-            }
-        }
-    }
+    homeShelves(content.shelves, actions)
 }
 
-/** The Trending shelf, or one line saying there is nothing yet. */
-private fun LazyListScope.trendingSection(trending: StoryShelfContent, actions: HomeActions) {
+/** Trending, or one line on a quiet week, then the completed stories when there are any. */
+private fun LazyListScope.homeShelves(shelves: HomeShelves, actions: HomeActions) {
     item(key = "trending") {
-        if (trending.stories.isEmpty()) {
-            NothingTrending()
+        if (shelves.trending.stories.isEmpty()) {
+            PageSection(top = GhemotocSpace.section) { StartMessage(stringResource(Res.string.common__website__noTrendingYet)) }
         } else {
-            HomeShelf(stringResource(Res.string.common__website__trending), trending, actions)
+            HomeShelf(stringResource(Res.string.common__website__trending), shelves.trending, actions)
         }
     }
+    if (shelves.completed.stories.isEmpty()) return
+    item(key = "completed") { HomeShelf(stringResource(Res.string.common__website__completed), shelves.completed, actions) }
 }
 
 /** A shelf of Home. */
@@ -183,37 +137,19 @@ private fun LazyListScope.trendingSection(trending: StoryShelfContent, actions: 
 private fun HomeShelf(title: String, content: StoryShelfContent, actions: HomeActions) =
     ShelfSection(title, content, onOpenStory = { actions.openStory(it.slug) }, onOpenList = { actions.openList(it) })
 
-/** "New chapters", and whose they are. */
-@Composable
-private fun NewChaptersHeading() {
-    PageSection(top = GhemotocSpace.section) {
-        Column {
-            SectionTitle(stringResource(Res.string.appHome__newChapters))
-            Text(
-                stringResource(Res.string.appHome__fromFollowed),
-                style = GhemotocText.meta,
-                color = GhemotocTokens.colors.meta,
-            )
-        }
-    }
-}
-
-/** The Trending section on a quiet week. */
-@Composable
-private fun NothingTrending() {
-    PageSection(top = GhemotocSpace.section) {
-        StartMessage(stringResource(Res.string.common__website__noTrendingYet))
-    }
-}
-
-/** Grey blocks in the shape of the card and three rows (board X39). */
+/** Grey blocks in the shape of the card, the section's name and the rows (board X39). */
 @Composable
 internal fun ColumnScope.HomeSkeleton() {
     SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderCard), RoundedCornerShape(GhemotocRadii.card))
-    Row(Modifier.fillMaxWidth().padding(top = GhemotocSpace.section), horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        repeat(3) {
-            SkeletonBlock(Modifier.weight(1f).aspectRatio(2f / 3f), RoundedCornerShape(GhemotocRadii.cover))
+    SkeletonBlock(
+        Modifier.padding(top = GhemotocSpace.section, bottom = GhemotocSpace.small)
+            .fillMaxWidth(0.4f).height(GhemotocSize.placeholderSectionTitle),
+    )
+    repeat(WAITING_ROWS) { row ->
+        Column(Modifier.padding(vertical = GhemotocSpace.medium)) {
+            // Every other title is shorter, as real ones are.
+            SkeletonBlock(Modifier.fillMaxWidth(if (row % 2 == 0) 0.6f else 0.45f).height(GhemotocSize.placeholderLine))
+            SkeletonBlock(Modifier.padding(top = GhemotocSpace.small).fillMaxWidth(0.35f).height(GhemotocSize.placeholderMeta))
         }
     }
-    SkeletonBlock(Modifier.fillMaxWidth(0.6f).padding(top = GhemotocSpace.large).height(GhemotocSize.placeholderLine))
 }

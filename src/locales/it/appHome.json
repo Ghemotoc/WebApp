@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Dai un’occhiata in giro",
   "newChapters": "Nuovi capitoli",
-  "fromFollowed": "Da chi segui",
-  "poemPlace": "{{writer}} · poesia {{number}}",
-  "joinLine": "Leggere è gratis. Iscriviti per seguire chi scrive, scrivere e lasciare note.",
+  "hideTips": "Nascondi",
+  "genresInSearch": "Generi: in Cerca",
+  "commentsTip": "Attiva o disattiva i commenti nelle impostazioni della storia.",
+  "statsTip": "Guarda le letture di ogni capitolo nelle statistiche.",
   "ago": {
     "now": "proprio ora",
     "minutes_one": "{{count}} minuto fa",
@@ -38,12 +39,12 @@
     "days": "{{number}} g",
     "weeks": "{{number}} sett.",
     "months_one": "{{count}} mese",
+    "months_few": "{{count}} mesi",
     "months_many": "{{count}} di mesi",
     "months_other": "{{count}} mesi",
     "years_one": "{{count}} anno",
+    "years_few": "{{count}} anni",
     "years_many": "{{count}} di anni",
-    "years_other": "{{count}} anni",
-    "months_few": "{{count}} mesi",
-    "years_few": "{{count}} anni"
+    "years_other": "{{count}} anni"
   }
 }

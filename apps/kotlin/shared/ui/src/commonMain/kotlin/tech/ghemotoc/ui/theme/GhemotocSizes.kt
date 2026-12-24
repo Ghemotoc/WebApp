@@ -69,6 +69,10 @@ object GhemotocText {
     val titleProfile: TextStyle
         @Composable get() = GhemotocTypeScale.heading.toTextStyle()
 
+    /** A few lines quoted from a story or a poem. */
+    val passage: TextStyle
+        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Story, 18, 30, 400, 0.0, false), smallTablet = GhemotocTypeScale.reading, tablet = GhemotocTypeScale.reading).toTextStyle()
+
     /** One digit of the code from the email. */
     val codeDigit: TextStyle
         @Composable get() = GhemotocTypeScale.heading.toTextStyle()
@@ -461,7 +465,7 @@ object GhemotocSize {
 
     /** In place of the Continue reading card. */
     val placeholderCard: Dp
-        @Composable get() = 200.dp
+        @Composable get() = 64.dp
 }
 
 /** Lines, corners and the widths where a layout changes: the same in every window. */
@@ -486,9 +490,6 @@ object GhemotocFixed {
 
     /** From this width a page has two columns. */
     val twoColumnsFromWidth = 760.dp
-
-    /** From this width the Continue card has its cover at the side. */
-    val continueSideBySideFrom = 270.dp
 
     /** From this width day, month and year stand on one line. */
     val narrowestDateRow = 300.dp

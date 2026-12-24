@@ -1850,6 +1850,24 @@
         "comments_paused_until": null,
         "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
     },
+    "landing_passage {\"wanted_language\":\"en\"}": {
+        "passage": "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
+        "story_slug": "jane-eyre",
+        "story_title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "chapter_code": "smp00101",
+        "chapter_title": "Chapter 23",
+        "choices": []
+    },
+    "landing_passage {\"wanted_language\":\"ro\"}": {
+        "passage": "Somnoroase păsărele\nPe la cuiburi se adună,\nSe ascund în rămurele -\nNoapte bună!",
+        "story_slug": "poezii",
+        "story_title": "Somnoroase păsărele",
+        "author": "Mihai Eminescu",
+        "chapter_code": "smp00101",
+        "chapter_title": "",
+        "choices": []
+    },
     "legal_document_versions?id,language,published_at,version_label,legal_documents!inner(slug)": [
         {
             "id": "72a7feed-b011-4891-99fb-749ac13d18ae",

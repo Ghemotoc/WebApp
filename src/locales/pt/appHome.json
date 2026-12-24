@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Dê uma olhada",
   "newChapters": "Capítulos novos",
-  "fromFollowed": "De quem você segue",
-  "poemPlace": "{{writer}} · poema {{number}}",
-  "joinLine": "Ler é grátis. Crie uma conta para seguir escritores, escrever e deixar comentários.",
+  "hideTips": "Ocultar",
+  "genresInSearch": "Gêneros: em Buscar",
+  "commentsTip": "Ative ou desative os comentários nas configurações da história.",
+  "statsTip": "Veja as leituras de cada capítulo nas estatísticas.",
   "ago": {
     "now": "agora mesmo",
     "minutes_one": "há {{count}} minuto",
@@ -38,12 +39,12 @@
     "days": "{{number}} d",
     "weeks": "{{number}} sem.",
     "months_one": "{{count}} mês",
+    "months_few": "{{count}} meses",
     "months_many": "{{count}} de meses",
     "months_other": "{{count}} meses",
     "years_one": "{{count}} ano",
+    "years_few": "{{count}} anos",
     "years_many": "{{count}} de anos",
-    "years_other": "{{count}} anos",
-    "months_few": "{{count}} meses",
-    "years_few": "{{count}} anos"
+    "years_other": "{{count}} anos"
   }
 }

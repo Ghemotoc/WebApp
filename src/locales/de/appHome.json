@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Sieh dich um",
   "newChapters": "Neue Kapitel",
-  "fromFollowed": "Von Schreibenden, denen du folgst",
-  "poemPlace": "{{writer}} · Gedicht {{number}}",
-  "joinLine": "Lesen ist kostenlos. Werde Mitglied, um Schreibenden zu folgen, zu schreiben und zu kommentieren.",
+  "hideTips": "Ausblenden",
+  "genresInSearch": "Genres: unter Suchen",
+  "commentsTip": "Kommentare schaltest du in den Einstellungen der Geschichte ein oder aus.",
+  "statsTip": "In der Statistik siehst du, wie oft jedes Kapitel gelesen wurde.",
   "ago": {
     "now": "gerade eben",
     "minutes_one": "vor {{count}} Minute",
@@ -32,10 +33,10 @@
     "days": "{{number}} T.",
     "weeks": "{{number}} Wo.",
     "months_one": "{{count}} Mon.",
+    "months_few": "{{count}} Mon.",
     "months_other": "{{count}} Mon.",
     "years_one": "{{count}} J.",
-    "years_other": "{{count}} J.",
-    "months_few": "{{count}} Mon.",
-    "years_few": "{{count}} J."
+    "years_few": "{{count}} J.",
+    "years_other": "{{count}} J."
   }
 }

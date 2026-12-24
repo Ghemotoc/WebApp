@@ -1,4 +1,5 @@
 {
-  "editorOnWebsite": "Skrivverktyget finns på {{siteDomain}}. Logga in där med samma konto.",
+  "editorOnWebsite": "Skrivverktyget finns på {{siteDomain}}",
+  "sameAccount": "Logga in där med samma konto.",
   "openEditor": "Öppna skrivverktyget"
 }

@@ -3,10 +3,10 @@
 <resources>
     <string name="appHome__visitorTitle">Explorează</string>
     <string name="appHome__newChapters">Capitole noi</string>
-    <string name="appHome__fromFollowed">De la scriitorii urmăriți</string>
-    <!-- %1 = writer, %2 = number -->
-    <string name="appHome__poemPlace">%1$s · poezia %2$s</string>
-    <string name="appHome__joinLine">Cititul e gratuit. Înscrie-te ca să urmărești scriitori, să scrii și să lași note.</string>
+    <string name="appHome__hideTips">Ascunde</string>
+    <string name="appHome__genresInSearch">Genuri: în Căutare</string>
+    <string name="appHome__commentsTip">Pornește sau oprește comentariile din setările poveștii.</string>
+    <string name="appHome__statsTip">Vezi citirile fiecărui capitol în Statistici.</string>
     <string name="appHome__ago__now">chiar acum</string>
     <!-- %1 = count -->
     <plurals name="appHome__ago__minutes">
