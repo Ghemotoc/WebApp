@@ -4,8 +4,10 @@
  *
  * Nothing is translated until the moderator presses the button. Both translations come from the
  * original, which stays on the page, and the panel says that a machine made them. When the service
- * doesn't answer, it says so: the case can still be decided. The panel is hidden while the switch
+ * doesn't answer, it says so: the case can still be decided. The button is hidden while the switch
  * case_translation is off, and on a case about children's safety until that has its own switch.
+ * "I read this in Firefox" (S1-E18-22) shows while the setting reports_read_in_firefox is on, on every
+ * case: Firefox translates on the moderator's own computer, so no text leaves it.
  * Words are plain text, never HTML or Markdown. Staff screen: plain components.
  * Who shows it: CasePage, in "Reported content". What it needs: useCaseTranslation().
  */
@@ -69,26 +71,47 @@ function TranslatedItem({ text }: { text: TranslatedText }) {
 }
 
 /**
- * Renders the panel.
+ * "I read this in Firefox": the site can't see that Firefox translated a page, so the moderator says it.
+ * Once a machine translation is noted, a sentence takes the button's place.
  *
  * @param props.translation - the case's translation, from useCaseTranslation()
- * @returns the panel, or null when this case can't be translated
+ * @returns the hint with its button, or the sentence
  */
-export function CaseTranslationPanel({ translation }: { translation: CaseTranslation }) {
+function ReadInFirefox({ translation }: { translation: CaseTranslation }) {
   const { t } = useTranslation('moderation');
-  const { state, texts, failure, isTranslating } = translation;
-  if (translation.hasStateFailed) {
-    return <Notice tone="error">{t('translation.stateFailed')}</Notice>;
+  if (translation.state?.translatedAt != null) {
+    return <p className="m-0 text-ink">{t('translation.firefox.noted')}</p>;
   }
-  if (state?.isOffered !== true) return null;
   return (
-    <section
-      aria-labelledby="case-translation-heading"
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4"
-    >
-      <h2 id="case-translation-heading" className="m-0 type-subheading text-ink-heading">
-        {t('translation.heading')}
-      </h2>
+    <>
+      <p className="m-0 text-ink-muted">{t('translation.firefox.hint')}</p>
+      <div>
+        <Button
+          variant="secondary"
+          onClick={translation.markReadInFirefox}
+          disabled={translation.isMarkingFirefox}
+        >
+          {t('translation.firefox.mark')}
+        </Button>
+      </div>
+      {translation.hasMarkingFailed && (
+        <Notice tone="error">{t('translation.firefox.failed')}</Notice>
+      )}
+    </>
+  );
+}
+
+/**
+ * The Translate button, and the translations once they are there.
+ *
+ * @param props.translation - the case's translation, from useCaseTranslation()
+ * @returns the hint, the button and what the service answered
+ */
+function TranslateHere({ translation }: { translation: CaseTranslation }) {
+  const { t } = useTranslation('moderation');
+  const { texts, failure, isTranslating } = translation;
+  return (
+    <>
       <p className="m-0 text-ink-muted">{t('translation.hint')}</p>
       <div>
         <Button variant="secondary" onClick={translation.translate} disabled={isTranslating}>
@@ -109,6 +132,33 @@ export function CaseTranslationPanel({ translation }: { translation: CaseTransla
           </ul>
         </>
       )}
+    </>
+  );
+}
+
+/**
+ * Renders the panel.
+ *
+ * @param props.translation - the case's translation, from useCaseTranslation()
+ * @returns the panel, or null when neither the button nor Firefox is offered
+ */
+export function CaseTranslationPanel({ translation }: { translation: CaseTranslation }) {
+  const { t } = useTranslation('moderation');
+  const { state } = translation;
+  if (translation.hasStateFailed) {
+    return <Notice tone="error">{t('translation.stateFailed')}</Notice>;
+  }
+  if (state === null || !(state.isOffered || state.isFirefoxOffered)) return null;
+  return (
+    <section
+      aria-labelledby="case-translation-heading"
+      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4"
+    >
+      <h2 id="case-translation-heading" className="m-0 type-subheading text-ink-heading">
+        {t('translation.heading')}
+      </h2>
+      {state.isOffered && <TranslateHere translation={translation} />}
+      {state.isFirefoxOffered && <ReadInFirefox translation={translation} />}
     </section>
   );
 }

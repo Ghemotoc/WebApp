@@ -853,6 +853,12 @@
       "not_allowed": "This case can’t be translated.",
       "unavailable": "The translation service didn’t answer. Try again later, or decide without it."
     },
+    "firefox": {
+      "hint": "Firefox can translate this page on this computer, and no text leaves it. If you use it to read this case, press the button. A ban then needs a second yes, and the person is told that a machine translated the text.",
+      "mark": "I read this in Firefox",
+      "noted": "This case was read with a machine translation.",
+      "failed": "Couldn’t save that. Load the page again and press the button before you decide."
+    },
     "hold": {
       "before": "A machine translated this case, so “Ban” needs a second yes. The first yes suspends the account and tells the person why.",
       "suspended": "Somebody chose “Ban” on this case. The account is suspended, and the person knows why.",

@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Jeter un œil",
   "newChapters": "Nouveaux chapitres",
-  "fromFollowed": "Des auteurs suivis",
-  "poemPlace": "{{writer}} · poème {{number}}",
-  "joinLine": "La lecture est gratuite. Inscris-toi pour suivre des auteurs, écrire et laisser des commentaires.",
+  "hideTips": "Masquer",
+  "genresInSearch": "Genres : dans Rechercher",
+  "commentsTip": "Active ou désactive les commentaires dans les paramètres de l’histoire.",
+  "statsTip": "Vois les lectures de chaque chapitre dans les statistiques.",
   "ago": {
     "now": "à l’instant",
     "minutes_one": "il y a {{count}} minute",
@@ -38,12 +39,12 @@
     "days": "{{number}} j",
     "weeks": "{{number}} sem.",
     "months_one": "{{count}} mois",
+    "months_few": "{{count}} mois",
     "months_many": "{{count}} de mois",
     "months_other": "{{count}} mois",
     "years_one": "{{count}} an",
+    "years_few": "{{count}} ans",
     "years_many": "{{count}} d’ans",
-    "years_other": "{{count}} ans",
-    "months_few": "{{count}} mois",
-    "years_few": "{{count}} ans"
+    "years_other": "{{count}} ans"
   }
 }

@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Look around",
   "newChapters": "New chapters",
-  "fromFollowed": "From followed writers",
-  "poemPlace": "{{writer}} · poem {{number}}",
-  "joinLine": "Reading is free. Join to follow writers, write and leave notes.",
+  "hideTips": "Hide",
+  "genresInSearch": "Genres: in Search",
+  "commentsTip": "Turn comments on or off in story settings.",
+  "statsTip": "See reads for each chapter in Story stats.",
   "ago": {
     "now": "just now",
     "minutes_one": "{{count}} minute ago",

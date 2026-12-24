@@ -11,18 +11,21 @@ import type { ForumAccent } from '../api/forumIndex';
 /** The colours a category can have, in the order the drop-down lists them. */
 export const forumAccents: readonly ForumAccent[] = ['plum', 'sky', 'blush', 'sage', 'gold'];
 
-/** The interface languages every forum is named in, Romanian first (the first market). */
-export const forumLanguages: readonly string[] = ['ro', 'en'];
-
 /**
- * The languages a forum's form shows: the interface languages and any other it has a name in.
+ * The languages a forum's form shows: every open interface language and any other it has a name in.
+ * The database refuses a forum without a name in each open language (forum_name_problems()), so a new
+ * forum's form must ask for all of them (S1-E18-22).
  *
  * @param forum - the forum, or null for a new one
+ * @param openLanguages - the interface languages open now (useOpenInterfaceLanguages())
  * @returns language codes, Romanian first
  */
-export function formLanguages(forum: StaffForum | null): string[] {
+export function formLanguages(
+  forum: StaffForum | null,
+  openLanguages: readonly string[],
+): string[] {
   const codes = new Set([
-    ...forumLanguages,
+    ...openLanguages,
     ...Object.keys(forum?.names ?? {}),
     ...(forum?.missingLanguages ?? []),
   ]);
@@ -35,12 +38,17 @@ export function formLanguages(forum: StaffForum | null): string[] {
  *
  * @param forum - the forum being changed, or null to add one
  * @param parentId - for a new one, where it goes (null for a category)
+ * @param openLanguages - the interface languages open now; each gets a name field
  * @returns the form's values
  */
-export function startingValues(forum: StaffForum | null, parentId: string | null): ForumChanges {
+export function startingValues(
+  forum: StaffForum | null,
+  parentId: string | null,
+  openLanguages: readonly string[],
+): ForumChanges {
   const emptyName: ForumName = { name: '', description: '', postingHint: '' };
   const names = Object.fromEntries(
-    formLanguages(forum).map((code) => [code, forum?.names[code] ?? emptyName]),
+    formLanguages(forum, openLanguages).map((code) => [code, forum?.names[code] ?? emptyName]),
   );
   if (forum === null) {
     return {

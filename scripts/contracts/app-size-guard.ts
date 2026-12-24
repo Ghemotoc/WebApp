@@ -36,8 +36,6 @@ const sharedScreens = 'apps/kotlin/shared/ui/src/commonMain/kotlin/tech/ghemotoc
 export const allowedPaths = [
   // The sizes, corners and type styles themselves.
   `${sharedScreens}/theme/`,
-  // The writing screens change in S1-E16-13; they move to the names once that is in main.
-  `${sharedScreens}/write/`,
 ];
 
 /**

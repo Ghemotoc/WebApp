@@ -4,6 +4,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - while the switch case_translation is off, a case page has no Translate button;
+ * - with the setting reports_read_in_firefox on (S1-E18-22), a moderator says that they read the case in
+ *   Firefox, and the case then says that a ban needs a second yes;
  * - with the switch on, a moderator presses it and reads the original, the English and the Romanian
  *   text, with the line that a machine made them, and the case then says that a ban needs a second yes;
  * - the translated case passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
@@ -23,6 +25,13 @@ const reporterNote = 'Texten under profilen är reklam för en uppsatstjänst.';
 /** Turns the switch on or off. */
 function setTranslation(isOn: boolean): void {
   runSql(`update public.feature_flags set is_enabled = ${isOn} where key = 'case_translation';`);
+}
+
+/** Turns the setting that staff read reports in Firefox on or off (S1-E18-22). */
+function setFirefoxReading(isOn: boolean): void {
+  runSql(
+    `update public.feature_flags set is_enabled = ${isOn} where key = 'reports_read_in_firefox';`,
+  );
 }
 
 /** Signs the moderator in, with the account in the language of the test. */
@@ -54,6 +63,7 @@ test.describe('translation of a case (S1-E18-04)', () => {
 
   test.afterAll(() => {
     setTranslation(false);
+    setFirefoxReading(false);
     runSql(`
       delete from public.case_actions where case_id in (select id from public.cases where reference = '${reference}');
       delete from public.reports where reference = '${reference}';
@@ -67,6 +77,23 @@ test.describe('translation of a case (S1-E18-04)', () => {
     await page.goto(caseAddress);
     await expect(page.getByText(reporterNote).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Translate' })).toHaveCount(0);
+  });
+
+  test('a moderator says that they read the case in Firefox', async ({ page }) => {
+    setFirefoxReading(true);
+    await signInModerator(page, 'en');
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto(caseAddress);
+    await page.getByRole('button', { name: 'I read this in Firefox' }).click();
+    await expect(page.getByRole('button', { name: 'I read this in Firefox' })).toHaveCount(0);
+    // The case page now says that a ban waits for a second yes, as after a translation.
+    await expect(page.getByText('“Ban” needs a second yes').first()).toBeAttached();
+    expect(
+      runSql(`select translated_at is not null from public.cases where reference = '${reference}'`),
+    ).toBe('t');
+    // The next test starts from a case that nobody has read yet.
+    runSql(`update public.cases set translated_at = null where reference = '${reference}'`);
+    setFirefoxReading(false);
   });
 
   test('with the switch on, the original stands beside both translations', async ({ page }) => {

@@ -18,15 +18,12 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__onDevice__computer
 import tech.ghemotoc.ui.resources.appLibrary__onDevice__phone
 import tech.ghemotoc.ui.resources.appLibrary__onDevice__tablet
-import tech.ghemotoc.ui.resources.appLibrary__poemNumber
 import tech.ghemotoc.ui.resources.appLibrary__readLately
 import tech.ghemotoc.ui.resources.appLibrary__readLatelyNote
-import tech.ghemotoc.ui.resources.library__lists__page__chapterNumberOnly
 import tech.ghemotoc.ui.resources.library__shelves__empty__reading
 import tech.ghemotoc.ui.signin.PageText
-import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryRow
-import tech.ghemotoc.ui.stories.chapterNameInSentence
+import tech.ghemotoc.ui.stories.chapterWords
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -70,15 +67,6 @@ private fun stoppedLine(recent: RecentStoryAnswer): String {
     val place = recent.place
     val device = deviceWords(place.deviceKind)?.let { stringResource(it) }
     return metaLine(chapterWords(recent.story, place.kind, place.kindNumber), device)
-}
-
-/** "Chapter 14", "Poem 3" or "Prologue". */
-@Composable
-internal fun chapterWords(story: StoryCardAnswer, kind: String, number: Int?): String = when {
-    // The names are written for the middle of a sentence; here they begin a line.
-    number == null -> stringResource(chapterNameInSentence(kind)).replaceFirstChar { it.uppercase() }
-    story.isPoetry -> stringResource(Res.string.appLibrary__poemNumber, number)
-    else -> stringResource(Res.string.library__lists__page__chapterNumberOnly, number)
 }
 
 /** The kind of device a story was last read on; null for one this version doesn't know. */

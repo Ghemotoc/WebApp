@@ -9,11 +9,6 @@
  */
 package tech.ghemotoc.ui.home
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -25,7 +20,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.StatusBarStrip
+import tech.ghemotoc.ui.components.BottomBar
+import tech.ghemotoc.ui.components.ListPage
+import tech.ghemotoc.ui.components.PullToRefresh
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.inbox.InboxCountViewModel
 import tech.ghemotoc.ui.inbox.KeepInboxCounted
@@ -36,8 +33,8 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__visitorTitle
 import tech.ghemotoc.ui.resources.common__nav__home
 import tech.ghemotoc.ui.signin.CheckSavedSession
+import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.StoryListRequest
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What a tap on Home can do. @property openSearch null where Search has its own tab. */
 class HomeActions(
@@ -46,6 +43,7 @@ class HomeActions(
     val openInbox: () -> Unit,
     val openSearch: (() -> Unit)?,
     val openList: (StoryListRequest) -> Unit,
+    val tips: HomeTipActions,
     val tryAgain: () -> Unit,
 )
 
@@ -64,7 +62,8 @@ fun HomeScreen(modifier: Modifier = Modifier) {
     val browser = LocalUriHandler.current
     val language = interfaceLanguageFor(Locale.current.language)
     // One view model per language: another language has other stories.
-    val loader = viewModel(key = "home-$language") { HomeViewModel(backend, language) }.loader
+    val model = viewModel(key = "home-$language") { HomeViewModel(backend, language) }
+    val loader = model.loader
     val state by loader.state.collectAsStateWithLifecycle()
     val isRefreshing by loader.isRefreshing.collectAsStateWithLifecycle()
 
@@ -88,6 +87,13 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         // The iPhone's Search tab is always in sight; Android has the button.
         openSearch = if (LocalHasSearchTab.current) null else ({ navigator.open(AppRoute.Search) }),
         openList = { navigator.open(AppRoute.StoryList(it.kind, it.key, it.language)) },
+        tips = HomeTipActions(
+            openGenres = { navigator.open(AppRoute.Browse) },
+            // Writing is on the website until the app has its own pages.
+            openStorySettings = { browser.openUri("${GhemotocBrand.siteUrl}/write") },
+            openStats = { browser.openUri("${GhemotocBrand.siteUrl}/write/stats") },
+            hide = model::hideTips,
+        ),
         tryAgain = loader::tryAgain,
     )
     HomePage(state, isRefreshing, inboxCount, onRefresh = loader::refresh, actions, modifier)
@@ -98,7 +104,6 @@ fun HomeScreen(modifier: Modifier = Modifier) {
  *
  * @param inboxCount new things in the Inbox, or null for a visitor, who has none.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomePage(
     state: ScreenState<HomeContent>,
@@ -110,10 +115,10 @@ fun HomePage(
 ) {
     val isVisitor = state is ScreenState.Ready && state.value is HomeContent.Visitor
     val title = stringResource(if (isVisitor) Res.string.appHome__visitorTitle else Res.string.common__nav__home)
-    Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
-        StatusBarStrip()
-        PullToRefreshBox(isRefreshing, onRefresh, Modifier.fillMaxSize()) {
-            HomeList(state, title, inboxCount, actions)
-        }
-    }
+    ListPage(
+        modifier,
+        bar = { HomeBar(title, inboxCount, actions) },
+        pull = PullToRefresh(isRefreshing, onRefresh),
+        foot = if (isVisitor) ({ BottomBar { JoinOrLogIn() } }) else null,
+    ) { HomeList(state, title, actions) }
 }

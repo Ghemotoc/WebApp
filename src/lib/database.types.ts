@@ -1506,6 +1506,7 @@ export type Database = {
           end_ban_hold: undefined | null;
           is_child_safety_case: boolean | null;
           may_confirm_ban: boolean | null;
+          may_read_case_in_firefox: boolean | null;
           may_translate_case: boolean | null;
           order_timeline_json: Json | null;
           require_story_restrictable_by_case: undefined | null;
@@ -1522,6 +1523,7 @@ export type Database = {
           | 'end_ban_hold'
           | 'is_child_safety_case'
           | 'may_confirm_ban'
+          | 'may_read_case_in_firefox'
           | 'may_translate_case'
           | 'order_timeline_json'
           | 'require_story_restrictable_by_case'
@@ -14492,6 +14494,7 @@ export type Database = {
       };
       admin_march_numbers: { Args: { days?: number }; Returns: Json };
       admin_mark_appeal_reviewed: { Args: { target_appeal_id: string }; Returns: boolean };
+      admin_mark_case_read_in_firefox: { Args: { target_case_id: string }; Returns: string };
       admin_mark_case_translated: { Args: { target_case_id: string }; Returns: string };
       admin_mark_contest_prize_sent: {
         Args: { parent_consent_on_file: boolean; target_entry_id: string };
@@ -19496,6 +19499,15 @@ export type Database = {
       };
       may_feature_writer: { Args: { person_id: string }; Returns: boolean };
       may_keep_writing: { Args: { other_id: string; writer_id: string }; Returns: boolean };
+      may_read_case_in_firefox: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       may_review_pictures: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_see_case: { Args: { case_is_safeguarding: boolean }; Returns: boolean };
       may_see_march_numbers: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -21472,6 +21484,7 @@ export type Database = {
           picture_kind: Database['public']['Enums']['picture_kind'];
         }[];
       };
+      reports_can_be_translated: { Args: Record<PropertyKey, never>; Returns: boolean };
       request_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
       request_data_export: { Args: Record<PropertyKey, never>; Returns: Json };
       request_manual_age_check: { Args: Record<PropertyKey, never>; Returns: Json };

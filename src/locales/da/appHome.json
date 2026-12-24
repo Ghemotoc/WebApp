@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Se dig omkring",
   "newChapters": "Nye kapitler",
-  "fromFollowed": "Fra skribenter, du følger",
-  "poemPlace": "{{writer}} · digt {{number}}",
-  "joinLine": "Det er gratis at læse. Bliv medlem for at følge skribenter, skrive og kommentere.",
+  "hideTips": "Skjul",
+  "genresInSearch": "Genrer: i Søg",
+  "commentsTip": "Slå kommentarer til eller fra i fortællingens indstillinger.",
+  "statsTip": "Se læsninger for hvert kapitel i statistikken.",
   "ago": {
     "now": "lige nu",
     "minutes_one": "for {{count}} minut siden",
@@ -32,10 +33,10 @@
     "days": "{{number}} d",
     "weeks": "{{number}} u",
     "months_one": "{{count}} md",
+    "months_few": "{{count}} md",
     "months_other": "{{count}} md",
     "years_one": "{{count}} år",
-    "years_other": "{{count}} år",
-    "months_few": "{{count}} md",
-    "years_few": "{{count}} år"
+    "years_few": "{{count}} år",
+    "years_other": "{{count}} år"
   }
 }
