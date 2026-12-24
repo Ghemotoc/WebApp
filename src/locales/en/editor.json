@@ -418,7 +418,7 @@
     "cast": {
       "heading": "Cast",
       "add": "Add to the cast",
-      "intro": "Readers see the cast on the story page.",
+      "intro": "Readers see the cast at the start of the chapter.",
       "empty": "No characters yet. Add them here, or type a name and a colon.",
       "newHeading": "New character",
       "changeHeading": "Change {{name}}",

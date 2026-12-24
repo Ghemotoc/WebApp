@@ -8,7 +8,7 @@
  *   bookshelf" fills the places.
  * - Rename: opens the name field with Save under the row; the database's refusal (a name already
  *   used, HTML, too long) is said under the field.
- * - Who sees it: a drop-down in the shared style, "Only you" or "Anyone with the link"; it saves
+ * - Who sees it: a drop-down in the shared style, "Only you" or "Public"; it saves
  *   at once. Only members of 18 and over have the choice: under 18 a bookshelf is private
  *   (SHELF-18, 22 Dec 2026), and the database refuses the rest.
  * - Delete bookshelf asks once more (TwoStepDelete), then returns to the Library.
@@ -87,7 +87,7 @@ function RenameForm({ list }: { list: ReadingListDetails }) {
   );
 }
 
-/** "Who sees it": Only you, or Anyone with the link, with what a public bookshelf shows. */
+/** "Who sees it": Only you, or Public, with what a public bookshelf shows. */
 function AudienceChoice({ list }: { list: ReadingListDetails }) {
   const { t } = useLibraryTranslation();
   const { changeList } = useReadingListActions();
