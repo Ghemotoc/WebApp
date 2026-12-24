@@ -9,7 +9,8 @@
  * (Robert, 23 Dec 2026, 07:38 UTC). One line is new: a machine may translate reported text for the
  * moderators, only so that a person can decide on the report (S1-E18-04, DSA art. 14(1) and 16(6);
  * GDPR art. 13(1)(e)). LEGAL decided on 24 Dec 2026 that no change here is an important one
- * (is_material = false), so nobody accepts anything again. Words by the LEGAL thread.
+ * (is_material = false), so nobody accepts anything again. The Help page "Writers' rights" says the
+ * same exception, so Help and the Terms agree. Words by the LEGAL thread.
  *
  * Ships only with or after the stories that do what the pages say: S1-E13-10, S1-E13-11,
  * S1-E13-12 and S1-E2-32. The flag banned_account_rights goes on in the same release.
@@ -2774,3 +2775,66 @@ Astăzi, {{productName}} nu este administrat de o companie. Dacă o companie îl
 $legal_text$,
   false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'contact';
+
+/* ---------- Help, "Writers' rights" ---------- */
+
+/**
+ * pg_temp.correct_live_text: publishes, from today, one new version of a live website entry with
+ * several exact passages of one text field replaced. A temporary function.
+ * Inputs: the content kind ('help_page'), the entry key, the language, the field
+ * ('body') and the passages, as pairs of the words now live and the new words.
+ * It does nothing when the entry isn't live, when staff wrote the live version, or when none of
+ * the old words are there. A passage that is no longer there is skipped.
+ * Errors: none of its own; the cms_versions checks refuse content that breaks an entry's limits.
+ */
+create function pg_temp.correct_live_text(wanted_kind text, wanted_key text, wanted_language text,
+  field_name text, passages text[])
+returns void
+language plpgsql
+as $$
+declare
+  live_version public.cms_versions;
+  corrected_text text;
+  place integer;
+begin
+  -- Step 1: the live version, only when it is a seeded one nobody on staff has edited.
+  select live.* into live_version
+  from public.cms_live_versions(wanted_kind) as live
+  where live.entry_key = wanted_key
+    and live.language_code = wanted_language
+    and live.market_code is null
+    and live.user_id is null;
+  if live_version.id is null then
+    return;
+  end if;
+  -- Step 2: replace each passage in turn (column 1 holds the old words, column 2 the new ones).
+  corrected_text := live_version.content ->> field_name;
+  for place in 1 .. array_length(passages, 1) loop
+    -- Some new words keep the old ones and add to them, so a passage already corrected is skipped.
+    if position(passages[place][2] in corrected_text) = 0 then
+      corrected_text := replace(corrected_text, passages[place][1], passages[place][2]);
+    end if;
+  end loop;
+  -- Step 3: nothing to publish when no old words were found (a second run).
+  if corrected_text = live_version.content ->> field_name then
+    return;
+  end if;
+  -- Step 4: one published version from today; every other field is copied from the live one.
+  insert into public.cms_versions
+    (content_kind, entry_key, market_code, language_code, content, status, show_from, published_at)
+  values (live_version.content_kind, live_version.entry_key, live_version.market_code,
+    live_version.language_code,
+    jsonb_set(live_version.content, array[field_name], to_jsonb(corrected_text)),
+    'published', public.romania_today(), clock_timestamp());
+end;
+$$;
+
+select pg_temp.correct_live_text('help_page', 'writers-rights', 'en', 'body', array[
+  [$w$use it in our advertising outside the app or give it to anyone else. We don't use it$w$,
+   $w$use it in our advertising outside the app or give it to anyone else. One exception: if a story is reported and our moderators can't read its language, a machine may translate it for them, only to decide on the report. We don't use it$w$]
+]);
+
+select pg_temp.correct_live_text('help_page', 'writers-rights', 'ro', 'body', array[
+  [$w$folosi în reclamele noastre în afara aplicației și nici da altcuiva. Nu o folosim$w$,
+   $w$folosi în reclamele noastre în afara aplicației și nici da altcuiva. O singură excepție: dacă o poveste este raportată și moderatorii noștri nu îi cunosc limba, textul poate fi tradus automat pentru ei, doar ca să poată decide asupra raportării. Nu o folosim$w$]
+]);
