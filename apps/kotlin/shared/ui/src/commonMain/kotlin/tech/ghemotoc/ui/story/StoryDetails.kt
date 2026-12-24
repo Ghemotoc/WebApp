@@ -28,22 +28,38 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.core.api.StoryPromptAnswer
 import tech.ghemotoc.ui.components.ChipRow
 import tech.ghemotoc.ui.components.LinkChip
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.prompts.WEEKLY_PROMPT
+import tech.ghemotoc.ui.prompts.promptTag
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__details
+import tech.ghemotoc.ui.resources.reading__storyPage__campaignPrompt
 import tech.ghemotoc.ui.resources.reading__storyPage__contentNoteHeading
+import tech.ghemotoc.ui.resources.reading__storyPage__promptTagLabel
+import tech.ghemotoc.ui.resources.reading__storyPage__weeklyPrompt
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The window. @param onOpenTag opens the stories with that tag. */
+/**
+ * The window.
+ *
+ * @param onOpenTag opens the stories with that tag.
+ * @param onOpenPrompt opens the page of prompts on the one this story was started from.
+ */
 @Composable
-internal fun StoryDetails(story: StoryPageAnswer, onOpenTag: (String) -> Unit, onClose: () -> Unit) {
+internal fun StoryDetails(
+    story: StoryPageAnswer,
+    onOpenTag: (String) -> Unit,
+    onOpenPrompt: (String) -> Unit,
+    onClose: () -> Unit,
+) {
     WindowPage(stringResource(Res.string.appStory__details), onClose) {
         if (story.blurb.isNotBlank()) WriterWords(story.blurb, story.languageCode)
         val note = story.labels.contentNote.trim()
@@ -54,8 +70,22 @@ internal fun StoryDetails(story: StoryPageAnswer, onOpenTag: (String) -> Unit, o
             }
         }
         FactRows(storyFacts(story))
-        if (story.tags.isNotEmpty()) ChipRow { story.tags.forEach { tag -> LinkChip(tag) { onOpenTag(tag) } } }
+        val prompt = story.writingPrompt
+        if (prompt == null && story.tags.isEmpty()) return@WindowPage
+        ChipRow {
+            if (prompt != null) PromptChip(prompt) { onOpenPrompt(prompt.promptId) }
+            story.tags.forEach { tag -> LinkChip(tag, { onOpenTag(tag) }) }
+        }
     }
+}
+
+/** The tag of the writing prompt the story was started from: its short name, or what it is (S1-E16-31). */
+@Composable
+private fun PromptChip(prompt: StoryPromptAnswer, onOpen: () -> Unit) {
+    val isWeekly = prompt.promptKind == WEEKLY_PROMPT
+    val kind = if (isWeekly) Res.string.reading__storyPage__weeklyPrompt else Res.string.reading__storyPage__campaignPrompt
+    val name = promptTag(prompt.names, interfaceLanguage()) ?: stringResource(kind)
+    LinkChip(name, onOpen, spokenName = stringResource(Res.string.reading__storyPage__promptTagLabel, name))
 }
 
 /** A paragraph in the writer's words. */

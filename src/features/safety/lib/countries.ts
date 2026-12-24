@@ -11,6 +11,8 @@
  * content/safety-contacts.json, then the eleven that came with the other languages (S1-E10-38).
  * A migration that adds a country's contacts adds the country here in the same pull request:
  * e2e/safety-contacts.spec.ts compares this list with the table and fails when one is missing.
+ * The apps keep the same list in SafetyCountries.kt (S1-E16-30); scripts/contracts/safety-countries.test.ts
+ * fails when the two differ.
  */
 export const coveredCountries = [
   ...['RO', 'GB', 'IE', 'US', 'CA', 'AU', 'NZ', 'SG', 'ZA', 'IN'],

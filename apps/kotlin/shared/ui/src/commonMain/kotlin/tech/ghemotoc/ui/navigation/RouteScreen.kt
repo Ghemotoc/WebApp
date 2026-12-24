@@ -39,6 +39,7 @@ import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
 import tech.ghemotoc.ui.library.ShelfScreen
 import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
+import tech.ghemotoc.ui.prompts.PromptsScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.search.SearchScreen
 import tech.ghemotoc.ui.series.SeriesScreen
@@ -116,6 +117,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.ClassStories -> ClassStoriesScreen(route.slug, modifier)
         AppRoute.Certificates -> CertificatesScreen(modifier)
         is AppRoute.Certificate -> CertificateScreen(route.id, modifier)
+        is AppRoute.Prompts -> PromptsScreen(route.promptId, modifier)
         AppRoute.Guides -> GuidesScreen(modifier)
         is AppRoute.Guide -> GuideScreen(route.guideKey, modifier)
         is AppRoute.StoryChapters -> StoryChaptersScreen(route.storySlug, modifier)

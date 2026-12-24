@@ -3,7 +3,7 @@
  * and X51e of 23 Dec 2026).
  * Who calls it: TabRoot.
  * What it calls next: WriteViewModel; StoryList.kt for the card and the rows; the routes
- * StoryChapters, ChapterEditor and Guides. A new story, its cover and its settings are made on the website.
+ * StoryChapters, ChapterEditor, Prompts and Guides. A new story, its cover and its settings are made on the website.
  */
 package tech.ghemotoc.ui.write
 
@@ -56,6 +56,7 @@ import tech.ghemotoc.ui.resources.appWrite__start__body
 import tech.ghemotoc.ui.resources.appWrite__start__title
 import tech.ghemotoc.ui.resources.common__nav__menu__writingGuides
 import tech.ghemotoc.ui.resources.common__nav__write
+import tech.ghemotoc.ui.resources.hub__promptsPage__pageTitle
 import tech.ghemotoc.ui.resources.storyStats__title
 import tech.ghemotoc.ui.resources.yourWriting__newStory
 import tech.ghemotoc.ui.signin.JoinOrLogIn
@@ -91,7 +92,7 @@ private fun WriteTitle(canStart: Boolean) {
 /** What the tab is for, and the ways in. */
 @Composable
 private fun VisitorMessage() {
-    StartPage(foot = { GuidesRow() }) {
+    StartPage(foot = { Column { PromptsAndGuides() } }) {
         StartMessage(stringResource(Res.string.appWrite__start__title), stringResource(Res.string.appWrite__start__body)) { JoinOrLogIn() }
     }
 }
@@ -128,7 +129,7 @@ private fun WriterPage(modifier: Modifier) {
 @Composable
 private fun ReadyPage(content: WriteContent, model: WriteViewModel) {
     when {
-        content.stories.isEmpty() -> StartPage(foot = { GuidesRow() }) {
+        content.stories.isEmpty() -> StartPage(foot = { Column { PromptsAndGuides() } }) {
             if (content.off != null) WritingOffMessage(content.off) else NoStoriesYet()
         }
         hasTwoColumns(windowSize()) -> StoriesBesideChapters(content, model)
@@ -205,13 +206,14 @@ private fun WriterLinks() {
     val browser = LocalUriHandler.current
     Column {
         SettingRow(stringResource(Res.string.storyStats__title), onOpen = { browser.openUri(WriterPages.STATS) })
-        GuidesRow()
+        PromptsAndGuides()
     }
 }
 
-/** The way to the writing guides, always the last row. */
+/** The way to the writing prompts, then to the writing guides, always the last rows. */
 @Composable
-private fun GuidesRow() {
+private fun PromptsAndGuides() {
     val navigator = LocalAppNavigator.current
+    SettingRow(stringResource(Res.string.hub__promptsPage__pageTitle), onOpen = { navigator.open(AppRoute.Prompts()) })
     LastRow { SettingRow(stringResource(Res.string.common__nav__menu__writingGuides), onOpen = { navigator.open(AppRoute.Guides) }) }
 }

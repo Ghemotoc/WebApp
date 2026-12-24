@@ -42,7 +42,7 @@ class ScreenPicturesTest {
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots() + cookingShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots())
         photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
         photograph("forums", forumShots() + inLongLanguages(forumShots()))
         photograph("classes", classShots() + inLongLanguages(classShots()))
@@ -367,6 +367,13 @@ class ScreenPicturesTest {
             Shot("certificate-revoked", route = AppRoute.Certificate("revoked")),
             Shot("certificate-contest", route = AppRoute.Certificate("contest")),
         )
+    }
+
+    /** The writing prompts: one for this week, a campaign without stories and an earlier one. */
+    private fun promptShots(): List<Shot> {
+        val prompts = Shot("prompts", route = AppRoute.Prompts())
+        return listOf(prompts, prompts.copy(name = "prompts-earlier", route = AppRoute.Prompts("prompt-earlier"))).flatMap(::inEveryLook) +
+            listOf(Shot("prompts-writer-tab", TopLevelDestination.Write, isAtFoot = true))
     }
 
     /** The writing guides, with the website's own first ones as they went live. */

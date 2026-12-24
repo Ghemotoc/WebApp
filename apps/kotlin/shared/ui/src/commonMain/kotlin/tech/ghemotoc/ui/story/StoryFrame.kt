@@ -225,6 +225,10 @@ private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, onClose: 
                 onClose()
                 navigator.open(AppRoute.StoryList(StoryListKind.Tag, tag))
             },
+            onOpenPrompt = { promptId ->
+                onClose()
+                navigator.open(AppRoute.Prompts(promptId))
+            },
             onClose = onClose,
         )
         StoryOverlay.REPORT -> ReportSheet(ReportedItem(ReportableType.STORY, story.id, story.title), onClose)

@@ -209,6 +209,15 @@ sealed interface AppRoute {
         override val key: String get() = "$CERTIFICATE/$id"
     }
 
+    /**
+     * Every writing prompt with the stories written from it.
+     *
+     * @property promptId the prompt to open on, as a story's tag names it, or null for the page's start.
+     */
+    data class Prompts(val promptId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(PROMPTS, promptId).joinToString("/")
+    }
+
     /** The writing guides. */
     data object Guides : AppRoute {
         override val key: String get() = GUIDES
@@ -307,6 +316,7 @@ sealed interface AppRoute {
         private const val CLASS_STORIES = "class-stories"
         private const val CERTIFICATES = "certificates"
         private const val CERTIFICATE = "certificate"
+        private const val PROMPTS = "prompts"
         private const val GUIDES = "guides"
         private const val GUIDE = "guide"
         private const val STORY_CHAPTERS = "story-chapters"
@@ -323,7 +333,7 @@ sealed interface AppRoute {
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
-                Spaces, SpaceSearch, JoinClass(), Certificates, Guides,
+                Spaces, SpaceSearch, JoinClass(), Certificates, Prompts(), Guides,
             ).plus(formRoutes).associateBy { it.key }
         }
 
@@ -383,6 +393,7 @@ sealed interface AppRoute {
             JOIN_CLASS -> JoinClass(code = value)
             CLASS_STORIES -> ClassStories(slug = value)
             CERTIFICATE -> Certificate(id = value)
+            PROMPTS -> Prompts(promptId = value)
             GUIDE -> Guide(guideKey = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)

@@ -23,9 +23,9 @@ import tech.ghemotoc.data.SaveState
 import tech.ghemotoc.data.TextProblem
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.dayAndMonth
 import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appWrite__dayAndMonth
 import tech.ghemotoc.ui.resources.appWrite__notPublished
 import tech.ghemotoc.ui.resources.appWrite__note__conflict
 import tech.ghemotoc.ui.resources.appWrite__note__gone
@@ -47,7 +47,6 @@ import tech.ghemotoc.ui.resources.manageChapters__state__scheduled
 import tech.ghemotoc.ui.resources.manageChapters__state__unpublished
 import tech.ghemotoc.ui.resources.writing__status__completed
 import tech.ghemotoc.ui.resources.writing__status__ongoing
-import tech.ghemotoc.ui.signin.monthNames
 import tech.ghemotoc.ui.stories.partCount
 import tech.ghemotoc.ui.story.categoryName
 import tech.ghemotoc.ui.story.chapterTitle
@@ -144,8 +143,7 @@ internal fun chapterStage(chapter: MyChapter): RowEnd = RowEnd(
 @Composable
 private fun shortDate(moment: Instant): String {
     val day = dayOf(moment)
-    if (day.year != dayOf(Clock.System.now()).year) return longDate(moment)
-    return stringResource(Res.string.appWrite__dayAndMonth, day.day.toString(), stringResource(monthNames[day.month - 1]))
+    return if (day.year == dayOf(Clock.System.now()).year) dayAndMonth(day) else longDate(day)
 }
 
 /** The one or two words in the editor's bar, or null before anything was typed. */

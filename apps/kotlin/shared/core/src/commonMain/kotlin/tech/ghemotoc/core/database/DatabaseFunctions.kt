@@ -2270,6 +2270,21 @@ object ProfileReaderLevelRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function prompts_page(). */
+object PromptsPageRpc {
+    /** The name to call it by. */
+    const val NAME = "prompts_page"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("wanted_language") val wantedLanguage: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function publish_chapter(). */
 object PublishChapterRpc {
     /** The name to call it by. */
