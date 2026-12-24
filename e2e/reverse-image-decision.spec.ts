@@ -84,7 +84,9 @@ function cleanUp() {
     delete from public.banned_email_hashes where sanction_id in
       (select id from public.sanctions where user_id in (${userIds}));
     delete from public.sanctions where user_id in (${userIds});
-    update auth.users set banned_until = null where id in (${userIds});
+    -- Case B ends the old password (S1-E10-34), so both get the personas' shared one back.
+    update auth.users set banned_until = null, encrypted_password =
+      (select encrypted_password from auth.users where id = '${reporterId}') where id in (${userIds});
     delete from public.moderated_items where item_id in (${pictureIds}) or user_id in (${userIds});
     delete from public.case_actions where case_id in (${ownCases});
     delete from public.reports where item_id in (${pictureIds});
