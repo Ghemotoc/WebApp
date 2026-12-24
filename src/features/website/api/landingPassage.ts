@@ -9,6 +9,7 @@
  */
 import { z } from 'zod';
 
+import { classicAuthorName } from '@/lib/classicAuthorName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** The answer's shape, checked before the page uses it. */
@@ -62,15 +63,19 @@ export async function fetchLandingPassage(
   });
   if (error !== null) throw new Error(`Could not read a passage: ${error.message}`);
   if (data === null) return null;
-  // Step 2: check the shape, then give the page its own names.
+  // Step 2: check the shape, then give the page its own names. Every passage is a classic's, so a
+  // description in the author's place reads in the page's language (S1-E18-29).
   const row = passageRowSchema.parse(data);
   return {
     passage: row.passage,
     storySlug: row.story_slug,
     storyTitle: row.story_title,
-    author: row.author,
+    author: classicAuthorName(row.author),
     chapterCode: row.chapter_code,
     chapterTitle: row.chapter_title,
-    choices: row.choices,
+    choices: row.choices.map(({ title, author }) => ({
+      title,
+      author: classicAuthorName(author),
+    })),
   };
 }

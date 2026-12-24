@@ -9,6 +9,7 @@
  * text is hidden, because signed-out visitors count as under 16 (decided 23 Oct 2026, Q6).
  * Never the user ID and never chapter text.
  */
+import { classicAuthorName } from '@/lib/classicAuthorName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** The ratings that hide a story's text from visitors who aren't logged in. */
@@ -32,7 +33,19 @@ interface PreviewRow {
   language_code: string;
   hides_text: boolean;
   blurb: string | null;
-  writer: { display_name: string } | null;
+  /** handle is null for a classic's author, who has no account. */
+  writer: { display_name: string; handle?: string | null } | null;
+}
+
+/**
+ * The writer's name on the preview.
+ *
+ * @param writer - the row's writer, or null
+ * @returns the name, a classic's author in the page's language (S1-E18-29), or null
+ */
+function writerNameOf(writer: PreviewRow['writer']): string | null {
+  if (writer === null) return null;
+  return writer.handle === null ? classicAuthorName(writer.display_name) : writer.display_name;
 }
 
 /**
@@ -65,6 +78,6 @@ export async function fetchHiddenStoryPreview(
     rating: row.rating,
     languageCode: row.language_code,
     blurb: row.blurb ?? '',
-    writerName: row.writer?.display_name ?? null,
+    writerName: writerNameOf(row.writer),
   };
 }
