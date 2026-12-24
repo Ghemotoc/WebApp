@@ -22,7 +22,7 @@ import {
   type TicketCategory,
   type TicketStatus,
 } from './supportTickets';
-import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
+import { interfaceLanguageOf, type InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /** How urgent a ticket is. */
 export type TicketPriority = Enums<'support_ticket_priority'>;
@@ -123,7 +123,7 @@ export interface StaffTicket {
   priority: TicketPriority;
   category: TicketCategory;
   channel: TicketChannel;
-  /** The language the person writes in, so a canned reply uses it (part h3b). */
+  /** The language the person uses the site in; a canned reply starts from it (part h3b). */
   language: InterfaceLanguage;
   tags: string[];
   assignedHandle: string | null;
@@ -209,7 +209,8 @@ export function staffTicketFromJson(json: Json | null): StaffTicket | null {
     priority: (textOf(ticket, 'priority') ?? 'normal') as TicketPriority,
     category: categoryOf(ticket.category),
     channel: (textOf(ticket, 'channel') ?? 'in_app') as TicketChannel,
-    language: textOf(ticket, 'language') === 'en' ? 'en' : 'ro',
+    // The language as saved (S1-E18-23); a code the site doesn't know counts as English.
+    language: interfaceLanguageOf(textOf(ticket, 'language') ?? 'en'),
     tags: Array.isArray(ticket.tags) ? ticket.tags.filter((tag) => typeof tag === 'string') : [],
     assignedHandle: textOf(ticket, 'assigned_handle'),
     followUpOf: ticketNumberOf(ticket.follow_up_of),
