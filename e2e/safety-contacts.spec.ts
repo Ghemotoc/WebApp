@@ -7,14 +7,14 @@
  *   dialog, each from the database, with "Official site" links that open in a new tab;
  * - a signed-out visitor from Great Britain (faked connection) sees British contacts on
  *   /legal/contact, and "Wrong country?" switches to Romania;
- * - a visitor from a country with no row (France) sees "Call your local emergency number", the
+ * - a visitor from a country with no row (Japan) sees "Call your local emergency number", the
  *   two international directories (Child Helpline International, INHOPE) and
  *   the gap is counted for staff;
  * - "Wrong country?" on /report offers exactly the countries that have contacts in the database,
  *   by name after Romania, and each one shows its own emergency number (S1-E10-38);
  * - on a phone the number is a tel: link, on a desktop plain text;
  * - /legal/contact with the block passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
- * Test data: seed personas; the France gap row is removed afterwards.
+ * Test data: seed personas; the Japan gap row is removed afterwards.
  */
 import { type Page } from '@playwright/test';
 import { expect, test } from './support/test';
