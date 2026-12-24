@@ -90,7 +90,7 @@
     "lastActive": "Activ ultima dată pe {{date}}",
     "signOut": "Deconectează",
     "signOutLabel": "Deconectează {{device}}",
-    "signOutOthers": "Deconectează celelalte dispozitive",
+    "signOutOthers": "Ieși de pe celelalte dispozitive",
     "signedOutOthers": "Celelalte dispozitive sunt deconectate.",
     "privacy": "Doar browserul și tipul de dispozitiv. Fără adresă IP, fără locație.",
     "loadFailed": "Nu am putut încărca dispozitivele. Încearcă din nou.",

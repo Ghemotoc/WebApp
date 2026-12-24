@@ -90,7 +90,7 @@
     "lastActive": "Última actividad: {{date}}",
     "signOut": "Cerrar sesión",
     "signOutLabel": "Cerrar la sesión de {{device}}",
-    "signOutOthers": "Cerrar sesión en los demás dispositivos",
+    "signOutOthers": "Cerrar las demás sesiones",
     "signedOutOthers": "La sesión se cerró en los demás dispositivos.",
     "privacy": "Solo el navegador y el tipo de dispositivo. Ni dirección IP ni ubicación.",
     "loadFailed": "No se pudieron cargar tus dispositivos. Inténtalo de nuevo.",

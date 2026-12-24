@@ -104,7 +104,7 @@
     "chapterTitle": "Kapitlets titel på {{language}}",
     "translateParagraph": "Översätt stycke {{number}}",
     "tip": "Översätt med dina egna ord, inte stycke för stycke. Läsarna ser originalet tills du publicerar.",
-    "fullEditor": "Öppna i den fullständiga redigeraren",
+    "fullEditor": "Öppna hela redigeraren",
     "fullEditorHint": "För rubriker, bilder, fotnoter och annan formatering.",
     "noParagraphs": "Originalkapitlet har ingen text än.",
     "unsaved": "Osparade ändringar",

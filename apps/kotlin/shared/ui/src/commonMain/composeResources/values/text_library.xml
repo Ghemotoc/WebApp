@@ -140,7 +140,7 @@
         <item quantity="few">Minute citite azi: %1$s</item>
         <item quantity="other">Minute citite azi: %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Spune că ai terminat povestea</string>
+    <string name="library__thanks__button">Mulțumește pentru poveste</string>
     <string name="library__thanks__sent">Trimis</string>
     <string name="library__thanks__hint">Autorul vede numele tău și că ai terminat. Fără mesaj, doar mulțumiri.</string>
     <string name="library__thanks__sentNote">Trimis. Autorul va vedea că ai terminat.</string>

@@ -176,12 +176,12 @@ test('a password reset by email logs other devices out and sends a "password cha
     await expect(page.getByRole('heading', { name: 'Choose a new password' })).toBeVisible();
     await page.getByLabel('New password', { exact: true }).fill('short');
     await page.getByLabel('Confirm new password').fill('short');
-    await page.getByRole('button', { name: 'Save new password' }).click();
+    await page.getByRole('button', { name: 'Save password' }).click();
     await expect(page.getByText('Use at least 10 characters.')).toBeVisible();
 
     await page.getByLabel('New password', { exact: true }).fill(newPassword);
     await page.getByLabel('Confirm new password').fill(newPassword);
-    await page.getByRole('button', { name: 'Save new password' }).click();
+    await page.getByRole('button', { name: 'Save password' }).click();
     await expect(page.getByRole('heading', { name: 'New password saved.' })).toBeVisible();
 
     // Every other device is logged out, and the "password changed" email arrives.

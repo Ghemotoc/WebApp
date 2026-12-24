@@ -26,7 +26,7 @@
     "first": "Comment on the writing, not the writer.",
     "second": "Don’t message people who asked you not to.",
     "third": "Every post has Report. A person reads every report.",
-    "guidelines": "Read the community guidelines"
+    "guidelines": "Community guidelines"
   },
   "forum": {
     "breadcrumb": "Where you are",
@@ -295,7 +295,7 @@
     },
     "reasonHintSpace": "Goes in the space’s moderation log, read by its owner and our team. Everyone sees the reason on a lock.",
     "rules": "Make rules thread",
-    "unrules": "Stop being rules thread",
+    "unrules": "Undo rules thread",
     "next": {
       "label": "Thread that carries on",
       "hint": "A thread number or address. Readers here get a link to it.",

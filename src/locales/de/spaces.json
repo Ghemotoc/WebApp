@@ -662,7 +662,7 @@
     "cancel": "Angebot zurückziehen",
     "offerTitle": "{{name}} bietet dir {{space}} an",
     "offerText": "Wenn du annimmst, leitest du den Raum; {{name}} bleibt mit allen Rechten in der Moderation.",
-    "accept": "Annehmen und Leitung übernehmen",
+    "accept": "Annehmen und Raum übernehmen",
     "decline": "Ablehnen"
   },
   "logo": {

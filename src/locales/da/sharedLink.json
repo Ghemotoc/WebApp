@@ -13,7 +13,7 @@
     "noPreviewTitle": "Fortællingen har ingen smagsprøve",
     "noPreviewBody_16_plus": "Aldersgrænse: Unge voksne. Besøgende, der ikke er logget ind, ser oplysningerne, ikke teksten.",
     "noPreviewBody_18_plus": "Aldersgrænse: Voksne. Besøgende, der ikke er logget ind, ser oplysningerne, ikke teksten.",
-    "noPreviewLogIn": "Log ind for at se, om du kan læse den"
+    "noPreviewLogIn": "Log ind, og tjek adgangen"
   },
   "linkPreview": {
     "byWriter": "af {{name}}",

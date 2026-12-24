@@ -1,5 +1,5 @@
 /**
- * NewPasswordForm: "New password" and "Confirm new password" with "Save new password"
+ * NewPasswordForm: "New password" and "Confirm new password" with "Save password"
  * (story S1-E2-05).
  *
  * Who shows it: ResetPasswordPage, once the reset link has signed the person in. The rules are
@@ -33,7 +33,7 @@ export function NewPasswordForm({ form }: { form: ReturnType<typeof useNewPasswo
   const passwordError =
     problem === null || isConfirmProblem || isConnectionProblem ? undefined : t(problem);
 
-  /** "Save new password" submits the form. */
+  /** "Save password" submits the form. */
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     void form.save();

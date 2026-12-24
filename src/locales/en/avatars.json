@@ -8,7 +8,7 @@
     "surprise": "Surprise me",
     "undo": "Undo",
     "save": "Save avatar",
-    "useInitials": "Use initials instead",
+    "useInitials": "Use initials",
     "outcomes": {
       "saved": "Saved. The avatar now shows on the profile and in messages.",
       "initials": "Done. The initials show again."
@@ -163,7 +163,7 @@
     "preview": "Others see these initials.",
     "choicesLabel": "Color for the circle",
     "save": "Save color",
-    "buildAvatar": "Build an avatar instead",
+    "buildAvatar": "Build an avatar",
     "saved": "Saved. The circle shows in this color everywhere.",
     "colours": {
       "plum": "Plum",

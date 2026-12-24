@@ -43,7 +43,7 @@
     "replies_other": "{{count, number}} Antworten",
     "showMore": "Mehr Threads anzeigen",
     "loadFailed": "Die Threads konnten nicht geladen werden. Versuche es noch einmal.",
-    "logInToStart": "Einloggen, um einen Thread zu beginnen",
+    "logInToStart": "Einloggen und Thread beginnen",
     "categoryNote": "Die Threads stehen in den Foren dieser Kategorie.",
     "replies_few": "{{count, number}} Antworten",
     "pinned": "Angepinnt",
@@ -294,8 +294,8 @@
       "next_same": "Ein Thread kann nicht auf sich selbst verweisen."
     },
     "reasonHintSpace": "Steht im Moderationsprotokoll des Raums, das die Leitung des Raums und unser Team lesen. Bei einer Sperre sehen alle den Grund.",
-    "rules": "Zum Thread mit den Regeln machen",
-    "unrules": "Nicht mehr als Regeln verwenden",
+    "rules": "Als Regel-Thread festlegen",
+    "unrules": "Regel-Thread aufheben",
     "next": {
       "label": "Thread, in dem es weitergeht",
       "hint": "Nummer oder Adresse eines Threads. Wer hier liest, bekommt einen Link dorthin.",

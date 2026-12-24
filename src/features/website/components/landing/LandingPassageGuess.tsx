@@ -8,8 +8,10 @@
  * other classics, from landing_passage()); a press on one marks it, shows the right one and says
  * whether the guess was right, with "Read from here" to the chapter. Nothing is kept or counted:
  * the guess lives only in this component's state.
- * Since S1-E11-85 the two buttons share one line at every width: on a narrow card they lose their
- * icons first, then some of their size.
+ * One order at every step (Robert, 24 Dec 2026, 18:12 UTC): the full-width words, then one button,
+ * then "Another passage" as a text button on its own, centered under it. Every line starts and ends
+ * at the card's own margin, so no button reaches the card's edge in any language. It replaces the
+ * two buttons on one line of S1-E11-85.
  * Who shows it: LandingPassagePanel's PassageCard, only when the passage came with three choices.
  * What it calls: nothing outside React and the locale files.
  */
@@ -90,7 +92,8 @@ function ChoiceButton({ choice, letter, look, isPicked, onPick }: ChoiceButtonPr
       >
         {letter}
       </span>
-      <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 wrap-anywhere">
+      {/* The author always sits under the title, so the three choices look alike. */}
+      <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
         <b className="font-semibold">{choice.title}</b>
         <span className={cn('type-meta', isMarked ? 'text-on-card' : 'text-ink-muted')}>
           {choice.author}
@@ -102,79 +105,105 @@ function ChoiceButton({ choice, letter, look, isPicked, onPick }: ChoiceButtonPr
   );
 }
 
+/** What the list of choices needs: pickedIndex is null until a guess is made. */
+interface ChoicesProps {
+  passage: LandingPassage;
+  pickedIndex: number | null;
+  onPick: (index: number) => void;
+}
+
 /**
- * The line after a guess: right or not, the story's title and author, and Read from here.
+ * The three choices, A, B and C, each marked once a guess is made.
  *
- * @returns the line, or nothing before a guess
+ * @returns the three buttons
+ */
+function Choices({ passage, pickedIndex, onPick }: ChoicesProps) {
+  return passage.choices.map((choice, index) => (
+    <ChoiceButton
+      key={`${choice.title}-${choice.author}`}
+      choice={choice}
+      letter={choiceLetters[index] ?? ''}
+      look={choiceLookOf(
+        isRightChoice(choice, passage),
+        pickedIndex === index,
+        pickedIndex !== null,
+      )}
+      isPicked={pickedIndex === index}
+      onPick={() => onPick(index)}
+    />
+  ));
+}
+
+/**
+ * The answer after a guess, over the card's full width and centered over the buttons: right, or not
+ * with the story's title. The author stands beside the marked choice above, so it is not repeated.
+ *
+ * @returns the sentence
  */
 function GuessResult({ passage, wasRight }: { passage: LandingPassage; wasRight: boolean }) {
   const { t } = useTranslation();
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-1">
-      <p className="m-0 text-ink wrap-anywhere">
-        <Trans
-          t={t}
-          i18nKey={wasRight ? 'website.landing.guessRight' : 'website.landing.guessWrong'}
-          values={{ title: passage.storyTitle, author: passage.author }}
-          components={{ b: <b className="font-semibold text-ink-heading" /> }}
-        />
-      </p>
-      <Link
-        to={`/s/${encodeURIComponent(passage.storySlug)}/${encodeURIComponent(passage.chapterCode)}`}
-        aria-label={t('website.landing.readFromHereLabel', { title: passage.storyTitle })}
-        className="self-start font-semibold text-link"
-      >
-        {t('website.landing.readFromHere')}
-      </Link>
-    </div>
+    <p className="m-0 mt-2 text-center font-semibold text-ink-heading wrap-anywhere">
+      <Trans
+        t={t}
+        i18nKey={wasRight ? 'website.landing.guessRight' : 'website.landing.guessWrong'}
+        values={{ title: passage.storyTitle }}
+        components={{ b: <b className="font-semibold" /> }}
+      />
+    </p>
   );
 }
 
 /**
- * The two buttons' look: side by side, stepping down with the card, and one under the other on a
- * card too narrow for both, so neither is cut off (container queries:
- * the card, not the screen, decides).
+ * The one button of a step: as wide as the card's margins allow on a phone, as wide as its words on
+ * a wider card (a container query: the card, not the screen, decides).
  */
-const passageButtonClass = buttonClassName(
+const stepButtonClass = buttonClassName(
   { variant: 'secondary' },
-  'whitespace-nowrap px-4 @max-[420px]:px-2 @max-[420px]:gap-1 @max-[350px]:flex-auto @max-[350px]:type-meta @max-[350px]:font-semibold @max-[350px]:text-ink-heading @max-[290px]:px-1',
+  'h-auto min-h-11 w-full py-2 @min-[420px]:w-auto',
 );
 
 /**
- * "Another passage": asks for a passage from another story, which starts a new guess.
+ * "Read from here": opens the chapter the passage comes from, shown once the answer is known.
  *
- * @returns the button
+ * @returns the link, drawn as the step's one button
  */
-function AnotherPassageButton({ onAnother }: { onAnother: () => void }) {
+function ReadFromHere({ passage }: { passage: LandingPassage }) {
   const { t } = useTranslation();
   return (
-    <button type="button" onClick={onAnother} className={passageButtonClass}>
-      <ActionIcon name="shuffle" size={20} className="shrink-0 @max-[350px]:hidden" />
-      {t('website.landing.anotherPassage')}
-    </button>
+    <Link
+      to={`/s/${encodeURIComponent(passage.storySlug)}/${encodeURIComponent(passage.chapterCode)}`}
+      aria-label={t('website.landing.readFromHereLabel', { title: passage.storyTitle })}
+      className={stepButtonClass}
+    >
+      {t('website.landing.readFromHere')}
+    </Link>
   );
 }
 
 /**
- * The footer before the guess: "Which story is this?" and "Another passage".
+ * The end of every step: its one button, if it has one, then "Another passage" on its own line,
+ * centered, which asks for a passage from another story and starts a new guess.
  *
- * @returns the two buttons
+ * @param props.children - the step's one button
+ * @param props.onAnother - asks for a passage from another story
+ * @returns the two actions, one under the other
  */
-function GuessStart({ onOpen, anotherButton }: { onOpen: () => void; anotherButton: ReactNode }) {
+function StepActions({ children, onAnother }: { children?: ReactNode; onAnother: () => void }) {
   const { t } = useTranslation();
   return (
-    <div className="relative flex justify-center gap-2 @max-[290px]:gap-1 @max-[260px]:flex-col @max-[260px]:gap-2">
-      <button type="button" aria-expanded={false} onClick={onOpen} className={passageButtonClass}>
-        <ActionIcon name="eye" size={20} className="shrink-0 @max-[350px]:hidden" />
-        {t('website.landing.guessButton')}
+    <div className="relative flex flex-col items-center gap-2">
+      {children}
+      <button type="button" onClick={onAnother} className={buttonClassName({ variant: 'text' })}>
+        <ActionIcon name="shuffle" size={20} className="shrink-0" />
+        {t('website.landing.anotherPassage')}
       </button>
-      {anotherButton}
     </div>
   );
 }
 
 /**
- * Renders the guess: the two buttons first, then the choices once asked.
+ * Renders the guess: the question's button first, then the choices once asked.
  *
  * @param props.passage - the passage, its source and its three choices
  * @param props.onAnother - asks for a passage from another story
@@ -192,8 +221,7 @@ export function LandingPassageGuess({
   const [pickedIndex, setPickedIndex] = useState<number | null>(null);
   const choicesRef = useRef<HTMLDivElement>(null);
   const headingId = `landing-guess-${passage.storySlug}`;
-  const anotherButton = <AnotherPassageButton onAnother={onAnother} />;
-  // Step 1: before the guess, the two quiet buttons (the source stays hidden). The button goes
+  // Step 1: before the guess, the question's button (the source stays hidden). The button goes
   // away on a press, so the focus moves to the first choice, without scrolling the page (the top
   // bar's scroll padding would otherwise pull it up).
   if (!isOpen) {
@@ -203,7 +231,14 @@ export function LandingPassageGuess({
         choicesRef.current?.querySelector('button')?.focus({ preventScroll: true }),
       );
     };
-    return <GuessStart onOpen={open} anotherButton={anotherButton} />;
+    return (
+      <StepActions onAnother={onAnother}>
+        <button type="button" aria-expanded={false} onClick={open} className={stepButtonClass}>
+          <ActionIcon name="eye" size={20} className="shrink-0" />
+          {t('website.landing.guessButton')}
+        </button>
+      </StepActions>
+    );
   }
   // Step 2: the three choices, then the answer once one is picked.
   const pickedChoice = pickedIndex === null ? undefined : passage.choices[pickedIndex];
@@ -218,29 +253,17 @@ export function LandingPassageGuess({
         aria-labelledby={headingId}
         className="flex flex-col gap-2"
       >
-        {passage.choices.map((choice, index) => (
-          <ChoiceButton
-            key={`${choice.title}-${choice.author}`}
-            choice={choice}
-            letter={choiceLetters[index] ?? ''}
-            look={choiceLookOf(
-              isRightChoice(choice, passage),
-              pickedIndex === index,
-              pickedIndex !== null,
-            )}
-            isPicked={pickedIndex === index}
-            onPick={() => setPickedIndex(index)}
-          />
-        ))}
+        <Choices passage={passage} pickedIndex={pickedIndex} onPick={setPickedIndex} />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div aria-live="polite" className="min-w-0 flex-1">
-          {pickedChoice !== undefined && (
-            <GuessResult passage={passage} wasRight={isRightChoice(pickedChoice, passage)} />
-          )}
-        </div>
-        {anotherButton}
+      {/* Always on the page, so a screen reader reads the answer the moment it appears. */}
+      <div aria-live="polite">
+        {pickedChoice !== undefined && (
+          <GuessResult passage={passage} wasRight={isRightChoice(pickedChoice, passage)} />
+        )}
       </div>
+      <StepActions onAnother={onAnother}>
+        {pickedChoice !== undefined && <ReadFromHere passage={passage} />}
+      </StepActions>
     </div>
   );
 }

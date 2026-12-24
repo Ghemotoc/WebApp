@@ -10,7 +10,7 @@
  * week, GAPS-12e; a home-page comment, GAPS-13) when there are any; the sky New chapter block
  * with its 140 px cover; What people are saying as two posts; Since the last visit; New from
  * writers you follow; Because you read with "Why this row?"; the page's one wide banner after
- * that second row (slot home_wide); then Trending this week with its genre chips and Completed
+ * that second row (slot home_wide); then Trending with its genre chips and Completed
  * stories (the website home page's shelves, HomeShelves).
  * Side column: the yellow Writing card; Continue reading with 96 px covers; one side advert (slot
  * home_side, desktop only); This week (the writing days, HomeWritingWeek, NEWLOOK-3c); the

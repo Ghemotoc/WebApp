@@ -14,7 +14,7 @@
     "noPreviewTitle": "Pas d’aperçu pour cette histoire",
     "noPreviewBody_16_plus": "Classée Jeunes adultes. Sans compte, on voit les informations, pas le texte.",
     "noPreviewBody_18_plus": "Classée Adultes. Sans compte, on voit les informations, pas le texte.",
-    "noPreviewLogIn": "Connecte-toi pour savoir si tu peux la lire"
+    "noPreviewLogIn": "Se connecter et vérifier l’accès"
   },
   "linkPreview": {
     "byWriter": "de {{name}}",

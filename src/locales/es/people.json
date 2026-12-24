@@ -111,7 +111,7 @@
     "headlineLabel": "Frase de presentación",
     "headlineHint": "Público. Hasta {{max}} caracteres.",
     "headlineTooLong": "Frase de presentación: {{max}} caracteres como máximo.",
-    "headlineSave": "Guardar la frase de presentación y el sitio web",
+    "headlineSave": "Guardar frase y sitio web",
     "headlineFailed": "No se pudieron guardar la frase y el sitio web. Inténtalo de nuevo.",
     "websiteLabel": "Sitio web",
     "websiteHint": "Un sitio web, como inkwolf.ro. Público en el perfil.",
@@ -150,7 +150,7 @@
     "progressLabel": "Progreso hacia {{level}}, {{percent}} por ciento",
     "top": "{{name}} alcanzó el nivel de lectura más alto.",
     "hiddenNote": "Solo tú ves esto. Muéstralo en el perfil desde Configuración › Privacidad › Nivel de lectura.",
-    "hiddenLink": "Abrir la configuración de privacidad"
+    "hiddenLink": "Configuración de privacidad"
   },
   "share": {
     "button": "Compartir",

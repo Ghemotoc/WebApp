@@ -6,7 +6,7 @@
     <string name="discovery__discover__loadFailed">Nu am putut încărca poveștile. Încearcă din nou.</string>
     <string name="discovery__discover__empty">Încă nicio poveste. Scrie-o pe prima.</string>
     <string name="discovery__discover__writeLink">Începe să scrii</string>
-    <string name="discovery__discover__howRanking">Cum facem clasamentul</string>
+    <string name="discovery__discover__howRanking">Cum le ordonăm</string>
     <!-- %1 = date -->
     <string name="discovery__discover__eyebrow">Citește · %1$s</string>
     <string name="discovery__discover__heading">Povești, poezii, piese și eseuri.</string>

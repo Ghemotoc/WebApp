@@ -7,7 +7,7 @@
  * passwords (SignInMessage's pause message). The words are the same whether or not an account
  * exists.
  * Who shows it: SignInPage, while the form's step is 'code'. What it calls: useLogInCode, and the
- * form's showStep() for "Email me a link instead" (the same email carries the link) and "Back to
+ * form's showStep() for "Email a link" (the same email carries the link) and "Back to
  * log in".
  */
 import { useEffect } from 'react';

@@ -140,7 +140,7 @@
         <item quantity="few">Minutes read today: %1$s</item>
         <item quantity="other">Minutes read today: %1$s</item>
     </plurals>
-    <string name="library__thanks__button">Tell the writer you finished it</string>
+    <string name="library__thanks__button">Thank the writer</string>
     <string name="library__thanks__sent">Sent</string>
     <string name="library__thanks__hint">The writer sees your name and that you finished. No message, only thanks.</string>
     <string name="library__thanks__sentNote">Sent. The writer will see you finished.</string>

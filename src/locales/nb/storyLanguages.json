@@ -104,7 +104,7 @@
     "chapterTitle": "Tittel på kapittelet på {{language}}",
     "translateParagraph": "Oversett avsnitt {{number}}",
     "tip": "Oversett med dine egne ord, ikke avsnitt for avsnitt. Leserne ser originalen til du publiserer.",
-    "fullEditor": "Åpne i den fulle redigeringen",
+    "fullEditor": "Åpne full redigering",
     "fullEditorHint": "For overskrifter, bilder, fotnoter og annen formatering.",
     "noParagraphs": "Det originale kapittelet har ingen tekst ennå.",
     "unsaved": "Endringer som ikke er lagret",

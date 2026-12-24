@@ -454,7 +454,7 @@
     <string name="hub__resources__intro">Drepturile scriitorilor, ghiduri pas cu pas și unde găsești ajutor.</string>
     <string name="hub__resources__rights__heading">Drepturile scriitorilor</string>
     <string name="hub__resources__rights__body">Scriitorii păstrează toate drepturile asupra operei. Poveștile apar doar unde alege autorul și se pot descărca oricând.</string>
-    <string name="hub__resources__rights__link">Citește pe larg drepturile scriitorilor</string>
+    <string name="hub__resources__rights__link">Citește drepturile pe larg</string>
     <string name="hub__resources__guides__heading">Ghiduri pas cu pas</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Ajutor pas cu pas pentru folosirea %1$s.</string>

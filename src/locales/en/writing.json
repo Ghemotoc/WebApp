@@ -492,7 +492,7 @@
     "picked_one": "Showing the {{count}} tag you picked.",
     "picked_few": "Showing the {{count}} tags you picked.",
     "picked_other": "Showing the {{count}} tags you picked.",
-    "useBest": "Show the 3 best ranks instead",
+    "useBest": "Show the 3 best ranks",
     "full": "3 picked. Switch one off to pick another.",
     "noTags": "Approved tags show here once the story is saved with tags.",
     "saved": "Saved. Readers see the badges within minutes.",

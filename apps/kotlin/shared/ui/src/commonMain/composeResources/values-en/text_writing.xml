@@ -456,7 +456,7 @@
     <!-- %1 = tag -->
     <string name="writing__rankBadges__noRank">%1$s · no rank yet</string>
     <string name="writing__rankBadges__automatic">Showing the 3 best ranks.</string>
-    <string name="writing__rankBadges__useBest">Show the 3 best ranks instead</string>
+    <string name="writing__rankBadges__useBest">Show the 3 best ranks</string>
     <string name="writing__rankBadges__full">3 picked. Switch one off to pick another.</string>
     <string name="writing__rankBadges__noTags">Approved tags show here once the story is saved with tags.</string>
     <string name="writing__rankBadges__saved">Saved. Readers see the badges within minutes.</string>

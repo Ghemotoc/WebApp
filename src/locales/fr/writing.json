@@ -500,7 +500,7 @@
     "picked_few": "Les {{count}} tags choisis s’affichent.",
     "picked_many": "Les {{count}} de tags choisis s’affichent.",
     "picked_other": "Les {{count}} tags choisis s’affichent.",
-    "useBest": "Montrer plutôt les 3 meilleures places",
+    "useBest": "Montrer les 3 meilleures places",
     "full": "3 tags choisis. Désactives-en un pour en choisir un autre.",
     "noTags": "Les tags approuvés s’affichent ici une fois l’histoire enregistrée avec des tags.",
     "saved": "C’est enregistré. Le public voit les badges en quelques minutes.",
