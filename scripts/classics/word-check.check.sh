@@ -1,0 +1,75 @@
+#!/bin/zsh
+# word-check.check.sh: proves that word-check.py (S1-E5-25) finds every damaged chapter and nothing
+# else. It loads six books of one small pack with the real loader, damages five of them in five
+# different ways, runs the check and compares its findings with the list of damage.
+# Who runs it: a person, against a LOCAL Supabase database only (supabase start), from the repo root:
+#   scripts/classics/word-check.check.sh
+# It refuses any database that isn't on 127.0.0.1. The six books stay in the local database
+# afterwards (it is a throwaway database); running it again first takes them off (local only).
+DB=${CHECK_DB:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}
+[[ $DB == *@127.0.0.1:* ]] || { echo "refused: local database only"; exit 2; }
+cd ${0:A:h}/../.. || exit 1
+S=$(mktemp -d); PACK=${CHECK_PACK:-deckidsh}
+q() { psql "$DB" --no-psqlrc -X -q -At -v ON_ERROR_STOP=1 -c "$1"; }
+python3 - "$S" "$PACK" <<'EOF'
+import gzip, json, sys
+S, pack = sys.argv[1:]
+works = [json.loads(l) for l in gzip.open(f"content/classics/bulk-2026-11/works-{pack}.jsonl.gz", "rt", encoding="utf-8")]
+works = [w for w in works if w.get("chapters") and len(w["chapters"]) >= 2 and not w.get("delete")][:6]
+assert len(works) == 6, "the pack needs six books with two chapters or more"
+with gzip.open(f"{S}/works-test.jsonl.gz", "wt", encoding="utf-8") as f:
+    for w in works:
+        f.write(json.dumps(w, ensure_ascii=False) + "\n")
+json.dump([w["title"] for w in works], open(f"{S}/titles.json", "w"), ensure_ascii=False)
+EOF
+python3 scripts/classics/build-load-sql.py $S/p $S/works-test.jsonl.gz > /dev/null || exit 1
+titles=$(python3 -c "import json,sys; print(','.join(\"'\" + t.replace(\"'\", \"''\") + \"'\" for t in json.load(open(sys.argv[1]))))" $S/titles.json)
+SID="select id from public.stories where user_id = public.classics_account_id() and deleted_at is null and title ="
+# A rerun: take the six books off first, so the loader adds them afresh (local database only).
+q "update public.stories set deleted_at = now() where user_id = public.classics_account_id() and deleted_at is null and title in ($titles)"
+for f in $S/p/part-*.sql; do psql "$DB" --no-psqlrc -X -q -v ON_ERROR_STOP=1 -f $f > /dev/null || { echo "the load failed"; exit 1; }; done
+python3 - "$S" > $S/damage.sql <<'EOF'
+import json, sys
+t = [x.replace("'", "''") for x in json.load(open(sys.argv[1] + "/titles.json"))]
+sid = lambda i: f"(select id from public.stories where user_id = public.classics_account_id() and deleted_at is null and title = '{t[i]}')"
+ch = lambda i, p: f"(select id from public.chapters where story_id = {sid(i)} and position = {p} and deleted_at is null)"
+print(f"update public.chapters set published_body = regexp_replace(published_body, '(\\w+)', '\\1x') where id = {ch(0, 1)};")  # 1: one word changed
+print(f"update public.chapters set published_title = published_title || ' (changed)' where id = {ch(1, 2)};")       # 2: a title changed
+print(f"update public.chapters set deleted_at = now() where id = {ch(2, 2)};")                                     # 3: a chapter gone
+print(f"update public.chapters set published_body = published_body || ' and one more' where id = {ch(3, 1)};")    # 4: words added
+print(f"update public.chapters set published_body = regexp_replace(published_body, '\\n\\n.*$', '') where id = {ch(4, 2)};")  # 5: the end cut
+EOF
+psql "$DB" --no-psqlrc -X -q -v ON_ERROR_STOP=1 -f $S/damage.sql > /dev/null || { echo "the damage step failed"; exit 1; }
+echo $PACK > $S/order.txt
+DATABASE_URL=$DB python3 -I scripts/classics/word-check.py --order $S/order.txt --state $S/state.json --out $S/out.tsv --rest 2 > $S/run.txt 2>&1
+rc=$?; cat $S/run.txt
+python3 - "$S" "$DB" <<EOF
+import csv, sys, json, subprocess
+S = sys.argv[1]
+rows = list(csv.reader(open(S + "/out.tsv"), delimiter="\t"))[1:]
+t = json.load(open(S + "/titles.json"))
+slug = {}
+for title in t:
+    r = subprocess.run(["psql", sys.argv[2], "--no-psqlrc", "-X", "-At", "-c",
+        "select slug from public.stories where user_id = public.classics_account_id() and deleted_at is null and title = '" + title.replace("'", "''") + "'"],
+        capture_output=True, text=True)
+    slug[title] = r.stdout.strip()
+want = {(slug[t[0]], "1"): "differs", (slug[t[1]], "2"): "differs", (slug[t[2]], "2"): "missing on the site",
+        (slug[t[3]], "1"): "differs", (slug[t[4]], "2"): "differs"}
+mine = {(r[0], r[1]): r[2] for r in rows if r[0] in slug.values()}
+bad = 0
+for key, result in want.items():
+    ok = mine.get(key) == result
+    bad += not ok
+    print(("ok: " if ok else "WRONG: ") + f"{key[0]} chapter {key[1]} is reported as {mine.get(key)!r}, expected {result!r}")
+others = {k: v for k, v in mine.items() if k not in want and v != "equal"}
+bad += len(others)
+print(("ok: " if not others else "WRONG: ") + f"{len(others)} other chapters of the six books reported as not equal: {others}")
+untouched = [v for k, v in mine.items() if k[0] == slug[t[5]]]
+print(("ok: " if untouched and set(untouched) == {"equal"} else "WRONG: ") + f"the untouched book: {len(untouched)} chapters, all equal")
+bad += not (untouched and set(untouched) == {"equal"})
+leak = any(len(c) > 200 for r in rows for c in r)
+print(("ok: " if not leak else "WRONG: ") + "no long text in the output")
+sys.exit(1 if bad or leak else 0)
+EOF
+r=$?; [ $rc = 0 ] || { echo "word-check.py exit $rc"; exit 1; }; exit $r

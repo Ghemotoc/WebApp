@@ -1,0 +1,84 @@
+# Word-for-word check of the live classics against their packs (story S1-E5-25, 24 Dec 2026).
+#
+# What it is for: proves, before the laptop's classics files go, that every published chapter of
+# every public classic holds exactly its pack's text. It only reads: the session is read only and a
+# write is tried first and must be refused. scripts/classics/word-check.py says how it compares
+# without exporting any text, and what it writes (addresses, chapter numbers, results, word counts,
+# the word number of the first difference; never text).
+# Who starts it: a person, from Actions > "Word check classics" > Run workflow, never on its own, and
+# never beside a load or a release: it shares the loader's run group, so it waits for a load and a
+# load waits for it.
+# What it needs: the loader's secret, CLASSICS_DATABASE_URL (never printed).
+# Carrying on: the log's last line gives the last book id; give it as from_story next time.
+name: Word check classics
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type CHECK to run the read-only check'
+        required: true
+        default: ''
+      books:
+        description: 'How many books this run (0 for every book; the first try is 100)'
+        required: false
+        default: '100'
+      from_story:
+        description: 'Carry on after this book id (from the last run), or leave empty to start at the first'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the classics word for word
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: load-classics
+      cancel-in-progress: false
+    steps:
+      - name: Check the confirmation and the inputs
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          BOOKS: ${{ inputs.books }}
+          FROM_STORY: ${{ inputs.from_story }}
+        run: |
+          [ "$CONFIRM" = "CHECK" ] || { echo "Type CHECK in the confirm box." >&2; exit 1; }
+          echo "$BOOKS" | grep -Eq '^[0-9]{1,6}$' || { echo "books must be a whole number." >&2; exit 1; }
+          [ -z "$FROM_STORY" ] || echo "$FROM_STORY" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' || { echo "from_story must be a book id." >&2; exit 1; }
+
+      - name: Check the database secret
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: |
+          [ -n "$DATABASE_URL" ] || { echo "Add the CLASSICS_DATABASE_URL secret first." >&2; exit 1; }
+
+      - uses: actions/checkout@v5
+
+      - name: Make sure psql is installed
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+
+      - name: Compare every chapter with its pack
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
+          BOOKS: ${{ inputs.books }}
+          FROM_STORY: ${{ inputs.from_story }}
+        run: |
+          domain=$(sed -nE "s/^ *siteDomain: '([^']+)',$/\1/p" src/config/brand.ts)
+          export SITE_URL="${SITE_ORIGIN:-https://${domain:?No siteDomain found in src/config/brand.ts}}/"
+          python3 -I scripts/classics/word-check.py --order scripts/classics/status/load-order.txt \
+            --state "$RUNNER_TEMP/state.json" --out "$RUNNER_TEMP/word-check.tsv" \
+            --books "$BOOKS" --rest 2 ${FROM_STORY:+--from-story "$FROM_STORY"}
+
+      # The results: addresses, chapter numbers and counts only, never text.
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-check-results
+          path: ${{ runner.temp }}/word-check.tsv
+          retention-days: 30
