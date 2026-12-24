@@ -8,7 +8,7 @@
  * footer's, so <html> changes colour while the footer is on screen. Nothing else changes on the
  * page, because #root paints the page's own colour over <html> (src/styles/index.css, which also
  * holds the rule for the attribute set here).
- * Who uses it: Footer. What it calls: the window's scroll and resize events and a ResizeObserver.
+ * Who uses it: FooterSocialLinks, the part of the Footer that loads later. What it calls: the window's scroll and resize events and a ResizeObserver.
  */
 import { useEffect, type RefObject } from 'react';
 

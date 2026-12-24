@@ -21,7 +21,7 @@
  * Decisions: no company line ("An app by …" was taken out everywhere, Robert, 27 Nov 2026); the
  * full Device / Light / Night choice stays in Settings › Appearance.
  * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, useWebsiteLink, StoreBadges, FooterSocialLinks, FooterLinkColumn,
- * NightModeButton, useFooterColourPastTheEnd and the end slot AppLayout passes (LanguageMenu).
+ * NightModeButton and the end slot AppLayout passes (LanguageMenu).
  */
 import { lazy, type ReactNode, Suspense, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -35,9 +35,8 @@ import { NightModeButton } from '@/features/theme/components/NightModeButton';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 
 import { StoreBadges } from './StoreBadges';
-import { useFooterColourPastTheEnd } from './useFooterColourPastTheEnd';
 
-/** The social row, loaded on its own so the first download stays inside its budget (SOCIAL-FOOT-1). */
+/** The social row and the colour past the page's end, loaded on their own so the first download stays inside its budget (SOCIAL-FOOT-1). */
 const FooterSocialLinks = lazy(() => import('./FooterSocialLinks'));
 
 /** What the footer needs. */
@@ -126,8 +125,6 @@ function FooterTopLine({ endSlot }: { endSlot?: ReactNode }) {
 export function Footer({ about, endSlot, hasTabBar = false }: FooterProps) {
   const { t } = useTranslation();
   const footerRef = useRef<HTMLElement>(null);
-  // Pulled past its end on a phone, the page goes on in this band's colour (S1-E11-108).
-  useFooterColourPastTheEnd(footerRef);
   // With the tab bar on screen, the band leaves room at its foot so its last line is never hidden:
   // its own 40 px, then 64 px bar + 14 px gap + 26 px air, plus a phone's home bar.
   const footRoom = hasTabBar ? 'pb-[calc(144px+env(safe-area-inset-bottom))]' : 'pb-10';
@@ -145,7 +142,7 @@ export function Footer({ about, endSlot, hasTabBar = false }: FooterProps) {
             <p className="m-0 max-w-[56ch] type-meta text-on-footer">{t('shell.footer.about')}</p>
           )}
           <Suspense fallback={null}>
-            <FooterSocialLinks />
+            <FooterSocialLinks footerRef={footerRef} />
           </Suspense>
         </div>
         {footerColumns.map((column) => (

@@ -142,7 +142,8 @@ export function startCountry(): StartCountry | null {
 
 /** The app's own question for the open interface languages (fetchOpenInterfaceLanguages()). */
 const openLanguagesKey = startRequestKey(
-  'https://page/rest/v1/languages?select=code&is_interface=eq.true&status=eq.open',
+  // Only the path and the question count; startRequestKey() leaves the address's host out.
+  `${window.location.origin}/rest/v1/languages?select=code&is_interface=eq.true&status=eq.open`,
 );
 
 /**
