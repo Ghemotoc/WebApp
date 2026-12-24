@@ -251,7 +251,7 @@ Things that need a secret or talk to another company (email, the picture check, 
 | Folder or file | What it holds | Built by |
 | --- | --- | --- |
 | `src/main.tsx`, `src/app/` | Start-up, providers and the route list | S1-E1-01 |
-| `src/app/shell/`, `src/app/navigation.ts`, `src/app/shellScreens.ts` | The frame around pages: top bar, the narrow-screen headers and tab bar, footer, staff bar, and the links each one shows (only pages that exist); `NotFoundPage.tsx` for any unknown address | S1-E1-03, S1-E2-QA, G4 |
+| `src/app/shell/`, `src/app/navigation.ts`, `src/app/shellScreens.ts` | The frame around pages: top bar, the narrow-screen headers and tab bar, footer, staff bar, and the links each one shows (only pages that exist); `NotFoundPage.tsx` for any unknown address; `useFooterColourPastTheEnd.ts` gives the space past the page's end the footer's colour on an iPhone | S1-E1-03, S1-E2-QA, G4, S1-E11-108 |
 | `src/components/ui/`, `src/components/icons/` | Shared components (buttons, drop-down, fields, pills, chips, cards, shelves, notices, ad slots) and the few plain icons; see its README | S1-E1-03 |
 | `src/components/covers/DrawnCover.tsx` (writer line) | The title and the writer on every drawn cover's label (canvas V92): `penName` draws the writer under the title after a short raspberry line (`.cover-words-by` in index.css); `StoryCard` takes a `writer` and writes nothing naming the story under the cover, only the facts | TITLES-V92 |
 | `src/components/ui/SafeMarkdown.tsx`, `safeMarkdownElements.ts` | The one renderer for text a member wrote (comments, forum posts, Story world entries, chapters): no raw HTML, only the preset's elements, safe links only. Its SQL partners are `has_html_tag()` and `has_unsafe_link()`, which every `check_*_text()` calls on save | QA-5 |
@@ -415,7 +415,7 @@ profiles.locale = 'en'
      profiles_select_own: own row only) after Supabase reports the session, and switches the screen
 ```
 
-Which language shows: the account's (when signed in), else this browser's last choice, else Romanian. The browser's own language is never read (decided 17 Oct 2026, 11:48). Tests: `supabase/tests/database/014-profile-locale.test.sql`, `src/features/language/components/LanguageSelect.test.tsx` and `e2e/language.spec.ts` (two browsers, one persona).
+Which language shows: the one the address names (`/sv`; `src/lib/visit-language.ts`, for that visit only, S1-E18-25), else the account's (when signed in), else this browser's last choice, else the browser's own language, else English (LANG-3; `startingLanguageOf` in `src/lib/language-preference.ts`). Tests: `supabase/tests/database/014-profile-locale.test.sql`, `src/features/language/components/LanguageSelect.test.tsx` and `e2e/language.spec.ts` (two browsers, one persona).
 
 ## The Legal centre and "accept before posting again" (S1-E14-01)
 

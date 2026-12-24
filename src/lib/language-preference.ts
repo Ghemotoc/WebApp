@@ -4,12 +4,14 @@
  * The rule, in order (LANG-3; Robert, 17 Dec 2026: "browser language first visit, menu choice
  * remembered", no language from the visitor's location; replaces the Romanian-first rule of
  * 17 Oct 2026, 11:48, and the country hint of MARKETS-2a):
- *   1. a signed-in person's account language (profiles.locale) wins, on every device;
- *   2. otherwise the language chosen in this browser, kept here;
- *   3. otherwise, on a first visit, the language in the address the visit opened on ("/ro/help");
- *   4. otherwise the browser's own language, when the site offers it (firstVisitLanguageOf);
+ *   1. the language in the address the visit opened on ("/ro/help", "/sv"), when it is open, until
+ *      the page is closed or the person picks another from the menu. Nothing is saved
+ *      (src/lib/visit-language.ts; S1-E18-25, Robert, 24 Dec 2026: before, only a first visit);
+ *   2. otherwise a signed-in person's account language (profiles.locale), on every device;
+ *   3. otherwise the language chosen in this browser, kept here;
+ *   4. otherwise, on a first visit, the browser's own language, when the site offers it (firstVisitLanguageOf);
  *   5. otherwise English.
- * This file is steps 2 to 5 at start-up. Step 1 is src/features/language/hooks/useAccountLanguage.ts;
+ * This file is steps 1 and 3 to 5 at start-up. Step 2 is src/features/language/hooks/useAccountLanguage.ts;
  * src/features/language/hooks/useFirstVisitLanguage.ts repeats step 4 once the open languages are
  * known, for a language staff opened after English and Romanian (S1-E18-01).
  *
@@ -19,7 +21,7 @@
  * settings), so every read and write is wrapped and fails quietly to the safe default.
  */
 import { defaultLanguage, isSupportedLanguage, type SupportedLanguage } from './i18n';
-import { olderAddressForward, pageLanguageOf } from './websitePlace';
+import { olderAddressForward, placeOfPath } from './websitePlace';
 
 /** The localStorage key for the language chosen in this browser. */
 export const LANGUAGE_STORAGE_KEY = 'interface-language';
@@ -97,29 +99,42 @@ export function firstVisitLanguageOf(
 }
 
 /**
- * The language the app starts in, before the first paint (steps 2 to 5 of the file header).
+ * The language an address names ("/ro/discover"). A plain address names none, it is just the English
+ * page. An older "/<country>/<language>/…" address is read as the address it forwards to, so "/ro/en"
+ * names none, not the "ro" its country happens to spell.
+ *
+ * @param pathname - the address
+ * @returns the language, open or not; null when the address names none
+ */
+export function languageNamedBy(pathname: string): SupportedLanguage | null {
+  const language = placeOfPath(olderAddressForward(pathname) ?? pathname)?.language;
+  return isSupportedLanguage(language) ? language : null;
+}
+
+/**
+ * The language the app starts in, before the first paint (the file header's rule, without the
+ * account, which is not known yet).
  *
  * @param pathname - the address the visit opened on
  * @param browserLanguages - navigator.languages
- * @returns the saved choice; else the address's language when it names one every visitor can
- *   read; else the browser's language among English and Romanian; else English
+ * @param openLanguages - the open languages the page brought, or null when it brought none: the
+ *   address is then trusted, and settleVisitLanguage() checks it a moment later
+ * @returns the address's language when it names an open one; else the saved choice; else the
+ *   browser's language among English and Romanian; else English
  */
 export function startingLanguageOf(
   pathname: string,
   browserLanguages: readonly string[],
+  openLanguages: readonly string[] | null = null,
 ): SupportedLanguage {
-  // Step 1: a choice made in this browser.
-  if (hasDeviceLanguage()) return readDeviceLanguage();
-  // Step 2: an address that names its language ("/ro/discover"); a plain address names none, it
-  // is just the English page. An older "/<country>/<language>/…" address is read as the address it
-  // forwards to, so "/ro/en" starts in English, not in the "ro" its country happens to spell.
-  const pagePath = olderAddressForward(pathname) ?? pathname;
-  const addressLanguage = pageLanguageOf(pagePath);
-  const namesLanguage =
-    pagePath === `/${addressLanguage}` || pagePath.startsWith(`/${addressLanguage}/`);
-  if (namesLanguage && isSupportedLanguage(addressLanguage)) {
-    if (alwaysReadableLanguages.includes(addressLanguage)) return addressLanguage;
+  // Step 1: an address that names an open language shows what it promises (S1-E18-25).
+  const named = languageNamedBy(pathname);
+  if (named !== null) {
+    const isOpen = openLanguages?.includes(named) ?? true;
+    if (isOpen || alwaysReadableLanguages.includes(named)) return named;
   }
+  // Step 2: a choice made in this browser.
+  if (hasDeviceLanguage()) return readDeviceLanguage();
   // Step 3: the browser's own language.
   return firstVisitLanguageOf(browserLanguages, alwaysReadableLanguages);
 }

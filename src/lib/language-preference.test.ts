@@ -70,8 +70,24 @@ describe('the language the app starts in (LANG-3)', () => {
     expect(startingLanguageOf('/ro/ro/help', ['en-GB'])).toBe('ro');
   });
 
-  it('keeps the choice made in this browser over the address and the browser', () => {
+  it('keeps the choice made in this browser over the browser language', () => {
     saveDeviceLanguage('en');
-    expect(startingLanguageOf('/ro/help', ['ro-RO'])).toBe('en');
+    expect(startingLanguageOf('/help', ['ro-RO'])).toBe('en');
+  });
+
+  it('opens a link that names a language in it, whatever this browser chose (S1-E18-25)', () => {
+    saveDeviceLanguage('en');
+    expect(startingLanguageOf('/ro/help', ['en-GB'])).toBe('ro');
+    expect(startingLanguageOf('/sv', ['en-GB'], ['en', 'ro', 'sv'])).toBe('sv');
+    // The page didn't bring the open languages: the address is trusted until they are known.
+    expect(startingLanguageOf('/sv/help', ['en-GB'], null)).toBe('sv');
+    // Reading the link is not a choice, so the saved one stays.
+    expect(readDeviceLanguage()).toBe('en');
+  });
+
+  it('ignores a language in the address that staff have not opened', () => {
+    expect(startingLanguageOf('/sv', ['ro-RO'], ['en', 'ro'])).toBe('ro');
+    saveDeviceLanguage('en');
+    expect(startingLanguageOf('/sv', ['ro-RO'], ['en', 'ro'])).toBe('en');
   });
 });

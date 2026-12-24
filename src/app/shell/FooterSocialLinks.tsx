@@ -12,22 +12,35 @@
  * - the network's own one-colour glyph (SocialGlyph), 20 px in a 36 px target, 4 px apart, white;
  *   a 12% white fill on hover; the 2 px white focus ring for the keyboard only;
  * - no heading or eyebrow above the row; it wraps at narrow widths and never scrolls.
- * Who uses it: Footer. What it calls: footerSocialProfiles, SocialGlyph and i18next for the names.
+ * It also runs the rule for the colour past the page's end (S1-E11-108), because this is the part of
+ * the footer that loads after the first screen, and the first download has no room left.
+ * Who uses it: Footer. What it calls: footerSocialProfiles, SocialGlyph, useFooterColourPastTheEnd and
+ * i18next for the names.
  */
+import type { RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SocialGlyph } from '@/components/icons/SocialGlyph';
 import { brand } from '@/config/brand';
 import { footerSocialProfiles } from '@/config/footerSocialProfiles';
 
+import { useFooterColourPastTheEnd } from './useFooterColourPastTheEnd';
+
 /**
  * Renders the row, or nothing when no address is set. The Footer loads it lazily, so its code and
  * the four profiles stay out of the page's first download (bundle budget, check-bundle-size.ts).
  *
+ * @param props.footerRef - the footer around it, whose colour goes on past the page's end
  * @returns the list of links
  */
-export default function FooterSocialLinks() {
+export default function FooterSocialLinks({
+  footerRef,
+}: {
+  footerRef: RefObject<HTMLElement | null>;
+}) {
   const { t } = useTranslation();
+  // Pulled past its end on a phone, the page goes on in the footer's colour (S1-E11-108).
+  useFooterColourPastTheEnd(footerRef);
   if (footerSocialProfiles.length === 0) return null;
   return (
     // The ring is white with a halo in the band's colour, so it shows on the dark footer
