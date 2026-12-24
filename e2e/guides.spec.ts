@@ -114,6 +114,25 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     ).toBeVisible();
   });
 
+  test('the short show-then-tell guide forwards with a 301 to the full guide (S1-E11-69)', async ({
+    page,
+    request,
+  }) => {
+    // Step 1: the guide's old address and its older Help address each answer with one forward.
+    for (const oldAddress of [
+      '/guides/start/show-then-tell',
+      '/help/first-story-2-show-then-tell',
+    ]) {
+      const answer = await request.get(oldAddress, { maxRedirects: 0 });
+      expect(answer.status()).toBe(301);
+      expect(answer.headers()['location']).toBe('/guides/scenes-and-structure/show-and-tell');
+    }
+    // Step 2: a visitor who follows the old address reads the full guide.
+    await page.goto('/guides/start/show-then-tell');
+    await expect(page).toHaveURL(/\/guides\/scenes-and-structure\/show-and-tell$/);
+    await expect(page.getByRole('heading', { level: 1, name: /^Show, don/ })).toBeVisible();
+  });
+
   for (const address of guidePages) {
     for (const width of screenWidths) {
       test(`${address} at ${width} px passes axe and fits, by day and at night`, async ({

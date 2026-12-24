@@ -107,18 +107,19 @@ test.describe('Write with no story yet (board D04)', () => {
     );
     const cards = guides.locator('ul > li');
     await expect(cards).toHaveCount(3);
-    // The cards are the writing guides staff picked for the Write page (GUIDES-6). The first and
-    // the third get a new text and title in 2027 (S1-E11-67), so only the lasting words count.
+    // The cards are the writing guides staff picked for the Write page (GUIDES-6). The first two
+    // get a new text and title in 2027 (S1-E11-67), so only the lasting words count.
     await expect(cards.nth(0).getByRole('link')).toContainText(/first chapter/i);
     await expect(cards.nth(0).getByRole('link')).toHaveAttribute(
       'href',
       /\/guides\/start\/your-first-chapter$/,
     );
     await expect(cards.nth(0)).toContainText(/ · \d+ min$/);
-    await expect(cards.nth(1).getByRole('link')).toContainText('Show, then tell (a little)');
-    await expect(cards.nth(2).getByRole('link')).toContainText(/work yours/i);
+    await expect(cards.nth(1).getByRole('link')).toContainText(/work yours/i);
+    // "Show, don't tell" took the place of the short guide (S1-E11-69).
+    await expect(cards.nth(2).getByRole('link')).toContainText(/show, don/i);
     // The brand name comes from the settings, never a fixed word in the CMS text.
-    await expect(cards.nth(2)).not.toContainText('{{');
+    await expect(cards.nth(1)).not.toContainText('{{');
     await cards.nth(0).getByRole('link').click();
     await expect(page.getByRole('heading', { level: 1, name: /first chapter/i })).toBeVisible();
   });
