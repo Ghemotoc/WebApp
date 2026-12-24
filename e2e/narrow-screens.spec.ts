@@ -35,6 +35,7 @@ const visitorPages = [
   '/forgot-password',
   '/verify',
   '/discover',
+  '/prompts',
   '/search',
   '/forums',
   '/forums/writing-craft',

@@ -13,6 +13,7 @@
  * (APPS-3b), imported as a type only; the apps' Kotlin classes come from the same schema.
  */
 import type { CoverColourKey, CoverDesignKey } from '@/components/covers/coverDesigns';
+import { storyPromptFrom, type StoryPrompt } from '@/lib/promptTagName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import type { ClassicAuthorAnswer, StoryPageAnswer } from '@/schemas/readingAnswers';
 import type { AiDisclosure, StoryRating } from '@/schemas/story';
@@ -65,6 +66,8 @@ export interface StoryPageData {
   languageCode: string;
   categorySlug: string;
   tags: string[];
+  /** The writing prompt the story was started from, for its tag (S1-E11-105); null or missing without one. */
+  writingPrompt?: StoryPrompt | null;
   completionStatus: 'ongoing' | 'completed';
   /** CALM-6: the marked last chapter's number for "of N", or null while none is marked. */
   lastChapterNumber: number | null;
@@ -285,6 +288,7 @@ export async function fetchStoryPage(
     languageCode: row.language_code,
     categorySlug: row.category_slug,
     tags: row.tags,
+    writingPrompt: storyPromptFrom(row.writing_prompt),
     completionStatus: row.completion_status,
     ...lastChapterFactsFrom(row),
     commentsEnabled: row.comments_enabled,

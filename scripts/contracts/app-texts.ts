@@ -134,6 +134,7 @@ export const appFiles: readonly string[] = [
   'tips',
   'trial',
   'writing',
+  'yourWriting',
 ];
 
 /**

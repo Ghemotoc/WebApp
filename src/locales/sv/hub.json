@@ -51,8 +51,15 @@
       "writingFrom": "Skriver utifrån övningen",
       "loadFailed": "Det gick inte att ladda skrivövningen. Försök igen.",
       "empty": "En ny skrivövning visas här snart.",
-      "bestThree": "de tre bästa hamnar i Bäst från skrivövningarna",
-      "bestThreeFirst": "De tre bästa hamnar i Bäst från skrivövningarna"
+      "storyTag": "När berättelsen är publicerad får den taggen ”{{name}}” och visas med de andra från skrivövningen.",
+      "storiesHeading": "Berättelser från skrivövningen",
+      "storiesOfNamed": "Berättelser från skrivövningen ”{{name}}”",
+      "noStories": "Inga berättelser från skrivövningen än.",
+      "storiesFailed": "Det gick inte att ladda berättelserna från skrivövningen. Försök igen."
+    },
+    "campaign": {
+      "until": "Tema · till och med {{date}}",
+      "openPage": "Om temat"
     },
     "promptPicks": {
       "heading": "Bäst från skrivövningarna",
@@ -402,6 +409,15 @@
       "legalTitle": "Integritet och villkor",
       "legalLine": "Så hanterar vi uppgifter, och plattformens regler"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Berättelser från skrivövningarna",
+    "searchTitle": "Skrivövningar och berättelserna som folk skrev utifrån dem",
+    "intro": "Varje vecka kommer en ny idé till en berättelse, en dikt eller en essä. Skriv en egen eller läs vad andra har gjort av den.",
+    "empty": "Ingen har skrivit utifrån den här än. Vill du bli först?",
+    "helpHeading": "Hjälp med skrivandet",
+    "pathLine": "En kort lektion och en liten uppgift varje dag",
+    "guidesLine": "Så planerar, skriver och redigerar du"
   },
   "path": {
     "documentTitle": "Skrivkurs · {{productName}}",

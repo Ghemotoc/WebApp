@@ -266,6 +266,11 @@ function forumsReads(page: StartPage): StartRead[] {
   ];
 }
 
+/** The writing prompts with their stories (PromptsPage, S1-E11-107): one read for the whole page. */
+function promptsReads(page: StartPage): StartRead[] {
+  return [{ target: 'rpc/prompts_page', body: { wanted_language: page.language } }];
+}
+
 /** The pages with one fixed address. */
 const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefined> = {
   '/': homeReads,
@@ -273,6 +278,7 @@ const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefi
   '/discover': discoverReads,
   '/classics': classicsReads,
   '/forums': forumsReads,
+  '/prompts': promptsReads,
 };
 
 /**

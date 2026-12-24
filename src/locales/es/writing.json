@@ -2,43 +2,6 @@
   "nav": {
     "write": "Escribir"
   },
-  "yourWriting": {
-    "documentTitle": "Escribir · {{productName}}",
-    "heading": "Escribir",
-    "newStory": "Historia nueva",
-    "storiesHeading": "Historia por historia",
-    "signedOut": "Inicia sesión para ver las historias.",
-    "empty": {
-      "filteredTitle": "No hay historias con este estado"
-    },
-    "created": "Historia guardada. Solo la ves tú hasta que salga el capítulo uno.",
-    "lead": {
-      "stories_one": "Una historia.",
-      "stories_few": "{{words}} historias.",
-      "stories_many": "{{words}} de historias.",
-      "stories_other": "{{words}} historias.",
-      "waiting": "El capítulo {{number}} de {{title}} está esperando.",
-      "waitingWithReaders_one": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lector.",
-      "waitingWithReaders_few": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lectores.",
-      "waitingWithReaders_many": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} de lectores.",
-      "waitingWithReaders_other": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lectores.",
-      "numberWords": {
-        "2": "Dos",
-        "3": "Tres",
-        "4": "Cuatro",
-        "5": "Cinco",
-        "6": "Seis",
-        "7": "Siete",
-        "8": "Ocho",
-        "9": "Nueve",
-        "10": "Diez"
-      }
-    },
-    "storyCountLabel_one": "{{count}} historia",
-    "storyCountLabel_few": "{{count}} historias",
-    "storyCountLabel_many": "{{count}} de historias",
-    "storyCountLabel_other": "{{count}} historias"
-  },
   "breadcrumb": {
     "label": "Dónde estás",
     "writing": "Escribir"
@@ -542,107 +505,6 @@
     "saved": "Guardado. Los lectores verán los distintivos en unos minutos.",
     "saveFailed": "No se pudieron guardar los distintivos. Inténtalo de nuevo."
   },
-  "dashboard": {
-    "fewerThanFive": "menos de 5",
-    "fewerShort": "< 5",
-    "loadFailed": "No se pudieron cargar las cifras. Inténtalo de nuevo.",
-    "totals": {
-      "heading": "Cómo responden los lectores",
-      "periodLabel": "Período",
-      "last30Days": "Últimos 30 días",
-      "allTime": "Desde el principio",
-      "reads": "Lecturas",
-      "likes": "Me gusta",
-      "readers": "Lectores",
-      "notes": "Comentarios",
-      "upFirst": "un {{value}} % más que el mes anterior",
-      "downFirst": "un {{value}} % menos que el mes anterior",
-      "up": "{{value}} % más",
-      "down": "{{value}} % menos",
-      "same": "igual que el mes anterior",
-      "privacyLine": "Quien escribe nunca ve quién leyó. Por debajo de 5 lectores se muestra “menos de 5”.",
-      "privacyFact": "Solo totales",
-      "privacyTipLabel": "Por qué solo se ven totales"
-    },
-    "followers": {
-      "rangeLabel": "Período",
-      "rangesInSentence": {
-        "7": "últimos 7 días",
-        "30": "últimos 30 días",
-        "90": "últimos 90 días",
-        "365": "últimos 365 días"
-      },
-      "plotName": "Seguidores a lo largo del tiempo, {{range}}",
-      "tableCaption": {
-        "day": "Seguidores al final de cada día, {{range}}",
-        "week": "Seguidores al final de cada semana, {{range}}",
-        "month": "Seguidores al final de cada mes, {{range}}"
-      },
-      "whenColumn": {
-        "day": "Día",
-        "week": "Semana del",
-        "month": "Mes"
-      },
-      "totalColumn": "Seguidores",
-      "gainedColumn": {
-        "day": "Nuevos ese día",
-        "week": "Nuevos esa semana",
-        "month": "Nuevos ese mes"
-      },
-      "tipTotal_one": "{{value}} seguidor",
-      "tipTotal_few": "{{value}} seguidores",
-      "tipTotal_many": "{{value}} de seguidores",
-      "tipTotal_other": "{{value}} seguidores",
-      "tipTotalFew": "menos de 5 seguidores",
-      "tipWhen": {
-        "day": "{{date}}",
-        "week": "semana del {{date}}",
-        "month": "{{date}}"
-      },
-      "tipGained": "+{{value}}",
-      "tipGainedFew": "menos de 5 nuevos",
-      "loadFailed": "No se pudieron cargar los seguidores. Inténtalo de nuevo.",
-      "boxHeading": "Seguidores a lo largo del tiempo",
-      "rangesShort": {
-        "7": "7 días",
-        "30": "30 días",
-        "90": "90 días",
-        "365": "12 meses"
-      },
-      "viewLabel": "Ver como",
-      "chart": "Gráfico",
-      "table": "Tabla"
-    },
-    "notPublished": {
-      "heading": "Todavía sin publicar",
-      "empty": "No hay nada pendiente: todos los capítulos están publicados.",
-      "savedWhen": "guardado {{when}}",
-      "edit": "Editar",
-      "reschedule": "Reprogramar",
-      "rowTitle": "{{story}} · capítulo {{number}}"
-    },
-    "table": {
-      "regionLabel": "Cifras por capítulo de {{title}}. En pantallas pequeñas, desplaza la tabla hacia los lados.",
-      "caption": "Cifras por capítulo, desde el principio.",
-      "chapter": "Capítulo",
-      "status": "Estado",
-      "reads": "Lecturas",
-      "likes": "Me gusta",
-      "comments": "Comentarios",
-      "row": "{{number}} · {{title}}"
-    },
-    "comments": {
-      "onChapter": "sobre el capítulo {{number}} · {{when}}",
-      "reply": "Responder",
-      "replyLabel": "Responder a {{name}} en el capítulo {{number}}",
-      "empty": "Todavía no hay comentarios. Los comentarios de los lectores aparecen aquí.",
-      "onChapterOf": "sobre el capítulo {{number}} de {{title}} · {{when}}",
-      "boxHeading": "Comentarios más recientes",
-      "inbox": "Bandeja de entrada",
-      "rowMeta": "{{name}} · comentario sobre {{title}}, capítulo {{number}} · {{when}}",
-      "quote": "“{{text}}”"
-    }
-  },
   "allComments": {
     "documentTitle": "Comentarios de los capítulos",
     "back": "Escribir",
@@ -687,37 +549,6 @@
     "loadFailed": "No se pudieron cargar los ambientes. Inténtalo de nuevo.",
     "fromTag": "#{{tag}} se parece al ambiente {{mood}}.",
     "tickFromTag": "Marcar {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Todavía no hay nada escrito",
-    "lead": "Aquí aparecen las historias, los poemas y las obras de teatro, con las respuestas de los lectores cuando salga el capítulo uno.",
-    "newStory": "Historia nueva",
-    "plan": "Planear antes de escribir",
-    "joinClass": "Unirse a una clase",
-    "box": {
-      "title": "Toda historia empieza con un capítulo",
-      "line": "Escríbelo, publícalo cuando esté listo y tus seguidores se enteran."
-    },
-    "guides": {
-      "heading": "Guías para una primera historia",
-      "all": "Guías de escritura"
-    },
-    "steps": {
-      "label": "Qué pasa después",
-      "kicker": "Tres pasos hasta el primer lector",
-      "write": {
-        "title": "Escribe el capítulo 1",
-        "line": "Los borradores se guardan mientras escribes. Solo tú los ves."
-      },
-      "publish": {
-        "title": "Publica ahora o el día que elijas",
-        "line": "La clasificación y los comentarios se eligen una sola vez, en la historia."
-      },
-      "readers": {
-        "title": "Los lectores la encuentran",
-        "line": "Los seguidores reciben un aviso; sus comentarios y Me gusta aparecen aquí."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Líneas que gustaron a los lectores",
@@ -775,5 +606,14 @@
     "keep": "Conservarlo",
     "deleteFailed": "No se eliminó el borrador. Inténtalo de nuevo.",
     "newStoryNote": "El borrador de la página de inicio pasa a ser el capítulo 1."
+  },
+  "storyPrompt": {
+    "notSaved": "La historia está guardada, pero no su vínculo con la idea, así que no lleva la etiqueta de la idea.",
+    "label": "Idea para escribir",
+    "hint": "La historia lleva la etiqueta “{{name}}” y aparece con las demás de esta idea.",
+    "takeOff": "Quitar la etiqueta",
+    "takenOff": "La historia ya no lleva la etiqueta.",
+    "takeOffFailed": "No se pudo quitar la etiqueta. Inténtalo de nuevo.",
+    "weekly": "Idea de la semana"
   }
 }

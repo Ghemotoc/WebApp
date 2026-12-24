@@ -135,6 +135,13 @@ export const storyMoodAnswerSchema = z.object({
   names: z.record(z.string(), z.string()).optional(),
 });
 
+/** The writing prompt a story was started from, with its short names by language (S1-E11-105). */
+export const storyPromptAnswerSchema = z.object({
+  prompt_id: z.string(),
+  prompt_kind: z.string(),
+  names: z.record(z.string(), z.string()),
+});
+
 /** get_story_page()'s answer; the function answers null for a story this reader may not see. */
 export const storyPageAnswerSchema = z.object({
   id: z.string(),
@@ -197,6 +204,8 @@ export const storyPageAnswerSchema = z.object({
   /** null, or what the gate asks first: answer, age_check or log_in (MATURE-1). */
   mature_gate: z.string().nullable().optional(),
   historical_document: historicalDocumentAnswerSchema.nullable().optional(),
+  /** The writing prompt the story was started from (story_prompt_json(), S1-E11-105). */
+  writing_prompt: storyPromptAnswerSchema.nullable().optional(),
 });
 
 /** The story a chapter belongs to, as both of get_chapter()'s answers carry it. */
