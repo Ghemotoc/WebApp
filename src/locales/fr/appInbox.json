@@ -1,0 +1,31 @@
+{
+  "rows": {
+    "published_one": "{{who}} a publié {{chapter}}",
+    "published_many": "{{who}} ont publié {{chapter}}",
+    "published_other": "{{who}} ont publié {{chapter}}",
+    "commented_one": "{{who}} a commenté {{chapter}}",
+    "commented_many": "{{who}} ont commenté {{chapter}}",
+    "commented_other": "{{who}} ont commenté {{chapter}}",
+    "replied_one": "{{who}} a répondu à un commentaire",
+    "replied_many": "{{who}} ont répondu à un commentaire",
+    "replied_other": "{{who}} ont répondu à un commentaire",
+    "reacted_one": "{{who}} a réagi à un commentaire",
+    "reacted_many": "{{who}} ont réagi à un commentaire",
+    "reacted_other": "{{who}} ont réagi à un commentaire",
+    "following_one": "{{who}} te suit maintenant",
+    "following_many": "{{who}} te suivent maintenant",
+    "following_other": "{{who}} te suivent maintenant",
+    "chapterNumber": "le chapitre {{number}}"
+  },
+  "noNotifications": "Aucune notification pour l’instant",
+  "noMessages": "Aucun message pour l’instant",
+  "noRequests": "Aucune demande",
+  "markAsRead": "Marquer comme lu",
+  "notificationSettings": "Réglages des notifications",
+  "requestsHint": "De personnes que tu ne suis pas. Elles ne sont pas prévenues si tu supprimes.",
+  "message": "Message",
+  "viewProfile": "Voir le profil",
+  "copyText": "Copier le texte",
+  "nameOrUsername": "Nom ou nom d’utilisateur",
+  "nobodyFound": "Personne avec ce nom"
+}

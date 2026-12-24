@@ -6,5 +6,9 @@
   "endOfChapter": "Ende von Kapitel {{number}}",
   "font": "Schrift",
   "joinToRead": "Werde kostenlos Mitglied und lies weiter",
-  "readItIn": "Auf {{language}} lesen"
+  "readItIn": "Auf {{language}} lesen",
+  "placeInBook": "{{number}} von {{total}}",
+  "recipeDone": "Rezept gelesen",
+  "guideDone": "Anleitung gelesen",
+  "cookView": "Kochansicht"
 }
