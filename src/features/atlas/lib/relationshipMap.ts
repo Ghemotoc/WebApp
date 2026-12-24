@@ -166,7 +166,7 @@ function placeCards(ids: string[], relationships: CharacterRelationship[]): MapN
       y: margin + Math.floor(index / circleOnlyColumns) * rowStep,
     }));
   }
-  // Step 2: each family row in the order its people were met; the widest row sets the circle's start.
+  // Step 2: each family row in the order its people were met.
   const columnsUsed = new Map<number, number>();
   const nodes: MapNode[] = [];
   const put = (id: string, row: number, column: number) =>
@@ -177,10 +177,16 @@ function placeCards(ids: string[], relationships: CharacterRelationship[]): MapN
     put(id, row, column);
     columnsUsed.set(row, column + 1);
   }
-  const familyWidth = Math.max(...columnsUsed.values());
-  // Step 3: the circle on the right, each on the row of the people they are linked to.
+  // Step 3: the circle on the right, each on the row of the people they are linked to. It starts
+  // after the widest family row that also holds someone of the circle, so a long row of
+  // grandparents doesn't push the friends out of sight on a laptop (S1-E11-103).
+  const rowOfCircle = circleRows(circle, relationships, rows);
+  const familyWidth = Math.max(
+    0,
+    ...[...rowOfCircle.values()].map((row) => columnsUsed.get(row) ?? 0),
+  );
   const circleColumns = new Map<number, number>();
-  for (const [id, row] of circleRows(circle, relationships, rows)) {
+  for (const [id, row] of rowOfCircle) {
     const column = circleColumns.get(row) ?? 0;
     put(id, row, familyWidth + column);
     circleColumns.set(row, column + 1);

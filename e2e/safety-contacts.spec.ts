@@ -82,8 +82,8 @@ test.describe('safety contacts (S1-E10-13a)', () => {
     const block = page.getByRole('region', { name: 'Is someone in danger right now?' });
     await expect(block).toContainText('Call the local emergency number.');
     await expect(block).toContainText('No checked contacts for this country yet.');
-    // The two international directories, checked by the CTO on 24 Oct 2026 (Q9c).
-    await expect(block).toContainText('International directories, checked 24 October 2026:');
+    // The two international directories, checked by SAFETY on 24 Dec 2026 (S1-E10-37).
+    await expect(block).toContainText('International directories, checked 24 December 2026:');
     await expect(
       block.getByRole('link', { name: /Child Helpline International: find a child helpline/ }),
     ).toHaveAttribute('href', 'https://childhelplineinternational.org/helplines/');

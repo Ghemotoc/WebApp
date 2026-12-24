@@ -77,7 +77,7 @@ test.describe('Website pages by language (LANG-1)', () => {
   test.beforeAll(keepSwedishHomePage);
   test.afterAll(() => {
     runSql(`
-      delete from public.cms_versions where user_id is not null or is_removal;
+      delete from public.cms_versions where user_id is not null;
       update public.profiles set locale = 'ro' where handle = 'admin';`);
     returnSwedishHomePage();
   });

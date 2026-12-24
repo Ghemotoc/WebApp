@@ -4477,12 +4477,14 @@ export type Database = {
           email_worker_items: Json | null;
           is_account_closed_email: boolean | null;
           message_email_items: Json | null;
+          reversal_email_items: Json | null;
         };
         ComputedFields:
           | 'appeal_outcome_email_items'
           | 'email_worker_items'
           | 'is_account_closed_email'
-          | 'message_email_items';
+          | 'message_email_items'
+          | 'reversal_email_items';
         Insert: {
           attempts?: number;
           claimed_at?: string | null;
@@ -17280,6 +17282,7 @@ export type Database = {
       };
       close_adult_work_of: { Args: { writer_id: string }; Returns: number };
       close_finished_safety_checks: { Args: { target_country: string }; Returns: undefined };
+      close_known_ways_in: { Args: { target_user_id: string }; Returns: undefined };
       close_member_hint: { Args: { wanted_key: string }; Returns: undefined };
       close_unused_account: { Args: { target_user_id: string }; Returns: undefined };
       close_unused_accounts: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -20917,6 +20920,10 @@ export type Database = {
         Returns: undefined;
       };
       queue_daily_digests: { Args: Record<PropertyKey, never>; Returns: number };
+      queue_reversal_email: {
+        Args: { target_thread_id: string; target_user_id: string };
+        Returns: undefined;
+      };
       quiet_hours_end_after: {
         Args: { ends: string; local_moment: string; starts: string };
         Returns: string;
@@ -21807,6 +21814,15 @@ export type Database = {
           isOneToOne: true;
           isSetofReturn: false;
         };
+      };
+      reversal_email_items: {
+        Args: {
+          queued: Omit<
+            Database['public']['Tables']['email_outbox']['Row'],
+            Database['public']['Tables']['email_outbox']['ComputedFields']
+          >;
+        };
+        Returns: Json;
       };
       rising_writers: { Args: { page_size?: number }; Returns: Json };
       rolling_retention: { Args: { after_days: number; joined_on: string }; Returns: number };

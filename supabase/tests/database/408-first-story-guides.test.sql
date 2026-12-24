@@ -3,8 +3,9 @@
 -- What it proves (GUIDES-6 criterion 1: the three first-story pages become Start guides):
 -- - the three first-story help pages are no longer live, for a visitor in either language, but
 --   their earlier versions are kept for Restore;
--- - the three Start guides that replace them are live in English and Romanian, picked for the
---   Write page, in their order, with the one line the Write page shows;
+-- - two of the three Start guides that replaced them are live, and the third is part of "Show,
+--   don't tell" (S1-E11-69); these three are picked for the Write page, each with the one line it
+--   shows;
 -- - the Romanian guides use ș and ț with a comma below, never a cedilla.
 -- Personas: adult_writer (…01). Test data: none; reads only.
 begin;
@@ -41,25 +42,28 @@ select is(
      where live.entry_key like 'first-story-%'),
   0::bigint, 'the first-story help pages are taken down');
 
--- The Start guides picked for the Write page, in their area order.
+-- The guides picked for the Write page, the ones in Start first.
 select is(
-  (select array_agg(live.entry_key order by (live.content ->> 'order')::integer)
-   from public.published_guides('RO', 'en', 'start') as live
+  (select array_agg(live.entry_key
+     order by live.content ->> 'area' desc, (live.content ->> 'order')::integer)
+   from public.published_guides('RO', 'en') as live
    where live.content -> 'picks' ? 'write'),
-  array['your-first-chapter', 'show-then-tell', 'keeping-the-work-yours'],
-  'a visitor reads the three first-story guides in Start, picked for the Write page');
+  array['your-first-chapter', 'keeping-the-work-yours', 'show-and-tell'],
+  'a visitor reads the three guides picked for the Write page');
 select is(
-  (select count(*) from public.published_guides('RO', 'en', 'start') as live
+  (select count(*) from public.published_guides('RO', 'en') as live
    where live.content -> 'picks' ? 'write' and coalesce(live.content ->> 'summary', '') = ''),
   0::bigint, 'each has the one line the Write page shows');
 reset role;
 
--- A writer reading in Romanian gets the Romanian guides.
+-- A writer reading in Romanian gets the three guides too. Romanian shows where its text has every
+-- part of the English one; from the day a longer English text starts (S1-E11-67), that guide shows
+-- in English until its translation is done (LOCALISE-2), so the language isn't counted here.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(
-  (select count(*) from public.published_guides('RO', 'ro', 'start') as live
-   where live.content -> 'picks' ? 'write' and live.language_code = 'ro'),
-  3::bigint, 'a writer reading in Romanian gets the three Romanian guides');
+  (select count(*) from public.published_guides('RO', 'ro') as live
+   where live.content -> 'picks' ? 'write'),
+  3::bigint, 'a writer reading in Romanian gets the three guides');
 reset role;
 
 select * from finish();

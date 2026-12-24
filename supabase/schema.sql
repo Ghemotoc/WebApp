@@ -18937,8 +18937,10 @@ begin
     where id = appeal.id;
     perform public.notify(appeal.user_id, 'appeal_decided', null,
       jsonb_build_object('appeal_id', appeal.id, 'statement_id', appeal.statement_id));
-    -- The account may still be closed for something else, so the answer also goes by email then.
-    if appeal.recorded_by_user_id is not null or reversal.account_opened is false then
+    -- The account may still be closed for something else, or need a new password first (S1-E10-34), so the
+    -- answer also goes by email then.
+    if appeal.recorded_by_user_id is not null or reversal.account_opened is false
+       or reversal.outcome = 'other_uploader' then
       perform public.queue_appeal_outcome(appeal);
     end if;
     answered := answered + 1;
@@ -19197,7 +19199,7 @@ CREATE TABLE IF NOT EXISTS "public"."email_outbox" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "conversation_id" "uuid",
     "send_after" timestamp with time zone,
-    CONSTRAINT "email_outbox_delivery_is_known" CHECK (("delivery" = ANY (ARRAY['instant'::"text", 'daily'::"text", 'required'::"text", 'message'::"text", 'account_copy'::"text", 'account_deletion'::"text", 'account_deletion_parent'::"text", 'appeal_outcome'::"text"]))),
+    CONSTRAINT "email_outbox_delivery_is_known" CHECK (("delivery" = ANY (ARRAY['instant'::"text", 'daily'::"text", 'required'::"text", 'message'::"text", 'account_copy'::"text", 'account_deletion'::"text", 'account_deletion_parent'::"text", 'appeal_outcome'::"text", 'decision_reversed'::"text"]))),
     CONSTRAINT "email_outbox_message_has_chat" CHECK ((("delivery" = 'message'::"text") = ("conversation_id" IS NOT NULL)))
 );
 
@@ -22821,13 +22823,18 @@ begin
     police_to_tell = public.is_reported_to_police(reversal.case_id) or police_wait_until is not null
   where id = reversal.id returning * into reversal;
   perform public.clear_abuse_image_record(found.id);
+  -- Someone else used the account, so nothing they know or hold opens it again (S1-E10-34). Also when the
+  -- account stays closed for something else: it may open later in another way.
+  if reversal.outcome = 'other_uploader' then
+    perform public.close_known_ways_in(reversal.user_id);
+  end if;
   -- Step 3: the member, then the staff log: who, when and which case.
   perform public.tell_member_about_reversal(reversal);
   perform public.log_staff_action('safeguarding.decision_reversed', 'cases', reversal.case_id::text,
     reversal.user_id, log_reason, null,
     jsonb_build_object('case_reference', target.reference, 'outcome', reversal.outcome,
       'asked_by', reversal.asked_by_user_id, 'confirmed_alone', is_alone,
-      'account_opened', reversal.account_opened, 'police_to_tell', reversal.police_to_tell));
+      'account_opened', reversal.account_opened, 'password_ended', reversal.outcome = 'other_uploader', 'police_to_tell', reversal.police_to_tell));
 end;
 $$;
 
@@ -28505,6 +28512,40 @@ COMMENT ON FUNCTION "public"."close_finished_safety_checks"("target_country" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: the password, and an email change that the other person may have started. An empty password
+  -- matches nothing in Supabase Auth, as for a closed account (erase_closed_account()).
+  update auth.users
+  set encrypted_password = '', recovery_token = '', confirmation_token = '', reauthentication_token = '',
+      email_change = '', email_change_token_new = '', email_change_token_current = '',
+      email_change_confirm_status = 0
+  where users.id = target_user_id;
+  -- Step 2: links and codes already sent, and log-ins that are half done.
+  delete from auth.one_time_tokens where one_time_tokens.user_id = target_user_id;
+  delete from auth.flow_state where flow_state.user_id = target_user_id;
+  -- Step 3: passkeys and provider logins; it keeps only logins with a confirmed address.
+  delete from auth.webauthn_credentials where webauthn_credentials.user_id = target_user_id;
+  delete from public.identity_link_requests where identity_link_requests.user_id = target_user_id;
+  delete from auth.identities
+  where identities.user_id = target_user_id and identities.provider not in ('email', 'phone')
+    and not public.provider_email_verified_for_link(identities.provider, target_user_id, identities.identity_data);
+  -- Step 4: every open session; its refresh tokens go with it (on delete cascade).
+  perform public.sign_out_everywhere(target_user_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") IS 'Internal: ends the password, sessions, links, passkeys and unconfirmed logins of an account that someone else used (S1-E10-34).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."close_member_hint"("wanted_key" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -29233,7 +29274,13 @@ declare
   retired_home_parts constant text[] := array['points', 'rightsCard', 'whyHeading', 'whyCards',
     'safetyHeading', 'safetyLines', 'writeBand', 'communityBand', 'firstStoryBand', 'appsBand',
     'underlinedWord'];
+  -- A guide's settings: where it is picked to show, what to read next, its review day and, on an
+  -- area, its icon. They hold addresses, dates and names in the code, never words a reader sees.
+  guide_settings constant text[] := array['picks', 'related', 'reviewBy', 'icon'];
   is_home_page boolean := jsonb_typeof(english_page) = 'object' and english_page ? 'headlineFirst';
+  -- Only guides and guide areas have a place in an order beside their card line.
+  is_guide boolean := jsonb_typeof(english_page) = 'object' and english_page ? 'order'
+    and english_page ? 'summary';
 begin
   -- Step 1: nothing in English to compare with: nothing is missing.
   if english_page is null or english_page = 'null'::jsonb then return true; end if;
@@ -29247,13 +29294,14 @@ begin
   -- Step 3: an object is checked field by field. A translation of another shape has no fields.
   -- The search fields ("search", SEO-1b) are optional extras with defaults of their own, the
   -- footer note ("footerNote") is no longer shown or edited, and a home page's retired parts
-  -- (NEWLOOK-3b) are not drawn; none of them holds a translation back.
+  -- (NEWLOOK-3b) are not drawn; a guide's settings hold no words. None of them holds a translation back.
   if jsonb_typeof(english_page) = 'object' then
     return not exists (
       select 1
       from jsonb_each(english_page) as fields (name, english_value)
       where fields.name not in ('search', 'footerNote')
         and not (is_home_page and fields.name = any(retired_home_parts))
+        and not (is_guide and fields.name = any(guide_settings))
         and not public.cms_is_fully_translated(
         case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
         fields.english_value)
@@ -29278,7 +29326,7 @@ $$;
 ALTER FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields, the retired footer note and a home page''s retired parts (LOCALISE-2, tidy-up, NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields, the retired footer note, a home page''s retired parts and a guide''s settings (LOCALISE-2, tidy-up, NEWLOOK-3b, S1-E18-17).';
 
 
 
@@ -34575,12 +34623,14 @@ begin
     where profiles.id = queued.user_id
       and (profiles.deleted_at is null or public.is_account_closed_email(queued)
            -- The outcome of an appeal, also when it just ended the ban of a person who was leaving (S1-E10-30).
-           or queued.delivery = 'appeal_outcome'
+           -- The same for a reversed decision after which the member needs a new password (S1-E10-34).
+           or queued.delivery in ('appeal_outcome', 'decision_reversed')
            -- A person who was already leaving when the ban came still gets the letters about it (S1-E13-11).
            or (queued.delivery in ('required', 'account_copy', 'account_deletion', 'account_deletion_parent')
                and (public.live_ban_with_copy(queued.user_id)).id is not null))
       and (users.email_confirmed_at is not null
-           or queued.delivery in ('account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome'));
+           or queued.delivery in ('account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome',
+             'decision_reversed'));
     if queued.delivery = 'account_deletion_parent' then
       -- The parent's own letter goes to the address in their agreement, in their language (S1-E13-11).
       select consent.parent_email::character varying as email, consent.language as locale into recipient
@@ -34596,6 +34646,8 @@ begin
       items := public.banned_deletion_email_items(queued.user_id, queued.delivery = 'account_deletion_parent');
     elsif queued.delivery = 'appeal_outcome' then
       items := public.appeal_outcome_email_items(queued);
+    elsif queued.delivery = 'decision_reversed' then
+      items := public.reversal_email_items(queued);
     else
       items := public.email_worker_items(queued);
     end if;
@@ -34610,7 +34662,8 @@ begin
     update public.email_outbox set claimed_at = now(), attempts = queued.attempts + 1
     where email_outbox.id = queued.id;
     is_always_sent := queued.delivery in
-      ('required', 'account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome');
+      ('required', 'account_copy', 'account_deletion', 'account_deletion_parent', 'appeal_outcome',
+       'decision_reversed');
     claimed := claimed || jsonb_build_object(
       'outbox_id', queued.id, 'to', recipient.email, 'language', coalesce(recipient.locale, 'ro'),
       'delivery', case when is_always_sent then 'required' else queued.delivery end, 'items', items,
@@ -58024,6 +58077,26 @@ COMMENT ON FUNCTION "public"."queue_message_email"() IS 'Internal trigger: queue
 
 
 
+CREATE OR REPLACE FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  insert into public.email_outbox (user_id, delivery, notification_ids)
+  select target_user_id, 'decision_reversed', array[notifications.id]
+  from public.notifications
+  where notifications.user_id = target_user_id and notifications.mail_thread_id = target_thread_id
+    and public.account_has_email(target_user_id)
+  order by notifications.created_at desc limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") IS 'Internal: queues the email about a reversed decision, for a member who needs a new password first (S1-E10-34).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."queue_support_acknowledgement"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -64431,6 +64504,31 @@ ALTER FUNCTION "public"."reusable_stories_export"("owner_id" "uuid", "wanted" "p
 
 
 COMMENT ON FUNCTION "public"."reusable_stories_export"("owner_id" "uuid", "wanted" "public"."exports", "current_fingerprint" "text") IS 'Internal: the writer''s unchanged copy of the same choices and format from the last 24 hours (S1-E13-05, ADMIN-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('kind', 'decision_reversed', 'actors', '[]'::jsonb,
+    'actor_count', 0, 'story', null, 'chapter', null, 'comment_excerpt', null,
+    'decision_reversed', jsonb_build_object('subject', threads.subject, 'message', first_message.body,
+      'is_open', (public.active_sanction(threads.user_id, 'ban')).id is null))), '[]'::jsonb)
+  from public.notifications
+  join public.moderator_mail_threads as threads on threads.id = notifications.mail_thread_id
+  cross join lateral (
+    select messages.body from public.moderator_mail_messages as messages
+    where messages.thread_id = threads.id and messages.from_team
+    order by messages.created_at limit 1) as first_message
+  where notifications.id = any (queued.notification_ids) and notifications.user_id = queued.user_id;
+$$;
+
+
+ALTER FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") IS 'Internal: the message about a reversed decision for its email (S1-E10-34).';
 
 
 
@@ -79881,6 +79979,10 @@ begin
   values (new_thread_id, (select auth.uid()), member_text, true);
   perform public.notify(reversal.user_id, 'moderator_mail_reply', null,
     jsonb_build_object('mail_thread_id', new_thread_id));
+  -- The old password has ended, so the member can't read this in the app before they know it (S1-E10-34).
+  if reversal.outcome = 'other_uploader' then
+    perform public.queue_reversal_email(reversal.user_id, new_thread_id);
+  end if;
 end;
 $$;
 
@@ -102895,6 +102997,10 @@ REVOKE ALL ON FUNCTION "public"."close_finished_safety_checks"("target_country" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."close_known_ways_in"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") TO "authenticated";
 
@@ -107067,6 +107173,10 @@ REVOKE ALL ON FUNCTION "public"."queue_message_email"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."queue_reversal_email"("target_user_id" "uuid", "target_thread_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."queue_support_acknowledgement"() FROM PUBLIC;
 
 
@@ -107866,6 +107976,10 @@ GRANT SELECT ON TABLE "public"."exports" TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."reusable_stories_export"("owner_id" "uuid", "wanted" "public"."exports", "current_fingerprint" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reversal_email_items"("queued" "public"."email_outbox") FROM PUBLIC;
 
 
 
