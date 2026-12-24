@@ -106,6 +106,16 @@ As a member of the team, I want to ask for a total from a fixed list, so that no
 - **Legal and compliance:** no abuse images, safety, proof of age, consent, messages or single member's row, ever. A new question is a migration that SECURITY and PRIVACY read first. The nightly job also deletes writing days older than 400 days for a writer who stopped.
 - **Tests:** `662-platform-totals.test.sql`. How to use it: `docs/runbooks/platform-totals.md`.
 
+##### S1-E1-18 The browser tests run in five parts
+
+As a builder, I want each part of the browser tests to end well before its limit, so that a release doesn't wait another hour for tests that all passed. Must, S (Quinn and Oscar, 24 Dec 2026).
+
+- **Acceptance criteria:**
+  - Given a pull request, when CI runs, then the browser tests run in five parts, every test runs exactly once and none is skipped.
+  - Given one part fails or is stopped, when the others end, then "End-to-end and accessibility smoke test" is red. It waits for all five.
+  - Given the list of parts in `.github/workflows/ci.yml` changes, when CI runs, then the run command takes the new number by itself.
+- **Legal and compliance:** nothing changes for members.
+
 ---
 
 ##### S1-E1-QA Epic check: Foundations and delivery pipeline
