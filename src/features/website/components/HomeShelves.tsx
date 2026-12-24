@@ -1,6 +1,6 @@
 /**
  * HomeShelves: the two rows of stories on the landing page (story S1-E5-08; NEWLOOK-3b, board
- * A02) and on a member's Home (NEWLOOK-3a, board A01): "Trending this week" and "Completed
+ * A02) and on a member's Home (NEWLOOK-3a, board A01): "Trending" and "Completed
  * stories". The landing places them apart, Trending after "Everything a story needs" and
  * Completed after "Start in 3 steps" (Robert, 4 Dec 2026, 12:52 UTC), so each row is exported on
  * its own. Since the new look the rows have no eyebrow (Robert: "not every section needs an
@@ -43,7 +43,7 @@ function shelfRequest(kind: ListRequest['kind'], categorySlug: string | null = n
 }
 
 /**
- * Trending this week, with the genre chips under it when asked for. It lists only stories people
+ * Trending, with the genre chips under it when asked for. It lists only stories people
  * are reading (the 'trending' list, AUDIT-2), so it never repeats the Completed shelf's unread
  * classics. With fewer than five in the reader's languages it fills up with other languages, and
  * under five it doesn't show (S1-E5-24); with genre chips it stays and says so when it is empty.
@@ -98,7 +98,7 @@ export function TrendingShelf({
 }
 
 /**
- * Completed stories.
+ * Completed, the finished stories.
  *
  * @param props.title - the row's title when the page has its own (S1-E11-94)
  * @returns the shelf

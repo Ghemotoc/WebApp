@@ -48,7 +48,7 @@
     "replies_other": "{{count, number}} réponses",
     "showMore": "Afficher plus de discussions",
     "loadFailed": "Impossible de charger les discussions. Réessaie.",
-    "logInToStart": "Se connecter pour lancer une discussion",
+    "logInToStart": "Se connecter pour discuter",
     "categoryNote": "Les discussions sont dans les forums de cette catégorie.",
     "replies_few": "{{count, number}} réponses",
     "pinned": "Épinglée",
@@ -307,7 +307,7 @@
     },
     "reasonHintSpace": "Elle est notée dans le journal de modération de l’espace, lu par la personne responsable et par notre équipe. Pour un verrouillage, tout le monde voit la raison.",
     "rules": "En faire la discussion des règles",
-    "unrules": "Ne plus en faire la discussion des règles",
+    "unrules": "Ne plus utiliser pour les règles",
     "next": {
       "label": "Discussion qui prend la suite",
       "hint": "Le numéro ou l’adresse d’une discussion. On voit ici un lien vers elle.",

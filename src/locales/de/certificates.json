@@ -127,7 +127,7 @@
     },
     "competitionIntro": "Mit der Bestätigung unterschreibst du eine Urkunde für jede teilnehmende Person und eine für den Publikumspreis. Die Bestätigung ist eine elektronische Unterschrift: Der Name der Lehrkraft wird als zweite Unterschrift gedruckt, mit „elektronisch unterschrieben“ und dem Datum.",
     "noEntrants": "Niemand hat teilgenommen, deshalb gibt es nichts zu unterschreiben.",
-    "otherProgramme": "Für ein anderes Programm unterschreiben",
+    "otherProgramme": "Anderes Programm unterschreiben",
     "pageIntro": "Urkunden entstehen aus den Ergebnissen eines Wettbewerbs und tragen deinen Namen und den der Schule.",
     "fromCompetitionTitle": "Aus {{name}}",
     "filledInOn": "Ausgefüllt aus den Ergebnissen, veröffentlicht am {{date}}",

@@ -629,7 +629,7 @@
     <string name="spaces__storyClass__intro">Împarte povestea cu una dintre clasele tale. Atunci doar tu, clasa și moderatorii noștri o pot citi și dispare din listele publice și de pe profil. Doar tu o poți face din nou publică.</string>
     <string name="spaces__storyClass__publicNow">Acum o citește oricine, în limita clasificării.</string>
     <string name="spaces__storyClass__pick">Clasa</string>
-    <string name="spaces__storyClass__share">Împărtășește doar cu clasa aceasta</string>
+    <string name="spaces__storyClass__share">Trimite doar acestei clase</string>
     <!-- %1 = name -->
     <string name="spaces__storyClass__sharedWith">Acum doar %1$s o poate citi.</string>
     <string name="spaces__storyClass__sharedWithDeleted">Clasa a fost ștearsă, deci doar tu o citești.</string>
@@ -827,7 +827,7 @@
     <string name="spaces__classPage__share">Împărtășește o poveste</string>
     <string name="spaces__classPage__shareLabel">Povestea de împărtășit</string>
     <string name="spaces__classPage__shareNote">Apoi doar clasa o citește, până când autorul o face publică din setările poveștii.</string>
-    <string name="spaces__classPage__shareConfirm">Împărtășește doar cu această clasă</string>
+    <string name="spaces__classPage__shareConfirm">Trimite doar acestei clase</string>
     <string name="spaces__classPage__shareCancel">Anulează</string>
     <string name="spaces__classPage__shareNone">Încă nu ai nicio poveste de împărtășit.</string>
     <string name="spaces__classPage__shareWrite">Începe una</string>

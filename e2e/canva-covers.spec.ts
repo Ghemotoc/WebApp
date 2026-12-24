@@ -114,7 +114,7 @@ test.describe('design a cover in Canva (S1-E3-12)', () => {
     // Board D11: the heading says it, the line under it says why.
     await expect(tab.getByRole('heading', { level: 1, name: 'Nothing was shared' })).toBeVisible();
     await expect(tab.getByText('so nothing was shared')).toBeVisible();
-    await expect(tab.getByRole('link', { name: 'Back to story settings' })).toBeVisible();
+    await expect(tab.getByRole('link', { name: 'Back to settings' })).toBeVisible();
     expect(
       runSql(`select count(*) from public.canva_connections where user_id = '${writerId}'`),
     ).toBe('0');

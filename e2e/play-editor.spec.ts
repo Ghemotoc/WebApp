@@ -69,6 +69,9 @@ async function openEditor(browser: Browser, width = 1440): Promise<Page> {
   const page = await context.newPage();
   await page.goto(editorAddress);
   await expect(page.getByRole('toolbar', { name: 'Formatting, play layout' })).toBeVisible();
+  // Let the late answers (the cast, the remembered caret) land first: one that arrives after a
+  // test's first click can move the caret, and the keys that follow would land in the wrong line.
+  await page.waitForLoadState('networkidle');
   return page;
 }
 
@@ -124,9 +127,6 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     // The stored play opens as a speech beside its name and a direction.
     await expect(text.locator('[data-play-name]').first()).toHaveText('TEO');
     await expect(text.locator('[data-play-direction]')).toHaveText('The lift stops.');
-    // Let the late answers (the cast, the remembered caret) land first: one that arrives after the
-    // click can move the caret, and Enter at the start of Teo's line would split it instead.
-    await page.waitForLoadState('networkidle');
     // The caret at the end of Teo's line: Enter starts the next name.
     await text.locator('[data-play-line]').first().click();
     // Wait until the toolbar shows the caret in a line, so the keys land once the editor is ready.

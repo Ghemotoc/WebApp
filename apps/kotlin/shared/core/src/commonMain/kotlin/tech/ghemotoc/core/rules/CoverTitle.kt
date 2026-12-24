@@ -40,8 +40,14 @@ private class TitleRoom(val baseSize: Double, val width: Double, val height: Dou
 /** The room a look gives the writer's line, in cqi. */
 private class WriterRoom(val baseSize: Double, val width: Double)
 
-/** How wide one letter is, in em: lower case, the wide lower-case letters m and w, capitals. */
-private class LetterWidths(val lower: Double, val wide: Double, val upper: Double)
+/** How wide one letter is, in em: lower case, its roomy and wide letters, capitals, wide capitals. */
+private class LetterWidths(
+    val lower: Double,
+    val roomy: Double,
+    val wide: Double,
+    val upper: Double,
+    val wideUpper: Double,
+)
 
 /** Label 80.8 wide less padding; Big title 100 less 9 each side; Initial above its big letter. */
 private fun roomForTitle(look: CoverTitleLook): TitleRoom = when (look) {
@@ -56,16 +62,29 @@ private fun roomForWriter(look: CoverTitleLook): WriterRoom = when (look) {
     CoverTitleLook.BIG_TITLE, CoverTitleLook.INITIAL -> WriterRoom(baseSize = 6.5, width = 82.0)
 }
 
-/** Measured in Chromium (CALM-4 break test, 20 Nov 2026; wide letters NEWLOOK-1b, 4 Dec 2026). */
+/** Measured in Chromium letter by letter (S1-E3-21, 24 Dec 2026), the same as the website's. */
 private fun letterWidths(font: CoverTitleFont): LetterWidths = when (font) {
-    CoverTitleFont.READING -> LetterWidths(lower = 0.56, wide = 0.94, upper = 0.82)
-    CoverTitleFont.DISPLAY -> LetterWidths(lower = 0.53, wide = 0.93, upper = 0.78)
-    CoverTitleFont.SANS -> LetterWidths(lower = 0.53, wide = 0.88, upper = 0.78)
-    CoverTitleFont.HAND -> LetterWidths(lower = 0.64, wide = 1.0, upper = 1.1)
+    CoverTitleFont.READING ->
+        LetterWidths(lower = 0.56, roomy = 0.67, wide = 0.99, upper = 0.82, wideUpper = 1.1)
+    CoverTitleFont.DISPLAY ->
+        LetterWidths(lower = 0.57, roomy = 0.67, wide = 0.99, upper = 0.82, wideUpper = 1.1)
+    CoverTitleFont.SANS ->
+        LetterWidths(lower = 0.57, roomy = 0.62, wide = 0.9, upper = 0.76, wideUpper = 1.03)
+    CoverTitleFont.HAND ->
+        LetterWidths(lower = 0.62, roomy = 0.72, wide = 1.11, upper = 1.2, wideUpper = 1.58)
 }
 
-/** A little extra width per word, for kerning and the measurement's rounding. */
-private const val SAFETY = 1.08
+/** The lower-case letters a little wider than e, a and s. */
+private const val ROOMY_LETTERS = "bdghknpquvüùúûñßþđ"
+
+/** The lower-case letters about one and a half times as wide as the rest. */
+private const val WIDE_LETTERS = "mwæœ"
+
+/** The capitals wider than the rest. */
+private const val WIDE_CAPITALS = "MWÆŒ"
+
+/** A little extra width per word, for the letters just above their kind's figure. */
+private const val SAFETY = 1.04
 
 /** A pen name with spaces may wrap to two lines at most (app label rule, 12 Dec 2026). */
 private const val MOST_WRITER_LINES = 2
@@ -85,18 +104,20 @@ private fun letters(word: String): List<String> {
     return result
 }
 
-/** How wide one letter is, in em: a capital, a wide lower-case letter or any other. */
-private fun letterWidthInEm(letter: String, widths: LetterWidths): Double {
-    if (letter != letter.lowercase()) return widths.upper
-    if (letter == "m" || letter == "w") return widths.wide
-    return widths.lower
+/** How wide one letter is, in em: a capital, a wide or a roomy lower-case letter or any other. */
+private fun letterWidthInEm(letter: String, widths: LetterWidths): Double = when {
+    letter in WIDE_CAPITALS -> widths.wideUpper
+    letter != letter.lowercase() -> widths.upper
+    letter in WIDE_LETTERS -> widths.wide
+    letter in ROOMY_LETTERS -> widths.roomy
+    else -> widths.lower
 }
 
 /** Estimates how wide a word is, in em. */
 private fun wordWidthInEm(word: String, font: CoverTitleFont): Double {
     val widths = letterWidths(font)
     var total = 0.0
-    // Capitals, m and w are wider than the other lower-case letters, so count them apart.
+    // Letters differ in width, so each counts by its kind.
     for (letter in letters(word)) total += letterWidthInEm(letter, widths)
     return total * SAFETY
 }

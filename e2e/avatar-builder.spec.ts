@@ -12,7 +12,7 @@
  * - the art's designer is credited under the editor;
  * - nothing is uploaded: there is no file field any more;
  * - Save keeps the recipe on the profile and the drawn avatar shows on the writer's profile;
- * - "Use initials instead" goes back to the initials;
+ * - "Use initials" goes back to the initials;
  * - Settings with the builder passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Test data: the seed persona adult_writer; their avatar is cleared afterwards.
  */
@@ -126,7 +126,7 @@ test.describe('the avatar builder (ADMIN-2g)', () => {
     await page.goto('/settings');
     await page
       .getByRole('region', { name: 'Avatar' })
-      .getByRole('button', { name: 'Use initials instead' })
+      .getByRole('button', { name: 'Use initials' })
       .click();
     await expect(page.getByText('Done. The initials show again.')).toBeVisible();
     expect(savedPart('hair')).toBe('');

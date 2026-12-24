@@ -158,7 +158,7 @@
     <!-- %1 = name -->
     <string name="people__readerLevel__top">%1$s a atins cel mai înalt nivel de cititor.</string>
     <string name="people__readerLevel__hiddenNote">Doar tu vezi asta. O arăți pe profil din Setări › Confidențialitate › Nivel de cititor.</string>
-    <string name="people__readerLevel__hiddenLink">Deschide setările de confidențialitate</string>
+    <string name="people__readerLevel__hiddenLink">Setări de confidențialitate</string>
     <!-- %1 = have, %2 = need, %3 = level -->
     <plurals name="people__readerLevel__progressChapters">
         <item quantity="one">%1$s din %2$s capitol citit până la %3$s</item>

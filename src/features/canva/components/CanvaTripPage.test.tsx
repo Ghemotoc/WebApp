@@ -34,7 +34,7 @@ describe('CanvaTripPage (boards D10 and D11)', () => {
     expect(within(crumbs).getByText('Cover')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'The cover is saved' })).toBeVisible();
     expect(screen.getByText('Waiting for a check')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to story settings' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Back to settings' })).toHaveAttribute(
       'href',
       '/write/s/statia-meteo/settings',
     );

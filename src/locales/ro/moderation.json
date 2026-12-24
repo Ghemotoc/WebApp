@@ -831,19 +831,19 @@
   },
   "translation": {
     "heading": "Traducere",
-    "hint": "Traduce în engleză și în română textul raportat, cuvintele din jurul lui și notele celor care au raportat. Textul ajunge la un serviciu de traducere. Nu se salvează nimic.",
+    "hint": "Traduce în engleză textul raportat, cuvintele din jurul lui și notele celor care au raportat. Textul ajunge la un serviciu de traducere. Nu se salvează nimic. Textele în franceză, italiană sau portugheză și orice caz despre un copil se citesc în Firefox. Dacă un text i se adresează unui traducător, unui moderator sau unei inteligențe artificiale, citește-l în Firefox înainte să închizi cazul fără măsuri.",
     "translate": "Tradu",
     "translating": "Se traduce…",
-    "machine": "O mașină a făcut aceste traduceri. Pot fi greșite, așa că citează cuvintele originale în mesajul către persoană.",
+    "machine": "Traducerea este făcută de o mașină. Poate fi greșită, așa că în mesajul către persoană citează cuvintele originale.",
+    "mayBeIncomplete": "Din această traducere poate lipsi ceva. Citește originalul în Firefox înainte să decizi.",
     "original": "Original",
     "english": "Engleză",
-    "romanian": "Română",
     "cut": "Textul este mai lung. S-a tradus doar partea aceasta.",
     "stateFailed": "Nu am putut verifica dacă acest caz poate fi tradus. Încarcă pagina din nou.",
     "kinds": {
       "title": "Titlu",
       "text": "Textul raportat",
-      "message": "Mesaj dinaintea lui",
+      "message": "Mesajul de dinainte",
       "reportedMessage": "Mesajul raportat",
       "report": "Nota celui care a raportat",
       "appeal": "Contestație"
@@ -854,8 +854,8 @@
       "unavailable": "Serviciul de traducere nu a răspuns. Încearcă mai târziu sau decide fără el."
     },
     "firefox": {
-      "hint": "Firefox poate traduce această pagină pe acest calculator, iar textul nu îl părăsește. Dacă îl folosești ca să citești acest caz, apasă butonul. O interzicere cere apoi un al doilea acord, iar persoana află că o mașină a tradus textul.",
-      "mark": "Am citit cu Firefox",
+      "hint": "Firefox poate traduce pagina chiar pe acest calculator, iar textul nu pleacă de pe el. Dacă citești cazul așa, apasă butonul. O interzicere cere apoi un al doilea acord, iar persoana află că o mașină a tradus textul.",
+      "mark": "Am citit cazul în Firefox",
       "noted": "Acest caz a fost citit cu o traducere automată.",
       "failed": "Nu am putut salva. Încarcă pagina din nou și apasă butonul înainte să decizi."
     },

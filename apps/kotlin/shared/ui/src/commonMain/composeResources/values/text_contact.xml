@@ -42,6 +42,6 @@
     <string name="contact__failures__unreachable">Nu am putut ajunge la serverul nostru. Încearcă din nou.</string>
     <string name="contact__otherWays__heading">Alte căi</string>
     <string name="contact__otherWays__report">Raportează ceva, fără cont</string>
-    <string name="contact__otherWays__help">Ajutor: răspunsuri la întrebările frecvente</string>
+    <string name="contact__otherWays__help">Ajutor: întrebări frecvente</string>
     <string name="contact__otherWays__bug">Raportează o eroare: spune-ne ce nu merge</string>
 </resources>
