@@ -1,5 +1,5 @@
 -- Database tests for the Help line about public bookshelves (story S1-E4-15; migration
--- 20270205101544_s1_e4_15_help_says_public_bookshelf).
+-- 20270205101550_s1_e4_15_help_says_public_bookshelf).
 -- What it proves: the live Help page names the button "Public" in all ten languages, the old name of
 -- the button is gone, and the version before is still in the page's history for staff.
 -- Who runs it: CI's database job. Personas: none. Test data: none; reads only.
