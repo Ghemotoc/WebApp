@@ -148,6 +148,14 @@
       "value": "heading",
       "use": "The member's name on Profile."
     },
+    "passage": {
+      "value": {
+        "phone": { "font": "Story", "size": 18, "lineHeight": 30, "weight": 400 },
+        "smallTablet": "reading",
+        "tablet": "reading"
+      },
+      "use": "A few lines quoted from a story or a poem."
+    },
     "codeDigit": {
       "value": "heading",
       "use": "One digit of the code from the email."
@@ -651,7 +659,7 @@
       "use": "In place of a shelf."
     },
     "placeholderCard": {
-      "value": 200,
+      "value": 64,
       "use": "In place of the Continue reading card."
     }
   },
@@ -683,10 +691,6 @@
     "twoColumnsFromWidth": {
       "value": 760,
       "use": "From this width a page has two columns."
-    },
-    "continueSideBySideFrom": {
-      "value": 270,
-      "use": "From this width the Continue card has its cover at the side."
     },
     "narrowestDateRow": {
       "value": 300,

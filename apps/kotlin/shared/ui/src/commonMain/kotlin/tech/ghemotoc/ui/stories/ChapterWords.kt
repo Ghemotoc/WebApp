@@ -1,6 +1,6 @@
 /*
  * What a chapter is called, on its own and inside a sentence (APPS-HUB-1; the website's src/lib/chapter-kinds.ts).
- * Who calls it: Home's Continue reading card, and later the reader and the story page.
+ * Who calls it: Home's Continue reading card, the Library, the reader and the story page.
  * What it calls next: the generated texts common.chapterKinds.
  *
  * Only a plain chapter has a number; a prologue, an epilogue and the other kinds go by name
@@ -8,8 +8,11 @@
  */
 package tech.ghemotoc.ui.stories
 
+import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appLibrary__poemNumber
 import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__acknowledgements
 import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__afterword
 import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__appendix
@@ -40,6 +43,7 @@ import tech.ghemotoc.ui.resources.common__chapterKinds__names__part
 import tech.ghemotoc.ui.resources.common__chapterKinds__names__preface
 import tech.ghemotoc.ui.resources.common__chapterKinds__names__prologue
 import tech.ghemotoc.ui.resources.common__chapterKinds__names__references
+import tech.ghemotoc.ui.resources.library__lists__page__chapterNumberOnly
 
 /** The kind of a plain, numbered chapter. */
 const val NUMBERED_CHAPTER = "chapter"
@@ -88,3 +92,11 @@ private val names: Map<String, StringResource> = mapOf(
 
 /** The name of [kind] on its own; "Chapter" for a kind this version doesn't know. */
 fun chapterKindName(kind: String): StringResource = names[kind] ?: Res.string.common__chapterKinds__names__chapter
+
+/** "Chapter 14", "Poem 3" or "Prologue". */
+@Composable
+internal fun chapterWords(story: StoryCardAnswer, kind: String, number: Int?): String = when {
+    number == null -> stringResource(chapterKindName(kind))
+    story.isPoetry -> stringResource(Res.string.appLibrary__poemNumber, number)
+    else -> stringResource(Res.string.library__lists__page__chapterNumberOnly, number)
+}

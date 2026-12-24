@@ -32,12 +32,16 @@ class ScreenPicturesTest {
     @Test
     fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
         photograph(person = null, visitorShots() + partsShots())
+        photograph("newcomer", newcomerShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
     }
 
     /** What a person without an account can open. */
     private fun visitorShots(): List<Shot> = listOf(
         Shot("visitor-home"),
+        Shot("visitor-home-large", textSize = LARGEST_TEXT),
+        Shot("visitor-home-ro", language = "ro"),
+        Shot("visitor-home-night", device = Device.PhoneNight),
         Shot("visitor-library", TopLevelDestination.Library),
         Shot("visitor-write", TopLevelDestination.Write),
         Shot("visitor-profile", TopLevelDestination.Profile),
@@ -47,6 +51,12 @@ class ScreenPicturesTest {
         Shot("visitor-join", route = AppRoute.Join),
         Shot("visitor-story", route = AppRoute.Story("sample-1")),
         Shot("visitor-reader", route = AppRoute.Chapter("sample-1", "smp00101")),
+    )
+
+    /** Home on the day of joining: the tips and the two shelves (answers/newcomer.json, written by hand). */
+    private fun newcomerShots(): List<Shot> = listOf(
+        Shot("home-new-member"),
+        Shot("home-new-member-large", textSize = LARGEST_TEXT),
     )
 
     /** The shared parts on one page, on each size, at night and with the largest text. */

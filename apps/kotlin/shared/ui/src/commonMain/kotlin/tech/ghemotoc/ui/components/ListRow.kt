@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,6 +43,9 @@ private const val TITLE_LINES = 2
  */
 class RowEnd(val text: String, val spoken: String = text)
 
+/** False for the last row of a list, which has no line under it (Sasha's rules, 23 Dec 2026). */
+internal val LocalHasLineUnder = compositionLocalOf { true }
+
 /**
  * How the words of a row look.
  *
@@ -56,7 +60,7 @@ internal fun titleLook(title: TextStyle = GhemotocText.titleRow) =
     RowLook(title, GhemotocTokens.colors.heading, GhemotocText.meta)
 
 /**
- * The row, with a fine line under it.
+ * The row, with a fine line under it unless it is a list's last (LocalHasLineUnder).
  *
  * @param line the facts under the title, or null for a row of one line.
  * @param onOpen what a tap on the row does, or null for a row that opens nothing.
@@ -91,7 +95,7 @@ internal fun ListRow(
             if (!isLarge && end != null) EndFact(end)
             after()
         }
-        HorizontalDivider(color = GhemotocTokens.colors.border)
+        if (LocalHasLineUnder.current) HorizontalDivider(color = GhemotocTokens.colors.border)
     }
 }
 

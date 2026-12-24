@@ -9,8 +9,12 @@ package tech.ghemotoc.ui.home
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.builtins.nullable
 import tech.ghemotoc.core.database.BrowseStoriesRpc
+import tech.ghemotoc.core.database.CloseMemberHintRpc
+import tech.ghemotoc.core.database.LandingPassageRpc
 import tech.ghemotoc.core.database.MyDiscoverCardsRpc
+import tech.ghemotoc.core.database.MyMemberHintsRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.ReadingLanguagesRepository
@@ -35,9 +39,10 @@ class HomeRepository(private val calls: DatabaseCalls) {
      *   look as if the member had stopped reading or followed nobody.
      */
     suspend fun memberHome(interfaceLanguage: String): DataResult<HomeContent> = coroutineScope {
-        // Step 1: the Continue reading card and the followed writers' stories, side by side.
+        // Step 1: the Continue reading card, the followed writers' stories and the tips, side by side.
         val cards = async { calls.call(MyDiscoverCardsRpc.NAME, null, DiscoverCardsAnswer.serializer()) }
         val followed = async { stories(StoryListKind.Following, languages = null) }
+        val tips = async { hasTips() }
         val cardsAnswer = cards.await()
         val followedAnswer = followed.await()
         if (cardsAnswer is DataResult.Failure) return@coroutineScope cardsAnswer
@@ -45,12 +50,24 @@ class HomeRepository(private val calls: DatabaseCalls) {
         val continueReading = (cardsAnswer as DataResult.Success).value.continueReading
         val newChapters = (followedAnswer as DataResult.Success).value.stories
 
-        // Step 2: trending stories only when no followed writer has anything to read.
+        // Step 2: the two shelves only when no followed writer has anything to read.
         if (newChapters.isNotEmpty()) {
-            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, trending = null))
+            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await()))
         }
-        stories(StoryListKind.Trending, languages = languagesToRead(interfaceLanguage))
-            .map { trending -> HomeContent.Member(continueReading, emptyList(), trending) }
+        shelves(languagesToRead(interfaceLanguage))
+            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await()) }
+    }
+
+    /** Whether the tips for new members are due; a page is whole without them, so a problem means no. */
+    private suspend fun hasTips(): Boolean {
+        val answer = calls.call(MyMemberHintsRpc.NAME, null, MemberHintsAnswer.serializer())
+        return answer is DataResult.Success && areHomeTipsDue(answer.value)
+    }
+
+    /** Hides the tips for good. */
+    suspend fun hideTips(): DataResult<Unit> {
+        val args = CloseMemberHintRpc.Args(HOME_TIPS)
+        return calls.call(CloseMemberHintRpc.NAME, args, CloseMemberHintRpc.Args.serializer(), CloseMemberHintRpc.result)
     }
 
     /**
@@ -63,16 +80,27 @@ class HomeRepository(private val calls: DatabaseCalls) {
         return picked.joinToString(",").ifEmpty { defaultLanguages(interfaceLanguage) }
     }
 
-    /** Home for someone who isn't signed in: trending and completed stories in the app's language. */
+    /** Home for someone who isn't signed in: a passage and two shelves in the app's language. */
     suspend fun visitorHome(interfaceLanguage: String): DataResult<HomeContent> = coroutineScope {
-        val trending = async { stories(StoryListKind.Trending, languages = interfaceLanguage) }
-        val completed = async { stories(StoryListKind.Completed, languages = interfaceLanguage) }
+        val passage = async { passage(interfaceLanguage) }
+        shelves(interfaceLanguage).map { shelves -> HomeContent.Visitor(passage.await(), shelves) }
+    }
+
+    /** A passage from a classic; null when none fits or it can't be read, and Home goes without it. */
+    private suspend fun passage(language: String): PassageAnswer? {
+        val args = LandingPassageRpc.Args(wantedLanguage = language)
+        val answer = calls.call(LandingPassageRpc.NAME, args, LandingPassageRpc.Args.serializer(), PassageAnswer.serializer().nullable)
+        return if (answer is DataResult.Success) answer.value else null
+    }
+
+    /** Trending and completed stories, side by side; [languages] is a comma-separated filter. */
+    private suspend fun shelves(languages: String): DataResult<HomeShelves> = coroutineScope {
+        val trending = async { stories(StoryListKind.Trending, languages) }
+        val completed = async { stories(StoryListKind.Completed, languages) }
         val trendingAnswer = trending.await()
         val completedAnswer = completed.await()
         if (trendingAnswer is DataResult.Failure) return@coroutineScope trendingAnswer
-        completedAnswer.map { completedStories ->
-            HomeContent.Visitor((trendingAnswer as DataResult.Success).value, completedStories)
-        }
+        completedAnswer.map { HomeShelves((trendingAnswer as DataResult.Success).value, it) }
     }
 
     /** One list of stories; [languages] is a comma-separated filter, or null for every language. */
