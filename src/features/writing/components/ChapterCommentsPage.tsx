@@ -11,7 +11,6 @@
  * What it calls: useMyChapterComments (my_chapter_comments()) and WriterCommentCard.
  */
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
@@ -24,6 +23,7 @@ import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 
 import type { CommentedStory } from '../api/chapterComments';
 import { useMyChapterComments } from '../hooks/useMyChapterComments';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 import { WriterCommentCard } from './WriterCommentCard';
 
@@ -32,7 +32,7 @@ const everyStory = '';
 
 /** The link back, the eyebrow, the heading and one line on what the list holds. */
 function CommentsHeader() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <header className="flex flex-col gap-4">
       <Link
@@ -61,7 +61,7 @@ function StoryFilter({
   chosen: string;
   onChoose: (slug: string) => void;
 }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   if (stories.length < 2) return null;
   return (
     <Select
@@ -80,7 +80,7 @@ function StoryFilter({
 
 /** The filter, the list and "Show older", once the writer is known to be signed in. */
 function CommentsBody() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   const [chosenStory, setChosenStory] = useState(everyStory);
   const list = useMyChapterComments(chosenStory === everyStory ? null : chosenStory);
   if (list.loadFailed) return <Notice tone="error">{t('allComments.loadFailed')}</Notice>;
@@ -89,7 +89,7 @@ function CommentsBody() {
       <StoryFilter stories={list.stories} chosen={chosenStory} onChoose={setChosenStory} />
       {/* Step 1: a plain line when nobody has commented yet (or not on this story). */}
       {list.isLoaded && list.comments.length === 0 && (
-        <p className="m-0 text-ink-muted">{t('dashboard.comments.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('yourWriting:dashboard.comments.empty')}</p>
       )}
       {/* Step 2: the comments, newest first, one column so long comments stay easy to read. */}
       {list.comments.length > 0 && (
@@ -128,7 +128,7 @@ function CommentsBody() {
  * @returns the comments page, or the log-in page for a visitor
  */
 export function ChapterCommentsPage() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   const { userId, isKnown } = useSession();
   if (!isKnown) return null;
   // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).

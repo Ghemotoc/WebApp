@@ -20,6 +20,7 @@ import { formatLocalDateTime } from '@/lib/local-time';
 import type { DashboardChapter } from '../api/dashboard';
 import { waitingChapters } from '../lib/dashboardChapters';
 import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** What one waiting chapter's row needs. */
 interface WaitingRowProps {
@@ -55,7 +56,9 @@ function rowFacts(
   const savedAt = chapter.draftSavedAt ?? new Date().toISOString();
   return [
     state,
-    { text: t('dashboard.notPublished.savedWhen', { when: timeAgo(savedAt, language) }) },
+    {
+      text: t('yourWriting:dashboard.notPublished.savedWhen', { when: timeAgo(savedAt, language) }),
+    },
     { text: t('manageChapters:meta.words', { count: chapter.wordCount }) },
   ];
 }
@@ -67,14 +70,17 @@ function rowFacts(
  * @returns the list item
  */
 function WaitingRow({ chapter, storyTitle }: WaitingRowProps) {
+  useYourWritingTranslation();
   const { t, i18n } = useManageChaptersTranslation();
   const isScheduled = chapter.status === 'scheduled' && chapter.scheduledFor !== null;
-  const title = t('dashboard.notPublished.rowTitle', {
+  const title = t('yourWriting:dashboard.notPublished.rowTitle', {
     story: storyTitle,
     number: chapter.position,
   });
   const action = t(
-    isScheduled ? 'dashboard.notPublished.reschedule' : 'dashboard.notPublished.edit',
+    isScheduled
+      ? 'yourWriting:dashboard.notPublished.reschedule'
+      : 'yourWriting:dashboard.notPublished.edit',
   );
   return (
     <li className="flex min-h-14 items-center gap-3 border-b border-border px-1 py-3">
@@ -108,6 +114,7 @@ export interface NotPublishedYetProps {
  * @returns the section
  */
 export function NotPublishedYet({ chapters, storyTitles }: NotPublishedYetProps) {
+  useYourWritingTranslation();
   const { t } = useManageChaptersTranslation();
   const waiting = waitingChapters(chapters);
   return (
@@ -116,10 +123,12 @@ export function NotPublishedYet({ chapters, storyTitles }: NotPublishedYetProps)
       className="flex min-w-0 flex-col gap-3 rounded-card border border-border p-5 sm:p-6"
     >
       <h2 id="dashboard-waiting-heading" className="m-0 type-subheading text-ink-heading">
-        {t('dashboard.notPublished.heading')}
+        {t('yourWriting:dashboard.notPublished.heading')}
       </h2>
       {waiting.length === 0 ? (
-        <p className="m-0 type-body text-ink-muted">{t('dashboard.notPublished.empty')}</p>
+        <p className="m-0 type-body text-ink-muted">
+          {t('yourWriting:dashboard.notPublished.empty')}
+        </p>
       ) : (
         <ul className="m-0 list-none border-t border-border p-0">
           {waiting.map((chapter) => (

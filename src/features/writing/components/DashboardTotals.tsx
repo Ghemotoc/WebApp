@@ -18,13 +18,13 @@
  * Who uses it: WriterDashboardTop. Its numbers come from useWriterDashboard (writer_dashboard()).
  */
 import type { TFunction } from 'i18next';
-import { useTranslation } from 'react-i18next';
 
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { FactTip } from '@/components/ui/FactTip';
 
 import type { DashboardChanges, DashboardPeriod, WriterDashboard } from '../api/dashboard';
 import { formatShownCount } from '../lib/dashboardNumbers';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** One figure: label, value and the change line (empty when none shows). */
 interface Figure {
@@ -46,10 +46,10 @@ interface Figure {
  */
 function changeWords(change: number | null, isFirst: boolean, t: TFunction<'writing'>): string {
   if (change === null) return '';
-  if (change === 0) return t('dashboard.totals.same');
+  if (change === 0) return t('yourWriting:dashboard.totals.same');
   const direction = change > 0 ? 'up' : 'down';
   const key = isFirst ? `${direction}First` : direction;
-  return t(`dashboard.totals.${key}`, { value: Math.abs(change) });
+  return t(`yourWriting:dashboard.totals.${key}`, { value: Math.abs(change) });
 }
 
 /**
@@ -65,25 +65,37 @@ function figuresFor(
   language: string,
   t: TFunction<'writing'>,
 ): Figure[] {
-  const fewer = t('dashboard.fewerThanFive');
+  const fewer = t('yourWriting:dashboard.fewerThanFive');
   const { totals } = dashboard;
   // The changes compare with the month before, so they show only over the last 30 days.
   const changes = dashboard.period === 'last_30_days' ? totals.changes : null;
   const changeOf = (key: keyof DashboardChanges) => (changes === null ? null : changes[key]);
   const rows: { label: string; count: number | null; change: number | null }[] = [
-    { label: t('dashboard.totals.reads'), count: totals.reads, change: changeOf('reads') },
+    {
+      label: t('yourWriting:dashboard.totals.reads'),
+      count: totals.reads,
+      change: changeOf('reads'),
+    },
   ];
   // Readers joins once the database sends it (the D01 database part).
   if (totals.readers !== undefined) {
     rows.push({
-      label: t('dashboard.totals.readers'),
+      label: t('yourWriting:dashboard.totals.readers'),
       count: totals.readers,
       change: changeOf('readers'),
     });
   }
   rows.push(
-    { label: t('dashboard.totals.likes'), count: totals.likes, change: changeOf('likes') },
-    { label: t('dashboard.totals.notes'), count: totals.comments, change: changeOf('notes') },
+    {
+      label: t('yourWriting:dashboard.totals.likes'),
+      count: totals.likes,
+      change: changeOf('likes'),
+    },
+    {
+      label: t('yourWriting:dashboard.totals.notes'),
+      count: totals.comments,
+      change: changeOf('notes'),
+    },
   );
   return rows.map((row, index) => {
     const value = formatShownCount(row.count, language, fewer);
@@ -131,7 +143,7 @@ export interface DashboardTotalsProps {
  * @returns the section
  */
 export function DashboardTotals({ dashboard, period, onPeriodChange }: DashboardTotalsProps) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useYourWritingTranslation();
   const figures = figuresFor(dashboard, i18n.language, t);
   return (
     <section
@@ -140,14 +152,14 @@ export function DashboardTotals({ dashboard, period, onPeriodChange }: Dashboard
     >
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <h2 id="dashboard-totals-heading" className="m-0 eyebrow-type text-on-card">
-          {t('dashboard.totals.heading')}
+          {t('yourWriting:dashboard.totals.heading')}
         </h2>
         <CompactSegments
-          legend={t('dashboard.totals.periodLabel')}
+          legend={t('yourWriting:dashboard.totals.periodLabel')}
           name="dashboard-period"
           options={[
-            { value: 'last_30_days', label: t('dashboard.totals.last30Days') },
-            { value: 'all', label: t('dashboard.totals.allTime') },
+            { value: 'last_30_days', label: t('yourWriting:dashboard.totals.last30Days') },
+            { value: 'all', label: t('yourWriting:dashboard.totals.allTime') },
           ]}
           value={period}
           onChange={onPeriodChange}
@@ -162,9 +174,9 @@ export function DashboardTotals({ dashboard, period, onPeriodChange }: Dashboard
       {/* "Totals only" with the why in the i (canvas Version 41, board D01). */}
       <FactTip
         className="text-on-card"
-        fact={t('dashboard.totals.privacyFact')}
-        text={t('dashboard.totals.privacyLine')}
-        buttonLabel={t('dashboard.totals.privacyTipLabel')}
+        fact={t('yourWriting:dashboard.totals.privacyFact')}
+        text={t('yourWriting:dashboard.totals.privacyLine')}
+        buttonLabel={t('yourWriting:dashboard.totals.privacyTipLabel')}
       />
     </section>
   );

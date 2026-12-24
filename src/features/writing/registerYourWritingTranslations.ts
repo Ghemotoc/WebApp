@@ -1,14 +1,15 @@
 /**
  * Adds the texts of the Writing page (the "yourWriting" namespace: its heading and lead, Story by
- * story, and what a writer without a story sees) to the translations when that page first renders
- * (S1-E11-105).
+ * story, the numbers and comments, and what a writer without a story sees) to the translations when
+ * that page first renders (S1-E11-105).
  *
  * Why not in writing.json: writing.json travels with every first page, the chapter reader
  * included, and the reader's cold download has a script budget (e2e/reader-performance.spec.ts,
  * S1-E4-01b). Only a writer on /write reads these texts, so they travel with that page instead, as
  * the Manage chapters texts do.
- * Who calls it: the Writing page's components in src/features/writing/components (YourWritingPage,
- * WritingHeader, StoryByStory, WriteEmptyState and its two lists), through useYourWritingTranslation().
+ * Who calls it: the components of the Writing page and the Comments page beside it in
+ * src/features/writing/components (YourWritingPage, StoryByStory, DashboardTotals, WriteEmptyState
+ * and the rest), through useYourWritingTranslation().
  * What it calls: src/lib/namespace-translations.ts.
  */
 import { useTranslation } from 'react-i18next';
