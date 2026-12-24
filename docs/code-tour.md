@@ -517,7 +517,8 @@ handle_new_auth_user() → verified_signup_country(token) with Vault's signup_co
 
 Nobody is asked for the country and no member page shows it (AUD-2; Robert, 12 Dec 2026, 05:21 UTC; Terms of use 1.1): it comes from the connection at sign-up, and staff correct it on request (`admin_set_member_detail()`, ADMIN-EDIT). Hiding where you are with a VPN is the member's own risk under the Terms.
 
-The province or state (REGION-1, 22 Dec 2026) is read only for Canada and the US and never logged. `legal_region_code` keeps one of three things: a region with a rule of its own ("QC"), "ZZ" when the region couldn't be read (that country's strictest ages apply, from its "ZZ" row in `country_age_rules`), or '' when it was read and has no rule of its own. A region token that is missing, forged, older than 10 minutes or for another country counts as "couldn't read it". The token leaves the login's sign-up data at once. Staff correct it with the country in Member details (`MemberCountryField`; the value is "CA-QC", "CA-ZZ" or "CA"). Locally, set a region with a test's `X-Fake-Region` header. Tests: pgTAP `565`, `server/signup-context.test.ts`, `MemberCountryField.test.tsx`.
+The province or state (REGION-1, 22 Dec 2026) is read only for Canada and the US and never logged.
+The apps ask the same address (`ConnectionSource.kt`) and send the same signed answers. `legal_region_code` keeps one of three things: a region with a rule of its own ("QC"), "ZZ" when the region couldn't be read (that country's strictest ages apply, from its "ZZ" row in `country_age_rules`), or '' when it was read and has no rule of its own. A region token that is missing, forged, older than 10 minutes or for another country counts as "couldn't read it". The token leaves the login's sign-up data at once. Staff correct it with the country in Member details (`MemberCountryField`; the value is "CA-QC", "CA-ZZ" or "CA"). Locally, set a region with a test's `X-Fake-Region` header. Tests: pgTAP `565`, `server/signup-context.test.ts`, `MemberCountryField.test.tsx`.
 
 ## The age rules by country (MARKETS-1)
 
@@ -2757,6 +2758,8 @@ A tag is one idea with a name in each language (Fantasy, Fantezie). A name nobod
   page's language as the database's answer comes in, with the words in
   `src/locales/<language>/authorNames.json`; `src/app/useNamesInNewLanguage.ts` asks again when the
   reader switches language. A new kind of description needs a key there and in every language's file.
+  In the apps `ui/stories/ClassicAuthorName.kt` does the same with the same words; a new kind needs a
+  line in its list too.
 - **Tests:** `supabase/tests/database/175-tags.test.sql`, `e2e/tags.spec.ts`, `src/features/tags/lib/tagCatalogue.test.ts`.
 
 ### Rank badges on the cover (CMS-1g)

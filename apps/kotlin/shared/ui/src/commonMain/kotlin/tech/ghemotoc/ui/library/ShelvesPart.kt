@@ -157,6 +157,7 @@ private fun CoverBand(stories: List<StoryCardAnswer>, color: Color, open: (AppRo
 }
 
 /** What a screen reader says for a cover that stands alone: its title and writer. */
+@Composable
 internal fun spokenCover(story: StoryCardAnswer): String = "${story.title}, ${story.writer.shownName}"
 
 /** The band of a shelf with nothing on it. */

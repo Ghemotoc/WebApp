@@ -57,6 +57,7 @@ import tech.ghemotoc.ui.resources.writing__rating__all_ages
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.stories.chapterNameInSentence
+import tech.ghemotoc.ui.stories.classicAuthorName
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
 
@@ -66,7 +67,7 @@ internal fun interfaceLanguage(): String = interfaceLanguageFor(Locale.current.l
 
 /** The classic author's name, or the writer's pen name or "@username". */
 internal val StoryPageAnswer.shownWriter: String
-    get() = writer.classicAuthor?.name ?: coverWriterName(writer.handle, writer.displayName)
+    @Composable get() = writer.classicAuthor?.let { classicAuthorName(it.name) } ?: coverWriterName(writer.handle, writer.displayName)
 
 /** What the cover rules need. */
 internal val StoryPageAnswer.coverSource: CoverSource

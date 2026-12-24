@@ -35,13 +35,11 @@ const numberingLanguage = 'en';
 
 /**
  * Website-only locale files: emails, search-engine text, the website's design-system page,
- * the descriptions that stand for a classic's author (S1-E18-29; the apps get them with a story of
- * their own), landing pages, the Canva flow (a website-only sheet in the native design, W06) and the page behind a
+ * landing pages, the Canva flow (a website-only sheet in the native design, W06) and the page behind a
  * banned person's data copy link, which opens from an email, signed out (S1-E13-10).
  */
 export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
-  'authorNames',
   'canva',
   'design',
   'email',
@@ -84,6 +82,7 @@ export const appFiles: readonly string[] = [
   'appearance',
   'atlas',
   'auth',
+  'authorNames',
   'avatars',
   'certificates',
   'chapterEndAbout',

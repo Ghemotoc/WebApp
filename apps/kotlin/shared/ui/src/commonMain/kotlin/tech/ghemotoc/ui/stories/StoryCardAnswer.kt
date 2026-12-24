@@ -9,8 +9,10 @@
  */
 package tech.ghemotoc.ui.stories
 
+import androidx.compose.runtime.Composable
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 import tech.ghemotoc.ui.covers.CoverSource
 import tech.ghemotoc.ui.covers.coverWriterName
 
@@ -23,14 +25,24 @@ private const val DRAWN = "drawn"
 /** The cover kind the writer uploaded. */
 private const val UPLOAD = "upload"
 
-/** The person who wrote the story. */
+/**
+ * The person who wrote the story.
+ *
+ * @property classicAuthor a classic's record of its author, or null for a member's story.
+ */
 @Serializable
 data class StoryWriterAnswer(
     val handle: String,
     @SerialName("display_name") val displayName: String,
+    @SerialName("classic_author") val classicAuthor: JsonObject? = null,
 ) {
-    /** The pen name, or "@handle" for a writer without one, as covers and lists show it. */
-    val shownName: String get() = coverWriterName(handle, displayName)
+    /**
+     * The name as covers and lists show it: the pen name, "@handle" for a writer without one, or a
+     * classic's author in the app's language.
+     */
+    val shownName: String
+        @Composable get() =
+            if (classicAuthor == null) coverWriterName(handle, displayName) else classicAuthorName(displayName)
 }
 
 /** What the writer chose for the cover. */
