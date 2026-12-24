@@ -12,9 +12,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,9 +33,10 @@ import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.NoticeLine
+import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -59,8 +57,6 @@ import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.theme.GhemotocFixed
-import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Enough blur that no line of the page can be read. */
@@ -163,9 +159,7 @@ private fun StoryBody(
         ScreenState.Empty -> StoryUnavailable()
         is ScreenState.Problem -> when (state.problem) {
             DataProblem.NotFound -> StoryUnavailable()
-            else -> Column(Modifier.verticalScroll(rememberScrollState())) {
-                PageSection { CouldNotLoad(state.problem, failedTries, onTryAgain) }
-            }
+            else -> StartPage { CouldNotLoad(state.problem, failedTries, onTryAgain) }
         }
         is ScreenState.Ready -> when (state.value.story.unavailableHere) {
             true -> StoryMessage(Res.string.reading__unavailableHere__title, Res.string.reading__unavailableHere__body)
@@ -181,18 +175,8 @@ private fun StoryUnavailable() =
 
 /** A heading and one line, in place of the page. */
 @Composable
-internal fun StoryMessage(title: StringResource, body: StringResource) {
-    Column(Modifier.verticalScroll(rememberScrollState())) {
-        PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(title)) }
-        PageSection(top = GhemotocSpace.small) {
-            Text(
-                stringResource(body),
-                style = GhemotocText.body,
-                color = GhemotocTokens.colors.body,
-            )
-        }
-    }
-}
+internal fun StoryMessage(title: StringResource, body: StringResource) =
+    StartPage { StartMessage(stringResource(title), stringResource(body), isWholePage = true) }
 
 /** The question over the frosted page. */
 @Composable
@@ -234,7 +218,7 @@ private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, onClose: 
 @Composable
 private fun StoryNoticeLine(story: StoryPageLoader, modifier: Modifier) {
     val notice by story.notice.collectAsStateWithLifecycle()
-    NoticeLine(notice?.let { stringResource(wordsFor(it)) }, story::noticeShown, modifier)
+    Notice(notice?.let { stringResource(wordsFor(it)) }, story::noticeShown, modifier)
 }
 
 /** The line for each notice. */

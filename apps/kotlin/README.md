@@ -121,6 +121,18 @@ They live in `shared/ui/.../ui/components/`. A screen never uses Material's own.
 
 `PartsPage.kt` in the picture test draws them together (`parts*.png`).
 
+## Windows, cards, empty pages and notices (S1-E16-17c)
+
+- `WindowPage`: a window from the bottom, for a short task or a question. It draws the name, Close (at
+  the start on iPhone, at the end on Android), Back in a later step (`onBack`) and the buttons. Words
+  in the middle of it are `WindowText`. In a question the main button comes first.
+- `StartMessage`: what stands where a list or a page has nothing to show, with the next step under it.
+  `StartPage` puts it in the middle of the room under the bar; `isWholePage` takes the larger title.
+- `ContentCard`: the box with one fill and 16 px corners. A page never paints its own.
+- `Notice`: the bar at the foot that says what happened, with one action such as Undo.
+
+To see a window in the pictures, give its `Shot` the words to press in `taps`.
+
 ## Database types (APPS-2a)
 
 `npm run apps:database` writes `shared/core/.../tech/ghemotoc/core/database/` from

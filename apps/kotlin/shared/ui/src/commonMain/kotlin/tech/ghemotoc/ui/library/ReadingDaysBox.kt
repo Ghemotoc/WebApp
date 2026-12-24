@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -30,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__dayShort__fri
@@ -55,7 +55,6 @@ import tech.ghemotoc.ui.resources.library__habit__todayMinutes
 import tech.ghemotoc.ui.resources.library__habit__todayOf
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocFixed
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -75,11 +74,7 @@ private enum class Weekday(val whole: StringResource, val short: StringResource)
 /** The box: heading, target, chart, and today in words. */
 @Composable
 internal fun ReadingDaysBox(habit: ReadingHabitAnswer) {
-    val shape = RoundedCornerShape(GhemotocRadii.card)
-    Column(
-        Modifier.fillMaxWidth().background(GhemotocTokens.colors.surfaceBox, shape).padding(GhemotocSpace.cardInside),
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-    ) {
+    ContentCard(gap = GhemotocSpace.medium) {
         Column {
             SectionTitle(stringResource(Res.string.library__habit__heading))
             if (habit.target != null) MetaText(stringResource(Res.string.appLibrary__target, habit.target))

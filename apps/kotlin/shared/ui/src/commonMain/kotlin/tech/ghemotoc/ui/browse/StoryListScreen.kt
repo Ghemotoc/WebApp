@@ -42,6 +42,7 @@ import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.covers.coversForRow
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -59,7 +60,6 @@ import tech.ghemotoc.ui.state.PagedLoader
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.CoverColumns
-import tech.ghemotoc.ui.stories.ListEmpty
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryListControls
 import tech.ghemotoc.ui.stories.StoryListKind
@@ -205,10 +205,10 @@ private fun LazyGridScope.wholeLine(name: String, content: @Composable () -> Uni
 @Composable
 private fun NothingListed(request: StoryListRequest, onChange: (StoryListRequest) -> Unit) {
     if (!request.isFiltered) {
-        ListEmpty(stringResource(Res.string.discovery__seeAll__empty), line = null) {}
+        StartMessage(stringResource(Res.string.discovery__seeAll__empty), modifier = Modifier.padding(top = GhemotocSpace.section))
         return
     }
-    ListEmpty(stringResource(Res.string.discovery__seeAll__nothingMatches), line = null) {
+    StartMessage(stringResource(Res.string.discovery__seeAll__nothingMatches), modifier = Modifier.padding(top = GhemotocSpace.section)) {
         QuietButton(
             stringResource(Res.string.discovery__seeAll__clearFilters),
             onClick = { onChange(request.withoutFilters()) },

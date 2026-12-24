@@ -5,7 +5,6 @@
  */
 package tech.ghemotoc.ui.library
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,12 +19,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.RowEnd
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__shelves__newChapter
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.StoryCardAnswer
@@ -61,7 +60,7 @@ private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> U
     val navigator = LocalAppNavigator.current
     LazyColumn {
         if (content.pile.stories.isEmpty()) {
-            item(key = "empty") { Box(Modifier.padding(top = GhemotocSpace.section)) { PageText(emptyLine) } }
+            item(key = "empty") { StartMessage(emptyLine, modifier = Modifier.padding(top = GhemotocSpace.section)) }
         }
         items(content.pile.stories, key = { it.id }) { story ->
             StoryRow(

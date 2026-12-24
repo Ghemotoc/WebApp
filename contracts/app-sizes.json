@@ -310,10 +310,6 @@
       "value": 16,
       "use": "The margin of a sheet from the foot of the screen."
     },
-    "sheetEdgeWide": {
-      "value": 20,
-      "use": "The margin of the report and text sheets."
-    },
     "sheetFoot": {
       "value": 24,
       "use": "Under the last thing in a sheet."
@@ -554,14 +550,6 @@
       "value": 32,
       "use": "The shield over a gate's question."
     },
-    "iconProblem": {
-      "value": 36,
-      "use": "The icon of a page that is empty or did not load."
-    },
-    "problemBadge": {
-      "value": 72,
-      "use": "The box behind that icon."
-    },
     "badge": {
       "value": 20,
       "use": "The least size of the badge on the Inbox button."
@@ -601,6 +589,14 @@
     "widestText": {
       "value": 560,
       "use": "The widest a gate's or a bio's text grows."
+    },
+    "windowHandle": {
+      "value": 32,
+      "use": "How wide the handle at the top of a window from the bottom is, on Android."
+    },
+    "widestMessage": {
+      "value": 300,
+      "use": "The widest the words of an empty list or a page that did not load grow."
     },
     "widestForm": {
       "value": 480,

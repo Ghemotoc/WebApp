@@ -26,6 +26,7 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.people.PersonRow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSearch__browse
@@ -47,7 +48,6 @@ import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.state.SkeletonBlock
-import tech.ghemotoc.ui.stories.ListEmpty
 import tech.ghemotoc.ui.stories.SortMenu
 import tech.ghemotoc.ui.stories.StoryListControls
 import tech.ghemotoc.ui.stories.StoryRow
@@ -142,9 +142,10 @@ private fun LazyListScope.foundStories(results: SearchResults, actions: SearchAc
 /** The writers, or that there are none. */
 private fun LazyListScope.foundWriters(results: SearchResults, actions: SearchActions) =
     foundItems(results.writers, results.failedTries, "writers", actions.tryWritersAgain, actions.moreWriters, empty = {
-        ListEmpty(
+        StartMessage(
             stringResource(Res.string.search__tabs__noneWriters, results.searched.words),
             stringResource(Res.string.appSearch__checkSpelling),
+            Modifier.padding(top = GhemotocSpace.section),
         ) { QuietButton(stringResource(Res.string.appSearch__browse), actions.browse) }
     }) { listed ->
         items(listed.items, key = { "writer-${it.handle}" }) { writer ->
@@ -193,7 +194,7 @@ private fun NoStories(results: SearchResults, actions: SearchActions) {
     val words = results.searched.words
     val request = results.request
     if (request != null && request.isFiltered) {
-        ListEmpty(stringResource(Res.string.search__stories__noneFiltered), line = null) {
+        StartMessage(stringResource(Res.string.search__stories__noneFiltered), modifier = Modifier.padding(top = GhemotocSpace.section)) {
             QuietButton(
                 stringResource(Res.string.discovery__seeAll__clearFilters),
                 onClick = { actions.changeStories(request.withoutFilters()) },
@@ -202,7 +203,11 @@ private fun NoStories(results: SearchResults, actions: SearchActions) {
         return
     }
     val title = if (results.searched.isTag) Res.string.discovery__seeAll__tagEmpty else Res.string.search__stories__none
-    ListEmpty(stringResource(title, words), stringResource(Res.string.appSearch__checkSpelling)) {
+    StartMessage(
+        stringResource(title, words),
+        stringResource(Res.string.appSearch__checkSpelling),
+        Modifier.padding(top = GhemotocSpace.section),
+    ) {
         if (results.suggestion != null) {
             MainButton(
                 stringResource(Res.string.appSearch__searchFor, results.suggestion),

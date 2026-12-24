@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.library
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -14,10 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -37,6 +32,9 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.BarLink
 import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.Notice
+import tech.ghemotoc.ui.components.NoticeAction
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -57,7 +55,6 @@ import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
 import tech.ghemotoc.ui.resources.library__title
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.metaLine
@@ -183,9 +180,10 @@ private fun ShelfHeader(shelf: ShelfAnswer) {
         val onlyYou = if (shelf.isPublic) null else stringResource(Res.string.library__lists__seenBy__onlyYou)
         MetaText(metaLine(shelfFacts(shelf), onlyYou))
         if (shelf.storyCount == 0) {
-            Box(Modifier.padding(top = GhemotocSpace.section)) {
-                PageText(stringResource(Res.string.library__lists__page__emptyTitle))
-            }
+            StartMessage(
+                stringResource(Res.string.library__lists__page__emptyTitle),
+                modifier = Modifier.padding(top = GhemotocSpace.section),
+            )
         }
     }
 }
@@ -194,20 +192,9 @@ private fun ShelfHeader(shelf: ShelfAnswer) {
 @Composable
 private fun NoticeBar(model: ShelfModel, modifier: Modifier) {
     val notice by model.notice.collectAsStateWithLifecycle()
-    val host = remember { SnackbarHostState() }
-    val words = notice?.let { noticeWords(it) }
-    val undo = stringResource(Res.string.appLibrary__undo)
-    LaunchedEffect(notice) {
-        val shown = notice ?: return@LaunchedEffect
-        val removed = shown as? ShelfNotice.Removed
-        val answer = host.showSnackbar(
-            message = words.orEmpty(),
-            actionLabel = if (removed != null) undo else null,
-            duration = SnackbarDuration.Long,
-        )
-        if (removed != null && answer == SnackbarResult.ActionPerformed) model.undo(removed) else model.noticeShown()
-    }
-    SnackbarHost(host, modifier)
+    val removed = notice as? ShelfNotice.Removed
+    val undo = removed?.let { NoticeAction(stringResource(Res.string.appLibrary__undo)) { model.undo(it) } }
+    Notice(notice?.let { noticeWords(it) }, model::noticeShown, modifier, undo, event = notice)
 }
 
 /** What the bar says. */

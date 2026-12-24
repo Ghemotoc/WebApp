@@ -10,20 +10,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,6 +35,8 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.TextField
+import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
 import tech.ghemotoc.ui.library.PushedPage
@@ -83,10 +80,7 @@ import tech.ghemotoc.ui.resources.people__settings__websiteLabel
 import tech.ghemotoc.ui.resources.privacy__personalDetails__explain
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.signin.JoinOrLogIn
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 private const val BIO_LINES = 4
 
@@ -253,27 +247,15 @@ private fun penNameProblem(outcome: NameOutcome): StringResource = when (outcome
 /** Asks before a phone number, an address or a school goes on a public profile. */
 @Composable
 private fun ContactDetailsQuestion(onSave: () -> Unit, onChange: () -> Unit) {
-    val colors = GhemotocTokens.colors
-    AlertDialog(
-        onDismissRequest = onChange,
+    WindowPage(
+        stringResource(Res.string.appProfile__contactDetailsQuestion),
+        onClose = onChange,
         // The safe answer is the main one.
-        confirmButton = { MainButton(stringResource(Res.string.appProfile__backToEditing), onChange) },
-        dismissButton = { QuietButton(stringResource(Res.string.appProfile__saveAnyway), onSave) },
-        title = {
-            Text(
-                stringResource(Res.string.appProfile__contactDetailsQuestion),
-                style = GhemotocText.titleWindow,
-            )
+        buttons = {
+            MainButton(stringResource(Res.string.appProfile__backToEditing), onChange)
+            QuietButton(stringResource(Res.string.appProfile__saveAnyway), onSave)
         },
-        text = {
-            Text(
-                stringResource(Res.string.privacy__personalDetails__explain),
-                style = GhemotocText.body,
-            )
-        },
-        shape = RoundedCornerShape(GhemotocRadii.dialog),
-        containerColor = colors.surfaceDialog,
-        titleContentColor = colors.heading,
-        textContentColor = colors.body,
-    )
+    ) {
+        WindowText(stringResource(Res.string.privacy__personalDetails__explain))
+    }
 }

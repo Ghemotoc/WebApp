@@ -5,7 +5,6 @@
  */
 package tech.ghemotoc.ui.profile
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
@@ -31,6 +30,7 @@ import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.library.LibraryPageLoader
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -43,7 +43,6 @@ import tech.ghemotoc.ui.resources.common__nav__editProfile
 import tech.ghemotoc.ui.resources.people__profile__noStoriesMine
 import tech.ghemotoc.ui.resources.people__profile__noStoriesTitle
 import tech.ghemotoc.ui.resources.people__profile__storyMeta
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.completionName
@@ -128,14 +127,11 @@ private fun ColumnScope.WhoIAm(page: MyProfile) {
 /** Nothing published yet, and what puts something here. */
 @Composable
 private fun NoStories() {
-    Column(Modifier.fillMaxWidth().padding(top = GhemotocSpace.small), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-        Text(
-            stringResource(Res.string.people__profile__noStoriesTitle),
-            style = GhemotocText.label,
-            color = GhemotocTokens.colors.heading,
-        )
-        PageText(stringResource(Res.string.people__profile__noStoriesMine))
-    }
+    StartMessage(
+        stringResource(Res.string.people__profile__noStoriesTitle),
+        stringResource(Res.string.people__profile__noStoriesMine),
+        Modifier.padding(top = GhemotocSpace.wide),
+    )
 }
 
 /** Grey blocks in the shape of the circle, the name, the button and two stories. */

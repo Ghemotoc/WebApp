@@ -12,10 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,6 +26,7 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__activity__publicBookshelves
@@ -68,9 +67,7 @@ internal fun WriterBody(state: ScreenState<WriterContent>, actions: WriterAction
         ScreenState.Empty -> WriterUnavailable()
         is ScreenState.Problem -> when (state.problem) {
             DataProblem.NotFound -> WriterUnavailable()
-            else -> Column(Modifier.verticalScroll(rememberScrollState())) {
-                PageSection { CouldNotLoad(state.problem, failedTries, actions.tryAgain) }
-            }
+            else -> StartPage { CouldNotLoad(state.problem, failedTries, actions.tryAgain) }
         }
         is ScreenState.Ready -> WriterPage(state.value, actions)
     }

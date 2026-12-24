@@ -11,28 +11,20 @@
  */
 package tech.ghemotoc.ui.state
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStates__headingPage
 import tech.ghemotoc.ui.resources.appStates__headingPart
@@ -45,12 +37,7 @@ import tech.ghemotoc.ui.resources.appStates__problems__signedOut
 import tech.ghemotoc.ui.resources.appStates__problems__tooMany
 import tech.ghemotoc.ui.resources.appStates__reportBug
 import tech.ghemotoc.ui.resources.appStates__tryAgain
-import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /**
  * The Could not load state.
@@ -60,8 +47,8 @@ import tech.ghemotoc.ui.theme.LocalGhemotocColors
  *   Report a bug appears from the third.
  * @param onTryAgain loads the part again; shown only when another try can help.
  * @param modifier where the state sits, in place of the part that failed.
- * @param wholePage true when the whole page failed (big icon, page heading); false for one part
- *   of a page, such as a shelf, which gets a smaller heading and no icon.
+ * @param wholePage true when the whole page failed (page heading); false for one part of a
+ *   page, such as a shelf, which gets a smaller heading.
  * @param onReportBug opens Report a bug (Settings, Help); null hides the button until that screen
  *   exists.
  */
@@ -74,28 +61,14 @@ fun CouldNotLoad(
     wholePage: Boolean = true,
     onReportBug: (() -> Unit)? = null,
 ) {
-    Column(
+    val heading = if (wholePage) Res.string.appStates__headingPage else Res.string.appStates__headingPart
+    StartMessage(
+        stringResource(heading),
+        problemText(problem),
         modifier.padding(top = GhemotocSpace.section),
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-        horizontalAlignment = Alignment.Start,
+        isWholePage = wholePage,
     ) {
-        // Step 1: the big icon, for a whole page only; decoration, so screen readers skip it.
-        if (wholePage) StateIcon()
-        // Step 2: the heading, marked as one so TalkBack and VoiceOver can jump to it.
-        val heading = if (wholePage) Res.string.appStates__headingPage else Res.string.appStates__headingPart
-        Text(
-            text = stringResource(heading),
-            style = if (wholePage) GhemotocText.titleMessage else GhemotocText.titleSection,
-            color = LocalGhemotocColors.current.heading,
-            modifier = Modifier.semantics { heading() },
-        )
-        // Step 3: one line saying what happened and what to do.
-        Text(
-            text = problemText(problem),
-            style = GhemotocText.body,
-            color = LocalGhemotocColors.current.body,
-        )
-        // Step 4: the actions that can help with this problem.
+        // The actions that can help with this problem.
         StateActions(problem, failedTries, onTryAgain, onReportBug)
     }
 }
@@ -113,18 +86,6 @@ private fun StateActions(problem: DataProblem, failedTries: Int, onTryAgain: () 
     ) {
         if (showsTryAgain) MainButton(stringResource(Res.string.appStates__tryAgain), onTryAgain)
         if (showsReportBug && onReportBug != null) QuietButton(stringResource(Res.string.appStates__reportBug), onReportBug)
-    }
-}
-
-/** The 72 dp lilac tile with the refresh line icon (the canvas's big state icon). */
-@Composable
-private fun StateIcon() {
-    val colors = LocalGhemotocColors.current
-    Box(
-        Modifier.size(GhemotocSize.problemBadge).background(colors.tint, RoundedCornerShape(GhemotocRadii.dialog)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(GhemotocIcons.Refresh, contentDescription = null, tint = colors.heading, modifier = Modifier.size(GhemotocSize.iconProblem))
     }
 }
 
