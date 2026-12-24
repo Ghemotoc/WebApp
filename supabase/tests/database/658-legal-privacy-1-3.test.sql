@@ -1,5 +1,5 @@
 -- Database test for Privacy notice 1.3 (story S1-E14-21).
--- Covers: the version is current in English and Romanian and nobody accepts again; it names the
+-- Covers: the version is kept (1.4 followed, test 626) in English and Romanian and nobody accepts again; it names the
 -- writing days, their purpose, the 400 days and the totals in both languages; and the sentence that
 -- no longer holds is gone.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
@@ -10,23 +10,21 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(4);
 
-create temporary table current_notice on commit drop as
+create temporary table notice_1_3 on commit drop as
   select versions.*
   from public.legal_document_versions as versions
   join public.legal_documents as documents on documents.id = versions.document_id
-  where documents.slug = 'privacy' and versions.published_at = (
-    select max(newer.published_at) from public.legal_document_versions as newer
-    where newer.document_id = versions.document_id);
+  where documents.slug = 'privacy' and versions.version_label = '1.3';
 
--- Step 1: the newest notice, in both languages.
+-- Step 1: the notice, in both languages.
 select results_eq(
-  $$ select language || ' ' || version_label from current_notice order by language $$,
+  $$ select language || ' ' || version_label from notice_1_3 order by language $$,
   array['en 1.3', 'ro 1.3'],
-  'Privacy notice 1.3 is current in English and Romanian');
+  'Privacy notice 1.3 is kept in English and Romanian');
 
 -- Step 2: not an important change.
 select is(
-  (select bool_or(is_material) from current_notice), false,
+  (select bool_or(is_material) from notice_1_3), false,
   'the version is not material, so nobody accepts anything again');
 
 -- Step 3: the new facts (GDPR art. 13). A missing phrase is listed by name when the test fails.
@@ -46,15 +44,15 @@ select is(
   (select string_agg(expected.phrase, ' | ')
    from expected_phrases as expected
    where not exists (
-     select 1 from current_notice
-     where current_notice.language = expected.language
-       and position(expected.phrase in current_notice.body_markdown) > 0)),
+     select 1 from notice_1_3
+     where notice_1_3.language = expected.language
+       and position(expected.phrase in notice_1_3.body_markdown) > 0)),
   null,
   'the notice names the writing days, their use, the 400 days and the totals, in both languages');
 
 -- Step 4: the old sentence that no list of days exists is gone.
 select is(
-  (select count(*)::int from current_notice
+  (select count(*)::int from notice_1_3
    where body_markdown like '%we never have a list of days%'
      or body_markdown like '%nu avem niciodată o listă a zilelor%'),
   0,

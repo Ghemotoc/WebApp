@@ -19,6 +19,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(55);
 
+-- The switch is on since S1-E14-12; this test begins with it off, so it goes off first.
+update public.feature_flags set is_enabled = false where key = 'banned_account_rights';
+
 -- The live site's rules: open to minors, the check only in the age_check_countries (GB, AU, BR).
 update public.feature_flags set is_enabled = (key = 'date_of_birth_rules') where key in ('adults_only', 'date_of_birth_rules');
 update public.settings set value = to_jsonb(now() - interval '2 years') where key = 'age_proof_asked_from';
