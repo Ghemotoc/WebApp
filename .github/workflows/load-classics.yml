@@ -46,6 +46,14 @@ on:
         description: 'LOAD only: how many minutes one part may take. Raise it only for a part known to need more'
         required: false
         default: '5'
+      rest_seconds:
+        description: 'LOAD only: the rest between two parts, 20 or 10 seconds (10 only while the Read page is quick; the CTO, 24 Dec 2026)'
+        required: false
+        type: choice
+        options:
+          - '20'
+          - '10'
+        default: '20'
 
 permissions:
   contents: read
@@ -129,6 +137,9 @@ jobs:
           SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
           START_PART: ${{ inputs.start_part }}
           PART_MINUTES: ${{ inputs.part_minutes }}
+          PAUSE_SECONDS: ${{ inputs.rest_seconds || '20' }}
+          # The database's size after every 25 parts, so a repair's real growth is known (24 Dec 2026).
+          SIZE_EVERY: '25'
         run: |
           # The site's name lives in one place, src/config/brand.ts, so it is read from there.
           domain=$(sed -nE "s/^ *siteDomain: '([^']+)',$/\1/p" src/config/brand.ts)

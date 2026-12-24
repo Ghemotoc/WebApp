@@ -11,7 +11,9 @@
 #   SITE_URL       the live site, for the home page check (required)
 #   START_PART     the first part to run, to carry on from a stopped run (1)
 #   PART_MINUTES   how long one part may take, in minutes (5)
-#   PAUSE_SECONDS  the rest between two parts (20)
+#   PAUSE_SECONDS  the rest between two parts: 20, or 10 while the Read page is quick (20)
+#   SIZE_EVERY     log the database's size after every this many parts; 0 never (0). Only the
+#                  query pg_database_size(current_database()), the same one SIZE-1 runs.
 #   SITE_WAIT_SECONDS  the wait after a slow home page (300; only the tests change it)
 # Exit codes: 0 every part ran; 64 a setting is wrong; 75 the site stayed slow, nothing is broken
 # and the message says which part to start from; anything else is the failing part's own code.
@@ -25,6 +27,7 @@ start_part="${START_PART:-1}"
 part_minutes="${PART_MINUTES:-5}"
 pause_seconds="${PAUSE_SECONDS:-20}"
 site_wait_seconds="${SITE_WAIT_SECONDS:-300}"
+size_every="${SIZE_EVERY:-0}"
 
 # The home page has to answer within this many seconds before a part may run.
 readonly SITE_LIMIT_SECONDS=5
@@ -95,6 +98,7 @@ require_whole_number START_PART "$start_part" 1
 require_whole_number PART_MINUTES "$part_minutes" 1
 require_whole_number PAUSE_SECONDS "$pause_seconds" 0
 require_whole_number SITE_WAIT_SECONDS "$site_wait_seconds" 0
+require_whole_number SIZE_EVERY "$size_every" 0
 
 # Step 2: list the parts in run order (sort -V keeps part-1000 after part-999).
 mapfile -t parts < <(find "$parts_folder" -maxdepth 1 -name 'part-*.sql' | sort -V)
@@ -109,6 +113,9 @@ for ((number = start_part; number <= count; number++)); do
   part="${parts[number - 1]}"
   echo "Part $number of $count: $(basename "$part")"
   run_part "$number" "$part"
+  if [ "$size_every" -gt 0 ] && [ $(( (number - start_part + 1) % size_every )) -eq 0 ]; then
+    echo "Database size after part $number: $(psql "$DATABASE_URL" --no-psqlrc -Atc 'select pg_database_size(current_database())')"
+  fi
   if [ "$number" -lt "$count" ]; then sleep "$pause_seconds"; fi
 done
 echo "Finished: parts $start_part to $count are in."
