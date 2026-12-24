@@ -57,7 +57,12 @@ decfairy	en-dec-folk-tales-from-the-russian	Folk Tales from the Russian	7	1	92	o
 decfairy	en-dec-folk-tales-from-the-russian	Folk Tales from the Russian	8	1	41	opening after a picture, dropped by the build
 decfairy	en-dec-folk-tales-from-the-russian	Folk Tales from the Russian	9	1	51	opening after a picture, dropped by the build
 decfairy	en-dec-folk-tales-from-the-russian	Folk Tales from the Russian	10	1	100	opening after a picture, dropped by the build
-# 38 books, 295 paragraphs, 11,012 words. Same source, same revision, whole books; chapter counts unchanged, so no chapter moves.
+decmythsa	en-dec-legends-of-the-gods-the-egyptian-texts	Legends of the Gods: The Egyptian Texts	7	1	91	paragraph dropped by an older build (after note 30, as in the source)
+decmythsa	en-dec-legends-of-the-gods-the-egyptian-texts	Legends of the Gods: The Egyptian Texts	32	2	25	author's notes 342 and 343 dropped by an older build
+decmythsa	en-dec-legends-of-the-gods-the-egyptian-texts	Legends of the Gods: The Egyptian Texts	33	2	27	author's notes 344 and 345 dropped by an older build
+decmythsa	en-dec-pygmalion-and-the-image	Pygmalion and the Image	1	4	235	the argument and three stanzas that open with a pictured capital, dropped by the build (the capital comes from the source's own letter)
+# 40 books, 304 paragraphs, 11,390 words. Same source, same revision, whole books; chapter counts unchanged, so no chapter moves.
 # Read by hand and left out on purpose: magazine blurbs, synopses, editors' and translators' prefaces, notes and arguments, contents, indexes, adverts, transcriber notes.
-# Held, not patched (each needs a whole-book look): fr-dec-nouvelles-lettres-dun-voyageur (decrepaird: the Laure Fleury section, 4 paragraphs), the Luther Disputation (decreligiousa), en-dec-pygmalion-and-the-image (decmythsa: verse after two pictures partly kept), en-dec-the-return (decwidea: 1 line, order unclear), en-dec-through-the-sun-in-an-airship (decscifib: preface signature, no preface), nl-dec-prometheus-geboeid (decancient: 1 verse line, place unclear), en-dec-legends-of-the-gods-the-egyptian-texts (decmythsa: 1 paragraph, place unclear).
+# Held books, done: Nouvelles lettres d'un voyageur corrected in decrepaird and the Luther Disputation in decreligiousa (both not loaded yet); Legends of the Gods and Pygmalion added here.
+# Held books checked and not faults: en-dec-the-return (the pack holds another wording of the same lines), en-dec-through-the-sun-in-an-airship (dedication and publisher's adverts only), nl-dec-prometheus-geboeid (the line is there).
 # Checked and not faults: fr-dec-les-tribulations-dun-chinois-en-chine and de-dec-w-u-r (the lines are there in another spelling), en-dec-indian-legends-retold (the lost foreword is not the author's), Bible and Weymouth verses (present, numbered differently).
