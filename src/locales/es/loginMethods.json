@@ -1,0 +1,56 @@
+{
+  "heading": "Formas de iniciar sesión",
+  "intro": "Inicia sesión con cualquiera de ellas. Cada una sustituye a la contraseña. Conserva al menos una.",
+  "ageLine": "La verificación de edad sigue siendo necesaria. Los proveedores de inicio de sesión no comparten la edad.",
+  "listLabel": "Formas de iniciar sesión",
+  "loadFailed": "No se pudieron cargar las formas de iniciar sesión. Inténtalo de nuevo.",
+  "connected": "Conectada",
+  "notConnected": "Sin conectar",
+  "connect": "Conectar",
+  "connectNamed": "Conectar {{what}}",
+  "disconnect": "Desconectar",
+  "disconnectNamed": "Desconectar {{what}}",
+  "lastWay": "Conecta otra forma antes de quitar la última.",
+  "count_one": "Tienes {{count}} forma de iniciar sesión.",
+  "count_few": "Tienes {{count}} formas de iniciar sesión.",
+  "count_other": "Tienes {{count}} formas de iniciar sesión.",
+  "email": {
+    "name": "Correo y contraseña",
+    "detailOn": "Correo y contraseña. Cambia la contraseña con “¿Olvidaste la contraseña?” en la página de inicio de sesión.",
+    "detailOff": "Sin contraseña. Crea una para iniciar sesión también con el correo.",
+    "setPassword": "Crear una contraseña"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Usar una cuenta de Google"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Usar una cuenta de Apple"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Usar una cuenta de Outlook o Microsoft"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Usar una cuenta de Discord"
+  },
+  "passkey": {
+    "name": "Llave de acceso",
+    "anotherName": "Otra llave de acceso",
+    "detail": "Huella, rostro o PIN del dispositivo",
+    "addedOn": "Agregada el {{date}}",
+    "named": "llave de acceso, {{detail}}",
+    "add": "Agregar una llave de acceso",
+    "addAnother": "Agregar otra llave de acceso"
+  },
+  "notes": {
+    "lastWay": "Conecta otra forma antes de quitar la última.",
+    "actionFailed": "No funcionó. Inténtalo de nuevo.",
+    "passkeyAdded": "Llave de acceso agregada. La próxima vez, elige “Usar una llave de acceso”.",
+    "passkeyCancelled": "No se agregó ninguna llave de acceso.",
+    "passwordLinkSent": "Enlace para la contraseña enviado por correo.",
+    "tooManyAttempts": "Demasiados intentos. Espera unos minutos."
+  }
+}

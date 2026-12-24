@@ -1,0 +1,28 @@
+{
+  "titleExtras": {
+    "help_home": "Cuentas, escritura, lectura y seguridad",
+    "help_page": "Ayuda para escribir y leer",
+    "guides_home": "Trama, personajes y voz",
+    "guide_area": "Guías de escritura",
+    "guide": "Guías de escritura",
+    "guide_author": "Autoría de guías de escritura",
+    "discover": "Historias, poemas y clásicos gratis en línea",
+    "forums": "Comunidad de escritura y foros en línea",
+    "category": "Leer gratis en línea",
+    "tag": "Historias y poemas para leer gratis en línea",
+    "legal": "Normas, derechos y privacidad",
+    "contact": "Preguntas sobre cuentas y datos",
+    "profile": "Historias, poemas y listas de lectura",
+    "classics": "Libros de dominio público gratis y completos",
+    "genre": "Leer gratis en línea",
+    "mood": "Leer gratis en línea",
+    "saved": "Leer gratis en línea",
+    "spaces": "Clubes de lectura y grupos de escritura"
+  },
+  "titleExtrasShort": {
+    "category": "Gratis en línea",
+    "genre": "Gratis en línea",
+    "mood": "Gratis en línea",
+    "saved": "Gratis en línea"
+  }
+}

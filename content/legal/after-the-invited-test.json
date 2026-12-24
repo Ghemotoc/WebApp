@@ -9,7 +9,8 @@
       "nb": [],
       "da": [],
       "de": [],
-      "fr": []
+      "fr": [],
+      "es": []
     },
     "hidden": [
       {
@@ -36,6 +37,9 @@
           ],
           "fr": [
             "Certaines choses sur ghemotoc viennent d’autres services. C’est le cas de la musique et des vidéos que tu choisis de lancer, ou de la connexion avec Google, Microsoft ou Discord. Leurs propres conditions et règles d’âge s’appliquent quand tu les utilises. Nous ne sommes pas responsables de ce qu’ils font."
+          ],
+          "es": [
+            "Algunas cosas de ghemotoc vienen de otros servicios. Por ejemplo, la música y los videos que decides reproducir, o el inicio de sesión con Google, Microsoft o Discord. Cuando los usas, se aplican sus propias condiciones y reglas de edad. No somos responsables de lo que hacen."
           ]
         }
       }
@@ -50,7 +54,8 @@
       "nb": [],
       "da": [],
       "de": [],
-      "fr": []
+      "fr": [],
+      "es": []
     },
     "hidden": [
       {
@@ -77,6 +82,9 @@
           ],
           "fr": [
             "Le département ou la région que tu choisis, si tu en choisis un."
+          ],
+          "es": [
+            "La región que eliges, si eliges una."
           ]
         }
       },
@@ -111,6 +119,10 @@
           "fr": [
             "Musique et vidéo. Les chansons et les vidéos d’autres services se chargent seulement quand tu lances la lecture. Avant cela, rien ne se charge depuis ces services. Quand tu lances la lecture, ce service peut utiliser ses propres cookies. Pour YouTube, nous utilisons son lecteur à confidentialité renforcée.",
             "Lecteurs de musique et de vidéo. Quand tu lances une musique ou une vidéo, la société qui la fournit reçoit des données selon ses propres règles de confidentialité. Ces sociétés sont Spotify, Apple Music, YouTube, Vimeo et Loom. Rien ne se charge depuis leurs services avant que tu lances la lecture."
+          ],
+          "es": [
+            "Música y video. Las canciones y los videos de otros servicios se cargan solo cuando pulsas reproducir. Hasta entonces, no se carga nada de ellos. Cuando pulsas reproducir, ese servicio puede usar sus propias cookies. Para YouTube usamos su reproductor con privacidad mejorada.",
+            "Reproductores de música y video. Cuando pulsas reproducir en una canción o un video, la empresa que está detrás recibe datos según sus propias reglas de privacidad. Estas empresas son Spotify, Apple Music, YouTube, Vimeo y Loom. No se carga nada de ellas hasta que pulsas reproducir."
           ]
         }
       },
@@ -138,6 +150,9 @@
           ],
           "fr": [
             "Publicité. Quand la publicité est activée, Google AdSense montre seulement des publicités non personnalisées. Il utilise des cookies pour limiter le nombre de fois où tu vois la même publicité et pour empêcher la fraude. Il les place seulement si tu l’acceptes dans le bandeau de cookies, que Google fournit pour nous. Si tu dis non, tu vois des publicités limitées, qui n’utilisent aucun cookie et ne conservent rien sur ton appareil. Tu peux changer ton choix à tout moment avec le lien en bas de chaque page. Dans les deux cas, Google reçoit la page où tu es et l’adresse IP de ta connexion. Il s’en sert pour une position approximative et pour empêcher la fraude, selon sa propre politique de confidentialité."
+          ],
+          "es": [
+            "Anuncios. Cuando la publicidad está activada, Google AdSense muestra solo anuncios no personalizados. Usa cookies para limitar cuántas veces ves el mismo anuncio y para impedir el fraude. Las coloca solo si las aceptas en el aviso de cookies, que Google nos proporciona. Si dices que no, ves anuncios limitados, que no usan cookies y no guardan nada en tu dispositivo. Puedes cambiar tu elección en cualquier momento con el enlace al final de cada página. En los dos casos, Google recibe la página en la que estás y la dirección IP de tu conexión. Las usa para una ubicación aproximada y para impedir el fraude, según su propia política de privacidad."
           ]
         }
       },
@@ -193,6 +208,13 @@
             "Te dire quand nous ouvrons dans ton pays. Avant d’avoir un compte, tu peux laisser ton adresse e-mail sur la page qui dit que nous n’avons pas encore ouvert dans ton pays. Nous envoyons un e-mail pour la confirmer et, une fois que tu l’as confirmée, un e-mail le jour où nous y ouvrons. Base légale : ton consentement, que tu donnes en confirmant l’adresse et que tu peux retirer à tout moment avec le lien dans l’e-mail.",
             "« Préviens-moi quand vous ouvrez ici » : si tu ne confirmes pas ton adresse, nous la supprimons après 7 jours. Une fois confirmée, nous la gardons jusqu’à l’e-mail qui te dit que nous avons ouvert, puis la supprimons 7 jours plus tard. Tu peux la retirer de la liste à tout moment avec le lien dans l’e-mail.",
             "Une inscription depuis un pays où nous n’avons pas encore ouvert : ton compte attend sur la liste avec ton pays et ton e-mail. Il attend que ce pays ouvre et que nous te laissions entrer. Si tu ne confirmes pas ton e-mail, nous supprimons le compte après 7 jours. Tu peux le supprimer à tout moment dans les Paramètres."
+          ],
+          "es": [
+            "Antes de registrarte",
+            "Antes de registrarte, si nos pides que te avisemos cuando abramos en tu país: tu correo electrónico, tu país y el idioma de la página. El país lo vemos por tu conexión.",
+            "Avisarte cuando abramos en tu país. Antes de tener una cuenta, puedes dejar tu correo electrónico en la página “Todavía no estamos en tu país”. Enviamos un correo para confirmarlo y, cuando lo hayas confirmado, un correo el día en que abramos allí. Base jurídica: tu consentimiento, que das al confirmar la dirección y puedes retirar en cualquier momento con el enlace del correo.",
+            "“Avísame cuando abran aquí”: si no confirmas tu dirección, la eliminamos a los 7 días. Cuando está confirmada, la conservamos hasta que te escribimos que hemos abierto, y la eliminamos 7 días después. Puedes quitarla de la lista en cualquier momento con el enlace del correo.",
+            "Registro desde un país que todavía no hemos abierto: tu cuenta espera en la lista con tu país y tu correo electrónico. Espera hasta que ese país abra y te dejemos entrar. Si no confirmas tu correo electrónico, eliminamos la cuenta a los 7 días. Puedes eliminarla en cualquier momento en Configuración."
           ]
         }
       },
@@ -227,6 +249,10 @@
           "fr": [
             "Un rappel pour la période scolaire suivante. Si, sur la page Classes, tu nous demandes un rappel pour la période scolaire suivante, nous gardons l’adresse e-mail d’école que tu nous donnes. Nous t’envoyons un seul rappel la première semaine de cette période, puis nous supprimons l’adresse. Si tu ne confirmes pas l’adresse, nous la supprimons après 30 jours. Elle ne nous sert à rien d’autre. Base légale : ton consentement. Tu peux le retirer à tout moment avec le lien dans notre e-mail ou par Nous contacter.",
             "Rappel pour la période scolaire suivante : l’adresse e-mail d’école est supprimée une fois le rappel envoyé. Si tu ne confirmes pas l’adresse, nous la supprimons après 30 jours."
+          ],
+          "es": [
+            "Recordatorio a docentes para el próximo periodo escolar. Si nos pides en la página Clases que te lo recordemos el próximo periodo escolar, guardamos el correo electrónico de la escuela que nos das. Te enviamos un recordatorio en la primera semana del próximo periodo y después eliminamos la dirección. Si no confirmas la dirección, la eliminamos a los 30 días. No la usamos para nada más. Base jurídica: tu consentimiento. Puedes retirarlo en cualquier momento con el enlace de nuestro correo o a través de Contáctanos.",
+            "Recordatorio para el próximo periodo escolar: el correo electrónico de la escuela se elimina cuando se envía el recordatorio. Si no confirmas la dirección, la eliminamos a los 30 días."
           ]
         }
       },
@@ -261,6 +287,10 @@
           "fr": [
             "Tes mots sur nos pages. Nous demandons parfois à quelqu’un une courte citation tirée d’un de ses commentaires. Nous la montrerions sur nos pages, par exemple sur une page de présentation. Nous le demandons seulement aux membres assez âgés pour donner leur accord eux-mêmes dans leur pays (voir « Les âges par pays »). Nous montrons la citation seulement après que tu as dit oui à l’avis que nous t’envoyons, avec ton nom d’utilisateur ou ton nom de plume et ton avatar. Les membres de moins de 18 ans ne sont jamais montrés avec un nom ou un visage. Tu peux retirer ton accord à tout moment depuis l’avis ou par Nous contacter, et la citation quitte nos pages en moins d’une minute. Base légale : ton consentement.",
             "Citations sur nos pages : retirées en moins d’une minute après le retrait de ton accord. Nous gardons ton oui ou ton non tant que ton compte existe."
+          ],
+          "es": [
+            "Tus palabras en nuestras páginas. A veces pedimos a un lector una cita corta de uno de sus comentarios. La mostraríamos en nuestras páginas, por ejemplo en una página de presentación. Solo se lo pedimos a miembros con la edad suficiente para dar su propio consentimiento en su país (ver “Edades por país”). Mostramos la cita solo después de que digas que sí al aviso que te enviamos, con tu nombre de usuario o seudónimo y tu avatar. Los miembros menores de 18 años nunca aparecen con nombre ni cara. Puedes retirar tu consentimiento en cualquier momento desde el aviso o a través de Contáctanos, y la cita desaparece de nuestras páginas en menos de un minuto. Base jurídica: tu consentimiento.",
+            "Citas en nuestras páginas: desaparecen en menos de un minuto cuando retiras tu consentimiento. Conservamos tu sí o tu no mientras exista tu cuenta."
           ]
         }
       },
@@ -309,6 +339,12 @@
             "Arachnid Shield, qui vérifie chaque image quand elle est téléversée.",
             "Arachnid Shield, géré par le Centre canadien de protection de l’enfance (vérification des images par comparaison avec des images connues de violences sexuelles sur des enfants). Les images sont vérifiées au Canada.",
             "Images au Canada. Arachnid Shield vérifie les images au Canada, un pays dont la Commission européenne a décidé qu’il protège correctement les données."
+          ],
+          "es": [
+            "La revisión de imágenes. Una imagen señalada solo queda retenida. Una persona del equipo de moderación decide qué pasa con ella.",
+            "Arachnid Shield, que revisa cada imagen cuando se sube.",
+            "Arachnid Shield, del Canadian Centre for Child Protection (comparación de las imágenes con imágenes conocidas de abuso sexual infantil). Las imágenes se revisan en Canadá.",
+            "Imágenes en Canadá. Arachnid Shield revisa las imágenes en Canadá, país que la Comisión Europea ha decidido que protege los datos de forma adecuada."
           ]
         }
       }
@@ -323,7 +359,8 @@
       "nb": [],
       "da": [],
       "de": [],
-      "fr": []
+      "fr": [],
+      "es": []
     },
     "hidden": []
   },
@@ -336,7 +373,8 @@
       "nb": [],
       "da": [],
       "de": [],
-      "fr": []
+      "fr": [],
+      "es": []
     },
     "hidden": [
       {
@@ -363,6 +401,9 @@
           ],
           "fr": [
             "La musique et les vidéos que tu choisis de lancer viennent aussi d’autres services."
+          ],
+          "es": [
+            "La música y los videos que decides reproducir también vienen de otros servicios."
           ]
         }
       }

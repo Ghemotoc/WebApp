@@ -1,0 +1,21 @@
+{
+  "storyCount_one": "{{count}} historia",
+  "storyCount_few": "{{count}} historias",
+  "storyCount_other": "{{count}} historias",
+  "followerCount_one": "{{count}} seguidor",
+  "followerCount_few": "{{count}} seguidores",
+  "followerCount_other": "{{count}} seguidores",
+  "stories": "Historias",
+  "backToEditing": "Cambiarlo",
+  "accountAndData": "Correo, contraseña y datos",
+  "onWebsite": "En {{siteDomain}}",
+  "opensInBrowser": "Se abre en el navegador",
+  "contactDetailsHint": "Antes de que salga una biografía, un comentario o un mensaje, la aplicación busca números de teléfono, correos, direcciones o nombres de escuelas, y pregunta primero. No se guarda ni se envía nada.",
+  "contactDetailsHintUnder18": "Siempre activado para menores de 18 años. Busca datos de contacto antes de publicar.",
+  "askParentOnWebsite": "Tu madre, padre o tutor legal también tiene que decir que sí. Pídeselo en Configuración, en {{siteDomain}}.",
+  "contactDetailsQuestion": "Parecen datos de contacto. ¿Guardar de todos modos?",
+  "saveAnyway": "Guardar de todos modos",
+  "notEverythingSaved": "No se guardó todo. Revisa los campos de abajo.",
+  "longDate": "{{day}} de {{month}} de {{year}}",
+  "codeOnItsWay": "Enviamos un código de 6 dígitos al correo de la cuenta. Sirve durante una hora."
+}

@@ -1,0 +1,43 @@
+{
+  "chapters": {
+    "heading": "Aspecto de los capítulos",
+    "intro": "Las mismas opciones que Aa en la lectura, iguales en todos los dispositivos.",
+    "preview": "Vista previa",
+    "previewText": "Todos los jueves, 14 adolescentes bajan en ascensor 200 metros hasta una antigua mina de sal para ensayar. La directora del coro los cuenta durante la bajada."
+  },
+  "layout": {
+    "heading": "Diseño de la página de lectura",
+    "sidePanel": "Panel lateral al abrir un capítulo",
+    "shown": "Visible",
+    "hidden": "Oculto",
+    "hint": "Si está oculto, el capítulo ocupa todo el ancho. Se recuerda la última elección."
+  },
+  "days": {
+    "heading": "Días de lectura",
+    "intro": "Solo tú ves esto. Los minutos de cada día se guardan dos semanas. El gráfico está en Biblioteca.",
+    "targetHint": "De 1 a 600, o vacío para no tener meta.",
+    "remindHint": "Una notificación ese día a la hora elegida, nunca sobre un día perdido. Entre las 22:00 y las 07:00 no, son las horas de silencio para menores de 18 años."
+  },
+  "writing": {
+    "heading": "Días de escritura",
+    "intro": "Solo tú ves esto. Un día cuenta cuando se guardan palabras nuevas. La semana aparece en Inicio y en el Rincón de escritura.",
+    "target": "Días de escritura por semana",
+    "noTarget": "Sin meta",
+    "daysOption_one": "{{count}} día",
+    "daysOption_few": "{{count}} días",
+    "daysOption_other": "{{count}} días",
+    "goal": "Objetivo del mes de escritura",
+    "goalOption": "{{words}} palabras",
+    "streak": "Mantener una racha",
+    "streakHint": "Dos días de descanso por semana. Una semana perdida la termina; la última racha sigue a la vista.",
+    "noStreakUnder18": "Menores de 18 años: solo días y meta, sin racha.",
+    "saved": "Guardado.",
+    "saveFailed": "No se guardó el cambio. Inténtalo de nuevo.",
+    "loadFailed": "No se pudieron cargar los días de escritura. Inténtalo de nuevo."
+  },
+  "offline": {
+    "heading": "Lectura sin conexión",
+    "label": "Llega con las aplicaciones",
+    "body": "Las descargas, el almacenamiento y la opción de solo wifi llegan aquí con las aplicaciones para computadoras y teléfonos."
+  }
+}

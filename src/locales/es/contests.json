@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Concursos",
+    "intro": "Presenta esta historia a un concurso abierto ahora. Conservas todos los derechos sobre ella.",
+    "closesOn": "El plazo termina el {{date}}.",
+    "wordLimit": "Límite de palabras: {{limit}}.",
+    "about": "Sobre {{name}}",
+    "enter": "Participar en {{name}}",
+    "entered": "Esta historia ya participa.",
+    "withdraw": "Retirarla de {{name}}",
+    "disqualified": "“{{title}}” fue descalificada (decisión {{reference}}). Lee el motivo y reclama en un plazo de seis meses.",
+    "readDecision": "Leer la decisión y reclamar",
+    "otherStory": "Ya participas con “{{title}}”. Solo una historia por persona.",
+    "cantEnter": "Esta historia todavía no puede participar:",
+    "problems": {
+      "not_active": "Esta cuenta todavía no puede participar en concursos.",
+      "not_readable": "Los lectores todavía no pueden abrirla. Primero publica un capítulo.",
+      "class_only": "Solo está compartida con la clase.",
+      "fan_fiction": "Está marcada como fan fiction. Los concursos solo aceptan historias originales.",
+      "language": "Aquí no se acepta su idioma.",
+      "rating": "Abierto a participantes menores de 16 años, así que solo se aceptan historias para Todo público.",
+      "word_limit": "Los capítulos publicados superan el límite de palabras."
+    },
+    "entrySaved": "La historia ya participa. ¡Buena suerte!",
+    "withdrawn": "Participación retirada. Puedes volver a participar hasta que termine el plazo.",
+    "failures": {
+      "already_entered": "Ya participas aquí con una historia. Retírala para presentar otra.",
+      "closed": "El plazo terminó, así que la participación no se puede cambiar.",
+      "no_contest": "Este concurso ya no acepta esta participación.",
+      "no_story": "No se encontró esta historia.",
+      "no_entry": "No participas en este concurso.",
+      "not_active": "Esta cuenta todavía no puede participar en concursos.",
+      "not_readable": "Los lectores todavía no pueden abrir esta historia. Primero publica un capítulo.",
+      "class_only": "Solo está compartida con la clase.",
+      "fan_fiction": "Está marcada como fan fiction. Los concursos solo aceptan historias originales.",
+      "language": "Aquí no se aceptan historias en este idioma.",
+      "rating": "Solo historias para Todo público.",
+      "word_limit": "Supera el límite de palabras.",
+      "failed": "No funcionó. Inténtalo de nuevo."
+    }
+  }
+}

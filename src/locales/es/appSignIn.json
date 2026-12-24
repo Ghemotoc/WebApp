@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "readMore": "Lee más.",
+    "writeMore": "Escribe más.",
+    "talk": "Habla de ello."
+  },
+  "paused": {
+    "heading": "El inicio de sesión está en pausa",
+    "body_one": "Demasiados intentos fallidos seguidos. Inténtalo de nuevo en {{count}} minuto o restablece la contraseña ahora.",
+    "body_few": "Demasiados intentos fallidos seguidos. Inténtalo de nuevo en {{count}} minutos o restablece la contraseña ahora.",
+    "body_other": "Demasiados intentos fallidos seguidos. Inténtalo de nuevo en {{count}} minutos o restablece la contraseña ahora."
+  },
+  "websiteOnly": "Esta cuenta solo funciona en el sitio web.",
+  "finish": {
+    "heading": "Ya casi está",
+    "cancel": "Cancelar"
+  },
+  "logInAfter": "¿Ya abriste el enlace? Inicia sesión aquí.",
+  "months": {
+    "january": "enero",
+    "february": "febrero",
+    "march": "marzo",
+    "april": "abril",
+    "may": "mayo",
+    "june": "junio",
+    "july": "julio",
+    "august": "agosto",
+    "september": "septiembre",
+    "october": "octubre",
+    "november": "noviembre",
+    "december": "diciembre"
+  },
+  "company": {
+    "or": "o",
+    "hasAccount": "Ya hay una cuenta con este correo. Inicia sesión con su contraseña o con un código que te enviamos por correo."
+  }
+}

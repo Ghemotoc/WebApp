@@ -5,8 +5,8 @@
  * What it proves:
  * - a visitor whose browser is set to Mexican Spanish reads in English while Spanish is closed and
  *   in Spanish once it is open;
- * - an admin writes a Spanish text on the staff site and that visitor sees it, with English for the
- *   texts that aren't translated yet;
+ * - an admin writes a Spanish text on the staff site and that visitor sees it, with the
+ *   Spanish of the locale file for the rest (S1-E18-10);
  * - the staff page with the Spanish text open passes axe, by day and at night.
  * Test data: seed personas only. Spanish is opened by SQL and closed again afterwards; the text this
  * spec saves is deleted. The workers run one at a time, so no other spec sees Spanish open.
@@ -61,20 +61,22 @@ test.describe('A language after English and Romanian (S1-E18-01)', () => {
     await page.goto('/staff/website/interface-text');
     await openSpanishText(page);
 
-    // The text isn't translated yet, so it starts from the English one, which readers see.
+    // The text starts from the Spanish one in the locale file (S1-E18-10), which readers see.
     const spanish = page.getByRole('region', { name: 'Español' });
     const text = spanish.getByRole('textbox', { name: 'Text in Español' });
-    await expect(text).toHaveValue('Help');
-    await text.fill('Ayuda');
+    await expect(text).toHaveValue('Ayuda');
+    await text.fill('Ayuda y preguntas');
     await spanish.getByRole('button', { name: 'Publish' }).click();
     await expect(spanish.getByText(/Published\. It goes live on/)).toBeVisible();
 
     const visitor = await visitFromMexico(browser);
     await expect(visitor.locator('html')).toHaveAttribute('lang', 'es');
     const footer = visitor.getByRole('contentinfo');
-    await expect(footer.getByRole('link', { name: 'Ayuda', exact: true })).toBeVisible();
-    // Everything else reads in English, never as a raw key and never in Romanian.
-    await expect(footer.getByRole('button', { name: 'Language', exact: true })).toBeVisible();
+    await expect(
+      footer.getByRole('link', { name: 'Ayuda y preguntas', exact: true }),
+    ).toBeVisible();
+    // Everything else reads in Spanish too, never as a raw key.
+    await expect(footer.getByRole('button', { name: 'Idioma', exact: true })).toBeVisible();
     await expect(visitor.getByText(/^[a-z]+(\.[a-zA-Z]+)+$/)).toHaveCount(0);
   });
 
