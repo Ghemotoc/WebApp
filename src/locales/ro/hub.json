@@ -419,8 +419,8 @@
       "wordsLabel": "Tema · {{language}}",
       "languagesComplete": "Fiecare limbă are textul ei.",
       "languagesMissing": "Se citește în engleză în: {{languages}}.",
-      "tagEnLabel": "Numele scurt în engleză",
-      "tagLabel": "Numele scurt · {{language}}",
+      "tagEnLabel": "Nume scurt în engleză",
+      "tagLabel": "Nume scurt · {{language}}",
       "tagHint": "Eticheta de pe poveștile pornite de la ea, de exemplu „Promisiunea de Anul Nou”. Cel mult 30 de caractere."
     },
     "campaigns": {
@@ -573,6 +573,15 @@
       "legalTitle": "Confidențialitate și termeni",
       "legalLine": "Cum folosim datele și regulile platformei"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Povești pornite de la teme",
+    "searchTitle": "Teme de scris și poveștile pornite de la ele",
+    "intro": "În fiecare săptămână e o idee nouă pentru o poveste, o poezie sau un eseu. Scrie-o pe a ta sau citește ce au făcut alții din ea.",
+    "empty": "Încă n-a scris nimeni pornind de la tema asta. Începi tu?",
+    "helpHeading": "Ajutor la scris",
+    "pathLine": "O lecție scurtă și o sarcină mică în fiecare zi",
+    "guidesLine": "Cum plănuiești, scrii și corectezi"
   },
   "path": {
     "documentTitle": "Traseu de învățare · {{productName}}",

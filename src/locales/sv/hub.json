@@ -410,6 +410,15 @@
       "legalLine": "Så hanterar vi uppgifter, och plattformens regler"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Berättelser från skrivövningarna",
+    "searchTitle": "Skrivövningar och berättelserna som folk skrev utifrån dem",
+    "intro": "Varje vecka kommer en ny idé till en berättelse, en dikt eller en essä. Skriv en egen eller läs vad andra har gjort av den.",
+    "empty": "Ingen har skrivit utifrån den här än. Vill du bli först?",
+    "helpHeading": "Hjälp med skrivandet",
+    "pathLine": "En kort lektion och en liten uppgift varje dag",
+    "guidesLine": "Så planerar, skriver och redigerar du"
+  },
   "path": {
     "documentTitle": "Skrivkurs · {{productName}}",
     "backToHub": "Tillbaka till Skribenthubben",

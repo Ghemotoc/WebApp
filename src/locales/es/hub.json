@@ -436,6 +436,15 @@
       "legalLine": "Cómo tratamos los datos y las reglas de la plataforma"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Historias que nacieron de una idea",
+    "searchTitle": "Ideas para escribir y las historias que salieron de ellas",
+    "intro": "Cada semana hay una idea nueva para una historia, un poema o un ensayo. Escribe tu texto o lee lo que otras personas hicieron con ella.",
+    "empty": "Nadie ha escrito todavía con esta idea. ¿Empiezas tú?",
+    "helpHeading": "Ayuda para escribir",
+    "pathLine": "Una lección breve y una pequeña tarea cada día",
+    "guidesLine": "Cómo planear, escribir y corregir"
+  },
   "path": {
     "documentTitle": "Ruta de aprendizaje · {{productName}}",
     "backToHub": "Volver al Rincón de escritura",

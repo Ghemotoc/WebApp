@@ -410,6 +410,15 @@
       "legalLine": "Wie wir mit Daten umgehen und welche Regeln hier gelten"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Geschichten zu Schreibimpulsen",
+    "searchTitle": "Schreibimpulse und die Geschichten, die dazu entstanden sind",
+    "intro": "Jede Woche gibt es eine neue Idee für eine Geschichte, ein Gedicht oder einen Essay. Schreib deinen eigenen Text oder lies, was andere daraus gemacht haben.",
+    "empty": "Hierzu hat noch niemand geschrieben. Machst du den Anfang?",
+    "helpHeading": "Hilfe beim Schreiben",
+    "pathLine": "Jeden Tag eine kurze Lektion und eine kleine Aufgabe",
+    "guidesLine": "Planen, schreiben und überarbeiten"
+  },
   "path": {
     "documentTitle": "Lernpfad · {{productName}}",
     "backToHub": "Zurück zum Schreib-Hub",

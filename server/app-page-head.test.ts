@@ -10,6 +10,8 @@ import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
 import romanianContact from '../src/locales/ro/contact.json';
 import englishDiscovery from '../src/locales/en/discovery.json';
+import { promptsPage as englishPrompts } from '../src/locales/en/hub.json';
+import { promptsPage as swedishPrompts } from '../src/locales/sv/hub.json';
 import englishSeo from '../src/locales/en/seo.json';
 
 /** A small index.html like the one the build makes, with the product name as its title. */
@@ -163,5 +165,28 @@ describe('the list of spaces (S1-E11-58)', () => {
     expect(parseAppPageAddress('/spaces/')).toBe('spaces');
     expect(parseAppPageAddress('/spaces/book-club')).toBeNull();
     expect(parseAppPageAddress('/spaces/new')).toBeNull();
+  });
+});
+
+describe('the page of writing prompts (S1-E11-107)', () => {
+  it('goes out with a search title of its own, its introduction and its heading', async () => {
+    const response = await handleAppPage(new Request('https://example.test/prompts'), host);
+    const html = await response.text();
+    expect(html).toContain(`>${englishPrompts.searchTitle}</title>`);
+    expect(html).toContain(`<meta name="description" content="${englishPrompts.intro}">`);
+    expect(html).toContain('<link rel="canonical" href="https://example.test/prompts">');
+    expect(html).toContain('hreflang="ro" href="https://example.test/ro/prompts"');
+    expect(html).toContain(`<h1>${englishPrompts.pageTitle}</h1>`);
+  });
+
+  it('has its own words and address in another language', async () => {
+    const response = await handleAppPage(new Request('https://example.test/sv/prompts'), {
+      ...host,
+      findOpenLanguages: async () => ['en', 'ro', 'sv'],
+    });
+    const html = await response.text();
+    expect(html).toContain('<html lang="sv">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/sv/prompts">');
+    expect(html).toContain(`<h1>${swedishPrompts.pageTitle}</h1>`);
   });
 });

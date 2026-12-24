@@ -3,7 +3,7 @@
  * left (bundle G9 WRITING, part a; board WritersHub: "Writers' hub · Friday 7 November" and
  * "Closes in 23 days").
  *
- * Who calls it: HomeHubCard, HubCampaignPrompt and the contest sections of the hub. What it calls: lib/romania-time.ts, because contests
+ * Who calls it: HomeHubCard, HubCampaignPrompt, PromptSection and the contest sections of the hub. What it calls: lib/romania-time.ts, because contests
  * open and close by the Romanian calendar (S1-E11-15); today's day is shown on the viewer's own
  * calendar (Robert, 20 Nov 2026, 18:36 UTC).
  */
@@ -41,6 +41,34 @@ export function formatLastDay(day: string, language: string): string {
     day: 'numeric',
     month: 'long',
   }).format(new Date(`${day}T00:00:00Z`));
+}
+
+/**
+ * Writes the days a prompt ran: "18 to 24 January" as each language writes a range, with the year
+ * once that year is over (S1-E11-107).
+ *
+ * @param firstDay - the first day, YYYY-MM-DD
+ * @param lastDay - the last day, YYYY-MM-DD
+ * @param language - the interface language
+ * @param now - today, which says whether the year needs naming
+ * @returns the days' text, for example "18–24 January"
+ */
+export function formatDayRange(
+  firstDay: string,
+  lastDay: string,
+  language: string,
+  now: Date,
+): string {
+  // Step 1: a prompt of this year needs no year.
+  const isThisYear = lastDay.slice(0, 4) === romaniaNowFields(now).date.slice(0, 4);
+  const format = new Intl.DateTimeFormat(dateLocaleFor(language), {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'long',
+    ...(isThisYear ? {} : { year: 'numeric' }),
+  });
+  // Step 2: the days have no time zone of their own, so they are read and written as UTC.
+  return format.formatRange(new Date(`${firstDay}T00:00:00Z`), new Date(`${lastDay}T00:00:00Z`));
 }
 
 /**

@@ -574,6 +574,15 @@
       "legalLine": "How we handle data, and the rules of the platform"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Stories from prompts",
+    "searchTitle": "Writing prompts and the stories people wrote from them",
+    "intro": "Every week there’s a new idea for a story, a poem or an essay. Write your own, or read what other people made of it.",
+    "empty": "Nobody has written from this one yet. Want to go first?",
+    "helpHeading": "Help with writing",
+    "pathLine": "One short lesson and one small task a day",
+    "guidesLine": "How to plan, write and edit"
+  },
   "path": {
     "documentTitle": "Learning path · {{productName}}",
     "backToHub": "Back to the Writers’ hub",

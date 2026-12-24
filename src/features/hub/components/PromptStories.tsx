@@ -4,19 +4,42 @@
  * challenge place").
  *
  * One scrolling line of at most 20, newest first (CLAUDE.md rule 20), or one quiet line while
- * nobody has published a story from the prompt. The page with every story comes with S1-E11-107;
- * until then the row has no "View more".
+ * nobody has published a story from the prompt. "View more" opens the prompt on the page of every
+ * prompt, /prompts (S1-E11-107): beside the heading, and at the row's end too once there are more
+ * than 20.
  * Who shows it: HubPrompt and HubCampaignPrompt. What it calls: usePromptStories →
  * prompt_stories(), and the shared Shelf with the cards of every story list.
  */
-import { designsForRow, resolveCoverChoice } from '@/components/covers/automaticCover';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
-import { Shelf } from '@/components/ui/Shelf';
-import { ListedStoryCard } from '@/features/discovery/components/ListedStoryCard';
+import { MAXIMUM_SHELF_ITEMS, Shelf } from '@/components/ui/Shelf';
 
 import type { HubPrompt } from '../api/hubPrompts';
 import { usePromptStories } from '../hooks/usePromptStories';
+import { promptPlacePath } from '../lib/promptAddresses';
+import { promptShelfItems } from '../lib/promptShelfItems';
 import { useHubTranslation } from '../registerHubTranslations';
+
+/**
+ * "View more" beside the heading of a row that fits in one shelf; a longer row brings its own.
+ *
+ * @param props.address - the prompt's place on /prompts
+ * @param props.title - the row's heading, which a screen reader hears after the words
+ * @returns the link
+ */
+function ViewMoreLink({ address, title }: { address: string; title: string }) {
+  const { t } = useTranslation();
+  return (
+    <Link to={address} className={buttonClassName({ variant: 'text' })}>
+      <span>
+        {t('shelf.viewMore')} <span className="sr-only">{t('shelf.inRow', { title })}</span>
+      </span>
+    </Link>
+  );
+}
 
 /**
  * Renders the row.
@@ -39,21 +62,15 @@ export function PromptStories({ prompt }: { prompt: HubPrompt }) {
     prompt.tagName === null
       ? t('hub.prompt.storiesHeading')
       : t('hub.prompt.storiesOfNamed', { name: prompt.tagName });
-  const designs = designsForRow(data.stories);
+  const address = promptPlacePath(prompt.promptId);
+  const fitsInOneRow = data.total <= MAXIMUM_SHELF_ITEMS;
   return (
     <Shelf
       title={title}
       totalCount={data.total}
-      items={data.stories.map((story, place) => ({
-        key: story.id,
-        content: (
-          <ListedStoryCard
-            story={story}
-            cover={designs[place] ?? resolveCoverChoice(story)}
-            pillSet="none"
-          />
-        ),
-      }))}
+      seeAllHref={address}
+      headerAction={fitsInOneRow ? <ViewMoreLink address={address} title={title} /> : undefined}
+      items={promptShelfItems(data.stories)}
     />
   );
 }

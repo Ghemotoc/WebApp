@@ -470,6 +470,13 @@
     <string name="hub__resources__more__contactLine">Scrie-i echipei %1$s</string>
     <string name="hub__resources__more__legalTitle">Confidențialitate și termeni</string>
     <string name="hub__resources__more__legalLine">Cum folosim datele și regulile platformei</string>
+    <string name="hub__promptsPage__pageTitle">Povești pornite de la teme</string>
+    <string name="hub__promptsPage__searchTitle">Teme de scris și poveștile pornite de la ele</string>
+    <string name="hub__promptsPage__intro">În fiecare săptămână e o idee nouă pentru o poveste, o poezie sau un eseu. Scrie-o pe a ta sau citește ce au făcut alții din ea.</string>
+    <string name="hub__promptsPage__empty">Încă n-a scris nimeni pornind de la tema asta. Începi tu?</string>
+    <string name="hub__promptsPage__helpHeading">Ajutor la scris</string>
+    <string name="hub__promptsPage__pathLine">O lecție scurtă și o sarcină mică în fiecare zi</string>
+    <string name="hub__promptsPage__guidesLine">Cum plănuiești, scrii și corectezi</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Traseu de învățare · %1$s</string>
     <string name="hub__path__backToHub">Înapoi la Spațiul scriitorilor</string>

@@ -470,6 +470,13 @@
     <string name="hub__resources__more__contactLine">Write to the %1$s team</string>
     <string name="hub__resources__more__legalTitle">Privacy and terms</string>
     <string name="hub__resources__more__legalLine">How we handle data, and the rules of the platform</string>
+    <string name="hub__promptsPage__pageTitle">Stories from prompts</string>
+    <string name="hub__promptsPage__searchTitle">Writing prompts and the stories people wrote from them</string>
+    <string name="hub__promptsPage__intro">Every week there’s a new idea for a story, a poem or an essay. Write your own, or read what other people made of it.</string>
+    <string name="hub__promptsPage__empty">Nobody has written from this one yet. Want to go first?</string>
+    <string name="hub__promptsPage__helpHeading">Help with writing</string>
+    <string name="hub__promptsPage__pathLine">One short lesson and one small task a day</string>
+    <string name="hub__promptsPage__guidesLine">How to plan, write and edit</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Learning path · %1$s</string>
     <string name="hub__path__backToHub">Back to the Writers’ hub</string>

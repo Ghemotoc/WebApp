@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { daysUntilClose, formatHubDay, formatLastDay } from './hubDates';
+import { daysUntilClose, formatDayRange, formatHubDay, formatLastDay } from './hubDates';
 
 describe('daysUntilClose', () => {
   // 10 Nov 2026, 23:30 UTC is already 11 Nov in Bucharest (UTC+2).
@@ -45,5 +45,22 @@ describe('formatLastDay', () => {
     expect(formatLastDay('2027-02-28', 'ro')).toBe('28 februarie');
     expect(formatLastDay('2027-02-28', 'sv')).toBe('28 februari');
     expect(formatLastDay('2027-02-28', 'de')).toBe('28. Februar');
+  });
+});
+
+describe('formatDayRange', () => {
+  const inFebruary = new Date('2027-02-10T10:00:00Z');
+
+  it('names the month once for days in the same month', () => {
+    expect(formatDayRange('2027-01-18', '2027-01-24', 'en', inFebruary)).toMatch(
+      /^18\s?–\s?24 January$/,
+    );
+    expect(formatDayRange('2027-01-18', '2027-01-24', 'sv', inFebruary)).toMatch(
+      /^18\s?–\s?24 januari$/,
+    );
+  });
+
+  it('names the year of a prompt from an earlier year', () => {
+    expect(formatDayRange('2026-12-14', '2026-12-20', 'en', inFebruary)).toMatch(/2026$/);
   });
 });

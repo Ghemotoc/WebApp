@@ -436,6 +436,15 @@
       "legalLine": "Como tratamos os dados, e as regras da plataforma"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Histórias que nasceram de uma ideia",
+    "searchTitle": "Ideias para escrever e as histórias que saíram delas",
+    "intro": "Toda semana há uma ideia nova para uma história, um poema ou um ensaio. Escreva o seu texto ou leia o que outras pessoas fizeram com ela.",
+    "empty": "Ninguém escreveu a partir desta ideia ainda. Quer começar?",
+    "helpHeading": "Ajuda para escrever",
+    "pathLine": "Uma lição curta e uma pequena tarefa por dia",
+    "guidesLine": "Como planejar, escrever e revisar"
+  },
   "path": {
     "documentTitle": "Caminho de aprendizado · {{productName}}",
     "backToHub": "Voltar ao Cantinho da escrita",

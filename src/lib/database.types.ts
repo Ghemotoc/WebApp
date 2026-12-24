@@ -20293,6 +20293,7 @@ export type Database = {
         Returns: undefined;
       };
       open_banned_copy: { Args: { token: string }; Returns: Json };
+      open_campaign_slug: { Args: { wanted_slug: string }; Returns: string };
       open_data_request_parent_copy: { Args: { token: string }; Returns: Json };
       open_downvote_case: {
         Args: {
@@ -20789,6 +20790,7 @@ export type Database = {
           story_id: string;
         }[];
       };
+      prompts_page: { Args: { wanted_language?: string }; Returns: Json };
       provider_email_verified_for_link: {
         Args: { identity_data: Json; provider_name: string; target_user_id: string };
         Returns: boolean;
@@ -23103,6 +23105,13 @@ export type Database = {
         }[];
       };
       storage_reads_one_file: { Args: Record<PropertyKey, never>; Returns: boolean };
+      stories_by_prompt: {
+        Args: { prompt_ids: string[] };
+        Returns: {
+          prompt_id: string;
+          story_id: string;
+        }[];
+      };
       stories_closest_in_meaning: { Args: { query_meaning: string }; Returns: string[] };
       stories_export_choice_problem: {
         Args: {

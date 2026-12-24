@@ -410,6 +410,15 @@
       "legalLine": "Hvordan vi behandler data, og platformens regler"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Fortællinger ud fra skriveidéer",
+    "searchTitle": "Skriveidéer og de fortællinger, folk skrev ud fra dem",
+    "intro": "Hver uge kommer der en ny idé til en fortælling, et digt eller et essay. Skriv din egen, eller læs, hvad andre har fået ud af den.",
+    "empty": "Ingen har skrevet ud fra denne endnu. Vil du være den første?",
+    "helpHeading": "Hjælp til at skrive",
+    "pathLine": "En kort lektion og en lille opgave hver dag",
+    "guidesLine": "Sådan planlægger, skriver og redigerer du"
+  },
   "path": {
     "documentTitle": "Læringsforløb · {{productName}}",
     "backToHub": "Tilbage til Skribenthubben",

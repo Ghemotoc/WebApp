@@ -436,6 +436,15 @@
       "legalLine": "Come trattiamo i dati, e le regole della piattaforma"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Storie nate dagli spunti",
+    "searchTitle": "Spunti di scrittura e le storie che ne sono nate",
+    "intro": "Ogni settimana c’è uno spunto nuovo per una storia, una poesia o un saggio. Scrivi il tuo testo o leggi che cosa ne hanno fatto gli altri.",
+    "empty": "Nessuno ha ancora scritto partendo da questo spunto. Cominci tu?",
+    "helpHeading": "Aiuto per scrivere",
+    "pathLine": "Una lezione breve e un piccolo esercizio al giorno",
+    "guidesLine": "Come progettare, scrivere e correggere"
+  },
   "path": {
     "documentTitle": "Percorso di scrittura · {{productName}}",
     "backToHub": "Torna all’Angolo della scrittura",

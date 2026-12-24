@@ -11,7 +11,7 @@
  * in". With no prompt yet the block keeps its line with one quiet sentence and no buttons, and
  * fills itself once staff add a prompt.
  * Under the block stand the stories written from the prompt shown (PromptStories, S1-E11-105). A
- * link to a prompt (/hub?prompt=<ID>, the tag on a story) opens the block on it.
+ * link to a prompt (/hub?prompt=<ID>) opens the block on it.
  * The words are 28/34 and 24/30 on a phone, at most 46 characters a line, because the weekly
  * prompts are about 150 characters long (Sasha, DESIGN, 24 Dec 2026; S1-E11-104).
  * The campaign prompt is not here: HubCampaignPrompt shows it under this block (S1-E11-104).

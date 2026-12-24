@@ -3,10 +3,11 @@
  * and Romanian: titles, descriptions and headings that search engines read (story S1-E18-02).
  *
  * How a new language gets its search words: add one line to pageTextsByLanguage below, with these
- * files of the language. Nothing else changes. Take only the named part of the three large files, so
+ * files of the language. Nothing else changes. Take only the named part of the four large files, so
  * the server's own size stays small:
  *
  *   import { website as swedishWebsite } from '../src/locales/sv/common.json';
+ *   import { promptsPage as swedishPrompts } from '../src/locales/sv/hub.json';
  *   import { storyPage as swedishStoryPage } from '../src/locales/sv/reading.json';
  *   import { categories as swedishCategories } from '../src/locales/sv/writing.json';
  *   …
@@ -14,6 +15,7 @@
  *     discovery: swedishDiscovery, forums: swedishForums, contact: swedishContact,
  *     searchPages: swedishSearchPages, seo: swedishSeo,
  *     common: { website: swedishWebsite },
+ *     hub: { promptsPage: swedishPrompts },
  *     reading: { storyPage: swedishStoryPage },
  *     writing: { categories: swedishCategories },
  *   },
@@ -28,6 +30,7 @@ import { website as swedishWebsite } from '../src/locales/sv/common.json';
 import swedishContact from '../src/locales/sv/contact.json';
 import swedishDiscovery from '../src/locales/sv/discovery.json';
 import swedishForums from '../src/locales/sv/forums.json';
+import { promptsPage as swedishPrompts } from '../src/locales/sv/hub.json';
 import { storyPage as swedishStoryPage } from '../src/locales/sv/reading.json';
 import swedishSearchPages from '../src/locales/sv/searchPages.json';
 import swedishSeo from '../src/locales/sv/seo.json';
@@ -36,6 +39,7 @@ import { website as norwegianWebsite } from '../src/locales/nb/common.json';
 import norwegianContact from '../src/locales/nb/contact.json';
 import norwegianDiscovery from '../src/locales/nb/discovery.json';
 import norwegianForums from '../src/locales/nb/forums.json';
+import { promptsPage as norwegianPrompts } from '../src/locales/nb/hub.json';
 import { storyPage as norwegianStoryPage } from '../src/locales/nb/reading.json';
 import norwegianSearchPages from '../src/locales/nb/searchPages.json';
 import norwegianSeo from '../src/locales/nb/seo.json';
@@ -44,6 +48,7 @@ import { website as danishWebsite } from '../src/locales/da/common.json';
 import danishContact from '../src/locales/da/contact.json';
 import danishDiscovery from '../src/locales/da/discovery.json';
 import danishForums from '../src/locales/da/forums.json';
+import { promptsPage as danishPrompts } from '../src/locales/da/hub.json';
 import { storyPage as danishStoryPage } from '../src/locales/da/reading.json';
 import danishSearchPages from '../src/locales/da/searchPages.json';
 import danishSeo from '../src/locales/da/seo.json';
@@ -52,6 +57,7 @@ import { website as germanWebsite } from '../src/locales/de/common.json';
 import germanContact from '../src/locales/de/contact.json';
 import germanDiscovery from '../src/locales/de/discovery.json';
 import germanForums from '../src/locales/de/forums.json';
+import { promptsPage as germanPrompts } from '../src/locales/de/hub.json';
 import { storyPage as germanStoryPage } from '../src/locales/de/reading.json';
 import germanSearchPages from '../src/locales/de/searchPages.json';
 import germanSeo from '../src/locales/de/seo.json';
@@ -60,6 +66,7 @@ import { website as frenchWebsite } from '../src/locales/fr/common.json';
 import frenchContact from '../src/locales/fr/contact.json';
 import frenchDiscovery from '../src/locales/fr/discovery.json';
 import frenchForums from '../src/locales/fr/forums.json';
+import { promptsPage as frenchPrompts } from '../src/locales/fr/hub.json';
 import { storyPage as frenchStoryPage } from '../src/locales/fr/reading.json';
 import frenchSearchPages from '../src/locales/fr/searchPages.json';
 import frenchSeo from '../src/locales/fr/seo.json';
@@ -68,6 +75,7 @@ import { website as spanishWebsite } from '../src/locales/es/common.json';
 import spanishContact from '../src/locales/es/contact.json';
 import spanishDiscovery from '../src/locales/es/discovery.json';
 import spanishForums from '../src/locales/es/forums.json';
+import { promptsPage as spanishPrompts } from '../src/locales/es/hub.json';
 import { storyPage as spanishStoryPage } from '../src/locales/es/reading.json';
 import spanishSearchPages from '../src/locales/es/searchPages.json';
 import spanishSeo from '../src/locales/es/seo.json';
@@ -76,6 +84,7 @@ import { website as italianWebsite } from '../src/locales/it/common.json';
 import italianContact from '../src/locales/it/contact.json';
 import italianDiscovery from '../src/locales/it/discovery.json';
 import italianForums from '../src/locales/it/forums.json';
+import { promptsPage as italianPrompts } from '../src/locales/it/hub.json';
 import { storyPage as italianStoryPage } from '../src/locales/it/reading.json';
 import italianSearchPages from '../src/locales/it/searchPages.json';
 import italianSeo from '../src/locales/it/seo.json';
@@ -84,6 +93,7 @@ import { website as portugueseWebsite } from '../src/locales/pt/common.json';
 import portugueseContact from '../src/locales/pt/contact.json';
 import portugueseDiscovery from '../src/locales/pt/discovery.json';
 import portugueseForums from '../src/locales/pt/forums.json';
+import { promptsPage as portuguesePrompts } from '../src/locales/pt/hub.json';
 import { storyPage as portugueseStoryPage } from '../src/locales/pt/reading.json';
 import portugueseSearchPages from '../src/locales/pt/searchPages.json';
 import portugueseSeo from '../src/locales/pt/seo.json';
@@ -109,6 +119,8 @@ export interface PageTexts extends LanguageTexts {
   seo: object;
   /** common.json, its "website" part: the help centre. */
   common: object;
+  /** hub.json, its "promptsPage" part: the writing prompts' page (S1-E11-107). */
+  hub: object;
   /** reading.json, its "storyPage" part: the word for Read in a page's breadcrumbs. */
   reading: object;
   /** writing.json, its "categories" part: the names of the forms. */
@@ -128,6 +140,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: swedishSearchPages,
     seo: swedishSeo,
     common: { website: swedishWebsite },
+    hub: { promptsPage: swedishPrompts },
     reading: { storyPage: swedishStoryPage },
     writing: { categories: swedishCategories },
   },
@@ -139,6 +152,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: norwegianSearchPages,
     seo: norwegianSeo,
     common: { website: norwegianWebsite },
+    hub: { promptsPage: norwegianPrompts },
     reading: { storyPage: norwegianStoryPage },
     writing: { categories: norwegianCategories },
   },
@@ -150,6 +164,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: danishSearchPages,
     seo: danishSeo,
     common: { website: danishWebsite },
+    hub: { promptsPage: danishPrompts },
     reading: { storyPage: danishStoryPage },
     writing: { categories: danishCategories },
   },
@@ -161,6 +176,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: germanSearchPages,
     seo: germanSeo,
     common: { website: germanWebsite },
+    hub: { promptsPage: germanPrompts },
     reading: { storyPage: germanStoryPage },
     writing: { categories: germanCategories },
   },
@@ -172,6 +188,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: frenchSearchPages,
     seo: frenchSeo,
     common: { website: frenchWebsite },
+    hub: { promptsPage: frenchPrompts },
     reading: { storyPage: frenchStoryPage },
     writing: { categories: frenchCategories },
   },
@@ -183,6 +200,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: spanishSearchPages,
     seo: spanishSeo,
     common: { website: spanishWebsite },
+    hub: { promptsPage: spanishPrompts },
     reading: { storyPage: spanishStoryPage },
     writing: { categories: spanishCategories },
   },
@@ -194,6 +212,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: italianSearchPages,
     seo: italianSeo,
     common: { website: italianWebsite },
+    hub: { promptsPage: italianPrompts },
     reading: { storyPage: italianStoryPage },
     writing: { categories: italianCategories },
   },
@@ -205,6 +224,7 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     searchPages: portugueseSearchPages,
     seo: portugueseSeo,
     common: { website: portugueseWebsite },
+    hub: { promptsPage: portuguesePrompts },
     reading: { storyPage: portugueseStoryPage },
     writing: { categories: portugueseCategories },
   },

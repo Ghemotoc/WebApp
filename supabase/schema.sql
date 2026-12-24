@@ -39925,10 +39925,7 @@ CREATE OR REPLACE FUNCTION "public"."hub_writing_prompts"("wanted_language" "tex
     coalesce(prompts.tag_names ->> wanted_language, prompts.tag_names ->> 'en'),
     prompts.starts_on, shown.ends_on, shown.is_current, shown.writer_count,
     -- Step 4: the link to the page only while the page is there to open.
-    (select pages.slug from public.landing_pages as pages
-      cross join lateral public.landing_page_live_version(pages.id) as live
-      where pages.slug = prompts.campaign_slug and pages.archived_at is null and live.id is not null
-        and (live.take_down_on is null or live.take_down_on > public.romania_today()))
+    public.open_campaign_slug(prompts.campaign_slug)
   from shown
   join public.writing_prompts as prompts on prompts.id = shown.id
   cross join lateral (select case when wanted_language = 'ro' then prompts.prompt_ro
@@ -53340,6 +53337,24 @@ COMMENT ON FUNCTION "public"."open_banned_copy"("token" "text") IS 'A banned per
 
 
 
+CREATE OR REPLACE FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select pages.slug from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  where pages.slug = wanted_slug and pages.archived_at is null and live.id is not null
+    and (live.take_down_on is null or live.take_down_on > public.romania_today());
+$$;
+
+
+ALTER FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") IS 'Internal: a campaign prompt''s landing page, only while visitors can open it (S1-E11-107).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."open_data_request_parent_copy"("token" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -56031,14 +56046,7 @@ CREATE OR REPLACE FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select listed.story_id
-  from public.listed_story_ids('new', null, null, null, null, null, array(
-    select stories.id from public.stories where stories.writing_prompt_id = target_prompt_id
-    union
-    -- The other languages of those stories, because the list shows the reader's own edition.
-    select editions.id from public.stories as editions
-    join public.stories as written on written.id = editions.edition_of_story_id
-    where written.writing_prompt_id = target_prompt_id)) as listed;
+  select found.story_id from public.stories_by_prompt(array[target_prompt_id]) as found;
 $$;
 
 
@@ -56046,6 +56054,61 @@ ALTER FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") OWNER TO "
 
 
 COMMENT ON FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") IS 'Internal: which stories written from a prompt this reader may see, by the rules of every public list (S1-E11-105).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompts_page"("wanted_language" "text" DEFAULT 'en'::"text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with started as (
+    -- Step 1: the prompts the site shows, with their last day.
+    select prompts.*, coalesce(prompts.ends_on, prompts.starts_on + 6) as last_day,
+      public.romania_today() <= coalesce(prompts.ends_on, prompts.starts_on + 6) as is_running,
+      case when wanted_language = 'ro' then prompts.prompt_ro
+        else prompts.other_words ->> wanted_language end as own_words
+    from public.writing_prompts as prompts
+    where prompts.deleted_at is null and prompts.starts_on <= public.romania_today()
+  ),
+  seen as (
+    -- Step 2: the stories this reader may see, numbered in each prompt, the newest first.
+    select found.prompt_id, found.story_id,
+      row_number() over (partition by found.prompt_id
+        order by stories.first_published_at desc nulls last, stories.slug) as place
+    from public.stories_by_prompt(array(select started.id from started)) as found
+    join public.stories on stories.id = found.story_id
+  ),
+  row_of_prompt as (
+    -- Step 3: each prompt's number of stories and its row, at most 20 cards (CLAUDE.md rule 20).
+    select seen.prompt_id, count(*) as total,
+      jsonb_agg(public.story_card_json(seen.story_id) order by seen.place)
+        filter (where seen.place <= 20) as cards
+    from seen group by seen.prompt_id
+  )
+  -- Step 4: the reader's own words, or the English ones; what runs today first, weekly before campaign.
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'prompt_id', started.id,
+      'prompt_kind', started.prompt_kind,
+      'words', coalesce(started.own_words, started.prompt_en),
+      'words_language', case when started.own_words is null then 'en' else wanted_language end,
+      'tag_name', coalesce(started.tag_names ->> wanted_language, started.tag_names ->> 'en'),
+      'starts_on', started.starts_on,
+      'ends_on', started.last_day,
+      'is_current', started.is_running,
+      'campaign_slug', public.open_campaign_slug(started.campaign_slug),
+      'total', coalesce(row_of_prompt.total, 0),
+      'stories', coalesce(row_of_prompt.cards, '[]'::jsonb))
+    order by started.is_running desc,
+      case when started.is_running and started.prompt_kind = 'weekly' then 0 else 1 end,
+      started.starts_on desc, started.prompt_kind desc), '[]'::jsonb)
+  from started left join row_of_prompt on row_of_prompt.prompt_id = started.id;
+$$;
+
+
+ALTER FUNCTION "public"."prompts_page"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompts_page"("wanted_language" "text") IS 'Every writing prompt that has started, with the stories this reader may see, for the page /prompts (S1-E11-107).';
 
 
 
@@ -71598,6 +71661,13 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     -- Step 16 (SAVED-1): each saved-search page with at least one listed story.
     select saved.path, public.romania_today()
     from public.saved_search_paths() as saved
+    union all
+    -- Step 17 (S1-E11-107): the page of every writing prompt, once a prompt has started. It changes
+    -- when a new prompt starts.
+    select '/prompts', max(prompts.starts_on)
+    from public.writing_prompts as prompts
+    where prompts.deleted_at is null and prompts.starts_on <= public.romania_today()
+    having count(*) > 0
   );
 $$;
 
@@ -74982,6 +75052,31 @@ ALTER FUNCTION "public"."storage_reads_one_file"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."storage_reads_one_file"() IS 'True while Storage reads or signs one named file; the public read rules need it (STORAGE-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) RETURNS TABLE("prompt_id" "uuid", "story_id" "uuid")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(stories.writing_prompt_id, written.writing_prompt_id), stories.id
+  from public.listed_story_ids('new', null, null, null, null, null, array(
+    select started.id from public.stories as started where started.writing_prompt_id = any (prompt_ids)
+    union
+    -- The other languages of those stories, because the list shows the reader's own edition.
+    select editions.id from public.stories as editions
+    join public.stories as original on original.id = editions.edition_of_story_id
+    where original.writing_prompt_id = any (prompt_ids))) as listed
+  join public.stories on stories.id = listed.story_id
+  -- Another language of a story carries the story's prompt.
+  left join public.stories as written on written.id = stories.edition_of_story_id;
+$$;
+
+
+ALTER FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) IS 'Internal: which stories written from these prompts this reader may see, by the rules of every public list (S1-E11-107).';
 
 
 
@@ -106278,6 +106373,10 @@ GRANT ALL ON FUNCTION "public"."open_banned_copy"("token" "text") TO "authentica
 
 
 
+REVOKE ALL ON FUNCTION "public"."open_campaign_slug"("wanted_slug" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."open_data_request_parent_copy"("token" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."open_data_request_parent_copy"("token" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."open_data_request_parent_copy"("token" "text") TO "authenticated";
@@ -106695,6 +106794,12 @@ GRANT ALL ON FUNCTION "public"."prompt_stories"("prompt_id" "uuid", "page_size" 
 
 
 REVOKE ALL ON FUNCTION "public"."prompt_story_ids"("target_prompt_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompts_page"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."prompts_page"("wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."prompts_page"("wanted_language" "text") TO "authenticated";
 
 
 
@@ -109191,6 +109296,10 @@ GRANT ALL ON FUNCTION "public"."storage_files_to_sweep"("max_files" integer) TO 
 REVOKE ALL ON FUNCTION "public"."storage_reads_one_file"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."storage_reads_one_file"() TO "anon";
 GRANT ALL ON FUNCTION "public"."storage_reads_one_file"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."stories_by_prompt"("prompt_ids" "uuid"[]) FROM PUBLIC;
 
 
 

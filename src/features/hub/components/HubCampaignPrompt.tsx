@@ -8,7 +8,7 @@
  * button (the page's one main button stays with the weekly prompt) and a link to the campaign's
  * page while that page is live.
  * It shows only while a campaign runs, with or without a weekly prompt above it. A link to a
- * campaign prompt (/hub?prompt=<ID>, the tag on a story) shows it after its last day too, and
+ * campaign prompt (/hub?prompt=<ID>) shows it after its last day too, and
  * scrolls to it. Under the box stand the campaign's stories (PromptStories, S1-E11-105).
  * Who shows it: WritersHubPage. What it calls: useHubPrompts → hub_writing_prompts().
  */

@@ -410,6 +410,15 @@
       "legalLine": "Slik behandler vi data, og reglene for plattformen"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Fortellinger fra skriveøvelsene",
+    "searchTitle": "Skriveøvelser og fortellingene folk skrev ut fra dem",
+    "intro": "Hver uke kommer det en ny idé til en fortelling, et dikt eller et essay. Skriv din egen, eller les hva andre har fått ut av den.",
+    "empty": "Ingen har skrevet ut fra denne ennå. Vil du være først?",
+    "helpHeading": "Hjelp til å skrive",
+    "pathLine": "En kort leksjon og en liten oppgave hver dag",
+    "guidesLine": "Slik planlegger, skriver og redigerer du"
+  },
   "path": {
     "documentTitle": "Læringsløp · {{productName}}",
     "backToHub": "Tilbake til Skribenthuben",

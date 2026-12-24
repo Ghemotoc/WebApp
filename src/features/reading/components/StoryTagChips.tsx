@@ -2,8 +2,8 @@
  * StoryTagChips: "Tags" on the story page (S1-E5-01; redrawn to board B01 in NEWLOOK-5a, kit
  * `.tagrow .tag`): each tag as a 32 px box in the box fill, "#mystery", a link to the page of
  * stories with that tag. A story started from a writing prompt carries the prompt's tag first
- * (S1-E11-105): a link to the Writers' hub, open on that prompt, for a signed-in reader, and plain
- * words for a visitor, who can't open the hub.
+ * (S1-E11-105): a link to the page of every prompt, open on that prompt, for members and visitors
+ * alike (S1-E11-107).
  * Who shows it: StoryPage, first in the row under the columns. What it calls: useTagCatalogue for
  * the tag's name in the interface language (CMS-1e); the link keeps the stored name, which the
  * tag page finds in any language.
@@ -11,7 +11,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { useSession } from '@/features/auth/hooks/useSession';
 import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import { useTagCatalogue } from '@/features/tags/hooks/useTagCatalogue';
 import { promptTagName, type StoryPrompt } from '@/lib/promptTagName';
@@ -28,23 +27,15 @@ const tagBoxClasses =
  */
 function PromptTag({ prompt }: { prompt: StoryPrompt }) {
   const { t, i18n } = useTranslation('reading');
-  const { userId } = useSession();
   const kindName =
     prompt.kind === 'weekly' ? t('storyPage.weeklyPrompt') : t('storyPage.campaignPrompt');
   const tag = promptTagName(prompt.names, i18n.language) ?? {
     name: kindName,
     language: i18n.language,
   };
-  if (userId === null) {
-    return (
-      <span lang={tag.language} className={tagBoxClasses}>
-        {tag.name}
-      </span>
-    );
-  }
   return (
     <Link
-      to={`/hub?prompt=${prompt.promptId}`}
+      to={`/prompts#${prompt.promptId}`}
       aria-label={t('storyPage.promptTagLabel', { name: tag.name })}
       className={`${tagBoxClasses} hover:underline`}
     >

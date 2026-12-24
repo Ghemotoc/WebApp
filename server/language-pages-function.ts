@@ -3,7 +3,7 @@
  *
  * - The app pages (LANG-2; Robert, 17 Dec 2026): "/ro/discover", a category, genre, mood
  *   (MOODS-3) or tag list ("/ro/discover/g/romance"), a saved search ("/ro/discover/poetry/sad", SAVED-1),
- *   "/ro/forums", "/ro/contact" and a legal page ("/ro/legal/terms", S1-E14-10) go to the same
+ *   "/ro/forums", "/ro/prompts" (S1-E11-107), "/ro/contact" and a legal page ("/ro/legal/terms", S1-E14-10) go to the same
  *   functions as their English pages at the plain address; those read the language from the address
  *   and lead a closed language to the plain page (S1-E18-02, which gave every language these pages).
  * - Everything else: the website pages in that language, such as "/ro/help" (LANG-1), and the older
@@ -23,6 +23,7 @@ import { onRequestGet as moodPage } from '../functions/discover/m/[mood]';
 import { onRequestGet as tagPage } from '../functions/discover/t/[tag]';
 import { onRequestGet as forumsPage } from '../functions/forums/[[path]]';
 import { onRequestGet as legalPage } from '../functions/legal/[document]';
+import { onRequestGet as promptsPage } from '../functions/prompts';
 import { pathWithoutPlace } from '../src/lib/websitePlace';
 import { onRequestGet as websitePage } from './localised-page-function';
 
@@ -47,6 +48,7 @@ const languageAppPages: LanguageAppPage[] = [
   { pattern: /^\/discover\/[^/]+\/[^/]+\/?$/, answer: savedSearchPairPage },
   { pattern: /^\/discover\/[^/]+\/[^/]+\/[^/]+\/?$/, answer: savedSearchTriplePage },
   { pattern: /^\/forums\/?$/, answer: forumsPage },
+  { pattern: /^\/prompts\/?$/, answer: promptsPage },
   { pattern: /^\/contact\/?$/, answer: contactPage },
   { pattern: /^\/legal\/[^/]+\/?$/, answer: legalPage },
 ];

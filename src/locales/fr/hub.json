@@ -436,6 +436,15 @@
       "legalLine": "Comment nous traitons les données, et les règles de la plateforme"
     }
   },
+  "promptsPage": {
+    "pageTitle": "Histoires nées d’une idée",
+    "searchTitle": "Des idées d’écriture et les histoires qu’elles ont inspirées",
+    "intro": "Chaque semaine, une nouvelle idée pour une histoire, un poème ou un essai. Écris ton texte, ou lis ce que d’autres en ont fait.",
+    "empty": "Personne n’a encore écrit à partir de cette idée. Tu commences ?",
+    "helpHeading": "De l’aide pour écrire",
+    "pathLine": "Une courte leçon et une petite tâche chaque jour",
+    "guidesLine": "Planifier, écrire et corriger"
+  },
   "path": {
     "documentTitle": "Parcours d’apprentissage · {{productName}}",
     "backToHub": "Retour au Coin écriture",
