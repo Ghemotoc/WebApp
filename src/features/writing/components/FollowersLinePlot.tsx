@@ -15,7 +15,6 @@
  * Who uses it: FollowersChart. What it calls: lib/followersLineGeometry and lib/followersLabels.
  */
 import type { PointerEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 
@@ -34,6 +33,7 @@ import {
   type PlacedPoint,
 } from '../lib/followersLineGeometry';
 import { axisDate, pointDate } from '../lib/followersLabels';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** What the plot needs. */
 export interface FollowersLinePlotProps {
@@ -55,23 +55,23 @@ function percentOf(value: number, size: number): string {
  * @returns the two lines
  */
 function useTipWords(point: FollowersPoint, step: FollowersStep) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useYourWritingTranslation();
   // Step 1: the total, or "fewer than 5 followers".
   const total =
     point.total === null
-      ? t('dashboard.followers.tipTotalFew')
-      : t('dashboard.followers.tipTotal', {
+      ? t('yourWriting:dashboard.followers.tipTotalFew')
+      : t('yourWriting:dashboard.followers.tipTotal', {
           count: point.total,
           value: formatShownCount(point.total, i18n.language, ''),
         });
   // Step 2: when, and the gain ("+21", "fewer than 5 new", nothing at 0).
-  const when = t(`dashboard.followers.tipWhen.${step}`, {
+  const when = t(`yourWriting:dashboard.followers.tipWhen.${step}`, {
     date: pointDate(point.startsOn, step, i18n.language),
   });
   let gained = '';
-  if (point.gained === null) gained = t('dashboard.followers.tipGainedFew');
+  if (point.gained === null) gained = t('yourWriting:dashboard.followers.tipGainedFew');
   else if (point.gained > 0)
-    gained = t('dashboard.followers.tipGained', {
+    gained = t('yourWriting:dashboard.followers.tipGained', {
       value: formatShownCount(point.gained, i18n.language, ''),
     });
   return { total, detail: gained === '' ? when : `${when} · ${gained}` };
@@ -110,7 +110,7 @@ function PointTip({
 
 /** The gridlines with their values at the left. */
 function GridLines({ values, top }: { values: number[]; top: number }) {
-  const { i18n } = useTranslation('writing');
+  const { i18n } = useYourWritingTranslation();
   return (
     <g>
       {values.map((value) => {
@@ -144,7 +144,7 @@ function AxisDates({
   places: PlacedPoint[];
   step: FollowersStep;
 }) {
-  const { i18n } = useTranslation('writing');
+  const { i18n } = useYourWritingTranslation();
   const indexes = labelIndexes(points.length);
   return (
     <g>
@@ -207,7 +207,7 @@ function LineMarks({ places, latest }: { places: PlacedPoint[]; latest: string }
  * @returns the plot
  */
 export function FollowersLinePlot({ points, step, range }: FollowersLinePlotProps) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useYourWritingTranslation();
   const picker = usePointPicker(points.length);
   // Step 1: the axis and where each point sits.
   const axis = yAxisFor(points.map((point) => point.total));
@@ -218,7 +218,7 @@ export function FollowersLinePlot({ points, step, range }: FollowersLinePlotProp
   const latest = formatShownCount(
     points.at(-1)?.total ?? 0,
     i18n.language,
-    t('dashboard.fewerShort'),
+    t('yourWriting:dashboard.fewerShort'),
   );
   const chosenPoint = picker.chosen === null ? undefined : points[picker.chosen];
   const chosenPlace = picker.chosen === null ? undefined : places[picker.chosen];
@@ -241,8 +241,8 @@ export function FollowersLinePlot({ points, step, range }: FollowersLinePlotProp
       role="img"
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      aria-label={t('dashboard.followers.plotName', {
-        range: t(`dashboard.followers.rangesInSentence.${range}`),
+      aria-label={t('yourWriting:dashboard.followers.plotName', {
+        range: t(`yourWriting:dashboard.followers.rangesInSentence.${range}`),
       })}
       onKeyDown={picker.onKeyDown}
       onPointerMove={pickNearest}
