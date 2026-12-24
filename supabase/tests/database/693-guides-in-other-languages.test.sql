@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
 
 /* ---------- The guides on the site ---------- */
 
@@ -107,6 +107,14 @@ select ok(
      and versions.entry_key = 'hooks-at-the-end-of-a-chapter' and versions.status = 'published'
    order by versions.show_from desc, versions.published_at desc limit 1),
   'the newest English guide on chapter endings has the corrected sentence about the boy');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,3,body}', 'She left the papers there because') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'planning-without-a-plan' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on planning has the corrected sentence about the bell');
 
 /* ---------- Settings are not words to translate ---------- */
 
