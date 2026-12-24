@@ -284,6 +284,24 @@
         },
         { "type": "null" }
       ]
+    },
+    "writing_prompt": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "prompt_id": { "type": "string" },
+            "prompt_kind": { "type": "string" },
+            "names": {
+              "type": "object",
+              "propertyNames": { "type": "string" },
+              "additionalProperties": { "type": "string" }
+            }
+          },
+          "required": ["prompt_id", "prompt_kind", "names"]
+        },
+        { "type": "null" }
+      ]
     }
   },
   "required": [

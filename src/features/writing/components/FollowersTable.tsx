@@ -8,11 +8,11 @@
  * in it, each "fewer than 5" where the rule says so (S1-E3-07, criterion 2).
  * Who uses it: FollowersChart. It calls nothing.
  */
-import { useTranslation } from 'react-i18next';
 
 import type { FollowersPoint, FollowersRange, FollowersStep } from '../api/followersLine';
 import { formatShownCount } from '../lib/dashboardNumbers';
 import { pointDate } from '../lib/followersLabels';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** What the table needs. */
 export interface FollowersTableProps {
@@ -36,8 +36,8 @@ const bodyCell = 'border-t border-hairline px-4 py-3 text-left';
  * @returns the table
  */
 export function FollowersTable({ points, step, range, isVisible = false }: FollowersTableProps) {
-  const { t, i18n } = useTranslation('writing');
-  const fewer = t('dashboard.fewerThanFive');
+  const { t, i18n } = useYourWritingTranslation();
+  const fewer = t('yourWriting:dashboard.fewerThanFive');
   // The wrapper is what hides the table: overflow:hidden doesn't clip a table box, so
   // sr-only on the <table> itself let it widen a phone screen (e2e/narrow-screens.spec.ts).
   return (
@@ -48,20 +48,20 @@ export function FollowersTable({ points, step, range, isVisible = false }: Follo
     >
       <table className={isVisible ? 'w-full border-collapse type-body tabular-nums' : undefined}>
         <caption className={isVisible ? 'sr-only' : undefined}>
-          {t(`dashboard.followers.tableCaption.${step}`, {
-            range: t(`dashboard.followers.rangesInSentence.${range}`),
+          {t(`yourWriting:dashboard.followers.tableCaption.${step}`, {
+            range: t(`yourWriting:dashboard.followers.rangesInSentence.${range}`),
           })}
         </caption>
         <thead>
           <tr>
             <th scope="col" className={isVisible ? headerCell : undefined}>
-              {t(`dashboard.followers.whenColumn.${step}`)}
+              {t(`yourWriting:dashboard.followers.whenColumn.${step}`)}
             </th>
             <th scope="col" className={isVisible ? headerCell : undefined}>
-              {t('dashboard.followers.totalColumn')}
+              {t('yourWriting:dashboard.followers.totalColumn')}
             </th>
             <th scope="col" className={isVisible ? headerCell : undefined}>
-              {t(`dashboard.followers.gainedColumn.${step}`)}
+              {t(`yourWriting:dashboard.followers.gainedColumn.${step}`)}
             </th>
           </tr>
         </thead>

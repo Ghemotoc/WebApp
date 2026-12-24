@@ -1,8 +1,10 @@
 /**
- * useFirstVisitLanguage: on a first visit, shows the site in the browser's own language once the
- * open languages are known (LANG-3, replacing the country rule of MARKETS-2a; the rule is in
- * ../lib/firstVisitLanguage.ts). main.tsx already started in English or Romanian by the same rule;
- * this adds a language staff opened later (Swedish, Danish, Norwegian).
+ * useFirstVisitLanguage: on a first visit, makes sure the site is in the browser's own language
+ * once the open languages are known (LANG-3, replacing the country rule of MARKETS-2a; the rule is
+ * in ../lib/firstVisitLanguage.ts). main.tsx already started in that language by the same rule
+ * (S1-E18-27), so most visits change nothing here. Only when the page came without the list of open
+ * languages did the app trust the browser; a language staff have closed then gives way to the
+ * next one the browser prefers, or English.
  *
  * It runs once per page load and only while this browser holds no language choice: a language the
  * visitor picked, or their account's language (useAccountLanguage saves it to this browser), always
@@ -20,18 +22,18 @@ import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 import { languageChoiceCount } from '../api/profileLocale';
 import { firstVisitLanguage } from '../lib/firstVisitLanguage';
 import { settleVisitLanguage } from '../lib/settleVisitLanguage';
-import { alwaysOpenLanguages, fetchOpenInterfaceLanguages } from './useOpenInterfaceLanguages';
+import { fetchOpenInterfaceLanguages } from './useOpenInterfaceLanguages';
 
 /**
  * Reads the open interface languages once, for the hint.
  *
- * @returns the open languages; the two always open ones when the read fails
+ * @returns the open languages; null when the read fails (the page then stays as it is)
  */
-async function readOpenLanguages(): Promise<readonly InterfaceLanguage[]> {
+async function readOpenLanguages(): Promise<readonly InterfaceLanguage[] | null> {
   try {
     return await fetchOpenInterfaceLanguages();
   } catch {
-    return alwaysOpenLanguages;
+    return null;
   }
 }
 
@@ -51,6 +53,7 @@ export function useFirstVisitLanguage(): void {
       // Step 2: an open language the address named stays; otherwise, the open languages.
       if ((await visitLanguage) !== null) return;
       const openLanguages = await readOpenLanguages();
+      if (openLanguages === null) return;
       // Step 3: the visitor (or their account) may have chosen while we asked; that choice wins.
       if (!isMounted || hasDeviceLanguage() || languageChoiceCount() !== choicesBefore) return;
       const hinted = firstVisitLanguage(
@@ -58,10 +61,9 @@ export function useFirstVisitLanguage(): void {
         navigator.languages,
         openLanguages,
       );
-      // English and Romanian were already settled by the same rule when the app started
-      // (main.tsx); only a language staff opened later is new here.
-      if (hinted === null || alwaysOpenLanguages.includes(hinted)) return;
-      if (i18n.language !== hinted) await i18n.changeLanguage(hinted);
+      // Step 4: usually the page is in that language already. If its text could not load when the
+      // app started, this asks for it once more.
+      if (hinted !== null && i18n.language !== hinted) await i18n.changeLanguage(hinted);
     }
     // A failed hint is not worth telling anyone about: the page simply stays in the default.
     void applyHint().catch(() => undefined);

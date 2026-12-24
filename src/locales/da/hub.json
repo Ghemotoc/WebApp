@@ -51,8 +51,15 @@
       "writingFrom": "Skriver ud fra denne idé",
       "loadFailed": "Kunne ikke hente skriveidéen. Prøv igen.",
       "empty": "Snart vises en ny skriveidé her.",
-      "bestThree": "de tre bedste kommer med i Udvalgte tekster",
-      "bestThreeFirst": "De tre bedste kommer med i Udvalgte tekster"
+      "storyTag": "Når fortællingen er publiceret, får den emneordet »{{name}}« og vises sammen med de andre ud fra denne idé.",
+      "storiesHeading": "Fortællinger ud fra denne idé",
+      "storiesOfNamed": "Fortællinger ud fra skriveidéen »{{name}}«",
+      "noStories": "Ingen fortællinger ud fra denne idé endnu.",
+      "storiesFailed": "Kunne ikke hente fortællingerne ud fra denne idé. Prøv igen."
+    },
+    "campaign": {
+      "until": "Tema · til og med {{date}}",
+      "openPage": "Om temaet"
     },
     "promptPicks": {
       "heading": "Udvalgte tekster",
@@ -402,6 +409,15 @@
       "legalTitle": "Privatliv og vilkår",
       "legalLine": "Hvordan vi behandler data, og platformens regler"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Fortællinger ud fra skriveidéer",
+    "searchTitle": "Skriveidéer og de fortællinger, folk skrev ud fra dem",
+    "intro": "Hver uge kommer der en ny idé til en fortælling, et digt eller et essay. Skriv din egen, eller læs, hvad andre har fået ud af den.",
+    "empty": "Ingen har skrevet ud fra denne endnu. Vil du være den første?",
+    "helpHeading": "Hjælp til at skrive",
+    "pathLine": "En kort lektion og en lille opgave hver dag",
+    "guidesLine": "Sådan planlægger, skriver og redigerer du"
   },
   "path": {
     "documentTitle": "Læringsforløb · {{productName}}",

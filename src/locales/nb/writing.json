@@ -2,40 +2,6 @@
   "nav": {
     "write": "Skriv"
   },
-  "yourWriting": {
-    "documentTitle": "Skriv · {{productName}}",
-    "heading": "Skriv",
-    "newStory": "Ny fortelling",
-    "storiesHeading": "Fortelling for fortelling",
-    "signedOut": "Logg inn for å se fortellingene.",
-    "empty": {
-      "filteredTitle": "Ingen fortellinger med denne statusen"
-    },
-    "created": "Fortellingen er lagret. Bare du ser den til kapittel én er publisert.",
-    "lead": {
-      "stories_one": "Én fortelling.",
-      "stories_few": "{{words}} fortellinger.",
-      "stories_other": "{{words}} fortellinger.",
-      "waiting": "Kapittel {{number}} av {{title}} venter.",
-      "waitingWithReaders_one": "Kapittel {{number}} av {{title}} venter, og det gjør {{readers}} leser også.",
-      "waitingWithReaders_few": "Kapittel {{number}} av {{title}} venter, og det gjør {{readers}} lesere også.",
-      "waitingWithReaders_other": "Kapittel {{number}} av {{title}} venter, og det gjør {{readers}} lesere også.",
-      "numberWords": {
-        "2": "To",
-        "3": "Tre",
-        "4": "Fire",
-        "5": "Fem",
-        "6": "Seks",
-        "7": "Sju",
-        "8": "Åtte",
-        "9": "Ni",
-        "10": "Ti"
-      }
-    },
-    "storyCountLabel_one": "{{count}} fortelling",
-    "storyCountLabel_few": "{{count}} fortellinger",
-    "storyCountLabel_other": "{{count}} fortellinger"
-  },
   "breadcrumb": {
     "label": "Her er du",
     "writing": "Skriv"
@@ -531,106 +497,6 @@
     "saved": "Lagret. Leserne ser merkene om noen minutter.",
     "saveFailed": "Kunne ikke lagre merkene. Prøv igjen."
   },
-  "dashboard": {
-    "fewerThanFive": "færre enn 5",
-    "fewerShort": "< 5",
-    "loadFailed": "Kunne ikke hente tallene. Prøv igjen.",
-    "totals": {
-      "heading": "Slik svarer leserne",
-      "periodLabel": "Tidsrom",
-      "last30Days": "Siste 30 dager",
-      "allTime": "Hele tiden",
-      "reads": "Lesninger",
-      "likes": "Likerklikk",
-      "readers": "Lesere",
-      "notes": "Kommentarer",
-      "upFirst": "opp {{value}} % fra måneden før",
-      "downFirst": "ned {{value}} % fra måneden før",
-      "up": "opp {{value}} %",
-      "down": "ned {{value}} %",
-      "same": "det samme som måneden før",
-      "privacyLine": "Skribenter ser aldri hvem som har lest. Under 5 lesere vises som «færre enn 5».",
-      "privacyFact": "Bare totaler",
-      "privacyTipLabel": "Om bare totaler"
-    },
-    "followers": {
-      "rangeLabel": "Tidsrom",
-      "rangesInSentence": {
-        "7": "siste 7 dager",
-        "30": "siste 30 dager",
-        "90": "siste 90 dager",
-        "365": "siste 365 dager"
-      },
-      "plotName": "Følgere over tid, {{range}}",
-      "tableCaption": {
-        "day": "Følgere ved slutten av hver dag, {{range}}",
-        "week": "Følgere ved slutten av hver uke, {{range}}",
-        "month": "Følgere ved slutten av hver måned, {{range}}"
-      },
-      "whenColumn": {
-        "day": "Dag",
-        "week": "Uka fra",
-        "month": "Måned"
-      },
-      "totalColumn": "Følgere",
-      "gainedColumn": {
-        "day": "Nye den dagen",
-        "week": "Nye den uken",
-        "month": "Nye den måneden"
-      },
-      "tipTotal_one": "{{value}} følger",
-      "tipTotal_few": "{{value}} følgere",
-      "tipTotal_other": "{{value}} følgere",
-      "tipTotalFew": "færre enn 5 følgere",
-      "tipWhen": {
-        "day": "{{date}}",
-        "week": "uken fra {{date}}",
-        "month": "{{date}}"
-      },
-      "tipGained": "+{{value}}",
-      "tipGainedFew": "færre enn 5 nye",
-      "loadFailed": "Kunne ikke hente følgerne. Prøv igjen.",
-      "boxHeading": "Følgere over tid",
-      "rangesShort": {
-        "7": "7 dager",
-        "30": "30 dager",
-        "90": "90 dager",
-        "365": "12 måneder"
-      },
-      "viewLabel": "Vis som",
-      "chart": "Diagram",
-      "table": "Tabell"
-    },
-    "notPublished": {
-      "heading": "Ikke publisert ennå",
-      "empty": "Ingenting venter: Alle kapitler er publisert.",
-      "savedWhen": "lagret {{when}}",
-      "edit": "Rediger",
-      "reschedule": "Endre tidspunktet",
-      "rowTitle": "{{story}} · kapittel {{number}}"
-    },
-    "table": {
-      "regionLabel": "Tall for hvert kapittel av {{title}}. Rull sidelengs på små skjermer.",
-      "caption": "Tall for hvert kapittel, hele tiden.",
-      "chapter": "Kapittel",
-      "status": "Status",
-      "reads": "Lesninger",
-      "likes": "Likerklikk",
-      "comments": "Kommentarer",
-      "row": "{{number}} · {{title}}"
-    },
-    "comments": {
-      "onChapter": "til kapittel {{number}} · {{when}}",
-      "reply": "Svar",
-      "replyLabel": "Svar {{name}} om kapittel {{number}}",
-      "empty": "Ingen kommentarer ennå. Kommentarer fra leserne til kapitlene vises her.",
-      "onChapterOf": "til kapittel {{number}} av {{title}} · {{when}}",
-      "boxHeading": "Siste kommentarer",
-      "inbox": "Innboks",
-      "rowMeta": "{{name}} · kommentar til {{title}}, kapittel {{number}} · {{when}}",
-      "quote": "«{{text}}»"
-    }
-  },
   "allComments": {
     "documentTitle": "Kommentarer til kapitlene",
     "back": "Skriv",
@@ -675,37 +541,6 @@
     "loadFailed": "Kunne ikke hente stemningene. Prøv igjen.",
     "fromTag": "#{{tag}} ligner på stemningen {{mood}}.",
     "tickFromTag": "Kryss av for {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Ingenting skrevet ennå",
-    "lead": "Fortellinger, dikt og skuespill vises her, med svar fra leserne når kapittel én er publisert.",
-    "newStory": "Ny fortelling",
-    "plan": "Planlegg før du skriver",
-    "joinClass": "Bli med i en klasse",
-    "box": {
-      "title": "Alle fortellinger begynner med ett kapittel",
-      "line": "Skriv det og publiser når du er klar, så får følgerne vite om det."
-    },
-    "guides": {
-      "heading": "Guider til en første fortelling",
-      "all": "Skriveguider"
-    },
-    "steps": {
-      "label": "Hva som skjer videre",
-      "kicker": "Tre steg til den første leseren",
-      "write": {
-        "title": "Skriv kapittel 1",
-        "line": "Utkast lagres mens du skriver. Bare du ser dem."
-      },
-      "publish": {
-        "title": "Publiser nå eller en dag du velger",
-        "line": "Sett aldersgrense og kommentarer én gang, for hele fortellingen."
-      },
-      "readers": {
-        "title": "Leserne finner den",
-        "line": "Følgerne får beskjed. Kommentarer og likerklikk vises her."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Linjer leserne likte best",
@@ -760,5 +595,14 @@
     "keep": "Behold det",
     "deleteFailed": "Utkastet ble ikke slettet. Prøv igjen.",
     "newStoryNote": "Utkastet fra forsiden blir kapittel 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Fortellingen er lagret, men ikke koblingen til skriveøvelsen, så den har ikke noe emneord fra øvelsen.",
+    "label": "Skriveøvelse",
+    "hint": "Fortellingen har emneordet «{{name}}» og vises sammen med de andre fra denne øvelsen.",
+    "takeOff": "Fjern emneordet",
+    "takenOff": "Emneordet er fjernet fra fortellingen.",
+    "takeOffFailed": "Kunne ikke fjerne emneordet. Prøv igjen.",
+    "weekly": "Ukas skriveøvelse"
   }
 }

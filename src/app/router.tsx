@@ -741,6 +741,15 @@ const appPageRoutes: RouteObject[] = [
           return { Component: ForumsPage };
         },
       },
+      // Every writing prompt and the stories written from it (S1-E11-107). Anyone can read them.
+      {
+        path: '/prompts',
+        HydrateFallback: PageFallback,
+        lazy: async () => {
+          const { PromptsPage } = await import('@/features/hub/components/PromptsPage');
+          return { Component: PromptsPage };
+        },
+      },
     ]),
   },
   // Someone's library, from their profile, when they let the reader see it (S1-E13-01), and every

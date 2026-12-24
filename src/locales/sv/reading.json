@@ -169,7 +169,10 @@
     "partsInLibraryFact_few": "{{have}} av {{count}} delar",
     "partsInLibraryFact_other": "{{have}} av {{count}} delar",
     "visitorPrompt": "Logga in för att följa, gilla eller spara.",
-    "moreLikeThis": "Liknande berättelser"
+    "moreLikeThis": "Liknande berättelser",
+    "promptTagLabel": "Berättelser från skrivövningen ”{{name}}”",
+    "weeklyPrompt": "Veckans skrivövning",
+    "campaignPrompt": "Skrivövning"
   },
   "reader": {
     "next": "Nästa kapitel",

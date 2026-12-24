@@ -15,6 +15,7 @@
  * the place of START_FILES_LIST; the dev server, which has no built files, leaves the script out.
  * It is plain JavaScript because it runs before the app, so it can import nothing: the storage
  * keys, the touch question and the language rule repeat src/lib/language-preference.ts,
+ * src/lib/browser-language.ts,
  * src/lib/auth-session-key.ts and src/features/trial/lib/touchFirstDevice.ts
  * (src/test/startFiles.test.ts keeps them the same).
  */
@@ -33,7 +34,7 @@
 
   // Step 1: the language the app will start in, by the rule in src/lib/language-preference.ts:
   // the address ("/ro/help", "/sv"), else the choice kept in this browser, else the browser's own
-  // language when it is Romanian or English, else English.
+  // language when the site knows it, else English (S1-E18-27; Norwegian goes by three codes).
   function startingLanguage(path) {
     // English is never in front of an address: it lives at the plain one.
     const named = path.split('/')[1];
@@ -42,10 +43,11 @@
     if (list.languages.includes(chosen)) return chosen;
     const first = (navigator.languages || [])
       .map(function primaryPart(tag) {
-        return tag.toLowerCase().split('-')[0];
+        const primary = tag.toLowerCase().split('-')[0];
+        return primary === 'no' || primary === 'nn' ? 'nb' : primary;
       })
       .find(function isOffered(language) {
-        return language === 'ro' || language === 'en';
+        return list.languages.includes(language);
       });
     return first || 'en';
   }

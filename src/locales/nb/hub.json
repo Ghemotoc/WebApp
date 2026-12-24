@@ -51,8 +51,15 @@
       "writingFrom": "Du skriver ut fra denne øvelsen",
       "loadFailed": "Kunne ikke hente skriveøvelsen. Prøv igjen.",
       "empty": "En ny skriveøvelse vises her snart.",
-      "bestThree": "de tre beste havner i Best fra skriveøvelsene",
-      "bestThreeFirst": "De tre beste havner i Best fra skriveøvelsene"
+      "storyTag": "Når fortellingen er publisert, får den emneordet «{{name}}» og vises sammen med de andre fra denne øvelsen.",
+      "storiesHeading": "Fortellinger fra denne øvelsen",
+      "storiesOfNamed": "Fortellinger fra skriveøvelsen «{{name}}»",
+      "noStories": "Ingen fortellinger fra denne øvelsen ennå.",
+      "storiesFailed": "Kunne ikke hente fortellingene fra denne øvelsen. Prøv igjen."
+    },
+    "campaign": {
+      "until": "Tema · til og med {{date}}",
+      "openPage": "Om temaet"
     },
     "promptPicks": {
       "heading": "Best fra skriveøvelsene",
@@ -402,6 +409,15 @@
       "legalTitle": "Personvern og vilkår",
       "legalLine": "Slik behandler vi data, og reglene for plattformen"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Fortellinger fra skriveøvelsene",
+    "searchTitle": "Skriveøvelser og fortellingene folk skrev ut fra dem",
+    "intro": "Hver uke kommer det en ny idé til en fortelling, et dikt eller et essay. Skriv din egen, eller les hva andre har fått ut av den.",
+    "empty": "Ingen har skrevet ut fra denne ennå. Vil du være først?",
+    "helpHeading": "Hjelp til å skrive",
+    "pathLine": "En kort leksjon og en liten oppgave hver dag",
+    "guidesLine": "Slik planlegger, skriver og redigerer du"
   },
   "path": {
     "documentTitle": "Læringsløp · {{productName}}",
