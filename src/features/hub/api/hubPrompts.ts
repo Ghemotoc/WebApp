@@ -1,12 +1,14 @@
 /**
- * Writing prompts: the hub's prompt of the week, tying a new story to a prompt, and the staff
- * list (bundle GAPS-12c; board WritersHub, "Prompt of the week").
+ * Writing prompts: the hub's prompt of the week and the campaign prompt beside it, tying a new
+ * story to a prompt, and the staff lists (bundle GAPS-12c; board WritersHub, "Prompt of the week";
+ * every language of the site and the campaign prompts: story S1-E11-104).
  *
- * Who calls it: hooks/useHubPrompts.ts (the hub card and the new-story screen) and
+ * Who calls it: hooks/useHubPrompts.ts (the hub, Home, Together and the new-story screen) and
  * hooks/useStaffPrompts.ts (the staff page at /staff/hub).
- * What it calls next (migration gaps12c_writing_prompts):
- * - writers_hub_prompts(): the prompts that have started, newest first, each with how many
- *   writers started a story from it. Members can't read the table itself.
+ * What it calls next (migrations gaps12c_writing_prompts and s1_e11_104_prompt_languages_and_campaigns):
+ * - hub_writing_prompts(): the weekly prompts that have started, newest first, and the campaign
+ *   prompt that runs today, in the reader's language, each with how many writers started a story
+ *   from it. Members can't read the table itself.
  * - start_story_from_prompt(): the writer's own new story remembers its prompt.
  * - the writing_prompts table (read by staff with the contests area through its RLS policy),
  *   admin_save_writing_prompt() and admin_delete_writing_prompt(), which check the same area and
@@ -14,36 +16,53 @@
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
 
+import { interfaceLanguages, type InterfaceLanguage } from '@/schemas/interfaceLanguages';
+
 import { hubStaffErrorFrom } from './hubStaffErrors';
 
-/** One started prompt as the hub shows it. */
+/**
+ * The two kinds of prompt (S1-E11-104). weekly: 7 days from its start day, the prompt of the week.
+ * campaign: from a first to a last day, about one classic, beside the weekly one.
+ */
+export type PromptKind = 'weekly' | 'campaign';
+
+/** One prompt as members see it. */
 export interface HubPrompt {
   promptId: string;
-  promptRo: string;
-  promptEn: string;
-  /** The last of its 7 days (YYYY-MM-DD, Romania time, included). */
+  kind: PromptKind;
+  /** The prompt in the reader's language, or in English when that language is missing. */
+  words: string;
+  /** The language the words are in, for screen readers (WCAG 3.1.2). */
+  wordsLanguage: string;
+  /** The last of its days (YYYY-MM-DD, Romania time, included). */
   endsOn: string;
-  /** True while today is one of its 7 days: the prompt of the week. */
+  /** True while today is one of its days. */
   isCurrent: boolean;
   /** How many writers have a story started from it. */
   writerCount: number;
+  /** The campaign's page, the part after /c/; null when there is none to open. */
+  campaignSlug: string | null;
 }
 
-/** One prompt on the staff page, upcoming ones included. */
-export interface StaffPrompt {
-  id: string;
-  promptRo: string;
-  promptEn: string;
-  /** The first of its 7 days (YYYY-MM-DD, Romania time). */
-  startsOn: string;
-}
+/** A prompt's words by language; a language without words is left out or empty. */
+export type PromptWords = Partial<Record<InterfaceLanguage, string>>;
 
 /** What staff fill in to add or change a prompt; id is null for a new one. */
 export interface PromptDraft {
   id: string | null;
-  promptRo: string;
-  promptEn: string;
+  kind: PromptKind;
+  words: PromptWords;
+  /** The first day (YYYY-MM-DD, Romania time). */
   startsOn: string;
+  /** A campaign's last day; empty for a weekly prompt, which always runs 7 days. */
+  endsOn: string;
+  /** A campaign's page, the part after /c/; empty when it has none. */
+  campaignSlug: string;
+}
+
+/** One prompt on the staff page, upcoming ones included. */
+export interface StaffPrompt extends PromptDraft {
+  id: string;
 }
 
 /** The longest a prompt may be; the database checks the same limit. */
@@ -64,22 +83,30 @@ export function promptIdFrom(value: string | null): string | null {
 }
 
 /**
- * The prompts that have started, newest first (at most 8).
+ * The weekly prompts that have started, newest first (at most 8), then the campaign prompt that
+ * runs today, if there is one.
  *
  * @param client - the shared Supabase client
+ * @param language - the page's language, such as "sv"
  * @returns the prompts; empty when staff haven't written one yet
  * @throws when the read fails
  */
-export async function fetchHubPrompts(client: AppSupabaseClient): Promise<HubPrompt[]> {
-  const { data, error } = await client.rpc('writers_hub_prompts');
+export async function fetchHubPrompts(
+  client: AppSupabaseClient,
+  language: string,
+): Promise<HubPrompt[]> {
+  const { data, error } = await client.rpc('hub_writing_prompts', { wanted_language: language });
   if (error !== null) throw new Error(`Could not read the writing prompts: ${error.message}`);
   return data.map((row) => ({
     promptId: row.prompt_id,
-    promptRo: row.prompt_ro,
-    promptEn: row.prompt_en,
+    kind: row.prompt_kind === 'campaign' ? 'campaign' : 'weekly',
+    words: row.words,
+    wordsLanguage: row.words_language,
     endsOn: row.ends_on,
     isCurrent: row.is_current,
     writerCount: row.writer_count,
+    // The generated types don't know that a prompt may have no page: the database sends null then.
+    campaignSlug: (row.campaign_slug as string | null) ?? null,
   }));
 }
 
@@ -107,7 +134,28 @@ export async function startStoryFromPrompt(
 }
 
 /**
- * Every prompt that isn't deleted, newest start day first, for staff.
+ * Puts a saved prompt's words together: English, Romanian and the other languages.
+ *
+ * @param row - the three places the table keeps them in
+ * @returns the words by language, only the languages the site knows
+ */
+export function promptWordsFrom(row: {
+  prompt_en: string;
+  prompt_ro: string | null;
+  other_words: unknown;
+}): PromptWords {
+  const words: PromptWords = { en: row.prompt_en };
+  if (row.prompt_ro !== null) words.ro = row.prompt_ro;
+  const others = (row.other_words ?? {}) as Record<string, unknown>;
+  for (const language of interfaceLanguages) {
+    const text = others[language];
+    if (typeof text === 'string') words[language] = text;
+  }
+  return words;
+}
+
+/**
+ * Every prompt, of both kinds, that isn't deleted, newest start day first, for staff.
  *
  * @param client - the shared Supabase client
  * @returns the prompts; empty for anyone without the contests area (the policy shows them none)
@@ -116,14 +164,16 @@ export async function startStoryFromPrompt(
 export async function fetchStaffPrompts(client: AppSupabaseClient): Promise<StaffPrompt[]> {
   const { data, error } = await client
     .from('writing_prompts')
-    .select('id, prompt_ro, prompt_en, starts_on')
+    .select('id, prompt_kind, prompt_ro, prompt_en, other_words, starts_on, ends_on, campaign_slug')
     .order('starts_on', { ascending: false });
   if (error !== null) throw new Error(`Could not read the writing prompts: ${error.message}`);
   return data.map((row) => ({
     id: row.id,
-    promptRo: row.prompt_ro,
-    promptEn: row.prompt_en,
+    kind: row.prompt_kind === 'campaign' ? 'campaign' : 'weekly',
+    words: promptWordsFrom(row),
     startsOn: row.starts_on,
+    endsOn: row.ends_on ?? '',
+    campaignSlug: row.campaign_slug ?? '',
   }));
 }
 
@@ -131,17 +181,25 @@ export async function fetchStaffPrompts(client: AppSupabaseClient): Promise<Staf
  * Adds a prompt, or changes one; logged with the before and after words.
  *
  * @param client - the shared Supabase client
- * @param draft - the words in both languages and the start day
+ * @param draft - the words in each language and the days
  * @returns the prompt's ID
  * @throws HubStaffError
  */
 export async function savePrompt(client: AppSupabaseClient, draft: PromptDraft): Promise<string> {
+  // Step 1: English and Romanian have a place of their own; the others travel together.
+  const { en = '', ro = '', ...otherWords } = draft.words;
+  // Step 2: the database refuses what doesn't fit.
   const { data, error } = await client.rpc('admin_save_writing_prompt', {
     // The generated types want a string; null is how a new prompt is asked for.
     prompt_id: draft.id as string,
-    prompt_ro: draft.promptRo,
-    prompt_en: draft.promptEn,
+    prompt_ro: ro,
+    prompt_en: en,
     starts_on: draft.startsOn,
+    other_words: otherWords,
+    prompt_kind: draft.kind,
+    // Left out, the last day and the page are saved as none.
+    ends_on: draft.endsOn === '' ? undefined : draft.endsOn,
+    campaign_slug: draft.campaignSlug,
   });
   if (error !== null) throw hubStaffErrorFrom(error);
   return data;

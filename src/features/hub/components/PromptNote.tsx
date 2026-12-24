@@ -18,19 +18,20 @@ import { useHubTranslation } from '../registerHubTranslations';
  * @returns the prompt in the reader's language under a small label, or nothing
  */
 export function PromptNote() {
-  const { t, i18n } = useHubTranslation();
+  const { t } = useHubTranslation();
   const [searchParams] = useSearchParams();
-  const { prompts } = useHubPrompts();
+  const { prompts, campaign } = useHubPrompts();
   // Step 1: the ID from the address, checked before it is used.
   const promptId = promptIdFrom(searchParams.get('prompt'));
-  // Step 2: only a prompt the hub shows has words to show here.
-  const prompt = prompts.find((candidate) => candidate.promptId === promptId);
+  // Step 2: only a prompt the hub shows, weekly or campaign, has words to show here.
+  const shown = campaign === null ? prompts : [...prompts, campaign];
+  const prompt = shown.find((candidate) => candidate.promptId === promptId);
   if (prompt === undefined) return null;
   return (
     <div className="flex max-w-[640px] flex-col gap-2 rounded-card bg-tint p-4">
       <p className="eyebrow m-0">{t('hub.prompt.writingFrom')}</p>
-      <p className="m-0 type-long leading-normal break-words text-ink">
-        {i18n.language === 'ro' ? prompt.promptRo : prompt.promptEn}
+      <p lang={prompt.wordsLanguage} className="m-0 type-long leading-normal break-words text-ink">
+        {prompt.words}
       </p>
     </div>
   );

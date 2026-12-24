@@ -54,6 +54,10 @@
       "bestThree": "de tre beste havner i Best fra skriveøvelsene",
       "bestThreeFirst": "De tre beste havner i Best fra skriveøvelsene"
     },
+    "campaign": {
+      "until": "Tema · til og med {{date}}",
+      "openPage": "Om temaet"
+    },
     "promptPicks": {
       "heading": "Best fra skriveøvelsene",
       "likes_one": "{{formatted}} likerklikk",

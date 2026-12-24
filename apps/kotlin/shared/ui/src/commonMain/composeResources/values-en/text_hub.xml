@@ -73,6 +73,9 @@
         <item quantity="few">ends in %1$s days</item>
         <item quantity="other">ends in %1$s days</item>
     </plurals>
+    <!-- %1 = date -->
+    <string name="hub__hub__campaign__until">Campaign · until %1$s</string>
+    <string name="hub__hub__campaign__openPage">About this campaign</string>
     <string name="hub__hub__promptPicks__heading">Prompt picks</string>
     <!-- %1 = formatted -->
     <plurals name="hub__hub__promptPicks__likes">

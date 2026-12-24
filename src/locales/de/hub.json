@@ -54,6 +54,10 @@
       "bestThree": "die besten drei kommen in „Ausgewählte Texte“",
       "bestThreeFirst": "Die besten drei kommen in „Ausgewählte Texte“"
     },
+    "campaign": {
+      "until": "Thema · bis zum {{date}}",
+      "openPage": "Mehr zum Thema"
+    },
     "promptPicks": {
       "heading": "Ausgewählte Texte",
       "likes_one": "{{formatted}} Like",

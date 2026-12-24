@@ -59,6 +59,10 @@
       "bestThree": "os três melhores textos vão para Escolhas da ideia",
       "bestThreeFirst": "Os três melhores textos vão para Escolhas da ideia"
     },
+    "campaign": {
+      "until": "Tema · até {{date}}",
+      "openPage": "Sobre este tema"
+    },
     "promptPicks": {
       "heading": "Escolhas da ideia",
       "likes_one": "{{formatted}} curtida",

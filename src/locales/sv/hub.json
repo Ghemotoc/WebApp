@@ -54,6 +54,10 @@
       "bestThree": "de tre bästa hamnar i Bäst från skrivövningarna",
       "bestThreeFirst": "De tre bästa hamnar i Bäst från skrivövningarna"
     },
+    "campaign": {
+      "until": "Tema · till och med {{date}}",
+      "openPage": "Om temat"
+    },
     "promptPicks": {
       "heading": "Bäst från skrivövningarna",
       "likes_one": "{{formatted}} gilla-markering",

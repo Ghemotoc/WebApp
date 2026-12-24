@@ -73,6 +73,9 @@
         <item quantity="few">se încheie în %1$s zile</item>
         <item quantity="other">se încheie în %1$s de zile</item>
     </plurals>
+    <!-- %1 = date -->
+    <string name="hub__hub__campaign__until">Campanie · până pe %1$s</string>
+    <string name="hub__hub__campaign__openPage">Despre campanie</string>
     <string name="hub__hub__promptPicks__heading">Alese din tema săptămânii</string>
     <!-- %1 = formatted -->
     <plurals name="hub__hub__promptPicks__likes">

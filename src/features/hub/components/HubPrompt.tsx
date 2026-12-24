@@ -10,7 +10,10 @@
  * ones and back to the first. An earlier prompt can still be written from; it only loses "ends
  * in". With no prompt yet the block keeps its line with one quiet sentence and no buttons, and
  * fills itself once staff add a prompt.
- * Who shows it: WritersHubPage. What it calls: useHubPrompts → writers_hub_prompts().
+ * The words are 28/34 and 24/30 on a phone, at most 46 characters a line, because the weekly
+ * prompts are about 150 characters long (Sasha, DESIGN, 24 Dec 2026; S1-E11-104).
+ * The campaign prompt is not here: HubCampaignPrompt shows it under this block (S1-E11-104).
+ * Who shows it: WritersHubPage. What it calls: useHubPrompts → hub_writing_prompts().
  */
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
@@ -94,7 +97,7 @@ function EmptyPromptBlock({ headingId }: { headingId: string }) {
  * @returns the sky block, the empty block, or a plain message when the prompts can't be read
  */
 export function HubPrompt({ now }: { now: Date }) {
-  const { t, i18n } = useHubTranslation();
+  const { t } = useHubTranslation();
   const { prompts, loadFailed } = useHubPrompts();
   // Which prompt shows: 0 is the newest; "Another prompt" moves to the next and wraps round.
   const [shownIndex, setShownIndex] = useState(0);
@@ -103,7 +106,6 @@ export function HubPrompt({ now }: { now: Date }) {
   // The list can shrink while the block is open (staff delete one), so the index stays inside it.
   const prompt = prompts[shownIndex % Math.max(prompts.length, 1)];
   if (prompt === undefined) return <EmptyPromptBlock headingId={headingId} />;
-  const words = i18n.language === 'ro' ? prompt.promptRo : prompt.promptEn;
   return (
     <section aria-labelledby={headingId} className={blockClasses}>
       {/* Step 1: the small line, which names the section. */}
@@ -112,8 +114,12 @@ export function HubPrompt({ now }: { now: Date }) {
       </h2>
       {/* Step 2: the prompt itself, announced when "Another prompt" swaps the words. */}
       <blockquote className="m-0">
-        <p aria-live="polite" className="m-0 max-w-[24ch] font-story type-title text-on-card">
-          {words}
+        <p
+          lang={prompt.wordsLanguage}
+          aria-live="polite"
+          className="m-0 max-w-[46ch] font-story type-heading break-words text-on-card min-[600px]:type-h2"
+        >
+          {prompt.words}
         </p>
       </blockquote>
       {/* Step 3: how many tried it, from the first writer, so a new prompt never reads "0",

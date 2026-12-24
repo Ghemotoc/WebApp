@@ -54,6 +54,10 @@
       "bestThree": "de tre bedste kommer med i Udvalgte tekster",
       "bestThreeFirst": "De tre bedste kommer med i Udvalgte tekster"
     },
+    "campaign": {
+      "until": "Tema · til og med {{date}}",
+      "openPage": "Om temaet"
+    },
     "promptPicks": {
       "heading": "Udvalgte tekster",
       "likes_one": "{{formatted}} like",

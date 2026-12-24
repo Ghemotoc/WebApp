@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { daysUntilClose, formatHubDay } from './hubDates';
+import { daysUntilClose, formatHubDay, formatLastDay } from './hubDates';
 
 describe('daysUntilClose', () => {
   // 10 Nov 2026, 23:30 UTC is already 11 Nov in Bucharest (UTC+2).
@@ -36,5 +36,14 @@ describe('formatHubDay', () => {
 
   it('writes them in Romanian for the Romanian interface', () => {
     expect(formatHubDay(friday, 'ro')).toBe('vineri, 6 noiembrie');
+  });
+});
+
+describe('formatLastDay', () => {
+  it('writes the day and the month in the language of the page, without the year', () => {
+    expect(formatLastDay('2027-02-28', 'en')).toBe('28 February');
+    expect(formatLastDay('2027-02-28', 'ro')).toBe('28 februarie');
+    expect(formatLastDay('2027-02-28', 'sv')).toBe('28 februari');
+    expect(formatLastDay('2027-02-28', 'de')).toBe('28. Februar');
   });
 });

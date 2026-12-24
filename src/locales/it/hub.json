@@ -59,6 +59,10 @@
       "bestThree": "le tre storie migliori vanno in Scelte dello spunto",
       "bestThreeFirst": "Le tre storie migliori vanno in Scelte dello spunto"
     },
+    "campaign": {
+      "until": "Tema · ultimo giorno: {{date}}",
+      "openPage": "Informazioni sul tema"
+    },
     "promptPicks": {
       "heading": "Scelte dello spunto",
       "likes_one": "{{formatted}} mi piace",

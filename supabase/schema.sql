@@ -7454,17 +7454,19 @@ CREATE OR REPLACE FUNCTION "public"."admin_delete_writing_prompt"("prompt_id" "u
 declare
   deleted public.writing_prompts;
 begin
+  -- Step 1: staff with the contests area only.
   if not public.staff_may('contests', 'act') then
     raise exception 'Only contest staff can change writing prompts.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: a soft delete, so a story keeps the prompt it was started from.
   update public.writing_prompts set deleted_at = now(), updated_by_user_id = (select auth.uid())
   where id = prompt_id and deleted_at is null returning * into deleted;
   if deleted.id is null then
     raise exception 'There is no such writing prompt.' using errcode = 'no_data_found';
   end if;
+  -- Step 3: the audit log keeps what it said.
   perform public.log_staff_action('writing_prompt.deleted', 'writing_prompts', deleted.id::text, null, null,
-    jsonb_build_object('prompt_ro', deleted.prompt_ro, 'prompt_en', deleted.prompt_en, 'starts_on', deleted.starts_on),
-    null);
+    public.writing_prompt_log_values(deleted), null);
   return true;
 end;
 $$;
@@ -13703,13 +13705,17 @@ COMMENT ON FUNCTION "public"."admin_save_submission_call"("call_id" "uuid", "cal
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb" DEFAULT NULL::"jsonb", "prompt_kind" "text" DEFAULT 'weekly'::"text", "ends_on" "date" DEFAULT NULL::"date", "campaign_slug" "text" DEFAULT NULL::"text", "tag_names" "jsonb" DEFAULT NULL::"jsonb") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   before_row public.writing_prompts;
   saved public.writing_prompts;
+  romanian_words text := nullif(btrim(coalesce(admin_save_writing_prompt.prompt_ro, '')), '');
+  page_slug text := nullif(btrim(coalesce(admin_save_writing_prompt.campaign_slug, '')), '');
+  tidy_words jsonb;
+  tidy_tags jsonb;
 begin
   -- Step 1: staff with the contests area only (the server decides, architecture 1.8.1).
   if not public.staff_may('contests', 'act') then
@@ -13718,10 +13724,16 @@ begin
   if starts_on is null then
     raise exception 'A prompt needs a start day.' using errcode = 'check_violation';
   end if;
-  -- Step 2: a new prompt, or the change to one that exists.
+  -- Step 2: the other languages and the short names, without the empty ones.
+  tidy_words := public.tidy_texts_by_language(other_words);
+  tidy_tags := public.tidy_texts_by_language(tag_names);
+  -- Step 3: a new prompt, or the change to one that exists. The table's own checks refuse a
+  -- value that doesn't fit.
   if prompt_id is null then
-    insert into public.writing_prompts (prompt_ro, prompt_en, starts_on, updated_by_user_id)
-    values (btrim(prompt_ro), btrim(prompt_en), starts_on, (select auth.uid()))
+    insert into public.writing_prompts (prompt_ro, prompt_en, starts_on, other_words, tag_names,
+      prompt_kind, ends_on, campaign_slug, updated_by_user_id)
+    values (romanian_words, btrim(coalesce(prompt_en, '')), starts_on, tidy_words,
+      tidy_tags, prompt_kind, ends_on, page_slug, (select auth.uid()))
     returning * into saved;
   else
     select * into before_row from public.writing_prompts
@@ -13729,27 +13741,31 @@ begin
     if before_row.id is null then
       raise exception 'There is no such writing prompt.' using errcode = 'no_data_found';
     end if;
-    update public.writing_prompts set prompt_ro = btrim(admin_save_writing_prompt.prompt_ro),
-      prompt_en = btrim(admin_save_writing_prompt.prompt_en),
+    update public.writing_prompts set prompt_ro = romanian_words,
+      prompt_en = btrim(coalesce(admin_save_writing_prompt.prompt_en, '')),
       starts_on = admin_save_writing_prompt.starts_on,
+      other_words = case when admin_save_writing_prompt.other_words is null
+        then before_row.other_words else tidy_words end,
+      tag_names = case when admin_save_writing_prompt.tag_names is null
+        then before_row.tag_names else tidy_tags end,
+      ends_on = admin_save_writing_prompt.ends_on,
+      campaign_slug = page_slug,
       updated_by_user_id = (select auth.uid())
     where id = prompt_id returning * into saved;
   end if;
-  -- Step 3: the audit log keeps what changed, in the same transaction.
+  -- Step 4: the audit log keeps what changed, in the same transaction.
   perform public.log_staff_action('writing_prompt.saved', 'writing_prompts', saved.id::text, null, null,
-    case when before_row.id is null then null
-         else jsonb_build_object('prompt_ro', before_row.prompt_ro, 'prompt_en', before_row.prompt_en,
-                                 'starts_on', before_row.starts_on) end,
-    jsonb_build_object('prompt_ro', saved.prompt_ro, 'prompt_en', saved.prompt_en, 'starts_on', saved.starts_on));
+    case when before_row.id is null then null else public.writing_prompt_log_values(before_row) end,
+    public.writing_prompt_log_values(saved));
   return saved.id;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") IS 'Contest staff add or change a writing prompt; logged with before and after (GAPS-12c).';
+COMMENT ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") IS 'Contest staff add or change a weekly or campaign writing prompt, in any language of the site; logged with before and after (GAPS-12c, S1-E11-104).';
 
 
 
@@ -39825,7 +39841,9 @@ CREATE OR REPLACE FUNCTION "public"."hub_prompt_picks"() RETURNS "jsonb"
   ),
   latest_prompt as (
     -- The newest prompt that has started and still has picks.
-    select writing_prompts.id, writing_prompts.prompt_ro, writing_prompts.prompt_en
+    select writing_prompts.id, writing_prompts.prompt_en,
+      -- S1-E11-104: a prompt without Romanian words is read in English.
+      coalesce(writing_prompts.prompt_ro, writing_prompts.prompt_en) as prompt_ro
     from public.writing_prompts
     where writing_prompts.deleted_at is null
       and writing_prompts.starts_on <= public.romania_today()
@@ -39869,6 +39887,58 @@ ALTER FUNCTION "public"."hub_prompt_picks"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."hub_prompt_picks"() IS 'Members: the most recent prompt''s picks this member may see (rating, blocks, country), or null while the switch is off or nothing shows (NEWLOOK-3c, board A03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."hub_writing_prompts"("wanted_language" "text" DEFAULT 'en'::"text", "wanted_prompt_id" "uuid" DEFAULT NULL::"uuid") RETURNS TABLE("prompt_id" "uuid", "prompt_kind" "text", "words" "text", "words_language" "text", "tag_name" "text", "starts_on" "date", "ends_on" "date", "is_current" boolean, "writer_count" integer, "campaign_slug" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with weekly as (
+    -- Step 1: the weekly prompts, exactly the ones the apps show.
+    select listed.prompt_id as id, listed.ends_on, listed.is_current, listed.writer_count
+    from public.writers_hub_prompts() as listed
+  ),
+  shown as (
+    select weekly.id, weekly.ends_on, weekly.is_current, weekly.writer_count from weekly
+    union all
+    -- Step 2: the campaign prompt that runs today, and the prompt a link asks for.
+    select writing_prompts.id, last_day.ends_on, public.romania_today() <= last_day.ends_on,
+      (select count(distinct stories.user_id)::integer from public.stories
+        where stories.writing_prompt_id = writing_prompts.id and stories.deleted_at is null)
+    from public.writing_prompts
+    cross join lateral (
+      select coalesce(writing_prompts.ends_on, writing_prompts.starts_on + 6) as ends_on) as last_day
+    where (select auth.uid()) is not null
+      and writing_prompts.deleted_at is null
+      and writing_prompts.starts_on <= public.romania_today()
+      and ((writing_prompts.prompt_kind = 'campaign' and public.romania_today() <= writing_prompts.ends_on)
+        or writing_prompts.id = wanted_prompt_id)
+      and writing_prompts.id not in (select weekly.id from weekly)
+  )
+  -- Step 3: the reader's own words, or the English ones.
+  select prompts.id, prompts.prompt_kind,
+    coalesce(own.words, prompts.prompt_en),
+    case when own.words is null then 'en' else wanted_language end,
+    coalesce(prompts.tag_names ->> wanted_language, prompts.tag_names ->> 'en'),
+    prompts.starts_on, shown.ends_on, shown.is_current, shown.writer_count,
+    -- Step 4: the link to the page only while the page is there to open.
+    (select pages.slug from public.landing_pages as pages
+      cross join lateral public.landing_page_live_version(pages.id) as live
+      where pages.slug = prompts.campaign_slug and pages.archived_at is null and live.id is not null
+        and (live.take_down_on is null or live.take_down_on > public.romania_today()))
+  from shown
+  join public.writing_prompts as prompts on prompts.id = shown.id
+  cross join lateral (select case when wanted_language = 'ro' then prompts.prompt_ro
+    else prompts.other_words ->> wanted_language end as words) as own
+  order by prompts.prompt_kind desc, prompts.starts_on desc;
+$$;
+
+
+ALTER FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") IS 'The started weekly prompts and the campaign prompt that runs today, in the reader''s language or in English, for the website (S1-E11-104).';
 
 
 
@@ -79642,6 +79712,28 @@ COMMENT ON FUNCTION "public"."text_placeholders"("value" "text") IS 'Internal: t
 
 
 
+CREATE OR REPLACE FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  if texts is not null and jsonb_typeof(texts) <> 'object' then
+    raise exception 'The texts must be listed by language.' using errcode = 'check_violation';
+  end if;
+  return (select coalesce(jsonb_object_agg(held.code, btrim(held.words)), '{}')
+    from jsonb_each_text(coalesce(texts, '{}')) as held (code, words)
+    where btrim(coalesce(held.words, '')) <> '');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") IS 'Internal: texts by language without the empty ones and without spaces around them (S1-E11-104).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."tier_hours"("target_tier" "public"."case_tier") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -83757,7 +83849,7 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_prompts"() RETURNS TABLE("promp
     AS $$
   select
     writing_prompts.id,
-    writing_prompts.prompt_ro,
+    coalesce(writing_prompts.prompt_ro, writing_prompts.prompt_en),
     writing_prompts.prompt_en,
     writing_prompts.starts_on,
     writing_prompts.starts_on + 6,
@@ -83767,6 +83859,7 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_prompts"() RETURNS TABLE("promp
   from public.writing_prompts
   where (select auth.uid()) is not null
     and writing_prompts.deleted_at is null
+    and writing_prompts.prompt_kind = 'weekly'
     -- An upcoming prompt stays hidden until its first day.
     and writing_prompts.starts_on <= public.romania_today()
   order by writing_prompts.starts_on desc
@@ -83777,7 +83870,7 @@ $$;
 ALTER FUNCTION "public"."writers_hub_prompts"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."writers_hub_prompts"() IS 'The writing prompts that have started, newest first, each with how many writers started a story from it, for the Writers'' hub (GAPS-12c).';
+COMMENT ON FUNCTION "public"."writers_hub_prompts"() IS 'The weekly writing prompts that have started, newest first, each with how many writers started a story from it, in Romanian and English; the apps read it (GAPS-12c, S1-E11-104).';
 
 
 
@@ -84006,6 +84099,119 @@ ALTER FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start
 
 
 COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) IS 'Internal: the writer''s milestones this month (First 5,000 words, 10 notes on one chapter, first contest entry, the goal) and the day each was reached (NEWLOOK-3c, board A03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when jsonb_typeof(tag_names) <> 'object' then false else not exists (
+    select 1 from jsonb_each(tag_names) as held (code, name)
+    where not held.code = any (public.interface_language_codes())
+      or jsonb_typeof(held.name) <> 'string'
+      or char_length(btrim(held.name #>> '{}')) not between 1 and 30
+  ) end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") IS 'Internal: whether a writing prompt''s short names, the tag its stories carry, may be saved (S1-E11-104).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when jsonb_typeof(other_words) <> 'object' then false else not exists (
+    select 1 from jsonb_each(other_words) as held (code, words)
+    where held.code in ('en', 'ro')
+      or not held.code = any (public.interface_language_codes())
+      or jsonb_typeof(held.words) <> 'string'
+      or char_length(btrim(held.words #>> '{}')) not between 1 and 300
+  ) end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") IS 'Internal: whether a writing prompt''s words in the languages after English and Romanian may be saved (S1-E11-104).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "prompt_ro" "text",
+    "prompt_en" "text" NOT NULL,
+    "starts_on" "date" NOT NULL,
+    "updated_by_user_id" "uuid",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "other_words" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "tag_names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "prompt_kind" "text" DEFAULT 'weekly'::"text" NOT NULL,
+    "ends_on" "date",
+    "campaign_slug" "text",
+    CONSTRAINT "writing_prompts_days_fit_the_kind" CHECK (
+CASE "prompt_kind"
+    WHEN 'campaign'::"text" THEN (("ends_on" IS NOT NULL) AND ("ends_on" >= "starts_on"))
+    ELSE (("ends_on" IS NULL) AND ("campaign_slug" IS NULL))
+END),
+    CONSTRAINT "writing_prompts_kind_is_known" CHECK (("prompt_kind" = ANY (ARRAY['weekly'::"text", 'campaign'::"text"]))),
+    CONSTRAINT "writing_prompts_other_words_valid" CHECK ("public"."writing_prompt_words_are_valid"("other_words")),
+    CONSTRAINT "writing_prompts_prompt_en_length" CHECK ((("char_length"("btrim"("prompt_en")) >= 1) AND ("char_length"("btrim"("prompt_en")) <= 300))),
+    CONSTRAINT "writing_prompts_prompt_ro_length" CHECK ((("char_length"("btrim"("prompt_ro")) >= 1) AND ("char_length"("btrim"("prompt_ro")) <= 300))),
+    CONSTRAINT "writing_prompts_tag_names_valid" CHECK ("public"."writing_prompt_tags_are_valid"("tag_names"))
+);
+
+
+ALTER TABLE "public"."writing_prompts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."writing_prompts" IS 'kind: platform
+The writing prompts on the Writers'' hub: staff-written words in the site''s languages. A weekly prompt runs 7 days from its start day (GAPS-12c); a campaign prompt runs from its first to its last day (S1-E11-104). No personal data.';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."other_words" IS 'The words in the languages after English and Romanian, by code: {"sv": "…"}. A missing one is read in English (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."tag_names" IS 'The prompt''s short name in each language, {"en": "The suitcase"}: the tag its stories carry (S1-E11-104, S1-E11-105).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."prompt_kind" IS 'weekly: 7 days, the prompt of the week. campaign: from starts_on to ends_on, beside the weekly one (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."ends_on" IS 'A campaign prompt''s last day, included, in Romanian time. Null for a weekly prompt, which always runs 7 days (S1-E11-104).';
+
+
+
+COMMENT ON COLUMN "public"."writing_prompts"."campaign_slug" IS 'The campaign''s page at /c/<slug>, or null when it has none (S1-E11-104).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('prompt_kind', prompt.prompt_kind, 'prompt_ro', prompt.prompt_ro,
+    'prompt_en', prompt.prompt_en, 'other_words', prompt.other_words, 'tag_names', prompt.tag_names, 'starts_on', prompt.starts_on,
+    'ends_on', prompt.ends_on, 'campaign_slug', prompt.campaign_slug);
+$$;
+
+
+ALTER FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") IS 'Internal: a writing prompt as the audit log keeps it (S1-E11-104).';
 
 
 
@@ -88588,28 +88794,6 @@ COMMENT ON COLUMN "public"."writing_habits"."shows_streak" IS 'Whether the membe
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "prompt_ro" "text" NOT NULL,
-    "prompt_en" "text" NOT NULL,
-    "starts_on" "date" NOT NULL,
-    "updated_by_user_id" "uuid",
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "deleted_at" timestamp with time zone,
-    CONSTRAINT "writing_prompts_prompt_en_length" CHECK ((("char_length"("btrim"("prompt_en")) >= 1) AND ("char_length"("btrim"("prompt_en")) <= 300))),
-    CONSTRAINT "writing_prompts_prompt_ro_length" CHECK ((("char_length"("btrim"("prompt_ro")) >= 1) AND ("char_length"("btrim"("prompt_ro")) <= 300)))
-);
-
-
-ALTER TABLE "public"."writing_prompts" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."writing_prompts" IS 'kind: platform
-The prompt of the week on the Writers'' hub: staff-written words in Romanian and English with a start day (GAPS-12c). No personal data.';
-
-
-
 ALTER TABLE ONLY "public"."abuse_image_addresses"
     ADD CONSTRAINT "abuse_image_addresses_pkey" PRIMARY KEY ("evidence_id");
 
@@ -90471,6 +90655,11 @@ ALTER TABLE ONLY "public"."writing_habits"
 
 
 ALTER TABLE ONLY "public"."writing_prompts"
+    ADD CONSTRAINT "writing_prompts_one_campaign_at_a_time" EXCLUDE USING "gist" ("daterange"("starts_on", "ends_on", '[]'::"text") WITH &&) WHERE ((("prompt_kind" = 'campaign'::"text") AND ("deleted_at" IS NULL)));
+
+
+
+ALTER TABLE ONLY "public"."writing_prompts"
     ADD CONSTRAINT "writing_prompts_pkey" PRIMARY KEY ("id");
 
 
@@ -92147,7 +92336,11 @@ CREATE UNIQUE INDEX "writer_spotlights_one_per_day" ON "public"."writer_spotligh
 
 
 
-CREATE UNIQUE INDEX "writing_prompts_one_per_start_day" ON "public"."writing_prompts" USING "btree" ("starts_on") WHERE ("deleted_at" IS NULL);
+CREATE INDEX "writing_prompts_campaign_slug" ON "public"."writing_prompts" USING "btree" ("campaign_slug") WHERE ("campaign_slug" IS NOT NULL);
+
+
+
+CREATE UNIQUE INDEX "writing_prompts_one_per_start_day" ON "public"."writing_prompts" USING "btree" ("starts_on") WHERE (("deleted_at" IS NULL) AND ("prompt_kind" = 'weekly'::"text"));
 
 
 
@@ -96222,6 +96415,11 @@ ALTER TABLE ONLY "public"."writing_days"
 
 ALTER TABLE ONLY "public"."writing_habits"
     ADD CONSTRAINT "writing_habits_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."writing_prompts"
+    ADD CONSTRAINT "writing_prompts_campaign_slug_fkey" FOREIGN KEY ("campaign_slug") REFERENCES "public"."landing_pages"("slug") ON UPDATE CASCADE ON DELETE SET NULL;
 
 
 
@@ -100406,8 +100604,8 @@ GRANT ALL ON FUNCTION "public"."admin_save_submission_call"("call_id" "uuid", "c
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_writing_prompt"("prompt_id" "uuid", "prompt_ro" "text", "prompt_en" "text", "starts_on" "date", "other_words" "jsonb", "prompt_kind" "text", "ends_on" "date", "campaign_slug" "text", "tag_names" "jsonb") TO "authenticated";
 
 
 
@@ -104063,6 +104261,11 @@ REVOKE ALL ON FUNCTION "public"."house_ad_for_slot"("wanted_page_key" "text", "u
 
 REVOKE ALL ON FUNCTION "public"."hub_prompt_picks"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."hub_prompt_picks"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."hub_writing_prompts"("wanted_language" "text", "wanted_prompt_id" "uuid") TO "authenticated";
 
 
 
@@ -109503,6 +109706,10 @@ REVOKE ALL ON FUNCTION "public"."text_around_passage"("whole_text" "text", "pass
 
 
 
+REVOKE ALL ON FUNCTION "public"."tidy_texts_by_language"("texts" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."tier_hours"("target_tier" "public"."case_tier") FROM PUBLIC;
 
 
@@ -110009,6 +110216,23 @@ GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_prompt_tags_are_valid"("tag_names" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_prompt_words_are_valid"("other_words" "jsonb") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_prompts" TO "service_role";
+GRANT SELECT ON TABLE "public"."writing_prompts" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_prompt_log_values"("prompt" "public"."writing_prompts") FROM PUBLIC;
 
 
 
@@ -111310,11 +111534,6 @@ GRANT SELECT ON TABLE "public"."writing_days" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_habits" TO "service_role";
 GRANT SELECT ON TABLE "public"."writing_habits" TO "authenticated";
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_prompts" TO "service_role";
-GRANT SELECT ON TABLE "public"."writing_prompts" TO "authenticated";
 
 
 

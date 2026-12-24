@@ -59,6 +59,10 @@
       "bestThree": "les trois meilleurs textes vont dans Idées, la sélection",
       "bestThreeFirst": "Les trois meilleurs textes vont dans Idées, la sélection"
     },
+    "campaign": {
+      "until": "Thème · jusqu’au {{date}}",
+      "openPage": "À propos de ce thème"
+    },
     "promptPicks": {
       "heading": "Idées, la sélection",
       "likes_one": "{{formatted}} J’aime",
