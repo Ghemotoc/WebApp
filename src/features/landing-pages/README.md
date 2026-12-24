@@ -1,7 +1,7 @@
 # Landing pages
 
 Pages at `/c/<name>` for contests, campaigns and information, built by staff from fixed blocks in
-Romanian and English (story S1-E11-14). Built in bundle CONTESTS-13a1; pictures and featured stories
+Romanian and English (story S1-E11-14), and in any other language of the site (S1-E18-21). Built in bundle CONTESTS-13a1; pictures and featured stories
 in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and CMS links to /c/ in 13a2c, contests themselves in 13b.
 
 - `api/landingPages.ts`: the one way the app reads and writes landing pages: `landing_page()` for
@@ -68,6 +68,9 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/tools/TryCommentsBlock.tsx`, `TwoListsBlock.tsx` and `lib/talkLines.ts`: the Together
   page, a story's lines with their comments and two lists side by side (S1-E11-95), a class, class
   points and a certificate to change (S1-E11-96), and a space to name and color (S1-E11-98).
+- `lib/blockLanguages.ts`, `lib/editedLanguages.ts` and `components/staff/EditedLanguagePicker.tsx`:
+  a block's words in any language, and the language staff see beside English with the count of its
+  missing texts (S1-E18-21).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

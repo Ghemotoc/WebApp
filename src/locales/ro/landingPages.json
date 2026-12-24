@@ -63,10 +63,6 @@
     "try_certificate": "Diplomă de încercat",
     "try_space": "Spațiu de încercat"
   },
-  "languages": {
-    "ro": "Română",
-    "en": "English"
-  },
   "dates": {
     "entriesOpen": "Înscrierile încep",
     "entriesClose": "Înscrierile se încheie",
@@ -118,6 +114,14 @@
       "gold": "Auriu",
       "sage": "Salvie",
       "sky": "Cer"
+    },
+    "language": {
+      "label": "Limba de lângă engleză",
+      "hint": "Vizitatorii citesc o limbă doar când pagina are toate textele în ea. Până atunci citesc pagina în engleză.",
+      "missing_one": "Lipsește {{count}} text în {{language}}.",
+      "missing_few": "Lipsesc {{count}} texte în {{language}}.",
+      "missing_other": "Lipsesc {{count}} de texte în {{language}}.",
+      "complete": "Toate textele sunt în {{language}}."
     },
     "blocks": "Blocuri",
     "blocksHint": "Fiecare bloc se editează la fel: apasă Editează pe un bloc și câmpurile lui se deschid lângă această listă.",

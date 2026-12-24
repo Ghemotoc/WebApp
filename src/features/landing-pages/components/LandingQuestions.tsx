@@ -19,7 +19,7 @@ import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { faqStructuredDataOf, structuredDataText } from '@/features/website/lib/faqStructuredData';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
-import { wordsOf } from '../lib/blocks';
+import { questionsOf, wordsOf } from '../lib/blocks';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 /** What the block needs. */
@@ -81,7 +81,7 @@ function ContactLine({ language }: { language: LandingLanguage }) {
  * @returns the section
  */
 export function LandingQuestions({ block, language }: LandingQuestionsProps) {
-  const items = block[language].items ?? [];
+  const items = questionsOf(block, language);
   const note = wordsOf(block, language, 'note');
   return (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">

@@ -1,6 +1,6 @@
 /**
- * LandingPreview: the page as visitors will see it, at phone or desktop width and in Romanian or
- * English (story S1-E11-14 criterion 3; bundle CONTESTS-13a1).
+ * LandingPreview: the page as visitors will see it, at phone or desktop width and in either of the
+ * two languages being edited (story S1-E11-14 criterion 3; bundle CONTESTS-13a1).
  *
  * The preview draws the editor's unsaved words with the same LandingPageView the public page
  * uses, so what the admin sees is what goes live. The width and language switches are buttons
@@ -11,12 +11,10 @@ import { useState } from 'react';
 
 import { Chip } from '@/components/ui/Chip';
 import type { PictureView } from '@/features/pictures/api/pictures';
-import {
-  landingLanguages,
-  type LandingContent,
-  type LandingLanguage,
-} from '@/schemas/landingPages';
+import { languageOwnName } from '@/lib/language-names';
+import type { LandingContent, LandingLanguage } from '@/schemas/landingPages';
 
+import { useEditedLanguages } from '../../lib/editedLanguages';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
 import { LandingPageView } from '../LandingPageView';
 
@@ -40,7 +38,10 @@ interface LandingPreviewProps {
 export function LandingPreview({ content, pageType, pictures }: LandingPreviewProps) {
   const { t } = useLandingPageTranslation();
   const [width, setWidth] = useState<PreviewWidth>('desktop');
-  const [language, setLanguage] = useState<LandingLanguage>('ro');
+  const editedLanguages = useEditedLanguages();
+  const [chosenLanguage, setLanguage] = useState<LandingLanguage>('ro');
+  // When staff pick another language to edit, the preview follows it (S1-E18-21).
+  const language = editedLanguages.includes(chosenLanguage) ? chosenLanguage : editedLanguages[0];
   return (
     <section aria-labelledby="landing-preview-heading" className="flex min-w-0 flex-col gap-3">
       <h3 id="landing-preview-heading" className="m-0 type-subheading text-ink-heading">
@@ -52,9 +53,9 @@ export function LandingPreview({ content, pageType, pictures }: LandingPreviewPr
             {t(`editor.widths.${each}`)}
           </Chip>
         ))}
-        {landingLanguages.map((each) => (
+        {editedLanguages.map((each) => (
           <Chip key={each} isPressed={language === each} onPressedChange={() => setLanguage(each)}>
-            {t(`languages.${each}`)}
+            {languageOwnName(each)}
           </Chip>
         ))}
       </div>

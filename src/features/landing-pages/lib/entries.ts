@@ -1,11 +1,11 @@
 /**
  * Editing the entries of a Cards or Steps block: add, remove and change one card or step, always
- * in both languages at once (story S1-E11-34; bundle CMS-2b).
+ * in every language at once (story S1-E11-34; bundle CMS-2b; more than two languages, S1-E18-21).
  *
- * Why both languages at once: the page shows the same list in each language, and the database
+ * Why every language at once: the page shows the same list in each language, and the database
  * refuses lists of different lengths (landing_block_extra_problems(), "entries:wrong_number").
- * Who calls it: EntryItemsFields (the editor) and newBlock() in blocks.ts. What it calls: nothing;
- * every helper returns a new block, so React sees the change.
+ * Who calls it: EntryItemsFields (the editor) and newBlock() in blocks.ts. What it calls:
+ * blockLanguages.ts; every helper returns a new block, so React sees the change.
  */
 import {
   landingEntryCounts,
@@ -14,6 +14,11 @@ import {
   type LandingEntryKind,
   type LandingLanguage,
 } from '@/schemas/landingPages';
+
+import { asLongAsEnglish, blockWordsIn, withEveryLanguage } from './blockLanguages';
+
+/** A card or step nobody has written yet. */
+const emptyEntry: LandingEntry = { title: '', body: '' };
 
 /**
  * Says whether a block is made of entries, and narrows its kind.
@@ -31,7 +36,16 @@ export function isEntryKind(kind: string): kind is LandingEntryKind {
  * @returns the list (empty when the block has none)
  */
 export function entriesOf(block: LandingBlock, language: LandingLanguage): LandingEntry[] {
-  return block[language].entries ?? [];
+  return blockWordsIn(block, language).entries ?? [];
+}
+
+/**
+ * A language's entries, with an empty one wherever only the English list goes on.
+ *
+ * @returns the list the editor changes
+ */
+function everyEntryOf(block: LandingBlock, language: LandingLanguage): LandingEntry[] {
+  return asLongAsEnglish(entriesOf(block, language), entriesOf(block, 'en').length, emptyEntry);
 }
 
 /**
@@ -41,34 +55,31 @@ export function entriesOf(block: LandingBlock, language: LandingLanguage): Landi
  * @returns the empty entries
  */
 export function emptyEntries(kind: LandingEntryKind): LandingEntry[] {
-  return Array.from({ length: landingEntryCounts[kind].fewest }, () => ({ title: '', body: '' }));
+  return Array.from({ length: landingEntryCounts[kind].fewest }, () => ({ ...emptyEntry }));
 }
 
 /**
- * Adds an empty entry at the end of both languages.
+ * Adds an empty entry at the end of every language.
  *
  * @returns the new block
  */
 export function addEntry(block: LandingBlock): LandingBlock {
-  return {
-    ...block,
-    ro: { ...block.ro, entries: [...entriesOf(block, 'ro'), { title: '', body: '' }] },
-    en: { ...block.en, entries: [...entriesOf(block, 'en'), { title: '', body: '' }] },
-  };
+  return withEveryLanguage(block, (words, language) => ({
+    ...words,
+    entries: [...everyEntryOf(block, language), { ...emptyEntry }],
+  }));
 }
 
 /**
- * Removes one entry from both languages.
+ * Removes one entry from every language.
  *
  * @returns the new block
  */
 export function removeEntry(block: LandingBlock, index: number): LandingBlock {
-  const keep = (entries: LandingEntry[]) => entries.filter((_, position) => position !== index);
-  return {
-    ...block,
-    ro: { ...block.ro, entries: keep(entriesOf(block, 'ro')) },
-    en: { ...block.en, entries: keep(entriesOf(block, 'en')) },
-  };
+  return withEveryLanguage(block, (words, language) => ({
+    ...words,
+    entries: everyEntryOf(block, language).filter((_, position) => position !== index),
+  }));
 }
 
 /** Which part of which entry, in which language. */
@@ -87,8 +98,8 @@ export interface EntryPlace {
  * @returns the new block
  */
 export function withEntryPart(block: LandingBlock, place: EntryPlace, value: string): LandingBlock {
-  const entries = entriesOf(block, place.language).map((entry, position) =>
+  const entries = everyEntryOf(block, place.language).map((entry, position) =>
     position === place.index ? { ...entry, [place.part]: value } : entry,
   );
-  return { ...block, [place.language]: { ...block[place.language], entries } };
+  return { ...block, [place.language]: { ...blockWordsIn(block, place.language), entries } };
 }

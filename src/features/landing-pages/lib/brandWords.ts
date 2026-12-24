@@ -24,6 +24,7 @@ import type {
   LandingLanguage,
 } from '@/schemas/landingPages';
 
+import { withEveryLanguage } from './blockLanguages';
 import { fillClassicsCount } from './classicsCount';
 
 /** Fills every token in one text of one language; Markdown text gets links, other words none. */
@@ -97,18 +98,16 @@ function fillerFor(language: LandingLanguage, classicsCount: number | null): Fil
 }
 
 /**
- * Fills the tokens in one block, in both languages.
+ * Fills the tokens in one block, in every language it has.
  *
  * @param block - a stored block
  * @param classicsCount - how many classics a visitor can open, or null while unknown
  * @returns a new block with the brand's values
  */
 function fillBlock(block: LandingBlock, classicsCount: number | null): LandingBlock {
-  return {
-    ...block,
-    ro: fillWords(block.ro, block.kind, fillerFor('ro', classicsCount)),
-    en: fillWords(block.en, block.kind, fillerFor('en', classicsCount)),
-  };
+  return withEveryLanguage(block, (words, language) =>
+    fillWords(words, block.kind, fillerFor(language, classicsCount)),
+  );
 }
 
 /**

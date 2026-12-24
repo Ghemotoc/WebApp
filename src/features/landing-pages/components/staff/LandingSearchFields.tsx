@@ -2,7 +2,7 @@
  * LandingSearchFields: a landing page's search and share fields in the landing page editor
  * (story S1-E11-38; bundle SEO-1c).
  *
- * A search title and a search description in each of the page's two languages, side by side from
+ * A search title and a search description in each of the two languages being edited, side by side from
  * 768 px, and "Hide this page from search engines". Every field may stay empty: the server then
  * uses the hero's title and introduction (server/landing-preview.ts). The counters use the same
  * limits the database checks (landing_search_problems()).
@@ -12,11 +12,13 @@ import { useId } from 'react';
 
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
 import { CountedField } from '@/features/website/components/staff/CountedField';
-import { landingLanguages, type LandingSearch } from '@/schemas/landingPages';
+import type { LandingLanguage, LandingSearch } from '@/schemas/landingPages';
 import { pageSearchLimits } from '@/schemas/websiteContent';
 
+import { useEditedLanguages } from '../../lib/editedLanguages';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageOwnName } from '@/lib/language-names';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** The fields of a page saved before S1-E11-38: empty, and listed. */
@@ -35,7 +37,7 @@ interface LandingSearchFieldsProps {
 
 /** What one language's column needs. */
 interface LanguageColumnProps {
-  language: (typeof landingLanguages)[number];
+  language: LandingLanguage;
   fields: LandingSearch;
   problems: readonly FieldProblem[];
   onChange: (search: LandingSearch) => void;
@@ -48,10 +50,11 @@ interface LanguageColumnProps {
  */
 function LanguageColumn({ language, fields, problems, onChange }: LanguageColumnProps) {
   const { t } = useLandingPageTranslation();
-  const words = fields[language];
+  // A language without search fields yet starts with empty ones.
+  const words = fields[language] ?? { title: '', description: '' };
   return (
     <div className="flex min-w-0 flex-col gap-3" {...languageAttributes(language)}>
-      <h3 className="m-0 type-body font-bold text-ink-heading">{t(`languages.${language}`)}</h3>
+      <h3 className="m-0 type-body font-bold text-ink-heading">{languageOwnName(language)}</h3>
       <CountedField
         id={`landing-search-${language}-title`}
         label={t('editor.search.title')}
@@ -79,20 +82,21 @@ function LanguageColumn({ language, fields, problems, onChange }: LanguageColumn
 /**
  * Renders the card.
  *
- * @returns a card with both languages' fields and the switch
+ * @returns a card with the two languages' fields and the switch
  */
 export function LandingSearchFields({ search, problems, onChange }: LandingSearchFieldsProps) {
   const { t } = useLandingPageTranslation();
   const hiddenId = useId();
+  const editedLanguages = useEditedLanguages();
   // Step 1: a page saved before S1-E11-38 starts with empty fields.
   const fields = search ?? emptySearch;
   return (
     <section className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
       <h2 className="m-0 type-subheading text-ink-heading">{t('editor.search.legend')}</h2>
       <p className="m-0 type-body text-ink-muted">{t('editor.search.intro')}</p>
-      {/* Step 2: Romanian and English side by side from 768 px. */}
+      {/* Step 2: the two languages being edited, side by side from 768 px. */}
       <div className="grid gap-6 md:grid-cols-2">
-        {landingLanguages.map((language) => (
+        {editedLanguages.map((language) => (
           <LanguageColumn
             key={language}
             language={language}

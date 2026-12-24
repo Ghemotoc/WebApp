@@ -213,7 +213,7 @@ describe('handleLandingLink', () => {
     );
   });
 
-  it('any language but Romanian reads the English words, as the page itself does', async () => {
+  it('a language the page isn’t complete in reads the English words and names the English address', async () => {
     const asked: string[] = [];
     const host: LandingLinkHost = {
       fetchIndexHtml: async () => new Response(indexHtml),
@@ -224,11 +224,41 @@ describe('handleLandingLink', () => {
     };
     const english = await handleLandingLink(new Request('https://example.test/c/apps'), host);
     const swedish = await handleLandingLink(new Request('https://example.test/sv/c/apps'), host);
-    expect(asked).toEqual(['en', 'en']);
+    expect(asked).toEqual(['en', 'sv']);
     expect(await english.text()).toContain('<html lang="en">');
-    expect(await swedish.text()).toContain(
-      '<link rel="canonical" href="https://example.test/c/apps">',
+    const swedishHtml = await swedish.text();
+    expect(swedishHtml).toContain('<html lang="en">');
+    expect(swedishHtml).toContain('<link rel="canonical" href="https://example.test/c/apps">');
+    expect(swedishHtml).not.toContain('hreflang="sv"');
+  });
+
+  it('a language the page is complete in has its own address, words and links (S1-E18-21)', async () => {
+    const preview = landingPreviewFrom(
+      {
+        languages: ['en', 'ro', 'sv'],
+        content: {
+          theme: 'plum',
+          blocks: [
+            {
+              kind: 'hero',
+              ro: { title: 'Aplicațiile', intro: 'Pe telefon.' },
+              en: { title: 'The apps', intro: 'On a phone.' },
+              sv: { title: 'Apparna', intro: 'På mobilen.' },
+            },
+          ],
+        },
+      },
+      'sv',
     );
+    const response = await handleLandingLink(
+      new Request('https://example.test/sv/c/apps'),
+      fakeHost(preview),
+    );
+    const html = await response.text();
+    expect(html).toContain('<html lang="sv">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/sv/c/apps">');
+    expect(html).toContain('hreflang="sv" href="https://example.test/sv/c/apps"');
+    expect(html).toContain('<h1>Apparna</h1><p>På mobilen.</p>');
   });
 });
 

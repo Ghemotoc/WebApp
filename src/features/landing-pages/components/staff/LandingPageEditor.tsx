@@ -14,6 +14,7 @@ import { Link } from 'react-router';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { romaniaDateOf } from '@/features/website/lib/versionState';
+import type { LandingLanguage } from '@/schemas/landingPages';
 
 import {
   emptyLandingContent,
@@ -118,6 +119,9 @@ function ArchiveControl({
 export function LandingPageEditor({ page, onClose }: LandingPageEditorProps) {
   const { t } = useLandingPageTranslation();
   const state = useLandingPageEditor(page.id);
+  // The language beside English is kept here, because the form starts again after each publish and
+  // staff who write one language block by block shouldn't have to pick it again (S1-E18-21).
+  const [besideEnglish, setBesideEnglish] = useState<LandingLanguage>('ro');
   const today = romaniaDateOf(new Date());
   const start = startingPoint(page.id, state);
   return (
@@ -145,6 +149,8 @@ export function LandingPageEditor({ page, onClose }: LandingPageEditorProps) {
           pageType={page.pageType}
           today={today}
           state={state}
+          besideEnglish={besideEnglish}
+          onBesideEnglishChange={setBesideEnglish}
         />
       )}
       <LandingVersionHistory versions={state.versions} state={state} />
