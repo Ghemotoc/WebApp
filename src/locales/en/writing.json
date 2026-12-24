@@ -393,6 +393,7 @@
     "failed": "The story wasn’t deleted. Try again.",
     "undoFailed": "Couldn’t bring the story back. Try again.",
     "dialogBody": "Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.",
+    "dialogAlso": "If a class has the story, the class loses it too, with its points. Any contest entry goes too.",
     "goesPublished_one": "{{count}} published chapter",
     "goesPublished_few": "{{count}} published chapters",
     "goesPublished_other": "{{count}} published chapters",
@@ -445,7 +446,7 @@
         "what": "Can include explicit sex between adults, graphic violence and the Erotica genre, which always sets Adult."
       }
     },
-    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.",
+    "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can raise it if a reader reports it.",
     "reasons": "Why is it {{rating}}?",
     "reasonsHint": "Select everything that applies.",
     "reasonNames": {

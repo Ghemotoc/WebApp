@@ -398,6 +398,7 @@
     "failed": "Impossible de supprimer l’histoire. Réessaie.",
     "undoFailed": "Impossible de récupérer l’histoire. Réessaie.",
     "dialogBody": "Masquée aussitôt, gardée 30 jours dans Supprimés récemment, où tu peux la récupérer, puis supprimée définitivement.",
+    "dialogAlso": "Si l’histoire est dans une classe, elle disparaît de la classe aussi, avec ses points. Sa participation à un concours est supprimée également.",
     "goesPublished_one": "{{count}} chapitre publié",
     "goesPublished_few": "{{count}} chapitres publiés",
     "goesPublished_many": "{{count}} de chapitres publiés",
@@ -452,7 +453,7 @@
         "what": "Peut contenir du sexe explicite entre adultes, une violence crue et le genre Érotique, qui entraîne toujours la classification Adultes."
       }
     },
-    "guideRule": "Pour toutes les classifications : aucun contenu sexuel avec une personne de moins de 18 ans, réelle ou fictive. Un doute ? Choisis la classification la plus haute ; notre équipe peut la changer si quelqu’un signale l’histoire.",
+    "guideRule": "Pour toutes les classifications : aucun contenu sexuel avec une personne de moins de 18 ans, réelle ou fictive. Un doute ? Choisis la classification la plus haute ; notre équipe peut la relever si quelqu’un signale l’histoire.",
     "reasons": "Pourquoi {{rating}} ?",
     "reasonsHint": "Coche tout ce qui s’applique.",
     "reasonNames": {
