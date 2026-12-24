@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Mentions légales",
+  "sideMeta": "Les règles, en mots simples",
+  "lead": "Chaque partie commence par une version courte. Si les deux semblent se contredire, pose-nous la question.",
+  "documentsNavLabel": "Documents juridiques",
+  "documents": {
+    "terms": {
+      "tab": "Conditions",
+      "name": "Conditions d’utilisation"
+    },
+    "privacy": {
+      "tab": "Politique de confidentialité",
+      "name": "Politique de confidentialité"
+    },
+    "guidelines": {
+      "tab": "Règles de la communauté",
+      "name": "Règles de la communauté"
+    },
+    "contact": {
+      "tab": "Contact",
+      "name": "Contact et mentions légales"
+    },
+    "accessibility": {
+      "tab": "Accessibilité",
+      "name": "Déclaration d’accessibilité"
+    }
+  },
+  "status": {
+    "label": "État du document",
+    "version": "Version {{version}}",
+    "updated": "Dernière mise à jour le {{date}}",
+    "inLanguages": "Langues : {{languages}}"
+  },
+  "fallbackLanguage": "Ce document n’est pas encore traduit. Il s’affiche donc en anglais.",
+  "summaryHeading": "En bref",
+  "shortVersion": "En bref",
+  "fullText": "Texte complet",
+  "loadFailed": {
+    "title": "Impossible de charger cette page",
+    "body": "Vérifie la connexion et réessaie.",
+    "retry": "Réessayer"
+  },
+  "notFound": {
+    "title": "Il n’y a aucun document à cette adresse",
+    "body": "Choisis un des documents de la liste."
+  },
+  "update": {
+    "regionLabel": "Règles mises à jour",
+    "eyebrow": "Lis les changements",
+    "titleOne": "Nous avons mis à jour ce document : {{document}}",
+    "titleMany": "Nous avons mis nos règles à jour",
+    "change": "{{document}}, version {{version}} : {{summary}}",
+    "body": "Lis et accepte la nouvelle version avant de publier de nouveau. La lecture reste possible en attendant.",
+    "read": "Lire ce qui a changé",
+    "accept": "Accepter et continuer",
+    "accepting": "Enregistrement…",
+    "failed": "Cela n’a pas fonctionné. Réessaie."
+  },
+  "contactUs": {
+    "text": "Une question ou un problème avec un compte ?",
+    "link": "Écris-nous"
+  },
+  "reportForm": {
+    "orderLink": "Autorités : envoyer une injonction de retrait"
+  },
+  "country": {
+    "heading": "Pays : {{place}}",
+    "yourCountry": "ton pays",
+    "joinFrom": "{{place}} : tu peux t’inscrire à partir de {{age}} ans.",
+    "consentBelow": "Avant {{age}} ans, un parent ou responsable légal doit d’abord donner son accord.",
+    "noConsent": "Dès que tu peux t’inscrire, aucun accord d’un parent ou responsable légal n’est nécessaire.",
+    "blockedBelow": "Avant {{age}} ans, l’inscription n’y est pas possible, même avec l’accord d’un parent ou responsable légal.",
+    "toVerify": "Un ou une juriste vérifie encore cette règle.",
+    "agesHeading": "Les âges par pays",
+    "agesIntro": "L’âge pour s’inscrire et l’âge avant lequel un parent ou responsable légal donne d’abord son accord, par pays. Une région qui a sa propre loi a sa propre ligne. Les pays absents de la liste suivent la règle la plus stricte.",
+    "defaultName": "Tout autre pays",
+    "unknownRegion": "province ou État inconnu",
+    "never": "Jamais",
+    "columns": {
+      "place": "Pays ou région",
+      "join": "Inscription dès",
+      "consent": "Accord d’un parent avant",
+      "blocked": "Impossible avant"
+    }
+  },
+  "questions": {
+    "heading": "Une question ou un signalement ?",
+    "report": "Tu veux signaler un contenu illégal ? Tout le monde peut utiliser <report>le formulaire de signalement</report>."
+  },
+  "centreName": "Espace juridique",
+  "sideColumnLabel": "À propos de ce document"
+}

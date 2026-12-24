@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "readMore": "Lire plus.",
+    "writeMore": "Écrire plus.",
+    "talk": "En parler."
+  },
+  "paused": {
+    "heading": "La connexion est en pause",
+    "body_one": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minute ou change le mot de passe maintenant.",
+    "body_few": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minutes ou change le mot de passe maintenant.",
+    "body_other": "Trop d’essais incorrects à la suite. Réessaie dans {{count}} minutes ou change le mot de passe maintenant."
+  },
+  "websiteOnly": "Ce compte fonctionne uniquement sur le site web.",
+  "finish": {
+    "heading": "C’est presque fini",
+    "cancel": "Annuler"
+  },
+  "logInAfter": "Le lien est ouvert ? Connecte-toi ici.",
+  "months": {
+    "january": "janvier",
+    "february": "février",
+    "march": "mars",
+    "april": "avril",
+    "may": "mai",
+    "june": "juin",
+    "july": "juillet",
+    "august": "août",
+    "september": "septembre",
+    "october": "octobre",
+    "november": "novembre",
+    "december": "décembre"
+  },
+  "company": {
+    "or": "ou",
+    "hasAccount": "Un compte utilise déjà cette adresse e-mail. Connecte-toi avec son mot de passe, ou avec un code reçu par e-mail."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "loading": "Chargement : {{page}}",
+  "headingPage": "Impossible de charger cette page",
+  "headingPart": "Impossible de charger cette partie",
+  "pictureNotLoaded": "Impossible de charger cette image",
+  "problems": {
+    "offline": "Pas de connexion. Rien de ce qui est écrit n’est perdu.",
+    "signedOut": "La session a pris fin. Reconnecte-toi pour voir cette page.",
+    "notAllowed": "Ce compte n’y a pas accès.",
+    "notFound": "La page a changé d’adresse ou est devenue privée.",
+    "refused": "{{productName}} a refusé la demande. Réessaie dans un instant.",
+    "tooMany": "Trop d’essais en peu de temps. Attends une minute, puis réessaie.",
+    "serverError": "{{productName}} n’a pas répondu. Vérifie la connexion et réessaie."
+  },
+  "tryAgain": "Réessayer",
+  "reportBug": "Signaler un bug",
+  "ageQuestion": "{{writer}} a écrit ce texte pour un public plus âgé. As-tu 18 ans ou plus ?"
+}

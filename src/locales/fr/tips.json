@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Conseils pour bien commencer",
+      "heading": "Tu viens d’arriver ? Trois choses utiles à savoir",
+      "hide": "Masquer ces conseils",
+      "genres": {
+        "title": "Trouve ta prochaine histoire préférée",
+        "text": "La page Lire a un rayon pour chaque genre, de la romance au policier. Suis-en un, et il t’attend dans la Bibliothèque.",
+        "link": "Parcourir les genres"
+      },
+      "comments": {
+        "title": "Décide qui peut commenter",
+        "text": "Tout le monde, tes abonnés ou personne : choisis pour chaque histoire, et suspends les nouveaux commentaires quand tu veux.",
+        "link": "Réglages des commentaires"
+      },
+      "stats": {
+        "title": "Regarde l’histoire trouver son public",
+        "text": "Les statistiques comptent les lectures, les commentaires et les abonnés pour chaque chapitre. Les petits nombres s’affichent comme Moins de 5, pour que personne ne soit reconnaissable.",
+        "link": "Ouvrir les statistiques"
+      }
+    },
+    "hints": {
+      "gotIt": "Compris",
+      "read_genres": {
+        "title": "Choisis un genre, trouve un rayon.",
+        "text": "Chaque genre a son rayon, comme dans une librairie."
+      },
+      "story_comments": {
+        "title": "Qui peut commenter ?",
+        "text": "Choisis-le pour chaque histoire, et suspends les nouveaux commentaires quand une pause fait du bien."
+      },
+      "story_stats": {
+        "title": "Toutes les grandes histoires ont commencé à zéro.",
+        "text": "Les nombres montent lentement au début. Sous 5, ils s’affichent comme Moins de 5. Ainsi, personne ne peut deviner qui a lu."
+      },
+      "editor_drafts": {
+        "title": "Écris librement. Rien n’est encore public.",
+        "text": "Les brouillons s’enregistrent pendant que tu écris. Le public voit un chapitre seulement après Publier, ou à l’heure programmée."
+      },
+      "comment_box": {
+        "title": "Le commentaire dont on se souvient.",
+        "text": "Dis ce qui a marché, et à quelle ligne tu as perdu le fil. Mieux vaut court, gentil et précis que long.",
+        "link": "Règles de la communauté"
+      },
+      "profile_safety": {
+        "title": "Quelque chose te gêne ? Deux boutons t’aident.",
+        "text": "Signaler et Bloquer se trouvent sur chaque profil, chaque histoire et chaque commentaire."
+      },
+      "write_guides": {
+        "title": "Tu bloques sur une scène ?",
+        "text": "Les guides d’écriture vont de la page blanche au point de vue, chacun avec un court exercice.",
+        "link": "Guides d’écriture"
+      }
+    }
+  }
+}

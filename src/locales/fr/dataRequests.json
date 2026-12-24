@@ -1,0 +1,79 @@
+{
+  "mine": {
+    "heading": "Demandes sur les données",
+    "intro": "Les demandes pour voir, transférer, corriger ou supprimer des données, et la date de notre réponse.",
+    "loadFailed": "Impossible de charger les demandes sur les données. Réessaie plus tard.",
+    "title": "{{reference}} : {{type}}",
+    "received": "Reçue le {{date}}",
+    "deadline": "Nous répondrons au plus tard le {{date}}",
+    "extended": "Il nous faut plus de temps : {{reason}}",
+    "answered": "Répondu",
+    "types": {
+      "copy": "une copie des données",
+      "move": "le transfert des données",
+      "correct": "la correction des données",
+      "delete": "la suppression des données",
+      "other": "autre chose sur les données"
+    },
+    "channels": {
+      "in_app": "dans l’appli",
+      "email": "par e-mail",
+      "post": "par courrier"
+    },
+    "question": "Cette demande nous est arrivée {{channel}}, pas depuis ton compte. Vient-elle de toi ?",
+    "yes": "Oui, elle vient de moi",
+    "no": "Non, elle ne vient pas de moi",
+    "yesLabel": "Oui, la demande {{reference}} vient de moi",
+    "noLabel": "Non, la demande {{reference}} ne vient pas de moi",
+    "confirmed": "Tu as confirmé que la demande vient de toi.",
+    "denied": "Tu as dit que la demande ne vient pas de toi. Nous n’y donnerons pas suite et nous chercherons ce qui s’est passé.",
+    "answerFailed": "Impossible d’enregistrer la réponse. Réessaie.",
+    "notWaiting": "Aucune réponse n’est plus attendue ici.",
+    "copyReady": "La copie est prête. Télécharge-la au plus tard le {{date}}. Elle sera ensuite supprimée.",
+    "download": "Télécharger",
+    "downloadLabel": "Télécharger {{name}}",
+    "fileLine": "{{name}}, {{size}}"
+  },
+  "parent": {
+    "band": {
+      "title1": "Avez-vous fait",
+      "title2": "cette demande ?",
+      "lead": "Avant que {{productName}} remette ou modifie les données d’un jeune membre, un parent ou responsable légal répond une fois.",
+      "checkLead": "Une demande porte sur {{what}} du compte @{{handle}}. Une seule réponse indique à {{productName}} s’il faut y donner suite."
+    },
+    "documentTitle": "La demande sur les données de votre enfant",
+    "loading": "Chargement…",
+    "loadFailed": "Impossible de charger cette page. Réessayez.",
+    "goneHeading": "Ce lien ne fonctionne plus",
+    "goneBody": "Un e-mail plus récent l’a peut-être remplacé, ou la demande est fermée. Besoin d’aide ? Contactez-nous.",
+    "checkHeading": "Avez-vous demandé les données de @{{handle}} ?",
+    "checkIntro": "Le {{date}}, nous avons reçu la demande {{reference}}, qui porte sur {{what}} du compte @{{handle}}. Vous avez accepté ce compte en tant que parent ou responsable légal. Nous vous posons donc la question avant de faire quoi que ce soit.",
+    "what": {
+      "copy": "une copie des données",
+      "move": "une copie des données à transférer ailleurs",
+      "correct": "une correction des données",
+      "delete": "la suppression des données",
+      "other": "un point sur les données"
+    },
+    "yes": "Oui, nous l’avons demandé",
+    "no": "Non, personne dans la famille ne l’a demandé",
+    "answerFailed": "La réponse n’a pas été enregistrée. Réessayez.",
+    "confirmedHeading": "Merci",
+    "confirmedBody": "Vous avez confirmé la demande {{reference}}. Quand ce sera fait, nous écrirons à cette même adresse e-mail, jamais à une autre.",
+    "deniedHeading": "Merci de nous l’avoir dit",
+    "deniedBody": "Vous avez indiqué que personne dans la famille n’a fait la demande {{reference}}. Nous n’envoyons donc rien. Vous pensez que quelqu’un cherche à obtenir les données de votre enfant ? Contactez-nous.",
+    "copyHeading": "La copie des données de @{{handle}}",
+    "copyIntro": "Voici la copie pour la demande {{reference}} : tout ce que @{{handle}} a mis ici, dans un fichier lisible par une machine (data.json), chaque histoire en fichier Word et en PDF, et sa bibliothèque dans une feuille de calcul.",
+    "copyOnce": "Le lien fonctionne une seule fois : après avoir appuyé sur Ouvrir les fichiers, vous avez une heure pour les télécharger. Utilisez un appareil de confiance.",
+    "openButton": "Ouvrir les fichiers",
+    "openFailed": "Impossible d’ouvrir les fichiers. Réessayez.",
+    "openUntil": "Vous pouvez télécharger les fichiers jusqu’à {{time}}.",
+    "fileLine": "{{name}}, {{size}}",
+    "download": "Télécharger",
+    "downloadLabel": "Télécharger {{name}}",
+    "used": "Ce lien a déjà servi. Vous avez encore besoin des fichiers ? Contactez-nous pour obtenir un nouveau lien.",
+    "expired": "Les fichiers ne sont plus là : ils sont gardés sept jours. Vous en avez encore besoin ? Contactez-nous.",
+    "questions": "Des questions ?",
+    "contactUs": "Nous contacter"
+  }
+}

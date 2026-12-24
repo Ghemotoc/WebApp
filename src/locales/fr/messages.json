@@ -1,0 +1,176 @@
+{
+  "documentTitle": "Messages",
+  "chatDocumentTitle": "Messages avec {{name}}",
+  "title": "Messages",
+  "lead": "Des conversations privées avec d’autres membres. Texte uniquement.",
+  "signedOut": "Connecte-toi pour voir les messages.",
+  "logIn": "Se connecter",
+  "list": {
+    "title": "Conversations",
+    "tabsLabel": "Quelles conversations",
+    "all": "Conversations",
+    "requests": "Demandes",
+    "requestsCount": "Demandes · {{number}}",
+    "empty": "Aucune conversation pour l’instant. Choisis Message sur un profil ou commence une nouvelle conversation.",
+    "requestsEmpty": "Aucune demande de message.",
+    "requestsHint": "Les premiers messages des personnes que tu ne suis pas attendent ici que tu les acceptes.",
+    "you": "Toi : {{text}}",
+    "removed": "[Retiré par l’équipe de modération]",
+    "waiting": "En attente de son accord",
+    "loadFailed": "Impossible de charger les conversations. Réessaie.",
+    "saidNoThanks": "A répondu « Non merci » pour le moment",
+    "yesterday": "hier",
+    "new": "Nouveau"
+  },
+  "rules": {
+    "minors": "Les adultes ne peuvent jamais envoyer de message à une personne de moins de 16 ans. Si tu as 16 ou 17 ans, les messages des adultes sont désactivés, sauf si tu les actives.",
+    "audience": {
+      "everyone": "En ce moment, tout le monde peut t’envoyer un message.",
+      "people_i_follow": "Seules les personnes que tu suis peuvent t’envoyer un message.",
+      "nobody": "Personne ne peut commencer une nouvelle conversation avec toi."
+    }
+  },
+  "chat": {
+    "pickTitle": "Choisis une conversation",
+    "pick": "Choisis quelqu’un à gauche ou commence une conversation avec une personne que tu suis.",
+    "newChat": "Nouvelle conversation",
+    "notFound": "Personne à qui écrire avec ce nom d’utilisateur.",
+    "loadFailed": "Impossible de charger cette conversation. Réessaie.",
+    "messagesLabel": "Messages avec {{name}}",
+    "you": "Toi",
+    "removed": "[Retiré par l’équipe de modération]",
+    "startHint": "Dis bonjour. Si {{name}} ne te suit pas, le premier message attend dans ses demandes.",
+    "waiting": "Le message attend dans les demandes de {{name}}. Tu pourras en envoyer d’autres quand la demande sera acceptée.",
+    "notTaking": "{{name}} ne reçoit pas de messages pour le moment.",
+    "composerLabel": "Message à {{name}}",
+    "send": "Envoyer",
+    "reportLabel": "le message de {{name}} à {{time}}",
+    "noThanksReply": "{{name}} a répondu : « Merci de m’avoir écrit, mais je préfère ne pas discuter en ce moment. »",
+    "noThanksAgain": "Nouvelle demande possible à partir du {{date}}.",
+    "missing": "Écris d’abord un message.",
+    "today": "Aujourd’hui",
+    "moreFor": "Plus d’options pour le message de {{name}} à {{time}}",
+    "adultsOff": "Les messages des adultes sont désactivés dans les paramètres. Tu ne peux donc pas écrire à {{name}}."
+  },
+  "bar": {
+    "back": "Retour aux Messages",
+    "more": "Plus : bloquer ou signaler"
+  },
+  "header": {
+    "kind": {
+      "fiction": "Écrit de la fiction",
+      "poetry": "Écrit de la poésie",
+      "nonfiction_essays": "Écrit des essais",
+      "other": "Écrit ici"
+    },
+    "story_one": "{{title}}, {{count}} chapitre",
+    "story_few": "{{title}}, {{count}} chapitres",
+    "story_other": "{{title}}, {{count}} chapitres"
+  },
+  "share": {
+    "pick": "Choisis une conversation, ou commences-en une, pour envoyer ce lien.",
+    "ready": "Le lien est ajouté. Écris quelques mots, puis appuie sur Envoyer.",
+    "cancel": "Ne pas envoyer"
+  },
+  "request": {
+    "title": "{{name}} veut t’envoyer un message",
+    "explain": "Cette personne ne peut rien envoyer d’autre avant ton accord. Si tu supprimes la demande, elle ne le saura pas.",
+    "accept": "Accepter la demande",
+    "delete": "Supprimer la demande",
+    "deleted": "La demande est supprimée. {{name}} ne le saura pas.",
+    "noThanks": "Non merci",
+    "noThanksExplain": "« Non merci » envoie une réponse courte et gentille. Cette personne ne pourra pas refaire de demande pendant 30 jours."
+  },
+  "block": {
+    "button": "Bloquer",
+    "open": "Bloquer {{name}}",
+    "eyebrow": "Bloquer",
+    "title": "Bloquer {{name}} ?",
+    "body": "Vous ne pourrez plus vous envoyer de messages, vous mentionner ni vous suivre. {{name}} ne le saura pas.",
+    "confirm": "Bloquer {{name}}",
+    "saving": "Blocage…",
+    "cancel": "Ne pas bloquer",
+    "close": "Fermer",
+    "failed": "Impossible de bloquer cette personne. Réessaie."
+  },
+  "about": {
+    "title": "À propos de cette conversation",
+    "viewProfile": "Voir le profil de {{name}}",
+    "followEachOther": "vous vous suivez",
+    "iFollow": "tu suis cette personne",
+    "theyFollow": "cette personne te suit",
+    "noFollow": "vous ne vous suivez pas",
+    "whoTitle": "Qui peut t’envoyer un message",
+    "audience": {
+      "everyone": "Tout le monde",
+      "people_i_follow": "Les personnes que tu suis",
+      "nobody": "Personne"
+    },
+    "adultsTitle": "Messages des adultes",
+    "on": "Activé",
+    "off": "Désactivé",
+    "adultsHint": "Les adultes ne peuvent jamais envoyer de message à une personne de moins de 16 ans. Si tu as 16 ou 17 ans, les messages des adultes sont désactivés, sauf si tu les actives. Personne d’autre que toi ne peut les activer, dans les Paramètres.",
+    "privacy": "Les messages ne sont pas chiffrés de bout en bout. Notre équipe les lit seulement s’ils sont signalés ou si la loi l’exige.",
+    "profile": "Profil",
+    "you": "Toi"
+  },
+  "newChat": {
+    "eyebrow": "Messages",
+    "title": "Commencer une nouvelle conversation",
+    "close": "Fermer",
+    "intro": "Les personnes que tu suis et qui peuvent recevoir des messages. Choisis-en une pour discuter.",
+    "listLabel": "Personnes que tu suis",
+    "empty": "Personne à qui écrire pour l’instant. Les personnes que tu suis et à qui tu peux écrire s’affichent ici.",
+    "loadFailed": "Impossible de charger les personnes que tu suis. Réessaie."
+  },
+  "failures": {
+    "not_taking": "Cette personne ne reçoit pas de messages pour le moment.",
+    "refused": "Écris de 1 à 2 000 caractères.",
+    "not_found": "Personne ne porte ce nom d’utilisateur.",
+    "too_many": "Tu as atteint la limite par heure. Réessaie dans {{minutes}} minutes.",
+    "unreachable": "Cela n’a pas fonctionné. Réessaie."
+  },
+  "settings": {
+    "pageLink": "Réglages des messages",
+    "change": "Modifier",
+    "changeWho": "Modifier qui peut t’envoyer un message",
+    "changeAdults": "Modifier les messages des adultes",
+    "heading": "Qui peut t’envoyer un message",
+    "intro": "Choisis qui peut commencer une nouvelle conversation. Les conversations existantes continuent.",
+    "whoLegend": "Qui peut commencer une conversation avec toi",
+    "adultHint": "Pour les adultes, le réglage de départ est « Tout le monde ». « Personne » arrête les nouvelles conversations.",
+    "under18Hint": "Avant 18 ans, le réglage de départ est « Les personnes que tu suis ». « Personne » arrête les nouvelles conversations.",
+    "adultsLabel": "Autoriser les adultes à m’envoyer des messages",
+    "deleteNote": "Supprime une conversation depuis À propos de cette conversation. Quand les deux personnes l’ont supprimée, elle disparaît définitivement.",
+    "loadFailed": "Impossible de charger les réglages des messages. Réessaie.",
+    "saveFailed": "Impossible d’enregistrer. Réessaie.",
+    "on": "Activé",
+    "off": "Désactivé"
+  },
+  "deleteChat": {
+    "button": "Supprimer la conversation",
+    "title": "Supprimer la conversation avec {{name}} ?",
+    "body": "Elle quitte la boîte de réception maintenant. {{name}} en garde une copie, sauf suppression de son côté aussi.",
+    "confirm": "Supprimer la conversation",
+    "deleting": "Suppression…",
+    "cancel": "Garder la conversation",
+    "close": "Fermer",
+    "failed": "Impossible de supprimer la conversation. Réessaie."
+  },
+  "emails": {
+    "heading": "E-mails sur les messages",
+    "intro": "Reçois un e-mail quand un message ou une demande arrive. Il indique qui l’envoie, jamais le texte, et attend 5 minutes pour ne pas arriver en pleine conversation.",
+    "emailsLabel": "M’envoyer un e-mail quand un message arrive",
+    "quietLabel": "Heures calmes : garder ces e-mails jusqu’au matin",
+    "quietHint": "Les e-mails attendent la fin des heures calmes.",
+    "under18Hint": "Avant 18 ans, les heures calmes restent activées. Tu peux les déplacer si elles couvrent la période de 22 h 00 à 7 h 00.",
+    "quietFrom": "De",
+    "quietUntil": "À",
+    "save": "Enregistrer les choix d’e-mails",
+    "saved": "C’est enregistré.",
+    "saveFailed": "Impossible d’enregistrer. L’heure de début et l’heure de fin doivent être différentes.",
+    "under18Refused": "Impossible d’enregistrer. Les heures calmes doivent commencer à 22 h 00 au plus tard et finir à 7 h 00 ou après.",
+    "localClock": "Les heures suivent l’horloge de ton appareil.",
+    "romanianClock": "Heure de Roumanie."
+  }
+}

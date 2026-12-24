@@ -1,0 +1,162 @@
+{
+  "label": "Recette",
+  "facts": {
+    "serves": "Pour",
+    "prep": "Préparation",
+    "cook": "Cuisson",
+    "rest": "Repos",
+    "total": "Total"
+  },
+  "time": {
+    "days": "{{count}} j",
+    "hours": "{{count}} h",
+    "minutes": "{{count}} min"
+  },
+  "servings": {
+    "label": "Portions",
+    "fewer": "Moins de portions",
+    "more": "Plus de portions",
+    "recipeServes": "Recette prévue pour {{count}}",
+    "reset": "Rétablir",
+    "now": "{{count}} portions"
+  },
+  "ingredients": {
+    "heading": "Ingrédients",
+    "gotIt": "C’est prêt : {{item}}",
+    "ticksLine": "Les coches restent sur cet appareil.",
+    "clearTicks": "Effacer les coches"
+  },
+  "steps": {
+    "heading": "Étapes"
+  },
+  "timer": {
+    "start": "Lancer {{time}}",
+    "pause": "Pause, il reste {{time}}",
+    "resume": "Reprendre, il reste {{time}}",
+    "done": "{{time}}, terminé",
+    "finished": "Étape {{number}} : {{time}}, terminé."
+  },
+  "cook": {
+    "open": "Ouvrir le mode cuisine",
+    "exit": "Quitter le mode cuisine",
+    "stepOf": "Étape {{number}} sur {{count}}",
+    "previous": "Précédente",
+    "next": "Étape suivante",
+    "keys": "Les flèches du clavier passent d’une étape à l’autre.",
+    "screenOn": "L’écran reste allumé.",
+    "otherTimer": "Étape {{number}} : {{timer}}"
+  },
+  "print": {
+    "button": "Imprimer",
+    "place": "{{book}} · Recette {{number}}",
+    "quote": "« {{text}} »"
+  },
+  "tips": "Conseils",
+  "storyBehind": "L’histoire de cette recette",
+  "contains": "Contient :",
+  "safety": {
+    "title": "Tu cuisines pour d’autres ?",
+    "line": "Vérifie les allergènes et les temps de cuisson pour les personnes à table. {{productName}} ne teste pas les recettes.",
+    "short": "Vérifie les allergènes et les temps de cuisson pour les personnes à table."
+  },
+  "howTo": {
+    "label": "Tutoriel",
+    "facts": {
+      "difficulty": "Difficulté",
+      "time": "Durée",
+      "makes": "Pour"
+    },
+    "levels": {
+      "easy": "Facile",
+      "some_practice": "Un peu d’habitude",
+      "advanced": "Difficile"
+    },
+    "materials": "Matériaux",
+    "tools": "Outils",
+    "safetyNotes": "Consignes de sécurité",
+    "steps": "Étapes",
+    "stepDone": "Fait : étape {{number}}",
+    "check": "À vérifier : {{check}}"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "dl": "dl",
+    "l": "l",
+    "tsp": "c. à café",
+    "tbsp": "c. à soupe",
+    "cup": "tasse",
+    "piece": "pièce",
+    "to_taste": "selon le goût"
+  },
+  "allergens": {
+    "celery": "Céleri",
+    "gluten": "Gluten",
+    "crustaceans": "Crustacés",
+    "eggs": "Œufs",
+    "fish": "Poisson",
+    "lupin": "Lupin",
+    "milk": "Lait",
+    "molluscs": "Mollusques",
+    "mustard": "Moutarde",
+    "nuts": "Fruits à coque",
+    "peanuts": "Arachides",
+    "sesame": "Sésame",
+    "soya": "Soja",
+    "sulphites": "Sulfites"
+  },
+  "diets": {
+    "vegetarian": "Végétarien",
+    "vegan": "Végan",
+    "gluten_free": "Sans gluten"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Recettes",
+      "steps": "Étapes"
+    },
+    "count": {
+      "recipes_one": "{{count}} recette",
+      "recipes_few": "{{count}} recettes",
+      "recipes_other": "{{count}} recettes",
+      "steps_one": "{{count}} tutoriel",
+      "steps_few": "{{count}} tutoriels",
+      "steps_other": "{{count}} tutoriels"
+    },
+    "filters": {
+      "recipes": "Filtrer les recettes",
+      "steps": "Filtrer les tutoriels"
+    },
+    "under30": "Moins de 30 min",
+    "number": "Numéro",
+    "titleColumn": {
+      "recipes": "Recette",
+      "steps": "Tutoriel"
+    },
+    "total": "Total",
+    "diet": "Régime",
+    "notGiven": "Non précisé",
+    "noMatch": {
+      "recipes": "Aucune recette ne correspond à ces filtres.",
+      "steps": "Aucun tutoriel ne correspond à ce filtre."
+    },
+    "showMore_one": "En afficher {{count}} de plus",
+    "showMore_few": "En afficher {{count}} de plus",
+    "showMore_other": "En afficher {{count}} de plus"
+  },
+  "book": {
+    "startCooking": "Commencer à cuisiner",
+    "print": "Imprimer le livre",
+    "preparing_one": "Préparation de {{count}} page",
+    "preparing_few": "Préparation de {{count}} pages",
+    "preparing_other": "Préparation de {{count}} pages",
+    "printFailed": "Impossible de préparer le livre pour l’impression. Réessaie.",
+    "contents": "Sommaire",
+    "pages_one": "{{count}} page",
+    "pages_few": "{{count}} pages",
+    "pages_other": "{{count}} pages",
+    "guidePlace": "{{book}} · Tutoriel {{number}}",
+    "safety": "Consignes de sécurité : {{notes}}"
+  }
+}

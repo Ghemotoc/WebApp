@@ -25,6 +25,8 @@ import danishEmail from '../src/locales/da/email.json';
 import danishStatements from '../src/locales/da/statements.json';
 import germanEmail from '../src/locales/de/email.json';
 import germanStatements from '../src/locales/de/statements.json';
+import frenchEmail from '../src/locales/fr/email.json';
+import frenchStatements from '../src/locales/fr/statements.json';
 import { withEnglishBehind } from '../src/lib/withEnglishBehind';
 import { isInterfaceLanguage, type InterfaceLanguage } from '../src/schemas/interfaceLanguages';
 
@@ -49,6 +51,7 @@ export const emailTextsByLanguage: { en: LanguageEmailFiles } & Partial<
   nb: { email: norwegianEmail, statements: norwegianStatements },
   da: { email: danishEmail, statements: danishStatements },
   de: { email: germanEmail, statements: germanStatements },
+  fr: { email: frenchEmail, statements: frenchStatements },
 };
 
 /**

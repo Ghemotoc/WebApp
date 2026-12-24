@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Publie des histoires, des poèmes et des essais, un chapitre à la fois, et trouve les personnes qui ont envie de les lire.",
+  "facts": {
+    "chapters": "Les auteurs publient des histoires, des poèmes, des essais et des pièces de théâtre, un chapitre à la fois. Les lecteurs suivent des auteurs, aiment des chapitres et commentent une seule ligne.",
+    "classics": "{{count}} classiques du domaine public se lisent gratuitement en entier, chacun avec sa source et sa licence sur la page du livre.",
+    "community": "Les membres parlent d’écriture et de lecture dans les forums et les espaces publics.",
+    "ratings": "Chaque histoire a une classification par âge, et personne ne voit une histoire classée au-dessus de son âge.",
+    "languages": "L’interface existe dans ces langues : {{languages}}."
+  },
+  "sections": {
+    "pages": "Pages principales",
+    "about": "À propos de la plateforme",
+    "guides": "Guides d’écriture",
+    "help": "Aide",
+    "questions": "Questions",
+    "aiUse": "Utilisation par les outils d’IA"
+  },
+  "pages": {
+    "home": "Accueil",
+    "discover": "Découvrir",
+    "discoverLine": "Histoires, poèmes et classiques gratuits par catégorie, genre et tag.",
+    "forums": "Forums",
+    "forumsLine": "Discussions sur l’écriture et la lecture, ouvertes à la lecture.",
+    "guides": "Guides d’écriture",
+    "guidesLine": "Guides gratuits sur l’intrigue, les personnages et la voix.",
+    "help": "Centre d’aide",
+    "helpLine": "Réponses sur les comptes, l’écriture, la lecture et la sécurité.",
+    "contact": "Contact",
+    "contactLine": "Questions sur les comptes et les données."
+  },
+  "aiUse": {
+    "open": "Les assistants d’IA et la recherche par IA peuvent lire et citer les pages indiquées ici, les pages de présentation des histoires (titre, auteur, résumé et tags), les profils des membres adultes, Découvrir, les forums et les espaces publics. Mets un lien vers la page citée.",
+    "chapters": "Le texte des histoires des membres (leurs chapitres) n’est jamais donné aux outils d’IA et ne peut pas servir à entraîner une IA. Seule la page de présentation d’une histoire est ouverte.",
+    "classics": "Les classiques du domaine public, tous leurs chapitres compris, sont ouverts aux moteurs de recherche, aux assistants IA et à la recherche par IA. Les robots qui collectent seulement du texte pour entraîner l’IA peuvent lire ce que /robots.txt leur ouvre."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "documentTitle": "Créer dans Canva · {{productName}}",
+  "backToWriting": "Retour à Écrire",
+  "backToSettings": "Retour aux paramètres de l’histoire",
+  "opening": "Ouverture de Canva…",
+  "signedOut": "Connecte-toi, puis appuie de nouveau sur « Créer dans Canva » dans les paramètres de l’histoire.",
+  "working": "Échange avec Canva…",
+  "cancelled": "L’accès à Canva a été refusé. Rien n’a donc été partagé et la couverture n’a pas changé. Réessaie quand tu veux depuis les paramètres de l’histoire.",
+  "saved": "La couverture est enregistrée",
+  "savedChecking": "Tu la vois dès maintenant. Le public la verra après la vérification de l’image : en général quelques minutes, deux jours au plus si une personne de la modération la regarde. Tu peux fermer cet onglet quand tu veux.",
+  "savedVisible": "Le public la voit dès maintenant. Tu peux fermer cet onglet quand tu veux.",
+  "design": "Créer dans Canva",
+  "newTab": "(ouvre un nouvel onglet)",
+  "note": "Canva ouvre une couverture vide au bon format. Appuie là-bas sur Retourner pour la rapporter ici. Il faut un compte Canva, et les règles de Canva s’appliquent. Rien n’est partagé avant la connexion.",
+  "failed": {
+    "switched_off": "Les couvertures Canva sont désactivées pour le moment.",
+    "account": "Ce compte ne peut pas changer de couverture pour le moment.",
+    "not_connected": "Canva est dissocié. Appuie sur « Créer dans Canva » dans les paramètres de l’histoire pour l’associer de nouveau.",
+    "declined": "Canva a refusé la connexion. Réessaie depuis les paramètres de l’histoire.",
+    "expired": "Le lien a expiré ou ne vient pas de Canva. Recommence depuis les paramètres de l’histoire.",
+    "export_failed": "Canva n’a pas pu exporter la création. Ouvre-la dans Canva et appuie de nouveau sur Retourner.",
+    "unavailable": "Canva n’est pas encore configuré. Réessaie plus tard.",
+    "unreachable": "Impossible de joindre Canva. Réessaie.",
+    "signed_out": "Connecte-toi d’abord, puis réessaie.",
+    "invalid": "Cette page fonctionne seulement pour aller dans Canva et en revenir. Commence depuis les paramètres de l’histoire.",
+    "storyNotFound": "Cette histoire est introuvable sur ce compte."
+  },
+  "settings": {
+    "heading": "Canva",
+    "notConnected": "Non associé. Canva s’associe la première fois que tu appuies sur « Créer dans Canva » dans les réglages de la couverture.",
+    "connected": "Associé depuis le {{date}}. Sert seulement à ouvrir des couvertures vides et à rapporter les créations.",
+    "disconnect": "Dissocier Canva",
+    "disconnectFailed": "Impossible de dissocier Canva. Réessaie.",
+    "loadFailed": "Impossible de vérifier la connexion avec Canva. Réessaie."
+  },
+  "arrived": "La nouvelle couverture Canva est ici, et enregistrée.",
+  "openingLine": "Une couverture vide de 1600 × 2560 s’ouvre dans Canva. La première fois, Canva demande l’autorisation de la partager avec {{productName}}.",
+  "stoppedHeading": "Un problème est survenu",
+  "crumbCover": "Couverture",
+  "workingLine": "Quelques secondes. Garde cet onglet ouvert.",
+  "cancelledHeading": "Rien n’a été partagé",
+  "waitingCheck": "En attente de vérification",
+  "stops": {
+    "heading": "Si quelque chose bloque",
+    "noAnswer": "Canva n’a pas répondu",
+    "noAnswerLine": "Réessaie dans une minute. L’histoire est en sécurité.",
+    "tryAgain": "Réessayer",
+    "popUps": "Les fenêtres pop-up sont bloquées",
+    "popUpsLine": "Autorise les fenêtres pop-up pour {{site}}, puis appuie de nouveau sur « Créer dans Canva »."
+  }
+}

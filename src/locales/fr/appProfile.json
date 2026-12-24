@@ -1,0 +1,21 @@
+{
+  "storyCount_one": "{{count}} histoire",
+  "storyCount_few": "{{count}} histoires",
+  "storyCount_other": "{{count}} histoires",
+  "followerCount_one": "{{count}} abonné",
+  "followerCount_few": "{{count}} abonnés",
+  "followerCount_other": "{{count}} abonnés",
+  "stories": "Histoires",
+  "backToEditing": "Modifier",
+  "accountAndData": "E-mail, mot de passe et données",
+  "onWebsite": "Sur {{siteDomain}}",
+  "opensInBrowser": "S’ouvre dans le navigateur",
+  "contactDetailsHint": "Avant l’envoi d’une bio, d’un commentaire ou d’un message, l’appli y cherche un numéro de téléphone, une adresse e-mail, une adresse postale ou le nom d’une école, et te pose d’abord la question. Rien n’est enregistré ni envoyé.",
+  "contactDetailsHintUnder18": "Toujours activé avant 18 ans. Cherche des coordonnées avant l’envoi d’un message.",
+  "askParentOnWebsite": "Un parent ou responsable légal doit aussi dire oui. Demande-le-lui dans les Paramètres, sur {{siteDomain}}.",
+  "contactDetailsQuestion": "Cela ressemble à des coordonnées. Enregistrer quand même ?",
+  "saveAnyway": "Enregistrer quand même",
+  "notEverythingSaved": "Tout n’a pas été enregistré. Vérifie les champs ci-dessous.",
+  "longDate": "{{day}} {{month}} {{year}}",
+  "codeOnItsWay": "Un code à 6 chiffres a été envoyé à l’adresse e-mail du compte. Il est valable une heure."
+}

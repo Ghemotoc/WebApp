@@ -56,6 +56,14 @@ import { storyPage as germanStoryPage } from '../src/locales/de/reading.json';
 import germanSearchPages from '../src/locales/de/searchPages.json';
 import germanSeo from '../src/locales/de/seo.json';
 import { categories as germanCategories } from '../src/locales/de/writing.json';
+import { website as frenchWebsite } from '../src/locales/fr/common.json';
+import frenchContact from '../src/locales/fr/contact.json';
+import frenchDiscovery from '../src/locales/fr/discovery.json';
+import frenchForums from '../src/locales/fr/forums.json';
+import { storyPage as frenchStoryPage } from '../src/locales/fr/reading.json';
+import frenchSearchPages from '../src/locales/fr/searchPages.json';
+import frenchSeo from '../src/locales/fr/seo.json';
+import { categories as frenchCategories } from '../src/locales/fr/writing.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -131,6 +139,17 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     common: { website: germanWebsite },
     reading: { storyPage: germanStoryPage },
     writing: { categories: germanCategories },
+  },
+  // French (S1-E18-09).
+  fr: {
+    discovery: frenchDiscovery,
+    forums: frenchForums,
+    contact: frenchContact,
+    searchPages: frenchSearchPages,
+    seo: frenchSeo,
+    common: { website: frenchWebsite },
+    reading: { storyPage: frenchStoryPage },
+    writing: { categories: frenchCategories },
   },
 };
 

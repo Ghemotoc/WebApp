@@ -30,7 +30,7 @@ select results_eq(
   $$ values (null::text, 'https://childhelplineinternational.org/helplines/'), (null, 'https://inhope.org') $$,
   'a visitor with no known country sees the two international directories');
 select results_eq(
-  $$ select distinct country_code from public.safety_contacts_for('FR') $$,
+  $$ select distinct country_code from public.safety_contacts_for('IS') $$,
   $$ values (null::text) $$,
   'a country without contacts gets the directories');
 select throws_ok($$ select public.safety_contacts_for('France') $$, '23514', null,
@@ -54,7 +54,7 @@ select results_eq(
 reset role;
 select results_eq(
   $$ select country_code::text, times_seen::integer from public.safety_contact_gaps $$,
-  $$ values ('FR', 1) $$,
+  $$ values ('IS', 1) $$,
   'only the country without contacts is counted, once');
 select is((select count(*)::integer from public.safety_contacts where country_code = 'ZZ'), 2,
   'the directories the answers fall back to are there');

@@ -1,0 +1,120 @@
+{
+  "title": "Boîte de réception",
+  "documentTitle": "Boîte de réception · {{productName}}",
+  "signedOut": "Connecte-toi pour voir la boîte de réception.",
+  "logIn": "Se connecter",
+  "loadFailed": "Impossible de charger la boîte de réception. Réessaie.",
+  "listLabel": "Liste de la boîte de réception",
+  "markAllRead": "Tout marquer comme lu",
+  "markFailed": "Impossible de marquer comme lu. Réessaie.",
+  "showOlder": "Afficher les avis plus anciens",
+  "filters": {
+    "label": "Afficher",
+    "everything": "Tout",
+    "messages": "Messages",
+    "notes": "Notifications",
+    "requests": "Demandes"
+  },
+  "empty": {
+    "everything": "Rien ici pour l’instant.",
+    "messages": "Aucun message pour l’instant.",
+    "notes": "Aucun avis pour l’instant.",
+    "requests": "Aucune demande en attente."
+  },
+  "row": {
+    "new": "Nouveau",
+    "message": "message",
+    "request": "demande de message",
+    "you": "Toi : {{text}}",
+    "removed": "[Retiré par l’équipe de modération]",
+    "waiting": "En attente de réponse",
+    "saidNoThanks": "A répondu « Non merci »",
+    "notFollowed": "Tu ne suis pas encore cette personne. {{text}}",
+    "notFollowedOnly": "Tu ne suis pas encore cette personne."
+  },
+  "request": {
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "block": "Bloquer",
+    "acceptName": "Accepter la demande de {{name}}",
+    "declineName": "Refuser la demande de {{name}}",
+    "blockName": "Bloquer {{name}}",
+    "accepted": "Acceptée",
+    "inMessages": "{{name}} est maintenant dans Messages",
+    "declined": "Refusée. {{name}} ne reçoit aucune information.",
+    "failed": "Cela n’a pas fonctionné. Réessaie."
+  },
+  "panel": {
+    "pick": "Choisis un message ou un avis pour le lire ici.",
+    "back": "Retour à la boîte de réception",
+    "profile": "Profil",
+    "chatLabel": "Conversation avec {{name}}",
+    "noteLabel": "Notification de {{name}}",
+    "moreFor": "Plus d’options pour la conversation avec {{name}}"
+  },
+  "note": {
+    "openIn": "Ouvrir dans le chapitre {{number}}",
+    "openNote": "Ouvrir dans le chapitre",
+    "replyLabel": "Répondre à {{name}}",
+    "replyHint": "Les réponses vont dans les commentaires du chapitre, pas dans Messages.",
+    "reply": "Répondre",
+    "missing": "Écris d’abord une réponse.",
+    "sent": "La réponse est publiée dans les commentaires du chapitre.",
+    "failed": "Impossible de publier la réponse. Réessaie."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Décision sur un commentaire",
+      "story": "Décision sur une histoire",
+      "chapter": "Décision sur un chapitre",
+      "forum_post": "Décision sur un message du forum",
+      "forum_thread": "Décision sur une discussion",
+      "message": "Décision sur un message privé",
+      "profile": "Décision sur le profil",
+      "picture": "Décision sur une image",
+      "other": "Décision sur un contenu",
+      "account": "Décision sur le compte"
+    },
+    "from": "De l’équipe de modération · toujours envoyé",
+    "on": "Concerne",
+    "decision": "Décision",
+    "why": "Pourquoi",
+    "decidedBy": "Décision prise par",
+    "byPerson": "Une personne de l’équipe, le {{date}}",
+    "wrong": "Tu penses que c’est une erreur ?",
+    "howToAsk": "Demande-le dans les 6 mois. Une autre personne de la modération réexamine la décision.",
+    "ask": "Demander un nouvel examen",
+    "history": "Signalements et décisions",
+    "notFound": "Les détails de cette décision sont dans",
+    "loadFailed": "Impossible de charger la décision ici. Elle est aussi dans"
+  },
+  "newChat": {
+    "button": "Nouvelle conversation",
+    "title": "Nouvelle conversation",
+    "close": "Fermer",
+    "to": "À",
+    "toHint": "Les personnes que tu suis et qui peuvent recevoir un message. Écris pour filtrer.",
+    "peopleFound": "Personnes trouvées",
+    "nobodyFound": "Personne de ce nom parmi les personnes que tu suis.",
+    "pickSomeone": "Choisis à qui envoyer le message.",
+    "writeSomething": "Écris d’abord un message.",
+    "cancel": "Annuler"
+  },
+  "settings": {
+    "title": "Paramètres de la boîte de réception",
+    "savedAtOnce": "Chaque changement est enregistré aussitôt",
+    "back": "Retour à la conversation",
+    "messages": "Messages",
+    "emails": "E-mails",
+    "emailsTipLabel": "À propos des e-mails toujours envoyés",
+    "emailsTip": "Les décisions sur les contenus et les e-mails sur le compte, la sécurité et les questions juridiques sont toujours envoyés. Aucun e-mail publicitaire avant 18 ans.",
+    "newMessages": "Nouveaux messages",
+    "byEmail": "Par e-mail",
+    "off": "Désactivé",
+    "emailFor": "E-mail pour {{label}}",
+    "everyOther": "Les heures calmes sont dans Paramètres › Messages. Tous les autres e-mails :",
+    "notificationsLink": "Paramètres › Notifications",
+    "loadFailed": "Impossible de charger les paramètres. Réessaie.",
+    "saveFailed": "Impossible d’enregistrer. Réessaie."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "pageName": "Nous contacter",
+  "titleLine1": "Écris-",
+  "titleLine2": "nous.",
+  "lead": "Une question sur un compte ou sur des données ? Une personne lit chaque message et répond par e-mail.",
+  "notes": {
+    "reportTitle": "Tu veux signaler quelque chose ?",
+    "reportText": "Utilise Signaler, à côté du contenu. Le signalement va directement à l’équipe de modération.",
+    "timeTitle": "Sous un mois",
+    "timeText": "En général, bien plus tôt."
+  },
+  "form": {
+    "heading": "Envoyer un message",
+    "topic": "De quoi s’agit-il ?",
+    "topics": {
+      "question": "Une question",
+      "account": "Un problème avec un compte",
+      "data_request": "Des données personnelles (les voir, les corriger, les télécharger ou les supprimer)",
+      "other": "Autre chose"
+    },
+    "message": "Message",
+    "messageHint": "{{max}} caractères au plus.",
+    "messageMissing": "Écris d’abord le message.",
+    "messageTooLong": "C’est trop long. Reste sous les 4 000 caractères.",
+    "email": "E-mail",
+    "emailHint": "La réponse et une référence arrivent à cette adresse.",
+    "emailInvalid": "Vérifie l’adresse e-mail.",
+    "signedInAs": "La réponse va à {{email}}. Le nom d’utilisateur et l’identifiant partent avec le message, jamais la date de naissance ni la vérification de l’âge.",
+    "website": "Laisse ce champ vide",
+    "send": "Envoyer le message",
+    "sending": "Envoi…"
+  },
+  "sent": {
+    "heading": "Message envoyé",
+    "body": "Un accusé de réception avec la référence {{reference}} est en route. Garde-la pour la suite.",
+    "bodyWithoutReceipt": "Le message est arrivé, mais l’accusé de réception n’est pas parti. Garde la référence {{reference}} pour la suite.",
+    "again": "Envoyer un autre message"
+  },
+  "failures": {
+    "invalid": "Le message a été refusé. Vérifie les champs et réessaie.",
+    "limited": "Trop de messages en peu de temps. Réessaie dans une heure ou écris à {{supportEmail}}.",
+    "unsent": "Impossible d’envoyer le message. Réessaie dans quelques minutes ou écris à {{supportEmail}}.",
+    "unreachable": "Impossible de joindre notre serveur. Réessaie."
+  },
+  "otherWays": {
+    "heading": "Autres moyens",
+    "report": "Signaler quelque chose, sans compte",
+    "help": "Aide : les réponses aux questions fréquentes",
+    "bug": "Signaler un bug : dis-nous ce qui ne marche pas"
+  }
+}

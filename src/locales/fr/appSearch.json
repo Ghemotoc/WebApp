@@ -1,0 +1,11 @@
+{
+  "placeholder": "Histoires, auteurs, tags",
+  "recent": "Récentes",
+  "browse": "Parcourir",
+  "tag": "Tag",
+  "checkSpelling": "Vérifie l’orthographe, ou essaie un nom d’auteur ou un #tag.",
+  "searchFor": "Rechercher « {{term}} »",
+  "kinds": "Types de textes",
+  "classicsNote": "Lecture gratuite. Des œuvres du domaine public, avec la source indiquée sur chacune.",
+  "everyClassic": "Tous les classiques"
+}

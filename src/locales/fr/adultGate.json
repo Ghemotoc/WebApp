@@ -1,0 +1,14 @@
+{
+  "adultGate": {
+    "title": "Pour un public averti",
+    "body": "{{writer}} a écrit ce texte pour un public plus âgé. As-tu 18 ans ou plus ? La réponse reste dans ce navigateur.",
+    "confirm": "J’ai 18 ans ou plus, afficher",
+    "decline": "J’ai moins de 18 ans",
+    "declined": "Ce texte est destiné à un public plus âgé. Il reste donc fermé.",
+    "membersOnly": "Cette histoire est réservée aux membres de 18 ans et plus. Connecte-toi ou inscris-toi gratuitement pour la lire.",
+    "logIn": "Se connecter",
+    "join": "S’inscrire gratuitement",
+    "logInInstead": "Se connecter plutôt",
+    "backToStory": "Retour à l’histoire"
+  }
+}
