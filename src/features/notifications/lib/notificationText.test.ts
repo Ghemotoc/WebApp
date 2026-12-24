@@ -153,6 +153,63 @@ describe('notificationText', () => {
     expect(whoDidIt(englishT(), two)).toBe('Ink Wolf and corbu');
   });
 
+  describe('the verb agrees with the number of people (S1-E18-20)', () => {
+    /** The row's sentence, with this many people behind it. */
+    function sentence(language: 'en' | 'ro', kind: AppNotification['kind'], people: number) {
+      const i18n = createI18n(language);
+      registerNotificationsTranslations(i18n);
+      const names = ['corbu', 'ilinca.r'].slice(0, Math.min(people, 2));
+      const text = notificationText(
+        i18n.getFixedT(language, 'notifications'),
+        {
+          ...newChapter,
+          kind,
+          actors: names.map((name) => ({ handle: name, displayName: name })),
+          actorCount: people,
+        },
+        null,
+      );
+      return `${text.who} ${text.what}`;
+    }
+
+    it.each([
+      ['new_chapter', 'a publicat', 'au publicat'],
+      ['comment_on_chapter', 'a comentat', 'au comentat'],
+      ['comment_reply', 'ți-a răspuns', 'ți-au răspuns'],
+      ['comment_reactions', 'a reacționat', 'au reacționat'],
+      ['new_follower', 'a început', 'au început'],
+      ['story_finished', 'a terminat', 'au terminat'],
+      ['story_completed', 'a terminat', 'au terminat'],
+      ['series_new_book', 'a adăugat', 'au adăugat'],
+      ['space_join_request', 'a cerut', 'au cerut'],
+      ['forum_reply', 'a răspuns', 'au răspuns'],
+    ] as const)('%s in Romanian, for 1, 2, 5 and 23 people', (kind, singular, plural) => {
+      expect(sentence('ro', kind, 1)).toContain(`corbu ${singular}`);
+      expect(sentence('ro', kind, 2)).toContain(`corbu și ilinca.r ${plural}`);
+      expect(sentence('ro', kind, 5)).toContain(`corbu, ilinca.r și încă 3 persoane ${plural}`);
+      expect(sentence('ro', kind, 23)).toContain(
+        `corbu, ilinca.r și încă 21 de persoane ${plural}`,
+      );
+    });
+
+    it('one reader says thanks, several say thanks, in English and Romanian', () => {
+      expect(sentence('en', 'story_finished', 1)).toContain('corbu finished');
+      expect(sentence('en', 'story_finished', 1)).toContain('and says thanks');
+      expect(sentence('en', 'story_finished', 2)).toContain('and say thanks');
+      expect(sentence('en', 'story_finished', 23)).toContain('and 21 others finished');
+      expect(sentence('ro', 'story_finished', 1)).toContain('și îți mulțumește');
+      expect(sentence('ro', 'story_finished', 23)).toContain('și îți mulțumesc');
+    });
+
+    it('a row with one name left keeps the singular, whatever the count says', () => {
+      const i18n = createI18n('ro');
+      registerNotificationsTranslations(i18n);
+      const row = { ...newChapter, actorCount: 3 };
+      const text = notificationText(i18n.getFixedT('ro', 'notifications'), row, null);
+      expect(`${text.who} ${text.what}`).toContain('Ink Wolf a publicat');
+    });
+  });
+
   it("several new followers open the reader's own profile, where their followers are listed", () => {
     const followers: AppNotification = {
       ...newChapter,
@@ -661,6 +718,7 @@ describe('notificationText', () => {
     const replyRow: AppNotification = {
       ...newChapter,
       kind: 'forum_reply',
+      actors: [...newChapter.actors, { handle: 'corbu', displayName: 'corbu' }],
       actorCount: 3,
       story: null,
       chapter: null,

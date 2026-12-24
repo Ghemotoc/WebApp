@@ -25,6 +25,8 @@ export interface StatementOfReasons {
   automatedDetection: boolean;
   automatedDecision: boolean;
   restrictionEndsAt: string | null;
+  /** True for a ban once bans end after some years (Terms 1.1, section 15; S1-E13-10). */
+  banCanEnd: boolean;
   appealUntil: string;
   canChallenge: boolean;
   /** True while the six months last and no appeal is open (S1-E10-07). */
@@ -105,6 +107,7 @@ export function statementFromJson(json: Json | null): StatementOfReasons | null 
     automatedDetection: json.automated_detection === true,
     automatedDecision: json.automated_decision === true,
     restrictionEndsAt: textOf(json, 'restriction_ends_at'),
+    banCanEnd: json.ban_can_end === true,
     appealUntil: textOf(json, 'appeal_until') ?? '',
     canChallenge: json.can_challenge === true,
     canAppeal: json.can_appeal === true,

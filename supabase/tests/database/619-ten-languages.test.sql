@@ -12,7 +12,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -84,6 +84,10 @@ select throws_ok($$ select pg_temp.ask_guardian('de') $$, '23514', 'Unknown lang
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select public.admin_set_staff_languages('00000000-0000-4000-8000-000000000010', '{ro,en,de}');
+-- S1-E18-16: a language opens only once every approved tag, genre and mood has a name in it.
+select ok((public.admin_save_names('de', (select jsonb_agg(jsonb_build_object('kind', kind, 'key', key,
+  'name', 'de ' || left(key, 36))) from public.admin_names_to_write('de'))) ->> 'saved')::int > 0,
+  'an admin gives the tags, genres and moods German names');
 select is(public.admin_set_language_status('de', 'open'), 'open'::public.language_status,
   'an admin opens German once a moderator reads it');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000004');

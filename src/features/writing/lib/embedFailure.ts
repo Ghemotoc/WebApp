@@ -3,9 +3,9 @@
  *
  * Who uses it: EmbedInsertDialog (a new card) and EmbedLinkChange (a card's new link, bundle
  * GAPS-8), which show it under the link field.
- * What it reads: the reason EmbedAddError carries (src/features/embeds/api/embeds.ts).
+ * What it reads: the reason EmbedAddError carries (src/features/embeds/api/addEmbed.ts).
  */
-import { EmbedAddError } from '@/features/embeds/api/embeds';
+import { EmbedAddError } from '@/features/embeds/api/addEmbed';
 
 /**
  * Picks the message for a refused link.

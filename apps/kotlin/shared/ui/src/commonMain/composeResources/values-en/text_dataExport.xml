@@ -200,7 +200,9 @@
     <string name="dataExport__guide__fileName">READ ME FIRST.txt</string>
     <string name="dataExport__guide__title">Data, explained</string>
     <!-- %1 = productName, %2 = date -->
-    <string name="dataExport__guide__intro">Everything %1$s keeps about you, copied on %2$s. Below: what each file and folder holds.</string>
+    <string name="dataExport__guide__intro">The data %1$s keeps about you, copied on %2$s. Below: what each file and folder holds.</string>
+    <!-- %1 = contactEmail -->
+    <string name="dataExport__guide__leftOut">Not in this file: details about other people, internal notes and some security and safety data. To ask about it, write to %1$s. The Privacy notice, section 6, says how to complain to an authority.</string>
     <string name="dataExport__guide__filesHeading">The files and folders</string>
     <string name="dataExport__guide__files__data">data.json: the whole account, in a format other apps read. Opens in any text editor.</string>
     <string name="dataExport__guide__files__stories">stories/: each story as Word (.docx) and PDF.</string>

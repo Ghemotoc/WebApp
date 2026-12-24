@@ -1,6 +1,7 @@
 /**
- * Unit tests for deleting a suspected abuse image's file (story S1-E10-27; Nora, SAFETY, 23 Dec
- * 2026): three tries, "already gone" counts as done, and a refusal never does.
+ * Unit tests for deleting a suspected abuse image's file (stories S1-E10-27 and S1-E10-28;
+ * Nora, SAFETY, 23 Dec 2026): three tries, "already gone" counts as done, and a refusal never does;
+ * for a waiting record the database is asked first and told last.
  * Who runs it: `npm test`. The database and Storage are a fake fetch.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -87,5 +88,55 @@ describe('"Try again" for a file that is not deleted yet', () => {
     const outside = retry({ bucket: 'avatars', path: '../exports/a.zip' });
     expect((await handleAbuseImageFile(outside, options)).status).toBe(400);
     expect(removals).toHaveLength(0);
+  });
+});
+
+describe('"Try again" for a record on Today or the case page', () => {
+  const evidenceId = 'e0000000-0000-4000-8000-000000000001';
+
+  /** A fake database and Storage that note each call's name. */
+  function fakeRecord(start: () => Response, remove = () => Response.json({})) {
+    const calls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (address: string, init?: RequestInit) => {
+        const name = init?.method === 'DELETE' ? 'delete' : (address.split('/').pop() ?? '');
+        calls.push(name);
+        if (name === 'delete') return remove();
+        return name === 'admin_start_abuse_file_delete' ? start() : Response.json(true);
+      }),
+    );
+    return calls;
+  }
+
+  it('starts in the database, deletes the file, then logs that it is gone', async () => {
+    const calls = fakeRecord(() => Response.json(file));
+    expect((await handleAbuseImageFile(retry({ evidenceId }), options)).status).toBe(200);
+    expect(calls).toEqual([
+      'admin_start_abuse_file_delete',
+      'delete',
+      'admin_log_abuse_file_deleted',
+    ]);
+  });
+
+  it('is done when the file went in the meantime', async () => {
+    const calls = fakeRecord(() => Response.json(null));
+    expect((await handleAbuseImageFile(retry({ evidenceId }), options)).status).toBe(200);
+    expect(calls).toEqual(['admin_start_abuse_file_delete']);
+  });
+
+  it('deletes nothing for someone without the picture review permission', async () => {
+    const calls = fakeRecord(() => Response.json({ code: '42501' }, { status: 403 }));
+    expect((await handleAbuseImageFile(retry({ evidenceId }), options)).status).toBe(403);
+    expect(calls).toEqual(['admin_start_abuse_file_delete']);
+  });
+
+  it('never logs a file as deleted while it is still there', async () => {
+    const calls = fakeRecord(
+      () => Response.json(file),
+      () => new Response(null, { status: 500 }),
+    );
+    expect((await handleAbuseImageFile(retry({ evidenceId }), options)).status).toBe(503);
+    expect(calls).not.toContain('admin_log_abuse_file_deleted');
   });
 });

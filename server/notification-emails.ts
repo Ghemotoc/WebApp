@@ -21,7 +21,8 @@
  * Private message emails (IDEAS-2 idea 6) come the same way, with delivery 'message': one line
  * naming who wrote and a link to the chat, never the words, held by the database until the
  * recipient's quiet hours end.
- * An email about a ban also holds the reasons (./notification-emails/ban-reasons.ts, S1-E13-14).
+ * An email about a ban also holds the reasons (./notification-emails/ban-reasons.ts, S1-E13-14)
+ * and the link to a copy of the data (./notification-emails/account-copy.ts, S1-E13-10).
  * Never logged: addresses, keys or the words of an email (CLAUDE.md rule 12).
  * Who calls it: functions/api/notification-emails.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally (where the e2e tests call it themselves, because local pg_cron never calls out).
@@ -40,6 +41,16 @@ import {
   type EmailContent,
   type LinkedLine,
 } from './email-layout';
+import {
+  accountCopyAddress,
+  accountCopyParagraphs,
+  type AccountCopyLink,
+} from './notification-emails/account-copy';
+import {
+  accountDeletionParagraphs,
+  type AccountDeletion,
+} from './notification-emails/account-deletion';
+import { appealOutcomeParagraphs, type AppealOutcome } from './notification-emails/appeal-outcome';
 import { banReasonsParagraphs, type BanReasons } from './notification-emails/ban-reasons';
 import { emailBrandOf, statementTextOf, textOf } from './send-email';
 import { ACCOUNT_CLOSING_PATH } from '../src/lib/account-closing-path';
@@ -76,6 +87,9 @@ export interface EmailNotificationItem {
     | 'account_unused_nudge'
     | 'account_unused_month'
     | 'account_unused_closed'
+    | 'account_copy'
+    | 'account_deletion'
+    | 'appeal_outcome'
     | 'new_message';
   actors: { handle: string; display_name: string }[];
   actor_count: number;
@@ -90,6 +104,12 @@ export interface EmailNotificationItem {
   is_request?: boolean;
   /** On a ban: the reasons, because a banned person can't sign in to read them (S1-E13-14). */
   ban_reasons?: BanReasons;
+  /** On a ban, and in a letter of its own: the link to a copy of the data (S1-E13-10). */
+  account_copy?: AccountCopyLink;
+  /** The planned deletion of a banned account, to the person or a parent (S1-E13-11). */
+  account_deletion?: AccountDeletion;
+  /** The outcome of an appeal, to a person who can't sign in to read it (S1-E10-30). */
+  appeal_outcome?: AppealOutcome;
 }
 
 /** One claimed email, as email_worker_claim() answers it. */
@@ -145,6 +165,9 @@ const lineKeys: Record<EmailNotificationItem['kind'], string> = {
   account_unused_nudge: 'accountUnusedNudge',
   account_unused_month: 'accountUnusedMonth',
   account_unused_closed: 'accountUnusedClosed',
+  account_copy: 'accountCopyReady',
+  account_deletion: 'accountDeletionWhat',
+  appeal_outcome: 'appealOutcomeUpheld',
   new_message: 'newMessage',
 };
 
@@ -166,6 +189,9 @@ const accountKinds = new Set<EmailNotificationItem['kind']>([
   'account_unused_nudge',
   'account_unused_month',
   'account_unused_closed',
+  'account_copy',
+  'account_deletion',
+  'appeal_outcome',
 ]);
 
 /** The subject of each kind that is always sent (delivery 'required'), by its email.json key. */
@@ -204,16 +230,19 @@ export function fillPlaceholders(text: string, values: Record<string, string | n
  *
  * @param item - the notification
  * @param read - the text reader
+ * @param language - the email's language: Romanian says "3 persoane" but "21 de persoane" (S1-E18-20)
  * @returns the words
  */
-function whoDidIt(item: EmailNotificationItem, read: ReadText): string {
+function whoDidIt(item: EmailNotificationItem, read: ReadText, language: string): string {
   const [first, second] = item.actors.map((actor) => actor.display_name);
   if (first === undefined) return read('notificationEmails.whoSomeone');
   if (second === undefined) return first;
   const others = item.actor_count - 2;
   if (others <= 0) return read('notificationEmails.whoTwo', { first, second });
   if (others === 1) return read('notificationEmails.whoManyOne', { first, second });
-  return read('notificationEmails.whoMany', { first, second, count: others });
+  const isFew = new Intl.PluralRules(language).select(others) === 'few';
+  const key = isFew ? 'notificationEmails.whoManyFew' : 'notificationEmails.whoMany';
+  return read(key, { first, second, count: others });
 }
 
 /**
@@ -279,7 +308,7 @@ function dataRequestValues(item: EmailNotificationItem, language: string) {
  */
 function lineValues(item: EmailNotificationItem, read: ReadText, language: string) {
   return {
-    who: whoDidIt(item, read),
+    who: whoDidIt(item, read, language),
     where: whereOf(item, read),
     // The story's title on its own, for a line about the whole story (story_completed, BOOKS B06).
     story: item.story?.title ?? '',
@@ -287,6 +316,22 @@ function lineValues(item: EmailNotificationItem, read: ReadText, language: strin
     count: item.actor_count,
     ...dataRequestValues(item, language),
   };
+}
+
+/**
+ * Whether the line takes its "Many" form: several messages, or several people named before the verb.
+ *
+ * The verb follows the names whoDidIt() writes, so a line with one name left stays singular even when
+ * more people were counted (S1-E18-20).
+ *
+ * @param item - the notification
+ * @returns true for the "Many" form
+ */
+function takesManyForm(item: EmailNotificationItem): boolean {
+  // A message request has its own line ("sent you a message request"), whatever the count.
+  if (accountKinds.has(item.kind) || item.is_request === true) return false;
+  if (item.kind === 'new_message') return item.actor_count > 1;
+  return item.actors.length > 1;
 }
 
 /**
@@ -303,10 +348,8 @@ export function notificationLine(
   language = 'ro',
 ): string {
   // Several people take the plural verb in Romanian ("au început"), so they have their own line.
-  const isMany = !accountKinds.has(item.kind) && item.actor_count > 1;
-  // A message request has its own line ("sent you a message request"), whatever the count.
   const lineKey = item.is_request === true ? 'newMessageRequest' : lineKeys[item.kind];
-  const plural = isMany && item.is_request !== true ? 'Many' : '';
+  const plural = takesManyForm(item) ? 'Many' : '';
   const line = read(`notificationEmails.${lineKey}${plural}`, lineValues(item, read, language));
   if (item.comment_excerpt === null || item.comment_excerpt === '') return line;
   return `${line}\n“${item.comment_excerpt}”`;
@@ -344,25 +387,91 @@ function footerLinesOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink[] {
 }
 
 /**
- * Whether an email is about a closed account: it holds the reasons for a ban.
+ * The link to a copy of the data, when the email holds one (S1-E13-10).
+ *
+ * @returns the link, or null
+ */
+function accountCopyOf(claimed: ClaimedEmail): AccountCopyLink | null {
+  return claimed.items.find((item) => item.account_copy !== undefined)?.account_copy ?? null;
+}
+
+/**
+ * The planned deletion, when the email is the letter about it (S1-E13-11).
+ *
+ * @returns the deletion, or null
+ */
+function accountDeletionOf(claimed: ClaimedEmail): AccountDeletion | null {
+  return (
+    claimed.items.find((item) => item.account_deletion !== undefined)?.account_deletion ?? null
+  );
+}
+
+/**
+ * The outcome of an appeal, when the email tells it (S1-E10-30).
+ *
+ * @returns the outcome, or null
+ */
+function appealOutcomeOf(claimed: ClaimedEmail): AppealOutcome | null {
+  return claimed.items.find((item) => item.appeal_outcome !== undefined)?.appeal_outcome ?? null;
+}
+
+/**
+ * Whether an email is about a closed account: it holds the reasons, the data copy or both.
  *
  * @returns true for such an email
  */
 function isAboutClosedAccount(claimed: ClaimedEmail): boolean {
-  return claimed.items.some((item) => item.ban_reasons !== undefined);
+  return claimed.items.some(
+    (item) => item.ban_reasons !== undefined || item.account_copy !== undefined,
+  );
 }
 
 /**
- * One notification's paragraphs: its line, or the reasons for a ban.
+ * One notification's paragraphs: its line, or for a closed account the reasons, the data copy or the
+ * planned deletion.
  *
  * @returns one string for each paragraph
  */
 function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: string): string[] {
-  if (item.ban_reasons === undefined) return [notificationLine(item, read, language)];
+  const { ban_reasons: reasons, account_copy: copy, account_deletion: deletion } = item;
+  // The letter before a deletion has its own order: what goes, the copy, what stays (S1-E13-11).
+  if (deletion !== undefined) {
+    return accountDeletionParagraphs(deletion, copy, read, (day) => dateInWords(day, language));
+  }
+  const { appeal_outcome: appeal } = item;
+  if (appeal !== undefined) {
+    const { content_deleted_on: deletedOn } = appeal;
+    return appealOutcomeParagraphs(appeal, read, dateInWords(deletedOn ?? undefined, language));
+  }
+  if (reasons === undefined && copy === undefined) return [notificationLine(item, read, language)];
+  const isDecision = item.kind === 'moderation_decision' || reasons !== undefined;
   return [
-    read('notificationEmails.accountClosedDecision'),
-    ...banReasonsParagraphs(item.ban_reasons, read, language),
+    ...(isDecision ? [read('notificationEmails.accountClosedDecision')] : []),
+    ...(reasons === undefined ? [] : banReasonsParagraphs(reasons, read, language)),
+    ...(copy === undefined ? [] : accountCopyParagraphs(copy, read)),
   ];
+}
+
+/**
+ * The subject of an email about a closed account.
+ *
+ * @returns the subject, or null for every other email
+ */
+function closedAccountSubjectOf(claimed: ClaimedEmail, read: ReadText): string | null {
+  // The letter before a deletion (S1-E13-11) says the day, so it is seen in the inbox.
+  const deletion = accountDeletionOf(claimed);
+  if (deletion !== null) {
+    const date = dateInWords(deletion.delete_on, claimed.language);
+    return read('notificationEmails.subjectAccountDeletion', { date });
+  }
+  // The answer to an appeal (S1-E10-30) names the appeal, never the outcome: an inbox can be read by others.
+  const appeal = appealOutcomeOf(claimed);
+  if (appeal !== null) {
+    return read('notificationEmails.subjectAppealOutcome', { reference: appeal.reference });
+  }
+  // A closed account with a copy of the data (S1-E13-10) says both in the subject.
+  if (accountCopyOf(claimed) !== null) return read('notificationEmails.subjectAccountCopy');
+  return isAboutClosedAccount(claimed) ? read('notificationEmails.subjectAccountClosed') : null;
 }
 
 /**
@@ -372,7 +481,8 @@ function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: str
  * @returns the subject
  */
 function subjectOf(claimed: ClaimedEmail, lines: string[], read: ReadText): string {
-  if (isAboutClosedAccount(claimed)) return read('notificationEmails.subjectAccountClosed');
+  const closedAccountSubject = closedAccountSubjectOf(claimed, read);
+  if (closedAccountSubject !== null) return closedAccountSubject;
   if (claimed.delivery === 'required') {
     const firstKind = claimed.items[0]?.kind ?? 'moderation_decision';
     const subjectKey = requiredSubjectKeys[firstKind] ?? 'subjectDecision';
@@ -420,6 +530,33 @@ function unusedAccountLinkOf(
 }
 
 /**
+ * The link in an email about a closed account (S1-E13-10): the page where the data copy is
+ * downloaded, or without a copy the Terms (the Privacy notice for a deletion), because every other page needs a sign-in.
+ *
+ * @returns the line and its link, or null for every other email
+ */
+function closedAccountLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink | null {
+  const accountCopy = accountCopyOf(claimed);
+  if (accountCopy !== null) {
+    return {
+      path: 'notificationEmails.accountCopyOpen',
+      link: accountCopyAddress(accountCopy, siteUrl),
+    };
+  }
+  // A parent's letter about a deletion has no copy, so it opens the page that explains what is kept.
+  if (accountDeletionOf(claimed) !== null) {
+    return { path: 'notificationEmails.accountDeletionPrivacy', link: `${siteUrl}/legal/privacy` };
+  }
+  // After an appeal: the log-in page when the account is open again, else the Terms (S1-E10-30).
+  const appeal = appealOutcomeOf(claimed);
+  if (appeal !== null && appeal.is_open) {
+    return { path: 'notificationEmails.appealOutcomeSignIn', link: `${siteUrl}/sign-in` };
+  }
+  if (appeal === null && !isAboutClosedAccount(claimed)) return null;
+  return { path: 'notificationEmails.accountClosedTerms', link: `${siteUrl}/legal/terms` };
+}
+
+/**
  * The link back, which the HTML draws as the button: the chat itself for a private message (by
  * the sender's username), the log-in page for "You're in" and the emails to an unused account
  * (the download page once it is closed), otherwise the Notifications page.
@@ -431,10 +568,9 @@ function backLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink {
   if (claimed.items[0]?.kind === 'waitlist_admitted') {
     return { path: 'notificationEmails.waitlistSignIn', link: `${siteUrl}/sign-in` };
   }
-  // A banned person can't sign in, so the link opens the Terms (S1-E13-14).
-  if (isAboutClosedAccount(claimed)) {
-    return { path: 'notificationEmails.accountClosedTerms', link: `${siteUrl}/legal/terms` };
-  }
+  // A closed account (S1-E13-14, S1-E13-10) gets a link that works signed out.
+  const closedAccountLink = closedAccountLinkOf(claimed, siteUrl);
+  if (closedAccountLink !== null) return closedAccountLink;
   // An account nobody uses (INACTIVE-2) gets a link of its own.
   const unusedAccountLink = unusedAccountLinkOf(claimed.items[0]?.kind, siteUrl);
   if (unusedAccountLink !== null) return unusedAccountLink;

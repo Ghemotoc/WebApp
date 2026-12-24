@@ -9,6 +9,8 @@
  *   account closed, and the uploader isn't told before the police;
  * - the report dialog of a profile with an uploaded picture offers "The profile picture", and that
  *   report opens a picture case;
+ * - a file that is not deleted yet stays on Today and the case page until any picture reviewer deletes
+ *   it (S1-E10-28);
  * - the case page passes axe at 390, 768 and 1440 px, in both themes and languages.
  * The database side is covered by database test 593.
  * Test data: a published chapter and an avatar on adult_writer, removed afterwards; the account is
@@ -86,7 +88,7 @@ function cleanUp() {
     delete from public.jobs where payload ->> 'chapter_id' = '${chapterId}';
     delete from public.chapters where id = '${chapterId}';
     delete from public.rate_limit_events where user_id in ('${writerId}', '00000000-0000-4000-8000-000000000003');
-    update public.profiles set locale = 'ro' where handle in ('adult_writer', 'kid_14_ok', 'moderator');`);
+    update public.profiles set locale = 'ro' where handle in ('adult_writer', 'kid_14_ok', 'moderator', 'admin');`);
 }
 
 test.describe('from a report about a picture to the decision (S1-E10-18)', () => {
@@ -216,5 +218,39 @@ test.describe('from a report about a picture to the decision (S1-E10-18)', () =>
         `select count(*) from public.notifications where user_id = '${writerId}' and case_id = '${caseId}'`,
       ),
     ).toBe('0');
+  });
+
+  test('a file that is still there stays on Today until another reviewer deletes it (S1-E10-28)', async ({
+    browser,
+  }) => {
+    // The state after a failed delete: the record is saved and Storage still lists the file.
+    const caseId = chapterCase();
+    runSql(`insert into storage.objects (bucket_id, name, owner_id)
+      select bucket, path, user_id::text from public.picture_checks where chapter_id = '${chapterId}'`);
+    const reference = runSql(`select reference from public.cases where id = '${caseId}'`);
+
+    // The case page of the moderator who saved the record, after a reload.
+    const moderator = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId}`);
+    await expect(moderator.getByText(/sexual image of a minor is not deleted yet/)).toBeVisible();
+    await expect(
+      moderator.getByRole('button', { name: `Try again, case ${reference}` }),
+    ).toBeVisible();
+    await moderator.context().close();
+
+    // Today, for an admin who reviews pictures but may not open safeguarding cases.
+    const admin = await openAs(browser, 'admin', '/staff');
+    await expect(admin.getByText(`Case ${reference}`, { exact: true })).toBeVisible();
+    await expect(admin.getByRole('link', { name: `Case ${reference}` })).toHaveCount(0);
+    await admin.getByRole('button', { name: `Try again, case ${reference}` }).click();
+    await expect(admin.getByText('The file is deleted.')).toBeVisible();
+    await admin.reload();
+    await expect(admin.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(admin.getByText(`Case ${reference}`, { exact: true })).toHaveCount(0);
+    await admin.context().close();
+    expect(
+      runSql(`select profiles.handle from public.audit_log join public.profiles on profiles.id = audit_log.user_id
+        where audit_log.action = 'safeguarding.abuse_file_deleted' and audit_log.target_id in
+          (select id::text from public.abuse_image_evidence where case_id = '${caseId}')`),
+    ).toBe('admin');
   });
 });

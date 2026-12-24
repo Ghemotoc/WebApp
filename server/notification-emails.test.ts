@@ -15,6 +15,7 @@ import {
   type ClaimedEmail,
   type EmailNotificationItem,
 } from './notification-emails';
+import type { LeftOutItem } from './notification-emails/account-copy';
 
 const workerKey = 'test-worker-key';
 const unsubscribeKey = 'a'.repeat(48);
@@ -178,6 +179,31 @@ describe('the notification email worker', () => {
     expect(english?.subject).toBe('Corbu added “Sarea” to a series you follow.');
     const [romanian] = await sendOnce([claimed({ language: 'ro', items: [joined] })]);
     expect(romanian?.subject).toBe('Corbu a adăugat „Sarea” într-o serie pe care o urmărești.');
+  });
+
+  it('in Romanian the verb and the count agree with 1, 2, 5 and 23 people (S1-E18-20)', async () => {
+    const [first, second] = followers.actors;
+    const subjectFor = async (people: number) => {
+      const actors = [first, second].slice(0, people).filter((actor) => actor !== undefined);
+      const [email] = await sendOnce([
+        claimed({ language: 'ro', items: [{ ...followers, actors, actor_count: people }] }),
+      ]);
+      return email?.subject;
+    };
+    expect(await subjectFor(1)).toBe('Ilinca a început să te urmărească.');
+    expect(await subjectFor(2)).toBe('Ilinca și Corbu au început să te urmărească.');
+    expect(await subjectFor(5)).toBe(
+      'Ilinca, Corbu și încă 3 persoane au început să te urmărească.',
+    );
+    expect(await subjectFor(23)).toBe(
+      'Ilinca, Corbu și încă 21 de persoane au început să te urmărească.',
+    );
+  });
+
+  it('a line with one name left keeps the singular verb, whatever the count says (S1-E18-20)', async () => {
+    const oneLeft = { ...followers, actors: followers.actors.slice(0, 1) };
+    const [email] = await sendOnce([claimed({ language: 'ro', items: [oneLeft] })]);
+    expect(email?.subject).toBe('Ilinca a început să te urmărească.');
   });
 
   it('emails a private message by who wrote it and a link to the chat, never the words (IDEAS-2)', async () => {
@@ -535,6 +561,205 @@ describe('the email about a ban (S1-E13-14)', () => {
   });
 });
 
+describe('the email about a closed account, with a copy of the data (S1-E13-10)', () => {
+  const copy = {
+    token: 'copy-token',
+    days: 7,
+    hours: 1,
+    left_out: [
+      {
+        item_type: 'chapter',
+        reason: 'terrorism',
+        reference: 'C-000123',
+        story_title: 'The Harbor',
+        chapter_position: 3,
+      },
+      {
+        item_type: 'comment',
+        reason: 'authority_order',
+        reference: 'C-000124',
+        story_title: null,
+        chapter_position: null,
+      },
+    ],
+  };
+  const nobody = { actors: [], actor_count: 0, story: null, chapter: null, comment_excerpt: null };
+
+  const reasons = {
+    reference: 'S-000012',
+    case_reference: 'C-000123',
+    item_type: 'chapter',
+    item_summary: 'Chapter 3 of The Harbor',
+    facts: 'The chapter calls for an attack.',
+    ground: 'law',
+    ground_key: 'terrorism',
+    automated_detection: false,
+    automated_decision: false,
+    ban_can_end: true,
+    issued_at: '2026-12-23T10:00:00+00:00',
+    appeal_until: '2027-06-23T10:00:00+00:00',
+  } as const;
+
+  it('gives the reasons, how to appeal, how long the link works and what is left out', async () => {
+    const ban = {
+      ...nobody,
+      kind: 'moderation_decision',
+      ban_reasons: reasons,
+      account_copy: copy,
+    } as const;
+    const [email] = await sendOnce([
+      claimed({ delivery: 'required', unsubscribe_key: null, items: [ban] }),
+    ]);
+    expect(email?.subject).toBe('The account is closed. A copy of the data is ready');
+    // The parts of a statement of reasons (DSA art. 17(3)), because the person can't sign in to read
+    // them, then the copy.
+    for (const words of [
+      'Decided 23 December 2026 · C-000123',
+      'About: Chapter 3 of The Harbor',
+      'What we did: The account is closed. The Terms, section 15',
+      'Why: The chapter calls for an attack.',
+      'The law: terrorist content',
+      'How we found it: Someone reported it',
+      'To appeal, reply to this email by 23 June 2027.',
+      'works for 7 days',
+      'works for 60 more minutes',
+      'ask for a new one',
+      'Chapter 3 of “The Harbor”: terrorist content (case C-000123)',
+      'One item: an authority ordered its removal (case C-000124)',
+    ]) {
+      expect(email?.text).toContain(words);
+    }
+    expect(email?.text).toContain('https://site.test/account-copy#copy-token');
+  });
+
+  it('a new link comes in a letter of its own, in the person’s language, with nothing about left-out items when there are none', async () => {
+    const noItems: LeftOutItem[] = [];
+    const letter: EmailNotificationItem = {
+      ...nobody,
+      kind: 'account_copy',
+      account_copy: { ...copy, left_out: noItems },
+    };
+    const [email] = await sendOnce([
+      claimed({ language: 'ro', delivery: 'required', unsubscribe_key: null, items: [letter] }),
+    ]);
+    expect(email?.subject).toBe('Contul e închis. O copie a datelor e gata');
+    expect(email?.text).toContain('https://site.test/account-copy#copy-token');
+    expect(email?.text).not.toContain('Lipsește din copie');
+  });
+});
+
+describe('the letter before the data of a banned account is deleted (S1-E13-11)', () => {
+  const nobody = { actors: [], actor_count: 0, story: null, chapter: null, comment_excerpt: null };
+  const deletion = {
+    delete_on: '2027-01-06',
+    reference: 'D-000042',
+    keep_years: 3,
+    waits: false,
+    keeps_evidence: false,
+    username: null,
+  };
+  const noItems: LeftOutItem[] = [];
+  const copy = { token: 'copy-token', days: 7, hours: 1, left_out: noItems };
+
+  /** Writes the letter and returns it. */
+  async function letter(
+    changes: Partial<EmailNotificationItem['account_deletion']>,
+    language: 'ro' | 'en',
+    hasCopy = true,
+  ) {
+    const item: EmailNotificationItem = {
+      ...nobody,
+      kind: 'account_deletion',
+      account_deletion: { ...deletion, ...changes },
+      ...(hasCopy ? { account_copy: copy } : {}),
+    };
+    const [email] = await sendOnce([
+      claimed({ language, delivery: 'required', unsubscribe_key: null, items: [item] }),
+    ]);
+    return email;
+  }
+
+  it('says what goes and when, what stays and why, and how to stop it, object or complain', async () => {
+    const email = await letter({}, 'en');
+    expect(email?.subject).toBe('The data in the account will be deleted on 6 January 2027');
+    for (const words of [
+      '(D-000042)',
+      'On 6 January 2027 we delete the stories, chapters, comments, forum posts, messages, pictures and profile',
+      'even if an appeal is won',
+      'https://site.test/account-copy#copy-token',
+      'for 3 years after the ban',
+      'Section 5 of the Privacy notice',
+      'stop the deletion',
+      'object to what we keep',
+      'right away',
+      'data protection authority',
+    ]) {
+      expect(email?.text).toContain(words);
+    }
+    // Nothing is open and there is no evidence, so neither is mentioned.
+    expect(email?.text).not.toContain('open case');
+    expect(email?.text).not.toContain('police');
+  });
+
+  it('says what waits for an open appeal and that the evidence stays, and never names the police', async () => {
+    const email = await letter({ waits: true, keeps_evidence: true, keep_years: 5 }, 'en');
+    expect(email?.text).toContain('kept until it ends');
+    expect(email?.text).toContain('evidence in this case');
+    expect(email?.text).not.toContain('police');
+    expect(email?.text).toContain('for 5 years');
+  });
+
+  it('is in Romanian for a Romanian account, and names no request when there was none', async () => {
+    const email = await letter({ reference: null }, 'ro');
+    expect(email?.subject).toBe('Datele din cont se șterg pe 6 ianuarie 2027');
+    expect(email?.text).toContain('Pe 6 ianuarie 2027 ștergem');
+    expect(email?.text).not.toContain('Am primit cererea');
+  });
+
+  it('says that the twelve months are over when nobody asked, and how to object', async () => {
+    const email = await letter({ reference: null, kept_months: 12 }, 'en');
+    expect(email?.text).toContain('keeps its content for 12 months. That time ends on 6 January');
+    expect(email?.text).toContain('object to the deletion');
+    expect(email?.text).toContain('https://site.test/account-copy#copy-token');
+    expect(email?.text).not.toContain('stop the deletion');
+    const romanian = await letter({ reference: null, kept_months: 12 }, 'ro');
+    expect(romanian?.text).toContain('se păstrează 12 luni');
+  });
+
+  it('says 30 days and what waits for an account closed because of age (S1-E2-32)', async () => {
+    const changes = { reference: null, kept_days: 30, waits: true, waits_fully: true };
+    const email = await letter(changes, 'en');
+    expect(email?.text).toContain('Its content is kept for 30 days. That time ends on 6 January');
+    expect(email?.text).toContain('Nothing is deleted until it is decided');
+    expect(email?.text).not.toContain('The rest is deleted on time');
+    expect(email?.text).toContain('for 3 years after the ban');
+    expect(email?.text).toContain('object to the deletion');
+    expect((await letter(changes, 'ro'))?.text).toContain('se păstrează 30 de zile');
+  });
+
+  it('names no years for a ban that ends with the content (S1-E2-32)', async () => {
+    const sameDay = await letter({ kept_months: 12, ban_ends_on: '2027-01-05' }, 'en');
+    expect(sameDay?.text).toContain('are deleted on the same day');
+    expect(sameDay?.text).not.toContain('3 years');
+    const later = await letter({ ban_ends_on: '2027-12-01' }, 'en');
+    expect(later?.text).toContain('We keep them until 1 December 2027');
+  });
+
+  it('goes to a parent with the username and without the copy or how to hurry it', async () => {
+    const email = await letter({ username: 'inkwolf', keep_years: null }, 'en', false);
+    expect(email?.text).toContain('The account “inkwolf”');
+    expect(email?.text).toContain('https://site.test/legal/privacy');
+    expect(email?.text).not.toContain('account-copy');
+    expect(email?.text).not.toContain('right away');
+    // No number of years: five would tell the parent about a child image case.
+    expect(email?.text).toContain('Section 5 of the Privacy notice says for how long');
+    expect(email?.text).not.toMatch(/\d+ years/);
+    // Nor a date: the paragraph is the same for every ban (S1-E13-11; Laura, LEGAL).
+    const forAge = { username: 'inkwolf', keep_years: null, ban_ends_on: '2027-12-01' };
+    expect((await letter(forAge, 'en', false))?.text).toBe(email?.text);
+  });
+});
+
 describe('the one-click unsubscribe', () => {
   /** A fake database that knows one key. */
   function fakeKeys() {
@@ -569,5 +794,72 @@ describe('the one-click unsubscribe', () => {
     );
     expect(unknown.status).toBe(404);
     expect(opened.status).toBe(405);
+  });
+});
+
+describe('the outcome of an appeal, to a person who can’t sign in (S1-E10-30)', () => {
+  const nobody = { actors: [], actor_count: 0, story: null, chapter: null, comment_excerpt: null };
+  const upheld = {
+    reference: 'A-000123',
+    outcome: 'upheld',
+    message: 'The link was in 40 comments.',
+    by_another_moderator: true,
+    is_open: false,
+    content_deleted_on: null,
+  } as const;
+
+  /** Writes the email and returns it. */
+  async function answer(
+    changes: Partial<NonNullable<EmailNotificationItem['appeal_outcome']>>,
+    language: 'ro' | 'en' = 'en',
+  ) {
+    const item: EmailNotificationItem = {
+      ...nobody,
+      kind: 'appeal_outcome',
+      appeal_outcome: { ...upheld, ...changes },
+    };
+    const [email] = await sendOnce([
+      claimed({ language, delivery: 'required', unsubscribe_key: null, items: [item] }),
+    ]);
+    return email;
+  }
+
+  it('says that the decision stands, why, who looked at it and where else to complain', async () => {
+    const email = await answer({});
+    expect(email?.subject).toBe('The answer to appeal A-000123');
+    for (const words of [
+      'after appeal A-000123. The decision stands.',
+      'A moderator who didn’t make the first decision',
+      'Why: The link was in 40 comments.',
+      'out-of-court dispute body or to a court',
+      'https://site.test/legal/terms',
+    ]) {
+      expect(email?.text).toContain(words);
+    }
+  });
+
+  it('says that the account is open again, with the log-in page', async () => {
+    const email = await answer({ outcome: 'overturned', is_open: true });
+    expect(email?.text).toContain('We changed the decision.');
+    expect(email?.text).toContain('The account is open again.');
+    expect(email?.text).toContain('Log in: https://site.test/sign-in');
+    expect(email?.text).not.toContain('brought back');
+    expect(email?.text).not.toContain('out-of-court');
+  });
+
+  it('says so when the content was deleted before the appeal was won', async () => {
+    const email = await answer({
+      outcome: 'overturned',
+      is_open: true,
+      content_deleted_on: '2027-01-06',
+    });
+    expect(email?.text).toContain('deleted on 6 January 2027 and can’t be brought back');
+  });
+
+  it('never claims another moderator when nobody else could decide, and is in Romanian for a Romanian account', async () => {
+    const email = await answer({ by_another_moderator: false }, 'ro');
+    expect(email?.subject).toBe('Răspunsul la contestația A-000123');
+    expect(email?.text).toContain('Decizia rămâne.');
+    expect(email?.text).not.toContain('prima decizie');
   });
 });

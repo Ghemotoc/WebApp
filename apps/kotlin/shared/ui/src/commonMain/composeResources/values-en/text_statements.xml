@@ -44,6 +44,7 @@
     <string name="statements__decisions__did__suspend">Read-only until %1$s: reading works, but no posts, comments or messages until then.</string>
     <string name="statements__decisions__did__suspendNoDate">The account is read-only for now. Reading still works.</string>
     <string name="statements__decisions__did__ban">The account is closed for good; its email can’t join again.</string>
+    <string name="statements__decisions__did__banCanEnd">The account is closed. The Terms, section 15, say how long the ban lasts.</string>
     <string name="statements__decisions__did__public_note">We added a note to the story saying it copies a published work.</string>
     <!-- %1 = date -->
     <string name="statements__decisions__did__reporting_pause">No reports until %1$s. Everything else works.</string>
@@ -78,10 +79,13 @@
     <string name="statements__decisions__rules__community_rules">the community guidelines</string>
     <string name="statements__decisions__rules__rating_rules">story ratings</string>
     <string name="statements__decisions__rules__contest_rules">the contest’s rules</string>
+    <string name="statements__decisions__rules__age_rules">age and a parent’s consent</string>
     <string name="statements__decisions__howFound">How we found it</string>
     <string name="statements__decisions__foundByPerson">Someone reported it or our team saw it. A moderator read it and decided; no automated tools made this decision.</string>
     <string name="statements__decisions__foundAutomatically">Our automatic picture check flagged it. A moderator looked and decided; no automated tools made this decision.</string>
     <string name="statements__decisions__decidedAutomatically">The site found and decided this automatically. A person reads every appeal.</string>
+    <!-- %1 = rule -->
+    <string name="statements__decisions__ruleAge">The Terms, section 2: %1$s</string>
     <string name="statements__reports__heading">Reports you sent</string>
     <string name="statements__reports__empty">You haven’t sent any reports.</string>
     <string name="statements__reports__status__waiting">Waiting for a moderator</string>

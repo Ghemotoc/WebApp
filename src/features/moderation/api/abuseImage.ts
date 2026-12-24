@@ -3,7 +3,8 @@
  * 23 Dec 2026).
  *
  * Who calls it: hooks/useAbuseImageStep.ts (the case page) and api/picturesToCheck.ts (Pictures to
- * check), and hooks/useAbuseImageFileRetry.ts for "Try again" (S1-E10-27). What it calls next: POST /api/abuse-image (server/abuse-image.ts), which hides the
+ * check); hooks/useAbuseImageFileRetry.ts and hooks/useUndeletedAbuseFiles.ts for "Try again"
+ * (S1-E10-27, S1-E10-28). What it calls next: /api/abuse-image (server/abuse-image.ts), which hides the
  * picture, saves its record and deletes the file, in that order. It is one press on the server
  * because the record needs the file's fingerprint, which a browser could make up.
  */
@@ -17,7 +18,7 @@ import {
 } from '@/schemas/abuseImage';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import { ModerationError, type ModerationFailure } from './moderationQueue';
+import { failureFromCode, ModerationError, type ModerationFailure } from './moderationQueue';
 
 /** What each answer of the server means on the page. */
 const failureOnPage: Record<AbuseImageFailure, ModerationFailure> = {
@@ -92,5 +93,53 @@ export async function deleteAbuseImageFile(
   file: AbuseImageFile,
 ): Promise<void> {
   const { isOk, body } = await callServer(client, 'DELETE', file);
+  if (!isOk) throw errorFor(body);
+}
+
+/** A record whose file is still in Storage. Never where the file is, nor whose (S1-E10-28). */
+export interface UndeletedAbuseFile {
+  evidenceId: string;
+  caseId: string;
+  caseReference: string;
+  /** False for a picture reviewer without the safeguarding permission: no link to the case. */
+  mayOpenCase: boolean;
+}
+
+/**
+ * Lists the suspected abuse images whose file is not deleted yet.
+ *
+ * @param client - the shared Supabase client
+ * @param caseId - one case, or null for every one (Today)
+ * @returns the records, oldest first
+ * Errors: throws ModerationError('not_allowed') without the picture review permission.
+ */
+export async function fetchUndeletedAbuseFiles(
+  client: AppSupabaseClient,
+  caseId: string | null,
+): Promise<UndeletedAbuseFile[]> {
+  const { data, error } = await client.rpc('admin_undeleted_abuse_images', {
+    only_case_id: caseId ?? undefined,
+  });
+  if (error !== null) throw new ModerationError(failureFromCode(error.code));
+  return data.map((row) => ({
+    evidenceId: row.evidence_id,
+    caseId: row.case_id,
+    caseReference: row.case_reference,
+    mayOpenCase: row.may_open_case,
+  }));
+}
+
+/**
+ * "Try again" on Today and the case page: any picture reviewer may delete the file (S1-E10-28).
+ *
+ * @param client - the shared Supabase client (for the reviewer's own sign-in token)
+ * @param evidenceId - the record
+ * Errors: throws ModerationError: 'file_not_deleted' when the file is still there.
+ */
+export async function deleteWaitingAbuseFile(
+  client: AppSupabaseClient,
+  evidenceId: string,
+): Promise<void> {
+  const { isOk, body } = await callServer(client, 'DELETE', { evidenceId });
   if (!isOk) throw errorFor(body);
 }

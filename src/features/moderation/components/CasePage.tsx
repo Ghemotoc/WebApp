@@ -17,7 +17,8 @@
  * statement closed until opened, remembered per moderator) and the "What you can do" box on the
  * right with Claim and Move to safeguarding.
  * On an open picture case the Decide section also offers "Sexual image of a minor"
- * (OpenPictureDecision, S1-E10-18).
+ * (OpenPictureDecision, S1-E10-18). While a suspected abuse image's file is not deleted yet,
+ * UndeletedAbuseFiles says so at the top (S1-E10-28).
  * Who shows it: the router, inside StaffLayout. The database refuses anyone outside moderation
  * staff, and hides a safeguarding case from staff without the permission (Q6): to them the page
  * says there is no case here.
@@ -57,6 +58,7 @@ import { OpenPictureDecision } from './OpenPictureDecision';
 import { RemovalOrderPanel } from './RemovalOrderPanel';
 import { SafeguardingPanel } from './SafeguardingPanel';
 import { TierPill } from './TierPill';
+import { UndeletedAbuseFiles } from './UndeletedAbuseFiles';
 import { dateLocaleFor } from '../../../lib/romania-time';
 
 /**
@@ -347,6 +349,10 @@ export function CasePage() {
         </Link>
       )}
       <AbuseImageDoneNotice outcome={abuseStep.outcome} />
+      {/* Right after the step its own notice offers "Try again", so the page asks only once. */}
+      {(abuseStep.outcome?.undeletedFile ?? null) === null && (
+        <UndeletedAbuseFiles caseId={caseId} />
+      )}
       <CaseBody caseState={caseState} sanctions={sanctions} abuseStep={abuseStep} />
     </PageContainer>
   );

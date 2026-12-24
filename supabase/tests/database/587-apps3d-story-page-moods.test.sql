@@ -1,5 +1,5 @@
 -- Database tests for the moods on the story page's answer (APPS-3d; MOODS-1).
--- What it proves: a visitor gets a story's moods with both names in the list's order; a story
+-- What it proves: a visitor gets a story's moods with their names in the list's order (names by language since S1-E18-16); a story
 -- without moods answers an empty list; a page a visitor may not open still answers nothing.
 begin;
 
@@ -21,7 +21,8 @@ set local role anon;
 set local request.jwt.claims to '{"role": "anon"}';
 select is(
   public.get_story_page((select slug from seen_story)) -> 'moods',
-  (select jsonb_agg(jsonb_build_object('slug', slug, 'name_en', name_en, 'name_ro', name_ro) order by position)
+  (select jsonb_agg(jsonb_build_object('slug', slug, 'name_en', name_en, 'name_ro', name_ro,
+     'names', jsonb_build_object('en', name_en, 'ro', name_ro)) order by position)
    from public.moods where slug in ('sad', 'hopeful')),
   'a visitor sees both moods with their names, in the list''s order');
 

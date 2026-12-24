@@ -15,7 +15,7 @@
 import type { Enums } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import { failureFromCode, ModerationError } from './moderationQueue';
+import { failureFromCode, ModerationError, refusalFrom } from './moderationQueue';
 
 /** An appeal's state. */
 export type AppealStatus = Enums<'appeal_status'>;
@@ -45,6 +45,11 @@ export interface StaffAppeal {
   needsOwnerReview: boolean;
   /** True only for an owner, on an appeal that needs the review. */
   mayMarkReviewed: boolean;
+  /** The day it arrived by email, yyyy-mm-dd; null when the person sent it on the site (S1-E10-30). */
+  receivedOn: string | null;
+  recordedByHandle: string | null;
+  /** How the answer reaches a person who can't sign in; null when they read it on the site. */
+  answerBy: 'email' | 'hand' | null;
 }
 
 /** A decision on an appeal. */
@@ -54,6 +59,15 @@ export interface AppealDecision {
   note: string;
   /** What the person reads: the reasons (art. 20(5)). */
   messageToPerson: string;
+}
+
+/**
+ * How the answer goes, from the database's word.
+ *
+ * @returns 'email', 'hand', or null
+ */
+function answerRouteFrom(word: string | null): StaffAppeal['answerBy'] {
+  return word === 'email' || word === 'hand' ? word : null;
 }
 
 /**
@@ -92,6 +106,9 @@ export async function listAppeals(
     decidedByOriginalDecider: row.decided_by_original_decider,
     needsOwnerReview: row.needs_owner_review,
     mayMarkReviewed: row.may_mark_reviewed,
+    receivedOn: row.received_on,
+    recordedByHandle: row.recorded_by_handle,
+    answerBy: answerRouteFrom(row.answer_by),
   }));
 }
 
@@ -119,7 +136,7 @@ export async function decideAppeal(
   });
   if (error === null) return;
   const isStillUnder18 = error.code === '23514' && error.hint === 'still_under_18';
-  throw new ModerationError(isStillUnder18 ? 'still_under_18' : failureFromCode(error.code));
+  throw isStillUnder18 ? new ModerationError('still_under_18') : refusalFrom(error);
 }
 
 /**

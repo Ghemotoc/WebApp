@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.2, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.3, 23 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -55,6 +55,7 @@ What you give us:
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
 - What you do: likes, follows, your library and where you are in a story, and private downvotes (only our staff can see these). Reads are counted per day as totals, not as a list of who read what. There is one exception. In a class that uses points, we note which classmates’ chapters you opened, because you can give points only to a chapter you opened. Your teacher and classmates can’t see that note.
+- Your writing days: how many words you add to your chapters each day. We keep only the number, never the words themselves. No other member can see it.
 - When you contact us: support messages, reports you make, appeals and data requests.
 - Before you join, if you ask us to tell you when we open in your country: your email address, your country and the page’s language. We read the country from your connection.
 - Teacher badge, if you ask for one: your school email address or the proof you send. We delete the proof once we’ve checked it.
@@ -192,9 +193,12 @@ Counting what works. We count these things as totals, without cookies and withou
 - published works, chapters and comments;
 - reads and finished chapters;
 - sign-ups, active members and returning readers;
+- writers who add words to their chapters, and how many words they add together;
 - minutes spent in the app and reading.
 
-For this we keep one date per member: the last day you used the app. Each new day replaces the old one, so we never have a list of days or pages. We delete the date 35 days after your last visit.
+To count active members, we keep one date per member: the last day you used the app. Each new day replaces the old one, so this date never becomes a list of days or pages. We delete the date 35 days after your last visit.
+
+To count writers and words, we use the writing days of every member. We keep only the totals, and the totals never show who wrote. We may show the totals of a month on our pages, but only when at least five members wrote that month.
 
 We also count how many members each country has. We may show that total on our pages, only for countries with five members or more. The total includes members of every age and never shows anyone’s name or age.
 
@@ -220,6 +224,8 @@ We delete the archive after 5 years. We delete it earlier if the stories are bro
 Suggestions from reading. When you finish a story, it can count toward “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. Discover also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
 
 Your time zone and your reading days. We use your time zone for quiet hours, reminders, the times in your emails and your reading chart. We use it for nothing else. If we don’t know it, we use the main time zone of your country. If you ask us to count your reading days, with or without a streak, we also keep the minutes you read each day, your daily goal and the time of your reminder. No other member can see them. Legal basis: the contract with you. For the quiet hours that protect members under 18, it is our legitimate interest in letting them rest at night.
+
+Your writing days. We show you the days on which you wrote, and how far you are in your writing month. Legal basis: the contract with you.
 
 Writing right now. Your avatar can appear in the “writing right now” row on the home page if:
 
@@ -391,6 +397,7 @@ Optional extras
 - Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided. If a parent or guardian helped, we delete their email address and the link within 30 days after the link is used or runs out.
 - Your time zone: only the latest one, until your account is deleted.
 - Your reading days: the minutes of each day are deleted after 14 days. If you turn the count off, we delete the minutes, the goal and the reminder time right away.
+- Your writing days: 400 days. If your account is deleted before that, we delete them with it.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
 - Remind me next term: the school email address is deleted once the reminder is sent. If you don’t confirm the address, we delete it after 30 days.
 - Quotes on our pages: removed within a minute of withdrawing. We keep your yes or no while your account exists.
@@ -483,6 +490,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Time zone and reading streak (Laura with Vera, PRIVACY, 23 December 2026; S1-E7-04 and IDEAS-1b): the streak already kept the time zone, a daily goal, a reminder time and the minutes of 14 days without a line here (GDPR art. 13(1)(c) and 13(2)(a)). The zone for quiet hours and emails is new and is named before it starts. Bases: GDPR art. 6(1)(b) and 6(1)(f). Reading it from the device: ePrivacy Directive art. 5(3), a lawyer question.
+- Version 1.3 (the LEGAL thread with the PRIVACY thread, 23 December 2026; S1-E15-09): the words a writer adds each day (table writing_days, 400 days) had no line here (GDPR art. 13(1)(c) and 13(2)(a)). Section 3 said “we never have a list of days”, which is true for the last day of use only. The landing pages already count words and writers of the month from these rows, under five writers never. New: a nightly total of constant writers for the owner and admins. Bases: GDPR art. 6(1)(b) for showing the days to the writer, art. 6(1)(f) for the totals. No new data is collected, so nobody accepts anything again. This version goes first. The banned accounts version is now 1.4 and the version with proof of age instead of the selfie is now 1.5.
 - Version 1.2 (approved by Robert on 23 December 2026 at 06:41 UTC): when staff confirm a suspected sexual image of a child, the IP addresses held for that one account (scrambled sign-up address, full session address) are kept 12 months for the police. A new use of data, so it goes live before or together with the feature. Basis: legitimate interest (GDPR art. 6(1)(f)) in helping the police find the person. Lawyer questions: GDPR art. 10 and the 12 months. The evidence record itself stays 5 years, without the address. The list “Counting what works” also names published works, chapters and comments (Robert, 06:42 UTC): totals only, no new data about anyone. Corrected in the same version (LEGAL, on PRIVACY's and SAFETY's check): uploads save no scrambled IP address while the picture check is off, so the notice names only account creation.
 - Version 1.1 (22 December 2026, approved by Robert at 23:44 UTC): lines corrected to match what the site does, found by the PRIVACY thread and checked in the code (GDPR art. 5(1)(a), 13(1)(e), 13(2)(a)). No new use of data. Named now: the full IP address in Supabase's sessions, a parent's or guardian's ID and email address for proof of age, the kept year and month of birth, the class note of opened chapters, staff access to the user ID, which staff looks are logged, accounts closed by a ban, the kept proof of acceptance, Google Workspace as processor for email, and the missing items on the device. Reported messages stay 3 years after the decision (Robert, 23:44 UTC); the code kept 180 days, so its setting reported_messages_keep_days changes to 1095 in the same release. Lawyer questions: refusing deletion while a ban stands (GDPR art. 17(3)(e)), how long proof of acceptance is kept, and whether joinPrompt.visit is strictly necessary (ePrivacy art. 5(3)).
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). Facts corrected: earlier versions are available on request, they are not on the page; the “under 13” line now follows the country’s joining age.

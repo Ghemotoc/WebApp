@@ -83,6 +83,8 @@ test.describe('Downloads and privacy (IDEAS-2a)', () => {
     expect(Object.keys(zip.files)[0]).toBe('CITEȘTE ÎNTÂI.txt');
     const guide = (await zip.file('CITEȘTE ÎNTÂI.txt')?.async('string')) ?? '';
     expect(guide).toContain('Datele, pe înțeles');
+    // What no copy holds, with the contact address filled in (S1-E10-32).
+    expect(guide).toMatch(/Nu sunt în acest fișier: .+ scrie la \S+@\S+\./);
     expect(guide).toContain('data.json:');
     expect(guide).toContain('- stories: Povești și setările lor.');
     expect(guide).toContain('- support_tickets:');

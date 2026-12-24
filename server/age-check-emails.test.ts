@@ -1,5 +1,5 @@
 /**
- * Unit tests for the two emails about a missing age check (story S1-E2-31).
+ * Unit tests for the emails about a missing age check, proof or parent's yes (S1-E2-31, S1-E2-32).
  * They cover the worker key, what each email says in both languages, the page its button opens, and
  * marking only what left. The database is faked with a stubbed fetch; nothing leaves the machine.
  */
@@ -101,6 +101,27 @@ describe('ageCheckEmail', () => {
     expect(email.text).toContain('Do the check by 6 January 2027');
   });
 
+  it('says that the account closes, never that it is deleted, where nothing is deleted (S1-E2-32)', async () => {
+    const claimed = claimedEmail({ kind: 'closing_seven_days_left', country_code: 'SE' });
+
+    const email = await ageCheckEmail(workerOptions().options, claimed, siteUrl);
+
+    expect(email.subject).toBe('Send proof of age by 6 January 2027 to keep your account open');
+    expect(email.text).toContain('we close the account after 6 January 2027');
+    expect(email.text).not.toContain('we delete');
+    expect(email.text).toContain('https://site.test/age-check/proof');
+  });
+
+  it('warns a writer whose parent has not answered (S1-E2-32)', async () => {
+    const claimed = claimedEmail({ kind: 'parent_seven_days_left', country_code: 'RO' });
+
+    const email = await ageCheckEmail(workerOptions().options, claimed, siteUrl);
+
+    expect(email.subject).toContain('A parent or guardian must agree by 6 January 2027');
+    expect(email.text).toContain('we delete the account and its stories after 6 January 2027');
+    expect(email.text).toContain('https://site.test/parent-consent');
+  });
+
   it('writes to a Romanian member in Romanian', async () => {
     const claimed = claimedEmail({ language: 'ro', kind: 'new_country' });
 
@@ -112,7 +133,12 @@ describe('ageCheckEmail', () => {
 
   it('leaves no placeholder unfilled in any version', async () => {
     for (const language of ['ro', 'en'] as const) {
-      for (const kind of ['new_country', 'seven_days_left'] as const) {
+      for (const kind of [
+        'new_country',
+        'seven_days_left',
+        'closing_seven_days_left',
+        'parent_seven_days_left',
+      ] as const) {
         const claimed = claimedEmail({ language, kind });
         const email = await ageCheckEmail(workerOptions().options, claimed, siteUrl);
         expect(`${email.subject} ${email.text}`).not.toContain('{{');

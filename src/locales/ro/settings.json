@@ -25,7 +25,10 @@
     "legal_check_not_done": "Verificarea juridică a acestei piețe nu e gata.",
     "owner_only": "Doar proprietarul deschide o piață.",
     "no_open_language": "Încă nu e deschisă nicio limbă a acestei piețe.",
-    "reason_needed": "Spune de ce se schimbă regula."
+    "reason_needed": "Spune de ce se schimbă regula.",
+    "names_missing_one": "{{count}} etichetă, gen sau stare nu are nume în această limbă. Scrie-l întâi în Echipă › Etichete › Limbi.",
+    "names_missing_few": "{{count}} etichete, genuri și stări nu au nume în această limbă. Scrie-le întâi în Echipă › Etichete › Limbi.",
+    "names_missing_other": "{{count}} de etichete, genuri și stări nu au nume în această limbă. Scrie-le întâi în Echipă › Etichete › Limbi."
   },
   "sections": {
     "flags": "Comutatoare",
@@ -240,7 +243,7 @@
   "markets": {
     "intro": "România se deschide prima; celelalte țări urmează una câte una, fiecare după verificarea juridică. O limbă se deschide doar când sunt de serviciu moderatori care o citesc.",
     "languagesHeading": "Limbi",
-    "languagesNote": "Scriitorii aleg limba poveștii dintre cele deschise; celelalte apar ca „vine când avem moderatori care o citesc”. Interfața rămâne în engleză și română.",
+    "languagesNote": "Scriitorii aleg limba poveștii dintre cele deschise; celelalte apar ca „vine când avem moderatori care o citesc”. Engleza și româna rămân mereu deschise.",
     "marketsHeading": "Piețe",
     "marketsNote": "O piață se deschide doar după verificarea juridică, cu cel puțin o limbă deschisă. Doar proprietarul deschide piețe. Piața vine din țara conexiunii, păstrată doar ca cod de țară, niciodată adresa IP.",
     "statusLabel": "Starea pentru {{name}}",

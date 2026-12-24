@@ -54,6 +54,19 @@ export function whoDidIt(t: TFunction, notification: AppNotification): string {
 }
 
 /**
+ * How many people the sentence names, so its verb agrees with them (S1-E18-20): "inkwolf a publicat",
+ * "inkwolf și corbu au publicat". It follows the names whoDidIt() writes, so a row with one name left
+ * keeps the singular even when more people were counted.
+ *
+ * @param notification - the row
+ * @returns the count for the text's plural form, at least 1
+ */
+export function peopleNamed(notification: AppNotification): number {
+  if (notification.actors.length < 2) return 1;
+  return Math.max(2, notification.actorCount);
+}
+
+/**
  * Where the chapter lives, for a link.
  *
  * @param notification - the row
@@ -484,7 +497,10 @@ function spaceJoinRequestText(t: TFunction, notification: AppNotification): Noti
   return {
     who: whoDidIt(t, notification),
     // The count picks "a cerut" or "au cerut" in Romanian.
-    what: t('what.spaceJoinRequest', { space: space?.name ?? '', count: notification.actorCount }),
+    what: t('what.spaceJoinRequest', {
+      space: space?.name ?? '',
+      count: peopleNamed(notification),
+    }),
     quote: null,
     grouped: null,
     actionLabel: space === null ? null : t('actions.seeRequests'),
@@ -770,34 +786,35 @@ export function notificationText(
     quote: notification.commentExcerpt,
     grouped: null,
   };
-  const where = chapterOfStory(t, notification);
+  // The place, and how many people did it, which picks the verb's form.
+  const where = { where: chapterOfStory(t, notification), count: peopleNamed(notification) };
   // Step 3: the kind decides the words and the one action.
   switch (notification.kind) {
     case 'new_chapter':
       return {
         ...base,
-        what: t('what.newChapter', { where }),
+        what: t('what.newChapter', where),
         actionLabel: t('actions.readNow'),
         href: chapterAddress(notification),
       };
     case 'comment_on_chapter':
       return {
         ...base,
-        what: t('what.commentOnChapter', { where }),
+        what: t('what.commentOnChapter', where),
         actionLabel: t('actions.openChapter'),
         href: commentAddress(notification),
       };
     case 'comment_reply':
       return {
         ...base,
-        what: t('what.commentReply', { where }),
+        what: t('what.commentReply', where),
         actionLabel: t('actions.reply'),
         href: commentAddress(notification),
       };
     case 'comment_reactions':
       return {
         ...base,
-        what: t('what.commentReactions', { where }),
+        what: t('what.commentReactions', where),
         grouped:
           notification.actorCount > 1
             ? t('grouped.reactions', { count: notification.actorCount })
@@ -834,9 +851,7 @@ function finishedText(
     // The writer's own "finished" names only the story; a reader's thanks says thank you too.
     what: t(
       notification.kind === 'story_completed' ? 'what.storyCompleted' : 'what.storyFinished',
-      {
-        story: story?.title ?? '',
-      },
+      { story: story?.title ?? '', count: peopleNamed(notification) },
     ),
     actionLabel: story === null ? null : t('actions.openStory'),
     href: story === null ? null : `/s/${story.slug}`,
@@ -858,7 +873,7 @@ function seriesBookText(
   const story = notification.story;
   return {
     ...base,
-    what: t('what.seriesNewBook', { story: story?.title ?? '' }),
+    what: t('what.seriesNewBook', { story: story?.title ?? '', count: peopleNamed(notification) }),
     actionLabel: story === null ? null : t('actions.openStory'),
     href: story === null ? null : `/s/${story.slug}`,
   };
@@ -880,14 +895,14 @@ function followerText(
   if (notification.actorCount > 1 && ownHandle !== null) {
     return {
       ...base,
-      what: t('what.newFollower'),
+      what: t('what.newFollower', { count: peopleNamed(notification) }),
       actionLabel: t('actions.seeWho'),
       href: `/u/${ownHandle}`,
     };
   }
   return {
     ...base,
-    what: t('what.newFollower'),
+    what: t('what.newFollower', { count: peopleNamed(notification) }),
     actionLabel: firstHandle === null ? null : t('actions.seeProfile'),
     href: firstHandle === null ? null : `/u/${firstHandle}`,
   };

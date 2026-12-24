@@ -126,6 +126,7 @@ data class StoryMoodAnswer(
     val slug: String,
     @SerialName("name_en") val nameEn: String,
     @SerialName("name_ro") val nameRo: String,
+    val names: Map<String, String>? = null,
 )
 
 /**

@@ -4,13 +4,14 @@
  *
  * Who calls them: the editor's card (ChapterEmbedNodeView), the writer's preview
  * (ChapterPreviewDialog) and the dialog (EmbedInsertDialog).
- * What they call: ../api/embeds.ts fetchMyEmbeds() and addChapterEmbed().
+ * What they call: ../api/embeds.ts fetchMyEmbeds() and ../api/addEmbed.ts addChapterEmbed().
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
 
-import { addChapterEmbed, fetchMyEmbeds, type EmbedAddition, type EmbedView } from '../api/embeds';
+import { addChapterEmbed, type EmbedAddition } from '../api/addEmbed';
+import { fetchMyEmbeds, type EmbedView } from '../api/embeds';
 
 /**
  * The caller's own cards among the IDs.

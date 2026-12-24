@@ -17,7 +17,7 @@ import {
   type AppealDecision,
   type AppealStatus,
 } from '../api/appeals';
-
+import { refusedCaseOf } from '../api/moderationQueue';
 import { moderationFailureOf } from './useModerationQueue';
 
 /**
@@ -52,6 +52,7 @@ export function useAppeals() {
       decide.mutateAsync({ appealId, decision }),
     isDeciding: decide.isPending,
     decideFailure: moderationFailureOf(decide.isError, decide.error),
+    decideRefusedCaseId: refusedCaseOf(decide.error),
     markReviewed: (appealId: string) => review.mutate(appealId),
     isMarking: review.isPending,
     markFailure: moderationFailureOf(review.isError, review.error),

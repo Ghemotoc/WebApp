@@ -275,8 +275,8 @@ select pg_temp.sign_in('10');
 select public.admin_log_referral(pg_temp.id_of('c2'), 'A children''s helpline');
 select public.admin_hide_abuse_image(pg_temp.id_of('c2'));
 select is(public.admin_reject_abuse_image(pg_temp.id_of('c2'), 'A drawing.', 'We removed a picture.', 'We closed the account.', 'Clear.',
-    pg_temp.payload(pg_temp.id_of('p2')), pg_temp.signed(pg_temp.payload(pg_temp.id_of('p2')))) ->> 'accountClosed', 'false',
-  'an account already closed isn''t closed twice');
+    pg_temp.payload(pg_temp.id_of('p2')), pg_temp.signed(pg_temp.payload(pg_temp.id_of('p2')))) ->> 'accountClosed', 'true',
+  'an account closed before is answered as closed (S1-E10-28)');
 select is((public.admin_abuse_image_evidence(pg_temp.id_of('c2')) #>> '{notice,isWaiting}'), 'true',
   'a helpline logged before the press doesn''t send the notice');
 select public.admin_log_referral(pg_temp.id_of('c2'), 'Another helpline', 'H-2');

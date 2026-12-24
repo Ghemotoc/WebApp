@@ -44,6 +44,7 @@
       "suspend": "Read-only until {{date}}: reading works, but no posts, comments or messages until then.",
       "suspendNoDate": "The account is read-only for now. Reading still works.",
       "ban": "The account is closed for good; its email can’t join again.",
+      "banCanEnd": "The account is closed. The Terms, section 15, say how long the ban lasts.",
       "public_note": "We added a note to the story saying it copies a published work.",
       "reporting_pause": "No reports until {{date}}. Everything else works.",
       "reporting_pauseNoDate": "No reports for now. Everything else works.",
@@ -76,12 +77,14 @@
       "picture_check": "pictures that aren’t allowed",
       "community_rules": "the community guidelines",
       "rating_rules": "story ratings",
-      "contest_rules": "the contest’s rules"
+      "contest_rules": "the contest’s rules",
+      "age_rules": "age and a parent’s consent"
     },
     "howFound": "How we found it",
     "foundByPerson": "Someone reported it or our team saw it. A moderator read it and decided; no automated tools made this decision.",
     "foundAutomatically": "Our automatic picture check flagged it. A moderator looked and decided; no automated tools made this decision.",
-    "decidedAutomatically": "The site found and decided this automatically. A person reads every appeal."
+    "decidedAutomatically": "The site found and decided this automatically. A person reads every appeal.",
+    "ruleAge": "The Terms, section 2: {{rule}}"
   },
   "reports": {
     "heading": "Reports you sent",

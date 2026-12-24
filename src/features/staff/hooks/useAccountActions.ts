@@ -8,6 +8,7 @@
  */
 import { useMutation } from '@tanstack/react-query';
 
+import { refusedCaseOf } from '@/features/moderation/api/moderationQueue';
 import { liftSanction } from '@/features/moderation/api/sanctions';
 import { moderationFailureOf } from '@/features/moderation/hooks/useModerationQueue';
 
@@ -41,6 +42,7 @@ export function useAccountActions(userId: string, refresh: () => Promise<unknown
     actFailure: userFailureOf(action.error),
     lift: (sanctionId: string, reason: string) => lift.mutateAsync({ sanctionId, reason }),
     liftFailure: moderationFailureOf(lift.isError, lift.error),
+    liftRefusedCaseId: refusedCaseOf(lift.error),
     isBusy: action.isPending || lift.isPending,
   };
 }

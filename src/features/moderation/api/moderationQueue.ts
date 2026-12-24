@@ -120,11 +120,23 @@ export type ModerationFailure =
   /** Only from its "Try again" (S1-E10-27): the file is still there. */
   | 'file_not_deleted'
   /** Only from decideAppeal() (S1-E2-28): the date of birth is corrected first. */
-  | 'still_under_18';
+  | 'still_under_18'
+  /** From refusalFrom() (S1-E10-29): the decision is reversed in one step on its case. */
+  | 'reversal_needed'
+  /** The same for staff without the safeguarding permission, who learn nothing about the case. */
+  | 'handled_by_other'
+  /** Only from api/abuseImageReversal.ts (S1-E10-29): someone else was faster. */
+  | 'reversal_changed'
+  /** The same file: the police have no report yet, or asked us to wait (S1-E10-29). */
+  | 'police_first';
 
 /** The error a refused call throws. */
 export class ModerationError extends Error {
-  constructor(public readonly failure: ModerationFailure) {
+  constructor(
+    public readonly failure: ModerationFailure,
+    /** The case on which the change is possible; only with reversal_needed. */
+    public readonly caseId: string | null = null,
+  ) {
     super(`Moderation call failed: ${failure}`);
   }
 }
@@ -142,6 +154,42 @@ export function failureFromCode(code: string | undefined): ModerationFailure {
   if (code === '23514' || code === '23P01') return 'refused';
   if (code === '0A000') return 'not_built';
   return 'unreachable';
+}
+
+/** The parts of a database error that refusalFrom() reads. */
+interface DatabaseRefusal {
+  code: string;
+  hint?: string | null;
+  details?: string | null;
+}
+
+/**
+ * Turns a refused change into the error the hooks understand, also when the change would undo a part of a
+ * decision about a suspected sexual image of a child (S1-E10-29; Laura, LEGAL, and Nora, SAFETY,
+ * 23 Dec 2026). While that record stands, nobody restores the picture, lifts the ban or accepts an appeal
+ * about it in the usual places: safeguarding staff reverse the whole decision on its case. The database
+ * names that case only to staff with the safeguarding permission.
+ *
+ * @param error - what the database answered
+ * @returns reversal_needed with the case to open, handled_by_other without one, or the usual reason
+ * Who calls it: decideCase(), api/sanctions.ts, api/appeals.ts and api/picturesToCheck.ts.
+ */
+export function refusalFrom(error: DatabaseRefusal): ModerationError {
+  if (error.hint === 'other_staff_decide') return new ModerationError('handled_by_other');
+  if (error.hint === 'abuse_image_reversal_needed') {
+    return new ModerationError('reversal_needed', error.details ?? null);
+  }
+  return new ModerationError(failureFromCode(error.code));
+}
+
+/**
+ * The case on which the refused change is possible.
+ *
+ * @param error - what a mutation threw, or null
+ * @returns the case's ID, or null when the refusal names none
+ */
+export function refusedCaseOf(error: unknown): string | null {
+  return error instanceof ModerationError ? error.caseId : null;
 }
 
 /** The queue row as the database returns it: a composite type, so every field may be null. */
@@ -353,5 +401,5 @@ export async function decideCase(
     suspension_days: decision.suspensionDays,
     message_to_person: decision.messageToPerson,
   });
-  if (error !== null) throw new ModerationError(failureFromCode(error.code));
+  if (error !== null) throw refusalFrom(error);
 }

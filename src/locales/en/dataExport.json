@@ -202,7 +202,8 @@
   "guide": {
     "fileName": "READ ME FIRST.txt",
     "title": "Data, explained",
-    "intro": "Everything {{productName}} keeps about you, copied on {{date}}. Below: what each file and folder holds.",
+    "intro": "The data {{productName}} keeps about you, copied on {{date}}. Below: what each file and folder holds.",
+    "leftOut": "Not in this file: details about other people, internal notes and some security and safety data. To ask about it, write to {{contactEmail}}. The Privacy notice, section 6, says how to complain to an authority.",
     "filesHeading": "The files and folders",
     "files": {
       "data": "data.json: the whole account, in a format other apps read. Opens in any text editor.",
