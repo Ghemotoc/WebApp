@@ -32,12 +32,14 @@
   }
 
   // Step 1: the language the app will start in, by the rule in src/lib/language-preference.ts:
-  // the choice kept in this browser, else the address ("/ro/help"), else the browser's own
+  // the address ("/ro/help", "/sv"), else the choice kept in this browser, else the browser's own
   // language when it is Romanian or English, else English.
   function startingLanguage(path) {
+    // English is never in front of an address: it lives at the plain one.
+    const named = path.split('/')[1];
+    if (named !== 'en' && list.languages.includes(named)) return named;
     const chosen = storedValue('interface-language');
     if (list.languages.includes(chosen)) return chosen;
-    if (/^\/ro(\/|$)/.test(path)) return 'ro';
     const first = (navigator.languages || [])
       .map(function primaryPart(tag) {
         return tag.toLowerCase().split('-')[0];

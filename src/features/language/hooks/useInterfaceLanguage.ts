@@ -17,6 +17,7 @@ import { defaultLanguage, isSupportedLanguage, type SupportedLanguage } from '@/
 import { saveDeviceLanguage } from '@/lib/language-preference';
 import { getSupabaseClient } from '@/lib/supabase';
 import { trackEvent } from '@/lib/analytics/track';
+import { endVisitLanguage } from '@/lib/visit-language';
 
 import { hasSignedInSession, saveAccountLanguage, startLanguageChoice } from '../api/profileLocale';
 
@@ -70,6 +71,8 @@ export function useInterfaceLanguage() {
         // Step 1: remember the choice in this browser first. Switching can take a moment (English
         // loads before it shows), and in that moment a page arriving at a Romanian address would
         // otherwise see "no choice yet" and take its language back (LocalisedWebsiteLayout).
+        // The language of the address the visit opened on ("/sv") no longer counts (S1-E18-25).
+        endVisitLanguage();
         saveDeviceLanguage(nextLanguage);
         // Step 2: switch the screen.
         await i18n.changeLanguage(nextLanguage);

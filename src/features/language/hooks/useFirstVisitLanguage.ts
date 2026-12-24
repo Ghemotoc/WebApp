@@ -19,6 +19,7 @@ import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 import { languageChoiceCount } from '../api/profileLocale';
 import { firstVisitLanguage } from '../lib/firstVisitLanguage';
+import { settleVisitLanguage } from '../lib/settleVisitLanguage';
 import { alwaysOpenLanguages, fetchOpenInterfaceLanguages } from './useOpenInterfaceLanguages';
 
 /**
@@ -40,11 +41,15 @@ export function useFirstVisitLanguage(): void {
   const { i18n } = useContext(I18nContext);
   useEffect(() => {
     let isMounted = true;
+    // Step 0: on every visit, a language the address named that turns out to be closed gives way
+    // to the visitor's own (S1-E18-25).
+    const visitLanguage = settleVisitLanguage(i18n);
     // Step 1: a browser that already holds a choice keeps it; nothing to ask.
     if (hasDeviceLanguage()) return undefined;
     const choicesBefore = languageChoiceCount();
     async function applyHint() {
-      // Step 2: the open languages.
+      // Step 2: an open language the address named stays; otherwise, the open languages.
+      if ((await visitLanguage) !== null) return;
       const openLanguages = await readOpenLanguages();
       // Step 3: the visitor (or their account) may have chosen while we asked; that choice wins.
       if (!isMounted || hasDeviceLanguage() || languageChoiceCount() !== choicesBefore) return;

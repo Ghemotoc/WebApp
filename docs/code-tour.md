@@ -415,7 +415,7 @@ profiles.locale = 'en'
      profiles_select_own: own row only) after Supabase reports the session, and switches the screen
 ```
 
-Which language shows: the account's (when signed in), else this browser's last choice, else Romanian. The browser's own language is never read (decided 17 Oct 2026, 11:48). Tests: `supabase/tests/database/014-profile-locale.test.sql`, `src/features/language/components/LanguageSelect.test.tsx` and `e2e/language.spec.ts` (two browsers, one persona).
+Which language shows: the one the address names (`/sv`; `src/lib/visit-language.ts`, for that visit only, S1-E18-25), else the account's (when signed in), else this browser's last choice, else the browser's own language, else English (LANG-3; `startingLanguageOf` in `src/lib/language-preference.ts`). Tests: `supabase/tests/database/014-profile-locale.test.sql`, `src/features/language/components/LanguageSelect.test.tsx` and `e2e/language.spec.ts` (two browsers, one persona).
 
 ## The Legal centre and "accept before posting again" (S1-E14-01)
 
