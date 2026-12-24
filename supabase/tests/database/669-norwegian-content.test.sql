@@ -4,15 +4,15 @@
 -- - every Help page, question, guide area and the home page is complete in Norwegian, with the same links as the
 --   English page, so no visitor gets an English page after Norwegian opens;
 -- - every page at /c/ (Plans, About us and the others) has every text in Norwegian;
--- - the five legal pages have the version, date and weight of the English ones;
--- - Norwegian is still closed: no address of it is told to search engines.
+-- - the five legal pages have the version, date and weight of the English ones.
+-- Whether the language is open is not checked here: tests 678 and 679 do that (S1-E18-22).
 -- Who runs it: CI's database job. What it checks: migrations 20270205101455 and 20270205101456.
 -- Personas: none. Test data: none; reads only.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(15);
+select plan(13);
 
 /* ---------- Names and help numbers ---------- */
 
@@ -140,15 +140,6 @@ select is(
   (select string_agg(slug, ', ') from legal_pairs
    where position('{{productName}}' in body_markdown) = 0 or body_markdown ~* '(yoti|arachnid|adsense)'), null,
   'each one fills in the name from the brand settings, and names no feature that is off');
-
-/* ---------- Still closed ---------- */
-
-select is((select status::text from public.languages where code = 'nb'), 'closed',
-  'the texts are in, and Norwegian is still closed');
-select is(
-  (select count(*)::integer from public.website_places()
-   where 'nb' = any (listed_languages)), 0,
-  'so search engines aren''t told about it');
 
 select * from finish();
 rollback;
