@@ -1,11 +1,11 @@
 {
   "storyCount_one": "{{count}} história",
   "storyCount_few": "{{count}} histórias",
-  "storyCount_many": "{{count}} histórias",
+  "storyCount_many": "{{count}} de histórias",
   "storyCount_other": "{{count}} histórias",
   "followerCount_one": "{{count}} seguidor",
   "followerCount_few": "{{count}} seguidores",
-  "followerCount_many": "{{count}} seguidores",
+  "followerCount_many": "{{count}} de seguidores",
   "followerCount_other": "{{count}} seguidores",
   "stories": "Histórias",
   "backToEditing": "Mudar",

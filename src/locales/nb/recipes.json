@@ -82,13 +82,13 @@
     "g": "g",
     "kg": "kg",
     "ml": "ml",
-    "dl": "dl",
     "l": "l",
     "tsp": "ts",
     "tbsp": "ss",
     "cup": "kopp",
     "piece": "stk.",
-    "to_taste": "etter smak"
+    "to_taste": "etter smak",
+    "dl": "dl"
   },
   "allergens": {
     "celery": "Selleri",

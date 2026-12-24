@@ -46,7 +46,7 @@
     "wordsSoFar": "parole scritte finora questo mese",
     "writersLine_one": "{{writers}} persona scrive · aggiornato ogni minuto",
     "writersLine_few": "{{writers}} persone scrivono · aggiornato ogni minuto",
-    "writersLine_many": "{{writers}} persone scrivono · aggiornato ogni minuto",
+    "writersLine_many": "{{writers}} di persone scrivono · aggiornato ogni minuto",
     "writersLine_other": "{{writers}} persone scrivono · aggiornato ogni minuto"
   },
   "questions": {
@@ -96,7 +96,7 @@
   },
   "tryComments": {
     "count_one": "{{count}} commento",
-    "count_many": "{{count}} commenti",
+    "count_many": "{{count}} di commenti",
     "count_other": "{{count}} commenti",
     "count_few": "{{count}} commenti"
   },

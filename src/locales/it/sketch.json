@@ -19,7 +19,7 @@
   "textPlaceholder": "Comincia a scrivere qui. Iscriviti per conservarlo.",
   "words_one": "{{count}} parola",
   "words_few": "{{count}} parole",
-  "words_many": "{{count}} parole",
+  "words_many": "{{count}} di parole",
   "words_other": "{{count}} parole",
   "toolbarLabel": "Formattazione",
   "more": "Altra formattazione",

@@ -99,7 +99,7 @@
     "approve": "Approva e firma",
     "approved_one": "Firmato: {{count}} attestato creato o modificato.",
     "approved_few": "Firmati: {{count}} attestati creati o modificati.",
-    "approved_many": "Firmati: {{count}} attestati creati o modificati.",
+    "approved_many": "Firmati: {{count}} di attestati creati o modificati.",
     "approved_other": "Firmati: {{count}} attestati creati o modificati.",
     "nothingChanged": "Non è cambiato niente: ogni risultato era già firmato.",
     "noStudents": "Non si è ancora iscritto nessuno studente.",

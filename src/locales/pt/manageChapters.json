@@ -24,7 +24,7 @@
     "published_other": "{{count}} publicados",
     "draft_one": "{{count}} rascunho",
     "draft_few": "{{count}} rascunhos",
-    "draft_many": "{{count}} rascunhos",
+    "draft_many": "{{count}} de rascunhos",
     "draft_other": "{{count}} rascunhos",
     "scheduled_one": "{{count}} programado",
     "scheduled_few": "{{count}} programados",
@@ -45,7 +45,7 @@
     "edited": "os leitores veem “Editado em {{date}}”",
     "words_one": "{{count, number}} palavra",
     "words_few": "{{count, number}} palavras",
-    "words_many": "{{count, number}} palavras",
+    "words_many": "{{count, number}} de palavras",
     "words_other": "{{count, number}} palavras",
     "saved": "salvo {{date}}"
   },
@@ -64,7 +64,7 @@
     "deletedOn": "Excluído em {{date}}",
     "daysLeft_one": "falta {{count}} dia",
     "daysLeft_few": "faltam {{count}} dias",
-    "daysLeft_many": "faltam {{count}} dias",
+    "daysLeft_many": "faltam {{count}} de dias",
     "daysLeft_other": "faltam {{count}} dias"
   },
   "problems": {
@@ -111,7 +111,7 @@
   "lead": {
     "chaptersOut_one": "{{count}} capítulo no ar",
     "chaptersOut_few": "{{count}} capítulos no ar",
-    "chaptersOut_many": "{{count}} capítulos no ar",
+    "chaptersOut_many": "{{count}} de capítulos no ar",
     "chaptersOut_other": "{{count}} capítulos no ar",
     "noneOut": "Ainda não há capítulos no ar",
     "inDraft": "capítulo {{number}} em rascunho"
@@ -120,22 +120,22 @@
     "notOutYet": "Ainda não saiu",
     "reads_one": "{{count, number}} leitura",
     "reads_few": "{{count, number}} leituras",
-    "reads_many": "{{count, number}} leituras",
+    "reads_many": "{{count, number}} de leituras",
     "reads_other": "{{count, number}} leituras",
     "likes_one": "{{count, number}} curtida",
     "likes_few": "{{count, number}} curtidas",
-    "likes_many": "{{count, number}} curtidas",
+    "likes_many": "{{count, number}} de curtidas",
     "likes_other": "{{count, number}} curtidas",
     "notes_one": "{{count, number}} nota",
     "notes_few": "{{count, number}} notas",
-    "notes_many": "{{count, number}} notas",
+    "notes_many": "{{count, number}} de notas",
     "notes_other": "{{count, number}} notas"
   },
   "side": {
     "label": "Sobre esta história",
     "waiting_one": "{{count}} leitor esperando",
     "waiting_few": "{{count}} leitores esperando",
-    "waiting_many": "{{count}} leitores esperando",
+    "waiting_many": "{{count}} de leitores esperando",
     "waiting_other": "{{count}} leitores esperando",
     "ping": "Eles recebem um aviso quando o capítulo {{number}} for ao ar.",
     "planHeading": "O plano",
@@ -147,7 +147,7 @@
   "poemLead": {
     "chaptersOut_one": "{{count}} poema no ar",
     "chaptersOut_few": "{{count}} poemas no ar",
-    "chaptersOut_many": "{{count}} poemas no ar",
+    "chaptersOut_many": "{{count}} de poemas no ar",
     "chaptersOut_other": "{{count}} poemas no ar",
     "noneOut": "Ainda não há poemas no ar",
     "inDraft": "poema {{number}} em rascunho"

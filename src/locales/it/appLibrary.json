@@ -11,7 +11,7 @@
   "lists": "Liste",
   "shelfCount_one": "{{count}} libreria",
   "shelfCount_few": "{{count}} librerie",
-  "shelfCount_many": "{{count}} librerie",
+  "shelfCount_many": "{{count}} di librerie",
   "shelfCount_other": "{{count}} librerie",
   "onlyYouSeeThem": "Le vedi solo tu",
   "listsNote": "Queste liste le vedi solo tu.",

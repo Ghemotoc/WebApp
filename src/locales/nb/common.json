@@ -270,7 +270,7 @@
       "notFoundHeading": "Vi finner ikke den hjelpesiden",
       "notFound": "Den er flyttet eller tatt bort. Alle hjelpesidene finner du under Hjelp.",
       "searchLabel": "Søk i Hjelp",
-      "searchPlaceholder": "Søk i hjelpesider og spørsmål",
+      "searchPlaceholder": "Søk i Hjelp",
       "searchResults_one": "{{count}} hjelpeside eller spørsmål passer.",
       "searchResults_few": "{{count}} hjelpesider og spørsmål passer.",
       "searchResults_other": "{{count}} hjelpesider og spørsmål passer.",

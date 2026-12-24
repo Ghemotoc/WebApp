@@ -1265,7 +1265,7 @@ from (values
   ('serial-writing', 4, 'Fortsetzungsgeschichten',
    'Kapitel, die man zu Ende liest, und Schlüsse, die Lust auf das nächste machen.'),
   ('poems-plays-non-fiction', 5, 'Gedichte, Theaterstücke und Sachtexte',
-   'Erste Gedichte, Theaterstücke und wahre Geschichten, jedes in seiner eigenen Form.'),
+   'Erste Gedichte, Theaterstücke und wahre Geschichten, jeder Text in seiner eigenen Form.'),
   ('edit-and-share', 6, 'Überarbeiten und teilen',
    'Den eigenen Entwurf überarbeiten und Rückmeldungen geben und bekommen, die weiterhelfen.')
 ) as given (page_key, place, title, summary);

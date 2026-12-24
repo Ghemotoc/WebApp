@@ -125,7 +125,7 @@
     "translationHead": "Traducción",
     "wordCount_one": "{{count}} palabra",
     "wordCount_few": "{{count}} palabras",
-    "wordCount_many": "{{count}} palabras",
+    "wordCount_many": "{{count}} de palabras",
     "wordCount_other": "{{count}} palabras",
     "scrollTogether": "Desplazar los dos lados a la vez",
     "phone": {

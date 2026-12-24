@@ -82,13 +82,13 @@
     "g": "g",
     "kg": "kg",
     "ml": "ml",
-    "dl": "dl",
     "l": "l",
     "tsp": "cucchiaini",
     "tbsp": "cucchiai",
     "cup": "tazze",
     "piece": "pz",
-    "to_taste": "q.b."
+    "to_taste": "q.b.",
+    "dl": "dl"
   },
   "allergens": {
     "celery": "Sedano",
@@ -119,11 +119,11 @@
     "count": {
       "recipes_one": "{{count}} ricetta",
       "recipes_few": "{{count}} ricette",
-      "recipes_many": "{{count}} ricette",
+      "recipes_many": "{{count}} di ricette",
       "recipes_other": "{{count}} ricette",
       "steps_one": "{{count}} guida",
       "steps_few": "{{count}} guide",
-      "steps_many": "{{count}} guide",
+      "steps_many": "{{count}} di guide",
       "steps_other": "{{count}} guide"
     },
     "filters": {
@@ -153,13 +153,13 @@
     "print": "Stampa il libro",
     "preparing_one": "Preparazione di {{count}} pagina",
     "preparing_few": "Preparazione di {{count}} pagine",
-    "preparing_many": "Preparazione di {{count}} pagine",
+    "preparing_many": "Preparazione di {{count}} di pagine",
     "preparing_other": "Preparazione di {{count}} pagine",
     "printFailed": "Impossibile preparare il libro per la stampa. Riprova.",
     "contents": "Indice",
     "pages_one": "{{count}} pagina",
     "pages_few": "{{count}} pagine",
-    "pages_many": "{{count}} pagine",
+    "pages_many": "{{count}} di pagine",
     "pages_other": "{{count}} pagine",
     "guidePlace": "{{book}} · Guida {{number}}",
     "safety": "Note sulla sicurezza: {{notes}}"

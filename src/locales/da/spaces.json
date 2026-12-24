@@ -494,8 +494,8 @@
     "joinFree": "Bliv medlem gratis",
     "notePrivateTitle": "Privat",
     "notePrivate": "Kun klassen ser indlæg og fortællinger.",
-    "noteAdsTitle": "Ingen reklamer",
-    "noteAds": "Klasserum viser aldrig reklamer.",
+    "noteAdsTitle": "Ingen annoncer",
+    "noteAds": "Klasserum viser aldrig annoncer.",
     "teacherBoxTitle": "Underviser du en klasse?",
     "teacherBoxLine": "Opret et klasserum med et Lærermærke.",
     "teacherBoxLink": "Opret et klasserum"
@@ -565,7 +565,7 @@
     "count_other": "{{count}} fortællinger",
     "makePublic": "Gør offentlig",
     "makePublicLabel": "Gør offentlig: {{title}}",
-    "noAds": "Klasserum viser aldrig reklamer, sponsoreret indhold eller navne på sponsorer.",
+    "noAds": "Klasserum viser aldrig annoncer, sponsoreret indhold eller navne på sponsorer.",
     "howTitle": "Sådan fungerer klassens fortællinger",
     "ruleShare": "Med Del en fortælling bliver en af elevens fortællinger Kun for klassen.",
     "ruleRead": "Klassekammeraterne læser den i læseren. Klassepoint og lærerpoint står sidst i hvert kapitel.",
@@ -843,7 +843,7 @@
     "guideAnyValue": "Vindere kun i en konkurrence, som læreren står for.",
     "aboutTitle": "Om klassen",
     "aboutHint": "Klassens navn, klassetrin og skole skal udfyldes. Du kan ændre dem senere i klassens indstillinger.",
-    "saveNote": "Åbner klassen med en kode og et link til at invitere. Klasserum viser aldrig reklamer."
+    "saveNote": "Åbner klassen med en kode og et link til at invitere. Klasserum viser aldrig annoncer."
   },
   "classSchool": {
     "title": "Skole",

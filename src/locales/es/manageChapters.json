@@ -24,7 +24,7 @@
     "published_other": "{{count}} publicados",
     "draft_one": "{{count}} borrador",
     "draft_few": "{{count}} borradores",
-    "draft_many": "{{count}} borradores",
+    "draft_many": "{{count}} de borradores",
     "draft_other": "{{count}} borradores",
     "scheduled_one": "{{count}} programado",
     "scheduled_few": "{{count}} programados",
@@ -45,7 +45,7 @@
     "edited": "los lectores ven “Editado el {{date}}”",
     "words_one": "{{count, number}} palabra",
     "words_few": "{{count, number}} palabras",
-    "words_many": "{{count, number}} palabras",
+    "words_many": "{{count, number}} de palabras",
     "words_other": "{{count, number}} palabras",
     "saved": "guardado {{date}}"
   },
@@ -64,7 +64,7 @@
     "deletedOn": "Eliminado el {{date}}",
     "daysLeft_one": "queda {{count}} día",
     "daysLeft_few": "quedan {{count}} días",
-    "daysLeft_many": "quedan {{count}} días",
+    "daysLeft_many": "quedan {{count}} de días",
     "daysLeft_other": "quedan {{count}} días"
   },
   "problems": {
@@ -111,7 +111,7 @@
   "lead": {
     "chaptersOut_one": "{{count}} capítulo publicado",
     "chaptersOut_few": "{{count}} capítulos publicados",
-    "chaptersOut_many": "{{count}} capítulos publicados",
+    "chaptersOut_many": "{{count}} de capítulos publicados",
     "chaptersOut_other": "{{count}} capítulos publicados",
     "noneOut": "Todavía no hay capítulos publicados",
     "inDraft": "capítulo {{number}} en borrador"
@@ -120,22 +120,22 @@
     "notOutYet": "Todavía sin publicar",
     "reads_one": "{{count, number}} lectura",
     "reads_few": "{{count, number}} lecturas",
-    "reads_many": "{{count, number}} lecturas",
+    "reads_many": "{{count, number}} de lecturas",
     "reads_other": "{{count, number}} lecturas",
     "likes_one": "{{count, number}} Me gusta",
     "likes_few": "{{count, number}} Me gusta",
-    "likes_many": "{{count, number}} Me gusta",
+    "likes_many": "{{count, number}} de Me gusta",
     "likes_other": "{{count, number}} Me gusta",
     "notes_one": "{{count, number}} comentario",
     "notes_few": "{{count, number}} comentarios",
-    "notes_many": "{{count, number}} comentarios",
+    "notes_many": "{{count, number}} de comentarios",
     "notes_other": "{{count, number}} comentarios"
   },
   "side": {
     "label": "Sobre esta historia",
     "waiting_one": "{{count}} lector esperando",
     "waiting_few": "{{count}} lectores esperando",
-    "waiting_many": "{{count}} lectores esperando",
+    "waiting_many": "{{count}} de lectores esperando",
     "waiting_other": "{{count}} lectores esperando",
     "ping": "Recibirán un aviso cuando salga el capítulo {{number}}.",
     "planHeading": "El plan",
@@ -147,7 +147,7 @@
   "poemLead": {
     "chaptersOut_one": "{{count}} poema publicado",
     "chaptersOut_few": "{{count}} poemas publicados",
-    "chaptersOut_many": "{{count}} poemas publicados",
+    "chaptersOut_many": "{{count}} de poemas publicados",
     "chaptersOut_other": "{{count}} poemas publicados",
     "noneOut": "Todavía no hay poemas publicados",
     "inDraft": "poema {{number}} en borrador"

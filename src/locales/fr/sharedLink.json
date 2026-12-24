@@ -6,7 +6,7 @@
     "firstPart": "Tu lis la première partie",
     "moreChapters_one": "Encore {{count}} chapitre",
     "moreChapters_few": "Encore {{count}} chapitres",
-    "moreChapters_many": "Encore {{count}} chapitres",
+    "moreChapters_many": "Encore {{count}} de chapitres",
     "moreChapters_other": "Encore {{count}} chapitres",
     "promptTitle": "Connecte-toi pour lire la suite",
     "promptBody": "Lire et écrire sur {{productName}} est gratuit, sans publicité ciblée. Connecte-toi ou inscris-toi gratuitement.",

@@ -10,7 +10,7 @@
   },
   "form": {
     "label": "Buscar historias, autores y Comunidad",
-    "placeholder": "Títulos, seudónimos, etiquetas y Comunidad",
+    "placeholder": "Título, nombre, etiqueta",
     "submit": "Buscar",
     "clear": "Borrar",
     "clearLabel": "Borrar la búsqueda"
@@ -18,16 +18,16 @@
   "results": {
     "stories_one": "{{count}} historia",
     "stories_few": "{{count}} historias",
-    "stories_many": "{{count}} historias",
+    "stories_many": "{{count}} de historias",
     "stories_other": "{{count}} historias",
     "chapters_one": "{{count}} capítulo",
     "chapters_few": "{{count}} capítulos",
-    "chapters_many": "{{count}} capítulos",
+    "chapters_many": "{{count}} de capítulos",
     "chapters_other": "{{count}} capítulos",
     "writerHandle": "@{{handle}}",
     "reads_one": "{{value}} lectura",
     "reads_few": "{{value}} lecturas",
-    "reads_many": "{{value}} lecturas",
+    "reads_many": "{{value}} de lecturas",
     "reads_other": "{{value}} lecturas",
     "state": {
       "ongoing": "En curso",
@@ -95,7 +95,7 @@
   "stories": {
     "heading_one": "{{count}} historia para “{{term}}”",
     "heading_few": "{{count}} historias para “{{term}}”",
-    "heading_many": "{{count}} historias para “{{term}}”",
+    "heading_many": "{{count}} de historias para “{{term}}”",
     "heading_other": "{{count}} historias para “{{term}}”",
     "showMore": "Mostrar más resultados",
     "none": "Ninguna historia coincide con “{{term}}”",
@@ -105,7 +105,7 @@
     "tipTag": "Prueba con una etiqueta, como “fantasía”.",
     "headingFiltered_one": "{{count}} historia",
     "headingFiltered_few": "{{count}} historias",
-    "headingFiltered_many": "{{count}} historias",
+    "headingFiltered_many": "{{count}} de historias",
     "headingFiltered_other": "{{count}} historias",
     "noneFiltered": "Ninguna historia coincide con estos filtros"
   },

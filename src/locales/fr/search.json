@@ -10,7 +10,7 @@
   },
   "form": {
     "label": "Rechercher des histoires, des auteurs et dans Ensemble",
-    "placeholder": "Titres, noms de plume, tags et Ensemble",
+    "placeholder": "Titre, nom de plume, tag",
     "submit": "Rechercher",
     "clear": "Effacer",
     "clearLabel": "Effacer la recherche"
@@ -18,16 +18,16 @@
   "results": {
     "stories_one": "{{count}} histoire",
     "stories_few": "{{count}} histoires",
-    "stories_many": "{{count}} histoires",
+    "stories_many": "{{count}} d’histoires",
     "stories_other": "{{count}} histoires",
     "chapters_one": "{{count}} chapitre",
     "chapters_few": "{{count}} chapitres",
-    "chapters_many": "{{count}} chapitres",
+    "chapters_many": "{{count}} de chapitres",
     "chapters_other": "{{count}} chapitres",
     "writerHandle": "@{{handle}}",
     "reads_one": "{{value}} lecture",
     "reads_few": "{{value}} lectures",
-    "reads_many": "{{value}} lectures",
+    "reads_many": "{{value}} de lectures",
     "reads_other": "{{value}} lectures",
     "state": {
       "ongoing": "En cours",
@@ -95,7 +95,7 @@
   "stories": {
     "heading_one": "{{count}} histoire pour « {{term}} »",
     "heading_few": "{{count}} histoires pour « {{term}} »",
-    "heading_many": "{{count}} histoires pour « {{term}} »",
+    "heading_many": "{{count}} d’histoires pour « {{term}} »",
     "heading_other": "{{count}} histoires pour « {{term}} »",
     "showMore": "Afficher plus de résultats",
     "none": "Aucune histoire ne correspond à « {{term}} »",
@@ -105,7 +105,7 @@
     "tipTag": "Essaie un tag, par exemple « fantasy ».",
     "headingFiltered_one": "{{count}} histoire",
     "headingFiltered_few": "{{count}} histoires",
-    "headingFiltered_many": "{{count}} histoires",
+    "headingFiltered_many": "{{count}} d’histoires",
     "headingFiltered_other": "{{count}} histoires",
     "noneFiltered": "Aucune histoire ne correspond à ces filtres"
   },

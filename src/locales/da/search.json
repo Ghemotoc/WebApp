@@ -10,7 +10,7 @@
   },
   "form": {
     "label": "Søg i fortællinger, skribenter og Sammen",
-    "placeholder": "Titler, pseudonymer, emneord og Sammen",
+    "placeholder": "Titel, skribent, emneord",
     "submit": "Søg",
     "clear": "Ryd",
     "clearLabel": "Ryd søgningen"

@@ -121,7 +121,7 @@
     "chartLabel": "Minutes de lecture des sept derniers jours",
     "chartDay_one": "{{day}} : {{count}} minute",
     "chartDay_few": "{{day}} : {{count}} minutes",
-    "chartDay_many": "{{day}} : {{count}} minutes",
+    "chartDay_many": "{{day}} : {{count}} de minutes",
     "chartDay_other": "{{day}} : {{count}} minutes",
     "done": "Terminé",
     "todayOf": "{{minutes}} minutes sur {{target}} aujourd’hui",
@@ -146,7 +146,7 @@
     "loadFailed": "Impossible de charger les étagères. Réessaie.",
     "count_one": "{{count}} histoire",
     "count_few": "{{count}} histoires",
-    "count_many": "{{count}} histoires",
+    "count_many": "{{count}} d’histoires",
     "count_other": "{{count}} histoires",
     "seenBy": {
       "onlyYou": "Toi seulement",

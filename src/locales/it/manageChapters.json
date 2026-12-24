@@ -24,7 +24,7 @@
     "published_other": "{{count}} pubblicati",
     "draft_one": "{{count}} bozza",
     "draft_few": "{{count}} bozze",
-    "draft_many": "{{count}} bozze",
+    "draft_many": "{{count}} di bozze",
     "draft_other": "{{count}} bozze",
     "scheduled_one": "{{count}} programmato",
     "scheduled_few": "{{count}} programmati",
@@ -45,7 +45,7 @@
     "edited": "i lettori vedono “Modificato il {{date}}”",
     "words_one": "{{count, number}} parola",
     "words_few": "{{count, number}} parole",
-    "words_many": "{{count, number}} parole",
+    "words_many": "{{count, number}} di parole",
     "words_other": "{{count, number}} parole",
     "saved": "salvato {{date}}"
   },
@@ -64,7 +64,7 @@
     "deletedOn": "Eliminato {{date}}",
     "daysLeft_one": "{{count}} giorno rimasto",
     "daysLeft_few": "{{count}} giorni rimasti",
-    "daysLeft_many": "{{count}} giorni rimasti",
+    "daysLeft_many": "{{count}} di giorni rimasti",
     "daysLeft_other": "{{count}} giorni rimasti"
   },
   "problems": {
@@ -111,7 +111,7 @@
   "lead": {
     "chaptersOut_one": "{{count}} capitolo uscito",
     "chaptersOut_few": "{{count}} capitoli usciti",
-    "chaptersOut_many": "{{count}} capitoli usciti",
+    "chaptersOut_many": "{{count}} di capitoli usciti",
     "chaptersOut_other": "{{count}} capitoli usciti",
     "noneOut": "Ancora nessun capitolo uscito",
     "inDraft": "capitolo {{number}} in bozza"
@@ -120,22 +120,22 @@
     "notOutYet": "Non ancora uscito",
     "reads_one": "{{count, number}} lettura",
     "reads_few": "{{count, number}} letture",
-    "reads_many": "{{count, number}} letture",
+    "reads_many": "{{count, number}} di letture",
     "reads_other": "{{count, number}} letture",
     "likes_one": "{{count, number}} Mi piace",
     "likes_few": "{{count, number}} Mi piace",
-    "likes_many": "{{count, number}} Mi piace",
+    "likes_many": "{{count, number}} di Mi piace",
     "likes_other": "{{count, number}} Mi piace",
     "notes_one": "{{count, number}} nota",
     "notes_few": "{{count, number}} note",
-    "notes_many": "{{count, number}} note",
+    "notes_many": "{{count, number}} di note",
     "notes_other": "{{count, number}} note"
   },
   "side": {
     "label": "Informazioni su questa storia",
     "waiting_one": "{{count}} lettore in attesa",
     "waiting_few": "{{count}} lettori in attesa",
-    "waiting_many": "{{count}} lettori in attesa",
+    "waiting_many": "{{count}} di lettori in attesa",
     "waiting_other": "{{count}} lettori in attesa",
     "ping": "Ricevono un avviso quando esce il capitolo {{number}}.",
     "planHeading": "Il piano",
@@ -147,7 +147,7 @@
   "poemLead": {
     "chaptersOut_one": "{{count}} poesia uscita",
     "chaptersOut_few": "{{count}} poesie uscite",
-    "chaptersOut_many": "{{count}} poesie uscite",
+    "chaptersOut_many": "{{count}} di poesie uscite",
     "chaptersOut_other": "{{count}} poesie uscite",
     "noneOut": "Ancora nessuna poesia uscita",
     "inDraft": "poesia {{number}} in bozza"

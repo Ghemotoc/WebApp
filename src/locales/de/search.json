@@ -10,7 +10,7 @@
   },
   "form": {
     "label": "Geschichten, Schreibende und Gemeinsam durchsuchen",
-    "placeholder": "Titel, Pseudonyme, Schlagwörter und Gemeinsam",
+    "placeholder": "Titel, Name, Schlagwort",
     "submit": "Suchen",
     "clear": "Leeren",
     "clearLabel": "Suche leeren"

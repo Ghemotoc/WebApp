@@ -457,7 +457,7 @@ Tryk på **Slet** i den samme menu. Kapitlet forsvinder for læserne med det sam
 
 Kapitler, kommentarer og noter forsvinder også. **Fortryd** virker i 30 dage. Vil du beholde en kopi, så [download fortællingen](/help/how-to-download-data) først.$w$),
   ('how-to-class-space', $w$Kom med i et klasserum, eller styr et$w$, 'Sådan gør du', false,
-   $w$Et privat rum for én skoleklasse. Intet i det er offentligt, og der er ingen reklamer eller sponsorer.
+   $w$Et privat rum for én skoleklasse. Intet i det er offentligt, og der er ingen annoncer eller sponsorer.
 
 ## Kom med som elev
 
@@ -1125,14 +1125,14 @@ from (values
    $w$Du oplyser hele din fødselsdato, når du bliver medlem. En falsk dato lukker kontoen. I Storbritannien, Australien og Brasilien kommer der en alderskontrol oveni.$w$),
   ('keeping-safe', $w$Hvordan passer I på folk?$w$, 'both', true, 6,
    $w$Et menneske læser hver rapport og forklarer afgørelsen. Aldersgrænser skjuler fortællinger, som læseren er for ung til. Voksne kan aldrig sende beskeder til nogen under 16 år.$w$),
-  ('how-do-ads-work', $w$Er der reklamer?$w$, 'both', false, 7,
-   $w$Der er ingen reklamer nu. Hvis de kommer tilbage, bliver de aldrig tilpasset den enkelte og vises aldrig i en fortælling eller en klasse.$w$),
+  ('how-do-ads-work', $w$Er der annoncer?$w$, 'both', false, 7,
+   $w$Der er ingen annoncer nu. Hvis de kommer tilbage, bliver de aldrig tilpasset den enkelte og vises aldrig i en fortælling eller en klasse.$w$),
   ('class-space', $w$Hvad er et klasserum?$w$, 'both', false, 8,
-   $w$Et klasserum er et privat rum for én skoleklasse. Eleverne kommer med ved hjælp af en kode fra læreren, og ingen uden for klassen kan se det. Klasserum viser aldrig reklamer.$w$),
+   $w$Et klasserum er et privat rum for én skoleklasse. Eleverne kommer med ved hjælp af en kode fra læreren, og ingen uden for klassen kan se det. Klasserum viser aldrig annoncer.$w$),
   ('read-without-account', $w$Kan jeg læse uden en konto?$w$, 'both', false, 9,
    $w$Ja, til dels. Klassikerne kan læses helt til ende. Andre fortællinger viser begyndelsen af hvert kapitel, og en gratis konto åbner resten. Så kan du også kommentere, følge andre og have et bibliotek.$w$),
   ('pro-and-premium', $w$Hvad giver Pro og Premium?$w$, 'both', false, 10,
-   $w$Pro giver flere læselister, en længere versionshistorik og flere tal om fortællingerne. Premium har ingen reklamer og ingen grænser. Læsning uden net kommer med appene. Indtil abonnementerne begynder, får alle medlemmer alle funktioner i Premium gratis.
+   $w$Pro giver flere læselister, en længere versionshistorik og flere tal om fortællingerne. Premium har ingen annoncer og ingen grænser. Læsning uden net kommer med appene. Indtil abonnementerne begynder, får alle medlemmer alle funktioner i Premium gratis.
 
 [Se abonnementer](/c/plans)$w$)
 ) as given (page_key, question, show_on, is_legal, place, answer);

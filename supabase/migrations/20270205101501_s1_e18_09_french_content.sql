@@ -1027,7 +1027,7 @@ Une personne de la modération décide de la suite et te dit pourquoi. Si nous m
 ## Si tu es en danger
 
 Si toi ou quelqu’un d’autre êtes en danger en ce moment, appelle le numéro d’urgence local. Dans l’UE, c’est le 112.$w$),
-  ('rules-walkthrough-1-kindness', $w$Reste bienveillant$w$, 'Règles de la communauté', true,
+  ('rules-walkthrough-1-kindness', $w$Traite les gens avec bienveillance$w$, 'Règles de la communauté', true,
    $w$Chaque histoire ici est écrite par une vraie personne. Dis ce qui t’a plu et ce qui n’a pas marché pour toi, en parlant du texte, jamais de la personne qui l’a écrit.
 
 Pas d’insultes, de menaces ni d’attaques en groupe. Si tu ne le dirais pas en face, ne le publie pas.$w$),

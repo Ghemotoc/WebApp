@@ -24,7 +24,7 @@
     "published_other": "{{count}} publiés",
     "draft_one": "{{count}} brouillon",
     "draft_few": "{{count}} brouillons",
-    "draft_many": "{{count}} brouillons",
+    "draft_many": "{{count}} de brouillons",
     "draft_other": "{{count}} brouillons",
     "scheduled_one": "{{count}} programmé",
     "scheduled_few": "{{count}} programmés",
@@ -45,7 +45,7 @@
     "edited": "le public voit « Modifié le {{date}} »",
     "words_one": "{{count, number}} mot",
     "words_few": "{{count, number}} mots",
-    "words_many": "{{count, number}} mots",
+    "words_many": "{{count, number}} de mots",
     "words_other": "{{count, number}} mots",
     "saved": "enregistré le {{date}}"
   },
@@ -64,7 +64,7 @@
     "deletedOn": "Supprimé le {{date}}",
     "daysLeft_one": "Encore {{count}} jour",
     "daysLeft_few": "Encore {{count}} jours",
-    "daysLeft_many": "Encore {{count}} jours",
+    "daysLeft_many": "Encore {{count}} de jours",
     "daysLeft_other": "Encore {{count}} jours"
   },
   "problems": {
@@ -111,7 +111,7 @@
   "lead": {
     "chaptersOut_one": "{{count}} chapitre paru",
     "chaptersOut_few": "{{count}} chapitres parus",
-    "chaptersOut_many": "{{count}} chapitres parus",
+    "chaptersOut_many": "{{count}} de chapitres parus",
     "chaptersOut_other": "{{count}} chapitres parus",
     "noneOut": "Aucun chapitre paru pour l’instant",
     "inDraft": "chapitre {{number}} en brouillon"
@@ -120,22 +120,22 @@
     "notOutYet": "Pas encore paru",
     "reads_one": "{{count, number}} lecture",
     "reads_few": "{{count, number}} lectures",
-    "reads_many": "{{count, number}} lectures",
+    "reads_many": "{{count, number}} de lectures",
     "reads_other": "{{count, number}} lectures",
     "likes_one": "{{count, number}} J’aime",
     "likes_few": "{{count, number}} J’aime",
-    "likes_many": "{{count, number}} J’aime",
+    "likes_many": "{{count, number}} de J’aime",
     "likes_other": "{{count, number}} J’aime",
     "notes_one": "{{count, number}} commentaire",
     "notes_few": "{{count, number}} commentaires",
-    "notes_many": "{{count, number}} commentaires",
+    "notes_many": "{{count, number}} de commentaires",
     "notes_other": "{{count, number}} commentaires"
   },
   "side": {
     "label": "À propos de cette histoire",
     "waiting_one": "{{count}} personne attend la suite",
     "waiting_few": "{{count}} personnes attendent la suite",
-    "waiting_many": "{{count}} personnes attendent la suite",
+    "waiting_many": "{{count}} de personnes attendent la suite",
     "waiting_other": "{{count}} personnes attendent la suite",
     "ping": "Elles recevront une notification à la sortie du chapitre {{number}}.",
     "planHeading": "Le plan",
@@ -147,7 +147,7 @@
   "poemLead": {
     "chaptersOut_one": "{{count}} poème paru",
     "chaptersOut_few": "{{count}} poèmes parus",
-    "chaptersOut_many": "{{count}} poèmes parus",
+    "chaptersOut_many": "{{count}} de poèmes parus",
     "chaptersOut_other": "{{count}} poèmes parus",
     "noneOut": "Aucun poème paru pour l’instant",
     "inDraft": "poème {{number}} en brouillon"

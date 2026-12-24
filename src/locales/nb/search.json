@@ -10,7 +10,7 @@
   },
   "form": {
     "label": "Søk etter fortellinger, skribenter og i Sammen",
-    "placeholder": "Titler, pseudonymer, emneord og Sammen",
+    "placeholder": "Tittel, skribent, emneord",
     "submit": "Søk",
     "clear": "Tøm",
     "clearLabel": "Tøm søkefeltet"

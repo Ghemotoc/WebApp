@@ -13,7 +13,7 @@
   "lastWay": "Conecta otra forma antes de quitar la última.",
   "count_one": "Tienes {{count}} forma de iniciar sesión.",
   "count_few": "Tienes {{count}} formas de iniciar sesión.",
-  "count_many": "Tienes {{count}} formas de iniciar sesión.",
+  "count_many": "Tienes {{count}} de formas de iniciar sesión.",
   "count_other": "Tienes {{count}} formas de iniciar sesión.",
   "email": {
     "name": "Correo y contraseña",

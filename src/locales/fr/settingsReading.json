@@ -25,7 +25,7 @@
     "noTarget": "Aucun objectif",
     "daysOption_one": "{{count}} jour",
     "daysOption_few": "{{count}} jours",
-    "daysOption_many": "{{count}} jours",
+    "daysOption_many": "{{count}} de jours",
     "daysOption_other": "{{count}} jours",
     "goal": "Objectif du mois d’écriture",
     "goalOption": "{{words}} mots",

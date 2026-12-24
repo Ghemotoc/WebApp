@@ -99,7 +99,7 @@
     "approve": "Aprovar e assinar",
     "approved_one": "Assinado: {{count}} certificado criado ou alterado.",
     "approved_few": "Assinado: {{count}} certificados criados ou alterados.",
-    "approved_many": "Assinado: {{count}} certificados criados ou alterados.",
+    "approved_many": "Assinado: {{count}} de certificados criados ou alterados.",
     "approved_other": "Assinado: {{count}} certificados criados ou alterados.",
     "nothingChanged": "Nada mudou: todos os resultados já estavam assinados.",
     "noStudents": "Nenhum estudante entrou ainda.",

@@ -82,13 +82,13 @@
     "g": "g",
     "kg": "kg",
     "ml": "ml",
-    "dl": "dl",
     "l": "l",
     "tsp": "c. à café",
     "tbsp": "c. à soupe",
     "cup": "tasse",
     "piece": "pièce",
-    "to_taste": "selon le goût"
+    "to_taste": "selon le goût",
+    "dl": "dl"
   },
   "allergens": {
     "celery": "Céleri",
@@ -119,11 +119,11 @@
     "count": {
       "recipes_one": "{{count}} recette",
       "recipes_few": "{{count}} recettes",
-      "recipes_many": "{{count}} recettes",
+      "recipes_many": "{{count}} de recettes",
       "recipes_other": "{{count}} recettes",
       "steps_one": "{{count}} tutoriel",
       "steps_few": "{{count}} tutoriels",
-      "steps_many": "{{count}} tutoriels",
+      "steps_many": "{{count}} de tutoriels",
       "steps_other": "{{count}} tutoriels"
     },
     "filters": {
@@ -153,13 +153,13 @@
     "print": "Imprimer le livre",
     "preparing_one": "Préparation de {{count}} page",
     "preparing_few": "Préparation de {{count}} pages",
-    "preparing_many": "Préparation de {{count}} pages",
+    "preparing_many": "Préparation de {{count}} de pages",
     "preparing_other": "Préparation de {{count}} pages",
     "printFailed": "Impossible de préparer le livre pour l’impression. Réessaie.",
     "contents": "Sommaire",
     "pages_one": "{{count}} page",
     "pages_few": "{{count}} pages",
-    "pages_many": "{{count}} pages",
+    "pages_many": "{{count}} de pages",
     "pages_other": "{{count}} pages",
     "guidePlace": "{{book}} · Tutoriel {{number}}",
     "safety": "Consignes de sécurité : {{notes}}"

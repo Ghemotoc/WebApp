@@ -82,13 +82,13 @@
     "g": "g",
     "kg": "kg",
     "ml": "ml",
-    "dl": "dl",
     "l": "l",
     "tsp": "cdta.",
     "tbsp": "cda.",
     "cup": "taza",
     "piece": "ud.",
-    "to_taste": "al gusto"
+    "to_taste": "al gusto",
+    "dl": "dl"
   },
   "allergens": {
     "celery": "Apio",
@@ -119,11 +119,11 @@
     "count": {
       "recipes_one": "{{count}} receta",
       "recipes_few": "{{count}} recetas",
-      "recipes_many": "{{count}} recetas",
+      "recipes_many": "{{count}} de recetas",
       "recipes_other": "{{count}} recetas",
       "steps_one": "{{count}} guía",
       "steps_few": "{{count}} guías",
-      "steps_many": "{{count}} guías",
+      "steps_many": "{{count}} de guías",
       "steps_other": "{{count}} guías"
     },
     "filters": {
@@ -153,13 +153,13 @@
     "print": "Imprimir el libro",
     "preparing_one": "Preparando {{count}} página",
     "preparing_few": "Preparando {{count}} páginas",
-    "preparing_many": "Preparando {{count}} páginas",
+    "preparing_many": "Preparando {{count}} de páginas",
     "preparing_other": "Preparando {{count}} páginas",
     "printFailed": "No se pudo preparar el libro para imprimirlo. Inténtalo de nuevo.",
     "contents": "Índice",
     "pages_one": "{{count}} página",
     "pages_few": "{{count}} páginas",
-    "pages_many": "{{count}} páginas",
+    "pages_many": "{{count}} de páginas",
     "pages_other": "{{count}} páginas",
     "guidePlace": "{{book}} · Guía {{number}}",
     "safety": "Notas de seguridad: {{notes}}"

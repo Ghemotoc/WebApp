@@ -19,7 +19,7 @@
   "textPlaceholder": "Commence à écrire ici. Inscris-toi pour garder le texte.",
   "words_one": "{{count}} mot",
   "words_few": "{{count}} mots",
-  "words_many": "{{count}} mots",
+  "words_many": "{{count}} de mots",
   "words_other": "{{count}} mots",
   "toolbarLabel": "Mise en forme",
   "more": "Plus de mise en forme",

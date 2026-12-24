@@ -2,11 +2,11 @@
   "card": {
     "chapters_one": "{{count}} capitolo",
     "chapters_few": "{{count}} capitoli",
-    "chapters_many": "{{count}} capitoli",
+    "chapters_many": "{{count}} di capitoli",
     "chapters_other": "{{count}} capitoli",
     "stories_one": "{{count}} storia",
     "stories_few": "{{count}} storie",
-    "stories_many": "{{count}} storie",
+    "stories_many": "{{count}} di storie",
     "stories_other": "{{count}} storie",
     "ongoing": "In corso",
     "completed": "Conclusa",

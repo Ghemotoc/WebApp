@@ -13,7 +13,7 @@
   "lastWay": "Collega un altro modo prima di togliere l’ultimo.",
   "count_one": "Hai {{count}} modo per accedere.",
   "count_few": "Hai {{count}} modi per accedere.",
-  "count_many": "Hai {{count}} modi per accedere.",
+  "count_many": "Hai {{count}} di modi per accedere.",
   "count_other": "Hai {{count}} modi per accedere.",
   "email": {
     "name": "Email e password",

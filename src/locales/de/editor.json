@@ -649,25 +649,25 @@
       "g": "g",
       "kg": "kg",
       "ml": "ml",
-      "dl": "dl",
       "l": "l",
       "tsp": "TL",
       "tbsp": "EL",
       "cup": "Tasse",
       "piece": "St.",
-      "to_taste": "nach Geschmack"
+      "to_taste": "nach Geschmack",
+      "dl": "dl"
     },
     "unitNames": {
       "g": "Gramm (g)",
       "kg": "Kilogramm (kg)",
       "ml": "Milliliter (ml)",
-      "dl": "Deziliter (dl)",
       "l": "Liter (l)",
       "tsp": "Teelöffel (TL)",
       "tbsp": "Esslöffel (EL)",
       "cup": "Tasse",
       "piece": "Stück (St.)",
-      "to_taste": "nach Geschmack"
+      "to_taste": "nach Geschmack",
+      "dl": "Deziliter (dl)"
     },
     "allergens": {
       "celery": "Sellerie",

@@ -8,7 +8,7 @@
     "heading": "O acesso está em pausa",
     "body_one": "Erros demais seguidos. Tente de novo em {{count}} minuto, ou redefina a senha agora.",
     "body_few": "Erros demais seguidos. Tente de novo em {{count}} minutos, ou redefina a senha agora.",
-    "body_many": "Erros demais seguidos. Tente de novo em {{count}} minutos, ou redefina a senha agora.",
+    "body_many": "Erros demais seguidos. Tente de novo em {{count}} de minutos, ou redefina a senha agora.",
     "body_other": "Erros demais seguidos. Tente de novo em {{count}} minutos, ou redefina a senha agora."
   },
   "websiteOnly": "Esta conta só funciona no site.",

@@ -82,13 +82,13 @@
     "g": "g",
     "kg": "kg",
     "ml": "ml",
-    "dl": "dl",
     "l": "l",
     "tsp": "colher de chá",
     "tbsp": "colher de sopa",
     "cup": "xícara",
     "piece": "un.",
-    "to_taste": "a gosto"
+    "to_taste": "a gosto",
+    "dl": "dl"
   },
   "allergens": {
     "celery": "Aipo",
@@ -119,11 +119,11 @@
     "count": {
       "recipes_one": "{{count}} receita",
       "recipes_few": "{{count}} receitas",
-      "recipes_many": "{{count}} receitas",
+      "recipes_many": "{{count}} de receitas",
       "recipes_other": "{{count}} receitas",
       "steps_one": "{{count}} guia",
       "steps_few": "{{count}} guias",
-      "steps_many": "{{count}} guias",
+      "steps_many": "{{count}} de guias",
       "steps_other": "{{count}} guias"
     },
     "filters": {
@@ -153,13 +153,13 @@
     "print": "Imprimir o livro",
     "preparing_one": "Preparando {{count}} página",
     "preparing_few": "Preparando {{count}} páginas",
-    "preparing_many": "Preparando {{count}} páginas",
+    "preparing_many": "Preparando {{count}} de páginas",
     "preparing_other": "Preparando {{count}} páginas",
     "printFailed": "Não foi possível preparar o livro para impressão. Tente de novo.",
     "contents": "Sumário",
     "pages_one": "{{count}} página",
     "pages_few": "{{count}} páginas",
-    "pages_many": "{{count}} páginas",
+    "pages_many": "{{count}} de páginas",
     "pages_other": "{{count}} páginas",
     "guidePlace": "{{book}} · Guia {{number}}",
     "safety": "Notas de segurança: {{notes}}"

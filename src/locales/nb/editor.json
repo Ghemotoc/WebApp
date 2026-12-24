@@ -649,25 +649,25 @@
       "g": "g",
       "kg": "kg",
       "ml": "ml",
-      "dl": "dl",
       "l": "l",
       "tsp": "ts",
       "tbsp": "ss",
       "cup": "kopp",
       "piece": "stk.",
-      "to_taste": "etter smak"
+      "to_taste": "etter smak",
+      "dl": "dl"
     },
     "unitNames": {
       "g": "gram (g)",
       "kg": "kilo (kg)",
       "ml": "milliliter (ml)",
-      "dl": "desiliter (dl)",
       "l": "liter (l)",
       "tsp": "teskje (ts)",
       "tbsp": "spiseskje (ss)",
       "cup": "kopp",
       "piece": "stykk (stk.)",
-      "to_taste": "etter smak"
+      "to_taste": "etter smak",
+      "dl": "desiliter (dl)"
     },
     "allergens": {
       "celery": "Selleri",

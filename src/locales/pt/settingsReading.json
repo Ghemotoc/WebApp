@@ -25,7 +25,7 @@
     "noTarget": "Sem meta",
     "daysOption_one": "{{count}} dia",
     "daysOption_few": "{{count}} dias",
-    "daysOption_many": "{{count}} dias",
+    "daysOption_many": "{{count}} de dias",
     "daysOption_other": "{{count}} dias",
     "goal": "Meta do mês de escrita",
     "goalOption": "{{words}} palavras",

@@ -36,7 +36,7 @@
     "someone": "Alguien",
     "two": "{{first}} y {{second}}",
     "many_one": "{{first}}, {{second}} y {{count}} persona más",
-    "many_many": "{{first}}, {{second}} y {{count}} personas más",
+    "many_many": "{{first}}, {{second}} y {{count}} de personas más",
     "many_other": "{{first}}, {{second}} y {{count}} personas más",
     "moderationTeam": "Equipo de moderación:",
     "many_few": "{{first}}, {{second}} y {{count}} personas más",
@@ -144,7 +144,7 @@
   },
   "grouped": {
     "reactions_one": "{{count}} reacción",
-    "reactions_many": "{{count}} reacciones",
+    "reactions_many": "{{count}} de reacciones",
     "reactions_other": "{{count}} reacciones",
     "reactions_few": "{{count}} reacciones"
   },
