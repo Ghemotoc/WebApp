@@ -4,7 +4,8 @@
 --   newest English text only starts on a later day;
 -- - every translated guide passes the checks Publish runs and has every text of the English guide on
 --   show and of the one still to come;
--- - the English guide on writer's block says how many kinds of stuck it lists;
+-- - the English guide on writer's block says how many kinds of stuck it lists, and the one
+--   on chapter endings has its corrected sentence;
 -- - the guide areas and the author's lines are in every language, Romanian too;
 -- - a guide's settings (picks, related, review day, an area's icon) never hide a translation, and a
 --   missing text still does.
@@ -15,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(13);
+select plan(14);
 
 /* ---------- The guides on the site ---------- */
 
@@ -98,6 +99,14 @@ select is(
    order by versions.show_from desc, versions.published_at desc limit 1),
   'Five kinds of stuck, how Mary Shelley got out of hers, a scene restarted step by step and a ten-minute way back in.',
   'the newest English guide on writer''s block counts as many kinds of stuck as it lists');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,3,body}', 'The day ends for us too, and we can sleep') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'hooks-at-the-end-of-a-chapter' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on chapter endings has the corrected sentence about the boy');
 
 /* ---------- Settings are not words to translate ---------- */
 
