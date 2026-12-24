@@ -304,12 +304,11 @@
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Citește de aici: %1$s</string>
     <string name="common__website__landing__anotherPassage">Alt pasaj</string>
-    <string name="common__website__landing__guessButton">Din ce poveste e?</string>
+    <string name="common__website__landing__guessButton">Ghicește titlul</string>
     <string name="common__website__landing__guessHeading">Din ce poveste e?</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessRight">Corect: este &lt;b&gt;%1$s&lt;/b&gt; de %2$s.</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="common__website__landing__guessWrong">Nu aceasta. Este &lt;b&gt;%1$s&lt;/b&gt; de %2$s.</string>
+    <string name="common__website__landing__guessRight">Ai ghicit!</string>
+    <!-- %1 = title -->
+    <string name="common__website__landing__guessWrong">Nu acesta. Este &lt;b&gt;%1$s&lt;/b&gt;.</string>
     <string name="common__website__landing__quoteMark">”</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">

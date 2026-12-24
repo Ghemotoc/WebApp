@@ -319,10 +319,10 @@
       "writingNow_few": "{{count}} pessoas escrevendo agora",
       "writingNow_many": "{{count}} de pessoas escrevendo agora",
       "writingNow_other": "{{count}} pessoas escrevendo agora",
-      "guessButton": "Que história é esta?",
+      "guessButton": "Adivinhe o título",
       "guessHeading": "Que história é esta?",
-      "guessRight": "Certo: é <b>{{title}}</b>, de {{author}}.",
-      "guessWrong": "Não é esta. É <b>{{title}}</b>, de {{author}}.",
+      "guessRight": "Acertou!",
+      "guessWrong": "Não é este. É <b>{{title}}</b>.",
       "quoteMark": "“"
     },
     "allGenres": "Todos os gêneros",

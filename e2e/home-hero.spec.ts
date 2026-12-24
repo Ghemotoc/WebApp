@@ -96,14 +96,14 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
      * address the answer shows.
      */
     async function guessAndReadAddress(): Promise<string | null> {
-      await passage.getByRole('button', { name: 'Din ce poveste e?' }).click();
+      await passage.getByRole('button', { name: 'Ghicește titlul' }).click();
       const choices = passage.getByRole('group', { name: 'Din ce poveste e?' }).getByRole('button');
       await expect(choices).toHaveCount(3);
       // Opening the guess puts the keyboard on the first title.
       await expect(choices.first()).toBeFocused();
       await choices.first().click();
       await expect(choices.first()).toHaveAttribute('aria-pressed', 'true');
-      await expect(passage.getByText(/^(Corect:|Nu aceasta\.)/)).toBeVisible();
+      await expect(passage.getByText(/^(Ai ghicit!|Nu acesta\.)/)).toBeVisible();
       const readFromHere = passage.getByRole('link', { name: /^Citește de aici: .+$/ });
       await expect(readFromHere).toHaveAttribute('href', /^\/s\/[a-z0-9-]+\/[a-z0-9]{8}$/);
       return readFromHere.getAttribute('href');

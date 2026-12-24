@@ -329,10 +329,10 @@
       "writingNow_one": "{{count}} persoană scrie acum",
       "writingNow_few": "{{count}} persoane scriu acum",
       "writingNow_other": "{{count}} de persoane scriu acum",
-      "guessButton": "Din ce poveste e?",
+      "guessButton": "Ghicește titlul",
       "guessHeading": "Din ce poveste e?",
-      "guessRight": "Corect: este <b>{{title}}</b> de {{author}}.",
-      "guessWrong": "Nu aceasta. Este <b>{{title}}</b> de {{author}}.",
+      "guessRight": "Ai ghicit!",
+      "guessWrong": "Nu acesta. Este <b>{{title}}</b>.",
       "quoteMark": "”"
     },
     "allGenres": "Orice gen",
