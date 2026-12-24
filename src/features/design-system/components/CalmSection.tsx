@@ -1,7 +1,7 @@
 /**
  * CalmSection: the simplified design's hero, meter, switch and sheet on /design (bundle CALM-4),
  * so they can be seen and tested in one place.
- * Who uses it: DesignPage. What it calls: Hero, Meter, Switch, Sheet and Button.
+ * Who uses it: DesignPage. What it calls: Hero, Meter, SwitchRow, Sheet and Button.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Hero } from '@/components/ui/Hero';
 import { Meter } from '@/components/ui/Meter';
 import { Sheet } from '@/components/ui/Sheet';
-import { Switch } from '@/components/ui/Switch';
+import { SwitchRow } from '@/components/ui/SwitchRow';
 
 import { DesignSection } from './DesignSection';
 
@@ -44,7 +44,7 @@ export function CalmSection() {
         <p className="m-0 type-meta">{progress}</p>
       </Hero>
       <div className="flex flex-wrap items-center gap-6">
-        <Switch
+        <SwitchRow
           label={t('calm.switchLabel')}
           isOn={isOn}
           onToggle={() => setIsOn(!isOn)}

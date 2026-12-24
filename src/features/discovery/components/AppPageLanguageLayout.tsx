@@ -9,8 +9,9 @@
  * and one whose browser reads another open language to that one's (S1-E18-02).
  * This happens only on the page the visit starts on (opened from a search result or a link): a
  * visitor who reached Discover through the site's own links keeps the language they were reading
- * in. A member, or a visitor who picked a language from the menu, keeps their own language
- * wherever they land: the address never moves them, so in-app links to "/discover" keep working
+ * in. A member, or a visitor who picked a language from the menu, reads an address that names an
+ * open language in it too, because the app starts in it (S1-E18-25; src/lib/visit-language.ts). At
+ * a plain address they keep their own language, and the address never moves them, so in-app links to "/discover" keep working
  * for a Romanian reader.
  *
  * Who calls it: src/app/router.tsx, as a layout route around the app pages and their "/ro" copies.

@@ -14,6 +14,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(18);
 
+-- The switch is off since S1-E11-101; this test shows the picks, so it goes on first.
+update public.feature_flags set is_enabled = true where key = 'prompt_picks';
+
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', '{"sub": "' || persona_id || '", "role": "authenticated"}', true);
@@ -41,7 +44,6 @@ update public.feature_flags set is_enabled = false where key in ('adults_only', 
 -- Members give their full date of birth, as on the live site; Adult work needs it (S1-E10-16).
 update public.profiles set birth_date = make_date(birth_year, 1, 1)
 where id = '00000000-0000-4000-8000-000000000001';
-
 -- Two prompts: last week's (the one picked from) and an older one.
 insert into public.writing_prompts (id, prompt_ro, prompt_en, starts_on)
 values ('00000000-0000-4000-9475-0000000000a1', 'O scrisoare.', 'A letter.', public.romania_today() - 8),

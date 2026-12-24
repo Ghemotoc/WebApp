@@ -17,9 +17,9 @@ const scriptSource = readFileSync(resolve(process.cwd(), 'server/start-files.bro
 
 /** A small list in the shape startFilesListOf() makes (server/start-files.ts). */
 const list = {
-  sets: ['english', 'help words', 'member', 'touch', 'visitor', 'romanian'],
+  sets: ['english', 'help words', 'member', 'touch', 'visitor', 'romanian', 'swedish'],
   languages: ['en', 'ro', 'sv'],
-  texts: { ro: [5], en: [0] },
+  texts: { ro: [5], en: [0], sv: [6] },
   everyPage: [{ who: 'touch', sets: [3] }],
   pages: [
     {
@@ -93,12 +93,21 @@ describe('the script that asks early for the first page', () => {
     expect(filesAskedFor({ path: '/settings' })).toEqual(['/assets/english.js']);
   });
 
+  it('asks for the language the address names, with English behind it (S1-E18-25)', () => {
+    const kept = { [LANGUAGE_STORAGE_KEY]: 'en' };
+    expect(filesAskedFor({ path: '/sv/settings', kept })).toEqual([
+      '/assets/swedish.js',
+      '/assets/english.js',
+    ]);
+  });
+
   it.each<FakeVisit>([
     { path: '/help', browserLanguages: ['ro-RO', 'en'] },
     { path: '/help', browserLanguages: ['fr', 'en', 'ro'] },
     { path: '/help', browserLanguages: ['fr'] },
     { path: '/ro/help', browserLanguages: ['en'] },
     { path: '/ro/help', kept: { [LANGUAGE_STORAGE_KEY]: 'en' } },
+    { path: '/ro', kept: { [LANGUAGE_STORAGE_KEY]: 'en' } },
     { path: '/help', kept: { [LANGUAGE_STORAGE_KEY]: 'ro' } },
     { path: '/help', kept: { [LANGUAGE_STORAGE_KEY]: 'unknown' }, browserLanguages: ['ro'] },
   ])('starts in the language the app starts in: %o', (visit) => {

@@ -47,6 +47,11 @@ import {
 } from './notification-emails/account-deletion';
 import { appealOutcomeParagraphs, type AppealOutcome } from './notification-emails/appeal-outcome';
 import { banReasonsParagraphs, type BanReasons } from './notification-emails/ban-reasons';
+import {
+  decisionReversedLine,
+  decisionReversedOf,
+  type DecisionReversed,
+} from './notification-emails/decision-reversed';
 import { emailWordsFor } from './email-reader';
 import { emailDateLocale, emailLanguageFor } from './email-texts';
 import { emailBrandOf } from './send-email';
@@ -77,6 +82,7 @@ export interface EmailNotificationItem {
     | 'account_copy'
     | 'account_deletion'
     | 'appeal_outcome'
+    | 'decision_reversed'
     | 'new_message';
   actors: { handle: string; display_name: string }[];
   actor_count: number;
@@ -97,6 +103,8 @@ export interface EmailNotificationItem {
   account_deletion?: AccountDeletion;
   /** The outcome of an appeal, to a person who can't sign in to read it (S1-E10-30). */
   appeal_outcome?: AppealOutcome;
+  /** The team's message about a reversed decision, when a new password comes first (S1-E10-34). */
+  decision_reversed?: DecisionReversed;
 }
 
 /** One claimed email, as email_worker_claim() answers it. */
@@ -155,6 +163,8 @@ const lineKeys: Record<EmailNotificationItem['kind'], string> = {
   account_copy: 'accountCopyReady',
   account_deletion: 'accountDeletionWhat',
   appeal_outcome: 'appealOutcomeUpheld',
+  // Its words are the team's own message, so this line is never read (S1-E10-34).
+  decision_reversed: 'moderationDecision',
   new_message: 'newMessage',
 };
 
@@ -179,6 +189,7 @@ const accountKinds = new Set<EmailNotificationItem['kind']>([
   'account_copy',
   'account_deletion',
   'appeal_outcome',
+  'decision_reversed',
 ]);
 
 /** The subject of each kind that is always sent (delivery 'required'), by its email.json key. */
@@ -319,6 +330,8 @@ export function notificationLine(
   read: ReadText,
   language = 'en',
 ): string {
+  // A reversed decision is the team's own message, not a line of ours (S1-E10-34).
+  if (item.decision_reversed !== undefined) return item.decision_reversed.message;
   // Several people take the plural verb in Romanian ("au început"), so they have their own line.
   const lineKey = item.is_request === true ? 'newMessageRequest' : lineKeys[item.kind];
   const plural = takesManyForm(item) ? 'Many' : '';
@@ -441,6 +454,9 @@ function closedAccountSubjectOf(claimed: ClaimedEmail, read: ReadText): string |
   if (appeal !== null) {
     return read('notificationEmails.subjectAppealOutcome', { reference: appeal.reference });
   }
+  // A reversed decision (S1-E10-34) has the subject of the team's message in the app.
+  const reversed = decisionReversedOf(claimed.items);
+  if (reversed !== null) return reversed.subject;
   // A closed account with a copy of the data (S1-E13-10) says both in the subject.
   if (accountCopyOf(claimed) !== null) return read('notificationEmails.subjectAccountCopy');
   return isAboutClosedAccount(claimed) ? read('notificationEmails.subjectAccountClosed') : null;
@@ -508,6 +524,9 @@ function unusedAccountLinkOf(
  * @returns the line and its link, or null for every other email
  */
 function closedAccountLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink | null {
+  // A reversed decision (S1-E10-34): the log-in page, where a new password is asked for.
+  const reversed = decisionReversedOf(claimed.items);
+  if (reversed !== null) return decisionReversedLine(reversed, siteUrl);
   const accountCopy = accountCopyOf(claimed);
   if (accountCopy !== null) {
     return {
