@@ -5,9 +5,9 @@
 # write is tried first and must be refused. scripts/classics/word-check.py says how it compares
 # without exporting any text, and what it writes (addresses, chapter numbers, results, word counts,
 # the word number of the first difference; never text).
-# Who starts it: a person, from Actions > "Word check classics" > Run workflow, never on its own, and
-# never beside a load or a release: it shares the loader's run group, so it waits for a load and a
-# load waits for it.
+# Who starts it: a person, from Actions > "Word check classics" > Run workflow, never on its own.
+# The shared run group keeps it away from loads only, not from releases: a release needs William's
+# word first. Never start it while a load is waiting, because GitHub would cancel the waiting load.
 # What it needs: the loader's secret, CLASSICS_DATABASE_URL (never printed).
 # Carrying on: the log's last line gives the last book id; give it as from_story next time.
 name: Word check classics

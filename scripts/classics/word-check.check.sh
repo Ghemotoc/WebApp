@@ -50,10 +50,21 @@ run --state $S/state.json --out $S/out.tsv > $S/run.txt 2>&1; rc=$?; cat $S/run.
 # A run stopped after 4 queries, then carried on from its state file.
 WORD_CHECK_TEST_STOP_AFTER=4 run --state $S/state2.json --out $S/out2.tsv > $S/run2a.txt 2>&1; rc2a=$?
 run --state $S/state2.json --out $S/out2.tsv > $S/run2b.txt 2>&1; rc2b=$?
+# A chapter that stops being published between the two reads (local database only).
+mkdir -p $S/pause
+WORD_CHECK_TEST_PAUSE_DIR=$S/pause run --state $S/state4.json --out $S/out4.tsv > $S/run4.txt 2>&1 &
+pid4=$!
+for i in {1..600}; do [ -f $S/pause/ready ] && break; sleep 0.2; done
+changed=$(cat $S/pause/ready)
+q "update public.chapters set status = 'draft' where id = '$changed'"
+changed_at=$(q "select s.slug || chr(9) || c.position from public.chapters c join public.stories s on s.id = c.story_id where c.id = '$changed'")
+touch $S/pause/go; wait $pid4; rc4=$?
+q "update public.chapters set status = 'published' where id = '$changed'"
+print -r -- "$changed_at" > $S/changed.txt
 # A database that can't be reached.
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:1/postgres python3 -I scripts/classics/word-check.py --order $S/order.txt \
   --state $S/state3.json --out $S/out3.tsv --rest 2 > $S/run3.txt 2>&1; rc3=$?
-python3 - "$S" "$DB" $rc2a $rc2b $rc3 <<EOF
+python3 - "$S" "$DB" $rc2a $rc2b $rc3 $rc4 <<EOF
 import csv, sys, json, subprocess
 S = sys.argv[1]
 rows = list(csv.reader(open(S + "/out.tsv"), delimiter="\t"))[1:]
@@ -99,6 +110,11 @@ err = open(S + "/run3.txt").read()
 ok = int(sys.argv[5]) == 1 and "connection failed" in err and "127.0.0.1" not in err and "postgres@" not in err and "psql" not in err
 bad += not ok
 print(("ok: " if ok else "WRONG: ") + f"an unreachable database: exit {sys.argv[5]}, told as: {err.strip().splitlines()[-1] if err.strip() else ''}")
+slug4, pos4 = open(S + "/changed.txt").read().strip().split("\t")
+rows4 = {(r[0], r[1]): r[2] for r in csv.reader(open(S + "/out4.tsv"), delimiter="\t")}
+ok = int(sys.argv[6]) == 0 and rows4.get((slug4, pos4)) == "changed during the check"
+bad += not ok
+print(("ok: " if ok else "WRONG: ") + f"a chapter unpublished between the reads: {slug4} chapter {pos4} is {rows4.get((slug4, pos4))!r} (exit {sys.argv[6]})")
 sys.exit(1 if bad or leak else 0)
 EOF
 r=$?; [ $rc = 0 ] || { echo "word-check.py exit $rc"; exit 1; }; exit $r

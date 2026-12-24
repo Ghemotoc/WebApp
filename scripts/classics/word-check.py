@@ -14,11 +14,13 @@ How it compares, without exporting any text (the CTO's seven conditions, 24 Dec 
    line counts and the places (word number, line number) of the first difference. Errors are told
    in fixed words; nothing the database says is printed.
 3. Only the classics account (public.classics_account_id()), only published, not deleted chapters of
-   public, not deleted books; only the tables stories and chapters, and the account's one profile
+   public, not deleted books, and every chapter query names that limit itself; only the tables stories and chapters, and the account's one profile
    (inside classics_account_id()).
-4. default_transaction_read_only = on before the first query, and a write must be refused first.
+4. Every query runs in its own read-only transaction (begin transaction read only ... commit), and
+   the database must answer "on" to show transaction_read_only first; nothing is set for the whole
+   session, because the pooler may hand a session on. A write must be refused first (25006).
 5. The loader's existing secret, CLASSICS_DATABASE_URL, given as DATABASE_URL; never printed.
-6. 200 chapters at a time, by id; a 10 s limit per query; at least 2 s rest. The load's stop rule:
+6. 200 chapters at a time, by book and position; a 10 s limit per query; at least 2 s rest. The load's stop rule:
    the home page over 3 s or failing twice in a row stops the run, and so does a query that takes
    too long twice. Never beside a load or a release: the workflow shares the loader's run group.
 7. Carries on after a stop: a book counts as done only once its last chapter is compared, and the
@@ -34,8 +36,9 @@ Usage: python3 -I scripts/classics/word-check.py --order <load-order.txt> --stat
          --out <results.tsv> [--books 100] [--rest 2] [--from-story <book id>]
 Environment: DATABASE_URL (required, never printed), SITE_URL (the home page for the stop rule;
 leave out only for a local test database).
+A chapter that stops being public or published between the two reads is "changed during the check".
 Exit: 0 finished, or the --books limit reached; 1 an error, or a full run that missed books;
-3 a write was not refused (nothing else ran); 75 the site or the database stayed slow (carry on
+3 a write was not refused, or a transaction did not say it was read only; 75 the site or the database stayed slow (carry on
 later from the last book id); 64 bad input.
 """
 import argparse
@@ -56,10 +59,16 @@ BATCH = 200
 SITE_LIMIT_SECONDS = 3
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 PUBLIC = "s.user_id = public.classics_account_id() and s.visibility = 'public' and s.deleted_at is null"
+# Every chapter query names the limit itself (PRIVACY, 24 Dec 2026).
+OF_PUBLIC_CLASSIC = f"exists (select 1 from public.stories s where s.id = c.story_id and {PUBLIC})"
 
 
 class Slow(Exception):
     """The site or the database stayed slow: carry on later (exit 75)."""
+
+
+class NotReadOnly(Exception):
+    """The transaction did not say it was read only: stop at once (exit 3)."""
 
 
 class Failed(Exception):
@@ -114,8 +123,10 @@ def first_difference(a, b):
 
 
 def error_kind(stderr):
-    """Fixed words for what went wrong; the database's own message (host, user) is never shown."""
-    if "statement timeout" in stderr or "canceling statement" in stderr:
+    """Fixed words for what went wrong; the database's own message (host, user) is never shown.
+    psql runs with VERBOSITY=sqlstate, so the database answers with codes (57014: cancelled by the
+    time limit)."""
+    if "57014" in stderr:
         return "query took too long"
     if any(sign in stderr for sign in ("could not connect", "connection to server", "could not translate host",
                                        "password authentication", "timeout expired", "Connection refused")):
@@ -133,6 +144,19 @@ class Database:
         local = "@127.0.0.1:" in os.environ.get("DATABASE_URL", "")
         self.stop_after = int(os.environ.get("WORD_CHECK_TEST_STOP_AFTER", "0")) if local else 0
         self.queries = 0
+        # Only for the local test: wait before the first differing chapter is read, so the test can
+        # change that chapter in between (word-check.check.sh).
+        pause = os.environ.get("WORD_CHECK_TEST_PAUSE_DIR", "") if local else ""
+        self.test_pause = (lambda chapter_id: self._pause(pause, chapter_id)) if pause else None
+
+    def _pause(self, folder, chapter_id):
+        self.test_pause = None
+        with open(os.path.join(folder, "ready"), "w") as ready:
+            ready.write(chapter_id)
+        for _ in range(600):
+            if os.path.exists(os.path.join(folder, "go")):
+                return
+            time.sleep(0.2)
 
     def site_check(self):
         """The load's stop rule: over 3 s or a failure twice in a row stops the run."""
@@ -152,10 +176,19 @@ class Database:
         raise Slow("the home page was slow or failing twice in a row")
 
     def psql(self, sql):
-        return subprocess.run(
-            ["psql", os.environ["DATABASE_URL"], "--no-psqlrc", "-X", "-q", "-At", "-F", "\t", "-v", "ON_ERROR_STOP=1",
-             "-c", "set default_transaction_read_only = on", "-c", "set statement_timeout = '10s'", "-c", sql],
+        """One read-only transaction for one query: the lock and the time limit end with it."""
+        result = subprocess.run(
+            ["psql", os.environ["DATABASE_URL"], "--no-psqlrc", "-X", "-q", "-At", "-F", "\t",
+             "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=sqlstate",
+             "-c", "begin transaction read only", "-c", "set local statement_timeout = '10s'",
+             "-c", "show transaction_read_only", "-c", sql, "-c", "commit"],
             capture_output=True, text=True)
+        if result.returncode == 0:
+            first, _, rest = result.stdout.partition("\n")
+            if first != "on":
+                raise NotReadOnly()
+            result.stdout = rest
+        return result
 
     def run(self, sql):
         self.site_check()
@@ -165,7 +198,7 @@ class Database:
         for attempt in range(2):
             result = self.psql(sql)
             if result.returncode == 0:
-                return [line.split("\t") for line in result.stdout.splitlines() if line]
+                return [line.split("\t") for line in result.stdout.split("\n") if line]
             kind = error_kind(result.stderr)
             if kind != "query took too long":
                 raise Failed(kind)
@@ -175,7 +208,7 @@ class Database:
 
     def write_is_refused(self):
         result = self.psql("update public.stories set title = title where false")
-        if result.returncode != 0 and "read-only transaction" in result.stderr:
+        if result.returncode != 0 and "25006" in result.stderr:
             return True
         if result.returncode != 0:
             raise Failed(error_kind(result.stderr))
@@ -231,11 +264,16 @@ def best_match(candidates, live_md5s):
 def compare_chapter(db, args, entry, position, chapter_id):
     """Reads one differing chapter from the database and its pack, compares them in memory and
     returns only counts and places: (result, live words, pack words, word, live lines, pack lines, line)."""
-    row = db.run(f"select translate(encode(convert_to(coalesce(published_title, '') || chr(10) || "
-                 f"coalesce(published_body, ''), 'UTF8'), 'base64'), chr(10), '') "
-                 f"from public.chapters where id = '{chapter_id}'")
+    if db.test_pause:
+        db.test_pause(chapter_id)
+    row = db.run(f"select translate(encode(convert_to(coalesce(c.published_title, '') || chr(10) || "
+                 f"coalesce(c.published_body, ''), 'UTF8'), 'base64'), chr(10), '') "
+                 f"from public.chapters c where c.id = '{chapter_id}' and c.status = 'published' "
+                 f"and c.deleted_at is null and {OF_PUBLIC_CLASSIC}")
     time.sleep(args.rest)
-    live_text = base64.b64decode(row[0][0]).decode("utf-8") if row else ""
+    if not row:
+        return "changed during the check", "", "", "", "", "", ""
+    live_text = base64.b64decode(row[0][0]).decode("utf-8")
     pack_text = "\n".join(pack_chapter(entry, position))
     lw, pw, ll, pl = words(live_text), words(pack_text), lines(live_text), lines(pack_text)
     word_place, line_place = first_difference(lw, pw), first_difference(ll, pl)
@@ -256,19 +294,22 @@ def check(args, db, out, state, totals):
         if not stories:
             break
         ids = ",".join(f"'{s[0]}'" for s in stories)
-        live, last_chapter = {}, "00000000-0000-0000-0000-000000000000"
+        # Paged by (book, position, id), the order of the index chapters_story_position_idx, so the
+        # query never walks the whole chapters table by id.
+        live, after = {}, "('00000000-0000-0000-0000-000000000000', -2147483648, '00000000-0000-0000-0000-000000000000')"
         while True:
             rows = db.run(
                 f"select c.id, c.story_id, c.position, md5(coalesce(c.published_title, '') || chr(10) || "
                 f"coalesce(c.published_body, '')), c.published_word_count from public.chapters c "
                 f"where c.story_id in ({ids}) and c.status = 'published' and c.deleted_at is null "
-                f"and c.id > '{last_chapter}' order by c.id limit {BATCH}")
+                f"and {OF_PUBLIC_CLASSIC} and (c.story_id, c.position, c.id) > {after} "
+                f"order by c.story_id, c.position, c.id limit {BATCH}")
             time.sleep(args.rest)
             for chapter_id, story_id, position, digest, word_count in rows:
                 live.setdefault(story_id, {})[int(position)] = (chapter_id, bytes.fromhex(digest), word_count)
             if len(rows) < BATCH:
                 break
-            last_chapter = rows[-1][0]
+            after = f"('{rows[-1][1]}', {int(rows[-1][2])}, '{rows[-1][0]}')"
         for story_id, slug, title, language in stories:
             language = language or None
             chapters = live.get(story_id, {})
@@ -329,6 +370,10 @@ def main():
         print("A write is refused: the session is read only.")
         books = check(args, db, out, state, totals)
         public = int(db.run(f"select count(*) from public.stories s where {PUBLIC}")[0][0])
+    except NotReadOnly:
+        print("Stopped: a transaction did not say it was read only. "
+              f"Carry on with from_story {state['last_story'] or '(the start)'}.", file=sys.stderr)
+        return 3
     except Slow as stop:
         print(f"Stopped: {stop}. Carry on with from_story {state['last_story'] or '(the start)'}.", file=sys.stderr)
         print(json.dumps(totals))
@@ -336,6 +381,11 @@ def main():
     except Failed as stop:
         print(f"Stopped: {stop}. Carry on with from_story {state['last_story'] or '(the start)'}.", file=sys.stderr)
         print(json.dumps(totals))
+        return 1
+    except Exception as fault:
+        # Any other fault: its type only, never its message (it could hold text or a host).
+        print(f"Stopped: {type(fault).__name__}. Carry on with from_story {state['last_story'] or '(the start)'}.",
+              file=sys.stderr)
         return 1
     print(json.dumps(totals))
     print(f"Books this run: {books}, in {time.time() - started:.0f} s; books checked in all: {state['done']}; "
