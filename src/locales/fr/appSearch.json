@@ -1,11 +1,17 @@
 {
-  "placeholder": "Histoires, auteurs, tags",
+  "placeholder": "Histoires, auteurs, #tags",
   "recent": "Récentes",
   "browse": "Parcourir",
-  "tag": "Tag",
   "checkSpelling": "Vérifie l’orthographe, ou essaie un nom d’auteur ou un #tag.",
   "searchFor": "Rechercher « {{term}} »",
-  "kinds": "Types de textes",
-  "classicsNote": "Lecture gratuite. Des œuvres du domaine public, avec la source indiquée sur chacune.",
-  "everyClassic": "Tous les classiques"
+  "todaysPicks": "La sélection du jour",
+  "filter": "Filtres",
+  "showStories_one": "Voir {{count}} histoire",
+  "showStories_many": "Voir {{count}} d’histoires",
+  "showStories_other": "Voir {{count}} histoires",
+  "any": "Peu importe",
+  "recentlyAdded": "Ajouts récents",
+  "storiesBy": "Histoires de {{name}}",
+  "read": "Lire",
+  "readStory": "Lire {{title}}"
 }

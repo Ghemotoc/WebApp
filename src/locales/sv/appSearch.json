@@ -1,11 +1,16 @@
 {
-  "placeholder": "Berättelser, skribenter, taggar",
+  "placeholder": "Berättelser, skribenter, #taggar",
   "recent": "Senaste",
   "browse": "Bläddra",
-  "tag": "Tagg",
   "checkSpelling": "Kontrollera stavningen, eller prova en skribent eller #tagg.",
   "searchFor": "Sök efter ”{{term}}”",
-  "kinds": "Typer av texter",
-  "classicsNote": "Gratis att läsa. Verk fria från upphovsrätt, med källan angiven för varje verk.",
-  "everyClassic": "Alla klassiker"
+  "todaysPicks": "Dagens val",
+  "filter": "Filter",
+  "showStories_one": "Visa {{count}} berättelse",
+  "showStories_other": "Visa {{count}} berättelser",
+  "any": "Alla",
+  "recentlyAdded": "Nyligen tillagda",
+  "storiesBy": "Berättelser av {{name}}",
+  "read": "Läs",
+  "readStory": "Läs {{title}}"
 }
