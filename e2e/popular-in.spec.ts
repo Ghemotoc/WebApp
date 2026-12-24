@@ -21,6 +21,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { addEnoughStories, removeEnoughStories } from './support/enoughStories';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 import { createTestAccount, removeTestAccount } from './support/testAccounts';
 
@@ -53,6 +54,7 @@ function addMembers() {
 
 /** Removes this spec's stories, scores and members, and puts the settings back. */
 function cleanUp() {
+  removeEnoughStories();
   for (const [email] of members) removeTestAccount(email);
   runSql(`delete from public.chapters where code like 'pope2e%';
     delete from public.stories where slug like 'pop-e2e-%';
@@ -65,6 +67,8 @@ function cleanUp() {
 function seedStories() {
   cleanUp();
   addMembers();
+  // A row shows from five stories on (S1-E5-24); these five have no reads, so they come last.
+  addEnoughStories();
   const rows = stories.map(
     ([slug, title]) =>
       `('${adultWriterId}', '${slug}', '${title}', 'x', 'en',

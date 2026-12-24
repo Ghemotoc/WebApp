@@ -2217,6 +2217,7 @@ DiscoverPage
   │  "How ranking works") · FeaturedBand (sky card, "1 of 3" and arrows) · the rows
   │  side: ReadSideColumn (HomeWritingCard and HomeSideContinue for a member, ReadWritersToFollow)
   ▼  DiscoverShelf × (the order of the setting discover_shelves) → useStoryShelf (21 rows)
+  │  under five stories in the reader's languages: read again in every language, theirs first; still under five: no row (lib/shelfMinimum.ts, S1-E5-24)
 StoryListPage (listFromParams() picks the list from the address; requestFromAddress() the filters)
   │  ListColumns: from 1200 px a 400 px side column with OtherLists ("Other lists", lib/otherLists.ts) beside a list named by its kind alone (NEWLOOK-4b, board A05)
   │  StoryListHeader (breadcrumb with a chevron, title, then a lead: the list's sentence (lists.<kind>Lead) or the staff line · "n stories." · the rating sentence; a deep genre band on a category)

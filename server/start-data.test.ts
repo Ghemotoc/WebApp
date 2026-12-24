@@ -49,6 +49,27 @@ afterEach(() => {
 });
 
 describe('the answers the server sends along', () => {
+  it('fill a nearly empty shelf with other languages, as the app does (S1-E5-24)', async () => {
+    // One Romanian story people read this week, and plenty of finished ones.
+    const database = vi.fn<typeof fetch>(async (_address, options) => {
+      const body = typeof options?.body === 'string' ? options.body : '{}';
+      const { list_kind: kind, language } = JSON.parse(body) as Record<string, unknown>;
+      return Response.json({ total: kind === 'trending' && language === 'ro' ? 1 : 40 });
+    });
+    vi.stubGlobal('fetch', database);
+
+    const page = await startDataFor(pageRequest('/ro'), host).intoPage(builtPage());
+
+    const visitors = (await answersIn(page))?.visitors ?? {};
+    const filled = (kind: string) =>
+      startRequestKey(
+        'https://database.example/rest/v1/rpc/browse_stories',
+        JSON.stringify({ list_kind: kind, languages_first: 'ro', page_size: 21, page_offset: 0 }),
+      );
+    expect(visitors[filled('trending')]).toEqual({ total: 40 });
+    expect(visitors[filled('completed')]).toBeUndefined();
+  });
+
   it("hold the first screen's reads, asked as a visitor with the signed country", async () => {
     const database = vi.fn<typeof fetch>(async () => Response.json(['</script>']));
     vi.stubGlobal('fetch', database);
