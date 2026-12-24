@@ -31,7 +31,7 @@ async function openFrom(page: Page, country: string, address: string) {
 test.describe('safety contacts (S1-E10-13a)', () => {
   test.describe.configure({ mode: 'serial' });
   test.afterAll(() => {
-    runSql(`delete from public.safety_contact_gaps where country_code = 'FR';
+    runSql(`delete from public.safety_contact_gaps where country_code = 'JP';
       update public.profiles set locale = 'ro' where handle = 'adult_writer';`);
   });
 
@@ -75,10 +75,10 @@ test.describe('safety contacts (S1-E10-13a)', () => {
   }) => {
     const before = Number(
       runSql(
-        `select coalesce(sum(times_seen), 0) from public.safety_contact_gaps where country_code = 'FR'`,
+        `select coalesce(sum(times_seen), 0) from public.safety_contact_gaps where country_code = 'JP'`,
       ),
     );
-    await openFrom(page, 'FR', '/legal/contact');
+    await openFrom(page, 'JP', '/legal/contact');
     const block = page.getByRole('region', { name: 'Is someone in danger right now?' });
     await expect(block).toContainText('Call the local emergency number.');
     await expect(block).toContainText('No checked contacts for this country yet.');
@@ -94,7 +94,7 @@ test.describe('safety contacts (S1-E10-13a)', () => {
       .poll(() =>
         Number(
           runSql(
-            `select coalesce(sum(times_seen), 0) from public.safety_contact_gaps where country_code = 'FR'`,
+            `select coalesce(sum(times_seen), 0) from public.safety_contact_gaps where country_code = 'JP'`,
           ),
         ),
       )
