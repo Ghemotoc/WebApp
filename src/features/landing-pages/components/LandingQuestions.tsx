@@ -2,7 +2,8 @@
  * LandingQuestions: a landing page's Questions block as board A10 of the website new look draws
  * it ("Before you start", NEWLOOK-3d): the heading on the left from 1024 px with the contact line
  * under it ("Anything else goes to hello@…"), and on the right the questions, each one that opens
- * and closes with + and −, a hairline between them, the first one open.
+ * and closes with the same arrow as the home page's questions (S1-E11-103; + and − before), a
+ * hairline between them, the first one open.
  *
  * Each question is a native details and summary pair, so it opens with a click, Enter or Space
  * and screen readers announce it as expanded or collapsed without any script. The answer is the
@@ -13,6 +14,7 @@
  * faqStructuredDataOf.
  */
 
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
@@ -26,21 +28,6 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 interface LandingQuestionsProps {
   block: LandingBlock;
   language: LandingLanguage;
-}
-
-/**
- * The plus or minus at the right of a question: decoration only, since details already tells
- * screen readers whether it is open.
- *
- * @returns the two signs, one shown at a time
- */
-function OpenSign() {
-  return (
-    <span aria-hidden="true" className="shrink-0 font-heading type-heading text-ink-heading">
-      <span className="group-open:hidden">+</span>
-      <span className="hidden group-open:inline">−</span>
-    </span>
-  );
 }
 
 /** Stands in for the address while the sentence is translated, so it can be split around it. */
@@ -102,9 +89,15 @@ export function LandingQuestions({ block, language }: LandingQuestionsProps) {
             open={position === 0}
             className="group border-b border-hairline"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none min-h-16 items-center justify-between gap-4 py-4 text-ink-heading [&::-webkit-details-marker]:hidden">
               <span className="type-long font-semibold text-ink-heading">{item.question}</span>
-              <OpenSign />
+              {/* The arrow turns over while the question is open, as in QuestionList on the home
+                  page. Decoration only: details tells screen readers whether it is open. */}
+              <ChevronDownIcon
+                aria-hidden="true"
+                size={20}
+                className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              />
             </summary>
             <div className="pb-4 text-ink-muted">
               <CmsMarkdown markdown={item.answer} language={language} />

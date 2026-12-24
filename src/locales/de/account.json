@@ -213,6 +213,11 @@
       "cancelledBody": "Du hast Didit vor dem Ende verlassen. Es wurde nichts gespeichert. Fang wieder an, wenn du so weit bist.",
       "startAgain": "Neu anfangen"
     },
+    "appReturn": {
+      "heading": "Zurück zur App",
+      "body": "Die App zeigt, wie es weitergeht.",
+      "action": "App öffnen"
+    },
     "notice": {
       "heading": "Alter bestätigen",
       "body": "Bis das Alter bestätigt ist, kannst du nur lesen.",

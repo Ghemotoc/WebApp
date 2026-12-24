@@ -191,6 +191,9 @@
     <string name="account__ageCheck__return__cancelledHeading">You stopped the check</string>
     <string name="account__ageCheck__return__cancelledBody">Left Didit before the end. Nothing was kept. Start again when ready.</string>
     <string name="account__ageCheck__return__startAgain">Start again</string>
+    <string name="account__ageCheck__appReturn__heading">Back to the app</string>
+    <string name="account__ageCheck__appReturn__body">The app shows what comes next.</string>
+    <string name="account__ageCheck__appReturn__action">Open the app</string>
     <string name="account__ageCheck__notice__heading">Confirm age</string>
     <string name="account__ageCheck__notice__body">Reading only until the age is confirmed.</string>
     <string name="account__ageCheck__notice__action">Check age</string>

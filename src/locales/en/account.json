@@ -213,6 +213,11 @@
       "cancelledBody": "Left Didit before the end. Nothing was kept. Start again when ready.",
       "startAgain": "Start again"
     },
+    "appReturn": {
+      "heading": "Back to the app",
+      "body": "The app shows what comes next.",
+      "action": "Open the app"
+    },
     "notice": {
       "heading": "Confirm age",
       "body": "Reading only until the age is confirmed.",

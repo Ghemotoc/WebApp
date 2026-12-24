@@ -89,13 +89,15 @@ export function RelationshipMap({
       />
       {onMap.length === 0 && <p className="m-0 text-ink-muted">{t('connections.map.none')}</p>}
       {/* Step 2: the map scrolls sideways inside its own region, which can be focused and
-          scrolled by keyboard, with no scrollbar showing (Robert, 23 Nov 2026). */}
+          scrolled by keyboard, with no scrollbar showing (Robert, 23 Nov 2026). The drawing has its
+          own room round the edge (margin in relationshipMap.ts), so the box adds none, and four
+          characters a row fit on a laptop (S1-E11-103). */}
       {onMap.length > 0 && (
         <div
           role="region"
           aria-label={t('connections.map.region')}
           tabIndex={0}
-          className="max-w-full overflow-x-auto rounded-card bg-surface-solid p-4"
+          className="max-w-full overflow-x-auto rounded-card bg-surface-solid"
           data-testid="atlas-relationship-map"
         >
           <div className="relative" style={{ width: layout.width, height: layout.height }}>
