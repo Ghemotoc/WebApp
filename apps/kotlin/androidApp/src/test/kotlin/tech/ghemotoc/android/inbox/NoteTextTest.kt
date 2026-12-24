@@ -39,6 +39,14 @@ class NoteTextTest {
     }
 
     @Test
+    fun `the verb follows the names that show, not the people counted`() {
+        val oneNameLeft = assertIs<Words.Counted>(noteText(note.copy(actorCount = 4), "ro")?.title)
+        assertEquals(1, oneNameLeft.count)
+        val two = note.copy(actors = note.actors + NotePerson("corbu", "corbu"), actorCount = 1)
+        assertEquals(2, assertIs<Words.Counted>(noteText(two, "ro")?.title).count)
+    }
+
+    @Test
     fun `a comment leads to the comment`() {
         val text = noteText(note.copy(kind = "comment_on_chapter", commentId = "c9"), "en")
         assertEquals("/s/salt/abcd1234#comment-c9", text?.address)

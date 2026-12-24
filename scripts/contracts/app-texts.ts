@@ -401,11 +401,11 @@ function textsOfFile(
  * Collects the texts of `eachLanguageKeyPaths` in every language.
  *
  * @param root the repository root.
- * @param languages the language folders in src/locales.
+ * @param languages the languages the apps have.
  * @returns the texts, the same list for each language's file.
  * @throws Error when a key path is missing in a language.
  */
-export function eachLanguageTexts(root: string, languages: string[]): AppText[] {
+export function eachLanguageTexts(root: string, languages: readonly string[]): AppText[] {
   const entries: AppText[] = [];
   for (const language of [...languages].sort()) {
     for (const keyPath of eachLanguageKeyPaths) {
@@ -455,7 +455,7 @@ export function buildAppTextFiles(root: string): Map<string, string> {
     }
     files.set(
       `${composeResourcesFolder}/${folderName}/text_${eachLanguageFile}.xml`,
-      stringsFile(`${localesFolder}/*`, eachLanguageTexts(root, languages)),
+      stringsFile(`${localesFolder}/*`, eachLanguageTexts(root, appLanguages)),
     );
   }
   files.set(iosStringCatalog, iosStringCatalogFile(root, appLanguages));

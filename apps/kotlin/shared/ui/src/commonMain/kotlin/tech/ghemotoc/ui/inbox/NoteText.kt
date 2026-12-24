@@ -169,11 +169,11 @@ private fun peopleNote(note: NoteAnswer): NoteText? = when (note.kind) {
         address = note.actors.firstOrNull()?.let { "/u/${it.handle}" },
     )
     "forum_reply" -> NoteText(
-        sentence(note, Words.Counted(Res.plurals.notifications__what__forumReply, note.actorCount, listOf(threadTitle(note)))),
+        sentence(note, Words.Counted(Res.plurals.notifications__what__forumReply, peopleNamed(note), listOf(threadTitle(note)))),
         address = threadAddress(note),
     )
     "space_join_request" -> NoteText(
-        sentence(note, Words.Counted(Res.plurals.notifications__what__spaceJoinRequest, note.actorCount, listOf(spaceName(note)))),
+        sentence(note, Words.Counted(Res.plurals.notifications__what__spaceJoinRequest, peopleNamed(note), listOf(spaceName(note)))),
         address = spaceAddress(note, "#join-requests"),
     )
     else -> null
@@ -189,9 +189,15 @@ private fun whoDidIt(note: NoteAnswer): Words {
     return Words.Counted(Res.plurals.notifications__who__many, others, listOf(first, second, plain(others.toString())))
 }
 
+/**
+ * How many people the sentence names, so its verb agrees with them, like the website's peopleNamed() (S1-E18-20).
+ * With one name left the verb stays singular, even when more people were counted.
+ */
+private fun peopleNamed(note: NoteAnswer): Int = if (note.actors.size < 2) 1 else maxOf(2, note.actorCount)
+
 /** A short title that starts with the people; the number of them picks the verb in Romanian. */
 private fun byPeople(note: NoteAnswer, text: PluralStringResource, vararg gaps: Words): Words =
-    Words.Counted(text, note.actorCount.coerceAtLeast(1), listOf(whoDidIt(note)) + gaps)
+    Words.Counted(text, peopleNamed(note), listOf(whoDidIt(note)) + gaps)
 
 /** The people and then the website's words for what they did. */
 private fun sentence(note: NoteAnswer, what: Words): Words = Words.Joined(listOf(whoDidIt(note), what), between = " ")
@@ -202,9 +208,9 @@ private fun sentence(note: NoteAnswer, what: Words): Words = Words.Joined(listOf
 private fun storyNote(note: NoteAnswer): NoteText? {
     val story = plain(note.story?.title)
     return when (note.kind) {
-        "story_finished" -> aboutStory(note, Res.string.notifications__what__storyFinished)
-        "story_completed" -> aboutStory(note, Res.string.notifications__what__storyCompleted)
-        "series_new_book" -> aboutStory(note, Res.string.notifications__what__seriesNewBook)
+        "story_finished" -> aboutStory(note, Res.plurals.notifications__what__storyFinished)
+        "story_completed" -> aboutStory(note, Res.plurals.notifications__what__storyCompleted)
+        "series_new_book" -> aboutStory(note, Res.plurals.notifications__what__seriesNewBook)
         "story_featured" -> fromUs(words(Res.string.notifications__what__storyFeatured, story), storyAddress(note))
         "comments_resumed" ->
             said(Res.string.notifications__who__story, words(Res.string.notifications__what__commentsResumed, story), storyAddress(note))
@@ -212,9 +218,11 @@ private fun storyNote(note: NoteAnswer): NoteText? {
     }
 }
 
-/** What a writer did with a story, with its title in the sentence. */
-private fun aboutStory(note: NoteAnswer, what: StringResource) =
-    NoteText(sentence(note, words(what, plain(note.story?.title))), address = storyAddress(note))
+/** What people did with a story, with its title in the sentence; the number of them picks the verb. */
+private fun aboutStory(note: NoteAnswer, what: PluralStringResource) = NoteText(
+    sentence(note, Words.Counted(what, peopleNamed(note), listOf(plain(note.story?.title)))),
+    address = storyAddress(note),
+)
 
 // ---- The moderation team ----
 
