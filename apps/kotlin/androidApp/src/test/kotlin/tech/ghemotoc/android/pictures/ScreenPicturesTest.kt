@@ -39,7 +39,7 @@ class ScreenPicturesTest {
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNordicLanguages() + windowShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots())
         photograph("settings-pages", settingsShots())
         photograph("atlas-pages", atlasShots())
         photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
@@ -150,15 +150,21 @@ class ScreenPicturesTest {
         }
 
     /**
-     * The main screens in the languages of S1-E18-15. Swedish and Norwegian have long words in one
-     * piece, so they are also drawn on the smallest phone and with the largest text.
+     * The main screens in the languages of S1-E18-15. German and the Nordic
+     * languages have long words in one piece, French and Portuguese long phrases, so they are also
+     * drawn on the smallest phone and with the largest text.
      */
-    private fun mainScreensInNordicLanguages(): List<Shot> =
+    private fun mainScreensInNewLanguages(): List<Shot> =
         memberShots().filter { it.name in MAIN_SCREENS }.flatMap { shot ->
             listOf(
                 shot.copy(name = "${shot.name}-sv-large", language = "sv", textSize = LARGEST_TEXT),
                 shot.copy(name = "${shot.name}-nb-small", language = "nb", device = Device.SmallPhone),
                 shot.copy(name = "${shot.name}-da", language = "da"),
+                shot.copy(name = "${shot.name}-de-large", language = "de", textSize = LARGEST_TEXT),
+                shot.copy(name = "${shot.name}-fr-small", language = "fr", device = Device.SmallPhone),
+                shot.copy(name = "${shot.name}-es", language = "es"),
+                shot.copy(name = "${shot.name}-it", language = "it"),
+                shot.copy(name = "${shot.name}-pt-small", language = "pt", device = Device.SmallPhone),
             )
         }
 

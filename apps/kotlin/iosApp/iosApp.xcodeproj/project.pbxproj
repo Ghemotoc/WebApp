@@ -118,6 +118,11 @@
 				sv,
 				nb,
 				da,
+				de,
+				fr,
+				es,
+				it,
+				pt,
 				Base,
 			);
 			mainGroup = A10000000000000000006001;

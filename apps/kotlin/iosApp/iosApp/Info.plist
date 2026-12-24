@@ -26,6 +26,11 @@
 		<string>sv</string>
 		<string>nb</string>
 		<string>da</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>it</string>
+		<string>pt</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

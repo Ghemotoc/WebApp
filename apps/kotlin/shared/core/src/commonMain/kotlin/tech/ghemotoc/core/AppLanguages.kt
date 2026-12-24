@@ -8,7 +8,7 @@ package tech.ghemotoc.core
 /** The languages with texts in this version of the app. */
 object AppLanguages {
     /** Their codes, in the order the language menu lists them. */
-    val codes: List<String> = listOf("en", "ro", "sv", "nb", "da")
+    val codes: List<String> = listOf("en", "ro", "sv", "nb", "da", "de", "fr", "es", "it", "pt")
 
     /** The language for a phone in any other language. */
     const val DEFAULT: String = "en"

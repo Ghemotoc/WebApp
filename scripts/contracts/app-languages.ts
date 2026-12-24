@@ -14,7 +14,18 @@
 import type { InterfaceLanguage } from '../../src/schemas/interfaceLanguages';
 
 /** The languages the apps have, in the order the language menu lists them. */
-export const appLanguages: readonly InterfaceLanguage[] = ['en', 'ro', 'sv', 'nb', 'da'];
+export const appLanguages: readonly InterfaceLanguage[] = [
+  'en',
+  'ro',
+  'sv',
+  'nb',
+  'da',
+  'de',
+  'fr',
+  'es',
+  'it',
+  'pt',
+];
 
 /**
  * The language of a phone whose own languages the apps don't have, and of a text that is missing in

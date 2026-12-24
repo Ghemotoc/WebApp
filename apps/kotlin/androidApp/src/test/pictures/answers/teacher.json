@@ -5248,6 +5248,18 @@
     "recent_posts": [],
     "public_bookshelves": 0
   },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"de\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
   "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"en\"}": {
     "spaces": [
       {
@@ -5260,7 +5272,55 @@
     "recent_posts": [],
     "public_bookshelves": 0
   },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"es\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"fr\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"it\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
   "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"nb\"}": {
+    "spaces": [
+      {
+        "name": "Fantasy writers’ circle",
+        "slug": "fantasy-writers-circle"
+      }
+    ],
+    "following": 0,
+    "post_count": 0,
+    "recent_posts": [],
+    "public_bookshelves": 0
+  },
+  "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"pt\"}": {
     "spaces": [
       {
         "name": "Fantasy writers’ circle",
