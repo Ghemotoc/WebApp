@@ -4,8 +4,10 @@
  */
 import { screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
+// The Romanian words for an unknown author, as the app has them from its first text.
+import '@/lib/first-text/romanianFirstText';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { ClassicAuthor } from '../api/storyPage';
@@ -26,6 +28,10 @@ function author(changes: Partial<ClassicAuthor>): ClassicAuthor {
     ...changes,
   };
 }
+
+afterEach(() => {
+  document.documentElement.lang = '';
+});
 
 describe('a classic’s author box', () => {
   it('shows the name, the year of death and the count as a link to the author’s works', () => {
@@ -69,5 +75,18 @@ describe('a classic’s author box', () => {
 
     expect(screen.getByText('A murit în 1889')).toBeVisible();
     expect(screen.getByRole('link', { name: '4 clasice în bibliotecă' })).toBeVisible();
+  });
+
+  it('translates a description but searches for it as the database writes it (S1-E18-29)', () => {
+    document.documentElement.lang = 'ro';
+    renderWithProviders(
+      <MemoryRouter>
+        <ClassicAuthorCard author={author({ name: 'Hindu scripture', diedYear: null })} />
+      </MemoryRouter>,
+      'ro',
+    );
+
+    expect(screen.getByText('Text sacru hindus')).toBeVisible();
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/search/stories?q=Hindu%20scripture');
   });
 });

@@ -1,0 +1,20 @@
+{
+  "traditional": "Traditional",
+  "anonymous": "Anonymous",
+  "unknownLyricist": "Unknown lyricist",
+  "christian": "Christian scripture",
+  "jewish": "Jewish scripture",
+  "islamic": "Islamic scripture",
+  "hindu": "Hindu scripture",
+  "buddhist": "Buddhist scripture",
+  "confucian": "Confucian scripture",
+  "taoist": "Taoist scripture",
+  "shinto": "Shinto scripture",
+  "sikh": "Sikh scripture",
+  "gnostic": "Gnostic scripture",
+  "latterDaySaint": "Latter Day Saint scripture",
+  "bahai": "Bahá’í scripture",
+  "norse": "Norse tradition",
+  "orphic": "Orphic tradition",
+  "ancientEgyptian": "Ancient Egyptian religion"
+}

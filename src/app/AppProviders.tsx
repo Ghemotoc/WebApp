@@ -16,6 +16,8 @@ import { I18nextProvider } from 'react-i18next';
 import { shouldRetryQuery } from '@/lib/query-retry';
 import { UndoProvider } from '@/lib/undo/UndoProvider';
 
+import { useNamesInNewLanguage } from './useNamesInNewLanguage';
+
 /** What AppProviders needs: the page to wrap and the translation instance to use. */
 interface AppProvidersProps {
   children: ReactNode;
@@ -36,6 +38,8 @@ export function AppProviders({ children, i18n }: AppProvidersProps) {
   const [queryClient] = useState(
     () => new QueryClient({ defaultOptions: { queries: { retry: shouldRetryQuery } } }),
   );
+  // S1-E18-29: classics' descriptions ("Hindu scripture") follow the reader's language.
+  useNamesInNewLanguage(queryClient, i18n);
 
   return (
     <QueryClientProvider client={queryClient}>
