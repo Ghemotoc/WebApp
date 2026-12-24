@@ -156,24 +156,6 @@ async function headingGap(page: Page): Promise<number> {
   });
 }
 
-/**
- * One public story in a language: a visitor's lists hold only stories in the page's language, and
- * an empty Popular shelf has no drop-down. cleanUp() removes it.
- *
- * @param language - the story's language code
- */
-function addStoryIn(language: string) {
-  runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
-      completion_status, rating, first_published_at, last_chapter_published_at)
-    values ('${adultWriterId}', 'pop-e2e-in-${language}', 'Story ${language}', 'x', '${language}',
-      (select id from public.categories where slug = 'fiction'), 'ongoing', 'all_ages', now(), now());
-    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
-      word_count, status, published_title, published_body, published_word_count, first_published_at)
-    select id, user_id, 'pope2e${language}', 1, 'One', 'x', 1, 'published', 'One', 'Text.', 1, now()
-    from public.stories where slug = 'pop-e2e-in-${language}';
-    select public.compute_story_scores();`);
-}
-
 test.describe('"Popular in" a country (MARKETS-2d)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(seedStories);
@@ -255,7 +237,6 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
   // S1-E18-22: "Populært" ran into its own drop-down's label on a phone in Norwegian and Danish.
   for (const language of ['en', 'ro', 'sv', 'nb', 'da']) {
     test(`the heading never touches the drop-down on a phone: ${language}`, async ({ browser }) => {
-      addStoryIn(language);
       const context = await browser.newContext({
         extraHTTPHeaders: { 'X-Fake-Country': 'GB' },
         viewport: { width: 390, height: 844 },
