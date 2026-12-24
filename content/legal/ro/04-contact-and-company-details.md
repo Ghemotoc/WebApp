@@ -1,6 +1,6 @@
 # Contact și datele companiei
 
-**Versiunea 1.2, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.2, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 > Aceasta este traducerea în română a primei ciorne în engleză. Nu a fost verificată de un avocat și nu este finală. Robert o citește înainte de lansare, iar un avocat român verifică ambele versiuni.
 

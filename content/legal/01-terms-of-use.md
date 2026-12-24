@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.1, 28 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.1, 24 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -124,7 +124,7 @@ The permission you give us. When you save or publish anything on ghemotoc, you g
 
 - What it covers. We may store your work and show it to the readers your settings allow. We may show it on the ghemotoc website and, once they exist, in the ghemotoc apps. We may copy it only as far as running ghemotoc needs. That means our database, our backups and short-lived caches (temporary copies that help pages load faster).
 - The technical versions this needs. We may resize pictures and fit text to different screens. We may show your story’s card (cover, title, blurb and pen name) on shelves, in lists and in link previews. We may let search engines see what your settings and age allow. We may put your work in the export files you ask for.
-- What it never covers. We may not sell your work, print it or make an ebook of it. We may not translate, adapt or edit it. We may not use it in advertising outside ghemotoc. We may not give it to anyone to use for their own purposes. We may not use it, or let anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
+- What it never covers. We may not sell your work, print it or make an ebook of it. We may not translate, adapt or edit it. There is one exception. If your work is reported and our moderators can’t read its language, a machine may translate it for them, only so that they can decide on the report. We may not use it in advertising outside ghemotoc. We may not give it to anyone to use for their own purposes. We may not use it, or let anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
 - Not exclusive, worldwide and free. Not exclusive means you can publish your work anywhere else. Worldwide means readers can see it wherever ghemotoc is open. Free means neither of us pays the other for the license.
 - Companies that help us. Some companies host and run ghemotoc for us, and the Privacy notice lists them. They may handle your work only to do that job for us.
 - How long it lasts. It ends when you delete the work, or when the work is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only in two cases. Either the law requires it, or we need it for an open report, a legal case or an authority’s order. We then keep it only for as long as that lasts.
@@ -238,7 +238,7 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 
 **Full text**
 
-Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
+Our own team moderates ghemotoc, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. If our moderators can’t read the language of a report, a machine may translate it for them. A person always decides. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
 
 What we may do. If something breaks the law, these terms or the Community guidelines, we may:
 
@@ -472,6 +472,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 
 ## Drafting notes for the lawyer
 
+- Version 1.1, sections 4 and 8 (Laura, 24 December 2026; S1-E18-04): a machine may translate reported work for the moderators. Section 4 said that we may never translate a work, so the exception is written there. Section 8 names the tool, because the terms must say which tools moderation uses (DSA art. 14(1)).
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.1, sections 7 and 10 (Laura, 23 December 2026): the short line on three strikes now matches the full rule (the next breach closes the account), and section 10 names "Because you read", the one shelf that uses finished stories (on for adults, off under 18, a switch in Settings).
 - Version 1.1, section 17 (Laura, 23 December 2026): PTS merges into Digitaliseringsmyndigheten on 1 January 2027 (SFS 2026:1769, 2026:2094 for the Digital Services Act, 2026:2090 for accessibility). The Privacy notice and the Accessibility statement name it too.

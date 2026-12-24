@@ -6,9 +6,10 @@
  * of their data without asking, and when their content is deleted (Robert, 23 Dec 2026, 06:42,
  * 06:45 and 06:52 UTC; GDPR art. 5(1)(e), 15, 17 and 20). They also correct lines that did not
  * match the site ("Because you read", the names in the report form) and use American spelling
- * (Robert, 23 Dec 2026, 07:38 UTC). Every change favours the member or only corrects a fact, so it
- * is not an important change (is_material = false) and nobody accepts anything again.
- * Words by the LEGAL thread.
+ * (Robert, 23 Dec 2026, 07:38 UTC). One line is new: a machine may translate reported text for the
+ * moderators, only so that a person can decide on the report (S1-E18-04, DSA art. 14(1) and 16(6);
+ * GDPR art. 13(1)(e)). LEGAL decided on 24 Dec 2026 that no change here is an important one
+ * (is_material = false), so nobody accepts anything again. Words by the LEGAL thread.
  *
  * Ships only with or after the stories that do what the pages say: S1-E13-10, S1-E13-11,
  * S1-E13-12 and S1-E2-32. The flag banned_account_rights goes on in the same release.
@@ -146,7 +147,7 @@ The permission you give us. When you save or publish anything on {{productName}}
 
 - What it covers. We may store your work and show it to the readers your settings allow. We may show it on the {{productName}} website and, once they exist, in the {{productName}} apps. We may copy it only as far as running {{productName}} needs. That means our database, our backups and short-lived caches (temporary copies that help pages load faster).
 - The technical versions this needs. We may resize pictures and fit text to different screens. We may show your story’s card (cover, title, blurb and pen name) on shelves, in lists and in link previews. We may let search engines see what your settings and age allow. We may put your work in the export files you ask for.
-- What it never covers. We may not sell your work, print it or make an ebook of it. We may not translate, adapt or edit it. We may not use it in advertising outside {{productName}}. We may not give it to anyone to use for their own purposes. We may not use it, or let anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
+- What it never covers. We may not sell your work, print it or make an ebook of it. We may not translate, adapt or edit it. There is one exception. If your work is reported and our moderators can’t read its language, a machine may translate it for them, only so that they can decide on the report. We may not use it in advertising outside {{productName}}. We may not give it to anyone to use for their own purposes. We may not use it, or let anyone use it, to train or improve AI. If we ever want any of these, we ask you first, separately and in writing.
 - Not exclusive, worldwide and free. Not exclusive means you can publish your work anywhere else. Worldwide means readers can see it wherever {{productName}} is open. Free means neither of us pays the other for the license.
 - Companies that help us. Some companies host and run {{productName}} for us, and the Privacy notice lists them. They may handle your work only to do that job for us.
 - How long it lasts. It ends when you delete the work, or when the work is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only in two cases. Either the law requires it, or we need it for an open report, a legal case or an authority’s order. We then keep it only for as long as that lasts.
@@ -260,7 +261,7 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 
 **Full text**
 
-Our own team moderates {{productName}}, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
+Our own team moderates {{productName}}, in Romanian and English. We don’t use outside moderation companies. We don’t scan your writing automatically. We act on reports. If our moderators can’t read the language of a report, a machine may translate it for them. A person always decides. Anyone can report a story, chapter, comment, profile, space, thread, post, picture or message, with or without an account. We deal first with anything that may put a child at risk.
 
 What we may do. If something breaks the law, these terms or the Community guidelines, we may:
 
@@ -490,7 +491,7 @@ Swedish law governs these terms. Wherever you live, in the EU or elsewhere, you 
 
 If a court finds part of these terms invalid, the rest still applies. If we don’t enforce a term right away, we can still enforce it later.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -619,7 +620,7 @@ Permisiunea pe care ne-o dai. Când salvezi sau publici ceva pe {{productName}},
 
 - Ce acoperă. Îți putem păstra textele și le putem arăta cititorilor pe care îi permit setările tale. Le putem arăta pe site-ul {{productName}} și, când vor exista, în aplicațiile {{productName}}. Le putem copia doar cât e nevoie ca {{productName}} să funcționeze. Asta înseamnă baza noastră de date, copiile de siguranță și memoriile cache de scurtă durată. Memoriile cache sunt copii temporare care ajută paginile să se încarce mai repede.
 - Versiunile tehnice de care e nevoie pentru asta. Putem redimensiona imaginile și potrivi textul pe ecrane diferite. Putem arăta cardul poveștii (copertă, titlu, descriere și pseudonim) pe rafturi, în liste și în previzualizările linkurilor. Putem lăsa motoarele de căutare să vadă ce permit setările și vârsta ta. Putem include textele în fișierele de export pe care le ceri.
-- Ce nu acoperă niciodată. Nu avem voie să vindem textele tale, să le tipărim sau să facem din ele o carte electronică. Nu avem voie să le traducem, să le adaptăm sau să le edităm. Nu avem voie să le folosim în reclame în afara {{productName}}. Nu avem voie să le dăm cuiva ca să le folosească în scopurile lui. Nu avem voie să le folosim, nici să lăsăm pe altcineva să le folosească, ca să antreneze sau să îmbunătățească AI. Dacă vom vrea vreodată oricare dintre acestea, te întrebăm întâi, separat și în scris.
+- Ce nu acoperă niciodată. Nu avem voie să vindem textele tale, să le tipărim sau să facem din ele o carte electronică. Nu avem voie să le traducem, să le adaptăm sau să le edităm. Există o singură excepție. Dacă un text de-al tău este raportat și moderatorii noștri nu îi cunosc limba, textul poate fi tradus automat pentru ei, doar ca să poată decide asupra raportării. Nu avem voie să le folosim în reclame în afara {{productName}}. Nu avem voie să le dăm cuiva ca să le folosească în scopurile lui. Nu avem voie să le folosim, nici să lăsăm pe altcineva să le folosească, ca să antreneze sau să îmbunătățească AI. Dacă vom vrea vreodată oricare dintre acestea, te întrebăm întâi, separat și în scris.
 - Neexclusivă, mondială și gratuită. Neexclusivă înseamnă că îți poți publica textele oriunde altundeva. Mondială înseamnă că cititorii le pot vedea oriunde e deschis {{productName}}. Gratuită înseamnă că niciunul dintre noi nu plătește licența.
 - Companiile care ne ajută. Unele companii găzduiesc și administrează {{productName}} pentru noi, iar Nota de confidențialitate le enumeră. Se pot ocupa de textele tale doar ca să facă acea treabă pentru noi.
 - Cât durează. Se încheie când ștergi textul sau când textul e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar în două cazuri. Fie legea o cere, fie avem nevoie de ea pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități. O păstrăm atunci doar cât durează acestea.
@@ -733,7 +734,7 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 
 **Text complet**
 
-Echipa noastră moderează {{productName}}, în română și engleză. Nu folosim companii de moderare din afară. Nu îți scanăm automat scrisul. Acționăm pe baza raportărilor. Oricine poate raporta, cu sau fără cont. Se pot raporta povești, capitole, comentarii, profiluri, spații, discuții, postări, imagini și mesaje. Ne ocupăm întâi de tot ce poate pune un copil în pericol.
+Echipa noastră moderează {{productName}}, în română și engleză. Nu folosim companii de moderare din afară. Nu îți scanăm automat scrisul. Acționăm pe baza raportărilor. Dacă moderatorii noștri nu cunosc limba unei raportări, textul poate fi tradus automat pentru ei. Decizia o ia întotdeauna o persoană. Oricine poate raporta, cu sau fără cont. Se pot raporta povești, capitole, comentarii, profiluri, spații, discuții, postări, imagini și mesaje. Ne ocupăm întâi de tot ce poate pune un copil în pericol.
 
 Ce putem face. Dacă ceva încalcă legea, acești termeni sau Regulile comunității, putem:
 
@@ -963,7 +964,7 @@ Acești termeni sunt guvernați de legea suedeză. Oriunde locuiești, în UE sa
 
 Dacă o instanță găsește nevalidă o parte din acești termeni, restul se aplică în continuare. Dacă nu aplicăm imediat o prevedere, o putem aplica mai târziu.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -1151,7 +1152,7 @@ A serious breach can skip steps.
 
 We always tell you what we did, why, and whether an automatic tool was involved. You can ask us to look again within six months. Where possible, a different moderator decides. Sections 8 and 9 of the Terms have every detail.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'guidelines';
 
 insert into public.legal_document_versions (
@@ -1339,7 +1340,7 @@ O încălcare gravă poate sări peste pași.
 
 Îți spunem mereu ce am făcut, de ce și dacă a fost implicat un instrument automat. Ne poți cere să ne uităm din nou în șase luni. Unde se poate, decide alt moderator. Secțiunile 8 și 9 din Termeni au toate detaliile.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'guidelines';
 
 insert into public.legal_document_versions (
@@ -1443,7 +1444,7 @@ There’s no cookie banner, because we only store what {{productName}} needs to 
 
 Every new script, cookie or stored item is checked automatically before it goes live. If it isn’t on our approved list, it doesn’t go live. Details are in our Privacy notice, under “Cookies and storage”.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'accessibility';
 
 insert into public.legal_document_versions (
@@ -1547,7 +1548,7 @@ Nu avem un banner de cookie-uri, pentru că păstrăm doar ce îi trebuie lui {{
 
 Fiecare script, cookie sau element stocat nou este verificat automat înainte să intre live. Dacă nu este pe lista noastră aprobată, nu ajunge pe site. Detaliile sunt în Nota de confidențialitate, la „Cookie-uri și stocare”.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'accessibility';
 
 insert into public.legal_document_versions (
@@ -1840,7 +1841,8 @@ Companies that work for us. These companies handle data on our instructions, und
 - Brevo (sending our emails), in the EU.
 - Google Workspace (our email inbox). Google gets the emails you send us. It is covered by the EU–US Data Privacy Framework.
 
-- Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words into numbers. It does the same with the public titles, blurbs and tags of stories. This lets us find stories that mean the same thing, even when the words differ or are misspelt. Cloudflare does this only for us, keeps nothing and never trains on it. We never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
+- Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words into numbers. It does the same with the public titles, blurbs and tags of stories. This lets us find stories that mean the same thing, even when the words differ or are misspelt. Cloudflare does this only for us, keeps nothing and never trains on it. For the search, we never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
+- Cloudflare Workers AI (translating reports). When our moderators can’t read the language of a report, they can have the text translated by a machine. Cloudflare gets the reported text, the notes of the people who reported it and any appeal. If a private message is reported, it also gets up to five messages before it. We don’t add usernames, but the text can contain names that people wrote. Cloudflare does this only for us and never trains on it. It doesn’t keep the text, unless the law or its own terms require it. A person always makes the decision. Cloudflare is covered by the EU–US Data Privacy Framework.
 
 Services you choose to use. When you sign in with Google, Microsoft or Discord, that company gets data under its own privacy rules. Nothing loads from them until you press their button.
 
@@ -2020,7 +2022,7 @@ Because everything we store is needed for {{productName}} to work, the law doesn
 
 Every new script or stored item is checked before it goes live, so this list stays true.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -2313,7 +2315,8 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele după inst
 - Brevo (trimiterea emailurilor noastre), în UE.
 - Google Workspace (căsuța noastră de email). Google primește emailurile pe care ni le trimiți. Este acoperit de Cadrul UE–SUA privind protecția datelor.
 
-- Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate în numere. Face la fel cu titlurile, descrierile și etichetele publice ale poveștilor. Așa găsim povești care înseamnă același lucru, chiar și când cuvintele diferă sau sunt scrise greșit. Cloudflare face asta doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
+- Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate în numere. Face la fel cu titlurile, descrierile și etichetele publice ale poveștilor. Așa găsim povești care înseamnă același lucru, chiar și când cuvintele diferă sau sunt scrise greșit. Cloudflare face asta doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Pentru căutare, nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
+- Cloudflare Workers AI (traducerea raportărilor). Când moderatorii noștri nu cunosc limba unei raportări, pot cere ca textul să fie tradus automat. Cloudflare primește textul raportat, notele celor care l-au raportat și contestația, dacă există. Dacă este raportat un mesaj privat, primește și cel mult cinci mesaje dinaintea lui. Nu adăugăm nume de utilizator, dar textul poate conține nume scrise de oameni. Cloudflare face asta doar pentru noi și nu antrenează niciodată modele cu el. Nu păstrează textul, decât dacă legea sau propriii termeni o cer. Decizia o ia întotdeauna o persoană. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
 
 Servicii pe care alegi să le folosești. Când te conectezi cu Google, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
 
@@ -2493,7 +2496,7 @@ Pentru că tot ce păstrăm este necesar ca {{productName}} să funcționeze, le
 
 Fiecare script nou sau element păstrat nou este verificat înainte să apară, ca această listă să rămână adevărată.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -2631,7 +2634,7 @@ Sections 7, 8 and 9 of the Terms explain how we handle reports.
 
 No company runs {{productName}} today. If one takes over later, we will tell you before it does. Its name, registration number, address and VAT number will then be here.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'contact';
 
 insert into public.legal_document_versions (
@@ -2769,5 +2772,5 @@ Secțiunile 7, 8 și 9 din Termeni explică cum tratăm rapoartele.
 
 Astăzi, {{productName}} nu este administrat de o companie. Dacă o companie îl preia mai târziu, îți spunem înainte. Numele, numărul de înregistrare, adresa și codul ei de TVA vor fi atunci aici.
 $legal_text$,
-  false, false, '2026-12-28T07:00:00Z'
+  false, false, '2026-12-24T02:00:00Z'
 from public.legal_documents where legal_documents.slug = 'contact';

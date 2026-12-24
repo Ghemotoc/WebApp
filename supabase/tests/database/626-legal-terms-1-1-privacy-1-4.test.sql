@@ -2,8 +2,9 @@
 -- statement 1.1 and Contact and company details 1.2 (story S1-E14-12).
 -- Covers: the five versions are current in English and Romanian and nobody accepts again; the pages
 -- say how long a ban lasts, that a banned person gets a copy of their data and when their content is
--- deleted; every number is the same in the terms and the notice; and the old lines (a ban without an
--- end, names the report form does not have) are gone.
+-- deleted, and that a machine may translate a report for the moderators; every number is the same in
+-- the terms and the notice; and the old lines (a ban without an end, names the report form does not
+-- have) are gone.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
 -- 20270205101443_s1_e14_12_terms_1_1_privacy_1_4.sql and the switch turned on by
 -- 20270205101444_s1_e14_12_banned_account_rights_on.sql. Personas: none. Test data: none; reads only.
@@ -45,6 +46,7 @@ insert into expected_phrases values
   ('terms', 'en', 'We delete the stories and everything else in the closed account 12 months after the ban.'),
   ('terms', 'en', '“Because you read” suggests stories based on the ones you finished.'),
   ('terms', 'en', 'Choose “Copied from a published work”'),
+  ('terms', 'en', 'a machine may translate it for them, only so that they can decide on the report.'),
   ('terms', 'ro', 'O interdicție durează 3 ani.'),
   ('terms', 'ro', 'Când îți închidem contul, îți trimitem pe email un link către o copie a datelor tale'),
   ('terms', 'ro', 'Ștergem poveștile și tot ce mai este în contul închis la 12 luni după interdicție.'),
@@ -52,8 +54,12 @@ insert into expected_phrases values
   ('privacy', 'en', 'We delete your stories, comments, forum posts, messages and profile 12 months after the ban.'),
   ('privacy', 'en', 'The ban, the case about it and the scrambled email address: 3 years after the ban'),
   ('privacy', 'en', 'delete them within one month of your request.'),
+  ('privacy', 'en', 'Cloudflare Workers AI (translating reports).'),
+  ('privacy', 'en', 'For the search, we never send chapter text'),
   ('privacy', 'ro', 'Îți ștergem poveștile, comentariile, postările de pe forum, mesajele și profilul la 12 luni după interdicție.'),
   ('privacy', 'ro', 'le ștergem în cel mult o lună de la cererea ta.'),
+  ('terms', 'ro', 'doar ca să poată decide asupra raportării.'),
+  ('privacy', 'ro', 'Cloudflare Workers AI (traducerea raportărilor).'),
   ('guidelines', 'en', 'You may not open another one while the ban lasts.'),
   ('contact', 'en', 'choose “Removal order from an authority”'),
   ('accessibility', 'en', 'Digitaliseringsmyndigheten'),
@@ -66,7 +72,7 @@ select is(
      where current_pages.slug = expected.slug and current_pages.language = expected.language
        and position(expected.phrase in current_pages.body_markdown) > 0)),
   null,
-  'the pages say how long a ban lasts, that a copy comes with it and when the content goes');
+  'the pages say how long a ban lasts, when the content goes and that a machine may translate a report');
 
 -- Step 4: the lines that no longer hold are gone.
 select is(

@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.4, 28 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.4, 24 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -299,7 +299,8 @@ Companies that work for us. These companies handle data on our instructions, und
 - Brevo (sending our emails), in the EU.
 - Google Workspace (our email inbox). Google gets the emails you send us. It is covered by the EU–US Data Privacy Framework.
 
-- Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words into numbers. It does the same with the public titles, blurbs and tags of stories. This lets us find stories that mean the same thing, even when the words differ or are misspelt. Cloudflare does this only for us, keeps nothing and never trains on it. We never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
+- Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words into numbers. It does the same with the public titles, blurbs and tags of stories. This lets us find stories that mean the same thing, even when the words differ or are misspelt. Cloudflare does this only for us, keeps nothing and never trains on it. For the search, we never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
+- Cloudflare Workers AI (translating reports). When our moderators can’t read the language of a report, they can have the text translated by a machine. Cloudflare gets the reported text, the notes of the people who reported it and any appeal. If a private message is reported, it also gets up to five messages before it. We don’t add usernames, but the text can contain names that people wrote. Cloudflare does this only for us and never trains on it. It doesn’t keep the text, unless the law or its own terms require it. A person always makes the decision. Cloudflare is covered by the EU–US Data Privacy Framework.
 
 Services you choose to use. When you sign in with Google, Microsoft or Discord, that company gets data under its own privacy rules. Nothing loads from them until you press their button.
 
@@ -496,6 +497,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
+- Version 1.4, translating reports (Laura with Vera, PRIVACY, 24 December 2026; S1-E18-04): Cloudflare Workers AI is named for the Translate button on moderation cases (GDPR art. 13(1)(e)). The search line now speaks only about the search, because the two lines would contradict each other. The switch case_translation goes on only after this version is live. Lawyer question: which exception of GDPR art. 9(2) covers health or sexual details in a reported private message.
 - Version 1.4, lines that disagreed (Laura, 23 December 2026, Vera to confirm): "Suggesting writers" starts on for adults, so its legal basis is legitimate interest and not consent (GDPR art. 4(11), 6(1)(f), 21); "Because you read" is named; Didit is the one processor with a purpose of its own; the 30 days are about accounts we close, not about the 14 days for a parent's answer; the date for unused accounts is a second date.
 - Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.

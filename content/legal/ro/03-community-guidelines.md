@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.1, 28 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 24 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
