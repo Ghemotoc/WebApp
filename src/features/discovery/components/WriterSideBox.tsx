@@ -39,21 +39,24 @@ function WriterRow({ writer }: { writer: RisingWriter }) {
       <Link to={profile} aria-hidden="true" tabIndex={-1} className="flex-none no-underline">
         <PersonAvatar name={writer.displayName} handle={writer.handle} size="about" />
       </Link>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <Link
-          to={profile}
-          className="type-label font-semibold break-words text-ink-heading no-underline hover:underline"
-        >
-          {writer.displayName}
-        </Link>
-        {line !== null && <span className="type-meta text-ink-muted">{line}</span>}
+      {/* The button drops below the name when the longest word beside it has no room (S1-E18-06). */}
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+        <span className="flex w-min min-w-0 flex-auto flex-col">
+          <Link
+            to={profile}
+            className="type-label font-semibold break-words text-ink-heading no-underline hover:underline"
+          >
+            {writer.displayName}
+          </Link>
+          {line !== null && <span className="type-meta text-ink-muted">{line}</span>}
+        </span>
+        <FollowButton
+          target={{ kind: 'writer', handle: writer.handle }}
+          targetLabel={writer.displayName}
+          size="small"
+          showPlus
+        />
       </span>
-      <FollowButton
-        target={{ kind: 'writer', handle: writer.handle }}
-        targetLabel={writer.displayName}
-        size="small"
-        showPlus
-      />
     </li>
   );
 }

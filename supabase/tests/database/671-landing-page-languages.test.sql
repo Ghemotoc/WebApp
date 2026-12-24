@@ -31,6 +31,9 @@ $$;
 create function pg_temp.languages() returns text[] language sql as $$
   select (pg_temp.live()).languages;
 $$;
+-- The pages as they were with Romanian and English only: the finished translations (S1-E18-05 and the
+-- later languages) go away for this test.
+update public.landing_page_versions set content = public.landing_content_in(content, array['en', 'ro']);
 -- The content the test starts from.
 create temporary table started as select (pg_temp.live()).content as content;
 grant select on started to anon;
@@ -43,7 +46,7 @@ select is(public.landing_page('about') -> 'content', (select content from starte
 select is(public.landing_page('about', 'sv') -> 'languages', '["en", "ro"]',
   'a Swedish reader hears that the page has no Swedish');
 select ok(not exists (select 1 from public.landing_page_versions where languages <> array['en', 'ro']),
-  'no page that exists today has another language');
+  'and so does every other page');
 
 /* ---------- 2. Swedish is complete, first closed and then open ---------- */
 

@@ -3,15 +3,17 @@
 -- - every genre and mood has a Swedish name, tags too, and Sweden has its help numbers;
 -- - every Help page, question, guide area and the home page is complete in Swedish, with the same links as the
 --   English page, so no visitor gets an English page after Swedish opens;
+-- - every page at /c/ (Plans, About us and the others) has every text in Swedish;
 -- - the five legal pages have the version, date and weight of the English ones;
 -- - Swedish is still closed: no address of it is told to search engines.
--- Who runs it: CI's database job. What it checks: migrations 20270205101450 and 20270205101451.
+-- Who runs it: CI's database job. What it checks: migrations 20270205101450, 20270205101451
+-- and 20270205101454.
 -- Personas: none. Test data: none; reads only.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
 
 /* ---------- Names and help numbers ---------- */
 
@@ -83,6 +85,25 @@ select is(
   (select string_agg(entry_key, ', ') from page_pairs
    where pg_temp.links_of(swedish_content) is distinct from pg_temp.links_of(english_content)), null,
   'the links of each page go to the same places as in English');
+
+-- A page at /c/ with one text missing or too long is not complete, and shows in English (S1-E18-21).
+select is(
+  (select string_agg(distinct pages.slug || ' ' || problems.path, ', ')
+   from public.landing_pages as pages
+   cross join lateral (
+     select live.content from public.landing_page_live_version(pages.id) as live
+     union all
+     -- The newest version of each later date, such as Plans from 1 February 2027.
+     (select distinct on (planned.show_from) planned.content
+      from public.landing_page_versions as planned
+      where planned.page_id = pages.id and planned.status = 'published'
+        and planned.show_from > public.romania_today()
+      order by planned.show_from, planned.published_at desc, planned.created_at desc)
+   ) as versions
+   cross join lateral unnest(public.landing_missing_words(versions.content, 'sv')
+     || public.landing_language_problems(versions.content, 'sv')) as problems (path)
+   where pages.archived_at is null), null,
+  'every page at /c/ is complete in Swedish');
 
 /* ---------- Forums ---------- */
 
