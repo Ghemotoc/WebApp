@@ -11,5 +11,6 @@
   "details": "Angaben",
   "addToShelf": "In ein Regal stellen",
   "reportStory": "Geschichte melden",
-  "gone": "Sie wurde entfernt oder auf privat gestellt, oder der Link stimmt nicht."
+  "gone": "Sie wurde entfernt oder auf privat gestellt, oder der Link stimmt nicht.",
+  "onlyIn": "Kapitel {{number}} gibt es nur auf {{language}}"
 }

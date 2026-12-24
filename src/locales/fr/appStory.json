@@ -11,5 +11,6 @@
   "details": "Informations",
   "addToShelf": "Ajouter à une étagère",
   "reportStory": "Signaler l’histoire",
-  "gone": "Elle a été retirée ou est devenue privée, ou le lien est faux."
+  "gone": "Elle a été retirée ou est devenue privée, ou le lien est faux.",
+  "onlyIn": "Le chapitre {{number}} existe seulement en {{language}}"
 }

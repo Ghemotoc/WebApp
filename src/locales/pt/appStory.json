@@ -11,5 +11,6 @@
   "details": "Detalhes",
   "addToShelf": "Pôr em uma estante",
   "reportStory": "Denunciar história",
-  "gone": "Foi removida ou ficou privada, ou o link está errado."
+  "gone": "Foi removida ou ficou privada, ou o link está errado.",
+  "onlyIn": "O capítulo {{number}} só existe em {{language}}"
 }

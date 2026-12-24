@@ -11,5 +11,6 @@
   "details": "Dettagli",
   "addToShelf": "Aggiungi a una libreria",
   "reportStory": "Segnala la storia",
-  "gone": "È stata tolta o resa privata, oppure il link è sbagliato."
+  "gone": "È stata tolta o resa privata, oppure il link è sbagliato.",
+  "onlyIn": "Il capitolo {{number}} è solo in {{language}}"
 }

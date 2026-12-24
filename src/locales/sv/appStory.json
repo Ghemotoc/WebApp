@@ -11,5 +11,6 @@
   "details": "Information",
   "addToShelf": "Lägg till på en hylla",
   "reportStory": "Anmäl berättelsen",
-  "gone": "Den har tagits bort eller gjorts privat, eller så är länken fel."
+  "gone": "Den har tagits bort eller gjorts privat, eller så är länken fel.",
+  "onlyIn": "Kapitel {{number}} finns bara på {{language}}"
 }

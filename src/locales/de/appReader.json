@@ -1,10 +1,10 @@
 {
   "text": "Text",
   "textButton": "Textgröße, Seite und Schrift",
-  "chapterDone": "Kapitel gelesen",
-  "poemDone": "Gedicht gelesen",
-  "storyDone": "Geschichte gelesen",
   "theEnd": "Ende",
-  "contents": "Inhalt",
-  "newerApp": "Diese Seite enthält etwas, das diese Version der App nicht zeigen kann. Aktualisiere die App, um die Seite zu lesen."
+  "newerApp": "Diese Seite enthält etwas, das diese Version der App nicht zeigen kann. Aktualisiere die App, um die Seite zu lesen.",
+  "endOfChapter": "Ende von Kapitel {{number}}",
+  "font": "Schrift",
+  "joinToRead": "Werde kostenlos Mitglied und lies weiter",
+  "readItIn": "Auf {{language}} lesen"
 }
