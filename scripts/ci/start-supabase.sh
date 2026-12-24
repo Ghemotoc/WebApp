@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts the local Supabase in GitHub CI, trying up to three times (QA-9, 8 Nov 2026).
 #
-# Why: the database job and the four end-to-end shards pull the Supabase images at the same
+# Why: the database job and the five end-to-end shards pull the Supabase images at the same
 # moment, and the image registry sometimes answers "Rate exceeded". The Supabase CLI then retries
 # on its own but trips over the container its first try left half-started ("failed to bind host
 # port 0.0.0.0:54322: address already in use"), and the job dies before any test runs. Twice on
