@@ -7,6 +7,8 @@
  * closed; once an admin opens it, its readers get these pages in Swedish.
  * Why a file of its own: a page can hold a third language only since S1-E18-21, which comes after the
  * other Swedish texts. The later languages bring these words with the rest of theirs.
+ * It also puts a hard space inside the number in one forum name, so "3 000" never breaks over two
+ * lines (screen check, 24 Dec 2026).
  * Personal data: none. Policies: none change.
  */
 
@@ -159,3 +161,11 @@ update public.landing_page_versions as versions
 set content = new_content.content
 from new_content
 where new_content.id = versions.id and new_content.content is distinct from versions.content;
+
+/* ---------- One forum name ---------- */
+
+-- "Längre texter (över 3 000 ord)" gets a hard space (U+00A0) inside the number. A name that staff
+-- changed in the meantime stays as it is.
+update public.forum_names
+set name = replace(name, '3 000', '3' || chr(160) || '000')
+where language_code = 'sv' and name = 'Längre texter (över 3 000 ord)';
