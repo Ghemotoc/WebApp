@@ -4,7 +4,7 @@
 -- say how long a ban lasts, that a banned person gets a copy of their data and when their content is
 -- deleted, and that a machine may translate a report for the moderators; every number is the same in
 -- the terms and the notice; and the old lines (a ban without an end, names the report form does not
--- have) are gone.
+-- have) are gone. The Help page "Writers' rights" says the same about the machine.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
 -- 20270205101443_s1_e14_12_terms_1_1_privacy_1_4.sql and the switch turned on by
 -- 20270205101444_s1_e14_12_banned_account_rights_on.sql. Personas: none. Test data: none; reads only.
@@ -12,7 +12,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(7);
+select plan(8);
 
 -- The newest version of every legal document, which is what the Legal centre shows.
 create temporary table current_pages on commit drop as
@@ -98,6 +98,14 @@ select is(
 select is(
   (select value #>> '{}' from public.settings where key = 'banned_content_deletion'), 'count_only',
   'the nightly job only counts, until the founder has seen the number');
+
+-- Step 7: the Help page about writers' rights names the same exception.
+select is(
+  (select count(*)::integer from public.website_content('help_page', null, 'en') as page
+   where page.entry_key = 'writers-rights' and page.content ->> 'body' like '%a machine may translate it for them, only to decide on the report.%')
+  + (select count(*)::integer from public.website_content('help_page', null, 'ro') as page
+   where page.entry_key = 'writers-rights' and page.content ->> 'body' like '%textul poate fi tradus automat pentru ei, doar ca să poată decide asupra raportării.%'),
+  2, 'Help says in both languages when a machine may translate a story');
 
 select * from finish();
 rollback;
