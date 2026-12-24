@@ -427,7 +427,6 @@
     "failed": "Fortellingen ble ikke slettet. Prøv igjen.",
     "undoFailed": "Kunne ikke hente tilbake fortellingen. Prøv igjen.",
     "dialogBody": "Den skjules med en gang og ligger 30 dager under Nylig slettet, der du kan angre. Deretter slettes den for godt.",
-    "dialogAlso": "Hvis fortellingen er i en klasse, forsvinner den også der, sammen med poengene sine. Eventuelle konkurransebidrag forsvinner også.",
     "goesPublished_one": "{{count}} publisert kapittel",
     "goesPublished_few": "{{count}} publiserte kapitler",
     "goesPublished_other": "{{count}} publiserte kapitler",

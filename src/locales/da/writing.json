@@ -427,7 +427,6 @@
     "failed": "Fortællingen blev ikke slettet. Prøv igen.",
     "undoFailed": "Kunne ikke hente fortællingen tilbage. Prøv igen.",
     "dialogBody": "Skjules med det samme, ligger 30 dage under Slettet for nylig, hvor du kan fortryde, og bliver derefter slettet for altid.",
-    "dialogAlso": "Hvis fortællingen er i en klasse, forsvinder den også dér, sammen med sine point. Eventuelle konkurrencebidrag forsvinder også.",
     "goesPublished_one": "{{count}} publiceret kapitel",
     "goesPublished_few": "{{count}} publicerede kapitler",
     "goesPublished_other": "{{count}} publicerede kapitler",

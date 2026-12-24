@@ -427,7 +427,6 @@
     "failed": "Povestea nu a fost ștearsă. Încearcă din nou.",
     "undoFailed": "Nu am putut aduce povestea înapoi. Încearcă din nou.",
     "dialogBody": "Ascunsă imediat, păstrată 30 de zile la Șterse recent, cu Anulează, apoi ștearsă definitiv.",
-    "dialogAlso": "Dacă povestea e la o clasă, dispare și din clasă, cu punctele ei. Dispare și orice înscriere la concurs.",
     "goesPublished_one": "{{count}} capitol publicat",
     "goesPublished_few": "{{count}} capitole publicate",
     "goesPublished_other": "{{count}} de capitole publicate",

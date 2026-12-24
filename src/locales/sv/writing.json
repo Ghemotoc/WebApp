@@ -427,7 +427,6 @@
     "failed": "Berättelsen raderades inte. Försök igen.",
     "undoFailed": "Det gick inte att få tillbaka berättelsen. Försök igen.",
     "dialogBody": "Döljs direkt, ligger 30 dagar i Nyligen raderat där du kan ångra, och raderas sedan för gott.",
-    "dialogAlso": "Om berättelsen finns i en klass försvinner den även där, med sina poäng. Eventuella tävlingsbidrag försvinner också.",
     "goesPublished_one": "{{count}} publicerat kapitel",
     "goesPublished_few": "{{count}} publicerade kapitel",
     "goesPublished_other": "{{count}} publicerade kapitel",

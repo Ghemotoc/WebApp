@@ -435,7 +435,6 @@
     "failed": "A história não foi excluída. Tente de novo.",
     "undoFailed": "Não foi possível recuperar a história. Tente de novo.",
     "dialogBody": "Fica oculta na hora, passa 30 dias em Excluídas recentemente com a opção Desfazer e depois é excluída definitivamente.",
-    "dialogAlso": "Se a história estiver em uma turma, ela sai de lá também, com os pontos dela. Uma participação em concurso também é excluída.",
     "goesPublished_one": "{{count}} capítulo publicado",
     "goesPublished_few": "{{count}} capítulos publicados",
     "goesPublished_many": "{{count}} de capítulos publicados",
