@@ -19,6 +19,8 @@
  * On an open picture case the Decide section also offers "Sexual image of a minor"
  * (OpenPictureDecision, S1-E10-18). While a suspected abuse image's file is not deleted yet,
  * UndeletedAbuseFiles says so at the top (S1-E10-28).
+ * Reported content also has the Translate button (CaseTranslationPanel), and Decide says when a ban waits
+ * for a second yes (BanHoldNotice, S1-E18-04); both show nothing while the switch case_translation is off.
  * Who shows it: the router, inside StaffLayout. The database refuses anyone outside moderation
  * staff, and hides a safeguarding case from staff without the permission (Q6): to them the page
  * says there is no case here.
@@ -35,11 +37,13 @@ import { RecordPage, type RecordSection } from '@/features/staff/components/reco
 import type { QueueCase } from '../api/moderationQueue';
 import { useAbuseImageStep } from '../hooks/useAbuseImageStep';
 import { useCase } from '../hooks/useCase';
+import { useCaseTranslation, type CaseTranslation } from '../hooks/useCaseTranslation';
 import { useSanctions } from '../hooks/useSanctions';
 import { registerModerationTranslations } from '../registerModerationTranslations';
 
 import { AbuseImageDoneNotice } from './AbuseImageDoneNotice';
 import { AccountSanctions } from './AccountSanctions';
+import { BanHoldNotice } from './BanHoldNotice';
 import { CaseAccountLinks } from './CaseAccountLinks';
 import { CaseDecisions } from './CaseDecisions';
 import { CaseNotices } from './CaseNotices';
@@ -50,6 +54,7 @@ import { ClaimControl } from './ClaimControl';
 import { CaseReports } from './CaseReports';
 import { CaseSignals } from './CaseSignals';
 import { CaseStatements } from './CaseStatements';
+import { CaseTranslationPanel } from './CaseTranslationPanel';
 import { DeadlineLabel } from './DeadlineLabel';
 import { DecisionForm } from './DecisionForm';
 import { ModeratedItemNotice } from './ModeratedItemNotice';
@@ -109,7 +114,13 @@ function CaseIntro({ theCase }: { theCase: QueueCase }) {
  *
  * @returns the Reported content section's body
  */
-function ReportedContent({ theCase }: { theCase: QueueCase }) {
+function ReportedContent({
+  theCase,
+  translation,
+}: {
+  theCase: QueueCase;
+  translation: CaseTranslation;
+}) {
   const { t, i18n } = useTranslation('moderation');
   return (
     <>
@@ -127,6 +138,7 @@ function ReportedContent({ theCase }: { theCase: QueueCase }) {
       {theCase.itemType === 'embed' && <CaseEmbedPanel caseId={theCase.id} />}
       {theCase.itemType === 'message' && <CaseMessagePanel caseId={theCase.id} />}
       {theCase.itemType === 'profile' && <CaseAccountLinks caseId={theCase.id} />}
+      <CaseTranslationPanel translation={translation} />
     </>
   );
 }
@@ -137,6 +149,7 @@ interface CaseParts {
   caseState: ReturnType<typeof useCase>;
   sanctions: ReturnType<typeof useSanctions>;
   abuseStep: ReturnType<typeof useAbuseImageStep>;
+  translation: CaseTranslation;
 }
 
 /**
@@ -145,7 +158,7 @@ interface CaseParts {
  *
  * @returns the Decide section's body
  */
-function DecidePart({ theCase, caseState, abuseStep }: Omit<CaseParts, 'sanctions'>) {
+function DecidePart({ theCase, caseState, abuseStep, translation }: Omit<CaseParts, 'sanctions'>) {
   const { t } = useTranslation('moderation');
   const isOpen = theCase.status === 'open';
   const decision = {
@@ -162,6 +175,7 @@ function DecidePart({ theCase, caseState, abuseStep }: Omit<CaseParts, 'sanction
       {theCase.isSafeguarding && (
         <SafeguardingPanel caseId={theCase.id} reference={theCase.reference} />
       )}
+      {isOpen && <BanHoldNotice state={translation.state} />}
       {isOpen && theCase.itemType === 'picture' && (
         <OpenPictureDecision caseId={theCase.id} step={abuseStep} decision={decision} />
       )}
@@ -182,7 +196,11 @@ function DecidePart({ theCase, caseState, abuseStep }: Omit<CaseParts, 'sanction
  *
  * @returns the box's content
  */
-function CaseActions({ theCase, caseState, sanctions }: Omit<CaseParts, 'abuseStep'>) {
+function CaseActions({
+  theCase,
+  caseState,
+  sanctions,
+}: Omit<CaseParts, 'abuseStep' | 'translation'>) {
   const { t } = useTranslation('moderation');
   const isOpen = theCase.status === 'open';
   return (
@@ -219,7 +237,8 @@ function statementSection(caseId: string, t: TFunction<'moderation'>): RecordSec
  *
  * @returns the sections, top to bottom
  */
-function useCaseSections({ theCase, caseState, sanctions, abuseStep }: CaseParts): RecordSection[] {
+function useCaseSections(parts: CaseParts): RecordSection[] {
+  const { theCase, caseState, sanctions, translation } = parts;
   const { t } = useTranslation('moderation');
   const sections: RecordSection[] = [
     {
@@ -227,7 +246,7 @@ function useCaseSections({ theCase, caseState, sanctions, abuseStep }: CaseParts
       title: t('case.sections.reportedContent'),
       summary: theCase.itemSummary,
       isOpenByDefault: true,
-      content: <ReportedContent theCase={theCase} />,
+      content: <ReportedContent theCase={theCase} translation={translation} />,
     },
     {
       id: 'reporter_note',
@@ -247,7 +266,7 @@ function useCaseSections({ theCase, caseState, sanctions, abuseStep }: CaseParts
       title: t('case.sections.decide'),
       summary: t(`statuses.${theCase.status}`),
       isOpenByDefault: true,
-      content: <DecidePart theCase={theCase} caseState={caseState} abuseStep={abuseStep} />,
+      content: <DecidePart {...parts} />,
     },
     {
       id: 'case_history',
@@ -303,7 +322,7 @@ function CaseRecord(parts: CaseParts) {
  *
  * @returns the page's body
  */
-function CaseBody({ caseState, sanctions, abuseStep }: Omit<CaseParts, 'theCase'>) {
+function CaseBody({ caseState, sanctions, abuseStep, translation }: Omit<CaseParts, 'theCase'>) {
   const { t } = useTranslation('moderation');
   if (caseState.loadFailure === 'not_allowed') {
     return <p className="m-0 text-ink-muted">{t('case.notAllowed')}</p>;
@@ -321,6 +340,7 @@ function CaseBody({ caseState, sanctions, abuseStep }: Omit<CaseParts, 'theCase'
       caseState={caseState}
       sanctions={sanctions}
       abuseStep={abuseStep}
+      translation={translation}
     />
   );
 }
@@ -337,6 +357,7 @@ export function CasePage() {
   const { caseId = '' } = useParams();
   const caseState = useCase(caseId);
   const abuseStep = useAbuseImageStep();
+  const translation = useCaseTranslation(caseId);
   const sanctions = useSanctions(caseId, caseState.theCase?.reportedUserId ?? null);
   return (
     <PageContainer className="flex flex-col gap-6 pt-12 pb-6">
@@ -353,7 +374,12 @@ export function CasePage() {
       {(abuseStep.outcome?.undeletedFile ?? null) === null && (
         <UndeletedAbuseFiles caseId={caseId} />
       )}
-      <CaseBody caseState={caseState} sanctions={sanctions} abuseStep={abuseStep} />
+      <CaseBody
+        caseState={caseState}
+        sanctions={sanctions}
+        abuseStep={abuseStep}
+        translation={translation}
+      />
     </PageContainer>
   );
 }

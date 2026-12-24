@@ -4,7 +4,8 @@
  *
  * The status is a row of chips (Open, Ready to open, Closed) that saves when one is picked; the
  * database refuses opening a language no moderator reads or whose tags, genres and moods lack a
- * name (S1-E18-16), and closing English or Romanian, and the row says why. Who shows it: MarketsSection. What it calls: the change() of useMarketsAdmin.
+ * name (S1-E18-16), or that lacks its word lists, help numbers or checked report texts (S1-E18-04),
+ * and closing English or Romanian, and the row says why. Who shows it: MarketsSection. What it calls: the change() of useMarketsAdmin.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +15,7 @@ import type { LanguageRow, OpeningStatus } from '../api/marketsAdmin';
 import type { MarketsAdminState } from '../hooks/useMarketsAdmin';
 import { languageNameOf, openingStatuses } from '../lib/marketNames';
 
+import { LanguageOpeningNeeds } from './LanguageOpeningNeeds';
 import { SettingsFailureNotice } from './SettingsFailureNotice';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
@@ -28,8 +30,13 @@ const languagesAlwaysOpen = ['en', 'ro'];
 function LanguageItem({ language, state }: { language: LanguageRow; state: MarketsAdminState }) {
   const { t, i18n } = useTranslation('settings');
   const name = languageNameOf(language.code, i18n.language);
+  const failedChange = state.failedChange;
   const failed =
-    state.failedChange?.kind === 'language' && state.failedChange.code === language.code;
+    failedChange !== null && failedChange.kind !== 'market' && failedChange.code === language.code;
+  // English and Romanian are written in full, so they show no list of what is missing.
+  const check = languagesAlwaysOpen.includes(language.code)
+    ? undefined
+    : state.openingChecks.find((entry) => entry.code === language.code);
   return (
     <li className="flex min-w-0 flex-col gap-2 rounded-card border border-border p-4">
       <h4 className="m-0 type-body font-bold text-ink-heading">{name}</h4>
@@ -55,6 +62,9 @@ function LanguageItem({ language, state }: { language: LanguageRow; state: Marke
             .catch(errorShownByHook)
         }
       />
+      {check !== undefined && (
+        <LanguageOpeningNeeds language={language} check={check} name={name} state={state} />
+      )}
       {failed && <SettingsFailureNotice failure={state.changeFailure} />}
     </li>
   );

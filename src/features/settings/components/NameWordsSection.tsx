@@ -14,6 +14,8 @@ import { TextInput } from '@/components/ui/TextInput';
 
 import type { NameRulesState } from '../hooks/useNameRules';
 
+import { wordListLanguageOptions } from '../lib/wordListLanguages';
+
 import { SettingsSection } from './SettingsSection';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
@@ -83,11 +85,7 @@ export function NameWordsSection(props: NameWordsSectionProps) {
           isLabelVisible
           value={language}
           onChange={props.onLanguageChange}
-          options={['ro', 'en'].map((code) => ({
-            value: code,
-            label: t(`words.languages.${code}`),
-            lang: code,
-          }))}
+          options={wordListLanguageOptions}
         />
         <div className="min-w-0 flex-1 basis-[220px]">
           <TextInput

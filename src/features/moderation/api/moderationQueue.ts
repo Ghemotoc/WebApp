@@ -121,6 +121,8 @@ export type ModerationFailure =
   | 'file_not_deleted'
   /** Only from decideAppeal() (S1-E2-28): the date of birth is corrected first. */
   | 'still_under_18'
+  /** From refusalFrom() (S1-E18-04): another moderator closes the account, or the same one later. */
+  | 'second_yes_too_early'
   /** From refusalFrom() (S1-E10-29): the decision is reversed in one step on its case. */
   | 'reversal_needed'
   /** The same for staff without the safeguarding permission, who learn nothing about the case. */
@@ -179,6 +181,8 @@ export function refusalFrom(error: DatabaseRefusal): ModerationError {
   if (error.hint === 'abuse_image_reversal_needed') {
     return new ModerationError('reversal_needed', error.details ?? null);
   }
+  // A ban on a translated case asks for a second yes (S1-E18-04).
+  if (error.hint === 'second_yes_too_early') return new ModerationError('second_yes_too_early');
   return new ModerationError(failureFromCode(error.code));
 }
 
@@ -385,6 +389,8 @@ export interface Decision {
  * @param client - the shared Supabase client
  * @param caseId - the case
  * @param decision - the action, the note, for suspend the days, and the message to the person
+ * @returns 'decided', or 'held' when it was the first yes to a ban on a translated case: the account is
+ *   suspended and the case stays open (S1-E18-04)
  * Errors: throws ModerationError: not_allowed (role, session or safeguarding), refused (a blank
  *   note, a case already decided, a sanction rule or a story that can't be restricted), not_built
  *   or unreachable.
@@ -393,8 +399,8 @@ export async function decideCase(
   client: AppSupabaseClient,
   caseId: string,
   decision: Decision,
-): Promise<void> {
-  const { error } = await client.rpc('admin_decide_case', {
+): Promise<'decided' | 'held'> {
+  const { data, error } = await client.rpc('admin_decide_case', {
     target_case_id: caseId,
     chosen_action: decision.action,
     note_text: decision.note,
@@ -402,4 +408,5 @@ export async function decideCase(
     message_to_person: decision.messageToPerson,
   });
   if (error !== null) throw refusalFrom(error);
+  return data ? 'decided' : 'held';
 }

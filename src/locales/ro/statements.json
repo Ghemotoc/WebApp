@@ -84,6 +84,7 @@
     "foundByPerson": "Cineva a raportat-o sau a văzut-o echipa. Un moderator a citit-o și a decis; niciun instrument automat nu a luat decizia.",
     "foundAutomatically": "Verificarea automată a imaginilor a semnalat-o. Un moderator s-a uitat și a decis; niciun instrument automat nu a luat decizia.",
     "decidedAutomatically": "Site-ul a găsit și a decis asta automat. Un om citește fiecare contestație.",
+    "machineTranslated": "O mașină a tradus textul pentru moderator. Contează cuvintele originale.",
     "ruleAge": "Termenii, secțiunea 2: {{rule}}"
   },
   "reports": {

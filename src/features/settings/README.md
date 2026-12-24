@@ -13,9 +13,11 @@ values; the page links to those log lines (`/staff/audit-log?action=settings.`).
   editors (`discover_shelves`, `rate_limits`).
 - `components/CategoriesSection.tsx`: the order of the categories.
 - `components/ReservedNamesSection.tsx` and `NameWordsSection.tsx`: the name rules (S1-E2-04).
-- `components/NudgeWordsSection.tsx`, `hooks/useNudgeWords.ts`, `api/nudgeWords.ts` (ADMIN-2d3): the kind-words nudge lists, Romanian and English, which the comment box checks in the browser before sending; `admin_add_nudge_word()` and `admin_remove_nudge_word()` (owner and admin, logged).
+- `components/NudgeWordsSection.tsx`, `hooks/useNudgeWords.ts`, `api/nudgeWords.ts` (ADMIN-2d3): the kind-words nudge lists, one per language of the site (S1-E18-04), which the comment box checks in the browser before sending; `admin_add_nudge_word()` and `admin_remove_nudge_word()` (owner and admin, logged).
 - `components/MarketsSection.tsx`, `LanguagesList.tsx` and `MarketsList.tsx`: markets and languages
-  (S1-E11-05); `lib/marketNames.ts` holds what the two lists share.
+  (S1-E11-05); `lib/marketNames.ts` holds what the two lists share. `LanguageOpeningNeeds.tsx`
+  lists what a language still lacks before it opens (S1-E18-04).
+- `lib/wordListLanguages.ts`: the languages both word lists can be in.
 - `api/` and `hooks/`: one file per kind of data. `hooks/settingsFailure.ts` turns an error into
   the words the page shows.
 

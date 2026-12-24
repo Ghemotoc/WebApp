@@ -42,7 +42,7 @@ function patternFor(phrase: string): RegExp | null {
  * Whether a comment contains any phrase from the lists.
  *
  * @param comment - the text as typed
- * @param phrases - the phrases from both lists (a Romanian reader may still type English)
+ * @param phrases - the phrases of every language's list (a Romanian reader may still type English)
  * @returns true when at least one phrase is there as whole words
  */
 export function hasUnkindWords(comment: string, phrases: readonly string[]): boolean {

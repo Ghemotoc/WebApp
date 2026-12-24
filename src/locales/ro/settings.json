@@ -28,7 +28,11 @@
     "reason_needed": "Spune de ce se schimbă regula.",
     "names_missing_one": "{{count}} etichetă, gen sau stare nu are nume în această limbă. Scrie-l întâi în Echipă › Etichete › Limbi.",
     "names_missing_few": "{{count}} etichete, genuri și stări nu au nume în această limbă. Scrie-le întâi în Echipă › Etichete › Limbi.",
-    "names_missing_other": "{{count}} de etichete, genuri și stări nu au nume în această limbă. Scrie-le întâi în Echipă › Etichete › Limbi."
+    "names_missing_other": "{{count}} de etichete, genuri și stări nu au nume în această limbă. Scrie-le întâi în Echipă › Etichete › Limbi.",
+    "word_lists_missing": "Lipsește o listă de cuvinte în această limbă. Adaugă întâi cuvinte la Liste de cuvinte pentru nume și la Îndemn la cuvinte blânde.",
+    "help_numbers_missing": "Lipsesc numerele de ajutor pentru o țară în care se citește această limbă. Adaugă-le întâi în Echipă › Contacte de siguranță.",
+    "report_texts_unchecked": "Nimeni nu a verificat încă textele de raportare în această limbă.",
+    "language_is_open": "Închide întâi limba."
   },
   "sections": {
     "flags": "Comutatoare",
@@ -227,14 +231,10 @@
     "listLabel": "Cuvinte de pe listă",
     "addLabel": "Cuvântul de adăugat",
     "add": "Adaugă",
-    "remove": "Elimină {{word}}",
-    "languages": {
-      "ro": "Română",
-      "en": "English"
-    }
+    "remove": "Elimină {{word}}"
   },
   "nudge": {
-    "intro": "Când un comentariu conține unul dintre aceste cuvinte sau expresii, caseta întreabă „Aici ne susținem unii pe alții. Trimiți totuși?” înainte de trimitere. E doar un îndemn, în browserul celui care scrie: nimic nu e blocat, păstrat, înregistrat sau raportat. Expresiile se potrivesc ca vorbe întregi, fără majuscule și diacritice, iar ambele liste se aplică în orice limbă.",
+    "intro": "Când un comentariu conține unul dintre aceste cuvinte sau expresii, caseta întreabă „Aici ne susținem unii pe alții. Trimiți totuși?” înainte de trimitere. E doar un îndemn, în browserul celui care scrie: nimic nu e blocat, păstrat, înregistrat sau raportat. Expresiile se potrivesc ca vorbe întregi, fără majuscule și diacritice, iar toate listele se aplică în orice limbă.",
     "search": "Caută o expresie",
     "empty": "Nicio expresie de pe listă nu se potrivește.",
     "listLabel": "Expresii de pe listă",
@@ -266,7 +266,26 @@
     "storiesOnly": "Doar pentru povești",
     "marketLanguages": "Limbi: {{list}}",
     "saveLegal": "Salvează verificarea juridică",
-    "ages": "Vârstele urmează Regulile de vârstă pe țări"
+    "ages": "Vârstele urmează Regulile de vârstă pe țări",
+    "needs": {
+      "heading": "Lipsește până la deschidere",
+      "nothing": "Nu lipsește nimic. Se poate deschide.",
+      "wordLists": {
+        "names": "Lista de cuvinte pentru nume de utilizator și pseudonime",
+        "comments": "Lista de cuvinte pentru îndemnul din comentarii"
+      },
+      "helpNumbers": "Numere de ajutor: {{countries}}",
+      "names_one": "{{count}} nume de etichetă, gen sau stare",
+      "names_few": "{{count}} nume de etichete, genuri și stări",
+      "names_other": "{{count}} de nume de etichete, genuri și stări",
+      "moderator": "Un moderator care o citește",
+      "reportTexts": "O verificare a textelor de raportare"
+    },
+    "reportTexts": {
+      "label": "Texte de raportare verificate",
+      "labelFor": "Texte de raportare verificate: {{name}}",
+      "hint": "Formularul de raportare, motivele, anunțul deciziei și contestația au fost citite în această limbă și sunt corecte."
+    }
   },
   "ageRules": {
     "intro": "Vârstele care se aplică acolo unde locuiește fiecare membru: vârsta de la care se poate înscrie, vârsta sub care trebuie să fie de acord un părinte sau tutore și vârsta sub care înscrierea este blocată. O regiune cu lege proprie, cum ar fi Quebec, are prioritate față de țara ei; orice țară care nu e pe listă primește regula implicită cea mai strictă. O schimbare se aplică imediat înscrierilor noi, iar membrii cărora le cere de acum acordul unui părinte au 14 zile să-l ceară.",

@@ -63,7 +63,8 @@ export function ruleText(statement: StatementOfReasons, t: TFunction<'statements
 
 /**
  * "How we found it": a person or the automatic picture check found it and a person decided, or the
- * site did both by itself (18+ work of a writer under 18, ADULT-18b; DSA art. 17(3)(c)).
+ * site did both by itself (18+ work of a writer under 18, ADULT-18b; DSA art. 17(3)(c)). It also says
+ * when a machine translated the text for that person (S1-E18-04).
  *
  * @param statement - the statement
  * @param t - the statements translator
@@ -71,7 +72,8 @@ export function ruleText(statement: StatementOfReasons, t: TFunction<'statements
  */
 export function howFoundText(statement: StatementOfReasons, t: TFunction<'statements'>): string {
   if (statement.automatedDecision) return t('decisions.decidedAutomatically');
-  return t(
+  const found = t(
     statement.automatedDetection ? 'decisions.foundAutomatically' : 'decisions.foundByPerson',
   );
+  return statement.machineTranslated ? `${found} ${t('decisions.machineTranslated')}` : found;
 }

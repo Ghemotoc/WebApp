@@ -64,6 +64,6 @@ export function useCase(caseId: string) {
     decide: (decision: Decision) => decide.mutateAsync(decision),
     isDeciding: decide.isPending,
     decideFailure: moderationFailureOf(decide.isError, decide.error),
-    hasDecided: decide.isSuccess,
+    hasDecided: decide.data === 'decided',
   };
 }

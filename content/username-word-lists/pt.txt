@@ -1,0 +1,34 @@
+# Portuguese words refused in usernames and pen names, in every interface language (story S1-E18-04).
+#
+# Source: picked from the "pt" list of "List of Dirty, Naughty, Obscene, and Otherwise Bad
+# Words" (Shutterstock and contributors, CC BY 4.0,
+# https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words), with a few
+# words added. Words that mean something harmless in another language stay out, and so do words
+# another list here already holds, because every list counts in every language.
+#
+# How the list is used: names are folded first (case, accents, look-alike letters and digits such
+# as 0 for o), so write each word once.
+#   word    refused anywhere in a name when it has 4 letters or more
+#   =word   refused only as a whole word, because it hides inside ordinary words or first names
+# A moderator can approve a name that's a false hit, such as a surname (S1-E11-02).
+# After a change: npx tsx scripts/build-word-list-migration.ts --languages pt (see its header) and
+# commit the new migration.
+
+# Swearing, sexual words and slurs
+caralho
+filhodaputa
+filhadaputa
+buceta
+punheta
+fodase
+=foda
+=porra
+=boceta
+=piroca
+=paneleiro
+=arrombado
+=cacete
+
+# Sexual violence and hate
+estuprador
+=estupro

@@ -113,8 +113,8 @@ select throws_ok($$ select public.admin_add_nudge_word('en', 'meanie') $$,
   '23505', null, 'the same phrase again, in any case, is refused');
 select throws_ok($$ select public.admin_add_nudge_word('en', '   ') $$,
   '23514', null, 'an empty phrase is refused');
-select throws_ok($$ select public.admin_add_nudge_word('fr', 'méchant') $$,
-  '23514', null, 'a third language is refused');
+select throws_ok($$ select public.admin_add_nudge_word('hu', 'gonosz') $$,
+  '23514', null, 'a language the site can''t be read in is refused');
 select ok(public.admin_remove_nudge_word((select id from named where label = 'meanie')),
   'an admin removes a phrase');
 

@@ -70,6 +70,9 @@ select is(
   array['de', 'fr', 'es', 'it', 'pt', 'ro'],
   'emails to the new languages keep the person''s own language');
 
+-- S1-E18-04: it also opens only with help numbers where it is read and checked report texts.
+update public.languages set reader_countries = '{RO}', are_report_texts_checked = true where code = 'de';
+
 /* ---------- While German is closed ---------- */
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000004');

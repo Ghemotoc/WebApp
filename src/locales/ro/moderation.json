@@ -198,7 +198,8 @@
     "reversal_needed": "Asta face parte dintr-o decizie despre o posibilă imagine sexuală cu un copil. Anulează toată decizia, pe cazul ei.",
     "handled_by_other": "Decide altcineva din echipă.",
     "reversal_changed": "S-a schimbat ceva între timp sau lipsește un răspuns. Recitește partea aceasta, apoi încearcă din nou.",
-    "police_first": "Întâi poliția. Sesizează poliția despre imagine sau așteaptă până la data cerută de ea. Apoi anulează decizia."
+    "police_first": "Întâi poliția. Sesizează poliția despre imagine sau așteaptă până la data cerută de ea. Apoi anulează decizia.",
+    "second_yes_too_early": "Încă nu. Alt moderator închide acest cont sau același, după 24 de ore, dacă nu mai poate altcineva."
   },
   "reason": {
     "hint": "Ajunge în jurnalul de audit. Doar echipa o poate citi.",
@@ -826,6 +827,38 @@
         "other_uploader": "Poliția ne-a cerut să așteptăm până la {{date}}. Decizia poate fi anulată după aceea.",
         "not_abuse_image": "Poliția ne-a cerut să așteptăm până la {{date}}. Sun-o înainte să faci asta."
       }
+    }
+  },
+  "translation": {
+    "heading": "Traducere",
+    "hint": "Traduce în engleză și în română textul raportat, cuvintele din jurul lui și notele celor care au raportat. Textul ajunge la un serviciu de traducere. Nu se salvează nimic.",
+    "translate": "Tradu",
+    "translating": "Se traduce…",
+    "machine": "O mașină a făcut aceste traduceri. Pot fi greșite, așa că citează cuvintele originale în mesajul către persoană.",
+    "original": "Original",
+    "english": "Engleză",
+    "romanian": "Română",
+    "cut": "Textul este mai lung. S-a tradus doar partea aceasta.",
+    "stateFailed": "Nu am putut verifica dacă acest caz poate fi tradus. Încarcă pagina din nou.",
+    "kinds": {
+      "title": "Titlu",
+      "text": "Textul raportat",
+      "message": "Mesaj dinaintea lui",
+      "reportedMessage": "Mesajul raportat",
+      "report": "Nota celui care a raportat",
+      "appeal": "Contestație"
+    },
+    "failures": {
+      "signed_out": "Conectează-te din nou, apoi apasă „Tradu”.",
+      "not_allowed": "Acest caz nu poate fi tradus.",
+      "unavailable": "Serviciul de traducere nu a răspuns. Încearcă mai târziu sau decide fără el."
+    },
+    "hold": {
+      "before": "O mașină a tradus acest caz, deci „Interzice” cere un al doilea acord. Primul acord suspendă contul și îi spune persoanei de ce.",
+      "suspended": "Cineva a ales „Interzice” la acest caz. Contul este suspendat, iar persoana știe de ce.",
+      "confirm": "Alege „Interzice” ca să închizi contul sau decide altfel ca să închei suspendarea.",
+      "another": "Alt moderator trebuie să confirme. Orice altă decizie încheie suspendarea.",
+      "wait": "Se poate confirma de la {{when}}. Orice altă decizie încheie suspendarea."
     }
   }
 }

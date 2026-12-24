@@ -28,7 +28,11 @@
     "reason_needed": "Say why the rule changes.",
     "names_missing_one": "{{count}} tag, genre or mood has no name in this language. Write it in Staff › Tags › Languages first.",
     "names_missing_few": "{{count}} tags, genres and moods have no name in this language. Write them in Staff › Tags › Languages first.",
-    "names_missing_other": "{{count}} tags, genres and moods have no name in this language. Write them in Staff › Tags › Languages first."
+    "names_missing_other": "{{count}} tags, genres and moods have no name in this language. Write them in Staff › Tags › Languages first.",
+    "word_lists_missing": "A word list is missing in this language. Add words under Username word lists and Kind-words nudge first.",
+    "help_numbers_missing": "Help numbers are missing for a country where this language is read. Add them in Staff › Safety contacts first.",
+    "report_texts_unchecked": "Nobody has checked the report texts in this language yet.",
+    "language_is_open": "Close the language first."
   },
   "sections": {
     "flags": "Feature flags",
@@ -227,14 +231,10 @@
     "listLabel": "Words on the list",
     "addLabel": "Word to add",
     "add": "Add",
-    "remove": "Remove {{word}}",
-    "languages": {
-      "ro": "Română",
-      "en": "English"
-    }
+    "remove": "Remove {{word}}"
   },
   "nudge": {
-    "intro": "When a comment holds one of these words or phrases, the comment box asks “We support each other here. Send this anyway?” before sending. Only a nudge, in the commenter’s browser: nothing is blocked, kept, logged or reported. Phrases match as whole words, ignoring capitals and accents, and both lists apply in every language.",
+    "intro": "When a comment holds one of these words or phrases, the comment box asks “We support each other here. Send this anyway?” before sending. Only a nudge, in the commenter’s browser: nothing is blocked, kept, logged or reported. Phrases match as whole words, ignoring capitals and accents, and every list applies in every language.",
     "search": "Find a phrase",
     "empty": "No phrase on this list matches.",
     "listLabel": "Phrases on the list",
@@ -266,7 +266,26 @@
     "marketLanguages": "Languages: {{list}}",
     "saveLegal": "Save the legal check",
     "moderators_few": "{{count}} moderators read it",
-    "ages": "Ages follow Age rules by country"
+    "ages": "Ages follow Age rules by country",
+    "needs": {
+      "heading": "Missing before it opens",
+      "nothing": "Nothing is missing. It can open.",
+      "wordLists": {
+        "names": "Word list for usernames and pen names",
+        "comments": "Word list for the kind-words nudge"
+      },
+      "helpNumbers": "Help numbers: {{countries}}",
+      "names_one": "{{count}} name of a tag, genre or mood",
+      "names_few": "{{count}} names of tags, genres and moods",
+      "names_other": "{{count}} names of tags, genres and moods",
+      "moderator": "A moderator who reads it",
+      "reportTexts": "A check of the report texts"
+    },
+    "reportTexts": {
+      "label": "Report texts checked",
+      "labelFor": "Report texts checked in {{name}}",
+      "hint": "The report form, the reasons, the decision notice and the appeal were read in this language and are correct."
+    }
   },
   "ageRules": {
     "intro": "The ages that apply where each member lives: the age to join, the age below which a parent or guardian must agree, and the age below which sign-up is blocked. A region with its own law, such as Quebec, wins over its country; any country not listed gets the strictest default. A change applies to new sign-ups at once, and members it newly asks for a parent’s consent get 14 days to ask.",

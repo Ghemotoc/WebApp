@@ -58,6 +58,9 @@ select throws_ok(
   $$ update public.profiles set locale = 'fi' where id = '00000000-0000-4000-8000-000000000001' $$,
   '23514', null, 'a language the app doesn''t know is refused by the table');
 
+-- S1-E18-04: it also opens only with help numbers where it is read and checked report texts.
+update public.languages set reader_countries = '{RO}', are_report_texts_checked = true where code = 'sv';
+
 -- Staff open Swedish the normal way: a moderator who reads it first (S1-E11-05).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select is(public.admin_set_staff_languages('00000000-0000-4000-8000-000000000010', '{ro,en,sv}'), 3,

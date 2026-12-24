@@ -26,6 +26,8 @@ export interface BanReasons {
   ground_key: string;
   automated_detection: boolean;
   automated_decision: boolean;
+  /** A machine translated the text for the moderator (S1-E18-04). */
+  machine_translated?: boolean;
   /** True once bans end after some years (Terms 1.1, section 15; S1-E13-10). */
   ban_can_end?: boolean;
   issued_at: string;
@@ -79,15 +81,19 @@ function aboutWords(reasons: BanReasons, read: ReadText): string {
 }
 
 /**
- * How we found it: the site by itself, the picture check with a person, or a person.
+ * How we found it: the site by itself, the picture check with a person, or a person; and whether a
+ * machine translated the text for that person.
  *
  * @returns the sentence
  */
 function howFound(reasons: BanReasons, read: ReadText): string {
   if (reasons.automated_decision) return read(`${decisions}.decidedAutomatically`);
-  return read(
+  const found = read(
     `${decisions}.${reasons.automated_detection ? 'foundAutomatically' : 'foundByPerson'}`,
   );
+  return reasons.machine_translated === true
+    ? `${found} ${read(`${decisions}.machineTranslated`)}`
+    : found;
 }
 
 /**
