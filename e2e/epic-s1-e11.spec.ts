@@ -86,7 +86,7 @@ test.describe('epic S1-E11 journeys', () => {
         and id not in (select user_id from public.audit_log where user_id is not null);
       delete from auth.users where email = 'epic-${stamp}@example.com' and id not in (select id from public.profiles);
       delete from public.invites where note = 'epic ${stamp}';
-      delete from public.cms_versions where user_id is not null or is_removal;
+      delete from public.cms_versions where user_id is not null;
       delete from public.interface_text_overrides;
       update public.profiles set locale = 'ro' where handle in ('owner', 'admin', 'moderator', 'support', 'editor');`);
   });
