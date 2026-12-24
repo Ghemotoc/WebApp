@@ -28,7 +28,7 @@ NOT_LOADED = {"decpali", "decscriptured", "decrufix", "decanthems", "decscifia",
               "decreligiousc", "decmythsa", "decsciencea", "decwomena", "decsacred", "dectopup", "decrepair", "decrepairb", "decrepairc", "decrepaird", "decrating",
               "histdoc", "labelfix", "decownpage", "decmature", "histdocheld", "decpolitical",
               "deckidsrating", "decgrimm", "deccarolfix", "decanthemfix", "dectwintitles", "decchinaback", "decincompletefix",
-              "deckidsa", "deckidsb", "deckidsc", "deckidsd", "deckidse", "deckidsf", "deckidsg",
+              "deckidsa", "deckidsb", "deckidsc", "deckidsd", "deckidse", "deckidsf", "deckidsg", "deckidsh",
               "deckidsheld", "deckidsrepair"}
 CREDIT = ("translator_name", "translator_died_year", "translation_rights")
 
