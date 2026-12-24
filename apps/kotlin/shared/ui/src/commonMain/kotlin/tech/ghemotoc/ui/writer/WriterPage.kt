@@ -47,6 +47,7 @@ import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.TitleRow
 import tech.ghemotoc.ui.stories.completionName
+import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.partCount
 import tech.ghemotoc.ui.stories.ratingName
@@ -141,7 +142,7 @@ private fun LazyListScope.openProfile(content: WriterContent, actions: WriterAct
 @Composable
 private fun writerStoryFacts(story: WriterStoryAnswer): String = metaLine(
     partCount(story.chapterCount, story.isPoetry),
-    ratingName(story.rating)?.let { stringResource(it) },
+    ratingName(story.rating)?.let { stringResource(it).keptTogether() },
 )
 
 /** The reader blocks this person: what that means, and the way out of it. */

@@ -1,12 +1,15 @@
 {
   "back": "Zurück",
   "moreOptions": "Weitere Optionen",
-  "newestChapters": "Kapitel",
-  "newestPoems": "Gedichte",
   "onShelf": "In der Bibliothek: {{shelf}}",
   "removeFromLibrary": "Aus der Bibliothek entfernen",
   "moods": "Stimmungen",
   "status": "Status",
   "length": "Länge",
-  "category": "Kategorie"
+  "category": "Kategorie",
+  "story": "Geschichte",
+  "details": "Angaben",
+  "addToShelf": "In ein Regal stellen",
+  "reportStory": "Geschichte melden",
+  "gone": "Sie wurde entfernt oder auf privat gestellt, oder der Link stimmt nicht."
 }

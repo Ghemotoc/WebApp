@@ -143,7 +143,7 @@ internal fun storyFactsOfOneWriter(story: StoryCardAnswer): String =
 /** "15 chapters · Everyone". */
 @Composable
 internal fun storyFactsWithoutWriter(story: StoryCardAnswer): String =
-    metaLine(partCount(story), ratingName(story.rating)?.let { stringResource(it) })
+    metaLine(partCount(story), ratingName(story.rating)?.let { stringResource(it).keptTogether() })
 
 /** "inkwolf · 15 chapters · Everyone". */
 @Composable

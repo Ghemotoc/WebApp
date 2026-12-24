@@ -1,12 +1,15 @@
 {
   "back": "Retour",
   "moreOptions": "Plus d’options",
-  "newestChapters": "Chapitres récents",
-  "newestPoems": "Poèmes",
   "onShelf": "Dans la bibliothèque : {{shelf}}",
   "removeFromLibrary": "Retirer de la bibliothèque",
   "moods": "Ambiances",
   "status": "État",
   "length": "Longueur",
-  "category": "Catégorie"
+  "category": "Catégorie",
+  "story": "Histoire",
+  "details": "Informations",
+  "addToShelf": "Ajouter à une étagère",
+  "reportStory": "Signaler l’histoire",
+  "gone": "Elle a été retirée ou est devenue privée, ou le lien est faux."
 }

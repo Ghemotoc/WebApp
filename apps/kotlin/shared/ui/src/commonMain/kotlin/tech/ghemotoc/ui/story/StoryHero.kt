@@ -38,6 +38,7 @@ import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coverFor
 import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.stories.keptTogether
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -75,7 +76,7 @@ internal fun StoryHero(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
  */
 @Composable
 private fun HeroFacts(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
-    val facts = metaLine(chapterCountLine(story), stringResource(ratingName(story.labels.rating)))
+    val facts = metaLine(chapterCountLine(story), stringResource(ratingName(story.labels.rating)).keptTogether())
     val line = buildAnnotatedString {
         if (story.isClassic) append(story.shownWriter) else withStyle(WriterName) { append(story.shownWriter) }
         append(FACT_DOT + facts)

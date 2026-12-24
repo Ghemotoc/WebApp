@@ -1,12 +1,15 @@
 {
   "back": "Tilbake",
   "moreOptions": "Flere valg",
-  "newestChapters": "Kapitler",
-  "newestPoems": "Dikt",
   "onShelf": "I biblioteket: {{shelf}}",
   "removeFromLibrary": "Fjern fra biblioteket",
   "moods": "Stemninger",
   "status": "Status",
   "length": "Lengde",
-  "category": "Kategori"
+  "category": "Kategori",
+  "story": "Fortelling",
+  "details": "Detaljer",
+  "addToShelf": "Legg til i en hylle",
+  "reportStory": "Rapporter fortellingen",
+  "gone": "Den er fjernet eller gjort privat, eller så er lenken feil."
 }
