@@ -219,7 +219,8 @@ test.describe('cookbooks and guides (COOK-QA)', () => {
     await page.getByRole('textbox', { name: 'Cook', exact: true }).fill('20');
     await page.getByRole('button', { name: 'Add ingredient' }).click();
     await page.getByRole('textbox', { name: 'Amount' }).fill('1 1/2');
-    await page.getByRole('combobox', { name: 'Unit' }).selectOption('cup');
+    // dl is the measure of Nordic recipes (S1-E18-18).
+    await page.getByRole('combobox', { name: 'Unit' }).selectOption({ label: 'deciliters (dl)' });
     await page.getByRole('textbox', { name: 'Ingredient', exact: true }).fill('flour');
     await page.getByRole('button', { name: 'Add step' }).click();
     await page.getByRole('textbox', { name: 'Step 1' }).fill('Whisk, rest, then fry thin.');
@@ -236,13 +237,13 @@ test.describe('cookbooks and guides (COOK-QA)', () => {
     expect(publishedFields(recipeDraftCode)).toMatchObject({
       serves: { amount: 2 },
       cook_minutes: 20,
-      ingredients: [{ quantity: 1.5, unit: 'cup', item: 'flour' }],
+      ingredients: [{ quantity: 1.5, unit: 'dl', item: 'flour' }],
       steps: [{ text: 'Whisk, rest, then fry thin.' }],
       allergens: ['gluten'],
       diet: ['vegetarian'],
     });
     await openSettled(page, `${storyAddress}/${recipeDraftCode}`);
-    await expect(page.getByRole('group', { name: 'Recipe' })).toContainText('1.5 cup');
+    await expect(page.getByRole('group', { name: 'Recipe' })).toContainText('1.5 dl');
   });
 
   test('a writer publishes a guide, with safety notes once the work is risky', async ({

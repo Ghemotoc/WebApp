@@ -626,6 +626,7 @@
     <string name="editor__recipe__units__g">g</string>
     <string name="editor__recipe__units__kg">kg</string>
     <string name="editor__recipe__units__ml">ml</string>
+    <string name="editor__recipe__units__dl">dl</string>
     <string name="editor__recipe__units__l">l</string>
     <string name="editor__recipe__units__tsp">linguriță</string>
     <string name="editor__recipe__units__tbsp">lingură</string>
@@ -635,6 +636,7 @@
     <string name="editor__recipe__unitNames__g">grame (g)</string>
     <string name="editor__recipe__unitNames__kg">kilograme (kg)</string>
     <string name="editor__recipe__unitNames__ml">mililitri (ml)</string>
+    <string name="editor__recipe__unitNames__dl">decilitri (dl)</string>
     <string name="editor__recipe__unitNames__l">litri (l)</string>
     <string name="editor__recipe__unitNames__tsp">linguriță</string>
     <string name="editor__recipe__unitNames__tbsp">lingură</string>
