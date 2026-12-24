@@ -48,6 +48,14 @@ import { storyPage as danishStoryPage } from '../src/locales/da/reading.json';
 import danishSearchPages from '../src/locales/da/searchPages.json';
 import danishSeo from '../src/locales/da/seo.json';
 import { categories as danishCategories } from '../src/locales/da/writing.json';
+import { website as germanWebsite } from '../src/locales/de/common.json';
+import germanContact from '../src/locales/de/contact.json';
+import germanDiscovery from '../src/locales/de/discovery.json';
+import germanForums from '../src/locales/de/forums.json';
+import { storyPage as germanStoryPage } from '../src/locales/de/reading.json';
+import germanSearchPages from '../src/locales/de/searchPages.json';
+import germanSeo from '../src/locales/de/seo.json';
+import { categories as germanCategories } from '../src/locales/de/writing.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -112,6 +120,17 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     common: { website: danishWebsite },
     reading: { storyPage: danishStoryPage },
     writing: { categories: danishCategories },
+  },
+  // German (S1-E18-08).
+  de: {
+    discovery: germanDiscovery,
+    forums: germanForums,
+    contact: germanContact,
+    searchPages: germanSearchPages,
+    seo: germanSeo,
+    common: { website: germanWebsite },
+    reading: { storyPage: germanStoryPage },
+    writing: { categories: germanCategories },
   },
 };
 

@@ -104,6 +104,8 @@ select is(pg_temp.ask_guardian('de') ->> 'outcome', 'ok', 'a guardian can be ask
 /* ---------- What the parent agreed to ---------- */
 
 reset role;
+-- A language can open before its legal texts are written: here German without its own (S1-E18-08).
+delete from public.legal_document_versions where language = 'de';
 select is(public.latest_legal_version('terms', 'de'), public.latest_legal_version('terms', 'en'),
   'a German page without a German text shows, and records, the English Terms');
 -- The parent says yes on the German page, through our server.

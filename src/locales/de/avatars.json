@@ -1,0 +1,178 @@
+{
+  "builder": {
+    "heading": "Avatar",
+    "intro": "Gestalte einen gezeichneten Avatar: Wähle einen Tab und tippe dann auf ein Bild oder eine Farbe. Es wird nichts hochgeladen. Bis du speicherst, sind die Initialen zu sehen.",
+    "previewAlt": "Vorschau des Avatars, den du gestaltest",
+    "showingInitials": "Andere sehen die Initialen.",
+    "showingAvatar": "Andere sehen den gespeicherten Avatar.",
+    "surprise": "Überrasch mich",
+    "undo": "Rückgängig",
+    "save": "Avatar speichern",
+    "useInitials": "Stattdessen Initialen verwenden",
+    "outcomes": {
+      "saved": "Gespeichert. Der Avatar ist jetzt im Profil und in Nachrichten zu sehen.",
+      "initials": "Fertig. Die Initialen sind wieder zu sehen."
+    },
+    "failures": {
+      "not_allowed": "Dieses Konto kann sein Profil gerade nicht ändern.",
+      "invalid": "Dieser Avatar konnte nicht gespeichert werden. Versuche es mit einer anderen Auswahl.",
+      "unreachable": "Unser Server ist nicht erreichbar. Versuche es noch einmal."
+    },
+    "tabsLabel": "Teile des Avatars",
+    "tabs": {
+      "face": "Gesicht",
+      "hair": "Haare",
+      "extras": "Brille und Ohrringe"
+    },
+    "choice": "{{part}}: {{choice}}",
+    "credit": "Avatar-Zeichnungen: „Avatar Illustration System“ von Micah Lanier, CC BY 4.0, gezeichnet mit DiceBear.",
+    "creditLink": "Über die Lizenz",
+    "unsaved": "Geändert, noch nicht gespeichert."
+  },
+  "parts": {
+    "hair": "Frisur",
+    "eyebrows": "Augenbrauen",
+    "eyes": "Augen",
+    "mouth": "Mund",
+    "nose": "Nase",
+    "facialHair": "Bart",
+    "glasses": "Brille",
+    "earrings": "Ohrringe",
+    "shirt": "Oberteil",
+    "skin": "Hautton",
+    "hairColour": "Haarfarbe",
+    "extrasColour": "Farbe von Brille und Ohrringen",
+    "shirtColour": "Farbe des Oberteils",
+    "background": "Hintergrundfarbe"
+  },
+  "hair": {
+    "dannyPhantom": "Zur Seite gekämmt",
+    "fonze": "Tolle",
+    "full": "Lang und voll",
+    "pixie": "Bob",
+    "mrT": "Irokesenschnitt",
+    "dougFunny": "Ein paar Locken",
+    "mrClean": "Rasiert",
+    "turban": "Kopftuch"
+  },
+  "eyebrows": {
+    "up": "Hochgezogen",
+    "down": "Entspannt",
+    "eyelashesUp": "Hochgezogen, mit Wimpern",
+    "eyelashesDown": "Entspannt, mit Wimpern"
+  },
+  "eyes": {
+    "eyes": "Offen",
+    "round": "Rund",
+    "smiling": "Lächelnd",
+    "eyesShadow": "Offen, mit Lidschatten",
+    "smilingShadow": "Lächelnd, mit Lidschatten"
+  },
+  "mouth": {
+    "smile": "Lächeln",
+    "laughing": "Lachen",
+    "smirk": "Schmunzeln",
+    "surprised": "Überrascht",
+    "nervous": "Nervös",
+    "pucker": "Kussmund",
+    "sad": "Traurig",
+    "frown": "Stirnrunzeln"
+  },
+  "nose": {
+    "curve": "Geschwungen",
+    "pointed": "Spitz",
+    "tound": "Rund"
+  },
+  "facialHair": {
+    "none": "Keiner",
+    "scruff": "Bartstoppeln",
+    "beard": "Vollbart"
+  },
+  "glasses": {
+    "none": "Keine",
+    "round": "Rund",
+    "square": "Eckig"
+  },
+  "earrings": {
+    "none": "Keine",
+    "stud": "Stecker",
+    "hoop": "Creolen"
+  },
+  "shirt": {
+    "crew": "Rundhals",
+    "collared": "Kragen",
+    "open": "Offener Kragen"
+  },
+  "skin": {
+    "ffdbb4": "Ton 1 (am hellsten)",
+    "edb98a": "Ton 2",
+    "e0a370": "Ton 3",
+    "d08b5b": "Ton 4",
+    "b8743f": "Ton 5",
+    "ae5d29": "Ton 6",
+    "8a4b2a": "Ton 7",
+    "694d3d": "Ton 8",
+    "4b3328": "Ton 9 (am dunkelsten)"
+  },
+  "hairColour": {
+    "724133": "Braun",
+    "2c1b18": "Schwarz",
+    "4a312c": "Dunkelbraun",
+    "a55728": "Kastanienbraun",
+    "b58143": "Hellbraun",
+    "d6b370": "Blond",
+    "ecdcbf": "Platinblond",
+    "e8e1e1": "Weiß",
+    "c93305": "Rot",
+    "f59797": "Rosa",
+    "5b7fd6": "Blau",
+    "8e5bb8": "Lila"
+  },
+  "extrasColour": {
+    "2c1b18": "Schwarz",
+    "815e18": "Bronze",
+    "e6c24c": "Gold",
+    "c0c0c0": "Silber",
+    "8e5bb8": "Lila",
+    "5b7fd6": "Blau",
+    "e78276": "Koralle"
+  },
+  "shirtColour": {
+    "e78276": "Koralle",
+    "ffcf77": "Aprikose",
+    "fdea6b": "Gelb",
+    "78e185": "Grün",
+    "9ddadb": "Aquamarin",
+    "8fa7df": "Blau",
+    "e279c7": "Rosa",
+    "481c5f": "Pflaume",
+    "3b3b3b": "Anthrazit",
+    "f4f0ec": "Creme"
+  },
+  "background": {
+    "f1eaf4": "Pflaume",
+    "e8f1ec": "Salbei",
+    "fbf3da": "Gold",
+    "e6eef6": "Himmelblau",
+    "f6e9eb": "Zartrosa",
+    "f4f0ec": "Neutral"
+  },
+  "initials": {
+    "heading": "Farbe der Initialen",
+    "intro": "Der Kreis hinter den Initialen. Er ist im Profil, bei Kommentaren, Beiträgen und Nachrichten zu sehen, bis ein Avatar gespeichert ist.",
+    "preview": "Andere sehen diese Initialen.",
+    "choicesLabel": "Farbe des Kreises",
+    "save": "Farbe speichern",
+    "buildAvatar": "Stattdessen einen Avatar gestalten",
+    "saved": "Gespeichert. Der Kreis hat jetzt überall diese Farbe.",
+    "colours": {
+      "plum": "Pflaume",
+      "violet": "Violett",
+      "gold": "Gold",
+      "lilac": "Flieder",
+      "blush": "Zartrosa",
+      "sky": "Himmelblau",
+      "sage": "Salbei"
+    }
+  }
+}

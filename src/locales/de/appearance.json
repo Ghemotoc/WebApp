@@ -1,0 +1,32 @@
+{
+  "eyebrow": "Darstellung",
+  "heading": "Farbwelt",
+  "intro": "Deine Auswahl gilt auf jedem Gerät.",
+  "themeLegend": "Farbwelt",
+  "looks": {
+    "lilac": "Fliedernebel",
+    "sorbet": "Pfirsichsorbet",
+    "seaglass": "Meerglas",
+    "pistachio": "Pistazie und Butter",
+    "candy": "Zuckerwatte",
+    "tmc": "Sahne und Kirsche"
+  },
+  "modeLegend": "Modus",
+  "modes": {
+    "light": "Hell",
+    "night": "Nacht",
+    "device": "Wie das Gerät"
+  },
+  "lessMotionLabel": "Weniger Bewegung",
+  "lessMotionHint": "Schaltet Animationen aus. Seiten wechseln sofort.",
+  "lessMotionDeviceHint": "Dieses Gerät verlangt schon weniger Bewegung, deshalb bleibt es an.",
+  "highContrastLabel": "Hoher Kontrast",
+  "highContrastHint": "Schlichte weiße Seiten (nachts schwarz) mit dunklerem Text und dunkleren Rändern. Buttons und Links behalten die Farbwelt.",
+  "highContrastDeviceHint": "Dieses Gerät verlangt schon mehr Kontrast, deshalb bleibt es an.",
+  "on": "An",
+  "off": "Aus",
+  "nightNote": "Der Nachtmodus behält die Farbe der Farbwelt auf Schwarz.",
+  "saving": "Wird gespeichert …",
+  "saved": "Gespeichert auf jedem Gerät, auf dem du dich einloggst.",
+  "saveFailed": "Nur auf diesem Gerät gespeichert. Versuche es später noch einmal, um es im Konto zu speichern."
+}

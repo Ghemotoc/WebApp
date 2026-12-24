@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Rechtliches",
+  "sideMeta": "Die Regeln in einfachen Worten",
+  "lead": "Jeder Teil beginnt mit einer Kurzfassung. Wenn sich beide zu widersprechen scheinen, frag uns.",
+  "documentsNavLabel": "Rechtliche Dokumente",
+  "documents": {
+    "terms": {
+      "tab": "Nutzungsbedingungen",
+      "name": "Nutzungsbedingungen"
+    },
+    "privacy": {
+      "tab": "Datenschutzerklärung",
+      "name": "Datenschutzerklärung"
+    },
+    "guidelines": {
+      "tab": "Community-Richtlinien",
+      "name": "Community-Richtlinien"
+    },
+    "contact": {
+      "tab": "Kontakt",
+      "name": "Kontakt und Impressum"
+    },
+    "accessibility": {
+      "tab": "Barrierefreiheit",
+      "name": "Erklärung zur Barrierefreiheit"
+    }
+  },
+  "status": {
+    "label": "Stand des Dokuments",
+    "version": "Version {{version}}",
+    "updated": "Zuletzt aktualisiert am {{date}}",
+    "inLanguages": "Sprachen: {{languages}}"
+  },
+  "fallbackLanguage": "Noch nicht übersetzt, deshalb auf Englisch.",
+  "summaryHeading": "Kurz gesagt",
+  "shortVersion": "Kurz gesagt",
+  "fullText": "Vollständiger Text",
+  "loadFailed": {
+    "title": "Diese Seite konnte nicht geladen werden",
+    "body": "Prüfe die Verbindung und versuche es noch einmal.",
+    "retry": "Noch einmal versuchen"
+  },
+  "notFound": {
+    "title": "Unter dieser Adresse gibt es kein Dokument",
+    "body": "Wähle eins der Dokumente aus der Liste."
+  },
+  "update": {
+    "regionLabel": "Aktualisierte Regeln",
+    "eyebrow": "Änderungen lesen",
+    "titleOne": "Aktualisiert: {{document}}",
+    "titleMany": "Wir haben unsere Regeln aktualisiert",
+    "change": "{{document}}, Version {{version}}: {{summary}}",
+    "body": "Lies und akzeptiere die neue Version, bevor du wieder etwas veröffentlichst. Lesen kannst du in der Zwischenzeit weiter.",
+    "read": "Lesen, was sich geändert hat",
+    "accept": "Akzeptieren und weiter",
+    "accepting": "Wird gespeichert …",
+    "failed": "Das hat nicht geklappt. Versuche es noch einmal."
+  },
+  "contactUs": {
+    "text": "Eine Frage oder ein Problem mit einem Konto?",
+    "link": "Schreib uns"
+  },
+  "reportForm": {
+    "orderLink": "Für Behörden: Entfernungsanordnung senden"
+  },
+  "country": {
+    "heading": "Land: {{place}}",
+    "yourCountry": "dein Land",
+    "joinFrom": "Dort ({{place}}) kannst du ab {{age}} Jahren Mitglied werden.",
+    "consentBelow": "Unter {{age}} Jahren muss zuerst ein Elternteil oder eine sorgeberechtigte Person einwilligen.",
+    "noConsent": "Sobald du Mitglied werden kannst, muss kein Elternteil und keine sorgeberechtigte Person einwilligen.",
+    "blockedBelow": "Unter {{age}} Jahren ist die Registrierung dort nicht möglich, auch nicht mit Einwilligung eines Elternteils oder einer sorgeberechtigten Person.",
+    "toVerify": "Diese Regel wird noch anwaltlich geprüft.",
+    "agesHeading": "Altersgrenzen nach Land",
+    "agesIntro": "Für jedes Land: das Alter, ab dem man Mitglied werden kann, und das Alter, unter dem zuerst ein Elternteil oder eine sorgeberechtigte Person einwilligt. Eine Region mit eigenem Gesetz hat eine eigene Zeile. Für Länder, die nicht aufgeführt sind, gilt die strengste Regel.",
+    "defaultName": "Jedes andere Land",
+    "unknownRegion": "Provinz oder Bundesstaat nicht bekannt",
+    "never": "Nie",
+    "columns": {
+      "place": "Land oder Region",
+      "join": "Mitglied ab",
+      "consent": "Einwilligung der Eltern unter",
+      "blocked": "Gesperrt unter"
+    }
+  },
+  "questions": {
+    "heading": "Fragen oder eine Meldung?",
+    "report": "Möchtest du rechtswidrige Inhalte melden? Das <report>Meldeformular</report> steht allen offen."
+  },
+  "centreName": "Rechtliches",
+  "sideColumnLabel": "Über dieses Dokument"
+}

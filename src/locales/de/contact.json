@@ -1,0 +1,51 @@
+{
+  "pageName": "Kontakt",
+  "titleLine1": "Schreib",
+  "titleLine2": "uns.",
+  "lead": "Fragen zu einem Konto oder zu Daten? Ein Mensch liest jede Nachricht und antwortet per E-Mail.",
+  "notes": {
+    "reportTitle": "Möchtest du etwas melden?",
+    "reportText": "Nutze „Melden“ direkt daneben. Das geht sofort an das Moderationsteam.",
+    "timeTitle": "Innerhalb eines Monats",
+    "timeText": "Meistens viel früher."
+  },
+  "form": {
+    "heading": "Nachricht senden",
+    "topic": "Worum geht es?",
+    "topics": {
+      "question": "Eine Frage",
+      "account": "Ein Problem mit einem Konto",
+      "data_request": "Personenbezogene Daten (ansehen, berichtigen, herunterladen oder löschen)",
+      "other": "Etwas anderes"
+    },
+    "message": "Nachricht",
+    "messageHint": "Höchstens {{max}} Zeichen.",
+    "messageMissing": "Schreibe zuerst die Nachricht.",
+    "messageTooLong": "Zu lang. Bleib unter 4.000 Zeichen.",
+    "email": "E-Mail",
+    "emailHint": "Die Antwort und eine Referenznummer gehen an diese Adresse.",
+    "emailInvalid": "Prüfe die E-Mail-Adresse.",
+    "signedInAs": "Die Antwort geht an {{email}}. Benutzername und Benutzer-ID werden mitgesendet, Geburtsdatum und Altersprüfung nie.",
+    "website": "Lass dieses Feld leer",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet …"
+  },
+  "sent": {
+    "heading": "Nachricht gesendet",
+    "body": "Eine Bestätigung mit der Referenznummer {{reference}} ist unterwegs. Bewahre sie für Rückfragen auf.",
+    "bodyWithoutReceipt": "Die Nachricht ist angekommen, aber es wurde keine Bestätigung gesendet. Bewahre die Referenznummer {{reference}} für Rückfragen auf.",
+    "again": "Weitere Nachricht senden"
+  },
+  "failures": {
+    "invalid": "Die Nachricht wurde abgelehnt. Prüfe die Felder und versuche es noch einmal.",
+    "limited": "Zu viele Nachrichten in kurzer Zeit. Versuche es in einer Stunde noch einmal oder schreibe an {{supportEmail}}.",
+    "unsent": "Die Nachricht konnte nicht gesendet werden. Versuche es in ein paar Minuten noch einmal oder schreibe an {{supportEmail}}.",
+    "unreachable": "Unser Server ist nicht erreichbar. Versuche es noch einmal."
+  },
+  "otherWays": {
+    "heading": "Andere Wege",
+    "report": "Etwas melden, auch ohne Konto",
+    "help": "Hilfe: Antworten auf häufige Fragen",
+    "bug": "Fehler melden: Sag uns, was nicht funktioniert"
+  }
+}

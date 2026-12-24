@@ -1,0 +1,136 @@
+{
+  "breadcrumb": {
+    "languages": "Sprachen"
+  },
+  "page": {
+    "documentTitle": "{{story}} · Sprachen",
+    "heading": "Sprachen",
+    "intro": "Das Original und jede Übersetzung dieser Geschichte.",
+    "signedOut": "Logge dich ein, um die Sprachen einer Geschichte zu verwalten.",
+    "notFound": "Zu diesem Konto gehört keine solche Geschichte.",
+    "loadFailed": "Die Sprachen konnten nicht geladen werden. Versuche es noch einmal."
+  },
+  "table": {
+    "caption": "Sprachen dieser Geschichte",
+    "language": "Sprache",
+    "title": "Titel",
+    "chapters": "Kapitel",
+    "status": "Status",
+    "actions": "Aktionen",
+    "original": "Original",
+    "chaptersOf": "{{count}} von {{total}}",
+    "published": "Veröffentlicht",
+    "draft": "Entwurf",
+    "open": "Öffnen",
+    "openLabel": "Kapitel von {{title}} öffnen",
+    "translate": "Übersetzen",
+    "translateLabel": "Übersetzen: {{language}}",
+    "translateOnBiggerScreen": "Am Tablet oder Computer übersetzen"
+  },
+  "add": {
+    "heading": "Sprache hinzufügen",
+    "language": "Sprache",
+    "chooseLanguage": "Sprache wählen",
+    "title": "Titel in dieser Sprache",
+    "blurb": "Klappentext in dieser Sprache",
+    "note": "Nur du übersetzt, mit dem Original daneben. Kapitel erscheinen, sobald du sie veröffentlichst; bis dahin bekommen Lesende einen Link zum Original.",
+    "cancel": "Abbrechen",
+    "submit": "Sprache hinzufügen",
+    "adding": "Wird hinzugefügt …",
+    "problems": {
+      "languageMissing": "Wähle eine Sprache.",
+      "titleMissing": "Gib einen Titel in dieser Sprache ein.",
+      "languageTaken": "Diese Sprache hat die Geschichte schon.",
+      "tooMany": "Eine Geschichte kann höchstens {{max}} Sprachen haben.",
+      "notActive": "Dieses Konto kann noch nichts veröffentlichen.",
+      "failed": "Die Sprache wurde nicht hinzugefügt. Versuche es noch einmal."
+    }
+  },
+  "side": {
+    "heading": "Eine Geschichte, viele Sprachen",
+    "body": "Jede Sprache ist eine Ausgabe derselben Geschichte: Likes und Aufrufe zählen zusammen, und Lesende können in jedem Kapitel die Sprache wechseln. Die Auswahl erscheint, sobald es zwei Sprachen gibt."
+  },
+  "chapters": {
+    "documentTitle": "Übersetzen · {{story}}",
+    "eyebrow": "Übersetzung · {{language}}",
+    "intro": "Übersetze Kapitel für Kapitel, neben dem Original. Veröffentliche es, sobald das Original erschienen ist.",
+    "listHeading": "Kapitel",
+    "chapterNumber": "Kapitel {{number}}",
+    "untitled": "Kapitel ohne Titel",
+    "empty": "Das Original hat noch keine Kapitel.",
+    "originalNotPublished": "Original nicht veröffentlicht",
+    "status": {
+      "notStarted": "Nicht begonnen",
+      "draft": "Entwurf",
+      "scheduled": "Geplant",
+      "published": "Veröffentlicht"
+    },
+    "start": "Übersetzen",
+    "startLabel": "Kapitel {{number}} übersetzen",
+    "continue": "Weitermachen",
+    "continueLabel": "Mit Kapitel {{number}} weitermachen",
+    "startFailed": "Die Übersetzung konnte nicht begonnen werden. Versuche es noch einmal.",
+    "notAnEdition": "Das ist das Original. Wähle eine Sprache, in die du übersetzen willst.",
+    "backToLanguages": "Sprachen",
+    "seePage": "Seite der Geschichte ansehen"
+  },
+  "details": {
+    "heading": "Titel und Beschreibung",
+    "title": "Titel ({{language}})",
+    "blurb": "Beschreibung ({{language}})",
+    "save": "Speichern",
+    "saving": "Wird gespeichert …",
+    "saved": "Gespeichert.",
+    "titleMissing": "Gib einen Titel ein.",
+    "failed": "Nicht gespeichert. Versuche es noch einmal."
+  },
+  "remove": {
+    "heading": "Diese Sprache entfernen",
+    "body": "Löscht die Ausgabe ({{language}}) mit ihren Kapiteln. Das Original und die anderen Sprachen bleiben.",
+    "button": "{{language}} entfernen",
+    "confirm": "{{language}} entfernen? Unter Schreiben, „Vor Kurzem gelöscht“, lässt sich die Ausgabe 30 Tage lang wiederherstellen.",
+    "yes": "Ja, entfernen",
+    "no": "Behalten",
+    "failed": "Die Sprache wurde nicht entfernt. Versuche es noch einmal."
+  },
+  "editor": {
+    "documentTitle": "Kapitel {{number}} übersetzen · {{story}}",
+    "place": "Kapitel {{number}} · {{title}}",
+    "saveDraft": "Entwurf speichern",
+    "publish": "Veröffentlichen ({{language}})",
+    "publishChanges": "Änderungen veröffentlichen",
+    "working": "Moment …",
+    "progress": "Bisher {{count}} von {{total}} Wörtern",
+    "chapterTitle": "Kapiteltitel ({{language}})",
+    "translateParagraph": "Absatz {{number}} übersetzen",
+    "tip": "Übersetze mit eigenen Worten, nicht Absatz für Absatz. Bis du veröffentlichst, sehen Lesende das Original.",
+    "fullEditor": "Im vollständigen Editor öffnen",
+    "fullEditorHint": "Für Überschriften, Bilder, Fußnoten und andere Formatierungen.",
+    "noParagraphs": "Das Originalkapitel hat noch keinen Text.",
+    "unsaved": "Nicht gespeicherte Änderungen",
+    "notFound": "Zu diesem Konto gehört kein solches übersetztes Kapitel.",
+    "loadFailed": "Das Kapitel konnte nicht geladen werden. Versuche es noch einmal.",
+    "outcomes": {
+      "saved": "Entwurf gespeichert.",
+      "published": "Veröffentlicht ({{language}}).",
+      "conflict": "Seit du es geöffnet hast, wurde es woanders gespeichert. Lade die Seite neu, um den neuesten Text zu sehen.",
+      "originalNotPublished": "Veröffentliche zuerst das Originalkapitel. Die Übersetzung ist als Entwurf gespeichert.",
+      "empty": "Übersetze mindestens einen Absatz, um zu veröffentlichen.",
+      "notActive": "Dieses Konto kann noch nichts veröffentlichen.",
+      "adultNeeds18": "Die Freigabe „Erwachsene“ dürfen nur Schreibende ab 18 verwenden. Ändere zuerst, was sie nötig macht, senke dann die Altersfreigabe und veröffentliche.",
+      "tooLong": "Zu lang zum Speichern.",
+      "failed": "Nicht gespeichert. Versuche es noch einmal."
+    },
+    "originalHead": "Original",
+    "translationHead": "Übersetzung",
+    "wordCount_one": "{{count}} Wort",
+    "wordCount_few": "{{count}} Wörter",
+    "wordCount_other": "{{count}} Wörter",
+    "scrollTogether": "Beide Seiten zusammen scrollen",
+    "phone": {
+      "heading": "Übersetze auf einem größeren Bildschirm",
+      "line": "Zum Übersetzen brauchst du ein Tablet oder einen Computer, damit das Original daneben passt. Der Entwurf von Kapitel {{number}} ({{language}}) ist gespeichert.",
+      "back": "Zurück zu den Sprachen"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Wettbewerbe",
+    "intro": "Reiche diese Geschichte bei einem Wettbewerb ein, der gerade Beiträge annimmt. Du behältst jedes Recht daran.",
+    "closesOn": "Einsendeschluss ist am {{date}}.",
+    "wordLimit": "Höchstens {{limit}} Wörter.",
+    "about": "Über {{name}}",
+    "enter": "Bei {{name}} mitmachen",
+    "entered": "Diese Geschichte ist eingereicht.",
+    "withdraw": "Von {{name}} zurückziehen",
+    "disqualified": "„{{title}}“ wurde disqualifiziert (Entscheidung {{reference}}). Lies, warum, und lege innerhalb von sechs Monaten Beschwerde ein.",
+    "readDecision": "Entscheidung lesen und Beschwerde einlegen",
+    "otherStory": "Du hast „{{title}}“ eingereicht. Jede Person kann eine Geschichte einreichen.",
+    "cantEnter": "Diese Geschichte kann noch nicht eingereicht werden:",
+    "problems": {
+      "not_active": "Dieses Konto kann noch nicht an Wettbewerben teilnehmen.",
+      "not_readable": "Lesende können sie noch nicht öffnen. Veröffentliche zuerst ein Kapitel.",
+      "class_only": "Sie ist nur für die Klasse sichtbar.",
+      "fan_fiction": "Als Fanfiction gekennzeichnet. Wettbewerbe nehmen nur eigene Geschichten an.",
+      "language": "Ihre Sprache wird hier nicht angenommen.",
+      "rating": "Auch Schreibende unter 16 können mitmachen, deshalb nur Geschichten mit der Freigabe „Für alle“.",
+      "word_limit": "Die veröffentlichten Kapitel haben mehr Wörter als erlaubt."
+    },
+    "entrySaved": "Geschichte eingereicht. Viel Glück!",
+    "withdrawn": "Beitrag zurückgezogen. Bis zum Einsendeschluss kannst du wieder mitmachen.",
+    "failures": {
+      "already_entered": "Du hast hier schon eine Geschichte. Ziehe sie zurück, um eine andere einzureichen.",
+      "closed": "Der Einsendeschluss ist vorbei, deshalb lässt sich der Beitrag nicht mehr ändern.",
+      "no_contest": "Dieser Wettbewerb nimmt diesen Beitrag nicht mehr an.",
+      "no_story": "Diese Geschichte wurde nicht gefunden.",
+      "no_entry": "Kein Beitrag in diesem Wettbewerb.",
+      "not_active": "Dieses Konto kann noch nicht an Wettbewerben teilnehmen.",
+      "not_readable": "Lesende können diese Geschichte noch nicht öffnen. Veröffentliche zuerst ein Kapitel.",
+      "class_only": "Nur für die Klasse sichtbar.",
+      "fan_fiction": "Als Fanfiction gekennzeichnet. Wettbewerbe nehmen nur eigene Geschichten an.",
+      "language": "Geschichten in dieser Sprache werden hier nicht angenommen.",
+      "rating": "Nur Geschichten mit der Freigabe „Für alle“.",
+      "word_limit": "Mehr Wörter als erlaubt.",
+      "failed": "Das hat nicht geklappt. Versuche es noch einmal."
+    }
+  }
+}

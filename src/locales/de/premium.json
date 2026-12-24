@@ -1,0 +1,58 @@
+{
+  "freeWhileTesting": "Kostenlos, solange wir testen.",
+  "whatPremiumAdds": "Das kommt mit Premium dazu",
+  "label": "Premium",
+  "limitMet": {
+    "characters": "Mit Kostenlos hast du {{limit}} Figuren pro Geschichte. Mit Premium gibt es keine Grenze.",
+    "world_entries": "Mit Kostenlos hast du {{limit}} Einträge zur Welt der Geschichte pro Geschichte. Mit Premium gibt es keine Grenze.",
+    "ideas": "Mit Kostenlos hast du {{limit}} Ideen pro Geschichte. Mit Premium gibt es keine Grenze.",
+    "detail_groups": "Mit Kostenlos hast du {{limit}} Gruppen eigener Angaben pro Geschichte. Mit Premium gibt es keine Grenze.",
+    "acts": "Mit Kostenlos hast du {{limit}} Akte pro Geschichte. Mit Premium gibt es keine Grenze."
+  },
+  "nothingLost": "Was du schon erstellt hast, kannst du weiter bearbeiten.",
+  "plan": {
+    "heading": "Tarif",
+    "hint": "Noch gibt es nichts zu kaufen.",
+    "loadFailed": "Der Tarif konnte nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.",
+    "free": "Kostenlos",
+    "pro": {
+      "invite_link": "Pro, 24 Monate kostenlos",
+      "early_member": "Pro, 12 Monate kostenlos"
+    },
+    "why": {
+      "invite_link": "Mitglied über eine Einladung · bis {{date}}",
+      "early_member": "Für alle, die bis zum 31. Januar 2027 Mitglied werden · bis {{date}}"
+    },
+    "openToAll": "Bis Zahlungen beginnen, ist jede Premium-Funktion für alle kostenlos.",
+    "compareTitle": "Tarife vergleichen",
+    "compareHint": "Kostenlos, Pro und Premium, jeweils zum Lesen, zum Schreiben oder für beides",
+    "compare": "Tarife vergleichen",
+    "caption": "Kostenlos, Pro und Premium im Vergleich",
+    "what": "Was",
+    "names": {
+      "free": "Kostenlos",
+      "pro": "Pro",
+      "premium": "Premium"
+    },
+    "rows": {
+      "adverts": {
+        "label": "Werbung",
+        "free": "Ja, nie nach dem, was du liest",
+        "pro": "Ja, nie nach dem, was du liest",
+        "premium": "Keine"
+      },
+      "shelves": {
+        "label": "Bücherregale",
+        "free": "3 mit je zehn Büchern",
+        "pro": "10",
+        "premium": "Keine Grenze"
+      },
+      "price": {
+        "label": "Preis",
+        "free": "–",
+        "pro": "Steht hier, bevor die Tarife starten",
+        "premium": "Steht hier, bevor die Tarife starten"
+      }
+    }
+  }
+}

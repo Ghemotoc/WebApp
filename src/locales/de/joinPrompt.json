@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Verliere keine Geschichte, die du anfängst",
+    "body": "Lies in jedem Buch da weiter, wo du aufgehört hast, und folge Schreibenden. Kostenlos, in einer Minute.",
+    "join": "Kostenlos Mitglied werden",
+    "orJoinWith": "oder Mitglied werden mit",
+    "otherWays": "Auf anderem Weg Mitglied werden",
+    "joinWithGoogle": "Mit Google Mitglied werden",
+    "joinWithApple": "Mit Apple Mitglied werden",
+    "joinWithMicrosoft": "Mit Microsoft Mitglied werden",
+    "joinWithDiscord": "Mit Discord Mitglied werden",
+    "haveAccount": "Schon Mitglied?",
+    "logIn": "Einloggen",
+    "notNow": "Nicht jetzt",
+    "covers": "Geschichten für den Anfang",
+    "coverName": "{{title}} von {{writer}}"
+  }
+}

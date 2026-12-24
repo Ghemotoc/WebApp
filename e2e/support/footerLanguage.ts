@@ -9,7 +9,7 @@
 import { expect, type Page } from '@playwright/test';
 
 /** The footer button's words in each interface language that has its own file. */
-const buttonName = /^(Language|Limbă|Språk|Sprog)$/;
+const buttonName = /^(Language|Limbă|Språk|Sprog|Sprache)$/;
 
 /**
  * Opens the footer's Language menu.

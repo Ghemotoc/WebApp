@@ -1,0 +1,9 @@
+{
+  "status": {
+    "ongoing": "Wird fortgesetzt",
+    "completed": "Abgeschlossen"
+  },
+  "storyPage": "Seite der Geschichte",
+  "classic": "Klassiker",
+  "inLanguage": "{{count}} auf {{language}}"
+}

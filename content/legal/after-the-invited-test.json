@@ -7,7 +7,8 @@
       "ro": [],
       "sv": [],
       "nb": [],
-      "da": []
+      "da": [],
+      "de": []
     },
     "hidden": [
       {
@@ -28,6 +29,9 @@
           ],
           "da": [
             "Noget på ghemotoc kommer fra andre tjenester. Det er for eksempel musik og video, du vælger at afspille, eller at logge ind med Google, Microsoft eller Discord. Deres egne vilkår og aldersregler gælder, når du bruger dem. Vi er ikke ansvarlige for, hvad de gør."
+          ],
+          "de": [
+            "Manches auf ghemotoc kommt von anderen Diensten. Beispiele sind Musik und Videos, die du abspielen möchtest, oder das Einloggen mit Google, Microsoft oder Discord. Wenn du sie nutzt, gelten ihre eigenen Bedingungen und Altersregeln. Für das, was sie tun, sind wir nicht verantwortlich."
           ]
         }
       }
@@ -40,7 +44,8 @@
       "ro": [],
       "sv": [],
       "nb": [],
-      "da": []
+      "da": [],
+      "de": []
     },
     "hidden": [
       {
@@ -61,6 +66,9 @@
           ],
           "da": [
             "Den region, du vælger, hvis du vælger en."
+          ],
+          "de": [
+            "Die Region, falls du eine auswählst."
           ]
         }
       },
@@ -87,6 +95,10 @@
           "da": [
             "Musik og video. Sange og videoer fra andre tjenester bliver kun hentet, når du trykker på afspil. Indtil da bliver intet hentet fra dem. Når du trykker på afspil, kan den tjeneste bruge sine egne cookies. Til YouTube bruger vi deres afspiller med udvidet databeskyttelse.",
             "Musik- og videoafspillere. Når du trykker på afspil ved musik eller en video, får virksomheden bag data efter sine egne privatlivsregler. De virksomheder er Spotify, Apple Music, YouTube, Vimeo og Loom. Intet bliver hentet fra dem, før du trykker på afspil."
+          ],
+          "de": [
+            "Musik und Video. Lieder und Videos von anderen Diensten laden nur, wenn du auf „Abspielen“ drückst. Bis dahin wird nichts von dort geladen. Wenn du auf „Abspielen“ drückst, kann dieser Dienst eigene Cookies nutzen. Bei YouTube nutzen wir den Player mit erweitertem Datenschutz.",
+            "Musik- und Videoplayer. Wenn du bei Musik oder einem Video auf „Abspielen“ drückst, bekommt das Unternehmen dahinter Daten nach seinen eigenen Datenschutzregeln. Diese Unternehmen sind Spotify, Apple Music, YouTube, Vimeo und Loom. Bevor du auf „Abspielen“ drückst, wird nichts von dort geladen."
           ]
         }
       },
@@ -108,6 +120,9 @@
           ],
           "da": [
             "Annoncer. Når annoncer er slået til, viser Google AdSense kun annoncer, der ikke er tilpasset den enkelte. Google AdSense bruger cookies til at begrænse, hvor ofte du ser den samme annonce, og til at stoppe svindel. De bliver kun sat, hvis du siger ja i cookiebanneret, som Google leverer til os. Hvis du siger nej, ser du begrænsede annoncer, der ikke bruger cookies og ikke gemmer noget på din enhed. Du kan ændre dit valg når som helst via linket nederst på hver side. Uanset hvad får Google at vide, hvilken side du er på, og din forbindelses IP-adresse. Google bruger dem til en omtrentlig placering og til at stoppe svindel efter sin egen privatlivspolitik."
+          ],
+          "de": [
+            "Anzeigen. Wenn Anzeigen an sind, zeigt Google AdSense nur nicht personalisierte Anzeigen. Es nutzt Cookies, um zu begrenzen, wie oft du dieselbe Anzeige siehst, und um Betrug zu verhindern. Es setzt sie nur, wenn du im Cookie-Banner zustimmst, das Google für uns bereitstellt. Wenn du Nein sagst, siehst du eingeschränkte Anzeigen, die keine Cookies nutzen und nichts auf deinem Gerät speichern. Du kannst deine Auswahl jederzeit über den Link unten auf jeder Seite ändern. In beiden Fällen bekommt Google die Seite, auf der du bist, und die IP-Adresse deiner Verbindung. Google nutzt sie für einen ungefähren Standort und um Betrug zu verhindern, nach seiner eigenen Datenschutzerklärung."
           ]
         }
       },
@@ -149,6 +164,13 @@
             "Fortælle dig, når vi åbner i dit land. Før du har en konto, kan du skrive din e-mailadresse på siden »Vi har ikke åbnet, hvor du er, endnu«. Vi sender én e-mail for at bekræfte den og, når du har bekræftet, én e-mail den dag, vi åbner der. Retsgrundlag: dit samtykke, som du giver ved at bekræfte adressen og kan trække tilbage når som helst med linket i e-mailen.",
             "»Sig til, når I åbner her«: Hvis du ikke bekræfter din adresse, sletter vi den efter 7 dage. Når den er bekræftet, beholder vi den, indtil vi skriver til dig, at vi er åbne, og sletter den så 7 dage senere. Du kan tage den af listen når som helst med linket i e-mailen.",
             "Tilmelding fra et land, vi ikke har åbnet i endnu: Din konto venter på listen med dit land og din e-mail. Den venter, indtil det land åbner, og vi lukker dig ind. Hvis du ikke bekræfter din e-mail, sletter vi kontoen efter 7 dage. Du kan slette den når som helst under Indstillinger."
+          ],
+          "de": [
+            "Bevor du Mitglied wirst",
+            "Bevor du Mitglied wirst, falls du uns bittest, dir Bescheid zu geben, wenn wir in deinem Land öffnen: deine E-Mail-Adresse, dein Land und die Sprache der Seite. Das Land lesen wir aus deiner Verbindung ab.",
+            "Dir Bescheid geben, wenn wir in deinem Land öffnen. Bevor du ein Konto hast, kannst du deine E-Mail-Adresse auf der Seite „Bei dir ist noch nicht geöffnet“ hinterlassen. Wir senden eine E-Mail, um sie zu bestätigen, und, sobald du bestätigt hast, eine E-Mail an dem Tag, an dem wir dort öffnen. Rechtsgrundlage: deine Einwilligung, die du mit dem Bestätigen der Adresse gibst und jederzeit mit dem Link in der E-Mail widerrufen kannst.",
+            "„Sag mir, wenn ihr hier öffnet“: Wenn du deine Adresse nicht bestätigst, löschen wir sie nach 7 Tagen. Nach der Bestätigung speichern wir sie, bis wir dir per E-Mail schreiben, dass wir geöffnet haben, und löschen sie 7 Tage später. Du kannst sie jederzeit mit dem Link in der E-Mail von der Liste nehmen.",
+            "Registrierung aus einem Land, das wir noch nicht geöffnet haben: Dein Konto wartet mit deinem Land und deiner E-Mail-Adresse auf der Liste. Es wartet, bis dieses Land öffnet und wir dich hineinlassen. Wenn du deine E-Mail-Adresse nicht bestätigst, löschen wir das Konto nach 7 Tagen. Du kannst es jederzeit in den Einstellungen löschen."
           ]
         }
       },
@@ -175,6 +197,10 @@
           "da": [
             "Minde lærere om næste halvår. Hvis du på siden Klasser beder os minde dig om det næste halvår, gemmer vi den skole-e-mail, du giver os. Vi sender dig én påmindelse i den første uge af næste halvår, og derefter sletter vi adressen. Hvis du ikke bekræfter adressen, sletter vi den efter 30 dage. Vi bruger den ikke til andet. Retsgrundlag: dit samtykke. Du kan trække det tilbage når som helst via linket i vores e-mail eller Kontakt os.",
             "Mind mig om det næste halvår: Skole-e-mailen bliver slettet, når påmindelsen er sendt. Hvis du ikke bekræfter adressen, sletter vi den efter 30 dage."
+          ],
+          "de": [
+            "Lehrkräfte im nächsten Halbjahr erinnern. Wenn du uns auf der Seite Klassen bittest, dich im nächsten Halbjahr zu erinnern, speichern wir die E-Mail-Adresse deiner Schule, die du uns gibst. Wir senden dir eine Erinnerung in der ersten Woche des nächsten Halbjahrs und löschen danach die Adresse. Wenn du die Adresse nicht bestätigst, löschen wir sie nach 30 Tagen. Wir nutzen sie für nichts anderes. Rechtsgrundlage: deine Einwilligung. Du kannst sie jederzeit über den Link in unserer E-Mail oder über Kontakt widerrufen.",
+            "Erinnerung im nächsten Halbjahr: Die E-Mail-Adresse der Schule wird gelöscht, sobald die Erinnerung gesendet ist. Wenn du die Adresse nicht bestätigst, löschen wir sie nach 30 Tagen."
           ]
         }
       },
@@ -201,6 +227,10 @@
           "da": [
             "Dine ord på vores sider. Nogle gange beder vi en læser om et kort citat fra en af deres kommentarer. Vi vil så vise det på vores sider, for eksempel en landingsside. Vi spørger kun medlemmer, der er gamle nok til selv at give samtykke i deres land (se »Aldersgrænser i hvert land«). Vi viser kun citatet, når du har sagt ja til den notifikation, vi sender dig, med dit brugernavn eller pseudonym og din avatar. Medlemmer under 18 bliver aldrig vist med navn eller ansigt. Du kan trække det tilbage når som helst fra notifikationen eller via Kontakt os, og citatet forsvinder fra vores sider inden for et minut. Retsgrundlag: dit samtykke.",
             "Citater på vores sider: fjernes inden for et minut, efter at du trækker dit samtykke tilbage. Vi gemmer dit ja eller nej, så længe din konto findes."
+          ],
+          "de": [
+            "Deine Worte auf unseren Seiten. Manchmal bitten wir eine lesende Person um ein kurzes Zitat aus einem ihrer Kommentare. Wir würden es auf unseren Seiten zeigen, zum Beispiel auf einer Landingpage. Wir fragen nur Mitglieder, die alt genug sind, um in ihrem Land selbst einzuwilligen (siehe „Altersgrenzen nach Land“). Wir zeigen das Zitat erst, wenn du auf die Mitteilung, die wir dir senden, mit Ja antwortest, zusammen mit deinem Benutzernamen oder Pseudonym und deinem Avatar. Mitglieder unter 18 werden nie mit Namen oder Gesicht gezeigt. Du kannst jederzeit in der Mitteilung oder über Kontakt widerrufen, und das Zitat verschwindet innerhalb einer Minute von unseren Seiten. Rechtsgrundlage: deine Einwilligung.",
+            "Zitate auf unseren Seiten: innerhalb einer Minute nach dem Widerruf entfernt. Dein Ja oder Nein speichern wir, solange dein Konto besteht."
           ]
         }
       },
@@ -237,6 +267,12 @@
             "Arachnid Shield, der kontrollerer hvert billede, når det bliver uploadet.",
             "Arachnid Shield, der drives af Canadian Centre for Child Protection (kontrol af billeder mod kendte billeder af seksuelt misbrug af børn). Billederne bliver kontrolleret i Canada.",
             "Billeder i Canada. Arachnid Shield kontrollerer billeder i Canada, og Europa-Kommissionen har besluttet, at Canada beskytter data ordentligt."
+          ],
+          "de": [
+            "Die Bildprüfung. Ein auffälliges Bild wird nur zurückgehalten. Jemand aus dem Moderationsteam entscheidet, was damit passiert.",
+            "Arachnid Shield, das jedes Bild beim Hochladen prüft.",
+            "Arachnid Shield, betrieben vom Canadian Centre for Child Protection (Abgleich von Bildern mit bekannten Bildern von sexuellem Missbrauch von Kindern). Die Bilder werden in Kanada geprüft.",
+            "Bilder in Kanada. Arachnid Shield prüft Bilder in Kanada. Die Europäische Kommission hat entschieden, dass Kanada Daten angemessen schützt."
           ]
         }
       }
@@ -249,7 +285,8 @@
       "ro": [],
       "sv": [],
       "nb": [],
-      "da": []
+      "da": [],
+      "de": []
     },
     "hidden": []
   },
@@ -260,7 +297,8 @@
       "ro": [],
       "sv": [],
       "nb": [],
-      "da": []
+      "da": [],
+      "de": []
     },
     "hidden": [
       {
@@ -281,6 +319,9 @@
           ],
           "da": [
             "Musik og video, du vælger at afspille, kommer også fra andre tjenester."
+          ],
+          "de": [
+            "Musik und Videos, die du abspielen möchtest, kommen ebenfalls von anderen Diensten."
           ]
         }
       }

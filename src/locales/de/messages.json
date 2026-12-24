@@ -1,0 +1,176 @@
+{
+  "documentTitle": "Nachrichten",
+  "chatDocumentTitle": "Nachrichten mit {{name}}",
+  "title": "Nachrichten",
+  "lead": "Private Chats mit Menschen, die schreiben und lesen. Nur Text.",
+  "signedOut": "Logge dich ein, um Nachrichten zu sehen.",
+  "logIn": "Einloggen",
+  "list": {
+    "title": "Chats",
+    "tabsLabel": "Welche Chats",
+    "all": "Chats",
+    "requests": "Anfragen",
+    "requestsCount": "Anfragen · {{number}}",
+    "empty": "Noch keine Chats. Wähle „Nachricht“ in einem Profil oder starte einen neuen Chat.",
+    "requestsEmpty": "Keine Nachrichtenanfragen.",
+    "requestsHint": "Erste Nachrichten von Menschen, denen du nicht folgst, warten hier, bis du sie annimmst.",
+    "you": "Du: {{text}}",
+    "removed": "[Vom Moderationsteam entfernt]",
+    "waiting": "Wartet auf Annahme",
+    "loadFailed": "Die Chats konnten nicht geladen werden. Versuche es noch einmal.",
+    "saidNoThanks": "Hat erst einmal abgesagt",
+    "yesterday": "gestern",
+    "new": "Neu"
+  },
+  "rules": {
+    "minors": "Erwachsene können Mitgliedern unter 16 nie schreiben. Mit 16 oder 17 sind Nachrichten von Erwachsenen aus, solange du sie nicht einschaltest.",
+    "audience": {
+      "everyone": "Im Moment können dir alle schreiben.",
+      "people_i_follow": "Nur Menschen, denen du folgst, können dir schreiben.",
+      "nobody": "Niemand kann einen neuen Chat mit dir starten."
+    }
+  },
+  "chat": {
+    "pickTitle": "Wähle einen Chat",
+    "pick": "Wähle links jemanden aus oder starte einen Chat mit einer Person, der du folgst.",
+    "newChat": "Neuer Chat",
+    "notFound": "Mit diesem Benutzernamen gibt es niemanden, dem du schreiben kannst.",
+    "loadFailed": "Dieser Chat konnte nicht geladen werden. Versuche es noch einmal.",
+    "messagesLabel": "Nachrichten mit {{name}}",
+    "you": "Du",
+    "removed": "[Vom Moderationsteam entfernt]",
+    "startHint": "Sag Hallo. Wenn {{name}} dir nicht folgt, wartet die erste Nachricht dort unter „Anfragen“.",
+    "waiting": "Wartet in den Anfragen von {{name}}. Sobald die Anfrage angenommen ist, kannst du weiterschreiben.",
+    "notTaking": "{{name}} nimmt im Moment keine Nachrichten an.",
+    "composerLabel": "Nachricht an {{name}}",
+    "send": "Senden",
+    "reportLabel": "die Nachricht von {{name}} um {{time}}",
+    "noThanksReply": "Antwort von {{name}}: „Danke für deine Nachricht, aber ich möchte gerade lieber nicht chatten.“",
+    "noThanksAgain": "Neue Anfrage möglich ab {{date}}.",
+    "missing": "Schreib zuerst eine Nachricht.",
+    "today": "Heute",
+    "moreFor": "Mehr zur Nachricht von {{name}} um {{time}}",
+    "adultsOff": "Nachrichten von Erwachsenen sind in den Einstellungen aus, deshalb kannst du {{name}} nicht schreiben."
+  },
+  "bar": {
+    "back": "Zurück zu den Nachrichten",
+    "more": "Mehr: blockieren oder melden"
+  },
+  "header": {
+    "kind": {
+      "fiction": "Schreibt Geschichten",
+      "poetry": "Schreibt Gedichte",
+      "nonfiction_essays": "Schreibt Essays",
+      "other": "Schreibt"
+    },
+    "story_one": "{{title}}, {{count}} Kapitel",
+    "story_few": "{{title}}, {{count}} Kapitel",
+    "story_other": "{{title}}, {{count}} Kapitel"
+  },
+  "share": {
+    "pick": "Wähle einen Chat oder starte einen neuen, um diesen Link zu senden.",
+    "ready": "Link hinzugefügt. Schreib ein paar Worte, dann „Senden“.",
+    "cancel": "Nicht senden"
+  },
+  "request": {
+    "title": "{{name}} möchte dir schreiben",
+    "explain": "Bis du annimmst, kann diese Person nichts mehr senden. Wenn du die Anfrage löschst, erfährt sie es nicht.",
+    "accept": "Anfrage annehmen",
+    "delete": "Anfrage löschen",
+    "deleted": "Anfrage gelöscht. {{name}} erfährt es nicht.",
+    "noThanks": "Nein danke",
+    "noThanksExplain": "„Nein danke“ sendet eine kurze, freundliche Antwort; eine neue Anfrage ist erst nach 30 Tagen möglich."
+  },
+  "block": {
+    "button": "Blockieren",
+    "open": "{{name}} blockieren",
+    "eyebrow": "Blockieren",
+    "title": "{{name}} blockieren?",
+    "body": "Ihr könnt einander nicht mehr schreiben, erwähnen oder folgen. {{name}} erfährt es nicht.",
+    "confirm": "{{name}} blockieren",
+    "saving": "Wird blockiert …",
+    "cancel": "Nicht blockieren",
+    "close": "Schließen",
+    "failed": "Das Blockieren hat nicht geklappt. Versuche es noch einmal."
+  },
+  "about": {
+    "title": "Über diesen Chat",
+    "viewProfile": "Profil von {{name}} ansehen",
+    "followEachOther": "folgt euch gegenseitig",
+    "iFollow": "folgst dieser Person",
+    "theyFollow": "wirst von dieser Person gefolgt",
+    "noFollow": "folgt einander nicht",
+    "whoTitle": "Wer dir schreiben kann",
+    "audience": {
+      "everyone": "Alle",
+      "people_i_follow": "Menschen, denen du folgst",
+      "nobody": "Niemand"
+    },
+    "adultsTitle": "Nachrichten von Erwachsenen",
+    "on": "An",
+    "off": "Aus",
+    "adultsHint": "Erwachsene können Mitgliedern unter 16 nie schreiben. Mit 16 oder 17 sind Nachrichten von Erwachsenen aus, solange du sie nicht einschaltest. Das kannst nur du, in den Einstellungen.",
+    "privacy": "Nachrichten sind nicht Ende-zu-Ende-verschlüsselt. Unser Team liest sie nur, wenn sie gemeldet werden oder das Gesetz es verlangt.",
+    "profile": "Profil",
+    "you": "Du"
+  },
+  "newChat": {
+    "eyebrow": "Nachrichten",
+    "title": "Neuen Chat starten",
+    "close": "Schließen",
+    "intro": "Menschen, denen du folgst und die Nachrichten bekommen können. Öffne ein Profil, um zu chatten.",
+    "listLabel": "Menschen, denen du folgst",
+    "empty": "Noch niemand da. Hier stehen Menschen, denen du folgst und denen du schreiben kannst.",
+    "loadFailed": "Die Menschen, denen du folgst, konnten nicht geladen werden. Versuche es noch einmal."
+  },
+  "failures": {
+    "not_taking": "Diese Person nimmt im Moment keine Nachrichten an.",
+    "refused": "Schreib zwischen 1 und 2.000 Zeichen.",
+    "not_found": "Diesen Benutzernamen gibt es nicht.",
+    "too_many": "Das Limit für diese Stunde ist erreicht. Versuche es in {{minutes}} Minuten noch einmal.",
+    "unreachable": "Das hat nicht geklappt. Versuche es noch einmal."
+  },
+  "settings": {
+    "pageLink": "Einstellungen für Nachrichten",
+    "change": "Ändern",
+    "changeWho": "Ändern, wer dir schreiben kann",
+    "changeAdults": "Nachrichten von Erwachsenen ändern",
+    "heading": "Wer dir schreiben kann",
+    "intro": "Wähle, wer einen neuen Chat starten kann. Bestehende Chats laufen weiter.",
+    "whoLegend": "Wer einen Chat mit dir starten kann",
+    "adultHint": "Bei Erwachsenen ist am Anfang „Alle“ gewählt. „Niemand“ verhindert neue Chats.",
+    "under18Hint": "Unter 18 ist am Anfang „Menschen, denen du folgst“ gewählt. „Niemand“ verhindert neue Chats.",
+    "adultsLabel": "Erwachsene dürfen mir schreiben",
+    "deleteNote": "Einen Chat löschst du unter „Über diesen Chat“. Wenn ihr ihn beide gelöscht habt, ist er endgültig weg.",
+    "loadFailed": "Die Einstellungen für Nachrichten konnten nicht geladen werden. Versuche es noch einmal.",
+    "saveFailed": "Das konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "on": "An",
+    "off": "Aus"
+  },
+  "deleteChat": {
+    "button": "Chat löschen",
+    "title": "Den Chat mit {{name}} löschen?",
+    "body": "Er verschwindet jetzt aus deinem Postfach. {{name}} behält eine Kopie, bis der Chat auch dort gelöscht wird.",
+    "confirm": "Chat löschen",
+    "deleting": "Wird gelöscht …",
+    "cancel": "Chat behalten",
+    "close": "Schließen",
+    "failed": "Der Chat konnte nicht gelöscht werden. Versuche es noch einmal."
+  },
+  "emails": {
+    "heading": "E-Mails zu Nachrichten",
+    "intro": "Du bekommst eine E-Mail, wenn eine Nachricht oder Anfrage ankommt. Darin steht, von wem sie ist, nie der Text. Sie wartet 5 Minuten, damit mitten im Chat keine kommt.",
+    "emailsLabel": "E-Mail an mich, wenn eine Nachricht ankommt",
+    "quietLabel": "Ruhezeiten: Diese E-Mails erst am Morgen senden",
+    "quietHint": "E-Mails warten, bis die Ruhezeit vorbei ist.",
+    "under18Hint": "Unter 18 bleiben die Ruhezeiten an. Du kannst sie verschieben, solange sie 22:00 bis 07:00 Uhr abdecken.",
+    "quietFrom": "Von",
+    "quietUntil": "Bis",
+    "save": "E-Mail-Auswahl speichern",
+    "saved": "Gespeichert.",
+    "saveFailed": "Das konnte nicht gespeichert werden. Anfang und Ende müssen verschieden sein.",
+    "under18Refused": "Das konnte nicht gespeichert werden. Die Ruhezeit muss spätestens um 22:00 Uhr beginnen und um 07:00 Uhr oder später enden.",
+    "localClock": "Die Zeiten richten sich nach der Uhr deines Geräts.",
+    "romanianClock": "Rumänische Zeit."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Rechtswidrige Inhalte melden · {{productName}}",
+  "title": "Melde es.",
+  "lead": "Dieses Formular steht allen offen, mit oder ohne Konto. Schreibe, wo der Inhalt steht und warum er gegen das Gesetz verstößt.",
+  "contactPoint": "Ist gerade jemand in Gefahr? Ruf zuerst hier an. Dieses Formular ist auch die Kontaktstelle für Behörden, auch für Entfernungsanordnungen nach der Verordnung (EU) 2021/784, auf Englisch und Rumänisch.",
+  "form": {
+    "heading": "Rechtswidrige Inhalte melden",
+    "kind": "Um welche Art von Inhalt geht es?",
+    "required": "Pflichtfeld",
+    "optional": "optional",
+    "removalOrder": "Entfernungsanordnung einer Behörde",
+    "contentUrl": "Genauer Link zum Inhalt",
+    "contentUrlHint": "Kopiere ihn aus der Adressleiste des Browsers.",
+    "explanation": "Warum hältst du den Inhalt für rechtswidrig?",
+    "explanationHint": "Erkläre es in eigenen Worten. Wenn dein Werk kopiert wurde, nenne das Werk und wo es zuerst veröffentlicht wurde.",
+    "name": "Name",
+    "email": "E-Mail",
+    "contactHint": "Hierhin senden wir eine Empfangsbestätigung und danach unsere Entscheidung.",
+    "contactOptionalHint": "Bei dieser Art von Meldung sind Name und E-Mail-Adresse freiwillig. Ohne E-Mail-Adresse können wir keine Empfangsbestätigung und keine Entscheidung senden.",
+    "goodFaith": "Ich bin in gutem Glauben davon überzeugt, dass die Angaben in dieser Meldung richtig und vollständig sind.",
+    "website": "Lass dieses Feld leer",
+    "send": "Meldung senden",
+    "sending": "Wird gesendet …",
+    "aPersonReads": "Ein Mensch liest jede Meldung: erst kommt eine Empfangsbestätigung, dann die Entscheidung und wie du um eine erneute Prüfung bitten kannst.",
+    "problems": {
+      "kind_missing": "Wähle die Art des Inhalts aus.",
+      "url_missing": "Füge den genauen Link zum Inhalt ein.",
+      "explanation_missing": "Schreibe, warum du den Inhalt für rechtswidrig hältst.",
+      "explanation_too_long": "Höchstens {{max}} Zeichen.",
+      "name_missing": "Gib einen Namen ein.",
+      "email_invalid": "Gib eine E-Mail-Adresse ein, an die wir antworten können, zum Beispiel name@example.com.",
+      "good_faith_missing": "Bestätige mit einem Häkchen, dass du die Angaben in gutem Glauben machst.",
+      "authority_missing": "Nenne die Behörde, die die Anordnung sendet."
+    },
+    "kindPlaceholder": "Auswählen"
+  },
+  "order": {
+    "heading": "Entfernungsanordnung",
+    "intro": "Für zuständige Behörden, die eine Entfernungsanordnung nach der Verordnung (EU) 2021/784 senden. Sie erreicht sofort die Person in Bereitschaft. Wir handeln innerhalb einer Stunde nach Erhalt.",
+    "authority": "Ausstellende Behörde",
+    "orderReference": "Aktenzeichen der Anordnung",
+    "orderText": "Die Anordnung oder eine Zusammenfassung",
+    "orderTextHint": "Füge den Text der Anordnung ein oder fasse ihn zusammen und schreibe, wo er zu lesen ist.",
+    "email": "E-Mail-Adresse für die Empfangsbestätigung",
+    "emailHint": "Wir bestätigen den Eingang sofort, mit Uhrzeit.",
+    "send": "Entfernungsanordnung senden"
+  },
+  "failures": {
+    "invalid": "Etwas stimmt nicht. Prüfe die Felder und versuche es noch einmal.",
+    "unavailable": "Die Meldung konnte nicht gespeichert werden. Versuche es in einer Minute noch einmal oder schreibe an {{supportEmail}}.",
+    "unreachable": "Der Server ist nicht erreichbar. Versuche es noch einmal."
+  },
+  "received": {
+    "heading": "Meldung eingegangen",
+    "body": "Referenznummer {{reference}}, eingegangen: {{time}}.",
+    "emailed": "Die Empfangsbestätigung ging an {{email}}. Ein Mensch liest die Meldung und sendet unsere Entscheidung per E-Mail.",
+    "noEmail": "Ein Mensch liest die Meldung. Ohne E-Mail-Adresse können wir nicht antworten.",
+    "unsent": "Die Meldung ist gespeichert, aber die Empfangsbestätigung wurde nicht gesendet. Bewahre die Referenznummer oben auf. Wenn du etwas ergänzen möchtest, schreibe an {{supportEmail}}.",
+    "orderBody": "Referenznummer {{reference}}. Eingegangen: {{time}}. Die Person in Bereitschaft ist benachrichtigt.",
+    "again": "Weitere Meldung senden",
+    "home": "Zurück zu {{productName}}"
+  },
+  "details": {
+    "body": "Wir nutzen Name und E-Mail-Adresse nur, um diese Meldung zu bearbeiten. Wir bewahren sie nach Abschluss 3 Jahre lang auf und löschen sie dann.",
+    "privacy": "Datenschutzerklärung lesen"
+  }
+}
