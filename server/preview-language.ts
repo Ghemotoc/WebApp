@@ -11,7 +11,8 @@
  *   3. English.
  * Only the site's own words follow it. A title, a blurb or a post stays as its writer wrote it. The
  * page behind the link still opens in the reader's own language, nothing is saved, and the page's
- * canonical address stays the plain one (Oscar, BUILD ORDER, 24 Dec 2026).
+ * canonical address stays the plain one (Oscar, BUILD ORDER, 24 Dec 2026). Only the shared address
+ * (og:url) keeps the language, because Facebook reads the preview from there (Leo, SEO, 24 Dec 2026).
  * Who calls it: link-preview.ts, profile-head.ts, space-head.ts, join-head.ts and series-head.ts, and
  * functions/sign-up.ts and sign-in.ts for staff's own search words. What it calls: page-texts.ts for
  * the languages that have words here, and the host's list of open languages (open-languages.ts).
@@ -77,6 +78,24 @@ export async function previewLanguageFor(
     if ((await openOrAlwaysOpen(host)).includes(wish)) return wish;
   }
   return 'en';
+}
+
+/**
+ * Keeps the link's language in the shared address (og:url). Facebook and Messenger take the preview
+ * from the address og:url names, so a plain one there would bring the plain page's words back.
+ * Search engines read the canonical link, which stays plain.
+ *
+ * @param tags - the page's head tags as one HTML text, with og:url at the plain address
+ * @param url - the request's address
+ * @param language - the language the preview is worded in
+ * @returns the tags; unchanged when the link asks for no language, or for one that isn't open
+ */
+export function withLanguageInSharedAddress(tags: string, url: URL, language: string): string {
+  if (askedPreviewLanguage(url) !== language) return tags;
+  return tags.replace(
+    /(<meta property="og:url" content="[^"?]*)(">)/,
+    `$1?${LINK_LANGUAGE_PARAMETER}=${language}$2`,
+  );
 }
 
 /**

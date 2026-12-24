@@ -2748,7 +2748,8 @@ A tag is one idea with a name in each language (Fantasy, Fantezie). A name nobod
   the shared story's or space's own, else English, and only an open one. `link-preview.ts`,
   `profile-head.ts`, `series-head.ts`, `space-head.ts` and `join-head.ts` word the title, the
   description and the first HTML in it, with the texts in `server/page-texts.ts`. A writer's title and
-  text stay as written, the canonical address stays plain, and whoever opens the link reads the site
+  text stay as written, the canonical address stays plain (og:url keeps the language, because Facebook
+  reads the preview from there), and whoever opens the link reads the site
   in their own language. A printed card and a forum post carry the plain link. Tests:
   `server/preview-language.test.ts`, `src/lib/linkLanguage.test.ts`,
   `e2e/translated-link-previews.spec.ts`.

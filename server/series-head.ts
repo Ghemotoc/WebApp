@@ -196,6 +196,7 @@ export async function handleSeriesPage(request: Request, host: SeriesHeadHost): 
   return pageWithHead(read.html, seriesHead(facts, language), {
     ...answer,
     canonicalUrl: `${url.origin}/series/${slug}`,
+    openedUrl: url,
     siteName: read.siteName,
   });
 }

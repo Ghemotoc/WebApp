@@ -34,7 +34,7 @@ import {
 } from './link-preview.ts';
 import type { AppPageLanguage, OpenLanguagesHost } from './app-page-language.ts';
 import { readForPage, standInPage } from './page-read.ts';
-import { previewLanguageFor } from './preview-language.ts';
+import { previewLanguageFor, withLanguageInSharedAddress } from './preview-language.ts';
 
 /** What a profile's head says. */
 export interface ProfileHead {
@@ -257,12 +257,18 @@ export async function handleProfilePage(
       headers,
     });
   }
-  // Step 4: the tags and the visible words; the address carries no query (no tracking codes).
+  // Step 4: the tags and the visible words; the address carries no query (no tracking codes), and
+  // the shared one only the link's language.
   if (!head.indexable) headers.set('X-Robots-Tag', 'noindex');
   const siteName = siteNameOf(html);
   // A profile has no language of its own, so the words are the link's or English (S1-E18-35).
   const language = await previewLanguageFor(url, host, null);
-  const tags = profileHeadTags(head, { url: `${url.origin}${url.pathname}`, siteName, language });
+  const plainTags = profileHeadTags(head, {
+    url: `${url.origin}${url.pathname}`,
+    siteName,
+    language,
+  });
+  const tags = withLanguageInSharedAddress(plainTags, url, language);
   const withHead = injectIntoHead(html, profileTitle(head, siteName, language), tags);
   return new Response(injectIntoRoot(withHead, visibleProfileWords(head)), {
     status: page.status,

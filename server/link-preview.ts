@@ -61,7 +61,11 @@ import type { AppPageLanguage, OpenLanguagesHost } from './app-page-language.ts'
 import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import { pageTextsIn } from './page-texts.ts';
-import { ownPreviewLanguage, previewLanguageFor } from './preview-language.ts';
+import {
+  ownPreviewLanguage,
+  previewLanguageFor,
+  withLanguageInSharedAddress,
+} from './preview-language.ts';
 import { moreLinksHtml, type MoreLink } from './story-more-links.ts';
 import {
   shortenForDescription,
@@ -496,17 +500,16 @@ export function categoryName(preview: LinkPreview): string | null {
 }
 
 /**
- * The genre, when its name is in the preview's language. The database names it in the story's own
- * language, so a preview in another one says the form instead ("Skönlitteratur", not "Mystery";
- * S1-E18-35).
+ * The genre, when its name is in the preview's language. The database names it in Romanian for a
+ * Romanian story and in English for every other one, so a preview in another language says the form
+ * instead ("Skönlitteratur", not "Mystery"; S1-E18-35).
  *
  * @param preview - the story's preview
  * @returns the genre's name, or null
  */
 function genreInWords(preview: LinkPreview): string | null {
-  return wordsLanguageOf(preview) === ownPreviewLanguage(preview.languageCode)
-    ? preview.genre
-    : null;
+  const genreLanguage = ownPreviewLanguage(preview.languageCode) === 'ro' ? 'ro' : 'en';
+  return wordsLanguageOf(preview) === genreLanguage ? preview.genre : null;
 }
 
 /**
@@ -1063,13 +1066,15 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
       headers,
     });
   }
-  // Step 4: the tags; the page's address carries no query (no tracking codes, S1-E4-05).
+  // Step 4: the tags; the page's address carries no query (no tracking codes, S1-E4-05), and the
+  // shared one only the link's language (S1-E18-35).
   const pageUrl = `${url.origin}${url.pathname}`;
-  const tags = headTagsFor(preview, {
+  const plainTags = headTagsFor(preview, {
     url: pageUrl,
     siteName: siteNameOf(html),
     origin: url.origin,
   });
+  const tags = withLanguageInSharedAddress(plainTags, url, wordsLanguageOf(preview));
   if (!isIndexable(preview)) headers.set('X-Robots-Tag', 'noindex');
   // Step 5: the title and, for a story that carries it, the visible statement (CALM-9s); for a
   // classic's chapter, its text before it (SEO-FIX-2).

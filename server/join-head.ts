@@ -50,7 +50,7 @@ import {
 } from './link-preview.ts';
 import { readForPage } from './page-read.ts';
 import { pageTextsIn } from './page-texts.ts';
-import { previewLanguageFor } from './preview-language.ts';
+import { previewLanguageFor, withLanguageInSharedAddress } from './preview-language.ts';
 import { sharePictureTags, withMarkedTitle } from './website-head.ts';
 
 /** The pages this file writes a head for. */
@@ -91,7 +91,7 @@ const inviteCodePattern = /^[A-Za-z0-9_-]{1,64}$/;
 /** Previews are in English unless a page says otherwise (Robert, 12 Dec 2026). */
 const DEFAULT_LANGUAGE: HeadLanguage = 'en';
 
-/** Each page's own address, for its canonical link and og:url (never a copy with a query). */
+/** Each page's own address, for its canonical link and og:url (which may add the link's language). */
 const pagePaths: Record<Exclude<JoinPage, 'invite'>, string> = {
   join: '/sign-up',
   signIn: '/sign-in',
@@ -424,7 +424,8 @@ export async function handleJoinPage(request: Request, host: JoinHeadHost): Prom
   const title = joinPageWords(address.page, language, siteName).title;
   const titled = withMarkedTitle(html, title, siteName);
   // Step 4: the page's own heading and lead line as real text (H1-1), on the listed pages only.
-  const withHead = injectIntoHead(titled, null, tags.join('\n    '));
+  const headTags = withLanguageInSharedAddress(tags.join('\n    '), url, language);
+  const withHead = injectIntoHead(titled, null, headTags);
   return new Response(injectIntoRoot(withHead, joinVisibleHtml(address.page, language)), {
     status: page.status,
     headers,

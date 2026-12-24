@@ -113,16 +113,28 @@ describe('a shared story’s preview', () => {
     expect(meta(html, 'og:description')).toBe('Skönlitteratur av inkwolf. Läs gratis på Brand.');
     expect(html).toContain('<title>The Salt Mine av inkwolf · Brand</title>');
     expect(html).toContain('<link rel="canonical" href="https://example.com/s/salt-mine">');
-    expect(meta(html, 'og:url')).toBe('https://example.com/s/salt-mine');
+    // Facebook reads the preview from og:url, so it names the language too.
+    expect(meta(html, 'og:url')).toBe('https://example.com/s/salt-mine?lang=sv');
     expect(html).toContain('<footer lang="sv">');
     expect(html).toContain('<cite lang="en">The Salt Mine</cite>');
   });
 
-  it('follows the story’s own language when the link names none', async () => {
-    const french = { ...story, languageCode: 'fr', genre: 'Policier' };
-    expect(meta(await openStory('', french), 'og:description')).toMatch(
-      /^Policier (de|par) inkwolf/,
+  it('keeps the shared address plain when the link names no open language', async () => {
+    expect(meta(await openStory(''), 'og:url')).toBe('https://example.com/s/salt-mine');
+    expect(meta(await openStory('?lang=xx'), 'og:url')).toBe('https://example.com/s/salt-mine');
+    expect(meta(await openStory('?utm_source=x'), 'og:url')).toBe(
+      'https://example.com/s/salt-mine',
     );
+  });
+
+  it('follows the story’s own language when the link names none', async () => {
+    // The database names a French story's genre in English, so the French words say the form.
+    const french = { ...story, languageCode: 'fr' };
+    const line = meta(await openStory('', french), 'og:description');
+    expect(line).toContain('inkwolf');
+    expect(line).not.toMatch(/Mystery|Read free/);
+    // In English that genre fits.
+    expect(meta(await openStory('?lang=en', french), 'og:description')).toMatch(/^Mystery by/);
     expect(meta(await openStory(''), 'og:description')).toBe(
       'Mystery by inkwolf. Read free on Brand.',
     );
@@ -202,5 +214,31 @@ describe('the other pages people share', () => {
     const signUp = await (await handleJoinPage(ask('/sign-up?lang=sv'), host)).text();
     expect(meta(signUp, 'og:locale')).toBe('sv_SE');
     expect(signUp).toContain('<h1>Säg hej.');
+  });
+
+  it('keeps the link’s language in the shared address of a profile, a series and the join page', async () => {
+    const profile = await handleProfilePage(ask('/u/ink?lang=sv'), {
+      ...everyLanguageOpen,
+      fetchIndexHtml,
+      findHead: async () => ({ displayName: 'Ink', bio: '', indexable: true }),
+    });
+    expect(meta(await profile.text(), 'og:url')).toBe('https://example.com/u/ink?lang=sv');
+    const series = await handleSeriesPage(ask('/series/salt?lang=sv'), {
+      ...everyLanguageOpen,
+      fetchIndexHtml,
+      findHead: async () => ({ seriesName: 'Salt', writerName: 'Ink', bookTitles: ['One'] }),
+    });
+    const seriesHtml = await series.text();
+    expect(meta(seriesHtml, 'og:url')).toBe('https://example.com/series/salt?lang=sv');
+    expect(seriesHtml).toContain('<link rel="canonical" href="https://example.com/series/salt">');
+    const joinHost = {
+      ...everyLanguageOpen,
+      fetchIndexHtml,
+      findCard: async () => null,
+      findInviteLanguage: async () => null,
+    };
+    const signUp = await (await handleJoinPage(ask('/sign-up?lang=sv'), joinHost)).text();
+    expect(meta(signUp, 'og:url')).toBe('https://example.com/sign-up?lang=sv');
+    expect(signUp).toContain('<link rel="canonical" href="https://example.com/sign-up">');
   });
 });
