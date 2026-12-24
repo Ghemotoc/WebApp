@@ -353,7 +353,7 @@
     <string name="common__chapterKinds__names__appendix">Appendix</string>
     <string name="common__chapterKinds__names__notes">Notes</string>
     <string name="common__chapterKinds__names__glossary">Glossary</string>
-    <string name="common__chapterKinds__names__acknowledgements">Acknowledgements</string>
+    <string name="common__chapterKinds__names__acknowledgements">Acknowledgments</string>
     <string name="common__chapterKinds__names__references">References</string>
     <string name="common__chapterKinds__names__part">Part</string>
     <string name="common__chapterKinds__names__interlude">Interlude</string>
@@ -368,7 +368,7 @@
     <string name="common__chapterKinds__inSentence__appendix">the appendix</string>
     <string name="common__chapterKinds__inSentence__notes">the notes</string>
     <string name="common__chapterKinds__inSentence__glossary">the glossary</string>
-    <string name="common__chapterKinds__inSentence__acknowledgements">the acknowledgements</string>
+    <string name="common__chapterKinds__inSentence__acknowledgements">the acknowledgments</string>
     <string name="common__chapterKinds__inSentence__references">the references</string>
     <string name="common__chapterKinds__inSentence__part">the part</string>
     <string name="common__chapterKinds__inSentence__interlude">the interlude</string>

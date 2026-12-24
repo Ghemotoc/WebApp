@@ -200,7 +200,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     await picker.getByRole('checkbox', { name: 'and lets the radio talk to itself' }).focus();
     await page.keyboard.press('Space');
     await expect(
-      page.getByText("Tab to a stanza's count, Enter, then Choose lines. Space ticks a line."),
+      page.getByText("Tab to a stanza's count, Enter, then Choose lines. Space selects a line."),
     ).toBeVisible();
     // The stanza's panel holds this form; the chapter's own comment box can be on the page too (a
     // short chapter's comments load at once), so the click stays inside the panel.

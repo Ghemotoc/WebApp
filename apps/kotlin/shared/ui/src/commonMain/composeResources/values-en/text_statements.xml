@@ -28,7 +28,7 @@
     <string name="statements__decisions__titles__public_note">Note added to the story</string>
     <string name="statements__decisions__titles__reporting_pause">Reports paused</string>
     <string name="statements__decisions__titles__rating_raised">Story rating raised</string>
-    <string name="statements__decisions__titles__ai_label_added">Story labelled as AI-written</string>
+    <string name="statements__decisions__titles__ai_label_added">Story labeled as AI-written</string>
     <string name="statements__decisions__titles__title_hidden">Story title hidden</string>
     <string name="statements__decisions__titles__cover_hidden">Story cover hidden</string>
     <string name="statements__decisions__titles__contest_disqualified">Contest entry disqualified</string>
@@ -72,7 +72,7 @@
     <string name="statements__decisions__rules__spam">spam</string>
     <string name="statements__decisions__rules__copyright">copyright</string>
     <string name="statements__decisions__rules__copied_published_work">copyright: copying a published work</string>
-    <string name="statements__decisions__rules__undisclosed_ai">labelling AI-written stories</string>
+    <string name="statements__decisions__rules__undisclosed_ai">labeling AI-written stories</string>
     <string name="statements__decisions__rules__other">the community guidelines</string>
     <string name="statements__decisions__rules__authority_order">a removal order from a competent authority (Regulation (EU) 2021/784)</string>
     <string name="statements__decisions__rules__picture_check">pictures that aren’t allowed</string>

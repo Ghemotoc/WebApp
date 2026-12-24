@@ -110,14 +110,15 @@ select ok(
    from live_pages where slug = 'plans'),
   'the plans table drops Read aloud and counts the classics');
 select is(
-  (select count(*)::integer
+  (select count(*) > 0
+   -- S1-E18-19 copied the waiting version into American spelling, so there may be more than one.
    from public.landing_page_versions as versions
    join public.landing_pages as pages on pages.id = versions.page_id
    where pages.slug = 'plans' and versions.status = 'published'
      and versions.show_from = date '2027-02-01'
      and versions.content::text not like '%31 January%'
      and versions.content::text not like '%31 ianuarie%'),
-  1, 'Plans has a version from 1 February 2027 without the offer sentence');
+  true, 'Plans has a version from 1 February 2027 without the offer sentence');
 
 /* ---------- 5. The questions ---------- */
 

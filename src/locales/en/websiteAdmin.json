@@ -244,7 +244,7 @@
     "new": "New question",
     "places": {
       "home": "The home page",
-      "help": "The help centre",
+      "help": "The help center",
       "both": "Both"
     },
     "fields": {
@@ -316,7 +316,7 @@
   "listBackgrounds": {
     "market": "Market",
     "everywhere": "Everywhere",
-    "marketNote": "An Everywhere colour shows in every market without its own.",
+    "marketNote": "An Everywhere color shows in every market without its own.",
     "genresHeading": "Genre page backgrounds",
     "tagsHeading": "Tag page backgrounds",
     "tagsNote": "Tags without their own background keep the plain heading on the page.",
@@ -327,8 +327,8 @@
     "defaultColour": "Default: {{colour}}",
     "colourSetBy": "{{colour}} · set by @{{handle}}",
     "editing": "Editing {{name}}",
-    "colour": "Colour",
-    "contrastNote": "Every colour carries white text at 4.5:1 or more, so headings and small text stay readable.",
+    "colour": "Color",
+    "contrastNote": "Every color carries white text at 4.5:1 or more, so headings and small text stay readable.",
     "previewEyebrow": "Preview",
     "liveNote": "Changes show on the site at once and stay in the audit log.",
     "cancel": "Cancel",
@@ -343,7 +343,7 @@
       "gold": "Gold",
       "sky": "Sky",
       "blush": "Blush",
-      "neutral": "Grey"
+      "neutral": "Gray"
     },
     "failures": {
       "not_allowed": "Only the owner and admins can change the backgrounds.",
@@ -429,7 +429,7 @@
     "pages": {
       "discover": "Read",
       "forums": "Together",
-      "help": "Help centre",
+      "help": "Help center",
       "contact": "Contact us",
       "signUp": "Join",
       "signIn": "Log in",

@@ -171,16 +171,16 @@
     <string name="writing__cover__pickBackground">Pick a background. We add the title and pen name.</string>
     <string name="writing__cover__designs">Backgrounds</string>
     <string name="writing__cover__tileTitle">Title</string>
-    <string name="writing__cover__changeColours">Change the colours</string>
+    <string name="writing__cover__changeColours">Change the colors</string>
     <string name="writing__cover__background">Background</string>
     <string name="writing__cover__accent">Pattern or accent</string>
     <!-- %1 = colour -->
     <string name="writing__cover__backgroundChoice">Background: %1$s</string>
     <!-- %1 = colour -->
     <string name="writing__cover__accentChoice">Pattern or accent: %1$s</string>
-    <string name="writing__cover__accentNotePlain">Colours the line under the title.</string>
-    <string name="writing__cover__accentNoteTwotone">Colours the bottom band with the title.</string>
-    <string name="writing__cover__accentNotePattern">This colours the pattern.</string>
+    <string name="writing__cover__accentNotePlain">Colors the line under the title.</string>
+    <string name="writing__cover__accentNoteTwotone">Colors the bottom band with the title.</string>
+    <string name="writing__cover__accentNotePattern">This colors the pattern.</string>
     <string name="writing__cover__autoContrast">We pick dark or light text so the title always reads clearly.</string>
     <string name="writing__cover__drawnNote">Drawn covers need no picture rights and show at once.</string>
     <string name="writing__cover__automatic__intro">Skip this and we pick one of these covers. Change it any time.</string>
@@ -295,7 +295,7 @@
     <!-- %1 = max -->
     <string name="writing__errors__contentNoteTooLong">Content notes stop at %1$s characters.</string>
     <string name="writing__errors__chapterCreateFailed">Story saved, but chapter one didn’t open. Open it from Writing.</string>
-    <string name="writing__errors__ratingReasonsMissing">Tick at least one reason for the Young Adult or Adult rating.</string>
+    <string name="writing__errors__ratingReasonsMissing">Select at least one reason for the Young Adult or Adult rating.</string>
     <string name="writing__errors__setInInvalid">Choose a country from the list.</string>
     <string name="writing__errors__setInTooMany">Up to 5 countries.</string>
     <string name="writing__errors__genreInvalid">Choose a genre from the list.</string>
@@ -375,9 +375,9 @@
     <string name="writing__pictureSharing__label">Sharing pictures</string>
     <string name="writing__pictureSharing__on">On. Readers can share checked chapter pictures as a card with the pen name and a link.</string>
     <string name="writing__pictureSharing__off">Off. Readers can’t share chapter pictures.</string>
-    <string name="writing__cardColour__label">Colour for quote and picture cards</string>
+    <string name="writing__cardColour__label">Color for quote and picture cards</string>
     <string name="writing__cardColour__ourDefault">Default</string>
-    <string name="writing__cardColour__hint">Readers’ new cards start in this colour. Each reader can pick another.</string>
+    <string name="writing__cardColour__hint">Readers’ new cards start in this color. Each reader can pick another.</string>
     <!-- %1 = title -->
     <string name="writing__settings__documentTitle">%1$s · Settings</string>
     <string name="writing__settings__heading">Story settings</string>
@@ -428,7 +428,7 @@
     <!-- %1 = date -->
     <string name="writing__recentlyDeleted__goneOnLine">gone for good on %1$s</string>
     <string name="writing__labels__heading">Labels</string>
-    <string name="writing__labels__intro">Labels show on the story card and page. Fan fiction and parody must be ticked.</string>
+    <string name="writing__labels__intro">Labels show on the story card and page. Fan fiction and parody must be selected.</string>
     <string name="writing__labels__fanFiction">Fan fiction</string>
     <string name="writing__labels__fanFictionHint">Uses characters or a world from someone else’s book, film, game or show.</string>
     <string name="writing__labels__parody">Parody</string>
@@ -458,7 +458,7 @@
     <string name="writing__labels__guideRule">At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.</string>
     <!-- %1 = rating -->
     <string name="writing__labels__reasons">Why is it %1$s?</string>
-    <string name="writing__labels__reasonsHint">Tick everything that applies.</string>
+    <string name="writing__labels__reasonsHint">Select everything that applies.</string>
     <string name="writing__labels__reasonNames__sexual_content">Sexual content</string>
     <string name="writing__labels__reasonNames__nudity">Nudity</string>
     <string name="writing__labels__reasonNames__graphic_violence">Graphic violence or gore</string>
@@ -614,7 +614,7 @@
     <string name="writing__allComments__showOlder">Show older</string>
     <string name="writing__allComments__loadFailed">The comments couldn’t load. Try again.</string>
     <string name="writing__whereItShows__heading">Where it shows</string>
-    <string name="writing__whereItShows__intro">Hide the chapters in chosen countries; readers there see only the book page. It goes by connection, so a VPN can get round it. Search engines list the book page, never the chapters.</string>
+    <string name="writing__whereItShows__intro">Hide the chapters in chosen countries; readers there see only the book page. It goes by connection, so a VPN can get around it. Search engines list the book page, never the chapters.</string>
     <string name="writing__setIn__label">Set in</string>
     <string name="writing__setIn__search">Search for a country</string>
     <!-- %1 = count, %2 = max -->
@@ -643,13 +643,13 @@
     <!-- %1 = max -->
     <string name="writing__moods__hint">How it feels to read. Pick up to %1$s.</string>
     <!-- %1 = max -->
-    <string name="writing__moods__full">%1$s of %1$s moods. Untick one to pick another.</string>
+    <string name="writing__moods__full">%1$s of %1$s moods. Clear one to pick another.</string>
     <string name="writing__moods__groupLabel">Moods of the story</string>
     <string name="writing__moods__loadFailed">Couldn't load the moods. Try again.</string>
     <!-- %1 = tag, %2 = mood -->
     <string name="writing__moods__fromTag">#%1$s sounds like the mood %2$s.</string>
     <!-- %1 = mood -->
-    <string name="writing__moods__tickFromTag">Tick %1$s</string>
+    <string name="writing__moods__tickFromTag">Select %1$s</string>
     <string name="writing__writeEmpty__title">Nothing written yet</string>
     <string name="writing__writeEmpty__lead">Stories, poems and plays show here, with readers’ responses once chapter one is out.</string>
     <string name="writing__writeEmpty__newStory">New story</string>

@@ -48,7 +48,7 @@
   },
   "settings": {
     "heading": "Teacher badge",
-    "intro": "Open private class spaces for pupils. The profile shows “Teacher”.",
+    "intro": "Open private class spaces for students. The profile shows “Teacher”.",
     "have": "You’ve had the Teacher badge since {{date}}.",
     "waitingForStaff": "Being checked. We’ll notify you.",
     "linkWaiting": "Open the link sent to the {{domain}} address by {{date}}.",

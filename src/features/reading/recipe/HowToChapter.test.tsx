@@ -107,7 +107,7 @@ describe('HowToChapter', () => {
     expect(step).toHaveAttribute('aria-pressed', 'true');
     expect(window.localStorage.getItem('recipe-ticks:chapter-2:steps')).toBe('[0]');
     expect(window.localStorage.getItem('recipe-ticks:chapter-2:tools')).toBe('[0]');
-    fireEvent.click(screen.getByRole('button', { name: 'Clear ticks' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear check marks' }));
     expect(step).toHaveAttribute('aria-pressed', 'false');
     expect(window.localStorage.getItem('recipe-ticks:chapter-2:steps')).toBeNull();
   });

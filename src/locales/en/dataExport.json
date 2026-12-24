@@ -71,7 +71,7 @@
       "loadFailed": "Couldn’t load the chapters. Reload the page."
     },
     "problems": {
-      "nothingChosen": "Tick at least one thing to include.",
+      "nothingChosen": "Select at least one thing to include.",
       "noChapters": "Choose a chapter, or All chapters."
     },
     "holds": {
@@ -181,7 +181,7 @@
       }
     },
     "sampleHeading": "A sample EPUB for beta readers",
-    "sampleIntro": "An e-book of only the ticked chapters, marked as a sample. Published chapters only.",
+    "sampleIntro": "An e-book of only the selected chapters, marked as a sample. Published chapters only.",
     "sampleOpen": "Make a sample EPUB",
     "sampleDialogHeading": "A sample EPUB of {{title}}",
     "aboutLabel": "Add an About the writer page",
@@ -232,7 +232,7 @@
       "class_teacher_points": "Points and private notes given as a teacher.",
       "class_competitions": "Class competitions started as a teacher: name and dates.",
       "class_competition_criteria": "Grading criteria written for them.",
-      "class_competition_entrants": "Class competitions joined as a pupil.",
+      "class_competition_entrants": "Class competitions joined as a student.",
       "class_competition_scores": "Scores given as a teacher.",
       "class_competition_results": "Results confirmed as a teacher.",
       "class_criteria_templates": "Grading criteria saved as templates.",

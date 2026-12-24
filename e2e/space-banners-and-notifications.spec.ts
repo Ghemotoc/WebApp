@@ -7,7 +7,7 @@
  * - someone asks to join a space that approves each request; its owner is told in Notifications,
  *   and the row opens the space at "Requests to join"; once let in, the person is told they are in;
  * - the owner uploads a banner picture on the space's settings; it passes the (stub) check and
- *   shows across the top of the space; "Use the colour instead" brings the colour back and the
+ *   shows across the top of the space; "Use the color instead" brings the colour back and the
  *   file is deleted;
  * - the forum search's filter lists spaces ("Space: <name>") and keeps the space chosen;
  * - the settings page with the Banner picture card passes axe at 390, 768 and 1440 px, light and
@@ -118,7 +118,7 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
       where not exists (select 1 from vault.secrets where name = 'picture_check_secret');`);
     const page = await openAs(browser, 'teacher', `${spaceAddress}/settings`);
     const card = page.getByRole('region', { name: 'Banner picture' });
-    await expect(card.getByText('The space uses its colour.', { exact: true })).toBeVisible();
+    await expect(card.getByText('The space uses its color.', { exact: true })).toBeVisible();
     await card.getByLabel('Choose a banner picture').setInputFiles({
       name: 'banner.png',
       mimeType: 'image/png',
@@ -131,8 +131,8 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
     await expect(page.getByTestId('space-banner-picture')).toHaveCount(1);
 
     await page.goto(`${spaceAddress}/settings`);
-    await card.getByRole('button', { name: 'Use the colour instead' }).click();
-    await expect(card.getByText('The space uses its colour.', { exact: true })).toBeVisible();
+    await card.getByRole('button', { name: 'Use the color instead' }).click();
+    await expect(card.getByText('The space uses its color.', { exact: true })).toBeVisible();
     // The replaced picture's file is gone from Storage too. Only this space's folder counts: class
     // crests (certificates.spec) share the bucket and may still hold files from an earlier spec.
     await expect

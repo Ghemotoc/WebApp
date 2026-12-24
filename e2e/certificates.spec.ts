@@ -174,7 +174,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     const page = await openAs(browser, 'teacher', `/spaces/${classSlug}/settings`);
     await page.getByRole('link', { name: 'Open certificates' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Certificates' })).toBeVisible();
-    await page.getByLabel('Programme').fill(programme);
+    await page.getByLabel('Program').fill(programme);
     await page.getByLabel(`Result for ${studentName()}`).selectOption('winner');
     // G13a: the teacher picks the look; it is saved on the certificate at signing.
     await page.getByRole('radio', { name: 'Sea glass', exact: true }).check({ force: true });
@@ -183,7 +183,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     // G13b: the school's crest in the seal, uploaded as an SVG and stored only as pixels (WebP or PNG).
     await page.getByRole('radio', { name: 'School crest' }).check({ force: true });
     await page
-      .getByRole('radio', { name: 'White on the certificate colour' })
+      .getByRole('radio', { name: 'White on the certificate color' })
       .check({ force: true });
     await page
       .getByLabel('Upload a crest or logo')

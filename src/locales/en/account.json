@@ -55,7 +55,7 @@
     "saved": "Saved.",
     "legalHeading": "Legal",
     "legalText": "Terms, Privacy notice and Community guidelines, with earlier versions.",
-    "legalLink": "Open the Legal centre",
+    "legalLink": "Open the Legal center",
     "noHandle": "Choose a username first.",
     "contactLink": "Contact and legal details",
     "contactUsLink": "Contact us",
@@ -297,7 +297,7 @@
     },
     "notice": {
       "heading": "Finish setting up your profile",
-      "body": "Pick a language and favourite genres for a better Read page. One minute, every step optional.",
+      "body": "Pick a language and favorite genres for a better Read page. One minute, every step optional.",
       "action": "Continue setting up"
     },
     "settings": {

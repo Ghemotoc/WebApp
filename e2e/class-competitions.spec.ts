@@ -263,7 +263,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
       browser,
       'teacher',
       `/spaces/${classSlug}/competition`,
-      (page) => expect(page.getByRole('region', { name: 'What pupils see' })).toBeVisible(),
+      (page) => expect(page.getByRole('region', { name: 'What students see' })).toBeVisible(),
     );
   });
 
@@ -279,8 +279,8 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     await teacher.getByRole('button', { name: 'Open the competition' }).click();
     await expect(teacher.getByText('Give the competition a name.')).toBeVisible();
     await teacher.getByLabel('Name', { exact: true }).first().fill(competitionName);
-    // "What pupils see" follows what is typed (user story 8.11).
-    const preview = teacher.getByRole('region', { name: 'What pupils see' });
+    // "What students see" follows what is typed (user story 8.11).
+    const preview = teacher.getByRole('region', { name: 'What students see' });
     await expect(preview.getByText(competitionName)).toBeVisible();
     await fillFirstCriterion(teacher);
     await fillSecondCriterion(teacher);
@@ -307,7 +307,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     await teacher.getByRole('button', { name: 'Open the competition' }).click();
     await expect(teacher).toHaveURL(new RegExp(`/spaces/${classSlug}$`));
     await expect(teacher.getByRole('heading', { name: competitionName })).toBeVisible();
-    await expect(teacher.getByText(/^0 of 2 pupils entered\./)).toBeVisible();
+    await expect(teacher.getByText(/^0 of 2 students entered\./)).toBeVisible();
 
     // The template is on the teacher's templates page.
     await teacher.goto(`/spaces/${classSlug}/competition/templates`);
@@ -334,7 +334,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     await expect(card.getByText('are început, mijloc și final')).toBeVisible();
     // Nobody is added automatically, and a pupil never sees how many joined.
     await expect(card.getByText('Joined.')).toHaveCount(0);
-    await expect(card.getByText(/pupils? joined/)).toHaveCount(0);
+    await expect(card.getByText(/students? joined/)).toHaveCount(0);
 
     await card.getByRole('button', { name: 'Join the competition' }).click();
     await expect(card.getByText('Joined.')).toBeVisible();
@@ -355,7 +355,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     browser,
   }) => {
     const teacher = await openAs(browser, 'teacher', `/spaces/${classSlug}`);
-    await expect(teacher.getByText(/^2 of 2 pupils entered\./)).toBeVisible();
+    await expect(teacher.getByText(/^2 of 2 students entered\./)).toBeVisible();
     await teacher.getByRole('button', { name: 'End the competition now' }).click();
     await teacher.getByRole('button', { name: 'End it' }).click();
     await expect(teacher.getByText('The teacher is assessing the entries.')).toBeVisible();
@@ -533,8 +533,8 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     await expect(finalistRows.nth(0).getByText('Finalist', { exact: true })).toBeVisible();
     await expect(finalistRows.nth(1).getByText('Readers’ choice', { exact: true })).toBeVisible();
     await expect(teacher.getByLabel(/^Result for /)).toHaveCount(0);
-    await expect(teacher.getByLabel('Programme')).toHaveValue(competitionName);
-    await expect(teacher.getByLabel('Programme')).not.toBeEditable();
+    await expect(teacher.getByLabel('Program')).toHaveValue(competitionName);
+    await expect(teacher.getByLabel('Program')).not.toBeEditable();
     // One certificate per entrant, and a second one for Readers' choice.
     await teacher.getByRole('button', { name: 'Approve and sign' }).click();
     await expect(teacher.getByText('Signed: 3 certificates made or changed.')).toBeVisible();
@@ -543,12 +543,12 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     await expect(signed.getByText('Readers’ choice', { exact: true })).toBeVisible();
 
     // By hand, a certificate named after the competition can't say anything else.
-    await teacher.getByRole('link', { name: 'Sign another programme' }).click();
-    await teacher.getByLabel('Programme').fill(competitionName);
+    await teacher.getByRole('link', { name: 'Sign another program' }).click();
+    await teacher.getByLabel('Program').fill(competitionName);
     await teacher.getByLabel(`Result for ${writerName}`).selectOption('winner');
     await teacher.getByRole('button', { name: 'Approve and sign' }).click();
     await expect(
-      teacher.getByText('This programme is a confirmed competition', { exact: false }),
+      teacher.getByText('This program is a confirmed competition', { exact: false }),
     ).toBeVisible();
     await expect(signed.locator(':scope > ul > li')).toHaveCount(3);
     await teacher.context().close();

@@ -28,7 +28,7 @@
       "public_note": "Note added to the story",
       "reporting_pause": "Reports paused",
       "rating_raised": "Story rating raised",
-      "ai_label_added": "Story labelled as AI-written",
+      "ai_label_added": "Story labeled as AI-written",
       "title_hidden": "Story title hidden",
       "cover_hidden": "Story cover hidden",
       "contest_disqualified": "Contest entry disqualified"
@@ -71,7 +71,7 @@
       "spam": "spam",
       "copyright": "copyright",
       "copied_published_work": "copyright: copying a published work",
-      "undisclosed_ai": "labelling AI-written stories",
+      "undisclosed_ai": "labeling AI-written stories",
       "other": "the community guidelines",
       "authority_order": "a removal order from a competent authority (Regulation (EU) 2021/784)",
       "picture_check": "pictures that aren’t allowed",

@@ -1,6 +1,6 @@
 {
   "pages": {
-    "home": "{{productName}} is a free website to read and write stories online. Read short stories, poems, plays, essays and thousands of free classic books, with no download. Post a story one chapter at a time and find readers in an online writing community. Writers keep every right to their work. Ads are never personalised.",
+    "home": "{{productName}} is a free website to read and write stories online. Read short stories, poems, plays, essays and thousands of free classic books, with no download. Post a story one chapter at a time and find readers in an online writing community. Writers keep every right to their work. Ads are never personalized.",
     "read": "Read free stories and books online on {{productName}}. Pick a short story for the commute, a novel told in chapters, a poem or a free classic. Read in the browser with no download. Save stories to a library and continue where you stopped. Every story has an age rating.",
     "discover": "Discover free stories to read online on {{productName}}. Browse short stories, novels, poems, plays and non-fiction by new writers, next to free classics. Sort by popular or newest. Filter by genre, mood, language or finished stories. Every story has an age rating.",
     "list": "{{listName}}: free stories, novels and poems to read online on {{productName}}. Open a story to read the first chapter at once, with no download. Filter the list by language, length or finished stories. Every story has an age rating.",
@@ -20,7 +20,7 @@
     "search": "Search {{productName}} for stories, poems, classics, writers and forum threads. Type a title, a name or plain words such as “sad poems about the sea”; search reads genres and moods from the words. Filter results by kind and language.",
     "profile": "{{name}} on {{productName}}: stories, poems and public reading lists by this writer. Read any published story free online. Follow {{name}} to hear about new chapters.",
     "series": "{{seriesTitle}}, a series on {{productName}}. Read the books in order, free online, with no download. Each book opens at chapter one.",
-    "about": "About {{productName}}: a free website to read and write stories, poems, plays and essays online, open worldwide. Writers keep every right to their work. Story text is never used to train AI. Ads are never personalised, and data is never sold.",
+    "about": "About {{productName}}: a free website to read and write stories, poems, plays and essays online, open worldwide. Writers keep every right to their work. Story text is never used to train AI. Ads are never personalized, and data is never sold.",
     "help": "Help for {{productName}}: answers on joining, writing and publishing, reading, comments, ratings, safety, reporting and the account. Search the help pages or browse by topic. Still stuck? Write through Contact us and a person answers.",
     "helpPage": "{{articleTitle}}: a {{productName}} help page. More answers on writing, reading, safety and the account are in Help. A person answers every message sent through Contact us.",
     "contact": "Contact {{productName}}: write to the team about an account, a bug, classes and schools, press or partnerships. A person reads every message. To report a story, comment or user, use the Report button on it.",
@@ -33,7 +33,7 @@
     "logIn": "Log in to {{productName}} to keep writing, open the library and read the inbox. Forgot the password? Reset it from this page. Story Atlas and Start a story open after logging in.",
     "fallback": "{{productName}} is a free website to read and write stories, poems, plays and non-fiction online. Read free classics with no download, post a story one chapter at a time and talk craft in writing forums.",
     "hub": "The Hub shows the last story read, new chapters from followed writers and the way back to writing. Use Read to find stories, Write to start one and Together for forums and spaces.",
-    "library": "The library keeps saved stories. Shelves show what is being read, what is finished and what waits for later. Make bookshelves of favourite stories. Bookshelves stay private until made public.",
+    "library": "The library keeps saved stories. Shelves show what is being read, what is finished and what waits for later. Make bookshelves of favorite stories. Bookshelves stay private until made public.",
     "inbox": "The inbox holds messages and notifications together: replies, comments, new chapters and new followers. Open a chat from a writer’s profile. Choose who can message and which notifications arrive in Settings. Block or report anyone from the chat menu.",
     "desk": "Open a story to write the next chapter, see reads and comments or change its settings. Press Start a story to begin a new one. Drafts stay private until published.",
     "startStory": "Start a story here. Give it a title, pick fiction, non-fiction, poetry or a play, add up to three genres and set a rating. Nothing is public until a chapter is published. The cover and tags can wait.",

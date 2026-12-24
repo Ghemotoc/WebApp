@@ -30,13 +30,13 @@
     <string name="ageProof__page__loadFailed">Page didn’t load. Try again shortly.</string>
     <string name="ageProof__whose__legend">Whose ID</string>
     <string name="ageProof__whose__own">Own ID</string>
-    <string name="ageProof__whose__ownLine">Passport, ID card, licence, birth certificate or school card.</string>
+    <string name="ageProof__whose__ownLine">Passport, ID card, driver’s license, birth certificate or school card.</string>
     <string name="ageProof__whose__guardian">A parent’s or guardian’s</string>
     <string name="ageProof__whose__guardianLine">They send their ID and the birth certificate.</string>
     <string name="ageProof__kinds__label">Document</string>
     <string name="ageProof__kinds__passport">Passport</string>
     <string name="ageProof__kinds__id_card">ID card</string>
-    <string name="ageProof__kinds__driving_licence">Driving licence</string>
+    <string name="ageProof__kinds__driving_licence">Driver’s license</string>
     <string name="ageProof__kinds__birth_certificate">Birth certificate</string>
     <string name="ageProof__kinds__school_card">School card with the date of birth</string>
     <string name="ageProof__file__label">The file</string>
@@ -102,7 +102,7 @@
     <string name="ageProof__guardian__certificateLabel">Birth certificate of %1$s</string>
     <!-- %1 = name -->
     <string name="ageProof__guardian__tick">I’m the parent or guardian of %1$s.</string>
-    <string name="ageProof__guardian__tickNeeded">Tick this to send.</string>
+    <string name="ageProof__guardian__tickNeeded">Select this to send.</string>
     <string name="ageProof__guardian__send">Send</string>
     <string name="ageProof__guardian__sending">Sending…</string>
     <string name="ageProof__guardian__notForMe">Not for me</string>

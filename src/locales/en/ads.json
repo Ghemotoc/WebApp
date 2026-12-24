@@ -7,9 +7,9 @@
     "category": "category {{name}}",
     "tag": "tag {{name}}",
     "language": "language {{name}}",
-    "promise": "Ads are never personalised, for anyone: not by age, reading history or device.",
+    "promise": "Ads are never personalized, for anyone: not by age, reading history or device.",
     "sponsored": "{{name}} paid for this ad, and our team checked it suits every reader.",
-    "network": "From Google’s ad network, set to never personalise and to block categories such as alcohol and gambling."
+    "network": "From Google’s ad network, set to never personalize and to block categories such as alcohol and gambling."
   },
   "house": {
     "from": "From {{productName}}",

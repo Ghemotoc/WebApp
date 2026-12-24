@@ -36,7 +36,7 @@
     <string name="teacherBadge__failures__too_big">Over 10 MB. Choose a smaller file.</string>
     <string name="teacherBadge__failures__no_file">Choose a file first.</string>
     <string name="teacherBadge__settings__heading">Teacher badge</string>
-    <string name="teacherBadge__settings__intro">Open private class spaces for pupils. The profile shows “Teacher”.</string>
+    <string name="teacherBadge__settings__intro">Open private class spaces for students. The profile shows “Teacher”.</string>
     <!-- %1 = date -->
     <string name="teacherBadge__settings__have">You’ve had the Teacher badge since %1$s.</string>
     <string name="teacherBadge__settings__waitingForStaff">Being checked. We’ll notify you.</string>

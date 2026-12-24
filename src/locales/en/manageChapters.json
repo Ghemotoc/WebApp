@@ -72,7 +72,7 @@
     "pickedUp": "Picked up chapter {{position}}, {{title}}.",
     "over": "{{title}} is now {{position}} of {{total}}.",
     "dropped": "{{title}} dropped at {{position}} of {{total}}.",
-    "cancelled": "Move cancelled. {{title}} stays put."
+    "cancelled": "Move canceled. {{title}} stays put."
   },
   "namedRowTitle": "{{kind}}: {{title}}",
   "moveDialog": {

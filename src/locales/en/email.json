@@ -61,7 +61,7 @@
     "linkNote": "The code works once, for an hour."
   },
   "notificationEmails": {
-    "subjectDigest": "Daily round-up from {{productName}}",
+    "subjectDigest": "Daily roundup from {{productName}}",
     "subjectDecision": "A moderation decision about something you posted",
     "digestIntro": "What happened on {{productName}} since yesterday:",
     "instantIntro": "Something new on {{productName}}:",

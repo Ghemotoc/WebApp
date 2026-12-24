@@ -174,6 +174,29 @@ describe('handleListPage', () => {
     expect(html).toContain('<div id="root"></div>');
   });
 
+  it('forwards the other English spelling of a tag to its own address, in each language', async () => {
+    const humor: ListPageHead = { ...thinTag, key: 'Humor', name: 'Humor', language: 'en' };
+    const english = await handleListPage(
+      new Request('https://example.test/discover/t/Humour?sort=new'),
+      hostWith(humor),
+    );
+    expect(english.status).toBe(301);
+    expect(english.headers.get('Location')).toBe('/discover/t/Humor?sort=new');
+    const romanian = await handleListPage(
+      new Request('https://example.test/ro/discover/t/humour'),
+      hostWith({ ...humor, language: 'ro' }),
+    );
+    expect(romanian.headers.get('Location')).toBe('/ro/discover/t/Humor');
+  });
+
+  it('opens a tag typed with other capitals, accents or spaces without a forward', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/ro/discover/t/SET%20%20in%20rom%C3%A2nia'),
+      hostWith(thinTag),
+    );
+    expect(response.status).toBe(200);
+  });
+
   it('says noindex for a category or tag that does not exist', async () => {
     const response = await handleListPage(
       new Request('https://example.test/ro/discover/t/nimic'),

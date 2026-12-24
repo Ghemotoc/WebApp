@@ -168,7 +168,7 @@ test.describe('Contests (S1-E11-15)', () => {
     const page = await openAs(browser, 'adult_writer', '/write/s/statia-meteo-seed01/settings');
     const card = page.getByRole('group', { name: 'Contests' });
     await expect(
-      card.getByText('Labelled fan fiction. Contests take original stories only.'),
+      card.getByText('Labeled fan fiction. Contests take original stories only.'),
     ).toBeVisible();
     await expect(card.getByRole('button', { name: 'Enter The trial contest' })).toHaveCount(0);
     await page.context().close();

@@ -19,7 +19,7 @@
     "contestPlace": "{{productName}} contest",
     "code": "code {{code}}",
     "howTitle": "How certificates work",
-    "howGiven": "Teachers and {{productName}} contests give them for programmes and contests.",
+    "howGiven": "Teachers and {{productName}} contests give them for programs and contests.",
     "howPrint": "Open one to pick the language, then print or save a PDF.",
     "howName": "The pen name prints, or the @username without one."
   },
@@ -75,11 +75,11 @@
     "givenInContest": "Given in a {{productName}} writing contest.",
     "signedByTeacher": "Signed by the teacher {{teacher}} on {{date}}.",
     "signedByProduct": "Signed by {{productName}} on {{date}}.",
-    "nameNote": "Only the pen name or @username shows, to protect pupils.",
+    "nameNote": "Only the pen name or @username shows, to protect students.",
     "revokedOn": "Withdrawn on {{date}}, so no longer valid.",
     "cardTitle": "Check a code",
     "codeHint": "Capitals and dashes don’t matter.",
-    "notePrivateTitle": "Pupils stay private",
+    "notePrivateTitle": "Students stay private",
     "notePrivate": "Only a pen name or @username shows.",
     "noteAccountTitle": "No account needed",
     "noteAccount": "Anyone can check a code.",
@@ -91,7 +91,7 @@
     "documentTitle": "Certificates: {{name}}",
     "title": "Certificates",
     "intro": "Pick a result for each student and approve the list. Approving is your electronic signature: your name prints as second signatory, with “signed electronically” and the date.",
-    "programmeLabel": "Programme",
+    "programmeLabel": "Program",
     "programmeHint": "For example “Writing club 2026–2027”. Up to 120 characters.",
     "resultsTitle": "Results",
     "resultFor": "Result for {{name}}",
@@ -112,22 +112,22 @@
       "teacher_only": "Only the class’s teacher signs its certificates.",
       "not_member": "Certificates go only to the class’s students.",
       "result": "Choose Contestant, Finalist or Winner.",
-      "programme": "Name the programme in 1 to 120 characters.",
+      "programme": "Name the program in 1 to 120 characters.",
       "empty": "Choose a result for at least one student.",
       "archived": "Archived class: no more certificates.",
       "missing": "Couldn’t find this class.",
       "revoked": "This certificate was revoked.",
       "reason": "Couldn’t sign the certificates. Try again.",
       "unreachable": "Couldn’t sign the certificates. Try again.",
-      "look": "Choose a colour and a pattern from the list.",
+      "look": "Choose a color and a pattern from the list.",
       "crest": "Upload the school crest first, or pick the cat.",
       "no_winners": "Nobody is Winner or Finalist this school year.",
       "readers_choice": "Readers’ choice comes only from a competition’s confirmed results.",
-      "competition_result": "This programme is a confirmed competition, so each certificate states its confirmed result. Open it from the Winner card."
+      "competition_result": "This program is a confirmed competition, so each certificate states its confirmed result. Open it from the Winner card."
     },
     "competitionIntro": "Approving signs one certificate per entrant, plus one for Readers’ choice. Approving is an electronic signature: the teacher’s name prints as second signatory, with “signed electronically” and the date.",
     "noEntrants": "Nobody entered, so nothing to sign.",
-    "otherProgramme": "Sign another programme",
+    "otherProgramme": "Sign another program",
     "pageIntro": "Certificates come from a competition’s results, signed with your name and the school’s.",
     "fromCompetitionTitle": "From {{name}}",
     "filledInOn": "Filled in from the results published on {{date}}",
@@ -142,13 +142,13 @@
       "realNameFor": "Real name of {{handle}}",
       "placeholder": "First and last name",
       "button": "Export PDFs",
-      "ruleName": "Pupils’ certificates print the pen name, or the @username without one.",
+      "ruleName": "Students’ certificates print the pen name, or the @username without one.",
       "ruleExport": "Only the teacher can export them with real names, typed at export and never saved."
     }
   },
   "settingsCard": {
     "title": "Certificates",
-    "body": "Approve a programme’s results and each student gets a certificate under Certificates.",
+    "body": "Approve a program’s results and each student gets a certificate under Certificates.",
     "link": "Open certificates"
   },
   "look": {
@@ -176,20 +176,20 @@
       "rings": "Rings",
       "forestwaves": "Forest waves"
     },
-    "patternHint": "The cover patterns, in the certificate colour, very faint so text stays readable.",
+    "patternHint": "The cover patterns, in the certificate color, very faint so text stays readable.",
     "previewName": "Student’s name",
-    "previewProgramme": "Programme name",
+    "previewProgramme": "Program name",
     "seal": "In the seal",
     "seals": {
       "cat": "{{productName}} cat",
       "crest": "School crest"
     },
-    "crestColours": "Crest colours",
+    "crestColours": "Crest colors",
     "crestColourChoices": {
-      "own": "Original colours",
-      "white": "White on the certificate colour"
+      "own": "Original colors",
+      "white": "White on the certificate color"
     },
-    "crestColoursHint": "Keep a colourful crest as it is on a white seal, or show it white on the certificate colour.",
+    "crestColoursHint": "Keep a colorful crest as it is on a white seal, or show it white on the certificate color.",
     "crestUpload": "Upload a crest or logo",
     "crestHint": "PNG, SVG, JPEG or WebP, up to 2 MB; square fits best.",
     "crestRemove": "Remove the crest",

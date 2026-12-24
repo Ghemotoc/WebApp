@@ -7704,6 +7704,47 @@ export type Database = {
           },
         ];
       };
+      platform_total_answers: {
+        Row: {
+          answer: NonNullable<Json>;
+          counted_at: string;
+          counted_on: string;
+          question: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answer: NonNullable<Json>;
+          counted_at?: string;
+          counted_on: string;
+          question: string;
+        };
+        Update: {
+          answer?: NonNullable<Json>;
+          counted_at?: string;
+          counted_on?: string;
+          question?: string;
+        };
+        Relationships: [];
+      };
+      platform_total_calls: {
+        Row: {
+          called_at: string;
+          id: string;
+          question: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          called_at?: string;
+          id?: string;
+          question: string;
+        };
+        Update: {
+          called_at?: string;
+          id?: string;
+          question?: string;
+        };
+        Relationships: [];
+      };
       profile_staff_changes: {
         Row: {
           after_value: string | null;
@@ -17285,6 +17326,7 @@ export type Database = {
         Returns: number;
       };
       confirm_teacher_email: { Args: { token: string }; Returns: Json };
+      constant_writer_count: { Args: { last_day: string }; Returns: number };
       contact_topic_subject: { Args: { language: string; topic: string }; Returns: string };
       content_is_held_for_moderation: {
         Args: { item_id: string; item_type: Database['public']['Enums']['reportable_type'] };
@@ -17471,6 +17513,8 @@ export type Database = {
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_links: { Args: { body: string }; Returns: number };
       count_missing_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
+      count_platform_sizes: { Args: Record<PropertyKey, never>; Returns: number };
+      count_platform_totals: { Args: Record<PropertyKey, never>; Returns: number };
       count_search: {
         Args: { result_size: string; used_correction: boolean; used_filters: boolean };
         Returns: undefined;
@@ -17873,6 +17917,14 @@ export type Database = {
       end_my_comment_pause: { Args: { story_slug: string }; Returns: Json };
       end_my_session: { Args: { target_session_id: string }; Returns: boolean };
       ends_with_staff_suffix: { Args: { candidate: string }; Returns: boolean };
+      english_spelling_pairs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          american: string;
+          british: string;
+        }[];
+      };
+      english_spellings: { Args: { folded_text: string }; Returns: string[] };
       enter_contest: {
         Args: { story_slug: string; target_contest_id: string };
         Returns: undefined;
@@ -17960,6 +18012,7 @@ export type Database = {
       };
       featured_ineligible_reason: { Args: { target_story_id: string }; Returns: string };
       featured_stories_now: { Args: Record<PropertyKey, never>; Returns: Json };
+      few_as_words: { Args: { total: number }; Returns: Json };
       fill_ad_slot: {
         Args: {
           context: Json;
@@ -20275,6 +20328,12 @@ export type Database = {
       };
       plan_story_readable: { Args: { target_story_id: string }; Returns: boolean };
       plan_text: { Args: { raw_text: string }; Returns: string };
+      platform_total_database_size: { Args: Record<PropertyKey, never>; Returns: Json };
+      platform_total_members: { Args: { today: string }; Returns: Json };
+      platform_total_night_jobs: { Args: Record<PropertyKey, never>; Returns: Json };
+      platform_total_works: { Args: { today: string }; Returns: Json };
+      platform_totals: { Args: { question_name: string }; Returns: Json };
+      platform_totals_key_matches: { Args: Record<PropertyKey, never>; Returns: boolean };
       play_cast_problem: { Args: { cast_list: Json }; Returns: string };
       police_wait_runs_until: { Args: { target_case_id: string }; Returns: string };
       popular_in_countries_with_members: { Args: Record<PropertyKey, never>; Returns: string[] };
@@ -20557,6 +20616,7 @@ export type Database = {
       purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_writing_days: { Args: Record<PropertyKey, never>; Returns: number };
       purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
       purge_records_without_case: { Args: Record<PropertyKey, never>; Returns: number };
@@ -21691,6 +21751,7 @@ export type Database = {
         Returns: Json;
       };
       search_like_pattern: { Args: { term: string }; Returns: string };
+      search_like_patterns: { Args: { term: string }; Returns: string[] };
       search_name_is_close: {
         Args: { folded_name: string; folded_term: string };
         Returns: boolean;

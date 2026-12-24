@@ -30059,6 +30059,30 @@ COMMENT ON FUNCTION "public"."confirm_teacher_email"("token" "text") IS 'A schoo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."constant_writer_count"("last_day" "date") RETURNS bigint
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with writers as (
+    select writing_days.user_id
+    from public.writing_days
+    where writing_days.words > 0
+      and writing_days.day between last_day - 27 and last_day
+    group by writing_days.user_id
+    having count(distinct (last_day - writing_days.day) / 7) >= 3
+  )
+  select count(*) from writers
+  join public.counted_members() as members on members.member_id = writers.user_id;
+$$;
+
+
+ALTER FUNCTION "public"."constant_writer_count"("last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."constant_writer_count"("last_day" "date") IS 'Internal: how many members wrote in at least 3 of the last 4 weeks; one total (S1-E1-17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."contact_topic_subject"("topic" "text", "language" "text") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -30959,6 +30983,81 @@ $$;
 
 
 ALTER FUNCTION "public"."count_missing_daily_metrics"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."count_platform_sizes"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  today date := public.romania_today();
+begin
+  if not public.is_feature_enabled('platform_totals') then
+    return 0;
+  end if;
+  insert into public.platform_total_answers (question, counted_on, answer) values
+    ('database_size', today, public.platform_total_database_size()),
+    ('night_jobs', today, public.platform_total_night_jobs())
+  on conflict (question, counted_on)
+  do update set answer = excluded.answer, counted_at = excluded.counted_at;
+  return 2;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."count_platform_sizes"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."count_platform_sizes"() IS 'Hourly: stores the size of the database and the state of the scheduled jobs (S1-E1-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."count_platform_totals"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  today date := public.romania_today();
+  step_count integer;
+  stored integer := 0;
+begin
+  -- Step 1: 90 days are enough to look back; this runs with the switch off too (docs/retention.md).
+  delete from public.platform_total_answers where counted_on < today - 90;
+  delete from public.platform_total_calls where called_at < now() - interval '90 days';
+
+  -- Step 2: nothing is counted for a list that is switched off.
+  if not public.is_feature_enabled('platform_totals') then
+    return 0;
+  end if;
+
+  -- Step 3: members and works.
+  insert into public.platform_total_answers (question, counted_on, answer) values
+    ('members', today, public.platform_total_members(today)),
+    ('works', today, public.platform_total_works(today))
+  on conflict (question, counted_on) do nothing;
+  get diagnostics step_count = row_count;
+  stored := stored + step_count;
+
+  -- Step 4: constant writers up to yesterday, the last full day. Nothing is counted or kept before
+  -- the Privacy notice says so (GDPR art. 13(3); PRIVACY thread, 23 Dec 2026).
+  if public.is_feature_enabled('constant_writers_count') then
+    insert into public.platform_total_answers (question, counted_on, answer) values
+      ('constant_writers', today, jsonb_build_object(
+        'total', public.few_as_words(public.constant_writer_count(today - 1))))
+    on conflict (question, counted_on) do nothing;
+    get diagnostics step_count = row_count;
+    stored := stored + step_count;
+  end if;
+  return stored;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."count_platform_totals"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."count_platform_totals"() IS 'Nightly: stores the totals of members, works and constant writers, and deletes old ones (S1-E1-17).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) RETURNS "void"
@@ -34546,6 +34645,69 @@ COMMENT ON FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") IS 'In
 
 
 
+CREATE OR REPLACE FUNCTION "public"."english_spelling_pairs"() RETURNS TABLE("british" "text", "american" "text")
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select pairs.british, pairs.american
+  from (values
+    ('armour', 'armor'), ('behaviour', 'behavior'), ('catalogue', 'catalog'),
+    ('centre', 'center'), ('colour', 'color'), ('cosi', 'cozi'), ('cosy', 'cozy'),
+    ('defence', 'defense'), ('favour', 'favor'), ('flavour', 'flavor'), ('grey', 'gray'),
+    ('harbour', 'harbor'), ('honour', 'honor'), ('humour', 'humor'), ('jewellery', 'jewelry'),
+    ('labour', 'labor'), ('licence', 'license'), ('neighbour', 'neighbor'),
+    ('organisa', 'organiza'), ('organise', 'organize'),
+    ('organisi', 'organizi'), ('parlour', 'parlor'), ('personalis', 'personaliz'),
+    ('programme', 'program'), ('recognis', 'recogniz'), ('rumour', 'rumor'),
+    ('saviour', 'savior'), ('theatre', 'theater'), ('traveller', 'traveler'),
+    ('vapour', 'vapor')
+  ) as pairs (british, american);
+$$;
+
+
+ALTER FUNCTION "public"."english_spelling_pairs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."english_spelling_pairs"() IS 'Internal: the starts of English words that American and British writers spell differently (S1-E18-19).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."english_spellings"("folded_text" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  american_text text := folded_text;
+  british_text text := folded_text;
+  pair record;
+  spellings text[] := array[folded_text];
+begin
+  -- Step 1: each word that starts with a known pair, in one spelling and in the other. A "d" or
+  -- "r" right after it makes another word ("programmer", "centred"), which stays; an "m" or a "u"
+  -- means the word is British already ("programme", "catalogue").
+  for pair in select * from public.english_spelling_pairs() loop
+    american_text := regexp_replace(american_text, '\m' || pair.british || '(?![dr])', pair.american, 'g');
+    british_text := regexp_replace(british_text, '\m' || pair.american || '(?![drmu])', pair.british, 'g');
+  end loop;
+  -- Step 2: only the spellings that add something.
+  if american_text <> folded_text then
+    spellings := spellings || american_text;
+  end if;
+  if british_text <> folded_text then
+    spellings := spellings || british_text;
+  end if;
+  return spellings;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."english_spellings"("folded_text" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."english_spellings"("folded_text" "text") IS 'Internal: a folded text as typed, then in American and British spelling where they differ (S1-E18-19).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -35434,6 +35596,22 @@ ALTER FUNCTION "public"."featured_stories_now"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."featured_stories_now"() IS 'The Featured this week cards this reader may see, in the staff''s order; empty hides the band (S1-E5-10).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."few_as_words"("total" bigint) RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when total between 1 and 4 then to_jsonb('fewer than 5'::text)
+              else to_jsonb(coalesce(total, 0)) end;
+$$;
+
+
+ALTER FUNCTION "public"."few_as_words"("total" bigint) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."few_as_words"("total" bigint) IS 'Internal: a count as a number, or "fewer than 5" for 1 to 4 (S1-E1-17).';
 
 
 
@@ -53909,6 +54087,186 @@ COMMENT ON FUNCTION "public"."plan_text"("raw_text" "text") IS 'Internal: a plan
 
 
 
+CREATE OR REPLACE FUNCTION "public"."platform_total_database_size"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with table_sizes as (
+    select tables.relname as table_name, pg_catalog.pg_total_relation_size(tables.oid) as bytes
+    from pg_catalog.pg_class as tables
+    join pg_catalog.pg_namespace as schemas on schemas.oid = tables.relnamespace
+    where schemas.nspname = 'public' and tables.relkind = 'r'
+  ),
+  largest as (
+    select table_name, bytes from table_sizes order by bytes desc, table_name limit 10
+  )
+  select jsonb_build_object(
+    'total_bytes', pg_catalog.pg_database_size(pg_catalog.current_database()),
+    -- What isn't in our own tables: files' records, sign-ins, the job history.
+    'other_bytes', pg_catalog.pg_database_size(pg_catalog.current_database())
+      - (select sum(bytes) from table_sizes),
+    'largest_tables', (select jsonb_agg(jsonb_build_object('table', table_name, 'bytes', bytes)
+                                        order by bytes desc, table_name) from largest),
+    'longest_running_minutes', (
+      select coalesce(floor(max(extract(epoch from now() - work.query_start)) / 60), 0)::integer
+      from pg_catalog.pg_stat_activity as work
+      where work.state = 'active' and work.backend_type = 'client backend'
+        and work.pid <> pg_catalog.pg_backend_pid()));
+$$;
+
+
+ALTER FUNCTION "public"."platform_total_database_size"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."platform_total_database_size"() IS 'Internal: the answer to "database_size": bytes, table names and minutes (S1-E1-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."platform_total_members"("today" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'total', public.few_as_words(count(*)),
+    'new_7_days', public.few_as_words(count(*) filter (where members.joined_on > today - 7)),
+    'new_30_days', public.few_as_words(count(*) filter (where members.joined_on > today - 30)))
+  from public.counted_members() as members;
+$$;
+
+
+ALTER FUNCTION "public"."platform_total_members"("today" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."platform_total_members"("today" "date") IS 'Internal: the answer to "members", totals only (S1-E1-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."platform_total_night_jobs"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with failures as (
+    select runs.jobid, count(*) as failed_runs, max(runs.start_time) as last_failure,
+      bool_or(coalesce(runs.return_message, '') ilike '%statement timeout%') as ran_out_of_time
+    from cron.job_run_details as runs
+    where runs.status = 'failed' and runs.start_time > now() - interval '7 days'
+    group by runs.jobid
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'job', jobs.jobname,
+    'failures_7_days', coalesce(failures.failed_runs, 0),
+    'last_failure', failures.last_failure,
+    'ran_out_of_time', coalesce(failures.ran_out_of_time, false)) order by jobs.jobname), '[]'::jsonb)
+  from cron.job as jobs
+  left join failures on failures.jobid = jobs.jobid;
+$$;
+
+
+ALTER FUNCTION "public"."platform_total_night_jobs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."platform_total_night_jobs"() IS 'Internal: the answer to "night_jobs": names, counts and dates, never an error text (S1-E1-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."platform_total_works"("today" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'by_members', public.few_as_words(count(*)),
+    'new_7_days', public.few_as_words(count(*) filter (where works.published_on > today - 7)),
+    'new_30_days', public.few_as_words(count(*) filter (where works.published_on > today - 30)),
+    'classics', (select coalesce(sum(days.total), 0) from public.growth_days() as days
+                 where days.measure = 'classics'))
+  from public.counted_member_works() as works;
+$$;
+
+
+ALTER FUNCTION "public"."platform_total_works"("today" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."platform_total_works"("today" "date") IS 'Internal: the answer to "works", totals only (S1-E1-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."platform_totals"("question_name" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  daily_limit constant integer := 200;
+  day_start timestamptz := public.romania_today()::timestamp at time zone 'Europe/Bucharest';
+  newest public.platform_total_answers;
+begin
+  -- Step 1: the key, before anything else.
+  if not public.platform_totals_key_matches() or not public.is_feature_enabled('platform_totals') then
+    return jsonb_build_object('status', 'refused');
+  end if;
+
+  -- Step 2: only names from the list.
+  if question_name is null or question_name not in (
+    'members', 'works', 'constant_writers', 'database_size', 'night_jobs') then
+    return jsonb_build_object('status', 'unknown_question');
+  end if;
+
+  -- Step 3: the daily limit. One call at a time, so two together can't both be number 200.
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('platform_totals'));
+  if (select count(*) from public.platform_total_calls where called_at >= day_start) >= daily_limit then
+    return jsonb_build_object('status', 'limit_reached');
+  end if;
+  insert into public.platform_total_calls (question) values (question_name);
+
+  -- Step 4: a count that is switched off again is not given out from an older row either.
+  if question_name = 'constant_writers' and not public.is_feature_enabled('constant_writers_count') then
+    return jsonb_build_object('status', 'not_ready', 'question', question_name);
+  end if;
+
+  -- Step 5: the newest answer, with the moment it was counted. A night that failed gives the last one.
+  select * into newest from public.platform_total_answers as answers
+  where answers.question = question_name order by answers.counted_on desc limit 1;
+  if newest.question is null then
+    return jsonb_build_object('status', 'not_ready', 'question', question_name);
+  end if;
+  return jsonb_build_object('status', 'ok', 'question', newest.question,
+    'counted_at', newest.counted_at, 'answer', newest.answer);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."platform_totals"("question_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."platform_totals"("question_name" "text") IS 'One stored total from a fixed list, for a caller with the key in a request header (S1-E1-17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."platform_totals_key_matches"() RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  expected_key text;
+  given_key text := nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-platform-totals-key';
+begin
+  select secrets.decrypted_secret into expected_key
+  from vault.decrypted_secrets as secrets where secrets.name = 'platform_totals_key';
+  -- A comparison with null gives null, so both sides are checked before they are compared.
+  if expected_key is null or length(expected_key) < 43 or given_key is null or given_key = '' then
+    return false;
+  end if;
+  return sha256(convert_to(given_key, 'UTF8')) = sha256(convert_to(expected_key, 'UTF8'));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."platform_totals_key_matches"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."platform_totals_key_matches"() IS 'Internal: checks the key in the request header against the Vault key platform_totals_key (S1-E1-17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") RETURNS "text"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -56293,6 +56651,27 @@ ALTER FUNCTION "public"."purge_old_support_tickets"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_old_support_tickets"() IS 'Job: deletes support tickets closed or solved more than support_ticket_keep_years (2) ago (S1-E11-13 criterion 14).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_old_writing_days"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed integer;
+begin
+  delete from public.writing_days where writing_days.day < public.romania_today() - 400;
+  get diagnostics removed = row_count;
+  return removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_writing_days"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_writing_days"() IS 'Job: deletes writing days older than 400 days, for every writer (S1-E1-17).';
 
 
 
@@ -64885,7 +65264,8 @@ CREATE OR REPLACE FUNCTION "public"."search_filter_words"() RETURNS TABLE("phras
     AS $_$
   -- Genres: the English and Romanian names, and the English plural of a one-word name
   -- ("mysteries", "romances").
-  select public.search_fold(names.name), 'genre', names.slug
+  -- S1-E18-19: each name in both English spellings ("cozy mystery", "cosy mystery").
+  select spelled.name, 'genre', names.slug
   from (
     select genres.slug, genres.name_en as name from public.genres
     union all
@@ -64897,6 +65277,7 @@ CREATE OR REPLACE FUNCTION "public"."search_filter_words"() RETURNS TABLE("phras
     from public.genres
     where genres.name_en !~ '\s' and genres.name_en !~ 's$'
   ) as names
+  cross join lateral unnest(public.english_spellings(public.search_fold(names.name))) as spelled (name)
   union all
   -- Languages: the English name, the Romanian name and the language's own name.
   select public.search_fold(languages.name), 'language', languages.code
@@ -64943,6 +65324,7 @@ CREATE OR REPLACE FUNCTION "public"."search_filter_words"() RETURNS TABLE("phras
     ('poem', 'category', 'poetry'), ('poezie', 'category', 'poetry'),
     ('poezii', 'category', 'poetry'), ('poeme', 'category', 'poetry'),
     ('plays', 'category', 'plays'), ('theatre', 'category', 'plays'),
+    ('theater', 'category', 'plays'),
     ('teatru', 'category', 'plays'), ('piese de teatru', 'category', 'plays'),
     ('non-fiction', 'category', 'nonfiction_essays'), ('nonfiction', 'category', 'nonfiction_essays'),
     ('essays', 'category', 'nonfiction_essays'), ('non-ficțiune', 'category', 'nonfiction_essays'),
@@ -65133,6 +65515,22 @@ COMMENT ON FUNCTION "public"."search_like_pattern"("term" "text") IS 'Internal: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."search_like_patterns"("term" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array_agg(public.search_like_pattern(spelled.word))
+  from unnest(public.english_spellings(public.search_fold(term))) as spelled (word);
+$$;
+
+
+ALTER FUNCTION "public"."search_like_patterns"("term" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_like_patterns"("term" "text") IS 'Internal: a search term as literal "contains" patterns, one for each English spelling (S1-E18-19).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -65154,8 +65552,11 @@ CREATE OR REPLACE FUNCTION "public"."search_query"("term" "text") RETURNS "tsque
     SET "search_path" TO ''
     AS $$
 declare
-  folded text := public.search_fold(term);
-  combined tsquery := websearch_to_tsquery('pg_catalog.simple', folded);
+  -- S1-E18-19: the term as typed, then its American and British spelling when they differ, so
+  -- "color" also finds a story that says "colour".
+  spellings text[] := public.english_spellings(public.search_fold(term));
+  spelling text;
+  combined tsquery := websearch_to_tsquery('pg_catalog.simple', spellings[1]);
   dictionary regconfig;
 begin
   -- Step 1: Romanian and English first, as before, then every other dictionary. A word that is
@@ -65169,7 +65570,12 @@ begin
     'pg_catalog.portuguese', 'pg_catalog.russian', 'pg_catalog.serbian', 'pg_catalog.spanish',
     'pg_catalog.swedish', 'pg_catalog.tamil', 'pg_catalog.turkish', 'pg_catalog.yiddish'
   ]::regconfig[] loop
-    combined := combined || websearch_to_tsquery(dictionary, folded);
+    combined := combined || websearch_to_tsquery(dictionary, spellings[1]);
+  end loop;
+  -- Step 2 (S1-E18-19): another English spelling only needs the plain and the English word forms.
+  foreach spelling in array spellings[2:] loop
+    combined := combined || websearch_to_tsquery('pg_catalog.simple', spelling)
+      || websearch_to_tsquery('pg_catalog.english', spelling);
   end loop;
   return combined;
 end;
@@ -65211,7 +65617,8 @@ CREATE OR REPLACE FUNCTION "public"."search_spaces"("term" "text", "skip" intege
     AS $$
 declare
   page_size integer := least(greatest(coalesce(how_many, 20), 1), 50);
-  pattern text := public.search_like_pattern(term);
+  -- S1-E18-19: one pattern for each English spelling of the term.
+  patterns text[] := public.search_like_patterns(term);
   found jsonb;
   total integer;
 begin
@@ -65224,7 +65631,7 @@ begin
   with seen as (
     select spaces as row_data, public.space_latest_activity(spaces) as activity from public.spaces
     where spaces.deleted_at is null and public.space_card_visible(spaces)
-      and public.search_fold(spaces.name || ' ' || spaces.description) like pattern
+      and public.search_fold(spaces.name || ' ' || spaces.description) like any (patterns)
   ), page as (
     select seen.* from seen order by seen.activity desc, (seen.row_data).name
     offset greatest(coalesce(skip, 0), 0) limit page_size
@@ -65344,6 +65751,8 @@ CREATE OR REPLACE FUNCTION "public"."search_tags"("term" "text", "page_size" int
 declare
   wanted_rows integer := least(greatest(coalesce(page_size, 21), 1), 60);
   folded text := public.search_fold(term);
+  -- S1-E18-19: one "contains" pattern for each English spelling of the term.
+  patterns text[] := public.search_like_patterns(term);
   total integer;
   page jsonb;
 begin
@@ -65358,18 +65767,18 @@ begin
   -- the visible stories; then the count and one page, names that contain the term first.
   with found_tags as (
     select tags.name, count(*)::integer as story_count,
-      (tags.normalised_name like public.search_like_pattern(term)
+      (tags.normalised_name like any (patterns)
         or exists (select 1 from public.tag_names
-          where tag_names.tag_id = tags.id and tag_names.normalised_name like public.search_like_pattern(term))) as contains
+          where tag_names.tag_id = tags.id and tag_names.normalised_name like any (patterns))) as contains
     from public.tags
     join public.story_tags on story_tags.tag_id = tags.id
     join public.listed_stories('popular', null, null, null, null) as visible on visible.id = story_tags.story_id
     where tags.status = 'approved'
-      and (tags.normalised_name like public.search_like_pattern(term)
+      and (tags.normalised_name like any (patterns)
         or public.search_name_is_close(folded, tags.normalised_name)
         or exists (select 1 from public.tag_names
           where tag_names.tag_id = tags.id
-            and (tag_names.normalised_name like public.search_like_pattern(term)
+            and (tag_names.normalised_name like any (patterns)
               or public.search_name_is_close(folded, tag_names.normalised_name))))
     group by tags.id, tags.name
   ),
@@ -75315,7 +75724,12 @@ begin
     from public.tags
     -- Only an approved tag: a waiting one is seen by its writer alone, a rejected one by nobody
     -- (CMS-1e).
-    where tags.normalised_name = public.normalise_tag(list_key) and tags.status = 'approved';
+    -- S1-E18-19: an address with the other English spelling finds the tag too; the name in the
+    -- answer is the tag's own, so the server forwards "/discover/t/Humour" to it.
+    where tags.normalised_name = any (public.english_spellings(public.normalise_tag(list_key)))
+      and tags.status = 'approved'
+    order by tags.normalised_name = public.normalise_tag(list_key) desc
+    limit 1;
     if found_tag_id is null then return null; end if;
     listed_ids := public.searchable_stories_among(array(
       select story_tags.story_id from public.story_tags where story_tags.tag_id = found_tag_id));
@@ -77817,21 +78231,26 @@ CREATE OR REPLACE FUNCTION "public"."tag_for_name"("typed_name" "text", "preferr
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with wanted as (select public.normalise_tag(typed_name) as normalised)
+  -- S1-E18-19: the name as typed, then its American and British spelling ("humour" is "Humor").
+  with wanted as (
+    select spelled.normalised, spelled.place
+    from unnest(public.english_spellings(public.normalise_tag(typed_name)))
+      with ordinality as spelled (normalised, place)
+  )
   select found.tag_id from (
     -- The tag's own stored form (as first typed, or the seeded English name).
-    select tags.id as tag_id, 0 as rank_order
+    select tags.id as tag_id, 0 as rank_order, wanted.place as spelling_place
     from public.tags, wanted
     where tags.normalised_name = wanted.normalised
     union all
     -- Its name in any language; the preferred language first.
-    select tag_names.tag_id, case when tag_names.language_code = preferred_language then 1 else 2 end
+    select tag_names.tag_id, case when tag_names.language_code = preferred_language then 1 else 2 end, wanted.place
     from public.tag_names, wanted
     where tag_names.normalised_name = wanted.normalised
   ) as found
   join public.tags on tags.id = found.tag_id
   where tags.status = 'approved' or (include_waiting and tags.status = 'waiting')
-  order by (tags.status = 'approved') desc, found.rank_order
+  order by (tags.status = 'approved') desc, found.spelling_place, found.rank_order
   limit 1;
 $$;
 
@@ -78490,7 +78909,11 @@ begin
   -- Step 2: a tag, by any look-alike of its name, and only once staff approved it (CMS-1e).
   if topic_kind = 'tag' then
     return query select null::uuid, tags.id from public.tags
-      where tags.normalised_name = public.normalise_tag(topic_key) and tags.status = 'approved';
+      -- S1-E18-19: in either English spelling, the one as typed first.
+      where tags.normalised_name = any (public.english_spellings(public.normalise_tag(topic_key)))
+        and tags.status = 'approved'
+      order by tags.normalised_name = public.normalise_tag(topic_key) desc
+      limit 1;
     return;
   end if;
   raise exception 'Only a genre or a tag can be followed.' using errcode = 'invalid_parameter_value';
@@ -85401,6 +85824,37 @@ COMMENT ON SEQUENCE "public"."picture_case_reference_seq" IS 'Numbers the pictur
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."platform_total_answers" (
+    "question" "text" NOT NULL,
+    "counted_on" "date" NOT NULL,
+    "answer" "jsonb" NOT NULL,
+    "counted_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "platform_total_answers_question_known" CHECK (("question" = ANY (ARRAY['members'::"text", 'works'::"text", 'constant_writers'::"text", 'database_size'::"text", 'night_jobs'::"text"])))
+);
+
+
+ALTER TABLE "public"."platform_total_answers" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."platform_total_answers" IS 'kind: platform. One stored total per question and day, never about a person; kept 90 days (S1-E1-17).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."platform_total_calls" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "question" "text" NOT NULL,
+    "called_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "platform_total_calls_question_known" CHECK (("question" = ANY (ARRAY['members'::"text", 'works'::"text", 'constant_writers'::"text", 'database_size'::"text", 'night_jobs'::"text"])))
+);
+
+
+ALTER TABLE "public"."platform_total_calls" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."platform_total_calls" IS 'kind: platform. When a total was asked for and which one, never by whom or from where; kept 90 days (S1-E1-17).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."profile_staff_changes" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -88334,6 +88788,16 @@ ALTER TABLE ONLY "public"."picture_checks"
 
 
 
+ALTER TABLE ONLY "public"."platform_total_answers"
+    ADD CONSTRAINT "platform_total_answers_pkey" PRIMARY KEY ("question", "counted_on");
+
+
+
+ALTER TABLE ONLY "public"."platform_total_calls"
+    ADD CONSTRAINT "platform_total_calls_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."profile_staff_changes"
     ADD CONSTRAINT "profile_staff_changes_pkey" PRIMARY KEY ("id");
 
@@ -90035,6 +90499,10 @@ CREATE INDEX "picture_checks_story_id_idx" ON "public"."picture_checks" USING "b
 
 
 CREATE INDEX "picture_checks_user_id_idx" ON "public"."picture_checks" USING "btree" ("user_id", "created_at" DESC);
+
+
+
+CREATE INDEX "platform_total_calls_by_time" ON "public"."platform_total_calls" USING "btree" ("called_at");
 
 
 
@@ -96264,6 +96732,28 @@ COMMENT ON POLICY "picture_checks_select_own" ON "public"."picture_checks" IS 'A
 
 
 
+ALTER TABLE "public"."platform_total_answers" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "platform_total_answers_no_client" ON "public"."platform_total_answers" FOR SELECT TO "service_role" USING (false);
+
+
+
+COMMENT ON POLICY "platform_total_answers_no_client" ON "public"."platform_total_answers" IS 'Allows nobody: an answer leaves only through platform_totals(), behind its key (S1-E1-17).';
+
+
+
+ALTER TABLE "public"."platform_total_calls" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "platform_total_calls_no_client" ON "public"."platform_total_calls" FOR SELECT TO "service_role" USING (false);
+
+
+
+COMMENT ON POLICY "platform_total_calls_no_client" ON "public"."platform_total_calls" IS 'Allows nobody: the call log is for the daily limit only (S1-E1-17).';
+
+
+
 ALTER TABLE "public"."profile_staff_changes" ENABLE ROW LEVEL SECURITY;
 
 
@@ -101195,6 +101685,10 @@ GRANT ALL ON FUNCTION "public"."confirm_teacher_email"("token" "text") TO "authe
 
 
 
+REVOKE ALL ON FUNCTION "public"."constant_writer_count"("last_day" "date") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."contact_topic_subject"("topic" "text", "language" "text") FROM PUBLIC;
 
 
@@ -101377,6 +101871,14 @@ REVOKE ALL ON FUNCTION "public"."count_links"("body" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."count_missing_daily_metrics"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."count_platform_sizes"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."count_platform_totals"() FROM PUBLIC;
 
 
 
@@ -101871,6 +102373,14 @@ REVOKE ALL ON FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") FRO
 
 
 
+REVOKE ALL ON FUNCTION "public"."english_spelling_pairs"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."english_spellings"("folded_text" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") TO "authenticated";
 
@@ -101986,6 +102496,10 @@ REVOKE ALL ON FUNCTION "public"."featured_ineligible_reason"("target_story_id" "
 REVOKE ALL ON FUNCTION "public"."featured_stories_now"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."featured_stories_now"() TO "anon";
 GRANT ALL ON FUNCTION "public"."featured_stories_now"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."few_as_words"("total" bigint) FROM PUBLIC;
 
 
 
@@ -104594,6 +105108,31 @@ REVOKE ALL ON FUNCTION "public"."plan_text"("raw_text" "text") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."platform_total_database_size"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."platform_total_members"("today" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."platform_total_night_jobs"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."platform_total_works"("today" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."platform_totals"("question_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."platform_totals"("question_name" "text") TO "anon";
+
+
+
+REVOKE ALL ON FUNCTION "public"."platform_totals_key_matches"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") FROM PUBLIC;
 
 
@@ -104932,6 +105471,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_staff_records"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."purge_old_support_tickets"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_old_writing_days"() FROM PUBLIC;
 
 
 
@@ -106063,6 +106606,10 @@ GRANT ALL ON FUNCTION "public"."search_forum_posts"("term" "text", "forum_slug" 
 
 
 REVOKE ALL ON FUNCTION "public"."search_like_pattern"("term" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."search_like_patterns"("term" "text") FROM PUBLIC;
 
 
 
@@ -109108,6 +109655,14 @@ GRANT SELECT ON TABLE "public"."paragraph_shares" TO "authenticated";
 
 
 GRANT UPDATE ON SEQUENCE "public"."picture_case_reference_seq" TO "service_role";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."platform_total_answers" TO "service_role";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."platform_total_calls" TO "service_role";
 
 
 

@@ -43,7 +43,7 @@
     "outdent": "Outdent",
     "stanza": "Stanza break",
     "alignLeft": "Align left",
-    "alignCentre": "Centre"
+    "alignCentre": "Center"
   },
   "wordCount_one": "{{count}} word",
   "wordCount_few": "{{count}} words",
@@ -302,9 +302,9 @@
     "pen": "Pen",
     "eraser": "Eraser",
     "colour": {
-      "black": "Colour: black",
-      "red": "Colour: red",
-      "blue": "Colour: blue"
+      "black": "Color: black",
+      "red": "Color: red",
+      "blue": "Color: blue"
     },
     "undo": "Undo",
     "clear": "Clear",
@@ -471,7 +471,7 @@
     "alignment": "Alignment",
     "alignments": {
       "left": "Left",
-      "centre": "Centre"
+      "centre": "Center"
     },
     "alignmentFailed": "Couldn’t change the alignment. Try again.",
     "lineNumbers": "Line numbers",
@@ -644,7 +644,7 @@
     "removeRow": "Remove: {{row}}",
     "thisRecipe": "This recipe",
     "contains": "Contains",
-    "containsHint": "Readers see only what is ticked, in words.",
+    "containsHint": "Readers see only what is selected, in words.",
     "diet": "Diet",
     "fromText": "The paragraphs became steps. Check each one.",
     "missingTitle": "Before publishing, fill in:",
@@ -668,8 +668,8 @@
     "unitNames": {
       "g": "grams (g)",
       "kg": "kilograms (kg)",
-      "ml": "millilitres (ml)",
-      "l": "litres (l)",
+      "ml": "milliliters (ml)",
+      "l": "liters (l)",
       "tsp": "teaspoon (tsp)",
       "tbsp": "tablespoon (tbsp)",
       "cup": "cup",

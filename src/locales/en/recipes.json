@@ -23,8 +23,8 @@
   "ingredients": {
     "heading": "Ingredients",
     "gotIt": "Got it: {{item}}",
-    "ticksLine": "Ticks stay on this device.",
-    "clearTicks": "Clear ticks"
+    "ticksLine": "Check marks stay on this device.",
+    "clearTicks": "Clear check marks"
   },
   "steps": {
     "heading": "Steps"

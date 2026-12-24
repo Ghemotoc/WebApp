@@ -688,7 +688,7 @@ describe('notificationText', () => {
       forumThread: null,
     };
     const text = notificationText(englishT(), goneRow, null);
-    expect(text.what).toContain('cancelled');
+    expect(text.what).toContain('canceled');
     expect(text.href).toBeNull();
   });
 

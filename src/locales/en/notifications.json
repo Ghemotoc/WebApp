@@ -110,7 +110,7 @@
     "landingEntriesOpen": "entries are open for “{{title}}”.",
     "landingEntriesOpenGone": "entries opened for a page you asked about, but the page is now gone.",
     "liveSessionSoon": "“{{title}}” starts at {{time}}.",
-    "liveSessionSoonGone": "a live session you asked about was cancelled.",
+    "liveSessionSoonGone": "a live session you asked about was canceled.",
     "homeCommentInvited": "we’d like to show one of your comments on the home page. Only with your yes.",
     "contestCertificateIssued": "a certificate from “{{title}}” is in Certificates.",
     "certificateIssuedPlain": "a new certificate is in Certificates.",
@@ -151,7 +151,7 @@
     "space_join_note": "your note asking to join a space",
     "reading_list": "your bookshelf",
     "class_point_note": "your note with class points",
-    "class_teacher_note": "your note on a pupil’s work",
+    "class_teacher_note": "your note on a student’s work",
     "class_competition": "your class competition",
     "story_series": "your series name"
   },
@@ -242,7 +242,7 @@
     "public_note": "a moderator added a note to your story.",
     "reporting_pause": "a moderator paused reporting for a while.",
     "rating_raised": "a moderator raised your story’s rating.",
-    "ai_label_added": "a moderator labelled your story as AI-written.",
+    "ai_label_added": "a moderator labeled your story as AI-written.",
     "title_hidden": "a moderator hid your story’s title.",
     "cover_hidden": "a moderator hid your story’s cover.",
     "contest_disqualified": "staff disqualified your contest entry."

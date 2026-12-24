@@ -263,7 +263,7 @@ test.describe('class points (CLASS-POINTS, S1-E8-13, 14 and 16)', () => {
 
     // The table: both numbers side by side, the notes, no rank, no giver (board G09).
     await teacher.goto(`/spaces/${classSlug}/points`);
-    const table = teacher.getByRole('table', { name: 'Class points by pupil' });
+    const table = teacher.getByRole('table', { name: 'Class points by student' });
     const writerRow = table.getByRole('row').filter({ hasText: 'pending_check' });
     await expect(writerRow.getByRole('cell').nth(0)).toHaveText('12');
     await expect(writerRow.getByRole('cell').nth(1)).toContainText('2');
@@ -299,7 +299,7 @@ test.describe('class points (CLASS-POINTS, S1-E8-13, 14 and 16)', () => {
       expect(page.getByRole('heading', { name: 'This week' })).toBeVisible(),
     );
     await expectLookRulesByDayAndNight(browser, 'teacher', `/spaces/${classSlug}/points`, (page) =>
-      expect(page.getByRole('table', { name: 'Class points by pupil' })).toBeVisible(),
+      expect(page.getByRole('table', { name: 'Class points by student' })).toBeVisible(),
     );
   });
 
