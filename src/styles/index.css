@@ -398,6 +398,9 @@
   font-weight: var(--cover-weight);
   letter-spacing: var(--cover-track);
   line-height: 1.05;
+  /* Some computers round each small letter to a whole pixel, which made a title that fits on one
+     screen too wide on another (S1-E3-21); this keeps every letter at its true share. */
+  text-rendering: geometricPrecision;
   /* The step for this cover's width; the container queries below pick another on small covers. */
   --title-fit: var(--fit, 1);
   /* The size step makes the longest word fit its line. A word of about 40 letters or more reaches

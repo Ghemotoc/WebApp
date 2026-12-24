@@ -72,28 +72,34 @@ const roomForTitle: Record<
 interface LetterWidths {
   /** An ordinary lower-case Latin letter, a digit or a sign. */
   lower: number;
+  /** One of the lower-case Latin letters with a round or double stem, such as p, k, n and u. */
+  roomy: number;
   /** An ordinary lower-case Cyrillic or Greek letter. */
   cyrillic: number;
   /** One of the wide lower-case letters. */
   wide: number;
   /** A capital. */
   upper: number;
+  /** One of the wide capitals, such as M and W. */
+  wideUpper: number;
 }
 
 /**
- * How wide one letter is in each font, in em: lower case, the two wide lower-case letters m and
- * w, and capitals. Measured in Chromium on 20 Nov 2026 (CALM-4 break test) on wide words such as
- * "Neîmblânzitele" and "MAMMOTH", then rounded up, so the estimate errs on the small side.
- * The wide letters were added in the NEWLOOK-1b break test (4 Dec 2026): counted as ordinary
- * letters, "Moth Summer" on a 160 px Big title cover broke as "Summe / r" in the variable
- * Literata, where m is 0.93 em and w 0.88 em on average, against 0.57 em for the other letters.
+ * How wide one letter is in each font, in em, by kind of letter. Measured in Chromium letter by
+ * letter on 24 Dec 2026 (S1-E3-21), then rounded up within each kind, so the longest word of a
+ * title never needs more room than the estimate. Before, one figure stood for every ordinary
+ * letter, and words full of wide ones, such as "pepparkaksgubbar" and "Wendungen", still broke.
+ * The display option draws Literata at 700 since the new look (index.css, data-title-font).
  */
 const letterWidths: Record<CoverTitleFontKey, LetterWidths> = {
-  reading: { lower: 0.56, cyrillic: 0.65, wide: 0.94, upper: 0.82 },
-  display: { lower: 0.53, cyrillic: 0.66, wide: 0.93, upper: 0.78 },
-  sans: { lower: 0.53, cyrillic: 0.63, wide: 0.88, upper: 0.78 },
-  hand: { lower: 0.64, cyrillic: 0.64, wide: 1.0, upper: 1.1 },
+  reading: { lower: 0.56, roomy: 0.67, cyrillic: 0.68, wide: 0.99, upper: 0.82, wideUpper: 1.1 },
+  display: { lower: 0.57, roomy: 0.67, cyrillic: 0.68, wide: 0.99, upper: 0.82, wideUpper: 1.1 },
+  sans: { lower: 0.57, roomy: 0.62, cyrillic: 0.64, wide: 0.9, upper: 0.76, wideUpper: 1.03 },
+  hand: { lower: 0.62, roomy: 0.72, cyrillic: 0.66, wide: 1.11, upper: 1.2, wideUpper: 1.58 },
 };
+
+/** The lower-case Latin letters a little wider than e, a and s. */
+const roomyLetters = new Set('bdghknpquvüùúûñßþđ');
 
 /**
  * The lower-case letters about one and a half times as wide as the rest: m and w, the joined
@@ -101,18 +107,21 @@ const letterWidths: Record<CoverTitleFontKey, LetterWidths> = {
  */
 const wideLetters = new Set('mwæœжшщюыфмњљ');
 
+/** The capitals wider than the rest, Latin and Cyrillic. */
+const wideCapitals = new Set('MWÆŒЖШЩЮЫМЉЊ');
+
 /** Cyrillic and Greek letters, a little wider than Latin ones. */
 const cyrillicOrGreek = /[\p{Script=Cyrillic}\p{Script=Greek}]/u;
 
 /** A letter of any script beyond those, such as Chinese, Korean or Tamil: about one em wide. */
 const letterOfAnotherScript = /[^\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\P{L}]/u;
 
-/** A little extra width per word, for kerning and the measurement's rounding. */
-const SAFETY = 1.08;
+/** A little extra width per word, for the letters just above their kind's figure. */
+const SAFETY = 1.04;
 
 /**
- * How wide one letter is, in em: a letter of another script, a capital, a wide lower-case
- * letter, a Cyrillic or Greek one or any other.
+ * How wide one letter is, in em: a letter of another script, a capital, a wide or a roomy
+ * lower-case letter, a Cyrillic or Greek one or any other.
  *
  * @param letter - one letter
  * @param widths - the font's widths
@@ -120,8 +129,10 @@ const SAFETY = 1.08;
  */
 function letterWidthInEm(letter: string, widths: LetterWidths): number {
   if (letterOfAnotherScript.test(letter)) return 1;
+  if (wideCapitals.has(letter)) return widths.wideUpper;
   if (letter !== letter.toLowerCase()) return widths.upper;
   if (wideLetters.has(letter)) return widths.wide;
+  if (roomyLetters.has(letter)) return widths.roomy;
   if (cyrillicOrGreek.test(letter)) return widths.cyrillic;
   return widths.lower;
 }
@@ -136,7 +147,7 @@ function letterWidthInEm(letter: string, widths: LetterWidths): number {
 function wordWidthInEm(word: string, font: CoverTitleFontKey): number {
   const widths = letterWidths[font];
   let total = 0;
-  // Capitals, m and w are wider than the other lower-case letters, so count them apart.
+  // Letters differ in width, so each counts by its kind.
   for (const letter of Array.from(word)) {
     total += letterWidthInEm(letter, widths);
   }

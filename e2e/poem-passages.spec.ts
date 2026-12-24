@@ -92,6 +92,9 @@ function passageBox(page: Page, words: string): Locator {
 
 /** Where each line of a drawn poem starts: its words, its top and how many text rows it takes. */
 async function drawnLines(box: Locator) {
+  // The server's own copy of the page also quotes the words, as plain text, until the page starts;
+  // wait for the lines the page itself draws.
+  await expect(box.locator('.tmc-poem-line').first()).toBeVisible();
   return box.locator('.tmc-poem-line').evaluateAll((lines) =>
     lines.map((line) => {
       const range = document.createRange();
