@@ -213,6 +213,11 @@
       "cancelledBody": "Ai ieșit din Didit înainte de final. Nu am păstrat nimic. Reîncepe când ești gata.",
       "startAgain": "Începe din nou"
     },
+    "appReturn": {
+      "heading": "Înapoi în aplicație",
+      "body": "Aplicația arată ce urmează.",
+      "action": "Deschide aplicația"
+    },
     "notice": {
       "heading": "Confirmă vârsta",
       "body": "Doar citit până se confirmă vârsta.",
