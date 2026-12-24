@@ -72,7 +72,7 @@ function DashboardTopWhenReady({
   onPeriodChange: (period: DashboardPeriod) => void;
 }) {
   const { t } = useYourWritingTranslation();
-  if (loadFailed) return <Notice tone="error">{t('dashboard.loadFailed')}</Notice>;
+  if (loadFailed) return <Notice tone="error">{t('yourWriting:dashboard.loadFailed')}</Notice>;
   if (dashboard === null) return null;
   return (
     <WriterDashboardTop

@@ -64,5 +64,106 @@
         "line": "Los seguidores reciben un aviso; sus comentarios y Me gusta aparecen aquí."
       }
     }
+  },
+  "dashboard": {
+    "fewerThanFive": "menos de 5",
+    "fewerShort": "< 5",
+    "loadFailed": "No se pudieron cargar las cifras. Inténtalo de nuevo.",
+    "totals": {
+      "heading": "Cómo responden los lectores",
+      "periodLabel": "Período",
+      "last30Days": "Últimos 30 días",
+      "allTime": "Desde el principio",
+      "reads": "Lecturas",
+      "likes": "Me gusta",
+      "readers": "Lectores",
+      "notes": "Comentarios",
+      "upFirst": "un {{value}} % más que el mes anterior",
+      "downFirst": "un {{value}} % menos que el mes anterior",
+      "up": "{{value}} % más",
+      "down": "{{value}} % menos",
+      "same": "igual que el mes anterior",
+      "privacyLine": "Quien escribe nunca ve quién leyó. Por debajo de 5 lectores se muestra “menos de 5”.",
+      "privacyFact": "Solo totales",
+      "privacyTipLabel": "Por qué solo se ven totales"
+    },
+    "followers": {
+      "rangeLabel": "Período",
+      "rangesInSentence": {
+        "7": "últimos 7 días",
+        "30": "últimos 30 días",
+        "90": "últimos 90 días",
+        "365": "últimos 365 días"
+      },
+      "plotName": "Seguidores a lo largo del tiempo, {{range}}",
+      "tableCaption": {
+        "day": "Seguidores al final de cada día, {{range}}",
+        "week": "Seguidores al final de cada semana, {{range}}",
+        "month": "Seguidores al final de cada mes, {{range}}"
+      },
+      "whenColumn": {
+        "day": "Día",
+        "week": "Semana del",
+        "month": "Mes"
+      },
+      "totalColumn": "Seguidores",
+      "gainedColumn": {
+        "day": "Nuevos ese día",
+        "week": "Nuevos esa semana",
+        "month": "Nuevos ese mes"
+      },
+      "tipTotal_one": "{{value}} seguidor",
+      "tipTotal_few": "{{value}} seguidores",
+      "tipTotal_many": "{{value}} de seguidores",
+      "tipTotal_other": "{{value}} seguidores",
+      "tipTotalFew": "menos de 5 seguidores",
+      "tipWhen": {
+        "day": "{{date}}",
+        "week": "semana del {{date}}",
+        "month": "{{date}}"
+      },
+      "tipGained": "+{{value}}",
+      "tipGainedFew": "menos de 5 nuevos",
+      "loadFailed": "No se pudieron cargar los seguidores. Inténtalo de nuevo.",
+      "boxHeading": "Seguidores a lo largo del tiempo",
+      "rangesShort": {
+        "7": "7 días",
+        "30": "30 días",
+        "90": "90 días",
+        "365": "12 meses"
+      },
+      "viewLabel": "Ver como",
+      "chart": "Gráfico",
+      "table": "Tabla"
+    },
+    "notPublished": {
+      "heading": "Todavía sin publicar",
+      "empty": "No hay nada pendiente: todos los capítulos están publicados.",
+      "savedWhen": "guardado {{when}}",
+      "edit": "Editar",
+      "reschedule": "Reprogramar",
+      "rowTitle": "{{story}} · capítulo {{number}}"
+    },
+    "table": {
+      "regionLabel": "Cifras por capítulo de {{title}}. En pantallas pequeñas, desplaza la tabla hacia los lados.",
+      "caption": "Cifras por capítulo, desde el principio.",
+      "chapter": "Capítulo",
+      "status": "Estado",
+      "reads": "Lecturas",
+      "likes": "Me gusta",
+      "comments": "Comentarios",
+      "row": "{{number}} · {{title}}"
+    },
+    "comments": {
+      "onChapter": "sobre el capítulo {{number}} · {{when}}",
+      "reply": "Responder",
+      "replyLabel": "Responder a {{name}} en el capítulo {{number}}",
+      "empty": "Todavía no hay comentarios. Los comentarios de los lectores aparecen aquí.",
+      "onChapterOf": "sobre el capítulo {{number}} de {{title}} · {{when}}",
+      "boxHeading": "Comentarios más recientes",
+      "inbox": "Bandeja de entrada",
+      "rowMeta": "{{name}} · comentario sobre {{title}}, capítulo {{number}} · {{when}}",
+      "quote": "“{{text}}”"
+    }
   }
 }
