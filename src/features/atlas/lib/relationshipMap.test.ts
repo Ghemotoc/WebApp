@@ -72,6 +72,22 @@ describe('layoutRelationshipMap', () => {
     expect(places.get('dobre').y).toBe(places.get('mara').y);
   });
 
+  it('starts the circle beside the rows it shares, not after a longer row above them', () => {
+    // Three grandparents on the top row, one child under them, and the child's friend.
+    const places = placesOf(
+      ['ana', 'ion', 'ilie', 'mara', 'teo'],
+      [
+        link('1', 'ana', 'ion', 'partner_of'),
+        link('2', 'ion', 'ilie', 'sibling_of'),
+        link('3', 'ion', 'mara', 'parent_of'),
+        link('4', 'mara', 'teo', 'friend_of'),
+      ],
+    );
+    expect(places.get('teo').y).toBe(places.get('mara').y);
+    expect(places.get('teo').x).toBeGreaterThan(places.get('mara').x);
+    expect(places.get('teo').x).toBeLessThan(places.get('ilie').x);
+  });
+
   it('keeps every card in place when a category is switched off', () => {
     const everything = layoutRelationshipMap(saltMineIds, saltMine, saltMine);
     const familyOnly = layoutRelationshipMap(
