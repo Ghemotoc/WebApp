@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} trådar",
   "eyebrow_other": "{{count, number}} trådar",
   "title": "Tillsammans",
-  "intro": "Fråga om skrivande, byt återkoppling och träffa skribenter. Gratis att läsa. För att skriva inlägg behövs ett konto.",
+  "intro": "Fråga om skrivande, byt feedback och träffa skribenter. Gratis att läsa. För att skriva inlägg behövs ett konto.",
   "loadFailed": "Det gick inte att ladda forumen. Försök igen.",
   "empty": "Det finns inga forum än.",
   "forumCount_one": "{{count}} forum",

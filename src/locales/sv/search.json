@@ -10,7 +10,7 @@
   },
   "form": {
     "label": "Sök bland berättelser, skribenter och Tillsammans",
-    "placeholder": "Titlar, pseudonymer, taggar och Tillsammans",
+    "placeholder": "Titel, skribent eller tagg",
     "submit": "Sök",
     "clear": "Rensa",
     "clearLabel": "Rensa sökningen"
