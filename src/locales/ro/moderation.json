@@ -853,6 +853,12 @@
       "not_allowed": "Acest caz nu poate fi tradus.",
       "unavailable": "Serviciul de traducere nu a răspuns. Încearcă mai târziu sau decide fără el."
     },
+    "firefox": {
+      "hint": "Firefox poate traduce această pagină pe acest calculator, iar textul nu îl părăsește. Dacă îl folosești ca să citești acest caz, apasă butonul. O interzicere cere apoi un al doilea acord, iar persoana află că o mașină a tradus textul.",
+      "mark": "Am citit cu Firefox",
+      "noted": "Acest caz a fost citit cu o traducere automată.",
+      "failed": "Nu am putut salva. Încarcă pagina din nou și apasă butonul înainte să decizi."
+    },
     "hold": {
       "before": "O mașină a tradus acest caz, deci „Interzice” cere un al doilea acord. Primul acord suspendă contul și îi spune persoanei de ce.",
       "suspended": "Cineva a ales „Interzice” la acest caz. Contul este suspendat, iar persoana știe de ce.",
