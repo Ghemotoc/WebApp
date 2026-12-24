@@ -6,9 +6,9 @@
  * others are checked in src/lib/classicAuthorName.test.ts.
  * What it calls: the home page, with browse_stories() answered here, so the seed doesn't matter.
  */
-import { expect, test } from '@playwright/test';
 
 import { chooseFooterLanguage } from './support/footerLanguage';
+import { expect, test } from './support/test';
 
 /** Six classics without a known author, as browse_stories() answers them. */
 const classics = Array.from({ length: 6 }, (_, index) => ({
