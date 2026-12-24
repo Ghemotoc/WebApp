@@ -626,6 +626,7 @@
     <string name="editor__recipe__units__g">g</string>
     <string name="editor__recipe__units__kg">kg</string>
     <string name="editor__recipe__units__ml">ml</string>
+    <string name="editor__recipe__units__dl">dl</string>
     <string name="editor__recipe__units__l">l</string>
     <string name="editor__recipe__units__tsp">tsp</string>
     <string name="editor__recipe__units__tbsp">tbsp</string>
@@ -635,6 +636,7 @@
     <string name="editor__recipe__unitNames__g">grams (g)</string>
     <string name="editor__recipe__unitNames__kg">kilograms (kg)</string>
     <string name="editor__recipe__unitNames__ml">milliliters (ml)</string>
+    <string name="editor__recipe__unitNames__dl">deciliters (dl)</string>
     <string name="editor__recipe__unitNames__l">liters (l)</string>
     <string name="editor__recipe__unitNames__tsp">teaspoon (tsp)</string>
     <string name="editor__recipe__unitNames__tbsp">tablespoon (tbsp)</string>

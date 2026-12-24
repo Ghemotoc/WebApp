@@ -3,7 +3,7 @@
  * amount, unit, ingredient and note, with group headings between them ("Dough", "Filling"), and
  * "Add ingredient" and "Add group heading" under the list.
  *
- * The unit is a drop-down of the units readers can scale (g, kg, ml, l, tsp, tbsp, cup, piece) or
+ * The unit is a drop-down of the units readers can scale (g, kg, ml, dl, l, tsp, tbsp, cup, piece) or
  * "to taste"; a row with no amount never scales (COOK plan, K01). A unit saved before that is not
  * in the list stays as an extra choice, so nothing a writer wrote is lost. Each row has Move up,
  * Move down and Remove (RecipeRowButtons).

@@ -9,11 +9,15 @@
  * (RecipeFactsEditor, for the worked-out total). What it calls: Intl.NumberFormat only.
  */
 
-/** The units the editor offers (board K04); "to_taste" is an amount that never scales. */
+/**
+ * The units the editor offers (board K04); "to_taste" is an amount that never scales. "dl" is for
+ * the kitchens of Sweden, Norway and Denmark, where recipes measure in it (S1-E18-18).
+ */
 export const RECIPE_UNITS = [
   'g',
   'kg',
   'ml',
+  'dl',
   'l',
   'tsp',
   'tbsp',

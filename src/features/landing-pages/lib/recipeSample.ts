@@ -5,7 +5,7 @@
  *   recipe_steps  words | minutes | start         (both optional: the step's timer, and "start" on
  *                                                  the step the cook view opens with)
  *   parts         name | words                    (what a how-to guide needs)
- * A unit from the recipe editor's list (g, kg, ml, l, tsp, tbsp, cup, piece) shows in the page's
+ * A unit from the recipe editor's list (g, kg, ml, dl, l, tsp, tbsp, cup, piece) shows in the page's
  * language; any other unit shows as typed. landing_tool_problems() checks the same formats.
  * Who calls it: TryRecipeSample, CookViewSample, GuideCardBlock and server/landing-words.ts. What
  * it calls: planLines(), partsOf() and parseQuantity().

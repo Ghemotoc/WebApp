@@ -56,6 +56,11 @@ describe('ingredientAmountText', () => {
     expect(ingredientAmountText({ quantity: 500, unit: 'ml' }, englishWords(1, 2))).toBe('1 [l]');
   });
 
+  it('scales dl like any other unit and keeps it in dl, as Nordic recipes do (S1-E18-18)', () => {
+    expect(ingredientAmountText({ quantity: 3, unit: 'dl' }, englishWords(4, 2))).toBe('1.5 [dl]');
+    expect(ingredientAmountText({ quantity: 6, unit: 'dl' }, englishWords(4, 8))).toBe('12 [dl]');
+  });
+
   it('keeps a unit the writer typed themselves as written', () => {
     expect(ingredientAmountText({ quantity: 2, unit: 'cloves' }, englishWords(2, 4))).toBe(
       '4 cloves',

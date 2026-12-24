@@ -8,6 +8,7 @@ import {
   formatQuantity,
   isRecipeUnit,
   parseQuantity,
+  RECIPE_UNITS,
   scaleQuantity,
   timeParts,
   totalRecipeMinutes,
@@ -68,6 +69,11 @@ describe('clampServings and isRecipeUnit', () => {
   it('knows the editor’s units and nothing else', () => {
     expect(isRecipeUnit('tbsp')).toBe(true);
     expect(isRecipeUnit('handful')).toBe(false);
+  });
+
+  it('offers dl between ml and l, for recipes from Sweden, Norway and Denmark (S1-E18-18)', () => {
+    const milliliters = RECIPE_UNITS.indexOf('ml');
+    expect(RECIPE_UNITS.slice(milliliters, milliliters + 3)).toEqual(['ml', 'dl', 'l']);
   });
 });
 

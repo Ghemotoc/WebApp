@@ -77,6 +77,7 @@
     <string name="recipes__units__g">g</string>
     <string name="recipes__units__kg">kg</string>
     <string name="recipes__units__ml">ml</string>
+    <string name="recipes__units__dl">dl</string>
     <string name="recipes__units__l">l</string>
     <string name="recipes__units__tsp">linguriță</string>
     <string name="recipes__units__tbsp">lingură</string>
