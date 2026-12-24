@@ -86,12 +86,12 @@ internal fun <Value> PickLink(label: String, choices: List<PickChoice<Value>>, p
 private fun <Value> nameOf(choices: List<PickChoice<Value>>, picked: Value): String =
     (choices.firstOrNull { it.value == picked } ?: choices.first()).name
 
-/** The menu; picking a line closes it first. */
+/** The menu; picking a line closes it first. @param picked the choice in use, or null before there is one. */
 @Composable
-private fun <Value> PickMenu(
+internal fun <Value> PickMenu(
     isOpen: Boolean,
     choices: List<PickChoice<Value>>,
-    picked: Value,
+    picked: Value?,
     onPick: (Value) -> Unit,
     onClose: () -> Unit,
 ) {

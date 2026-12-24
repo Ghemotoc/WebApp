@@ -1,0 +1,16 @@
+{
+  "helpCenter": "Centrul de ajutor",
+  "topics": "Subiecte",
+  "about": "Despre",
+  "new_one": "{{count}} răspuns nou",
+  "new_few": "{{count}} răspunsuri noi",
+  "new_other": "{{count}} de răspunsuri noi",
+  "steps": "Pașii (opțional)",
+  "deviceDetails": "Adaugă detaliile telefonului",
+  "bugSent": "Raport trimis: {{reference}}",
+  "view": "Vezi",
+  "authorities": "Autorități și notificări legale",
+  "reportThere": "Ca să raportezi ceva văzut aici, folosește Raportează de lângă el.",
+  "fullTextOf": "{{part}}: textul complet",
+  "closeTextOf": "{{part}}: închide textul complet"
+}

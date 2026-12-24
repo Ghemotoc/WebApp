@@ -45,8 +45,6 @@ export const allowedPaths = [
 export const materialPaths = [
   `${sharedScreens}/components/`,
   `${sharedScreens}/signin/CompanyButtons.kt`,
-  // The writing screens move to the shared parts with S1-E16-13.
-  `${sharedScreens}/write/`,
 ];
 
 /** Material's controls that have a shared part. */

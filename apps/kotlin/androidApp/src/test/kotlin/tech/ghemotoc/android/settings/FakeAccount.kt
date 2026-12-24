@@ -38,6 +38,14 @@ class FakeAccount(private val profile: String = LIA) : DatabaseCalls, TableReads
         return DataResult.Success(DataJson.decodeFromString(result, answers[name] ?: "{}"))
     }
 
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = rows(table, columns, row)
+
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> {
         val rows = if (table == "profiles") "[$profile]" else "[]"
         return DataResult.Success(DataJson.decodeFromString(ListSerializer(row), rows))

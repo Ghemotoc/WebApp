@@ -87,5 +87,5 @@ private fun Welcome() {
         Res.string.appSignIn__welcome__writeMore,
         Res.string.appSignIn__welcome__talk,
     )
-    StartMessage(lines.map { stringResource(it) }.joinToString("\n"), isWholePage = true) { JoinOrLogIn() }
+    StartMessage(lines.map { stringResource(it) }.joinToString("\n"), isWholePage = true) { JoinOrLogIn(isStacked = true) }
 }

@@ -251,6 +251,10 @@ object GhemotocSpace {
     /** Before the words of a quote. */
     val quoteIndent: Dp
         @Composable get() = 24.dp
+
+    /** Under the last line a writer types, so it can stand above the keyboard. */
+    val belowTyping: Dp
+        @Composable get() = 96.dp
 }
 
 /** Every height, width and icon. A height is always a least height, so large text fits. */
@@ -367,6 +371,26 @@ object GhemotocSize {
     val tallestStepPhoto: Dp
         @Composable get() = 320.dp
 
+    /** The circle in front of one of several choices. */
+    val pickMark: Dp
+        @Composable get() = 20.dp
+
+    /** The tick in that circle. */
+    val pickTick: Dp
+        @Composable get() = 12.dp
+
+    /** A switch at the end of a row. */
+    val switchWidth: Dp
+        @Composable get() = 44.dp
+
+    /** The same switch from top to foot. */
+    val switchHeight: Dp
+        @Composable get() = 24.dp
+
+    /** The round part of a switch that moves. */
+    val switchKnob: Dp
+        @Composable get() = 16.dp
+
     /** The least width of a list's dot or number. */
     val listMark: Dp
         @Composable get() = 24.dp
@@ -454,6 +478,14 @@ object GhemotocSize {
     /** In place of the Continue reading card. */
     val placeholderCard: Dp
         @Composable get() = 64.dp
+
+    /** Apple's month calendar, which has a height of its own. */
+    val pickerCalendar: Dp
+        @Composable get() = 340.dp
+
+    /** Apple's wheels for a time. */
+    val pickerWheels: Dp
+        @Composable get() = 216.dp
 }
 
 /** Lines, corners and the widths where a layout changes: the same in every window. */

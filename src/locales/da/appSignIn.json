@@ -11,11 +11,30 @@
     "body_other": "For mange forkerte forsøg i træk. Prøv igen om {{count}} minutter, eller lav en ny adgangskode nu."
   },
   "websiteOnly": "Denne konto virker kun på webstedet.",
+  "company": {
+    "or": "eller",
+    "hasAccount": "Der findes allerede en konto med denne e-mailadresse. Log ind med adgangskoden eller med en kode på e-mail."
+  },
   "finish": {
     "heading": "Næsten færdig",
-    "cancel": "Annuller"
+    "cancel": "Annuller",
+    "signedInAs": "Logget ind som {{email}}."
   },
   "logInAfter": "Har du åbnet linket? Log ind her.",
+  "joinWithEmail": "Bliv medlem med e-mail",
+  "continueWithEmail": "Fortsæt med e-mail",
+  "openEmailApp": "Åbn mailappen",
+  "changeEmail": "Skift e-mail",
+  "confirmHelp": "Kan du ikke finde den? Se i spam. Linket virker i en time. Hvis adressen ikke er bekræftet inden for 30 dage, bliver kontoen slettet.",
+  "linkHour": "Linket virker i en time.",
+  "available": "Ledigt",
+  "discord": "Blev du medlem med Discord? Log ind med en kode.",
+  "ageCheck": {
+    "stillHeading": "Kontrollen er stadig i gang",
+    "stillBody": "Det kan tage et par minutter, før resultatet er klar.",
+    "checkAgain": "Tjek igen",
+    "manualReply": "Et menneske svarer inden for 5 arbejdsdage og kan bede om aldersbevis."
+  },
   "months": {
     "january": "januar",
     "february": "februar",
@@ -29,9 +48,5 @@
     "october": "oktober",
     "november": "november",
     "december": "december"
-  },
-  "company": {
-    "or": "eller",
-    "hasAccount": "Der findes allerede en konto med denne e-mailadresse. Log ind med adgangskoden eller med en kode på e-mail."
   }
 }

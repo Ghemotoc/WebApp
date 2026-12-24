@@ -46,11 +46,13 @@ fun tabForScreen(screenRoute: String?): TopLevelDestination? {
  *
  * @param screenRoute the route of the screen on top of the back stack.
  * @param routeKey the [AppRoute.key] of a pushed screen, or null for any other screen.
+ * @param wholeScreenKey the key of a screen that takes the whole phone for a while (TakesWholeScreen), or null.
  * @return true when the bar shows.
  */
-fun showsBottomBar(screenRoute: String?, routeKey: String? = null): Boolean {
+fun showsBottomBar(screenRoute: String?, routeKey: String? = null, wholeScreenKey: String? = null): Boolean {
     val pushedScreen = routeKey?.let(AppRoute::fromKey)
-    return tabForScreen(screenRoute) != null && pushedScreen?.isFullScreen != true
+    val takesWholeScreen = pushedScreen != null && (pushedScreen.isFullScreen || routeKey == wholeScreenKey)
+    return tabForScreen(screenRoute) != null && !takesWholeScreen
 }
 
 /**

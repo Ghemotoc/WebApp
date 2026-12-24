@@ -79,7 +79,25 @@ internal class SupabaseAuthCalls(private val client: SupabaseClient) : AuthCalls
 
     override fun signedInEmail(): String? = client.auth.currentUserOrNull()?.email
 
+    override suspend fun accountEmails(): DataResult<AccountEmails> {
+        if (client.auth.currentUserOrNull() == null) return DataResult.Failure(DataProblem.SignedOut)
+        return runCatchingData {
+            val account = client.auth.retrieveUserForCurrentSession(updateSession = true)
+            // The service answers "" when no change is waiting.
+            AccountEmails(account.email, account.newEmail?.takeIf { it.isNotBlank() })
+        }
+    }
+
+    override suspend fun changeEmail(newEmail: String): AuthAnswer =
+        answerOf { client.auth.updateUser { email = newEmail } }
+
+    // The first of the two codes answers without a new session, which supabase-kt reads as verified.
+    override suspend fun confirmEmailChange(address: String, code: String): AuthAnswer =
+        answerOf { client.auth.verifyEmailOtp(type = OtpType.Email.EMAIL_CHANGE, email = address, token = code) }
+
     override suspend fun signOutHere(): AuthAnswer = answerOf { client.auth.signOut(SignOutScope.LOCAL) }
+
+    override suspend fun signOutElsewhere(): AuthAnswer = answerOf { client.auth.signOut(SignOutScope.OTHERS) }
 }
 
 /**

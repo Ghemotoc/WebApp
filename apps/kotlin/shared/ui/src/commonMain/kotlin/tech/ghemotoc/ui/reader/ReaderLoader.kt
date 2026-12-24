@@ -131,6 +131,12 @@ class ReaderLoader(
         }
     }
 
+    /** The reader is back. After an age check the database sends the text it held back. */
+    fun returned() {
+        val shown = chapter ?: return
+        if (questionFor(shown.answer) == GateQuestion.AGE_CHECK) loader.refreshQuietly()
+    }
+
     /** The screen is going away: the place is saved now, even if the screen closes meanwhile. */
     fun leaving() {
         waiting?.cancel()

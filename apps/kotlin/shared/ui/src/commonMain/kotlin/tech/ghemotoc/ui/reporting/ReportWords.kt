@@ -12,6 +12,7 @@ import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reporting__dialog__detailsTooLong
+import tech.ghemotoc.ui.resources.reporting__dialog__reasonMissing
 import tech.ghemotoc.ui.resources.reporting__dialog__title__atlas_item
 import tech.ghemotoc.ui.resources.reporting__dialog__title__chapter
 import tech.ghemotoc.ui.resources.reporting__dialog__title__class_competition
@@ -118,6 +119,7 @@ internal fun hintFor(reason: ReportReason): StringResource = when (reason) {
 
 /** What to tell the member when a report didn't go through. */
 internal fun messageFor(failure: ReportFailure): StringResource = when (failure) {
+    ReportFailure.ReasonMissing -> Res.string.reporting__dialog__reasonMissing
     ReportFailure.DetailsTooLong -> Res.string.reporting__dialog__detailsTooLong
     ReportFailure.SignedOut -> Res.string.reporting__failures__signed_out
     ReportFailure.Refused -> Res.string.reporting__failures__refused

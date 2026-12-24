@@ -1,5 +1,63 @@
 {
-  "editorOnWebsite": "Skrivverktyget finns på {{siteDomain}}",
-  "sameAccount": "Logga in där med samma konto.",
-  "openEditor": "Öppna skrivverktyget"
+  "keepWriting": "Fortsätt",
+  "keepWritingLabel": "Fortsätt med {{story}}",
+  "start": {
+    "title": "Här börjar en berättelse, en diktsamling eller en pjäs.",
+    "body": "Utkast är privata tills ett kapitel publiceras."
+  },
+  "kept": {
+    "heading": "På den här enheten",
+    "body": "De här texterna skickas när anslutningen är tillbaka."
+  },
+  "note": {
+    "onDevice": "Offline. Sparat på den här enheten.",
+    "conflict": "Välj vilken version du vill behålla.",
+    "notActive": "Det går inte att skriva med det här kontot just nu. Texten finns kvar på den här enheten.",
+    "gone": "Kapitlet har raderats. Kopiera texten om du vill behålla den.",
+    "published": "Ändringar sparas som utkast. Läsarna ser dem när du har tryckt på Uppdatera.",
+    "conflictTitle": "Ändrat på en annan enhet"
+  },
+  "websitePart": "Den här delen ändras på {{siteDomain}}.",
+  "websiteLayout": "Recept och instruktioner öppnas på {{siteDomain}}.",
+  "openEditor": "Öppna skrivverktyget",
+  "emptyText": "Ingen text än",
+  "off": {
+    "staffTitle": "Teamets konton kan bara läsa",
+    "staffBody": "Skriv med ett privat konto.",
+    "waitlistBody": "Du kan skriva när det blir din tur på väntelistan. Du får ett mejl då.",
+    "suspendedTitle": "Kontot är tillfälligt avstängt",
+    "decision": "Se beslutet"
+  },
+  "compare": {
+    "copy": "Kopiera texten",
+    "other": "Annan enhet",
+    "failedTitle": "Det gick inte att hämta versionen",
+    "failedBody": "Kontrollera anslutningen och försök igen."
+  },
+  "notPublished": "Inte publicerat",
+  "empty": {
+    "title": "Inga berättelser än",
+    "body": "Privat tills det första kapitlet publiceras."
+  },
+  "dayAndMonth": "{{day}} {{month}}",
+  "earlierChapters": "Tidigare kapitel",
+  "earlierPoems": "Tidigare dikter",
+  "poems": "Dikter",
+  "noPoems": "Inga dikter än",
+  "publishing": {
+    "time": "Tid",
+    "lastChapter": "Sista kapitlet",
+    "tell_one": "Berätta för {{formatted}} följare",
+    "tell_few": "Berätta för {{formatted}} följare",
+    "tell_other": "Berätta för {{formatted}} följare",
+    "update": "Uppdatera",
+    "weekday": "{{weekday}} {{day}} {{month}}",
+    "at": "{{day}} {{time}}"
+  },
+  "row": {
+    "menu": "Alternativ för {{chapter}}",
+    "moveEarlier": "Flytta tidigare",
+    "moveLater": "Flytta senare",
+    "deleteBody": "Döljs direkt för läsarna. Raderas för gott efter 30 dagar. Fram till dess kan du återställa det på {{siteDomain}}."
+  }
 }

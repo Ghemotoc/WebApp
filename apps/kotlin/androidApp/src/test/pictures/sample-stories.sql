@@ -1,7 +1,7 @@
 -- Sample stories for the pictures of the app screens (APPS-SHOTS-1), on a local database only.
 -- Who runs it: a developer recording new answers (README.md beside this file), after `npx supabase db reset`.
 -- What it adds to the seed: 28 published stories by three seed personas, with long and short titles,
--- a poem and a play, plus a bookshelf, follows and a place in a chapter for `teacher`.
+-- a poem and a play, plus a bookshelf, follows, a place in a chapter and two drafts for `teacher`.
 -- Every text is written for this file or is in the public domain. Never run it on staging.
 
 begin;
@@ -10,6 +10,9 @@ set local session_replication_role = replica; -- plain sample rows: skip the tri
 -- What the live site has switched on, so the app draws the same doors.
 update public.feature_flags set is_enabled = true where key in ('date_of_birth_rules', 'email_code_login', 'picture_uploads');
 update public.feature_flags set is_enabled = false where key in ('adults_only', 'picture_check');
+
+-- With the date of birth rules on, a member without a date can only read, so the three members of the pictures have one.
+update public.profiles set birth_date = make_date(birth_year, 5, 14) where handle in ('teacher', 'blocker', 'kid_14_waiting');
 
 -- The stories: title, blurb, language, category, genre, mood, cover design and colours.
 create temporary table sample (n int, title text, blurb text, lang text, category text, genre text, mood text, bg text, done boolean, rating text);
@@ -54,9 +57,9 @@ from sample;
 
 -- Six chapters each; the first of sample-1 is a full page of prose with the marks the reader draws.
 insert into public.chapters (story_id, user_id, code, position, draft_title, published_title, draft_body, published_body,
-  status, first_published_at, last_published_at, word_count, published_word_count, layout, is_poem)
+  status, first_published_at, last_published_at, updated_at, word_count, published_word_count, layout, is_poem)
 select s.id, s.user_id, 'smp' || lpad(p.n::text, 3, '0') || lpad(c::text, 2, '0'), c, t.title, t.title, b.body, b.body,
-  'published', s.first_published_at + make_interval(days => c), s.first_published_at + make_interval(days => c * 5), 1200 + c * 137, 1200 + c * 137,
+  'published', s.first_published_at + make_interval(days => c), s.first_published_at + make_interval(days => c * 5), s.first_published_at + make_interval(days => c * 5), 1200 + c * 137, 1200 + c * 137,
   case when p.category = 'poetry' then 'poem' when p.category = 'plays' then 'play' else 'prose' end, p.category = 'poetry'
 from sample p join public.stories s on s.slug = 'sample-' || p.n
 cross join generate_series(1, 6) c
@@ -86,6 +89,18 @@ values ('00000000-0000-4000-9200-000000000001', '00000000-0000-4000-8000-0000000
 insert into public.reading_list_stories (list_id, user_id, story_id)
 select '00000000-0000-4000-9200-000000000001', '00000000-0000-4000-8000-000000000007', id
 from public.stories where slug in ('sample-5', 'sample-8', 'sample-11', 'sample-12');
+
+-- She writes too: one chapter to go on with, one with a list that only the website can change, and a
+-- story without a chapter (S1-E16-13).
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, status, word_count, draft_version, draft_saved_at)
+select s.id, s.user_id, d.code, 7, d.title, d.body, 'draft', d.words, 3, now() - d.age
+from (values
+  ('sample-5', 'smp00507', 'The night porter', 88, interval '2 hours', E'The lift stopped between six and seven, which was where Mrs. Pop kept her opinions.\n\n“Again,” said the voice from above. It was *not* a question.\n\n***\n\nBy ten the porter had found the key, the torch and **both** of the missing cats. He had not found the eleventh floor. The stairs went up from ten and arrived on twelve, and nobody in the building would say since when.\n\nHe wrote it in the book. Someone had already written it, in his own hand, on every page since March.'),
+  ('sample-10', 'smp01007', 'Openings I have lost with', 42, interval '3 days', E'My opponent is nine. She has a system.\n\n- the Italian, twice before breakfast\n- the London, with a biscuit\n- one that she calls the Goose\n\nI asked her where the Goose came from. *“From losing,”* she said. “You should have several by now.”')
+) as d(slug, code, title, words, age, body) join public.stories s on s.slug = d.slug;
+insert into public.stories (id, user_id, slug, title, language_code, category_id, rating, ai_disclosure, created_at)
+select '00000000-0000-4000-9100-000000000099', '00000000-0000-4000-8000-000000000007', 'sample-99', 'Postcards from the Depot', 'en',
+  id, 'all_ages', 'no_ai', now() - interval '1 day' from public.categories where slug = 'fiction';
 
 -- The skipped triggers also fill what Search looks in, so it is filled here.
 select public.rebuild_story_search_documents();

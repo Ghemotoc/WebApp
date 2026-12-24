@@ -972,7 +972,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1924,
+                "reads": 1912,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -987,65 +987,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
-            },
-            {
-                "id": "00000000-0000-4000-9100-000000000007",
-                "slug": "sample-7",
-                "blurb": "Short poems, one stop long.",
-                "cover": {
-                    "kind": "automatic",
-                    "style": "label",
-                    "accent": null,
-                    "design": null,
-                    "background": null,
-                    "title_font": "reading"
-                },
-                "reads": 1924,
-                "title": "Letters I Wrote on the Tram",
-                "rating": "all_ages",
-                "writer": {
-                    "rank": null,
-                    "handle": "adult_writer",
-                    "display_name": "Lia Scrie",
-                    "classic_author": null
-                },
-                "app_only": false,
-                "languages": [],
-                "category_slug": "poetry",
-                "chapter_count": 6,
-                "language_code": "en",
-                "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
-            },
-            {
-                "id": "00000000-0000-4000-9100-000000000009",
-                "slug": "sample-9",
-                "blurb": "A play for four people and one very late dinner.",
-                "cover": {
-                    "kind": "automatic",
-                    "style": "label",
-                    "accent": null,
-                    "design": null,
-                    "background": null,
-                    "title_font": "reading"
-                },
-                "reads": 1924,
-                "title": "A Kitchen Trial",
-                "rating": "all_ages",
-                "writer": {
-                    "rank": null,
-                    "handle": "adult_writer",
-                    "display_name": "Lia Scrie",
-                    "classic_author": null
-                },
-                "app_only": false,
-                "languages": [],
-                "category_slug": "plays",
-                "chapter_count": 6,
-                "language_code": "en",
-                "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000002",
@@ -1074,7 +1016,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000003",
@@ -1103,7 +1045,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000004",
@@ -1132,7 +1074,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000005",
@@ -1161,7 +1103,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000006",
@@ -1190,7 +1132,36 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T05:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1912,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000008",
@@ -1219,7 +1190,36 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1912,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000010",
@@ -1248,7 +1248,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000011",
@@ -1277,7 +1277,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000012",
@@ -1306,7 +1306,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000021",
@@ -1335,7 +1335,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000022",
@@ -1364,7 +1364,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000023",
@@ -1393,7 +1393,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-14T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000024",
@@ -1422,7 +1422,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000025",
@@ -1451,7 +1451,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-13T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000026",
@@ -1480,7 +1480,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-13T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000027",
@@ -1509,7 +1509,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-13T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000028",
@@ -1538,7 +1538,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-12T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-12T23:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -1753,7 +1753,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000008",
@@ -1782,7 +1782,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000011",
@@ -1811,7 +1811,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000012",
@@ -1840,7 +1840,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -1860,7 +1860,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1924,
+                "reads": 1912,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -1875,7 +1875,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000002",
@@ -1904,7 +1904,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000004",
@@ -1933,7 +1933,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -1953,7 +1953,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1924,
+                "reads": 1912,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -1968,7 +1968,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -2266,7 +2266,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1924,
+                "reads": 1912,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -2281,7 +2281,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000002",
@@ -2310,7 +2310,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000003",
@@ -2339,7 +2339,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000004",
@@ -2368,7 +2368,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000006",
@@ -2397,7 +2397,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000007",
@@ -2411,7 +2411,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1924,
+                "reads": 1912,
                 "title": "Letters I Wrote on the Tram",
                 "rating": "all_ages",
                 "writer": {
@@ -2426,7 +2426,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000008",
@@ -2455,7 +2455,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000009",
@@ -2469,7 +2469,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1924,
+                "reads": 1912,
                 "title": "A Kitchen Trial",
                 "rating": "all_ages",
                 "writer": {
@@ -2484,7 +2484,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000011",
@@ -2513,7 +2513,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000012",
@@ -2542,7 +2542,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000013",
@@ -2571,7 +2571,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000014",
@@ -2600,7 +2600,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000016",
@@ -2629,7 +2629,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-17T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000017",
@@ -2658,7 +2658,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-16T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000018",
@@ -2687,7 +2687,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000019",
@@ -2716,7 +2716,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000021",
@@ -2745,7 +2745,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000022",
@@ -2774,7 +2774,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000023",
@@ -2803,7 +2803,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-14T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000024",
@@ -2832,7 +2832,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000026",
@@ -2861,7 +2861,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-13T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T17:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -2878,8 +2878,8 @@
         "liked": false,
         "like_count": 0
     },
-    "class_chapter_points {\"target_chapter_id\":\"26ff8c36-1efb-40f4-ae60-fb42b02370e2\"}": null,
-    "class_chapter_points {\"target_chapter_id\":\"c96d40ac-d9b4-470b-a266-11f58126cef1\"}": null,
+    "class_chapter_points {\"target_chapter_id\":\"044e7650-a74c-43eb-8fc6-54863aaf2971\"}": null,
+    "class_chapter_points {\"target_chapter_id\":\"85734bab-d5a7-4c11-9f50-4fa79e3db9b4\"}": null,
     "featured_stories_now {}": [
         {
             "id": "00000000-0000-4000-9100-000000000003",
@@ -2912,7 +2912,7 @@
         }
     ],
     "get_chapter {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
-        "id": "f2e34419-b069-486e-aaa2-9abba3558ec1",
+        "id": "e3b9387e-7816-469c-b617-b0011baa408f",
         "body": "The lamps went out at nine, as they did every Thursday, and the singing started.\n\nMara had counted forty voices on her first night. Tonight she counted **forty-one**. The last one was low and a little late, the way an echo is late, but no wall in the salt mine had ever known the words.\n\n> “Again,” said the foreman. “From the river.”\n\nSo they sang it again, from the river. Mara put down her pencil. *She had not written that verse.* Nobody had.\n\n***\n\nIn the morning there were footprints in the salt, small ones, going the wrong way.\n\n## Below the third gallery\n\nThe foreman kept a list of things that should not be there:\n\n- a window\n- the smell of apples\n- a child’s glove, still warm\n\nHe read it to the new men on their first day. He never said which of them he had seen for himself, and nobody had the courage to ask. The lift went down for eleven minutes. After the ninth minute people stopped talking.\n\n“You’ll hear it,” he said. “Everybody hears it. The trick is not to answer.”\n\nMara had answered on the very first night.",
         "code": "smp00101",
         "kind": "chapter",
@@ -2947,7 +2947,7 @@
         "kind_number": 1,
         "mature_gate": null,
         "next_chapter": null,
-        "published_at": "2026-11-13T06:55:43.260085+00:00",
+        "published_at": "2026-11-13T11:26:54.102494+00:00",
         "layout_fields": null,
         "needs_sign_in": false,
         "previous_code": null,
@@ -2961,7 +2961,7 @@
         "last_chapter_number": null
     },
     "get_chapter {\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": {
-        "id": "26ff8c36-1efb-40f4-ae60-fb42b02370e2",
+        "id": "044e7650-a74c-43eb-8fc6-54863aaf2971",
         "body": "The tram is late.\nThe rain is not.\n\nI hold a ticket\n    like a very small umbrella.\n\n*Next stop,* says the voice,\nand means it.",
         "code": "smp00701",
         "kind": "chapter",
@@ -2996,7 +2996,7 @@
         "kind_number": 1,
         "mature_gate": null,
         "next_chapter": null,
-        "published_at": "2026-11-07T06:55:43.260085+00:00",
+        "published_at": "2026-11-07T11:26:54.102494+00:00",
         "layout_fields": null,
         "needs_sign_in": false,
         "previous_code": null,
@@ -3010,7 +3010,7 @@
         "last_chapter_number": null
     },
     "get_chapter {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": {
-        "id": "c96d40ac-d9b4-470b-a266-11f58126cef1",
+        "id": "85734bab-d5a7-4c11-9f50-4fa79e3db9b4",
         "body": "# Scene one\n\n*(A kitchen. The clock says ten. Nobody has eaten.)*\n\n**ILINCA:** Who took the good spoon?\n\n**RADU:** *(hiding the spoon)* What spoon?\n\n**ILINCA:** The court will come to order.",
         "code": "smp00901",
         "kind": "chapter",
@@ -3045,7 +3045,7 @@
         "kind_number": 1,
         "mature_gate": null,
         "next_chapter": null,
-        "published_at": "2026-11-05T06:55:43.260085+00:00",
+        "published_at": "2026-11-05T11:26:54.102494+00:00",
         "layout_fields": null,
         "needs_sign_in": false,
         "previous_code": null,
@@ -3080,7 +3080,7 @@
         ],
         "stats": {
             "likes": 0,
-            "reads": 1924,
+            "reads": 1912,
             "comments": 0
         },
         "title": "The Salt Mine Choir",
@@ -3124,7 +3124,7 @@
                 "edited_at": null,
                 "word_count": 1337,
                 "kind_number": 1,
-                "published_at": "2026-11-13T06:55:43.260085+00:00",
+                "published_at": "2026-11-13T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -3137,7 +3137,7 @@
                 "edited_at": null,
                 "word_count": 1474,
                 "kind_number": 2,
-                "published_at": "2026-11-14T06:55:43.260085+00:00",
+                "published_at": "2026-11-14T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -3150,7 +3150,7 @@
                 "edited_at": null,
                 "word_count": 1611,
                 "kind_number": 3,
-                "published_at": "2026-11-15T06:55:43.260085+00:00",
+                "published_at": "2026-11-15T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -3163,7 +3163,7 @@
                 "edited_at": null,
                 "word_count": 1748,
                 "kind_number": 4,
-                "published_at": "2026-11-16T06:55:43.260085+00:00",
+                "published_at": "2026-11-16T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -3176,7 +3176,7 @@
                 "edited_at": null,
                 "word_count": 1885,
                 "kind_number": 5,
-                "published_at": "2026-11-17T06:55:43.260085+00:00",
+                "published_at": "2026-11-17T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -3189,7 +3189,7 @@
                 "edited_at": null,
                 "word_count": 2022,
                 "kind_number": 6,
-                "published_at": "2026-11-18T06:55:43.260085+00:00",
+                "published_at": "2026-11-18T11:26:54.102494+00:00",
                 "layout_summary": null
             }
         ],
@@ -3203,17 +3203,17 @@
         "comments_enabled": true,
         "unavailable_here": false,
         "completion_status": "ongoing",
-        "first_published_at": "2026-11-12T06:55:43.260085+00:00",
+        "first_published_at": "2026-11-12T11:26:54.102494+00:00",
         "historical_document": null,
         "last_chapter_number": null,
         "comments_paused_until": null,
-        "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+        "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
     },
     "get_writer_profile {\"wanted_handle\":\"adult_writer\"}": {
         "bio": "Scriu povești scurte despre orașe mici și oamenii care le țin minte.",
         "is_me": false,
         "counts": {
-            "reads": 43992,
+            "reads": 43956,
             "stories": 23,
             "chapters": 138
         },
@@ -3236,7 +3236,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000002",
@@ -3255,7 +3255,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000003",
@@ -3274,7 +3274,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000004",
@@ -3293,7 +3293,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000006",
@@ -3312,7 +3312,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000007",
@@ -3331,7 +3331,7 @@
                 "category_slug": "poetry",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000008",
@@ -3350,7 +3350,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000009",
@@ -3369,7 +3369,7 @@
                 "category_slug": "plays",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000011",
@@ -3388,7 +3388,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000012",
@@ -3407,7 +3407,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000013",
@@ -3426,7 +3426,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000014",
@@ -3445,7 +3445,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000016",
@@ -3464,7 +3464,7 @@
                 "category_slug": "poetry",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-17T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000017",
@@ -3483,7 +3483,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-16T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000018",
@@ -3502,7 +3502,7 @@
                 "category_slug": "plays",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000019",
@@ -3521,7 +3521,7 @@
                 "category_slug": "nonfiction_essays",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000021",
@@ -3540,7 +3540,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000022",
@@ -3559,7 +3559,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000023",
@@ -3578,7 +3578,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-14T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000024",
@@ -3597,7 +3597,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000026",
@@ -3616,7 +3616,7 @@
                 "category_slug": "nonfiction_essays",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-13T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000027",
@@ -3635,7 +3635,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-13T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000028",
@@ -3654,16 +3654,16 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-12T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-12T23:26:54.102494+00:00"
             }
         ],
         "headline": "",
         "pen_name": "Lia Scrie",
         "i_blocked": false,
-        "joined_at": "2026-12-23T06:42:57.931414+00:00",
+        "joined_at": "2026-12-23T11:26:41.833624+00:00",
         "is_limited": false,
         "is_teacher": false,
-        "can_message": false,
+        "can_message": true,
         "website_url": null,
         "display_name": "Lia Scrie",
         "library_open": false,
@@ -3697,7 +3697,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000010",
@@ -3716,7 +3716,7 @@
                 "category_slug": "nonfiction_essays",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000015",
@@ -3735,7 +3735,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-17T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000020",
@@ -3754,7 +3754,7 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000025",
@@ -3773,13 +3773,13 @@
                 "category_slug": "fiction",
                 "chapter_count": 6,
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-13T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T02:26:54.102494+00:00"
             }
         ],
         "headline": "",
         "pen_name": null,
         "i_blocked": false,
-        "joined_at": "2026-12-23T06:42:57.931414+00:00",
+        "joined_at": "2026-12-23T11:26:41.833624+00:00",
         "is_limited": false,
         "is_teacher": true,
         "can_message": null,
@@ -3789,80 +3789,6 @@
         "library_audience": "only_me",
         "is_founding_member": false
     },
-    "moods?slug,name_en,name_ro,position": [
-        {
-            "slug": "feel_good",
-            "name_en": "Feel-good",
-            "name_ro": "Bună dispoziție",
-            "position": 1
-        },
-        {
-            "slug": "sad",
-            "name_en": "Sad",
-            "name_ro": "Trist",
-            "position": 2
-        },
-        {
-            "slug": "scary",
-            "name_en": "Scary",
-            "name_ro": "Înfricoșător",
-            "position": 3
-        },
-        {
-            "slug": "raw",
-            "name_en": "Raw",
-            "name_ro": "Crud",
-            "position": 4
-        },
-        {
-            "slug": "twisty",
-            "name_en": "Twisty",
-            "name_ro": "Cu răsturnări de situație",
-            "position": 5
-        },
-        {
-            "slug": "dark",
-            "name_en": "Dark",
-            "name_ro": "Întunecat",
-            "position": 6
-        },
-        {
-            "slug": "hopeful",
-            "name_en": "Hopeful",
-            "name_ro": "Plin de speranță",
-            "position": 7
-        },
-        {
-            "slug": "cosy",
-            "name_en": "Cosy",
-            "name_ro": "Liniștitor",
-            "position": 8
-        },
-        {
-            "slug": "funny",
-            "name_en": "Funny",
-            "name_ro": "Amuzant",
-            "position": 9
-        },
-        {
-            "slug": "romantic",
-            "name_en": "Romantic",
-            "name_ro": "Romantic",
-            "position": 10
-        },
-        {
-            "slug": "tense",
-            "name_en": "Tense",
-            "name_ro": "Tensionat",
-            "position": 11
-        },
-        {
-            "slug": "nostalgic",
-            "name_en": "Nostalgic",
-            "name_ro": "Nostalgic",
-            "position": 12
-        }
-    ],
     "my_account_deletion {}": {
         "state": "open",
         "deletion_days": 14,
@@ -3870,15 +3796,25 @@
     },
     "my_blocked_accounts {}": [],
     "my_discover_cards {}": {
-        "draft": null,
-        "may_write": false,
+        "draft": {
+            "kind": "chapter",
+            "title": "The night porter",
+            "number": 7,
+            "saved_at": "2026-12-23T11:26:54.102494+00:00",
+            "story_slug": "sample-5",
+            "word_count": 88,
+            "kind_number": 7,
+            "story_title": "Under the Lift",
+            "chapter_code": "smp00507"
+        },
+        "may_write": true,
         "continue_reading": {
             "place": {
                 "kind": "chapter",
                 "total": 6,
                 "number": 3,
                 "percent": 40,
-                "saved_at": "2026-12-23T06:55:43.260085+00:00",
+                "saved_at": "2026-12-23T11:26:54.102494+00:00",
                 "next_code": "smp00104",
                 "next_kind": "chapter",
                 "device_kind": "phone",
@@ -3914,7 +3850,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
             },
             "new_chapter_kind": null,
             "new_chapter_number": null,
@@ -3929,7 +3865,7 @@
             {
                 "handle": "adult_writer",
                 "display_name": "Lia Scrie",
-                "last_published_at": "2026-12-22T21:55:43.260085+00:00"
+                "last_published_at": "2026-12-23T02:26:54.102494+00:00"
             }
         ]
     },
@@ -3975,7 +3911,7 @@
                     "total": 6,
                     "number": 3,
                     "percent": 40,
-                    "saved_at": "2026-12-23T06:55:43.260085+00:00",
+                    "saved_at": "2026-12-23T11:26:54.102494+00:00",
                     "next_code": "smp00104",
                     "next_kind": "chapter",
                     "device_kind": "phone",
@@ -4011,7 +3947,7 @@
                     "chapter_count": 6,
                     "language_code": "en",
                     "completion_status": "ongoing",
-                    "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+                    "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
                 }
             },
             {
@@ -4020,7 +3956,7 @@
                     "total": 6,
                     "number": 1,
                     "percent": 40,
-                    "saved_at": "2026-12-23T06:55:43.260085+00:00",
+                    "saved_at": "2026-12-23T11:26:54.102494+00:00",
                     "next_code": "smp00202",
                     "next_kind": "chapter",
                     "device_kind": "phone",
@@ -4056,7 +3992,7 @@
                     "chapter_count": 6,
                     "language_code": "en",
                     "completion_status": "ongoing",
-                    "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+                    "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
                 }
             },
             {
@@ -4065,7 +4001,7 @@
                     "total": 6,
                     "number": 2,
                     "percent": 40,
-                    "saved_at": "2026-12-23T06:55:43.260085+00:00",
+                    "saved_at": "2026-12-23T11:26:54.102494+00:00",
                     "next_code": "smp00403",
                     "next_kind": "chapter",
                     "device_kind": "phone",
@@ -4101,7 +4037,7 @@
                     "chapter_count": 6,
                     "language_code": "en",
                     "completion_status": "ongoing",
-                    "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+                    "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
                 }
             }
         ]
@@ -4198,7 +4134,7 @@
                     "chapter_count": 6,
                     "language_code": "en",
                     "completion_status": "ongoing",
-                    "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+                    "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
                 },
                 {
                     "id": "00000000-0000-4000-9100-000000000011",
@@ -4226,7 +4162,7 @@
                     "chapter_count": 6,
                     "language_code": "en",
                     "completion_status": "ongoing",
-                    "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+                    "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
                 },
                 {
                     "id": "00000000-0000-4000-9100-000000000012",
@@ -4254,7 +4190,7 @@
                     "chapter_count": 6,
                     "language_code": "en",
                     "completion_status": "ongoing",
-                    "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+                    "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
                 },
                 {
                     "id": "00000000-0000-4000-9100-000000000005",
@@ -4282,7 +4218,7 @@
                     "chapter_count": 6,
                     "language_code": "en",
                     "completion_status": "ongoing",
-                    "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+                    "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
                 }
             ],
             "is_own": true,
@@ -4327,7 +4263,7 @@
             "bio": "",
             "headline": "",
             "website_url": null,
-            "initials_colour": "sky"
+            "initials_colour": "gold"
         }
     ],
     "reading_list {\"list_id\":\"00000000-0000-4000-9200-000000000001\"}": {
@@ -4364,7 +4300,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000011",
@@ -4392,7 +4328,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000012",
@@ -4420,7 +4356,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000005",
@@ -4448,7 +4384,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
             }
         ],
         "is_own": true,
@@ -4548,7 +4484,7 @@
             "total": 6,
             "number": 3,
             "percent": 40,
-            "saved_at": "2026-12-23T06:55:43.260085+00:00",
+            "saved_at": "2026-12-23T11:26:54.102494+00:00",
             "next_code": "smp00104",
             "next_kind": "chapter",
             "device_kind": "phone",
@@ -4852,26 +4788,66 @@
         "food_writing": 48,
         "home_and_garden": 71
     },
-    "genres?slug,name_en,name_ro": [
+    "genres?slug,name_en,name_ro,names": [
         {
             "slug": "cookery",
             "name_en": "Cookery",
-            "name_ro": "Bucătărie"
+            "name_ro": "Bucătărie",
+            "names": {
+                "sv": "Matlagning",
+                "nb": "Matlaging",
+                "da": "Madlavning",
+                "de": "Kochen",
+                "fr": "Recettes",
+                "es": "Cocina",
+                "it": "Cucina",
+                "pt": "Culinária"
+            }
         },
         {
             "slug": "crafts_and_making",
             "name_en": "Crafts and making",
-            "name_ro": "Lucru manual"
+            "name_ro": "Lucru manual",
+            "names": {
+                "sv": "Hantverk och pyssel",
+                "nb": "Håndarbeid og hobby",
+                "da": "Håndarbejde og håndværk",
+                "de": "Basteln und Selbermachen",
+                "fr": "Loisirs créatifs",
+                "es": "Manualidades",
+                "it": "Artigianato e fai da te",
+                "pt": "Artesanato"
+            }
         },
         {
             "slug": "home_and_garden",
             "name_en": "Home and garden",
-            "name_ro": "Casă și grădină"
+            "name_ro": "Casă și grădină",
+            "names": {
+                "sv": "Hem och trädgård",
+                "nb": "Hus og hage",
+                "da": "Hus og have",
+                "de": "Haus und Garten",
+                "fr": "Maison et jardin",
+                "es": "Hogar y jardín",
+                "it": "Casa e giardino",
+                "pt": "Casa e jardim"
+            }
         },
         {
             "slug": "food_writing",
             "name_en": "Food and drink",
-            "name_ro": "Gastronomie"
+            "name_ro": "Gastronomie",
+            "names": {
+                "sv": "Mat och dryck",
+                "nb": "Mat og drikke",
+                "da": "Mad og drikke",
+                "de": "Essen und Trinken",
+                "fr": "Cuisine et boissons",
+                "es": "Comida y bebida",
+                "it": "Cibo e bevande",
+                "pt": "Comida e bebida"
+            }
         }
     ],
     "browse_stories {\"genre_slug\":\"cookery\",\"language\":\"en\",\"list_kind\":\"popular\",\"page_offset\":0,\"page_size\":24,\"sort_order\":\"popular\"}": {
@@ -6767,6 +6743,1677 @@
             },
             "show_from": "2026-12-02",
             "show_until": null
+        }
+    ],
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"rising\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
+        "total": 20,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1912,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000002",
+                "slug": "sample-2",
+                "blurb": "The night ferry has one rule: nobody asks where it goes.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ferry to Nowhere in Particular",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000005",
+                "slug": "sample-5",
+                "blurb": "Two neighbours, one broken lift and eleven floors of gossip.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Under the Lift",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000006",
+                "slug": "sample-6",
+                "blurb": "The night nurse counts nine beds. The day nurse counts eight.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ward Nine",
+                "rating": "16_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T05:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1912,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T20:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000008",
+                "slug": "sample-8",
+                "blurb": "Every apple is painted. Someone has started eating them.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Counterfeit Orchard",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1912,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000010",
+                "slug": "sample-10",
+                "blurb": "An essay about losing to a nine-year-old, forty-one times.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "On Being Bad at Chess",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T17:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000011",
+                "slug": "sample-11",
+                "blurb": "The power goes out at nine. The stories start at five past.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Block C, 1974",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000012",
+                "slug": "sample-12",
+                "blurb": "Snow covers the map faster than she can draw it.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Cartographer’s Unreasonably Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000021",
+                "slug": "sample-21",
+                "blurb": "They only sing when the town lies.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Clockwork Sparrows",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T14:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000022",
+                "slug": "sample-22",
+                "blurb": "A family saga, one lunch at a time.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Seven Sundays",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T05:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000023",
+                "slug": "sample-23",
+                "blurb": "She knows every line, also the ones nobody wrote.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Understudy",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-14T20:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000024",
+                "slug": "sample-24",
+                "blurb": "Science fiction about a very punctual cloud.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Rain Has a Schedule",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-14T11:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000025",
+                "slug": "sample-25",
+                "blurb": "Boats arrive at night and never cast a shadow.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Glass Harbour",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-14T02:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000026",
+                "slug": "sample-26",
+                "blurb": "A recipe, a street and everybody who ever sat down.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Soup for Strangers",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-13T17:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000027",
+                "slug": "sample-27",
+                "blurb": "It plays the news a day early.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Mam’s Radio",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-13T08:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000028",
+                "slug": "sample-28",
+                "blurb": "A love story with very poor lighting.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Moth Season",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-12T23:26:54.102494+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\",\"page_offset\":0,\"page_size\":5,\"sort_order\":\"popular\"}": {
+        "total": 20,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1912,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000002",
+                "slug": "sample-2",
+                "blurb": "The night ferry has one rule: nobody asks where it goes.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ferry to Nowhere in Particular",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000005",
+                "slug": "sample-5",
+                "blurb": "Two neighbours, one broken lift and eleven floors of gossip.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Under the Lift",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "teacher",
+                    "display_name": "teacher",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "chapter_followers_to_tell {\"chapter_code\":\"smp00507\"}": 148,
+    "chapter_followers_to_tell {\"chapter_code\":\"smp01007\"}": 148,
+    "chapters?code,position,kind,layout,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,chapters(position,kind,deleted_at))&code=smp00507": [
+        {
+            "code": "smp00507",
+            "position": 7,
+            "kind": "chapter",
+            "layout": "prose",
+            "status": "draft",
+            "draft_title": "The night porter",
+            "draft_body": "The lift stopped between six and seven, which was where Mrs. Pop kept her opinions.\n\n“Again,” said the voice from above. It was *not* a question.\n\n***\n\nBy ten the porter had found the key, the torch and **both** of the missing cats. He had not found the eleventh floor. The stairs went up from ten and arrived on twelve, and nobody in the building would say since when.\n\nHe wrote it in the book. Someone had already written it, in his own hand, on every page since March.",
+            "draft_version": 3,
+            "draft_saved_at": "2026-12-23T09:26:54.102494+00:00",
+            "deleted_at": null,
+            "stories": {
+                "slug": "sample-5",
+                "title": "Under the Lift",
+                "chapters": [
+                    {
+                        "kind": "chapter",
+                        "position": 1,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 2,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 3,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 4,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 5,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 6,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 7,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        }
+    ],
+    "chapters?code,position,kind,layout,status,draft_title,draft_body,draft_version,draft_saved_at,deleted_at,stories!inner(slug,title,chapters(position,kind,deleted_at))&code=smp01007": [
+        {
+            "code": "smp01007",
+            "position": 7,
+            "kind": "chapter",
+            "layout": "prose",
+            "status": "draft",
+            "draft_title": "Openings I have lost with",
+            "draft_body": "My opponent is nine. She has a system.\n\n- the Italian, twice before breakfast\n- the London, with a biscuit\n- one that she calls the Goose\n\nI asked her where the Goose came from. *“From losing,”* she said. “You should have several by now.”",
+            "draft_version": 3,
+            "draft_saved_at": "2026-12-20T11:26:54.102494+00:00",
+            "deleted_at": null,
+            "stories": {
+                "slug": "sample-10",
+                "title": "On Being Bad at Chess",
+                "chapters": [
+                    {
+                        "kind": "chapter",
+                        "position": 1,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 2,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 3,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 4,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 5,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 6,
+                        "deleted_at": null
+                    },
+                    {
+                        "kind": "chapter",
+                        "position": 7,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        }
+    ],
+    "chapters?status,layout,scheduled_for,last_published_at,unpublished_at,deleted_at,stories!inner(visibility)&code=smp00507": [
+        {
+            "status": "draft",
+            "layout": "prose",
+            "scheduled_for": null,
+            "last_published_at": null,
+            "unpublished_at": null,
+            "deleted_at": null,
+            "stories": {
+                "visibility": "public"
+            }
+        }
+    ],
+    "chapters?status,layout,scheduled_for,last_published_at,unpublished_at,deleted_at,stories!inner(visibility)&code=smp01007": [
+        {
+            "status": "draft",
+            "layout": "prose",
+            "scheduled_for": null,
+            "last_published_at": null,
+            "unpublished_at": null,
+            "deleted_at": null,
+            "stories": {
+                "visibility": "public"
+            }
+        }
+    ],
+    "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
+        "outcome": "not_found"
+    },
+    "moods?slug,name_en,name_ro,position,names": [
+        {
+            "slug": "feel_good",
+            "name_en": "Feel-good",
+            "name_ro": "Bună dispoziție",
+            "position": 1
+        },
+        {
+            "slug": "sad",
+            "name_en": "Sad",
+            "name_ro": "Trist",
+            "position": 2
+        },
+        {
+            "slug": "scary",
+            "name_en": "Scary",
+            "name_ro": "Înfricoșător",
+            "position": 3
+        },
+        {
+            "slug": "raw",
+            "name_en": "Raw",
+            "name_ro": "Crud",
+            "position": 4
+        },
+        {
+            "slug": "twisty",
+            "name_en": "Twisty",
+            "name_ro": "Cu răsturnări de situație",
+            "position": 5
+        },
+        {
+            "slug": "dark",
+            "name_en": "Dark",
+            "name_ro": "Întunecat",
+            "position": 6
+        },
+        {
+            "slug": "hopeful",
+            "name_en": "Hopeful",
+            "name_ro": "Plin de speranță",
+            "position": 7
+        },
+        {
+            "slug": "cosy",
+            "name_en": "Cosy",
+            "name_ro": "Liniștitor",
+            "position": 8
+        },
+        {
+            "slug": "funny",
+            "name_en": "Funny",
+            "name_ro": "Amuzant",
+            "position": 9
+        },
+        {
+            "slug": "romantic",
+            "name_en": "Romantic",
+            "name_ro": "Romantic",
+            "position": 10
+        },
+        {
+            "slug": "tense",
+            "name_en": "Tense",
+            "name_ro": "Tensionat",
+            "position": 11
+        },
+        {
+            "slug": "nostalgic",
+            "name_en": "Nostalgic",
+            "name_ro": "Nostalgic",
+            "position": 12
+        }
+    ],
+    "my_age_check {}": {
+        "proof": {
+            "route": null,
+            "sent_at": null,
+            "can_send": false,
+            "guardian": null,
+            "delete_by": null,
+            "ticket_id": null,
+            "deleted_at": null
+        },
+        "method": "facial_estimation",
+        "result": "18_or_over",
+        "outcome": "ok",
+        "can_start": false,
+        "threshold": 18,
+        "checked_at": "2026-12-23T11:26:41.833624+00:00",
+        "is_checking": false,
+        "needs_check": false,
+        "manual_check": null,
+        "can_ask_manual": false,
+        "face_minimum_age": 13
+    },
+    "my_app_access {}": "member",
+    "my_chapter_last_state {\"chapter_code\":\"smp00507\"}": {
+        "number": 7,
+        "is_last": false,
+        "can_mark": true,
+        "marked_number": null,
+        "original_is_last": false
+    },
+    "my_chapter_last_state {\"chapter_code\":\"smp01007\"}": {
+        "number": 7,
+        "is_last": false,
+        "can_mark": true,
+        "marked_number": null,
+        "original_is_last": false
+    },
+    "my_finish_account {}": {
+        "email": "teacher@personas.test",
+        "needs_email": false,
+        "email_sent_at": null,
+        "needs_birth_date": false
+    },
+    "my_parental_consent {}": {
+        "status": null,
+        "outcome": "ok",
+        "sent_at": null,
+        "can_send": false,
+        "deadline": "2027-01-06T11:26:41.833624+00:00",
+        "language": null,
+        "decided_at": null,
+        "grace_until": null,
+        "parent_email": null,
+        "needs_consent": false
+    },
+    "my_sanctions {}": [],
+    "my_waitlist {}": {
+        "on_list": false
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"da\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"de\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"es\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"fr\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"it\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"nb\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"pt\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profile_activity {\"wanted_handle\":\"adult_writer\",\"wanted_language\":\"sv\"}": {
+        "spaces": [
+            {
+                "name": "Fantasy writers’ circle",
+                "slug": "fantasy-writers-circle"
+            }
+        ],
+        "following": 0,
+        "post_count": 0,
+        "recent_posts": [],
+        "public_bookshelves": 0
+    },
+    "profiles?handle": [
+        {
+            "handle": "teacher"
+        }
+    ],
+    "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at)": [
+        {
+            "slug": "sample-5",
+            "title": "Under the Lift",
+            "completion_status": "ongoing",
+            "created_at": "2026-10-24T11:26:54.102494+00:00",
+            "deleted_at": null,
+            "edition_of_story_id": null,
+            "categories": {
+                "slug": "fiction"
+            },
+            "chapters": [
+                {
+                    "code": "smp00501",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 1,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-13T11:26:54.102494+00:00",
+                    "published_at": "2026-11-13T11:26:54.102494+00:00",
+                    "word_count": 1337,
+                    "draft_title": "The first Thursday",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "The first Thursday"
+                },
+                {
+                    "code": "smp00502",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 2,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-18T11:26:54.102494+00:00",
+                    "published_at": "2026-11-18T11:26:54.102494+00:00",
+                    "word_count": 1474,
+                    "draft_title": "What the walls said",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "What the walls said"
+                },
+                {
+                    "code": "smp00503",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 3,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-23T11:26:54.102494+00:00",
+                    "published_at": "2026-11-23T11:26:54.102494+00:00",
+                    "word_count": 1611,
+                    "draft_title": "",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": ""
+                },
+                {
+                    "code": "smp00504",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 4,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-28T11:26:54.102494+00:00",
+                    "published_at": "2026-11-28T11:26:54.102494+00:00",
+                    "word_count": 1748,
+                    "draft_title": "Forty lamps",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Forty lamps"
+                },
+                {
+                    "code": "smp00505",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 5,
+                    "deleted_at": null,
+                    "updated_at": "2026-12-03T11:26:54.102494+00:00",
+                    "published_at": "2026-12-03T11:26:54.102494+00:00",
+                    "word_count": 1885,
+                    "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+                },
+                {
+                    "code": "smp00506",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 6,
+                    "deleted_at": null,
+                    "updated_at": "2026-12-08T11:26:54.102494+00:00",
+                    "published_at": "2026-12-08T11:26:54.102494+00:00",
+                    "word_count": 2022,
+                    "draft_title": "Echo",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Echo"
+                },
+                {
+                    "code": "smp00507",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "draft",
+                    "position": 7,
+                    "deleted_at": null,
+                    "updated_at": "2026-12-23T11:26:54.102494+00:00",
+                    "published_at": null,
+                    "word_count": 88,
+                    "draft_title": "The night porter",
+                    "draft_saved_at": "2026-12-23T09:26:54.102494+00:00",
+                    "unpublished_at": null,
+                    "published_title": null
+                }
+            ]
+        },
+        {
+            "slug": "sample-10",
+            "title": "On Being Bad at Chess",
+            "completion_status": "completed",
+            "created_at": "2026-10-24T11:26:54.102494+00:00",
+            "deleted_at": null,
+            "edition_of_story_id": null,
+            "categories": {
+                "slug": "nonfiction_essays"
+            },
+            "chapters": [
+                {
+                    "code": "smp01001",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 1,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-08T11:26:54.102494+00:00",
+                    "published_at": "2026-11-08T11:26:54.102494+00:00",
+                    "word_count": 1337,
+                    "draft_title": "The first Thursday",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "The first Thursday"
+                },
+                {
+                    "code": "smp01002",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 2,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-13T11:26:54.102494+00:00",
+                    "published_at": "2026-11-13T11:26:54.102494+00:00",
+                    "word_count": 1474,
+                    "draft_title": "What the walls said",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "What the walls said"
+                },
+                {
+                    "code": "smp01003",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 3,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-18T11:26:54.102494+00:00",
+                    "published_at": "2026-11-18T11:26:54.102494+00:00",
+                    "word_count": 1611,
+                    "draft_title": "",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": ""
+                },
+                {
+                    "code": "smp01004",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 4,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-23T11:26:54.102494+00:00",
+                    "published_at": "2026-11-23T11:26:54.102494+00:00",
+                    "word_count": 1748,
+                    "draft_title": "Forty lamps",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Forty lamps"
+                },
+                {
+                    "code": "smp01005",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 5,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-28T11:26:54.102494+00:00",
+                    "published_at": "2026-11-28T11:26:54.102494+00:00",
+                    "word_count": 1885,
+                    "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+                },
+                {
+                    "code": "smp01006",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 6,
+                    "deleted_at": null,
+                    "updated_at": "2026-12-03T11:26:54.102494+00:00",
+                    "published_at": "2026-12-03T11:26:54.102494+00:00",
+                    "word_count": 2022,
+                    "draft_title": "Echo",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Echo"
+                },
+                {
+                    "code": "smp01007",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "draft",
+                    "position": 7,
+                    "deleted_at": null,
+                    "updated_at": "2026-12-23T11:26:54.102494+00:00",
+                    "published_at": null,
+                    "word_count": 42,
+                    "draft_title": "Openings I have lost with",
+                    "draft_saved_at": "2026-12-20T11:26:54.102494+00:00",
+                    "unpublished_at": null,
+                    "published_title": null
+                }
+            ]
+        },
+        {
+            "slug": "sample-15",
+            "title": "Vecina de la șapte",
+            "completion_status": "completed",
+            "created_at": "2026-10-24T11:26:54.102494+00:00",
+            "deleted_at": null,
+            "edition_of_story_id": null,
+            "categories": {
+                "slug": "fiction"
+            },
+            "chapters": [
+                {
+                    "code": "smp01501",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 1,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-03T11:26:54.102494+00:00",
+                    "published_at": "2026-11-03T11:26:54.102494+00:00",
+                    "word_count": 1337,
+                    "draft_title": "The first Thursday",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "The first Thursday"
+                },
+                {
+                    "code": "smp01502",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 2,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-08T11:26:54.102494+00:00",
+                    "published_at": "2026-11-08T11:26:54.102494+00:00",
+                    "word_count": 1474,
+                    "draft_title": "What the walls said",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "What the walls said"
+                },
+                {
+                    "code": "smp01503",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 3,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-13T11:26:54.102494+00:00",
+                    "published_at": "2026-11-13T11:26:54.102494+00:00",
+                    "word_count": 1611,
+                    "draft_title": "",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": ""
+                },
+                {
+                    "code": "smp01504",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 4,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-18T11:26:54.102494+00:00",
+                    "published_at": "2026-11-18T11:26:54.102494+00:00",
+                    "word_count": 1748,
+                    "draft_title": "Forty lamps",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Forty lamps"
+                },
+                {
+                    "code": "smp01505",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 5,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-23T11:26:54.102494+00:00",
+                    "published_at": "2026-11-23T11:26:54.102494+00:00",
+                    "word_count": 1885,
+                    "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+                },
+                {
+                    "code": "smp01506",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 6,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-28T11:26:54.102494+00:00",
+                    "published_at": "2026-11-28T11:26:54.102494+00:00",
+                    "word_count": 2022,
+                    "draft_title": "Echo",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Echo"
+                }
+            ]
+        },
+        {
+            "slug": "sample-20",
+            "title": "Iarna nesfârșită a cartografei",
+            "completion_status": "ongoing",
+            "created_at": "2026-10-24T11:26:54.102494+00:00",
+            "deleted_at": null,
+            "edition_of_story_id": null,
+            "categories": {
+                "slug": "fiction"
+            },
+            "chapters": [
+                {
+                    "code": "smp02001",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 1,
+                    "deleted_at": null,
+                    "updated_at": "2026-10-29T11:26:54.102494+00:00",
+                    "published_at": "2026-10-29T11:26:54.102494+00:00",
+                    "word_count": 1337,
+                    "draft_title": "The first Thursday",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "The first Thursday"
+                },
+                {
+                    "code": "smp02002",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 2,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-03T11:26:54.102494+00:00",
+                    "published_at": "2026-11-03T11:26:54.102494+00:00",
+                    "word_count": 1474,
+                    "draft_title": "What the walls said",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "What the walls said"
+                },
+                {
+                    "code": "smp02003",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 3,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-08T11:26:54.102494+00:00",
+                    "published_at": "2026-11-08T11:26:54.102494+00:00",
+                    "word_count": 1611,
+                    "draft_title": "",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": ""
+                },
+                {
+                    "code": "smp02004",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 4,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-13T11:26:54.102494+00:00",
+                    "published_at": "2026-11-13T11:26:54.102494+00:00",
+                    "word_count": 1748,
+                    "draft_title": "Forty lamps",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Forty lamps"
+                },
+                {
+                    "code": "smp02005",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 5,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-18T11:26:54.102494+00:00",
+                    "published_at": "2026-11-18T11:26:54.102494+00:00",
+                    "word_count": 1885,
+                    "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+                },
+                {
+                    "code": "smp02006",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 6,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-23T11:26:54.102494+00:00",
+                    "published_at": "2026-11-23T11:26:54.102494+00:00",
+                    "word_count": 2022,
+                    "draft_title": "Echo",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Echo"
+                }
+            ]
+        },
+        {
+            "slug": "sample-25",
+            "title": "The Glass Harbour",
+            "completion_status": "ongoing",
+            "created_at": "2026-10-24T11:26:54.102494+00:00",
+            "deleted_at": null,
+            "edition_of_story_id": null,
+            "categories": {
+                "slug": "fiction"
+            },
+            "chapters": [
+                {
+                    "code": "smp02501",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 1,
+                    "deleted_at": null,
+                    "updated_at": "2026-10-24T11:26:54.102494+00:00",
+                    "published_at": "2026-10-24T11:26:54.102494+00:00",
+                    "word_count": 1337,
+                    "draft_title": "The first Thursday",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "The first Thursday"
+                },
+                {
+                    "code": "smp02502",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 2,
+                    "deleted_at": null,
+                    "updated_at": "2026-10-29T11:26:54.102494+00:00",
+                    "published_at": "2026-10-29T11:26:54.102494+00:00",
+                    "word_count": 1474,
+                    "draft_title": "What the walls said",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "What the walls said"
+                },
+                {
+                    "code": "smp02503",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 3,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-03T11:26:54.102494+00:00",
+                    "published_at": "2026-11-03T11:26:54.102494+00:00",
+                    "word_count": 1611,
+                    "draft_title": "",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": ""
+                },
+                {
+                    "code": "smp02504",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 4,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-08T11:26:54.102494+00:00",
+                    "published_at": "2026-11-08T11:26:54.102494+00:00",
+                    "word_count": 1748,
+                    "draft_title": "Forty lamps",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Forty lamps"
+                },
+                {
+                    "code": "smp02505",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 5,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-13T11:26:54.102494+00:00",
+                    "published_at": "2026-11-13T11:26:54.102494+00:00",
+                    "word_count": 1885,
+                    "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+                },
+                {
+                    "code": "smp02506",
+                    "kind": "chapter",
+                    "layout": "prose",
+                    "status": "published",
+                    "position": 6,
+                    "deleted_at": null,
+                    "updated_at": "2026-11-18T11:26:54.102494+00:00",
+                    "published_at": "2026-11-18T11:26:54.102494+00:00",
+                    "word_count": 2022,
+                    "draft_title": "Echo",
+                    "draft_saved_at": null,
+                    "unpublished_at": null,
+                    "published_title": "Echo"
+                }
+            ]
+        },
+        {
+            "slug": "sample-99",
+            "title": "Postcards from the Depot",
+            "completion_status": "ongoing",
+            "created_at": "2026-12-22T11:26:54.102494+00:00",
+            "deleted_at": null,
+            "edition_of_story_id": null,
+            "categories": {
+                "slug": "fiction"
+            },
+            "chapters": []
         }
     ]
 }

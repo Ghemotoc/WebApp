@@ -17,7 +17,6 @@ import tech.ghemotoc.data.call
 /** How many stories one page holds; the next page comes as the reader scrolls. */
 const val STORIES_A_PAGE = 24
 
-private const val ROMANIAN = "ro"
 private const val ENGLISH = "en"
 
 /** The lists the app shows. @property key the database's name for it (browse_stories()'s list_kind). */
@@ -135,7 +134,7 @@ data class StoryListRequest(
 /** Whether this rating is shown as Everyone (S1-E3-15; isForEveryone() on the website). */
 private val StoryRating?.isForEveryone: Boolean get() = this == StoryRating.ALL_AGES || this == StoryRating.V13_PLUS
 
-/** Reads the lists. @param interfaceLanguage "ro" or "en", for a reader who picked no languages. */
+/** Reads the lists. @param interfaceLanguage the app's language, for a reader who picked no languages. */
 class StoryListRepository(private val calls: DatabaseCalls, private val interfaceLanguage: String) {
     private val readingLanguages = ReadingLanguagesRepository(calls)
 
@@ -190,11 +189,11 @@ class StoryListRepository(private val calls: DatabaseCalls, private val interfac
 }
 
 /**
- * The languages for a member who picked none: a Romanian interface adds English, as on the
+ * The languages for a member who picked none: every other language adds English, as on the
  * website (src/features/language/api/readingLanguages.ts).
  */
 fun defaultLanguages(interfaceLanguage: String): String =
-    if (interfaceLanguage == ROMANIAN) "$ROMANIAN,$ENGLISH" else interfaceLanguage
+    if (interfaceLanguage == ENGLISH) ENGLISH else "$interfaceLanguage,$ENGLISH"
 
 /** A shelf holds at most 20 stories (DoD). */
 const val SHELF_SIZE = 20

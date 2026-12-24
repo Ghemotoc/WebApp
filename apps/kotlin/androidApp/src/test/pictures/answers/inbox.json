@@ -1303,5 +1303,39 @@
         "shelf": "reading",
         "thanks_sent": false
     },
-    "unread_message_count {}": 0
+    "unread_message_count {}": 0,
+    "my_age_check {}": {
+        "proof": {
+            "route": null,
+            "sent_at": null,
+            "can_send": false,
+            "guardian": null,
+            "delete_by": null,
+            "ticket_id": null,
+            "deleted_at": null
+        },
+        "method": "facial_estimation",
+        "result": "18_or_over",
+        "outcome": "ok",
+        "can_start": false,
+        "threshold": 18,
+        "checked_at": "2026-12-23T11:26:41.833624+00:00",
+        "is_checking": false,
+        "needs_check": false,
+        "manual_check": null,
+        "can_ask_manual": false,
+        "face_minimum_age": 13
+    },
+    "my_parental_consent {}": {
+        "status": null,
+        "outcome": "ok",
+        "sent_at": null,
+        "can_send": false,
+        "deadline": "2027-01-06T11:26:41.833624+00:00",
+        "language": null,
+        "decided_at": null,
+        "grace_until": null,
+        "parent_email": null,
+        "needs_consent": false
+    }
 }

@@ -16,13 +16,14 @@ data class Genre(
     val slug: String,
     @SerialName("name_en") private val nameEn: String,
     @SerialName("name_ro") private val nameRo: String,
+    private val names: Map<String, String> = emptyMap(),
 ) {
     /** Its name in [language]; English for a language it has no name in yet, as on the website. */
-    fun nameIn(language: String): String = if (language == ROMANIAN) nameRo else nameEn
+    fun nameIn(language: String): String = if (language == ROMANIAN) nameRo else names[language] ?: nameEn
 }
 
 /** Reads the genres. */
 class GenresRepository(private val tables: TableReads) {
     /** Every genre, in no order. */
-    suspend fun all(): DataResult<List<Genre>> = tables.rows("genres", "slug,name_en,name_ro", Genre.serializer())
+    suspend fun all(): DataResult<List<Genre>> = tables.rows("genres", "slug,name_en,name_ro,names", Genre.serializer())
 }

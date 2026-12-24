@@ -13,7 +13,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import tech.ghemotoc.ui.navigation.AppRoute
-import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.stories.StoryListKind
 
@@ -24,6 +23,9 @@ private const val LARGEST_TEXT = 2f
 
 /** The button that goes to a saved place. */
 private const val GO_THERE = "Go back there"
+/** A member without a story, and one whose parent hasn't agreed yet. */
+private const val NEW_WRITER = "blocker"
+private const val WAITING_MEMBER = "kid_14_waiting"
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -34,15 +36,24 @@ class ScreenPicturesTest {
      * Robolectric replaces the clock between tests, so a second test would only ever draw Home.
      */
     @Test
-    fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
+    fun `every screen opens for a visitor and a member, on each size, at night and in other languages`() {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
+        stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots() + cookingShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots() + guideShots())
-        photograph("inbox", inboxShots())
-        photograph("forums", forumShots())
-        photograph("classes", classShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots())
+        photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
+        photograph("forums", forumShots() + inLongLanguages(forumShots()))
+        photograph("classes", classShots() + inLongLanguages(classShots()))
+        photograph("settings-pages", settingsShots())
+        photograph("atlas-pages", atlasShots())
+        photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
+        photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
+        walkThroughTheEditor()
+        compareOnOtherScreens()
+        walkThroughPublishing()
+        publishOnOtherScreens()
     }
 
     /** What a person without an account can open. */
@@ -50,6 +61,8 @@ class ScreenPicturesTest {
         Shot("visitor-home"),
         Shot("visitor-home-large", textSize = LARGEST_TEXT),
         Shot("visitor-home-ro", language = "ro"),
+        Shot("visitor-home-sv", language = "sv"),
+        Shot("visitor-join-nb-large", route = AppRoute.Join, language = "nb", textSize = LARGEST_TEXT),
         Shot("visitor-home-night", device = Device.PhoneNight),
         Shot("visitor-library", TopLevelDestination.Library),
         Shot("visitor-write", TopLevelDestination.Write),
@@ -58,7 +71,16 @@ class ScreenPicturesTest {
         Shot("visitor-log-in", route = AppRoute.LogIn),
         Shot("visitor-log-in-night", route = AppRoute.LogIn, device = Device.PhoneNight),
         Shot("visitor-log-in-ro-large", route = AppRoute.LogIn, language = "ro", textSize = LARGEST_TEXT),
-        Shot("visitor-join", route = AppRoute.Join),
+        Shot("visitor-log-in-code", route = AppRoute.LogIn, taps = listOf("Email me a code")),
+        Shot("visitor-log-in-reset", route = AppRoute.LogIn, taps = listOf("Forgot the password?")),
+        join,
+        join.copy(name = "visitor-join-night", device = Device.PhoneNight),
+        join.copy(name = "visitor-join-ro-large", language = "ro", textSize = LARGEST_TEXT),
+        joinForm,
+        joinForm.copy(name = "visitor-join-form-small", device = Device.SmallPhone),
+        joinForm.copy(name = "visitor-join-form-tablet", device = Device.Tablet),
+        joinForm.copy(name = "visitor-join-form-large", textSize = LARGEST_TEXT),
+        joinForm.copy(name = "visitor-join-form-problems", taps = joinForm.taps + "Join free"),
         Shot("visitor-story", route = AppRoute.Story("sample-1")),
         Shot("visitor-reader", route = AppRoute.Chapter("sample-1", "smp00101")),
     )
@@ -165,11 +187,46 @@ class ScreenPicturesTest {
             )
         }
 
+    /**
+     * The main screens in the languages of S1-E18-15. German and the Nordic
+     * languages have long words in one piece, French and Portuguese long phrases, so they are also
+     * drawn on the smallest phone and with the largest text.
+     */
+    private fun mainScreensInNewLanguages(): List<Shot> =
+        memberShots().filter { it.name in MAIN_SCREENS }.flatMap { shot ->
+            listOf(
+                shot.copy(name = "${shot.name}-sv-large", language = "sv", textSize = LARGEST_TEXT),
+                shot.copy(name = "${shot.name}-nb-small", language = "nb", device = Device.SmallPhone),
+                shot.copy(name = "${shot.name}-da", language = "da"),
+                shot.copy(name = "${shot.name}-de-large", language = "de", textSize = LARGEST_TEXT),
+                shot.copy(name = "${shot.name}-fr-small", language = "fr", device = Device.SmallPhone),
+                shot.copy(name = "${shot.name}-es", language = "es"),
+                shot.copy(name = "${shot.name}-it", language = "it"),
+                shot.copy(name = "${shot.name}-pt-small", language = "pt", device = Device.SmallPhone),
+            )
+        }
+
+    /** Messages, forums and classes with long German words in the largest text, and long French ones on the smallest phone. */
+    private fun inLongLanguages(shots: List<Shot>): List<Shot> =
+        shots.filter { it.name in TALKING_SCREENS }.flatMap { shot ->
+            listOf(
+                shot.copy(name = "${shot.name}-de-large", language = "de", textSize = LARGEST_TEXT),
+                shot.copy(name = "${shot.name}-fr-small", language = "fr", device = Device.SmallPhone),
+            )
+        }
+
     /** Every screen a member can open. */
     private fun memberShots(): List<Shot> = listOf(
         Shot("home"),
         Shot("library", TopLevelDestination.Library),
         Shot("write", TopLevelDestination.Write),
+        Shot("write-chapters", TopLevelDestination.Write, AppRoute.StoryChapters("sample-5")),
+        chapterMenu,
+        chapterMenu.copy(name = "write-chapter-menu-draft", taps = listOf(MENU_OF_DRAFT)),
+        chapterMenu.copy(name = "write-chapter-delete", taps = listOf(MENU_OF_DRAFT, "Delete chapter")),
+        chapterMenu.copy(name = "write-chapter-move", taps = chapterMenu.taps + "Move later"),
+        Shot("editor", TopLevelDestination.Write, AppRoute.ChapterEditor("smp00507")),
+        Shot("editor-list", TopLevelDestination.Write, AppRoute.ChapterEditor("smp01007")),
         Shot("profile", TopLevelDestination.Profile),
         Shot("story", route = AppRoute.Story("sample-1")),
         Shot("story-contents", route = AppRoute.StoryContents("sample-1")),
@@ -206,9 +263,7 @@ class ScreenPicturesTest {
         Shot("library-reading", TopLevelDestination.Library, AppRoute.LibraryList("reading")),
         Shot("following", TopLevelDestination.Library, AppRoute.Following),
         Shot("settings", TopLevelDestination.Profile, AppRoute.Settings),
-    ) + SettingsPage.entries.map { page ->
-        Shot("settings-${page.pageName}", TopLevelDestination.Profile, AppRoute.SettingsPart(page))
-    }
+    )
 
     /** The windows that come from the bottom, opened as a member opens them. */
     private fun windowShots(): List<Shot> {
@@ -218,7 +273,8 @@ class ScreenPicturesTest {
         return listOf(
             writer,
             writer.copy(name = "window-report-night", device = Device.PhoneNight),
-            writer.copy(name = "window-report-details", taps = writer.taps + "Other"),
+            writer.copy(name = "window-report-no-reason", taps = writer.taps + "Send report"),
+            writer.copy(name = "window-report-copied", taps = writer.taps + listOf("Copied from a published work", "Continue")),
             writer.copy(name = "window-report-large", taps = writer.taps + "Other", textSize = LARGEST_TEXT),
             writer.copy(name = "window-block", taps = listOf("More options", "Block @adult_writer")),
             text,
@@ -330,15 +386,26 @@ class ScreenPicturesTest {
         shot.copy(name = "${shot.name}-large", textSize = LARGEST_TEXT),
     )
 
-    /** Takes [shots] as [person], and fails when a screen asked for something not recorded. */
-    private fun photograph(person: String?, shots: List<Shot>) {
+    /**
+     * Takes [shots] as [person], and fails when a screen asked for something not recorded.
+     * @param instead answers that win over the person's file; see StepsBeforeWriting.kt.
+     */
+    private fun photograph(person: String?, shots: List<Shot>, instead: Map<String, String> = emptyMap()) {
         val publicKey = System.getenv("RECORD_WITH_LOCAL_KEY")
         val live = publicKey?.let { LocalDatabase.open(it, person, System.getenv("RECORD_WITH_PASSWORD")) }
-        val database = SampleDatabase(person ?: "visitor", live)
+        val database = SampleDatabase(person ?: "visitor", live, instead)
         shots.forEach { takePicture(it, database, isSignedIn = person != null) }
-        database.save()
+        if (instead.isEmpty()) database.save()
         assertEquals(emptySet(), database.missing, "Questions without a recorded answer")
     }
+
+    /** The ways to join, and the questions behind "Continue with email". */
+    private val join = Shot("visitor-join", route = AppRoute.Join)
+    private val joinForm = Shot("visitor-join-form", route = AppRoute.Join, taps = listOf("Continue with email"))
+
+    /** The menu of a chapter that readers have. */
+    private val chapterMenu =
+        Shot("write-chapter-menu", TopLevelDestination.Write, AppRoute.StoryChapters("sample-5"), taps = listOf(MENU_OF_PUBLISHED))
 
     private companion object {
         /** The buttons that open what a picture shows, on a phone in Romanian. */
@@ -349,9 +416,14 @@ class ScreenPicturesTest {
         const val LOCKED_THREAD = 13L
         const val SPACE_THREAD = 14L
 
+        const val MENU_OF_PUBLISHED = "Options for 2. What the walls said"
+        const val MENU_OF_DRAFT = "Options for 7. The night porter"
+
         /** The first words of the blurb that opens Details. */
         const val DETAILS_OF_LONG = "A choir sings 300 meters under Slănic…"
 
-        val MAIN_SCREENS = setOf("home", "library", "write", "profile", "story", "reader", "writer", "search", "settings", "shelf")
+        val TALKING_SCREENS = setOf("inbox", "chat", "together", "forum", "thread", "spaces", "space", "class-code", "class-pupil", "certificates")
+
+        val MAIN_SCREENS = setOf("home", "library", "write", "editor", "profile", "story", "reader", "writer", "search", "settings", "shelf")
     }
 }

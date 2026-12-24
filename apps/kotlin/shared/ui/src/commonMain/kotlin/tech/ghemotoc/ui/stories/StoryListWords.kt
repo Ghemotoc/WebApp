@@ -31,6 +31,8 @@ import tech.ghemotoc.ui.resources.discovery__seeAll__ongoing
 import tech.ghemotoc.ui.resources.discovery__sort__newest
 import tech.ghemotoc.ui.resources.discovery__sort__relevance
 import tech.ghemotoc.ui.resources.discovery__sort__title_az
+import tech.ghemotoc.ui.resources.library__shelves__mine__completed
+import tech.ghemotoc.ui.resources.library__shelves__mine__ongoing
 import tech.ghemotoc.ui.resources.people__overview__stories
 import tech.ghemotoc.ui.resources.reading__storyPage__poemCountFact
 import tech.ghemotoc.ui.resources.search__filters__lengths__long
@@ -56,7 +58,7 @@ internal fun sortName(sort: StorySort): StringResource = when (sort) {
 internal fun sortsFor(kind: StoryListKind): List<StorySort> =
     if (kind == StoryListKind.Search) StorySort.entries else StorySort.entries - StorySort.BestMatch
 
-/** "Ongoing" or "Completed". */
+/** "Ongoing" or "Completed" for a list or a filter, so about several stories: "Terminées" in French. */
 internal fun completionName(completion: CompletionStatus): StringResource = when (completion) {
     CompletionStatus.ONGOING -> Res.string.discovery__seeAll__ongoing
     CompletionStatus.COMPLETED -> Res.string.discovery__seeAll__completed
@@ -87,8 +89,9 @@ internal fun ratingName(rating: String?): StringResource? = when (rating) {
 
 /** "Ongoing" or "Completed" as the database sent it, or null for a word this version doesn't know. */
 internal fun completionName(completion: String?): StringResource? = when (completion) {
-    "ongoing" -> completionName(CompletionStatus.ONGOING)
-    "completed" -> completionName(CompletionStatus.COMPLETED)
+    "ongoing" -> Res.string.library__shelves__mine__ongoing
+    // Not the filter's word: this one is about one story, "Terminée" in French.
+    "completed" -> Res.string.library__shelves__mine__completed
     else -> null
 }
 

@@ -20,7 +20,7 @@ import tech.ghemotoc.data.PrivacySwitch
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.settings.SettingsPageModel
-import tech.ghemotoc.ui.settings.switchesFor
+import tech.ghemotoc.ui.settings.profileSwitchesFor
 
 class SettingsPageModelTest {
     private val scope = CoroutineScope(Job() + Dispatchers.Unconfined)
@@ -66,13 +66,13 @@ class SettingsPageModelTest {
 
     @Test
     fun aMemberUnder18IsNotOfferedWritingRightNow() {
-        assertFalse(PrivacySwitch.WritingNow in switchesFor(PrivacySettings(isUnder18 = true)))
-        assertTrue(PrivacySwitch.WritingNow in switchesFor(PrivacySettings(isUnder18 = false)))
+        assertFalse(PrivacySwitch.WritingNow in profileSwitchesFor(PrivacySettings(isUnder18 = true)))
+        assertTrue(PrivacySwitch.WritingNow in profileSwitchesFor(PrivacySettings(isUnder18 = false)))
     }
 
     @Test
     fun searchEnginesAreAskedAboutOnlyWhereTheDatabaseAllowsIt() {
-        assertFalse(PrivacySwitch.StoriesInSearch in switchesFor(PrivacySettings()))
-        assertTrue(PrivacySwitch.StoriesInSearch in switchesFor(PrivacySettings(canShowStoriesInSearch = true)))
+        assertFalse(PrivacySwitch.StoriesInSearch in profileSwitchesFor(PrivacySettings()))
+        assertTrue(PrivacySwitch.StoriesInSearch in profileSwitchesFor(PrivacySettings(canShowStoriesInSearch = true)))
     }
 }

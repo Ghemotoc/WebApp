@@ -1,103 +1,78 @@
 /*
- * The three steps of the Report sheet: why, details, sent (APPS-HUB-2; boards J12, J12b, J12c).
+ * The steps of the Report window: the form, where a text was copied from, sent (APPS-HUB-2; boards J12, J12b, J12c).
  * Who calls it: ReportSheet, inside its window.
  * What it calls next: ReportWords.kt for the texts.
  */
 package tech.ghemotoc.ui.reporting
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.ReportReceipt
 import tech.ghemotoc.data.SafetyContacts
+import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowText
+import tech.ghemotoc.ui.library.MetaText
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.account__ageCheck__continue
 import tech.ghemotoc.ui.resources.appReporting__receivedNow
 import tech.ghemotoc.ui.resources.reporting__copied__author
 import tech.ghemotoc.ui.resources.reporting__copied__passage
 import tech.ghemotoc.ui.resources.reporting__copied__reference
 import tech.ghemotoc.ui.resources.reporting__copied__title
 import tech.ghemotoc.ui.resources.reporting__copied__titleHelps
-import tech.ghemotoc.ui.resources.reporting__dialog__aPersonReads
 import tech.ghemotoc.ui.resources.reporting__dialog__anonymous
 import tech.ghemotoc.ui.resources.reporting__dialog__details
 import tech.ghemotoc.ui.resources.reporting__dialog__detailsHint
-import tech.ghemotoc.ui.resources.reporting__dialog__pickOne
 import tech.ghemotoc.ui.resources.reporting__dialog__send
 import tech.ghemotoc.ui.resources.reporting__dialog__sending
 import tech.ghemotoc.ui.resources.reporting__sent__body
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** Step 1: what is reported, who to call in danger, then one row per reason. */
+/** The form: what is reported, who to call in danger, why, and anything else. */
 @Composable
-internal fun ReasonsStep(item: ReportedItem, contacts: SafetyContacts?, onPick: (ReportReason) -> Unit) {
+internal fun FormStep(item: ReportedItem, contacts: SafetyContacts?, state: ReportState, actions: ReportActions) {
     SafetyContactsBlock(contacts)
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-        MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
-        MetaText(stringResource(Res.string.reporting__dialog__pickOne))
-    }
-    Column {
-        ReportReason.entries.forEach { reason ->
-            // A line between two reasons, none under the last.
-            if (reason != ReportReason.entries.first()) HorizontalDivider(color = GhemotocTokens.colors.border)
-            ReasonRow(reason, onClick = { onPick(reason) })
-        }
-    }
-}
-
-/** One reason with what it covers; the whole row is the button. */
-@Composable
-private fun ReasonRow(reason: ReportReason, onClick: () -> Unit) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = GhemotocSize.touch)
-            .padding(vertical = GhemotocSpace.medium),
-    ) {
-        Text(stringResource(labelFor(reason)), style = GhemotocText.label, color = GhemotocTokens.colors.heading)
-        MetaText(stringResource(hintFor(reason)))
-    }
-}
-
-/** Step 2: room for details; Send report stands under it. */
-@Composable
-internal fun DetailsStep(reason: ReportReason, state: ReportState, actions: ReportActions) {
-    if (reason == ReportReason.COPIED_PUBLISHED_WORK) {
-        CopiedWorkFields(state.copiedWork, isLocked = state.isSending, actions.writeCopiedWork)
-    }
+    MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
+    ChoiceRows(
+        ReportReason.entries,
+        state.reason,
+        nameOf = { stringResource(labelFor(it)) },
+        hintOf = { stringResource(hintFor(it)) },
+        onPick = actions.pickReason,
+    )
     DetailsField(state, actions.writeDetails)
-    state.failure?.let { FailureText(it) }
-    MetaText(stringResource(Res.string.reporting__dialog__aPersonReads))
 }
 
-/** Send report; it rests while the report is on its way. */
+/** The second step, for copied text only (board J12b). */
+@Composable
+internal fun CopiedTextStep(state: ReportState, actions: ReportActions) {
+    CopiedWorkFields(state.copiedWork, isLocked = state.isSending, actions.writeCopiedWork)
+}
+
+/** Send report, or Continue before the questions about copied text. */
 @Composable
 internal fun SendButton(state: ReportState, onSend: () -> Unit) {
-    val words = if (state.isSending) Res.string.reporting__dialog__sending else Res.string.reporting__dialog__send
-    MainButton(stringResource(words), onSend)
+    val words = when {
+        state.isSending -> Res.string.reporting__dialog__sending
+        state.hasNextStep -> Res.string.account__ageCheck__continue
+        else -> Res.string.reporting__dialog__send
+    }
+    MainButton(stringResource(words), onSend, isResting = state.isSending)
 }
 
 /** "Anything else? (optional)", locked while the report is on its way. */
@@ -116,7 +91,7 @@ private fun DetailsField(state: ReportState, onWrite: (String) -> Unit) {
     )
 }
 
-/** Where the text was copied from (board J12b); each field may stay empty. */
+/** Where the text was copied from; each field may stay empty. */
 @Composable
 private fun CopiedWorkFields(work: CopiedWork, isLocked: Boolean, onWrite: (CopiedWork) -> Unit) {
     MetaText(stringResource(Res.string.reporting__copied__titleHelps))
@@ -140,18 +115,7 @@ private fun CopiedField(
     TextField(stringResource(label), value, onWrite, minLines = lines, isLocked = isLocked)
 }
 
-/** What went wrong, read out by screen readers as soon as it appears. */
-@Composable
-private fun FailureText(failure: ReportFailure) {
-    Text(
-        text = stringResource(messageFor(failure)),
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        style = GhemotocText.body,
-        color = MaterialTheme.colorScheme.error,
-    )
-}
-
-/** Step 3: thanks, who reads it, and the reference to keep. */
+/** Thanks, who reads it, and the reference to keep. */
 @Composable
 internal fun SentStep(receipt: ReportReceipt) {
     // Announced as one: the step replaces the form under the reader's finger.
@@ -165,13 +129,6 @@ internal fun SentStep(receipt: ReportReceipt) {
             Modifier.fillMaxWidth(),
             style = GhemotocText.meta,
             color = GhemotocTokens.colors.meta,
-            textAlign = TextAlign.Center,
         )
     }
-}
-
-/** A small supporting line. */
-@Composable
-private fun MetaText(text: String) {
-    Text(text, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }

@@ -1,5 +1,64 @@
 {
-  "editorOnWebsite": "L’éditeur est sur {{siteDomain}}",
-  "sameAccount": "Connecte-toi là-bas avec le même compte.",
-  "openEditor": "Ouvrir l’éditeur"
+  "keepWriting": "Continuer",
+  "keepWritingLabel": "Continuer {{story}}",
+  "start": {
+    "title": "Ici commence une histoire, un recueil de poèmes ou une pièce de théâtre.",
+    "body": "Les brouillons restent privés jusqu’à la publication d’un chapitre."
+  },
+  "kept": {
+    "heading": "Sur cet appareil",
+    "body": "Ces textes seront envoyés au retour de la connexion."
+  },
+  "note": {
+    "onDevice": "Hors ligne. Enregistré sur cet appareil.",
+    "conflict": "Choisis la version à garder.",
+    "notActive": "L’écriture est désactivée pour ce compte. Le texte reste sur cet appareil.",
+    "gone": "Ce chapitre a été supprimé. Copie le texte pour le garder.",
+    "published": "Les modifications restent en brouillon. Le public les voit après Mettre à jour.",
+    "conflictTitle": "Modifié sur un autre appareil"
+  },
+  "websitePart": "Cette partie se modifie sur {{siteDomain}}.",
+  "websiteLayout": "Les recettes et les guides pratiques s’ouvrent sur {{siteDomain}}.",
+  "openEditor": "Ouvrir l’éditeur",
+  "emptyText": "Pas encore de texte",
+  "off": {
+    "staffTitle": "Les comptes de l’équipe peuvent seulement lire",
+    "staffBody": "Écris avec un compte personnel.",
+    "waitlistBody": "Tu pourras écrire quand ce sera ton tour sur la liste d’attente. Un e-mail te préviendra.",
+    "suspendedTitle": "Compte suspendu temporairement",
+    "decision": "Voir la décision"
+  },
+  "compare": {
+    "copy": "Copier le texte",
+    "other": "Autre appareil",
+    "failedTitle": "Impossible de charger cette version",
+    "failedBody": "Vérifie la connexion et réessaie."
+  },
+  "notPublished": "Pas encore publié",
+  "empty": {
+    "title": "Aucune histoire pour l’instant",
+    "body": "Privée jusqu’à la publication du premier chapitre."
+  },
+  "dayAndMonth": "{{day}} {{month}}",
+  "earlierChapters": "Chapitres précédents",
+  "earlierPoems": "Poèmes précédents",
+  "poems": "Poèmes",
+  "noPoems": "Pas encore de poèmes",
+  "publishing": {
+    "time": "Heure",
+    "lastChapter": "Dernier chapitre",
+    "tell_one": "Prévenir {{formatted}} abonné",
+    "tell_few": "Prévenir {{formatted}} abonnés",
+    "tell_many": "Prévenir {{formatted}} d’abonnés",
+    "tell_other": "Prévenir {{formatted}} abonnés",
+    "update": "Mettre à jour",
+    "weekday": "{{weekday}} {{day}} {{month}}",
+    "at": "{{day}}, {{time}}"
+  },
+  "row": {
+    "menu": "Options pour {{chapter}}",
+    "moveEarlier": "Avancer",
+    "moveLater": "Reculer",
+    "deleteBody": "Masqué tout de suite pour le public. Supprimé définitivement après 30 jours. D’ici là, tu peux le restaurer sur {{siteDomain}}."
+  }
 }

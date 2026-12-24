@@ -20,9 +20,6 @@ private val NEW_FOR = 7.days
 /** The category whose stories have poems instead of chapters. */
 private const val POETRY = "poetry"
 
-/** Digits in one group of a long number ("32,400"). */
-private const val DIGIT_GROUP = 3
-
 /** What the main button does. */
 sealed interface ReadingStep {
     /** The first chapter: nothing is read yet. */
@@ -87,10 +84,4 @@ fun firstPublishedYear(story: StoryPageAnswer): Int? {
     val classicAuthor = story.writer.classicAuthor
     if (classicAuthor != null) return classicAuthor.firstPublishedYear
     return story.firstPublishedAt?.substringBefore('-')?.toIntOrNull()
-}
-
-/** "32,400" in English and "32.400" in Romanian. */
-fun groupedNumber(number: Int, interfaceLanguage: String): String {
-    val separator = if (interfaceLanguage == "ro") "." else ","
-    return number.toString().reversed().chunked(DIGIT_GROUP).joinToString(separator).reversed()
 }

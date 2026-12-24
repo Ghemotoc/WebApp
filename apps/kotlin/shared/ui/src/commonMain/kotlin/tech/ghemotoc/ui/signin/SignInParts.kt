@@ -36,9 +36,14 @@ import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.TextField
+import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.platform.rememberOpenEmailApp
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appSignIn__openEmailApp
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__back
 import tech.ghemotoc.ui.resources.auth__signIn__hidePasswordLabel
 import tech.ghemotoc.ui.resources.auth__signIn__linkCard__sendAgainIn
 import tech.ghemotoc.ui.resources.auth__signIn__showPasswordLabel
@@ -138,13 +143,24 @@ private fun ShowPasswordButton(isShown: Boolean, onToggle: () -> Unit) {
     IconButton(if (isShown) GhemotocIcons.EyeOff else GhemotocIcons.Eye, stringResource(name), onToggle)
 }
 
-/** "Already a member? Log in": a question and the way there, wrapping at large text. */
+/** Small ways on, side by side in the middle; they wrap at large text. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun LinkLine(links: @Composable () -> Unit) {
+    FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.wide, Alignment.CenterHorizontally),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) { links() }
+}
+
+/** "Already a member? Log in": a question and the way there, in the middle, wrapping at large text. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun OtherWay(question: String, link: String, onOpen: () -> Unit) {
     FlowRow(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small, Alignment.CenterHorizontally),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         PageText(question)
@@ -152,17 +168,42 @@ internal fun OtherWay(question: String, link: String, onOpen: () -> Unit) {
     }
 }
 
+/**
+ * "Back to log in" on an iPhone, where Back in Apple's bar leaves the whole screen. Android's Back
+ * goes one step back already, so nothing shows there.
+ */
+@Composable
+internal fun BackToLogInLink(onBack: () -> Unit) {
+    if (LocalDrawsBackButton.current) return
+    LinkLine { LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), onBack) }
+}
+
 /** Sends an email again; while it is too early the button counts down and rests. */
 @Composable
 internal fun SendAgainButton(text: String, canSendAgainAt: Instant?, isBusy: Boolean, onSend: () -> Unit) {
     val secondsLeft = secondsUntil(canSendAgainAt)
-    val shown = if (secondsLeft == 0) {
-        text
-    } else {
-        stringResource(Res.string.auth__signIn__linkCard__sendAgainIn, clockText(secondsLeft))
-    }
-    ButtonGroup { QuietButton(shown, onSend, isResting = isBusy || secondsLeft > 0) }
+    ButtonGroup { QuietButton(waitingText(text, secondsLeft), onSend, isResting = isBusy || secondsLeft > 0) }
 }
+
+/**
+ * The buttons of a page that says an email is on its way: the email app, and the email once more.
+ *
+ * @param resend "Send the link again".
+ */
+@Composable
+internal fun EmailOnItsWayButtons(resend: String, canSendAgainAt: Instant?, isBusy: Boolean, onSend: () -> Unit) {
+    val openEmailApp = rememberOpenEmailApp()
+    ButtonGroup(isStacked = true) {
+        openEmailApp?.let { MainButton(stringResource(Res.string.appSignIn__openEmailApp), it) }
+        val secondsLeft = secondsUntil(canSendAgainAt)
+        QuietButton(waitingText(resend, secondsLeft), onSend, isResting = isBusy || secondsLeft > 0)
+    }
+}
+
+/** [text], or how long until it can be pressed. */
+@Composable
+private fun waitingText(text: String, secondsLeft: Int): String =
+    if (secondsLeft == 0) text else stringResource(Res.string.auth__signIn__linkCard__sendAgainIn, clockText(secondsLeft))
 
 /** The whole seconds until [end], counting down on screen; 0 once it has passed. */
 @Composable

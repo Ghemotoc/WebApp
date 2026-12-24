@@ -13,6 +13,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -22,7 +25,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param lines gets what closes the menu.
  */
 @Composable
-internal fun BarMenu(spokenName: String? = null, lines: @Composable (close: () -> Unit) -> Unit) {
+internal fun BarMenu(spokenName: String = stringResource(Res.string.appStory__moreOptions), lines: @Composable (close: () -> Unit) -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
     val close = { isOpen = false }
     Box {

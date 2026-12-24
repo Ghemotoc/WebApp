@@ -11,12 +11,20 @@
   CompanyReturnActivity is where the browser hands over after Google's or Apple's sign-in page
   (APPS-SOCIAL-1). Its address starts with the app's own ID, and its host is the one in
   COMPANY_RETURN_ADDRESS (CompanySignIn.kt); CompanyReturnActivityTest keeps the two the same.
+  queries lets the app find the phone's email app, which "Open the email app" opens (S1-E16-21).
   allowBackup="false" with dataExtractionRules keeps the app's data out of Google backups and
   phone-to-phone transfers on every Android version (res/xml/data_extraction_rules.xml).
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_EMAIL" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="false"
@@ -48,6 +56,9 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:host="sign-in"
+                    android:scheme="${applicationId}" />
+                <data
+                    android:host="age-check"
                     android:scheme="${applicationId}" />
             </intent-filter>
         </activity>

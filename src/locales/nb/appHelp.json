@@ -1,0 +1,16 @@
+{
+  "helpCenter": "Hjelpesenter",
+  "topics": "Emner",
+  "about": "Om",
+  "new_one": "{{count}} nytt svar",
+  "new_few": "{{count}} nye svar",
+  "new_other": "{{count}} nye svar",
+  "steps": "Trinn (valgfritt)",
+  "deviceDetails": "Legg ved opplysninger om enheten",
+  "bugSent": "Feilrapporten er sendt: {{reference}}",
+  "view": "Vis",
+  "authorities": "Myndigheter og juridiske henvendelser",
+  "reportThere": "Vil du rapportere noe du ser her? Trykk på Rapporter ved siden av det.",
+  "fullTextOf": "{{part}}: hele teksten",
+  "closeTextOf": "{{part}}: lukk hele teksten"
+}

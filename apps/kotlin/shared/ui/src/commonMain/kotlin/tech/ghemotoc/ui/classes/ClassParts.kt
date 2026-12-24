@@ -22,6 +22,7 @@ import kotlin.time.Instant
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.data.dayOf
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -72,7 +73,6 @@ import tech.ghemotoc.ui.resources.classPoints__card__points
 import tech.ghemotoc.ui.resources.classPoints__table__title
 import tech.ghemotoc.ui.resources.common__errorPage__tryAgain
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.story.groupedNumber
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSpace
 

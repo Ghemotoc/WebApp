@@ -34,6 +34,14 @@ private class FakeGenres : TableReads {
             {"slug":"cookery","name_en":"Cookery","name_ro":"Bucătărie"}]"""
         return DataResult.Success(DataJson.decodeFromString(ListSerializer(row), genres))
     }
+
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = rows(table, columns, row)
 }
 
 class BrowseRepositoryTest {

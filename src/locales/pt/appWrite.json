@@ -1,5 +1,64 @@
 {
-  "editorOnWebsite": "O editor fica em {{siteDomain}}",
-  "sameAccount": "Entre lá com a mesma conta.",
-  "openEditor": "Abrir o editor"
+  "keepWriting": "Continuar",
+  "keepWritingLabel": "Continuar {{story}}",
+  "start": {
+    "title": "Aqui começa uma história, um livro de poemas ou uma peça de teatro.",
+    "body": "Os rascunhos ficam privados até a publicação de um capítulo."
+  },
+  "kept": {
+    "heading": "Neste dispositivo",
+    "body": "Estes textos serão enviados quando a conexão voltar."
+  },
+  "note": {
+    "onDevice": "Sem conexão. Salvo neste dispositivo.",
+    "conflict": "Escolha qual versão manter.",
+    "notActive": "A escrita está desativada para esta conta. O texto continua neste dispositivo.",
+    "gone": "Este capítulo foi excluído. Copie o texto para guardá-lo.",
+    "published": "As mudanças ficam salvas como rascunho. Os leitores as veem depois de Atualizar.",
+    "conflictTitle": "Alterado em outro dispositivo"
+  },
+  "websitePart": "Esta parte é alterada em {{siteDomain}}.",
+  "websiteLayout": "Receitas e guias práticos abrem em {{siteDomain}}.",
+  "openEditor": "Abrir o editor",
+  "emptyText": "Ainda não há texto",
+  "off": {
+    "staffTitle": "As contas da equipe só podem ler",
+    "staffBody": "Escreva com uma conta pessoal.",
+    "waitlistBody": "Você poderá escrever quando chegar a sua vez na lista de espera. Um e-mail avisa.",
+    "suspendedTitle": "Conta suspensa",
+    "decision": "Ver a decisão"
+  },
+  "compare": {
+    "copy": "Copiar texto",
+    "other": "Outro dispositivo",
+    "failedTitle": "Esta versão não carregou",
+    "failedBody": "Verifique a conexão e tente de novo."
+  },
+  "notPublished": "Não publicado",
+  "empty": {
+    "title": "Ainda não há histórias",
+    "body": "Privada até a publicação do primeiro capítulo."
+  },
+  "dayAndMonth": "{{day}} de {{month}}",
+  "earlierChapters": "Capítulos anteriores",
+  "earlierPoems": "Poemas anteriores",
+  "poems": "Poemas",
+  "noPoems": "Ainda não há poemas",
+  "publishing": {
+    "time": "Hora",
+    "lastChapter": "Último capítulo",
+    "tell_one": "Avisar {{formatted}} seguidor",
+    "tell_few": "Avisar {{formatted}} seguidores",
+    "tell_many": "Avisar {{formatted}} de seguidores",
+    "tell_other": "Avisar {{formatted}} seguidores",
+    "update": "Atualizar",
+    "weekday": "{{weekday}}, {{day}} de {{month}}",
+    "at": "{{day}}, {{time}}"
+  },
+  "row": {
+    "menu": "Opções de {{chapter}}",
+    "moveEarlier": "Mover para antes",
+    "moveLater": "Mover para depois",
+    "deleteBody": "Oculto dos leitores na hora. Excluído definitivamente depois de 30 dias. Até lá, você pode restaurar em {{siteDomain}}."
+  }
 }

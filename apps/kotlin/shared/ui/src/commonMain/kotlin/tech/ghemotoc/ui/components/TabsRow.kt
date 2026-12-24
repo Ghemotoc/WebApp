@@ -36,8 +36,9 @@ import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
- * The tabs, equally wide. When large text makes a name too long for its tab, they stand under each
- * other, so that no name breaks in the middle of a word.
+ * The tabs, equally wide. Names too long for the usual width get the whole page; when that isn't
+ * enough either, as with large text, the tabs stand under each other, so that no name breaks in the
+ * middle of a word.
  *
  * @param names what each tab says, in order.
  * @param picked the place of the open one.
@@ -47,8 +48,9 @@ internal fun TabsRow(names: List<String>, picked: Int, onPick: (Int) -> Unit, mo
     BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         // Large text gets wider tabs, up to the page.
         val widest = GhemotocSize.tabsWidest * LocalDensity.current.fontScale.coerceAtLeast(1f)
-        val width = minOf(widest, maxWidth)
-        val roomForAName = (width - GhemotocSpace.hairline * 2) / names.size - GhemotocSpace.medium * 2
+        val usual = minOf(widest, maxWidth)
+        val fitting = listOf(usual, maxWidth).firstOrNull { doNamesFit(names, roomForAName(it, names.size)) }
+        val width = fitting ?: usual
         val track = Modifier
             .width(width)
             .background(GhemotocTokens.colors.surfaceBox, RoundedCornerShape(GhemotocRadii.field))
@@ -57,13 +59,17 @@ internal fun TabsRow(names: List<String>, picked: Int, onPick: (Int) -> Unit, mo
         val tab: @Composable (Int, Modifier) -> Unit = { index, size ->
             TabChoice(names[index], index == picked, onPick = { onPick(index) }, size)
         }
-        if (doNamesFit(names, roomForAName)) {
+        if (fitting != null) {
             Row(track) { names.indices.forEach { tab(it, Modifier.weight(1f)) } }
         } else {
             Column(track) { names.indices.forEach { tab(it, Modifier.fillMaxWidth()) } }
         }
     }
 }
+
+/** What a name gets of tabs that are [width] wide together. */
+@Composable
+private fun roomForAName(width: Dp, count: Int): Dp = (width - GhemotocSpace.hairline * 2) / count - GhemotocSpace.tiny * 2
 
 /** True when every name fits on one line of [room], also as the open tab, which is bolder. */
 @Composable

@@ -33,8 +33,9 @@ fun showsContinueStrip(screen: StripScreen, storySlug: String): Boolean =
 
 /**
  * Whether [screen] is a place for the strip. Home has its own Continue card and a story's page its own
- * Continue button; the reader is where the strip leads; logging in, joining, editing a shelf or
- * the profile and closing the account are forms, which nothing should pull the member away from.
+ * Continue button; the reader is where the strip leads; writing a chapter, logging in, joining,
+ * editing a shelf or the profile and closing the account are work that nothing should pull the
+ * member away from.
  *
  * @param storySlug the story the strip offers.
  */
@@ -43,7 +44,7 @@ fun hasRoomForContinueStrip(screen: StripScreen, storySlug: String): Boolean = w
     StripScreen.SearchTab -> true
     is StripScreen.Pushed -> when (val route = screen.route) {
         is AppRoute.Story -> route.storySlug != storySlug
-        is AppRoute.Chapter, is AppRoute.EditShelf -> false
+        is AppRoute.Chapter, is AppRoute.ChapterEditor, is AppRoute.EditShelf -> false
         AppRoute.LogIn, AppRoute.Join, AppRoute.FinishJoining -> false
         is AppRoute.SettingsPart -> route.page != SettingsPage.EditProfile && route.page != SettingsPage.DeleteAccount
         else -> true

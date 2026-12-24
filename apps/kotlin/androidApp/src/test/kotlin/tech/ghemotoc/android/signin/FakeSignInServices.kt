@@ -7,6 +7,7 @@ package tech.ghemotoc.android.signin
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import tech.ghemotoc.data.AccountEmails
 import tech.ghemotoc.data.AuthAnswer
 import tech.ghemotoc.data.AuthCalls
 import tech.ghemotoc.data.DataProblem
@@ -21,6 +22,9 @@ const val NOTHING_BACK = "{}"
 class FakeAuth(var answer: AuthAnswer = AuthAnswer.Done) : AuthCalls {
     /** The calls made, in order. */
     val made = mutableListOf<String>()
+
+    /** The new address that waits for its codes, or null. */
+    var pendingEmail: String? = null
 
     /** Notes [name] and gives the prepared answer. */
     private fun note(name: String): AuthAnswer {
@@ -49,6 +53,18 @@ class FakeAuth(var answer: AuthAnswer = AuthAnswer.Done) : AuthCalls {
     override suspend fun signInWithCompanyCode(code: String) = note("company code $code")
 
     override fun signedInEmail(): String? = "lia.writes@example.com"
+
+    override suspend fun accountEmails(): DataResult<AccountEmails> =
+        DataResult.Success(AccountEmails(signedInEmail(), pendingEmail))
+
+    override suspend fun changeEmail(newEmail: String): AuthAnswer {
+        if (answer is AuthAnswer.Done) pendingEmail = newEmail
+        return note("change email $newEmail")
+    }
+
+    override suspend fun confirmEmailChange(address: String, code: String) = note("confirm $address $code")
+
+    override suspend fun signOutElsewhere() = note("sign out elsewhere")
 
     override suspend fun signOutHere(): AuthAnswer {
         made.add("sign out")

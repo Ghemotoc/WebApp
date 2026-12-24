@@ -1,0 +1,56 @@
+/*
+ * The pictures of Settings, Help and Legal (S1-E16-22), with the windows a member opens there.
+ * Who calls it: ScreenPicturesTest, over answers/settings-pages.json, which is written by hand.
+ * What it calls next: nothing; it only lists what to open.
+ */
+package tech.ghemotoc.android.pictures
+
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.SettingsPage
+import tech.ghemotoc.ui.navigation.TopLevelDestination
+
+private const val LARGEST = 2f
+
+/** One settings page, under the name "settings-help". */
+private fun shotOf(page: SettingsPage): Shot =
+    Shot("settings-${page.pageName}", TopLevelDestination.Profile, AppRoute.SettingsPart(page))
+
+/** A page opened from a settings page. */
+private fun pushed(name: String, route: AppRoute): Shot = Shot(name, TopLevelDestination.Profile, route)
+
+/** Every settings page, the pages behind them and their windows. */
+internal fun settingsShots(): List<Shot> {
+    val settings = pushed("settings", AppRoute.Settings)
+    val help = shotOf(SettingsPage.Help)
+    val legal = pushed("legal-document", AppRoute.LegalDocument("guidelines"))
+    val request = pushed("support-request", AppRoute.SupportRequest(1042))
+    val delete = shotOf(SettingsPage.DeleteAccount)
+    return SettingsPage.entries.map(::shotOf) + listOf(
+        shotOf(SettingsPage.Language).copy(name = "settings-language-sv", language = "sv"),
+        settings.copy(name = "settings-list-large", textSize = LARGEST),
+        shotOf(SettingsPage.Messages).copy(name = "settings-messages-night", device = Device.PhoneNight),
+        shotOf(SettingsPage.Language).copy(name = "settings-language-ro", language = "ro"),
+        shotOf(SettingsPage.Privacy).copy(name = "settings-privacy-ro-large", language = "ro", textSize = LARGEST),
+        help.copy(name = "window-ask-for-help", taps = listOf("Ask for help")),
+        help.copy(name = "window-ask-for-help-missing", taps = listOf("Ask for help", "Send")),
+        help.copy(name = "window-report-a-bug", taps = listOf("Report a bug")),
+        help.copy(name = "window-report-a-bug-ro-large", language = "ro", textSize = LARGEST, taps = listOf("Raportează o eroare")),
+        pushed("help-topic", AppRoute.HelpTopic("Writing")),
+        pushed("help-page", AppRoute.HelpPage("schedule-a-chapter")),
+        request,
+        request.copy(name = "support-request-night", device = Device.PhoneNight),
+        pushed("support-request-closed", AppRoute.SupportRequest(988)),
+        legal,
+        legal.copy(name = "legal-document-open", taps = listOf(FULL_TEXT), scrolledTo = CLOSE_TEXT),
+        legal.copy(name = "legal-document-large", textSize = LARGEST),
+        legal.copy(name = "legal-document-tablet", device = Device.Tablet),
+        delete.copy(name = "settings-delete-account-large", textSize = LARGEST),
+        delete.copy(name = "settings-delete-account-ro", language = "ro"),
+    )
+}
+
+/** The link under the first numbered part, as a screen reader says it. */
+private const val FULL_TEXT = "1. Fiction is free, people are real: full text"
+
+/** The same link once the text is open. */
+private const val CLOSE_TEXT = "1. Fiction is free, people are real: close the full text"

@@ -56,12 +56,19 @@ export const iosColourSets: Readonly<Record<string, string>> = {
 /** Where the iPhone shell's asset catalogue lives. */
 export const iosAssetCatalogFolder = 'apps/kotlin/iosApp/iosApp/Assets.xcassets';
 
-/** The brand values the apps use. The operator's name and address stay on the website's legal pages. */
+/**
+ * The brand values the apps use. The operator's name and address are for the legal pages, which the
+ * apps show too since S1-E16-22 (GDPR art. 13(1)(a), E-Commerce Directive art. 5).
+ */
 export const appBrandKeys = [
   'productName',
   'siteDomain',
   'contactEmail',
   'supportEmail',
+  'privacyEmail',
+  'authoritiesEmail',
+  'operatorName',
+  'operatorAddress',
   'socialHandle',
 ] as const;
 

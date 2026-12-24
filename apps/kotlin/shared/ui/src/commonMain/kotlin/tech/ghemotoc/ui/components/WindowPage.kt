@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
@@ -63,6 +64,8 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param onClose it was closed; the screen stops drawing it.
  * @param onBack one step back inside the window, or null when it has one step.
  * @param buttons its buttons, the main one first; null when picking something closes it.
+ * @param problem what keeps the buttons from working, right above them, so it is in sight however
+ *   far a long window is scrolled; null while there is nothing to fix.
  * @param mustAnswer true for a question in front of a page that is closed: there is no cross and a
  *   tap outside does nothing. Swiping it down and Back still call [onClose], which leaves the page.
  * @param darkensPage false when the reader looks at the page while choosing, as in the text window.
@@ -76,6 +79,7 @@ fun WindowPage(
     onClose: () -> Unit,
     onBack: (() -> Unit)? = null,
     buttons: (@Composable () -> Unit)? = null,
+    problem: String? = null,
     mustAnswer: Boolean = false,
     darkensPage: Boolean = true,
     contentKey: Any? = null,
@@ -99,9 +103,10 @@ fun WindowPage(
         properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
     ) {
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
+        val foot: (@Composable () -> Unit)? = if (buttons == null) null else ({ WindowFoot(buttons, problem) })
         WithTextLimit {
             WindowBox(hasShadow = mustAnswer) {
-                WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, buttons, contentKey, content)
+                WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, foot, contentKey, content)
             }
         }
     }
@@ -151,26 +156,40 @@ private fun Handle() {
     )
 }
 
-/** What stands in the window: its bar, what it holds and its buttons under that. */
+/**
+ * What stands in the window: its bar, what it holds, and its buttons, which stay in sight while a
+ * tall window scrolls. A line above them says that there is more under them.
+ */
 @Composable
 private fun WindowContent(
     title: String,
     onClose: (() -> Unit)?,
     onBack: (() -> Unit)?,
-    buttons: (@Composable () -> Unit)?,
+    foot: (@Composable () -> Unit)?,
     contentKey: Any?,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().imePadding()) {
+    val scroll = key(contentKey) { rememberScrollState() }
+    Column(Modifier.fillMaxWidth().imePadding().padding(bottom = GhemotocSpace.sheetFoot)) {
         WindowBar(title, onClose, onBack)
         Column(
-            Modifier
-                .verticalScroll(key(contentKey) { rememberScrollState() })
-                .padding(start = GhemotocSpace.sheetEdge, end = GhemotocSpace.sheetEdge, bottom = GhemotocSpace.sheetFoot),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large), content = content)
-            if (buttons != null) ButtonGroup(Modifier.padding(top = GhemotocSpace.wide), buttons = buttons)
+            Modifier.weight(1f, fill = false).verticalScroll(scroll).padding(horizontal = GhemotocSpace.sheetEdge),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
+            content = content,
+        )
+        if (foot != null) {
+            if (scroll.canScrollForward) HorizontalDivider(color = GhemotocTokens.colors.border)
+            Box(Modifier.padding(horizontal = GhemotocSpace.sheetEdge)) { foot() }
         }
+    }
+}
+
+/** What went wrong, then the buttons. */
+@Composable
+private fun WindowFoot(buttons: @Composable () -> Unit, problem: String?) {
+    Column(Modifier.padding(top = GhemotocSpace.wide), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
+        if (problem != null) ProblemLine(problem)
+        ButtonGroup(buttons = buttons)
     }
 }
 

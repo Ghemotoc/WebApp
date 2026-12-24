@@ -57,12 +57,14 @@ kotlin {
         // The browser tab for Continue with Google and Apple (APPS-SOCIAL-1); iOS has its own sheet.
         androidMain.dependencies {
             implementation(libs.androidx.browser)
+            // The phone's Back within a screen of steps (S1-E16-21).
+            implementation(libs.androidx.activity.compose)
         }
     }
 }
 
-// Generated texts (APPS-2b): scripts/contracts/app-texts.ts writes composeResources/values (Romanian,
-// the default) and values-en. The Res class is public so the Android and iPhone frames can read it.
+// Generated texts (APPS-2b): scripts/contracts/app-texts.ts writes composeResources/values (English,
+// the default) and a folder for each other language (S1-E18-15). The Res class is public so the Android and iPhone frames can read it.
 compose.resources {
     publicResClass = true
     packageOfResClass = "tech.ghemotoc.ui.resources"

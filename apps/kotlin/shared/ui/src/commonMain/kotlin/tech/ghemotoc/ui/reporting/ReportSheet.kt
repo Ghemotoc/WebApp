@@ -28,7 +28,7 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.reporting__sent__back
+import tech.ghemotoc.ui.resources.appLibrary__done
 import tech.ghemotoc.ui.resources.reporting__sent__heading
 
 /** Keeps a report and the safety contacts while the phone turns. */
@@ -52,7 +52,7 @@ class ReportViewModel(reports: ReportRepository, safetyContacts: SafetyContactRe
 /** What a tap in the sheet can do. */
 class ReportActions(
     val pickReason: (ReportReason) -> Unit,
-    val backToReasons: () -> Unit,
+    val backToForm: () -> Unit,
     val writeDetails: (String) -> Unit,
     val writeCopiedWork: (CopiedWork) -> Unit,
     val send: () -> Unit,
@@ -81,7 +81,7 @@ fun ReportSheet(item: ReportedItem, onClose: () -> Unit) {
     }
     val actions = ReportActions(
         pickReason = flow::pickReason,
-        backToReasons = flow::backToReasons,
+        backToForm = flow::backToForm,
         writeDetails = flow::writeDetails,
         writeCopiedWork = flow::writeCopiedWork,
         send = { flow.send(item) },
@@ -94,27 +94,28 @@ fun ReportSheet(item: ReportedItem, onClose: () -> Unit) {
 @Composable
 private fun ReportWindow(item: ReportedItem, state: ReportState, contacts: SafetyContacts?, actions: ReportActions) {
     val step = state.step
-    // The reasons are one step back, except while the report is on its way.
-    val back = actions.backToReasons.takeIf { step is ReportStep.Details && !state.isSending }
+    // The form is one step back, except while the report is on its way.
+    val back = actions.backToForm.takeIf { step == ReportStep.CopiedText && !state.isSending }
     val buttons: (@Composable () -> Unit)? = when (step) {
-        ReportStep.Reasons -> null
-        is ReportStep.Details -> ({ SendButton(state, actions.send) })
-        is ReportStep.Sent -> ({ MainButton(stringResource(Res.string.reporting__sent__back), onClick = actions.close) })
+        ReportStep.Form, ReportStep.CopiedText -> ({ SendButton(state, actions.send) })
+        is ReportStep.Sent -> ({ MainButton(stringResource(Res.string.appLibrary__done), onClick = actions.close) })
     }
+    // Details that are too long are marked at their own field.
+    val problem = state.failure?.takeIf { it != ReportFailure.DetailsTooLong }?.let { stringResource(messageFor(it)) }
     // A new key for each step: the next one starts at its top, not where the last was scrolled to.
-    WindowPage(titleOf(step, item), actions.close, onBack = back, buttons = buttons, contentKey = step) {
+    WindowPage(titleOf(step, item), actions.close, onBack = back, buttons = buttons, problem = problem, contentKey = step) {
         when (step) {
-            ReportStep.Reasons -> ReasonsStep(item, contacts, actions.pickReason)
-            is ReportStep.Details -> DetailsStep(step.reason, state, actions)
+            ReportStep.Form -> FormStep(item, contacts, state, actions)
+            ReportStep.CopiedText -> CopiedTextStep(state, actions)
             is ReportStep.Sent -> SentStep(step.receipt)
         }
     }
 }
 
-/** What is reported, then the reason, then that it is sent. */
+/** What is reported, then the reason that has a step of its own, then that it is sent. */
 @Composable
 private fun titleOf(step: ReportStep, item: ReportedItem): String = when (step) {
-    ReportStep.Reasons -> stringResource(titleFor(item.type))
-    is ReportStep.Details -> stringResource(labelFor(step.reason))
+    ReportStep.Form -> stringResource(titleFor(item.type))
+    ReportStep.CopiedText -> stringResource(labelFor(ReportReason.COPIED_PUBLISHED_WORK))
     is ReportStep.Sent -> stringResource(Res.string.reporting__sent__heading)
 }

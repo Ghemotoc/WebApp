@@ -44,7 +44,15 @@ class ReadingSettingsTest {
         var problem: DataProblem? = null
         val saves = mutableListOf<JsonObject>()
 
-        override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
+        override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = rows(table, columns, row)
+
+    override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
             problem?.let { DataResult.Failure(it) }
                 ?: DataResult.Success(DataJson.decodeFromString(ListSerializer(row), rows))
 
@@ -197,6 +205,7 @@ class ReadingSettingsTest {
         val device = object : DeviceStore {
             override fun read(key: String) = "not json"
             override fun write(key: String, text: String) = Unit
+            override fun remove(key: String) = Unit
         }
         val keeper = keeper(Account(), device)
         signIn.value = SignInState.SignedOut

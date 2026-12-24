@@ -71,12 +71,16 @@ private struct PushedScreen: View {
     let routeKey: String
     let stack: RouteStack
 
+    /// True while the screen itself asks for the whole phone, such as a new series (S1-E16-28).
+    @State private var asksForWholeScreen = false
+
     var body: some View {
         ComposeScreen {
             PhoneShellBridgeKt.RouteViewController(
                 routeKey: routeKey,
                 openRouteKey: { stack.open(routeKey: $0) },
-                goBack: { stack.back() }
+                goBack: { stack.back() },
+                onWholeScreen: { asksForWholeScreen = $0.boolValue }
             )
         }
         .sharedScreenLayout()
@@ -87,7 +91,7 @@ private struct PushedScreen: View {
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         // The reader takes the whole phone, so its own line of progress sits at the foot (board B02).
-        .toolbar(isFullScreen ? .hidden : .automatic, for: .tabBar)
+        .toolbar(isFullScreen || asksForWholeScreen ? .hidden : .automatic, for: .tabBar)
     }
 
     /// True for a screen that has no tab bar under it; Kotlin decides, so both phones agree.

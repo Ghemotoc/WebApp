@@ -11,6 +11,7 @@
  */
 package tech.ghemotoc.ui.navigation
 
+import tech.ghemotoc.ui.atlas.AtlasPage
 import tech.ghemotoc.ui.stories.StoryListKind
 
 /**
@@ -22,8 +23,15 @@ import tech.ghemotoc.ui.stories.StoryListKind
 sealed interface AppRoute {
     val key: String
 
-    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, E13, F05 and A13). */
-    val isFullScreen: Boolean get() = this is Chapter || this is Chat || this is Thread || this is Guide
+    /**
+     * True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, E13, F05,
+     * A13, D05 and H01 to H11). A screen that does so only for a while calls TakesWholeScreen().
+     */
+    val isFullScreen: Boolean
+        get() = when (this) {
+            is Chapter, is Chat, is Thread, is Guide, is ChapterEditor -> true
+            else -> this in formRoutes
+        }
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
@@ -99,6 +107,16 @@ sealed interface AppRoute {
     /** The username and date of birth a Google or Apple account still owes. */
     data object FinishJoining : AppRoute {
         override val key: String get() = FINISH_JOINING
+    }
+
+    /** The age check, for the countries whose law asks for one (H09). */
+    data object AgeCheck : AppRoute {
+        override val key: String get() = AGE_CHECK
+    }
+
+    /** Ask a parent or guardian (H11). */
+    data object AskParent : AppRoute {
+        override val key: String get() = ASK_PARENT
     }
 
     /** One bookshelf (C02). @property shelfId the shelf's ID, as reading_list() takes it. */
@@ -201,6 +219,60 @@ sealed interface AppRoute {
         override val key: String get() = "$GUIDE/$guideKey"
     }
 
+    /** One of the member's own stories, with its chapters to write in. @property storySlug the story. */
+    data class StoryChapters(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_CHAPTERS/$storySlug"
+    }
+
+    /** The chapter editor. @property chapterCode the member's own chapter. */
+    data class ChapterEditor(val chapterCode: String) : AppRoute {
+        override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
+    }
+
+    /**
+     * A page of a story's Atlas, for its writer.
+     *
+     * @property storySlug the story; @property page which page; @property itemId the character, the
+     * entry or the section it is about, for pages that need one.
+     */
+    data class Atlas(val storySlug: String, val page: AtlasPage = AtlasPage.Home, val itemId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(ATLAS, storySlug, page.pageName, itemId).joinToString("/")
+    }
+
+    /**
+     * What a writer shares of a story's Atlas, for readers.
+     *
+     * @property storySlug the story; @property itemId one character or entry, or null for the whole.
+     */
+    data class StoryWorld(val storySlug: String, val itemId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(STORY_WORLD, storySlug, itemId).joinToString("/")
+    }
+
+    /** The series one of the member's stories is in, or a new one. @property storySlug the story. */
+    data class StorySeries(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_SERIES/$storySlug"
+    }
+
+    /** The help pages about one thing. @property topic the name of the section, as the help pages have it. */
+    data class HelpTopic(val topic: String) : AppRoute {
+        override val key: String get() = "$HELP_TOPIC/${escaped(topic)}"
+    }
+
+    /** One help page or question. @property entryKey its key in the database. */
+    data class HelpPage(val entryKey: String) : AppRoute {
+        override val key: String get() = "$HELP_PAGE/${escaped(entryKey)}"
+    }
+
+    /** One request to support, with its messages. @property number the number the member sees. */
+    data class SupportRequest(val number: Int) : AppRoute {
+        override val key: String get() = "$SUPPORT_REQUEST/$number"
+    }
+
+    /** A legal page. @property slug which one, such as "terms". */
+    data class LegalDocument(val slug: String) : AppRoute {
+        override val key: String get() = "$LEGAL_DOCUMENT/$slug"
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
@@ -215,6 +287,8 @@ sealed interface AppRoute {
         private const val LOG_IN = "log-in"
         private const val JOIN = "join"
         private const val FINISH_JOINING = "finish-joining"
+        private const val AGE_CHECK = "age-check"
+        private const val ASK_PARENT = "ask-parent"
         private const val SHELF = "shelf"
         private const val EDIT_SHELF = "edit-shelf"
         private const val LIBRARY_LIST = "library-list"
@@ -235,15 +309,26 @@ sealed interface AppRoute {
         private const val CERTIFICATE = "certificate"
         private const val GUIDES = "guides"
         private const val GUIDE = "guide"
+        private const val STORY_CHAPTERS = "story-chapters"
+        private const val CHAPTER_EDITOR = "chapter-editor"
+        private const val ATLAS = "atlas"
+        private const val STORY_WORLD = "story-world"
+        private const val STORY_SERIES = "story-series"
+        private const val HELP_TOPIC = "help-topic"
+        private const val HELP_PAGE = "help-page"
+        private const val SUPPORT_REQUEST = "support-request"
+        private const val LEGAL_DOCUMENT = "legal"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
-                Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following, Inbox, MessageRequests,
-                Together, ForumSearch(), Spaces, SpaceSearch, JoinClass(), Certificates,
-                Guides,
-            ).associateBy { it.key }
+                Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
+                Spaces, SpaceSearch, JoinClass(), Certificates, Guides,
+            ).plus(formRoutes).associateBy { it.key }
         }
+
+        /** The short forms around an account; nothing else is on screen beside them. */
+        private val formRoutes: Set<AppRoute> by lazy { setOf(LogIn, Join, FinishJoining, AgeCheck, AskParent) }
 
         /** Stands where a list's language would, when it has none. */
         private const val NO_LANGUAGE = "-"
@@ -274,6 +359,8 @@ sealed interface AppRoute {
                 values.size == 1 -> routeWithOnePart(kind, values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
                 kind == THREAD && values.size == 2 -> thread(values[0], values[1])
+                kind == ATLAS && values.size in 2..3 -> atlasPage(values)
+                kind == STORY_WORLD && values.size == 2 -> StoryWorld(storySlug = values[0], itemId = values[1])
                 kind == STORY_LIST && values.size in 2..3 -> storyList(values)
                 else -> null
             }
@@ -297,6 +384,14 @@ sealed interface AppRoute {
             CLASS_STORIES -> ClassStories(slug = value)
             CERTIFICATE -> Certificate(id = value)
             GUIDE -> Guide(guideKey = value)
+            STORY_CHAPTERS -> StoryChapters(storySlug = value)
+            CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
+            STORY_WORLD -> StoryWorld(storySlug = value)
+            STORY_SERIES -> StorySeries(storySlug = value)
+            HELP_TOPIC -> HelpTopic(topic = unescaped(value))
+            HELP_PAGE -> HelpPage(entryKey = unescaped(value))
+            SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }
+            LEGAL_DOCUMENT -> LegalDocument(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }
@@ -304,6 +399,10 @@ sealed interface AppRoute {
         /** A thread by its number, at one of its posts when [post] names one. */
         private fun thread(number: String, post: String? = null): AppRoute? =
             number.toLongOrNull()?.let { Thread(it, post?.toIntOrNull()) }
+
+        /** The Atlas page with its [values]: the story, the page and, for some, an ID. */
+        private fun atlasPage(values: List<String>): AppRoute? =
+            AtlasPage.named(values[1])?.let { Atlas(values[0], it, values.getOrNull(2)) }
 
         /** The list with its [values]: kind, language and, for some, a key. */
         private fun storyList(values: List<String>): AppRoute? {

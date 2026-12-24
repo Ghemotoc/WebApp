@@ -44,6 +44,7 @@ fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier:
  * The same row for anything with a name.
  *
  * @param languageCode the language [title] is in, or null for the app's own.
+ * @param after stands at the very end, such as the row's menu.
  */
 @Composable
 fun TitleRow(
@@ -53,4 +54,5 @@ fun TitleRow(
     modifier: Modifier = Modifier,
     languageCode: String? = null,
     end: RowEnd? = null,
-) = ListRow(title, meta, titleLook(GhemotocText.titleRow.inLanguage(languageCode)), onOpen, modifier, end)
+    after: @Composable () -> Unit = {},
+) = ListRow(title, meta, titleLook(GhemotocText.titleRow.inLanguage(languageCode)), onOpen, modifier, end, after = after)

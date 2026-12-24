@@ -12,6 +12,14 @@ import kotlin.test.assertTrue
 
 /** Answers each table with prepared JSON; a table without an answer can't be reached. */
 private class FakeTables(private val answers: Map<String, String>) : TableReads {
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = rows(table, columns, row)
+
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> {
         val text = answers[table] ?: return DataResult.Failure(DataProblem.Offline)
         return DataResult.Success(DataJson.decodeFromString(ListSerializer(row), text))

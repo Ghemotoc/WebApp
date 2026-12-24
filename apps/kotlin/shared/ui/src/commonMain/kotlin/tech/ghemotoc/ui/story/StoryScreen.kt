@@ -2,8 +2,8 @@
  * A story's page: the cover, where to read on, the blurb and the chapters (APPS-HUB-2; redrawn in
  * S1-E16-18c; boards B01, B09, B11, B19, B26 and K05).
  * Who calls it: RouteScreen, for AppRoute.Story.
- * What it calls next: StoryFrame for the story and its windows; Contents, the writer's page and
- * the reader.
+ * What it calls next: StoryFrame for the story and its windows; Contents, the writer's page, the
+ * reader and StoryWorldRow.
  */
 package tech.ghemotoc.ui.story
 
@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.resources.reading__storyPage__notPublicYet
 import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.storyworld.StoryWorldRow
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -89,6 +90,7 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
             } else {
                 cookbookChapters(cookbook, content, actions, CookbookView(filters, { filters = it }, isOpen, { isOpen = true }))
             }
+            item(key = "story-world") { StoryWorldRow(story.slug) }
         },
     )
 }

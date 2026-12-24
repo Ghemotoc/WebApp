@@ -3,35 +3,6 @@
         "total": 5,
         "stories": [
             {
-                "id": "00000000-0000-4000-9100-000000000009",
-                "slug": "sample-9",
-                "blurb": "A play for four people and one very late dinner.",
-                "cover": {
-                    "kind": "automatic",
-                    "style": "label",
-                    "accent": null,
-                    "design": null,
-                    "background": null,
-                    "title_font": "reading"
-                },
-                "reads": 1923,
-                "title": "A Kitchen Trial",
-                "rating": "all_ages",
-                "writer": {
-                    "rank": null,
-                    "handle": "adult_writer",
-                    "display_name": "Lia Scrie",
-                    "classic_author": null
-                },
-                "app_only": false,
-                "languages": [],
-                "category_slug": "plays",
-                "chapter_count": 6,
-                "language_code": "en",
-                "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
-            },
-            {
                 "id": "00000000-0000-4000-9100-000000000003",
                 "slug": "sample-3",
                 "blurb": "A dog, a field and the longest summer.",
@@ -58,7 +29,36 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000010",
@@ -87,7 +87,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000024",
@@ -116,7 +116,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000027",
@@ -145,7 +145,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-13T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T08:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -165,7 +165,7 @@
                     "background": null,
                     "title_font": "reading"
                 },
-                "reads": 1923,
+                "reads": 1911,
                 "title": "The Salt Mine Choir",
                 "rating": "all_ages",
                 "writer": {
@@ -180,65 +180,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
-            },
-            {
-                "id": "00000000-0000-4000-9100-000000000007",
-                "slug": "sample-7",
-                "blurb": "Short poems, one stop long.",
-                "cover": {
-                    "kind": "automatic",
-                    "style": "label",
-                    "accent": null,
-                    "design": null,
-                    "background": null,
-                    "title_font": "reading"
-                },
-                "reads": 1923,
-                "title": "Letters I Wrote on the Tram",
-                "rating": "all_ages",
-                "writer": {
-                    "rank": null,
-                    "handle": "adult_writer",
-                    "display_name": "Lia Scrie",
-                    "classic_author": null
-                },
-                "app_only": false,
-                "languages": [],
-                "category_slug": "poetry",
-                "chapter_count": 6,
-                "language_code": "en",
-                "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
-            },
-            {
-                "id": "00000000-0000-4000-9100-000000000009",
-                "slug": "sample-9",
-                "blurb": "A play for four people and one very late dinner.",
-                "cover": {
-                    "kind": "automatic",
-                    "style": "label",
-                    "accent": null,
-                    "design": null,
-                    "background": null,
-                    "title_font": "reading"
-                },
-                "reads": 1923,
-                "title": "A Kitchen Trial",
-                "rating": "all_ages",
-                "writer": {
-                    "rank": null,
-                    "handle": "adult_writer",
-                    "display_name": "Lia Scrie",
-                    "classic_author": null
-                },
-                "app_only": false,
-                "languages": [],
-                "category_slug": "plays",
-                "chapter_count": 6,
-                "language_code": "en",
-                "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000002",
@@ -267,7 +209,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000003",
@@ -296,7 +238,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000004",
@@ -325,7 +267,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000005",
@@ -354,7 +296,36 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-21T14:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000008",
@@ -383,7 +354,36 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000010",
@@ -412,7 +412,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-19T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000011",
@@ -441,7 +441,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000012",
@@ -470,7 +470,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000021",
@@ -499,7 +499,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000022",
@@ -528,7 +528,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000023",
@@ -557,7 +557,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-14T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000024",
@@ -586,7 +586,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000025",
@@ -615,7 +615,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-13T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-14T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000026",
@@ -644,7 +644,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-13T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000027",
@@ -673,7 +673,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-13T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-13T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000028",
@@ -702,7 +702,7 @@
                 "chapter_count": 6,
                 "language_code": "en",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-12T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-12T23:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -737,7 +737,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-17T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000018",
@@ -766,7 +766,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000019",
@@ -795,7 +795,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T08:26:54.102494+00:00"
             }
         ],
         "popular_in": null
@@ -830,7 +830,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T09:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T14:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000014",
@@ -859,7 +859,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-18T00:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-18T05:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000015",
@@ -888,7 +888,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-17T15:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T20:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000016",
@@ -917,7 +917,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-17T06:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T11:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000017",
@@ -946,7 +946,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-16T21:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-17T02:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000018",
@@ -975,7 +975,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T17:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000019",
@@ -1004,7 +1004,7 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "completed",
-                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-16T08:26:54.102494+00:00"
             },
             {
                 "id": "00000000-0000-4000-9100-000000000020",
@@ -1033,14 +1033,14 @@
                 "chapter_count": 6,
                 "language_code": "ro",
                 "completion_status": "ongoing",
-                "last_chapter_published_at": "2026-12-15T18:55:43.260085+00:00"
+                "last_chapter_published_at": "2026-12-15T23:26:54.102494+00:00"
             }
         ],
         "popular_in": null
     },
     "country_age_rules?id,country_code,region_code,minimum_age,parental_consent_below,signup_blocked_below": [
         {
-            "id": "c2102292-1ac5-45a7-9399-0e790cc341e1",
+            "id": "9e53bb78-6825-4752-89a0-850fa8f81487",
             "country_code": "ZZ",
             "region_code": "",
             "minimum_age": 13,
@@ -1048,7 +1048,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "859496cb-9a5f-4a1e-85ff-31ce3761c1c1",
+            "id": "2419f45f-4114-416e-acb7-bd27dfeff0ec",
             "country_code": "AT",
             "region_code": "",
             "minimum_age": 13,
@@ -1056,7 +1056,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "451f6a47-fb95-4f4e-96d2-e66b21820f65",
+            "id": "5ff2fef4-bf3d-40ff-9b15-051c2117e095",
             "country_code": "BE",
             "region_code": "",
             "minimum_age": 13,
@@ -1064,7 +1064,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "ea4d21c2-fde8-4450-916a-76a68682b9d9",
+            "id": "13715f97-0c65-4b08-a017-70cf7a6b7cac",
             "country_code": "BG",
             "region_code": "",
             "minimum_age": 13,
@@ -1072,7 +1072,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "b5fb5c9e-9a3c-4f0e-8c98-10813150e74c",
+            "id": "2a487af7-c3b3-4231-a13d-3e29a7aaa2cc",
             "country_code": "HR",
             "region_code": "",
             "minimum_age": 13,
@@ -1080,7 +1080,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "474aa6af-48fe-4309-9040-c046f648bee0",
+            "id": "e397d9cb-d298-4273-99fd-5ef1835e345b",
             "country_code": "CY",
             "region_code": "",
             "minimum_age": 13,
@@ -1088,7 +1088,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "1180cc37-1e43-4650-a8e0-31d9ee8029a7",
+            "id": "1a532213-bcdf-466d-be35-9bfd3585df6e",
             "country_code": "CZ",
             "region_code": "",
             "minimum_age": 13,
@@ -1096,7 +1096,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "8a4bee5c-a761-470c-98ad-d73146f02222",
+            "id": "d5fef0cd-e223-4b94-beeb-321fc2b32a7f",
             "country_code": "DK",
             "region_code": "",
             "minimum_age": 13,
@@ -1104,7 +1104,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "2c8b98d4-9398-4d3e-b632-777ecb8af198",
+            "id": "890ed1aa-5f08-4061-b5c8-7ec9bb584e56",
             "country_code": "EE",
             "region_code": "",
             "minimum_age": 13,
@@ -1112,7 +1112,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "78b3931b-3649-47f3-85dd-17c2b523cf79",
+            "id": "123ac13c-5a77-4fcc-acbb-d2de1ce1af78",
             "country_code": "FI",
             "region_code": "",
             "minimum_age": 13,
@@ -1120,7 +1120,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "746ee8fb-605c-4943-b745-1a10be5279b8",
+            "id": "97ab3147-899b-4232-9da9-4a6c7ccf2c3c",
             "country_code": "FR",
             "region_code": "",
             "minimum_age": 13,
@@ -1128,7 +1128,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "c813ddba-19f6-4a48-afe6-ee60f191ca88",
+            "id": "74cd0e3e-8bf1-4ea7-b9f3-b3f68e3c8d23",
             "country_code": "DE",
             "region_code": "",
             "minimum_age": 13,
@@ -1136,7 +1136,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "002d7283-c787-4aab-94e4-7a6b0dfb2ee2",
+            "id": "48315568-be8e-4507-92dc-d29a62a0d9cc",
             "country_code": "GR",
             "region_code": "",
             "minimum_age": 13,
@@ -1144,7 +1144,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "616d77c1-484b-453d-bcb5-2d733f13ac66",
+            "id": "d79ff1bb-5ca6-4360-9af2-e3b784be817d",
             "country_code": "HU",
             "region_code": "",
             "minimum_age": 13,
@@ -1152,7 +1152,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "832e7f0c-5e85-4c20-ab7e-099f53f7a169",
+            "id": "a6dbe8e6-41e3-4ecc-bafa-dcf023e7ede4",
             "country_code": "IE",
             "region_code": "",
             "minimum_age": 13,
@@ -1160,7 +1160,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "1b095e98-369f-4ba0-af5a-9578c57625ed",
+            "id": "bcf85225-0647-4798-b1af-8e7eb2fd67da",
             "country_code": "IT",
             "region_code": "",
             "minimum_age": 13,
@@ -1168,7 +1168,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "28bf49c3-267c-425c-a893-746ac3c25aaf",
+            "id": "b1b2a183-33bf-47f4-9c81-7faa2db6b996",
             "country_code": "LV",
             "region_code": "",
             "minimum_age": 13,
@@ -1176,7 +1176,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "dffcdb50-3c46-4b6e-aff6-0b17c68d3557",
+            "id": "50b62f1c-4806-493e-9494-112a2a3b9714",
             "country_code": "LT",
             "region_code": "",
             "minimum_age": 13,
@@ -1184,7 +1184,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "8829426d-c396-4009-9d5d-9be5efe48d30",
+            "id": "926ae14a-af86-433f-9494-65e51f4969b1",
             "country_code": "LU",
             "region_code": "",
             "minimum_age": 13,
@@ -1192,7 +1192,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "c73e6b8b-fe87-4b4c-859e-892e0bbd971e",
+            "id": "a539e04d-c84b-49ce-9667-54637b9d588b",
             "country_code": "MT",
             "region_code": "",
             "minimum_age": 13,
@@ -1200,7 +1200,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "918e1b78-1013-4f1d-8f41-7241d004b352",
+            "id": "7228994e-3835-46da-a417-e7ff1c0ccb33",
             "country_code": "NL",
             "region_code": "",
             "minimum_age": 13,
@@ -1208,7 +1208,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "6a1aba8c-c300-4a5c-9648-80600f64d4e0",
+            "id": "1aac9b27-c7aa-42f0-8224-a1dcab2a2d77",
             "country_code": "PL",
             "region_code": "",
             "minimum_age": 13,
@@ -1216,7 +1216,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "e5bd8e31-9ce2-434b-9b01-a8f6442a71c6",
+            "id": "8634d199-88a1-47a6-9d3a-7f44badf6087",
             "country_code": "PT",
             "region_code": "",
             "minimum_age": 13,
@@ -1224,7 +1224,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "985427e5-1e46-4690-a146-dc421ebb0c84",
+            "id": "be86e85b-be62-4ec0-891c-d28e6b92d901",
             "country_code": "RO",
             "region_code": "",
             "minimum_age": 13,
@@ -1232,7 +1232,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "6c673c62-6348-4924-aea3-e3fd934a67bb",
+            "id": "471c250b-e1e7-498c-9bfc-91df454a52f2",
             "country_code": "SK",
             "region_code": "",
             "minimum_age": 13,
@@ -1240,7 +1240,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "00be7ab2-c232-442f-8110-84074097a230",
+            "id": "087488ac-19c4-46bf-a985-266148f9298b",
             "country_code": "SI",
             "region_code": "",
             "minimum_age": 13,
@@ -1248,7 +1248,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "61278111-4552-469e-850d-35229d453dad",
+            "id": "b9ba4578-01f6-46bc-add0-0f98fc3e2f1f",
             "country_code": "ES",
             "region_code": "",
             "minimum_age": 13,
@@ -1256,7 +1256,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "21a95317-8f6b-44e4-a22a-3c1343644d8d",
+            "id": "d6ca945d-f9f8-49a8-87ea-1b7b6047c709",
             "country_code": "SE",
             "region_code": "",
             "minimum_age": 13,
@@ -1264,7 +1264,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "b5c51b5d-e93d-4ca0-ac92-9260cef8d1f0",
+            "id": "adccc134-193d-4e87-b7e6-c23526f9d5e0",
             "country_code": "IS",
             "region_code": "",
             "minimum_age": 13,
@@ -1272,7 +1272,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "3785866d-7532-42cf-986c-5b48bcacea4a",
+            "id": "1fb8498a-1a27-4794-854a-a9e90c0515a0",
             "country_code": "LI",
             "region_code": "",
             "minimum_age": 13,
@@ -1280,7 +1280,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "499b9aca-8ec6-413a-a2db-7522721144ed",
+            "id": "b7a0f6d3-c91e-416e-aa95-68ca10bd81fd",
             "country_code": "NO",
             "region_code": "",
             "minimum_age": 13,
@@ -1288,7 +1288,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "32f4751e-67b6-430d-8c4d-e999e8c8c8de",
+            "id": "4b96a02f-6d0e-4ffa-9b35-8ba4d45757b0",
             "country_code": "MD",
             "region_code": "",
             "minimum_age": 13,
@@ -1296,7 +1296,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "54176003-bbb2-4f8c-a682-a8e41b71adf5",
+            "id": "8b88d2f2-0af8-4fbb-97b1-d273f8304316",
             "country_code": "GB",
             "region_code": "",
             "minimum_age": 13,
@@ -1304,7 +1304,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "58ef2787-5ea6-4501-9ae2-6d2e2af6b919",
+            "id": "973018ef-38f9-4117-8149-dd42b6f12e47",
             "country_code": "US",
             "region_code": "",
             "minimum_age": 13,
@@ -1312,7 +1312,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "8f0ed8ee-9df7-42f1-942f-9e10057e139f",
+            "id": "25d94468-b78a-4a03-a248-2d6ade14f6e7",
             "country_code": "US",
             "region_code": "FL",
             "minimum_age": 13,
@@ -1320,7 +1320,7 @@
             "signup_blocked_below": 14
         },
         {
-            "id": "48debed8-d9a3-4078-a8fb-15620f79bf84",
+            "id": "1e639552-c94f-432d-bb49-08f59f5b4e18",
             "country_code": "US",
             "region_code": "GA",
             "minimum_age": 13,
@@ -1328,7 +1328,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "210fc6d5-7bb8-458f-89a3-8a4cd529d701",
+            "id": "6c954e47-28e2-46d2-bc2e-fd2cc4431220",
             "country_code": "US",
             "region_code": "MS",
             "minimum_age": 13,
@@ -1336,7 +1336,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "567c7997-7413-441b-b199-d9dcf39f7771",
+            "id": "7d5893d1-1edd-4761-a7b2-fd44ac64d35a",
             "country_code": "US",
             "region_code": "TN",
             "minimum_age": 13,
@@ -1344,7 +1344,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "80a22b26-b2a8-48d7-8981-2aa92ddd1f75",
+            "id": "063c220d-d5a1-485f-8a22-319a38f71065",
             "country_code": "CA",
             "region_code": "",
             "minimum_age": 13,
@@ -1352,7 +1352,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "26f01283-82f9-495e-84aa-81c4e058a129",
+            "id": "7606e260-b51b-489f-b428-d18d64071a5f",
             "country_code": "CA",
             "region_code": "QC",
             "minimum_age": 13,
@@ -1360,7 +1360,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "b9bae925-420f-4538-a59e-1d13f0a4c0db",
+            "id": "447f6ad1-1c99-4e6f-bb15-26868b250adf",
             "country_code": "AU",
             "region_code": "",
             "minimum_age": 13,
@@ -1368,7 +1368,7 @@
             "signup_blocked_below": 16
         },
         {
-            "id": "ee2662f7-7cb5-4fd9-bd6c-44532155b9fc",
+            "id": "4284618e-d365-434b-a93d-52c668a117a9",
             "country_code": "NZ",
             "region_code": "",
             "minimum_age": 13,
@@ -1376,7 +1376,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "245626dd-38ff-497c-a042-c4d2819c10f4",
+            "id": "157dddae-6766-4864-b0e4-879e8c19359d",
             "country_code": "SG",
             "region_code": "",
             "minimum_age": 13,
@@ -1384,7 +1384,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "d4c4ca69-dd71-4f3b-b686-7b017bac69ac",
+            "id": "4ba87313-9cbb-4327-ae48-4cae6fc24486",
             "country_code": "IN",
             "region_code": "",
             "minimum_age": 13,
@@ -1392,7 +1392,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "f7b25587-2b4a-47d4-8173-2d6e6a635955",
+            "id": "8de18865-be0f-489b-ae7b-1c625a941dcc",
             "country_code": "NG",
             "region_code": "",
             "minimum_age": 13,
@@ -1400,7 +1400,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "6b809d70-96ef-4536-a15d-a3a782640ca9",
+            "id": "7e41a79a-8908-4b18-a06d-f2fabe3ed355",
             "country_code": "PH",
             "region_code": "",
             "minimum_age": 13,
@@ -1408,7 +1408,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "69ce7809-24f5-4f98-8979-1a6ebe1bc3ae",
+            "id": "73ce7567-1b05-49ca-af9f-42733895c472",
             "country_code": "ZA",
             "region_code": "",
             "minimum_age": 13,
@@ -1416,7 +1416,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "d209fe9b-c506-4bd1-abfd-6c02c65c52d1",
+            "id": "6a12747d-9b42-48a5-8c32-349cfa57614a",
             "country_code": "KE",
             "region_code": "",
             "minimum_age": 13,
@@ -1424,7 +1424,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "198c9f8f-8773-43ee-b919-ae8f491878e9",
+            "id": "473e96a9-c232-454c-b5d6-3c694b31cefa",
             "country_code": "MY",
             "region_code": "",
             "minimum_age": 13,
@@ -1432,7 +1432,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "027c45b2-866b-4bed-b662-3c00d3d79aad",
+            "id": "a7e603f6-cd35-4c36-9508-65b3a9a76a20",
             "country_code": "GH",
             "region_code": "",
             "minimum_age": 13,
@@ -1440,7 +1440,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "6314b7b0-5316-4675-80e2-6e1e259a4d1e",
+            "id": "604d536a-07ff-4b2c-8c74-c1757eecc4ea",
             "country_code": "UG",
             "region_code": "",
             "minimum_age": 13,
@@ -1448,7 +1448,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "67e31fbe-243d-42ce-be41-0e426c297d0f",
+            "id": "363aafad-e56d-4aae-b56f-a56d29c423ca",
             "country_code": "TZ",
             "region_code": "",
             "minimum_age": 13,
@@ -1456,7 +1456,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "9d9b6748-f78e-4379-94d1-b425d877b1b5",
+            "id": "96fd7699-6931-42f8-ae2a-d02a6cfcfb1a",
             "country_code": "ZM",
             "region_code": "",
             "minimum_age": 13,
@@ -1464,7 +1464,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "8c288a8a-382a-4195-8f44-0b3e77fbe258",
+            "id": "06a8f83b-411c-4db0-a5e1-2b09dcebc322",
             "country_code": "ZW",
             "region_code": "",
             "minimum_age": 13,
@@ -1472,7 +1472,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "cddd6426-cca3-478f-860b-3513173f037c",
+            "id": "771c549e-0860-4de9-9085-6f8ea3875a6f",
             "country_code": "JM",
             "region_code": "",
             "minimum_age": 13,
@@ -1480,7 +1480,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "1ea4a6fa-0e40-4820-829f-9c82cee5837a",
+            "id": "bddbfa4b-c37e-4b83-a2c2-91271152db2b",
             "country_code": "TT",
             "region_code": "",
             "minimum_age": 13,
@@ -1488,7 +1488,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "5e7896b0-798f-4bab-b0d5-5c585369b585",
+            "id": "1f123a70-d84a-4015-a056-7490a87b055c",
             "country_code": "PK",
             "region_code": "",
             "minimum_age": 13,
@@ -1496,7 +1496,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "3169f179-0efd-4f14-a921-c934186e9873",
+            "id": "3bc3299a-d5aa-44b2-b06d-0e4c4ba892ac",
             "country_code": "BR",
             "region_code": "",
             "minimum_age": 13,
@@ -1504,7 +1504,7 @@
             "signup_blocked_below": null
         },
         {
-            "id": "f8c4f165-e82d-4c9b-a706-5e8cdd37717f",
+            "id": "f3cf19c0-223c-453f-9ecd-295486bb9795",
             "country_code": "US",
             "region_code": "ZZ",
             "minimum_age": 13,
@@ -1512,7 +1512,7 @@
             "signup_blocked_below": 14
         },
         {
-            "id": "108cadda-80e4-4f6e-a5ae-eb364a3703d5",
+            "id": "b323bad5-7f48-41c1-80e2-772f37e28103",
             "country_code": "CA",
             "region_code": "ZZ",
             "minimum_age": 13,
@@ -1586,6 +1586,10 @@
             "is_enabled": false
         },
         {
+            "key": "date_of_birth_rules",
+            "is_enabled": true
+        },
+        {
             "key": "adults_only",
             "is_enabled": false
         },
@@ -1602,15 +1606,15 @@
             "is_enabled": false
         },
         {
+            "key": "social_login",
+            "is_enabled": false
+        },
+        {
             "key": "recipe_templates",
             "is_enabled": true
         },
         {
             "key": "offer_banner",
-            "is_enabled": false
-        },
-        {
-            "key": "social_login",
             "is_enabled": false
         },
         {
@@ -1626,20 +1630,16 @@
             "is_enabled": false
         },
         {
-            "key": "social_login_microsoft",
+            "key": "social_login_apple",
             "is_enabled": false
         },
         {
-            "key": "social_login_apple",
+            "key": "social_login_microsoft",
             "is_enabled": false
         },
         {
             "key": "didit_live",
             "is_enabled": false
-        },
-        {
-            "key": "date_of_birth_rules",
-            "is_enabled": true
         },
         {
             "key": "email_code_login",
@@ -1651,7 +1651,7 @@
         }
     ],
     "get_chapter {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
-        "id": "f2e34419-b069-486e-aaa2-9abba3558ec1",
+        "id": "e3b9387e-7816-469c-b617-b0011baa408f",
         "body": "The lamps went out at nine, as they did every Thursday, and the singing started.",
         "code": "smp00101",
         "kind": "chapter",
@@ -1686,7 +1686,7 @@
         "kind_number": 1,
         "mature_gate": null,
         "next_chapter": null,
-        "published_at": "2026-11-13T06:55:43.260085+00:00",
+        "published_at": "2026-11-13T11:26:54.102494+00:00",
         "layout_fields": null,
         "needs_sign_in": true,
         "previous_code": null,
@@ -1721,7 +1721,7 @@
         ],
         "stats": {
             "likes": 0,
-            "reads": 1923,
+            "reads": 1911,
             "comments": 0
         },
         "title": "The Salt Mine Choir",
@@ -1765,7 +1765,7 @@
                 "edited_at": null,
                 "word_count": 1337,
                 "kind_number": 1,
-                "published_at": "2026-11-13T06:55:43.260085+00:00",
+                "published_at": "2026-11-13T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -1778,7 +1778,7 @@
                 "edited_at": null,
                 "word_count": 1474,
                 "kind_number": 2,
-                "published_at": "2026-11-14T06:55:43.260085+00:00",
+                "published_at": "2026-11-14T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -1791,7 +1791,7 @@
                 "edited_at": null,
                 "word_count": 1611,
                 "kind_number": 3,
-                "published_at": "2026-11-15T06:55:43.260085+00:00",
+                "published_at": "2026-11-15T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -1804,7 +1804,7 @@
                 "edited_at": null,
                 "word_count": 1748,
                 "kind_number": 4,
-                "published_at": "2026-11-16T06:55:43.260085+00:00",
+                "published_at": "2026-11-16T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -1817,7 +1817,7 @@
                 "edited_at": null,
                 "word_count": 1885,
                 "kind_number": 5,
-                "published_at": "2026-11-17T06:55:43.260085+00:00",
+                "published_at": "2026-11-17T11:26:54.102494+00:00",
                 "layout_summary": null
             },
             {
@@ -1830,7 +1830,7 @@
                 "edited_at": null,
                 "word_count": 2022,
                 "kind_number": 6,
-                "published_at": "2026-11-18T06:55:43.260085+00:00",
+                "published_at": "2026-11-18T11:26:54.102494+00:00",
                 "layout_summary": null
             }
         ],
@@ -1844,11 +1844,11 @@
         "comments_enabled": true,
         "unavailable_here": false,
         "completion_status": "ongoing",
-        "first_published_at": "2026-11-12T06:55:43.260085+00:00",
+        "first_published_at": "2026-11-12T11:26:54.102494+00:00",
         "historical_document": null,
         "last_chapter_number": null,
         "comments_paused_until": null,
-        "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+        "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
     },
     "landing_passage {\"wanted_language\":\"en\"}": {
         "passage": "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
@@ -1870,7 +1870,7 @@
     },
     "legal_document_versions?id,language,published_at,version_label,legal_documents!inner(slug)": [
         {
-            "id": "72a7feed-b011-4891-99fb-749ac13d18ae",
+            "id": "7f5a0cfd-6626-4cdd-a368-6ddef9983b89",
             "language": "en",
             "published_at": "2026-10-17T12:00:00+00:00",
             "version_label": "0.1",
@@ -1879,7 +1879,7 @@
             }
         },
         {
-            "id": "79c70d41-473b-4fac-946d-bced779d8200",
+            "id": "0d72a498-5099-4ee0-90c5-6afe638e9eb9",
             "language": "ro",
             "published_at": "2026-10-17T12:00:00+00:00",
             "version_label": "0.1",
@@ -1888,7 +1888,7 @@
             }
         },
         {
-            "id": "da11c807-8d7c-447a-a1b3-88b52aa2e1f4",
+            "id": "ce130991-9622-48f8-a965-850b121f474e",
             "language": "en",
             "published_at": "2026-10-17T12:00:00+00:00",
             "version_label": "0.1",
@@ -1897,7 +1897,7 @@
             }
         },
         {
-            "id": "2097235b-096c-4b67-bcc6-309c3eea2add",
+            "id": "1bd4af02-9032-42f3-9cea-0fde0a85dbec",
             "language": "ro",
             "published_at": "2026-10-17T12:00:00+00:00",
             "version_label": "0.1",
@@ -1906,7 +1906,7 @@
             }
         },
         {
-            "id": "329282e9-6123-467f-bfae-39d1c96ee0e1",
+            "id": "ec51130b-8cf8-4988-896f-6c97e58a4d97",
             "language": "en",
             "published_at": "2026-10-17T12:00:00+00:00",
             "version_label": "0.1",
@@ -1915,7 +1915,7 @@
             }
         },
         {
-            "id": "49a2996b-cf1c-49f6-b4f8-83e80bb3962d",
+            "id": "26ce6297-e3b2-4225-aee3-0b090a81e583",
             "language": "ro",
             "published_at": "2026-10-17T12:00:00+00:00",
             "version_label": "0.1",
@@ -1924,7 +1924,7 @@
             }
         },
         {
-            "id": "c8a4f119-4b05-4f09-b02e-6cf8ede217a1",
+            "id": "4515cee9-61bc-4887-a787-ec327d145a3a",
             "language": "en",
             "published_at": "2026-10-17T20:00:00+00:00",
             "version_label": "0.1",
@@ -1933,7 +1933,7 @@
             }
         },
         {
-            "id": "8eb60c28-75a3-4891-b497-f3147c2a0764",
+            "id": "e51692d5-cee5-4689-905b-57b11b54d1cb",
             "language": "ro",
             "published_at": "2026-10-17T20:00:00+00:00",
             "version_label": "0.1",
@@ -1942,7 +1942,7 @@
             }
         },
         {
-            "id": "51e09ddf-fcce-4aeb-96c3-c1da0406faa5",
+            "id": "da41f8d7-be88-4846-992c-316bbfb61b69",
             "language": "en",
             "published_at": "2026-10-23T22:00:00+00:00",
             "version_label": "0.2",
@@ -1951,7 +1951,7 @@
             }
         },
         {
-            "id": "a394c789-797b-421e-b50c-8a532170dcb0",
+            "id": "eae1166f-465b-4476-ab23-a3a0fab3fde2",
             "language": "ro",
             "published_at": "2026-10-23T22:00:00+00:00",
             "version_label": "0.2",
@@ -1960,7 +1960,7 @@
             }
         },
         {
-            "id": "db99c57a-87a1-4180-9791-2ab07c6ae8ed",
+            "id": "001c3421-fa95-4810-be7f-aefb2e3cbf93",
             "language": "en",
             "published_at": "2026-10-30T00:00:00+00:00",
             "version_label": "0.1",
@@ -1969,7 +1969,7 @@
             }
         },
         {
-            "id": "f4805b2f-435e-4883-846a-36912ae235eb",
+            "id": "63cd4c3c-2cb5-4799-965b-fe0db93e8d81",
             "language": "ro",
             "published_at": "2026-10-30T00:00:00+00:00",
             "version_label": "0.1",
@@ -1978,7 +1978,7 @@
             }
         },
         {
-            "id": "a16f099b-f588-45c0-bab3-5b8a73b3f0e5",
+            "id": "08653868-1d39-417e-8964-a13ab4f8249c",
             "language": "en",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -1987,7 +1987,7 @@
             }
         },
         {
-            "id": "3fac1457-29b2-4c32-8149-2b926730b330",
+            "id": "2e4754cb-b2ba-4093-ab23-a42357f38a97",
             "language": "ro",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -1996,7 +1996,7 @@
             }
         },
         {
-            "id": "e2bfd78c-50fe-466b-b63d-f25c4339f384",
+            "id": "06e754c9-24ee-4ccb-8730-5d8e17ba2846",
             "language": "en",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -2005,7 +2005,7 @@
             }
         },
         {
-            "id": "aa60f2d6-e4bb-4795-ad5b-744992fac523",
+            "id": "6945b876-8a65-43cf-afe8-87f2a3ac5ba1",
             "language": "ro",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -2014,7 +2014,7 @@
             }
         },
         {
-            "id": "39e34900-160c-4076-b42d-18ae5600a7ea",
+            "id": "3c9cf1f0-43c9-4c2d-9fd4-e10fe0e8a09e",
             "language": "en",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -2023,7 +2023,7 @@
             }
         },
         {
-            "id": "00a27cfb-5802-4d6f-8773-64a4960e03fd",
+            "id": "3de424df-e46f-451a-838a-2bab65810394",
             "language": "ro",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -2032,7 +2032,7 @@
             }
         },
         {
-            "id": "6cca738b-ad0f-4872-a59f-2c205aaf964b",
+            "id": "9122d863-f40a-4bd4-ac3f-e73287394e4f",
             "language": "en",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -2041,7 +2041,7 @@
             }
         },
         {
-            "id": "a845dc3c-7877-4191-876d-cd66640753cf",
+            "id": "508347ad-b6e6-4018-a604-a9d5f243c622",
             "language": "ro",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.2",
@@ -2050,7 +2050,7 @@
             }
         },
         {
-            "id": "d1c34c9f-b109-4848-bf91-c94c5fc5fb12",
+            "id": "815d78ac-582f-42a4-a669-c6e17080a8e5",
             "language": "en",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.3",
@@ -2059,7 +2059,7 @@
             }
         },
         {
-            "id": "d30964f6-3756-4130-b0bd-14892e885abe",
+            "id": "5ff16d8e-17eb-4f69-a15a-77564b86fe14",
             "language": "ro",
             "published_at": "2026-11-30T20:30:00+00:00",
             "version_label": "0.3",
@@ -2068,7 +2068,7 @@
             }
         },
         {
-            "id": "a17d5adf-fb60-4cde-9cb0-5c1b8a61abba",
+            "id": "cade41a0-23ce-4b69-a789-7666454a30c6",
             "language": "en",
             "published_at": "2026-12-05T09:00:00+00:00",
             "version_label": "0.3",
@@ -2077,7 +2077,7 @@
             }
         },
         {
-            "id": "97945114-38ce-44a7-a611-420b546009ab",
+            "id": "e4b18737-478a-4e88-9161-5233d79e44d2",
             "language": "ro",
             "published_at": "2026-12-05T09:00:00+00:00",
             "version_label": "0.3",
@@ -2086,7 +2086,7 @@
             }
         },
         {
-            "id": "269473de-a77d-4188-af45-873680c0716c",
+            "id": "5110381c-7814-478b-bdf7-3bdceb77345c",
             "language": "en",
             "published_at": "2026-12-05T09:00:00+00:00",
             "version_label": "0.3",
@@ -2095,7 +2095,7 @@
             }
         },
         {
-            "id": "cf82d757-4de5-4e5c-b2a4-bedf1cce6302",
+            "id": "b2ff4e4a-c064-401b-ad4b-255692a514bc",
             "language": "ro",
             "published_at": "2026-12-05T09:00:00+00:00",
             "version_label": "0.3",
@@ -2104,7 +2104,7 @@
             }
         },
         {
-            "id": "66a8a142-d9c5-480c-9a17-65af89a0afa6",
+            "id": "d553d92a-fc30-4c50-8893-a5d6990b01c8",
             "language": "en",
             "published_at": "2026-12-18T09:00:00+00:00",
             "version_label": "0.3",
@@ -2113,7 +2113,7 @@
             }
         },
         {
-            "id": "5935bcce-7896-42cd-9e21-cd16f0df5632",
+            "id": "3cd4a797-90e1-4a3d-84e8-31f112971255",
             "language": "ro",
             "published_at": "2026-12-18T09:00:00+00:00",
             "version_label": "0.3",
@@ -2122,7 +2122,7 @@
             }
         },
         {
-            "id": "79d0f499-b0eb-4b58-9eca-927c220a3765",
+            "id": "b7f152ff-0965-48cd-8cf4-786b12a3b644",
             "language": "en",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "0.4",
@@ -2131,7 +2131,7 @@
             }
         },
         {
-            "id": "68396906-a9ef-45fa-a640-d0e1e0883a69",
+            "id": "8a821a89-dfb5-419a-9674-956a6b6f58f7",
             "language": "ro",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "0.4",
@@ -2140,7 +2140,7 @@
             }
         },
         {
-            "id": "58e80a4b-e7a0-4dec-ab1f-1d69cf841945",
+            "id": "cca7d901-d73a-4bc3-b467-110b7753c174",
             "language": "en",
             "published_at": "2026-12-11T21:00:00+00:00",
             "version_label": "early-1.0",
@@ -2149,7 +2149,7 @@
             }
         },
         {
-            "id": "0c72bccb-dee0-463b-91a6-1db2847f6442",
+            "id": "525839f5-7939-43d5-afcb-a824ccd06d63",
             "language": "ro",
             "published_at": "2026-12-11T21:00:00+00:00",
             "version_label": "early-1.0",
@@ -2158,7 +2158,7 @@
             }
         },
         {
-            "id": "416f2cfe-c1ef-4c17-ab76-a2fd2fde8f57",
+            "id": "7ce110f8-3bcb-4d29-bc82-9b8fa5046013",
             "language": "en",
             "published_at": "2026-12-11T21:00:00+00:00",
             "version_label": "early-1.0",
@@ -2167,7 +2167,7 @@
             }
         },
         {
-            "id": "734efdf2-8e24-48b9-b469-e3da66cc7a30",
+            "id": "5cb5c3d8-1570-4bfd-9d53-8860766b647c",
             "language": "ro",
             "published_at": "2026-12-11T21:00:00+00:00",
             "version_label": "early-1.0",
@@ -2176,7 +2176,7 @@
             }
         },
         {
-            "id": "cca5d727-0102-493a-b415-5eda2c8e478d",
+            "id": "aa8fc44a-2463-40f7-a502-c2e42c565a72",
             "language": "en",
             "published_at": "2026-12-11T21:00:00+00:00",
             "version_label": "early-1.0",
@@ -2185,7 +2185,7 @@
             }
         },
         {
-            "id": "5c818885-fb59-4f5b-ad00-54c0ca5b1a7d",
+            "id": "aa2c1962-8105-4567-b08b-387c8c91b7b3",
             "language": "ro",
             "published_at": "2026-12-11T21:00:00+00:00",
             "version_label": "early-1.0",
@@ -2194,7 +2194,7 @@
             }
         },
         {
-            "id": "4f18fe70-455f-47ef-b437-adfc0be8ccfb",
+            "id": "4336e185-fd74-4df3-8628-05544d0f1b37",
             "language": "en",
             "published_at": "2026-12-12T05:00:00+00:00",
             "version_label": "early-1.1",
@@ -2203,7 +2203,7 @@
             }
         },
         {
-            "id": "d2fde0a4-1f46-4795-8510-1917a9bc84dc",
+            "id": "ac41a9d2-6514-4758-bf14-97c74a24a62f",
             "language": "ro",
             "published_at": "2026-12-12T05:00:00+00:00",
             "version_label": "early-1.1",
@@ -2212,7 +2212,7 @@
             }
         },
         {
-            "id": "311c67b8-8aee-46b2-b9b2-fd6fe3620828",
+            "id": "003f59e0-d0db-44f4-a1df-77689a12a756",
             "language": "en",
             "published_at": "2026-12-12T05:00:00+00:00",
             "version_label": "early-1.1",
@@ -2221,7 +2221,7 @@
             }
         },
         {
-            "id": "91c0f5ac-a0fb-4afb-aea9-1f168a5eadf7",
+            "id": "6e6babf6-4af3-4a92-ae7a-c4fa3b90eb9b",
             "language": "ro",
             "published_at": "2026-12-12T05:00:00+00:00",
             "version_label": "early-1.1",
@@ -2230,7 +2230,7 @@
             }
         },
         {
-            "id": "62c5d94b-9b83-4a0f-a6e3-48bee86fd9b4",
+            "id": "8ac1ed40-498d-4e23-80b8-9c9a8a0158b2",
             "language": "en",
             "published_at": "2026-12-12T05:00:00+00:00",
             "version_label": "early-1.1",
@@ -2239,7 +2239,7 @@
             }
         },
         {
-            "id": "767afd17-f3bc-4ae3-9525-9de6a20fcd07",
+            "id": "8a4fb380-5514-4b22-921b-3d87f8dd0d90",
             "language": "ro",
             "published_at": "2026-12-12T05:00:00+00:00",
             "version_label": "early-1.1",
@@ -2248,7 +2248,7 @@
             }
         },
         {
-            "id": "13d01fe4-a920-4d98-9783-de02631e89fa",
+            "id": "5757a148-9611-4f0f-b0ea-fd4709b03989",
             "language": "en",
             "published_at": "2026-12-12T07:30:00+00:00",
             "version_label": "early-1.2",
@@ -2257,7 +2257,7 @@
             }
         },
         {
-            "id": "d3678465-7473-461c-a016-fc0417e4d92f",
+            "id": "e07419ac-06c0-4e24-9bc2-80944fa097dd",
             "language": "ro",
             "published_at": "2026-12-12T07:30:00+00:00",
             "version_label": "early-1.2",
@@ -2266,7 +2266,7 @@
             }
         },
         {
-            "id": "82a0f7e4-d298-47f3-911a-9d573c388010",
+            "id": "9772ee70-e1b4-4bf7-962f-506f81e1bc10",
             "language": "en",
             "published_at": "2026-12-12T07:30:00+00:00",
             "version_label": "early-1.2",
@@ -2275,7 +2275,7 @@
             }
         },
         {
-            "id": "6918307f-6ebd-4379-84b1-fa044f7d14c0",
+            "id": "f4257f03-80a0-4a14-baa5-82d3a46f731f",
             "language": "ro",
             "published_at": "2026-12-12T07:30:00+00:00",
             "version_label": "early-1.2",
@@ -2284,7 +2284,7 @@
             }
         },
         {
-            "id": "bf51d667-caa9-42a8-91b8-d4250af7889e",
+            "id": "544d88d7-d79f-410f-9c97-bb98be5814c8",
             "language": "en",
             "published_at": "2026-12-12T12:00:00+00:00",
             "version_label": "early-1.3",
@@ -2293,7 +2293,7 @@
             }
         },
         {
-            "id": "ee4347e4-e4ee-42c1-8aa0-f6541fc17d5f",
+            "id": "338b26b7-858a-448d-8e88-99a402da2a7b",
             "language": "ro",
             "published_at": "2026-12-12T12:00:00+00:00",
             "version_label": "early-1.3",
@@ -2302,7 +2302,7 @@
             }
         },
         {
-            "id": "c3458be2-1376-4bb9-90f9-e3fbb7fb00bb",
+            "id": "4a4adc60-c669-4933-96e1-41b136fbc98f",
             "language": "en",
             "published_at": "2026-12-12T12:00:00+00:00",
             "version_label": "early-1.3",
@@ -2311,7 +2311,7 @@
             }
         },
         {
-            "id": "4dc4929e-d843-439f-849f-8c8e239262e7",
+            "id": "a121a006-0dc9-43a0-bf1e-1cf51e62a419",
             "language": "ro",
             "published_at": "2026-12-12T12:00:00+00:00",
             "version_label": "early-1.3",
@@ -2320,7 +2320,7 @@
             }
         },
         {
-            "id": "079d74c9-83be-42b4-a7ff-6e1fb57c8239",
+            "id": "76a49c50-02a5-4323-b250-06b4ba7cf2d1",
             "language": "en",
             "published_at": "2026-12-15T06:00:00+00:00",
             "version_label": "early-1.4",
@@ -2329,7 +2329,7 @@
             }
         },
         {
-            "id": "c60b4dcc-8955-42ae-92cb-9c53e96430f4",
+            "id": "17850ec7-d2e3-49af-88e1-e6c8ecfcc719",
             "language": "ro",
             "published_at": "2026-12-15T06:00:00+00:00",
             "version_label": "early-1.4",
@@ -2338,7 +2338,7 @@
             }
         },
         {
-            "id": "9d210c10-2e75-469d-bf1d-5af9dcb54a0f",
+            "id": "bbc7e62b-b448-4a1e-91fa-200725183619",
             "language": "en",
             "published_at": "2026-12-15T06:00:00+00:00",
             "version_label": "early-1.4",
@@ -2347,7 +2347,7 @@
             }
         },
         {
-            "id": "eab09c80-59d6-481a-8ffb-f793678db1c7",
+            "id": "405e7af1-4b25-4448-9b11-1e3e9f6dbe30",
             "language": "ro",
             "published_at": "2026-12-15T06:00:00+00:00",
             "version_label": "early-1.4",
@@ -2356,7 +2356,7 @@
             }
         },
         {
-            "id": "5ec278e5-751c-47d2-9cdb-d19b035a7fde",
+            "id": "2451e312-eda2-49d7-9f06-6d5d749f7d65",
             "language": "en",
             "published_at": "2026-12-18T06:00:00+00:00",
             "version_label": "early-1.2",
@@ -2365,7 +2365,7 @@
             }
         },
         {
-            "id": "7112ebcf-8dc7-49b6-a124-6004d87ec126",
+            "id": "130919e4-aefd-4979-b158-75f3f2ceb1ec",
             "language": "ro",
             "published_at": "2026-12-18T06:00:00+00:00",
             "version_label": "early-1.2",
@@ -2374,7 +2374,7 @@
             }
         },
         {
-            "id": "89639573-77b1-4ff2-affc-284c0288c43c",
+            "id": "67b50141-58a4-4268-bd01-02208560948c",
             "language": "en",
             "published_at": "2026-12-18T07:00:00+00:00",
             "version_label": "early-1.5",
@@ -2383,7 +2383,7 @@
             }
         },
         {
-            "id": "d118494f-5d1b-472d-a83f-cb654ed377cf",
+            "id": "ef3d4fff-6fd9-4422-992b-415c98b88894",
             "language": "ro",
             "published_at": "2026-12-18T07:00:00+00:00",
             "version_label": "early-1.5",
@@ -2392,7 +2392,7 @@
             }
         },
         {
-            "id": "c273e7d1-0796-4ac6-bb79-a359400b5c61",
+            "id": "146b0122-35e8-4085-a2b5-9c1e67b75607",
             "language": "en",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "early-1.6",
@@ -2401,7 +2401,7 @@
             }
         },
         {
-            "id": "1cd17420-fa57-4d78-859e-d52d028e119e",
+            "id": "5e68851b-13da-45d5-85eb-b3d704c8f3f3",
             "language": "ro",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "early-1.6",
@@ -2410,7 +2410,7 @@
             }
         },
         {
-            "id": "877524ec-b191-4a74-b68c-567ff0ea246a",
+            "id": "7ef1656f-aec8-4714-b68d-155e68788472",
             "language": "en",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "early-1.5",
@@ -2419,7 +2419,7 @@
             }
         },
         {
-            "id": "43bcb007-c8ee-40d1-8283-c3f709494ec6",
+            "id": "f880df7f-826b-4243-8caf-2bf3e1d1ac15",
             "language": "ro",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "early-1.5",
@@ -2428,7 +2428,7 @@
             }
         },
         {
-            "id": "9985d85e-d52c-4e44-97a5-c7851e9a6e2c",
+            "id": "5aa3210a-0e0a-4eaf-b318-3e37dac6116f",
             "language": "en",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "early-1.3",
@@ -2437,7 +2437,7 @@
             }
         },
         {
-            "id": "86fdee4f-eebe-4938-bebb-22ed8c6a277b",
+            "id": "f286c736-fa76-47c0-81d8-0352c6e533d2",
             "language": "ro",
             "published_at": "2026-12-18T20:00:00+00:00",
             "version_label": "early-1.3",
@@ -2446,7 +2446,7 @@
             }
         },
         {
-            "id": "8f6a0988-7dbb-4e96-b107-5b8c811cbb82",
+            "id": "10cf04fd-fc1d-4a78-b635-61453ce89756",
             "language": "en",
             "published_at": "2026-12-22T21:09:00+00:00",
             "version_label": "early-1.6",
@@ -2455,7 +2455,7 @@
             }
         },
         {
-            "id": "af5aed67-f54b-48e4-9285-32248dc2bab6",
+            "id": "c5405070-b663-416c-876a-3e3e75224764",
             "language": "ro",
             "published_at": "2026-12-22T21:09:00+00:00",
             "version_label": "early-1.6",
@@ -2464,7 +2464,7 @@
             }
         },
         {
-            "id": "d2dcd297-2d2e-4307-99d6-8e8f7ab7e896",
+            "id": "4d3e5c84-27e7-4caa-8843-26a1fbdf2ff8",
             "language": "en",
             "published_at": "2026-12-22T21:13:00+00:00",
             "version_label": "early-1.7",
@@ -2473,7 +2473,7 @@
             }
         },
         {
-            "id": "59ea4d74-dda1-4636-8837-fa375bc5a03f",
+            "id": "28c33e35-fa52-43de-b335-49be3361e474",
             "language": "ro",
             "published_at": "2026-12-22T21:13:00+00:00",
             "version_label": "early-1.7",
@@ -2482,7 +2482,7 @@
             }
         },
         {
-            "id": "f867ef7a-7cc9-44ca-acb4-85def3780e48",
+            "id": "1e8183ef-fa15-42d1-a78d-c829e88cf167",
             "language": "en",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2491,7 +2491,7 @@
             }
         },
         {
-            "id": "2917be22-67d4-47b9-a779-3333c8bb3f25",
+            "id": "7f1ad374-8a81-4bfe-9890-4c59cb7f5349",
             "language": "ro",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2500,7 +2500,7 @@
             }
         },
         {
-            "id": "977a88a3-96e3-4330-8ce3-1c1750995f1f",
+            "id": "583385e0-f994-4f05-a48d-76f52351a82f",
             "language": "en",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2509,7 +2509,7 @@
             }
         },
         {
-            "id": "4f578686-74ae-463b-b2d7-25445faa8a4f",
+            "id": "becc0337-af2f-448c-b0c4-fa6f1267b3ef",
             "language": "ro",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2518,7 +2518,7 @@
             }
         },
         {
-            "id": "d3bd6b8f-a89b-4a4c-a021-a04a28bf3ac8",
+            "id": "064ba0f4-60c8-4253-8e3b-75e11e6c4003",
             "language": "en",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2527,7 +2527,7 @@
             }
         },
         {
-            "id": "a960acac-6ab7-442b-9562-a51a8de03385",
+            "id": "cfef9027-e19a-4782-bdb0-8622079aa98d",
             "language": "ro",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2536,7 +2536,7 @@
             }
         },
         {
-            "id": "650b5126-1a0a-461b-9966-d65d6e5573ee",
+            "id": "59efec8b-ddea-4b03-9c16-5d424ffb40ca",
             "language": "en",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2545,7 +2545,7 @@
             }
         },
         {
-            "id": "2397e554-83fd-4d60-ab77-13b358c0f205",
+            "id": "5c30505e-07cc-450d-84f1-acae808e3370",
             "language": "ro",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2554,7 +2554,7 @@
             }
         },
         {
-            "id": "e4c82130-8c06-48fb-bdbd-f137182c5c9d",
+            "id": "0a953ca8-154b-4fc3-a930-c3dfa23aa2cb",
             "language": "en",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2563,7 +2563,7 @@
             }
         },
         {
-            "id": "eadaaad4-383a-432d-afe5-b544a4049d5d",
+            "id": "fef6db84-c179-457b-bfce-a867f27d3c4e",
             "language": "ro",
             "published_at": "2026-12-22T23:44:00+00:00",
             "version_label": "1.0",
@@ -2572,7 +2572,7 @@
             }
         },
         {
-            "id": "592fbd08-3cbf-48c6-a74d-097c559728c7",
+            "id": "fd666868-c515-4876-8b91-ab3e7ed4919f",
             "language": "en",
             "published_at": "2026-12-22T23:45:00+00:00",
             "version_label": "1.1",
@@ -2581,7 +2581,7 @@
             }
         },
         {
-            "id": "a192b3b4-dd08-4176-beb5-88f6ee278533",
+            "id": "c54d0e14-14bd-4078-8b11-66a9fb557c3c",
             "language": "ro",
             "published_at": "2026-12-22T23:45:00+00:00",
             "version_label": "1.1",
@@ -3321,5 +3321,42 @@
             "show_from": "2026-12-02",
             "show_until": null
         }
-    ]
+    ],
+    "browse_stories {\"language\":\"nb\",\"list_kind\":\"completed\"}": {
+        "total": 0,
+        "stories": []
+    },
+    "browse_stories {\"language\":\"nb\",\"list_kind\":\"trending\"}": {
+        "total": 0,
+        "stories": []
+    },
+    "browse_stories {\"language\":\"sv\",\"list_kind\":\"completed\"}": {
+        "total": 0,
+        "stories": []
+    },
+    "browse_stories {\"language\":\"sv\",\"list_kind\":\"trending\"}": {
+        "total": 0,
+        "stories": []
+    },
+    "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
+        "outcome": "not_found"
+    },
+    "landing_passage {\"wanted_language\":\"nb\"}": {
+        "passage": "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
+        "story_slug": "jane-eyre",
+        "story_title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "chapter_code": "smp00101",
+        "chapter_title": "Chapter 23",
+        "choices": []
+    },
+    "landing_passage {\"wanted_language\":\"sv\"}": {
+        "passage": "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
+        "story_slug": "jane-eyre",
+        "story_title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "chapter_code": "smp00101",
+        "chapter_title": "Chapter 23",
+        "choices": []
+    }
 }

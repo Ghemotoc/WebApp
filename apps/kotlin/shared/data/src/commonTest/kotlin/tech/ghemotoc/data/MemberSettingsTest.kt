@@ -20,6 +20,14 @@ import kotlin.test.assertTrue
 private class Rows(private val answers: Map<String, String>) : TableReads {
     val columnsAsked = mutableMapOf<String, String>()
 
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = rows(table, columns, row)
+
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> {
         columnsAsked[table] = columns
         val text = answers[table] ?: return DataResult.Failure(DataProblem.Offline)

@@ -26,11 +26,15 @@ import tech.ghemotoc.ui.resources.joinPrompt__dialog__join
 import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
 import tech.ghemotoc.ui.theme.GhemotocSize
 
-/** Join free (main) and Log in (quiet). */
+/**
+ * Join free (main) and Log in (quiet).
+ *
+ * @param isStacked true on a page of its own, where they stand under each other (board X01).
+ */
 @Composable
-fun JoinOrLogIn(modifier: Modifier = Modifier) {
+fun JoinOrLogIn(modifier: Modifier = Modifier, isStacked: Boolean = false) {
     val navigator = LocalAppNavigator.current
-    ButtonGroup(modifier.widthIn(max = GhemotocSize.widestForm)) {
+    ButtonGroup(modifier.widthIn(max = GhemotocSize.widestForm), isStacked) {
         MainButton(stringResource(Res.string.joinPrompt__dialog__join), onClick = { navigator.open(AppRoute.Join) })
         QuietButton(stringResource(Res.string.joinPrompt__dialog__logIn), onClick = { navigator.open(AppRoute.LogIn) })
     }

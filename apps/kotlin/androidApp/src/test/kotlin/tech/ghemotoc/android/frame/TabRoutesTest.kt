@@ -9,6 +9,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import tech.ghemotoc.ui.atlas.AtlasPage
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
@@ -95,10 +96,21 @@ class PushedScreenTest {
         AppRoute.LogIn,
         AppRoute.Join,
         AppRoute.FinishJoining,
+        AppRoute.AgeCheck,
+        AppRoute.AskParent,
         AppRoute.Shelf(shelfId = "7d0c"),
         AppRoute.EditShelf(shelfId = "7d0c"),
         AppRoute.LibraryList(listName = "saved"),
         AppRoute.Following,
+        AppRoute.HelpTopic(topic = "Writing & rights"),
+        AppRoute.HelpPage(entryKey = "schedule-a-chapter"),
+        AppRoute.SupportRequest(number = 1042),
+        AppRoute.LegalDocument(slug = "privacy"),
+        AppRoute.Atlas(storySlug = "salt"),
+        AppRoute.Atlas(storySlug = "salt", page = AtlasPage.Character, itemId = "c-1"),
+        AppRoute.StoryWorld(storySlug = "salt"),
+        AppRoute.StoryWorld(storySlug = "salt", itemId = "c-1"),
+        AppRoute.StorySeries(storySlug = "salt"),
     ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test
@@ -117,6 +129,8 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("join/now"))
         assertNull(AppRoute.fromKey("settings/no-such-page"))
         assertNull(AppRoute.fromKey("shelf"))
+        assertNull(AppRoute.fromKey("atlas/salt/no-such-page"))
+        assertNull(AppRoute.fromKey("story-world"))
         assertNull(AppRoute.fromKey("shelf/one/two"))
         assertNull(AppRoute.fromKey(""))
     }
@@ -134,5 +148,23 @@ class PushedScreenTest {
         val pattern = TopLevelDestination.Home.pushedScreenPattern
         assertFalse(showsBottomBar(pattern, AppRoute.Chapter(storySlug = "salt", chapterCode = "c-2").key))
         assertTrue(showsBottomBar(pattern, AppRoute.Story(storySlug = "salt").key))
+    }
+
+    @Test
+    fun `a screen that takes the whole phone for a while hides the bar only under itself`() {
+        val pattern = TopLevelDestination.Write.pushedScreenPattern
+        val series = AppRoute.StorySeries(storySlug = "salt").key
+        assertTrue(showsBottomBar(pattern, series))
+        assertFalse(showsBottomBar(pattern, series, wholeScreenKey = series))
+        assertTrue(showsBottomBar(pattern, AppRoute.Atlas("salt").key, wholeScreenKey = series))
+        assertTrue(showsBottomBar(TopLevelDestination.Write.rootRoute, routeKey = null, wholeScreenKey = series))
+    }
+
+    @Test
+    fun theFormsAroundAnAccountTakeTheWholePhone() {
+        val pattern = TopLevelDestination.Profile.pushedScreenPattern
+        listOf(AppRoute.LogIn, AppRoute.Join, AppRoute.FinishJoining, AppRoute.AgeCheck, AppRoute.AskParent).forEach { form ->
+            assertFalse(showsBottomBar(pattern, form.key), form.key)
+        }
     }
 }

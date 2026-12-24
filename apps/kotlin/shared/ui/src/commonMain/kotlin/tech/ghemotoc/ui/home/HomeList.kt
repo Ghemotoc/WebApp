@@ -90,8 +90,9 @@ private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
     }
 }
 
-/** The tips of the first two weeks, the story to go on with, and the way to the forums and spaces. */
+/** What stands before writing, the tips of the first two weeks, the story to go on with, and the way to the forums. */
 private fun LazyListScope.memberCards(content: HomeContent.Member, actions: HomeActions) {
+    content.notice?.let { notice -> item(key = "notice") { PageSection { HomeNoticeCard(notice, actions.openStep) } } }
     if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
     content.continueReading?.let { reading ->
         item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
