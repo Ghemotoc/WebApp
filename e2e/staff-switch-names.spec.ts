@@ -4,8 +4,9 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves: every switch on the page shows its own name on its left.
- * Test data: the seed's admin, who reads in Romanian; nothing is written.
+ * Test data: the seed's admin, set to Romanian first, because an earlier test may have left English.
  */
+import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 import { expect, test } from './support/test';
 
@@ -19,6 +20,8 @@ const switchNames = [
 ];
 
 test('every switch at Staff › Writers’ hub shows its name', async ({ browser }) => {
+  // The names below are Romanian, so the admin has to read the page in Romanian.
+  runSql(`update public.profiles set locale = 'ro' where handle = 'admin';`);
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await useSessionInBrowser(context, (await signInPersona('admin')).session);
   const page = await context.newPage();
