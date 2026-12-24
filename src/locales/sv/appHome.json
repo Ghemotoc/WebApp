@@ -1,9 +1,10 @@
 {
   "visitorTitle": "Se dig omkring",
   "newChapters": "Nya kapitel",
-  "fromFollowed": "Från skribenter du följer",
-  "poemPlace": "{{writer}} · dikt {{number}}",
-  "joinLine": "Det är gratis att läsa. Gå med för att följa skribenter, skriva och lämna anteckningar.",
+  "hideTips": "Dölj",
+  "genresInSearch": "Genrer: i Sök",
+  "commentsTip": "Slå på eller av kommentarer i berättelsens inställningar.",
+  "statsTip": "Se läsningar för varje kapitel i statistiken.",
   "ago": {
     "now": "nyss",
     "minutes_one": "för {{count}} minut sedan",
@@ -32,10 +33,10 @@
     "days": "{{number}} d",
     "weeks": "{{number}} v",
     "months_one": "{{count}} mån",
+    "months_few": "{{count}} mån",
     "months_other": "{{count}} mån",
     "years_one": "{{count}} år",
-    "years_other": "{{count}} år",
-    "months_few": "{{count}} mån",
-    "years_few": "{{count}} år"
+    "years_few": "{{count}} år",
+    "years_other": "{{count}} år"
   }
 }
