@@ -64151,22 +64151,31 @@ CREATE OR REPLACE FUNCTION "public"."rising_writers"("page_size" integer DEFAULT
   ),
   -- SWITCHFIX-1: only writers with a public story first published inside the rising window can
   -- be rising, so find them from plain columns first and run the costly checks below on their
-  -- stories alone (the classics account's thousands of stories timed out on the live site).
-  cutoff as (
+  -- stories alone. Worked out once, not once per story (S1-E5-23).
+  cutoff as materialized (
     select now() - make_interval(days => (public.setting_value('rising_writer_days'))::text::integer) as at
   ),
-  candidates as (
-    select distinct stories.user_id from public.stories, cutoff
-    where stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
-      and stories.first_published_at >= cutoff.at
-      -- The classics account isn't a member who is rising: its books were loaded recently, so
-      -- without this it would count as new and bring back its thousands of stories (SWITCHFIX-1).
-      and not public.is_classics_account(stories.user_id)
+  -- S1-E5-23: start from the people, not from the stories. The classics account isn't a member
+  -- who is rising, so it is left out here, before any of its thousands of books is read. The same
+  -- rule as is_classics_account(), with the setting read once instead of once per person.
+  members as materialized (
+    select profiles.id from public.profiles
+    where profiles.deleted_at is null
+      and profiles.handle is distinct from
+        (select public.setting_value('classics_account_handle') #>> '{}')
+  ),
+  candidates as materialized (
+    select members.id as user_id from members
+    where exists (select 1 from public.stories
+      where stories.user_id = members.id and stories.deleted_at is null
+        and stories.visibility = 'public' and not stories.class_only
+        and stories.first_published_at >= (select cutoff.at from cutoff))
   ),
   -- Stories anyone may find: public, not class-only, readable, not moderated or restricted.
+  -- The writers go in as one ready list, so the database opens only their stories, by index.
   open_stories as (
     select stories.* from public.stories
-    where stories.user_id in (select candidates.user_id from candidates)
+    where stories.user_id = any (array(select candidates.user_id from candidates))
       and stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
       and public.story_has_readable_chapter(stories.id)
       and not public.is_moderated_away('story', stories.id)
@@ -64221,7 +64230,7 @@ $$;
 ALTER FUNCTION "public"."rising_writers"("page_size" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."rising_writers"("page_size" integer) IS 'New and rising writers: first chapter within rising_writer_days, best first, for this reader, with headline and totals; never a user ID (S1-E5-11, NEWLOOK-4a).';
+COMMENT ON FUNCTION "public"."rising_writers"("page_size" integer) IS 'New and rising writers: first chapter within rising_writer_days, best first, for this reader, with headline and totals; never a user ID (S1-E5-11, NEWLOOK-4a, S1-E5-23).';
 
 
 
