@@ -206,8 +206,15 @@ describe('the answers the server sends along', () => {
       );
     expect(languageOf('/ro/help', 'en-GB')).toBe('ro');
     expect(languageOf('/help', 'ro-RO,ro;q=0.9,en;q=0.8')).toBe('ro');
-    expect(languageOf('/help', 'fr-FR,en;q=0.8')).toBe('en');
+    expect(languageOf('/help', 'fr-FR,en;q=0.8')).toBe('fr');
+    expect(languageOf('/', 'no, en;q=0.8')).toBe('nb');
+    expect(languageOf('/help', 'nl-NL,en;q=0.8')).toBe('en');
     expect(languageOf('/help', '')).toBe('en');
+    // A page that exists in two languages only says so.
+    const german = new Request('https://site.example/', {
+      headers: { 'Accept-Language': 'de,ro' },
+    });
+    expect(likelyLanguageOf(german, ['en', 'ro'])).toBe('ro');
   });
 });
 

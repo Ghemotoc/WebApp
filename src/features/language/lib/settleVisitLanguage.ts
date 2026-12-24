@@ -38,7 +38,7 @@ async function endWhenClosed(i18n: I18nInstance, language: SupportedLanguage): P
     // Step 2: a closed one gives way to the choice kept in this browser, or the browser's own
     // language: what a plain address would have started in.
     endVisitLanguage();
-    await i18n.changeLanguage(startingLanguageOf('/', navigator.languages));
+    await i18n.changeLanguage(startingLanguageOf('/', navigator.languages, openLanguages));
   } catch (error) {
     console.warn(error instanceof Error ? error.message : 'Could not check the page language.');
   }
