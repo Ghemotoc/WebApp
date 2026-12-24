@@ -21484,7 +21484,7 @@ export type Database = {
           picture_kind: Database['public']['Enums']['picture_kind'];
         }[];
       };
-      reports_can_be_translated: { Args: never; Returns: boolean };
+      reports_can_be_translated: { Args: Record<PropertyKey, never>; Returns: boolean };
       request_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
       request_data_export: { Args: Record<PropertyKey, never>; Returns: Json };
       request_manual_age_check: { Args: Record<PropertyKey, never>; Returns: Json };
