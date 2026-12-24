@@ -49,6 +49,7 @@ import { useWithPopularIn } from '../hooks/usePopularIn';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { discoverListKinds, plainList } from '../lib/listAddresses';
 import { secondAdPlace } from '../lib/secondAdPlace';
+import { isTooSmallToShow } from '../lib/shelfMinimum';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { CookbookShelf } from './CookbookShelf';
@@ -176,7 +177,7 @@ function ShelfFromSetting({ word, isSignedIn }: { word: string; isSignedIn: bool
  * exactly the row's own list, or it costs the page one more read (S1-E4-14: both slots did).
  *
  * @param word - one word of discover_shelves
- * @returns shelf, null while the row loads
+ * @returns shelf, null while the row loads; storyCount, 0 for a row too small to show (S1-E5-24)
  */
 function useRowOfWord(word: string) {
   // "categories" and "writers" aren't story lists: the page's own list of every story stands in.
@@ -184,7 +185,9 @@ function useRowOfWord(word: string) {
   // Popular starts on the reader's country, like its row; null while that isn't known.
   const request = useWithPopularIn(kind === null ? everyStory : plainList(kind));
   const { shelf } = useStoryShelf(request ?? everyStory);
-  return { shelf: request === null ? null : shelf };
+  if (request === null || shelf === null) return { shelf: null, storyCount: 0 };
+  const isHidden = kind !== null && isTooSmallToShow(request, shelf.stories);
+  return { shelf, storyCount: isHidden ? 0 : shelf.stories.length };
 }
 
 /**
@@ -216,8 +219,7 @@ function LowerRowAd({ wordsBetween }: { wordsBetween: readonly [string, string] 
   const second = useRowOfWord(wordsBetween[0]);
   const third = useRowOfWord(wordsBetween[1]);
   if (second.shelf === null || third.shelf === null) return null;
-  const storiesBetween = second.shelf.stories.length + third.shelf.stories.length;
-  if (storiesBetween === 0) return null;
+  if (second.storyCount + third.storyCount === 0) return null;
   return <PageAdSlot pageKey="discover" position={2} />;
 }
 
