@@ -146,10 +146,16 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     view.draw(Canvas(picture))
     letItSettle()
     if (shot.isAtFoot) {
+        waitFor({ pageIn(view) != null }) { view.draw(Canvas(picture)) }
         scrollToFoot(view)
         letItSettle()
     }
     shot.taps.forEach { words ->
+        // What came late made the page longer, so its foot is looked for again.
+        waitFor({ controlCalled(words) != null }) {
+            view.draw(Canvas(picture))
+            if (shot.isAtFoot) scrollToFoot(view)
+        }
         tapOn(words)
         letItSettle()
         // What the tap brought is measured, and asks for its answers, only once it is drawn.
@@ -180,6 +186,24 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
 /** Runs the app's own clock forward, so loading and page changes finish. */
 private fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).idleFor(STEP) }
 
+/**
+ * Gives what a screen needs a few moments to arrive. The reader waits for the saved text settings,
+ * which are read in the background, in real time: on a busy computer they come after the first drawing.
+ *
+ * @param isThere whether it has arrived.
+ * @param drawAgain draws the page: new parts are measured, and can be found, only once they are drawn.
+ */
+private fun waitFor(isThere: () -> Boolean, drawAgain: () -> Unit) {
+    var triesLeft = TRIES
+    while (!isThere() && triesLeft > 0) {
+        Thread.sleep(PAUSE_MILLIS)
+        letItSettle()
+        drawAgain()
+        letItSettle()
+        triesLeft -= 1
+    }
+}
+
 /** Types [words] into the one text field on screen and presses the keyboard's Search key. */
 private fun typeAndSend(screen: View, words: String) {
     val field = { everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode).first { SemanticsActions.SetText in it.config } }
@@ -190,22 +214,20 @@ private fun typeAndSend(screen: View, words: String) {
 
 /** Scrolls the page to its end, as a screen reader would. */
 private fun scrollToFoot(screen: View) {
-    // Only what goes up and down: a shelf of covers scrolls sideways. A tablet's menu scrolls too, and the page is wider.
-    val page = everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode)
-        .filter { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
-        .maxBy { it.size.width }
-    page.config[SemanticsActions.ScrollBy].action?.invoke(0f, LONG_WAY)
+    pageIn(screen)?.config?.get(SemanticsActions.ScrollBy)?.action?.invoke(0f, LONG_WAY)
 }
+
+/**
+ * The page that goes up and down, or null while it isn't there yet. A shelf of covers goes sideways,
+ * and a tablet's menu goes up and down too, but the page is wider.
+ */
+private fun pageIn(screen: View): SemanticsNode? =
+    everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode)
+        .filter { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
+        .maxByOrNull { it.size.width }
 
 /** Presses the control called [words], in the window on top when it is there twice. */
 private fun tapOn(words: String) {
-    // A busy computer can still be reading the page, so the control gets a few moments to appear.
-    var triesLeft = TRIES
-    while (controlCalled(words) == null && triesLeft > 0) {
-        Thread.sleep(PAUSE_MILLIS)
-        letItSettle()
-        triesLeft -= 1
-    }
     val control = checkNotNull(controlCalled(words)) {
         "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
     }
