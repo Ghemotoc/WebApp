@@ -48,7 +48,7 @@ function PromptChooser(props: {
       onChange={props.onChoose}
       options={props.prompts.map((prompt) => ({
         value: prompt.id,
-        label: `${prompt.startsOn} · ${prompt.promptEn}`,
+        label: `${prompt.startsOn} · ${prompt.words.en ?? ''}`,
       }))}
     />
   );

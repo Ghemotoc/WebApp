@@ -7,7 +7,7 @@
  * What it shows (board D07 of the new look, NEWLOOK-7a): StorySettingsSide on the left from
  * 1024 px (breadcrumb, heading, the menu of boxes and a small live preview), and the form's eight
  * boxes beside it in the board's order: The basics (title, blurb, language, category, genres,
- * set in, tags), Cover (the cover, its look and title font, and the rank badges it shows,
+ * set in, tags, and the prompt it was started from, S1-E11-105), Cover (the cover, its look and title font, and the rank badges it shows,
  * CMS-1g), Rating and labels, Comments and sharing (who can comment, Pause new comments, CALM-8,
  * the sharing switches and the cards' colour), Status and who reads it (Ongoing | Completed and
  * StoryWhoCanReadSection), Where it shows, Languages and class (StoryLanguagesRow, sharing with
@@ -46,9 +46,11 @@ import { CategoryTagsSection } from './CategoryTagsSection';
 import { CoverLookPicker } from './CoverLookPicker';
 import { CoverSection } from './CoverSection';
 import { DeleteStoryControl } from './DeleteStoryControl';
+import { PromptNotSavedNotice } from './PromptNotSavedNotice';
 import { StoryBasicsSection } from './StoryBasicsSection';
 import { StoryLabelsSection } from './StoryLabelsSection';
 import { StoryLanguagesRow } from './StoryLanguagesRow';
+import { StoryPromptField } from './StoryPromptField';
 import { StorySettingsBox } from './StorySettingsBox';
 import { StorySettingsSide } from './StorySettingsSide';
 import { StoryCommentsSection, StoryStatusField } from './StoryStatusSection';
@@ -176,6 +178,7 @@ function SettingsFields({
           categories={options.categories}
           set={form.set}
         />
+        <StoryPromptField slug={story.slug} />
       </StorySettingsBox>
       <StorySettingsBox id="settings-cover" heading={t('settingsNav.cover')}>
         <CoverFields story={story} penName={penName} form={form} />
@@ -252,6 +255,7 @@ function SettingsBody({
   if (story === undefined) return <Notice tone="error">{t('settings.notFound')}</Notice>;
   return (
     <>
+      <PromptNotSavedNotice />
       <AdultClosedNote story={story} />
       <SettingsForm story={story} penName={penName} />
     </>

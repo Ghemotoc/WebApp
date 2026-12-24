@@ -19,6 +19,7 @@ import type { DashboardChapter } from '../api/dashboard';
 import { dashboardChapterState } from '../lib/dashboardChapters';
 import { formatShownCount } from '../lib/dashboardNumbers';
 import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** The header cells: 13/18 semibold meta words on the box fill (kit .tbox th). */
 const headerCell = 'bg-surface px-4 py-3 text-left type-meta font-semibold';
@@ -55,8 +56,9 @@ function stateDetail(
  * @returns the table row
  */
 function ChapterStatsRow({ chapter }: { chapter: DashboardChapter }) {
+  useYourWritingTranslation();
   const { t, i18n } = useManageChaptersTranslation();
-  const fewer = t('dashboard.fewerThanFive');
+  const fewer = t('yourWriting:dashboard.fewerThanFive');
   const state = dashboardChapterState(chapter);
   const isOut = state === 'published';
   // A chapter not out has no numbers: a middot stands in each cell, as on the board.
@@ -64,12 +66,12 @@ function ChapterStatsRow({ chapter }: { chapter: DashboardChapter }) {
     isOut ? formatShownCount(value, i18n.language, fewer) : '·';
   const title = chapter.title === '' ? t('manageChapters:untitled') : chapter.title;
   const detail = stateDetail(chapter, i18n.language, (when) =>
-    t('dashboard.notPublished.savedWhen', { when }),
+    t('yourWriting:dashboard.notPublished.savedWhen', { when }),
   );
   return (
     <tr>
       <th scope="row" className={`${bodyCell} font-semibold text-ink-heading`}>
-        {t('dashboard.table.row', { number: chapter.position, title })}
+        {t('yourWriting:dashboard.table.row', { number: chapter.position, title })}
       </th>
       <td className={bodyCell}>
         <span className={isOut ? undefined : 'font-semibold text-ink-heading'}>
@@ -98,22 +100,23 @@ export interface ChapterStatsTableProps {
  * @returns the framed, scrollable table
  */
 export function ChapterStatsTable({ storyTitle, chapters }: ChapterStatsTableProps) {
+  useYourWritingTranslation();
   const { t } = useManageChaptersTranslation();
   const columns = ['chapter', 'status', 'reads', 'likes', 'comments'] as const;
   return (
     <div
       role="region"
       tabIndex={0}
-      aria-label={t('dashboard.table.regionLabel', { title: storyTitle })}
+      aria-label={t('yourWriting:dashboard.table.regionLabel', { title: storyTitle })}
       className="overflow-x-auto rounded-field border border-border"
     >
       <table className="w-full min-w-[560px] border-collapse type-body tabular-nums">
-        <caption className="sr-only">{t('dashboard.table.caption')}</caption>
+        <caption className="sr-only">{t('yourWriting:dashboard.table.caption')}</caption>
         <thead>
           <tr>
             {columns.map((column) => (
               <th key={column} scope="col" className={headerCell}>
-                {t(`dashboard.table.${column}`)}
+                {t(`yourWriting:dashboard.table.${column}`)}
               </th>
             ))}
           </tr>

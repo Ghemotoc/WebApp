@@ -2,40 +2,6 @@
   "nav": {
     "write": "Scrie"
   },
-  "yourWriting": {
-    "documentTitle": "Scrieri · {{productName}}",
-    "heading": "Scrieri",
-    "newStory": "Poveste nouă",
-    "storiesHeading": "Poveste cu poveste",
-    "signedOut": "Conectează-te ca să vezi poveștile.",
-    "empty": {
-      "filteredTitle": "Nicio poveste cu această stare"
-    },
-    "created": "Poveste salvată. Doar tu o vezi până apare primul capitol.",
-    "lead": {
-      "stories_one": "O poveste.",
-      "stories_few": "{{words}} povești.",
-      "stories_other": "{{words}} de povești.",
-      "waiting": "Capitolul {{number}} din {{title}} așteaptă.",
-      "waitingWithReaders_one": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} cititor odată cu el.",
-      "waitingWithReaders_few": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} cititori odată cu el.",
-      "waitingWithReaders_other": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} de cititori odată cu el.",
-      "numberWords": {
-        "2": "Două",
-        "3": "Trei",
-        "4": "Patru",
-        "5": "Cinci",
-        "6": "Șase",
-        "7": "Șapte",
-        "8": "Opt",
-        "9": "Nouă",
-        "10": "Zece"
-      }
-    },
-    "storyCountLabel_one": "{{count}} poveste",
-    "storyCountLabel_few": "{{count}} povești",
-    "storyCountLabel_other": "{{count}} de povești"
-  },
   "breadcrumb": {
     "label": "Unde ești",
     "writing": "Scrieri"
@@ -531,106 +497,6 @@
     "saved": "Salvat. Cititorii văd insignele în câteva minute.",
     "saveFailed": "Nu am putut salva insignele. Încearcă din nou."
   },
-  "dashboard": {
-    "fewerThanFive": "mai puțin de 5",
-    "fewerShort": "< 5",
-    "loadFailed": "Nu am putut încărca cifrele. Încearcă din nou.",
-    "totals": {
-      "heading": "Cum răspund cititorii",
-      "periodLabel": "Perioada",
-      "last30Days": "Ultimele 30 de zile",
-      "allTime": "De la început",
-      "reads": "Citiri",
-      "likes": "Aprecieri",
-      "readers": "Cititori",
-      "notes": "Note",
-      "upFirst": "cu {{value}}% mai mult decât luna dinainte",
-      "downFirst": "cu {{value}}% mai puțin decât luna dinainte",
-      "up": "cu {{value}}% mai mult",
-      "down": "cu {{value}}% mai puțin",
-      "same": "la fel ca luna dinainte",
-      "privacyLine": "Scriitorii nu văd cine a citit. Sub 5 cititori apare „mai puțin de 5”.",
-      "privacyFact": "Doar totaluri",
-      "privacyTipLabel": "Despre totaluri"
-    },
-    "followers": {
-      "rangeLabel": "Perioada",
-      "rangesInSentence": {
-        "7": "ultimele 7 zile",
-        "30": "ultimele 30 de zile",
-        "90": "ultimele 90 de zile",
-        "365": "ultimele 365 de zile"
-      },
-      "plotName": "Urmăritori în timp, {{range}}",
-      "tableCaption": {
-        "day": "Urmăritori la sfârșitul fiecărei zile, {{range}}",
-        "week": "Urmăritori la sfârșitul fiecărei săptămâni, {{range}}",
-        "month": "Urmăritori la sfârșitul fiecărei luni, {{range}}"
-      },
-      "whenColumn": {
-        "day": "Ziua",
-        "week": "Săptămâna din",
-        "month": "Luna"
-      },
-      "totalColumn": "Urmăritori",
-      "gainedColumn": {
-        "day": "Noi în ziua aceea",
-        "week": "Noi în săptămâna aceea",
-        "month": "Noi în luna aceea"
-      },
-      "tipTotal_one": "{{value}} urmăritor",
-      "tipTotal_few": "{{value}} urmăritori",
-      "tipTotal_other": "{{value}} de urmăritori",
-      "tipTotalFew": "mai puțin de 5 urmăritori",
-      "tipWhen": {
-        "day": "{{date}}",
-        "week": "săptămâna din {{date}}",
-        "month": "{{date}}"
-      },
-      "tipGained": "+{{value}}",
-      "tipGainedFew": "mai puțin de 5 noi",
-      "loadFailed": "Nu am putut încărca urmăritorii. Încearcă din nou.",
-      "boxHeading": "Urmăritori în timp",
-      "rangesShort": {
-        "7": "7 zile",
-        "30": "30 de zile",
-        "90": "90 de zile",
-        "365": "12 luni"
-      },
-      "viewLabel": "Arată ca",
-      "chart": "Grafic",
-      "table": "Tabel"
-    },
-    "notPublished": {
-      "heading": "Încă nepublicate",
-      "empty": "Nimic în așteptare: toate capitolele sunt publicate.",
-      "savedWhen": "salvat {{when}}",
-      "edit": "Editează",
-      "reschedule": "Reprogramează",
-      "rowTitle": "{{story}} · capitolul {{number}}"
-    },
-    "table": {
-      "regionLabel": "Cifre pe capitol pentru {{title}}. Derulează lateral pe ecrane mici.",
-      "caption": "Cifrele pe capitole, de la început.",
-      "chapter": "Capitol",
-      "status": "Stare",
-      "reads": "Citiri",
-      "likes": "Aprecieri",
-      "comments": "Note",
-      "row": "{{number}} · {{title}}"
-    },
-    "comments": {
-      "onChapter": "la capitolul {{number}} · {{when}}",
-      "reply": "Răspunde",
-      "replyLabel": "Răspunde-i lui {{name}} la capitolul {{number}}",
-      "empty": "Încă nu sunt comentarii. Comentariile cititorilor la capitole apar aici.",
-      "onChapterOf": "la capitolul {{number}} din {{title}} · {{when}}",
-      "boxHeading": "Cele mai noi note și comentarii",
-      "inbox": "Inbox",
-      "rowMeta": "{{name}} · comentariu la {{title}}, capitolul {{number}} · {{when}}",
-      "quote": "„{{text}}”"
-    }
-  },
   "allComments": {
     "documentTitle": "Comentarii la capitole",
     "back": "Scrie",
@@ -675,37 +541,6 @@
     "loadFailed": "Stările nu s-au încărcat. Încearcă din nou.",
     "fromTag": "#{{tag}} se potrivește cu starea {{mood}}.",
     "tickFromTag": "Bifează {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Nimic scris încă",
-    "lead": "Poveștile, poeziile și piesele apar aici, cu reacțiile cititorilor după primul capitol.",
-    "newStory": "Poveste nouă",
-    "plan": "Plănuiește înainte să scrii",
-    "joinClass": "Intră într-o clasă",
-    "box": {
-      "title": "Orice poveste începe cu un capitol",
-      "line": "Scrie-l, publică-l când e gata, iar urmăritorii află."
-    },
-    "guides": {
-      "heading": "Ghiduri pentru o primă poveste",
-      "all": "Ghiduri de scris"
-    },
-    "steps": {
-      "label": "Ce urmează",
-      "kicker": "Trei pași până la primul cititor",
-      "write": {
-        "title": "Scrie capitolul 1",
-        "line": "Ciornele se salvează pe loc. Doar tu le vezi."
-      },
-      "publish": {
-        "title": "Publică acum sau într-o zi aleasă",
-        "line": "Clasificarea și comentariile se setează o dată, pe poveste."
-      },
-      "readers": {
-        "title": "Cititorii îl găsesc",
-        "line": "Urmăritorii primesc o notificare; notițele și aprecierile lor apar aici."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Rânduri îndrăgite de cititori",
@@ -760,5 +595,14 @@
     "keep": "Păstrează",
     "deleteFailed": "Ciorna nu s-a șters. Încearcă din nou.",
     "newStoryNote": "Ciorna de pe prima pagină devine capitolul 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Povestea e salvată, dar legătura cu tema nu, așa că nu are eticheta temei.",
+    "label": "Temă de scris",
+    "hint": "Povestea poartă eticheta „{{name}}” și apare lângă celelalte pornite de la tema asta.",
+    "takeOff": "Scoate eticheta",
+    "takenOff": "Povestea nu mai are eticheta.",
+    "takeOffFailed": "Eticheta nu s-a putut scoate. Încearcă din nou.",
+    "weekly": "Tema săptămânii"
   }
 }

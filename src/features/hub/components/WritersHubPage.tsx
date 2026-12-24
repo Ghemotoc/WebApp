@@ -7,7 +7,8 @@
  * 1200 px, 48 px apart; one column below, the side cards after the main ones.
  * Main column, top to bottom: the small line with the day and the 48 px title (the page's one
  * h1); the prompt of the week as the sky block, with Write from this prompt as the page's one
- * main button (GAPS-12c); Prompt picks, the three stories staff picked from a recent prompt
+ * main button (GAPS-12c); the campaign prompt in a smaller box while one runs (S1-E11-104);
+ * Prompt picks, the three stories staff picked from a recent prompt
  * (the board's "Last Sunday's shelf", NEWLOOK-3c); Contests, the leading one in a box and the others as a list; a wide
  * banner below 1200 px (slot hub_wide); the seven-day learning path (GAPS-12g); the writing
  * guides as four cards; the live sessions (GAPS-12h); the calls for submissions (GAPS-12d).
@@ -32,6 +33,7 @@ import { useHubTranslation } from '../registerHubTranslations';
 
 import { HomeWritingCard } from './HomeWritingCard';
 import { HubCalls } from './HubCalls';
+import { HubCampaignPrompt } from './HubCampaignPrompt';
 import { HubContests } from './HubContests';
 import { HubGuideRows } from './HubGuideRows';
 import { HubMilestones } from './HubMilestones';
@@ -65,7 +67,7 @@ function HubHeader({ now }: { now: Date }) {
 }
 
 /**
- * The main column: the prompt, contests, the path, guides, sessions and calls.
+ * The main column: the prompts, contests, the path, guides, sessions and calls.
  *
  * @param props.now - the page's one "now"
  * @returns the column
@@ -75,6 +77,7 @@ function MainColumn({ now }: { now: Date }) {
     <div className="flex min-w-0 flex-col gap-10">
       <HubHeader now={now} />
       <HubPrompt now={now} />
+      <HubCampaignPrompt />
       <HubPromptPicks />
       <HubContests now={now} />
       {/* Board A03: below 1200 px the advert is a banner here instead of the side box

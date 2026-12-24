@@ -11,7 +11,6 @@
  * helpers; the stories come from useMyStories, the numbers from useWriterDashboard.
  */
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { automaticCoverFor, designsForRow } from '@/components/covers/automaticCover';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -22,6 +21,7 @@ import type { DashboardChapter } from '../api/dashboard';
 import type { MyStory } from '../api/stories';
 import type { useMyStories } from '../hooks/useMyStories';
 import { liveStoriesFor, type StatusFilter } from '../lib/liveStories';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 import { WriterStoryRow } from './WriterStoryRow';
 
@@ -42,7 +42,7 @@ function StatusTabs({
   value: StatusFilter;
   onChange: (value: StatusFilter) => void;
 }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <div role="group" aria-label={t('status.filterLabel')} className="flex flex-wrap gap-2">
       {statusFilters.map((filter) => {
@@ -117,14 +117,14 @@ function StoriesBody({
   filter: StatusFilter;
   chapterNumbers: DashboardChapter[];
 }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   if (!writing.isKnown) return null;
   if (!writing.isSignedIn)
-    return <p className="m-0 text-ink-muted">{t('yourWriting.signedOut')}</p>;
+    return <p className="m-0 text-ink-muted">{t('yourWriting:signedOut')}</p>;
   if (writing.loadFailed) return <Notice tone="error">{t('errors.loadFailed')}</Notice>;
   const stories = liveStoriesFor(writing.stories, filter);
   // With no story at all the page shows WriteEmptyState, so only a filter can empty this list.
-  if (stories.length === 0) return <EmptyState title={t('yourWriting.empty.filteredTitle')} />;
+  if (stories.length === 0) return <EmptyState title={t('yourWriting:empty.filteredTitle')} />;
   return <StoryRows stories={stories} chapterNumbers={chapterNumbers} />;
 }
 
@@ -142,18 +142,18 @@ export function StoryByStory({
   writing: ReturnType<typeof useMyStories>;
   chapterNumbers: DashboardChapter[];
 }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   const [filter, setFilter] = useState<StatusFilter>('all');
   const storyCount = liveStoriesFor(writing.stories, 'all').length;
   return (
     <section aria-labelledby="writing-stories-heading" className="flex flex-col gap-4">
       <h2 id="writing-stories-heading" className="m-0 type-h2 text-ink-heading">
-        {t('yourWriting.storiesHeading')}
+        {t('yourWriting:storiesHeading')}
         {storyCount > 0 && (
           <span className="ml-3 type-meta font-normal text-ink-muted">
             <span aria-hidden="true">{storyCount}</span>
             <span className="sr-only">
-              {t('yourWriting.storyCountLabel', { count: storyCount })}
+              {t('yourWriting:storyCountLabel', { count: storyCount })}
             </span>
           </span>
         )}

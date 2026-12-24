@@ -10812,6 +10812,7 @@ export type Database = {
             writing_prompt_id: string | null;
           } | null;
           story_edition_json: Json | null;
+          story_prompt_json: Json | null;
           story_public_editions: Json | null;
         };
         ComputedFields:
@@ -10827,6 +10828,7 @@ export type Database = {
           | 'running_comment_pause'
           | 'story_as_shown'
           | 'story_edition_json'
+          | 'story_prompt_json'
           | 'story_public_editions';
         Insert: {
           ai_disclosure?: Database['public']['Enums']['ai_disclosure'];
@@ -13386,37 +13388,60 @@ export type Database = {
       };
       writing_prompts: {
         Row: {
+          campaign_slug: string | null;
           created_at: string;
           deleted_at: string | null;
+          ends_on: string | null;
           id: string;
+          other_words: NonNullable<Json>;
           prompt_en: string;
-          prompt_ro: string;
+          prompt_kind: string;
+          prompt_ro: string | null;
           starts_on: string;
+          tag_names: NonNullable<Json>;
           updated_at: string;
           updated_by_user_id: string | null;
+          writing_prompt_log_values: Json | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'writing_prompt_log_values';
         Insert: {
+          campaign_slug?: string | null;
           created_at?: string;
           deleted_at?: string | null;
+          ends_on?: string | null;
           id?: string;
+          other_words?: NonNullable<Json>;
           prompt_en: string;
-          prompt_ro: string;
+          prompt_kind?: string;
+          prompt_ro?: string | null;
           starts_on: string;
+          tag_names?: NonNullable<Json>;
           updated_at?: string;
           updated_by_user_id?: string | null;
         };
         Update: {
+          campaign_slug?: string | null;
           created_at?: string;
           deleted_at?: string | null;
+          ends_on?: string | null;
           id?: string;
+          other_words?: NonNullable<Json>;
           prompt_en?: string;
-          prompt_ro?: string;
+          prompt_kind?: string;
+          prompt_ro?: string | null;
           starts_on?: string;
+          tag_names?: NonNullable<Json>;
           updated_at?: string;
           updated_by_user_id?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'writing_prompts_campaign_slug_fkey';
+            columns: ['campaign_slug'];
+            isOneToOne: false;
+            referencedRelation: 'landing_pages';
+            referencedColumns: ['slug'];
+          },
           {
             foreignKeyName: 'writing_prompts_updated_by_user_id_fkey';
             columns: ['updated_by_user_id'];
@@ -15000,7 +15025,17 @@ export type Database = {
       };
       admin_save_submission_call: { Args: { call: Json; call_id: string }; Returns: string };
       admin_save_writing_prompt: {
-        Args: { prompt_en: string; prompt_id: string; prompt_ro: string; starts_on: string };
+        Args: {
+          campaign_slug?: string;
+          ends_on?: string;
+          other_words?: Json;
+          prompt_en: string;
+          prompt_id: string;
+          prompt_kind?: string;
+          prompt_ro: string;
+          starts_on: string;
+          tag_names?: Json;
+        };
         Returns: string;
       };
       admin_search_audit_log: {
@@ -18579,6 +18614,21 @@ export type Database = {
       };
       house_ad_for_slot: { Args: { used_keys: string[]; wanted_page_key: string }; Returns: Json };
       hub_prompt_picks: { Args: Record<PropertyKey, never>; Returns: Json };
+      hub_writing_prompts: {
+        Args: { wanted_language?: string; wanted_prompt_id?: string };
+        Returns: {
+          campaign_slug: string;
+          ends_on: string;
+          is_current: boolean;
+          prompt_id: string;
+          prompt_kind: string;
+          starts_on: string;
+          tag_name: string;
+          words: string;
+          words_language: string;
+          writer_count: number;
+        }[];
+      };
       initials_colour_from_retired: { Args: { colour: string }; Returns: string };
       initials_colour_names: { Args: Record<PropertyKey, never>; Returns: string[] };
       insert_class_space: {
@@ -19078,6 +19128,7 @@ export type Database = {
       layout_ticks: { Args: { allowed: string[]; field_name: string; value: Json }; Returns: Json };
       leave_class_competition: { Args: { target_competition_id: string }; Returns: Json };
       leave_space: { Args: { slug: string }; Returns: undefined };
+      leave_story_prompt: { Args: { story_slug: string }; Returns: boolean };
       legal_documents_to_accept: {
         Args: { target_user_id: string };
         Returns: {
@@ -20088,6 +20139,7 @@ export type Database = {
         };
       };
       my_story_plans: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_story_prompt: { Args: { story_slug: string }; Returns: Json };
       my_story_readers_waiting: { Args: { story_slug: string }; Returns: number };
       my_support_ticket: { Args: { ticket_number: number }; Returns: Json };
       my_support_tickets: {
@@ -20244,6 +20296,7 @@ export type Database = {
         Returns: undefined;
       };
       open_banned_copy: { Args: { token: string }; Returns: Json };
+      open_campaign_slug: { Args: { wanted_slug: string }; Returns: string };
       open_data_request_parent_copy: { Args: { token: string }; Returns: Json };
       open_downvote_case: {
         Args: {
@@ -20733,6 +20786,14 @@ export type Database = {
         Args: { target_prompt_id: string; target_story_id: string };
         Returns: string;
       };
+      prompt_stories: { Args: { page_size?: number; prompt_id: string }; Returns: Json };
+      prompt_story_ids: {
+        Args: { target_prompt_id: string };
+        Returns: {
+          story_id: string;
+        }[];
+      };
+      prompts_page: { Args: { wanted_language?: string }; Returns: Json };
       provider_email_verified_for_link: {
         Args: { identity_data: Json; provider_name: string; target_user_id: string };
         Returns: boolean;
@@ -23060,6 +23121,13 @@ export type Database = {
         }[];
       };
       storage_reads_one_file: { Args: Record<PropertyKey, never>; Returns: boolean };
+      stories_by_prompt: {
+        Args: { prompt_ids: string[] };
+        Returns: {
+          prompt_id: string;
+          story_id: string;
+        }[];
+      };
       stories_closest_in_meaning: { Args: { query_meaning: string }; Returns: string[] };
       stories_export_choice_problem: {
         Args: {
@@ -23319,6 +23387,15 @@ export type Database = {
       story_plan: { Args: { story_slug: string }; Returns: Json };
       story_plan_chapters: { Args: { plan_story_id: string }; Returns: Json };
       story_plan_visibility: { Args: { story_slug: string }; Returns: Json };
+      story_prompt_json: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
       story_public_editions: {
         Args: {
           edition: Omit<
@@ -23580,6 +23657,7 @@ export type Database = {
       };
       text_around_passage: { Args: { passage: string; whole_text: string }; Returns: string };
       text_placeholders: { Args: { value: string }; Returns: string[] };
+      tidy_texts_by_language: { Args: { texts: Json }; Returns: Json };
       tier_hours: {
         Args: { target_tier: Database['public']['Enums']['case_tier'] };
         Returns: number;
@@ -24037,6 +24115,17 @@ export type Database = {
         Args: { goal: number; month_start: string; writer_id: string };
         Returns: Json;
       };
+      writing_prompt_log_values: {
+        Args: {
+          prompt: Omit<
+            Database['public']['Tables']['writing_prompts']['Row'],
+            Database['public']['Tables']['writing_prompts']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
+      writing_prompt_tags_are_valid: { Args: { tag_names: Json }; Returns: boolean };
+      writing_prompt_words_are_valid: { Args: { other_words: Json }; Returns: boolean };
       writing_right_now: { Args: Record<PropertyKey, never>; Returns: Json };
       writing_run_length: { Args: { last_day: string; written: string[] }; Returns: number };
       writing_run_of: { Args: { today: string; writer_id: string }; Returns: Json };

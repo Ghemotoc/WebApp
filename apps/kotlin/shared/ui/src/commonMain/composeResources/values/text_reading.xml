@@ -162,6 +162,10 @@
     <string name="reading__storyPage__anthemFlagCredit">Steag:</string>
     <string name="reading__storyPage__visitorPrompt">Intră în cont ca să urmărești, să apreciezi sau să salvezi.</string>
     <string name="reading__storyPage__moreLikeThis">Mai multe ca aceasta</string>
+    <!-- %1 = name -->
+    <string name="reading__storyPage__promptTagLabel">Povești pornite de la tema „%1$s”</string>
+    <string name="reading__storyPage__weeklyPrompt">Tema săptămânii</string>
+    <string name="reading__storyPage__campaignPrompt">Temă de scris</string>
     <!-- %1 = count -->
     <plurals name="reading__storyPage__poemCountFact">
         <item quantity="other">%1$s de poezii</item>
