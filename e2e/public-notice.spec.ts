@@ -265,6 +265,37 @@ test.describe('public report form (S1-E10-02)', () => {
     await expect(notes).toContainText('116 111');
   });
 
+  test('where the first emergency number is the police, the ambulance number shows too', async ({
+    page,
+  }) => {
+    // S1-E10-39: the numbers and names as the database has them; other countries keep one number.
+    const numbersByCountry: Record<string, string[]> = {
+      BR: ['190Polícia Militar', '192SAMU'],
+      SG: ['999Police emergency', '995SCDF fire and ambulance'],
+      NO: ['112Politi 112', '113Ambulanse 113'],
+      ZA: ['10111Police emergency (SAPS)', '112Emergency number from a mobile phone'],
+    };
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/report');
+    const picker = page.getByRole('combobox', { name: 'Wrong country?' });
+    const note = page
+      .getByRole('list', { name: 'Is someone in danger right now?' })
+      .getByRole('listitem')
+      .first();
+    for (const [countryCode, numbers] of Object.entries(numbersByCountry)) {
+      await picker.selectOption(countryCode);
+      for (const numberAndName of numbers) await expect(note).toContainText(numberAndName);
+      // Nothing runs past the side of a phone.
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    }
+    await picker.selectOption('GB');
+    await expect(note).toHaveText('999Emergency, United Kingdom24/7');
+  });
+
   for (const view of everyView(['/report'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,

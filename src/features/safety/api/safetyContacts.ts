@@ -25,6 +25,8 @@ export const shownKinds: SafetyContactKind[] = [
 export interface SafetyContact {
   id: string;
   kind: SafetyContactKind;
+  /** Its place among the country's contacts of the same kind, from 1. */
+  position: number;
   label: string;
   phoneNumber: string | null;
   link: string | null;
@@ -58,6 +60,7 @@ export async function fetchSafetyContacts(
   const rows = data.map((row) => ({
     id: row.id,
     kind: row.kind,
+    position: row.position,
     label: row.label,
     phoneNumber: row.phone_number,
     link: row.link,
