@@ -57,7 +57,11 @@ process.env.VITE_SUPABASE_ANON_KEY = localSupabase.anonKey;
 
 export default defineConfig({
   testDir: './e2e',
-  // After every run, put the seed personas' language back to Romanian, so database tests run
+  // Before the first test, close the languages that releases opened: most specs count on English and
+  // Romanian only (S1-E18-22; e2e/support/global-setup.ts).
+  globalSetup: './e2e/support/global-setup.ts',
+  // After every run, open those languages again and put the seed personas' language back to Romanian,
+  // so database tests run
   // afterwards without a reset still find the seed's state (TOOL-1; e2e/support/global-teardown.ts).
   globalTeardown: './e2e/support/global-teardown.ts',
   // CI stops a pull request if someone left `test.only` in a file.
