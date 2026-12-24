@@ -427,6 +427,7 @@
     "failed": "Berättelsen raderades inte. Försök igen.",
     "undoFailed": "Det gick inte att få tillbaka berättelsen. Försök igen.",
     "dialogBody": "Döljs direkt, ligger 30 dagar i Nyligen raderat där du kan ångra, och raderas sedan för gott.",
+    "dialogAlso": "Om berättelsen finns i en klass försvinner den även där, med sina poäng. Eventuella tävlingsbidrag försvinner också.",
     "goesPublished_one": "{{count}} publicerat kapitel",
     "goesPublished_few": "{{count}} publicerade kapitel",
     "goesPublished_other": "{{count}} publicerade kapitel",
@@ -479,7 +480,7 @@
         "what": "Får innehålla detaljerat sex mellan vuxna, grovt våld och genren Erotik, som alltid ger åldersgränsen Vuxna."
       }
     },
-    "guideRule": "Oavsett åldersgräns: inget sexuellt innehåll med någon under 18 år, verklig eller påhittad. Osäker? Välj den högre åldersgränsen. Vårt team kan ändra den om en läsare anmäler det.",
+    "guideRule": "Oavsett åldersgräns: inget sexuellt innehåll med någon under 18 år, verklig eller påhittad. Osäker? Välj den högre åldersgränsen. Vårt team kan höja den om en läsare anmäler det.",
     "reasons": "Varför är den {{rating}}?",
     "reasonsHint": "Kryssa i allt som stämmer.",
     "reasonNames": {

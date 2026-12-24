@@ -427,6 +427,7 @@
     "failed": "Die Geschichte wurde nicht gelöscht. Versuche es noch einmal.",
     "undoFailed": "Die Geschichte konnte nicht zurückgeholt werden. Versuche es noch einmal.",
     "dialogBody": "Sofort ausgeblendet, 30 Tage lang unter „Vor Kurzem gelöscht“ mit „Rückgängig“, danach endgültig gelöscht.",
+    "dialogAlso": "Wenn eine Klasse die Geschichte hat, verliert auch die Klasse sie, mitsamt den Punkten. Auch ein Beitrag zu einem Wettbewerb wird gelöscht.",
     "goesPublished_one": "{{count}} veröffentlichtes Kapitel",
     "goesPublished_few": "{{count}} veröffentlichte Kapitel",
     "goesPublished_other": "{{count}} veröffentlichte Kapitel",
@@ -479,7 +480,7 @@
         "what": "Kann ausdrücklich beschriebenen Sex zwischen Erwachsenen, drastische Gewalt und das Genre Erotik enthalten, das immer die Freigabe „Erwachsene“ setzt."
       }
     },
-    "guideRule": "Bei jeder Altersfreigabe gilt: keine sexuellen Inhalte mit Personen unter 18, ob echt oder erfunden. Unsicher? Wähle die höhere Altersfreigabe; unser Team kann sie ändern, wenn jemand die Geschichte meldet.",
+    "guideRule": "Bei jeder Altersfreigabe gilt: keine sexuellen Inhalte mit Personen unter 18, ob echt oder erfunden. Unsicher? Wähle die höhere Altersfreigabe; unser Team kann sie heraufsetzen, wenn jemand die Geschichte meldet.",
     "reasons": "Warum {{rating}}?",
     "reasonsHint": "Wähle alles aus, was zutrifft.",
     "reasonNames": {

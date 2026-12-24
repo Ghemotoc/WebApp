@@ -435,6 +435,7 @@
     "failed": "No se eliminó la historia. Inténtalo de nuevo.",
     "undoFailed": "No se pudo recuperar la historia. Inténtalo de nuevo.",
     "dialogBody": "Se oculta al momento, se guarda 30 días en Eliminadas hace poco con la opción Deshacer y después se elimina para siempre.",
+    "dialogAlso": "Si una clase tiene la historia, la clase también la pierde, con sus puntos. La participación en un concurso también se elimina.",
     "goesPublished_one": "{{count}} capítulo publicado",
     "goesPublished_few": "{{count}} capítulos publicados",
     "goesPublished_many": "{{count}} de capítulos publicados",
@@ -489,7 +490,7 @@
         "what": "Puede incluir sexo explícito entre adultos, violencia gráfica y el género Erótica, que siempre lleva la clasificación Adultos."
       }
     },
-    "guideRule": "En todas las clasificaciones: ningún contenido sexual con alguien menor de 18 años, real o ficticio. ¿Tienes dudas? Elige la clasificación más alta; nuestro equipo puede cambiarla si un lector la denuncia.",
+    "guideRule": "En todas las clasificaciones: ningún contenido sexual con alguien menor de 18 años, real o ficticio. ¿Tienes dudas? Elige la clasificación más alta; nuestro equipo puede subirla si un lector la denuncia.",
     "reasons": "¿Por qué es {{rating}}?",
     "reasonsHint": "Marca todo lo que corresponda.",
     "reasonNames": {
