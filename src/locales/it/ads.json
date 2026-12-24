@@ -1,0 +1,46 @@
+{
+  "why": {
+    "button": "Perché vedo questa pubblicità?",
+    "ours": "È una delle pagine del sito.",
+    "matchesParts": "È legata a questa pagina: {{parts}}.",
+    "matchesPage": "È scelta in base a questa pagina.",
+    "category": "categoria {{name}}",
+    "tag": "tag {{name}}",
+    "language": "lingua {{name}}",
+    "promise": "La pubblicità non è mai personalizzata, per nessuno: né per età, né per letture fatte, né per dispositivo.",
+    "sponsored": "{{name}} ha pagato questa pubblicità, e il nostro team ha controllato che vada bene per chiunque legga.",
+    "network": "Viene dalla rete pubblicitaria di Google, impostata per non personalizzare mai e per bloccare categorie come alcol e gioco d’azzardo."
+  },
+  "house": {
+    "from": "Da {{productName}}",
+    "landing": {
+      "action": "Dai un’occhiata"
+    },
+    "staff": {
+      "action": "Dai un’occhiata"
+    },
+    "write": {
+      "title": "Ogni storia comincia con una riga. Scrivi la tua.",
+      "action": "Comincia a scrivere"
+    },
+    "classics": {
+      "title": "Classici romeni e di tutto il mondo, da leggere gratis.",
+      "action": "Leggi i classici"
+    },
+    "forums": {
+      "title": "Parla di libri e di scrittura con altri lettori.",
+      "action": "Apri i forum"
+    }
+  },
+  "sponsor": {
+    "from": "Da {{name}}",
+    "visit": "Visita il sito",
+    "newTab": "(si apre in una nuova scheda)",
+    "code": "Codice",
+    "copy": "Copia",
+    "copyLabel": "Copia il codice {{code}}",
+    "copied": "Copiato.",
+    "copyFailed": "Il browser ha bloccato la copia. Seleziona il codice per copiarlo.",
+    "by": "Sponsorizzato da"
+  }
+}

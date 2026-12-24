@@ -1,0 +1,28 @@
+{
+  "titleExtras": {
+    "help_home": "Account, scrittura, lettura e sicurezza",
+    "help_page": "Aiuto per chi scrive e chi legge",
+    "guides_home": "Trama, personaggi e voce",
+    "guide_area": "Guide alla scrittura",
+    "guide": "Guide alla scrittura",
+    "guide_author": "Autore di guide di scrittura",
+    "discover": "Storie, poesie e classici gratis online",
+    "forums": "Community di scrittura e forum online",
+    "category": "Leggi gratis online",
+    "tag": "Storie e poesie da leggere gratis online",
+    "legal": "Regole, diritti e privacy",
+    "contact": "Domande su account e dati",
+    "profile": "Storie, poesie ed elenchi di lettura",
+    "classics": "Libri gratuiti di pubblico dominio, completi",
+    "genre": "Leggi gratis online",
+    "mood": "Leggi gratis online",
+    "saved": "Leggi gratis online",
+    "spaces": "Gruppi di lettura e di scrittura"
+  },
+  "titleExtrasShort": {
+    "category": "Gratis online",
+    "genre": "Gratis online",
+    "mood": "Gratis online",
+    "saved": "Gratis online"
+  }
+}

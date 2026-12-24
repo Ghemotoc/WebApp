@@ -1,0 +1,56 @@
+{
+  "heading": "Modi per accedere",
+  "intro": "Accedi con uno qualsiasi di questi. Ognuno sostituisce la password. Tienine almeno uno.",
+  "ageLine": "La verifica dell’età resta necessaria. I servizi di accesso non comunicano l’età.",
+  "listLabel": "Modi per accedere",
+  "loadFailed": "Impossibile caricare i modi per accedere. Riprova.",
+  "connected": "Collegato",
+  "notConnected": "Non collegato",
+  "connect": "Collega",
+  "connectNamed": "Collega {{what}}",
+  "disconnect": "Scollega",
+  "disconnectNamed": "Scollega {{what}}",
+  "lastWay": "Collega un altro modo prima di togliere l’ultimo.",
+  "count_one": "Hai {{count}} modo per accedere.",
+  "count_few": "Hai {{count}} modi per accedere.",
+  "count_other": "Hai {{count}} modi per accedere.",
+  "email": {
+    "name": "Email e password",
+    "detailOn": "Email e password. Cambia la password con “Password dimenticata?” nella pagina di accesso.",
+    "detailOff": "Nessuna password. Impostane una per accedere anche con l’email.",
+    "setPassword": "Imposta una password"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Usa un account Google"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Usa un account Apple"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Usa un account Outlook o Microsoft"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Usa un account Discord"
+  },
+  "passkey": {
+    "name": "Passkey",
+    "anotherName": "Un’altra passkey",
+    "detail": "Impronta, volto o PIN del dispositivo",
+    "addedOn": "Aggiunta il {{date}}",
+    "named": "passkey, {{detail}}",
+    "add": "Aggiungi una passkey",
+    "addAnother": "Aggiungi un’altra passkey"
+  },
+  "notes": {
+    "lastWay": "Collega un altro modo prima di togliere l’ultimo.",
+    "actionFailed": "Non ha funzionato. Riprova.",
+    "passkeyAdded": "Passkey aggiunta. La prossima volta scegli “Usa una passkey”.",
+    "passkeyCancelled": "Nessuna passkey aggiunta.",
+    "passwordLinkSent": "Link per la password inviato per email.",
+    "tooManyAttempts": "Troppi tentativi. Aspetta qualche minuto."
+  }
+}

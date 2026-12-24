@@ -1,0 +1,135 @@
+{
+  "notes": {
+    "readTitle": "Continua a leggere",
+    "readText": "Per pubblicare serve la verifica.",
+    "personTitle": "Decide una persona",
+    "personText": "Dopo la decisione eliminiamo il file."
+  },
+  "needed": {
+    "heading": "Età non confermata",
+    "result": "Il viso e la data di nascita non corrispondono. Didit ha eliminato la foto.",
+    "nextTitle": "Prossimo passo: un documento",
+    "nextText": "Lo controlla una persona, di solito entro 2 giorni lavorativi.",
+    "send": "Invia la prova",
+    "readOnly": "Fino ad allora puoi solo leggere. Un documento rifiutato, da solo, non chiude l’account.",
+    "readOnlySend": "Fino ad allora puoi solo leggere. Invialo entro 14 giorni, altrimenti eliminiamo l’account.",
+    "readOnlyUntil": "Fino ad allora puoi solo leggere.",
+    "refusedTitle": "Non confermata",
+    "sendAnother": "Invia un altro documento",
+    "staysOpen": "Fino ad allora l’account resta com’è."
+  },
+  "page": {
+    "documentTitle": "Invia una prova dell’età",
+    "title1": "Mostra la",
+    "title2": "data di nascita.",
+    "lead": "Una persona controlla un documento, poi lo eliminiamo.",
+    "guardianTitle1": "Chiedi a un genitore",
+    "guardianTitle2": "o tutore.",
+    "guardianLead": "Invia il suo documento d’identità e il certificato di nascita. Dopo il controllo li eliminiamo tutti e due.",
+    "heading": "Invia una prova dell’età",
+    "intro": "Una foto o una scansione in cui si vede la data di nascita.",
+    "notNeeded": "Adesso non serve nessuna prova dell’età.",
+    "backToCheck": "Verifica dell’età",
+    "loadFailed": "La pagina non si è caricata. Riprova tra poco."
+  },
+  "whose": {
+    "legend": "Di chi è il documento",
+    "own": "Il mio",
+    "ownLine": "Passaporto, carta d’identità, patente, certificato di nascita o tessera della scuola.",
+    "guardian": "Di un genitore o tutore",
+    "guardianLine": "Invia il suo documento d’identità e il certificato di nascita."
+  },
+  "kinds": {
+    "label": "Documento",
+    "passport": "Passaporto",
+    "id_card": "Carta d’identità",
+    "driving_licence": "Patente di guida",
+    "birth_certificate": "Certificato di nascita",
+    "school_card": "Tessera della scuola con la data di nascita"
+  },
+  "file": {
+    "label": "Il file",
+    "hint": "JPG, PNG o PDF, fino a 10 MB",
+    "whole": "Mostra il documento intero, senza coprire niente.",
+    "wholeBoth": "Mostra i due documenti interi, senza coprire niente.",
+    "deleted": "Eliminato dopo il controllo",
+    "deletedTip": "Lo usiamo solo per questo controllo (GDPR) e lo eliminiamo al momento della decisione, entro 30 giorni. Restano solo il risultato, la data e il metodo.",
+    "deletedTipButton": "Che cosa succede al file"
+  },
+  "own": {
+    "send": "Invia la prova",
+    "sending": "Invio in corso…"
+  },
+  "failures": {
+    "wrong_type": "Scegli un file JPG, PNG o PDF.",
+    "too_big": "Il file supera i 10 MB.",
+    "no_file": "Scegli un file.",
+    "unknown_kind": "Scegli il tipo di documento.",
+    "not_available": "Adesso non serve nessuna prova dell’età.",
+    "unavailable": "Non inviato. Riprova tra poco."
+  },
+  "guardianLink": {
+    "intro": "Gli mandiamo un link privato per email. Non serve un account.",
+    "emailLabel": "Email del genitore o tutore",
+    "languageLegend": "Lingua dell’email",
+    "send": "Invia il link",
+    "sending": "Invio in corso…",
+    "sentTitle": "Inviato a {{email}}",
+    "sentText": "Il link funziona per 14 giorni.",
+    "sendAgain": "Invia di nuovo",
+    "changeEmail": "Cambia email",
+    "declined": "{{email}} ha scelto “Non riguarda me”. Invia il link a qualcun altro, oppure invia un documento.",
+    "failures": {
+      "signed_out": "Accedi di nuovo, poi invia il link.",
+      "invalid": "Controlla l’email.",
+      "own_email": "È l’email di questo account. Usa quella del genitore o tutore.",
+      "not_available": "Adesso non serve nessuna prova dell’età.",
+      "too_soon": "Aspetta un minuto prima di inviarlo di nuovo.",
+      "unavailable": "Non inviato. Riprova tra poco."
+    }
+  },
+  "sent": {
+    "documentTitle": "Prova ricevuta",
+    "title1": "Grazie",
+    "title2": "mille.",
+    "lead": "Continua a leggere mentre controlliamo.",
+    "heading": "Inviato",
+    "receivedTitle": "Prova ricevuta",
+    "receivedText": "La controlliamo entro circa 2 giorni lavorativi; la risposta arriva nella posta in arrivo e per email.",
+    "fileTitle": "Il file",
+    "fileText": "Lo vede solo il nostro team. Lo eliminiamo dopo il controllo, al più tardi il {{date}}.",
+    "keepReading": "Continua a leggere",
+    "sendAnother": "Invia un altro documento"
+  },
+  "guardian": {
+    "documentTitle": "Prova dell’età",
+    "title1": "Un controllo",
+    "title2": "veloce.",
+    "lead": "{{name}} ha bisogno di aiuto per una verifica dell’età su {{productName}}, un sito per leggere e scrivere storie.",
+    "whyTitle": "Perché riceve questa email",
+    "whyText": "{{name}} non ha un documento, quindi può aiutare un genitore o tutore.",
+    "deletedTitle": "Eliminati dopo il controllo",
+    "deletedText": "Eliminiamo i due file dopo il controllo, entro 30 giorni.",
+    "heading": "Prova dell’età per {{name}}",
+    "intro": "Invii due file. Li controlla una persona.",
+    "idLabel": "Documento d’identità del genitore o tutore",
+    "certificateLabel": "Certificato di nascita di {{name}}",
+    "tick": "Sono il genitore o il tutore di {{name}}.",
+    "tickNeeded": "Selezioni questa casella per inviare.",
+    "send": "Invia",
+    "sending": "Invio in corso…",
+    "notForMe": "Non riguarda me",
+    "doneHeading": "Inviato",
+    "doneText": "Una persona del nostro team controlla i due file, di solito entro 2 giorni lavorativi. {{name}} riceve la risposta nella posta in arrivo e per email.",
+    "declinedHeading": "Grazie",
+    "declinedText": "Il link non funziona più. Il nostro team ne è informato.",
+    "usedHeading": "Già inviato",
+    "usedText": "File ricevuti. Una persona del nostro team li sta controllando.",
+    "expiredHeading": "Il link è scaduto",
+    "expiredText": "Era valido per 14 giorni. {{name}} può mandarne uno nuovo.",
+    "goneHeading": "Questo link non funziona",
+    "goneText": "È stato sostituito, oppure l’account non esiste più.",
+    "loadFailed": "La pagina non si è caricata. Riprovi tra poco.",
+    "noToken": "Apra il link completo dell’email."
+  }
+}

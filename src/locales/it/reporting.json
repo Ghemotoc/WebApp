@@ -1,0 +1,145 @@
+{
+  "dialog": {
+    "title": {
+      "profile": "Segnala questo profilo",
+      "story": "Segnala questa storia",
+      "chapter": "Segnala questo capitolo",
+      "comment": "Segnala questo commento",
+      "picture": "Segnala questa immagine",
+      "embed": "Segnala questa musica o questo video",
+      "atlas_item": "Segnala questo elemento del mondo della storia",
+      "message": "Segnala questo messaggio",
+      "forum_thread": "Segnala questa discussione",
+      "forum_post": "Segnala questo post",
+      "space": "Segnala questo spazio",
+      "space_join_note": "Segnala questa nota",
+      "reading_list": "Segnala questo elenco",
+      "class_point_note": "Segnala questo messaggio",
+      "class_teacher_note": "Segnala questo messaggio",
+      "class_competition": "Segnala questo concorso",
+      "story_series": "Segnala questa serie"
+    },
+    "anonymous": "{{item}}. L’altra persona non saprà chi ha inviato la segnalazione.",
+    "whatIsWrong": "Perché?",
+    "pickOne": "Scegli il motivo più adatto.",
+    "reasonMissing": "Prima scegli un motivo.",
+    "details": "Altro da aggiungere? (facoltativo)",
+    "detailsHint": "Tutto quello che ci aiuta a controllare. Fino a {{max}} caratteri.",
+    "detailsTooLong": "Resta sotto i 2.000 caratteri.",
+    "aPersonReads": "Una persona la legge e ti comunica la decisione.",
+    "messageContext": "Inviamo questo messaggio e fino a 20 messaggi precedenti, così chi controlla vede che cosa è successo.",
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "send": "Invia la segnalazione",
+    "sending": "Invio…",
+    "signedOut": "Per segnalarlo,",
+    "logIn": "accedi",
+    "orPublicForm": "o usa",
+    "publicForm": "il modulo di segnalazione pubblico.",
+    "what": {
+      "legend": "Che cosa riguarda?",
+      "whole": {
+        "story": "Tutta la storia",
+        "profile": "Tutto il profilo",
+        "space": "Tutto lo spazio",
+        "forum_post": "Tutto il post"
+      },
+      "pictures": {
+        "cover": "La copertina",
+        "avatar": "L’immagine del profilo",
+        "space_banner": "L’immagine in alto",
+        "space_logo": "Il logo",
+        "signature_picture": "L’immagine della firma"
+      }
+    }
+  },
+  "sent": {
+    "heading": "Segnalazione inviata",
+    "body": "Una persona la legge e ti comunica la decisione.",
+    "reference": "Riferimento: {{reference}}, ricevuta {{receivedAt}}.",
+    "back": "Indietro"
+  },
+  "failures": {
+    "signed_out": "Accedi per segnalarlo.",
+    "refused": "Impossibile accettare questa segnalazione. Non si possono segnalare i propri contenuti, oppure il contenuto non c’è più.",
+    "too_many": "Hai raggiunto il limite di segnalazioni di quest’ora. Riprova più tardi.",
+    "unreachable": "Impossibile raggiungere il nostro server. Riprova.",
+    "paused": "Le segnalazioni sono sospese per questo account. Puoi ancora leggere e scrivere."
+  },
+  "reasons": {
+    "illegal_content": {
+      "label": "Contenuto illegale",
+      "hint": "Viola la legge in un altro modo."
+    },
+    "harassment": {
+      "label": "Molestie",
+      "hint": "Bullismo, minacce o attacchi rivolti a una persona."
+    },
+    "insults": {
+      "label": "Insulti",
+      "hint": "Insulta qualcuno o usa nomi offensivi."
+    },
+    "self_harm": {
+      "label": "Autolesionismo",
+      "hint": "Incoraggia o mostra l’autolesionismo o il suicidio."
+    },
+    "child_sexual_content": {
+      "label": "Contenuto sessuale che coinvolge un minore",
+      "hint": "Qualsiasi contenuto sessuale che coinvolge una persona con meno di 18 anni. È la prima cosa di cui ci occupiamo."
+    },
+    "threat_to_minor": {
+      "label": "Minaccia a un minore",
+      "hint": "Adescamento (grooming), minacce o pressioni rivolte a una persona con meno di 18 anni. È la prima cosa di cui ci occupiamo."
+    },
+    "terrorism": {
+      "label": "Terrorismo",
+      "hint": "Sostiene o promuove il terrorismo."
+    },
+    "hate": {
+      "label": "Odio",
+      "hint": "Attacca le persone per quello che sono."
+    },
+    "spam": {
+      "label": "Spam",
+      "hint": "Pubblicità, truffe o lo stesso post ripetuto più volte."
+    },
+    "copyright": {
+      "label": "Diritto d’autore",
+      "hint": "Usa senza permesso l’opera di qualcuno, forse la tua."
+    },
+    "copied_published_work": {
+      "label": "Copiato da un’opera pubblicata",
+      "hint": "Testo preso da un libro o da un articolo pubblicato."
+    },
+    "undisclosed_ai": {
+      "label": "Manca l’etichetta IA",
+      "hint": "Scritto con l’IA ma senza l’etichetta Con l’aiuto dell’IA."
+    },
+    "other": {
+      "label": "Altro",
+      "hint": "Qualcos’altro. Raccontacelo qui sotto."
+    }
+  },
+  "copied": {
+    "legend": "Da dove è stato copiato? (facoltativo)",
+    "titleHelps": "Anche solo il titolo dell’opera pubblicata aiuta.",
+    "selected": "Il passaggio che hai selezionato",
+    "removeSelected": "Non includere il passaggio selezionato",
+    "title": "Titolo dell’opera pubblicata (facoltativo)",
+    "author": "Autore (facoltativo)",
+    "reference": "ISBN o link (facoltativo)",
+    "passage": "Il passaggio corrispondente nell’opera pubblicata (facoltativo)",
+    "passageHint": "Incolla le righe copiate, così un moderatore può confrontarle."
+  },
+  "questions": {
+    "heading": "Domande sulle segnalazioni",
+    "intro": "Ai moderatori serve sapere qualcosa in più per esaminare la segnalazione. La risposta la vedono solo loro.",
+    "about": "Sulla segnalazione {{reference}} ({{reason}})",
+    "answer": "Risposta",
+    "send": "Invia la risposta",
+    "thanks": "Grazie. I moderatori hanno la risposta.",
+    "loadFailed": "Impossibile caricare le domande. Riprova più tardi.",
+    "answerFailed": "Impossibile inviare la tua risposta. Riprova.",
+    "missing": "Prima scrivi una risposta."
+  }
+}
