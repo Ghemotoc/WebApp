@@ -14,10 +14,11 @@ The language menus and saving the interface language. Built by S1-E1-04; the Nor
 - `api/profileLocale.ts`: reads `profiles.locale` (own row only, `profiles_select_own`) and saves through `set_my_locale()`.
 
 Which language is shown, in order (LANG-3, Robert, 17 Dec 2026; replaces the Romanian-first rule of 17 Oct 2026 and the country step of MARKETS-2a):
-1. a signed-in person's account language;
-2. otherwise the language last chosen in this browser (`src/lib/language-preference.ts`);
-3. otherwise, on a first visit, the language the address names, else the browser's own language when the site offers it, else English (`startingLanguageOf`, `lib/firstVisitLanguage.ts`; LANG-3);
-4. nothing is stored about the browser's language; it is read again on each first visit.
+1. the language the address names (`/sv`, `/sv/help`), when it is open, for as long as the page stays open or until the person picks another from the menu. Nothing is saved: a link is not a choice (S1-E18-25, Robert, 24 Dec 2026; before, it counted only on a first visit). `src/lib/visit-language.ts` keeps it in memory, and `lib/settleVisitLanguage.ts` ends it when the language turns out to be closed;
+2. otherwise a signed-in person's account language;
+3. otherwise the language last chosen in this browser (`src/lib/language-preference.ts`);
+4. otherwise, on a first visit, the browser's own language when the site offers it, else English (`startingLanguageOf`, `lib/firstVisitLanguage.ts`; LANG-3);
+5. nothing is stored about the browser's language; it is read again on each first visit.
 
 How a translation lands (S1-E18-01): add `src/locales/<code>/<file>.json`; no code changes. Every language after English and Romanian is one download with its texts (`src/lib/other-languages/`), asked for only by its readers. A text it doesn't have reads in English, key by key, never in Romanian. Staff pages stay in English and Romanian, so `scripts/contracts/staff-texts.ts` lists the texts no other language needs. `npm run i18n:check` warns about missing texts, and fails on them once the language is in `completeLanguages` (`scripts/check-other-languages.ts`): add it there before staff open the language. Staff can write or correct a text in any language in Staff › Website › Interface text.
 

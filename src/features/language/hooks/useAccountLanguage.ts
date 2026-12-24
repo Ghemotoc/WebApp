@@ -9,6 +9,8 @@
  * different person signs in. Supabase repeats the sign-in event for the same person (for example
  * when the window gets focus again); those repeats are ignored, so a language the person has just
  * picked is never switched back by a late read (found by the S1-E1-QA epic check).
+ * A visit that opened on an address naming its language ("/sv") keeps that language instead
+ * (S1-E18-25; src/lib/visit-language.ts).
  * Without Supabase settings (getSupabaseClient() returns null) it does nothing.
  */
 import { useContext, useEffect } from 'react';
@@ -22,6 +24,7 @@ import {
   mayApplyAccountLanguage,
   readAccountLanguage,
 } from '../api/profileLocale';
+import { settleVisitLanguage } from '../lib/settleVisitLanguage';
 
 /** The Auth events after which the account's language should be applied. */
 const eventsThatBringAnAccount = new Set(['INITIAL_SESSION', 'SIGNED_IN']);
@@ -59,6 +62,9 @@ export function useAccountLanguage(): void {
      * saved, their choice wins.
      */
     async function applyAccountLanguage(client: AppSupabaseClient) {
+      // A visit that opened on a link in a language ("/sv") stays in it, and nothing is saved
+      // (S1-E18-25).
+      if ((await settleVisitLanguage(i18n)) !== null) return;
       const languageBeforeRead = i18n.language;
       const choicesBeforeRead = languageChoiceCount();
       const accountLanguage = await readAccountLanguage(client);

@@ -33,4 +33,9 @@ describe('PassageLines', () => {
     const { container } = render(<PassageLines passage="It was a bright cold day in April." />);
     expect(container.innerHTML).toBe('<p class="m-0">It was a bright cold day in April.</p>');
   });
+
+  it('leaves out the backslash that Markdown puts before a sign', () => {
+    const { container } = render(<PassageLines passage={'\\4. Macht hoch\\! die th\u00fcr'} />);
+    expect(container.textContent).toBe('4. Macht hoch! die th\u00fcr');
+  });
 });

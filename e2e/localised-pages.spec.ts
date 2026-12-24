@@ -9,7 +9,8 @@
  *   language;
  * - the footer's language menu moves the address to the same page in the new language;
  * - a first-time visitor reads an address in its language, and nothing is saved in the browser;
- *   a visitor who has chosen a language keeps it and the address follows;
+ *   a visitor who has chosen a language keeps it at a plain address, and the address follows (a link
+ *   that names a language wins for that visit: e2e/language-links.spec.ts);
  * - an older "/<country>/<language>/…" address forwards to its new one;
  * - a language no market offers is "page not found";
  * - an admin picks Svenska at the side, publishes a page with one field filled, and a visitor at
@@ -186,13 +187,16 @@ test.describe('Website pages by language (LANG-1)', () => {
 
   test('an unknown page is "page not found", in any language', async ({ browser }) => {
     // Every prefixed language has a market listing it (MARKETS-2a seeds the Nordic ones, closed),
-    // so a language address itself is never "not found"; a page that doesn't exist is. A visitor
-    // who chose English follows to the plain address first (LANG-1).
-    for (const address of ['/no-such-page', '/ro/no-such-page', '/sv/no-such-page']) {
+    // so a language address itself is never "not found"; a page that doesn't exist is. The page is in
+    // the language the address names when that one is open, else in the one chosen before (S1-E18-25).
+    const headings = {
+      '/no-such-page': 'This page isn’t here',
+      '/ro/no-such-page': 'Pagina asta nu e aici',
+      '/sv/no-such-page': 'This page isn’t here',
+    };
+    for (const [address, heading] of Object.entries(headings)) {
       const page = await openWithChoice(browser, address, 'en');
-      await expect(
-        page.getByRole('heading', { level: 2, name: 'This page isn’t here' }),
-      ).toBeVisible();
+      await expect(page.getByRole('heading', { level: 2, name: heading })).toBeVisible();
       await page.context().close();
     }
   });

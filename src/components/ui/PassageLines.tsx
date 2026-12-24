@@ -14,6 +14,17 @@
 import { isVerse, stanzasOf, type VerseLine } from '@/lib/verseLines';
 import { cn } from '@/lib/utils';
 
+/**
+ * Takes out the backslash a chapter's Markdown puts before a sign ("\4\. Macht hoch" is
+ * "4. Macht hoch"), because a passage is shown as plain text (S1-E18-22).
+ *
+ * @param passage - the passage as the database sends it
+ * @returns the passage without those backslashes
+ */
+function withoutEscapes(passage: string): string {
+  return passage.replace(/\\(?=[\d!-/:-@[-`{-~])/g, '');
+}
+
 /** One line of a poem, set in as far as its writer set it. */
 function PoemLine({ line }: { line: VerseLine }) {
   return (
@@ -32,10 +43,11 @@ function PoemLine({ line }: { line: VerseLine }) {
  * @returns one paragraph of prose, or the poem's stanzas
  */
 export function PassageLines({ passage }: { passage: string }) {
-  if (!isVerse(passage)) return <p className="m-0">{passage}</p>;
+  const plainPassage = withoutEscapes(passage);
+  if (!isVerse(plainPassage)) return <p className="m-0">{plainPassage}</p>;
   return (
     <div className="tmc-passage-poem">
-      {stanzasOf(passage).map((stanza, stanzaIndex) => (
+      {stanzasOf(plainPassage).map((stanza, stanzaIndex) => (
         <p key={stanzaIndex} className="m-0 mt-4 first:mt-0">
           {stanza.map((line, lineIndex) => (
             <PoemLine key={lineIndex} line={line} />

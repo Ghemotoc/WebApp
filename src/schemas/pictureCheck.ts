@@ -6,7 +6,22 @@
  */
 import { z } from 'zod';
 
-import { Constants } from '../lib/database.types';
+import type { Database } from '../lib/database.types';
+
+type PictureStatus = Database['public']['Enums']['picture_status'];
+
+/**
+ * Every status of the generated enum. The type check fails when the database adds or drops one, and
+ * only these five words travel with the first download, not the whole list of database values
+ * (bundle:check, S1-E18-25).
+ */
+const pictureStatuses: Record<PictureStatus, PictureStatus> = {
+  pending: 'pending',
+  passed: 'passed',
+  held: 'held',
+  approved: 'approved',
+  removed: 'removed',
+};
 
 /** The longest original file name kept for the check (the stub reads it; nothing stores it). */
 export const originalNameLimit = 200;
@@ -22,7 +37,7 @@ export type PictureCheckRequest = z.infer<typeof pictureCheckRequestSchema>;
 
 /** The answer: the picture's status after the check, from the generated enum (rule 14). */
 export const pictureCheckResponseSchema = z.object({
-  status: z.enum(Constants.public.Enums.picture_status),
+  status: z.enum(pictureStatuses),
 });
 
 /** A checked answer. */
