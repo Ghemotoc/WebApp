@@ -1,7 +1,8 @@
 /**
  * SpaceRulesCard: "Space rules", numbered, then "The community guidelines apply here too" (bundle
  * FORUMS-2, part a; S1-E8-06 criterion 1; the board's side card).
- * Board F08 of the website new look (NEWLOOK-9b): a box with a hairline edge (the kit's .lbox),
+ * Board F08 of the website new look (NEWLOOK-9b): a filled box without a line round it (Robert, 19 Dec
+ * 2026: no boxes with a line; S1-E11-103, before that the kit's .lbox),
  * the subheading, the owner's rules as a numbered list, then one meta line: "Set by the owner."
  * and the community guidelines as a link. On New thread in a space (board F09) a "See the space"
  * link closes the box (`footer`).
@@ -36,7 +37,7 @@ export function SpaceRulesCard({
   return (
     <section
       aria-labelledby="space-rules-heading"
-      className="flex flex-col gap-3 rounded-card border border-hairline p-5"
+      className="flex flex-col gap-3 rounded-card bg-surface p-5"
     >
       <Heading id="space-rules-heading" className="m-0 type-subheading">
         {t('rules.title')}
