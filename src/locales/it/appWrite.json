@@ -1,5 +1,64 @@
 {
-  "editorOnWebsite": "L’editor è su {{siteDomain}}",
-  "sameAccount": "Accedi lì con lo stesso account.",
-  "openEditor": "Apri l’editor"
+  "keepWriting": "Continua",
+  "keepWritingLabel": "Continua {{story}}",
+  "start": {
+    "title": "Qui comincia una storia, una raccolta di poesie o un’opera teatrale.",
+    "body": "Le bozze restano private finché non si pubblica un capitolo."
+  },
+  "kept": {
+    "heading": "Su questo dispositivo",
+    "body": "Questi testi partono quando torna la connessione."
+  },
+  "note": {
+    "onDevice": "Nessuna connessione. Salvato su questo dispositivo.",
+    "conflict": "Scegli quale versione tenere.",
+    "notActive": "La scrittura è disattivata per questo account. Il testo resta su questo dispositivo.",
+    "gone": "Questo capitolo è stato eliminato. Copia il testo per tenerlo.",
+    "published": "Le modifiche si salvano come bozza. I lettori le vedono dopo Aggiorna.",
+    "conflictTitle": "Modificato su un altro dispositivo"
+  },
+  "websitePart": "Questa parte si modifica su {{siteDomain}}.",
+  "websiteLayout": "Le ricette e le guide pratiche si aprono su {{siteDomain}}.",
+  "openEditor": "Apri l’editor",
+  "emptyText": "Ancora nessun testo",
+  "off": {
+    "staffTitle": "Gli account del team possono solo leggere",
+    "staffBody": "Scrivi con un account personale.",
+    "waitlistBody": "Potrai scrivere quando arriva il tuo turno nella lista d’attesa. Ti avvisa un’email.",
+    "suspendedTitle": "Account sospeso",
+    "decision": "Vedi la decisione"
+  },
+  "compare": {
+    "copy": "Copia il testo",
+    "other": "Altro dispositivo",
+    "failedTitle": "Questa versione non si è caricata",
+    "failedBody": "Controlla la connessione e riprova."
+  },
+  "notPublished": "Non pubblicato",
+  "empty": {
+    "title": "Ancora nessuna storia",
+    "body": "Privata finché non si pubblica il primo capitolo."
+  },
+  "dayAndMonth": "{{day}} {{month}}",
+  "earlierChapters": "Capitoli precedenti",
+  "earlierPoems": "Poesie precedenti",
+  "poems": "Poesie",
+  "noPoems": "Ancora nessuna poesia",
+  "publishing": {
+    "time": "Ora",
+    "lastChapter": "Ultimo capitolo",
+    "tell_one": "Avvisa {{formatted}} follower",
+    "tell_few": "Avvisa {{formatted}} follower",
+    "tell_many": "Avvisa {{formatted}} di follower",
+    "tell_other": "Avvisa {{formatted}} follower",
+    "update": "Aggiorna",
+    "weekday": "{{weekday}} {{day}} {{month}}",
+    "at": "{{day}}, {{time}}"
+  },
+  "row": {
+    "menu": "Opzioni per {{chapter}}",
+    "moveEarlier": "Sposta prima",
+    "moveLater": "Sposta dopo",
+    "deleteBody": "Nascosto subito ai lettori. Eliminato definitivamente dopo 30 giorni. Fino ad allora puoi ripristinarlo su {{siteDomain}}."
+  }
 }

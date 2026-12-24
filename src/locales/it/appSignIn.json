@@ -12,11 +12,30 @@
     "body_other": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} minuti, o reimposta subito la password."
   },
   "websiteOnly": "Questo account funziona solo sul sito.",
+  "company": {
+    "or": "oppure",
+    "hasAccount": "Esiste già un account con questa email. Accedi con la sua password o con un codice via email."
+  },
   "finish": {
     "heading": "Ci siamo quasi",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "signedInAs": "Accesso come {{email}}."
   },
   "logInAfter": "Hai aperto il link? Accedi qui.",
+  "joinWithEmail": "Iscriviti con l’email",
+  "continueWithEmail": "Continua con l’email",
+  "openEmailApp": "Apri l’app email",
+  "changeEmail": "Cambia email",
+  "confirmHelp": "Non è arrivata? Controlla lo spam. Il link vale un’ora. Senza conferma entro 30 giorni, l’account viene eliminato.",
+  "linkHour": "Il link vale un’ora.",
+  "available": "Disponibile",
+  "discord": "Iscrizione fatta con Discord? Accedi con un codice.",
+  "ageCheck": {
+    "stillHeading": "Il controllo è ancora in corso",
+    "stillBody": "Il risultato può richiedere qualche minuto.",
+    "checkAgain": "Controlla di nuovo",
+    "manualReply": "Una persona risponde entro 5 giorni lavorativi e può chiedere una prova dell’età."
+  },
   "months": {
     "january": "gennaio",
     "february": "febbraio",
@@ -30,9 +49,5 @@
     "october": "ottobre",
     "november": "novembre",
     "december": "dicembre"
-  },
-  "company": {
-    "or": "oppure",
-    "hasAccount": "Esiste già un account con questa email. Accedi con la sua password o con un codice via email."
   }
 }

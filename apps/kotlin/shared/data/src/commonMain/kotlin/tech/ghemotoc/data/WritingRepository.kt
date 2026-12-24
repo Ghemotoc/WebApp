@@ -295,7 +295,7 @@ class WritingRepository(private val calls: DatabaseCalls, private val tables: Ta
     suspend fun keepUnpicked(code: String, unpicked: ChapterWords?): Boolean {
         val answer = calls.call(
             KeepUnpickedChapterVersionRpc.NAME,
-            KeepUnpickedChapterVersionRpc.Args(code, unpicked?.body, unpicked?.title),
+            KeepUnpickedChapterVersionRpc.Args(code, unpickedBody = unpicked?.body, unpickedTitle = unpicked?.title),
             KeepUnpickedChapterVersionRpc.Args.serializer(),
             KeepRow.serializer(),
         )

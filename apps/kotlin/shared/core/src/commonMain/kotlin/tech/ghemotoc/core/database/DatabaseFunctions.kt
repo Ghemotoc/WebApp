@@ -899,6 +899,7 @@ object KeepUnpickedChapterVersionRpc {
     data class Args(
         @SerialName("chapter_code") val chapterCode: String,
         @SerialName("unpicked_body") val unpickedBody: String? = null,
+        @SerialName("unpicked_fields") val unpickedFields: JsonElement? = null,
         @SerialName("unpicked_title") val unpickedTitle: String? = null,
     )
 

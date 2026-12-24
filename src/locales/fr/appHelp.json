@@ -1,0 +1,17 @@
+{
+  "helpCenter": "Centre d’aide",
+  "topics": "Thèmes",
+  "about": "À propos",
+  "new_one": "{{count}} nouvelle réponse",
+  "new_few": "{{count}} nouvelles réponses",
+  "new_many": "{{count}} de nouvelles réponses",
+  "new_other": "{{count}} nouvelles réponses",
+  "steps": "Étapes (facultatif)",
+  "deviceDetails": "Ajouter les informations sur l’appareil",
+  "bugSent": "Rapport de bug envoyé : {{reference}}",
+  "view": "Voir",
+  "authorities": "Autorités et notifications légales",
+  "reportThere": "Pour signaler quelque chose vu ici, utilise Signaler juste à côté.",
+  "fullTextOf": "{{part}} : texte complet",
+  "closeTextOf": "{{part}} : fermer le texte complet"
+}

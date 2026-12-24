@@ -38,6 +38,8 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__parentConsent__notice__action
 import tech.ghemotoc.ui.resources.account__parentConsent__notice__withdrawnBody
 import tech.ghemotoc.ui.resources.account__parentConsent__withdrawnHeading
+import tech.ghemotoc.ui.resources.common__language__en
+import tech.ghemotoc.ui.resources.common__language__ro
 import tech.ghemotoc.ui.resources.parentConsent__agreedBody
 import tech.ghemotoc.ui.resources.parentConsent__agreedHeading
 import tech.ghemotoc.ui.resources.parentConsent__changeEmail
@@ -54,8 +56,6 @@ import tech.ghemotoc.ui.resources.parentConsent__failures__unavailable
 import tech.ghemotoc.ui.resources.parentConsent__heading
 import tech.ghemotoc.ui.resources.parentConsent__intro
 import tech.ghemotoc.ui.resources.parentConsent__languageLabel
-import tech.ghemotoc.ui.resources.parentConsent__languages__en
-import tech.ghemotoc.ui.resources.parentConsent__languages__ro
 import tech.ghemotoc.ui.resources.parentConsent__meanwhile
 import tech.ghemotoc.ui.resources.parentConsent__nothingToDo
 import tech.ghemotoc.ui.resources.parentConsent__opensAfter
@@ -182,8 +182,8 @@ private fun ReadStoriesButton(onLeave: () -> Unit) =
 /** The two languages of the email, each in its own words. */
 @Composable
 private fun emailLanguages(): List<PickChoice<ConsentRequest.Language>> = listOf(
-    PickChoice(ConsentRequest.Language.EN, stringResource(Res.string.parentConsent__languages__en)),
-    PickChoice(ConsentRequest.Language.RO, stringResource(Res.string.parentConsent__languages__ro)),
+    PickChoice(ConsentRequest.Language.EN, stringResource(Res.string.common__language__en)),
+    PickChoice(ConsentRequest.Language.RO, stringResource(Res.string.common__language__ro)),
 )
 
 /** "No yes by 6 January 2027? The account and its data are deleted.", or null without a date. */

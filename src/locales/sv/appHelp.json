@@ -1,0 +1,16 @@
+{
+  "helpCenter": "Hjälpcenter",
+  "topics": "Ämnen",
+  "about": "Om",
+  "new_one": "{{count}} nytt svar",
+  "new_few": "{{count}} nya svar",
+  "new_other": "{{count}} nya svar",
+  "steps": "Steg (valfritt)",
+  "deviceDetails": "Bifoga uppgifter om enheten",
+  "bugSent": "Felrapporten är skickad: {{reference}}",
+  "view": "Visa",
+  "authorities": "Myndigheter och juridiska anmälningar",
+  "reportThere": "Vill du anmäla något du ser här? Tryck på Anmäl intill det.",
+  "fullTextOf": "{{part}}: hela texten",
+  "closeTextOf": "{{part}}: stäng hela texten"
+}

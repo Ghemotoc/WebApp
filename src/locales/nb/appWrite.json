@@ -1,5 +1,63 @@
 {
-  "editorOnWebsite": "Du skriver på {{siteDomain}}",
-  "sameAccount": "Logg inn der med samme konto.",
-  "openEditor": "Åpne skriveverktøyet"
+  "keepWriting": "Fortsett",
+  "keepWritingLabel": "Fortsett på {{story}}",
+  "start": {
+    "title": "Her begynner en fortelling, en diktsamling eller et skuespill.",
+    "body": "Utkast er private til et kapittel publiseres."
+  },
+  "kept": {
+    "heading": "På denne enheten",
+    "body": "Disse tekstene sendes når forbindelsen er tilbake."
+  },
+  "note": {
+    "onDevice": "Uten nett. Lagret på denne enheten.",
+    "conflict": "Velg hvilken versjon du vil beholde.",
+    "notActive": "Denne kontoen kan ikke skrive nå. Teksten blir værende på denne enheten.",
+    "gone": "Kapittelet er slettet. Kopier teksten for å beholde den.",
+    "published": "Endringene lagres som utkast. Leserne ser dem når du har trykket på Oppdater.",
+    "conflictTitle": "Endret på en annen enhet"
+  },
+  "websitePart": "Denne delen endres på {{siteDomain}}.",
+  "websiteLayout": "Oppskrifter og veiledninger åpnes på {{siteDomain}}.",
+  "openEditor": "Åpne skriveverktøyet",
+  "emptyText": "Ingen tekst ennå",
+  "off": {
+    "staffTitle": "Teamets kontoer kan bare lese",
+    "staffBody": "Skriv med en privat konto.",
+    "waitlistBody": "Du kan skrive når det blir din tur på ventelisten. Da får du en e-post.",
+    "suspendedTitle": "Kontoen er midlertidig stengt",
+    "decision": "Se avgjørelsen"
+  },
+  "compare": {
+    "copy": "Kopier teksten",
+    "other": "Annen enhet",
+    "failedTitle": "Versjonen kunne ikke lastes",
+    "failedBody": "Kontroller forbindelsen, og prøv igjen."
+  },
+  "notPublished": "Ikke publisert",
+  "empty": {
+    "title": "Ingen fortellinger ennå",
+    "body": "Privat til det første kapittelet publiseres."
+  },
+  "dayAndMonth": "{{day}}. {{month}}",
+  "earlierChapters": "Tidligere kapitler",
+  "earlierPoems": "Tidligere dikt",
+  "poems": "Dikt",
+  "noPoems": "Ingen dikt ennå",
+  "publishing": {
+    "time": "Klokkeslett",
+    "lastChapter": "Siste kapittel",
+    "tell_one": "Si fra til {{formatted}} følger",
+    "tell_few": "Si fra til {{formatted}} følgere",
+    "tell_other": "Si fra til {{formatted}} følgere",
+    "update": "Oppdater",
+    "weekday": "{{weekday}} {{day}}. {{month}}",
+    "at": "{{day}} kl. {{time}}"
+  },
+  "row": {
+    "menu": "Valg for {{chapter}}",
+    "moveEarlier": "Flytt tidligere",
+    "moveLater": "Flytt senere",
+    "deleteBody": "Skjules for leserne med en gang. Slettes for godt etter 30 dager. Fram til da kan du gjenopprette det på {{siteDomain}}."
+  }
 }
