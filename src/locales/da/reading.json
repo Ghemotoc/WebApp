@@ -169,7 +169,10 @@
     "partsInLibraryFact_few": "{{have}} af {{count}} dele",
     "partsInLibraryFact_other": "{{have}} af {{count}} dele",
     "visitorPrompt": "Log ind for at følge, like eller gemme.",
-    "moreLikeThis": "Flere af samme slags"
+    "moreLikeThis": "Flere af samme slags",
+    "promptTagLabel": "Fortællinger ud fra skriveidéen »{{name}}«",
+    "weeklyPrompt": "Ugens skriveidé",
+    "campaignPrompt": "Skriveidé"
   },
   "reader": {
     "next": "Næste kapitel",

@@ -81,6 +81,7 @@ import { LinkDialog } from './LinkDialog';
 import { PlayCastPanel } from './PlayCastPanel';
 import { PoemPanel } from './PoemPanel';
 import { PlayNameBar } from './PlayNameBar';
+import { PromptNotSavedNotice } from './PromptNotSavedNotice';
 import { PublishPanel } from './PublishPanel';
 import { HowToFieldsEditor } from './HowToFieldsEditor';
 import { HowToSettingsBox } from './HowToSettingsBox';
@@ -902,6 +903,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
       />
       {/* Below 1024 px the formatting bar floats at the bottom, so the page keeps room for it. */}
       <div className="px-3 pt-3 pb-20 sm:px-6 lg:px-8 lg:pt-6 lg:pb-8">
+        <PromptNotSavedNotice />
         <EditorColumns {...columns} editorHistory={editorHistory} language={storyLanguage} />
       </div>
       <EditorSheets

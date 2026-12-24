@@ -1,0 +1,165 @@
+{
+  "documentTitle": "Skriv · {{productName}}",
+  "heading": "Skriv",
+  "newStory": "Ny berättelse",
+  "storiesHeading": "Berättelse för berättelse",
+  "signedOut": "Logga in för att se berättelser.",
+  "empty": {
+    "filteredTitle": "Inga berättelser med den statusen"
+  },
+  "created": "Berättelsen är sparad. Bara du ser den tills kapitel ett är ute.",
+  "lead": {
+    "stories_one": "En berättelse.",
+    "stories_few": "{{words}} berättelser.",
+    "stories_other": "{{words}} berättelser.",
+    "waiting": "Kapitel {{number}} av {{title}} väntar.",
+    "waitingWithReaders_one": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+    "waitingWithReaders_few": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+    "waitingWithReaders_other": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+    "numberWords": {
+      "2": "Två",
+      "3": "Tre",
+      "4": "Fyra",
+      "5": "Fem",
+      "6": "Sex",
+      "7": "Sju",
+      "8": "Åtta",
+      "9": "Nio",
+      "10": "Tio"
+    }
+  },
+  "storyCountLabel_one": "{{count}} berättelse",
+  "storyCountLabel_few": "{{count}} berättelser",
+  "storyCountLabel_other": "{{count}} berättelser",
+  "firstStory": {
+    "title": "Inget skrivet än",
+    "lead": "Berättelser, dikter och pjäser visas här, med läsarnas reaktioner när kapitel ett är ute.",
+    "newStory": "Ny berättelse",
+    "plan": "Planera innan du skriver",
+    "joinClass": "Gå med i en klass",
+    "box": {
+      "title": "Varje berättelse börjar med ett kapitel",
+      "line": "Skriv det, publicera när det är klart, så får följarna veta det."
+    },
+    "guides": {
+      "heading": "Guider för en första berättelse",
+      "all": "Skrivguider"
+    },
+    "steps": {
+      "label": "Det här händer sedan",
+      "kicker": "Tre steg till en första läsare",
+      "write": {
+        "title": "Skriv kapitel 1",
+        "line": "Utkast sparas medan du skriver. Bara du ser dem."
+      },
+      "publish": {
+        "title": "Publicera nu eller en vald dag",
+        "line": "Ställ in åldersgräns och kommentarer en gång, för hela berättelsen."
+      },
+      "readers": {
+        "title": "Läsarna hittar den",
+        "line": "Följarna får en notis. Deras anteckningar och gilla-markeringar visas här."
+      }
+    }
+  },
+  "dashboard": {
+    "fewerThanFive": "färre än 5",
+    "fewerShort": "< 5",
+    "loadFailed": "Det gick inte att ladda siffrorna. Försök igen.",
+    "totals": {
+      "heading": "Så reagerar läsarna",
+      "periodLabel": "Tidsperiod",
+      "last30Days": "Senaste 30 dagarna",
+      "allTime": "Sedan starten",
+      "reads": "Läsningar",
+      "likes": "Gilla-markeringar",
+      "readers": "Läsare",
+      "notes": "Anteckningar",
+      "upFirst": "upp {{value}} % mot månaden innan",
+      "downFirst": "ner {{value}} % mot månaden innan",
+      "up": "upp {{value}} %",
+      "down": "ner {{value}} %",
+      "same": "samma som månaden innan",
+      "privacyLine": "Skribenter ser aldrig vem som har läst. Under 5 läsare visas som ”färre än 5”.",
+      "privacyFact": "Bara summor",
+      "privacyTipLabel": "Om att bara visa summor"
+    },
+    "followers": {
+      "rangeLabel": "Tidsintervall",
+      "rangesInSentence": {
+        "7": "senaste 7 dagarna",
+        "30": "senaste 30 dagarna",
+        "90": "senaste 90 dagarna",
+        "365": "senaste 365 dagarna"
+      },
+      "plotName": "Följare över tid, {{range}}",
+      "tableCaption": {
+        "day": "Följare i slutet av varje dag, {{range}}",
+        "week": "Följare i slutet av varje vecka, {{range}}",
+        "month": "Följare i slutet av varje månad, {{range}}"
+      },
+      "whenColumn": {
+        "day": "Dag",
+        "week": "Vecka från",
+        "month": "Månad"
+      },
+      "totalColumn": "Följare",
+      "gainedColumn": {
+        "day": "Nya den dagen",
+        "week": "Nya den veckan",
+        "month": "Nya den månaden"
+      },
+      "tipTotal_one": "{{value}} följare",
+      "tipTotal_few": "{{value}} följare",
+      "tipTotal_other": "{{value}} följare",
+      "tipTotalFew": "färre än 5 följare",
+      "tipWhen": {
+        "day": "{{date}}",
+        "week": "veckan från {{date}}",
+        "month": "{{date}}"
+      },
+      "tipGained": "+{{value}}",
+      "tipGainedFew": "färre än 5 nya",
+      "loadFailed": "Det gick inte att ladda följarna. Försök igen.",
+      "boxHeading": "Följare över tid",
+      "rangesShort": {
+        "7": "7 dagar",
+        "30": "30 dagar",
+        "90": "90 dagar",
+        "365": "12 månader"
+      },
+      "viewLabel": "Visa som",
+      "chart": "Diagram",
+      "table": "Tabell"
+    },
+    "notPublished": {
+      "heading": "Inte publicerat än",
+      "empty": "Inget väntar: alla kapitel är ute.",
+      "savedWhen": "sparat {{when}}",
+      "edit": "Redigera",
+      "reschedule": "Ändra tiden",
+      "rowTitle": "{{story}} · kapitel {{number}}"
+    },
+    "table": {
+      "regionLabel": "Siffror per kapitel för {{title}}. Rulla i sidled på små skärmar.",
+      "caption": "Siffror per kapitel sedan starten.",
+      "chapter": "Kapitel",
+      "status": "Läge",
+      "reads": "Läsningar",
+      "likes": "Gilla-markeringar",
+      "comments": "Anteckningar",
+      "row": "{{number}} · {{title}}"
+    },
+    "comments": {
+      "onChapter": "till kapitel {{number}} · {{when}}",
+      "reply": "Svara",
+      "replyLabel": "Svara {{name}} på kapitel {{number}}",
+      "empty": "Inga kommentarer än. Läsarnas kommentarer till kapitel visas här.",
+      "onChapterOf": "till kapitel {{number}} av {{title}} · {{when}}",
+      "boxHeading": "Senaste anteckningarna och kommentarerna",
+      "inbox": "Inkorg",
+      "rowMeta": "{{name}} · kommentar till {{title}}, kapitel {{number}} · {{when}}",
+      "quote": "”{{text}}”"
+    }
+  }
+}

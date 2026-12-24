@@ -10,7 +10,6 @@
  * notes on paragraphs join the list with the NEWLOOK-7a database part (docs/board-fixes.md).
  * Who uses it: YourWritingPage, once a chapter is out. Its rows come from writer_dashboard().
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
@@ -18,6 +17,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 
 import type { LatestComment } from '../api/dashboard';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** The most characters a row quotes before it stops at "…", so a long comment stays one row. */
 const quotedCharacters = 140;
@@ -43,7 +43,7 @@ function quotedWords(body: string): string {
  * @returns the list item
  */
 function CommentRow({ comment, storyTitle }: { comment: LatestComment; storyTitle: string }) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useYourWritingTranslation();
   const place = { name: comment.displayName, title: storyTitle, number: comment.chapterPosition };
   return (
     <li data-testid="writer-comment" className="border-b border-border">
@@ -53,10 +53,10 @@ function CommentRow({ comment, storyTitle }: { comment: LatestComment; storyTitl
       >
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="type-label font-semibold break-words text-ink-heading">
-            {t('dashboard.comments.quote', { text: quotedWords(comment.body) })}
+            {t('yourWriting:dashboard.comments.quote', { text: quotedWords(comment.body) })}
           </span>
           <span className="type-meta break-words">
-            {t('dashboard.comments.rowMeta', {
+            {t('yourWriting:dashboard.comments.rowMeta', {
               ...place,
               when: timeAgo(comment.createdAt, i18n.language),
             })}
@@ -82,7 +82,7 @@ export function LatestComments({
   comments: LatestComment[];
   storyTitles: Map<string, string>;
 }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <section
       aria-labelledby="dashboard-comments-heading"
@@ -90,14 +90,14 @@ export function LatestComments({
     >
       <div className="flex flex-wrap items-center justify-between gap-x-6">
         <h2 id="dashboard-comments-heading" className="m-0 type-subheading text-ink-heading">
-          {t('dashboard.comments.boxHeading')}
+          {t('yourWriting:dashboard.comments.boxHeading')}
         </h2>
         <Link to="/write/comments" className={buttonClassName({ variant: 'text' }, 'h-auto')}>
-          {t('dashboard.comments.inbox')}
+          {t('yourWriting:dashboard.comments.inbox')}
         </Link>
       </div>
       {comments.length === 0 ? (
-        <p className="m-0 type-body text-ink-muted">{t('dashboard.comments.empty')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('yourWriting:dashboard.comments.empty')}</p>
       ) : (
         <ul className="m-0 list-none border-t border-border p-0">
           {comments.map((comment) => (

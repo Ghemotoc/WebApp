@@ -12,8 +12,10 @@
  *    not a choice). That happens once, on arrival: picking a language from the menu afterwards
  *    moves the address instead. At a plain address the browser's language wins (LANG-3; it
  *    chose the interface language when the app started), so a visitor reading in Romanian moves
- *    to "/ro/help"; one reading in English stays. Anyone who has chosen a language, or is
- *    signed in (the account's language), keeps it: the address moves to their language when the
+ *    to "/ro/help"; one reading in English stays. On the page a visit opens on, the app already
+ *    starts in the address's language for everyone (S1-E18-25; src/lib/visit-language.ts), so
+ *    there is nothing to do here. On a later page, anyone who has chosen a language, or is
+ *    signed in (the account's language), keeps the one on screen: the address moves to their language when the
  *    market offers it, so the language menu changes the address too. When the market doesn't
  *    offer their language the page stays as addressed.
  * 3. Shows the page (the router's child route).

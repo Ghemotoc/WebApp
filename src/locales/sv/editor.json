@@ -411,7 +411,7 @@
     "cast": {
       "heading": "Rollista",
       "add": "Lägg till i rollistan",
-      "intro": "Läsarna ser rollistan på berättelsens sida.",
+      "intro": "Läsarna ser rollistan i början av kapitlet.",
       "empty": "Inga karaktärer än. Lägg till dem här, eller skriv ett namn och ett kolon.",
       "newHeading": "Ny karaktär",
       "changeHeading": "Ändra {{name}}",

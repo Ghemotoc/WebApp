@@ -23,6 +23,7 @@ function contact(
   return {
     id: label,
     kind,
+    position: 1,
     label,
     phoneNumber,
     link: 'https://example.org',

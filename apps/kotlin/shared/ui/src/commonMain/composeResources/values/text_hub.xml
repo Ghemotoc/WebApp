@@ -59,8 +59,13 @@
     <string name="hub__hub__prompt__writingFrom">Scrii pornind de la tema aceasta</string>
     <string name="hub__hub__prompt__loadFailed">Nu am putut încărca tema de scris. Încearcă din nou.</string>
     <string name="hub__hub__prompt__empty">Aici apare în curând o nouă temă.</string>
-    <string name="hub__hub__prompt__bestThree">cele mai bune trei ajung în Alese din tema săptămânii</string>
-    <string name="hub__hub__prompt__bestThreeFirst">Cele mai bune trei ajung în Alese din tema săptămânii</string>
+    <!-- %1 = name -->
+    <string name="hub__hub__prompt__storyTag">După publicare, povestea poartă eticheta „%1$s” și apare lângă celelalte pornite de la tema asta.</string>
+    <string name="hub__hub__prompt__storiesHeading">Povești pornite de la tema asta</string>
+    <!-- %1 = name -->
+    <string name="hub__hub__prompt__storiesOfNamed">Povești pornite de la tema „%1$s”</string>
+    <string name="hub__hub__prompt__noStories">Încă nicio poveste pornită de la tema asta.</string>
+    <string name="hub__hub__prompt__storiesFailed">Poveștile pornite de la tema asta nu s-au putut încărca. Încearcă din nou.</string>
     <!-- %1 = count -->
     <plurals name="hub__hub__prompt__tried">
         <item quantity="one">%1$s scriitor a încercat-o</item>
@@ -73,6 +78,9 @@
         <item quantity="few">se încheie în %1$s zile</item>
         <item quantity="other">se încheie în %1$s de zile</item>
     </plurals>
+    <!-- %1 = date -->
+    <string name="hub__hub__campaign__until">Campanie · până pe %1$s</string>
+    <string name="hub__hub__campaign__openPage">Despre campanie</string>
     <string name="hub__hub__promptPicks__heading">Alese din tema săptămânii</string>
     <!-- %1 = formatted -->
     <plurals name="hub__hub__promptPicks__likes">
@@ -462,6 +470,13 @@
     <string name="hub__resources__more__contactLine">Scrie-i echipei %1$s</string>
     <string name="hub__resources__more__legalTitle">Confidențialitate și termeni</string>
     <string name="hub__resources__more__legalLine">Cum folosim datele și regulile platformei</string>
+    <string name="hub__promptsPage__pageTitle">Povești pornite de la teme</string>
+    <string name="hub__promptsPage__searchTitle">Teme de scris și poveștile pornite de la ele</string>
+    <string name="hub__promptsPage__intro">În fiecare săptămână e o idee nouă pentru o poveste, o poezie sau un eseu. Scrie-o pe a ta sau citește ce au făcut alții din ea.</string>
+    <string name="hub__promptsPage__empty">Încă n-a scris nimeni pornind de la tema asta. Începi tu?</string>
+    <string name="hub__promptsPage__helpHeading">Ajutor la scris</string>
+    <string name="hub__promptsPage__pathLine">O lecție scurtă și o sarcină mică în fiecare zi</string>
+    <string name="hub__promptsPage__guidesLine">Cum plănuiești, scrii și corectezi</string>
     <!-- %1 = productName -->
     <string name="hub__path__documentTitle">Traseu de învățare · %1$s</string>
     <string name="hub__path__backToHub">Înapoi la Spațiul scriitorilor</string>

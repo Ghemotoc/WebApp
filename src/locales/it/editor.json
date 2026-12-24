@@ -417,7 +417,7 @@
     "cast": {
       "heading": "Personaggi",
       "add": "Aggiungi ai personaggi",
-      "intro": "I lettori vedono i personaggi nella pagina della storia.",
+      "intro": "I lettori vedono i personaggi all’inizio del capitolo.",
       "empty": "Nessun personaggio per ora. Aggiungili qui, o scrivi un nome e i due punti.",
       "newHeading": "Nuovo personaggio",
       "changeHeading": "Modifica {{name}}",

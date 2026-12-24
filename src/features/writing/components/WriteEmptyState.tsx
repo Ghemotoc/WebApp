@@ -16,13 +16,13 @@
  * Who shows it: YourWritingPage, when the signed-in member has no live story. What it calls:
  * ActionIcon, buttonClassName, FirstStoryGuides, FirstReaderSteps, KeptSketchCard and PageAdSlot.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 import { FirstReaderSteps } from './FirstReaderSteps';
 import { KeptSketchCard } from './KeptSketchCard';
 import { FirstStoryGuides } from './FirstStoryGuides';
@@ -32,25 +32,25 @@ import { FirstStoryGuides } from './FirstStoryGuides';
  * (EYEBROWS-1; Robert, 14 Dec 2026, 09:17 UTC: no eyebrows unless they add something valuable).
  */
 function EmptyPageTop() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <header className="flex flex-col items-start gap-3">
       <h1 id="write-heading" className="m-0 type-display text-ink-heading">
-        {t('writeEmpty.title')}
+        {t('yourWriting:firstStory.title')}
       </h1>
-      <p className="m-0 type-lead text-ink">{t('writeEmpty.lead')}</p>
+      <p className="m-0 type-lead text-ink">{t('yourWriting:firstStory.lead')}</p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <Link to="/write/new" className={buttonClassName({ variant: 'primary' })}>
           <ActionIcon name="plus" size={20} />
-          {t('writeEmpty.newStory')}
+          {t('yourWriting:firstStory.newStory')}
         </Link>
         <Link to="/plan" className={buttonClassName({ variant: 'secondary' })}>
           <ActionIcon name="map" size={20} />
-          {t('writeEmpty.plan')}
+          {t('yourWriting:firstStory.plan')}
         </Link>
         <Link to="/class" className={buttonClassName({ variant: 'secondary' })}>
           <ActionIcon name="school" size={20} />
-          {t('writeEmpty.joinClass')}
+          {t('yourWriting:firstStory.joinClass')}
         </Link>
       </div>
     </header>
@@ -59,12 +59,12 @@ function EmptyPageTop() {
 
 /** The big empty box: why the page is empty and what comes first. */
 function FirstChapterBox() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <div className="flex flex-col items-center gap-2 rounded-card bg-surface px-8 py-12 text-center">
       <ActionIcon name="write" size={32} aria-hidden="true" className="text-ink-heading" />
-      <p className="m-0 type-heading text-ink-heading">{t('writeEmpty.box.title')}</p>
-      <p className="m-0 max-w-[52ch] type-body">{t('writeEmpty.box.line')}</p>
+      <p className="m-0 type-heading text-ink-heading">{t('yourWriting:firstStory.box.title')}</p>
+      <p className="m-0 max-w-[52ch] type-body">{t('yourWriting:firstStory.box.line')}</p>
     </div>
   );
 }

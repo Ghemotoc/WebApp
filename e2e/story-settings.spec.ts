@@ -139,6 +139,8 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     // Board D12: the dialog says what goes and asks for the title before it deletes.
     const dialog = page.getByRole('dialog', { name: 'Delete Stația meteo?' });
     await expect(dialog.getByText(/kept 30 days in Recently deleted with Undo/)).toBeVisible();
+    // A class and a contest lose the story too (S1-E16-20).
+    await expect(dialog.getByText(/Any contest entry goes too/)).toBeVisible();
     // This story has no chapters, so the dialog says nothing else goes with it.
     await expect(dialog.getByText('No chapters yet, so nothing else goes.')).toBeVisible();
     await dialog.getByRole('button', { name: 'Delete the story' }).click();

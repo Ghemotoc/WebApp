@@ -27,7 +27,7 @@
  * limit of 1,000 rows per answer never cuts the list short.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
-import { forwardOfMovedHelpPage } from '../src/features/guides/lib/movedHelpPages.ts';
+import { forwardOfMovedPage } from '../src/features/guides/lib/movedHelpPages.ts';
 import { isAppPagePath, type AppPageLanguage } from '../src/lib/appPageLanguages.ts';
 import { olderAddressForward } from '../src/lib/websitePlace.ts';
 import { openLanguagesFrom, type OpenLanguagesHost } from './app-page-language.ts';
@@ -255,9 +255,9 @@ export function withAppPageLanguageCopies(
 export function withFinalAddresses(entries: readonly SitemapEntry[]): SitemapEntry[] {
   const byPath = new Map<string, SitemapEntry>();
   for (const entry of entries) {
-    // Step 1: the address without its country, then the guide a moved help page became.
+    // Step 1: the address without its country, then the guide a moved page leads to.
     const current = olderAddressForward(entry.path) ?? entry.path;
-    const path = forwardOfMovedHelpPage(current) ?? current;
+    const path = forwardOfMovedPage(current) ?? current;
     // Step 2: two old addresses can lead to one page; it is listed once, with the later day.
     const listed = byPath.get(path);
     const isNewer = (entry.changed_on ?? '') > (listed?.changed_on ?? '');

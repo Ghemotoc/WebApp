@@ -18,7 +18,7 @@
  * words from server/page-texts.ts (server/app-page-language.ts). Staff overrides of interface text
  * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
  * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts, functions/contact.ts,
- * functions/classics.ts and functions/spaces/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
+ * functions/classics.ts, functions/prompts.ts and functions/spaces/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: nothing outside the page; it reuses the tag writers in server/website-head.ts and
  * server/link-preview.ts. It needs no database, so it can't fail on one.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
@@ -26,10 +26,12 @@
 import englishDiscovery from '../src/locales/en/discovery.json';
 import englishForums from '../src/locales/en/forums.json';
 import englishContact from '../src/locales/en/contact.json';
+import { promptsPage as englishPrompts } from '../src/locales/en/hub.json';
 import englishSpaces from '../src/locales/en/spaces.json';
 import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
 import romanianContact from '../src/locales/ro/contact.json';
+import { promptsPage as romanianPrompts } from '../src/locales/ro/hub.json';
 import romanianSpaces from '../src/locales/ro/spaces.json';
 import {
   appPageAddressOf,
@@ -53,8 +55,8 @@ import {
 } from './website-head.ts';
 
 /** The app pages this file writes a head for (contact since SEO-FIX-5, classics since H1-1, spaces since
- * S1-E11-58). */
-export type AppPage = 'discover' | 'forums' | 'contact' | 'classics' | 'spaces';
+ * S1-E11-58, the writing prompts since S1-E11-107). */
+export type AppPage = 'discover' | 'forums' | 'contact' | 'classics' | 'spaces' | 'prompts';
 
 /** Each page's own address: the canonical link always points here, never at a copy with a query. */
 const appPagePaths: Record<AppPage, string> = {
@@ -63,6 +65,7 @@ const appPagePaths: Record<AppPage, string> = {
   contact: '/contact',
   classics: '/classics',
   spaces: '/spaces',
+  prompts: '/prompts',
 };
 
 /** The pages with an address in English only, so they name no other language (S1-E1-13). */
@@ -78,7 +81,7 @@ export interface AppPageHeadHost extends OpenLanguagesHost {
  * Reads which app page a path is.
  *
  * @param pathname - the request's path, for example "/discover", "/ro/discover" or "/forums/"
- * @returns "discover", "forums", "contact", "classics" or "spaces" for those addresses exactly (in English or under
+ * @returns "discover", "forums", "contact", "classics", "spaces" or "prompts" for those addresses exactly (in English or under
  *   "/ro", LANG-2), or null for anything else (a forum, a thread, a category list: they keep
  *   their own handling or none)
  */
@@ -93,6 +96,7 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
   if (trimmed === appPagePaths.contact) return 'contact';
   if (trimmed === appPagePaths.classics) return 'classics';
   if (trimmed === appPagePaths.spaces) return 'spaces';
+  if (trimmed === appPagePaths.prompts) return 'prompts';
   return null;
 }
 
@@ -136,21 +140,41 @@ function discoveryWordsIn(language: AppPageLanguage) {
 }
 
 /**
+ * The words of the writing prompts' page (S1-E11-107). Its title in search is a sentence of its own
+ * ("Writing prompts and the stories people wrote from them"), as PromptsPage's tab shows it.
+ *
+ * @param language - the page's language
+ * @returns its title, heading and introduction
+ */
+function promptsWordsIn(language: AppPageLanguage): AppPageWords {
+  const { promptsPage } = pageTextsIn(language, 'hub', {
+    en: { promptsPage: englishPrompts },
+    ro: { promptsPage: romanianPrompts },
+  });
+  return {
+    title: promptsPage.searchTitle,
+    heading: promptsPage.pageTitle,
+    intro: promptsPage.intro,
+    more: [],
+  };
+}
+
+/** The words of one app page: its title, heading, introduction and any more paragraphs. */
+interface AppPageWords {
+  title: string;
+  heading: string;
+  intro: string;
+  more: string[];
+}
+
+/**
  * The words one app page's own screen shows, from the locale files of its language.
  *
  * @param page - the app page
  * @param language - the page's language
  * @returns its title, heading, introduction and any more paragraphs the screen shows
  */
-function appPageWords(
-  page: AppPage,
-  language: AppPageLanguage,
-): {
-  title: string;
-  heading: string;
-  intro: string;
-  more: string[];
-} {
+function appPageWords(page: AppPage, language: AppPageLanguage): AppPageWords {
   if (page === 'discover') {
     const discovery = discoveryWordsIn(language);
     return {
@@ -172,6 +196,7 @@ function appPageWords(
     const { title, intro } = language === 'ro' ? romanianSpaces : englishSpaces;
     return { title, heading: title, intro, more: [] };
   }
+  if (page === 'prompts') return promptsWordsIn(language);
   // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
   // <h1>. Its heading here is the one ClassicsHero shows without the count, which only the live
   // page knows ("Books free and complete"), and its lead line, in the page's language (English
@@ -203,6 +228,17 @@ function appPageWords(
 function withSiteName(head: WebsiteHead, siteName: string): WebsiteHead {
   const named = (text: string) => text.replaceAll('{{productName}}', siteName);
   return { ...head, title: named(head.title), description: named(head.description) };
+}
+
+/**
+ * The extra words in an app page's search title.
+ *
+ * @param page - the app page
+ * @param language - the page's language
+ * @returns the words of seo.json; none for the writing prompts, whose title is a sentence already
+ */
+function titleExtrasOf(page: AppPage, language: string): string[] {
+  return page === 'prompts' ? [] : searchTitleExtras(page, language);
 }
 
 /**
@@ -247,7 +283,7 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
     withLanguage(html, head.language),
     // SEO-FIX-4: "Citește · Povești, poezii și clasici gratuite · SiteName", about 50 to 60
     // characters, instead of the page's name alone.
-    documentTitleOf(head, siteName, searchTitleExtras(appPage, head.language)),
+    documentTitleOf(head, siteName, titleExtrasOf(appPage, head.language)),
     siteName,
   );
   const changed = injectIntoHead(titled, null, tags);

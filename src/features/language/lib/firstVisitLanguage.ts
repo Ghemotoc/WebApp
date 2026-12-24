@@ -9,12 +9,12 @@
  *   - otherwise the browser's first preferred language the site offers (Swedish, Danish or
  *     Norwegian Bokmål only once staff have opened it);
  *   - otherwise English.
- * A choice the visitor made, or their account's language, always wins: the hook that calls this
+ * At a plain address, a choice the visitor made or their account's language always wins: the hook that calls this
  * runs only while neither exists.
- * Who calls it: useFirstVisitLanguage(). What it calls: src/lib/language-preference.ts (the
- * browser rule, shared with the start-up in main.tsx) and src/lib/websitePlace.ts.
+ * Who calls it: useFirstVisitLanguage(). What it calls: src/lib/browser-language.ts (the
+ * browser rule, shared with the start-up in main.tsx and the server) and src/lib/websitePlace.ts.
  */
-import { firstVisitLanguageOf } from '@/lib/language-preference';
+import { firstVisitLanguageOf } from '@/lib/browser-language';
 import { pathWithoutPlace } from '@/lib/websitePlace';
 import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 

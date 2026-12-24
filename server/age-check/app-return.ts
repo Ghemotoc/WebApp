@@ -13,6 +13,7 @@
 import { appIdentifier } from '../../src/config/brand';
 import englishAccount from '../../src/locales/en/account.json';
 import romanianAccount from '../../src/locales/ro/account.json';
+import { writtenLanguages } from '../../src/schemas/interfaceLanguages';
 import { likelyLanguageOf } from '../start-data';
 
 /**
@@ -62,7 +63,7 @@ a:focus-visible{outline:2px solid #2a0e33;outline-offset:2px}
  * @returns the page, in Romanian or English, never cached and hidden from search engines
  */
 export function appReturnPage(request: Request): Response {
-  const isRomanian = likelyLanguageOf(request) === 'ro';
+  const isRomanian = likelyLanguageOf(request, writtenLanguages) === 'ro';
   const texts = (isRomanian ? romanianAccount : englishAccount).ageCheck.appReturn;
   // The refresh opens the app without a tap; a phone that doesn't allow it leaves the button.
   const html = `<!doctype html>

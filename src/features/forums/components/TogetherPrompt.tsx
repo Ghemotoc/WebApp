@@ -9,7 +9,7 @@
  * line names only the writers. At night the box turns grey #26262B with white words (the
  * card-yellow and on-card tokens).
  * It shows only while a prompt of the week runs, and only to a signed-in member: the prompts are
- * read for members (writers_hub_prompts()), as on the Writers' hub.
+ * read for members (hub_writing_prompts()), as on the Writers' hub.
  * Who shows it: ForumsPage. What it calls: useHubPrompts and daysUntilClose from the hub feature.
  */
 import { Link } from 'react-router';
@@ -29,7 +29,7 @@ const contestsForumAddress = '/forums/contests';
  * @returns the box, or nothing when no prompt of the week runs or the prompts can't be read
  */
 export function TogetherPrompt({ now }: { now: Date }) {
-  const { t, i18n } = useForumsTranslation();
+  const { t } = useForumsTranslation();
   const { prompts } = useHubPrompts();
   // Step 1: only this week's prompt belongs here; earlier ones stay on the Writers' hub.
   const prompt = prompts.find((candidate) => candidate.isCurrent);
@@ -37,7 +37,6 @@ export function TogetherPrompt({ now }: { now: Date }) {
   // Step 2: the small line says how long it still runs.
   const daysLeft = daysUntilClose(prompt.endsOn, now);
   const ends = daysLeft === 0 ? t('prompt.endsToday') : t('prompt.endsIn', { count: daysLeft });
-  const words = i18n.language === 'ro' ? prompt.promptRo : prompt.promptEn;
   return (
     <section
       aria-labelledby="together-prompt-heading"
@@ -47,7 +46,12 @@ export function TogetherPrompt({ now }: { now: Date }) {
         {`${t('prompt.eyebrow')} · ${ends}`}
       </h2>
       <blockquote className="m-0">
-        <p className="m-0 type-subheading leading-7 font-normal text-on-card">{words}</p>
+        <p
+          lang={prompt.wordsLanguage}
+          className="m-0 type-subheading leading-7 font-normal text-on-card"
+        >
+          {prompt.words}
+        </p>
       </blockquote>
       {/* From the first writer, so a new prompt never reads "0 writers". */}
       {prompt.writerCount > 0 && (

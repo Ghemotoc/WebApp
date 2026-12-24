@@ -4,7 +4,7 @@
  *
  * Who calls it: WritingHeader. What it calls: nothing; it only puts locale strings together.
  * The board writes small counts as words ("Four stories"), so counts from 2 to 10 take
- * yourWriting.lead.numberWords and larger counts stay as digits. The readers who wait come from
+ * yourWriting:lead.numberWords and larger counts stay as digits. The readers who wait come from
  * readers_waiting() (useReadersWaiting): a count under 5 is never shown (the "fewer than 5" rule,
  * S1-E3-07), so then the line simply says the chapter is waiting.
  */
@@ -33,10 +33,10 @@ const countsAsWords = new Set([2, 3, 4, 5, 6, 7, 8, 9, 10]);
 function storiesSentence(t: TFunction, storyCount: number): string {
   // Step 1: small counts as words, as the board writes them.
   const words = countsAsWords.has(storyCount)
-    ? t(`yourWriting.lead.numberWords.${storyCount}`)
+    ? t(`yourWriting:lead.numberWords.${storyCount}`)
     : String(storyCount);
   // Step 2: the plural form picks "story" or "stories" (en and ro have _one, _few, _other).
-  return t('yourWriting.lead.stories', { count: storyCount, words });
+  return t('yourWriting:lead.stories', { count: storyCount, words });
 }
 
 /**
@@ -51,13 +51,13 @@ function storiesSentence(t: TFunction, storyCount: number): string {
 function waitingSentence(t: TFunction, waiting: WaitingChapter, readers: ReadersWaiting): string {
   const place = { number: waiting.number, title: waiting.storyTitle };
   if (readers.kind === 'count' && readers.count > 0) {
-    return t('yourWriting.lead.waitingWithReaders', {
+    return t('yourWriting:lead.waitingWithReaders', {
       ...place,
       count: readers.count,
       readers: readers.count,
     });
   }
-  return t('yourWriting.lead.waiting', place);
+  return t('yourWriting:lead.waiting', place);
 }
 
 /**
