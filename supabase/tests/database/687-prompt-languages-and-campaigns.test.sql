@@ -51,8 +51,8 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 
 select is((select row(starts_on, ends_on)::text from public.writing_prompts
            where prompt_kind = 'campaign' and deleted_at is null and prompt_en like 'Reimagine The Wonderful Wizard of Oz%'),
-  row(date '2027-01-04', date '2027-02-28')::text,
-  'the Oz campaign runs from 4 January to 28 February 2027');
+  row(date '2027-01-01', date '2027-02-28')::text,
+  'the Oz campaign runs from 1 January to 28 February 2027');
 select is((select count(*)::integer from public.writing_prompts,
              unnest(public.interface_language_codes()) as codes (code)
            where prompt_en like 'Reimagine The Wonderful Wizard of Oz%' and prompt_kind = 'campaign'
