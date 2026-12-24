@@ -12,14 +12,16 @@
  * description search engines show (the page's lilac band has no lead under the heading since
  * NEWLOOK-12b, board J25), so this file reads those keys. Staff overrides of interface text (S1-E11-18) aren't read here:
  * the app lays them over these words as soon as it starts, and the head only needs the default.
- * A language other than Romanian and English reads the English words, as the app does.
+ * Another open language reads its own words from server/page-texts.ts, and English ones until they
+ * are there (S1-E18-02), as the app does.
  * Who calls it: fetchWebsiteHead() in server/website-head.ts, for the 'help_home' address.
- * What it calls: nothing; it only reads the locale files bundled with the function.
+ * What it calls: server/page-texts.ts, for the languages besides English and Romanian.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
 import englishCommon from '../src/locales/en/common.json';
 import romanianCommon from '../src/locales/ro/common.json';
 import type { WebsitePlace } from '../src/lib/websitePlace';
+import { hasPageTexts, pageTextsIn } from './page-texts.ts';
 
 /** The part of a locale file's website words this page reads. */
 interface HelpCentreWords {
@@ -43,15 +45,16 @@ export interface HelpHomeHead {
 }
 
 /**
- * Picks the locale words for a language: Romanian for "ro", English for everything else (the
- * interface has only these two locale files; the app falls back to English the same way).
+ * Picks the locale words for a language, English for one without words of its own (the app falls
+ * back to English the same way).
  *
  * @param language - the place's language ("ro", "en", "sv")
  * @returns the language code the words are in and the words
  */
-function helpCentreWordsFor(language: string): { code: string; words: HelpCentreWords } {
-  if (language === 'ro') return { code: 'ro', words: romanianCommon.website.help };
-  return { code: 'en', words: englishCommon.website.help };
+export function helpCentreWordsFor(language: string): { code: string; words: HelpCentreWords } {
+  const { website } = pageTextsIn(language, 'common', { en: englishCommon, ro: romanianCommon });
+  // The words' own language: a language with nothing written yet reads English words.
+  return { code: hasPageTexts(language) ? language : 'en', words: website.help };
 }
 
 /**

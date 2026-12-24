@@ -1,8 +1,8 @@
 /**
- * Cloudflare Pages Function for every address under /sv/: the website pages in this language,
- * such as "/sv/help" (LANG-1).
+ * Cloudflare Pages Function for every address under /sv/: the pages in this language, such as
+ * "/sv/discover" and "/sv/help" (LANG-1, LANG-2; every language since S1-E18-02).
  *
  * The file's name is what makes Cloudflare run it for this language's addresses only; the work is
- * in server/localised-page-function.ts, shared by every language's file.
+ * in server/language-pages-function.ts, shared by every language's file.
  */
-export { onRequestGet } from '../../server/localised-page-function';
+export { onRequestGet } from '../../server/language-pages-function';

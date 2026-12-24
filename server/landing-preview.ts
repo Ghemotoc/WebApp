@@ -173,16 +173,17 @@ export function landingLanguageOf(pathname: string): LandingLanguage {
 }
 
 /**
- * The address search engines should list for a landing page: the address itself, which names
- * its language ("/ro/c/<name>") or is English at the plain address ("/c/<name>", LANG-1).
+ * The address search engines should list for a landing page: "/ro/c/<name>" for the Romanian words
+ * and the plain address for the English ones (LANG-1). A landing page has these two languages only,
+ * so another language's address shows the English words and names the plain one (S1-E18-02).
  *
  * @param url - the request's address
  * @returns the canonical address, without any query (no tracking codes, S1-E4-05)
  */
 export function landingCanonicalOf(url: URL): string {
-  const path = url.pathname.replace(/\/+$/, '');
-  if (placeOfPath(path) !== null) return `${url.origin}${path}`;
-  return `${url.origin}${pathAtPlace(fallbackPlace, pathWithoutPlace(path))}`;
+  const place = { ...fallbackPlace, language: landingLanguageOf(url.pathname) };
+  const ownPath = pathWithoutPlace(url.pathname.replace(/\/+$/, ''));
+  return `${url.origin}${pathAtPlace(place, ownPath)}`;
 }
 
 /**
@@ -377,7 +378,7 @@ export function landingPictureTags(preview: LandingPreview, origin: string): str
  */
 function landingAlternateTags(url: string, origin: string): string[] {
   const ownPath = pathWithoutPlace(new URL(url).pathname);
-  return appPageAlternates(origin, ownPath).map(
+  return appPageAlternates(origin, ownPath, ['en', 'ro']).map(
     (alternate) =>
       `<link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeHtml(alternate.url)}">`,
   );

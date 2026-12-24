@@ -28,9 +28,11 @@
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
 import { forwardOfMovedHelpPage } from '../src/features/guides/lib/movedHelpPages.ts';
-import { isAppPagePath, prefixedAppPageLanguages } from '../src/lib/appPageLanguages.ts';
+import { isAppPagePath, type AppPageLanguage } from '../src/lib/appPageLanguages.ts';
 import { olderAddressForward } from '../src/lib/websitePlace.ts';
+import { openLanguagesFrom, type OpenLanguagesHost } from './app-page-language.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
+import { openLanguagesOf } from './open-languages.ts';
 import { readForCrawlerFile } from './page-read.ts';
 
 /** One address in the sitemap, as sitemap_file() answers it. */
@@ -201,7 +203,7 @@ async function callSitemapFunction(
  * How the handler reads the sitemap from the Supabase database (Cloudflare and local alike).
  *
  * @param settings - the Supabase address and public anon key
- * @returns the three reads handleSitemapFiles() needs
+ * @returns the reads handleSitemapFiles() needs
  */
 export function databaseSitemapHost(settings: DatabaseSettings): SitemapHost {
   return {
@@ -213,22 +215,28 @@ export function databaseSitemapHost(settings: DatabaseSettings): SitemapHost {
       })) as SitemapEntry[],
     findClassicSlugs: async () =>
       (await callSitemapFunction(settings, 'sitemap_classic_slugs', {})) as string[],
+    findOpenLanguages: () => openLanguagesOf(settings),
   };
 }
 
 /**
- * Adds the Romanian copy of every app page right after its English one (LANG-2; Robert, 17 Dec
- * 2026: English at the plain address, Romanian under "/ro"). The database lists each page once,
+ * Adds the copies of every app page in the other open languages right after its English one (LANG-2;
+ * Robert, 17 Dec 2026: English at the plain address, Romanian under "/ro"; S1-E18-02 for the rest). The database lists each page once,
  * at its plain address; the copies follow the same rule as the pages' hreflang links
  * (server/app-page-language.ts).
  *
  * @param entries - the addresses the database listed
- * @returns the same addresses, each app page followed by its copy in every prefixed language
+ * @param openLanguages - the languages that have pages
+ * @returns the same addresses, each app page followed by its copy in every other open language
  */
-export function withAppPageLanguageCopies(entries: readonly SitemapEntry[]): SitemapEntry[] {
+export function withAppPageLanguageCopies(
+  entries: readonly SitemapEntry[],
+  openLanguages: readonly AppPageLanguage[],
+): SitemapEntry[] {
+  const prefixed = openLanguages.filter((language) => language !== 'en');
   return entries.flatMap((entry) => {
     if (!isAppPagePath(entry.path)) return [entry];
-    const copies = prefixedAppPageLanguages.map((language) => ({
+    const copies = prefixed.map((language) => ({
       ...entry,
       path: `/${language}${entry.path}`,
     }));
@@ -263,10 +271,16 @@ export function withFinalAddresses(entries: readonly SitemapEntry[]): SitemapEnt
  *
  * @param entries - the addresses
  * @param origin - the site's origin, for example "https://example.com"
+ * @param openLanguages - the languages that have pages; English and Romanian when left out
  * @returns the XML text
  */
-export function sitemapXml(entries: readonly SitemapEntry[], origin: string): string {
-  const urls = withAppPageLanguageCopies(withFinalAddresses(entries)).map((entry) => {
+export function sitemapXml(
+  entries: readonly SitemapEntry[],
+  origin: string,
+  openLanguages: readonly AppPageLanguage[] = ['en', 'ro'],
+): string {
+  const listed = withAppPageLanguageCopies(withFinalAddresses(entries), openLanguages);
+  const urls = listed.map((entry) => {
     // Every address is escaped: a path is checked by the database, but an "&" must still be
     // written "&amp;" in XML.
     const lastModified =
@@ -476,7 +490,7 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface SitemapHost {
+export interface SitemapHost extends OpenLanguagesHost {
   /** The sitemap index's files (sitemap_files()). */
   findFiles: () => Promise<SitemapFile[]>;
   /** The addresses in one file (sitemap_file()); empty past the end. */
@@ -552,13 +566,14 @@ async function answerIndex(url: URL, host: SitemapHost): Promise<Response> {
 async function answerFile(url: URL, page: number, host: SitemapHost): Promise<Response> {
   if (isPreviewHost(url.hostname)) return new Response('', { status: 404 });
   let entries: SitemapEntry[];
+  let openLanguages: readonly AppPageLanguage[];
   try {
-    entries = await host.findFile(page);
+    [entries, openLanguages] = await Promise.all([host.findFile(page), openLanguagesFrom(host)]);
   } catch {
     return comeBackLater();
   }
   if (entries.length === 0) return new Response('', { status: 404 });
-  return new Response(sitemapXml(entries, url.origin), { headers: xmlHeaders });
+  return new Response(sitemapXml(entries, url.origin, openLanguages), { headers: xmlHeaders });
 }
 
 /**

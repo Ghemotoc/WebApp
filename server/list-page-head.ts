@@ -24,7 +24,8 @@
  *   so crawlers that never run JavaScript (Bing's, most AI crawlers) read real words and links.
  * Language (LANG-2; Robert, 17 Dec 2026: English is the default, other languages on top): the
  * plain address is the English page and "/ro/discover/…" the Romanian one, each with its own
- * words, canonical link and hreflang links to the other (server/app-page-language.ts). The
+ * words, canonical link and hreflang links to the other; every other open language has its own too,
+ * its words from server/page-texts.ts (S1-E18-02; server/app-page-language.ts). The
  * English words use what people search for ("read free online", Robert, 17 Dec 2026: the
  * keyword research's words).
  * Who calls it: functions/discover/c/[slug].ts, functions/discover/t/[tag].ts,
@@ -68,11 +69,16 @@ import {
 } from './website-head.ts';
 import { listPageDataTag } from './list-page-data.ts';
 import { fetchSavedSearchAnswer } from './saved-search-head.ts';
+import { nameInLanguage, namesFrom, type NamesByLanguage } from '../src/lib/namesByLanguage.ts';
+import { pageTextsIn } from './page-texts.ts';
 import {
   appPageAddressOf,
   appPageAlternates,
   appPagePathIn,
+  closedLanguageForward,
+  openLanguagesFrom,
   type AppPageLanguage,
+  type OpenLanguagesHost,
 } from './app-page-language.ts';
 
 /** The kinds of list page with a head of their own. */
@@ -82,7 +88,7 @@ export type ListPageKind = 'category' | 'tag' | 'genre' | 'mood' | 'saved';
 export interface ListPageAddress {
   kind: ListPageKind;
   key: string;
-  /** "en" at the plain address, "ro" under "/ro" (LANG-2). */
+  /** "en" at the plain address, "ro" under "/ro", "sv" under "/sv" (LANG-2). */
   language: AppPageLanguage;
 }
 
@@ -126,7 +132,7 @@ export interface ListPageHead {
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface ListPageHeadHost {
+export interface ListPageHeadHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
   /** The head for a list, or null when there is no such category or tag. */
@@ -174,7 +180,7 @@ const listPageKinds: Record<string, { kind: ListPageKind; keyPattern: RegExp }> 
  *   other path
  */
 export function parseListPageAddress(pathname: string): ListPageAddress | null {
-  // Step 0: the language in front, if any (LANG-2); a language with no app pages has none.
+  // Step 0: the language in front, if any (LANG-2).
   const address = appPageAddressOf(pathname);
   if (address === null) return null;
   const match = /^\/discover\/([ctgm])\/([^/]+)\/?$/.exec(address.path);
@@ -251,12 +257,13 @@ export async function fetchListPageHead(
   const row = (await response.json()) as ListHeadRow | null;
   if (row === null || typeof row.key !== 'string' || row.key === '') return null;
   const head = listPageHeadFrom(row, address);
-  // Step 3: a genre page takes its group's form words and, in English, the genre's English name
-  // (the function answers the Romanian one).
+  // Step 3: a genre page takes its group's form words and the genre's name in the page's
+  // language (the function answers the Romanian one).
   if (address.kind === 'genre') await addGenreDetails(settings, head);
-  // MOODS-3: a mood page in English takes the mood's English name.
-  if (address.kind === 'mood' && head.language === 'en') {
-    head.name = (await fetchMoodEnglishName(settings, head.key)) ?? head.name;
+  // MOODS-3: a mood page takes the mood's name in its language.
+  if (address.kind === 'mood' && head.language !== 'ro') {
+    const mood = await fetchLabelRow(settings, 'moods', head.key);
+    head.name = nameOfLabel(mood, head.language) ?? head.name;
   }
   return head;
 }
@@ -289,63 +296,73 @@ async function fetchSavedSearchHead(
   };
 }
 
-/**
- * Reads a mood's English name from the public moods table (MOODS-3).
- *
- * @param settings - the Supabase address and public anon key
- * @param slug - the mood's slug
- * @returns the English name, or null when it can't be read (the Romanian name then stands)
- * Errors: none; a failed read returns null.
- */
-async function fetchMoodEnglishName(
-  settings: DatabaseSettings,
-  slug: string,
-): Promise<string | null> {
-  const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en`;
-  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/moods?${query}`, {
-    headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
-  });
-  if (!response.ok) return null;
-  const rows = (await response.json()) as { name_en?: unknown }[];
-  const name = rows[0]?.name_en;
-  return typeof name === 'string' && name !== '' ? name : null;
+/** One genre or mood, as the public tables answer it. */
+interface LabelRow {
+  name_en?: unknown;
+  name_ro?: unknown;
+  /** The names in the other languages, by code (S1-E18-16). */
+  names?: unknown;
+  /** The genre's group; a mood has none. */
+  group_key?: unknown;
 }
 
 /**
- * Gives a genre page its group's form and, in English, the genre's English name.
+ * Reads one genre or mood from its public table.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param table - "genres" or "moods"
+ * @param slug - its slug
+ * @returns the row, or null when it can't be read (the Romanian name and the general form words
+ *   then stand)
+ * Errors: none for an answer with an error; throws when the database can't be reached.
+ */
+async function fetchLabelRow(
+  settings: DatabaseSettings,
+  table: 'genres' | 'moods',
+  slug: string,
+): Promise<LabelRow | null> {
+  const columns = table === 'genres' ? 'name_en,name_ro,names,group_key' : 'name_en,name_ro,names';
+  const query = `slug=eq.${encodeURIComponent(slug)}&select=${columns}`;
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/${table}?${query}`,
+    {
+      headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
+    },
+  );
+  if (!response.ok) return null;
+  const rows = (await response.json()) as LabelRow[];
+  return rows[0] ?? null;
+}
+
+/**
+ * A genre's or mood's name in the page's language.
+ *
+ * @param row - its row, or null
+ * @param language - the page's language
+ * @returns the name, the English one when the language has none yet; null when there is no name
+ */
+function nameOfLabel(row: LabelRow | null, language: AppPageLanguage): string | null {
+  if (row === null || typeof row.name_en !== 'string' || row.name_en === '') return null;
+  const names: NamesByLanguage = {
+    ...namesFrom(row.names),
+    en: row.name_en,
+    ro: typeof row.name_ro === 'string' ? row.name_ro : row.name_en,
+  };
+  return nameInLanguage(names, language);
+}
+
+/**
+ * Gives a genre page its group's form and the genre's name in the page's language.
  *
  * @param settings - the Supabase address and public anon key
  * @param head - the genre page's head, changed in place
  */
 async function addGenreDetails(settings: DatabaseSettings, head: ListPageHead): Promise<void> {
-  const genre = await fetchGenreDetails(settings, head.key);
-  head.form = genreForm(genre?.groupKey ?? null);
-  if (head.language === 'en') head.name = genre?.nameEnglish ?? head.name;
-}
-
-/**
- * Reads a genre's English name and group from the public genres table.
- *
- * @param settings - the Supabase address and public anon key
- * @param slug - the genre's slug
- * @returns the name and group, or null when the genre can't be read (the Romanian name and the
- *   general form words then stand)
- * Errors: none; a failed read returns null.
- */
-async function fetchGenreDetails(
-  settings: DatabaseSettings,
-  slug: string,
-): Promise<{ nameEnglish: string | null; groupKey: string | null } | null> {
-  const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en,group_key`;
-  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/genres?${query}`, {
-    headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
-  });
-  if (!response.ok) return null;
-  const rows = (await response.json()) as { name_en?: unknown; group_key?: unknown }[];
-  const row = rows[0];
-  if (row === undefined) return null;
-  const textOrNull = (value: unknown) => (typeof value === 'string' && value !== '' ? value : null);
-  return { nameEnglish: textOrNull(row.name_en), groupKey: textOrNull(row.group_key) };
+  const genre = await fetchLabelRow(settings, 'genres', head.key);
+  head.form = genreForm(typeof genre?.group_key === 'string' ? genre.group_key : null);
+  // The Romanian name came with the page's own answer.
+  if (head.language !== 'ro') head.name = nameOfLabel(genre, head.language) ?? head.name;
 }
 
 /**
@@ -355,9 +372,13 @@ async function fetchGenreDetails(
  * @returns the search page sentences and the category names
  */
 function listWordsIn(language: AppPageLanguage) {
-  return language === 'ro'
-    ? { searchPages: romanianSearchPages, writing: romanianWriting }
-    : { searchPages: englishSearchPages, writing: englishWriting };
+  return {
+    searchPages: pageTextsIn(language, 'searchPages', {
+      en: englishSearchPages,
+      ro: romanianSearchPages,
+    }),
+    writing: pageTextsIn(language, 'writing', { en: englishWriting, ro: romanianWriting }),
+  };
 }
 
 /**
@@ -601,10 +622,13 @@ function plainTagName(name: string): string {
  */
 export async function handleListPage(request: Request, host: ListPageHeadHost): Promise<Response> {
   // Step 1: the page itself; anything but a list address goes out as it is.
-  const page = await host.fetchIndexHtml();
   const url = new URL(request.url);
   const address = parseListPageAddress(url.pathname);
+  const [page, openLanguages] = await Promise.all([host.fetchIndexHtml(), openLanguagesFrom(host)]);
   if (address === null || !page.ok) return page;
+  // A closed language's address leads to the plain one (S1-E18-02).
+  const forward = closedLanguageForward(url, openLanguages);
+  if (forward !== null) return forward;
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -633,7 +657,8 @@ export async function handleListPage(request: Request, host: ListPageHeadHost): 
     });
   }
   // Step 5: the tags, the title and the words.
-  return listPageResponse(html, head, { origin: url.origin, status: page.status, headers });
+  const answer = { origin: url.origin, status: page.status, headers, openLanguages };
+  return listPageResponse(html, head, answer);
 }
 
 /**
@@ -641,13 +666,18 @@ export async function handleListPage(request: Request, host: ListPageHeadHost): 
  *
  * @param html - the app's index.html
  * @param head - the list's head
- * @param page - the site's origin, the answer's status and its headers
+ * @param page - the site's origin, the answer's status, its headers and the open languages
  * @returns the answer
  */
 function listPageResponse(
   html: string,
   head: ListPageHead,
-  page: { origin: string; status: number; headers: Headers },
+  page: {
+    origin: string;
+    status: number;
+    headers: Headers;
+    openLanguages: readonly AppPageLanguage[];
+  },
 ): Response {
   const siteName = siteNameOf(html);
   const website = listWebsiteHead(head, siteName);
@@ -658,7 +688,7 @@ function listPageResponse(
     url: `${page.origin}${appPagePathIn(head.language, path)}`,
     siteName,
     origin: page.origin,
-    alternates: appPageAlternates(page.origin, path),
+    alternates: appPageAlternates(page.origin, path, page.openLanguages),
   });
   // "Poezie · De citit gratuit, capitol cu capitol · SiteName" (SEO-FIX-4's 50 to 60 rule).
   const title = documentTitleOf(website, siteName, searchTitleExtras(head.kind, website.language));

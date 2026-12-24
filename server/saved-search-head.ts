@@ -4,7 +4,7 @@
  * address of its own, a page from one matching story).
  *
  * It asks saved_search_head() (migration …_saved1_saved_search_pages.sql) for the page's filters,
- * their names in English and Romanian, the listed count and the newest stories, and turns that
+ * their names in every language (S1-E18-02), the listed count and the newest stories, and turns that
  * into the same head every list page has, so server/list-page-head.ts writes its title,
  * description, canonical link, hreflang and first-HTML words with the shared code.
  * Who calls it: fetchListPageHead() in server/list-page-head.ts.
@@ -22,9 +22,11 @@ import {
   type ListPageForm,
   type SavedSearchLabels,
 } from '../src/lib/listFormWords.ts';
+import { nameInLanguage, namesFrom } from '../src/lib/namesByLanguage.ts';
 import type { DatabaseSettings } from './link-preview.ts';
 import type { AppPageLanguage } from './app-page-language.ts';
 import { readForPage } from './page-read.ts';
+import { pageTextsIn } from './page-texts.ts';
 
 /** The shape saved_search_head() answers with. */
 interface SavedSearchRow {
@@ -33,8 +35,11 @@ interface SavedSearchRow {
   genre_group?: unknown;
   genre_name_en?: unknown;
   genre_name_ro?: unknown;
+  /** The name in the languages besides those two, by code (S1-E18-02). */
+  genre_names?: unknown;
   mood_name_en?: unknown;
   mood_name_ro?: unknown;
+  mood_names?: unknown;
   story_count?: unknown;
   is_listed?: unknown;
   stories?: { title?: unknown; slug?: unknown }[];
@@ -65,6 +70,28 @@ function textOrNull(value: unknown): string | null {
 }
 
 /**
+ * A genre's or mood's name in the page's language.
+ *
+ * @param language - the page's language
+ * @param english - its English name, from the answer
+ * @param romanian - its Romanian name
+ * @param others - its names in the other languages, by code
+ * @returns the name, the English one when the language has none yet; null when the page has no
+ *   such filter
+ */
+function labelNameIn(
+  language: AppPageLanguage,
+  english: unknown,
+  romanian: unknown,
+  others: unknown,
+): string | null {
+  const en = textOrNull(english);
+  const ro = textOrNull(romanian);
+  if (en === null || ro === null) return language === 'ro' ? ro : en;
+  return nameInLanguage({ ...namesFrom(others), en, ro }, language);
+}
+
+/**
  * The page's labels in its language: the form's name from the writing locale file, the genre's
  * and mood's from the database.
  *
@@ -74,19 +101,19 @@ function textOrNull(value: unknown): string | null {
  */
 function labelsOf(row: SavedSearchRow, language: AppPageLanguage): SavedSearchLabels {
   const categorySlug = textOrNull(row.category_slug);
-  const categoryNames: Record<string, string> = (
-    language === 'ro' ? romanianWriting : englishWriting
-  ).categories;
+  const categoryNames: Record<string, string> = pageTextsIn(language, 'writing', {
+    en: englishWriting,
+    ro: romanianWriting,
+  }).categories;
   // Step 1: the form from the category, else the genre's group, else "any".
   let form: ListPageForm = 'any';
   if (categorySlug !== null) form = categoryForm(categorySlug);
   else if (textOrNull(row.genre_group) !== null) form = genreForm(textOrNull(row.genre_group));
   // Step 2: each name in the page's language.
-  const isRomanian = language === 'ro';
   return {
     categoryName: categorySlug === null ? null : (categoryNames[categorySlug] ?? categorySlug),
-    genreName: textOrNull(isRomanian ? row.genre_name_ro : row.genre_name_en),
-    moodName: textOrNull(isRomanian ? row.mood_name_ro : row.mood_name_en),
+    genreName: labelNameIn(language, row.genre_name_en, row.genre_name_ro, row.genre_names),
+    moodName: labelNameIn(language, row.mood_name_en, row.mood_name_ro, row.mood_names),
     form,
   };
 }

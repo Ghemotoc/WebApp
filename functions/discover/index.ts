@@ -9,6 +9,7 @@
  * address. It reads no database, so it needs no settings beyond the security headers'.
  */
 import { handleAppPage } from '../../server/app-page-head';
+import { openLanguagesOf } from '../../server/open-languages';
 import { withPageSearchOverride } from '../../server/page-search-override';
 import { withSecurityHeaders } from '../../server/security-headers';
 import { cloudflareStartData } from '../../server/start-data';
@@ -42,6 +43,8 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
       // The app's index.html, the page every address of the single-page app starts from.
       fetchIndexHtml: () =>
         context.env.ASSETS.fetch(new Request(new URL('/', context.request.url))),
+      // S1-E18-02: the languages with a page of their own.
+      findOpenLanguages: () => openLanguagesOf(settings),
     }),
   );
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
