@@ -241,7 +241,7 @@
     "custom": {
       "heading": "Fält för karaktärer",
       "none": "Inga egna fält än.",
-      "manage": "Lägg till eller ta bort fält under Översikt"
+      "manage": "Lägg till eller ta bort fält"
     },
     "details": {
       "add": "Lägg till en uppgift",
@@ -1479,7 +1479,7 @@
     },
     "notes": {
       "heading": "Anteckningar",
-      "add": "Lägg till en avdelning med anteckningar",
+      "add": "Ny avdelning med anteckningar",
       "count_one": "{{count}} anteckning",
       "count_few": "{{count}} anteckningar",
       "count_other": "{{count}} anteckningar"

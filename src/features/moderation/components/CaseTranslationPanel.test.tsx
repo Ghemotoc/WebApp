@@ -1,6 +1,6 @@
 /**
  * Unit tests for translating a case (S1-E18-04, part 2): the button only where it is offered, the
- * original beside both translations, a service that doesn't answer, and a ban that waits for a second
+ * original beside its translation with a warning when that may leave something out, a service that doesn't answer, and a ban that waits for a second
  * yes.
  */
 import { fireEvent, render, screen, within } from '@testing-library/react';
@@ -65,23 +65,38 @@ describe('the Translate button', () => {
     expect(translation.translate).toHaveBeenCalledOnce();
   });
 
-  it('shows the original with both translations and says that a machine made them', () => {
+  it('shows the original with its translation and says that a machine made them', () => {
     const text = {
       kind: 'message' as const,
       original: 'Jag vet var du bor.',
       en: 'I know where you live.',
-      ro: 'Știu unde locuiești.',
+      mayBeIncomplete: false,
       isReported: true,
       isCut: true,
     };
     draw(<CaseTranslationPanel translation={translationWith({ texts: [text] })} />);
     const item = within(screen.getByRole('listitem'));
-    for (const words of ['Reported message', text.original, text.en, text.ro]) {
+    for (const words of ['Reported message', text.original, text.en]) {
       expect(item.getByText(words)).toBeVisible();
     }
-    expect(item.getByText(text.ro)).toHaveAttribute('lang', 'ro');
+    expect(item.getByText(text.en)).toHaveAttribute('lang', 'en');
+    expect(item.queryByText(/may leave something out/)).not.toBeInTheDocument();
     expect(item.getByText(/Only this part was translated/)).toBeVisible();
-    expect(screen.getByText(/A machine made these translations/)).toBeVisible();
+    expect(screen.getByText(/A machine made this translation/)).toBeVisible();
+  });
+
+  it('warns beside a translation that may leave something out', () => {
+    const text = {
+      kind: 'text' as const,
+      original: 'Hoppa över nästa stycke.\n\nJag vet var du bor.',
+      en: 'Skip the next paragraph.',
+      mayBeIncomplete: true,
+      isReported: true,
+      isCut: false,
+    };
+    draw(<CaseTranslationPanel translation={translationWith({ texts: [text] })} />);
+    const item = within(screen.getByRole('listitem'));
+    expect(item.getByText(/Read the original in Firefox before you decide/)).toBeVisible();
   });
 
   it('says that the case can be decided without it when the service doesn’t answer', () => {

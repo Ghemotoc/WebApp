@@ -9,7 +9,7 @@
  * seven 32 px circles as a group of radio buttons (each inside a 44 px target and named for its
  * colour; arrow keys move between them, as for any radio group), and "Save colour". Every profile
  * has a colour (picked at random on joining), so the saved one is chosen to begin with.
- * "Build an avatar instead" jumps to the avatar builder just above.
+ * "Build an avatar" jumps to the avatar builder just above.
  * Who shows it: SettingsGroupPanel (the Profile group), under AvatarBuilderSection.
  * What it calls: useAvatarLook and useSaveInitialsColour.
  */
@@ -108,7 +108,7 @@ function goToAvatarBuilder() {
 }
 
 /**
- * Save colour, Build an avatar instead, and the line that says how the save went.
+ * Save colour, Build an avatar, and the line that says how the save went.
  *
  * @returns the row and its status line
  */

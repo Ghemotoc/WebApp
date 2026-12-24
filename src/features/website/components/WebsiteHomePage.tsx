@@ -3,7 +3,7 @@
  *
  * What it shows, top to bottom, in Robert's order for the landing (4 Dec 2026, 12:52 UTC): the
  * title and passage (LandingHero), the faces strip and the facts line (LandingFacts; HERO-2), "Everything a story needs"
- * (LandingStoryParts), Trending this week, "Start in 3 steps" (LandingSteps), Completed stories,
+ * (LandingStoryParts), Trending, "Start in 3 steps" (LandingSteps), Completed,
  * "What you get, free" (LandingStay), "Before you join" (the questions, one open at a time, with
  * FAQPage data for search engines) and the closing band (LandingClosing, S1-E11-85), then the
  * footer. No adverts anywhere on this

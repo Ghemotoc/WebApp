@@ -25,6 +25,7 @@ import {
   type StoryEdition,
 } from './editions';
 import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
+import { writerNameOnPage } from '@/lib/classicAuthorName';
 
 import { nextChapterFrom, type NextChapter } from './chapter';
 
@@ -299,7 +300,7 @@ export async function fetchStoryPage(
     // ANTHEM-FLAGS-1: the cover draws an official national anthem's flag.
     anthemFlag: row.writer.classic_author?.anthem_flag ?? null,
     writer: {
-      displayName: row.writer.display_name,
+      displayName: writerNameOnPage(row.writer),
       handle: row.writer.handle,
       bio: row.writer.bio,
       classicAuthor: classicAuthorFrom(row.writer.classic_author),

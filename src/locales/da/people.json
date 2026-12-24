@@ -144,7 +144,7 @@
     "progressLabel": "På vej mod {{level}}, {{percent}} procent",
     "top": "{{name}} har nået det højeste læseniveau.",
     "hiddenNote": "Kun du ser dette. Vis det på profilen under Indstillinger › Privatliv › Læseniveau.",
-    "hiddenLink": "Åbn indstillingerne for privatliv"
+    "hiddenLink": "Indstillinger for privatliv"
   },
   "share": {
     "button": "Del",

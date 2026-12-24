@@ -4,7 +4,7 @@
  * column as a `.wbox` in NEWLOOK-5a).
  *
  * The box fill, 16 px round, 24 px inside: the heading, "This edition has 43 of the 495 parts.
- * The others have no free edition in the library yet." and a small quiet "Tell us about a free
+ * The others have no free edition in the library yet." and a small quiet "Suggest a free
  * edition" that opens Contact us. It draws nothing for a story with no missing parts.
  * Who uses it: StorySideColumn. What it calls: useMissingParts (the same cached read the
  * contents list uses, so it costs no second request).

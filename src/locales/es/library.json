@@ -134,7 +134,7 @@
     "targetLine": "{{count}} min"
   },
   "thanks": {
-    "button": "Contarle que la terminaste",
+    "button": "Agradecer la historia",
     "sent": "Enviado",
     "hint": "Quien la escribió ve tu nombre y que la terminaste. No es un mensaje, solo un agradecimiento.",
     "sentNote": "Enviado. Quien la escribió verá que la terminaste.",
@@ -207,7 +207,7 @@
       "chapterNamed": "{{kind}}"
     },
     "coverLink": "{{title}}, {{penName}}",
-    "rename": "Cambiar el nombre de la estantería",
+    "rename": "Renombrar la estantería",
     "renameLabel": "Cambiar el nombre de la estantería: {{name}}",
     "addStory": "Agregar una historia",
     "addStoryLabel": "Agregar una historia a {{name}}"

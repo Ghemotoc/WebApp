@@ -6,8 +6,8 @@
  * - while the switch case_translation is off, a case page has no Translate button;
  * - with the setting reports_read_in_firefox on (S1-E18-22), a moderator says that they read the case in
  *   Firefox, and the case then says that a ban needs a second yes;
- * - with the switch on, a moderator presses it and reads the original, the English and the Romanian
- *   text, with the line that a machine made them, and the case then says that a ban needs a second yes;
+ * - with the switch on, a moderator presses it and reads the original and the English text, with the
+ *   line that a machine made it, and the case then says that a ban needs a second yes;
  * - the translated case passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Locally and in CI a stand-in translates (docs/mocks.md), so no text leaves the machine.
  * Test data: seed personas; the report made here is removed and the switch goes off afterwards.
@@ -96,7 +96,7 @@ test.describe('translation of a case (S1-E18-04)', () => {
     setFirefoxReading(false);
   });
 
-  test('with the switch on, the original stands beside both translations', async ({ page }) => {
+  test('with the switch on, the original stands beside its translation', async ({ page }) => {
     setTranslation(true);
     await signInModerator(page, 'en');
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
@@ -105,8 +105,7 @@ test.describe('translation of a case (S1-E18-04)', () => {
     // The stand-in writes the language in front of the text instead of translating it.
     const translation = page.getByRole('region', { name: 'Translation' });
     await expect(translation.getByText(`[en] ${reporterNote}`)).toBeVisible();
-    await expect(translation.getByText(`[ro] ${reporterNote}`)).toBeVisible();
-    await expect(translation.getByText('A machine made these translations.')).toBeVisible();
+    await expect(translation.getByText('A machine made this translation.')).toBeVisible();
     await expect(page.getByText('“Ban” needs a second yes').first()).toBeAttached();
   });
 
@@ -119,7 +118,7 @@ test.describe('translation of a case (S1-E18-04)', () => {
         await opened
           .getByRole('button', { name: view.language === 'en' ? 'Translate' : 'Tradu' })
           .click();
-        await expect(opened.getByText(`[ro] ${reporterNote}`)).toBeVisible();
+        await expect(opened.getByText(`[en] ${reporterNote}`)).toBeVisible();
       });
     });
   }

@@ -16,7 +16,7 @@
     <string name="sharedLink__teaser__noPreviewTitle">Nicio previzualizare pentru această poveste</string>
     <string name="sharedLink__teaser__noPreviewBody_16_plus">Clasificată Young Adult. Vizitatorii neconectați văd detaliile, nu textul.</string>
     <string name="sharedLink__teaser__noPreviewBody_18_plus">Clasificată Adulți. Vizitatorii neconectați văd detaliile, nu textul.</string>
-    <string name="sharedLink__teaser__noPreviewLogIn">Intră în cont să vezi dacă o poți citi</string>
+    <string name="sharedLink__teaser__noPreviewLogIn">Intră să vezi dacă o poți citi</string>
     <!-- %1 = count -->
     <plurals name="sharedLink__teaser__moreChapters">
         <item quantity="one">Încă un capitol</item>

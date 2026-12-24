@@ -1,0 +1,20 @@
+{
+  "traditional": "Tradizionale",
+  "anonymous": "Anonimo",
+  "unknownLyricist": "Testo di autore ignoto",
+  "christian": "Testo sacro cristiano",
+  "jewish": "Testo sacro ebraico",
+  "islamic": "Testo sacro islamico",
+  "hindu": "Testo sacro induista",
+  "buddhist": "Testo sacro buddhista",
+  "confucian": "Testo sacro confuciano",
+  "taoist": "Testo sacro taoista",
+  "shinto": "Testo sacro shintoista",
+  "sikh": "Testo sacro sikh",
+  "gnostic": "Testo sacro gnostico",
+  "latterDaySaint": "Santi degli Ultimi Giorni",
+  "bahai": "Testo sacro bahá’í",
+  "norse": "Tradizione norrena",
+  "orphic": "Tradizione orfica",
+  "ancientEgyptian": "Antica religione egizia"
+}

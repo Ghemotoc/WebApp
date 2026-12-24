@@ -144,7 +144,7 @@
     "progressLabel": "Fortschritt bis {{level}}, {{percent}} Prozent",
     "top": "{{name}} hat die höchste Lesestufe erreicht.",
     "hiddenNote": "Nur du siehst das. Im Profil zeigst du es unter Einstellungen › Privatsphäre › Lesestufe.",
-    "hiddenLink": "Einstellungen zur Privatsphäre öffnen"
+    "hiddenLink": "Privatsphäre-Einstellungen"
   },
   "share": {
     "button": "Teilen",

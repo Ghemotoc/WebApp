@@ -111,7 +111,7 @@
     "headlineLabel": "Accroche",
     "headlineHint": "Public. {{max}} caractères au plus.",
     "headlineTooLong": "Accroche : {{max}} caractères au plus.",
-    "headlineSave": "Enregistrer l’accroche et le site web",
+    "headlineSave": "Enregistrer accroche et site",
     "headlineFailed": "Impossible d’enregistrer l’accroche et le site web. Réessaie.",
     "websiteLabel": "Site web",
     "websiteHint": "Un site web, par exemple inkwolf.ro. Public sur le profil.",
@@ -150,7 +150,7 @@
     "progressLabel": "Progression vers {{level}}, {{percent}} pour cent",
     "top": "{{name}} a atteint le plus haut niveau de lecture.",
     "hiddenNote": "Personne d’autre ne le voit. Pour l’afficher sur le profil : Paramètres › Confidentialité › Niveau de lecture.",
-    "hiddenLink": "Ouvrir les réglages de confidentialité"
+    "hiddenLink": "Réglages de confidentialité"
   },
   "share": {
     "button": "Partager",

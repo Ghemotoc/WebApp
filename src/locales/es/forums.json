@@ -307,7 +307,7 @@
     },
     "reasonHintSpace": "Queda en el registro de moderación del espacio, que leen su responsable y nuestro equipo. Si cierras un hilo, todos ven el motivo.",
     "rules": "Convertir en hilo de reglas",
-    "unrules": "Dejar de ser el hilo de reglas",
+    "unrules": "Quitar como hilo de reglas",
     "next": {
       "label": "Hilo donde continúa",
       "hint": "El número o la dirección de un hilo. Quien lea aquí verá un enlace a él.",

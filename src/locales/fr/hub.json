@@ -450,7 +450,7 @@
     "backToHub": "Retour au Coin écriture",
     "dayOf": "Jour {{day}} sur {{total}}",
     "task": "La tâche du jour",
-    "markDone": "Marquer le jour {{day}} comme fait",
+    "markDone": "Cocher le jour {{day}}",
     "markNotDone": "Marquer comme non fait",
     "nextDay": "Passer au jour {{day}}",
     "goWrite": "Ouvrir Écrire",

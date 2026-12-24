@@ -106,7 +106,7 @@
     <!-- %1 = number -->
     <string name="storyLanguages__editor__translateParagraph">Translate paragraph %1$s</string>
     <string name="storyLanguages__editor__tip">Translate in your own words, not paragraph for paragraph. Readers see the original until you publish.</string>
-    <string name="storyLanguages__editor__fullEditor">Open in the full editor</string>
+    <string name="storyLanguages__editor__fullEditor">Open full editor</string>
     <string name="storyLanguages__editor__fullEditorHint">For headings, pictures, footnotes and other formatting.</string>
     <string name="storyLanguages__editor__noParagraphs">The original chapter has no text yet.</string>
     <string name="storyLanguages__editor__unsaved">Unsaved changes</string>

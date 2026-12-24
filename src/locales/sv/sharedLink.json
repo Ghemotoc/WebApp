@@ -13,7 +13,7 @@
     "noPreviewTitle": "Ingen förhandsvisning av berättelsen",
     "noPreviewBody_16_plus": "Åldersgräns: Unga vuxna. Den som inte är inloggad ser uppgifterna, men inte texten.",
     "noPreviewBody_18_plus": "Åldersgräns: Vuxna. Den som inte är inloggad ser uppgifterna, men inte texten.",
-    "noPreviewLogIn": "Logga in för att se om du kan läsa den"
+    "noPreviewLogIn": "Logga in och se om du får läsa"
   },
   "linkPreview": {
     "byWriter": "av {{name}}",

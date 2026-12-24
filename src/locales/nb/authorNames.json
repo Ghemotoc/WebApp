@@ -1,0 +1,20 @@
+{
+  "traditional": "Tradisjonell",
+  "anonymous": "Anonym",
+  "unknownLyricist": "Ukjent tekstforfatter",
+  "christian": "Kristen hellig skrift",
+  "jewish": "Jødisk hellig skrift",
+  "islamic": "Islamsk hellig skrift",
+  "hindu": "Hinduistisk hellig skrift",
+  "buddhist": "Buddhistisk hellig skrift",
+  "confucian": "Konfusiansk hellig skrift",
+  "taoist": "Taoistisk hellig skrift",
+  "shinto": "Shintoistisk hellig skrift",
+  "sikh": "Sikhisk hellig skrift",
+  "gnostic": "Gnostisk hellig skrift",
+  "latterDaySaint": "Siste dagers hellige",
+  "bahai": "Hellig bahá’í-skrift",
+  "norse": "Norrøn tradisjon",
+  "orphic": "Orfisk tradisjon",
+  "ancientEgyptian": "Gammelegyptisk religion"
+}

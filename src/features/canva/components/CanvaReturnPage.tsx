@@ -6,7 +6,7 @@
  * "Talking to Canva…" while it works, "Nothing was shared" after a no on Canva's consent page,
  * "The cover is saved" after Return (with "Waiting for a check" above it while the picture check
  * runs, and the cover's place beside it), or "Something went wrong" with the plain reason.
- * "Back to story settings" is the page's main action.
+ * "Back to settings" is the page's main action.
  * Who shows it: the router. What it calls: useCanvaReturn, CanvaTripPage.
  */
 
