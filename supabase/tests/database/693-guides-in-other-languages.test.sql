@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(15);
+select plan(17);
 
 /* ---------- The guides on the site ---------- */
 
@@ -115,6 +115,22 @@ select ok(
      and versions.entry_key = 'planning-without-a-plan' and versions.status = 'published'
    order by versions.show_from desc, versions.published_at desc limit 1),
   'the newest English guide on planning has the corrected sentence about the bell');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,3,body}', 'you will think that you failed on exactly those two days, and without Wednesday there would have been no Thursday.') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'keeping-a-writing-habit' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on the writing habit has the clearer sentence about Wednesday');
+
+select ok(
+  (select strpos(versions.content #>> '{steps,6,body}', 'Go to Settings, then Reading and look, and find "Writing days".') > 0
+   from public.cms_versions as versions
+   where versions.content_kind = 'guide' and versions.language_code = 'en'
+     and versions.entry_key = 'keeping-a-writing-habit' and versions.status = 'published'
+   order by versions.show_from desc, versions.published_at desc limit 1),
+  'the newest English guide on the writing habit names the settings page as the site does');
 
 /* ---------- Settings are not words to translate ---------- */
 
