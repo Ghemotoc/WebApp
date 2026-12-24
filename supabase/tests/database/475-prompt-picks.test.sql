@@ -44,6 +44,10 @@ update public.feature_flags set is_enabled = false where key in ('adults_only', 
 -- Members give their full date of birth, as on the live site; Adult work needs it (S1-E10-16).
 update public.profiles set birth_date = make_date(birth_year, 1, 1)
 where id = '00000000-0000-4000-8000-000000000001';
+
+-- The weekly prompts loaded for 2027 (S1-E11-104) step aside, so that the start days below are free
+-- on every date.
+update public.writing_prompts set deleted_at = now() where deleted_at is null;
 -- Two prompts: last week's (the one picked from) and an older one.
 insert into public.writing_prompts (id, prompt_ro, prompt_en, starts_on)
 values ('00000000-0000-4000-9475-0000000000a1', 'O scrisoare.', 'A letter.', public.romania_today() - 8),

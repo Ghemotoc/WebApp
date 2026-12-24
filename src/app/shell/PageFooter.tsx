@@ -69,14 +69,17 @@ function FooterWords({
  *
  * @param props.storyStatement - the statement a story's page gave, or null
  * @param props.pageValues - the words another page gave its summary, or null
+ * @param props.hasTabBar - true while the floating tab bar is on screen
  * @returns the footer
  */
 export function PageFooter({
   storyStatement,
   pageValues,
+  hasTabBar,
 }: {
   storyStatement: StoryStatement | null;
   pageValues: FooterPageValues | null;
+  hasTabBar: boolean;
 }) {
   const { pathname } = useLocation();
   const { userId } = useSession();
@@ -91,6 +94,7 @@ export function PageFooter({
         />
       }
       endSlot={<LanguageMenu placement="footer" />}
+      hasTabBar={hasTabBar}
     />
   );
 }

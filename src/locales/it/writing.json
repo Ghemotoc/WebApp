@@ -776,5 +776,14 @@
     "keep": "Tienila",
     "deleteFailed": "La bozza non è stata eliminata. Riprova.",
     "newStoryNote": "La bozza della pagina iniziale diventa il capitolo 1."
+  },
+  "storyPrompt": {
+    "notSaved": "La storia è salvata, ma non il legame con lo spunto, quindi non ha il tag dello spunto.",
+    "label": "Spunto di scrittura",
+    "hint": "La storia porta il tag “{{name}}” e compare con le altre nate da questo spunto.",
+    "takeOff": "Togli il tag",
+    "takenOff": "La storia non ha più il tag.",
+    "takeOffFailed": "Impossibile togliere il tag. Riprova.",
+    "weekly": "Spunto della settimana"
   }
 }

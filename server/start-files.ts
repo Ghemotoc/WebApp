@@ -149,6 +149,10 @@ export const startPages: StartPage[] = [
     modules: [forEveryone('src/features/forums/components/ForumsPage.tsx')],
   },
   {
+    address: '^/prompts/?$',
+    modules: [forEveryone('src/features/hub/components/PromptsPage.tsx')],
+  },
+  {
     address: '^/s/[^/]+/?$',
     modules: [forEveryone('src/features/reading/components/StoryPage.tsx')],
   },

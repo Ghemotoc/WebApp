@@ -761,5 +761,14 @@
     "keep": "Păstrează",
     "deleteFailed": "Ciorna nu s-a șters. Încearcă din nou.",
     "newStoryNote": "Ciorna de pe prima pagină devine capitolul 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Povestea e salvată, dar legătura cu tema nu, așa că nu are eticheta temei.",
+    "label": "Temă de scris",
+    "hint": "Povestea poartă eticheta „{{name}}” și apare lângă celelalte pornite de la tema asta.",
+    "takeOff": "Scoate eticheta",
+    "takenOff": "Povestea nu mai are eticheta.",
+    "takeOffFailed": "Eticheta nu s-a putut scoate. Încearcă din nou.",
+    "weekly": "Tema săptămânii"
   }
 }

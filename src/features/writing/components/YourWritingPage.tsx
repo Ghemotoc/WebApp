@@ -37,6 +37,7 @@ import { liveStoriesFor } from '../lib/liveStories';
 import { KeptSketchCard } from './KeptSketchCard';
 import { LatestComments } from './LatestComments';
 import { LinesReadersLoved } from './LinesReadersLoved';
+import { PromptNotSavedNotice } from './PromptNotSavedNotice';
 import { RecentlyDeleted } from './RecentlyDeleted';
 import { StoryByStory } from './StoryByStory';
 import { WriteEmptyState } from './WriteEmptyState';
@@ -161,6 +162,7 @@ function ArrivalNotices() {
   const { justCreated, chapterFailed } = useArrivalNotices();
   return (
     <>
+      <PromptNotSavedNotice />
       {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
       {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
     </>

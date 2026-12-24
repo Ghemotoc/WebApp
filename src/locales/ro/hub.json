@@ -51,8 +51,15 @@
       "writingFrom": "Scrii pornind de la tema aceasta",
       "loadFailed": "Nu am putut încărca tema de scris. Încearcă din nou.",
       "empty": "Aici apare în curând o nouă temă.",
-      "bestThree": "cele mai bune trei ajung în Alese din tema săptămânii",
-      "bestThreeFirst": "Cele mai bune trei ajung în Alese din tema săptămânii"
+      "storyTag": "După publicare, povestea poartă eticheta „{{name}}” și apare lângă celelalte pornite de la tema asta.",
+      "storiesHeading": "Povești pornite de la tema asta",
+      "storiesOfNamed": "Povești pornite de la tema „{{name}}”",
+      "noStories": "Încă nicio poveste pornită de la tema asta.",
+      "storiesFailed": "Poveștile pornite de la tema asta nu s-au putut încărca. Încearcă din nou."
+    },
+    "campaign": {
+      "until": "Campanie · până pe {{date}}",
+      "openPage": "Despre campanie"
     },
     "promptPicks": {
       "heading": "Alese din tema săptămânii",
@@ -393,20 +400,42 @@
     "failures": {
       "not_allowed": "Contul acesta nu poate schimba Spațiul scriitorilor.",
       "day_taken": "O altă temă începe deja în ziua aceea. Alege altă zi.",
-      "failed": "Nu am putut salva schimbarea. Încearcă din nou."
+      "failed": "Nu am putut salva schimbarea. Încearcă din nou.",
+      "campaign_overlaps": "O altă campanie rulează deja într-una dintre zilele acestea. Alege alte zile.",
+      "page_unknown": "Nu există nicio pagină la adresa aceasta. Verifică partea de după /c/."
     },
     "prompts": {
       "heading": "Tema săptămânii",
-      "intro": "O temă apare în spațiu din ziua de început, timp de 7 zile. Scriitorii pot deschide în continuare temele mai vechi cu „Altă temă”.",
+      "intro": "O temă apare în spațiu, pe pagina principală și în Împreună din ziua de început, timp de 7 zile. Scriitorii pot deschide în continuare temele mai vechi cu „Altă temă”.",
       "add": "Adaugă o temă",
       "enLabel": "Tema în engleză",
-      "roLabel": "Tema în română",
       "dayLabel": "Ziua de început",
       "dayHint": "Prima dintre cele 7 zile, după ora României.",
       "startsOn": "Începe pe {{day}}",
       "empty": "Nicio temă încă. Cardul apare în spațiu când începe prima.",
       "listLabel": "Teme de scris, de la cea mai nouă",
-      "refused": "Completează ambele texte, cel mult 300 de caractere fiecare, și ziua de început."
+      "refused": "Completează tema în engleză și ziua de început. O temă are cel mult 300 de caractere în fiecare limbă.",
+      "languageLabel": "Limba de lângă engleză",
+      "wordsLabel": "Tema · {{language}}",
+      "languagesComplete": "Fiecare limbă are textul ei.",
+      "languagesMissing": "Se citește în engleză în: {{languages}}.",
+      "tagEnLabel": "Nume scurt în engleză",
+      "tagLabel": "Nume scurt · {{language}}",
+      "tagHint": "Eticheta de pe poveștile pornite de la ea, de exemplu „Promisiunea de Anul Nou”. Cel mult 30 de caractere."
+    },
+    "campaigns": {
+      "heading": "Temele campaniilor",
+      "intro": "Tema unei campanii apare din prima până în ultima ei zi, într-o casetă mai mică sub tema săptămânii din spațiu. Rulează câte o campanie pe rând.",
+      "add": "Adaugă tema unei campanii",
+      "dayHint": "Prima zi, după ora României.",
+      "lastDayLabel": "Ultima zi",
+      "lastDayHint": "Ultima zi în care apare tema, după ora României.",
+      "pageLabel": "Pagina campaniei (opțional)",
+      "pageHint": "Partea din adresa paginii de după /c/, de exemplu retell-a-classic. Linkul apare cât timp pagina este publicată.",
+      "runs": "{{day}} – {{lastDay}}",
+      "empty": "Nicio temă de campanie încă.",
+      "listLabel": "Temele campaniilor, de la cea mai nouă",
+      "refused": "Completează tema în engleză, ziua de început și o ultimă zi care nu este înaintea ei. O temă are cel mult 300 de caractere în fiecare limbă."
     },
     "promptPicks": {
       "heading": "Alese din tema săptămânii",
@@ -544,6 +573,15 @@
       "legalTitle": "Confidențialitate și termeni",
       "legalLine": "Cum folosim datele și regulile platformei"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Povești pornite de la teme",
+    "searchTitle": "Teme de scris și poveștile pornite de la ele",
+    "intro": "În fiecare săptămână e o idee nouă pentru o poveste, o poezie sau un eseu. Scrie-o pe a ta sau citește ce au făcut alții din ea.",
+    "empty": "Încă n-a scris nimeni pornind de la tema asta. Începi tu?",
+    "helpHeading": "Ajutor la scris",
+    "pathLine": "O lecție scurtă și o sarcină mică în fiecare zi",
+    "guidesLine": "Cum plănuiești, scrii și corectezi"
   },
   "path": {
     "documentTitle": "Traseu de învățare · {{productName}}",

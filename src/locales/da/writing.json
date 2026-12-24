@@ -761,5 +761,14 @@
     "keep": "Behold den",
     "deleteFailed": "Kladden blev ikke slettet. Prøv igen.",
     "newStoryNote": "Kladden fra forsiden bliver til kapitel 1."
+  },
+  "storyPrompt": {
+    "notSaved": "Fortællingen er gemt, men ikke forbindelsen til skriveidéen, så den har ikke noget emneord fra idéen.",
+    "label": "Skriveidé",
+    "hint": "Fortællingen har emneordet »{{name}}« og vises sammen med de andre ud fra denne idé.",
+    "takeOff": "Fjern emneordet",
+    "takenOff": "Emneordet er fjernet fra fortællingen.",
+    "takeOffFailed": "Kunne ikke fjerne emneordet. Prøv igen.",
+    "weekly": "Ugens skriveidé"
   }
 }

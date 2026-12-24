@@ -169,7 +169,10 @@
     "partsInLibraryFact_few": "{{have}} av {{count}} deler",
     "partsInLibraryFact_other": "{{have}} av {{count}} deler",
     "visitorPrompt": "Logg inn for å følge, like eller lagre.",
-    "moreLikeThis": "Mer som dette"
+    "moreLikeThis": "Mer som dette",
+    "promptTagLabel": "Fortellinger fra skriveøvelsen «{{name}}»",
+    "weeklyPrompt": "Ukas skriveøvelse",
+    "campaignPrompt": "Skriveøvelse"
   },
   "reader": {
     "next": "Neste kapittel",

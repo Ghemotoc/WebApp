@@ -23,7 +23,7 @@
  * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, useWebsiteLink, StoreBadges, FooterSocialLinks, FooterLinkColumn,
  * NightModeButton and the end slot AppLayout passes (LanguageMenu).
  */
-import { lazy, type ReactNode, Suspense } from 'react';
+import { lazy, type ReactNode, Suspense, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -36,7 +36,7 @@ import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 
 import { StoreBadges } from './StoreBadges';
 
-/** The social row, loaded on its own so the first download stays inside its budget (SOCIAL-FOOT-1). */
+/** The social row and the colour past the page's end, loaded on their own so the first download stays inside its budget (SOCIAL-FOOT-1). */
 const FooterSocialLinks = lazy(() => import('./FooterSocialLinks'));
 
 /** What the footer needs. */
@@ -45,6 +45,8 @@ export interface FooterProps {
   about?: ReactNode;
   /** Extra controls after the Night button, such as the Language menu. */
   endSlot?: ReactNode;
+  /** True while the floating tab bar is on screen, so the band leaves room for it at its foot. */
+  hasTabBar?: boolean;
 }
 
 /**
@@ -117,12 +119,20 @@ function FooterTopLine({ endSlot }: { endSlot?: ReactNode }) {
  *
  * @param props.about - the words in the first place; the site's own words when left out
  * @param props.endSlot - the controls after the Night button, such as the Language menu
+ * @param props.hasTabBar - true while the floating tab bar is on screen
  * @returns the footer
  */
-export function Footer({ about, endSlot }: FooterProps) {
+export function Footer({ about, endSlot, hasTabBar = false }: FooterProps) {
   const { t } = useTranslation();
+  const footerRef = useRef<HTMLElement>(null);
+  // With the tab bar on screen, the band leaves room at its foot so its last line is never hidden:
+  // its own 40 px, then 64 px bar + 14 px gap + 26 px air, plus a phone's home bar.
+  const footRoom = hasTabBar ? 'pb-[calc(144px+env(safe-area-inset-bottom))]' : 'pb-10';
   return (
-    <footer className="mt-24 bg-footer-band px-4 py-10 text-on-footer min-[1024px]:px-8 min-[1200px]:px-16">
+    <footer
+      ref={footerRef}
+      className={`mt-24 bg-footer-band px-4 pt-10 text-on-footer min-[1024px]:px-8 min-[1200px]:px-16 ${footRoom}`}
+    >
       <FooterTopLine endSlot={endSlot} />
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 min-[768px]:grid-cols-3 min-[1200px]:grid-cols-[minmax(0,2fr)_repeat(5,minmax(0,1fr))]">
         {/* The words: the whole width under 1,200 px, then the wider first column. Long words
@@ -132,7 +142,7 @@ export function Footer({ about, endSlot }: FooterProps) {
             <p className="m-0 max-w-[56ch] type-meta text-on-footer">{t('shell.footer.about')}</p>
           )}
           <Suspense fallback={null}>
-            <FooterSocialLinks />
+            <FooterSocialLinks footerRef={footerRef} />
           </Suspense>
         </div>
         {footerColumns.map((column) => (

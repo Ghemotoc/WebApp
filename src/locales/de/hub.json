@@ -51,8 +51,15 @@
       "writingFrom": "Du schreibst zu diesem Impuls",
       "loadFailed": "Der Schreibimpuls konnte nicht geladen werden. Versuche es noch einmal.",
       "empty": "Bald steht hier ein neuer Schreibimpuls.",
-      "bestThree": "die besten drei kommen in „Ausgewählte Texte“",
-      "bestThreeFirst": "Die besten drei kommen in „Ausgewählte Texte“"
+      "storyTag": "Sobald die Geschichte veröffentlicht ist, trägt sie das Schlagwort „{{name}}“ und erscheint bei den anderen zu diesem Impuls.",
+      "storiesHeading": "Geschichten zu diesem Impuls",
+      "storiesOfNamed": "Geschichten zum Schreibimpuls „{{name}}“",
+      "noStories": "Noch keine Geschichten zu diesem Impuls.",
+      "storiesFailed": "Die Geschichten zu diesem Impuls konnten nicht geladen werden. Versuche es noch einmal."
+    },
+    "campaign": {
+      "until": "Thema · bis zum {{date}}",
+      "openPage": "Mehr zum Thema"
     },
     "promptPicks": {
       "heading": "Ausgewählte Texte",
@@ -402,6 +409,15 @@
       "legalTitle": "Datenschutz und Nutzungsbedingungen",
       "legalLine": "Wie wir mit Daten umgehen und welche Regeln hier gelten"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Geschichten zu Schreibimpulsen",
+    "searchTitle": "Schreibimpulse und die Geschichten, die dazu entstanden sind",
+    "intro": "Jede Woche gibt es eine neue Idee für eine Geschichte, ein Gedicht oder einen Essay. Schreib deinen eigenen Text oder lies, was andere daraus gemacht haben.",
+    "empty": "Hierzu hat noch niemand geschrieben. Machst du den Anfang?",
+    "helpHeading": "Hilfe beim Schreiben",
+    "pathLine": "Jeden Tag eine kurze Lektion und eine kleine Aufgabe",
+    "guidesLine": "Planen, schreiben und überarbeiten"
   },
   "path": {
     "documentTitle": "Lernpfad · {{productName}}",

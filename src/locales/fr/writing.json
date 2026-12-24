@@ -776,5 +776,14 @@
     "keep": "Le garder",
     "deleteFailed": "Impossible de supprimer le brouillon. Réessaie.",
     "newStoryNote": "Le brouillon de la page d’accueil devient le chapitre 1."
+  },
+  "storyPrompt": {
+    "notSaved": "L’histoire est enregistrée, mais pas son lien avec l’idée. Elle n’a donc pas le tag de l’idée.",
+    "label": "Idée d’écriture",
+    "hint": "L’histoire porte le tag « {{name}} » et s’affiche avec les autres nées de cette idée.",
+    "takeOff": "Retirer le tag",
+    "takenOff": "Le tag est retiré de l’histoire.",
+    "takeOffFailed": "Impossible de retirer le tag. Réessaie.",
+    "weekly": "Idée de la semaine"
   }
 }

@@ -761,5 +761,14 @@
     "keep": "Keep it",
     "deleteFailed": "The draft wasn't deleted. Try again.",
     "newStoryNote": "The home page draft becomes chapter 1."
+  },
+  "storyPrompt": {
+    "notSaved": "The story is saved, but its prompt isn’t, so it has no prompt tag.",
+    "label": "Writing prompt",
+    "hint": "The story carries the tag “{{name}}” and shows with the others from this prompt.",
+    "takeOff": "Take the tag off",
+    "takenOff": "The tag is off the story.",
+    "takeOffFailed": "Couldn’t take the tag off. Try again.",
+    "weekly": "Prompt of the week"
   }
 }

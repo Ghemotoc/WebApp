@@ -727,4 +727,12 @@
         <item quantity="few">%1$s words</item>
         <item quantity="other">%1$s words</item>
     </plurals>
+    <string name="writing__storyPrompt__notSaved">The story is saved, but its prompt isn’t, so it has no prompt tag.</string>
+    <string name="writing__storyPrompt__label">Writing prompt</string>
+    <!-- %1 = name -->
+    <string name="writing__storyPrompt__hint">The story carries the tag “%1$s” and shows with the others from this prompt.</string>
+    <string name="writing__storyPrompt__takeOff">Take the tag off</string>
+    <string name="writing__storyPrompt__takenOff">The tag is off the story.</string>
+    <string name="writing__storyPrompt__takeOffFailed">Couldn’t take the tag off. Try again.</string>
+    <string name="writing__storyPrompt__weekly">Prompt of the week</string>
 </resources>

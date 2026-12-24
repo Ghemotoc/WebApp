@@ -3,7 +3,7 @@
  * series, show its page to readers or not, take a book out (the story keeps its own Atlas) and
  * delete the series (the books stay, each a story of its own; asked twice). Every setting works
  * after a downgrade too: only making a series and adding a book are premium.
- * Who uses it: SeriesAtlasPage. What it calls: the page's change(), TextInput, Switch,
+ * Who uses it: SeriesAtlasPage. What it calls: the page's change(), TextInput, SwitchRow,
  * TwoStepDelete.
  */
 import { useState } from 'react';
@@ -12,7 +12,7 @@ import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
-import { Switch } from '@/components/ui/Switch';
+import { SwitchRow } from '@/components/ui/SwitchRow';
 import { TextInput } from '@/components/ui/TextInput';
 
 import type { SeriesAtlas, seriesChangers } from '../api/series';
@@ -108,7 +108,7 @@ export function SeriesSettings({ atlas, change }: { atlas: SeriesAtlas; change: 
         {t('series.atlas.settings')}
       </h2>
       <RenameForm atlas={atlas} change={change} />
-      <Switch
+      <SwitchRow
         label={t('series.settingsPanel.showToReaders')}
         isOn={atlas.series.showsOnReaderPage}
         onToggle={() =>

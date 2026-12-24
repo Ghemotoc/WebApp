@@ -18,7 +18,7 @@
  * src/lib/websitePlace.ts, server/guide-forwards.ts, server/landing-preview.ts, server/missing-page.ts and
  * server/website-head-function.ts.
  */
-import { movedHelpPageForward } from './guide-forwards.ts';
+import { movedPageForward } from './guide-forwards.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { withSecurityHeaders } from './security-headers.ts';
 import { cloudflareStartData } from './start-data.ts';
@@ -46,8 +46,9 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
     const { search } = new URL(context.request.url);
     return new Response(null, { status: 301, headers: { Location: `${newerPath}${search}` } });
   }
-  // Step 1b: a help page that became a writing guide forwards to it for good (GUIDES-6).
-  const forward = movedHelpPageForward(context.request);
+  // Step 1b: a help page that became a writing guide, or a guide that joined another one, forwards
+  // to it for good (GUIDES-6, S1-E11-69).
+  const forward = movedPageForward(context.request);
   if (forward !== null) return forward;
   // Step 2: a landing page has a link preview of its own (S1-E11-14).
   if (parseLandingAddress(pathname) !== null) {

@@ -776,5 +776,14 @@
     "keep": "Conservarlo",
     "deleteFailed": "No se eliminó el borrador. Inténtalo de nuevo.",
     "newStoryNote": "El borrador de la página de inicio pasa a ser el capítulo 1."
+  },
+  "storyPrompt": {
+    "notSaved": "La historia está guardada, pero no su vínculo con la idea, así que no lleva la etiqueta de la idea.",
+    "label": "Idea para escribir",
+    "hint": "La historia lleva la etiqueta “{{name}}” y aparece con las demás de esta idea.",
+    "takeOff": "Quitar la etiqueta",
+    "takenOff": "La historia ya no lleva la etiqueta.",
+    "takeOffFailed": "No se pudo quitar la etiqueta. Inténtalo de nuevo.",
+    "weekly": "Idea de la semana"
   }
 }

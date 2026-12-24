@@ -19,6 +19,8 @@ import { createI18n, syncDocumentLanguage, type SupportedLanguage } from '@/lib/
 import { loadInterfaceLanguage } from '@/lib/i18n-loading';
 import { installInterfaceTextOverrides } from '@/lib/interface-text-overrides';
 import { startingLanguageOf } from '@/lib/language-preference';
+import { startOpenLanguages } from '@/lib/startData';
+import { startVisitLanguage } from '@/lib/visit-language';
 import '@/styles/index.css';
 
 // Step 1: find the empty <div id="root"> in index.html that React draws into.
@@ -43,7 +45,9 @@ installCallRecorder();
  */
 function startApp(startingLanguage: SupportedLanguage): void {
   // Step 3a: the translations, with <html lang> kept in step. A signed-in account's language is
-  // applied a moment later by useAccountLanguage in AppLayout.
+  // applied a moment later by useAccountLanguage in AppLayout, unless the address named a language
+  // ("/sv"): that one stays for this visit (S1-E18-25).
+  startVisitLanguage(window.location.pathname, startingLanguage);
   const i18n = createI18n(startingLanguage);
   syncDocumentLanguage(i18n);
   // Then, in the background, lay the admins' published text over the files (S1-E11-18). The
@@ -75,17 +79,22 @@ async function loadAndStart(language: SupportedLanguage): Promise<void> {
   startApp(language);
 }
 
-// Step 3: start in the visitor's language (LANG-3; src/lib/language-preference.ts): the choice saved
-// in this browser, else the language the address names ("/ro/help"), else the browser's own
+// Step 3: start in the visitor's language (LANG-3; src/lib/language-preference.ts): the open language
+// the address names ("/ro/help"), else the choice saved in this browser, else the browser's own
 // language when it is English or Romanian, else English. Only that language's text downloads
 // (SPEED-3), and /start-files.js asked for it while this file was still on its way (SPEED-2), so the
 // first screen hardly waits and is never half one language. No top-level await here: it held up the
 // whole first screen (e2e/reader-performance.spec.ts, 21 Nov 2026).
-const firstLanguage = startingLanguageOf(window.location.pathname, navigator.languages);
+const firstLanguage = startingLanguageOf(
+  window.location.pathname,
+  navigator.languages,
+  startOpenLanguages(),
+);
 loadAndStart(firstLanguage)
   .catch((error: unknown) => {
-    // The other language is better than no page at all; the language menu can try again.
-    const otherLanguage = firstLanguage === 'ro' ? 'en' : 'ro';
+    // Another language is better than no page at all; the language menu can try again. English is
+    // the one most people read; Romanian only stands in for English itself.
+    const otherLanguage = firstLanguage === 'en' ? 'ro' : 'en';
     console.error(`The ${firstLanguage} text could not load; trying ${otherLanguage}.`, error);
     return loadAndStart(otherLanguage);
   })

@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { forwardOfMovedHelpPage } from '../src/features/guides/lib/movedHelpPages';
+import { forwardOfMovedPage } from '../src/features/guides/lib/movedHelpPages';
 import { englishAddressForward, olderAddressForward } from '../src/lib/websitePlace';
 import {
   aiCrawlerNames,
@@ -79,9 +79,8 @@ describe('sitemapXml', () => {
     // None of them would send a search engine on to another address.
     const forwards = paths.filter(
       (path) =>
-        (olderAddressForward(path) ??
-          englishAddressForward(path) ??
-          forwardOfMovedHelpPage(path)) !== null,
+        (olderAddressForward(path) ?? englishAddressForward(path) ?? forwardOfMovedPage(path)) !==
+        null,
     );
     expect(forwards).toEqual([]);
   });
