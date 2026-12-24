@@ -91178,6 +91178,14 @@ CREATE INDEX "link_cards_due_index" ON "public"."link_cards" USING "btree" ("upd
 
 
 
+CREATE INDEX "link_cards_file_path_index" ON "public"."link_cards" USING "btree" ("file_path");
+
+
+
+CREATE INDEX "link_cards_previous_file_path_index" ON "public"."link_cards" USING "btree" ("previous_file_path") WHERE ("previous_file_path" IS NOT NULL);
+
+
+
 CREATE INDEX "list_page_backgrounds_tag_id_idx" ON "public"."list_page_backgrounds" USING "btree" ("tag_id");
 
 
@@ -91355,6 +91363,10 @@ CREATE UNIQUE INDEX "parental_consents_spotlight_token_idx" ON "public"."parenta
 
 
 CREATE INDEX "parental_consents_user_id" ON "public"."parental_consents" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "picture_checks_bucket_path_index" ON "public"."picture_checks" USING "btree" ("bucket", "path");
 
 
 
