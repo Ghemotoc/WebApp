@@ -26,7 +26,8 @@ TAGS = ["content/classics/tags/classic-tags.jsonl", "content/classics/tags/class
 NOT_LOADED = {"decpali", "decscriptured", "decrufix", "decanthems", "decscifia", "decscifib", "decscific",
               "decnonfictiona", "decnonfictionb", "decnonfictionc", "decreligiousa", "decreligiousb",
               "decreligiousc", "decmythsa", "decsciencea", "decwomena", "decsacred", "dectopup", "decrepair", "decrepairb", "decrepairc", "decrepaird", "decrating",
-              "histdoc", "labelfix", "decownpage", "decmature", "histdocheld", "decpolitical"}
+              "histdoc", "labelfix", "decownpage", "decmature", "histdocheld", "decpolitical",
+              "deckidsrating", "decgrimm"}
 CREDIT = ("translator_name", "translator_died_year", "translation_rights")
 
 
