@@ -9,6 +9,7 @@ Discover and the story lists. Built by PEOPLE-2: S1-E5-01 (Discover, category an
 - `components/ListedStoryCard.tsx`: the shared `StoryCard` with the writer, chapter count and status.
 - `hooks/useStoryShelf.ts` (21 rows for a shelf), `hooks/useStoryList.ts` (24 a page with "Load more"), `hooks/useListTitle.ts` (eyebrow, title and lead per list).
 - `api/storyLists.ts`: the one call, `browse_stories()`.
+- `lib/shelfMinimum.ts` (S1-E5-24): a public row on Home, Read and the landing pages never shows fewer than five stories. Under five in the reader's languages, `useStoryShelf` reads the list again in every language with theirs first (`languages_first`) and its See all page opens with `?language=any`; still under five, `DiscoverShelf` leaves the row out, unless it carries genre chips. A member's own rows, genre and mood pages and a picked language stay as they are. `server/start-data.ts` sends the same second answer with the page.
 - `lib/listAddresses.ts`: every list's address, the list behind an address and each list's own sort (`listDefaultSort()`, the same rule as the database's `list_default_sort()`); `lib/sortMemory.ts`: the sort kept for this tab; `lib/categoryAccents.ts`: each category's colour.
 - `registerDiscoveryTranslations.ts`: the `discovery` text namespace, added when a discovery component first renders.
 - The database side: `supabase/migrations/…_s1_e5_01_browse_stories.sql` `…_s1_e5_02_sort_options.sql` and `…_s1_e5_03_popularity_ranking.sql` (the hourly `compute_story_scores()` job and `story_scores`); tests `151`, `152` and `155`.

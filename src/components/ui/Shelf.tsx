@@ -20,6 +20,8 @@
 import { useId, useRef, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { cn } from '@/lib/utils';
+
 import { Eyebrow } from './Eyebrow';
 import { coversInViewClasses, rowGridClasses, sixCoversInViewClasses } from './shelfRowStyles';
 import { ShelfArrows } from './ShelfArrows';
@@ -139,6 +141,48 @@ function ShelfRow({
   );
 }
 
+/** What the line above the covers needs. */
+interface ShelfHeaderProps {
+  headingId: string;
+  title: string;
+  eyebrow: string | undefined;
+  headerAction: ReactNode;
+  /** The View link and the arrows. */
+  children: ReactNode;
+}
+
+/**
+ * The line above the covers: the heading on the left, the row's controls on the right.
+ *
+ * NEWLOOK-4 (boards A01 and A04, kit `.sh`): the heading in Literata 28/34, then View N
+ * (underlined) and the arrows 16 px apart, 16 px above the covers. A control in the row goes
+ * under a heading that leaves it no room, never over it (S1-E18-22: "Populært" and its drop-down
+ * crossed on a phone).
+ *
+ * @returns the heading and the controls
+ */
+function ShelfHeader({ headingId, title, eyebrow, headerAction, children }: ShelfHeaderProps) {
+  return (
+    <div
+      className={cn(
+        'mb-4 flex items-center justify-between gap-4',
+        headerAction !== undefined && 'flex-wrap',
+      )}
+    >
+      <div className="min-w-0">
+        {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
+        <h2 id={headingId} className="m-0 type-h2">
+          {title}
+        </h2>
+      </div>
+      <div className="flex flex-none items-center gap-4">
+        {headerAction}
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Renders the heading, View and the arrows, then the row.
  *
@@ -168,28 +212,22 @@ export function Shelf({
 
   return (
     <section id={anchorId} aria-labelledby={headingId} className="scroll-mt-6">
-      {/* NEWLOOK-4 (boards A01 and A04, kit `.sh`): the heading in Literata 28/34, then View N
-          (underlined) and the arrows 16 px apart, 16 px above the covers. */}
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <div className="min-w-0">
-          {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h2 id={headingId} className="m-0 type-h2">
-            {title}
-          </h2>
-        </div>
-        <div className="flex flex-none items-center gap-4">
-          {headerAction}
-          {hasMore && <SeeAllLink href={seeAllHref} count={listSize} title={title} />}
-          {state.overflows && (
-            <ShelfArrows
-              rowTitle={title}
-              isBackDisabled={state.atStart}
-              isForwardDisabled={state.atEnd}
-              onScroll={scrollByPage}
-            />
-          )}
-        </div>
-      </div>
+      <ShelfHeader
+        headingId={headingId}
+        title={title}
+        eyebrow={eyebrow}
+        headerAction={headerAction}
+      >
+        {hasMore && <SeeAllLink href={seeAllHref} count={listSize} title={title} />}
+        {state.overflows && (
+          <ShelfArrows
+            rowTitle={title}
+            isBackDisabled={state.atStart}
+            isForwardDisabled={state.atEnd}
+            onScroll={scrollByPage}
+          />
+        )}
+      </ShelfHeader>
       <ShelfToolbar toolbar={toolbar} placement={toolbarPlacement} spot="above" />
       <ShelfRow
         rowRef={rowRef}
