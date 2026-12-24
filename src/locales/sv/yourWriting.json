@@ -1,0 +1,65 @@
+{
+  "documentTitle": "Skriv · {{productName}}",
+  "heading": "Skriv",
+  "newStory": "Ny berättelse",
+  "storiesHeading": "Berättelse för berättelse",
+  "signedOut": "Logga in för att se berättelser.",
+  "empty": {
+    "filteredTitle": "Inga berättelser med den statusen"
+  },
+  "created": "Berättelsen är sparad. Bara du ser den tills kapitel ett är ute.",
+  "lead": {
+    "stories_one": "En berättelse.",
+    "stories_few": "{{words}} berättelser.",
+    "stories_other": "{{words}} berättelser.",
+    "waiting": "Kapitel {{number}} av {{title}} väntar.",
+    "waitingWithReaders_one": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+    "waitingWithReaders_few": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+    "waitingWithReaders_other": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+    "numberWords": {
+      "2": "Två",
+      "3": "Tre",
+      "4": "Fyra",
+      "5": "Fem",
+      "6": "Sex",
+      "7": "Sju",
+      "8": "Åtta",
+      "9": "Nio",
+      "10": "Tio"
+    }
+  },
+  "storyCountLabel_one": "{{count}} berättelse",
+  "storyCountLabel_few": "{{count}} berättelser",
+  "storyCountLabel_other": "{{count}} berättelser",
+  "firstStory": {
+    "title": "Inget skrivet än",
+    "lead": "Berättelser, dikter och pjäser visas här, med läsarnas reaktioner när kapitel ett är ute.",
+    "newStory": "Ny berättelse",
+    "plan": "Planera innan du skriver",
+    "joinClass": "Gå med i en klass",
+    "box": {
+      "title": "Varje berättelse börjar med ett kapitel",
+      "line": "Skriv det, publicera när det är klart, så får följarna veta det."
+    },
+    "guides": {
+      "heading": "Guider för en första berättelse",
+      "all": "Skrivguider"
+    },
+    "steps": {
+      "label": "Det här händer sedan",
+      "kicker": "Tre steg till en första läsare",
+      "write": {
+        "title": "Skriv kapitel 1",
+        "line": "Utkast sparas medan du skriver. Bara du ser dem."
+      },
+      "publish": {
+        "title": "Publicera nu eller en vald dag",
+        "line": "Ställ in åldersgräns och kommentarer en gång, för hela berättelsen."
+      },
+      "readers": {
+        "title": "Läsarna hittar den",
+        "line": "Följarna får en notis. Deras anteckningar och gilla-markeringar visas här."
+      }
+    }
+  }
+}

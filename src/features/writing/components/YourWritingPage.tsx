@@ -18,7 +18,6 @@
  * After creating a story, NewStoryPage lands here with a "saved" notice (router state).
  */
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
@@ -33,6 +32,7 @@ import type { MyStory } from '../api/stories';
 import { useMyStories } from '../hooks/useMyStories';
 import { useWriterDashboard } from '../hooks/useWriterDashboard';
 import { liveStoriesFor } from '../lib/liveStories';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 import { KeptSketchCard } from './KeptSketchCard';
 import { LatestComments } from './LatestComments';
@@ -71,7 +71,7 @@ function DashboardTopWhenReady({
   period: DashboardPeriod;
   onPeriodChange: (period: DashboardPeriod) => void;
 }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   if (loadFailed) return <Notice tone="error">{t('dashboard.loadFailed')}</Notice>;
   if (dashboard === null) return null;
   return (
@@ -158,12 +158,12 @@ function usePageParts(writing: ReturnType<typeof useMyStories>, dashboard: Write
  * @returns the notices, or nothing
  */
 function ArrivalNotices() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   const { justCreated, chapterFailed } = useArrivalNotices();
   return (
     <>
       <PromptNotSavedNotice />
-      {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
+      {justCreated && <Notice tone="success">{t('yourWriting:created')}</Notice>}
       {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
     </>
   );
@@ -175,7 +175,7 @@ function ArrivalNotices() {
  * @returns the Your writing screen
  */
 export function YourWritingPage() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   const writing = useMyStories();
   // The figures open on the last 30 days, as board D01 draws them (user story 5.1).
   const [period, setPeriod] = useState<DashboardPeriod>('last_30_days');
@@ -188,7 +188,7 @@ export function YourWritingPage() {
 
   return (
     <PageContainer className="tmc-rise flex flex-col gap-12 pt-12 pb-6">
-      <title>{t('yourWriting.documentTitle')}</title>
+      <title>{t('yourWriting:documentTitle')}</title>
       {!parts.hasNoStory && (
         <WritingHeader
           showsDetails={parts.hasStories}

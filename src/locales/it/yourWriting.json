@@ -1,0 +1,68 @@
+{
+  "documentTitle": "Scrivi · {{productName}}",
+  "heading": "Scrivi",
+  "newStory": "Nuova storia",
+  "storiesHeading": "Storia per storia",
+  "signedOut": "Accedi per vedere le storie.",
+  "empty": {
+    "filteredTitle": "Nessuna storia in questo stato"
+  },
+  "created": "Storia salvata. La vedi solo tu finché non esce il primo capitolo.",
+  "lead": {
+    "stories_one": "Una storia.",
+    "stories_few": "{{words}} storie.",
+    "stories_many": "{{words}} di storie.",
+    "stories_other": "{{words}} storie.",
+    "waiting": "Il capitolo {{number}} di {{title}} ti aspetta.",
+    "waitingWithReaders_one": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} lettore.",
+    "waitingWithReaders_few": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} lettori.",
+    "waitingWithReaders_many": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} di lettori.",
+    "waitingWithReaders_other": "Il capitolo {{number}} di {{title}} ti aspetta, e con lui {{readers}} lettori.",
+    "numberWords": {
+      "2": "Due",
+      "3": "Tre",
+      "4": "Quattro",
+      "5": "Cinque",
+      "6": "Sei",
+      "7": "Sette",
+      "8": "Otto",
+      "9": "Nove",
+      "10": "Dieci"
+    }
+  },
+  "storyCountLabel_one": "{{count}} storia",
+  "storyCountLabel_few": "{{count}} storie",
+  "storyCountLabel_many": "{{count}} di storie",
+  "storyCountLabel_other": "{{count}} storie",
+  "firstStory": {
+    "title": "Ancora niente di scritto",
+    "lead": "Qui si vedono storie, poesie e opere teatrali, con le reazioni dei lettori quando esce il primo capitolo.",
+    "newStory": "Nuova storia",
+    "plan": "Fai un piano prima di scrivere",
+    "joinClass": "Entra in una classe",
+    "box": {
+      "title": "Ogni storia comincia con un capitolo",
+      "line": "Scrivilo, pubblicalo quando è pronto, e i follower lo vengono a sapere."
+    },
+    "guides": {
+      "heading": "Guide per una prima storia",
+      "all": "Guide alla scrittura"
+    },
+    "steps": {
+      "label": "Che cosa succede dopo",
+      "kicker": "Tre passi verso il primo lettore",
+      "write": {
+        "title": "Scrivi il capitolo 1",
+        "line": "Le bozze si salvano mentre scrivi. Le vedi solo tu."
+      },
+      "publish": {
+        "title": "Pubblica subito o in un giorno scelto da te",
+        "line": "Classificazione e commenti si impostano una volta sola, sulla storia."
+      },
+      "readers": {
+        "title": "I lettori la trovano",
+        "line": "I follower ricevono un avviso; qui si vedono le loro note e i loro mi piace."
+      }
+    }
+  }
+}

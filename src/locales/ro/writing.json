@@ -2,40 +2,6 @@
   "nav": {
     "write": "Scrie"
   },
-  "yourWriting": {
-    "documentTitle": "Scrieri · {{productName}}",
-    "heading": "Scrieri",
-    "newStory": "Poveste nouă",
-    "storiesHeading": "Poveste cu poveste",
-    "signedOut": "Conectează-te ca să vezi poveștile.",
-    "empty": {
-      "filteredTitle": "Nicio poveste cu această stare"
-    },
-    "created": "Poveste salvată. Doar tu o vezi până apare primul capitol.",
-    "lead": {
-      "stories_one": "O poveste.",
-      "stories_few": "{{words}} povești.",
-      "stories_other": "{{words}} de povești.",
-      "waiting": "Capitolul {{number}} din {{title}} așteaptă.",
-      "waitingWithReaders_one": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} cititor odată cu el.",
-      "waitingWithReaders_few": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} cititori odată cu el.",
-      "waitingWithReaders_other": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} de cititori odată cu el.",
-      "numberWords": {
-        "2": "Două",
-        "3": "Trei",
-        "4": "Patru",
-        "5": "Cinci",
-        "6": "Șase",
-        "7": "Șapte",
-        "8": "Opt",
-        "9": "Nouă",
-        "10": "Zece"
-      }
-    },
-    "storyCountLabel_one": "{{count}} poveste",
-    "storyCountLabel_few": "{{count}} povești",
-    "storyCountLabel_other": "{{count}} de povești"
-  },
   "breadcrumb": {
     "label": "Unde ești",
     "writing": "Scrieri"
@@ -675,37 +641,6 @@
     "loadFailed": "Stările nu s-au încărcat. Încearcă din nou.",
     "fromTag": "#{{tag}} se potrivește cu starea {{mood}}.",
     "tickFromTag": "Bifează {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Nimic scris încă",
-    "lead": "Poveștile, poeziile și piesele apar aici, cu reacțiile cititorilor după primul capitol.",
-    "newStory": "Poveste nouă",
-    "plan": "Plănuiește înainte să scrii",
-    "joinClass": "Intră într-o clasă",
-    "box": {
-      "title": "Orice poveste începe cu un capitol",
-      "line": "Scrie-l, publică-l când e gata, iar urmăritorii află."
-    },
-    "guides": {
-      "heading": "Ghiduri pentru o primă poveste",
-      "all": "Ghiduri de scris"
-    },
-    "steps": {
-      "label": "Ce urmează",
-      "kicker": "Trei pași până la primul cititor",
-      "write": {
-        "title": "Scrie capitolul 1",
-        "line": "Ciornele se salvează pe loc. Doar tu le vezi."
-      },
-      "publish": {
-        "title": "Publică acum sau într-o zi aleasă",
-        "line": "Clasificarea și comentariile se setează o dată, pe poveste."
-      },
-      "readers": {
-        "title": "Cititorii îl găsesc",
-        "line": "Urmăritorii primesc o notificare; notițele și aprecierile lor apar aici."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Rânduri îndrăgite de cititori",

@@ -10,7 +10,6 @@
  * Who shows it: WriteEmptyState. What it calls: useGuides, pickedGuides, GuideCardGrid and
  * WebsiteLink (the addresses carry the visitor's country and language).
  */
-import { useTranslation } from 'react-i18next';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { GuideCardGrid } from '@/features/guides/components/GuideCard';
@@ -19,6 +18,8 @@ import { useStopHint } from '@/features/tips/hooks/useStopHint';
 import { pickedGuides } from '@/features/guides/lib/arrangeGuides';
 import { guidesHomePath } from '@/features/guides/lib/guideAddresses';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
+
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** How many guides the Write page lists (board D04 draws three). */
 const writePageGuides = 3;
@@ -29,7 +30,7 @@ const writePageGuides = 3;
  * @returns the section, or nothing while the guides load or when none is picked
  */
 export function FirstStoryGuides() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   const state = useGuides();
   // Opening a guide from here ends the Write page's hint for new members (board A16, H7).
   const stopHint = useStopHint('write_guides');
@@ -49,10 +50,10 @@ export function FirstStoryGuides() {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="write-empty-guides" className="m-0 type-h2 text-ink-heading">
-          {t('writeEmpty.guides.heading')}
+          {t('yourWriting:firstStory.guides.heading')}
         </h2>
         <WebsiteLink to={guidesHomePath} className={buttonClassName({ variant: 'text' }, 'h-auto')}>
-          {t('writeEmpty.guides.all')}
+          {t('yourWriting:firstStory.guides.all')}
         </WebsiteLink>
       </div>
       <GuideCardGrid guides={guides} columns={3} areaTitles={areaTitles} />

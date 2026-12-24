@@ -2,43 +2,6 @@
   "nav": {
     "write": "Escrever"
   },
-  "yourWriting": {
-    "documentTitle": "Escrita · {{productName}}",
-    "heading": "Escrita",
-    "newStory": "Nova história",
-    "storiesHeading": "História por história",
-    "signedOut": "Entre para ver as histórias.",
-    "empty": {
-      "filteredTitle": "Nenhuma história nesta situação"
-    },
-    "created": "História salva. Só você a vê até o capítulo um ser publicado.",
-    "lead": {
-      "stories_one": "Uma história.",
-      "stories_few": "{{words}} histórias.",
-      "stories_many": "{{words}} de histórias.",
-      "stories_other": "{{words}} histórias.",
-      "waiting": "O capítulo {{number}} de {{title}} está esperando.",
-      "waitingWithReaders_one": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} leitor também.",
-      "waitingWithReaders_few": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} leitores também.",
-      "waitingWithReaders_many": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} de leitores também.",
-      "waitingWithReaders_other": "O capítulo {{number}} de {{title}} está esperando, e {{readers}} leitores também.",
-      "numberWords": {
-        "2": "Duas",
-        "3": "Três",
-        "4": "Quatro",
-        "5": "Cinco",
-        "6": "Seis",
-        "7": "Sete",
-        "8": "Oito",
-        "9": "Nove",
-        "10": "Dez"
-      }
-    },
-    "storyCountLabel_one": "{{count}} história",
-    "storyCountLabel_few": "{{count}} histórias",
-    "storyCountLabel_many": "{{count}} de histórias",
-    "storyCountLabel_other": "{{count}} histórias"
-  },
   "breadcrumb": {
     "label": "Onde você está",
     "writing": "Escrita"
@@ -687,37 +650,6 @@
     "loadFailed": "Não foi possível carregar os climas. Tente de novo.",
     "fromTag": "#{{tag}} lembra o clima {{mood}}.",
     "tickFromTag": "Marcar {{mood}}"
-  },
-  "writeEmpty": {
-    "title": "Nada escrito ainda",
-    "lead": "Histórias, poemas e peças aparecem aqui, com as reações dos leitores depois que o capítulo um for publicado.",
-    "newStory": "Nova história",
-    "plan": "Planejar antes de escrever",
-    "joinClass": "Entrar em uma turma",
-    "box": {
-      "title": "Toda história começa com um capítulo",
-      "line": "Escreva, publique quando estiver pronto, e os seguidores ficam sabendo."
-    },
-    "guides": {
-      "heading": "Guias para a primeira história",
-      "all": "Guias de escrita"
-    },
-    "steps": {
-      "label": "O que acontece agora",
-      "kicker": "Três passos até o primeiro leitor",
-      "write": {
-        "title": "Escreva o capítulo 1",
-        "line": "Os rascunhos são salvos enquanto você digita. Só você os vê."
-      },
-      "publish": {
-        "title": "Publique agora ou no dia que escolher",
-        "line": "Defina a classificação e os comentários uma vez, na história."
-      },
-      "readers": {
-        "title": "Os leitores encontram a história",
-        "line": "Os seguidores recebem um aviso; as notas e curtidas deles aparecem aqui."
-      }
-    }
   },
   "linesLoved": {
     "heading": "Linhas que os leitores amaram",
