@@ -1,6 +1,6 @@
 /**
- * The page of a weekly writing prompt at /c/retell-the-wizard-of-oz in a real browser (S1-E11-101;
- * migration …_s1_e11_101_weekly_prompts_and_oz_page.sql).
+ * The campaign page of a writing prompt at /c/retell-the-wizard-of-oz in a real browser (S1-E11-101;
+ * migration …_s1_e11_101_oz_page.sql).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
@@ -28,7 +28,7 @@ function showFrom(firstDay: string) {
     where page_id = (select id from public.landing_pages where slug = 'retell-the-wizard-of-oz');`);
 }
 
-test.describe('the page of a weekly prompt', () => {
+test.describe('the page about The Wizard of Oz', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => showFrom('public.romania_today()'));
   test.afterAll(() => showFrom("date '2027-01-04'"));

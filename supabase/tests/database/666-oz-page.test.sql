@@ -1,0 +1,48 @@
+-- Database test: the page about retelling The Wizard of Oz (S1-E11-101).
+-- What it proves: the page waits for 4 January 2027, passes Publish, is a campaign page in the plum
+-- theme and has every text in every language of the site; and Prompt picks is off.
+-- Test data: the migration's own rows, only read.
+begin;
+
+create extension if not exists pgtap with schema extensions;
+
+select plan(7);
+
+/* ---------- 1. The page ---------- */
+
+create temporary table oz_page on commit drop as
+  select pages.id, pages.page_type, versions.content, versions.show_from, versions.status
+  from public.landing_pages as pages
+  join public.landing_page_versions as versions on versions.page_id = pages.id
+  where pages.slug = 'retell-the-wizard-of-oz';
+
+select is((select row(page_type, status, show_from, content ->> 'theme')::text from oz_page),
+  row('campaign', 'published', date '2027-01-04', 'plum')::text,
+  'the page is one published campaign version in plum that shows from 4 January 2027');
+select is((select public.landing_page_problems(page_type, content) from oz_page), '{}'::text[],
+  'it passes Publish in the editor');
+select is((select array_agg(blocks.block ->> 'kind' order by blocks.place)
+           from oz_page, jsonb_array_elements(content -> 'blocks') with ordinality as blocks (block, place)
+           where blocks.block ->> 'kind' <> 'featured'),
+  array['hero', 'cards', 'text', 'steps', 'closing'],
+  'its blocks are in the order of the layout for prompt pages');
+-- One empty Romanian text would show visitors the whole page in English (LOCALISE-2).
+select is((select count(*)::integer from oz_page, jsonb_array_elements(content -> 'blocks') as blocks (block)
+           cross join lateral jsonb_each_text(blocks.block -> 'en') as english (field, words)
+           where btrim(coalesce(blocks.block -> 'ro' ->> english.field, '')) = ''), 0,
+  'every English text has a Romanian one');
+select is((select array_agg(languages.code || ': ' || missing.words::text)
+           from oz_page, unnest(array['sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt']) as languages (code),
+             lateral (select to_jsonb(public.landing_missing_words(content, languages.code)) as words) as missing
+           where missing.words not in ('[]'::jsonb, 'null'::jsonb)), null,
+  'and it has every text in the eight languages after them (S1-E18-21)');
+select is((select content #>> '{blocks,0,link}' from oz_page), '/hub',
+  'its main button, which the steps and the last band repeat, leads to the Writers'' hub');
+
+/* ---------- 2. No promise that nobody keeps yet ---------- */
+
+select is((select is_enabled from public.feature_flags where key = 'prompt_picks'), false,
+  'Prompt picks is off, so the hub does not say that three stories are chosen');
+
+select * from finish();
+rollback;

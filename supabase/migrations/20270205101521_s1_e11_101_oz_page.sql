@@ -1,66 +1,18 @@
 /*
- * Migration: twelve weekly writing prompts and the page of the first one (S1-E11-101; epic S1-E11).
+ * Migration: the page about retelling The Wizard of Oz (S1-E11-101; epic S1-E11).
  *
  * What it does:
- * - adds a prompt for each Monday from 4 January to 22 March 2027 to writing_prompts. The Writers'
- *   hub shows each one by itself from its start day, for 7 days (writers_hub_prompts(), GAPS-12c);
- * - publishes the page /c/retell-the-wizard-of-oz, which shows from 4 January 2027. Its words are
- *   there in every language of the site (S1-E18-21). A language that is still closed shows to nobody;
+ * - publishes the campaign page /c/retell-the-wizard-of-oz, which shows from 4 January 2027. Its
+ *   words are there in every language of the site (S1-E18-21);
  * - switches prompt_picks off, so the hub does not promise that three stories are chosen while nobody
  *   chooses them (BUILD ORDER thread, 23 Dec 2026, 21:40 UTC).
- * The words come from the community plan of 23 Dec 2026, the page's other languages from the LANGUAGES
+ * What it leaves alone: writing_prompts. The weekly prompts and the campaign's own prompt come with
+ * S1-E11-104, in every language.
+ * The words come from the community plan of 23 Dec 2026, the other languages from the LANGUAGES
  * thread (24 Dec 2026). No table or rule changes.
- * Running it again adds nothing: a start day that already has a prompt, and a page that already has
- * a version, stay as staff left them.
- * Who reads the result: src/features/hub/ (the prompt card) and src/features/landing-pages/.
+ * Running it again adds nothing: a page that already has a version stays as staff left it.
+ * Who reads the result: src/features/landing-pages/ (the page) and src/features/hub/ (the switch).
  */
-
-/*
- * Step 1: the prompts. A day that has any prompt, a deleted one included, is left alone, so a prompt
- * staff wrote, changed or took away is never replaced or brought back.
- */
-insert into public.writing_prompts (starts_on, prompt_en, prompt_ro)
-select weekly.starts_on, weekly.prompt_en, weekly.prompt_ro
-from (values
-  (date '2027-01-04',
-   'Reimagine The Wizard of Oz in a world of your own. What if the yellow brick road became a river, and the Tin Man took the shape of a ship? Write a story, a poem or an essay. Around 1,000 words is plenty.',
-   'Reimaginează Vrăjitorul din Oz într-o lume inventată de tine. Ce-ar fi dacă drumul de cărămidă galbenă ar deveni un râu, iar Omul de Tinichea ar lua forma unei corăbii? Scrie o poveste, o poezie sau un eseu. În jur de 1.000 de cuvinte ajung.'),
-  (date '2027-01-11',
-   'What if a storyteller stayed safe only while the tale had no ending? Perhaps the listener is a king, as in The Arabian Nights. Perhaps it is a machine, or the sea. Write a story, a poem or an essay. A few lines are enough.',
-   'Ce-ar fi dacă un povestitor ar fi în siguranță doar cât timp povestea nu are sfârșit? Poate că îl ascultă un rege, ca în O mie și una de nopți. Poate că îl ascultă o mașină sau marea. Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-01-18',
-   'Imagine someone looking for a castle east of the sun and west of the moon, a place on no map. In the old Norse tale, the winds know the way. What if they asked for something in return? Write a story, a poem or an essay. A few lines are enough.',
-   'Imaginează-ți pe cineva care caută un castel la est de soare și la vest de lună, un loc care nu e pe nicio hartă. În vechea poveste nordică, vânturile știu drumul. Ce-ar fi dacă ar cere ceva în schimb? Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-01-25',
-   'Imagine a traveler who wakes up in a country where everything is the wrong size, as in Gulliver’s Travels. Perhaps a chair is as tall as a tower, or a whole city fits in two hands. Write a story, a poem or an essay. A few lines are enough.',
-   'Imaginează-ți un călător care se trezește într-o țară unde totul are altă mărime, ca în Călătoriile lui Gulliver. Poate că un scaun e înalt cât un turn sau un oraș întreg încape în două palme. Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-02-01',
-   'What if the moon came to the window and told one thing it saw tonight? In What the Moon Saw, it visits a poor painter. Perhaps this time it visits somebody else. Write a story, a poem or an essay. A few lines are enough.',
-   'Ce-ar fi dacă luna ar veni la fereastră și ar povesti un singur lucru văzut în noaptea asta? În Ce a văzut luna, ea vizitează un pictor sărac. Poate că de data asta vizitează pe altcineva. Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-02-08',
-   'Picture a fisher who spends a few days in a palace under the sea and comes home three hundred years later, as in a tale from The Japanese Fairy Book. What is still the same? Write a story, a poem or an essay. A few lines are enough.',
-   'Imaginează-ți un pescar care stă câteva zile într-un palat de sub mare și se întoarce acasă după trei sute de ani, ca într-un basm japonez. Ce a rămas la fel? Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-02-15',
-   'Imagine a machine that can visit one afternoon in the far future, as in The Time Machine. What if the traveler found one small thing from today still in use? Write a story, a poem or an essay. A few lines are enough.',
-   'Imaginează-ți o mașină care poate vizita o singură după-amiază din viitorul îndepărtat, ca în Mașina timpului. Ce-ar fi dacă acolo s-ar mai folosi un lucru mic din zilele noastre? Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-02-22',
-   'Picture a valley that no map shows, where something the world forgot is still alive. Perhaps the first visitor has to decide whether to tell anyone. Write a story, a poem or an essay. A few lines are enough.',
-   'Imaginează-ți o vale care nu apare pe nicio hartă, unde mai trăiește ceva uitat de lume. Poate că primul vizitator trebuie să hotărască dacă spune cuiva. Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-03-01',
-   'Reimagine the last scene of a classic. What if one small thing went differently, and a letter arrived in time or a door stayed closed? Write a story, a poem or an essay. A few lines are enough.',
-   'Reimaginează ultima scenă dintr-o carte clasică. Ce-ar fi dacă un singur lucru mic s-ar întâmpla altfel, iar o scrisoare ar ajunge la timp sau o ușă ar rămâne închisă? Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-03-08',
-   'Picture two friends by a river, one careful and one with a reckless new idea, like Toad in The Wind in the Willows. What if the careful one said yes this time? Write a story, a poem or an essay. A few lines are enough.',
-   'Imaginează-ți doi prieteni pe malul unui râu, unul prudent și unul cu o idee nesăbuită, ca Broscoiul din Vântul prin sălcii. Ce-ar fi dacă de data asta cel prudent ar spune da? Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-03-15',
-   'What if something in an old poem could answer back? Perhaps the moon, the road or the sea has waited a hundred years to speak. Write a poem, a story or an essay. A few lines are enough.',
-   'Ce-ar fi dacă ceva dintr-o poezie veche ar putea răspunde? Poate că luna, drumul sau marea așteaptă de o sută de ani să vorbească. Scrie o poezie, o poveste sau un eseu. Câteva rânduri ajung.'),
-  (date '2027-03-22',
-   'Imagine an old map with one mark and a note beside it that says “not here.” Treasure Island began with a map, and perhaps a new story can too. Write a story, a poem or an essay. A few lines are enough.',
-   'Imaginează-ți o hartă veche cu un singur semn și o notă alături: „nu aici”. Comoara din insulă a început cu o hartă și poate că și o poveste nouă poate începe așa. Scrie o poveste, o poezie sau un eseu. Câteva rânduri ajung.')
-) as weekly (starts_on, prompt_en, prompt_ro)
-where not exists (
-  select 1 from public.writing_prompts where writing_prompts.starts_on = weekly.starts_on);
 
 /*
  * pg_temp.publish_prompt_page: publishes a campaign page once, from the day given.
@@ -105,7 +57,7 @@ begin
 end;
 $$;
 
--- Step 2: the page of the first prompt.
+-- Step 1: the page.
 select pg_temp.publish_prompt_page('retell-the-wizard-of-oz', date '2027-01-04', $page${"theme": "plum",
   "search": {"hidden": false,
    "en": {"title": "Retell The Wizard of Oz · Fantasy writing prompt", "description": "Retell The Wizard of Oz in a new world. This fantasy writing prompt has three story ideas, facts from the 1900 book and a free place to publish."},
@@ -189,7 +141,7 @@ select pg_temp.publish_prompt_page('retell-the-wizard-of-oz', date '2027-01-04',
 drop function pg_temp.publish_prompt_page(text, date, jsonb);
 
 /*
- * Step 3: Prompt picks goes off. While it is on, the line under this week's prompt says that the best
+ * Step 2: Prompt picks goes off. While it is on, the line under this week's prompt says that the best
  * three go on Prompt picks. A switch that staff set themselves is in the audit log and stays as they
  * left it. Staff switch it on again on the Writers' hub page of the staff site.
  */

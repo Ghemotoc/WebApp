@@ -36,16 +36,6 @@ function cleanUp() {
     delete from public.writing_prompts where prompt_en like '%(e2e).';`);
 }
 
-/**
- * Takes the weekly prompts loaded for January to March 2027 (S1-E11-101) off the hub, or puts them
- * back, so that this spec's own prompts are the only ones on any date.
- */
-function setWeeklyPromptsAside(isAside: boolean) {
-  runSql(`update public.writing_prompts set deleted_at = ${isAside ? 'now()' : 'null'}
-    where starts_on between date '2027-01-04' and date '2027-03-22'
-      and prompt_en not like '%(e2e).';`);
-}
-
 /** Opens a page as a seed persona, in a fresh browser context. */
 async function openAs(browser: Browser, persona: SignInPersonaName, path: string) {
   // Other specs leave a persona reading in English; this one checks the Romanian words, so it
@@ -62,15 +52,11 @@ test.describe('the prompt of the week (GAPS-12c)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => {
     cleanUp();
-    setWeeklyPromptsAside(true);
     // An earlier prompt, so "Another prompt" has somewhere to go.
     runSql(`insert into public.writing_prompts (prompt_ro, prompt_en, starts_on)
       values ('${earlier.ro}', '${earlier.en}', public.romania_today() - 21);`);
   });
-  test.afterAll(() => {
-    cleanUp();
-    setWeeklyPromptsAside(false);
-  });
+  test.afterAll(cleanUp);
 
   test('an admin adds this week’s prompt on the staff page', async ({ browser }) => {
     const page = await openAs(browser, 'admin', '/staff/hub');
