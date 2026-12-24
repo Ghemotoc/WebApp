@@ -2,7 +2,7 @@
 
 The "Is someone in danger right now?" block: the emergency number, the children's helpline, where to report child sexual abuse material and, where one exists, a youth crisis line, for the reader's country. Started by S1-E10-13a; the editing screen and the monthly check are S1-E10-13b. No doodles: it sits on reporting screens.
 
-- `components/SafetyContactsBlock.tsx`: the block (`SafetyContactsSection` with the country list inside), with `SafetyContactRow` (a phone link on touch devices, selectable text elsewhere; "Official site" in a new tab without tracking) and `CountryPicker` ("Not your country?", every covered country, Romania first; names from the browser's own list).
+- `components/SafetyContactsBlock.tsx`: the block (`SafetyContactsSection` with the country list inside), with `SafetyContactRow` (a phone link on touch devices, selectable text elsewhere; "Official site" in a new tab without tracking) and `CountryPicker` ("Wrong country?", every country with contacts, Romania first; the list is in `lib/countries.ts`, and `e2e/safety-contacts.spec.ts` fails when the table has a country it lacks; names from the browser's own list).
 - `hooks/useVisitorCountry.ts`: the account's country when signed in, the connection's when signed out (`/api/signup-context`), null when unknown.
 - `hooks/useSafetyContacts.ts`, `api/safetyContacts.ts`: the `safety_contacts` table (read by everyone) and `note_safety_contact_gap()` when a country has no row.
 - `lib/phoneLink.ts`: `tel:` addresses and the touch-device check.

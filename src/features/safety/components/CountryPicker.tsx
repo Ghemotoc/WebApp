@@ -1,6 +1,6 @@
 /**
- * CountryPicker: "Not your country?", the list of every country the research covers (story
- * S1-E10-13a; decided 23 Oct 2026, Q9b: all ten, Romania first).
+ * CountryPicker: "Wrong country?", the list of every country we have contacts for (story
+ * S1-E10-13a; decided 23 Oct 2026, Q9b: Romania first).
  *
  * The list and the names come from lib/countries.ts (the browser's own names, in the page's
  * language). Who shows it: SafetyContactsBlock and SafetyContactNotes.
