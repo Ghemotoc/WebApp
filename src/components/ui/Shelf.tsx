@@ -64,6 +64,11 @@ export interface ShelfProps {
    * the Classics page's shelves, NEWLOOK-4e).
    */
   coversPerRow?: 5 | 6;
+  /**
+   * What an empty row says instead of covers, across the whole width (S1-E3-19: inside the row it
+   * was squeezed into one cover's column).
+   */
+  emptyNote?: string;
 }
 
 /** The scrolling region around the list: no scroll bar, snapping to covers, smooth only with motion. */
@@ -88,7 +93,7 @@ function SeeAllLink({ href, count, title }: { href: string; count: number; title
  * The scrolling row: a focusable region (so the keyboard can scroll it) holding the list of
  * places, each a snap point, then the View more card when there is one.
  *
- * @returns the region
+ * @returns the region, or the note of an empty row
  */
 function ShelfRow({
   rowRef,
@@ -96,14 +101,20 @@ function ShelfRow({
   items,
   viewMore,
   coversPerRow,
+  emptyNote,
 }: {
   rowRef: RefObject<HTMLDivElement | null>;
   title: string;
   items: ShelfItem[];
   viewMore?: ReactNode;
   coversPerRow: 5 | 6;
+  emptyNote: string | undefined;
 }) {
   const { t } = useTranslation();
+  // An empty row is a line of text, not a scrolling region with nothing to scroll.
+  if (emptyNote !== undefined && items.length === 0) {
+    return <p className="m-0 type-body text-ink-muted">{emptyNote}</p>;
+  }
   return (
     <div
       ref={rowRef}
@@ -144,6 +155,7 @@ export function Shelf({
   anchorId,
   headerAction,
   coversPerRow = 5,
+  emptyNote,
 }: ShelfProps) {
   const headingId = useId();
   const rowRef = useRef<HTMLDivElement>(null);
@@ -184,6 +196,7 @@ export function Shelf({
         title={title}
         items={visibleItems}
         coversPerRow={coversPerRow}
+        emptyNote={emptyNote}
         viewMore={
           hasMore ? (
             <ViewMoreCard href={seeAllHref} shelfTitle={title} totalCount={listSize} />

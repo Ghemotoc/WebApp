@@ -1,32 +1,40 @@
 /**
- * The languages app pages (Discover and its lists, the forums list, Contact us, the legal pages) are
- * written in (LANG-2; Robert, 17 Dec 2026: English is the default, other languages sit on top). English
- * lives at the plain address ("/discover"), Romanian under "/ro" ("/ro/discover"). Only languages
- * whose interface words exist in full in the locale files have app pages of their own.
+ * The languages app pages (Discover and its lists, the forums list, Contact us, the legal pages) can
+ * have an address in (LANG-2; Robert, 17 Dec 2026: English is the default, other languages sit on
+ * top). English lives at the plain address ("/discover"), every other language behind its code
+ * ("/ro/discover"). Since S1-E18-02 that is every interface language, so opening one needs no
+ * release: staff open it, and the pages behind its code start to count. Which languages are open is
+ * asked where it matters: server/open-languages.ts for the first HTML and search engines,
+ * useOpenInterfaceLanguages() for the menu. A closed language's address leads to the plain one.
  *
  * Who calls it: server/app-page-language.ts (the first HTML's words, canonical and hreflang
- * links), src/app/router.tsx (the "/ro" routes) and AppPageLanguageLayout (the interface takes
- * the address's language on a first visit).
- * What it calls: nothing.
+ * links), src/app/router.tsx (the routes behind a language code) and AppPageLanguageLayout (the
+ * interface takes the address's language on a first visit).
+ * What it calls: the one list of interface languages.
  */
+import {
+  interfaceLanguages,
+  isInterfaceLanguage,
+  type InterfaceLanguage,
+} from '../schemas/interfaceLanguages';
 
-/** The languages app pages are written in, the plain-address one (English) first. */
-export const appPageLanguages = ['en', 'ro'] as const;
+/** The languages app pages can have an address in, the plain-address one (English) first. */
+export const appPageLanguages = interfaceLanguages;
 
 /** One of those languages. */
-export type AppPageLanguage = (typeof appPageLanguages)[number];
+export type AppPageLanguage = InterfaceLanguage;
 
 /** The languages whose app pages sit under a prefix ("ro" → "/ro/discover"). */
 export const prefixedAppPageLanguages = appPageLanguages.filter((language) => language !== 'en');
 
 /**
- * Says whether a language has app pages of its own.
+ * Says whether a language can have app pages at an address of its own, open or not.
  *
  * @param language - a language code such as "ro" or "sv"
- * @returns true for English and Romanian
+ * @returns true for every interface language
  */
 export function isAppPageLanguage(language: string): language is AppPageLanguage {
-  return (appPageLanguages as readonly string[]).includes(language);
+  return isInterfaceLanguage(language);
 }
 
 /**
@@ -36,7 +44,7 @@ export function isAppPageLanguage(language: string): language is AppPageLanguage
 const appPagePathPattern = /^\/(?:discover(?:\/[cgmt]\/[^/]+)?|forums|contact|legal\/[^/]+)\/?$/;
 
 /**
- * Says whether a plain (English) path is an app page with a copy in every app page language.
+ * Says whether a plain (English) path is an app page with a copy in every open language.
  *
  * @param path - a path without a language in front, such as "/discover/g/romance"
  * @returns true for Discover, its category, genre, mood and tag lists, the forums list, Contact us

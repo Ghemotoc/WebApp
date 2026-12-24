@@ -10,19 +10,22 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { requireClient } from '@/features/account/hooks/useMyNames';
 
 import {
+  fetchLanguageOpeningChecks,
   fetchLanguages,
   fetchMarkets,
   saveMarket,
   setLanguageStatus,
+  setReportTextsChecked,
   type MarketRow,
   type OpeningStatus,
 } from '../api/marketsAdmin';
 
 import { shownFailureOf } from './settingsFailure';
 
-/** One change: a language's status, or a market's status and legal check. */
+/** One change: a language's status or its checked report texts, or a market's status and legal check. */
 export type MarketChange =
   | { kind: 'language'; code: string; status: OpeningStatus }
+  | { kind: 'reportTexts'; code: string; isChecked: boolean }
   | { kind: 'market'; market: Pick<MarketRow, 'countryCode' | 'status' | 'legalCheck'> };
 
 /**
@@ -34,6 +37,10 @@ async function applyChange(change: MarketChange): Promise<void> {
   const client = await requireClient();
   if (change.kind === 'language') {
     await setLanguageStatus(client, change.code, change.status);
+    return;
+  }
+  if (change.kind === 'reportTexts') {
+    await setReportTextsChecked(client, change.code, change.isChecked);
     return;
   }
   await saveMarket(client, change.market);
@@ -51,6 +58,11 @@ export function useMarketsAdmin() {
     retry: false,
     queryFn: async () => fetchLanguages(await requireClient()),
   });
+  const openingChecks = useQuery({
+    queryKey: ['settings-admin', 'language-opening-checks'],
+    retry: false,
+    queryFn: async () => fetchLanguageOpeningChecks(await requireClient()),
+  });
   const markets = useQuery({
     queryKey: ['settings-admin', 'markets'],
     retry: false,
@@ -65,10 +77,12 @@ export function useMarketsAdmin() {
   });
   return {
     languages: languages.data ?? [],
+    openingChecks: openingChecks.data ?? [],
     markets: markets.data ?? [],
-    isLoading: languages.isPending || markets.isPending,
+    isLoading: languages.isPending || openingChecks.isPending || markets.isPending,
     loadFailure:
       shownFailureOf(languages.isError, languages.error) ??
+      shownFailureOf(openingChecks.isError, openingChecks.error) ??
       shownFailureOf(markets.isError, markets.error),
     change: (change: MarketChange) => mutation.mutateAsync(change),
     isChanging: mutation.isPending,

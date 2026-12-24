@@ -9,6 +9,7 @@
  */
 import { Notice } from '@/components/ui/Notice';
 import type { RecipeFields } from '@/schemas/layoutFields';
+import { wordsInSentence } from '@/lib/wordInSentence';
 
 import { useRecipeTranslation } from '../registerRecipeTranslations';
 
@@ -36,7 +37,7 @@ function RecipeContainsLine({ fields }: { fields: RecipeFields }) {
   if (fields.allergens.length === 0 && fields.diet.length === 0) return null;
   // Allergens read in lower case inside the sentence; diets keep their capital, as on the board.
   const allergens = fields.allergens
-    .map((allergen) => t(`allergens.${allergen}`).toLocaleLowerCase(i18n.language))
+    .map((allergen) => wordsInSentence(t(`allergens.${allergen}`), i18n.language))
     .join(', ');
   const diets = fields.diet.map((diet) => t(`diets.${diet}`));
   return (

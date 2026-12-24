@@ -107,7 +107,7 @@ const pageCards: Record<JoinPage, JoinCardKind | null> = {
 };
 
 /** Open Graph's name for each language (og:locale). */
-const openGraphLocales: Record<HeadLanguage, string> = { en: 'en_GB', ro: 'ro_RO' };
+const openGraphLocales: Record<HeadLanguage, string> = { en: 'en_US', ro: 'ro_RO' };
 
 /**
  * Reads which joining page a path is.

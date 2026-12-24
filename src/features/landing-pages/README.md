@@ -1,7 +1,7 @@
 # Landing pages
 
 Pages at `/c/<name>` for contests, campaigns and information, built by staff from fixed blocks in
-Romanian and English (story S1-E11-14). Built in bundle CONTESTS-13a1; pictures and featured stories
+Romanian and English (story S1-E11-14), and in any other language of the site (S1-E18-21). Built in bundle CONTESTS-13a1; pictures and featured stories
 in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and CMS links to /c/ in 13a2c, contests themselves in 13b.
 
 - `api/landingPages.ts`: the one way the app reads and writes landing pages: `landing_page()` for
@@ -48,6 +48,29 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   `ThreeWaysBlock.tsx`, `NoticeboardBlock.tsx` and `TermBlocks.tsx`) and `lib/signatureLines.ts`:
   each landing page's own hero and signature section (bundle LANDING-FIX-1b, boards A10dp to
   A10gp).
+- `components/tools/`, `lib/typedPlay.ts`, `lib/pictureCardLines.ts`, `lib/tints.ts` and
+  `hooks/useTriedValue.ts`: the product pages (S1-E11-92, Plays first): a hero with a try box, the
+  rename box, picture cards and the closing band, in a lazy chunk of their own.
+- `components/tools/MoreLinksBlock.tsx` and `lib/moreLinkLines.ts`: "More to try", links to other
+  pages above a page's last band (S1-E11-100).
+- `components/tools/TryEditorTool.tsx`, `AtlasMapBlock.tsx`, `AtlasMapSample.tsx`,
+  `PictureCardNote.tsx`, `lib/atlasSample.ts` and `lib/atlasSampleCast.ts`: the Write page's
+  editor hero, the Story Atlas's real map with a sample story and the cards' notes (S1-E11-93).
+- `components/tools/TryRecipeBlock.tsx`, `CookViewBlock.tsx`, `GuideCardBlock.tsx`, `SplitBand.tsx`
+  and `lib/recipeSample.ts`: the Cookbooks page, with the recipe reader's own parts in two lazy
+  chunks (S1-E11-99).
+- `components/tools/TryAtlasBlock.tsx`, `PlanShareBlock.tsx`, `PictureCardPlanNotes.tsx`, `plan/` and
+  `lib/planSample.ts`: the Story Atlas page, with the planner's own map, faces and chapter cards in
+  one lazy chunk (S1-E11-97).
+- `components/tools/TryReaderBlock.tsx`, `TryReaderSample.tsx`, `ClassicsLanguagesBlock.tsx`,
+  `PictureCardReadNotes.tsx` and `lib/readingSample.ts`: the Read page, with the reader's own paper,
+  typeface and size controls in a lazy chunk (S1-E11-94).
+- `components/tools/TryCommentsBlock.tsx`, `TwoListsBlock.tsx` and `lib/talkLines.ts`: the Together
+  page, a story's lines with their comments and two lists side by side (S1-E11-95), a class, class
+  points and a certificate to change (S1-E11-96), and a space to name and color (S1-E11-98).
+- `lib/blockLanguages.ts`, `lib/editedLanguages.ts` and `components/staff/EditedLanguagePicker.tsx`:
+  a block's words in any language, and the language staff see beside English with the count of its
+  missing texts (S1-E18-21).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

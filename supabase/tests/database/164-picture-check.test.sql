@@ -182,8 +182,10 @@ select is((select avatar_picture_id from public.profiles where id = '00000000-00
   (select id from named where label = 'avatar'), 'the passed profile picture stays the profile''s');
 
 -- A nudity flag on the cover, then approved. The step above closed the writer's account; the rest of
--- this test needs it open again.
+-- this test needs it open again, as after a reversed decision (S1-E10-29).
 reset role;
+update public.abuse_image_evidence set reversal_outcome = 'not_abuse_image', reversed_at = now()
+  where user_id = '00000000-0000-4000-8000-000000000001';
 update public.sanctions set lifted_at = now(), lifted_by_user_id = '00000000-0000-4000-8000-000000000010'
   where user_id = '00000000-0000-4000-8000-000000000001';
 update public.picture_checks set status = 'pending' where id = (select id from named where label = 'cover');

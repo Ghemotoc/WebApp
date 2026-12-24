@@ -4,7 +4,8 @@
  *
  * Who calls it: hooks/useMarketsAdmin.ts and, for one staff member's languages, the staff roles
  * page (features/staff/components/StaffLanguages.tsx).
- * What it calls next: language_moderator_counts(), the markets table (anyone reads it) and
+ * What it calls next: language_moderator_counts(), language_opening_checks() and
+ * admin_check_report_texts() (S1-E18-04), the markets table (anyone reads it) and
  * admin_set_language_status(), admin_set_market() and admin_set_staff_languages()
  * (…_s1_e11_05_markets_and_languages.sql). The database applies the rules (a moderator for each
  * open language, the legal check, the owner opens a market) and writes the audit log.
@@ -26,6 +27,19 @@ export interface LanguageRow {
   status: OpeningStatus;
   isInterface: boolean;
   moderators: number;
+}
+
+/** What an interface language still lacks before it can open (S1-E18-04). */
+export interface LanguageOpeningCheck {
+  code: string;
+  /** 'names' (usernames and pen names), 'comments' (the kind-words nudge), both or none. */
+  missingWordLists: string[];
+  /** Countries where most readers of the language live and whose help numbers are missing. */
+  countriesWithoutHelp: string[];
+  /** Whether staff checked the report form, reasons, decision notice and appeal in it. */
+  areReportTextsChecked: boolean;
+  /** Tags, genres and moods without a name in it. */
+  missingNames: number;
 }
 
 /** One market as the settings screen shows it. */
@@ -52,6 +66,47 @@ export async function fetchLanguages(client: AppSupabaseClient): Promise<Languag
     isInterface: row.is_interface,
     moderators: row.moderators,
   }));
+}
+
+/**
+ * Reads what each interface language still lacks before it can open (S1-E18-04).
+ *
+ * @param client - the shared Supabase client
+ * @returns one entry per interface language
+ * Errors: throws SettingsAdminError when the database can't be read.
+ */
+export async function fetchLanguageOpeningChecks(
+  client: AppSupabaseClient,
+): Promise<LanguageOpeningCheck[]> {
+  const { data, error } = await client.rpc('language_opening_checks');
+  if (error !== null) throw settingsErrorFrom(error);
+  return data.map((row) => ({
+    code: row.code,
+    missingWordLists: row.missing_word_lists,
+    countriesWithoutHelp: row.countries_without_help,
+    areReportTextsChecked: row.are_report_texts_checked,
+    missingNames: row.missing_names,
+  }));
+}
+
+/**
+ * Records that staff checked the report texts in a language, or takes the check back.
+ *
+ * @param client - the shared Supabase client
+ * @param languageCode - for example 'sv'
+ * @param isChecked - the new value
+ * Errors: throws SettingsAdminError; "invalid" carries language_is_open for an open language.
+ */
+export async function setReportTextsChecked(
+  client: AppSupabaseClient,
+  languageCode: string,
+  isChecked: boolean,
+): Promise<void> {
+  const { error } = await client.rpc('admin_check_report_texts', {
+    language_code: languageCode,
+    is_checked: isChecked,
+  });
+  if (error !== null) throw settingsErrorFrom(error);
 }
 
 /**
@@ -82,7 +137,8 @@ export async function fetchMarkets(client: AppSupabaseClient): Promise<MarketRow
  * @param client - the shared Supabase client
  * @param languageCode - for example 'ro'
  * @param status - the new status
- * Errors: throws SettingsAdminError; "invalid" carries no_moderator or interface_language.
+ * Errors: throws SettingsAdminError; "invalid" carries no_moderator, interface_language,
+ *   names_missing, word_lists_missing, help_numbers_missing or report_texts_unchecked.
  */
 export async function setLanguageStatus(
   client: AppSupabaseClient,

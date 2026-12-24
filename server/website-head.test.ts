@@ -512,7 +512,7 @@ describe('handleWebsitePage', () => {
           '@id': 'https://example.test/#website',
           name: 'Brand',
           url: 'https://example.test/',
-          inLanguage: ['ro', 'en'],
+          inLanguage: ['en', 'ro'],
           publisher: { '@id': 'https://example.test/#organization' },
           description: 'Publică povești și poezii.',
         },
@@ -553,12 +553,23 @@ describe('handleWebsitePage', () => {
   it('asks search engines not to list a page staff hid', async () => {
     const response = await handleWebsitePage(
       new Request('https://example.test/help/ajutor/'),
-      fakeHost({ ...romanianHome, isHidden: true }),
+      fakeHost({ ...romanianHome, language: 'en', isHidden: true }),
     );
     const html = await response.text();
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
     expect(html).toContain('<meta name="robots" content="noindex">');
     expect(html).toContain('<link rel="canonical" href="https://example.test/help/ajutor">');
+  });
+
+  it('names the English page as the original while a translation isn’t finished (S1-E18-02)', async () => {
+    const response = await handleWebsitePage(
+      new Request('https://example.test/ro/help/ajutor'),
+      fakeHost({ ...romanianHome, language: 'en' }),
+    );
+    const html = await response.text();
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/help/ajutor">');
+    expect(html).not.toContain('hreflang');
   });
 
   it('reads a page in the language in its address', async () => {

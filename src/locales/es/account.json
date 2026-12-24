@@ -1,0 +1,353 @@
+{
+  "setup": {
+    "documentTitle": "Configura tu perfil · {{productName}}",
+    "eyebrow": "Te damos la bienvenida",
+    "heading": "Configura tu perfil",
+    "intro": "Solo el nombre de usuario es obligatorio. Puedes cambiar el nombre de usuario y el seudónimo más adelante en Configuración.",
+    "save": "Guardar y continuar",
+    "saving": "Guardando…",
+    "penNameNotSaved": "El nombre de usuario se guardó, el seudónimo no. Agrégalo en Configuración."
+  },
+  "handle": {
+    "label": "Nombre de usuario",
+    "hint": "De 3 a 30 caracteres. Sirve para encontrarte y mencionarte. No se permiten insultos, nombres que parezcan de nuestro equipo ni letras que imiten a otras.",
+    "checking": "Comprobando…",
+    "free": "@{{handle}} está libre.",
+    "checkFailed": "No se pudo comprobar ahora. Lo haremos al guardar.",
+    "outcomes": {
+      "too_short": "Usa de 3 a 30 caracteres.",
+      "too_long": "Usa de 3 a 30 caracteres.",
+      "invisible_characters": "Quita los caracteres invisibles: sirven para imitar otros nombres.",
+      "spaces": "Sin espacios. Usa un punto o un guion bajo.",
+      "looks_like_staff": "Parece un nombre de nuestro equipo. Prueba con otro.",
+      "reserved": "Una de nuestras páginas ya usa este nombre. Prueba con otro.",
+      "not_allowed": "Este nombre de usuario no está permitido. Prueba con otro.",
+      "taken": "Ese nombre ya existe o se parece demasiado a uno que existe.",
+      "too_soon": "El nombre de usuario se puede cambiar una vez cada {{days}} días."
+    }
+  },
+  "penName": {
+    "label": "Seudónimo (opcional)",
+    "hint": "Aparece en las historias en lugar del nombre de usuario. Se puede cambiar una vez cada {{days}} días. Nunca pedimos un nombre real.",
+    "outcomes": {
+      "too_long": "Usa 50 caracteres como máximo.",
+      "invisible_characters": "Quita los caracteres invisibles: sirven para imitar otros nombres.",
+      "looks_like_staff": "Parece un nombre de nuestro equipo. Prueba con otro.",
+      "not_allowed": "No está permitido. Prueba con otro.",
+      "too_soon": "El seudónimo se puede cambiar una vez cada {{days}} días."
+    }
+  },
+  "falseHit": {
+    "text": "¿Es un error, por ejemplo un apellido?",
+    "link": "Pide que el equipo de moderación lo revise",
+    "emailSubject": "Revisar un nombre de usuario"
+  },
+  "settings": {
+    "documentTitle": "Configuración · {{productName}}",
+    "heading": "Configuración",
+    "signedInAs": "Sesión iniciada como {{name}} · @{{handle}}",
+    "accountHeading": "Cuenta",
+    "usernameHint": "Se puede cambiar una vez cada {{days}} días.",
+    "penNameHint": "Aparece en lugar del nombre de usuario. Se puede cambiar una vez cada {{days}} días.",
+    "nextChange": "Puedes volver a cambiarlo el {{date}}.",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado.",
+    "legalHeading": "Información legal",
+    "legalText": "Condiciones de uso, Política de privacidad y Normas de la comunidad, con las versiones anteriores.",
+    "legalLink": "Abrir el centro legal",
+    "noHandle": "Primero elige un nombre de usuario.",
+    "contactLink": "Contacto e información legal",
+    "contactUsLink": "Contáctanos",
+    "groupsLabel": "Secciones de Configuración",
+    "myReportsLink": "Denuncias enviadas",
+    "groups": {
+      "account": "Cuenta",
+      "profile": "Perfil",
+      "reading": "Lectura y aspecto",
+      "privacy": "Privacidad y seguridad",
+      "notifications": "Notificaciones",
+      "plan": "Plan",
+      "download-my-data": "Datos y descargas"
+    },
+    "certificatesLink": "Diplomas"
+  },
+  "notice": {
+    "heading": "Elige un nombre de usuario",
+    "body": "Elige un nombre de usuario para publicar, comentar y escribir en los foros. Es un momento.",
+    "action": "Configurar el perfil"
+  },
+  "errors": {
+    "loadFailed": "No se pudo cargar tu cuenta. Inténtalo de nuevo.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
+  },
+  "devices": {
+    "heading": "Dispositivos con la sesión iniciada",
+    "body": "Aquí está abierta tu sesión ahora. ¿No reconoces un dispositivo? Cierra su sesión y cambia la contraseña.",
+    "unknownBrowser": "Un navegador",
+    "deviceName": "{{browser}} en {{system}}",
+    "thisDevice": "Este dispositivo",
+    "lastActive": "Última actividad: {{date}}",
+    "signOut": "Cerrar sesión",
+    "signOutLabel": "Cerrar la sesión de {{device}}",
+    "signOutOthers": "Cerrar sesión en los demás dispositivos",
+    "signedOutOthers": "La sesión se cerró en los demás dispositivos.",
+    "privacy": "Solo el navegador y el tipo de dispositivo. Ni dirección IP ni ubicación.",
+    "loadFailed": "No se pudieron cargar tus dispositivos. Inténtalo de nuevo.",
+    "actionFailed": "No funcionó. Inténtalo de nuevo.",
+    "lagNote": "Un dispositivo puede seguir abierto hasta una hora después de cerrar su sesión."
+  },
+  "sanction": {
+    "suspension": {
+      "title": "Cuenta suspendida hasta el {{until}}.",
+      "body": "Puedes seguir leyendo y descargando tus datos. Publicar, comentar y enviar mensajes queda en pausa hasta entonces."
+    },
+    "reporting_pause": {
+      "title": "Denuncias en pausa hasta el {{until}}.",
+      "body": "Hubo demasiadas denuncias sin fundamento, así que no puedes denunciar por un tiempo. Puedes seguir leyendo y escribiendo."
+    }
+  },
+  "email": {
+    "heading": "Dirección de correo electrónico",
+    "current": "Correo:",
+    "private": "Solo tú lo ves. Nunca aparece en el perfil.",
+    "pending": "Cambiando a {{email}}. Escribe los dos códigos para terminar.",
+    "newLabel": "Nueva dirección de correo",
+    "newHint": "Cada dirección recibe un código de 6 dígitos. Escribe los dos para hacer el cambio.",
+    "change": "Cambiar el correo",
+    "sending": "Enviando…",
+    "sent": "Enviamos un código a {{email}} y otro a la dirección actual. La actual sigue funcionando hasta que escribas los dos.",
+    "sameAddress": "Esa ya es la dirección de esta cuenta.",
+    "invalidAddress": "No es una dirección de correo. Revísala.",
+    "addressInUse": "Otra cuenta ya usa esta dirección.",
+    "tooManyAttempts": "Demasiados intentos. Espera unos minutos.",
+    "changeFailed": "No se pudieron enviar los códigos. Inténtalo de nuevo.",
+    "codesHeading": "Escribe los dos códigos",
+    "currentCodeLabel": "Código de la dirección actual",
+    "newCodeLabel": "Código de la dirección nueva",
+    "codeHint": "Enviado a {{email}}.",
+    "confirmCodes": "Confirmar el cambio",
+    "checkingCodes": "Comprobando…",
+    "codeAccepted": "Este código es correcto.",
+    "wrongCode": "Código incorrecto o vencido. Revísalo o pide códigos nuevos.",
+    "sendNewCodes": "Enviar códigos nuevos",
+    "codesCheckFailed": "No se pudieron comprobar los códigos. Inténtalo de nuevo.",
+    "changed": "Listo. La dirección de correo ahora es {{email}}.",
+    "missing": "Primero escribe la nueva dirección de correo."
+  },
+  "birthday": {
+    "heading": "Cumpleaños",
+    "intro": "Agrega el mes de tu cumpleaños y te felicitaremos todo el mes. Solo el mes, nunca el día.",
+    "private": "Solo tú lo ves. El año que diste al registrarte no se puede cambiar.",
+    "month": "Mes",
+    "noMonth": "Sin indicar",
+    "save": "Guardar el cumpleaños",
+    "saving": "Guardando…",
+    "saved": "Guardado.",
+    "saveFailed": "No se pudo guardar tu cumpleaños. Inténtalo de nuevo."
+  },
+  "ageCheck": {
+    "band": {
+      "title1": "Una verificación",
+      "title2": "rápida.",
+      "lead": "Confirma tu edad una vez para tener la configuración de seguridad adecuada. Nunca vemos la foto."
+    },
+    "documentTitle": "Confirmar la edad",
+    "heading": "Confirmar la edad",
+    "intro13": "Confirma que tienes 13 años o más, y si tienes menos de 18, para darte la configuración de seguridad adecuada.",
+    "intro18": "Confirma que tienes 18 años o más, para la configuración de adultos.",
+    "methodsHeading": "Una selfie rápida",
+    "selfieBody": "Didit calcula la edad a partir de una foto y luego la elimina. No hace falta un documento de identidad.",
+    "start": "Continuar con Didit",
+    "starting": "Abriendo Didit…",
+    "startHint": "Se abre la página de Didit y después vuelves aquí.",
+    "keptLabel": "Lo que guardamos:",
+    "keptBody": "el resultado (por ejemplo, “13 años o más”), la fecha y el método. Nunca la foto.",
+    "howEyebrow": "Cómo funciona",
+    "howHeading": "Tres pasos cortos",
+    "step1": "Se abre la página de Didit.",
+    "step2": "Tómate una selfie.",
+    "step3": "Vuelve y mira el resultado.",
+    "readOnly": "Solo puedes leer hasta que termine la verificación.",
+    "byDidit": "Verificación de edad de Didit",
+    "signedOut": "Inicia sesión para verificar tu edad.",
+    "logIn": "Iniciar sesión",
+    "loadFailed": "No se pudo cargar la verificación de edad. Inténtalo de nuevo en un momento.",
+    "nothingToDo": "Ahora no hace falta verificar la edad.",
+    "birthYearInSettings": "La fecha de nacimiento está en Configuración.",
+    "openSettings": "Abrir Configuración",
+    "confirmed": "Edad confirmada: {{result}}",
+    "confirmedMeta": "{{date}} · {{method}}",
+    "photoDeleted": "Didit eliminó la foto después de la verificación.",
+    "continue": "Continuar",
+    "results": {
+      "18_or_over": "18 años o más",
+      "13_or_over": "13 años o más"
+    },
+    "methods": {
+      "facial_estimation": "Selfie",
+      "id_document": "Documento de identidad",
+      "manual": "Revisión manual"
+    },
+    "errors": {
+      "signed_out": "La sesión terminó. Vuelve a iniciar sesión para continuar.",
+      "not_needed": "Ahora no hace falta verificar la edad.",
+      "unavailable": "La verificación de edad no está disponible. Inténtalo más tarde.",
+      "unreachable": "No se pudo conectar con la verificación de edad. Inténtalo de nuevo."
+    },
+    "return": {
+      "band": {
+        "title1": "De vuelta de",
+        "title2": "la verificación.",
+        "lead": "El resultado llega aquí en segundos. Mientras tanto, puedes seguir leyendo."
+      },
+      "documentTitle": "Verificación de edad",
+      "checkingHeading": "Verificando la edad",
+      "checkingBody": "Esperando el resultado de Didit. No cierres esta página.",
+      "failedHeading": "No se pudo confirmar la edad",
+      "failedBody": "El resultado no fue claro. Inténtalo de nuevo.",
+      "tryAgain": "Intentar de nuevo",
+      "notFinishedHeading": "La verificación quedó sin terminar",
+      "notFinishedBody": "La página de Didit se cerró o se agotó el tiempo. No se guardó nada. Empieza de nuevo cuando quieras.",
+      "cancelledHeading": "Detuviste la verificación",
+      "cancelledBody": "Saliste de Didit antes del final. No se guardó nada. Empieza de nuevo cuando quieras.",
+      "startAgain": "Empezar de nuevo"
+    },
+    "notice": {
+      "heading": "Confirma tu edad",
+      "body": "Solo puedes leer hasta que se confirme tu edad.",
+      "action": "Verificar la edad"
+    },
+    "fourteenDays": "¿No la haces en los 14 días siguientes al registro? Se eliminan la cuenta y la fecha de nacimiento.",
+    "manual": {
+      "stillNotWorking": "¿Sigue sin funcionar?",
+      "askLine": "Pide una revisión manual. Una persona responde en 5 días hábiles y puede pedir una prueba de edad.",
+      "ask": "Pedir una revisión manual",
+      "askFailed": "La solicitud no se envió. Inténtalo de nuevo en un momento.",
+      "openTitle": "Una persona está revisando la edad.",
+      "openBody": "Tendrás respuesta en 5 días hábiles. Hasta entonces, solo puedes leer.",
+      "refusedTitle": "No se pudo confirmar la edad en la revisión manual.",
+      "refusedBody": "Motivo: {{reason}} Empieza una nueva verificación con Didit."
+    },
+    "birthDateNotice": {
+      "heading": "Envía un documento",
+      "body": "Nuestro equipo de ayuda lo necesita para corregir la fecha de nacimiento. Mientras tanto, no cambia nada más.",
+      "action": "Enviar el documento"
+    }
+  },
+  "parentConsent": {
+    "withdrawnHeading": "Tu madre, padre o tutor legal retiró su consentimiento",
+    "notice": {
+      "heading": "Pide permiso a tu madre, padre o tutor legal",
+      "body": "Tu madre, padre o tutor legal tiene que dar su consentimiento antes de que puedas publicar, comentar, escribir en los foros y enviar mensajes. Depende de la edad y del país.",
+      "action": "Pedir permiso",
+      "withdrawnBody": "Desde ahora solo puedes leer. La lectura, la biblioteca, las denuncias y la descarga de datos siguen funcionando, y tus historias siguen guardadas. Para publicar, comentar, escribir en los foros y enviar mensajes, tu madre, padre o tutor legal tiene que volver a dar su consentimiento.",
+      "withdrawnAction": "Lo que aún puedes hacer",
+      "graceBody": "Las normas de tu país ahora exigen el consentimiento de tu madre, padre o tutor legal. Pídeselo a más tardar el {{date}}. Hasta entonces puedes escribir; después, solo leer hasta que acepte."
+    }
+  },
+  "onboarding": {
+    "documentTitle": "Configura tu perfil · {{productName}}",
+    "heading": "Configura tu perfil",
+    "intro": "Unos pocos pasos cortos. Todo se puede cambiar después en Configuración.",
+    "stepOf": "Paso {{step}} de {{total}}",
+    "next": "Siguiente",
+    "skip": "Omitir",
+    "saving": "Guardando…",
+    "goToDiscover": "Ir a Leer",
+    "saveFailed": "No se guardó. Inténtalo de nuevo en un momento.",
+    "loadFailed": "No se pudo cargar el perfil. Inténtalo de nuevo en un momento.",
+    "name": {
+      "heading": "Nombre e idioma",
+      "languageLabel": "Idioma de la interfaz",
+      "languageHint": "Menús y botones, en todos los dispositivos. Cámbialo aquí o en el menú de idiomas.",
+      "regionLabel": "Región (opcional)",
+      "regionNone": "Prefiero no decirlo",
+      "regionHint": "Opcional. Solo se usa para el estante “Popular en tu zona”. Nunca para rastrearte.",
+      "headingLanguage": "Idioma"
+    },
+    "likes": {
+      "heading": "¿Qué te gusta?",
+      "intro": "Elige lo que quieras. Con eso llenamos “Elegidas para ti” en Leer. Puedes cambiarlo en Configuración.",
+      "read": "Me gusta leer",
+      "write": "Quiero escribir",
+      "topics": "Temas",
+      "picked_one": "{{count}} elegido",
+      "picked_few": "{{count}} elegidos",
+      "picked_many": "{{count}} elegidos",
+      "picked_other": "{{count}} elegidos",
+      "noTopics": "Todavía no hay temas para elegir."
+    },
+    "safety": {
+      "heading": "Tu seguridad aquí",
+      "stepLine": "Paso {{step}} de {{total}} · para menores de 18 años",
+      "blockHeading": "Bloquea a alguien",
+      "blockBody": "Pulsa Bloquear en un perfil o en un chat. Esa persona no podrá escribirte, mencionarte ni seguirte, y no se lo diremos.",
+      "reportHeading": "Denuncia lo que sea",
+      "reportBody": "Todas las historias, los comentarios y los mensajes tienen el botón Denunciar. Una persona lee cada denuncia.",
+      "messagesHeading": "Quién puede escribirte",
+      "messagesUnder16": "Un adulto nunca puede escribir a alguien menor de 16 años.",
+      "messagesSwitch": "Permitir que los adultos me escriban",
+      "messagesTeenBody": "A los 16 y 17 años, los mensajes de adultos están desactivados hasta que los actives en Configuración.",
+      "guidelinesHeading": "Las normas de la comunidad, en resumen",
+      "guidelineKind": "Trata bien a los demás. Nada de acoso, amenazas ni odio.",
+      "guidelineOwnWork": "Publica solo lo que has escrito tú. La responsabilidad es tuya.",
+      "guidelinePrivate": "No compartas tu dirección, tu escuela ni tu número de teléfono.",
+      "guidelineRate": "Clasifica cada historia: Todo público, Jóvenes adultos o Adultos.",
+      "fullGuidelines": "Leer las normas"
+    },
+    "notice": {
+      "heading": "Termina de configurar tu perfil",
+      "body": "Elige un idioma y tus géneros favoritos para tener una página Leer más a tu gusto. Es un minuto y cada paso es opcional.",
+      "action": "Seguir configurando"
+    },
+    "settings": {
+      "heading": "Lo que te gusta",
+      "intro": "La región y los gustos en los que se basa “Elegidas para ti” en Leer. Solo tú los ves.",
+      "save": "Guardar",
+      "saved": "Guardado."
+    },
+    "back": "Atrás"
+  },
+  "waitlist": {
+    "foundingMember": "Miembro fundador",
+    "interest": {
+      "write": "Escribir",
+      "read": "Leer",
+      "both": "Las dos cosas"
+    },
+    "holding": {
+      "documentTitle": "Estás en la lista · {{productName}}",
+      "heading": "Estás en la lista",
+      "joined": "Te apuntaste el {{date}}",
+      "next": "Abrimos unos pocos lugares cada vez, primero para quienes escriben. Te avisaremos por correo cuando te toque. Mientras tanto, configura el perfil en tres pasos opcionales.",
+      "nextClosed": "Todavía no estamos en {{country}}. Te avisaremos por correo cuando lleguemos. Mientras tanto, configura el perfil en tres pasos opcionales.",
+      "nextClosedUnknown": "Todavía no estamos en este país. Te avisaremos por correo cuando lleguemos. Mientras tanto, configura el perfil en tres pasos opcionales.",
+      "interestLabel": "¿Qué quieres hacer aquí?",
+      "saved": "Guardado.",
+      "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+      "settingsLink": "Configuración: correos, novedades y cuenta",
+      "logOut": "Cerrar sesión",
+      "logOutFailed": "No se pudo cerrar la sesión. Inténtalo de nuevo.",
+      "identityNote": "Más adelante quizá te pidamos confirmar tu identidad."
+    },
+    "steps": {
+      "label": "Pasos para preparar el perfil",
+      "interest": "Lo que quieres hacer aquí",
+      "avatar": "Tu avatar",
+      "likes": "Lo que te gusta",
+      "done": "Hecho",
+      "finished": "El perfil está listo. Cambia cualquier paso aquí o en Configuración.",
+      "summary": {
+        "avatarSaved": "Avatar guardado",
+        "initials": "Por ahora se ven tus iniciales",
+        "likes": "Puedes cambiar tus gustos cuando quieras"
+      }
+    }
+  },
+  "finishAccountNotice": {
+    "heading": "Completa la cuenta para participar",
+    "body": "Ya puedes leer. Completa la cuenta para publicar, comentar, dar Me gusta, seguir y enviar mensajes.",
+    "action": "Completar la cuenta"
+  }
+}

@@ -70,7 +70,7 @@ select is_empty(
 select pg_temp.sign_out();
 select is((select count(*)::integer from public.forums), 19,
   'allowed: forums_select_public: a signed-out visitor reads every live forum');
-select ok((select count(*) from public.forum_names) = 38,
+select ok((select count(*) from public.forum_names where language_code in ('en', 'ro')) = 38,
   'allowed: forum_names_select_public: a signed-out visitor reads their names');
 select throws_ok($$ insert into public.forums (slug) values ('mine') $$, '42501', null,
   'denied: forums_select_public: nobody adds a forum through the API');
@@ -84,8 +84,12 @@ select is(
   (select name || ' / ' || description from public.forum_index('en') where slug = 'worldbuilding'),
   'Worldbuilding / Maps, magic systems and invented places',
   'forum_index gives the English name and description');
-select is((select name from public.forum_index('fr') where slug = 'worldbuilding'), 'Construirea lumilor',
-  'a language with no name falls back to Romanian');
+-- French plays a language without forum names, so its real ones (S1-E18-09) go away for this test.
+reset role;
+delete from public.forum_names where language_code = 'fr';
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
+select is((select name from public.forum_index('fr') where slug = 'worldbuilding'), 'Worldbuilding',
+  'a language with no name falls back to English (S1-E18-05)');
 select is((select thread_count + post_count from public.forum_index('ro') where slug = 'worldbuilding'), 0::bigint,
   'the numbers are 0 until threads exist (part b)');
 

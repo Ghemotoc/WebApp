@@ -1,0 +1,44 @@
+{
+  "readIn": "Ler em: {{language}}",
+  "readInList": "Ler em",
+  "staysOnChapter": "Você continua no capítulo {{number}}. A escolha fica guardada para esta história.",
+  "staysOnChapterNamed": "Você continua no mesmo lugar: {{kindInSentence}}. A escolha fica guardada para esta história.",
+  "chapterStays": "Mesmo capítulo. A escolha fica guardada para esta história.",
+  "original": "Original",
+  "translatedBy": "Tradução de {{name}}",
+  "shownForPage": "Em {{language}}, como esta página. Também em {{others}}. A escolha fica guardada para esta história.",
+  "shown": "Em {{language}}. Também em {{others}}. A escolha fica guardada para esta história.",
+  "theOriginal": "{{language}}, o original",
+  "alsoInOriginal": "{{language}} (original)",
+  "chaptersIn": "{{count}} de {{total}} em {{language}}",
+  "onlyForNow": "Por enquanto só em {{language}}",
+  "about": {
+    "heading": "Sobre esta edição",
+    "originalLanguage": "Idioma original",
+    "thisEdition": "Esta edição",
+    "translator": "Tradução",
+    "rights": "Direitos",
+    "rightsValues": {
+      "public_domain": "Domínio público",
+      "signed_licence": "Tradução licenciada",
+      "made_for_platform": "Traduzida para o {{productName}}"
+    },
+    "alsoIn": "Também em"
+  },
+  "countedOnceTitle": "Uma história, contada uma vez",
+  "countedOnceBody": "Curtidas, leituras e o número de pessoas que salvaram se somam em uma só história, em todos os idiomas. Ela aparece uma vez nas estantes e na busca.",
+  "missing": {
+    "documentTitle": "{{title}} · {{story}}",
+    "chapter": "Capítulo {{number}}",
+    "title": "Este capítulo ainda não existe em {{language}}",
+    "translatedFirst": "{{translator}} já traduziu o capítulo 1.",
+    "translatedThrough": "{{translator}} já traduziu os capítulos 1 a {{through}}.",
+    "body": "Leia o capítulo {{number}} no original em {{original}} e depois volte para {{language}}.",
+    "bodyNamed": "Leia {{kindInSentence}} no original em {{original}} e depois volte para {{language}}.",
+    "readOriginal": "Ler o capítulo {{number}} em {{original}}",
+    "readOriginalNamed": "Ler {{kindInSentence}} em {{original}}",
+    "back": "Voltar ao capítulo {{number}}",
+    "follow": "Siga a história para saber quando o capítulo {{number}} sair em {{language}}.",
+    "followNamed": "Siga a história e avisamos quando sair em {{language}}: {{kindInSentence}}."
+  }
+}

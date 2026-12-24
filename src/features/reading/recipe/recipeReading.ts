@@ -41,7 +41,11 @@ export function recipeServes(fields: RecipeFields): number {
   return fields.serves?.amount ?? 0;
 }
 
-/** Bigger units a scaled amount moves up to, so 1500 g reads 1.5 kg (board K01's sample). */
+/**
+ * Bigger units a scaled amount moves up to, so 1500 g reads 1.5 kg (board K01's sample). "dl" is
+ * left out on purpose: Nordic recipes measure flour and sugar in it, and a cook reads "12 dl
+ * flour", never "1.2 l flour" (S1-E18-18).
+ */
 const LARGER_UNITS: Record<string, string> = { g: 'kg', ml: 'l' };
 
 /** What it takes to write an amount: the scale, the language and the unit's words. */

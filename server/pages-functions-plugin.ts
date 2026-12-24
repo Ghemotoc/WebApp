@@ -22,7 +22,10 @@
  * AGE_CHECK_SECRET, the same value the tests put in the local Vault),
  * /api/parent-consent/… (server/parent-consent.ts, S1-E2-03: signed with PARENTAL_CONSENT_SECRET,
  * the same value the tests put in the local Vault; the emails go to Mailpit),
+ * /api/account-copy/picture (server/account-copy-picture.ts, S1-E13-10: the local Supabase),
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
+ * POST /api/delete-account-now (server/delete-account-now.ts, S1-E13-16: the email goes to Mailpit),
+ * POST /api/translate-case (server/translate-case.ts, S1-E18-04: always the stand-in translator locally),
  * /api/age-proof/… (server/age-proof.ts, DIDIT-1b: the parent or guardian link, signed with
  * AGE_CHECK_SECRET; the email goes to Mailpit),
  * /api/teacher-check/… (server/teacher-check.ts, S1-E2-11: signed with TEACHER_CHECK_SECRET, the
@@ -76,13 +79,18 @@ import { handleAgeCheck } from './age-check.ts';
 import { handleAgeProof } from './age-proof.ts';
 import { handleCanva } from './canva.ts';
 import { handleContact, sendWithMailpit } from './contact.ts';
+import { handleAccountCopyPicture } from './account-copy-picture.ts';
 import { handleDataRequestParent } from './data-request-parent.ts';
 import { handleDecisionEmails } from './decision-emails.ts';
+import { standInTranslator } from './case-translator.ts';
+import { handleTranslateCase } from './translate-case.ts';
+import { handleDeleteAccountNow } from './delete-account-now.ts';
 import { handleEmbed } from './embeds.ts';
 import { oembedLookup } from './embeds/oembed.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
+import { fetchOpenLanguages } from './open-languages.ts';
 import { withPageSearchOverride } from './page-search-override.ts';
 import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
 import {
@@ -347,11 +355,16 @@ function appOrListOrLegalAnswer(
   fetchIndexHtml: () => Promise<Response>,
 ): Promise<Response> | null {
   const pathname = new URL(request.url).pathname;
-  if (parseAppPageAddress(pathname) !== null) return handleAppPage(request, { fetchIndexHtml });
+  // Read fresh each time, so a test can open a language (Cloudflare keeps it ten minutes).
+  const findOpenLanguages = () => fetchOpenLanguages(settings);
+  if (parseAppPageAddress(pathname) !== null) {
+    return handleAppPage(request, { fetchIndexHtml, findOpenLanguages });
+  }
   if (parseListPageAddress(pathname) !== null) {
     return handleListPage(request, {
       fetchIndexHtml,
       findHead: (address) => fetchListPageHead(settings, address),
+      findOpenLanguages,
     });
   }
   if (parseLegalAddress(pathname) !== null) {
@@ -359,6 +372,7 @@ function appOrListOrLegalAnswer(
       fetchIndexHtml,
       findHead: (slug, language) => fetchLegalHead(settings, slug, language),
       brand: readBrand(process.env as BrandEnvironment),
+      findOpenLanguages,
     });
   }
   return null;
@@ -432,7 +446,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
  *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood>,
  *   a saved search such as /discover/poetry/sad (SAVED-1)
- *   (each also under /ro, LANG-2) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
+ *   (each also under /ro and every other language, LANG-2, S1-E18-02) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), /search, /series/<slug> and /s/<story>/atlas/<area>
  *   (FOOTER-SEO-1), / and /help/<address>, and for the
  *   home and help pages with a language in front ("/ro/help/<address>", LANG-1)
@@ -526,6 +540,30 @@ function abuseImageHandlerFor(
 }
 
 /**
+ * The public report form (S1-E10-02): the local Supabase, the local secret, Mailpit.
+ *
+ * @param environment - the VITE_ values: the local Supabase's address and anon key
+ * @returns the function that answers POST /api/notice
+ */
+function noticeHandler(environment: Record<string, string>): FunctionHandler {
+  return (request) =>
+    handleNotice(request, {
+      supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+      anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+      secret: process.env.NOTICE_SECRET,
+      // Counts messages by connection (S1-E10-19); a test sends CF-Connecting-IP itself.
+      ipSecret: process.env.IP_SCRAMBLE_SECRET,
+      supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
+      productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
+      readOverrides: overridesFromDatabase(
+        environment.VITE_SUPABASE_URL,
+        environment.VITE_SUPABASE_ANON_KEY,
+      ),
+      sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
+    });
+}
+
+/**
  * Picks the handler for the functions that read or write the local database.
  *
  * @param url - the request's address
@@ -536,20 +574,7 @@ function databaseHandlerFor(
   url: string | undefined,
   environment: Record<string, string>,
 ): FunctionHandler | null {
-  if (url === '/api/notice') {
-    // The public report form (S1-E10-02): the local Supabase, the local secret, Mailpit.
-    return (request) =>
-      handleNotice(request, {
-        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
-        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
-        secret: process.env.NOTICE_SECRET,
-        // Counts messages by connection (S1-E10-19); a test sends CF-Connecting-IP itself.
-        ipSecret: process.env.IP_SCRAMBLE_SECRET,
-        supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
-        productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
-        sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
-      });
-  }
+  if (url === '/api/notice') return noticeHandler(environment);
   if (url === '/api/picture-check') {
     // The picture check (S1-E10-05): the local Supabase and the stub, never the real services.
     return (request) =>
@@ -586,6 +611,10 @@ function databaseHandlerFor(
         anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
         supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
         productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
+        readOverrides: overridesFromDatabase(
+          environment.VITE_SUPABASE_URL,
+          environment.VITE_SUPABASE_ANON_KEY,
+        ),
         sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
       });
   }
@@ -759,6 +788,43 @@ function signedLinkHandlerFor(
         secret: process.env.TEACHER_CHECK_SECRET,
       });
   }
+  if (url === '/api/translate-case') {
+    // The Translate button of a case page (S1-E18-04): the local Supabase and the stand-in translator.
+    return (request) =>
+      handleTranslateCase(request, {
+        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+        translate: standInTranslator,
+      });
+  }
+  return leavingHandlerFor(url, environment);
+}
+
+/**
+ * Picks the handler for the functions of somebody who leaves: Delete now and a banned person's data
+ * copy.
+ *
+ * @param url - the request's address
+ * @param environment - the VITE_ values: the local Supabase's address and anon key
+ * @returns the function that answers it, or null for every other address
+ */
+function leavingHandlerFor(
+  url: string | undefined,
+  environment: Record<string, string>,
+): FunctionHandler | null {
+  if (url === '/api/delete-account-now') {
+    // Delete now (S1-E13-16): the local Supabase and Mailpit's inbox.
+    return (request) =>
+      handleDeleteAccountNow(withLocalOrigin(request), notificationEmailOptions(environment));
+  }
+  if (url === '/api/account-copy/picture') {
+    // A picture of a banned person's data copy (S1-E13-10): the local Supabase.
+    return (request) =>
+      handleAccountCopyPicture(request, {
+        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+      });
+  }
   return null;
 }
 
@@ -783,7 +849,9 @@ function sitemapHandlerFor(
     anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
   };
   return async (request) => {
-    const answer = await handleSitemapFiles(request, databaseSitemapHost(settings));
+    const host = databaseSitemapHost(settings);
+    host.findOpenLanguages = () => fetchOpenLanguages(settings);
+    const answer = await handleSitemapFiles(request, host);
     return answer ?? new Response('', { status: 404 });
   };
 }
@@ -824,6 +892,10 @@ function handlerFor(
           anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
           secret: process.env.SUPPORT_TICKET_SECRET,
         },
+        readOverrides: overridesFromDatabase(
+          environment.VITE_SUPABASE_URL ?? '',
+          environment.VITE_SUPABASE_ANON_KEY ?? '',
+        ),
         sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
       });
   }

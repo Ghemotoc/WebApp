@@ -16,7 +16,7 @@ import type {
   LandingLanguage,
   LandingPageType,
 } from '@/schemas/landingPages';
-import { landingFieldRules, landingLanguages } from '@/schemas/landingPages';
+import { landingFieldRules, landingRequiredLanguages } from '@/schemas/landingPages';
 
 import { newBlock } from './blocks';
 import { entriesOf, isEntryKind, withEntryPart } from './entries';
@@ -91,7 +91,7 @@ export type StarterWords = (language: LandingLanguage, key: string) => string;
  */
 function withStarterWords(block: LandingBlock, prefix: string, words: StarterWords): LandingBlock {
   let filled = block;
-  for (const language of landingLanguages) {
+  for (const language of landingRequiredLanguages) {
     // Step 1: each text field of the kind.
     const fields = { ...filled[language] };
     for (const rule of landingFieldRules[block.kind]) {

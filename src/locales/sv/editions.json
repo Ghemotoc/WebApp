@@ -1,0 +1,44 @@
+{
+  "readIn": "Läs på: {{language}}",
+  "readInList": "Läs på",
+  "staysOnChapter": "Fortfarande kapitel {{number}}. Vi minns valet för berättelsen.",
+  "staysOnChapterNamed": "Fortfarande {{kindInSentence}}. Vi minns valet för berättelsen.",
+  "chapterStays": "Samma kapitel. Vi minns valet för berättelsen.",
+  "original": "Original",
+  "translatedBy": "Översatt av {{name}}",
+  "shownForPage": "På {{language}}, som sidan. Finns också på {{others}}. Vi minns valet för berättelsen.",
+  "shown": "På {{language}}. Finns också på {{others}}. Vi minns valet för berättelsen.",
+  "theOriginal": "{{language}}, originalet",
+  "alsoInOriginal": "{{language}} (original)",
+  "chaptersIn": "{{count}} av {{total}} på {{language}}",
+  "onlyForNow": "Bara {{language}} än så länge",
+  "about": {
+    "heading": "Om utgåvan",
+    "originalLanguage": "Originalspråk",
+    "thisEdition": "Den här utgåvan",
+    "translator": "Översättare",
+    "rights": "Rättigheter",
+    "rightsValues": {
+      "public_domain": "Fri från upphovsrätt",
+      "signed_licence": "Licensierad översättning",
+      "made_for_platform": "Översatt för {{productName}}"
+    },
+    "alsoIn": "Finns också på"
+  },
+  "countedOnceTitle": "En berättelse, räknas en gång",
+  "countedOnceBody": "Gilla-markeringar, sparningar och läsningar från alla språk räknas ihop på en berättelse, som visas en gång i bokhyllor och sökningar.",
+  "missing": {
+    "documentTitle": "{{title}} · {{story}}",
+    "chapter": "Kapitel {{number}}",
+    "title": "Kapitlet finns inte på {{language}} än",
+    "translatedFirst": "{{translator}} har översatt kapitel 1.",
+    "translatedThrough": "{{translator}} har översatt kapitel 1 till {{through}}.",
+    "body": "Läs kapitel {{number}} på originalspråket ({{original}}) och kom sedan tillbaka till {{language}}.",
+    "bodyNamed": "Läs {{kindInSentence}} på originalspråket ({{original}}) och kom sedan tillbaka till {{language}}.",
+    "readOriginal": "Läs kapitel {{number}} på {{original}}",
+    "readOriginalNamed": "Läs {{kindInSentence}} på {{original}}",
+    "back": "Tillbaka till kapitel {{number}}",
+    "follow": "Följ berättelsen för att få veta när kapitel {{number}} finns på {{language}}.",
+    "followNamed": "Följ berättelsen för att få veta när {{kindInSentence}} finns på {{language}}."
+  }
+}

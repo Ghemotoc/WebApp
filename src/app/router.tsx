@@ -364,6 +364,16 @@ const accountDeletionRoutes: RouteObject[] = [
     },
   },
   {
+    // What Delete now opens (S1-E13-16); anyone else who opens it goes to the home page.
+    path: '/account-deleted',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { AccountDeletedPage } =
+        await import('@/features/account-deletion/components/AccountDeletedPage');
+      return { Component: AccountDeletedPage };
+    },
+  },
+  {
     // Where the closing email's link lands after logging in (INACTIVE-2). While the account is
     // closing, AccountClosingGate shows the closing page here instead; this route only sends
     // everyone else on.
@@ -471,6 +481,16 @@ const parentConsentRoutes: RouteObject[] = [
       const { DataRequestParentPage } =
         await import('@/features/data-requests/components/parent/DataRequestParentPage');
       return { Component: DataRequestParentPage };
+    },
+  },
+  // A banned person's data copy, from the link in our email (S1-E13-10): works signed out.
+  {
+    path: '/account-copy',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { AccountCopyPage } =
+        await import('@/features/account-copy/components/AccountCopyPage');
+      return { Component: AccountCopyPage };
     },
   },
   // The Teacher badge's school email link (S1-E2-11): works signed out, on any device.

@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Como você vai mostrar que dá aulas?",
+  "ways": {
+    "school_email": {
+      "title": "Confirmar um e-mail da escola",
+      "text": "O jeito mais rápido. Abra o link enviado para o e-mail da escola."
+    },
+    "proof": {
+      "title": "Enviar uma prova de que você dá aulas",
+      "text": "Uma carta da escola ou um crachá. Verificamos em cerca de dois dias úteis."
+    }
+  },
+  "email": {
+    "label": "Endereço de e-mail da escola",
+    "placeholder": "nome@suaescola.edu",
+    "hint": "O e-mail que a escola deu, por exemplo um que termina em .edu. Gmail e outros e-mails pessoais não valem.",
+    "send": "Enviar link",
+    "sending": "Enviando…",
+    "status": {
+      "not_email": "Ainda não é um endereço de e-mail.",
+      "personal": "Endereço pessoal. Use o da escola ou envie uma prova.",
+      "school": "Parece um e-mail de escola.",
+      "other": "Vamos verificar se pertence a uma escola."
+    }
+  },
+  "proof": {
+    "label": "Prova de que você dá aulas",
+    "hint": "Carta da escola ou foto do crachá. JPG, PNG ou PDF, até 10 MB.",
+    "whatTitle": "O que fazemos com ela",
+    "whatText": "Usada só para verificar que você dá aulas e depois excluída.",
+    "untilThen": "Enquanto isso, a conta funciona normalmente e o selo aparece como",
+    "send": "Enviar prova",
+    "sending": "Enviando…"
+  },
+  "pending": "Selo Docente · pendente",
+  "linkSent": "Link enviado para {{email}}. Abra em qualquer dispositivo. Não chegou? Veja no spam.",
+  "proofSent": "Recebida. Verificamos em cerca de dois dias úteis e enviamos uma notificação. A conta funciona normalmente.",
+  "failures": {
+    "signed_out": "Entre de novo e tente mais uma vez.",
+    "invalid": "Ainda não é um endereço de e-mail.",
+    "personal_address": "Endereço pessoal. Use o da escola ou envie uma prova.",
+    "not_available": "Os pedidos do selo Docente estão fechados no momento.",
+    "too_soon": "Espere um minuto antes de enviar outro link.",
+    "unavailable": "Não foi enviado. Tente de novo em alguns minutos.",
+    "wrong_type": "Escolha um arquivo JPG, PNG ou PDF.",
+    "too_big": "Mais de 10 MB. Escolha um arquivo menor.",
+    "no_file": "Escolha primeiro um arquivo."
+  },
+  "settings": {
+    "heading": "Selo Docente",
+    "intro": "Abra espaços de turma privados para estudantes. O perfil mostra “Docente”.",
+    "have": "Você tem o selo Docente desde {{date}}.",
+    "waitingForStaff": "Em verificação. Vamos avisar você.",
+    "linkWaiting": "Abra o link enviado para o endereço {{domain}} até {{date}}.",
+    "rejected": "O último pedido não foi aprovado. A equipe disse: “{{reason}}”",
+    "tryAgain": "Tente de novo com outro e-mail de escola ou outra prova.",
+    "removed": "Selo Docente removido. Você pode pedir de novo quando quiser."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Selo",
+      "title2": "Docente.",
+      "lead": "Espaços de turma privados, sem anúncios, que só a turma vê."
+    },
+    "documentTitle": "Endereço da escola · {{productName}}",
+    "approved": "Ele aparece no perfil. Os espaços de turma estão abertos.",
+    "waiting_for_staff": "Um moderador verifica se o e-mail pertence a uma escola. A resposta chega nas notificações.",
+    "expired": "Peça um novo em Configurações.",
+    "gone": "Já foi usado, ou um mais novo foi enviado.",
+    "failed": "Tente de novo em alguns minutos.",
+    "goToSettings": "Ir para Configurações",
+    "headings": {
+      "checking": "Verificando o link",
+      "approved": "Selo Docente adicionado",
+      "waiting_for_staff": "Endereço da escola confirmado",
+      "expired": "Este link venceu",
+      "gone": "Este link não funciona mais",
+      "failed": "Não foi possível verificar o link"
+    },
+    "nextHeading": "O que acontece agora",
+    "steps": {
+      "confirmedTitle": "Endereço da escola confirmado",
+      "confirmedNote": "Feito",
+      "checkTitle": "Um moderador verifica",
+      "checkNote": "Agora",
+      "badgeTitle": "Selo Docente no perfil",
+      "badgeNote": "Depois, já é possível abrir espaços de turma"
+    },
+    "goToSpaces": "Ir para Espaços"
+  },
+  "teacher": "Docente"
+}

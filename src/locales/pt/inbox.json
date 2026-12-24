@@ -1,0 +1,120 @@
+{
+  "title": "Caixa de entrada",
+  "documentTitle": "Caixa de entrada · {{productName}}",
+  "signedOut": "Entre para ver a Caixa de entrada.",
+  "logIn": "Entrar",
+  "loadFailed": "Não foi possível carregar a Caixa de entrada. Tente de novo.",
+  "listLabel": "Lista da Caixa de entrada",
+  "markAllRead": "Marcar tudo como lido",
+  "markFailed": "Não foi possível marcar como lido. Tente de novo.",
+  "showOlder": "Mostrar avisos mais antigos",
+  "filters": {
+    "label": "Mostrar",
+    "everything": "Tudo",
+    "messages": "Mensagens",
+    "notes": "Notificações",
+    "requests": "Pedidos"
+  },
+  "empty": {
+    "everything": "Ainda não há nada aqui.",
+    "messages": "Ainda não há mensagens.",
+    "notes": "Ainda não há avisos.",
+    "requests": "Nenhum pedido esperando."
+  },
+  "row": {
+    "new": "Novo",
+    "message": "mensagem",
+    "request": "pedido de mensagem",
+    "you": "Você: {{text}}",
+    "removed": "[Removido pela equipe de moderação]",
+    "waiting": "Esperando resposta",
+    "saidNoThanks": "Recusado",
+    "notFollowed": "Você ainda não segue esta pessoa. {{text}}",
+    "notFollowedOnly": "Você ainda não segue esta pessoa."
+  },
+  "request": {
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "block": "Bloquear",
+    "acceptName": "Aceitar o pedido de {{name}}",
+    "declineName": "Recusar o pedido de {{name}}",
+    "blockName": "Bloquear {{name}}",
+    "accepted": "Aceito",
+    "inMessages": "{{name}} agora está em Mensagens",
+    "declined": "Recusado. {{name}} não recebe aviso.",
+    "failed": "Não funcionou. Tente de novo."
+  },
+  "panel": {
+    "pick": "Escolha uma mensagem ou um aviso para ler aqui.",
+    "back": "Voltar à Caixa de entrada",
+    "profile": "Perfil",
+    "chatLabel": "Conversa com {{name}}",
+    "noteLabel": "Notificação de {{name}}",
+    "moreFor": "Mais opções da conversa com {{name}}"
+  },
+  "note": {
+    "openIn": "Abrir no capítulo {{number}}",
+    "openNote": "Abrir no capítulo",
+    "replyLabel": "Responder a {{name}}",
+    "replyHint": "As respostas vão para as notas do capítulo, não para Mensagens.",
+    "reply": "Responder",
+    "missing": "Escreva primeiro uma resposta.",
+    "sent": "Resposta publicada nas notas do capítulo.",
+    "failed": "Não foi possível publicar a resposta. Tente de novo."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Decisão sobre um comentário",
+      "story": "Decisão sobre uma história",
+      "chapter": "Decisão sobre um capítulo",
+      "forum_post": "Decisão sobre um post",
+      "forum_thread": "Decisão sobre um tópico",
+      "message": "Decisão sobre uma mensagem",
+      "profile": "Decisão sobre o perfil",
+      "picture": "Decisão sobre uma imagem",
+      "other": "Decisão sobre um post",
+      "account": "Decisão sobre a conta"
+    },
+    "from": "Da equipe de moderação · sempre enviado",
+    "on": "Sobre",
+    "decision": "Decisão",
+    "why": "Motivo",
+    "decidedBy": "Quem decidiu",
+    "byPerson": "Uma pessoa da equipe, {{date}}",
+    "wrong": "Acha que está errado?",
+    "howToAsk": "Peça em até 6 meses. Outro moderador analisa de novo.",
+    "ask": "Pedir nova análise",
+    "history": "Denúncias e decisões",
+    "notFound": "Os detalhes desta decisão estão em",
+    "loadFailed": "Não foi possível carregar a decisão aqui. Ela também está em"
+  },
+  "newChat": {
+    "button": "Nova conversa",
+    "title": "Nova conversa",
+    "close": "Fechar",
+    "to": "Para",
+    "toHint": "Pessoas que você segue e que podem receber mensagens. Digite para filtrar.",
+    "peopleFound": "Pessoas encontradas",
+    "nobodyFound": "Ninguém com esse nome entre as pessoas que você segue.",
+    "pickSomeone": "Escolha para quem é a mensagem.",
+    "writeSomething": "Escreva primeiro uma mensagem.",
+    "cancel": "Cancelar"
+  },
+  "settings": {
+    "title": "Configurações da Caixa de entrada",
+    "savedAtOnce": "As mudanças são salvas na hora",
+    "back": "Voltar à conversa",
+    "messages": "Mensagens",
+    "emails": "E-mails",
+    "emailsTipLabel": "Sobre os e-mails que sempre são enviados",
+    "emailsTip": "Decisões sobre publicações e e-mails sobre a conta, a segurança e assuntos legais sempre são enviados. Nada de e-mails de marketing para menores de 18 anos.",
+    "newMessages": "Mensagens novas",
+    "byEmail": "Por e-mail",
+    "off": "Desativado",
+    "emailFor": "E-mail para {{label}}",
+    "everyOther": "As horas de silêncio estão em Configurações › Mensagens. Todos os outros e-mails:",
+    "notificationsLink": "Configurações › Notificações",
+    "loadFailed": "Não foi possível carregar as configurações. Tente de novo.",
+    "saveFailed": "Não foi possível salvar. Tente de novo."
+  }
+}

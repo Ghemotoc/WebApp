@@ -117,9 +117,7 @@ test.describe('Settings groups (PROFILE-1, NEWLOOK-12a)', () => {
   test('Plan compares the plans and sells nothing (J27)', async ({ browser }) => {
     const page = await openAsWriter(browser, '/settings#plan');
     const plan = page.getByRole('region', { name: 'Plan' });
-    await expect(
-      plan.getByText('Prices show what each plan will cost once payments start.'),
-    ).toBeVisible();
+    await expect(plan.getByText('Nothing can be bought yet.')).toBeVisible();
 
     // Compare plans opens the table in place.
     const compare = plan.getByRole('button', { name: 'Compare plans' });
@@ -129,7 +127,7 @@ test.describe('Settings groups (PROFILE-1, NEWLOOK-12a)', () => {
     const table = plan.getByRole('table', { name: 'Free, Pro and Premium compared' });
     await expect(table.getByRole('columnheader', { name: 'Premium' })).toBeVisible();
     await expect(table.getByRole('row', { name: /^Price/ })).toContainText(
-      '€8.49 a month or €84.99 a year',
+      'Published before the plans open',
     );
 
     // Nothing can be bought yet: no button or link asks to pay, subscribe or give a card.

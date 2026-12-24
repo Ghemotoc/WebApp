@@ -66,7 +66,7 @@
     <string name="dataExport__stories__chapters__option">Chapter %1$s: %2$s</string>
     <string name="dataExport__stories__chapters__none">This story has no chapters yet.</string>
     <string name="dataExport__stories__chapters__loadFailed">Couldn’t load the chapters. Reload the page.</string>
-    <string name="dataExport__stories__problems__nothingChosen">Tick at least one thing to include.</string>
+    <string name="dataExport__stories__problems__nothingChosen">Select at least one thing to include.</string>
     <string name="dataExport__stories__problems__noChapters">Choose a chapter, or All chapters.</string>
     <!-- %1 = title -->
     <string name="dataExport__stories__holds__oneStory">“%1$s”</string>
@@ -183,7 +183,7 @@
     <!-- %1 = name -->
     <string name="dataExport__epub__book__about__linkLine">More from %1$s:</string>
     <string name="dataExport__epub__sampleHeading">A sample EPUB for beta readers</string>
-    <string name="dataExport__epub__sampleIntro">An e-book of only the ticked chapters, marked as a sample. Published chapters only.</string>
+    <string name="dataExport__epub__sampleIntro">An e-book of only the selected chapters, marked as a sample. Published chapters only.</string>
     <string name="dataExport__epub__sampleOpen">Make a sample EPUB</string>
     <!-- %1 = title -->
     <string name="dataExport__epub__sampleDialogHeading">A sample EPUB of %1$s</string>
@@ -200,7 +200,9 @@
     <string name="dataExport__guide__fileName">READ ME FIRST.txt</string>
     <string name="dataExport__guide__title">Data, explained</string>
     <!-- %1 = productName, %2 = date -->
-    <string name="dataExport__guide__intro">Everything %1$s keeps about you, copied on %2$s. Below: what each file and folder holds.</string>
+    <string name="dataExport__guide__intro">The data %1$s keeps about you, copied on %2$s. Below: what each file and folder holds.</string>
+    <!-- %1 = contactEmail -->
+    <string name="dataExport__guide__leftOut">Not in this file: details about other people, internal notes and some security and safety data. To ask about it, write to %1$s. The Privacy notice, section 6, says how to complain to an authority.</string>
     <string name="dataExport__guide__filesHeading">The files and folders</string>
     <string name="dataExport__guide__files__data">data.json: the whole account, in a format other apps read. Opens in any text editor.</string>
     <string name="dataExport__guide__files__stories">stories/: each story as Word (.docx) and PDF.</string>
@@ -224,7 +226,7 @@
     <string name="dataExport__guide__tables__class_teacher_points">Points and private notes given as a teacher.</string>
     <string name="dataExport__guide__tables__class_competitions">Class competitions started as a teacher: name and dates.</string>
     <string name="dataExport__guide__tables__class_competition_criteria">Grading criteria written for them.</string>
-    <string name="dataExport__guide__tables__class_competition_entrants">Class competitions joined as a pupil.</string>
+    <string name="dataExport__guide__tables__class_competition_entrants">Class competitions joined as a student.</string>
     <string name="dataExport__guide__tables__class_competition_scores">Scores given as a teacher.</string>
     <string name="dataExport__guide__tables__class_competition_results">Results confirmed as a teacher.</string>
     <string name="dataExport__guide__tables__class_criteria_templates">Grading criteria saved as templates.</string>

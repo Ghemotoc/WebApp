@@ -9,8 +9,8 @@
  * - a first-time visitor whose browser prefers Swedish reads in English while Swedish is closed,
  *   one whose browser prefers Romanian in Romanian, and a choice made in this browser wins over
  *   the browser (checked on the page's lang);
- * - once staff open Swedish, the footer offers Svenska, and picking it keeps every text readable:
- *   keys not translated yet read in English, never as raw keys;
+ * - once staff open Swedish, the footer offers Svenska, and the page reads in Swedish (S1-E18-05),
+ *   never as raw keys;
  * - axe finds nothing serious, and nothing scrolls sideways at 390, 768 and 1440 px.
  * Test data: Swedish is opened by SQL for one test and closed again afterwards (the workers run
  * one at a time, playwright.config.ts, so no other spec sees it open).
@@ -87,21 +87,22 @@ test.describe('Nordic languages (MARKETS-2a)', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
   });
 
-  test('once Swedish is open, a Swedish browser gets it, with English for what is not translated', async ({
-    browser,
-  }) => {
+  test('once Swedish is open, a Swedish browser reads the site in Swedish', async ({ browser }) => {
     runSql(`update public.languages set status = 'open' where code = 'sv';`);
     const page = await visitWithBrowserLanguage(browser, 'sv-SE');
 
     // The page says it is Swedish, and the footer offers Svenska as the choice made.
     await expect(page.locator('html')).toHaveAttribute('lang', 'sv');
     await expect(await footerLanguageChoices(page)).toHaveText(['English', 'Română', 'Svenska']);
-    // No Swedish file has landed yet, so every interface text reads in English, never as a raw
-    // key: the footer's own language label is the English one.
+    // The interface text and the home page's own text (from the CMS) are both Swedish, and no raw key
+    // shows.
     await page.keyboard.press('Escape');
     await expect(
-      page.getByRole('contentinfo').getByRole('button', { name: 'Language', exact: true }),
+      page.getByRole('contentinfo').getByRole('button', { name: 'Språk', exact: true }),
     ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Läs mer. Skriv mer. Prata om det.',
+    );
     await expect(page.getByText(/^[a-z]+(\.[a-zA-Z]+)+$/)).toHaveCount(0);
 
     // Let the cards finish fading in, so axe measures their final colours.

@@ -308,11 +308,10 @@
         "and": "și",
         "stateScheduled": "programată",
         "stateDraft": "nepublicată încă",
-        "state": {
-          "public": "publică",
-          "unlisted": "nelistată",
-          "private": "privată"
-        }
+        "stateChapterDraft": "un capitol în ciornă",
+        "sketchHeading": "Ciorna de pe pagina principală",
+        "sketch": "Păstrată de pe pagina principală. Devine capitolul 1 al unei povești noi.",
+        "sketchAction": "Fă-l capitolul 1"
       },
       "sideContinue": {
         "library": "Bibliotecă",

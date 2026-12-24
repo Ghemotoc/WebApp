@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "close": "Lukk leseinnstillingene",
+    "paper": "Papir",
+    "papers": {
+      "white": "Hvitt",
+      "sepia": "Sepia",
+      "grey": "Grått",
+      "black": "Svart"
+    },
+    "nightMode": "Nattmodus",
+    "nightModeHint": "Gjør hele siden mørk, også papiret.",
+    "typeface": "Skrift",
+    "typefaces": {
+      "serif": "Literata",
+      "sans": "Inter",
+      "dyslexia_friendly": "OpenDyslexic",
+      "atkinson_hyperlegible": "Atkinson"
+    },
+    "textSize": "Tekststørrelse",
+    "textSizeValue": "{{size}} px",
+    "textSizeFromDevice": "{{size}} px, fra enheten",
+    "followDevice": "Bruk størrelsen fra enheten",
+    "lineSpacing": "Linjeavstand",
+    "spacings": {
+      "compact": "Tett",
+      "normal": "Normal",
+      "wide": "Luftig"
+    },
+    "lineWidth": "Linjebredde",
+    "widths": {
+      "narrow": "Smal",
+      "medium": "Middels",
+      "wide": "Bred"
+    },
+    "nightByClock": "Natt etter klokka",
+    "nightByClockHint": "Kapitler åpnes på svart papir mellom to klokkeslett, etter klokka på denne enheten.",
+    "nightFrom": "Fra",
+    "nightUntil": "Til",
+    "nightWaiting": "Velg begge klokkeslettene for å starte.",
+    "nightNextChapter": "Kapitler du åpner mellom disse klokkeslettene, vises på svart papir. Velger du et annet papir selv, gjelder det til neste kapittel.",
+    "ruler": "Leselinjal",
+    "rulerHint": "Et svakt bånd følger linjen du leser. Flytt pekeren over teksten, eller bruk piltastene opp og ned.",
+    "saveFailed": "Kunne ikke lagre leseinnstillingene. De gjelder fortsatt her. Endre en av dem for å prøve igjen.",
+    "timeLeft": "Tid igjen",
+    "timeLeftBar": "På linjen øverst",
+    "timeLeftPage": "På siden",
+    "timeLeftHint": "Minutter igjen av kapittelet",
+    "moreOptions": "Flere valg",
+    "smallerText": "Mindre tekst",
+    "largerText": "Større tekst",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "Lagret på alle enheter",
+    "savedHere": "Lagret i denne nettleseren"
+  }
+}

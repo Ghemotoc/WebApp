@@ -52,7 +52,8 @@ export function MoodPickerField({ moodSlugs, onChange, errorMessage }: MoodPicke
       className="flex flex-col gap-3"
     >
       <p id={`${fieldId}-label`} className="m-0 type-label font-semibold text-ink-heading">
-        {t('moods.label')}
+        {t('moods.label')}{' '}
+        <span className="type-meta font-normal text-ink-muted">{t('newStory.optional')}</span>
       </p>
       {/* Step 2: one chip per mood, in the list's order. */}
       <ul aria-label={t('moods.groupLabel')} className="m-0 flex list-none flex-wrap gap-2 p-0">

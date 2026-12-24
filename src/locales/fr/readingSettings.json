@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "close": "Fermer les réglages de lecture",
+    "paper": "Papier",
+    "papers": {
+      "white": "Blanc",
+      "sepia": "Sépia",
+      "grey": "Gris",
+      "black": "Noir"
+    },
+    "nightMode": "Mode nuit",
+    "nightModeHint": "Assombrit toute la page, papier compris.",
+    "typeface": "Police",
+    "typefaces": {
+      "serif": "Literata",
+      "sans": "Inter",
+      "dyslexia_friendly": "OpenDyslexic",
+      "atkinson_hyperlegible": "Atkinson"
+    },
+    "textSize": "Taille du texte",
+    "textSizeValue": "{{size}} px",
+    "textSizeFromDevice": "{{size}} px, selon l’appareil",
+    "followDevice": "Utiliser la taille de l’appareil",
+    "lineSpacing": "Interligne",
+    "spacings": {
+      "compact": "Serré",
+      "normal": "Normal",
+      "wide": "Large"
+    },
+    "lineWidth": "Largeur des lignes",
+    "widths": {
+      "narrow": "Étroite",
+      "medium": "Moyenne",
+      "wide": "Large"
+    },
+    "nightByClock": "Nuit à heures fixes",
+    "nightByClockHint": "Entre deux heures choisies, les chapitres s’ouvrent sur papier noir, selon l’horloge de cet appareil.",
+    "nightFrom": "De",
+    "nightUntil": "À",
+    "nightWaiting": "Choisis les deux heures pour commencer.",
+    "nightNextChapter": "Les chapitres ouverts entre ces heures s’affichent sur papier noir. Un papier choisi à la main reste jusqu’au chapitre suivant.",
+    "ruler": "Règle de lecture",
+    "rulerHint": "Une bande discrète suit la ligne lue. Déplace le pointeur sur le texte ou utilise les flèches Haut et Bas.",
+    "saveFailed": "Impossible d’enregistrer les réglages de lecture. Ils s’appliquent quand même ici. Modifies-en un de nouveau pour réessayer.",
+    "timeLeft": "Temps restant",
+    "timeLeftBar": "Dans la barre",
+    "timeLeftPage": "Sur la page",
+    "timeLeftHint": "Les minutes qui restent dans ce chapitre",
+    "moreOptions": "Plus d’options",
+    "smallerText": "Texte plus petit",
+    "largerText": "Texte plus grand",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "C’est enregistré sur tous les appareils",
+    "savedHere": "C’est enregistré dans ce navigateur"
+  }
+}

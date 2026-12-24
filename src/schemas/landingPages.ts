@@ -14,9 +14,11 @@
  * menu's families. LANDING-CTA (boards A10d to A10g) adds the hero's product picture (showcase and
  * its showcase_* words) and direct button, a quote's note, and two blocks a visitor can use before
  * joining: try_editor and first_chapter. PLANS-1 adds Plan cards and Plan table for the Plans page
- * (board A10b).
+ * (board A10b). S1-E11-92 adds the parts the product pages share (Plays is the first).
  */
 import { z } from 'zod';
+
+import { interfaceLanguages, type InterfaceLanguage } from './interfaceLanguages';
 
 /** The three kinds of page (criterion 1). */
 export const landingPageTypes = ['contest', 'campaign', 'information'] as const;
@@ -69,6 +71,41 @@ export const landingBlockKinds = [
   'journey',
   'icon_tiles',
   'help_band',
+  // S1-E11-92 (Plays; the drawing of 23 Dec 2026): the parts the eight product pages share, four
+  // tinted cards and the last band with the yarn, and the two boxes a visitor tries on Plays.
+  'picture_cards',
+  'closing',
+  'try_play',
+  'rename_cast',
+  // S1-E11-100: "More to try", links to other public pages.
+  'more_links',
+  // S1-E11-93: a sample story's relationship map, drawn by Story Atlas itself.
+  'atlas_map',
+  // S1-E11-99 (Cookbooks): a recipe whose amounts follow the servings, the cook view, and a card
+  // with what a how-to guide needs.
+  'try_recipe',
+  'cook_view',
+  'guide_card',
+  // S1-E11-97 (Story Atlas): the planner's five parts with a sample story, and what a reader sees
+  // of a shared plan.
+  'try_atlas',
+  'plan_share',
+  // S1-E11-94 (Read): a passage with the reader's own paper, letters and bookmark, the first words
+  // of classics in their own languages, and the two rows of real stories apart from each other.
+  'try_reader',
+  'classics_languages',
+  'trending_row',
+  'completed_row',
+  // S1-E11-95 (Together): lines of a story with what readers said about each, and two lists side
+  // by side.
+  'try_comments',
+  'two_lists',
+  // S1-E11-96 (Classes): a class space, class points to give and a certificate to change.
+  'class_room',
+  'class_points',
+  'try_certificate',
+  // S1-E11-98 (Book clubs): a space to name and color.
+  'try_space',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -84,16 +121,39 @@ export const landingBlockFamilies = [
     kinds: ['text', 'picture_text', 'quote', 'founder_story', 'mission_values', 'name_meanings'],
   },
   // LANDING-CTA: the two blocks a visitor can use before joining (boards A10d and A10e).
-  { family: 'try', kinds: ['try_editor', 'first_chapter', 'three_ways'] },
+  {
+    family: 'try',
+    kinds: [
+      'try_editor',
+      'first_chapter',
+      'three_ways',
+      'try_play',
+      'rename_cast',
+      'atlas_map',
+      'try_recipe',
+      'cook_view',
+      'try_atlas',
+      'plan_share',
+      'try_reader',
+      'try_comments',
+      'class_points',
+      'try_certificate',
+      'try_space',
+    ],
+  },
   {
     family: 'lists',
     kinds: [
       'cards',
+      'picture_cards',
+      'guide_card',
       'steps',
       'questions',
       'timeline',
       'facts_table',
       'noticeboard',
+      'two_lists',
+      'class_room',
       // ABOUT-3: the About us page's lists.
       'person_facts',
       'big_numbers',
@@ -103,15 +163,36 @@ export const landingBlockFamilies = [
     ],
   },
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
-  { family: 'stories', kinds: ['featured', 'story_shelves'] },
+  {
+    family: 'stories',
+    kinds: ['featured', 'story_shelves', 'trending_row', 'completed_row', 'classics_languages'],
+  },
   { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
-  { family: 'ending', kinds: ['call_to_action', 'remind_me', 'help_band'] },
+  {
+    family: 'ending',
+    kinds: ['call_to_action', 'more_links', 'closing', 'remind_me', 'help_band'],
+  },
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
 export type LandingBlockFamily = (typeof landingBlockFamilies)[number]['family'];
 
-/** The two languages a page is written in, side by side (criterion 3). */
-export const landingLanguages = ['ro', 'en'] as const;
-export type LandingLanguage = (typeof landingLanguages)[number];
+/**
+ * The two languages every page is written in (criterion 3): publishing needs both. The database checks
+ * the same pair in landing_two_language_problems().
+ */
+export const landingRequiredLanguages = ['ro', 'en'] as const;
+
+/**
+ * A language a page may hold words in: any the site knows (S1-E18-21), so a new language needs no
+ * change here. A page is read in one of the others only when it has every text in it; until then
+ * its reader gets the English page (LOCALISE-2; landing_complete_languages() in the database).
+ */
+export type LandingLanguage = InterfaceLanguage;
+
+/** The languages a page may have beside Romanian and English. */
+export type LandingOtherLanguage = Exclude<LandingLanguage, 'ro' | 'en'>;
+export const landingOtherLanguages = interfaceLanguages.filter(
+  (language): language is LandingOtherLanguage => language !== 'ro' && language !== 'en',
+);
 
 /** The platform age groups who can enter (S1-E11-15). */
 export const landingAgeGroups = ['13_to_15', '16_to_17', '18_and_over'] as const;
@@ -174,7 +255,11 @@ export const landingFieldRules: Record<
     { field: 'body', longest: 1000, isRequired: false },
     { field: 'link_label', longest: 80, isRequired: true },
   ],
-  questions: [{ field: 'heading', longest: 80, isRequired: true }],
+  questions: [
+    { field: 'heading', longest: 80, isRequired: true },
+    // S1-E11-97: a line under the contact address, such as a link to a Help page.
+    { field: 'note', longest: 200, isRequired: false },
+  ],
   featured: [
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'intro', longest: 300, isRequired: false },
@@ -227,7 +312,8 @@ export const landingFieldRules: Record<
     { field: 'note', longest: 300, isRequired: false },
   ],
   // LANDING-FIX-1b (board A10d): one paragraph shown three ways, in a notes app, in the editor and
-  // published with a reader's note on one line. lib/threeWays.ts reads the fields.
+  // published with a reader's note on one line. lib/signatureLines.ts reads
+  // the lines; a meta line's middot parts it into left and right (S1-E11-93).
   three_ways: [
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'body', longest: 200, isRequired: false },
@@ -319,6 +405,154 @@ export const landingFieldRules: Record<
     { field: 'ways', longest: 2000, isRequired: true },
     { field: 'button_label', longest: 60, isRequired: false },
   ],
+  // S1-E11-92: the parts of the product pages. The database keeps the same rows in
+  // landing_tool_field_rules(), so a later page adds its kinds there and here only. The line
+  // format of "cards" is in lib/pictureCardLines.ts and in landing_tool_problems().
+  picture_cards: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'cards', longest: 2000, isRequired: true },
+  ],
+  closing: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'second_label', longest: 40, isRequired: false },
+    // S1-E11-96: words here give the band its own main button, to the band's link.
+    { field: 'button_label', longest: 40, isRequired: false },
+  ],
+  try_play: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'typed_label', longest: 60, isRequired: true },
+    { field: 'readers_label', longest: 60, isRequired: true },
+    { field: 'scene', longest: 600, isRequired: true },
+  ],
+  rename_cast: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'field_label', longest: 60, isRequired: true },
+    { field: 'name', longest: 24, isRequired: true },
+    { field: 'scene', longest: 600, isRequired: true },
+  ],
+  // S1-E11-100: the line format of "links" is in lib/moreLinkLines.ts and landing_tool_problems().
+  more_links: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'links', longest: 800, isRequired: true },
+  ],
+  // S1-E11-93: the line formats are in lib/atlasSample.ts and landing_tool_problems().
+  atlas_map: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'link_label', longest: 40, isRequired: true },
+    { field: 'areas', longest: 400, isRequired: true },
+    { field: 'people', longest: 1200, isRequired: true },
+    { field: 'ties', longest: 1600, isRequired: true },
+  ],
+  // S1-E11-99: the line formats are in lib/recipeSample.ts and landing_tool_problems().
+  try_recipe: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'serves', longest: 2, isRequired: true },
+    { field: 'ingredients', longest: 800, isRequired: true },
+    { field: 'recipe_steps', longest: 1200, isRequired: true },
+  ],
+  cook_view: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'recipe_steps', longest: 1200, isRequired: true },
+  ],
+  guide_card: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'title', longest: 80, isRequired: true },
+    { field: 'parts', longest: 600, isRequired: true },
+  ],
+  // S1-E11-97: the line formats are in lib/planSample.ts, lib/atlasSample.ts and
+  // landing_tool_problems().
+  try_atlas: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'areas', longest: 400, isRequired: true },
+    { field: 'cast_lines', longest: 800, isRequired: true },
+    { field: 'sheet_role', longest: 80, isRequired: true },
+    { field: 'sheet_lines', longest: 1200, isRequired: true },
+    { field: 'people', longest: 1200, isRequired: true },
+    { field: 'ties', longest: 1600, isRequired: true },
+    { field: 'world_names', longest: 600, isRequired: true },
+    { field: 'entry_text', longest: 800, isRequired: true },
+    { field: 'rules_label', longest: 60, isRequired: true },
+    { field: 'world_rules', longest: 600, isRequired: true },
+    { field: 'act_chapters', longest: 1600, isRequired: true },
+    { field: 'idea_lines', longest: 1200, isRequired: true },
+  ],
+  plan_share: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'reached_label', longest: 60, isRequired: true },
+    { field: 'title', longest: 80, isRequired: true },
+    { field: 'story_name', longest: 80, isRequired: true },
+    { field: 'shared_cast', longest: 800, isRequired: true },
+  ],
+  // S1-E11-94: the line formats are in lib/readingSample.ts and landing_reading_sample_problems().
+  try_reader: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'passage_lines', longest: 800, isRequired: true },
+    { field: 'note', longest: 120, isRequired: true },
+    { field: 'link_label', longest: 40, isRequired: true },
+    { field: 'chapter_path', longest: 200, isRequired: true },
+  ],
+  classics_languages: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'link_label', longest: 40, isRequired: true },
+    { field: 'classic_lines', longest: 1600, isRequired: true },
+  ],
+  trending_row: [{ field: 'heading', longest: 80, isRequired: true }],
+  completed_row: [{ field: 'heading', longest: 80, isRequired: true }],
+  // S1-E11-95: the line formats are in lib/talkLines.ts and landing_together_problems().
+  // S1-E11-96: the line formats are in lib/classLines.ts and landing_class_problems().
+  class_room: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'room_meta', longest: 80, isRequired: false },
+    { field: 'task_title', longest: 80, isRequired: true },
+    { field: 'task_due', longest: 60, isRequired: true },
+    { field: 'task_reminder', longest: 80, isRequired: false },
+    { field: 'student_lines', longest: 400, isRequired: true },
+  ],
+  class_points: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'point_lines', longest: 400, isRequired: true },
+  ],
+  try_certificate: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'person_name', longest: 40, isRequired: true },
+    { field: 'programme_name', longest: 80, isRequired: true },
+    { field: 'class_name', longest: 60, isRequired: true },
+    { field: 'teacher_name', longest: 60, isRequired: true },
+  ],
+  // S1-E11-98: the line formats are in lib/spaceLines.ts and landing_space_problems().
+  try_space: [
+    { field: 'heading', longest: 60, isRequired: true },
+    { field: 'owner_name', longest: 40, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'thread_lines', longest: 600, isRequired: true },
+    { field: 'space_rules', longest: 400, isRequired: true },
+  ],
+  try_comments: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'talk_lines', longest: 1600, isRequired: true },
+    { field: 'note', longest: 80, isRequired: true },
+  ],
+  two_lists: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'left_title', longest: 80, isRequired: true },
+    { field: 'left_intro', longest: 120, isRequired: false },
+    { field: 'left_lines', longest: 800, isRequired: true },
+    { field: 'left_link', longest: 120, isRequired: true },
+    { field: 'right_title', longest: 80, isRequired: true },
+    { field: 'right_intro', longest: 120, isRequired: false },
+    { field: 'right_lines', longest: 800, isRequired: true },
+    { field: 'right_link', longest: 120, isRequired: true },
+  ],
 };
 
 /**
@@ -334,8 +568,38 @@ export const landingShowcaseKinds = [
   'class_space',
   // ABOUT-3 (About us hero, board v5.8): a wall of real story covers, shuffled on every visit.
   'cover_wall',
+  // S1-E11-92 (product pages): no drawing, the page's own try box works inside the hero band.
+  'tool',
 ] as const;
 export type LandingShowcaseKind = (typeof landingShowcaseKinds)[number];
+
+/**
+ * The tints a band may take, the same list as landing_tool_problems() (S1-E11-92): the hero of a
+ * product page and its bands. Neighbouring bands never share one (Anna's drawing, 23 Dec 2026).
+ */
+export const landingTints = ['lilac', 'sky', 'yellow', 'pink', 'green'] as const;
+export type LandingTint = (typeof landingTints)[number];
+
+/** The blocks drawn on a tinted band whose tint staff pick. The hero has one with a try box. */
+export const landingTintKinds: readonly LandingBlockKind[] = [
+  'closing',
+  'rename_cast',
+  'atlas_map',
+  // S1-E11-99.
+  'cook_view',
+  'guide_card',
+  // S1-E11-97.
+  'plan_share',
+  // S1-E11-94.
+  'classics_languages',
+];
+
+/**
+ * The pictures a closing band can show (S1-E11-93): the yarn unravelling, a sheet of paper, balls
+ * of yarn or a ball of fluff. The same list is in landing_tool_problems().
+ */
+export const landingClosingPictures = ['unravel', 'paper', 'yarn', 'fluff'] as const;
+export type LandingClosingPicture = (typeof landingClosingPictures)[number];
 
 /** The blocks that may carry a picture, and the longest its alt text may be (part a2a). */
 export const landingPictureKinds: readonly LandingBlockKind[] = ['hero', 'text', 'picture_text'];
@@ -344,9 +608,10 @@ export const landingPictureKinds: readonly LandingBlockKind[] = ['hero', 'text',
  * The links a block may carry: one of our pages ("/help/contest-rules", never "//" which a browser
  * reads as another site) or an https address. The same rule as landing_block_extra_problems() in
  * the database (S1-E11-34 break test: a draft's link is drawn in the staff preview before publish
- * checks it, so the page draws only links that pass).
+ * checks it, so the page draws only links that pass). One of our pages may carry its filters
+ * ("/discover/all/classics?category=plays", S1-E11-92); the database allows them on a closing band.
  */
-export const landingLinkPattern = /^(\/([a-z0-9_-][a-z0-9/_-]*)?|https:\/\/\S+)$/;
+export const landingLinkPattern = /^(\/([a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)?)?|https:\/\/\S+)$/;
 
 /**
  * The address to draw for a block's link, or "#" when it isn't one we allow.
@@ -370,6 +635,12 @@ export const landingLinkKinds: readonly LandingBlockKind[] = [
   // ABOUT-3: Meet Robert's LinkedIn button and the UN goals' "About the goals" link.
   'person_facts',
   'goal_cards',
+  // S1-E11-92: where the last band's quiet second button goes; needed only when it has one.
+  'closing',
+  // S1-E11-93: where "See the Story Atlas" goes.
+  'atlas_map',
+  // S1-E11-94: where "Explore classics" goes.
+  'classics_languages',
 ];
 
 /** The blocks made of a list of entries (a title and a few words each), and how many each holds. */
@@ -399,6 +670,34 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   stops: { fewest: 2, most: 10 },
   tiles: { fewest: 2, most: 4 },
   ways: { fewest: 1, most: 4 },
+  // S1-E11-92 (landing_tool_problems()).
+  cards: { fewest: 2, most: 6 },
+  // S1-E11-93 (landing_tool_problems()).
+  areas: { fewest: 2, most: 8 },
+  people: { fewest: 2, most: 12 },
+  ties: { fewest: 1, most: 20 },
+  // S1-E11-99 (landing_tool_problems()).
+  ingredients: { fewest: 1, most: 20 },
+  recipe_steps: { fewest: 2, most: 12 },
+  parts: { fewest: 1, most: 6 },
+  // S1-E11-97 (landing_tool_problems()).
+  cast_lines: { fewest: 1, most: 8 },
+  sheet_lines: { fewest: 1, most: 8 },
+  world_names: { fewest: 1, most: 10 },
+  world_rules: { fewest: 1, most: 6 },
+  act_chapters: { fewest: 1, most: 12 },
+  idea_lines: { fewest: 1, most: 8 },
+  shared_cast: { fewest: 2, most: 8 },
+  // S1-E11-94 (landing_reading_sample_problems()).
+  passage_lines: { fewest: 3, most: 8 },
+  classic_lines: { fewest: 2, most: 6 },
+  // S1-E11-95 (landing_together_problems()).
+  talk_lines: { fewest: 2, most: 24 },
+  left_lines: { fewest: 2, most: 6 },
+  right_lines: { fewest: 2, most: 6 },
+  // S1-E11-96 (landing_class_problems()).
+  student_lines: { fewest: 2, most: 6 },
+  point_lines: { fewest: 2, most: 5 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 
@@ -438,6 +737,11 @@ const blockWordsSchema = z
   .catchall(z.union([z.string(), z.array(questionItemSchema), z.array(entryItemSchema)]));
 export type LandingBlockWords = z.infer<typeof blockWordsSchema>;
 
+/** The words in every other language, each of which a block may leave out (S1-E18-21). */
+const otherLanguagesWords = Object.fromEntries(
+  landingOtherLanguages.map((language) => [language, blockWordsSchema.optional()]),
+) as Record<LandingOtherLanguage, z.ZodOptional<typeof blockWordsSchema>>;
+
 /** The key dates, shared by both languages (ISO dates, empty while not chosen). */
 const keyDatesSchema = z.object({
   entries_open: z.string(),
@@ -452,6 +756,7 @@ export const landingBlockSchema = z.object({
   kind: z.enum(landingBlockKinds),
   ro: blockWordsSchema,
   en: blockWordsSchema,
+  ...otherLanguagesWords,
   /** key_dates only. */
   dates: keyDatesSchema.optional(),
   /** who_can_enter only. */
@@ -474,10 +779,14 @@ export const landingBlockSchema = z.object({
    */
   button_direct: z.boolean().optional(),
   /**
-   * call_to_action only: the live early-member offer line (Staff › Website › Offer banner) shows
+   * call_to_action and closing: the live early-member offer line (Staff › Website › Offer banner) shows
    * above the button for visitors, and hides itself after its end date (LANDING-FIX-1a).
    */
   offer_line: z.boolean().optional(),
+  /** A hero with a try box, and the blocks in landingTintKinds: the band's tint (S1-E11-92). */
+  tint: z.enum(landingTints).optional(),
+  /** closing only: the band's picture; the unravelling yarn when left out (S1-E11-93). */
+  closing_picture: z.enum(landingClosingPictures).optional(),
 });
 export type LandingBlock = z.infer<typeof landingBlockSchema>;
 
@@ -491,11 +800,17 @@ const landingSearchWordsSchema = z.object({
   description: z.string().default(''),
 });
 
+/** The search fields in every other language, each of which a page may leave out (S1-E18-21). */
+const otherLanguagesSearch = Object.fromEntries(
+  landingOtherLanguages.map((language) => [language, landingSearchWordsSchema.optional()]),
+) as Record<LandingOtherLanguage, z.ZodOptional<typeof landingSearchWordsSchema>>;
+
 /** A landing page's search fields: the words in each language, and the "hide" switch. */
 export const landingSearchSchema = z.object({
   hidden: z.boolean().default(false),
   ro: landingSearchWordsSchema.default({ title: '', description: '' }),
   en: landingSearchWordsSchema.default({ title: '', description: '' }),
+  ...otherLanguagesSearch,
 });
 export type LandingSearch = z.infer<typeof landingSearchSchema>;
 
@@ -544,6 +859,9 @@ export const publicLandingPageSchema = z.object({
   state: z.enum(['live', 'ended']),
   show_from: z.string(),
   take_down_on: z.string().nullable(),
+  /** The languages the page can be read in from start to end, today (S1-E18-21). */
+  languages: z.array(z.string()).default(['en', 'ro']),
+  /** The words in Romanian, in English and, when it is on that list, in the reader's language. */
   content: landingContentSchema,
   /** Part a2a: the pictures the visitor may see, by picture ID. */
   pictures: z.record(z.string(), storedPictureSchema).default({}),

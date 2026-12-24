@@ -1,0 +1,67 @@
+{
+  "signedOut": "Logga in för att skriva till moderatorerna.",
+  "logIn": "Logga in",
+  "statuses": {
+    "open": "Väntar på teamet",
+    "waiting": "Besvarat",
+    "closed": "Avslutat"
+  },
+  "list": {
+    "documentTitle": "Meddelanden till moderatorerna",
+    "title": "Meddelanden till moderatorerna",
+    "intro": "Meddelanden till moderatorernas gemensamma inkorg. En människa svarar.",
+    "write": "Skriv till moderatorerna",
+    "empty": "Inga meddelanden till moderatorerna än.",
+    "loadFailed": "Det gick inte att ladda dina meddelanden. Försök igen.",
+    "noAccount": "Inget konto? Använd <report>det öppna anmälningsformuläret</report> eller <contact>Kontakta oss</contact>.",
+    "linkedTo": "om {{decision}}",
+    "open": "Öppna",
+    "openThread": "Öppna {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Skriv till moderatorerna",
+    "title": "Skriv till moderatorerna",
+    "intro": "Skriv vad det gäller. Inga lösenord eller andras privata uppgifter.",
+    "about": "Kopplat till beslut {{reference}}, så att teamet vet vilket det gäller.",
+    "subject": "Ämne",
+    "body": "Meddelande",
+    "bodyHint": "Högst 4 000 tecken.",
+    "send": "Skicka",
+    "sending": "Skickar …",
+    "sent": "Skickat med referens {{reference}}. Du får en notis när teamet svarar.",
+    "open": "Öppna konversationen",
+    "suspendedNote": "Det går att skriva även när kontot är tillfälligt avstängt. För ett formellt överklagande, använd Överklaga beslutet under <reports>Anmälningar och beslut</reports>.",
+    "cancel": "Avbryt",
+    "missingSubject": "Skriv ett ämne först.",
+    "missingBody": "Skriv ett meddelande först."
+  },
+  "thread": {
+    "documentTitle": "Meddelande {{reference}}",
+    "decision": "Om beslut {{reference}}",
+    "messagesLabel": "Meddelanden",
+    "you": "Du",
+    "team": "Moderatorerna",
+    "member": "@{{handle}}",
+    "teamBy": "Moderatorerna (@{{handle}})",
+    "note": "Intern anteckning av @{{handle}} (syns bara för teamet)",
+    "replyLabel": "Svar",
+    "send": "Skicka",
+    "notFound": "Det gick inte att hitta konversationen på kontot.",
+    "loadFailed": "Det gick inte att ladda konversationen. Försök igen.",
+    "textOnly": "Bara text, inga filer.",
+    "reopens": "Om du svarar i en avslutad tråd öppnas den igen.",
+    "aboutDecision": "om beslut {{reference}}"
+  },
+  "failures": {
+    "refused": "Fyll i alla fält.",
+    "too_many": "För många meddelanden den här timmen. Försök igen om {{minutes}} minuter.",
+    "not_found": "Det gick inte att hitta konversationen eller beslutet på kontot.",
+    "not_allowed": "Du kan inte göra det här.",
+    "unreachable": "Det gick inte att skicka. Försök igen."
+  },
+  "breadcrumb": {
+    "label": "Var du är",
+    "settings": "Inställningar",
+    "privacy": "Integritet och trygghet"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "close": "Leseeinstellungen schließen",
+    "paper": "Papier",
+    "papers": {
+      "white": "Weiß",
+      "sepia": "Sepia",
+      "grey": "Grau",
+      "black": "Schwarz"
+    },
+    "nightMode": "Nachtmodus",
+    "nightModeHint": "Macht die ganze Seite dunkel, auch das Papier.",
+    "typeface": "Schriftart",
+    "typefaces": {
+      "serif": "Literata",
+      "sans": "Inter",
+      "dyslexia_friendly": "OpenDyslexic",
+      "atkinson_hyperlegible": "Atkinson"
+    },
+    "textSize": "Textgröße",
+    "textSizeValue": "{{size}} px",
+    "textSizeFromDevice": "{{size}} px, vom Gerät",
+    "followDevice": "Größe des Geräts verwenden",
+    "lineSpacing": "Zeilenabstand",
+    "spacings": {
+      "compact": "Eng",
+      "normal": "Normal",
+      "wide": "Weit"
+    },
+    "lineWidth": "Zeilenbreite",
+    "widths": {
+      "narrow": "Schmal",
+      "medium": "Mittel",
+      "wide": "Breit"
+    },
+    "nightByClock": "Nacht nach Uhrzeit",
+    "nightByClockHint": "Kapitel öffnen sich zwischen zwei Uhrzeiten auf schwarzem Papier, nach der Uhr dieses Geräts.",
+    "nightFrom": "Von",
+    "nightUntil": "Bis",
+    "nightWaiting": "Wähle beide Uhrzeiten aus, um zu starten.",
+    "nightNextChapter": "Kapitel, die du zwischen diesen Uhrzeiten öffnest, erscheinen auf schwarzem Papier. Selbst gewähltes Papier bleibt bis zum nächsten Kapitel.",
+    "ruler": "Leselineal",
+    "rulerHint": "Ein sanfter Streifen folgt der Zeile, die du liest. Bewege den Mauszeiger über den Text oder nutze die Pfeiltasten nach oben und unten.",
+    "saveFailed": "Die Leseeinstellungen konnten nicht gespeichert werden. Hier gelten sie trotzdem. Ändere eine davon, um es noch einmal zu versuchen.",
+    "timeLeft": "Verbleibende Zeit",
+    "timeLeftBar": "In der Leiste",
+    "timeLeftPage": "Auf der Seite",
+    "timeLeftHint": "So viele Minuten hat das Kapitel noch",
+    "moreOptions": "Weitere Optionen",
+    "smallerText": "Kleinerer Text",
+    "largerText": "Größerer Text",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "Auf jedem Gerät gespeichert",
+    "savedHere": "In diesem Browser gespeichert"
+  }
+}

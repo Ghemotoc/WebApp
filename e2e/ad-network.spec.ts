@@ -111,7 +111,7 @@ test.describe('The ad network (S1-E12-04)', () => {
       ),
     ).toBe(1);
     await banner.getByRole('button', { name: 'Why this ad?' }).click();
-    await expect(banner.getByText(/set to never personalise/)).toBeVisible();
+    await expect(banner.getByText(/set to never personalize/)).toBeVisible();
   });
 
   test('when the network’s script is blocked, the slot shows our own ad', async ({ page }) => {

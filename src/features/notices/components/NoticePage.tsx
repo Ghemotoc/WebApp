@@ -19,7 +19,7 @@ import { Link } from 'react-router';
 import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { SafetyContactNotes } from '@/features/safety/components/SafetyContactNotes';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import { interfaceLanguageOf } from '@/schemas/interfaceLanguages';
 
 import { useNoticeForm } from '../hooks/useNoticeForm';
 import { registerNoticeTranslations } from '../registerNoticeTranslations';
@@ -70,7 +70,7 @@ function ContactDetailsLine() {
 function NoticeCard() {
   const { i18n } = useTranslation();
   const form = useNoticeForm();
-  const language = writtenLanguageFor(i18n.language);
+  const language = interfaceLanguageOf(i18n.language);
   return (
     <>
       {form.answer !== null && form.sent !== null ? (

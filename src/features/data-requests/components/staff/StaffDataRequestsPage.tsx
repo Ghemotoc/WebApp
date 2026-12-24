@@ -5,7 +5,8 @@
  *
  * Who shows it: the router, inside StaffLayout; the menu shows it to owner, admin and support.
  * The database refuses everyone else (admin_data_requests()), and the page says so.
- * What it calls: useStaffDataRequests → api/dataRequests.ts. Plain components, no doodles.
+ * What it calls: useStaffDataRequests → api/dataRequests.ts, WaitingCopies (S1-E13-13) and
+ * BannedContentCount (S1-E13-12). Plain components, no doodles.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -17,7 +18,9 @@ import { Select } from '@/components/ui/Select';
 import { useStaffDataRequests } from '../../hooks/useStaffDataRequests';
 import { useDataRequestsTranslation } from '../../registerDataRequestsTranslations';
 
+import { BannedContentCount } from './BannedContentCount';
 import { DataRequestList } from './DataRequestList';
+import { WaitingCopies } from './WaitingCopies';
 
 /** useStaffDataRequests's result, passed down once. */
 type RequestList = ReturnType<typeof useStaffDataRequests>;
@@ -81,6 +84,8 @@ export function StaffDataRequestsPage() {
       <div className="flex flex-col gap-4">
         <RequestsBody list={list} />
       </div>
+      {list.loadFailure === null && <WaitingCopies />}
+      {list.loadFailure === null && <BannedContentCount />}
     </PageContainer>
   );
 }

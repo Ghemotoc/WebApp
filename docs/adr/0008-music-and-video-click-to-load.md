@@ -22,4 +22,4 @@ A writer can add a song from Spotify or Apple Music, or a video from YouTube, Vi
 - GO-LIVE: add a line on music and video cards to the privacy notice, set `OEMBED=real` in Cloudflare, replace the service names on the cards with each brand kit's official logo, then switch `media_embeds` on.
 - `scripts/check-third-party.ts` lists the player hosts as reviewed.
 - Whether youtube-nocookie.com and Vimeo's `dnt=1` keep their promises is the services' responsibility. The story asks us to check before relying on them, so the GO-LIVE list asks for that check too.
-- A new service means a reader in `embed-links.ts`, a value in the `embed_service` enum, its shape in the database check and a reviewed host.
+- A new service means its name in `embed-services.ts`, a reader in `embed-links.ts`, a value in the `embed_service` enum, its shape in the database check and a reviewed host.

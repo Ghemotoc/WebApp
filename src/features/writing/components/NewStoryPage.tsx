@@ -16,6 +16,8 @@
  * draft" (?guide=<address>, GUIDES-2), GuideExerciseNote shows the guide's exercise there. Coming
  * from the Write card of the home page's sketch (?from=sketch, KEEPIT-1), a note says the sketch
  * becomes chapter 1.
+ * Each new step starts at the step row, and a refused press goes to the first field with a mistake
+ * (useWizardArrival, S1-E3-19).
  * What it calls: useNewStoryForm (the answers, checks and create_story()), useStoryFormOptions
  * (languages and categories), useMyNames (the pen name for the preview), useNewStorySteps and
  * useStepWizard (the steps).
@@ -39,6 +41,7 @@ import { PromptNote } from '@/features/hub/components/PromptNote';
 import { useNewStoryForm } from '../hooks/useNewStoryForm';
 import { newStoryStepFields, stepOfField, useNewStorySteps } from '../hooks/useNewStorySteps';
 import { useStoryFormOptions } from '../hooks/useStoryFormOptions';
+import { useWizardArrival } from '../hooks/useWizardArrival';
 
 import { NewStoryFormFoot } from './NewStoryFormFoot';
 import { NewStoryPreview } from './NewStoryPreview';
@@ -73,15 +76,16 @@ function NewStoryHeader() {
 /**
  * The wizard's moves: "Next" checks the open step's own answers first; Create checks them all
  * and, on a mistake, opens the first step that holds one and names every such step. Moving to
- * another step clears the list of missing steps and scrolls back to the step row.
+ * another step clears the list of missing steps and scrolls back to the step row (arrival).
  *
- * @returns the form, the wizard's place, the moves, the steps and the steps still missing
+ * @returns the form, the wizard's place, the arrival refs, the moves, the steps and the steps still missing
  */
 function useNewStoryWizard(penName: string) {
   const form = useNewStoryForm();
   const options = useStoryFormOptions();
   const steps = useNewStorySteps({ ...form, ...options, penName });
   const wizard = useStepWizard(steps.length);
+  const arrival = useWizardArrival(wizard.openIndex);
   const [missingSteps, setMissingSteps] = useState<string[]>([]);
   const isLastStep = wizard.openIndex === steps.length - 1;
 
@@ -89,6 +93,7 @@ function useNewStoryWizard(penName: string) {
     // Step 1 needs a category (FORMS-1) and step 2 a title and a blurb; the others start right.
     const fields = newStoryStepFields[wizard.openIndex] ?? [];
     if (form.checkFields(fields)) wizard.goToNextStep();
+    else arrival.showFirstMistake();
   }
 
   function back() {
@@ -105,9 +110,10 @@ function useNewStoryWizard(penName: string) {
     // Step 2: the first of them opens, unless it is already open.
     const firstStep = stepIndexes[0] ?? 0;
     if (firstStep !== wizard.openIndex) wizard.openStep(firstStep);
+    arrival.showFirstMistake();
   }
 
-  return { form, options, steps, wizard, isLastStep, missingSteps, next, back, create };
+  return { form, options, steps, wizard, arrival, isLastStep, missingSteps, next, back, create };
 }
 
 /**
@@ -119,8 +125,9 @@ export function NewStoryPage() {
   const { t } = useTranslation('writing');
   const { names, isKnown, isSignedIn } = useMyNames();
   const penName = names === null ? '' : (displayName(names.handle, names.penName) ?? '');
-  const { form, options, steps, wizard, isLastStep, missingSteps, next, back, create } =
+  const { form, options, steps, wizard, arrival, isLastStep, missingSteps, next, back, create } =
     useNewStoryWizard(penName);
+  const { stepsRef, formRef } = arrival;
 
   // A visitor goes straight to log in and comes back here afterwards (Robert, 12 Dec 2026).
   if (isKnown && !isSignedIn) return <SignInRedirect />;
@@ -133,11 +140,15 @@ export function NewStoryPage() {
         <div className="flex min-w-0 flex-col gap-10">
           <NewStoryHeader />
           {options.loadFailed && <Notice tone="error">{t('errors.loadFailed')}</Notice>}
-          <NewStoryStepBar steps={steps} openIndex={wizard.openIndex} />
+          <div ref={stepsRef}>
+            <NewStoryStepBar steps={steps} openIndex={wizard.openIndex} />
+          </div>
           <form
+            ref={formRef}
+            tabIndex={-1}
             noValidate
             aria-label={steps[wizard.openIndex]?.title}
-            className="flex min-w-0 flex-col gap-10"
+            className="flex min-w-0 flex-col gap-10 focus:outline-none"
             onSubmit={(event) => {
               // Next and Enter move on a step; on the last step they create the story.
               event.preventDefault();

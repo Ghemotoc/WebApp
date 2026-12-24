@@ -146,7 +146,7 @@ test.describe('reading settings (S1-E4-02)', () => {
     // The 560 px column plus the room on its right for the paragraphs' note counts (64 px from
     // 1024 px, board B03; NEWLOOK-5b).
     await expect(page.locator('article')).toHaveCSS('max-width', '624px');
-    await panel.locator('label', { hasText: 'Grey' }).click();
+    await panel.locator('label', { hasText: 'Gray' }).click();
     // V82: the paper colours the reading area under the bars, not a box around the text.
     await expect(page.getByTestId('reading-area')).toHaveCSS(
       'background-color',

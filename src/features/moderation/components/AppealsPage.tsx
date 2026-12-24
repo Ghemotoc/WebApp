@@ -19,6 +19,7 @@ import { useAppeals } from '../hooks/useAppeals';
 import { registerModerationTranslations } from '../registerModerationTranslations';
 
 import { AppealCard } from './AppealCard';
+import { RefusalNotice } from './RefusalNotice';
 
 /**
  * The list, or why there is none.
@@ -81,9 +82,7 @@ export function AppealsPage() {
           { value: '', label: t('appeals.statuses.all') },
         ]}
       />
-      {state.decideFailure !== null && (
-        <Notice tone="error">{t(`failures.${state.decideFailure}`)}</Notice>
-      )}
+      <RefusalNotice failure={state.decideFailure} caseId={state.decideRefusedCaseId} />
       {state.markFailure !== null && (
         <Notice tone="error">{t(`failures.${state.markFailure}`)}</Notice>
       )}

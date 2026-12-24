@@ -28,17 +28,13 @@ import {
 } from '../src/schemas/dataRequestParent';
 
 import type { EmailSender, SendEmail } from './contact';
-import {
-  parentEmail,
-  type ParentEmailKind,
-  type ParentEmailLanguage,
-} from './data-request-parent/emails';
+import { parentEmail, type ParentEmailKind } from './data-request-parent/emails';
 import { parentCopyFile } from './data-request-parent/copy-file';
 import { newConsentToken } from './parent-consent';
 import { consentDate } from './parent-consent/emails';
 import { bearerToken } from './picture-check';
 import { hmacHex } from './signup-context';
-import { writtenLanguageFor } from '../src/schemas/interfaceLanguages';
+import { emailLanguageFor } from './email-texts';
 
 /** What the handler needs from its surroundings. */
 export interface DataRequestParentOptions {
@@ -170,7 +166,7 @@ async function sendParentEmail(
   details: ParentEmailDetails,
   link: string,
 ): Promise<boolean> {
-  const language: ParentEmailLanguage = writtenLanguageFor(details.language);
+  const language = emailLanguageFor(details.language);
   const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
   const values = {
     handle: details.handle ?? '',

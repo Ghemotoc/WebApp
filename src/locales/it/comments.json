@@ -1,0 +1,152 @@
+{
+  "section": {
+    "eyebrow": "Commenti",
+    "heading_one": "{{count}} commento al capitolo",
+    "heading_few": "{{count}} commenti al capitolo",
+    "heading_many": "{{count}} di commenti al capitolo",
+    "heading_other": "{{count}} commenti al capitolo",
+    "newestFirst": "Prima i più recenti",
+    "oldestFirst": "Prima i più vecchi",
+    "order": "Ordine dei commenti",
+    "empty": "Nessun commento per ora. Rompi il ghiaccio: che cosa ne pensi?",
+    "off": "I commenti sono disattivati per questa storia.",
+    "followersOnly": "Possono commentare solo i follower di chi scrive.",
+    "paused": "Nuovi commenti in pausa fino al {{when}}.",
+    "resumeNow": "Riprendi adesso",
+    "resumeFailed": "Impossibile riaprire i commenti. Riprova.",
+    "resumeNotActive": "Questo account adesso non può cambiare le storie.",
+    "showMore": "Mostra altri commenti",
+    "loadFailed": "Impossibile caricare i commenti. Riprova.",
+    "logIn": "Accedi per commentare"
+  },
+  "composer": {
+    "label": "Aggiungi un commento",
+    "replyLabel": "Rispondi a {{name}}",
+    "placeholder": "Che effetto ti ha fatto questo capitolo?",
+    "spoiler": "Nascondi come spoiler",
+    "counter": "{{count}} / {{limit}}",
+    "counterLabel": "{{count}} caratteri su {{limit}}",
+    "post": "Pubblica il commento",
+    "postReply": "Pubblica la risposta",
+    "postNote": "Pubblica la nota",
+    "cancel": "Annulla",
+    "kind": "Sii gentile. Una persona legge ogni segnalazione.",
+    "posted": "Commento pubblicato.",
+    "paragraphLabel": "Aggiungi una nota · fino a {{limit}} caratteri",
+    "missing": "Prima scrivi un commento."
+  },
+  "failures": {
+    "read_only": "Questo account non può ancora commentare.",
+    "too_many_one": "Hai raggiunto il limite di commenti. Aspetta {{count}} minuto.",
+    "too_many_few": "Hai raggiunto il limite di commenti. Aspetta {{count}} minuti.",
+    "too_many_many": "Hai raggiunto il limite di commenti. Aspetta {{count}} di minuti.",
+    "too_many_other": "Hai raggiunto il limite di commenti. Aspetta {{count}} minuti.",
+    "too_many_unknown": "Hai raggiunto il limite di commenti. Aspetta un po’.",
+    "comments_off": "I commenti sono disattivati per questa storia.",
+    "paused": "Nuovi commenti in pausa fino al {{when}}.",
+    "paused_unknown": "Per ora i nuovi commenti sono in pausa.",
+    "followers_only": "Possono commentare solo i follower. Segui chi scrive per partecipare.",
+    "refused": "Impossibile pubblicarlo. Usa parole, fino a {{limit}} caratteri, senza HTML.",
+    "gone": "Questo commento non c’è più.",
+    "unreachable": "Impossibile salvare. Riprova.",
+    "too_many_links": "Il primo giorno i nuovi account possono mettere un solo link per commento. Togline uno e pubblica di nuovo.",
+    "too_long": "I commenti ai paragrafi hanno al massimo {{limit}} caratteri. Accorcialo e pubblica di nuovo.",
+    "quote_too_long": "Scegli al massimo 1.000 caratteri.",
+    "quote_gone": "Queste parole sono cambiate. Sceglile di nuovo."
+  },
+  "comment": {
+    "writer": "Chi scrive",
+    "spoilerNote": "Segnato come spoiler.",
+    "showSpoiler": "Mostra lo spoiler",
+    "reply": "Rispondi",
+    "delete": "Elimina",
+    "deleted": "Commento eliminato.",
+    "removed": "[Rimosso dal team di moderazione]",
+    "hiddenNote": "Nascosto dai moderatori. Lo vedi solo tu.",
+    "reportLabel": "il commento di {{name}}",
+    "replies": "Risposte a {{name}}",
+    "onParagraph": "Sul paragrafo {{number}}",
+    "onEarlierVersion": "Su una versione precedente",
+    "deletedUndo": "Commento eliminato."
+  },
+  "reactions": {
+    "add": "Aggiungi una reazione",
+    "pick": "Scegli una reazione",
+    "chip": "{{name}}, {{count}}",
+    "chipMine": "{{name}}, {{count}}, compresa la tua",
+    "names": {
+      "heart": "Cuore",
+      "fire": "Fuoco",
+      "laugh": "Risata",
+      "wow": "Wow",
+      "sad": "Tristezza",
+      "star": "Stella"
+    },
+    "failures": {
+      "read_only": "Questo account non può ancora reagire.",
+      "other": "Impossibile salvare la reazione. Riprova."
+    }
+  },
+  "downvote": {
+    "label": "Voto contrario",
+    "onlyModerators": "lo vedono solo i moderatori",
+    "sent": "Voto contrario inviato. È privato: lo vedono solo i moderatori, chi ha scritto il commento no.",
+    "failures": {
+      "read_only": "Questo account non può ancora dare voti contrari.",
+      "other": "Impossibile salvare il voto contrario. Riprova."
+    }
+  },
+  "paragraph": {
+    "label": "Commenti al paragrafo {{number}}",
+    "earlierLabel": "Commenti a una versione precedente",
+    "loading": "Caricamento dei commenti…",
+    "emptyTitle": "Nessun commento a questo paragrafo per ora",
+    "earlierTitle_one": "{{count}} commento a una versione precedente",
+    "earlierTitle_few": "{{count}} commenti a una versione precedente",
+    "earlierTitle_many": "{{count}} di commenti a una versione precedente",
+    "earlierTitle_other": "{{count}} commenti a una versione precedente",
+    "earlierNote": "Da allora questi paragrafi sono stati cambiati.",
+    "close": "Chiudi",
+    "notesTitle_one": "{{count}} nota",
+    "notesTitle_few": "{{count}} note",
+    "notesTitle_many": "{{count}} di note",
+    "notesTitle_other": "{{count}} note",
+    "notesTitleLoading": "Note",
+    "stanzaNumber": "Strofa {{number}}",
+    "paragraphNumber": "Paragrafo {{number}}",
+    "writerAnswered": "Qui ha risposto chi scrive.",
+    "quotedWords": "“{{words}}”"
+  },
+  "nudge": {
+    "question": "Qui ci sosteniamo. Inviarlo lo stesso?",
+    "explain": "Alcune di queste parole possono ferire. Cambiale, o invialo così com’è.",
+    "edit": "Modifica",
+    "sendAnyway": "Invia lo stesso"
+  },
+  "part": {
+    "groupLabel": "Commenti a: {{words}}",
+    "showWords": "Mostra queste parole nel testo: {{words}}",
+    "pickLines": "Scegli i versi",
+    "pickSentences": "Scegli le frasi",
+    "chooseLines": "Scegli i versi",
+    "chooseSentences": "Scegli le frasi",
+    "wholeStanza": "Tutta la strofa",
+    "wholeParagraph": "Tutto il paragrafo",
+    "commentingOn": "Commento a “{{words}}”",
+    "pickHint": "Con Tab vai al numero di una strofa, premi Invio, poi Scegli i versi. Con la barra spaziatrice selezioni un verso.",
+    "pickHintProse": "Con Tab vai al numero di un paragrafo, premi Invio, poi Scegli le frasi. Con la barra spaziatrice selezioni una frase.",
+    "composerLabel": "Commenta questa parte",
+    "linesLabel": "Commenta questi versi",
+    "sentencesLabel": "Commenta queste frasi",
+    "addNoteOn": "Aggiungi una nota a “{{words}}”",
+    "addNoteOnWords": "Aggiungi una nota a queste parole · fino a {{limit}} caratteri"
+  },
+  "note": {
+    "like": "Mi piace",
+    "likes_one": "{{count}} mi piace",
+    "likes_few": "{{count}} mi piace",
+    "likes_many": "{{count}} di mi piace",
+    "likes_other": "{{count}} mi piace",
+    "likeLabel": "Mi piace alla nota di {{name}}"
+  }
+}

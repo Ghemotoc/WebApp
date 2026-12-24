@@ -1,0 +1,15 @@
+{
+  "historicalGate": {
+    "title": "Ein historisches Dokument",
+    "work": "<work>{{title}}</work> von {{author}} ({{year}}) ist ein historisches Dokument.",
+    "workNoYear": "<work>{{title}}</work> von {{author}} ist ein historisches Dokument.",
+    "why": "Viele werden die Ansichten darin verletzend oder gefährlich finden. Wir veröffentlichen das Werk unbearbeitet, Wort für Wort, damit man die Geschichte studieren und verstehen kann, wie sich diese Ideen verbreiten. Wir teilen, unterstützen und befürworten diese Ansichten nicht.",
+    "acceptance": "Du entscheidest selbst, ob du es liest. Wenn du es öffnest, akzeptierst du, dass du es auf eigene Verantwortung liest und dass wir, soweit das Gesetz es erlaubt, nicht dafür verantwortlich sind, was du oder andere deshalb tun (<terms>Nutzungsbedingungen, Abschnitt 16</terms>).",
+    "confirm": "Ich verstehe und akzeptiere das, Dokument öffnen",
+    "saveFailed": "Die Zustimmung konnte nicht gespeichert werden. Versuche es gleich noch einmal.",
+    "noteTitle": "Hinweis zum Kontext",
+    "noteBody": "Das ist ein historisches Dokument, unbearbeitet veröffentlicht, damit man es studieren und verstehen kann. Es enthält Ansichten, die Gewalt oder Hass fördern. Wir teilen, unterstützen und befürworten sie nicht. Du liest es auf eigene Verantwortung.",
+    "whyWePublish": "Warum wir es veröffentlichen",
+    "side": "Historisches Dokument. Wir befürworten die Ansichten darin nicht. Du liest es auf eigene Verantwortung."
+  }
+}

@@ -21,7 +21,7 @@ export type ArrivalStep =
  * @param interfaceLanguage - the interface language now
  * @param openLanguages - the languages the language menu offers
  * @returns adopt: an address naming an open app page language gives it to the interface; move:
- *   at a plain address, an interface in another app page language moves the address to it;
+ *   at a plain address, an interface in another open language moves the address to it;
  *   otherwise stay
  */
 export function arrivalStep(
@@ -36,8 +36,9 @@ export function arrivalStep(
     const canAdopt = isAppPageLanguage(addressLanguage) && openLanguages.includes(addressLanguage);
     return canAdopt ? { kind: 'adopt', language: addressLanguage } : { kind: 'stay' };
   }
-  // Step 3: a plain address moves to the interface's language when app pages exist in it.
-  return isAppPageLanguage(interfaceLanguage)
+  // Step 3: a plain address moves to the interface's language when that is open too. The server
+  // leads a closed language's address back to the plain one (S1-E18-02), so it must not move there.
+  return isAppPageLanguage(interfaceLanguage) && openLanguages.includes(interfaceLanguage)
     ? { kind: 'move', language: interfaceLanguage }
     : { kind: 'stay' };
 }

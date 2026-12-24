@@ -1,0 +1,44 @@
+{
+  "readIn": "Lesen auf: {{language}}",
+  "readInList": "Lesen auf",
+  "staysOnChapter": "Weiter in Kapitel {{number}}. Für diese Geschichte gemerkt.",
+  "staysOnChapterNamed": "Weiter an derselben Stelle: {{kindInSentence}}. Für diese Geschichte gemerkt.",
+  "chapterStays": "Dasselbe Kapitel. Für diese Geschichte gemerkt.",
+  "original": "Original",
+  "translatedBy": "Übersetzung: {{name}}",
+  "shownForPage": "Auf {{language}}, passend zu dieser Seite. Auch auf {{others}}. Für diese Geschichte gemerkt.",
+  "shown": "Auf {{language}}. Auch auf {{others}}. Für diese Geschichte gemerkt.",
+  "theOriginal": "{{language}}, das Original",
+  "alsoInOriginal": "{{language}} (Original)",
+  "chaptersIn": "{{count}} von {{total}} auf {{language}}",
+  "onlyForNow": "Vorerst nur auf {{language}}",
+  "about": {
+    "heading": "Über diese Ausgabe",
+    "originalLanguage": "Originalsprache",
+    "thisEdition": "Diese Ausgabe",
+    "translator": "Übersetzung",
+    "rights": "Rechte",
+    "rightsValues": {
+      "public_domain": "Gemeinfrei",
+      "signed_licence": "Lizenzierte Übersetzung",
+      "made_for_platform": "Für {{productName}} übersetzt"
+    },
+    "alsoIn": "Auch auf"
+  },
+  "countedOnceTitle": "Eine Geschichte, einmal gezählt",
+  "countedOnceBody": "Likes, gespeicherte Geschichten und Aufrufe aus jeder Sprache zählen für eine Geschichte. In Bücherregalen und in der Suche steht sie nur einmal.",
+  "missing": {
+    "documentTitle": "{{title}} · {{story}}",
+    "chapter": "Kapitel {{number}}",
+    "title": "Dieses Kapitel gibt es noch nicht auf {{language}}",
+    "translatedFirst": "{{translator}} hat Kapitel 1 übersetzt.",
+    "translatedThrough": "{{translator}} hat die Kapitel 1 bis {{through}} übersetzt.",
+    "body": "Lies Kapitel {{number}} im Original auf {{original}} und komm dann zu {{language}} zurück.",
+    "bodyNamed": "Lies diesen Teil im Original auf {{original}} ({{kindInSentence}}) und komm dann zu {{language}} zurück.",
+    "readOriginal": "Kapitel {{number}} auf {{original}} lesen",
+    "readOriginalNamed": "Auf {{original}} lesen: {{kindInSentence}}",
+    "back": "Zurück zu Kapitel {{number}}",
+    "follow": "Folge der Geschichte, um zu erfahren, wann Kapitel {{number}} auf {{language}} erscheint.",
+    "followNamed": "Folge der Geschichte, um zu erfahren, wann dieser Teil auf {{language}} erscheint: {{kindInSentence}}."
+  }
+}

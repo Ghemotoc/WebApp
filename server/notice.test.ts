@@ -218,8 +218,8 @@ describe('the pieces', () => {
     ).toBe(false);
   });
 
-  it("writes the acknowledgement in the notifier's language", () => {
-    const emails = acknowledgementEmails(
+  it("writes the acknowledgement in the notifier's language", async () => {
+    const emails = await acknowledgementEmails(
       {
         kind: 'notice',
         reason: 'spam',
@@ -234,6 +234,8 @@ describe('the pieces', () => {
       { supportEmail: 'help@example.test', productName: 'Example' },
     );
     expect(emails[0]?.subject).toContain('Am primit raportarea ta');
+    expect(emails[0]?.text).toMatch(/Echipa Example$/);
+    expect(emails[0]?.text).not.toContain('{{');
   });
 });
 

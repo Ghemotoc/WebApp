@@ -39,7 +39,7 @@ describe('InitialsColourSection', () => {
   it('offers the seven colours as one radio group, starting on the saved one', () => {
     savedColour = 'sage';
     renderWithProviders(<InitialsColourSection handle="adult_writer" name="Lia Scrie" />, 'en');
-    expect(screen.getByRole('group', { name: 'Colour for the circle' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Color for the circle' })).toBeInTheDocument();
     expect(screen.getAllByRole('radio')).toHaveLength(7);
     expect(screen.getByRole('radio', { name: 'Sage' })).toBeChecked();
   });
@@ -48,13 +48,13 @@ describe('InitialsColourSection', () => {
     renderWithProviders(<InitialsColourSection handle="adult_writer" name="Lia Scrie" />, 'en');
     fireEvent.click(screen.getByRole('radio', { name: 'Sky' }));
     expect(screen.getByRole('radio', { name: 'Sky' })).toBeChecked();
-    fireEvent.click(screen.getByRole('button', { name: 'Save colour' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save color' }));
     expect(save).toHaveBeenCalledWith('sky');
   });
 
-  it('names the section "Initials colour" and never offers a retired colour', () => {
+  it('names the section "Initials color" and never offers a retired colour', () => {
     renderWithProviders(<InitialsColourSection handle="adult_writer" name="Lia Scrie" />, 'en');
-    expect(screen.getByRole('heading', { name: 'Initials colour' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Initials color' })).toBeInTheDocument();
     expect(screen.queryByRole('radio', { name: 'Cobalt' })).not.toBeInTheDocument();
   });
 

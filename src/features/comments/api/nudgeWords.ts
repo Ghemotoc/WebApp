@@ -11,10 +11,10 @@
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /**
- * Reads every phrase on both lists.
+ * Reads every phrase of every language's list (ten languages since S1-E18-04).
  *
  * @param client - the shared Supabase client
- * @returns the phrases, Romanian and English together
+ * @returns the phrases of all languages together
  * Errors: throws with Supabase's message when the lists can't be read; the composer then simply
  *   sends without a nudge.
  */

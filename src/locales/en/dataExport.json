@@ -71,7 +71,7 @@
       "loadFailed": "Couldn’t load the chapters. Reload the page."
     },
     "problems": {
-      "nothingChosen": "Tick at least one thing to include.",
+      "nothingChosen": "Select at least one thing to include.",
       "noChapters": "Choose a chapter, or All chapters."
     },
     "holds": {
@@ -181,7 +181,7 @@
       }
     },
     "sampleHeading": "A sample EPUB for beta readers",
-    "sampleIntro": "An e-book of only the ticked chapters, marked as a sample. Published chapters only.",
+    "sampleIntro": "An e-book of only the selected chapters, marked as a sample. Published chapters only.",
     "sampleOpen": "Make a sample EPUB",
     "sampleDialogHeading": "A sample EPUB of {{title}}",
     "aboutLabel": "Add an About the writer page",
@@ -202,7 +202,8 @@
   "guide": {
     "fileName": "READ ME FIRST.txt",
     "title": "Data, explained",
-    "intro": "Everything {{productName}} keeps about you, copied on {{date}}. Below: what each file and folder holds.",
+    "intro": "The data {{productName}} keeps about you, copied on {{date}}. Below: what each file and folder holds.",
+    "leftOut": "Not in this file: details about other people, internal notes and some security and safety data. To ask about it, write to {{contactEmail}}. The Privacy notice, section 6, says how to complain to an authority.",
     "filesHeading": "The files and folders",
     "files": {
       "data": "data.json: the whole account, in a format other apps read. Opens in any text editor.",
@@ -231,7 +232,7 @@
       "class_teacher_points": "Points and private notes given as a teacher.",
       "class_competitions": "Class competitions started as a teacher: name and dates.",
       "class_competition_criteria": "Grading criteria written for them.",
-      "class_competition_entrants": "Class competitions joined as a pupil.",
+      "class_competition_entrants": "Class competitions joined as a student.",
       "class_competition_scores": "Scores given as a teacher.",
       "class_competition_results": "Results confirmed as a teacher.",
       "class_criteria_templates": "Grading criteria saved as templates.",

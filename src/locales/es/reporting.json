@@ -1,0 +1,145 @@
+{
+  "dialog": {
+    "title": {
+      "profile": "Denunciar este perfil",
+      "story": "Denunciar esta historia",
+      "chapter": "Denunciar este capítulo",
+      "comment": "Denunciar este comentario",
+      "picture": "Denunciar esta imagen",
+      "embed": "Denunciar esta música o este video",
+      "atlas_item": "Denunciar esto del mundo de la historia",
+      "message": "Denunciar este mensaje",
+      "forum_thread": "Denunciar este hilo",
+      "forum_post": "Denunciar este mensaje",
+      "space": "Denunciar este espacio",
+      "space_join_note": "Denunciar esta nota",
+      "reading_list": "Denunciar esta lista",
+      "class_point_note": "Denunciar este mensaje",
+      "class_teacher_note": "Denunciar este mensaje",
+      "class_competition": "Denunciar este concurso",
+      "story_series": "Denunciar esta serie"
+    },
+    "anonymous": "{{item}}. La otra persona no sabrá quién hizo la denuncia.",
+    "whatIsWrong": "¿Por qué?",
+    "pickOne": "Elige el motivo que mejor encaje.",
+    "reasonMissing": "Primero elige un motivo.",
+    "details": "¿Algo más? (opcional)",
+    "detailsHint": "Cualquier cosa que nos ayude a comprobarlo. Hasta {{max}} caracteres.",
+    "detailsTooLong": "Usa menos de 2000 caracteres.",
+    "aPersonReads": "Una persona la lee y te cuenta qué se decidió.",
+    "messageContext": "Enviamos este mensaje y hasta 20 anteriores, para que quien lo revise vea qué pasó.",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "send": "Enviar la denuncia",
+    "sending": "Enviando…",
+    "signedOut": "Para denunciar esto,",
+    "logIn": "inicia sesión",
+    "orPublicForm": "o usa",
+    "publicForm": "el formulario público de denuncia.",
+    "what": {
+      "legend": "¿De qué se trata?",
+      "whole": {
+        "story": "Toda la historia",
+        "profile": "Todo el perfil",
+        "space": "Todo el espacio",
+        "forum_post": "Todo el mensaje"
+      },
+      "pictures": {
+        "cover": "La portada",
+        "avatar": "La foto de perfil",
+        "space_banner": "La imagen de cabecera",
+        "space_logo": "El logotipo",
+        "signature_picture": "La imagen de la firma"
+      }
+    }
+  },
+  "sent": {
+    "heading": "Denuncia enviada",
+    "body": "Una persona la lee y te cuenta qué se decidió.",
+    "reference": "Referencia: {{reference}}, recibida {{receivedAt}}.",
+    "back": "Volver"
+  },
+  "failures": {
+    "signed_out": "Inicia sesión para denunciar esto.",
+    "refused": "No se pudo aceptar esta denuncia. No se puede denunciar lo propio, o el contenido ya no existe.",
+    "too_many": "Llegaste al límite de denuncias por hora. Inténtalo más tarde.",
+    "unreachable": "No se pudo conectar con nuestro servidor. Inténtalo de nuevo.",
+    "paused": "Las denuncias están en pausa para esta cuenta. Leer y escribir siguen funcionando."
+  },
+  "reasons": {
+    "illegal_content": {
+      "label": "Contenido ilegal",
+      "hint": "Incumple la ley de otra manera."
+    },
+    "harassment": {
+      "label": "Acoso",
+      "hint": "Intimidación, amenazas o ataques dirigidos a una persona."
+    },
+    "insults": {
+      "label": "Insultos",
+      "hint": "Insultar a alguien o llamarlo con palabras ofensivas."
+    },
+    "self_harm": {
+      "label": "Autolesiones",
+      "hint": "Anima a autolesionarse o al suicidio, o lo muestra."
+    },
+    "child_sexual_content": {
+      "label": "Contenido sexual con un menor",
+      "hint": "Cualquier contenido sexual con alguien menor de 18 años. Es lo primero que atendemos."
+    },
+    "threat_to_minor": {
+      "label": "Amenaza para un menor",
+      "hint": "Captación con fines sexuales (grooming), amenazas o presión hacia alguien menor de 18 años. Es lo primero que atendemos."
+    },
+    "terrorism": {
+      "label": "Terrorismo",
+      "hint": "Apoya o promueve el terrorismo."
+    },
+    "hate": {
+      "label": "Odio",
+      "hint": "Ataca a personas por ser quienes son."
+    },
+    "spam": {
+      "label": "Spam",
+      "hint": "Anuncios, estafas o el mismo mensaje una y otra vez."
+    },
+    "copyright": {
+      "label": "Derechos de autor",
+      "hint": "Usa sin permiso la obra de alguien, quizá la tuya."
+    },
+    "copied_published_work": {
+      "label": "Copiado de una obra publicada",
+      "hint": "Texto tomado de un libro o un artículo publicado."
+    },
+    "undisclosed_ai": {
+      "label": "Falta el aviso de IA",
+      "hint": "Escrito con IA, pero sin la marca de asistido por IA."
+    },
+    "other": {
+      "label": "Otro motivo",
+      "hint": "Otra cosa. Cuéntanoslo abajo."
+    }
+  },
+  "copied": {
+    "legend": "¿De dónde se copió? (opcional)",
+    "titleHelps": "Hasta el título de la obra publicada ayuda.",
+    "selected": "El fragmento que seleccionaste",
+    "removeSelected": "No incluir el fragmento seleccionado",
+    "title": "Título de la obra publicada (opcional)",
+    "author": "Autoría (opcional)",
+    "reference": "ISBN o enlace (opcional)",
+    "passage": "El fragmento que coincide en la obra publicada (opcional)",
+    "passageHint": "Pega las líneas copiadas para que una persona del equipo de moderación pueda comparar."
+  },
+  "questions": {
+    "heading": "Preguntas sobre denuncias",
+    "intro": "El equipo de moderación necesita saber algo más para revisar la denuncia. Solo el equipo ve la respuesta.",
+    "about": "Sobre la denuncia {{reference}} ({{reason}})",
+    "answer": "Respuesta",
+    "send": "Enviar la respuesta",
+    "thanks": "Gracias. El equipo de moderación tiene la respuesta.",
+    "loadFailed": "No se pudieron cargar las preguntas. Inténtalo más tarde.",
+    "answerFailed": "No se pudo enviar tu respuesta. Inténtalo de nuevo.",
+    "missing": "Primero escribe una respuesta."
+  }
+}

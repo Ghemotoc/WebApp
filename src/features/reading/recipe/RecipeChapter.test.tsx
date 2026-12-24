@@ -96,7 +96,7 @@ describe('RecipeChapter', () => {
     fireEvent.click(beef);
     expect(beef).toHaveAttribute('aria-pressed', 'true');
     expect(window.localStorage.getItem('recipe-ticks:chapter-1')).not.toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Clear ticks' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear check marks' }));
     expect(beef).toHaveAttribute('aria-pressed', 'false');
     expect(window.localStorage.getItem('recipe-ticks:chapter-1')).toBeNull();
   });

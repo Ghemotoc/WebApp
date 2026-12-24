@@ -2307,6 +2307,7 @@ object StoryListMoodsRpc {
     data class Row(
         @SerialName("name_en") val nameEn: String? = null,
         @SerialName("name_ro") val nameRo: String? = null,
+        @SerialName("names") val names: JsonElement? = null,
         @SerialName("slug") val slug: String? = null,
         @SerialName("story_count") val storyCount: Double? = null,
     )

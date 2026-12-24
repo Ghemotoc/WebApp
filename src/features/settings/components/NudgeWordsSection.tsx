@@ -16,6 +16,8 @@ import { TextInput } from '@/components/ui/TextInput';
 
 import { useNudgeWords, type NudgeWordsState } from '../hooks/useNudgeWords';
 
+import { wordListLanguageOptions } from '../lib/wordListLanguages';
+
 import { SettingsFailureNotice } from './SettingsFailureNotice';
 import { SettingsSection } from './SettingsSection';
 import { errorShownByHook } from '@/lib/errorShownByHook';
@@ -116,11 +118,7 @@ export function NudgeWordsSection() {
           isLabelVisible
           value={language}
           onChange={setLanguage}
-          options={['ro', 'en'].map((code) => ({
-            value: code,
-            label: t(`words.languages.${code}`),
-            lang: code,
-          }))}
+          options={wordListLanguageOptions}
         />
         <div className="min-w-0 flex-1 basis-[220px]">
           <TextInput

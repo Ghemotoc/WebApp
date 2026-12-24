@@ -20,7 +20,6 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Principal</string>
     <string name="common__shell__footer__about">Scrie și citește povești, poezii, piese și non-ficțiune. Gratuit, fără reclame care urmăresc.</string>
-    <string name="common__shell__footer__read">Citește</string>
     <string name="common__shell__footer__trending">În tendințe săptămâna aceasta</string>
     <string name="common__shell__footer__writeAndTalk">Scrie și discută</string>
     <string name="common__shell__footer__startWriting">Începe să scrii</string>
@@ -33,14 +32,6 @@
     <string name="common__shell__footer__aboutApps">Despre aplicații</string>
     <string name="common__shell__footer__forPartners">Pentru parteneri</string>
     <string name="common__shell__footer__aboutUs">Despre noi</string>
-    <string name="common__shell__footer__discover">Descoperă</string>
-    <string name="common__shell__footer__classics">Clasici</string>
-    <string name="common__shell__footer__poetry">Poezie</string>
-    <string name="common__shell__footer__guides">Ghiduri</string>
-    <string name="common__shell__footer__write">Scrie</string>
-    <string name="common__shell__footer__startStory">Începe o poveste</string>
-    <string name="common__shell__footer__storyAtlas">Atlasul poveștii</string>
-    <string name="common__shell__footer__writingGuides">Ghiduri de scris</string>
     <string name="common__shell__footer__contact">Contact</string>
     <string name="common__shell__footer__reportProblem">Raportează o problemă</string>
     <string name="common__shell__footer__terms">Termeni</string>
@@ -51,6 +42,8 @@
     <string name="common__shell__footer__storeBadge__googlePlay">Descarcă de pe Google Play</string>
     <!-- %1 = productName, %2 = network -->
     <string name="common__shell__footer__socialLink">%1$s pe %2$s (se deschide într-o filă nouă)</string>
+    <string name="common__shell__footer__plans">Planuri</string>
+    <string name="common__shell__footer__apps">Aplicații</string>
     <string name="common__shell__search">Caută</string>
     <string name="common__shell__searchLabel">Caută povești, scriitori și în Împreună</string>
     <string name="common__shell__back">Înapoi</string>
@@ -108,7 +101,10 @@
     <string name="common__nav__menu__aboutReading">Despre citit</string>
     <string name="common__nav__menu__aboutWriting">Despre scris</string>
     <string name="common__nav__menu__aboutTogether">Despre comunitate</string>
+    <string name="common__nav__menu__bookClubs">Cluburi de carte și grupuri de scris</string>
     <string name="common__nav__menu__forTeachers">Pentru profesori</string>
+    <string name="common__nav__menu__plays">Piese de teatru</string>
+    <string name="common__nav__menu__cookbooks">Cărți de bucate și ghiduri</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Mesaje, %1$s conversație cu mesaje noi</item>
@@ -222,7 +218,7 @@
     <string name="common__pictures__waitingForCheck">Așteaptă verificarea</string>
     <string name="common__pictures__waitingForPerson">Așteaptă un om din echipă</string>
     <string name="common__pictures__uploading">Încărcăm imaginea…</string>
-    <string name="common__pictures__passed">Imaginea a trecut verificarea.</string>
+    <string name="common__pictures__passed">Imagine încărcată.</string>
     <string name="common__pictures__held">Un moderator verifică imaginea înainte s-o vadă alții. Te anunțăm.</string>
     <string name="common__pictures__pending">Încărcată. O vezi doar tu până la verificare.</string>
     <string name="common__pictures__failed__wrong_type">Folosește o imagine JPEG, PNG sau WebP.</string>
@@ -233,7 +229,7 @@
     <string name="common__pictures__failed__unreachable">Nu am putut încărca imaginea. Încearcă din nou.</string>
     <string name="common__pictures__failed__animated">Imaginea din semnătură nu se poate mișca. Alege una statică.</string>
     <string name="common__pictures__coverLabel">Încarcă o imagine</string>
-    <string name="common__pictures__coverHint">JPEG, PNG sau WebP de cel mult 5 MB; înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.</string>
+    <string name="common__pictures__coverHint">JPEG, PNG sau WebP de cel mult 25 MB; înaltă (5 pe 8) e ideal.</string>
     <string name="common__pictures__coverPreview">Coperta încărcată</string>
     <string name="common__pictures__chapter__figureLabel">Imagine din acest capitol</string>
     <string name="common__pictures__chapter__beingChecked">Imagine în verificare</string>

@@ -83,7 +83,7 @@ test.describe('A writer’s series (PREMIUM-2a)', () => {
     const dialog = page.getByRole('dialog', { name: 'Make a series' });
     await expect(
       dialog.getByText(
-        'Two plans already name this series “Salt Mine”. Both books are ticked below.',
+        'Two plans already name this series “Salt Mine”. Both books are selected below.',
       ),
     ).toBeVisible();
     await expect(dialog.getByRole('checkbox', { name: 'Corul din mină' })).toBeChecked();

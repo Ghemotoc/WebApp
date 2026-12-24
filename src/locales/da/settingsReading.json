@@ -1,0 +1,43 @@
+{
+  "chapters": {
+    "heading": "Sådan ser kapitlerne ud",
+    "intro": "De samme valg som under Aa, når du læser, og de er ens på alle enheder.",
+    "preview": "Eksempel",
+    "previewText": "Hver torsdag kører 14 teenagere med elevatoren 200 meter ned i en gammel saltmine for at øve. Deres korleder tæller dem på vej ned."
+  },
+  "layout": {
+    "heading": "Læsesidens opsætning",
+    "sidePanel": "Sidepanel, når et kapitel åbnes",
+    "shown": "Vist",
+    "hidden": "Skjult",
+    "hint": "Når det er skjult, får kapitlet den fulde bredde. Læsesiden husker det seneste valg."
+  },
+  "days": {
+    "heading": "Læsedage",
+    "intro": "Kun du ser dette. Minutterne for hver dag gemmes i to uger. Diagrammet ligger i Bibliotek.",
+    "targetHint": "1 til 600, eller tomt, hvis du ikke vil have et mål.",
+    "remindHint": "Én notifikation den dag på det valgte tidspunkt, aldrig om en dag, du sprang over. Ikke mellem kl. 22.00 og 07.00, hvor alle under 18 har ro."
+  },
+  "writing": {
+    "heading": "Skrivedage",
+    "intro": "Kun du ser dette. En dag tæller, når nye ord bliver gemt. Hjem og Skribenthubben viser ugen.",
+    "target": "Skrivedage om ugen",
+    "noTarget": "Intet mål",
+    "daysOption_one": "{{count}} dag",
+    "daysOption_few": "{{count}} dage",
+    "daysOption_other": "{{count}} dage",
+    "goal": "Mål for skrivemåneden",
+    "goalOption": "{{words}} ord",
+    "streak": "Tæl dage i træk",
+    "streakHint": "To hviledage om ugen. En uge, du springer over, afslutter rækken. Den seneste række bliver stående.",
+    "noStreakUnder18": "Under 18: kun dage og mål, ingen dage i træk.",
+    "saved": "Gemt.",
+    "saveFailed": "Ændringen blev ikke gemt. Prøv igen.",
+    "loadFailed": "Kunne ikke hente skrivedagene. Prøv igen."
+  },
+  "offline": {
+    "heading": "Læsning uden internet",
+    "label": "Kommer med appene",
+    "body": "Downloads, plads og valget »Kun wi-fi« kommer her sammen med appene til computer og telefon."
+  }
+}

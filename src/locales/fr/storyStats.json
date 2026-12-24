@@ -1,0 +1,139 @@
+{
+  "title": "Statistiques des histoires",
+  "intro": "Seulement des totaux. Les noms des lecteurs ne s’affichent jamais. Un nombre sous 5 s’affiche comme « moins de 5 ».",
+  "breadcrumbLabel": "Où tu te trouves",
+  "writing": "Écriture",
+  "everyStory": "Toutes les histoires",
+  "download": "Télécharger le CSV",
+  "fileName": "{{title}} statistiques du {{first}} au {{last}}.csv",
+  "loadFailed": "Impossible de charger les statistiques. Réessaie.",
+  "notFound": "Cette histoire ne figure pas parmi celles que tu écris.",
+  "fewerThanFive": "moins de 5",
+  "filters": {
+    "story": "Histoire",
+    "period": "Période",
+    "periods": {
+      "7d": "7 derniers jours",
+      "30d": "30 derniers jours",
+      "90d": "90 derniers jours",
+      "12m": "12 derniers mois",
+      "sinceStart": "Depuis le chapitre 1",
+      "twoDates": "Deux dates"
+    },
+    "from": "Du",
+    "to": "Au",
+    "compare": "Comparer avec la période précédente",
+    "range": "Du {{first}} au {{last}}",
+    "rangeCompared": "Du {{first}} au {{last}}, comparé à la période du {{beforeFirst}} au {{beforeLast}}",
+    "datesMissing": "Choisis les deux dates. La première ne peut pas être après la seconde."
+  },
+  "totals": {
+    "heading": "Totaux",
+    "reads": "Lectures",
+    "finished": "Personnes arrivées à la fin",
+    "finishedPercent": "Lu jusqu’à la fin",
+    "likes": "J’aime",
+    "comments": "Commentaires",
+    "followers": "Nouveaux abonnés",
+    "followersFree": "Abonnés",
+    "shares": "Partages",
+    "up": "en hausse de {{percent}} % par rapport à la période précédente",
+    "down": "en baisse de {{percent}} % par rapport à la période précédente",
+    "same": "comme la période précédente"
+  },
+  "chapters": {
+    "heading": "Chapitres",
+    "note": "Les mêmes chiffres que sur le tableau de bord d’écriture, gratuits pour tout le monde.",
+    "chapter": "Chapitre",
+    "chapterNumber": "Chapitre {{position}}",
+    "reads": "Lectures",
+    "likes": "J’aime",
+    "comments": "Commentaires",
+    "showEarlier": "Afficher les chapitres 1 à {{last}}",
+    "showFewer": "Afficher les 5 derniers chapitres",
+    "empty": "Aucun chapitre n’est encore paru."
+  },
+  "view": {
+    "label": "Afficher {{section}} sous forme de",
+    "chart": "Graphique",
+    "table": "Tableau"
+  },
+  "readThrough": {
+    "heading": "Poursuite de la lecture",
+    "note": "Part des lecteurs du chapitre 1 arrivés à chaque chapitre.",
+    "oneStory": "Choisis une histoire pour voir la poursuite de sa lecture.",
+    "starters": "Ont commencé le chapitre 1 pendant la période : {{value}}",
+    "reached": "Lecteurs arrivés jusque-là",
+    "percent": "Part",
+    "endLabel": "{{percent}} sont arrivés au chapitre {{position}}",
+    "chartName": "Poursuite de la lecture par chapitre : {{summary}}"
+  },
+  "countries": {
+    "heading": "Pays",
+    "note": "Lectures par pays.",
+    "item": "Pays",
+    "other": "Autres pays"
+  },
+  "editions": {
+    "heading": "Éditions par langue",
+    "note": "Lectures par édition de l’histoire.",
+    "item": "Édition"
+  },
+  "hours": {
+    "heading": "Le meilleur moment pour publier",
+    "note": "Lectures par jour de la semaine et par heure, heure de Roumanie.",
+    "best": "C’est ce moment qui attire le plus de lectures : {{day}}, {{hour}}.",
+    "fewer": "Moins de 5",
+    "most": "Le plus de lectures",
+    "day": "Jour",
+    "hour": "Heure",
+    "reads": "Lectures",
+    "empty": "Aucune lecture sur cette période pour l’instant."
+  },
+  "rates": {
+    "heading": "J’aime et commentaires pour 100 lectures",
+    "note": "Par chapitre, pour comparer équitablement les chapitres courts et longs.",
+    "likes": "J’aime pour 100 lectures",
+    "comments": "Commentaires pour 100 lectures"
+  },
+  "sources": {
+    "heading": "D’où viennent les lectures",
+    "note": "Compté au début d’une lecture. Aucune adresse web n’est gardée.",
+    "item": "Point de départ",
+    "names": {
+      "discover": "Lire et Accueil",
+      "search": "Recherche",
+      "tags": "Tags",
+      "shared_link": "Liens partagés",
+      "profile": "Profil de l’auteur ou de l’autrice",
+      "other": "Autre"
+    }
+  },
+  "saves": {
+    "heading": "Ajouts et partages",
+    "bookshelves": "Ajouts aux étagères",
+    "savedForLater": "Enregistrée pour plus tard",
+    "library": "Ajouts à la bibliothèque",
+    "shares": "Partages",
+    "quoteCards": "Cartes de citation"
+  },
+  "supporters": {
+    "heading": "Soutiens et revenus",
+    "title": "Commence avec la rémunération des auteurs",
+    "body": "Les soutiens, les lectures Premium et la part des publicités s’afficheront ici quand la rémunération des auteurs commencera."
+  },
+  "listEmpty": "Aucune lecture sur cette période pour l’instant.",
+  "reads": "Lectures",
+  "csv": {
+    "section": "Section",
+    "item": "Élément",
+    "value": "Valeur",
+    "totals": "Totaux",
+    "chapters": "Chapitres",
+    "countries": "Pays",
+    "editions": "Éditions par langue",
+    "sources": "D’où viennent les lectures",
+    "saves": "Ajouts et partages"
+  },
+  "signedOut": "Connecte-toi pour voir les statistiques des histoires que tu écris."
+}

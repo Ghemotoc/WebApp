@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "readMore": "Läs mer.",
+    "writeMore": "Skriv mer.",
+    "talk": "Prata om det."
+  },
+  "paused": {
+    "heading": "Inloggningen är pausad",
+    "body_one": "För många fel i rad. Försök igen om {{count}} minut, eller återställ lösenordet nu.",
+    "body_few": "För många fel i rad. Försök igen om {{count}} minuter, eller återställ lösenordet nu.",
+    "body_other": "För många fel i rad. Försök igen om {{count}} minuter, eller återställ lösenordet nu."
+  },
+  "websiteOnly": "Kontot fungerar bara på webbplatsen.",
+  "finish": {
+    "heading": "Nästan klart",
+    "cancel": "Avbryt"
+  },
+  "logInAfter": "Har du öppnat länken? Logga in här.",
+  "months": {
+    "january": "januari",
+    "february": "februari",
+    "march": "mars",
+    "april": "april",
+    "may": "maj",
+    "june": "juni",
+    "july": "juli",
+    "august": "augusti",
+    "september": "september",
+    "october": "oktober",
+    "november": "november",
+    "december": "december"
+  },
+  "company": {
+    "or": "eller",
+    "hasAccount": "Det finns redan ett konto med den här e-postadressen. Logga in med kontots lösenord eller med en kod via mejl."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "loading": "Laddar {{page}}",
+  "headingPage": "Det gick inte att ladda sidan",
+  "headingPart": "Det gick inte att ladda den här delen",
+  "pictureNotLoaded": "Det gick inte att ladda bilden",
+  "problems": {
+    "offline": "Ingen anslutning. Inget du har skrivit försvinner.",
+    "signedOut": "Du är inte längre inloggad. Logga in igen för att se det här.",
+    "notAllowed": "Det här är inte öppet för kontot.",
+    "notFound": "Det har flyttats eller är privat nu.",
+    "refused": "{{productName}} kunde inte ta emot det. Försök igen om en stund.",
+    "tooMany": "För många försök på kort tid. Vänta en minut och försök igen.",
+    "serverError": "{{productName}} svarade inte. Kontrollera anslutningen och försök igen."
+  },
+  "tryAgain": "Försök igen",
+  "reportBug": "Rapportera ett fel",
+  "ageQuestion": "{{writer}} har skrivit det här för äldre läsare. Är du 18 år eller äldre?"
+}

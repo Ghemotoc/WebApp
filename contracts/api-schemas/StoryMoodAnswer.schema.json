@@ -6,7 +6,12 @@
   "properties": {
     "slug": { "type": "string" },
     "name_en": { "type": "string" },
-    "name_ro": { "type": "string" }
+    "name_ro": { "type": "string" },
+    "names": {
+      "type": "object",
+      "propertyNames": { "type": "string" },
+      "additionalProperties": { "type": "string" }
+    }
   },
   "required": ["slug", "name_en", "name_ro"]
 }

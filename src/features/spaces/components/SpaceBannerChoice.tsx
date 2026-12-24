@@ -8,11 +8,14 @@
  * "Sky mist"); the chosen tile gets a ring and a tick, and the line under the swatches names the
  * chosen colour, so the choice never rests on colour alone (WCAG 1.4.1). An uploaded banner
  * picture is chosen on the settings page (SpaceBannerPictureCard).
- * Who uses it: SpaceForm. What it calls: lib/spaceLook.ts for the swatches.
+ * The Book clubs page's space to try (S1-E11-98) shows the same swatches under its own short name,
+ * without the lines about banner pictures, because nothing can be uploaded there.
+ * Who uses it: SpaceForm and TrySpaceSample. What it calls: lib/spaceLook.ts for the swatches.
  */
 import { useId } from 'react';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
+import { cn } from '@/lib/utils';
 
 import { spaceBanners, type SpaceBanner } from '../api/spaces';
 import { bannerSwatch, bannerTextColour } from '../lib/spaceLook';
@@ -64,26 +67,43 @@ function BannerSwatch({
  *
  * @param props.value - the banner picked
  * @param props.onChange - called with the new banner
+ * @param props.legend - the group's name; "Banner (optional)" when left out
+ * @param props.hasPictureHints - false where no banner picture can be added (S1-E11-98)
  * @returns the fieldset
  */
 export function SpaceBannerChoice({
   value,
   onChange,
+  legend,
+  hasPictureHints = true,
 }: {
   value: SpaceBanner;
   onChange: (banner: SpaceBanner) => void;
+  legend?: string;
+  hasPictureHints?: boolean;
 }) {
   const { t } = useSpacesTranslation();
   const groupName = useId();
   const hintId = `${groupName}-hint`;
   return (
-    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={hintId}>
-      <legend className="mb-1 p-0 type-body font-semibold text-ink-heading">
-        {t('form.banner')}
+    <fieldset
+      className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0"
+      aria-describedby={hasPictureHints ? hintId : undefined}
+    >
+      <legend
+        className={cn(
+          'p-0 type-body font-semibold text-ink-heading',
+          // Without the hint line the swatches stand under the name, one step further down.
+          hasPictureHints ? 'mb-1' : 'mb-2',
+        )}
+      >
+        {legend ?? t('form.banner')}
       </legend>
-      <p id={hintId} className="m-0 type-body text-ink-muted">
-        {t('form.bannerHint')}
-      </p>
+      {hasPictureHints && (
+        <p id={hintId} className="m-0 type-body text-ink-muted">
+          {t('form.bannerHint')}
+        </p>
+      )}
       <div className="flex flex-wrap gap-3">
         {spaceBanners.map((banner) => (
           <BannerSwatch
@@ -99,7 +119,7 @@ export function SpaceBannerChoice({
         {t('form.bannerChosen', { name: t(`form.banners.${value}`) })}
       </p>
       {/* Board F07 (23 Nov 2026): where a banner picture's safe middle sits. */}
-      <SpaceBannerGuide />
+      {hasPictureHints && <SpaceBannerGuide />}
     </fieldset>
   );
 }

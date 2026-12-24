@@ -164,7 +164,7 @@ test.describe('Download stories', () => {
     await block.getByLabel('The chapters', { exact: true }).uncheck();
     await block.getByLabel('The plan from Story Atlas', { exact: true }).uncheck();
     await block.getByRole('button', { name: 'Get files' }).click();
-    await expect(block.getByText('Tick at least one thing to include.')).toBeVisible();
+    await expect(block.getByText('Select at least one thing to include.')).toBeVisible();
     await context.close();
   });
 

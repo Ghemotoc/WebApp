@@ -127,9 +127,9 @@ test.describe('poem layout (LAYOUTS-4)', () => {
 
     // Centre, from the panel: saved, and the bar's Centre shows as pressed.
     // The segment's radio lies over its words, so the click goes to the radio.
-    await panel.getByRole('radio', { name: 'Centre', exact: true }).click();
+    await panel.getByRole('radio', { name: 'Center', exact: true }).click();
     await expect.poll(() => storedColumn('poem_alignment')).toBe('centre');
-    await expect(bar.getByRole('button', { name: 'Centre' })).toHaveAttribute(
+    await expect(bar.getByRole('button', { name: 'Center' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );

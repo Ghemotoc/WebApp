@@ -63,7 +63,7 @@
     <!-- %1 = version -->
     <string name="parentConsent__parent__termsLink">Terms (version %1$s)</string>
     <string name="parentConsent__parent__guardian">I’m this child’s parent or legal guardian.</string>
-    <string name="parentConsent__parent__guardianNeeded">First tick that you’re the parent or legal guardian.</string>
+    <string name="parentConsent__parent__guardianNeeded">First confirm that you’re the parent or legal guardian.</string>
     <string name="parentConsent__parent__agree">I agree</string>
     <string name="parentConsent__parent__disagree">I don’t agree</string>
     <!-- %1 = date -->
@@ -87,7 +87,7 @@
     <string name="parentConsent__parent__goneBody">Replaced by a newer email, or the account was deleted. A mistake? Write to us.</string>
     <string name="parentConsent__parent__loading">Loading…</string>
     <string name="parentConsent__parent__spotlightBox">Optional: also suggest my child and their stories to other readers.</string>
-    <string name="parentConsent__parent__spotlightHint">Such as in New and rising writers. Leaving it unticked changes nothing. Say yes later, or take it back any time.</string>
+    <string name="parentConsent__parent__spotlightHint">Such as in New and rising writers. Leaving it unselected changes nothing. Say yes later, or take it back any time.</string>
     <string name="parentConsent__summary__heading">What your parent or guardian agreed to</string>
     <!-- %1 = date -->
     <string name="parentConsent__summary__agreedOn">Your parent or guardian agreed on %1$s.</string>

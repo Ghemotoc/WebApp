@@ -24,7 +24,11 @@ export interface StatementOfReasons {
   groundKey: string;
   automatedDetection: boolean;
   automatedDecision: boolean;
+  /** A machine translated the text for the moderator (DSA art. 17(3)(c); S1-E18-04). */
+  machineTranslated: boolean;
   restrictionEndsAt: string | null;
+  /** True for a ban once bans end after some years (Terms 1.1, section 15; S1-E13-10). */
+  banCanEnd: boolean;
   appealUntil: string;
   canChallenge: boolean;
   /** True while the six months last and no appeal is open (S1-E10-07). */
@@ -104,7 +108,9 @@ export function statementFromJson(json: Json | null): StatementOfReasons | null 
     groundKey: textOf(json, 'ground_key') ?? 'community_rules',
     automatedDetection: json.automated_detection === true,
     automatedDecision: json.automated_decision === true,
+    machineTranslated: json.machine_translated === true,
     restrictionEndsAt: textOf(json, 'restriction_ends_at'),
+    banCanEnd: json.ban_can_end === true,
     appealUntil: textOf(json, 'appeal_until') ?? '',
     canChallenge: json.can_challenge === true,
     canAppeal: json.can_appeal === true,

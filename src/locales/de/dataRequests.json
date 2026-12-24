@@ -1,0 +1,79 @@
+{
+  "mine": {
+    "heading": "Datenanfragen",
+    "intro": "Anfragen, um Daten einzusehen, mitzunehmen, zu berichtigen oder zu löschen, und wann wir antworten.",
+    "loadFailed": "Die Datenanfragen konnten nicht geladen werden. Versuche es später noch einmal.",
+    "title": "{{reference}}: {{type}}",
+    "received": "Eingegangen am {{date}}",
+    "deadline": "Wir antworten bis {{date}}",
+    "extended": "Wir brauchen mehr Zeit: {{reason}}",
+    "answered": "Beantwortet",
+    "types": {
+      "copy": "eine Kopie der Daten",
+      "move": "Mitnahme der Daten",
+      "correct": "Berichtigung der Daten",
+      "delete": "Löschung der Daten",
+      "other": "etwas anderes zu den Daten"
+    },
+    "channels": {
+      "in_app": "in der App",
+      "email": "per E-Mail",
+      "post": "per Post"
+    },
+    "question": "Diese Anfrage kam {{channel}} bei uns an, nicht aus deinem Konto. Warst du das?",
+    "yes": "Ja, das war ich",
+    "no": "Nein, das war ich nicht",
+    "yesLabel": "Ja, Anfrage {{reference}} war von mir",
+    "noLabel": "Nein, Anfrage {{reference}} war nicht von mir",
+    "confirmed": "Du hast bestätigt, dass du es warst.",
+    "denied": "Du hast gesagt, dass du es nicht warst. Wir führen die Anfrage nicht aus und gehen der Sache nach.",
+    "answerFailed": "Die Antwort konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "notWaiting": "Hier wird keine Antwort mehr erwartet.",
+    "copyReady": "Die Kopie ist fertig. Lade sie bis {{date}} herunter; danach wird sie gelöscht.",
+    "download": "Herunterladen",
+    "downloadLabel": "{{name}} herunterladen",
+    "fileLine": "{{name}}, {{size}}"
+  },
+  "parent": {
+    "band": {
+      "title1": "Kam das",
+      "title2": "von dir?",
+      "lead": "Bevor {{productName}} die Daten eines jungen Mitglieds herausgibt oder ändert, antwortet einmal ein Elternteil oder eine sorgeberechtigte Person.",
+      "checkLead": "Es gibt eine Anfrage zum Konto @{{handle}}: {{what}}. Mit einer Antwort weiß {{productName}}, ob es weitergehen soll."
+    },
+    "documentTitle": "Die Datenanfrage deines Kindes",
+    "loading": "Wird geladen …",
+    "loadFailed": "Diese Seite konnte nicht geladen werden. Versuche es noch einmal.",
+    "goneHeading": "Dieser Link funktioniert nicht mehr",
+    "goneBody": "Vielleicht gibt es eine neuere E-Mail, oder die Anfrage ist abgeschlossen. Brauchst du Hilfe? Schreib uns.",
+    "checkHeading": "Hast du nach den Daten von @{{handle}} gefragt?",
+    "checkIntro": "Am {{date}} haben wir die Anfrage {{reference}} zum Konto @{{handle}} bekommen: {{what}}. Du hast als Elternteil oder sorgeberechtigte Person in dieses Konto eingewilligt, deshalb fragen wir bei dir nach, bevor wir etwas tun.",
+    "what": {
+      "copy": "eine Kopie der Daten",
+      "move": "eine Kopie der Daten, um sie woanders zu verwenden",
+      "correct": "eine Berichtigung der Daten",
+      "delete": "die Löschung der Daten",
+      "other": "etwas zu den Daten"
+    },
+    "yes": "Ja, das waren wir",
+    "no": "Nein, niemand in der Familie hat gefragt",
+    "answerFailed": "Die Antwort wurde nicht gespeichert. Versuche es noch einmal.",
+    "confirmedHeading": "Danke",
+    "confirmedBody": "Du hast die Anfrage {{reference}} bestätigt. Wenn sie erledigt ist, schreiben wir an genau diese E-Mail-Adresse, nie an eine andere.",
+    "deniedHeading": "Danke, dass du es uns gesagt hast",
+    "deniedBody": "Du hast gesagt, dass niemand in der Familie die Anfrage {{reference}} gestellt hat, deshalb senden wir nichts. Glaubst du, dass jemand an die Daten deines Kindes will? Schreib uns.",
+    "copyHeading": "Die Kopie der Daten von @{{handle}}",
+    "copyIntro": "Das ist die Kopie zur Anfrage {{reference}}: alles, was @{{handle}} hier eingegeben hat, als maschinenlesbare Datei (data.json), jede Geschichte als Word-Datei und als PDF und die Bibliothek als Tabelle.",
+    "copyOnce": "Der Link funktioniert einmal: Nachdem du „Dateien öffnen“ gedrückt hast, hast du eine Stunde zum Herunterladen. Nutze ein Gerät, dem du vertraust.",
+    "openButton": "Dateien öffnen",
+    "openFailed": "Die Dateien konnten nicht geöffnet werden. Versuche es noch einmal.",
+    "openUntil": "Du kannst die Dateien bis {{time}} herunterladen.",
+    "fileLine": "{{name}}, {{size}}",
+    "download": "Herunterladen",
+    "downloadLabel": "{{name}} herunterladen",
+    "used": "Der Link wurde schon benutzt. Brauchst du die Dateien noch? Schreib uns, dann bekommst du einen neuen Link.",
+    "expired": "Die Dateien sind weg: Sie bleiben sieben Tage. Brauchst du sie noch? Schreib uns.",
+    "questions": "Fragen?",
+    "contactUs": "Kontakt"
+  }
+}

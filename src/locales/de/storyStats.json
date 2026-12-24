@@ -1,0 +1,139 @@
+{
+  "title": "Statistik der Geschichten",
+  "intro": "Nur Gesamtzahlen. Wer liest, wird nie genannt. Unter 5 steht dort „weniger als 5“.",
+  "breadcrumbLabel": "Du bist hier",
+  "writing": "Schreiben",
+  "everyStory": "Jede Geschichte",
+  "download": "CSV herunterladen",
+  "fileName": "{{title}} Statistik {{first}} bis {{last}}.csv",
+  "loadFailed": "Die Statistik konnte nicht geladen werden. Versuche es noch einmal.",
+  "notFound": "Diese Geschichte ist nicht unter denen, die du schreibst.",
+  "fewerThanFive": "weniger als 5",
+  "filters": {
+    "story": "Geschichte",
+    "period": "Zeitraum",
+    "periods": {
+      "7d": "Letzte 7 Tage",
+      "30d": "Letzte 30 Tage",
+      "90d": "Letzte 90 Tage",
+      "12m": "Letzte 12 Monate",
+      "sinceStart": "Seit Kapitel 1",
+      "twoDates": "Zwei Daten"
+    },
+    "from": "Von",
+    "to": "Bis",
+    "compare": "Mit dem Zeitraum davor vergleichen",
+    "range": "{{first}} bis {{last}}",
+    "rangeCompared": "{{first}} bis {{last}}, verglichen mit {{beforeFirst}} bis {{beforeLast}}",
+    "datesMissing": "Wähle beide Daten aus. Das erste darf nicht nach dem zweiten liegen."
+  },
+  "totals": {
+    "heading": "Gesamt",
+    "reads": "Aufrufe",
+    "finished": "Haben bis zum Ende gelesen",
+    "finishedPercent": "Bis zum Ende gelesen",
+    "likes": "Likes",
+    "comments": "Kommentare",
+    "followers": "Neue Follower",
+    "followersFree": "Follower",
+    "shares": "Geteilt",
+    "up": "{{percent}} % mehr als im Zeitraum davor",
+    "down": "{{percent}} % weniger als im Zeitraum davor",
+    "same": "gleich viel wie im Zeitraum davor"
+  },
+  "chapters": {
+    "heading": "Kapitel",
+    "note": "Dieselben Zahlen wie in der Schreibübersicht, kostenlos für alle, die schreiben.",
+    "chapter": "Kapitel",
+    "chapterNumber": "Kapitel {{position}}",
+    "reads": "Aufrufe",
+    "likes": "Likes",
+    "comments": "Kommentare",
+    "showEarlier": "Kapitel 1 bis {{last}} anzeigen",
+    "showFewer": "Letzte 5 Kapitel anzeigen",
+    "empty": "Noch ist kein Kapitel erschienen."
+  },
+  "view": {
+    "label": "{{section}} anzeigen als",
+    "chart": "Diagramm",
+    "table": "Tabelle"
+  },
+  "readThrough": {
+    "heading": "Wie weit gelesen wird",
+    "note": "Der Anteil derer, die Kapitel 1 gelesen haben und bis zu jedem Kapitel gekommen sind.",
+    "oneStory": "Wähle eine Geschichte aus, um zu sehen, wie weit sie gelesen wird.",
+    "starters": "Haben im Zeitraum Kapitel 1 begonnen: {{value}}",
+    "reached": "So viele sind bis hierher gekommen",
+    "percent": "Anteil",
+    "endLabel": "{{percent}} sind bis Kapitel {{position}} gekommen",
+    "chartName": "Wie weit gelesen wird, nach Kapitel: {{summary}}"
+  },
+  "countries": {
+    "heading": "Länder",
+    "note": "Aufrufe nach Land.",
+    "item": "Land",
+    "other": "Andere Länder"
+  },
+  "editions": {
+    "heading": "Sprachausgaben",
+    "note": "Aufrufe nach Ausgabe der Geschichte.",
+    "item": "Ausgabe"
+  },
+  "hours": {
+    "heading": "Beste Zeit zum Veröffentlichen",
+    "note": "Aufrufe nach Wochentag und Stunde, rumänische Zeit.",
+    "best": "{{day}} um {{hour}} bringt am meisten.",
+    "fewer": "Weniger als 5",
+    "most": "Meiste Aufrufe",
+    "day": "Tag",
+    "hour": "Stunde",
+    "reads": "Aufrufe",
+    "empty": "Noch keine Aufrufe in diesem Zeitraum."
+  },
+  "rates": {
+    "heading": "Likes und Kommentare pro 100 Aufrufe",
+    "note": "Pro Kapitel, damit sich kurze und lange Kapitel fair vergleichen lassen.",
+    "likes": "Likes pro 100 Aufrufe",
+    "comments": "Kommentare pro 100 Aufrufe"
+  },
+  "sources": {
+    "heading": "Woher die Aufrufe kommen",
+    "note": "Gezählt, wenn jemand zu lesen beginnt. Es wird keine Webadresse gespeichert.",
+    "item": "Begonnen über",
+    "names": {
+      "discover": "Lesen und Startseite",
+      "search": "Suche",
+      "tags": "Schlagwörter",
+      "shared_link": "Geteilte Links",
+      "profile": "Dein Profil",
+      "other": "Anderes"
+    }
+  },
+  "saves": {
+    "heading": "Gespeichert und geteilt",
+    "bookshelves": "In Bücherregale gestellt",
+    "savedForLater": "Für später gespeichert",
+    "library": "Zur Bibliothek hinzugefügt",
+    "shares": "Geteilt",
+    "quoteCards": "Zitatkarten"
+  },
+  "supporters": {
+    "heading": "Unterstützung und Einnahmen",
+    "title": "Beginnt, wenn Schreiben bezahlt wird",
+    "body": "Unterstützung, Premium-Aufrufe und der Anteil an der Werbung stehen hier, sobald Schreiben bezahlt wird."
+  },
+  "listEmpty": "Noch keine Aufrufe in diesem Zeitraum.",
+  "reads": "Aufrufe",
+  "csv": {
+    "section": "Abschnitt",
+    "item": "Eintrag",
+    "value": "Wert",
+    "totals": "Gesamt",
+    "chapters": "Kapitel",
+    "countries": "Länder",
+    "editions": "Sprachausgaben",
+    "sources": "Woher die Aufrufe kommen",
+    "saves": "Gespeichert und geteilt"
+  },
+  "signedOut": "Logge dich ein, um die Statistik deiner Geschichten zu sehen."
+}

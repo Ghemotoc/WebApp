@@ -72,7 +72,7 @@
     "pickedUp": "Picked up chapter {{position}}, {{title}}.",
     "over": "{{title}} is now {{position}} of {{total}}.",
     "dropped": "{{title}} dropped at {{position}} of {{total}}.",
-    "cancelled": "Move cancelled. {{title}} stays put."
+    "cancelled": "Move canceled. {{title}} stays put."
   },
   "namedRowTitle": "{{kind}}: {{title}}",
   "moveDialog": {
@@ -139,5 +139,7 @@
     "chaptersOut_other": "{{count}} poems out",
     "noneOut": "No poems out yet",
     "inDraft": "poem {{number}} in draft"
-  }
+  },
+  "storyPage": "Story page",
+  "storyPage_poem": "Book page"
 }

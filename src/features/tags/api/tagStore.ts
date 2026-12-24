@@ -10,6 +10,7 @@
  * names the fields to fix ("ro:taken").
  */
 import { websiteErrorFrom } from '@/features/website/api/websiteContentStore';
+import { namesFrom } from '@/lib/namesByLanguage';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import type { CatalogueTag } from '../lib/tagCatalogue';
@@ -34,21 +35,6 @@ export interface QueuedTag {
 export interface TagLinks {
   genreSlug: string | null;
   moodSlug: string | null;
-}
-
-/**
- * Turns a JSON object of names into a plain record, keeping only text values.
- *
- * @param value - names as the database sent them
- * @returns {"ro": "Fantezie", "en": "Fantasy"}
- */
-function namesFrom(value: unknown): Record<string, string> {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return {};
-  const names: Record<string, string> = {};
-  for (const [language, name] of Object.entries(value)) {
-    if (typeof name === 'string') names[language] = name;
-  }
-  return names;
 }
 
 /**

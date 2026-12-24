@@ -88,8 +88,16 @@ export type ContestEntryOption = z.infer<typeof contestEntryOptionSchema>;
 /** The whole list for one story. */
 export const contestEntryOptionsSchema = z.array(contestEntryOptionSchema);
 
-/** The statuses an entry can have (criterion 5). */
-export const contestEntryStatuses = ['valid', 'withdrawn', 'disqualified'] as const;
+/**
+ * The statuses staff see (criterion 5). story_deleted isn't stored: it is a valid entry whose writer has
+ * deleted the story, until they undo that (S1-E11-91).
+ */
+export const contestEntryStatuses = [
+  'valid',
+  'withdrawn',
+  'disqualified',
+  'story_deleted',
+] as const;
 
 /** The results staff can choose for an entry; none means a participant (criterion 7). */
 export const contestPlacings = ['winner', 'finalist'] as const;

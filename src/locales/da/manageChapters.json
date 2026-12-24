@@ -1,0 +1,145 @@
+{
+  "documentTitle": "{{title}} · Kapitler",
+  "documentTitleLoading": "Kapitler",
+  "newChapter": "Nyt kapitel",
+  "noChapters": "Ingen kapitler endnu",
+  "note": "Træk en række, eller brug Tidligere og Senere",
+  "noteTip": "Når du flytter et publiceret kapitel, bliver du spurgt først: Læserne ser den nye rækkefølge.",
+  "noteTipLabel": "Om at flytte kapitler",
+  "listLabel": "Kapitler i læserækkefølge",
+  "moveUp": "Flyt kapitel {{number}} tidligere",
+  "moveDown": "Flyt kapitel {{number}} senere",
+  "rename": "Omdøb",
+  "renameLabel": "Ny titel til kapitel {{number}}",
+  "save": "Gem",
+  "cancel": "Annuller",
+  "unpublish": "Afpublicer",
+  "publishAgain": "Publicer igen",
+  "delete": "Slet",
+  "untitled": "Kapitel uden titel",
+  "summary": {
+    "published_one": "{{count}} publiceret",
+    "published_few": "{{count}} publicerede",
+    "published_other": "{{count}} publicerede",
+    "draft_one": "{{count}} kladde",
+    "draft_few": "{{count}} kladder",
+    "draft_other": "{{count}} kladder",
+    "scheduled_one": "{{count}} planlagt",
+    "scheduled_few": "{{count}} planlagte",
+    "scheduled_other": "{{count}} planlagte",
+    "unpublished_one": "{{count}} afpubliceret",
+    "unpublished_few": "{{count}} afpublicerede",
+    "unpublished_other": "{{count}} afpublicerede"
+  },
+  "state": {
+    "published": "Publiceret",
+    "draft": "Kladde",
+    "scheduled": "Planlagt",
+    "unpublished": "Afpubliceret"
+  },
+  "meta": {
+    "edited": "læserne ser »Redigeret {{date}}«",
+    "words_one": "{{count, number}} ord",
+    "words_few": "{{count, number}} ord",
+    "words_other": "{{count, number}} ord",
+    "saved": "gemt {{date}}"
+  },
+  "deleteDialog": {
+    "title": "Vil du slette »{{title}}«?",
+    "body": "Skjules for læserne med det samme og slettes for altid efter 30 dage. Indtil da kan du hente det tilbage under Slettet for nylig.",
+    "keep": "Behold kapitlet",
+    "confirm": "Slet kapitlet"
+  },
+  "deleted": {
+    "heading": "Slettet for nylig",
+    "intro": "Slettede kapitler ligger her i 30 dage. Så er de væk for altid.",
+    "undo": "Gendan",
+    "empty": "Intet slettet de seneste 30 dage.",
+    "restoreLabel": "Gendan »{{title}}«",
+    "deletedOn": "Slettet {{date}}",
+    "daysLeft_one": "{{count}} dag tilbage",
+    "daysLeft_few": "{{count}} dage tilbage",
+    "daysLeft_other": "{{count}} dage tilbage"
+  },
+  "problems": {
+    "notActive": "Bekræft e-mailen, og vælg et brugernavn for at ændre kapitler.",
+    "empty": "Skriv noget først. Tomme kapitler kan ikke publiceres.",
+    "outOfDate": "Ændret i en anden fane eller på en anden enhed. Listen er opdateret. Prøv igen.",
+    "adultNeeds18": "Aldersgrænsen Voksne er for skribenter, der er fyldt 18. For at publicere skal du ændre det, der gør, at teksten har brug for den, og så sænke aldersgrænsen.",
+    "failed": "Det virkede ikke. Prøv igen."
+  },
+  "drag": {
+    "pickedUp": "Kapitel {{position}}, {{title}}, er løftet.",
+    "over": "{{title}} er nu nummer {{position}} af {{total}}.",
+    "dropped": "{{title}} er sluppet som nummer {{position}} af {{total}}.",
+    "cancelled": "Flytningen er annulleret. {{title}} bliver, hvor det er."
+  },
+  "namedRowTitle": "{{kind}}: {{title}}",
+  "moveDialog": {
+    "title": "Vil du ændre den rækkefølge, læserne ser?",
+    "body": "»{{title}}« bliver kapitel {{number}}. Læserne ser de nye numre med det samme. Gemte steder bliver stående.",
+    "keep": "Behold rækkefølgen",
+    "confirm": "Flyt det"
+  },
+  "earlier": "Tidligere",
+  "later": "Senere",
+  "more": "Flere valg for kapitel {{number}}",
+  "preview": "Forhåndsvis",
+  "schedule": "Planlæg",
+  "changeSchedule": "Ret tidspunktet",
+  "copyLink": "Kopiér linket",
+  "linkCopied": "Linket til kapitel {{number}} er kopieret.",
+  "copyFailed": "Kunne ikke kopiere linket. Åbn kapitlet som læser, og kopiér adressen.",
+  "showEarlier": "Vis kapitel 1 til {{last}}",
+  "row": {
+    "today": "i dag",
+    "goesLive": "publiceres {{when}}, lokal tid",
+    "notOpen": "læserne kan ikke åbne det",
+    "commentsKept": "kommentarerne er skjult, men gemt",
+    "movedFrom": "flyttet hertil fra kapitel {{number}}",
+    "wasChapter": "var kapitel {{number}}",
+    "lastChapter": "det sidste kapitel"
+  },
+  "download": "Download",
+  "openPlan": "Åbn planen",
+  "lead": {
+    "chaptersOut_one": "{{count}} kapitel er ude",
+    "chaptersOut_few": "{{count}} kapitler er ude",
+    "chaptersOut_other": "{{count}} kapitler er ude",
+    "noneOut": "Ingen kapitler er ude endnu",
+    "inDraft": "kapitel {{number}} som kladde"
+  },
+  "numbers": {
+    "notOutYet": "Ikke ude endnu",
+    "reads_one": "{{count, number}} læsning",
+    "reads_few": "{{count, number}} læsninger",
+    "reads_other": "{{count, number}} læsninger",
+    "likes_one": "{{count, number}} like",
+    "likes_few": "{{count, number}} likes",
+    "likes_other": "{{count, number}} likes",
+    "notes_one": "{{count, number}} kommentar",
+    "notes_few": "{{count, number}} kommentarer",
+    "notes_other": "{{count, number}} kommentarer"
+  },
+  "side": {
+    "label": "Om fortællingen",
+    "waiting_one": "{{count}} læser venter",
+    "waiting_few": "{{count}} læsere venter",
+    "waiting_other": "{{count}} læsere venter",
+    "ping": "De får en notifikation, når kapitel {{number}} kommer ud.",
+    "planHeading": "Planen",
+    "planText": "Fortællingens karakterer, steder og scener i Story Atlas."
+  },
+  "bookOfPoems": "En digtsamling",
+  "newPoem": "Nyt digt",
+  "bookSettings": "Samlingens indstillinger",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} digt er ude",
+    "chaptersOut_few": "{{count}} digte er ude",
+    "chaptersOut_other": "{{count}} digte er ude",
+    "noneOut": "Ingen digte er ude endnu",
+    "inDraft": "digt {{number}} som kladde"
+  },
+  "storyPage": "Fortællingens side",
+  "storyPage_poem": "Bogens side"
+}

@@ -31,10 +31,13 @@ export const staffFiles: readonly string[] = [
 export const staffKeyPaths: readonly string[] = [
   'common.maintenance.staffLine',
   'common.maintenance.staffSignIn',
+  'dataRequests.bannedCount',
   'dataRequests.copy',
+  'dataRequests.deletion',
   'dataRequests.failures',
   'dataRequests.new',
   'dataRequests.page',
+  'dataRequests.waitingCopies',
   'email.waitlistAlert',
   'hub.hubStaff',
   'landingPages.copy',

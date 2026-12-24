@@ -116,6 +116,7 @@ data class GenresRow(
     @SerialName("minimum_rating") val minimumRating: StoryRating,
     @SerialName("name_en") val nameEn: String,
     @SerialName("name_ro") val nameRo: String,
+    @SerialName("names") val names: JsonElement,
     @SerialName("position") val position: Double,
     @SerialName("slug") val slug: String,
     @SerialName("updated_at") val updatedAt: String,
@@ -140,10 +141,12 @@ data class InterfaceTextOverridesRow(
 /** A row of the languages table. */
 @Serializable
 data class LanguagesRow(
+    @SerialName("are_report_texts_checked") val areReportTextsChecked: Boolean,
     @SerialName("code") val code: String,
     @SerialName("created_at") val createdAt: String,
     @SerialName("id") val id: String,
     @SerialName("is_interface") val isInterface: Boolean,
+    @SerialName("reader_countries") val readerCountries: List<String>,
     @SerialName("status") val status: LanguageStatus,
     @SerialName("updated_at") val updatedAt: String,
 )
@@ -204,6 +207,7 @@ data class MoodsRow(
     @SerialName("id") val id: String,
     @SerialName("name_en") val nameEn: String,
     @SerialName("name_ro") val nameRo: String,
+    @SerialName("names") val names: JsonElement,
     @SerialName("position") val position: Double,
     @SerialName("slug") val slug: String,
     @SerialName("updated_at") val updatedAt: String,

@@ -27,7 +27,7 @@ insert into launch values
 
 select is(
   (select array_agg(live.entry_key order by (live.content ->> 'order')::integer)
-   from public.cms_live_versions('guide_area') as live),
+   from public.cms_live_versions('guide_area') as live where live.language_code = 'en'),
   array['home', 'start', 'characters', 'scenes-and-structure', 'serial-writing',
         'poems-plays-non-fiction', 'edit-and-share'],
   'the Guides home and the six areas are live, in staff''s order');

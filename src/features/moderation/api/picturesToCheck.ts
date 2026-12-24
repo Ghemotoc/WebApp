@@ -16,7 +16,7 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 import type { AbuseImageOutcome, AbuseImageRequest } from '@/schemas/abuseImage';
 
 import { rejectAbuseImage } from './abuseImage';
-import { failureFromCode, ModerationError, type AgeBand } from './moderationQueue';
+import { failureFromCode, ModerationError, refusalFrom, type AgeBand } from './moderationQueue';
 
 /** A story's rating. */
 export type StoryRating = Enums<'story_rating'>;
@@ -154,6 +154,6 @@ export async function decidePicture(
           message_to_person: decision.message,
           note_text: decision.note,
         });
-  if (error !== null) throw new ModerationError(failureFromCode(error.code));
+  if (error !== null) throw refusalFrom(error);
   return null;
 }

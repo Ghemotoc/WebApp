@@ -1,0 +1,97 @@
+{
+  "signedOut": "Accedi per vedere le richieste di assistenza. Non hai un account? Usa il modulo Contattaci.",
+  "logIn": "Accedi",
+  "contactUs": "Contattaci",
+  "back": "Torna alle richieste di assistenza",
+  "statuses": {
+    "new": "Nuova",
+    "open": "Aperta",
+    "pending_on_user": "In attesa di una tua risposta",
+    "on_hold": "In sospeso",
+    "solved": "Risolta",
+    "closed": "Chiusa"
+  },
+  "categories": {
+    "account": "Account",
+    "writing": "Scrittura",
+    "reading": "Lettura",
+    "safety_question": "Una domanda sulla sicurezza",
+    "school_or_university": "Scuola o università",
+    "bug": "Qualcosa non funziona",
+    "other": "Altro"
+  },
+  "list": {
+    "documentTitle": "Richieste di assistenza",
+    "title": "Richieste di assistenza",
+    "intro": "Aiuto per l’account, la scrittura, la lettura o qualsiasi altra cosa. A ogni richiesta risponde una persona.",
+    "write": "Chiedi aiuto",
+    "empty": "Non hai ancora chiesto aiuto.",
+    "loadFailed": "Impossibile caricare le richieste. Riprova.",
+    "requestNumber": "Richiesta {{number}}",
+    "states": {
+      "answered": "Abbiamo risposto",
+      "new": "Nuova",
+      "open": "Aperta",
+      "pending_on_user": "Tocca a te",
+      "on_hold": "In sospeso",
+      "solved": "Risolta",
+      "closed": "Chiusa"
+    },
+    "reportText": "Per segnalare una storia, un commento o qualcosa di illegale, usa Segnala direttamente lì: arriva subito ai moderatori.",
+    "reportLink": "Segnala qualcosa",
+    "open": "Apri",
+    "openRequest": "Apri {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Chiedi aiuto",
+    "title": "Chiedi aiuto",
+    "intro": "Racconta che cosa è successo. Niente password né dati privati di altre persone.",
+    "safety": "Chiama il numero di emergenza locale (112 nell’UE). Per segnalare qualcosa visto qui, usa Segnala direttamente lì.",
+    "category": "Che cosa riguarda?",
+    "subject": "Oggetto",
+    "body": "Messaggio",
+    "bodyHint": "Fino a 4.000 caratteri.",
+    "send": "Invia",
+    "sending": "Invio…",
+    "sent": "Inviata come richiesta n. {{number}}. Ti rispondiamo qui.",
+    "open": "Apri una richiesta",
+    "cancel": "Annulla",
+    "safetyHeading": "Sei in pericolo adesso?",
+    "missingSubject": "Prima scrivi un oggetto.",
+    "missingBody": "Di’ per che cosa ti serve aiuto."
+  },
+  "ticket": {
+    "documentTitle": "Richiesta di assistenza n. {{number}}",
+    "messagesLabel": "Messaggi",
+    "you": "Tu",
+    "team": "Il team di assistenza",
+    "replyLabel": "Risposta",
+    "send": "Invia",
+    "closed": "Chiusa. Serve ancora aiuto? Scrivi una nuova richiesta e indica il n. {{number}}.",
+    "notFound": "Questa richiesta non risulta sull’account.",
+    "loadFailed": "Impossibile caricare questa richiesta. Riprova.",
+    "mergedInto": "Continua con il n. {{number}}: l’abbiamo unita a un’altra sullo stesso argomento.",
+    "reopenNote": "Se rispondi a una richiesta risolta, si riapre.",
+    "replyHint": "Solo testo, niente file."
+  },
+  "failures": {
+    "refused": "Compila tutti i campi.",
+    "too_many": "Troppe richieste in quest’ora. Riprova tra {{minutes}} minuti.",
+    "not_found": "Questa richiesta non risulta sull’account.",
+    "not_allowed": "Non puoi farlo.",
+    "unreachable": "Impossibile inviarla. Riprova."
+  },
+  "settings": {
+    "heading": "Richieste di assistenza",
+    "intro": "Chiedi aiuto all’assistenza e leggi le risposte in un solo posto.",
+    "open": "Vedi le richieste di assistenza"
+  },
+  "reply": {
+    "missing": "Prima scrivi qualcosa."
+  },
+  "breadcrumb": {
+    "label": "Dove sei",
+    "settings": "Impostazioni",
+    "account": "Account"
+  }
+}

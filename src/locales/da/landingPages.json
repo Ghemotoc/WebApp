@@ -1,0 +1,120 @@
+{
+  "documentTitle": "Landingsside",
+  "loading": "Henter siden …",
+  "loadFailed": "Kunne ikke hente siden. Prøv igen.",
+  "dates": {
+    "entriesOpen": "Åbner for bidrag",
+    "entriesClose": "Lukker for bidrag",
+    "results": "Resultater"
+  },
+  "ageGroupsLabel": "Hvem kan deltage",
+  "ageGroups": {
+    "13_to_15": "13 til 15 år",
+    "16_to_17": "16 til 17 år",
+    "18_and_over": "Fra 18 år"
+  },
+  "ended": {
+    "contest": "Konkurrencen er slut.",
+    "campaign": "Kampagnen er slut.",
+    "information": "Siden er ikke længere opdateret.",
+    "on": "Sluttede {{date}}."
+  },
+  "featured": {
+    "previewNote": "Fortællingerne vises her, når siden er publiceret: kun fortællinger med en aldersgrænse, der passer til de yngste læsere, siden er for.",
+    "none": "Der er ingen fortællinger at vise endnu."
+  },
+  "remindMe": {
+    "offer": "Der åbnes for bidrag {{date}}. Få én notifikation den dag, og ikke andet.",
+    "isSet": "Vi minder dig om det {{date}} med én notifikation.",
+    "ask": "Mind mig om det",
+    "cancel": "Mind mig ikke om det",
+    "open": "Der er åbent for bidrag.",
+    "signIn": "Der åbnes for bidrag {{date}}. Log ind for at få en påmindelse den dag.",
+    "signInLink": "Log ind",
+    "failed": "Kunne ikke gemme det. Prøv igen.",
+    "previewNote": "Læsere, der er logget ind, kan her bede om én notifikation den dag, der åbnes for bidrag."
+  },
+  "results": {
+    "heading": "Resultater",
+    "winners": "Vindere",
+    "finalists": "Finalister",
+    "with": " med "
+  },
+  "hero": {
+    "howItWorks": "Sådan foregår det",
+    "liveCount": "Tæller nu",
+    "wordsSoFar": "ord skrevet indtil nu i denne måned",
+    "writersLine_one": "{{writers}} skribent · opdateres hvert minut",
+    "writersLine_few": "{{writers}} skribenter · opdateres hvert minut",
+    "writersLine_other": "{{writers}} skribenter · opdateres hvert minut"
+  },
+  "questions": {
+    "contact": "Alt andet kan du skrive om til {{email}}."
+  },
+  "plans": {
+    "featureColumn": "Funktion",
+    "included": "Med",
+    "notIncluded": "Ikke med",
+    "tipLabel": "Om {{feature}}"
+  },
+  "showcase": {
+    "bold": "F",
+    "italic": "K",
+    "quote": "» «",
+    "textSize": "Aa",
+    "smaller": "A−",
+    "larger": "A+",
+    "publish": "Publicer"
+  },
+  "firstChapter": {
+    "another": "Et andet",
+    "loading": "Finder et første kapitel …",
+    "none": "Der er ikke noget første kapitel at vise lige nu. Prøv igen senere.",
+    "readLabel": "{{label}}: {{title}}",
+    "night": "Nat"
+  },
+  "threeWays": {
+    "saved": "Gemt"
+  },
+  "noticeboard": {
+    "thread": "Tråd",
+    "space": "Rum"
+  },
+  "about": {
+    "pause": "Pause",
+    "play": "Afspil",
+    "meaningsLabel": "Hvad navnet betyder",
+    "waysLabel": "Sådan kan du hjælpe",
+    "sources": "Kilder"
+  },
+  "atlasAreas": "Dele af Story Atlas",
+  "planShare": {
+    "chapter": "Kapitel {{number}}",
+    "fromStart": "Fra begyndelsen",
+    "fromChapter": "Fra kapitel {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} kommentar",
+    "count_other": "{{count}} kommentarer",
+    "count_few": "{{count}} kommentarer"
+  },
+  "classPoints": {
+    "left_one": "point tilbage i denne uge",
+    "left_other": "point tilbage i denne uge",
+    "fewer": "Færre point til {{name}}",
+    "more": "Flere point til {{name}}",
+    "left_few": "point tilbage i denne uge"
+  },
+  "tryCertificate": {
+    "name": "Navn på diplomet",
+    "result": "Resultat"
+  },
+  "trySpace": {
+    "name": "Navn",
+    "banner": "Banner",
+    "atOnce": "Med det samme",
+    "byRequest": "Efter anmodning",
+    "threads": "Tråde",
+    "by": "af {{name}}"
+  }
+}

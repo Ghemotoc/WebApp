@@ -202,7 +202,8 @@
   "guide": {
     "fileName": "CITEȘTE ÎNTÂI.txt",
     "title": "Datele, pe înțeles",
-    "intro": "Tot ce păstrează {{productName}} despre tine, copiat pe {{date}}. Mai jos: ce conține fiecare fișier și dosar.",
+    "intro": "Datele pe care {{productName}} le păstrează despre tine, copiate pe {{date}}. Mai jos: ce conține fiecare fișier și dosar.",
+    "leftOut": "Nu sunt în acest fișier: detalii despre alte persoane, note interne și unele date de securitate și siguranță. Ca să întrebi despre ele, scrie la {{contactEmail}}. Secțiunea 6 din Nota de confidențialitate spune cum te poți plânge la o autoritate.",
     "filesHeading": "Fișierele și dosarele",
     "files": {
       "data": "data.json: tot contul, într-un format citit de alte aplicații. Se deschide în orice editor de text.",

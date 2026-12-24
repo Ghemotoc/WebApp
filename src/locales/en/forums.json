@@ -365,9 +365,9 @@
       "unreachable": "Couldn’t save that. Try again."
     },
     "pictureLabel": "Choose a signature picture",
-    "pictureHint": "One still JPEG, PNG or WebP, up to 1 MB. Others see it after the picture check.",
+    "pictureHint": "One still JPEG, PNG or WebP, up to 25 MB.",
     "pictureState": {
-      "visible": "The picture passed the check.",
+      "visible": "Others can see the picture.",
       "checking": "Being checked. Only you see it until then.",
       "waiting_for_person": "A moderator checks it before others can see it.",
       "removed": "Removed by moderators."
@@ -375,7 +375,7 @@
     "removePicture": "Remove picture",
     "removePictureFailed": "Couldn’t remove the picture. Try again.",
     "changeRequested": "A moderator asked for a new signature by {{time}}: “{{reason}}” Otherwise it’s removed.",
-    "bannerChangeRequested": "A moderator asked for a new banner by {{time}}: “{{reason}}” Otherwise it’s removed and the colour returns.",
+    "bannerChangeRequested": "A moderator asked for a new banner by {{time}}: “{{reason}}” Otherwise it’s removed and the color returns.",
     "staff": {
       "title": "Ask for a change",
       "signatureIntro": "Ask this person to change their forum signature. They see why and get 24 hours; if unchanged, it’s removed with a statement of reasons.",

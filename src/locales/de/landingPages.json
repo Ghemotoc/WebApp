@@ -1,0 +1,120 @@
+{
+  "documentTitle": "Landingpage",
+  "loading": "Seite wird geladen …",
+  "loadFailed": "Diese Seite konnte nicht geladen werden. Versuche es noch einmal.",
+  "dates": {
+    "entriesOpen": "Beginn",
+    "entriesClose": "Einsendeschluss",
+    "results": "Ergebnisse"
+  },
+  "ageGroupsLabel": "Wer mitmachen kann",
+  "ageGroups": {
+    "13_to_15": "13 bis 15",
+    "16_to_17": "16 bis 17",
+    "18_and_over": "18 und älter"
+  },
+  "ended": {
+    "contest": "Dieser Wettbewerb ist beendet.",
+    "campaign": "Diese Aktion ist beendet.",
+    "information": "Diese Seite ist nicht mehr aktuell.",
+    "on": "Beendet am {{date}}."
+  },
+  "featured": {
+    "previewNote": "Die Geschichten stehen hier, sobald die Seite veröffentlicht ist: nur solche, die für die Jüngsten freigegeben sind, für die die Seite gedacht ist.",
+    "none": "Noch keine Geschichten."
+  },
+  "remindMe": {
+    "offer": "Mitmachen kannst du ab {{date}}. Du bekommst an dem Tag eine Benachrichtigung, sonst nichts.",
+    "isSet": "Wir erinnern dich am {{date}} mit einer Benachrichtigung.",
+    "ask": "Erinnere mich",
+    "cancel": "Keine Erinnerung",
+    "open": "Du kannst jetzt mitmachen.",
+    "signIn": "Mitmachen kannst du ab {{date}}. Logge dich ein, um an dem Tag erinnert zu werden.",
+    "signInLink": "Einloggen",
+    "failed": "Das konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "previewNote": "Wer eingeloggt ist, kann hier um eine Benachrichtigung am ersten Tag des Wettbewerbs bitten."
+  },
+  "results": {
+    "heading": "Ergebnisse",
+    "winners": "Gewonnen haben",
+    "finalists": "Im Finale waren",
+    "with": " mit "
+  },
+  "hero": {
+    "howItWorks": "So geht’s",
+    "liveCount": "Aktueller Stand",
+    "wordsSoFar": "Wörter in diesem Monat geschrieben",
+    "writersLine_one": "{{writers}} Person schreibt mit · jede Minute aktualisiert",
+    "writersLine_few": "{{writers}} Personen schreiben mit · jede Minute aktualisiert",
+    "writersLine_other": "{{writers}} Personen schreiben mit · jede Minute aktualisiert"
+  },
+  "questions": {
+    "contact": "Alles andere geht an {{email}}."
+  },
+  "plans": {
+    "featureColumn": "Funktion",
+    "included": "Enthalten",
+    "notIncluded": "Nicht enthalten",
+    "tipLabel": "Über {{feature}}"
+  },
+  "showcase": {
+    "bold": "F",
+    "italic": "K",
+    "quote": "„ “",
+    "textSize": "Aa",
+    "smaller": "A−",
+    "larger": "A+",
+    "publish": "Veröffentlichen"
+  },
+  "firstChapter": {
+    "another": "Noch eins",
+    "loading": "Ein erstes Kapitel wird gesucht …",
+    "none": "Im Moment gibt es kein erstes Kapitel zu zeigen. Versuche es später noch einmal.",
+    "readLabel": "{{label}}: {{title}}",
+    "night": "Nacht"
+  },
+  "threeWays": {
+    "saved": "Gespeichert"
+  },
+  "noticeboard": {
+    "thread": "Thread",
+    "space": "Raum"
+  },
+  "about": {
+    "pause": "Pause",
+    "play": "Abspielen",
+    "meaningsLabel": "Was der Name bedeutet",
+    "waysLabel": "Wie du helfen kannst",
+    "sources": "Quellen"
+  },
+  "atlasAreas": "Bereiche im Story Atlas",
+  "planShare": {
+    "chapter": "Kapitel {{number}}",
+    "fromStart": "Von Anfang an",
+    "fromChapter": "Ab Kapitel {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} Kommentar",
+    "count_other": "{{count}} Kommentare",
+    "count_few": "{{count}} Kommentare"
+  },
+  "classPoints": {
+    "left_one": "Punkt übrig in dieser Woche",
+    "left_other": "Punkte übrig in dieser Woche",
+    "fewer": "Weniger Punkte für {{name}}",
+    "more": "Mehr Punkte für {{name}}",
+    "left_few": "Punkte übrig in dieser Woche"
+  },
+  "tryCertificate": {
+    "name": "Name auf der Urkunde",
+    "result": "Ergebnis"
+  },
+  "trySpace": {
+    "name": "Name",
+    "banner": "Banner",
+    "atOnce": "Sofort",
+    "byRequest": "Auf Anfrage",
+    "threads": "Threads",
+    "by": "von {{name}}"
+  }
+}

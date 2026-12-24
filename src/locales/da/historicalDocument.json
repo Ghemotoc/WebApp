@@ -1,0 +1,15 @@
+{
+  "historicalGate": {
+    "title": "Et historisk dokument",
+    "work": "<work>{{title}}</work> af {{author}} ({{year}}) er et historisk dokument.",
+    "workNoYear": "<work>{{title}}</work> af {{author}} er et historisk dokument.",
+    "why": "Mange læsere vil finde synspunkterne krænkende eller farlige. Vi publicerer teksten uredigeret, ord for ord, så læserne kan studere historien og forstå, hvordan den slags ideer breder sig. Vi deler ikke synspunkterne, støtter dem ikke og står ikke bag dem.",
+    "acceptance": "Du vælger selv, om du vil læse det. Når du åbner det, accepterer du, at du læser det på eget ansvar, og at vi, så langt loven tillader det, ikke er ansvarlige for, hvad du eller andre gør som følge af det (<terms>Vilkår for brug, punkt 16</terms>).",
+    "confirm": "Jeg forstår og accepterer, åbn det",
+    "saveFailed": "Kunne ikke gemme, at du accepterer. Prøv igen om lidt.",
+    "noteTitle": "Om sammenhængen",
+    "noteBody": "Dette er et historisk dokument, publiceret uredigeret til studie og forståelse. Det indeholder synspunkter, der fremmer vold eller had. Vi deler dem ikke, støtter dem ikke og står ikke bag dem. Du læser det på eget ansvar.",
+    "whyWePublish": "Hvorfor vi publicerer det",
+    "side": "Historisk dokument. Vi står ikke bag synspunkterne. Du læser det på eget ansvar."
+  }
+}

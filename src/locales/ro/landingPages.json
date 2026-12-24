@@ -40,11 +40,28 @@
     "goal_cards": "Carduri cu obiective",
     "journey": "Drum",
     "icon_tiles": "Plăci cu pictograme",
-    "help_band": "Bandă de ajutor"
-  },
-  "languages": {
-    "ro": "Română",
-    "en": "English"
+    "help_band": "Bandă de ajutor",
+    "picture_cards": "Carduri cu imagine",
+    "closing": "Bandă de încheiere",
+    "try_play": "Încearcă un text de teatru",
+    "rename_cast": "Redenumește un personaj",
+    "more_links": "Alte pagini",
+    "atlas_map": "Harta din Atlasul poveștii",
+    "try_recipe": "Încearcă o rețetă",
+    "cook_view": "Modul de gătit",
+    "guide_card": "Card de ghid",
+    "try_atlas": "Încearcă Atlasul poveștii",
+    "plan_share": "Un plan arătat cititorilor",
+    "try_reader": "Încearcă pagina de citit",
+    "classics_languages": "Clasici în limba lor",
+    "trending_row": "Raftul Populare",
+    "completed_row": "Raftul Terminate",
+    "try_comments": "Comentarii pe un rând",
+    "two_lists": "Două liste",
+    "class_room": "Spațiu de clasă",
+    "class_points": "Puncte de clasă de încercat",
+    "try_certificate": "Diplomă de încercat",
+    "try_space": "Spațiu de încercat"
   },
   "dates": {
     "entriesOpen": "Înscrierile încep",
@@ -97,6 +114,14 @@
       "gold": "Auriu",
       "sage": "Salvie",
       "sky": "Cer"
+    },
+    "language": {
+      "label": "Limba de lângă engleză",
+      "hint": "Vizitatorii citesc o limbă doar când pagina are toate textele în ea. Până atunci citesc pagina în engleză.",
+      "missing_one": "Lipsește {{count}} text în {{language}}.",
+      "missing_few": "Lipsesc {{count}} texte în {{language}}.",
+      "missing_other": "Lipsesc {{count}} de texte în {{language}}.",
+      "complete": "Toate textele sunt în {{language}}."
     },
     "blocks": "Blocuri",
     "blocksHint": "Fiecare bloc se editează la fel: apasă Editează pe un bloc și câmpurile lui se deschid lângă această listă.",
@@ -209,7 +234,60 @@
       "end_title": "Final deschis: titlu",
       "end_words": "Final deschis: text",
       "tiles": "Plăci",
-      "ways": "Moduri de a ajuta"
+      "ways": "Moduri de a ajuta",
+      "cards": "Carduri",
+      "second_label": "Textul celui de-al doilea link",
+      "typed_label": "Partea de scris: titlu",
+      "readers_label": "Partea cititorilor: titlu",
+      "scene": "Scenă",
+      "field_label": "Câmpul pentru nume: etichetă",
+      "tint": "Culoarea fundalului",
+      "links": "Linkuri",
+      "areas": "Părți",
+      "people": "Personaje",
+      "ties": "Relații",
+      "closing_picture": "Imagine",
+      "serves": "Porții",
+      "ingredients": "Ingrediente",
+      "recipe_steps": "Pași",
+      "parts": "De ce e nevoie în ghid",
+      "cast_lines": "Personaje: lista",
+      "sheet_role": "Personajul deschis: rândul de sub nume",
+      "sheet_lines": "Personajul deschis: pagina",
+      "world_names": "Lumea poveștii: intrări",
+      "entry_text": "Lumea poveștii: textul intrării deschise",
+      "rules_label": "Lumea poveștii: numele regulilor",
+      "world_rules": "Lumea poveștii: reguli",
+      "act_chapters": "Firul poveștii: capitole",
+      "idea_lines": "Idei: notițe",
+      "reached_label": "Cuvintele de deasupra butoanelor cu capitole",
+      "story_name": "Numele poveștii",
+      "shared_cast": "Personaje arătate",
+      "passage_lines": "Pasaj",
+      "chapter_path": "Adresa capitolului",
+      "classic_lines": "Clasici",
+      "talk_lines": "Rânduri și comentarii",
+      "left_title": "Prima listă, numele",
+      "left_intro": "Prima listă, rândul de sub nume",
+      "left_lines": "Prima listă, rândurile",
+      "left_link": "Prima listă, linkul",
+      "right_title": "A doua listă, numele",
+      "right_intro": "A doua listă, rândul de sub nume",
+      "right_lines": "A doua listă, rândurile",
+      "right_link": "A doua listă, linkul",
+      "room_meta": "Lângă numele clasei",
+      "task_title": "Tema",
+      "task_due": "Termenul",
+      "task_reminder": "Reamintirea",
+      "student_lines": "Elevii",
+      "point_lines": "Capitolele",
+      "person_name": "Numele de pe diplomă",
+      "programme_name": "Concursul sau programul",
+      "class_name": "Clasa",
+      "teacher_name": "Profesorul",
+      "owner_name": "Proprietar",
+      "thread_lines": "Discuții",
+      "space_rules": "Reguli"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -248,7 +326,7 @@
       "bad_format": "rândurile nu urmează formatul din indicație",
       "plans_unequal": "ambele limbi au nevoie de același număr de carduri",
       "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine",
-      "showcase_unknown": "Alege una dintre cele patru imagini sau niciuna.",
+      "showcase_unknown": "Alege una dintre imagini sau niciuna.",
       "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi",
       "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are"
     },
@@ -281,7 +359,7 @@
     "archived": "Pagina este arhivată. Adresa ei nu mai funcționează.",
     "picture": {
       "label": "Imagine (opțional)",
-      "hint": "O imagine: JPEG, PNG sau WebP, până la 5 MB.",
+      "hint": "O imagine: JPEG, PNG sau WebP, până la 25 MB.",
       "remove": "Elimină imaginea",
       "altHint": "Spune ce arată imaginea, pentru cei care nu o pot vedea."
     },
@@ -315,7 +393,7 @@
         "legend": "Pasul {{number}}, {{language}}",
         "add": "Adaugă un pas",
         "remove": "Șterge pasul {{number}}",
-        "howMany": "Adaugă între {{fewest}} și {{most}} pași, la fel în ambele limbi. Scrie titlul ca „Etichetă · Nume”."
+        "howMany": "Adaugă între {{fewest}} și {{most}} pași, la fel în ambele limbi. Numărul apare singur; „Etichetă · Nume” arată eticheta în locul lui."
       },
       "facts_table": {
         "legend": "Rândul {{number}}, {{language}}",
@@ -350,7 +428,35 @@
       "goals": "Un obiectiv pe rând: „număr | nume | text”. Obiectiv: 4, 5, 8, 10 sau 16. Până la 5 rânduri; **îngroșat** merge în text.",
       "stops": "O oprire pe rând: „pictogramă | când | titlu | text”; adaugă „| now” după oprirea de azi. 2 până la 10 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
+      "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, checks (o listă cu bife), link (o propoziție cu [[un nume]], apoi cum a fost scrisă), search (ce s-a scris, apoi fiecare rezultat ; unde se află), series (până la trei titluri de cărți), tags (cuvinte scurte, alăturate), clock (o oră, apoi cuvintele de sub ea), lock (un cuvânt lângă un lacăt), flag (un cuvânt lângă steagul de raportare), pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
+      "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze.",
+      "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și trei rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi.",
+      "areas": "Câte o parte pe rând: „Nume | număr”. Între 2 și 8 rânduri, același număr în ambele limbi. Pagina o arată deschisă pe a doua.",
+      "people": "Câte un personaj pe rând: „Nume | cine este”; adaugă „| protagonist” la cel principal. Între 2 și 12 rânduri, același număr în ambele limbi.",
+      "ties": "Câte o relație pe rând: „Nume | fel | Nume”, cu nume din Personaje. Feluri: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed sau custom, cu propriile cuvinte la final: „Nume | custom | Nume | cuvinte”. Între 1 și 20 de rânduri, același număr în ambele limbi.",
+      "ingredients": "Câte un ingredient pe rând: „cantitate | unitate | ingredient”. Lasă unitatea goală la bucăți întregi: „2 | | cepe”. Între 1 și 20 de rânduri, același număr în ambele limbi.",
+      "recipe_steps": "Câte un pas pe rând: „cuvinte | minute | start”. Minutele adaugă un cronometru, iar start marchează pasul cu care se deschide modul de gătit; ambele pot lipsi. Între 2 și 12 rânduri, același număr în ambele limbi.",
+      "parts": "Câte o parte pe rând: „Nume | cuvinte”. Între 1 și 6 rânduri, același număr în ambele limbi.",
+      "cast_lines": "Câte un personaj pe rând: „Nume | cine e”. Primul e deschis. De la 1 la 8 rânduri, la fel de multe în ambele limbi.",
+      "sheet_lines": "Câte o parte pe rând: „parte | cuvinte”. Părți: appearance, voice, personality, wants, needs, fear_or_wound, secrets, backstory. De la 1 la 8 rânduri.",
+      "world_names": "Câte o intrare pe rând. Prima e deschisă. De la 1 la 10 rânduri, la fel de multe în ambele limbi.",
+      "world_rules": "Câte o regulă pe rând. De la 1 la 6 rânduri, la fel de multe în ambele limbi.",
+      "act_chapters": "Câte un capitol pe rând: „Act | numărul capitolului | titlu | cine îl povestește | număr de cuvinte | published sau draft”. De la 1 la 12 rânduri.",
+      "idea_lines": "Câte o notiță pe rând: „fel | despre ce e | cuvinte”; adaugă „| done” ca să fie bifată. Feluri: question, idea, todo, decision. De la 1 la 8 rânduri.",
+      "shared_cast": "Câte un personaj pe rând: „Nume | cine e | capitol”, capitolul din care îl vede cititorul (1 e începutul). Din capitole se fac butoanele. De la 2 la 8 rânduri.",
+      "passage_lines": "Câte un rând din pasaj pe rând. Semnul de carte începe pe al treilea. De la 3 la 8 rânduri, la fel de multe în ambele limbi.",
+      "classic_lines": "Câte un clasic pe rând: „codul limbii | numele limbii în limba ei | primele cuvinte | carte, autor”; adaugă „| open” ca să apară primul. De la 2 la 6 rânduri, la fel de multe în ambele limbi.",
+      "talk_lines": "„# un rând din poveste”, apoi comentariile lui, câte unul pe rând: „nume | cuvinte” sau „> nume | cuvinte” pentru autor. Adaugă „| open” la rândul care apare primul. De la 2 la 24 de rânduri, la fel de multe în ambele limbi.",
+      "left_lines": "Câte un element pe rând: „titlu | rândul de sub el”. De la 2 la 6, la fel de multe în ambele limbi.",
+      "left_link": "„cuvinte | /adresă”, o pagină de-a noastră, fără limbă în față.",
+      "right_lines": "Câte un element pe rând: „titlu | rândul de sub el”. De la 2 la 6, la fel de multe în ambele limbi.",
+      "right_link": "„cuvinte | /adresă”, o pagină de-a noastră, fără limbă în față.",
+      "student_lines": "Câte un elev pe rând: „pseudonim | ce a făcut”. De la 2 la 6 rânduri, la fel de multe în ambele limbi. Doar pseudonime inventate.",
+      "point_lines": "Câte un capitol pe rând: „titlu | pseudonim | punctele de la început, de la 0 la 3”. De la 2 la 5 rânduri, la fel de multe în ambele limbi.",
+      "programme_name": "Vine după „a câștigat” în propoziția de pe diplomă, de exemplu „Concursul de povești cu fantome”.",
+      "thread_lines": "O discuție pe rând: „titlu | pseudonim | ce scrie lângă”. De la 1 la 5 rânduri, la fel de multe în ambele limbi. Doar pseudonime inventate.",
+      "space_rules": "O regulă pe rând, de la 1 la 6 reguli, la fel de multe în ambele limbi."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -358,9 +464,24 @@
       "reader": "Cititorul, noaptea",
       "forum": "O discuție pe forum",
       "class_space": "Un spațiu de clasă",
-      "cover_wall": "Un perete de coperți"
+      "cover_wall": "Un perete de coperți",
+      "tool": "Caseta de încercat (prima de pe pagină)"
     },
-    "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte"
+    "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte",
+    "tints": {
+      "lilac": "Liliac",
+      "sky": "Bleu",
+      "yellow": "Galben",
+      "pink": "Roz",
+      "green": "Verde"
+    },
+    "offerLine": "Arată oferta pentru primii membri până în ultima ei zi",
+    "closingPictures": {
+      "unravel": "Fir care se deșiră",
+      "paper": "Foaie de hârtie",
+      "yarn": "Gheme de lână",
+      "fluff": "Ghem de puf"
+    }
   },
   "picture": {
     "states": {
@@ -424,7 +545,7 @@
     "three_ways": "Un paragraf arătat în trei feluri: în aplicația de notițe, în editor și publicat, cu nota unui cititor.",
     "story_shelves": "Rafturile În tendințe și Terminate, cu povești reale.",
     "noticeboard": "Discuții din forumuri și spații prinse una lângă alta, apoi câteva fapte.",
-    "timeline": "Între doi și șase pași la rând, fiecare cu o etichetă scurtă, un nume și un rând.",
+    "timeline": "Între doi și șase pași numerotați, unul lângă altul, fiecare cu un nume și un rând.",
     "facts_table": "Între două și opt întrebări cu răspunsuri scurte, într-un tabel.",
     "mission_values": "Misiunea și viziunea alăturate, apoi trei valori, fiecare cu o fotografie în spate.",
     "name_meanings": "Plăci cu imagini; apăsarea uneia arată ce înseamnă numele. Alături poate sta un citat.",
@@ -434,7 +555,23 @@
     "goal_cards": "Până la cinci carduri cu obiective ONU și pictogramele oficiale.",
     "journey": "Opriri pe un fir, cu ziua de azi marcată, care se termină deschis.",
     "icon_tiles": "Două până la patru plăci, fiecare cu o pictogramă, un titlu și un rând.",
-    "help_band": "O bandă închisă la culoare cu moduri de a ajuta și un buton de email."
+    "help_band": "O bandă închisă la culoare cu moduri de a ajuta și un buton de email.",
+    "atlas_map": "O poveste de probă în Atlasul poveștii: părțile lui și harta relațiilor, care funcționează.",
+    "try_recipe": "O rețetă ale cărei cantități urmează porțiile alese de vizitator.",
+    "cook_view": "O rețetă pas cu pas, cu cronometrele ei.",
+    "guide_card": "Numele unui ghid, cu materiale, unelte și note de siguranță.",
+    "try_atlas": "Cele cinci părți ale Atlasului poveștii, cu o poveste inventată, deschise pe rând.",
+    "plan_share": "Alegi până unde a ajuns un cititor și vezi ce personaje îi apar.",
+    "try_reader": "Un pasaj cu hârtia, fontul și mărimea textului din pagina de citit și un semn de carte de mutat.",
+    "classics_languages": "Primele cuvinte din câțiva clasici, câte o limbă pe rând.",
+    "trending_row": "Doar raftul Populare, cu povești reale.",
+    "completed_row": "Doar raftul Terminate, cu povești reale.",
+    "try_comments": "Câteva rânduri dintr-o poveste. O apăsare pe unul îi arată comentariile.",
+    "two_lists": "Două liste alăturate, fiecare cu un link dedesubt.",
+    "class_room": "O clasă cu o temă și cine a predat-o.",
+    "class_points": "Capitole cărora un vizitator le dă puncte, 10 pe săptămână și cel mult 3 pentru fiecare.",
+    "try_certificate": "Diploma reală, cu nume, rezultat și aspect de schimbat.",
+    "try_space": "Un spațiu căruia îi dai nume și culoare, cu discuții și reguli."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -600,7 +737,6 @@
     "night": "Noapte"
   },
   "threeWays": {
-    "tools": "B  I  H  „  •",
     "saved": "Salvat"
   },
   "noticeboard": {
@@ -613,5 +749,35 @@
     "meaningsLabel": "Ce înseamnă numele",
     "waysLabel": "Moduri de a ajuta",
     "sources": "Surse"
+  },
+  "atlasAreas": "Părțile Atlasului poveștii",
+  "planShare": {
+    "chapter": "Capitolul {{number}}",
+    "fromStart": "De la început",
+    "fromChapter": "Din capitolul {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} comentariu",
+    "count_few": "{{count}} comentarii",
+    "count_other": "{{count}} de comentarii"
+  },
+  "classPoints": {
+    "left_one": "punct rămas săptămâna asta",
+    "left_few": "puncte rămase săptămâna asta",
+    "left_other": "de puncte rămase săptămâna asta",
+    "fewer": "Mai puține puncte pentru {{name}}",
+    "more": "Mai multe puncte pentru {{name}}"
+  },
+  "tryCertificate": {
+    "name": "Numele de pe diplomă",
+    "result": "Rezultat"
+  },
+  "trySpace": {
+    "name": "Nume",
+    "banner": "Banner",
+    "atOnce": "Imediat",
+    "byRequest": "La cerere",
+    "threads": "Discuții",
+    "by": "de {{name}}"
   }
 }

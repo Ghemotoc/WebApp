@@ -1,8 +1,8 @@
 /**
- * QuestionItemsFields: the questions and answers of a Questions block, Romanian and English side
- * by side, with "Add a question" and "Remove" (story S1-E11-14; bundle CONTESTS-13a1).
+ * QuestionItemsFields: the questions and answers of a Questions block, two languages side by
+ * side (S1-E18-21), with "Add a question" and "Remove" (story S1-E11-14; bundle CONTESTS-13a1).
  *
- * A question is added or removed in both languages at once, because the page shows the same list
+ * A question is added or removed in every language at once, because the page shows the same list
  * in each language and the database refuses lists of different lengths.
  * Who shows it: BlockCard for a Questions block. What it calls: the question helpers in
  * lib/blocks.ts and CountedField.
@@ -11,15 +11,16 @@ import { Button } from '@/components/ui/Button';
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
 import { CountedField } from '@/features/website/components/staff/CountedField';
 import {
-  landingLanguages,
   landingQuestionLimits,
   type LandingBlock,
   type LandingLanguage,
 } from '@/schemas/landingPages';
 
 import { addQuestion, questionsOf, removeQuestion, withQuestionPart } from '../../lib/blocks';
+import { useEditedLanguages } from '../../lib/editedLanguages';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageOwnName } from '@/lib/language-names';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the fields need. */
@@ -60,7 +61,7 @@ function QuestionLanguageFields({
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
       <legend className="mb-2 p-0 type-body font-semibold text-ink">
-        {t('editor.questionIn', { number: itemIndex + 1, language: t(`languages.${language}`) })}
+        {t('editor.questionIn', { number: itemIndex + 1, language: languageOwnName(language) })}
       </legend>
       <CountedField
         id={idOf('question')}
@@ -86,16 +87,17 @@ function QuestionLanguageFields({
 }
 
 /**
- * One question's fields in both languages.
+ * One question's fields in the two languages being edited.
  *
  * @returns the pair of columns and the Remove button
  */
 function QuestionRow(props: QuestionItemsFieldsProps & { itemIndex: number }) {
   const { t } = useLandingPageTranslation();
+  const editedLanguages = useEditedLanguages();
   return (
     <li className="flex flex-col gap-3 border-t border-hairline pt-3">
       <div className="grid gap-4 md:grid-cols-2">
-        {landingLanguages.map((language) => (
+        {editedLanguages.map((language) => (
           <QuestionLanguageFields key={language} {...props} language={language} />
         ))}
       </div>
@@ -118,7 +120,7 @@ function QuestionRow(props: QuestionItemsFieldsProps & { itemIndex: number }) {
  */
 export function QuestionItemsFields(props: QuestionItemsFieldsProps) {
   const { t } = useLandingPageTranslation();
-  const count = questionsOf(props.block, 'ro').length;
+  const count = questionsOf(props.block, 'en').length;
   const listProblem = problemFor(props.problems, `blocks.${props.index}.items`);
   return (
     <div className="flex flex-col gap-3">

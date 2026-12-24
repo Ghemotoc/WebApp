@@ -1,0 +1,764 @@
+{
+  "nav": {
+    "write": "Skriv"
+  },
+  "yourWriting": {
+    "documentTitle": "Skriv · {{productName}}",
+    "heading": "Skriv",
+    "newStory": "Ny berättelse",
+    "storiesHeading": "Berättelse för berättelse",
+    "signedOut": "Logga in för att se berättelser.",
+    "empty": {
+      "filteredTitle": "Inga berättelser med den statusen"
+    },
+    "created": "Berättelsen är sparad. Bara du ser den tills kapitel ett är ute.",
+    "lead": {
+      "stories_one": "En berättelse.",
+      "stories_few": "{{words}} berättelser.",
+      "stories_other": "{{words}} berättelser.",
+      "waiting": "Kapitel {{number}} av {{title}} väntar.",
+      "waitingWithReaders_one": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+      "waitingWithReaders_few": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+      "waitingWithReaders_other": "Kapitel {{number}} av {{title}} väntar, och det gör {{readers}} läsare också.",
+      "numberWords": {
+        "2": "Två",
+        "3": "Tre",
+        "4": "Fyra",
+        "5": "Fem",
+        "6": "Sex",
+        "7": "Sju",
+        "8": "Åtta",
+        "9": "Nio",
+        "10": "Tio"
+      }
+    },
+    "storyCountLabel_one": "{{count}} berättelse",
+    "storyCountLabel_few": "{{count}} berättelser",
+    "storyCountLabel_other": "{{count}} berättelser"
+  },
+  "breadcrumb": {
+    "label": "Var du är",
+    "writing": "Skriv"
+  },
+  "newStory": {
+    "documentTitle": "Börja på en ny berättelse · {{productName}}",
+    "back": "Tillbaka",
+    "crumb": "Ny berättelse",
+    "heading": "Börja på en ny berättelse",
+    "intro": "Fem snabba steg, sedan kapitel ett. Du kan ändra allt senare i berättelsens inställningar.",
+    "basics": "Grunderna",
+    "title": "Titel",
+    "blurb": "Baksidestext",
+    "blurbHint": "{{count}} av {{max}} tecken.",
+    "language": "Berättelsens språk",
+    "languageHint": "Lägg till andra språk senare som utgåvor.",
+    "languageSearch": "Hitta ett språk",
+    "languageMatches_one": "{{count}} språk",
+    "languageMatches_few": "{{count}} språk",
+    "languageMatches_other": "{{count}} språk",
+    "languageNoMatch": "Inget språk stämmer med ”{{text}}”.",
+    "languageRemove": "Ta bort {{language}}",
+    "categoryAndTags": "Kategori, taggar och plats",
+    "category": "Kategori",
+    "tags": "Taggar",
+    "tagsHint": "{{count}} av {{max}} taggar, åtskilda med komma. Stora bokstäver och accenter spelar ingen roll. Nya taggar visas när teamet har godkänt dem.",
+    "tagsFull": "{{max}} av {{max}} taggar. Ta bort en för att lägga till en annan.",
+    "tagPlaceholder": "Lägg till en tagg",
+    "removeTag": "Ta bort taggen {{tag}}",
+    "missing": "Kvar att göra: {{steps}}.",
+    "cancel": "Avbryt",
+    "create": "Skapa och skriv kapitel ett",
+    "creating": "Skapar …",
+    "notActive": "Bekräfta e-postadressen och välj ett användarnamn för att börja på en berättelse.",
+    "createFailed": "Det gick inte att spara berättelsen. Försök igen.",
+    "tagWaiting": "(väntar på godkännande)",
+    "suggestedTags": "Föreslagna taggar",
+    "addSuggestedTag": "Lägg till taggen {{tag}}",
+    "allSuggestions_one": "Visa {{count}} förslag",
+    "allSuggestions_few": "Visa {{count}} förslag",
+    "allSuggestions_other": "Visa {{count}} förslag",
+    "fewerSuggestions": "Visa färre förslag",
+    "stepsLabel": "Steg för att börja på en berättelse",
+    "steps": {
+      "categoryLanguage": "Kategori och språk",
+      "basics": "Grunderna",
+      "book": "Boken",
+      "cover": "Omslag",
+      "whoCanRead": "Vem som kan läsa",
+      "labels": "Märkning, åldersgräns och AI"
+    },
+    "summary": {
+      "noTitle": "Ingen titel än",
+      "setIn": "Utspelar sig i {{countries}}",
+      "coverAutomatic": "Automatiskt omslag",
+      "coverDrawn": "Ritat omslag",
+      "coverUpload": "Din bild"
+    },
+    "whatAreYouWriting": "Vad ska du skriva?",
+    "languageStartsHint": "Börjar på webbplatsens språk. Lägg till andra språk senare som utgåvor.",
+    "blurbPlaceholder": "Vem handlar den om, och vad händer?",
+    "categoryCards": {
+      "fiction": "Kapitel, platser och hela planen i Story Atlas",
+      "nonfiction_essays": "Kapitel, platser och en plan med källor",
+      "poetry": "En diktsamling där varje dikt är satt som vers",
+      "plays": "Scener satta som en pjäs, en rollista och en plan i akter"
+    },
+    "stepBar": {
+      "step": "Steg {{number}}",
+      "now": "Steg {{number}} · nu",
+      "done": "Steg {{number}} · {{summary}}"
+    },
+    "next": "Nästa",
+    "nothingPublic": "Inget är offentligt förrän kapitel ett är ute.",
+    "createPoem": "Skapa och skriv dikt ett",
+    "poetry": {
+      "title": "Bokens titel",
+      "blurb": "Om dikterna",
+      "blurbHint": "{{count}} av {{max}} tecken.",
+      "note": "Varje del är en dikt och visas som vers."
+    },
+    "preview": {
+      "kicker": "Förhandsvisning",
+      "untitled": "Berättelse utan titel",
+      "noFacts": "Kategori och åldersgräns visas här",
+      "fillsIn": "Omslaget och kortet fylls i medan du skriver.",
+      "noBlurb": "Baksidestexten visas här.",
+      "coverNote": "Det automatiska omslaget är en Etikett. I steg 3 finns fyra stilar till. Åldersgränsen kommer i steg 5.",
+      "poems_one": "{{count}} dikt",
+      "poems_few": "{{count}} dikter",
+      "poems_other": "{{count}} dikter",
+      "changesTitle": "Vad varje val ändrar",
+      "changesText": "Pjäser har scener och en rollista. Poesi visas som vers. Om du byter kategori senare finns texten kvar."
+    },
+    "categoryRowHint": "{{category}}. Texten finns kvar om du byter.",
+    "optional": "valfritt"
+  },
+  "categories": {
+    "fiction": "Skönlitteratur",
+    "poetry": "Poesi",
+    "nonfiction_essays": "Facklitteratur",
+    "plays": "Pjäser"
+  },
+  "languages": {
+    "ro": "Română",
+    "en": "English",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "nb": "Norsk bokmål",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
+  },
+  "cover": {
+    "heading": "Omslag",
+    "kindLabel": "Typ av omslag",
+    "draw": "Rita ett omslag",
+    "preview": "Förhandsvisning",
+    "previewLabel": "Förhandsvisning av omslaget: {{design}}, bakgrund i {{background}} med {{part}} i {{accent}}. Titel {{title}}, av {{penName}}.",
+    "partLine": "understrykning",
+    "partBand": "band",
+    "partPattern": "mönster",
+    "untitled": "Berättelse utan titel",
+    "pickBackground": "Välj en bakgrund. Vi lägger till titeln och pseudonymen.",
+    "designs": "Bakgrunder",
+    "tileTitle": "Titel",
+    "changeColours": "Ändra färgerna",
+    "background": "Bakgrund",
+    "accent": "Mönster eller accent",
+    "backgroundChoice": "Bakgrund: {{colour}}",
+    "accentChoice": "Mönster eller accent: {{colour}}",
+    "accentNotePlain": "Färgar linjen under titeln.",
+    "accentNoteTwotone": "Färgar bandet längst ner, där titeln står.",
+    "accentNotePattern": "Färgar mönstret.",
+    "autoContrast": "Vi väljer mörk eller ljus text så att titeln alltid går lätt att läsa.",
+    "drawnNote": "Ritade omslag kräver inga bildrättigheter och visas direkt.",
+    "automatic": {
+      "intro": "Hoppa över det här så väljer vi ett av omslagen. Du kan byta när som helst.",
+      "current": "Nu: {{design}}, valt automatiskt.",
+      "chosen": "Du har valt ett omslag.",
+      "use": "Använd det automatiska omslaget"
+    },
+    "designNames": {
+      "ink": "Bläck",
+      "violet": "Violett",
+      "raspberry": "Hallon",
+      "coral": "Korall",
+      "orange": "Orange",
+      "yellow": "Gul",
+      "green": "Grön",
+      "turquoise": "Turkos",
+      "sky": "Himmel",
+      "blue": "Blå",
+      "lilac": "Lila",
+      "pink": "Rosa",
+      "stripes": "Guldränder",
+      "dots": "Prickar",
+      "grid": "Rutpapper",
+      "waves": "Vågor",
+      "starry": "Stjärnnatt",
+      "sparkles": "Gnistor",
+      "twotone": "Tvåfärgat",
+      "arches": "Valv",
+      "rings": "Ringar",
+      "forestwaves": "Skogsvågor",
+      "blushdots": "Puderprickar",
+      "skylines": "Himmelslinjer",
+      "goldgrid": "Guldrutor",
+      "plum": "Plommon",
+      "gold": "Guld",
+      "blush": "Puder",
+      "sage": "Salvia",
+      "paper": "Papper",
+      "crimson": "Karmosin",
+      "seaglass": "Havsglas",
+      "peach": "Persika",
+      "pistachio": "Pistage",
+      "candy": "Karamell",
+      "linkblue": "Indigo",
+      "classic_luceafarul": "Aftonstjärna",
+      "classic_the_raven": "Korp",
+      "classic_goblin_market": "Trollfrukt"
+    },
+    "colourNames": {
+      "ink": "Bläck",
+      "violet": "Violett",
+      "raspberry": "Hallon",
+      "coral": "Korall",
+      "orange": "Orange",
+      "yellow": "Gul",
+      "green": "Grön",
+      "turquoise": "Turkos",
+      "sky": "Himmel",
+      "blue": "Blå",
+      "lilac": "Lila",
+      "pink": "Rosa",
+      "plum": "Plommon",
+      "gold": "Guld",
+      "blush": "Puder",
+      "sage": "Salvia",
+      "paper": "Papper",
+      "crimson": "Karmosin",
+      "seaglass": "Havsglas",
+      "peach": "Persika",
+      "pistachio": "Pistage",
+      "candy": "Karamell",
+      "linkblue": "Indigo"
+    },
+    "uploadLater": "Egen bild? Spara berättelsen och ladda sedan upp bilden i berättelsens inställningar.",
+    "uploadChosen": "Den uppladdade bilden är omslaget. Välj ett motiv nedan för att byta.",
+    "newDesign": "Ny",
+    "designNameNew": "{{name}}, ny",
+    "look": {
+      "styleLabel": "Stil",
+      "fontLabel": "Titelns typsnitt",
+      "styles": {
+        "label": "Etikett",
+        "big_title": "Stor titel",
+        "initial": "Initial",
+        "picture": "Bild",
+        "custom": "Eget"
+      },
+      "fonts": {
+        "reading": "Literata",
+        "display": "Funnel Display",
+        "sans": "Inter",
+        "hand": "Playwrite Cuba"
+      },
+      "automaticNote": "Automatiska omslag har alltid en etikett. Titelns typsnitt går att ändra.",
+      "saveCoverFirst": "Spara omslaget först och välj sedan stil.",
+      "saved": "Stilen är sparad.",
+      "failed": "Det gick inte att spara stilen. Försök igen.",
+      "doesNotFit": "Den stilen passar inte det här omslaget. Spara omslaget först.",
+      "needsForAutomatic": "Stor titel och Initial behöver en bakgrund nedan. Bild och Eget behöver en uppladdad bild.",
+      "needsForDrawn": "Bild och Eget behöver en uppladdad bild.",
+      "needsForUpload": "Etikett, Stor titel och Initial behöver en bakgrund nedan."
+    }
+  },
+  "preview": {
+    "eyebrow": "Så ser läsarna den",
+    "onlyYou": "Bara du",
+    "noBlurb": "Baksidestexten visas här.",
+    "deleteLater": "Du kan radera den senare i berättelsens inställningar. Den döljs direkt och försvinner för gott efter 30 dagar. Ångra går fram till dess."
+  },
+  "errors": {
+    "titleMissing": "Ge berättelsen en titel.",
+    "titleTooLong": "En titel får ha högst 200 tecken.",
+    "blurbTooLong": "En baksidestext får ha högst 500 tecken.",
+    "languageMissing": "Välj berättelsens språk.",
+    "categoryMissing": "Välj en kategori.",
+    "tagTooLong": "En tagg får ha högst 40 tecken.",
+    "tooManyTags": "Högst 10 taggar.",
+    "duplicateTag": "Två taggar är likadana om man bortser från stora bokstäver och accenter.",
+    "loadFailed": "Det gick inte att ladda sidan. Försök igen.",
+    "storyIdInvalid": "Det gick inte att skapa berättelsen. Ladda om och försök igen.",
+    "ratingRequired": "Välj en åldersgräns.",
+    "aiRequired": "Ange om du har använt AI.",
+    "abuseNeedsRating": "Berättelser om övergrepp eller tvång behöver åldersgränsen Unga vuxna eller Vuxna.",
+    "abuseNeedsNote": "Berättelser om övergrepp eller tvång behöver en innehållsvarning.",
+    "contentNoteTooLong": "En innehållsvarning får ha högst {{max}} tecken.",
+    "chapterCreateFailed": "Berättelsen är sparad, men kapitel ett öppnades inte. Öppna det från Skriv.",
+    "ratingReasonsMissing": "Kryssa i minst ett skäl till åldersgränsen Unga vuxna eller Vuxna.",
+    "setInInvalid": "Välj ett land i listan.",
+    "setInTooMany": "Högst 5 länder.",
+    "genreInvalid": "Välj en genre i listan.",
+    "genresTooMany": "Högst 3 genrer.",
+    "pickCategory": "Välj en för att gå vidare.",
+    "blurbMissing": "Skriv en baksidestext på en eller två meningar för att gå vidare.",
+    "moodInvalid": "Välj en stämning i listan.",
+    "moodsTooMany": "Högst 2 stämningar."
+  },
+  "storyCard": {
+    "settings": "Berättelsens inställningar",
+    "seePage": "Se berättelsens sida",
+    "writeChapterOne": "Skriv kapitel ett",
+    "continueChapter": "Fortsätt med kapitel {{number}}",
+    "manageChapters": "Hantera kapitel",
+    "languages": "Språk",
+    "atlas": "Story Atlas",
+    "chaptersOut_one": "{{count}} kapitel ute",
+    "chaptersOut_few": "{{count}} kapitel ute",
+    "chaptersOut_other": "{{count}} kapitel ute",
+    "inDraft": "kapitel {{number}} är utkast",
+    "nothingPublished": "inget publicerat än",
+    "chapters": "Kapitel",
+    "seeAllStats": "Se all statistik",
+    "open": "Öppna",
+    "reads_one": "{{value}} läsning",
+    "reads_few": "{{value}} läsningar",
+    "reads_other": "{{value}} läsningar"
+  },
+  "status": {
+    "heading": "Status och kommentarer",
+    "label": "Status",
+    "ongoing": "Pågående",
+    "completed": "Avslutad",
+    "hint": "Visas på berättelsens kort, och läsare kan filtrera på den. Byter du tillbaka till Pågående försvinner markeringen för sista kapitlet.",
+    "filterLabel": "Visa",
+    "all": "Alla berättelser"
+  },
+  "visibility": {
+    "heading": "Vem som kan läsa den",
+    "label": "Vem som kan läsa den",
+    "options": {
+      "public": "Offentlig",
+      "unlisted": "Olistad",
+      "private": "Privat"
+    },
+    "hints": {
+      "public": "Går att hitta i Läs, i sökningen, bland taggarna och på profilen.",
+      "unlisted": "Bara den som har länken kan läsa. Syns inte i Läs, i sökningen, bland taggarna eller på profilen. De som redan har sparat eller följer den har den kvar.",
+      "private": "Bara du kan läsa den, även om kapitel är ute. Ingen får veta när det kommer nya kapitel."
+    },
+    "chosenHint": "{{name}}: {{hint}}"
+  },
+  "readOn": {
+    "hints": {
+      "web_and_app": "Kapitlen öppnas på webben och i appen.",
+      "app_only": "Webben visar omslaget, baksidestexten och listan över kapitel. Kapitlen öppnas i appen, där det är svårare att kopiera."
+    },
+    "notYet": "Apparna från {{productName}} är inte ute än, så inloggade läsare läser alla kapitel på webben. Vi säger till innan ”Bara i appen” börjar gälla."
+  },
+  "whoCanReadCard": {
+    "heading": "Vem kan läsa berättelsen?",
+    "visibility": "Synlighet",
+    "appOnly": "Bara appen"
+  },
+  "comments": {
+    "label": "Vem som kan kommentera",
+    "everyone": "Alla",
+    "followers": "Bara följare",
+    "nobody": "Ingen",
+    "everyoneNote": "Läsare kan kommentera varje kapitel.",
+    "followersNote": "Bara följare kan kommentera. Kommentarer som redan finns är kvar.",
+    "nobodyNote": "Döljer kommentarer som finns och stoppar nya."
+  },
+  "commentPause": {
+    "label": "Pausa nya kommentarer",
+    "offNote": "Kommentarer som redan finns är kvar och går fortfarande att anmäla.",
+    "until": "Pausade till {{when}}.",
+    "lengthLabel": "Hur länge",
+    "lengths": {
+      "24h": "24 timmar",
+      "3d": "3 dagar",
+      "7d": "7 dagar"
+    }
+  },
+  "quoteCards": {
+    "label": "Citatkort och länkar till stycken",
+    "on": "På. Läsare kan dela ett stycke per kapitel som bild, och länkar som öppnas vid ett stycke.",
+    "off": "Av. Läsare kan bara dela länkar till kapitel, inga citatkort eller länkar till stycken."
+  },
+  "pictureSharing": {
+    "label": "Dela bilder",
+    "on": "På. Läsare kan dela kontrollerade bilder ur kapitlen som ett kort med pseudonymen och en länk.",
+    "off": "Av. Läsare kan inte dela bilder ur kapitlen."
+  },
+  "cardColour": {
+    "label": "Färg på citatkort och bildkort",
+    "ourDefault": "Förval",
+    "hint": "Läsarnas nya kort får den här färgen från början. Varje läsare kan välja en annan."
+  },
+  "settings": {
+    "documentTitle": "{{title}} · Inställningar",
+    "heading": "Berättelsens inställningar",
+    "save": "Spara ändringar",
+    "saving": "Sparar …",
+    "saved": "Sparat.",
+    "saveFailed": "Det gick inte att spara ändringarna. Försök igen.",
+    "notFound": "Berättelsen finns inte på det här kontot.",
+    "intro": "{{title}}. Läsare ser ändringarna när du har sparat.",
+    "unsaved": "Du har ändringar som inte är sparade.",
+    "cancel": "Avbryt",
+    "applyNote": "Ändringarna gäller när du trycker på Spara ändringar."
+  },
+  "deleteStory": {
+    "heading": "Radera berättelsen",
+    "intro": "Berättelsen och kapitlen döljs direkt och försvinner för gott efter 30 dagar.",
+    "button": "Radera berättelsen",
+    "keep": "Behåll berättelsen",
+    "deleted": "Berättelsen är raderad. Den är dold nu och borta för gott den {{date}}.",
+    "undo": "Ångra",
+    "dialogTitle": "Radera {{title}}?",
+    "typeTitle": "Skriv titeln för att radera den",
+    "titleMismatch": "Skriv titeln exakt som ovan.",
+    "confirm": "Radera berättelsen",
+    "failed": "Berättelsen raderades inte. Försök igen.",
+    "undoFailed": "Det gick inte att få tillbaka berättelsen. Försök igen.",
+    "dialogBody": "Döljs direkt, ligger 30 dagar i Nyligen raderat där du kan ångra, och raderas sedan för gott.",
+    "goesPublished_one": "{{count}} publicerat kapitel",
+    "goesPublished_few": "{{count}} publicerade kapitel",
+    "goesPublished_other": "{{count}} publicerade kapitel",
+    "goesDrafts_one": "{{count}} utkast",
+    "goesDrafts_few": "{{count}} utkast",
+    "goesDrafts_other": "{{count}} utkast",
+    "goesComments": "deras kommentarer och anteckningar",
+    "goesWith": "{{list}} försvinner också.",
+    "goesNothing": "Inga kapitel än, så inget annat försvinner."
+  },
+  "recentlyDeleted": {
+    "heading": "Nyligen raderat",
+    "deletedWhen": "Raderad {{when}}",
+    "goneOnLine": "borta för gott den {{date}}"
+  },
+  "labels": {
+    "heading": "Märkning",
+    "intro": "Märkningen visas på berättelsens kort och sida. Fanfiction och parodi måste kryssas i.",
+    "fanFiction": "Fanfiction",
+    "fanFictionHint": "Använder karaktärer eller en värld från någon annans bok, film, spel eller serie.",
+    "parody": "Parodi",
+    "parodyHint": "Härmar med avsikt ett annat verk för att skämta om det eller kommentera det.",
+    "abuse": "Handlar om övergrepp eller tvång",
+    "abuseHint": "Övergrepp, tvång eller grooming är ett tema. Kräver åldersgränsen Unga vuxna eller Vuxna och en innehållsvarning.",
+    "contentNote": "Innehållsvarning",
+    "contentNoteHint": "En kort varning som läsarna ser först. {{count}} av {{max}} tecken.",
+    "rating": "Åldersgräns",
+    "required": "(obligatoriskt)",
+    "ratingNoteAllAges": "Alla kan hitta och läsa den. Välj Unga vuxna eller Vuxna för att dölja den för yngre läsare.",
+    "ratingNoteHidden": "Dold för alla under {{age}} år i sökningen, i Läs och på profilen. Läsare ser åldersgränsen först.",
+    "ratingUnderSixteen": "Skribenter under 16 år kan välja För alla.",
+    "ratingUnderEighteen": "Skribenter under 18 år kan välja För alla eller Unga vuxna.",
+    "adultNeeds18": "Åldersgränsen Vuxna är för skribenter som är 18 år eller äldre. För att publicera ändrar du det som gör att berättelsen behöver den och sänker sedan åldersgränsen, eller låter berättelsen vara privat.",
+    "adultClosed": "Bara du kan se den här berättelsen nu.",
+    "guide": {
+      "all_ages": {
+        "who": "För alla som är gamla nog att gå med, och passar i skolan",
+        "what": "Får innehålla lindrigt våld och fara, några svordomar, romantik utan sexuella detaljer, sorgliga eller läskiga teman."
+      },
+      "13_plus": {
+        "who": "För alla som är gamla nog att gå med, och passar i skolan",
+        "what": "Får innehålla lindrigt våld och fara, några svordomar, romantik utan sexuella detaljer, sorgliga eller läskiga teman."
+      },
+      "16_plus": {
+        "who": "För läsare från 16 år",
+        "what": "Får innehålla grova svordomar, mer intensivt våld, sex som nämns men inte skildras, droger och alkohol. Får också innehålla självskada som skildras med omsorg, med en innehållsvarning där det behövs."
+      },
+      "18_plus": {
+        "who": "För läsare från 18 år",
+        "what": "Får innehålla detaljerat sex mellan vuxna, grovt våld och genren Erotik, som alltid ger åldersgränsen Vuxna."
+      }
+    },
+    "guideRule": "Oavsett åldersgräns: inget sexuellt innehåll med någon under 18 år, verklig eller påhittad. Osäker? Välj den högre åldersgränsen. Vårt team kan ändra den om en läsare anmäler det.",
+    "reasons": "Varför är den {{rating}}?",
+    "reasonsHint": "Kryssa i allt som stämmer.",
+    "reasonNames": {
+      "sexual_content": "Sexuellt innehåll",
+      "nudity": "Nakenhet",
+      "graphic_violence": "Detaljerat våld eller blodiga scener",
+      "strong_language": "Grovt språk",
+      "drugs": "Droger",
+      "self_harm": "Självskada",
+      "dark_themes": "Mörka teman"
+    },
+    "ai": "Har du använt AI?",
+    "aiHint": "Visas som märkning. Om någon anmäler att den saknas avgör en människa i vårt team. Vi använder aldrig AI-detektorer.",
+    "previewBanner": "{{rating}}: dold för läsare under {{age}} år",
+    "ratingsLink": "Vad åldersgränserna betyder",
+    "abuseWithNeeds": "Handlar om övergrepp eller tvång (kräver åldersgränsen Unga vuxna eller Vuxna och en innehållsvarning)",
+    "ratingExplained": "Vad åldersgränsen betyder",
+    "choose": "Välj"
+  },
+  "rating": {
+    "all_ages": "För alla",
+    "13_plus": "För alla",
+    "16_plus": "Unga vuxna",
+    "18_plus": "Vuxna"
+  },
+  "aiDisclosure": {
+    "no_ai": "Ingen AI",
+    "ai_brainstorming": "AI för idéer eller disposition",
+    "partly_ai_written": "Delvis skriven av AI",
+    "undisclosed": "Skriven av AI, inte angivet"
+  },
+  "pills": {
+    "fanFiction": "Fanfiction",
+    "parody": "Parodi"
+  },
+  "rankBadges": {
+    "legend": "Märken på omslaget",
+    "intro": "Omslaget visar berättelsens bästa placeringar i sina taggar, till exempel ”Nr 4 i Fantasy”. Vi visar de 3 bästa, eller välj upp till 3 taggar här. Placeringar visas när berättelsen har läsare.",
+    "pickLabel": "Taggar att visa som märken",
+    "rankOf": "{{tag}} · nr {{rank}} av {{count}}",
+    "noRank": "{{tag}} · ingen placering än",
+    "automatic": "Visar de 3 bästa placeringarna.",
+    "picked_one": "Visar {{count}} tagg som du har valt.",
+    "picked_few": "Visar {{count}} taggar som du har valt.",
+    "picked_other": "Visar {{count}} taggar som du har valt.",
+    "useBest": "Visa de 3 bästa placeringarna i stället",
+    "full": "3 är valda. Stäng av en för att välja en annan.",
+    "noTags": "Godkända taggar visas här när berättelsen är sparad med taggar.",
+    "saved": "Sparat. Läsare ser märkena inom några minuter.",
+    "saveFailed": "Det gick inte att spara märkena. Försök igen."
+  },
+  "dashboard": {
+    "fewerThanFive": "färre än 5",
+    "fewerShort": "< 5",
+    "loadFailed": "Det gick inte att ladda siffrorna. Försök igen.",
+    "totals": {
+      "heading": "Så reagerar läsarna",
+      "periodLabel": "Tidsperiod",
+      "last30Days": "Senaste 30 dagarna",
+      "allTime": "Sedan starten",
+      "reads": "Läsningar",
+      "likes": "Gilla-markeringar",
+      "readers": "Läsare",
+      "notes": "Anteckningar",
+      "upFirst": "upp {{value}} % mot månaden innan",
+      "downFirst": "ner {{value}} % mot månaden innan",
+      "up": "upp {{value}} %",
+      "down": "ner {{value}} %",
+      "same": "samma som månaden innan",
+      "privacyLine": "Skribenter ser aldrig vem som har läst. Under 5 läsare visas som ”färre än 5”.",
+      "privacyFact": "Bara summor",
+      "privacyTipLabel": "Om att bara visa summor"
+    },
+    "followers": {
+      "rangeLabel": "Tidsintervall",
+      "rangesInSentence": {
+        "7": "senaste 7 dagarna",
+        "30": "senaste 30 dagarna",
+        "90": "senaste 90 dagarna",
+        "365": "senaste 365 dagarna"
+      },
+      "plotName": "Följare över tid, {{range}}",
+      "tableCaption": {
+        "day": "Följare i slutet av varje dag, {{range}}",
+        "week": "Följare i slutet av varje vecka, {{range}}",
+        "month": "Följare i slutet av varje månad, {{range}}"
+      },
+      "whenColumn": {
+        "day": "Dag",
+        "week": "Vecka från",
+        "month": "Månad"
+      },
+      "totalColumn": "Följare",
+      "gainedColumn": {
+        "day": "Nya den dagen",
+        "week": "Nya den veckan",
+        "month": "Nya den månaden"
+      },
+      "tipTotal_one": "{{value}} följare",
+      "tipTotal_few": "{{value}} följare",
+      "tipTotal_other": "{{value}} följare",
+      "tipTotalFew": "färre än 5 följare",
+      "tipWhen": {
+        "day": "{{date}}",
+        "week": "veckan från {{date}}",
+        "month": "{{date}}"
+      },
+      "tipGained": "+{{value}}",
+      "tipGainedFew": "färre än 5 nya",
+      "loadFailed": "Det gick inte att ladda följarna. Försök igen.",
+      "boxHeading": "Följare över tid",
+      "rangesShort": {
+        "7": "7 dagar",
+        "30": "30 dagar",
+        "90": "90 dagar",
+        "365": "12 månader"
+      },
+      "viewLabel": "Visa som",
+      "chart": "Diagram",
+      "table": "Tabell"
+    },
+    "notPublished": {
+      "heading": "Inte publicerat än",
+      "empty": "Inget väntar: alla kapitel är ute.",
+      "savedWhen": "sparat {{when}}",
+      "edit": "Redigera",
+      "reschedule": "Ändra tiden",
+      "rowTitle": "{{story}} · kapitel {{number}}"
+    },
+    "table": {
+      "regionLabel": "Siffror per kapitel för {{title}}. Rulla i sidled på små skärmar.",
+      "caption": "Siffror per kapitel sedan starten.",
+      "chapter": "Kapitel",
+      "status": "Läge",
+      "reads": "Läsningar",
+      "likes": "Gilla-markeringar",
+      "comments": "Anteckningar",
+      "row": "{{number}} · {{title}}"
+    },
+    "comments": {
+      "onChapter": "till kapitel {{number}} · {{when}}",
+      "reply": "Svara",
+      "replyLabel": "Svara {{name}} på kapitel {{number}}",
+      "empty": "Inga kommentarer än. Läsarnas kommentarer till kapitel visas här.",
+      "onChapterOf": "till kapitel {{number}} av {{title}} · {{when}}",
+      "boxHeading": "Senaste anteckningarna och kommentarerna",
+      "inbox": "Inkorg",
+      "rowMeta": "{{name}} · kommentar till {{title}}, kapitel {{number}} · {{when}}",
+      "quote": "”{{text}}”"
+    }
+  },
+  "allComments": {
+    "documentTitle": "Kommentarer till kapitlen",
+    "back": "Skriv",
+    "eyebrow": "Skriv · kommentarer",
+    "heading": "Kommentarer till kapitlen",
+    "lead": "Läsarnas kommentarer till varje kapitel, nyast först.",
+    "storyLabel": "Berättelse",
+    "everyStory": "Alla berättelser",
+    "listLabel": "Kommentarer",
+    "showOlder": "Visa äldre",
+    "loadFailed": "Det gick inte att ladda kommentarerna. Försök igen."
+  },
+  "whereItShows": {
+    "heading": "Var den visas",
+    "intro": "Dölj kapitlen i valda länder. Läsare där ser bara bokens sida. Det styrs av anslutningen, så det går att komma runt med en VPN. Sökmotorer visar bokens sida, aldrig kapitlen."
+  },
+  "setIn": {
+    "label": "Utspelar sig i",
+    "search": "Sök efter ett land",
+    "hint": "Var den utspelar sig. {{count}} av {{max}} länder.",
+    "full": "{{max}} av {{max}} länder. Ta bort ett för att lägga till ett annat.",
+    "remove": "Ta bort {{country}}",
+    "groupLabel": "Länder där berättelsen utspelar sig",
+    "preview": "Utspelar sig i {{countries}}"
+  },
+  "genres": {
+    "label": "Genrer",
+    "search": "Sök efter en genre",
+    "hint": "Skriv några bokstäver och välj sedan. {{count}} av {{max}} genrer.",
+    "full": "{{max}} av {{max}} genrer. Ta bort en för att lägga till en annan.",
+    "remove": "Ta bort {{genre}}",
+    "groupLabel": "Berättelsens genrer",
+    "needsAdultRating": "Den här genren kräver åldersgränsen Vuxna. Ställ in den under Märkning, åldersgräns och AI.",
+    "suggested": "Föreslagna genrer",
+    "addSuggested": "Lägg till genren {{genre}}"
+  },
+  "moods": {
+    "label": "Stämningar",
+    "hint": "Hur den känns att läsa. Välj högst {{max}}.",
+    "full": "{{max}} av {{max}} stämningar. Kryssa ur en för att välja en annan.",
+    "groupLabel": "Berättelsens stämningar",
+    "loadFailed": "Det gick inte att ladda stämningarna. Försök igen.",
+    "fromTag": "#{{tag}} låter som stämningen {{mood}}.",
+    "tickFromTag": "Kryssa i {{mood}}"
+  },
+  "writeEmpty": {
+    "title": "Inget skrivet än",
+    "lead": "Berättelser, dikter och pjäser visas här, med läsarnas reaktioner när kapitel ett är ute.",
+    "newStory": "Ny berättelse",
+    "plan": "Planera innan du skriver",
+    "joinClass": "Gå med i en klass",
+    "box": {
+      "title": "Varje berättelse börjar med ett kapitel",
+      "line": "Skriv det, publicera när det är klart, så får följarna veta det."
+    },
+    "guides": {
+      "heading": "Guider för en första berättelse",
+      "all": "Skrivguider"
+    },
+    "steps": {
+      "label": "Det här händer sedan",
+      "kicker": "Tre steg till en första läsare",
+      "write": {
+        "title": "Skriv kapitel 1",
+        "line": "Utkast sparas medan du skriver. Bara du ser dem."
+      },
+      "publish": {
+        "title": "Publicera nu eller en vald dag",
+        "line": "Ställ in åldersgräns och kommentarer en gång, för hela berättelsen."
+      },
+      "readers": {
+        "title": "Läsarna hittar den",
+        "line": "Följarna får en notis. Deras anteckningar och gilla-markeringar visas här."
+      }
+    }
+  },
+  "linesLoved": {
+    "heading": "Rader som läsarna älskade",
+    "caption": "{{title}}, kapitel {{number}} · älskad av {{count}} läsare",
+    "captionFew": "{{title}}, kapitel {{number}} · älskad av färre än 5 läsare",
+    "empty": "Inga älskade rader än. Rader som läsare delar eller antecknar till visas här.",
+    "loadFailed": "Det gick inte att ladda raderna. Försök igen.",
+    "quote": "”{{text}}”"
+  },
+  "settingsNav": {
+    "label": "Delar av berättelsens inställningar",
+    "basics": "Grunderna",
+    "cover": "Omslag",
+    "rating": "Åldersgräns och märkning",
+    "comments": "Kommentarer och delning",
+    "status": "Status och vem som läser",
+    "where": "Var den visas",
+    "languages": "Språk och klass",
+    "delete": "Radera berättelsen",
+    "ratingHint": "Läsare ser åldersgränsen först.",
+    "deleteHint": "Döljs direkt, ligger 30 dagar i Nyligen raderat där du kan ångra, och är sedan borta.",
+    "preview": "Förhandsvisning",
+    "previewNote": "Ändringarna förhandsvisas här innan du sparar.",
+    "chapterCount_one": "{{count}} kapitel",
+    "chapterCount_few": "{{count}} kapitel",
+    "chapterCount_other": "{{count}} kapitel",
+    "languagesLabel": "Språk",
+    "manageLanguages": "Hantera språk",
+    "original": "{{language}}, originalet",
+    "edition_one": "Utgåva på {{language}}, {{published}} av {{count}} kapitel översatt",
+    "edition_few": "Utgåva på {{language}}, {{published}} av {{count}} kapitel översatta",
+    "edition_other": "Utgåva på {{language}}, {{published}} av {{count}} kapitel översatta"
+  },
+  "keptSketch": {
+    "heading": "Utkast från startsidan",
+    "untitled": "Kapitel utan titel",
+    "layouts": {
+      "prose": "Prosa",
+      "poem": "Dikt",
+      "play": "Pjäs"
+    },
+    "words_one": "{{count}} ord",
+    "words_few": "{{count}} ord",
+    "words_other": "{{count}} ord",
+    "savedWhenJoined": "sparat när du gick med",
+    "line": "Blir kapitel 1 i en ny berättelse när den har kategori, åldersgräns och språk.",
+    "makeChapter": "Gör det till kapitel 1",
+    "delete": "Radera",
+    "confirmQuestion": "Radera utkastet för gott?",
+    "confirmLine": "Det går inte att få tillbaka.",
+    "deleteForGood": "Radera för gott",
+    "keep": "Behåll",
+    "deleteFailed": "Utkastet raderades inte. Försök igen.",
+    "newStoryNote": "Utkastet från startsidan blir kapitel 1."
+  }
+}

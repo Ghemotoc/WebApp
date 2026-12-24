@@ -1,0 +1,120 @@
+{
+  "title": "Bandeja de entrada",
+  "documentTitle": "Bandeja de entrada · {{productName}}",
+  "signedOut": "Inicia sesión para ver la bandeja de entrada.",
+  "logIn": "Iniciar sesión",
+  "loadFailed": "No se pudo cargar la bandeja de entrada. Inténtalo de nuevo.",
+  "listLabel": "Lista de la bandeja de entrada",
+  "markAllRead": "Marcar todo como leído",
+  "markFailed": "No se pudo marcar como leído. Inténtalo de nuevo.",
+  "showOlder": "Mostrar avisos anteriores",
+  "filters": {
+    "label": "Mostrar",
+    "everything": "Todo",
+    "messages": "Mensajes",
+    "notes": "Notificaciones",
+    "requests": "Solicitudes"
+  },
+  "empty": {
+    "everything": "Todavía no hay nada aquí.",
+    "messages": "Todavía no hay mensajes.",
+    "notes": "Todavía no hay avisos.",
+    "requests": "No hay solicitudes pendientes."
+  },
+  "row": {
+    "new": "Nuevo",
+    "message": "mensaje",
+    "request": "solicitud de mensaje",
+    "you": "Tú: {{text}}",
+    "removed": "[Retirado por el equipo de moderación]",
+    "waiting": "A la espera de respuesta",
+    "saidNoThanks": "Dijo no, gracias",
+    "notFollowed": "Todavía no sigues a esta persona. {{text}}",
+    "notFollowedOnly": "Todavía no sigues a esta persona."
+  },
+  "request": {
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "block": "Bloquear",
+    "acceptName": "Aceptar la solicitud de {{name}}",
+    "declineName": "Rechazar la solicitud de {{name}}",
+    "blockName": "Bloquear a {{name}}",
+    "accepted": "Aceptada",
+    "inMessages": "{{name}} ya está en Mensajes",
+    "declined": "Rechazada. {{name}} no recibe ningún aviso.",
+    "failed": "No funcionó. Inténtalo de nuevo."
+  },
+  "panel": {
+    "pick": "Elige un mensaje o un aviso para leerlo aquí.",
+    "back": "Volver a la bandeja de entrada",
+    "profile": "Perfil",
+    "chatLabel": "Chat con {{name}}",
+    "noteLabel": "Comentario de {{name}}",
+    "moreFor": "Más opciones del chat con {{name}}"
+  },
+  "note": {
+    "openIn": "Abrir en el capítulo {{number}}",
+    "openNote": "Abrir en el capítulo",
+    "replyLabel": "Responder a {{name}}",
+    "replyHint": "Las respuestas van a los comentarios del capítulo, no a Mensajes.",
+    "reply": "Responder",
+    "missing": "Primero escribe una respuesta.",
+    "sent": "Respuesta publicada en los comentarios del capítulo.",
+    "failed": "No se pudo publicar la respuesta. Inténtalo de nuevo."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Decisión sobre un comentario",
+      "story": "Decisión sobre una historia",
+      "chapter": "Decisión sobre un capítulo",
+      "forum_post": "Decisión sobre un mensaje del foro",
+      "forum_thread": "Decisión sobre un hilo",
+      "message": "Decisión sobre un mensaje",
+      "profile": "Decisión sobre el perfil",
+      "picture": "Decisión sobre una imagen",
+      "other": "Decisión sobre una publicación",
+      "account": "Decisión sobre la cuenta"
+    },
+    "from": "Del equipo de moderación · se envía siempre",
+    "on": "Sobre",
+    "decision": "Decisión",
+    "why": "Motivo",
+    "decidedBy": "Quién decidió",
+    "byPerson": "Una persona del equipo, {{date}}",
+    "wrong": "¿Crees que es un error?",
+    "howToAsk": "Pídelo en un plazo de 6 meses. Otra persona del equipo de moderación lo vuelve a mirar.",
+    "ask": "Pedir otra revisión",
+    "history": "Denuncias y decisiones",
+    "notFound": "Los detalles de esta decisión están en",
+    "loadFailed": "La decisión no se pudo cargar aquí. También está en"
+  },
+  "newChat": {
+    "button": "Chat nuevo",
+    "title": "Chat nuevo",
+    "close": "Cerrar",
+    "to": "Para",
+    "toHint": "Las personas que sigues y que pueden recibir un mensaje. Escribe para filtrar.",
+    "peopleFound": "Personas encontradas",
+    "nobodyFound": "Entre quienes sigues no hay nadie con ese nombre.",
+    "pickSomeone": "Elige para quién es el mensaje.",
+    "writeSomething": "Primero escribe un mensaje.",
+    "cancel": "Cancelar"
+  },
+  "settings": {
+    "title": "Configuración de la bandeja de entrada",
+    "savedAtOnce": "Se guarda en cuanto cambia",
+    "back": "Volver al chat",
+    "messages": "Mensajes",
+    "emails": "Correos",
+    "emailsTipLabel": "Sobre los correos que se envían siempre",
+    "emailsTip": "Los correos sobre decisiones de publicaciones y sobre la cuenta, la seguridad y temas legales se envían siempre. Los menores de 18 años no reciben correos de marketing.",
+    "newMessages": "Mensajes nuevos",
+    "byEmail": "Por correo",
+    "off": "No",
+    "emailFor": "Correo por {{label}}",
+    "everyOther": "Las horas de silencio están en Configuración › Mensajes. Los demás correos:",
+    "notificationsLink": "Configuración › Notificaciones",
+    "loadFailed": "No se pudo cargar la configuración. Inténtalo de nuevo.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
+  }
+}

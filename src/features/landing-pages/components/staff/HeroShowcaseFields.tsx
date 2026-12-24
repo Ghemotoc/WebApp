@@ -5,7 +5,8 @@
  * The picture is one of the four we draw (the editor, the reader at night, a forum thread or a
  * class space), or none; once staff pick one, the language columns show the picture's words
  * (showcase_alt and the rest), and the database asks for its description in both languages
- * before publishing (landing_block_extra_problems()). "The button opens the link for visitors
+ * before publishing (landing_block_extra_problems()). A product page picks "Try box" instead: the
+ * page's first try box moves into the hero (S1-E11-92). "The button opens the link for visitors
  * too" skips Sign up first, for a page whose next step needs no account (Start reading, Write to
  * us).
  * Who shows it: BlockSharedFields, under the hero's link. What it calls: Select and the problem

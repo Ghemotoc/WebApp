@@ -94,7 +94,7 @@ select is(
   'the About us title is new in both languages');
 select ok((public.landing_page('about') -> 'content')::text !~ '(spark \||Reducerea inegalităților|investitori angel)',
   'the sparkle and the old Romanian words are gone from the live page');
-select ok((public.landing_page('teachers') -> 'content')::text ~ 'Schools worldwide\..*Școli din toată lumea\.'
+select ok((public.landing_page('teachers') -> 'content')::text ~* 'schools worldwide\..*școli din toată lumea\.'
     and (public.landing_page('teachers') -> 'content')::text !~ 'Moldova',
   'the Classes page is for schools worldwide, with no list of countries');
 

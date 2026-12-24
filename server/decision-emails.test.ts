@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { OutgoingEmail } from './contact';
 import { decisionEmail, handleDecisionEmails, type DueDecisionEmail } from './decision-emails';
+import { emailWordsFor } from './email-reader';
 
 const due: DueDecisionEmail = {
   notice_id: 'notice-1',
@@ -47,6 +48,12 @@ function options(sendEmail: (email: OutgoingEmail) => Promise<void>) {
   };
 }
 
+/** The email for one decision, in the notifier's language. */
+async function emailFor(decision: DueDecisionEmail): Promise<OutgoingEmail> {
+  const { read } = await emailWordsFor(decision.language, { productName: 'Product' });
+  return decisionEmail(decision, read);
+}
+
 /** A request with the moderator's token, or none. */
 function postWith(token: string | null): Request {
   const headers: Record<string, string> =
@@ -57,22 +64,24 @@ function postWith(token: string | null): Request {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('the decision email', () => {
-  it('tells a Romanian notifier in Romanian that the content was removed', () => {
-    const email = decisionEmail(due, 'Product');
+  it('tells a Romanian notifier in Romanian that the content was removed', async () => {
+    const email = await emailFor(due);
     expect(email.to).toBe('ana@example.test');
     expect(email.subject).toContain('N-000123');
     expect(email.text).toContain('Am eliminat conținutul raportat de tine.');
     expect(email.text).toContain('șase luni');
+    expect(email.text).toMatch(/Echipa Product$/);
+    expect(email.text).not.toContain('{{');
   });
 
-  it('never names a sanction, only the outcome', () => {
-    const email = decisionEmail({ ...due, language: 'en', outcome: 'acted' }, 'Product');
+  it('never names a sanction, only the outcome', async () => {
+    const email = await emailFor({ ...due, language: 'en', outcome: 'acted' });
     expect(email.text).toContain('We took action on the content you reported.');
     expect(email.text).not.toMatch(/ban|suspen|warn/i);
   });
 
-  it('confirms a removal order to the authority with the time and the preservation', () => {
-    const email = decisionEmail({ ...due, kind: 'removal_order', language: 'en' }, 'Product');
+  it('confirms a removal order to the authority with the time and the preservation', async () => {
+    const email = await emailFor({ ...due, kind: 'removal_order', language: 'en' });
     expect(email.text).toContain('no longer available anywhere');
     expect(email.text).toContain('2021/784 art. 6');
   });

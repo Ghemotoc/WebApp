@@ -1,0 +1,23 @@
+{
+  "storyCount_one": "{{count}} storia",
+  "storyCount_few": "{{count}} storie",
+  "storyCount_many": "{{count}} di storie",
+  "storyCount_other": "{{count}} storie",
+  "followerCount_one": "{{count}} follower",
+  "followerCount_few": "{{count}} follower",
+  "followerCount_many": "{{count}} di follower",
+  "followerCount_other": "{{count}} follower",
+  "stories": "Storie",
+  "backToEditing": "Modifica",
+  "accountAndData": "Email, password e dati",
+  "onWebsite": "Su {{siteDomain}}",
+  "opensInBrowser": "Si apre nel browser",
+  "contactDetailsHint": "Prima che una biografia, un commento, un post o un messaggio parta, l’app controlla se contiene un numero di telefono, un’email, un indirizzo o il nome di una scuola, e prima chiede conferma. Non salva e non invia niente.",
+  "contactDetailsHintUnder18": "Sempre attivo sotto i 18 anni. Cerca dati di contatto prima che un post parta.",
+  "askParentOnWebsite": "Serve anche il sì di un genitore o tutore. Chiedilo nelle Impostazioni su {{siteDomain}}.",
+  "contactDetailsQuestion": "Sembrano dati di contatto. Salvare lo stesso?",
+  "saveAnyway": "Salva lo stesso",
+  "notEverythingSaved": "Non è stato salvato tutto. Controlla i campi qui sotto.",
+  "longDate": "{{day}} {{month}} {{year}}",
+  "codeOnItsWay": "Codice di 6 cifre inviato all’email dell’account. Vale un’ora."
+}

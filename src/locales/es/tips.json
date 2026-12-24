@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Consejos para miembros nuevos",
+      "heading": "¿Es tu primera vez aquí? Tres cosas que vale la pena saber",
+      "hide": "Ocultar estos consejos",
+      "genres": {
+        "title": "Encuentra tu próxima historia favorita",
+        "text": "Leer tiene un estante para cada género, del romance al misterio. Sigue uno y te espera en Biblioteca.",
+        "link": "Explorar los géneros"
+      },
+      "comments": {
+        "title": "Decide quién puede comentar",
+        "text": "Cualquiera, solo seguidores o nadie: elígelo en cada historia y pausa los comentarios nuevos cuando quieras.",
+        "link": "Opciones de comentarios"
+      },
+      "stats": {
+        "title": "Mira cómo los lectores encuentran la historia",
+        "text": "Las estadísticas cuentan lecturas, comentarios y seguidores de cada capítulo. Las cifras pequeñas aparecen como Menos de 5, para que no se note quién leyó.",
+        "link": "Abrir las estadísticas"
+      }
+    },
+    "hints": {
+      "gotIt": "Entendido",
+      "read_genres": {
+        "title": "Elige un género, encuentra un estante.",
+        "text": "Cada género tiene su estante, como en una librería."
+      },
+      "story_comments": {
+        "title": "¿Quién puede comentar?",
+        "text": "Elígelo en cada historia y pausa los comentarios nuevos cuando necesites un descanso."
+      },
+      "story_stats": {
+        "title": "Toda gran historia empezó en cero.",
+        "text": "Al principio las cifras crecen despacio. Por debajo de 5 aparecen como Menos de 5, para que nadie sepa quién leyó."
+      },
+      "editor_drafts": {
+        "title": "Escribe con libertad. Todavía nada es público.",
+        "text": "Los borradores se guardan mientras escribes. Los lectores solo ven un capítulo después de Publicar o a la hora programada."
+      },
+      "comment_box": {
+        "title": "El comentario que no se olvida.",
+        "text": "Di qué funcionó y dónde una línea te perdió. Mejor amable y concreto que largo.",
+        "link": "Normas de la comunidad"
+      },
+      "profile_safety": {
+        "title": "¿Algo no te gusta? Dos botones ayudan.",
+        "text": "Denunciar y Bloquear están en cada perfil, historia y comentario."
+      },
+      "write_guides": {
+        "title": "¿Una escena se te resiste?",
+        "text": "Las guías de escritura van desde cómo superar el bloqueo hasta el punto de vista, cada una con un ejercicio breve.",
+        "link": "Guías de escritura"
+      }
+    }
+  }
+}

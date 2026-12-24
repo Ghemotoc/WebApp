@@ -1,0 +1,162 @@
+{
+  "label": "Recept",
+  "facts": {
+    "serves": "Räcker till",
+    "prep": "Förberedelse",
+    "cook": "Tillagning",
+    "rest": "Vila",
+    "total": "Totalt"
+  },
+  "time": {
+    "days": "{{count}} d",
+    "hours": "{{count}} tim",
+    "minutes": "{{count}} min"
+  },
+  "servings": {
+    "label": "Portioner",
+    "fewer": "Färre portioner",
+    "more": "Fler portioner",
+    "recipeServes": "Receptet räcker till {{count}}",
+    "reset": "Återställ",
+    "now": "{{count}} portioner"
+  },
+  "ingredients": {
+    "heading": "Ingredienser",
+    "gotIt": "Har hemma: {{item}}",
+    "ticksLine": "Det du bockar av sparas bara på den här enheten.",
+    "clearTicks": "Ta bort bockarna"
+  },
+  "steps": {
+    "heading": "Steg"
+  },
+  "timer": {
+    "start": "Starta {{time}}",
+    "pause": "Pausa, {{time}} kvar",
+    "resume": "Fortsätt, {{time}} kvar",
+    "done": "{{time}} klart",
+    "finished": "Steg {{number}}: {{time}} klart."
+  },
+  "cook": {
+    "open": "Öppna matlagningsläget",
+    "exit": "Stäng matlagningsläget",
+    "stepOf": "Steg {{number}} av {{count}}",
+    "previous": "Föregående",
+    "next": "Nästa steg",
+    "keys": "Piltangenterna flyttar mellan stegen.",
+    "screenOn": "Skärmen hålls tänd.",
+    "otherTimer": "Steg {{number}}: {{timer}}"
+  },
+  "print": {
+    "button": "Skriv ut",
+    "place": "{{book}} · Recept {{number}}",
+    "quote": "”{{text}}”"
+  },
+  "tips": "Tips",
+  "storyBehind": "Historien bakom",
+  "contains": "Innehåller:",
+  "safety": {
+    "title": "Lagar du mat åt andra?",
+    "line": "Kontrollera allergener och tillagningstider för dem som ska äta. {{productName}} testar inte recepten.",
+    "short": "Kontrollera allergener och tillagningstider för dem som ska äta."
+  },
+  "howTo": {
+    "label": "Steg för steg",
+    "facts": {
+      "difficulty": "Svårighet",
+      "time": "Tid",
+      "makes": "Resultat"
+    },
+    "levels": {
+      "easy": "Lätt",
+      "some_practice": "Kräver lite vana",
+      "advanced": "Svår"
+    },
+    "materials": "Material",
+    "tools": "Verktyg",
+    "safetyNotes": "Säkerhetsråd",
+    "steps": "Steg",
+    "stepDone": "Klart: steg {{number}}",
+    "check": "Kontrollera: {{check}}"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "dl": "dl",
+    "l": "l",
+    "tsp": "tsk",
+    "tbsp": "msk",
+    "cup": "kopp",
+    "piece": "st",
+    "to_taste": "efter smak"
+  },
+  "allergens": {
+    "celery": "Selleri",
+    "gluten": "Gluten",
+    "crustaceans": "Kräftdjur",
+    "eggs": "Ägg",
+    "fish": "Fisk",
+    "lupin": "Lupin",
+    "milk": "Mjölk",
+    "molluscs": "Blötdjur",
+    "mustard": "Senap",
+    "nuts": "Nötter",
+    "peanuts": "Jordnötter",
+    "sesame": "Sesam",
+    "soya": "Soja",
+    "sulphites": "Sulfiter"
+  },
+  "diets": {
+    "vegetarian": "Vegetariskt",
+    "vegan": "Veganskt",
+    "gluten_free": "Glutenfritt"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Recept",
+      "steps": "Steg"
+    },
+    "count": {
+      "recipes_one": "{{count}} recept",
+      "recipes_few": "{{count}} recept",
+      "recipes_other": "{{count}} recept",
+      "steps_one": "{{count}} guide",
+      "steps_few": "{{count}} guider",
+      "steps_other": "{{count}} guider"
+    },
+    "filters": {
+      "recipes": "Filtrera recept",
+      "steps": "Filtrera guider"
+    },
+    "under30": "Under 30 min",
+    "number": "Nummer",
+    "titleColumn": {
+      "recipes": "Recept",
+      "steps": "Guide"
+    },
+    "total": "Totalt",
+    "diet": "Kost",
+    "notGiven": "Inte angivet",
+    "noMatch": {
+      "recipes": "Inget recept passar filtren.",
+      "steps": "Ingen guide passar filtret."
+    },
+    "showMore_one": "Visa {{count}} till",
+    "showMore_few": "Visa {{count}} till",
+    "showMore_other": "Visa {{count}} till"
+  },
+  "book": {
+    "startCooking": "Börja laga",
+    "print": "Skriv ut boken",
+    "preparing_one": "Förbereder {{count}} sida",
+    "preparing_few": "Förbereder {{count}} sidor",
+    "preparing_other": "Förbereder {{count}} sidor",
+    "printFailed": "Det gick inte att förbereda boken för utskrift. Försök igen.",
+    "contents": "Innehåll",
+    "pages_one": "{{count}} sida",
+    "pages_few": "{{count}} sidor",
+    "pages_other": "{{count}} sidor",
+    "guidePlace": "{{book}} · Guide {{number}}",
+    "safety": "Säkerhetsråd: {{notes}}"
+  }
+}

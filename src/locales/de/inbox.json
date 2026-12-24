@@ -1,0 +1,120 @@
+{
+  "title": "Postfach",
+  "documentTitle": "Postfach · {{productName}}",
+  "signedOut": "Logge dich ein, um das Postfach zu sehen.",
+  "logIn": "Einloggen",
+  "loadFailed": "Das Postfach konnte nicht geladen werden. Versuche es noch einmal.",
+  "listLabel": "Liste im Postfach",
+  "markAllRead": "Alles als gelesen markieren",
+  "markFailed": "Das konnte nicht als gelesen markiert werden. Versuche es noch einmal.",
+  "showOlder": "Ältere Mitteilungen anzeigen",
+  "filters": {
+    "label": "Zeigen",
+    "everything": "Alles",
+    "messages": "Nachrichten",
+    "notes": "Mitteilungen",
+    "requests": "Anfragen"
+  },
+  "empty": {
+    "everything": "Hier ist noch nichts.",
+    "messages": "Noch keine Nachrichten.",
+    "notes": "Noch keine Mitteilungen.",
+    "requests": "Es warten keine Anfragen."
+  },
+  "row": {
+    "new": "Neu",
+    "message": "Nachricht",
+    "request": "Nachrichtenanfrage",
+    "you": "Du: {{text}}",
+    "removed": "[Vom Moderationsteam entfernt]",
+    "waiting": "Wartet auf eine Antwort",
+    "saidNoThanks": "Hat abgelehnt",
+    "notFollowed": "Du folgst dieser Person noch nicht. {{text}}",
+    "notFollowedOnly": "Du folgst dieser Person noch nicht."
+  },
+  "request": {
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "block": "Blockieren",
+    "acceptName": "Anfrage von {{name}} annehmen",
+    "declineName": "Anfrage von {{name}} ablehnen",
+    "blockName": "{{name}} blockieren",
+    "accepted": "Angenommen",
+    "inMessages": "{{name}} steht jetzt unter „Nachrichten“",
+    "declined": "Abgelehnt. {{name}} erfährt nichts davon.",
+    "failed": "Das hat nicht geklappt. Versuche es noch einmal."
+  },
+  "panel": {
+    "pick": "Wähle eine Nachricht oder Mitteilung aus, um sie hier zu lesen.",
+    "back": "Zurück zum Postfach",
+    "profile": "Profil",
+    "chatLabel": "Chat mit {{name}}",
+    "noteLabel": "Mitteilung von {{name}}",
+    "moreFor": "Mehr zum Chat mit {{name}}"
+  },
+  "note": {
+    "openIn": "In Kapitel {{number}} öffnen",
+    "openNote": "Im Kapitel öffnen",
+    "replyLabel": "{{name}} antworten",
+    "replyHint": "Antworten stehen bei den Kommentaren des Kapitels, nicht unter „Nachrichten“.",
+    "reply": "Antworten",
+    "missing": "Schreibe zuerst eine Antwort.",
+    "sent": "Die Antwort steht jetzt bei den Kommentaren des Kapitels.",
+    "failed": "Die Antwort konnte nicht gesendet werden. Versuche es noch einmal."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Entscheidung zu einem Kommentar",
+      "story": "Entscheidung zu einer Geschichte",
+      "chapter": "Entscheidung zu einem Kapitel",
+      "forum_post": "Entscheidung zu einem Beitrag",
+      "forum_thread": "Entscheidung zu einem Thread",
+      "message": "Entscheidung zu einer Nachricht",
+      "profile": "Entscheidung zum Profil",
+      "picture": "Entscheidung zu einem Bild",
+      "other": "Entscheidung zu einem Beitrag",
+      "account": "Entscheidung zum Konto"
+    },
+    "from": "Vom Moderationsteam · wird immer gesendet",
+    "on": "Zu",
+    "decision": "Entscheidung",
+    "why": "Warum",
+    "decidedBy": "Entschieden von",
+    "byPerson": "Einem Menschen aus unserem Team, {{date}}",
+    "wrong": "Hältst du das für falsch?",
+    "howToAsk": "Du hast 6 Monate Zeit. Dann prüft es jemand anderes aus dem Moderationsteam noch einmal.",
+    "ask": "Um erneute Prüfung bitten",
+    "history": "Meldungen und Entscheidungen",
+    "notFound": "Die Einzelheiten zu dieser Entscheidung stehen unter",
+    "loadFailed": "Die Entscheidung konnte hier nicht geladen werden. Sie steht auch unter"
+  },
+  "newChat": {
+    "button": "Neuer Chat",
+    "title": "Neuer Chat",
+    "close": "Schließen",
+    "to": "An",
+    "toHint": "Menschen, denen du folgst und denen du schreiben kannst. Tippe, um zu filtern.",
+    "peopleFound": "Gefunden",
+    "nobodyFound": "Unter den Menschen, denen du folgst, gibt es niemanden mit diesem Namen.",
+    "pickSomeone": "Wähle aus, für wen die Nachricht ist.",
+    "writeSomething": "Schreibe zuerst eine Nachricht.",
+    "cancel": "Abbrechen"
+  },
+  "settings": {
+    "title": "Einstellungen für das Postfach",
+    "savedAtOnce": "Änderungen werden sofort gespeichert",
+    "back": "Zurück zum Chat",
+    "messages": "Nachrichten",
+    "emails": "E-Mails",
+    "emailsTipLabel": "Über E-Mails, die immer gesendet werden",
+    "emailsTip": "E-Mails zu Entscheidungen über Beiträge sowie zu Konto, Sicherheit und Recht werden immer gesendet. Unter 18 gibt es keine Werbe-E-Mails.",
+    "newMessages": "Neue Nachrichten",
+    "byEmail": "Per E-Mail",
+    "off": "Aus",
+    "emailFor": "E-Mail für {{label}}",
+    "everyOther": "Ruhezeiten findest du unter Einstellungen › Nachrichten. Alle anderen E-Mails:",
+    "notificationsLink": "Einstellungen › Benachrichtigungen",
+    "loadFailed": "Die Einstellungen konnten nicht geladen werden. Versuche es noch einmal.",
+    "saveFailed": "Das konnte nicht gespeichert werden. Versuche es noch einmal."
+  }
+}

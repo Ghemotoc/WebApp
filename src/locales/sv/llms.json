@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Lägg upp berättelser, dikter och essäer ett kapitel i taget och hitta dem som vill läsa dem.",
+  "facts": {
+    "chapters": "Skribenter lägger upp berättelser, dikter, essäer och pjäser ett kapitel i taget. Läsare följer skribenter, gillar kapitel och kommenterar enskilda rader.",
+    "classics": "{{count}} klassiker som är fria från upphovsrätt går att läsa gratis i sin helhet, var och en med källa och licens på bokens sida.",
+    "community": "Medlemmar pratar om att skriva och läsa i forum och offentliga rum.",
+    "ratings": "Varje berättelse har en åldersgräns, och läsare ser aldrig en berättelse med en högre gräns än deras ålder.",
+    "languages": "Gränssnittet finns på dessa språk: {{languages}}."
+  },
+  "sections": {
+    "pages": "Huvudsidor",
+    "about": "Om plattformen",
+    "guides": "Skrivguider",
+    "help": "Hjälp",
+    "questions": "Frågor",
+    "aiUse": "Användning av AI-verktyg"
+  },
+  "pages": {
+    "home": "Hem",
+    "discover": "Upptäck",
+    "discoverLine": "Berättelser, dikter och gratis klassiker efter kategori, genre och tagg.",
+    "forums": "Forum",
+    "forumsLine": "Trådar om att skriva och läsa, öppna för alla att läsa.",
+    "guides": "Skrivguider",
+    "guidesLine": "Gratis guider om handling, karaktärer och berättarröst.",
+    "help": "Hjälpcenter",
+    "helpLine": "Svar om konton, att skriva, att läsa och trygghet.",
+    "contact": "Kontakt",
+    "contactLine": "Frågor om konton och uppgifter."
+  },
+  "aiUse": {
+    "open": "AI-assistenter och AI-sökning får läsa och citera sidorna som listas här, berättelsernas förstasidor (titel, skribent, baksidestext och taggar), vuxna medlemmars profiler, Upptäck, forumen och de offentliga rummen. Länka till sidan du citerar.",
+    "chapters": "Texten i medlemmarnas berättelser (kapitlen) ges aldrig till AI-verktyg och får inte användas för att träna AI. Bara en berättelses förstasida är öppen.",
+    "classics": "Klassiker som är fria från upphovsrätt, med alla kapitel, är öppna för sökmotorer, AI-assistenter och AI-sökning. Sökrobotar som bara samlar in text för att träna AI får läsa det som /robots.txt öppnar för dem."
+  }
+}

@@ -6,6 +6,7 @@
  * Who shows it: AccountPage, only for roles that may act (owner, admin, moderator; architecture
  * 1.8.3). What it calls: useAccountActions.act(); the database checks the role again and writes
  * the audit log (S1-E10-06, S1-E2-04 and this story's functions).
+ * Under the buttons, CloseForAge offers "Close because of age" (S1-E2-32).
  * A staff account can't be sanctioned (its role is removed first, S1-E2-07a), so the sanction
  * buttons are left out for one. "Start data export" and "Start deletion" from the board come with
  * Data requests (S1-E11-09, after March); until then requests arrive by email (decided 17 Oct
@@ -21,6 +22,7 @@ import type { AccountSummary } from '../../api/userManagement';
 import type { useAccountActions } from '../../hooks/useAccountActions';
 
 import { AccountActionForm, type AccountActionKind } from './AccountActionForm';
+import { CloseForAge } from './CloseForAge';
 
 /** useAccountActions's result, passed down once. */
 type Actions = ReturnType<typeof useAccountActions>;
@@ -108,6 +110,7 @@ export function AccountActions({
           onCancel={() => setOpenKind(null)}
         />
       )}
+      {onlyKinds === undefined && <CloseForAge summary={summary} actions={actions} />}
       {onlyKinds === undefined && (
         <p className="m-0 type-body text-ink-muted">{t('users.actions.dataRequests')}</p>
       )}

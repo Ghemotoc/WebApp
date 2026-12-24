@@ -1,0 +1,145 @@
+{
+  "dialog": {
+    "title": {
+      "profile": "Rapportér denne profil",
+      "story": "Rapportér denne fortælling",
+      "chapter": "Rapportér dette kapitel",
+      "comment": "Rapportér denne kommentar",
+      "picture": "Rapportér dette billede",
+      "embed": "Rapportér denne musik eller video",
+      "atlas_item": "Rapportér dette fra fortællingens verden",
+      "message": "Rapportér denne besked",
+      "forum_thread": "Rapportér denne tråd",
+      "forum_post": "Rapportér dette indlæg",
+      "space": "Rapportér dette rum",
+      "space_join_note": "Rapportér denne note",
+      "reading_list": "Rapportér denne liste",
+      "class_point_note": "Rapportér denne hilsen",
+      "class_teacher_note": "Rapportér denne note",
+      "class_competition": "Rapportér denne konkurrence",
+      "story_series": "Rapportér denne serie"
+    },
+    "anonymous": "{{item}}. Personen får ikke at vide, hvem der har rapporteret.",
+    "whatIsWrong": "Hvorfor?",
+    "pickOne": "Vælg den grund, der passer bedst.",
+    "reasonMissing": "Vælg først en grund.",
+    "details": "Er der andet? (valgfrit)",
+    "detailsHint": "Alt, der kan hjælpe os med at undersøge det. Højst {{max}} tegn.",
+    "detailsTooLong": "Skriv højst 2.000 tegn.",
+    "aPersonReads": "Et menneske læser den og fortæller dig afgørelsen.",
+    "messageContext": "Vi sender denne besked og op til 20 før den, så den, der undersøger sagen, kan se, hvad der skete.",
+    "close": "Luk",
+    "cancel": "Annuller",
+    "send": "Send rapporten",
+    "sending": "Sender …",
+    "signedOut": "For at rapportere dette kan du",
+    "logIn": "logge ind",
+    "orPublicForm": "eller bruge",
+    "publicForm": "den åbne rapportformular.",
+    "what": {
+      "legend": "Hvad drejer det sig om?",
+      "whole": {
+        "story": "Hele fortællingen",
+        "profile": "Hele profilen",
+        "space": "Hele rummet",
+        "forum_post": "Hele indlægget"
+      },
+      "pictures": {
+        "cover": "Omslaget",
+        "avatar": "Profilbilledet",
+        "space_banner": "Banneret",
+        "space_logo": "Logoet",
+        "signature_picture": "Billedet i signaturen"
+      }
+    }
+  },
+  "sent": {
+    "heading": "Rapporten er sendt",
+    "body": "Et menneske læser den og fortæller dig afgørelsen.",
+    "reference": "Reference: {{reference}}, modtaget {{receivedAt}}.",
+    "back": "Tilbage"
+  },
+  "failures": {
+    "signed_out": "Log ind for at rapportere dette.",
+    "refused": "Kunne ikke tage imod rapporten. Du kan ikke rapportere noget, der er dit eget, og ikke noget, der er væk.",
+    "too_many": "Du har nået grænsen for rapporter pr. time. Prøv igen senere.",
+    "unreachable": "Kunne ikke få forbindelse til vores server. Prøv igen.",
+    "paused": "Rapportering er sat på pause for denne konto. Du kan stadig læse og skrive."
+  },
+  "reasons": {
+    "illegal_content": {
+      "label": "Ulovligt indhold",
+      "hint": "Bryder loven på en anden måde."
+    },
+    "harassment": {
+      "label": "Chikane",
+      "hint": "Mobning, trusler eller at gå efter en bestemt person."
+    },
+    "insults": {
+      "label": "Fornærmelser",
+      "hint": "Skældsord eller fornærmelser mod nogen."
+    },
+    "self_harm": {
+      "label": "Selvskade",
+      "hint": "Opfordrer til eller viser selvskade eller selvmord."
+    },
+    "child_sexual_content": {
+      "label": "Seksuelt indhold med en mindreårig",
+      "hint": "Alt seksuelt indhold, der involverer en person under 18 år. Det behandler vi først."
+    },
+    "threat_to_minor": {
+      "label": "Trussel mod en mindreårig",
+      "hint": "Grooming, trusler eller pres rettet mod en person under 18 år. Det behandler vi først."
+    },
+    "terrorism": {
+      "label": "Terrorisme",
+      "hint": "Støtter eller fremmer terrorisme."
+    },
+    "hate": {
+      "label": "Had",
+      "hint": "Angriber mennesker for det, de er."
+    },
+    "spam": {
+      "label": "Spam",
+      "hint": "Reklame, svindel eller det samme indlæg igen og igen."
+    },
+    "copyright": {
+      "label": "Ophavsret",
+      "hint": "Bruger nogens værk, måske dit, uden tilladelse."
+    },
+    "copied_published_work": {
+      "label": "Kopieret fra et udgivet værk",
+      "hint": "Tekst taget fra en udgivet bog eller artikel."
+    },
+    "undisclosed_ai": {
+      "label": "Mangler AI-mærkning",
+      "hint": "Skrevet med AI, men ikke mærket som skrevet med hjælp fra AI."
+    },
+    "other": {
+      "label": "Andet",
+      "hint": "Noget andet. Fortæl os om det herunder."
+    }
+  },
+  "copied": {
+    "legend": "Hvor er det kopieret fra? (valgfrit)",
+    "titleHelps": "Selv titlen på det udgivne værk hjælper.",
+    "selected": "Den passage, du har markeret",
+    "removeSelected": "Send uden den markerede passage",
+    "title": "Titlen på det udgivne værk (valgfrit)",
+    "author": "Forfatter (valgfrit)",
+    "reference": "ISBN eller link (valgfrit)",
+    "passage": "Den tilsvarende passage i det udgivne værk (valgfrit)",
+    "passageHint": "Indsæt de kopierede linjer, så en moderator kan sammenligne."
+  },
+  "questions": {
+    "heading": "Spørgsmål om rapporter",
+    "intro": "Moderatorerne har brug for lidt mere for at undersøge rapporten. Kun de ser svaret.",
+    "about": "Om rapport {{reference}} ({{reason}})",
+    "answer": "Svar",
+    "send": "Send svaret",
+    "thanks": "Tak. Moderatorerne har fået svaret.",
+    "loadFailed": "Kunne ikke hente spørgsmålene. Prøv igen senere.",
+    "answerFailed": "Kunne ikke sende dit svar. Prøv igen.",
+    "missing": "Skriv først et svar."
+  }
+}

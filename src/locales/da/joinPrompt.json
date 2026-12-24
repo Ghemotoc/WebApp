@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Hold fast i de fortællinger, du går i gang med",
+    "body": "Husk, hvor du er nået til i hver bog, og følg skribenter. Gratis, og klaret på et minut.",
+    "join": "Bliv medlem gratis",
+    "orJoinWith": "eller bliv medlem med",
+    "otherWays": "Bliv medlem på en anden måde",
+    "joinWithGoogle": "Bliv medlem med Google",
+    "joinWithApple": "Bliv medlem med Apple",
+    "joinWithMicrosoft": "Bliv medlem med Microsoft",
+    "joinWithDiscord": "Bliv medlem med Discord",
+    "haveAccount": "Er du allerede medlem?",
+    "logIn": "Log ind",
+    "notNow": "Ikke nu",
+    "covers": "Fortællinger at begynde på",
+    "coverName": "{{title}} af {{writer}}"
+  }
+}

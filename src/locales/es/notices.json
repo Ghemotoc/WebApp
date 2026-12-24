@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Denunciar contenido ilegal · {{productName}}",
+  "title": "Denúncialo.",
+  "lead": "Cualquiera puede usar este formulario, con cuenta o sin ella. Di dónde está el contenido y por qué incumple la ley.",
+  "contactPoint": "¿Alguien está en peligro ahora mismo? Llama primero a estos números. Este formulario es también el punto de contacto para las autoridades, incluidas las órdenes de retirada del Reglamento (UE) 2021/784, en inglés y en rumano.",
+  "form": {
+    "heading": "Denunciar contenido ilegal",
+    "kind": "¿Qué tipo de contenido es?",
+    "required": "obligatorio",
+    "optional": "opcional",
+    "removalOrder": "Orden de retirada de una autoridad",
+    "contentUrl": "Enlace exacto al contenido",
+    "contentUrlHint": "Cópialo de la barra de direcciones del navegador.",
+    "explanation": "¿Por qué crees que es ilegal?",
+    "explanationHint": "Explícalo con tus palabras. Si copia una obra tuya, di qué obra es y dónde se publicó por primera vez.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "contactHint": "Aquí enviamos el acuse de recibo y después nuestra decisión.",
+    "contactOptionalHint": "El nombre y el correo son opcionales para este tipo de denuncia. Sin un correo no podemos enviar ni el acuse de recibo ni la decisión.",
+    "goodFaith": "Creo de buena fe que la información de esta denuncia es exacta y completa.",
+    "website": "Deja este campo vacío",
+    "send": "Enviar la denuncia",
+    "sending": "Enviando…",
+    "aPersonReads": "Una persona lee cada denuncia: primero llega un acuse de recibo, después la decisión y cómo pedir otra revisión.",
+    "problems": {
+      "kind_missing": "Elige el tipo de contenido.",
+      "url_missing": "Pega el enlace exacto al contenido.",
+      "explanation_missing": "Di por qué crees que es ilegal.",
+      "explanation_too_long": "Usa {{max}} caracteres como máximo.",
+      "name_missing": "Escribe un nombre.",
+      "email_invalid": "Escribe un correo al que podamos responder, como nombre@example.com.",
+      "good_faith_missing": "Marca la declaración de buena fe para enviar.",
+      "authority_missing": "Di qué autoridad envía la orden."
+    },
+    "kindPlaceholder": "Elige uno"
+  },
+  "order": {
+    "heading": "Orden de retirada",
+    "intro": "Para las autoridades competentes que envían una orden de retirada conforme al Reglamento (UE) 2021/784. Llega de inmediato a la persona de guardia; actuamos en el plazo de una hora desde su recepción.",
+    "authority": "Autoridad emisora",
+    "orderReference": "Referencia de la orden",
+    "orderText": "La orden o un resumen de ella",
+    "orderTextHint": "Pegue el texto de la orden, o resúmala e indique dónde se puede leer.",
+    "email": "Correo electrónico para el acuse de recibo",
+    "emailHint": "Confirmamos la recepción de inmediato, con la hora.",
+    "send": "Enviar la orden de retirada"
+  },
+  "failures": {
+    "invalid": "Hay algo que no está bien. Revisa los campos e inténtalo de nuevo.",
+    "unavailable": "No se pudo guardar la denuncia. Inténtalo de nuevo en un minuto o escribe a {{supportEmail}}.",
+    "unreachable": "No se pudo conectar con el servidor. Inténtalo de nuevo."
+  },
+  "received": {
+    "heading": "Denuncia recibida",
+    "body": "Referencia {{reference}}, recibida {{time}}.",
+    "emailed": "Acuse de recibo enviado a {{email}}. Una persona leerá la denuncia y enviará nuestra decisión por correo.",
+    "noEmail": "Una persona leerá la denuncia. No diste ningún correo, así que no podemos responder.",
+    "unsent": "La denuncia está guardada, pero el acuse de recibo no se envió. Conserva la referencia de arriba. Para agregar algo, escribe a {{supportEmail}}.",
+    "orderBody": "Referencia {{reference}}. Recibida: {{time}}. Se avisó a la persona de guardia.",
+    "again": "Enviar otra denuncia",
+    "home": "Volver a {{productName}}"
+  },
+  "details": {
+    "body": "Usamos el nombre y el correo solo para tramitar esta denuncia, los guardamos 3 años después de cerrarla y luego los eliminamos.",
+    "privacy": "Leer la Política de privacidad"
+  }
+}

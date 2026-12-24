@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Guarda cada historia que empieces",
+    "body": "Guarda por dónde vas en cada libro y sigue a quienes escriben. Gratis, en un minuto.",
+    "join": "Regístrate gratis",
+    "orJoinWith": "o regístrate con",
+    "otherWays": "Otra forma de registrarse",
+    "joinWithGoogle": "Registrarse con Google",
+    "joinWithApple": "Registrarse con Apple",
+    "joinWithMicrosoft": "Registrarse con Microsoft",
+    "joinWithDiscord": "Registrarse con Discord",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "logIn": "Inicia sesión",
+    "notNow": "Ahora no",
+    "covers": "Historias para empezar",
+    "coverName": "{{title}}, de {{writer}}"
+  }
+}

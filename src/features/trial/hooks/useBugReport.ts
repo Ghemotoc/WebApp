@@ -12,7 +12,7 @@ import { useMutation } from '@tanstack/react-query';
 
 import { getSupabaseClient } from '@/lib/supabase';
 import type { BugReportKind } from '@/schemas/contact';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import { interfaceLanguageOf } from '@/schemas/interfaceLanguages';
 
 import { ContactError, sendContactMessage, senderIdentity } from '@/features/contact/api/contact';
 
@@ -45,7 +45,7 @@ async function sendBugReport(draft: BugReportDraft, language: string): Promise<s
     email: sender.email,
     handle: sender.handle ?? undefined,
     userId: sender.userId,
-    language: writtenLanguageFor(language),
+    language: interfaceLanguageOf(language),
     pageContext: currentPageContext(),
   });
   return answer.reference;

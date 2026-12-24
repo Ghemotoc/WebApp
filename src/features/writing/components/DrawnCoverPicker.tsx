@@ -89,7 +89,7 @@ function CoverTile({
         {designName}
       </span>
       {design.isNew === true && (
-        <span className="absolute top-2 right-2" aria-hidden="true">
+        <span className="absolute top-2 right-2 z-10" aria-hidden="true">
           <InfoPill tone="plum">{t('cover.newDesign')}</InfoPill>
         </span>
       )}

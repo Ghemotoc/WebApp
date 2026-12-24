@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Télécharger les données · {{productName}}",
+  "title1": "Le compte est fermé.",
+  "title2": "On peut encore télécharger les données.",
+  "lead": "Un seul fichier avec les données du compte : histoires, chapitres, commentaires, messages du forum, messages privés et paramètres.",
+  "loading": "Chargement…",
+  "loadFailed": "Impossible de charger la page. Réessaie dans un instant.",
+  "readyHeading": "Télécharger une copie",
+  "readyBody": "Les histoires arrivent en Word et en PDF, le reste dans un fichier de données. Le fichier se prépare sur cet appareil, et cela peut prendre quelques minutes.",
+  "until": "Le lien fonctionne jusqu’au {{time}}. Après le premier clic sur le bouton, il fonctionne encore {{minutes}} minutes.",
+  "openUntil": "Le lien fonctionne jusqu’au {{time}}.",
+  "download": "Télécharger la copie",
+  "again": "Télécharger de nouveau",
+  "making": "Préparation du fichier. Garde cette page ouverte.",
+  "done": "Le fichier est dans le dossier des téléchargements.",
+  "failed": "Impossible de préparer le fichier. Clique sur le bouton pour réessayer.",
+  "leftOutHeading": "Absent de la copie",
+  "leftOutBody": "Il est illégal de partager ces éléments. Ils ne sont donc pas dans la copie :",
+  "usedHeading": "Ce lien a déjà servi",
+  "usedBody": "Le lien s’ouvre une seule fois, et son délai est terminé.",
+  "expiredHeading": "Ce lien a expiré",
+  "expiredBody": "Le lien n’a pas été ouvert à temps.",
+  "goneHeading": "Ce lien ne fonctionne pas",
+  "goneBody": "Un lien plus récent l’a remplacé, le compte est de nouveau ouvert, ou l’adresse n’est pas complète. Copie toute l’adresse depuis l’e-mail.",
+  "newLink": "Pour recevoir un nouveau lien, écris à {{email}} depuis l’adresse e-mail du compte.",
+  "item": {
+    "line": "{{item}} : {{reason}} (dossier {{reference}})",
+    "story": "L’histoire « {{story}} »",
+    "chapter": "Le chapitre {{position}} de « {{story}} »",
+    "comment": "Un commentaire sur le chapitre {{position}} de « {{story}} »",
+    "picture": "Une image",
+    "other": "Un élément"
+  },
+  "reason": {
+    "terrorism": "contenu terroriste",
+    "child_sexual_content": "une image sexuelle d’un enfant, ou un texte qui montre un enfant de façon sexuelle",
+    "authority_order": "une autorité a ordonné son retrait"
+  }
+}

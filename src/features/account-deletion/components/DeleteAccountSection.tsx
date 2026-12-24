@@ -3,7 +3,8 @@
  * J16-SettingsDelete, NEWLOOK-12b; GDPR art. 17; Apple guideline 5.1.1(v)).
  *
  * Top to bottom as on the board: the heading and its line (the account closes at once and is
- * deleted for good 14 days later; logging in before then cancels it), then three rows with a
+ * deleted for good 14 days later; logging in before then cancels it; while the switch delete_now is
+ * on, that Delete now skips the 14 days, S1-E13-16), then three rows with a
  * hairline above each: "Download stories first" (DownloadStoriesFirst, only for a writer with
  * stories), "Delete the account" with "Delete account", which opens the dialog
  * (DeleteAccountDialog, board J17), and "What stays". The section has id "delete-account", so
@@ -21,28 +22,10 @@ import { DownloadStoriesFirst } from '@/features/data-export/components/Download
 import { SettingsRow } from '@/features/writing/components/SettingsRow';
 
 import { useMyAccountDeletion } from '../hooks/useAccountDeletion';
+import { cameBackToConfirm } from '../lib/cameBackToConfirm';
 import { useAccountDeletionTranslation } from '../registerAccountDeletionTranslations';
 
 import { DeleteAccountDialog } from './DeleteAccountDialog';
-
-/** The search part a provider's return carries when the person was confirming a deletion. */
-export const confirmDeleteSearch = 'delete=confirm';
-
-/**
- * Says whether the page was opened by a provider's return from "Log in again", and takes the
- * mark off the address so a reload doesn't open the dialog again.
- *
- * @returns true when the dialog should open straight away
- */
-function cameBackToConfirm(): boolean {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('delete') !== 'confirm') return false;
-  params.delete('delete');
-  const search = params.toString();
-  const address = `${window.location.pathname}${search === '' ? '' : `?${search}`}${window.location.hash}`;
-  window.history.replaceState(window.history.state, '', address);
-  return true;
-}
 
 /** What the rows need. */
 interface SectionRowsProps {
@@ -87,13 +70,14 @@ export function DeleteAccountSection() {
   const deletion = useMyAccountDeletion();
   const [isDialogOpen, setIsDialogOpen] = useState(cameBackToConfirm);
   const openState = deletion.data?.state === 'open' ? deletion.data : null;
+  const count = openState?.deletionDays ?? 14;
+  // Delete now is named only while its switch is on (S1-E13-16).
+  const intro = t('settings.intro', { count });
+  const hint =
+    openState?.canDeleteNow === true ? `${intro} ${t('settings.introNow', { count })}` : intro;
   return (
     <>
-      <SettingsBox
-        id="delete-account"
-        heading={t('settings.heading')}
-        hint={t('settings.intro', { count: openState?.deletionDays ?? 14 })}
-      >
+      <SettingsBox id="delete-account" heading={t('settings.heading')} hint={hint}>
         <SectionRows onDelete={() => setIsDialogOpen(true)} />
       </SettingsBox>
       {/* Drawn only while open, so its date and typed name start afresh each time; it sits
@@ -103,6 +87,8 @@ export function DeleteAccountSection() {
           isOpen
           deletionDays={openState.deletionDays}
           signedInRecently={openState.signedInRecently}
+          canDeleteNow={openState.canDeleteNow}
+          isClosing={false}
           onClose={() => setIsDialogOpen(false)}
         />
       )}

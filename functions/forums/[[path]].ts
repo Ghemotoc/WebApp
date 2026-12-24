@@ -14,6 +14,7 @@
  */
 import { handleAppPage, parseAppPageAddress } from '../../server/app-page-head';
 import { fetchSpaceHead, handleSpacePage } from '../../server/space-head';
+import { openLanguagesOf } from '../../server/open-languages';
 import { withPageSearchOverride } from '../../server/page-search-override';
 import { withSecurityHeaders } from '../../server/security-headers';
 import { pageReadLimit } from '../../server/page-read';
@@ -46,7 +47,11 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     // SPEED-2: the first screen's reads start now and go out with the page.
     const { settings, intoPage } = cloudflareStartData(context);
     // SEO-META-1: staff's own search words over the automatic ones, read at the same time.
-    const page = handleAppPage(context.request, { fetchIndexHtml });
+    const page = handleAppPage(context.request, {
+      fetchIndexHtml,
+      // S1-E18-02: the languages with a page of their own.
+      findOpenLanguages: () => openLanguagesOf(settings),
+    });
     const listAnswer = await intoPage(withPageSearchOverride(context.request, settings, page));
     return withSecurityHeaders(listAnswer, context.env.VITE_SUPABASE_URL ?? '');
   }

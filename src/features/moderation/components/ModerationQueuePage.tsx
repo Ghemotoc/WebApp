@@ -15,7 +15,7 @@
  * jumps to the next unclaimed case by deadline and ? lists the keys. Until the queue moves onto
  * the side panel (S1-E11-55a), Enter opens the case's own page. Since S1-E11-54 the view tabs
  * (Open, Claimed by me, then the person's own saved views; staff SavedViewTabs) sit above the
- * filters.
+ * filters. WaitingCopies lists banned people's data copies that wait for a check (S1-E13-13).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next';
 import { Notice } from '@/components/ui/Notice';
 import { Button } from '@/components/ui/Button';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { WaitingCopies } from '@/features/data-requests/components/staff/WaitingCopies';
 import { useOpenRecord } from '@/features/staff/hooks/useOpenRecord';
 import { QueueKeysDialog } from '@/features/staff/components/list/QueueKeysDialog';
 import { useQueueKeys } from '@/features/staff/hooks/useQueueKeys';
@@ -126,6 +127,7 @@ function QueueBody({ queue }: { queue: ReturnType<typeof useModerationQueue> }) 
       <TierSummary openCases={openCases} />
       <PublicNoticesPanel />
       <DecisionEmailsPanel />
+      <WaitingCopies />
       <QueueViews queue={queue} />
       <QueueFilters filters={queue.filters} onChange={queue.setFilters} />
       <QueueKeys cases={queue.cases} />

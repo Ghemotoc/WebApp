@@ -23,6 +23,7 @@ import {
 import { withWords, wordsOf } from '../../lib/blocks';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageOwnName } from '@/lib/language-names';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** The longest single-line field; anything longer gets a text area. */
@@ -39,6 +40,8 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
   if (!field.startsWith('showcase_')) return true;
   // The About us cover wall (ABOUT-3) draws real covers, so it needs only its description.
   if (block.showcase === 'cover_wall') return field === 'showcase_alt';
+  // A product page's try box (S1-E11-92) is a block of its own with its own words.
+  if (block.showcase === 'tool') return false;
   return block.showcase !== undefined;
 }
 
@@ -63,6 +66,42 @@ const lineFormatFields = new Set([
   'stops',
   'tiles',
   'ways',
+  // S1-E11-92 (product pages, lib/pictureCardLines.ts and lib/typedPlay.ts).
+  'cards',
+  'scene',
+  // S1-E11-100 (lib/moreLinkLines.ts).
+  'links',
+  // S1-E11-93 (lib/atlasSample.ts).
+  'areas',
+  'people',
+  'ties',
+  // S1-E11-99 (lib/recipeSample.ts).
+  'ingredients',
+  'recipe_steps',
+  'parts',
+  // S1-E11-97 (lib/planSample.ts).
+  'cast_lines',
+  'sheet_lines',
+  'world_names',
+  'world_rules',
+  'act_chapters',
+  'idea_lines',
+  'shared_cast',
+  // S1-E11-94 (lib/readingSample.ts).
+  'passage_lines',
+  'classic_lines',
+  // S1-E11-95 (lib/talkLines.ts).
+  'talk_lines',
+  'left_lines',
+  'right_lines',
+  'left_link',
+  'right_link',
+  // S1-E11-96 (lib/classLines.ts).
+  'student_lines',
+  'point_lines',
+  // S1-E11-98 (lib/spaceLines.ts).
+  'thread_lines',
+  'space_rules',
 ]);
 
 /** What the column needs. */
@@ -90,7 +129,7 @@ export function BlockLanguageColumn({
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
       <legend className="mb-2 p-0 type-body font-semibold text-ink">
-        {t(`languages.${language}`)}
+        {languageOwnName(language)}
       </legend>
       {landingFieldRules[block.kind]
         .filter((rule) => isFieldShown(block, rule.field))

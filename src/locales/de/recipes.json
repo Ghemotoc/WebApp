@@ -1,0 +1,162 @@
+{
+  "label": "Rezept",
+  "facts": {
+    "serves": "Portionen",
+    "prep": "Vorbereitung",
+    "cook": "Kochzeit",
+    "rest": "Ruhezeit",
+    "total": "Gesamt"
+  },
+  "time": {
+    "days": "{{count}} Tg.",
+    "hours": "{{count}} Std.",
+    "minutes": "{{count}} Min."
+  },
+  "servings": {
+    "label": "Portionen",
+    "fewer": "Weniger Portionen",
+    "more": "Mehr Portionen",
+    "recipeServes": "Das Rezept ist für {{count}} Portionen",
+    "reset": "Zurücksetzen",
+    "now": "{{count}} Portionen"
+  },
+  "ingredients": {
+    "heading": "Zutaten",
+    "gotIt": "Habe ich: {{item}}",
+    "ticksLine": "Die Häkchen bleiben auf diesem Gerät.",
+    "clearTicks": "Häkchen entfernen"
+  },
+  "steps": {
+    "heading": "Schritte"
+  },
+  "timer": {
+    "start": "{{time}} starten",
+    "pause": "Pause, noch {{time}}",
+    "resume": "Fortsetzen, noch {{time}}",
+    "done": "{{time}} abgelaufen",
+    "finished": "Schritt {{number}}: {{time}} abgelaufen."
+  },
+  "cook": {
+    "open": "Kochansicht öffnen",
+    "exit": "Kochansicht schließen",
+    "stepOf": "Schritt {{number}} von {{count}}",
+    "previous": "Zurück",
+    "next": "Nächster Schritt",
+    "keys": "Mit den Pfeiltasten wechselst du zwischen den Schritten.",
+    "screenOn": "Der Bildschirm bleibt an.",
+    "otherTimer": "Schritt {{number}}: {{timer}}"
+  },
+  "print": {
+    "button": "Drucken",
+    "place": "{{book}} · Rezept {{number}}",
+    "quote": "„{{text}}“"
+  },
+  "tips": "Tipps",
+  "storyBehind": "Die Geschichte dahinter",
+  "contains": "Enthält:",
+  "safety": {
+    "title": "Kochst du für andere?",
+    "line": "Prüfe Allergene und Garzeiten für die Menschen am Tisch. {{productName}} testet Rezepte nicht.",
+    "short": "Prüfe Allergene und Garzeiten für die Menschen am Tisch."
+  },
+  "howTo": {
+    "label": "So geht’s",
+    "facts": {
+      "difficulty": "Schwierigkeit",
+      "time": "Zeit",
+      "makes": "Ergibt"
+    },
+    "levels": {
+      "easy": "Einfach",
+      "some_practice": "Etwas Übung",
+      "advanced": "Schwer"
+    },
+    "materials": "Material",
+    "tools": "Werkzeug",
+    "safetyNotes": "Sicherheitshinweise",
+    "steps": "Schritte",
+    "stepDone": "Erledigt: Schritt {{number}}",
+    "check": "Prüfe: {{check}}"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "l",
+    "tsp": "TL",
+    "tbsp": "EL",
+    "cup": "Tasse",
+    "piece": "Stk.",
+    "to_taste": "nach Geschmack",
+    "dl": "dl"
+  },
+  "allergens": {
+    "celery": "Sellerie",
+    "gluten": "Gluten",
+    "crustaceans": "Krebstiere",
+    "eggs": "Eier",
+    "fish": "Fisch",
+    "lupin": "Lupinen",
+    "milk": "Milch",
+    "molluscs": "Weichtiere",
+    "mustard": "Senf",
+    "nuts": "Schalenfrüchte (Nüsse)",
+    "peanuts": "Erdnüsse",
+    "sesame": "Sesam",
+    "soya": "Soja",
+    "sulphites": "Sulfite"
+  },
+  "diets": {
+    "vegetarian": "Vegetarisch",
+    "vegan": "Vegan",
+    "gluten_free": "Glutenfrei"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Rezepte",
+      "steps": "Schritte"
+    },
+    "count": {
+      "recipes_one": "{{count}} Rezept",
+      "recipes_few": "{{count}} Rezepte",
+      "recipes_other": "{{count}} Rezepte",
+      "steps_one": "{{count}} Anleitung",
+      "steps_few": "{{count}} Anleitungen",
+      "steps_other": "{{count}} Anleitungen"
+    },
+    "filters": {
+      "recipes": "Rezepte filtern",
+      "steps": "Anleitungen filtern"
+    },
+    "under30": "Unter 30 Min.",
+    "number": "Nummer",
+    "titleColumn": {
+      "recipes": "Rezept",
+      "steps": "Anleitung"
+    },
+    "total": "Gesamt",
+    "diet": "Ernährung",
+    "notGiven": "Keine Angabe",
+    "noMatch": {
+      "recipes": "Kein Rezept passt zu diesen Filtern.",
+      "steps": "Keine Anleitung passt zu diesem Filter."
+    },
+    "showMore_one": "{{count}} weitere anzeigen",
+    "showMore_few": "{{count}} weitere anzeigen",
+    "showMore_other": "{{count}} weitere anzeigen"
+  },
+  "book": {
+    "startCooking": "Loskochen",
+    "print": "Buch drucken",
+    "preparing_one": "{{count}} Seite wird vorbereitet",
+    "preparing_few": "{{count}} Seiten werden vorbereitet",
+    "preparing_other": "{{count}} Seiten werden vorbereitet",
+    "printFailed": "Das Buch konnte nicht für den Druck vorbereitet werden. Versuche es noch einmal.",
+    "contents": "Inhalt",
+    "pages_one": "{{count}} Seite",
+    "pages_few": "{{count}} Seiten",
+    "pages_other": "{{count}} Seiten",
+    "guidePlace": "{{book}} · Anleitung {{number}}",
+    "safety": "Sicherheitshinweise: {{notes}}"
+  }
+}

@@ -4,6 +4,8 @@
  * What it proves:
  * - criterion 1: the guide lists the files the ZIP holds and every group under "tables", in the
  *   person's language, and says when a group is empty;
+ * - every copy says what it never holds and where to ask, in both languages and in the same words
+ *   for everyone (S1-E10-32);
  * - criterion 2: every table the database puts in the export has a line in both languages, so a
  *   new table can't join the export without one. The tables come from the newest migration that
  *   defines data_export_tables() (the included ones) and export_tables_of() (its extra groups).
@@ -62,6 +64,7 @@ const words: ExportGuideWords = {
   fileName: 'READ ME FIRST.txt',
   title: 'Data, explained',
   intro: 'Made on 4 November 2026.',
+  leftOut: 'Not in this file: some data.',
   filesHeading: 'The files',
   files: { data: 'data.json: all', stories: 'stories/: docs', plans: 'plans', library: 'csv' },
   partsHeading: 'Inside',
@@ -102,6 +105,23 @@ describe('the READ ME FIRST guide', () => {
     const text = guideText({}, []);
     expect(text.startsWith('Data, explained\n\nMade on 4 November 2026.')).toBe(true);
     expect(text.trimEnd().endsWith('Questions? Write to us.')).toBe(true);
+  });
+
+  // S1-E10-32: a line that showed only for some people would tell them that something was left out.
+  it.each([
+    ['en', enDataExport.guide.leftOut],
+    ['ro', roDataExport.guide.leftOut],
+  ])('says in %s what no copy holds, the same for everyone', (_language, leftOut) => {
+    const guideFor = (tables: Record<string, unknown>) =>
+      exportGuideFile({ tables, files: [] }, { ...words, leftOut }).text;
+    const withNothing = guideFor({ picture_checks: [], appeals: [] });
+    const withRows = guideFor({ picture_checks: [{ id: 1 }], appeals: [{ id: 2 }] });
+    // The opening, up to the list of files, is the same with and without pictures and appeals.
+    const opening = (text: string) => text.split(words.filesHeading)[0];
+    expect(opening(withNothing)).toContain(leftOut);
+    expect(opening(withRows)).toBe(opening(withNothing));
+    // The address comes from the brand settings, never from the text.
+    expect(leftOut).toContain('{{contactEmail}}');
   });
 
   it('keeps ș and ț as they are', () => {

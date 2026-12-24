@@ -1,0 +1,145 @@
+{
+  "documentTitle": "{{title}} · Kapitel",
+  "documentTitleLoading": "Kapitel",
+  "newChapter": "Nytt kapitel",
+  "noChapters": "Inga kapitel än",
+  "note": "Dra en rad, eller använd Tidigare och Senare",
+  "noteTip": "Om du flyttar ett publicerat kapitel frågar vi först, eftersom läsarna ser den nya ordningen.",
+  "noteTipLabel": "Om att flytta kapitel",
+  "listLabel": "Kapitel i läsordning",
+  "moveUp": "Flytta kapitel {{number}} tidigare",
+  "moveDown": "Flytta kapitel {{number}} senare",
+  "rename": "Byt namn",
+  "renameLabel": "Ny titel för kapitel {{number}}",
+  "save": "Spara",
+  "cancel": "Avbryt",
+  "unpublish": "Avpublicera",
+  "publishAgain": "Publicera igen",
+  "delete": "Radera",
+  "untitled": "Kapitel utan titel",
+  "summary": {
+    "published_one": "{{count}} publicerat",
+    "published_few": "{{count}} publicerade",
+    "published_other": "{{count}} publicerade",
+    "draft_one": "{{count}} utkast",
+    "draft_few": "{{count}} utkast",
+    "draft_other": "{{count}} utkast",
+    "scheduled_one": "{{count}} schemalagt",
+    "scheduled_few": "{{count}} schemalagda",
+    "scheduled_other": "{{count}} schemalagda",
+    "unpublished_one": "{{count}} avpublicerat",
+    "unpublished_few": "{{count}} avpublicerade",
+    "unpublished_other": "{{count}} avpublicerade"
+  },
+  "state": {
+    "published": "Publicerat",
+    "draft": "Utkast",
+    "scheduled": "Schemalagt",
+    "unpublished": "Avpublicerat"
+  },
+  "meta": {
+    "edited": "läsarna ser ”Redigerat {{date}}”",
+    "words_one": "{{count, number}} ord",
+    "words_few": "{{count, number}} ord",
+    "words_other": "{{count, number}} ord",
+    "saved": "sparat {{date}}"
+  },
+  "deleteDialog": {
+    "title": "Radera ”{{title}}”?",
+    "body": "Döljs för läsarna direkt och raderas för gott efter 30 dagar. Till dess kan du ångra i Nyligen raderat.",
+    "keep": "Behåll kapitlet",
+    "confirm": "Radera kapitlet"
+  },
+  "deleted": {
+    "heading": "Nyligen raderat",
+    "intro": "Raderade kapitel ligger kvar här i 30 dagar och försvinner sedan för gott.",
+    "undo": "Återställ",
+    "empty": "Inget har raderats de senaste 30 dagarna.",
+    "restoreLabel": "Återställ ”{{title}}”",
+    "deletedOn": "Raderat {{date}}",
+    "daysLeft_one": "{{count}} dag kvar",
+    "daysLeft_few": "{{count}} dagar kvar",
+    "daysLeft_other": "{{count}} dagar kvar"
+  },
+  "problems": {
+    "notActive": "Bekräfta e-postadressen och välj ett användarnamn för att ändra kapitel.",
+    "empty": "Skriv något först. Tomma kapitel går inte att publicera.",
+    "outOfDate": "Ändrat i en annan flik eller på en annan enhet. Listan är uppdaterad, försök igen.",
+    "adultNeeds18": "Åldersgränsen Vuxna är för skribenter som är 18 år eller äldre. För att publicera ändrar du det som gör att texten behöver den och sänker sedan åldersgränsen.",
+    "failed": "Det fungerade inte. Försök igen."
+  },
+  "drag": {
+    "pickedUp": "Du har tagit upp kapitel {{position}}, {{title}}.",
+    "over": "{{title}} är nu {{position}} av {{total}}.",
+    "dropped": "{{title}} släpptes på plats {{position}} av {{total}}.",
+    "cancelled": "Flytten avbröts. {{title}} står kvar."
+  },
+  "namedRowTitle": "{{kind}}: {{title}}",
+  "moveDialog": {
+    "title": "Ändra ordningen som läsarna ser?",
+    "body": "”{{title}}” blir kapitel {{number}}. Läsarna ser de nya numren direkt. Sparade ställen finns kvar.",
+    "keep": "Behåll ordningen",
+    "confirm": "Flytta det"
+  },
+  "earlier": "Tidigare",
+  "later": "Senare",
+  "more": "Mer för kapitel {{number}}",
+  "preview": "Förhandsvisa",
+  "schedule": "Schemalägg",
+  "changeSchedule": "Ändra schemaläggningen",
+  "copyLink": "Kopiera länk",
+  "linkCopied": "Länken till kapitel {{number}} är kopierad.",
+  "copyFailed": "Det gick inte att kopiera länken. Öppna kapitlet som läsare och kopiera adressen.",
+  "showEarlier": "Visa kapitel 1 till {{last}}",
+  "row": {
+    "today": "i dag",
+    "goesLive": "kommer ut {{when}}, lokal tid",
+    "notOpen": "läsarna kan inte öppna det",
+    "commentsKept": "kommentarerna är dolda men finns kvar",
+    "movedFrom": "flyttat hit från kapitel {{number}}",
+    "wasChapter": "var kapitel {{number}}",
+    "lastChapter": "sista kapitlet"
+  },
+  "download": "Ladda ner",
+  "openPlan": "Öppna planen",
+  "lead": {
+    "chaptersOut_one": "{{count}} kapitel ute",
+    "chaptersOut_few": "{{count}} kapitel ute",
+    "chaptersOut_other": "{{count}} kapitel ute",
+    "noneOut": "Inga kapitel ute än",
+    "inDraft": "kapitel {{number}} är utkast"
+  },
+  "numbers": {
+    "notOutYet": "Inte ute än",
+    "reads_one": "{{count, number}} läsning",
+    "reads_few": "{{count, number}} läsningar",
+    "reads_other": "{{count, number}} läsningar",
+    "likes_one": "{{count, number}} gilla-markering",
+    "likes_few": "{{count, number}} gilla-markeringar",
+    "likes_other": "{{count, number}} gilla-markeringar",
+    "notes_one": "{{count, number}} anteckning",
+    "notes_few": "{{count, number}} anteckningar",
+    "notes_other": "{{count, number}} anteckningar"
+  },
+  "side": {
+    "label": "Om berättelsen",
+    "waiting_one": "{{count}} läsare väntar",
+    "waiting_few": "{{count}} läsare väntar",
+    "waiting_other": "{{count}} läsare väntar",
+    "ping": "De får en notis när kapitel {{number}} kommer ut.",
+    "planHeading": "Planen",
+    "planText": "Berättelsens karaktärer, platser och scener i Story Atlas."
+  },
+  "bookOfPoems": "En diktsamling",
+  "newPoem": "Ny dikt",
+  "bookSettings": "Bokens inställningar",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} dikt ute",
+    "chaptersOut_few": "{{count}} dikter ute",
+    "chaptersOut_other": "{{count}} dikter ute",
+    "noneOut": "Inga dikter ute än",
+    "inDraft": "dikt {{number}} är utkast"
+  },
+  "storyPage": "Berättelsens sida",
+  "storyPage_poem": "Bokens sida"
+}

@@ -19,7 +19,7 @@ import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { JoinNotes } from '@/components/ui/JoinNotes';
 import { JoinState } from '@/components/ui/JoinState';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import { interfaceLanguageOf } from '@/schemas/interfaceLanguages';
 import type { ContactResponse } from '@/schemas/contact';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
@@ -85,7 +85,7 @@ function ContactIntro() {
 function ContactCard() {
   const { t, i18n } = useTranslation('contact');
   const form = useContactForm();
-  const language = writtenLanguageFor(i18n.language);
+  const language = interfaceLanguageOf(i18n.language);
   return (
     <>
       <h2 id="contact-form-heading" className="m-0 type-title text-ink-heading">

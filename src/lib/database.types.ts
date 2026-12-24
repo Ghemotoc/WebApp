@@ -67,6 +67,8 @@ export type Database = {
           police_request_reference: string | null;
           police_requested_on: string | null;
           reported_at: string;
+          reversal_outcome: string | null;
+          reversed_at: string | null;
           source: string;
           updated_at: string;
           uploaded_at: string;
@@ -93,6 +95,8 @@ export type Database = {
           police_request_reference?: string | null;
           police_requested_on?: string | null;
           reported_at?: string;
+          reversal_outcome?: string | null;
+          reversed_at?: string | null;
           source: string;
           updated_at?: string;
           uploaded_at: string;
@@ -117,6 +121,8 @@ export type Database = {
           police_request_reference?: string | null;
           police_requested_on?: string | null;
           reported_at?: string;
+          reversal_outcome?: string | null;
+          reversed_at?: string | null;
           source?: string;
           updated_at?: string;
           uploaded_at?: string;
@@ -216,25 +222,142 @@ export type Database = {
           },
         ];
       };
+      abuse_image_reversals: {
+        Row: {
+          account_opened: boolean | null;
+          asked_at: string;
+          asked_by_user_id: string;
+          case_id: string;
+          confirmed_alone: boolean;
+          confirmed_at: string | null;
+          confirmed_by_user_id: string | null;
+          created_at: string;
+          id: string;
+          outcome: string;
+          picture_returned: boolean;
+          police_to_tell: boolean;
+          police_told_by_user_id: string | null;
+          police_told_on: string | null;
+          police_wait_name: string | null;
+          police_wait_reference: string | null;
+          police_wait_until: string | null;
+          reason: string;
+          updated_at: string;
+          user_id: string;
+          abuse_image_reversal_text: string | null;
+          tell_member_about_reversal: undefined | null;
+        };
+        ComputedFields: 'abuse_image_reversal_text' | 'tell_member_about_reversal';
+        Insert: {
+          account_opened?: boolean | null;
+          asked_at?: string;
+          asked_by_user_id: string;
+          case_id: string;
+          confirmed_alone?: boolean;
+          confirmed_at?: string | null;
+          confirmed_by_user_id?: string | null;
+          created_at?: string;
+          id?: string;
+          outcome: string;
+          picture_returned?: boolean;
+          police_to_tell?: boolean;
+          police_told_by_user_id?: string | null;
+          police_told_on?: string | null;
+          police_wait_name?: string | null;
+          police_wait_reference?: string | null;
+          police_wait_until?: string | null;
+          reason: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          account_opened?: boolean | null;
+          asked_at?: string;
+          asked_by_user_id?: string;
+          case_id?: string;
+          confirmed_alone?: boolean;
+          confirmed_at?: string | null;
+          confirmed_by_user_id?: string | null;
+          created_at?: string;
+          id?: string;
+          outcome?: string;
+          picture_returned?: boolean;
+          police_to_tell?: boolean;
+          police_told_by_user_id?: string | null;
+          police_told_on?: string | null;
+          police_wait_name?: string | null;
+          police_wait_reference?: string | null;
+          police_wait_until?: string | null;
+          reason?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'abuse_image_reversals_asked_by_user_id_fkey';
+            columns: ['asked_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'abuse_image_reversals_case_id_fkey';
+            columns: ['case_id'];
+            isOneToOne: true;
+            referencedRelation: 'cases';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'abuse_image_reversals_confirmed_by_user_id_fkey';
+            columns: ['confirmed_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'abuse_image_reversals_police_told_by_user_id_fkey';
+            columns: ['police_told_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'abuse_image_reversals_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       account_deletions: {
         Row: {
           cancelled_at: string | null;
           completed_at: string | null;
+          content_deleted_at: string | null;
           created_at: string;
+          data_request_id: string | null;
           delete_after: string;
           id: string;
+          is_immediate: boolean;
+          letter_queued_at: string | null;
           reason: string;
           requested_at: string;
           updated_at: string;
           user_id: string;
+          restore_closing_account: undefined | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'restore_closing_account';
         Insert: {
           cancelled_at?: string | null;
           completed_at?: string | null;
+          content_deleted_at?: string | null;
           created_at?: string;
+          data_request_id?: string | null;
           delete_after: string;
           id?: string;
+          is_immediate?: boolean;
+          letter_queued_at?: string | null;
           reason?: string;
           requested_at?: string;
           updated_at?: string;
@@ -243,15 +366,26 @@ export type Database = {
         Update: {
           cancelled_at?: string | null;
           completed_at?: string | null;
+          content_deleted_at?: string | null;
           created_at?: string;
+          data_request_id?: string | null;
           delete_after?: string;
           id?: string;
+          is_immediate?: boolean;
+          letter_queued_at?: string | null;
           reason?: string;
           requested_at?: string;
           updated_at?: string;
           user_id?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: 'account_deletions_data_request_id_fkey';
+            columns: ['data_request_id'];
+            isOneToOne: false;
+            referencedRelation: 'data_requests';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'account_deletions_user_id_fkey';
             columns: ['user_id'];
@@ -689,13 +823,17 @@ export type Database = {
           original_decider_user_id: string | null;
           owner_reviewed_at: string | null;
           owner_reviewed_by_user_id: string | null;
+          received_on: string | null;
+          recorded_by_user_id: string | null;
           reference: string;
           statement_id: string;
           status: Database['public']['Enums']['appeal_status'];
           updated_at: string;
           user_id: string;
+          appeal_needs_email: boolean | null;
+          queue_appeal_outcome: undefined | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'appeal_needs_email' | 'queue_appeal_outcome';
         Insert: {
           created_at?: string;
           decided_at?: string | null;
@@ -708,6 +846,8 @@ export type Database = {
           original_decider_user_id?: string | null;
           owner_reviewed_at?: string | null;
           owner_reviewed_by_user_id?: string | null;
+          received_on?: string | null;
+          recorded_by_user_id?: string | null;
           reference: string;
           statement_id: string;
           status?: Database['public']['Enums']['appeal_status'];
@@ -726,6 +866,8 @@ export type Database = {
           original_decider_user_id?: string | null;
           owner_reviewed_at?: string | null;
           owner_reviewed_by_user_id?: string | null;
+          received_on?: string | null;
+          recorded_by_user_id?: string | null;
           reference?: string;
           statement_id?: string;
           status?: Database['public']['Enums']['appeal_status'];
@@ -750,6 +892,13 @@ export type Database = {
           {
             foreignKeyName: 'appeals_owner_reviewed_by_user_id_fkey';
             columns: ['owner_reviewed_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'appeals_recorded_by_user_id_fkey';
+            columns: ['recorded_by_user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -864,6 +1013,75 @@ export type Database = {
           },
           {
             foreignKeyName: 'audit_log_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      banned_account_copy_links: {
+        Row: {
+          checked_at: string | null;
+          checked_by_user_id: string | null;
+          checked_for: string[] | null;
+          created_at: string;
+          expires_at: string | null;
+          id: string;
+          opened_at: string | null;
+          sanction_id: string;
+          sent_at: string | null;
+          token_hash: string | null;
+          updated_at: string;
+          user_id: string;
+          banned_copy_link_state: string | null;
+        };
+        ComputedFields: 'banned_copy_link_state';
+        Insert: {
+          checked_at?: string | null;
+          checked_by_user_id?: string | null;
+          checked_for?: string[] | null;
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          opened_at?: string | null;
+          sanction_id: string;
+          sent_at?: string | null;
+          token_hash?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          checked_at?: string | null;
+          checked_by_user_id?: string | null;
+          checked_for?: string[] | null;
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          opened_at?: string | null;
+          sanction_id?: string;
+          sent_at?: string | null;
+          token_hash?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'banned_account_copy_links_checked_by_user_id_fkey';
+            columns: ['checked_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'banned_account_copy_links_sanction_id_fkey';
+            columns: ['sanction_id'];
+            isOneToOne: true;
+            referencedRelation: 'sanctions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'banned_account_copy_links_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -1252,6 +1470,8 @@ export type Database = {
       };
       cases: {
         Row: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -1273,10 +1493,20 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
           add_copied_work_note: undefined | null;
           case_item_content: Json | null;
+          case_item_parts: {
+            part: Json;
+            place: number;
+          } | null;
+          case_translation_parts: Json | null;
+          end_ban_hold: undefined | null;
+          is_child_safety_case: boolean | null;
+          may_confirm_ban: boolean | null;
+          may_translate_case: boolean | null;
           order_timeline_json: Json | null;
           require_story_restrictable_by_case: undefined | null;
           statement_ground_for_case: {
@@ -1287,10 +1517,18 @@ export type Database = {
         ComputedFields:
           | 'add_copied_work_note'
           | 'case_item_content'
+          | 'case_item_parts'
+          | 'case_translation_parts'
+          | 'end_ban_hold'
+          | 'is_child_safety_case'
+          | 'may_confirm_ban'
+          | 'may_translate_case'
           | 'order_timeline_json'
           | 'require_story_restrictable_by_case'
           | 'statement_ground_for_case';
         Insert: {
+          ban_asked_at?: string | null;
+          ban_asked_by_user_id?: string | null;
           claimed_at?: string | null;
           claimed_by_user_id?: string | null;
           created_at?: string;
@@ -1312,10 +1550,13 @@ export type Database = {
           status?: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason?: Database['public']['Enums']['report_reason'] | null;
+          translated_at?: string | null;
           updated_at?: string;
           user_id: string;
         };
         Update: {
+          ban_asked_at?: string | null;
+          ban_asked_by_user_id?: string | null;
           claimed_at?: string | null;
           claimed_by_user_id?: string | null;
           created_at?: string;
@@ -1337,10 +1578,18 @@ export type Database = {
           status?: Database['public']['Enums']['case_status'];
           tier?: Database['public']['Enums']['case_tier'];
           top_reason?: Database['public']['Enums']['report_reason'] | null;
+          translated_at?: string | null;
           updated_at?: string;
           user_id?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: 'cases_ban_asked_by_user_id_fkey';
+            columns: ['ban_asked_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'cases_claimed_by_user_id_fkey';
             columns: ['claimed_by_user_id'];
@@ -3251,7 +3500,15 @@ export type Database = {
           phrase?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'comment_nudge_words_language_fkey';
+            columns: ['language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
       };
       comment_reactions: {
         Row: {
@@ -3536,8 +3793,9 @@ export type Database = {
           updated_at: string;
           user_id: string;
           withdrawn_at: string | null;
+          contest_entry_counts: boolean | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'contest_entry_counts';
         Insert: {
           award?: string | null;
           contest_id: string;
@@ -4213,11 +4471,16 @@ export type Database = {
           sent_at: string | null;
           updated_at: string;
           user_id: string;
+          appeal_outcome_email_items: Json | null;
           email_worker_items: Json | null;
           is_account_closed_email: boolean | null;
           message_email_items: Json | null;
         };
-        ComputedFields: 'email_worker_items' | 'is_account_closed_email' | 'message_email_items';
+        ComputedFields:
+          | 'appeal_outcome_email_items'
+          | 'email_worker_items'
+          | 'is_account_closed_email'
+          | 'message_email_items';
         Insert: {
           attempts?: number;
           claimed_at?: string | null;
@@ -5227,6 +5490,7 @@ export type Database = {
           minimum_rating: Database['public']['Enums']['story_rating'];
           name_en: string;
           name_ro: string;
+          names: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at: string;
@@ -5239,6 +5503,7 @@ export type Database = {
           minimum_rating?: Database['public']['Enums']['story_rating'];
           name_en: string;
           name_ro: string;
+          names?: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at?: string;
@@ -5250,6 +5515,7 @@ export type Database = {
           minimum_rating?: Database['public']['Enums']['story_rating'];
           name_en?: string;
           name_ro?: string;
+          names?: NonNullable<Json>;
           position?: number;
           slug?: string;
           updated_at?: string;
@@ -5787,6 +6053,7 @@ export type Database = {
           content: NonNullable<Json>;
           created_at: string;
           id: string;
+          languages: string[];
           page_id: string;
           published_at: string | null;
           show_from: string | null;
@@ -5800,6 +6067,7 @@ export type Database = {
           content?: NonNullable<Json>;
           created_at?: string;
           id?: string;
+          languages?: string[];
           page_id: string;
           published_at?: string | null;
           show_from?: string | null;
@@ -5812,6 +6080,7 @@ export type Database = {
           content?: NonNullable<Json>;
           created_at?: string;
           id?: string;
+          languages?: string[];
           page_id?: string;
           published_at?: string | null;
           show_from?: string | null;
@@ -5878,27 +6147,33 @@ export type Database = {
       };
       languages: {
         Row: {
+          are_report_texts_checked: boolean;
           code: string;
           created_at: string;
           id: string;
           is_interface: boolean;
+          reader_countries: string[];
           status: Database['public']['Enums']['language_status'];
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
+          are_report_texts_checked?: boolean;
           code: string;
           created_at?: string;
           id?: string;
           is_interface?: boolean;
+          reader_countries?: string[];
           status?: Database['public']['Enums']['language_status'];
           updated_at?: string;
         };
         Update: {
+          are_report_texts_checked?: boolean;
           code?: string;
           created_at?: string;
           id?: string;
           is_interface?: boolean;
+          reader_countries?: string[];
           status?: Database['public']['Enums']['language_status'];
           updated_at?: string;
         };
@@ -6811,6 +7086,7 @@ export type Database = {
           id: string;
           name_en: string;
           name_ro: string;
+          names: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at: string;
@@ -6821,6 +7097,7 @@ export type Database = {
           id?: string;
           name_en: string;
           name_ro: string;
+          names?: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at?: string;
@@ -6830,6 +7107,7 @@ export type Database = {
           id?: string;
           name_en?: string;
           name_ro?: string;
+          names?: NonNullable<Json>;
           position?: number;
           slug?: string;
           updated_at?: string;
@@ -7381,6 +7659,7 @@ export type Database = {
           uploader_ip_period: string | null;
           uploader_ip_scrambled: string | null;
           user_id: string;
+          abuse_image_is_cleared: boolean | null;
           chapter_picture_may_show: boolean | null;
           open_picture_review_case: string | null;
           picture_needs_person: boolean | null;
@@ -7389,6 +7668,7 @@ export type Database = {
           show_passed_avatar: undefined | null;
         };
         ComputedFields:
+          | 'abuse_image_is_cleared'
           | 'chapter_picture_may_show'
           | 'open_picture_review_case'
           | 'picture_needs_person'
@@ -7471,6 +7751,47 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      platform_total_answers: {
+        Row: {
+          answer: NonNullable<Json>;
+          counted_at: string;
+          counted_on: string;
+          question: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answer: NonNullable<Json>;
+          counted_at?: string;
+          counted_on: string;
+          question: string;
+        };
+        Update: {
+          answer?: NonNullable<Json>;
+          counted_at?: string;
+          counted_on?: string;
+          question?: string;
+        };
+        Relationships: [];
+      };
+      platform_total_calls: {
+        Row: {
+          called_at: string;
+          id: string;
+          question: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          called_at?: string;
+          id?: string;
+          question: string;
+        };
+        Update: {
+          called_at?: string;
+          id?: string;
+          question?: string;
+        };
+        Relationships: [];
       };
       profile_staff_changes: {
         Row: {
@@ -9079,6 +9400,7 @@ export type Database = {
       };
       sanctions: {
         Row: {
+          age_reason: string | null;
           applied_by_user_id: string;
           case_id: string | null;
           created_at: string;
@@ -9092,10 +9414,14 @@ export type Database = {
           starts_at: string;
           updated_at: string;
           user_id: string;
+          was_under_18: boolean | null;
+          ban_content_ends_at: string | null;
+          ban_record_ends_at: string | null;
           hide_banned_account: number | null;
         };
-        ComputedFields: 'hide_banned_account';
+        ComputedFields: 'ban_content_ends_at' | 'ban_record_ends_at' | 'hide_banned_account';
         Insert: {
+          age_reason?: string | null;
           applied_by_user_id: string;
           case_id?: string | null;
           created_at?: string;
@@ -9109,8 +9435,10 @@ export type Database = {
           starts_at?: string;
           updated_at?: string;
           user_id: string;
+          was_under_18?: boolean | null;
         };
         Update: {
+          age_reason?: string | null;
           applied_by_user_id?: string;
           case_id?: string | null;
           created_at?: string;
@@ -9124,6 +9452,7 @@ export type Database = {
           starts_at?: string;
           updated_at?: string;
           user_id?: string;
+          was_under_18?: boolean | null;
         };
         Relationships: [
           {
@@ -10267,6 +10596,7 @@ export type Database = {
           item_summary: string | null;
           item_type: Database['public']['Enums']['reportable_type'] | null;
           language: string;
+          machine_translated: boolean;
           reference: string;
           restriction_ends_at: string | null;
           sanction_id: string | null;
@@ -10293,6 +10623,7 @@ export type Database = {
           item_summary?: string | null;
           item_type?: Database['public']['Enums']['reportable_type'] | null;
           language: string;
+          machine_translated?: boolean;
           reference: string;
           restriction_ends_at?: string | null;
           sanction_id?: string | null;
@@ -10315,6 +10646,7 @@ export type Database = {
           item_summary?: string | null;
           item_type?: Database['public']['Enums']['reportable_type'] | null;
           language?: string;
+          machine_translated?: boolean;
           reference?: string;
           restriction_ends_at?: string | null;
           sanction_id?: string | null;
@@ -11826,6 +12158,30 @@ export type Database = {
           },
         ];
       };
+      story_search_waiting: {
+        Row: {
+          created_at: string;
+          story_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          story_id: string;
+        };
+        Update: {
+          created_at?: string;
+          story_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'story_search_waiting_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: true;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       story_search_words: {
         Row: {
           created_at: string;
@@ -12132,6 +12488,7 @@ export type Database = {
           created_at: string;
           deleted_at: string | null;
           id: string;
+          other_languages: NonNullable<Json>;
           title: string;
           updated_at: string;
           updated_by_user_id: string | null;
@@ -12143,6 +12500,7 @@ export type Database = {
           created_at?: string;
           deleted_at?: string | null;
           id?: string;
+          other_languages?: NonNullable<Json>;
           title: string;
           updated_at?: string;
           updated_by_user_id?: string | null;
@@ -12153,6 +12511,7 @@ export type Database = {
           created_at?: string;
           deleted_at?: string | null;
           id?: string;
+          other_languages?: NonNullable<Json>;
           title?: string;
           updated_at?: string;
           updated_by_user_id?: string | null;
@@ -12741,7 +13100,15 @@ export type Database = {
           updated_at?: string;
           word?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'username_word_lists_language_fkey';
+            columns: ['language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
       };
       waitlist_entries: {
         Row: {
@@ -13075,6 +13442,8 @@ export type Database = {
       abuse_image_case: {
         Args: { target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -13096,6 +13465,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -13107,10 +13477,29 @@ export type Database = {
         };
       };
       abuse_image_file_may_go: { Args: { bucket: string; path: string }; Returns: boolean };
+      abuse_image_is_cleared: {
+        Args: {
+          picture: Omit<
+            Database['public']['Tables']['picture_checks']['Row'],
+            Database['public']['Tables']['picture_checks']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      abuse_image_reversal_text: {
+        Args: {
+          reversal: Omit<
+            Database['public']['Tables']['abuse_image_reversals']['Row'],
+            Database['public']['Tables']['abuse_image_reversals']['ComputedFields']
+          >;
+        };
+        Returns: string;
+      };
       accept_current_legal_versions: {
         Args: { document_slugs: string[]; reading_language?: string };
         Returns: number;
       };
+      account_deletion_must_wait: { Args: { target_user_id: string }; Returns: boolean };
       account_deletion_rules: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -13121,6 +13510,7 @@ export type Database = {
         }[];
       };
       account_for_email: { Args: { address: string }; Returns: string };
+      account_has_email: { Args: { target_user_id: string }; Returns: boolean };
       account_is_new: { Args: { target_user_id: string }; Returns: boolean };
       account_last_used_on: { Args: { target_user_id: string }; Returns: string };
       account_set_up_before_now: { Args: { target_user_id: string }; Returns: boolean };
@@ -13133,6 +13523,7 @@ export type Database = {
       active_sanction: {
         Args: { target_user_id: string; wanted_kind: Database['public']['Enums']['sanction_kind'] };
         Returns: {
+          age_reason: string | null;
           applied_by_user_id: string;
           case_id: string | null;
           created_at: string;
@@ -13146,6 +13537,7 @@ export type Database = {
           starts_at: string;
           updated_at: string;
           user_id: string;
+          was_under_18: boolean | null;
         };
         SetofOptions: {
           from: '*';
@@ -13254,6 +13646,7 @@ export type Database = {
         Returns: undefined;
       };
       admin_abuse_image_evidence: { Args: { target_case_id: string }; Returns: Json };
+      admin_abuse_image_reversal: { Args: { target_case_id: string }; Returns: Json };
       admin_account_notes: {
         Args: { page_number?: number; page_size?: number; target_user_id: string };
         Returns: {
@@ -13279,6 +13672,7 @@ export type Database = {
       admin_account_sanctions: {
         Args: { target_user_id: string };
         Returns: {
+          age_reason: string;
           applied_by_handle: string;
           case_reference: string;
           ends_at: string;
@@ -13288,6 +13682,7 @@ export type Database = {
           lifted_at: string;
           note: string;
           starts_at: string;
+          was_under_18: boolean;
         }[];
       };
       admin_acknowledge_on_call_alert: { Args: { alert_id: string }; Returns: boolean };
@@ -13315,9 +13710,12 @@ export type Database = {
         Args: { how_many: number; wanted_country: string; wanted_interest: string };
         Returns: number;
       };
+      admin_age_closing: { Args: { target_user_id: string }; Returns: Json };
+      admin_age_decisions_waiting: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_appeals_queue: {
         Args: { status_filter?: Database['public']['Enums']['appeal_status'] };
         Returns: {
+          answer_by: string;
           appellant_handle: string;
           case_reference: string;
           created_at: string;
@@ -13333,6 +13731,8 @@ export type Database = {
           message_to_person: string;
           needs_owner_review: boolean;
           original_decider_handle: string;
+          received_on: string;
+          recorded_by_handle: string;
           reference: string;
           statement_action: Database['public']['Enums']['statement_action'];
           statement_reference: string;
@@ -13391,6 +13791,50 @@ export type Database = {
       admin_assign_mail: {
         Args: { assignee_handle: string; thread_reference: string };
         Returns: boolean;
+      };
+      admin_ban_appeal: { Args: { target_user_id: string }; Returns: Json };
+      admin_banned_content_count: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_banned_copies_waiting: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_banned_copy: { Args: { target_user_id: string }; Returns: Json };
+      admin_banned_deletion: { Args: { target_request_id: string }; Returns: Json };
+      admin_banned_deletion_target: {
+        Args: { must_be_open: boolean; note_text: string; target_request_id: string };
+        Returns: {
+          channel: Database['public']['Enums']['data_request_channel'];
+          closed_at: string | null;
+          copies_sent: NonNullable<Json>;
+          created_at: string;
+          created_by_user_id: string;
+          due_on: string;
+          extended_at: string | null;
+          extended_to: string | null;
+          extension_reason: string | null;
+          goes_to_parent: boolean;
+          handled_by_user_id: string;
+          id: string;
+          identity: Database['public']['Enums']['data_request_identity'];
+          identity_answered_at: string | null;
+          identity_asked_at: string | null;
+          note: string;
+          outcome: string | null;
+          parent_check_token_hash: string | null;
+          parent_copy_opened_at: string | null;
+          parent_copy_sent_at: string | null;
+          parent_copy_token_hash: string | null;
+          received_on: string;
+          reference: string;
+          request_type: Database['public']['Enums']['data_request_type'];
+          state: Database['public']['Enums']['data_request_state'];
+          support_ticket_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'data_requests';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       admin_book_ad_slot: { Args: { fields: Json; target_campaign_id: string }; Returns: string };
       admin_brand_assets: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -13472,10 +13916,16 @@ export type Database = {
       };
       admin_case_statements: { Args: { target_case_id: string }; Returns: Json };
       admin_case_support_contacts: { Args: { target_case_id: string }; Returns: Json };
+      admin_case_texts_to_translate: { Args: { target_case_id: string }; Returns: Json };
+      admin_case_translation: { Args: { target_case_id: string }; Returns: Json };
       admin_certificate: { Args: { code: string }; Returns: Json };
       admin_change_ad_booking: {
         Args: { fields: Json; target_booking_id: string };
         Returns: undefined;
+      };
+      admin_change_banned_deletion: {
+        Args: { note_text: string; target_request_id: string; wanted_change: string };
+        Returns: Json;
       };
       admin_change_story_settings: {
         Args: { changes: Json; reason_code: string; reason_text: string; target_story_id: string };
@@ -13489,6 +13939,10 @@ export type Database = {
           reason: string;
           request_id: string;
         };
+        Returns: boolean;
+      };
+      admin_check_report_texts: {
+        Args: { is_checked: boolean; language_code: string };
         Returns: boolean;
       };
       admin_claim_case: { Args: { target_case_id: string }; Returns: boolean };
@@ -13513,6 +13967,15 @@ export type Database = {
         Args: { account_message: string; note_text: string; target_case_id: string };
         Returns: boolean;
       };
+      admin_close_account_for_age: {
+        Args: {
+          chosen_reason: string;
+          message_to_person: string;
+          note_text: string;
+          target_user_id: string;
+        };
+        Returns: string;
+      };
       admin_close_class_point_flag: { Args: { flag_id: string }; Returns: undefined };
       admin_close_data_request: {
         Args: { outcome: string; target_request_id: string };
@@ -13527,6 +13990,7 @@ export type Database = {
         Returns: string;
       };
       admin_compliance_log: { Args: { for_export?: boolean }; Returns: Json };
+      admin_confirm_abuse_image_reversal: { Args: { target_case_id: string }; Returns: boolean };
       admin_confirm_safety_contact: { Args: { target_contact_id: string }; Returns: boolean };
       admin_contest_entries: { Args: { target_contest_id: string }; Returns: Json };
       admin_contest_problems: { Args: { target_contest_id: string }; Returns: string[] };
@@ -13830,6 +14294,10 @@ export type Database = {
       };
       admin_issue_contest_certificates: { Args: { target_contest_id: string }; Returns: Json };
       admin_join_prompt_promotions: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_keep_ban: {
+        Args: { reason_given: string; target_sanction_id: string };
+        Returns: undefined;
+      };
       admin_landing_picture_states: { Args: { target_page_id: string }; Returns: Json };
       admin_lift_sanction: {
         Args: { reason_given: string; target_sanction_id: string };
@@ -13978,6 +14446,7 @@ export type Database = {
         Args: { reason: string; thread_number: number };
         Returns: undefined;
       };
+      admin_log_abuse_file_deleted: { Args: { target_evidence_id: string }; Returns: boolean };
       admin_log_compliance_entry: {
         Args: {
           action?: string;
@@ -13999,6 +14468,10 @@ export type Database = {
         };
         Returns: string;
       };
+      admin_log_reversal_told_police: {
+        Args: { target_case_id: string; told_on: string };
+        Returns: boolean;
+      };
       admin_manual_age_check: { Args: { request_id: string }; Returns: Json };
       admin_manual_age_checks: {
         Args: Record<PropertyKey, never>;
@@ -14019,6 +14492,7 @@ export type Database = {
       };
       admin_march_numbers: { Args: { days?: number }; Returns: Json };
       admin_mark_appeal_reviewed: { Args: { target_appeal_id: string }; Returns: boolean };
+      admin_mark_case_translated: { Args: { target_case_id: string }; Returns: string };
       admin_mark_contest_prize_sent: {
         Args: { parent_consent_on_file: boolean; target_entry_id: string };
         Returns: undefined;
@@ -14081,6 +14555,16 @@ export type Database = {
       admin_moderator_mail_thread: { Args: { thread_reference: string }; Returns: Json };
       admin_move_category: { Args: { category_slug: string; move_by: number }; Returns: number };
       admin_name_tag: { Args: { names: Json; tag_id: string }; Returns: undefined };
+      admin_names_to_write: {
+        Args: { wanted_language: string };
+        Returns: {
+          english: string;
+          is_waiting: boolean;
+          key: string;
+          kind: string;
+          romanian: string;
+        }[];
+      };
       admin_on_call_alerts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -14096,6 +14580,14 @@ export type Database = {
         }[];
       };
       admin_on_call_rota: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_open_abuse_image_reversals: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          case_id: string;
+          case_reference: string;
+          task: string;
+        }[];
+      };
       admin_open_age_proof: { Args: { file_id: string }; Returns: string };
       admin_open_contest: { Args: { target_contest_id: string }; Returns: undefined };
       admin_open_data_request: {
@@ -14129,6 +14621,8 @@ export type Database = {
       admin_passage_case: {
         Args: { case_reference: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -14150,6 +14644,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -14170,6 +14665,10 @@ export type Database = {
       };
       admin_picture_reject_reasons: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_pictures_to_check: { Args: Record<PropertyKey, never>; Returns: Json[] };
+      admin_plan_banned_deletion: {
+        Args: { note_text: string; target_request_id: string };
+        Returns: Json;
+      };
       admin_posting_numbers: { Args: { weeks?: number }; Returns: Json };
       admin_prompt_picks_state: { Args: { prompt_id: string }; Returns: Json };
       admin_publish_classic: { Args: { target_story_id: string }; Returns: Json };
@@ -14202,6 +14701,10 @@ export type Database = {
         Returns: string;
       };
       admin_recent_picture_openings: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_record_appeal: {
+        Args: { explanation: string; received_on: string; target_user_id: string };
+        Returns: Json;
+      };
       admin_record_story_change: {
         Args: {
           change_kind: string;
@@ -14334,6 +14837,10 @@ export type Database = {
       };
       admin_reveal_email: { Args: { target_user_id: string }; Returns: string };
       admin_reveal_ticket_email: { Args: { ticket_number: number }; Returns: string };
+      admin_reverse_abuse_image_decision: {
+        Args: { outcome: string; reason_given: string; target_case_id: string };
+        Returns: string;
+      };
       admin_review_guide: {
         Args: { approved: boolean; review_note?: string; version_id: string };
         Returns: undefined;
@@ -14361,6 +14868,24 @@ export type Database = {
           contact_count: number;
           country_code: string;
           still_to_confirm: number;
+        }[];
+      };
+      admin_safety_contact_list: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checked_by: string;
+          confidence: string;
+          country_code: string;
+          id: string;
+          kind: Database['public']['Enums']['safety_contact_kind'];
+          label: string;
+          last_checked_on: string;
+          link: string;
+          note: string;
+          opening_hours: string;
+          opening_hours_ro: string;
+          phone_number: string;
+          position: number;
         }[];
       };
       admin_safety_contact_warnings: {
@@ -14458,6 +14983,7 @@ export type Database = {
       };
       admin_save_learning_step: { Args: { step: Json; target_day: number }; Returns: boolean };
       admin_save_live_session: { Args: { session: Json; session_id: string }; Returns: string };
+      admin_save_names: { Args: { new_names: Json; wanted_language: string }; Returns: Json };
       admin_save_safety_contact: { Args: { contact: Json }; Returns: string };
       admin_save_sponsor: {
         Args: { sponsor_name: string; target_sponsor_id: string; website: string };
@@ -14514,6 +15040,10 @@ export type Database = {
           wanted_rating?: Database['public']['Enums']['story_rating'];
         };
         Returns: Json;
+      };
+      admin_send_banned_copy: {
+        Args: { note_text: string; target_user_id: string };
+        Returns: undefined;
       };
       admin_send_data_request_parent_copy: {
         Args: { signature: string; target_request_id: string; token_hash: string };
@@ -14730,6 +15260,7 @@ export type Database = {
           record_id: string;
         }[];
       };
+      admin_start_abuse_file_delete: { Args: { target_evidence_id: string }; Returns: Json };
       admin_story_change_target: {
         Args: { reason_code: string; reason_text: string; target_story_id: string };
         Returns: {
@@ -14916,6 +15447,15 @@ export type Database = {
         }[];
       };
       admin_ticket_links: { Args: { ticket_number: number }; Returns: Json };
+      admin_undeleted_abuse_images: {
+        Args: { only_case_id?: string };
+        Returns: {
+          case_id: string;
+          case_reference: string;
+          evidence_id: string;
+          may_open_case: boolean;
+        }[];
+      };
       admin_unlink_returning_user: {
         Args: { link_id: string; reason_given: string };
         Returns: boolean;
@@ -15000,6 +15540,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      admin_withdraw_abuse_image_reversal: { Args: { target_case_id: string }; Returns: boolean };
       admin_withdraw_parental_consent: {
         Args: { reason_given: string; target_user_id: string };
         Returns: boolean;
@@ -15095,6 +15636,10 @@ export type Database = {
         Returns: number;
       };
       age_check_warning_end: { Args: { sent_at: string }; Returns: string };
+      age_closing_problem: {
+        Args: { chosen_reason: string; target_user_id: string };
+        Returns: string;
+      };
       age_on: { Args: { birth_date: string; on_date: string }; Returns: number };
       age_proof_can_send: {
         Args: {
@@ -15105,6 +15650,8 @@ export type Database = {
         };
         Returns: boolean;
       };
+      age_proof_closing_at: { Args: { target_user_id: string }; Returns: string };
+      age_proof_closing_due_at: { Args: { target_user_id: string }; Returns: string };
       age_proof_delete_by: { Args: { sent_at: string }; Returns: string };
       age_proof_open_allowed: { Args: { file_name: string }; Returns: boolean };
       age_proof_upload_allowed: { Args: { object_name: string }; Returns: boolean };
@@ -15157,6 +15704,17 @@ export type Database = {
         Args: { age: number; country_code: string; region_code?: string };
         Returns: string;
       };
+      age_warning_of: {
+        Args: { target_user_id: string };
+        Returns: Database['public']['CompositeTypes']['age_warning'];
+        SetofOptions: {
+          from: '*';
+          to: 'age_warning';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      age_warning_over_at: { Args: { deadline: string; target_user_id: string }; Returns: string };
       ages_allow_messages: {
         Args: {
           first_person: Omit<
@@ -15209,6 +15767,16 @@ export type Database = {
         Args: { answer_text: string; target_request_id: string };
         Returns: undefined;
       };
+      answer_reversed_appeals: {
+        Args: {
+          member_text: string;
+          reversal: Omit<
+            Database['public']['Tables']['abuse_image_reversals']['Row'],
+            Database['public']['Tables']['abuse_image_reversals']['ComputedFields']
+          >;
+        };
+        Returns: number;
+      };
       answer_space_handover: { Args: { accept: boolean; slug: string }; Returns: Json };
       answer_space_moderator_invite: { Args: { accept: boolean; slug: string }; Returns: Json };
       answer_spotlight_consent: {
@@ -15216,6 +15784,24 @@ export type Database = {
         Returns: Json;
       };
       answer_writer_spotlight: { Args: { agrees: boolean; spotlight_id: string }; Returns: string };
+      appeal_needs_email: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['appeals']['Row'],
+            Database['public']['Tables']['appeals']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      appeal_outcome_email_items: {
+        Args: {
+          queued: Omit<
+            Database['public']['Tables']['email_outbox']['Row'],
+            Database['public']['Tables']['email_outbox']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
       apply_classic_author_changes: {
         Args: { changes: Json; from_staff: boolean; target_author_id: string };
         Returns: Json;
@@ -15294,7 +15880,68 @@ export type Database = {
       automatic_cover_background: { Args: { story_id: string }; Returns: string };
       avatar_recipe_valid: { Args: { recipe: Json }; Returns: boolean };
       avatar_upload_allowed: { Args: { object_name: string }; Returns: boolean };
+      ban_content_ends_at: {
+        Args: {
+          ban: Omit<
+            Database['public']['Tables']['sanctions']['Row'],
+            Database['public']['Tables']['sanctions']['ComputedFields']
+          >;
+        };
+        Returns: string;
+      };
+      ban_has_second_yes: {
+        Args: {
+          message_to_person: string;
+          note_text: string;
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       ban_reasons_json: { Args: { statement_reference: string }; Returns: Json };
+      ban_record_ends_at: {
+        Args: {
+          ban: Omit<
+            Database['public']['Tables']['sanctions']['Row'],
+            Database['public']['Tables']['sanctions']['ComputedFields']
+          >;
+        };
+        Returns: string;
+      };
+      ban_statement_of: {
+        Args: { target_user_id: string };
+        Returns: {
+          action: Database['public']['Enums']['statement_action'];
+          appeal_until: string;
+          automated_decision: boolean;
+          automated_detection: boolean;
+          case_id: string | null;
+          created_at: string;
+          facts: string | null;
+          ground: Database['public']['Enums']['statement_ground'];
+          ground_key: string;
+          id: string;
+          issued_at: string;
+          item_summary: string | null;
+          item_type: Database['public']['Enums']['reportable_type'] | null;
+          language: string;
+          machine_translated: boolean;
+          reference: string;
+          restriction_ends_at: string | null;
+          sanction_id: string | null;
+          story_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'statements_of_reasons';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       banned_account_items: {
         Args: { target_user_id: string };
         Returns: {
@@ -15302,6 +15949,90 @@ export type Database = {
           item_type: Database['public']['Enums']['reportable_type'];
         }[];
       };
+      banned_content_terms: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          ends_at: string;
+          user_id: string;
+        }[];
+      };
+      banned_copies_waiting: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checks: string[];
+          due_on: string;
+          owed_for: string;
+          request_id: string;
+          user_id: string;
+        }[];
+      };
+      banned_copy_checks: { Args: { target_user_id: string }; Returns: string[] };
+      banned_copy_email_items: { Args: { target_user_id: string }; Returns: Json };
+      banned_copy_left_out: {
+        Args: { target_user_id: string };
+        Returns: {
+          case_id: string;
+          case_reference: string;
+          chapter_position: number;
+          item_id: string;
+          item_type: Database['public']['Enums']['reportable_type'];
+          reason: string;
+          story_title: string;
+        }[];
+      };
+      banned_copy_left_out_ids: {
+        Args: { target_user_id: string };
+        Returns: Record<string, unknown>;
+      };
+      banned_copy_left_out_json: { Args: { target_user_id: string }; Returns: Json };
+      banned_copy_link: { Args: { token: string }; Returns: Json };
+      banned_copy_link_by_token: {
+        Args: { token: string };
+        Returns: {
+          checked_at: string | null;
+          checked_by_user_id: string | null;
+          checked_for: string[] | null;
+          created_at: string;
+          expires_at: string | null;
+          id: string;
+          opened_at: string | null;
+          sanction_id: string;
+          sent_at: string | null;
+          token_hash: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'banned_account_copy_links';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      banned_copy_link_state: {
+        Args: {
+          link: Omit<
+            Database['public']['Tables']['banned_account_copy_links']['Row'],
+            Database['public']['Tables']['banned_account_copy_links']['ComputedFields']
+          >;
+        };
+        Returns: string;
+      };
+      banned_copy_may_go: {
+        Args: { checked_at: string; checked_for: string[]; target_user_id: string };
+        Returns: boolean;
+      };
+      banned_copy_picture_allowed: { Args: { object_name: string }; Returns: boolean };
+      banned_deletion_date: { Args: { deadline: string }; Returns: string };
+      banned_deletion_email_items: {
+        Args: { is_for_parent: boolean; target_user_id: string };
+        Returns: Json;
+      };
+      banned_deletion_json: {
+        Args: { is_for_parent: boolean; target_user_id: string };
+        Returns: Json;
+      };
+      banned_deletion_waits: { Args: { target_user_id: string }; Returns: string[] };
       banned_email_hash: { Args: { email: string }; Returns: string };
       because_you_read: { Args: Record<PropertyKey, never>; Returns: Json };
       begin_age_check: {
@@ -15626,9 +16357,31 @@ export type Database = {
       cancel_schedule: { Args: { chapter_code: string }; Returns: Json };
       cancel_social_sign_up: { Args: Record<PropertyKey, never>; Returns: undefined };
       cancel_space_handover: { Args: { slug: string }; Returns: Json };
+      canned_reply_body: {
+        Args: {
+          reply: Omit<
+            Database['public']['Tables']['support_canned_replies']['Row'],
+            Database['public']['Tables']['support_canned_replies']['ComputedFields']
+          >;
+          wanted_language: string;
+        };
+        Returns: string;
+      };
+      carry_out_abuse_image_reversal: {
+        Args: {
+          is_alone: boolean;
+          reversal: Omit<
+            Database['public']['Tables']['abuse_image_reversals']['Row'],
+            Database['public']['Tables']['abuse_image_reversals']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
       case_for_links: {
         Args: { must_act: boolean; target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -15650,6 +16403,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -15660,6 +16414,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      case_is_still_needed: { Args: { target_case_id: string }; Returns: boolean };
       case_item_content: {
         Args: {
           target: Omit<
@@ -15668,6 +16423,18 @@ export type Database = {
           >;
         };
         Returns: Json;
+      };
+      case_item_parts: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: {
+          part: Json;
+          place: number;
+        }[];
       };
       case_matches_queue_filters: {
         Args: {
@@ -15682,7 +16449,22 @@ export type Database = {
         };
         Returns: boolean;
       };
+      case_record_ends_at: { Args: { target_case_id: string }; Returns: string };
       case_restriction_reason: { Args: { case_reference: string }; Returns: string };
+      case_translation_part: {
+        Args: { is_reported: boolean; longest: number; part_kind: string; words: string };
+        Returns: Json;
+      };
+      case_translation_parts: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
+      case_was_overturned: { Args: { target_case_id: string }; Returns: boolean };
       cases_by_tier: { Args: { window_days: number }; Returns: Json };
       certificate_class_for_teacher: {
         Args: { slug: string };
@@ -16026,6 +16808,44 @@ export type Database = {
         };
         Returns: boolean;
       };
+      child_image_cases_of: {
+        Args: { target_user_id: string };
+        Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
+          claimed_at: string | null;
+          claimed_by_user_id: string | null;
+          created_at: string;
+          deadline_at: string;
+          decided_at: string | null;
+          decided_by_user_id: string | null;
+          decision: Database['public']['Enums']['moderation_action'] | null;
+          disabled_at: string | null;
+          id: string;
+          is_safeguarding: boolean;
+          item_id: string;
+          item_type: Database['public']['Enums']['reportable_type'];
+          preserve_until: string | null;
+          received_at: string;
+          reference: string;
+          report_count: number;
+          reporter_under_18: boolean;
+          source: Database['public']['Enums']['case_source'];
+          status: Database['public']['Enums']['case_status'];
+          tier: Database['public']['Enums']['case_tier'];
+          top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
+          updated_at: string;
+          user_id: string;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'cases';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      child_image_last_news: { Args: { target_user_id: string }; Returns: string };
       claim_story_archive: { Args: { birth_year: number; known_name: string }; Returns: Json };
       class_certificate_crest: { Args: { slug: string }; Returns: Json };
       class_certificates: { Args: { slug: string }; Returns: Json };
@@ -16406,6 +17226,7 @@ export type Database = {
       clean_mood_slugs: { Args: { wanted: string[] }; Returns: string[] };
       clean_reading_list_name: { Args: { typed_name: string }; Returns: string };
       clean_series_name: { Args: { wanted: string }; Returns: string };
+      clear_abuse_image_record: { Args: { target_evidence_id: string }; Returns: boolean };
       clear_map_positions: { Args: { story_slug: string }; Returns: Json };
       clear_my_sign_in_failures: { Args: Record<PropertyKey, never>; Returns: undefined };
       close_account_for_abuse_image: {
@@ -16620,6 +17441,7 @@ export type Database = {
         Returns: number;
       };
       confirm_teacher_email: { Args: { token: string }; Returns: Json };
+      constant_writer_count: { Args: { last_day: string }; Returns: number };
       contact_topic_subject: { Args: { language: string; topic: string }; Returns: string };
       content_is_held_for_moderation: {
         Args: { item_id: string; item_type: Database['public']['Enums']['reportable_type'] };
@@ -16680,6 +17502,15 @@ export type Database = {
           target: Omit<
             Database['public']['Tables']['contests']['Row'],
             Database['public']['Tables']['contests']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      contest_entry_counts: {
+        Args: {
+          entry: Omit<
+            Database['public']['Tables']['contest_entries']['Row'],
+            Database['public']['Tables']['contest_entries']['ComputedFields']
           >;
         };
         Returns: boolean;
@@ -16796,6 +17627,9 @@ export type Database = {
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_links: { Args: { body: string }; Returns: number };
+      count_missing_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
+      count_platform_sizes: { Args: Record<PropertyKey, never>; Returns: number };
+      count_platform_totals: { Args: Record<PropertyKey, never>; Returns: number };
       count_search: {
         Args: { result_size: string; used_correction: boolean; used_filters: boolean };
         Returns: undefined;
@@ -16915,6 +17749,7 @@ export type Database = {
           why_left_out: string;
         }[];
       };
+      data_export_of: { Args: { owner_id: string }; Returns: Json };
       data_export_tables: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -17092,7 +17927,10 @@ export type Database = {
       delete_account_conversation: { Args: { target_user_id: string }; Returns: undefined };
       delete_account_data: { Args: { target_user_id: string }; Returns: undefined };
       delete_account_forum_posts: { Args: { target_user_id: string }; Returns: undefined };
+      delete_account_rows: { Args: { target_user_id: string }; Returns: undefined };
       delete_account_stories: { Args: { target_user_id: string }; Returns: undefined };
+      delete_banned_account_content: { Args: { target_user_id: string }; Returns: undefined };
+      delete_banned_accounts: { Args: Record<PropertyKey, never>; Returns: number };
       delete_bible_entry: { Args: { entry_id: string }; Returns: Json };
       delete_bible_section: { Args: { section_id: string }; Returns: Json };
       delete_chapter: { Args: { chapter_code: string }; Returns: Json };
@@ -17102,11 +17940,15 @@ export type Database = {
       delete_comment: { Args: { comment_id: string }; Returns: boolean };
       delete_conversation: { Args: { other_handle: string }; Returns: Json };
       delete_criteria_template: { Args: { target_template_id: string }; Returns: Json };
+      delete_ended_ban_records: { Args: Record<PropertyKey, never>; Returns: number };
       delete_forum_post: { Args: { post_id: string }; Returns: Json };
       delete_marketing_detail: { Args: { detail_id: string; story_slug: string }; Returns: Json };
+      delete_moderation_case: { Args: { target_case_id: string }; Returns: undefined };
+      delete_my_account_now: { Args: Record<PropertyKey, never>; Returns: Json };
       delete_my_story: { Args: { story_slug: string }; Returns: Json };
       delete_plan_act: { Args: { act_id: string; story_slug: string }; Returns: Json };
       delete_reading_list: { Args: { list_id: string }; Returns: Json };
+      delete_removed_pictures: { Args: { ending_case_id: string }; Returns: number };
       delete_series: { Args: { series_slug: string }; Returns: undefined };
       delete_story_character: { Args: { character_id: string }; Returns: Json };
       delete_story_event: { Args: { event_id: string }; Returns: Json };
@@ -17183,6 +18025,15 @@ export type Database = {
         };
         Returns: Json;
       };
+      end_ban_hold: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
       end_class_competition: { Args: { target_competition_id: string }; Returns: Json };
       end_class_invite: { Args: { slug: string }; Returns: boolean };
       end_comment_pauses: { Args: Record<PropertyKey, never>; Returns: number };
@@ -17190,6 +18041,14 @@ export type Database = {
       end_my_comment_pause: { Args: { story_slug: string }; Returns: Json };
       end_my_session: { Args: { target_session_id: string }; Returns: boolean };
       ends_with_staff_suffix: { Args: { candidate: string }; Returns: boolean };
+      english_spelling_pairs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          american: string;
+          british: string;
+        }[];
+      };
+      english_spellings: { Args: { folded_text: string }; Returns: string[] };
       enter_contest: {
         Args: { story_slug: string; target_contest_id: string };
         Returns: undefined;
@@ -17215,6 +18074,16 @@ export type Database = {
       export_parent_link_open_allowed: { Args: { object_name: string }; Returns: boolean };
       export_pictures_of: { Args: { owner_id: string }; Returns: Json };
       export_row_for_owner: { Args: { stored_row: Json }; Returns: Json };
+      export_rows_without: {
+        Args: {
+          chapter_ids: string[];
+          item_ids: string[];
+          story_ids: string[];
+          table_name: string;
+          table_rows: Json;
+        };
+        Returns: Json;
+      };
       export_staff_open_allowed: { Args: { object_name: string }; Returns: boolean };
       export_staff_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       export_stories_as_before_closing: {
@@ -17224,6 +18093,7 @@ export type Database = {
       export_support_tickets_of: { Args: { owner_id: string }; Returns: Json };
       export_tables_of: { Args: { owner_id: string }; Returns: Json };
       export_upload_allowed: { Args: { object_name: string }; Returns: boolean };
+      export_without_left_out: { Args: { document: Json; target_user_id: string }; Returns: Json };
       face_age_check_result: {
         Args: {
           adult_face_age: number;
@@ -17266,6 +18136,7 @@ export type Database = {
       };
       featured_ineligible_reason: { Args: { target_story_id: string }; Returns: string };
       featured_stories_now: { Args: Record<PropertyKey, never>; Returns: Json };
+      few_as_words: { Args: { total: number }; Returns: Json };
       fill_ad_slot: {
         Args: {
           context: Json;
@@ -17280,6 +18151,7 @@ export type Database = {
         Args: { author_name: string; details: Json };
         Returns: string;
       };
+      finish_account_deletion: { Args: { target_deletion_id: string }; Returns: undefined };
       finish_data_export: { Args: { export_id: string; story_count: number }; Returns: Json };
       finish_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       finish_rules_walkthrough: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -17665,6 +18537,17 @@ export type Database = {
         };
         Returns: undefined;
       };
+      hold_ban: {
+        Args: {
+          message_to_person: string;
+          note_text: string;
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
       home_comment_can_show: { Args: { target_comment: string }; Returns: boolean };
       home_comment_card: {
         Args: Record<PropertyKey, never>;
@@ -17796,9 +18679,22 @@ export type Database = {
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
       is_any_staff_account: { Args: { account_id: string }; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
+      is_child_safety_case: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       is_classics_account: { Args: { person_id: string }; Returns: boolean };
       is_email_banned: { Args: { email: string }; Returns: boolean };
       is_feature_enabled: { Args: { flag_key: string }; Returns: boolean };
+      is_first_abuse_image_decider: {
+        Args: { person_id: string; target_case_id: string };
+        Returns: boolean;
+      };
       is_in_quiet_hours: { Args: { time_of_day: string }; Returns: boolean };
       is_interface_language: { Args: { code: string }; Returns: boolean };
       is_known_time_zone: { Args: { zone_name: string }; Returns: boolean };
@@ -17816,6 +18712,7 @@ export type Database = {
       is_profile_website: { Args: { address: string }; Returns: boolean };
       is_reported_to_police: { Args: { target_case_id: string }; Returns: boolean };
       is_school_domain_trusted: { Args: { domain: string }; Returns: boolean };
+      is_short_age_closing: { Args: { target_user_id: string }; Returns: boolean };
       is_social_provider: { Args: { provider: string }; Returns: boolean };
       is_staff: {
         Args: { required_role?: Database['public']['Enums']['staff_role'] };
@@ -17833,6 +18730,7 @@ export type Database = {
         Args: { domain: string; login_data: Json; provider_name: string };
         Returns: boolean;
       };
+      issue_banned_copy_link: { Args: { target_user_id: string }; Returns: Json };
       issue_class_certificates: {
         Args: { look?: Json; programme_name: string; results: Json; slug: string };
         Returns: Json;
@@ -17964,7 +18862,14 @@ export type Database = {
           longest: number;
         }[];
       };
+      landing_class_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_classics_count: { Args: Record<PropertyKey, never>; Returns: number };
+      landing_complete_languages: { Args: { content: Json }; Returns: string[] };
+      landing_content_beside_english: {
+        Args: { content: Json; wanted_language: string };
+        Returns: Json;
+      };
+      landing_content_in: { Args: { content: Json; kept_languages: string[] }; Returns: Json };
       landing_entries_open_on: { Args: { content: Json }; Returns: string };
       landing_entry_text_ok: { Args: { longest: number; value: Json }; Returns: boolean };
       landing_featured_cards: { Args: { content: Json }; Returns: Json };
@@ -17974,18 +18879,29 @@ export type Database = {
         Returns: Json;
       };
       landing_json_list: { Args: { value: Json }; Returns: Json };
+      landing_language_problems: {
+        Args: { content: Json; wanted_language: string };
+        Returns: string[];
+      };
       landing_lines_problem: {
         Args: { block: Json; block_path: string; fewest: number; field_name: string; most: number };
         Returns: string;
       };
       landing_link_card: { Args: { page_slug: string; wanted_language?: string }; Returns: Json };
-      landing_page: { Args: { page_slug: string }; Returns: Json };
+      landing_missing_words: {
+        Args: { content: Json; wanted_language: string };
+        Returns: string[];
+      };
+      landing_open_languages: { Args: { complete_languages: string[] }; Returns: string[] };
+      landing_other_languages: { Args: { content: Json }; Returns: string[] };
+      landing_page: { Args: { page_slug: string; wanted_language?: string }; Returns: Json };
       landing_page_live_version: {
         Args: { target_page_id: string };
         Returns: {
           content: NonNullable<Json>;
           created_at: string;
           id: string;
+          languages: string[];
           page_id: string;
           published_at: string | null;
           show_from: string | null;
@@ -18018,9 +18934,18 @@ export type Database = {
       landing_plan_lines: { Args: { words: string }; Returns: string[] };
       landing_plan_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_plan_row_shape: { Args: { column_count: number; words: string }; Returns: string };
+      landing_plan_sample_problems: {
+        Args: { block: Json; block_path: string };
+        Returns: string[];
+      };
+      landing_reading_sample_problems: {
+        Args: { block: Json; block_path: string };
+        Returns: string[];
+      };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
       landing_signature_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
+      landing_space_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_text_problem: {
         Args: {
           block: Json;
@@ -18032,12 +18957,37 @@ export type Database = {
         };
         Returns: string;
       };
+      landing_together_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
+      landing_tool_field_rules: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          block_kind: string;
+          field_name: string;
+          is_required: boolean;
+          longest: number;
+        }[];
+      };
+      landing_tool_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
+      landing_two_language_problems: {
+        Args: { content: Json; page_type: string };
+        Returns: string[];
+      };
+      landing_unknown_languages: { Args: { content: Json }; Returns: string[] };
+      landing_words_places: {
+        Args: { content: Json };
+        Returns: {
+          holder: Json;
+          path: string;
+        }[];
+      };
       landing_words_this_month: { Args: Record<PropertyKey, never>; Returns: number };
       landing_writers_this_month: { Args: Record<PropertyKey, never>; Returns: number };
       landing_youngest_ratings: {
         Args: { content: Json };
         Returns: Database['public']['Enums']['story_rating'][];
       };
+      language_countries_without_help: { Args: { language_code: string }; Returns: string[] };
+      language_missing_word_lists: { Args: { language_code: string }; Returns: string[] };
       language_moderator_counts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -18045,6 +18995,16 @@ export type Database = {
           is_interface: boolean;
           moderators: number;
           status: Database['public']['Enums']['language_status'];
+        }[];
+      };
+      language_opening_checks: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          are_report_texts_checked: boolean;
+          code: string;
+          countries_without_help: string[];
+          missing_names: number;
+          missing_word_lists: string[];
         }[];
       };
       latest_age_proof: {
@@ -18055,6 +19015,29 @@ export type Database = {
           >;
         };
         Returns: Json;
+      };
+      latest_age_proof_request: {
+        Args: { target_user_id: string };
+        Returns: {
+          created_at: string;
+          decided_at: string | null;
+          decision_reason: string | null;
+          guardian_confirmed: boolean;
+          id: string;
+          is_for_birth_date: boolean;
+          proof_deleted_at: string | null;
+          proof_route: string | null;
+          proof_sent_at: string | null;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'manual_age_checks';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       latest_legal_version: {
         Args: { document_slug: string; wanted_language: string };
@@ -18157,6 +19140,7 @@ export type Database = {
       link_card_mark_website_due: { Args: Record<PropertyKey, never>; Returns: number };
       link_card_of: { Args: { kind: string; subject: string }; Returns: Json };
       link_card_one_a_language_details: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_quotes_verse: { Args: { details: Json }; Returns: boolean };
       link_card_site_covers: { Args: { card_language: string }; Returns: Json };
       link_card_space_details: { Args: { target_space_id: string }; Returns: Json };
       link_card_story_details: { Args: { story_id: string }; Returns: Json };
@@ -18291,6 +19275,32 @@ export type Database = {
         Returns: {
           story_id: string;
         }[];
+      };
+      live_ban_with_copy: {
+        Args: { target_user_id: string };
+        Returns: {
+          age_reason: string | null;
+          applied_by_user_id: string;
+          case_id: string | null;
+          created_at: string;
+          ends_at: string | null;
+          id: string;
+          kind: Database['public']['Enums']['sanction_kind'];
+          lift_reason: string | null;
+          lifted_at: string | null;
+          lifted_by_user_id: string | null;
+          note: string;
+          starts_at: string;
+          updated_at: string;
+          user_id: string;
+          was_under_18: boolean | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'sanctions';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       llms_landing_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       locked_sponsor_campaign: {
@@ -18428,6 +19438,7 @@ export type Database = {
       mark_forums_read: { Args: { forum_slug?: string }; Returns: undefined };
       mark_learning_step: { Args: { is_done: boolean; target_day: number }; Returns: boolean };
       mark_notifications_read: { Args: { notification_ids?: string[] }; Returns: number };
+      mark_poem_link_cards: { Args: { group_size?: number }; Returns: number };
       mark_readers_choice: {
         Args: {
           competition: Omit<
@@ -18474,12 +19485,31 @@ export type Database = {
         Returns: string;
       };
       may_change_own_avatar: { Args: Record<PropertyKey, never>; Returns: boolean };
+      may_confirm_ban: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       may_feature_writer: { Args: { person_id: string }; Returns: boolean };
       may_keep_writing: { Args: { other_id: string; writer_id: string }; Returns: boolean };
       may_review_pictures: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_see_case: { Args: { case_is_safeguarding: boolean }; Returns: boolean };
       may_see_march_numbers: { Args: Record<PropertyKey, never>; Returns: boolean };
+      may_send_banned_copy: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_spotlight_writer: { Args: { person_id: string }; Returns: boolean };
+      may_translate_case: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       meaning_worker_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
       meaning_worker_key_matches: { Args: { worker_key: string }; Returns: boolean };
       meaning_worker_save: { Args: { items: Json; worker_key: string }; Returns: number };
@@ -18669,6 +19699,7 @@ export type Database = {
         Returns: undefined;
       };
       my_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_account_deletion_effects: { Args: Record<PropertyKey, never>; Returns: Json };
       my_adults_switch_stops_chat: {
         Args: { caller_id: string; partner_id: string };
         Returns: boolean;
@@ -19086,6 +20117,20 @@ export type Database = {
         Args: { name: string; name_kind: string; target_user_id: string };
         Returns: string;
       };
+      names_by_language: {
+        Args: { english: string; other_names: Json; romanian: string };
+        Returns: Json;
+      };
+      names_missing_in: {
+        Args: { wanted_language: string };
+        Returns: {
+          english: string;
+          is_waiting: boolean;
+          key: string;
+          kind: string;
+          romanian: string;
+        }[];
+      };
       needs_country_consent: { Args: { target_user_id: string }; Returns: boolean };
       needs_legal_acceptance: { Args: { target_user_id: string }; Returns: boolean };
       needs_rules_walkthrough: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -19174,11 +20219,16 @@ export type Database = {
         }[];
       };
       one_saved_view_is_valid: { Args: { saved_view: Json }; Returns: boolean };
+      open_account_after_reversal: {
+        Args: { reason_given: string; target_user_id: string };
+        Returns: boolean;
+      };
       open_age_check_ticket_of: { Args: { person_id: string }; Returns: string };
       open_age_proof_ticket: {
         Args: { is_for_birth_date?: boolean; person_id: string };
         Returns: undefined;
       };
+      open_banned_copy: { Args: { token: string }; Returns: Json };
       open_data_request_parent_copy: { Args: { token: string }; Returns: Json };
       open_downvote_case: {
         Args: {
@@ -19229,6 +20279,8 @@ export type Database = {
         Returns: Json;
       };
       other_abuse_image_address_case: { Args: { target_evidence_id: string }; Returns: string };
+      other_names_are_valid: { Args: { longest: number; names: Json }; Returns: boolean };
+      other_safeguarding_person_exists: { Args: { person_id: string }; Returns: boolean };
       own_forum_post_for_change: {
         Args: { post_id: string };
         Returns: {
@@ -19352,6 +20404,7 @@ export type Database = {
         };
       };
       parental_consent_deadline: { Args: { target_user_id: string }; Returns: string };
+      parental_consent_erasure_due_at: { Args: { target_user_id: string }; Returns: string };
       parental_consent_is_signed: {
         Args: { payload: string; signature: string };
         Returns: boolean;
@@ -19408,6 +20461,8 @@ export type Database = {
       picture_review_case: {
         Args: { target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -19429,6 +20484,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -19455,6 +20511,8 @@ export type Database = {
       };
       plan_area_names: { Args: Record<PropertyKey, never>; Returns: string[] };
       plan_areas: { Args: { plan_story_id: string }; Returns: string[] };
+      plan_closing_banned_accounts: { Args: Record<PropertyKey, never>; Returns: number };
+      plan_ended_banned_accounts: { Args: Record<PropertyKey, never>; Returns: number };
       plan_guard_json: { Args: { as_preview: boolean; show_from: string }; Returns: Json };
       plan_item_address: { Args: { target_item_id: string }; Returns: string };
       plan_item_area_is_public: { Args: { areas: string[]; item_kind: string }; Returns: boolean };
@@ -19476,7 +20534,14 @@ export type Database = {
       };
       plan_story_readable: { Args: { target_story_id: string }; Returns: boolean };
       plan_text: { Args: { raw_text: string }; Returns: string };
+      platform_total_database_size: { Args: Record<PropertyKey, never>; Returns: Json };
+      platform_total_members: { Args: { today: string }; Returns: Json };
+      platform_total_night_jobs: { Args: Record<PropertyKey, never>; Returns: Json };
+      platform_total_works: { Args: { today: string }; Returns: Json };
+      platform_totals: { Args: { question_name: string }; Returns: Json };
+      platform_totals_key_matches: { Args: Record<PropertyKey, never>; Returns: boolean };
       play_cast_problem: { Args: { cast_list: Json }; Returns: string };
+      police_wait_runs_until: { Args: { target_case_id: string }; Returns: string };
       popular_in_countries_with_members: { Args: Record<PropertyKey, never>; Returns: string[] };
       post_comment: {
         Args: {
@@ -19744,21 +20809,40 @@ export type Database = {
       purge_old_age_proofs: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_audit_log: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_call_log: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_cases: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_chapter_autosaves: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_client_errors: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_data_requests: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_moderation_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_public_notices: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_reading_minutes: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_sanctions: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_search_counts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_writing_days: { Args: Record<PropertyKey, never>; Returns: number };
       purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_records_without_case: { Args: Record<PropertyKey, never>; Returns: number };
       purge_sent_emails: { Args: Record<PropertyKey, never>; Returns: number };
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unconfirmed_accounts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unfinished_social_sign_ups: { Args: Record<PropertyKey, never>; Returns: number };
+      queue_appeal_outcome: {
+        Args: {
+          appeal: Omit<
+            Database['public']['Tables']['appeals']['Row'],
+            Database['public']['Tables']['appeals']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
+      queue_banned_deletion_letter: {
+        Args: { letter_delivery: string; target_user_id: string };
+        Returns: undefined;
+      };
       queue_daily_digests: { Args: Record<PropertyKey, never>; Returns: number };
       quiet_hours_end_after: {
         Args: { ends: string; local_moment: string; starts: string };
@@ -20142,6 +21226,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      record_banned_copy_check: { Args: { target_user_id: string }; Returns: string[] };
       record_chapter_moves: {
         Args: { picked_chapter_id: string; positions_before: Json; target_story_id: string };
         Returns: undefined;
@@ -20192,7 +21277,13 @@ export type Database = {
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_search_document: { Args: { target_story_id: string }; Returns: undefined };
       refresh_story_search_words: { Args: { target_story_id: string }; Returns: undefined };
+      refresh_waiting_story_search: { Args: { at_most?: number }; Returns: number };
       refresh_writer_rank: { Args: { person_id: string }; Returns: undefined };
+      refuse_reversal_before_police: {
+        Args: { outcome: string; target_case_id: string };
+        Returns: undefined;
+      };
+      refuse_reversal_elsewhere: { Args: { standing_case_id: string }; Returns: undefined };
       register_atlas_picture: { Args: { target_path: string }; Returns: string };
       register_brand_picture: { Args: { target_path: string }; Returns: string };
       register_certificate_crest: { Args: { target_path: string }; Returns: string };
@@ -20402,6 +21493,8 @@ export type Database = {
       require_case_for_acting: {
         Args: { target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -20423,6 +21516,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -20462,6 +21556,7 @@ export type Database = {
       require_free_story: { Args: { target_story_id: string }; Returns: undefined };
       require_guides_staff: { Args: { publishing: boolean }; Returns: undefined };
       require_landing_page_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
+      require_language_safety: { Args: { language_code: string }; Returns: undefined };
       require_live_profile: { Args: Record<PropertyKey, never>; Returns: string };
       require_mail_thread_for_staff: {
         Args: { thread_reference: string };
@@ -20498,6 +21593,7 @@ export type Database = {
         Args: { changed_role: Database['public']['Enums']['staff_role'] };
         Returns: undefined;
       };
+      require_safeguarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_safety_contacts_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_series_premium: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_settings_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -20569,6 +21665,15 @@ export type Database = {
         Returns: Json;
       };
       restore_character_relationship: { Args: { removed: Json }; Returns: Json };
+      restore_closing_account: {
+        Args: {
+          deletion: Omit<
+            Database['public']['Tables']['account_deletions']['Row'],
+            Database['public']['Tables']['account_deletions']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
       restore_closing_accounts_forum_posts: { Args: Record<PropertyKey, never>; Returns: number };
       restore_comment: { Args: { comment_id: string }; Returns: boolean };
       restore_my_story: { Args: { story_slug: string }; Returns: Json };
@@ -20585,6 +21690,10 @@ export type Database = {
           kind: string;
           unit: string;
         }[];
+      };
+      return_cleared_picture: {
+        Args: { reason_given: string; target_picture_id: string };
+        Returns: boolean;
       };
       return_rate_on: { Args: { for_day: string }; Returns: number };
       reusable_stories_export: {
@@ -20629,6 +21738,7 @@ export type Database = {
       rolling_retention: { Args: { after_days: number; joined_on: string }; Returns: number };
       romania_today: { Args: Record<PropertyKey, never>; Returns: string };
       run_age_check_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
+      run_banned_account_terms: { Args: Record<PropertyKey, never>; Returns: Json };
       run_confirm_reminder_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
       run_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -20667,6 +21777,8 @@ export type Database = {
           police_request_reference: string | null;
           police_requested_on: string | null;
           reported_at: string;
+          reversal_outcome: string | null;
+          reversed_at: string | null;
           source: string;
           updated_at: string;
           uploaded_at: string;
@@ -20740,6 +21852,10 @@ export type Database = {
       };
       save_my_region: { Args: { wanted_region?: string }; Returns: undefined };
       save_my_time_zone: { Args: { device_time_zone: string }; Returns: boolean };
+      save_one_name: {
+        Args: { key: string; kind: string; new_name: string; wanted_language: string };
+        Returns: string;
+      };
       save_reading_goal: {
         Args: { wanted_category_slug: string; wanted_stories_per_month: number };
         Returns: undefined;
@@ -20845,6 +21961,7 @@ export type Database = {
         Returns: Json;
       };
       search_like_pattern: { Args: { term: string }; Returns: string };
+      search_like_patterns: { Args: { term: string }; Returns: string[] };
       search_name_is_close: {
         Args: { folded_name: string; folded_term: string };
         Returns: boolean;
@@ -20876,6 +21993,7 @@ export type Database = {
         Args: { body: string; statement_reference?: string; subject: string };
         Returns: Json;
       };
+      send_older_banned_copies: { Args: Record<PropertyKey, never>; Returns: number };
       send_reading_reminders: { Args: Record<PropertyKey, never>; Returns: number };
       send_unused_account_notice: {
         Args: { last_used: string; target_user_id: string; which_notice: string };
@@ -21815,11 +22933,13 @@ export type Database = {
         Args: { body: string; forum_slug: string; title: string };
         Returns: Json;
       };
+      start_immediate_deletion: { Args: { target_user_id: string }; Returns: string };
       start_reading_habit: { Args: { device_time_zone: string }; Returns: undefined };
       start_story_from_prompt: {
         Args: { prompt_id: string; story_slug: string };
         Returns: boolean;
       };
+      started_abuse_file_delete: { Args: { target_evidence_id: string }; Returns: boolean };
       statement_ground_for_case: {
         Args: {
           target: Omit<
@@ -22095,6 +23215,7 @@ export type Database = {
           group_key: string;
           name_en: string;
           name_ro: string;
+          names: Json;
           slug: string;
           story_count: number;
         }[];
@@ -22112,6 +23233,7 @@ export type Database = {
         Returns: {
           name_en: string;
           name_ro: string;
+          names: Json;
           slug: string;
           story_count: number;
         }[];
@@ -22381,6 +23503,7 @@ export type Database = {
         }[];
       };
       tag_name_problems: { Args: { names: Json; target_tag_id: string }; Returns: string[] };
+      tag_named: { Args: { taken_name: string; wanted_language: string }; Returns: string };
       tag_page_story_minimum: { Args: Record<PropertyKey, never>; Returns: number };
       take_book_details: {
         Args: { item_id: string; item_kind: string; new_home_id: string };
@@ -22417,6 +23540,16 @@ export type Database = {
         };
         Returns: undefined;
       };
+      tell_member_about_reversal: {
+        Args: {
+          reversal: Omit<
+            Database['public']['Tables']['abuse_image_reversals']['Row'],
+            Database['public']['Tables']['abuse_image_reversals']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
+      text_around_passage: { Args: { passage: string; whole_text: string }; Returns: string };
       text_placeholders: { Args: { value: string }; Returns: string[] };
       tier_hours: {
         Args: { target_tier: Database['public']['Enums']['case_tier'] };
@@ -22479,6 +23612,17 @@ export type Database = {
       };
       trending_tags: { Args: { how_many?: number }; Returns: Json };
       unblock_space_member: { Args: { handle: string; slug: string }; Returns: Json };
+      undeleted_abuse_images: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          bucket: string;
+          case_id: string;
+          case_reference: string;
+          evidence_id: string;
+          path: string;
+          user_id: string;
+        }[];
+      };
       understand_search: { Args: { term: string }; Returns: Json };
       undo_decision_for_appeal: {
         Args: {
@@ -22493,6 +23637,7 @@ export type Database = {
       unfinished_social_account: { Args: { target_user_id: string }; Returns: boolean };
       unpublish_chapter: { Args: { chapter_code: string }; Returns: Json };
       unread_message_count: { Args: Record<PropertyKey, never>; Returns: number };
+      unsent_ban_reasons: { Args: { target_user_id: string }; Returns: Json };
       unsubscribe_from_emails: { Args: { unsubscribe_key: string }; Returns: boolean };
       unused_account_nudges_due: { Args: { last_used: string }; Returns: number };
       unused_account_setting: { Args: { fallback: number; setting_key: string }; Returns: number };
@@ -22598,6 +23743,37 @@ export type Database = {
       visitor_said_mature: { Args: Record<PropertyKey, never>; Returns: boolean };
       vote_forum_post: { Args: { post_id: string; vote: string }; Returns: string };
       wait_minutes_until_free: { Args: { oldest_in_window: string }; Returns: number };
+      waiting_abuse_image_reversal: {
+        Args: { target_case_id: string };
+        Returns: {
+          account_opened: boolean | null;
+          asked_at: string;
+          asked_by_user_id: string;
+          case_id: string;
+          confirmed_alone: boolean;
+          confirmed_at: string | null;
+          confirmed_by_user_id: string | null;
+          created_at: string;
+          id: string;
+          outcome: string;
+          picture_returned: boolean;
+          police_to_tell: boolean;
+          police_told_by_user_id: string | null;
+          police_told_on: string | null;
+          police_wait_name: string | null;
+          police_wait_reference: string | null;
+          police_wait_until: string | null;
+          reason: string;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'abuse_image_reversals';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       waitlist_alert_worker_claim: {
         Args: { batch_size?: number; worker_key: string };
         Returns: Json;
@@ -22639,6 +23815,7 @@ export type Database = {
       with_comma_below: { Args: { value: string }; Returns: string };
       withdraw_contest_entry: { Args: { target_contest_id: string }; Returns: undefined };
       word_total: { Args: { any_text: string }; Returns: number };
+      words_in_language: { Args: { texts: Json; wanted_language: string }; Returns: Json };
       working_days_after: { Args: { day_count: number; start_moment: string }; Returns: string };
       workspace_sign_in_holds: { Args: Record<PropertyKey, never>; Returns: boolean };
       world_language_codes: { Args: Record<PropertyKey, never>; Returns: string[] };
@@ -23100,6 +24277,10 @@ export type Database = {
       writer_rank: 'new_writer' | 'writer' | 'storyteller' | 'novelist';
     };
     CompositeTypes: {
+      age_warning: {
+        kind: string | null;
+        deadline: string | null;
+      };
       audit_log_row: {
         id: string | null;
         created_at: string | null;

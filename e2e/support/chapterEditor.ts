@@ -30,9 +30,17 @@ export function editorSaveStatus(page: Page): Locator {
 export async function openPublishSheet(page: Page, language: 'en' | 'ro' = 'en'): Promise<Locator> {
   // The wide bar's button says "Publish chapter" (board D05, NEWLOOK-7b), the narrow bar's
   // "Publish"; the dialog's heading says "Publish chapter" too (board D06).
-  const name = language === 'en' ? /^Publish( chapter)?$/ : /^Publică( capitolul)?$/;
+  const name =
+    language === 'en'
+      ? /^(Publish|Update)( chapter| poem)?$/
+      : /^(Publică|Actualizează)( capitolul| poezia)?$/;
   // Board D06: the dialog is named "Publish chapter 4" once the chapter's number is known.
-  const sheetName = language === 'en' ? /^Publish chapter( \d+)?$/ : /^Publică capitolul( \d+)?$/;
+  const sheetName =
+    language === 'en'
+      ? /^(Publish (chapter|poem)( \d+)?|(Chapter|Poem) \d+ is published)$/
+      : /^(Publică (capitolul|poezia)( \d+)?|(Capitolul|Poezia) \d+ e publicată?)$/;
+  // Once the chapter is out they say "Update chapter" and "Chapter 4 is published"; in a book of
+  // poems, poem (S1-E3-19).
   // Step 1: the bar's Publish button; two bars exist (wide and narrow), only one is shown.
   const bar = page.getByRole('navigation', {
     name: language === 'en' ? 'Chapter editor' : 'Editorul capitolului',

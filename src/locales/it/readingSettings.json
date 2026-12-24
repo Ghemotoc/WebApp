@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "close": "Chiudi le impostazioni di lettura",
+    "paper": "Carta",
+    "papers": {
+      "white": "Bianca",
+      "sepia": "Seppia",
+      "grey": "Grigia",
+      "black": "Nera"
+    },
+    "nightMode": "Modalità notte",
+    "nightModeHint": "Rende scura tutta la pagina, carta compresa.",
+    "typeface": "Carattere",
+    "typefaces": {
+      "serif": "Literata",
+      "sans": "Inter",
+      "dyslexia_friendly": "OpenDyslexic",
+      "atkinson_hyperlegible": "Atkinson"
+    },
+    "textSize": "Dimensione del testo",
+    "textSizeValue": "{{size}} px",
+    "textSizeFromDevice": "{{size}} px, dal dispositivo",
+    "followDevice": "Usa la dimensione del dispositivo",
+    "lineSpacing": "Interlinea",
+    "spacings": {
+      "compact": "Stretta",
+      "normal": "Normale",
+      "wide": "Ampia"
+    },
+    "lineWidth": "Larghezza delle righe",
+    "widths": {
+      "narrow": "Stretta",
+      "medium": "Media",
+      "wide": "Ampia"
+    },
+    "nightByClock": "Notte a orario",
+    "nightByClockHint": "I capitoli si aprono su carta Nera tra due orari, secondo l’orologio di questo dispositivo.",
+    "nightFrom": "Dalle",
+    "nightUntil": "Alle",
+    "nightWaiting": "Scegli entrambi gli orari per cominciare.",
+    "nightNextChapter": "I capitoli aperti tra questi orari si vedono su carta Nera. Una carta scelta a mano resta fino al capitolo successivo.",
+    "ruler": "Righello di lettura",
+    "rulerHint": "Una fascia tenue segue la riga che stai leggendo. Sposta il puntatore sul testo o usa i tasti freccia Su e Giù.",
+    "saveFailed": "Impossibile salvare le impostazioni di lettura. Qui valgono comunque; cambiane una per riprovare.",
+    "timeLeft": "Tempo rimasto",
+    "timeLeftBar": "Nella barra",
+    "timeLeftPage": "Nella pagina",
+    "timeLeftHint": "Minuti che mancano alla fine di questo capitolo",
+    "moreOptions": "Altre opzioni",
+    "smallerText": "Testo più piccolo",
+    "largerText": "Testo più grande",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "Salvate su ogni dispositivo",
+    "savedHere": "Salvate in questo browser"
+  }
+}

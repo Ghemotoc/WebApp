@@ -15,10 +15,12 @@ import {
   type LandingLanguage,
 } from '@/schemas/landingPages';
 
+import { asLongAsEnglish, blockWordsIn, withEveryLanguage } from './blockLanguages';
 import { emptyEntries, isEntryKind } from './entries';
 
 /**
- * A new, empty block of one kind, with every text field present in both languages.
+ * A new, empty block of one kind, with every text field present in Romanian and English. Another
+ * language joins the block when staff write its first text (S1-E18-21).
  *
  * @param kind - the block kind
  * @param id - a stable key for the editor's list
@@ -165,7 +167,7 @@ export function withWords(
   field: string,
   value: string,
 ): LandingBlock {
-  return { ...block, [language]: { ...block[language], [field]: value } };
+  return { ...block, [language]: { ...blockWordsIn(block, language), [field]: value } };
 }
 
 /**
@@ -174,7 +176,7 @@ export function withWords(
  * @returns the words
  */
 export function wordsOf(block: LandingBlock, language: LandingLanguage, field: string): string {
-  const value = block[language][field];
+  const value = blockWordsIn(block, language)[field];
   return typeof value === 'string' ? value : '';
 }
 
@@ -190,36 +192,45 @@ export interface LandingQuestion {
  * @returns the list (empty when the block has none)
  */
 export function questionsOf(block: LandingBlock, language: LandingLanguage): LandingQuestion[] {
-  return block[language].items ?? [];
+  return blockWordsIn(block, language).items ?? [];
+}
+
+/** A question nobody has written yet. */
+const emptyQuestion: LandingQuestion = { question: '', answer: '' };
+
+/**
+ * A language's questions, with an empty one wherever only the English list goes on.
+ *
+ * @returns the list the editor changes
+ */
+function everyQuestionOf(block: LandingBlock, language: LandingLanguage): LandingQuestion[] {
+  const englishCount = questionsOf(block, 'en').length;
+  return asLongAsEnglish(questionsOf(block, language), englishCount, emptyQuestion);
 }
 
 /**
- * Adds an empty question at the end, in both languages, because the database wants the same
- * number of questions in each.
+ * Adds an empty question at the end, in every language the block has, because the database wants
+ * the same number of questions in each.
  *
  * @returns the new block
  */
 export function addQuestion(block: LandingBlock): LandingBlock {
-  const empty = { question: '', answer: '' };
-  return {
-    ...block,
-    ro: { ...block.ro, items: [...questionsOf(block, 'ro'), empty] },
-    en: { ...block.en, items: [...questionsOf(block, 'en'), { ...empty }] },
-  };
+  return withEveryLanguage(block, (words, language) => ({
+    ...words,
+    items: [...everyQuestionOf(block, language), { ...emptyQuestion }],
+  }));
 }
 
 /**
- * Removes one question from both languages.
+ * Removes one question from every language.
  *
  * @returns the new block
  */
 export function removeQuestion(block: LandingBlock, index: number): LandingBlock {
-  const keep = (items: LandingQuestion[]) => items.filter((_, position) => position !== index);
-  return {
-    ...block,
-    ro: { ...block.ro, items: keep(questionsOf(block, 'ro')) },
-    en: { ...block.en, items: keep(questionsOf(block, 'en')) },
-  };
+  return withEveryLanguage(block, (words, language) => ({
+    ...words,
+    items: everyQuestionOf(block, language).filter((_, position) => position !== index),
+  }));
 }
 
 /** Which part of which question, in which language. */
@@ -242,10 +253,10 @@ export function withQuestionPart(
   place: QuestionPlace,
   value: string,
 ): LandingBlock {
-  const items = questionsOf(block, place.language).map((item, position) =>
+  const items = everyQuestionOf(block, place.language).map((item, position) =>
     position === place.index ? { ...item, [place.part]: value } : item,
   );
-  return { ...block, [place.language]: { ...block[place.language], items } };
+  return { ...block, [place.language]: { ...blockWordsIn(block, place.language), items } };
 }
 
 /**

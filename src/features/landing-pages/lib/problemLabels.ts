@@ -9,6 +9,8 @@
 import type { TFunction } from 'i18next';
 
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
+import { languageOwnName } from '@/lib/language-names';
+import { isInterfaceLanguage } from '@/schemas/interfaceLanguages';
 import type { LandingContent } from '@/schemas/landingPages';
 
 /**
@@ -43,8 +45,8 @@ function blockNameOf(blockNumber: string, content: LandingContent, t: TFunction)
 function searchFieldLabel(field: string, t: TFunction): string {
   const [, language = '', name] = field.split('.');
   const legend = t('editor.search.legend');
-  if (name === undefined || (language !== 'ro' && language !== 'en')) return legend;
-  return `${legend}, ${t(`languages.${language}`)}: ${t(`editor.search.${name}`)}`;
+  if (name === undefined || !isInterfaceLanguage(language)) return legend;
+  return `${legend}, ${languageOwnName(language)}: ${t(`editor.search.${name}`)}`;
 }
 
 /**
@@ -66,10 +68,12 @@ export function labelOfField(field: string, content: LandingContent, t: TFunctio
   // Step 2: the block, by its place and kind.
   const blockName = blockNameOf(blockNumber, content, t);
   if (part === undefined) return blockName;
-  // Step 3: a field in one language ("ro" or "en"), or a field both languages share.
-  if (part === 'ro' || part === 'en') {
+  // Step 3: something in one language ("ro", "sv"), or a field every language shares.
+  if (isInterfaceLanguage(part)) {
+    // The database can name a block's language without a field (S1-E18-21).
+    if (name === '') return `${blockName}, ${languageOwnName(part)}`;
     const fieldName = t(`editor.fields.${name}`, { defaultValue: name });
-    return `${blockName}, ${t(`languages.${part}`)}: ${fieldName}`;
+    return `${blockName}, ${languageOwnName(part)}: ${fieldName}`;
   }
   return `${blockName}: ${t(`editor.fields.${part}`, { defaultValue: part })}`;
 }

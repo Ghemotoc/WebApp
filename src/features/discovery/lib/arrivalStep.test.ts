@@ -19,8 +19,14 @@ describe('arrivalStep', () => {
     expect(arrivalStep('en', 'ro', ['en', 'ro'])).toEqual({ kind: 'move', language: 'ro' });
   });
 
-  it('stays for a language with no app pages of its own', () => {
-    expect(arrivalStep('en', 'sv', ['en', 'ro', 'sv'])).toEqual({ kind: 'stay' });
-    expect(arrivalStep('sv', 'en', ['en', 'ro', 'sv'])).toEqual({ kind: 'stay' });
+  it('does the same for every language staff opened (S1-E18-02)', () => {
+    const open = ['en', 'ro', 'sv'];
+    expect(arrivalStep('en', 'sv', open)).toEqual({ kind: 'move', language: 'sv' });
+    expect(arrivalStep('sv', 'en', open)).toEqual({ kind: 'adopt', language: 'sv' });
+  });
+
+  it('stays for a language that is still closed', () => {
+    expect(arrivalStep('en', 'sv', ['en', 'ro'])).toEqual({ kind: 'stay' });
+    expect(arrivalStep('sv', 'en', ['en', 'ro'])).toEqual({ kind: 'stay' });
   });
 });

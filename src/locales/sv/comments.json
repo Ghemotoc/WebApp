@@ -1,0 +1,147 @@
+{
+  "section": {
+    "eyebrow": "Kommentarer",
+    "heading_one": "{{count}} kommentar till kapitlet",
+    "heading_few": "{{count}} kommentarer till kapitlet",
+    "heading_other": "{{count}} kommentarer till kapitlet",
+    "newestFirst": "Nyast först",
+    "oldestFirst": "Äldst först",
+    "order": "Ordning på kommentarer",
+    "empty": "Inga kommentarer än. Bli först med att skriva vad du tyckte.",
+    "off": "Kommentarer är avstängda för den här berättelsen.",
+    "followersOnly": "Bara skribentens följare kan kommentera.",
+    "paused": "Nya kommentarer är pausade till {{when}}.",
+    "resumeNow": "Öppna nu",
+    "resumeFailed": "Det gick inte att öppna kommentarerna igen. Försök igen.",
+    "resumeNotActive": "Det här kontot kan inte ändra berättelser just nu.",
+    "showMore": "Visa fler kommentarer",
+    "loadFailed": "Det gick inte att ladda kommentarerna. Försök igen.",
+    "logIn": "Logga in för att kommentera"
+  },
+  "composer": {
+    "label": "Lägg till en kommentar",
+    "replyLabel": "Svara {{name}}",
+    "placeholder": "Vad gjorde kapitlet med dig?",
+    "spoiler": "Dölj som spoiler",
+    "counter": "{{count}} / {{limit}}",
+    "counterLabel": "{{count}} av {{limit}} tecken",
+    "post": "Skicka kommentar",
+    "postReply": "Skicka svar",
+    "postNote": "Skicka anteckning",
+    "cancel": "Avbryt",
+    "kind": "Var snäll. En människa läser varje anmälan.",
+    "posted": "Kommentaren är publicerad.",
+    "paragraphLabel": "Lägg till en anteckning · högst {{limit}} tecken",
+    "missing": "Skriv en kommentar först."
+  },
+  "failures": {
+    "read_only": "Det här kontot kan inte kommentera än.",
+    "too_many_one": "Du har nått gränsen för kommentarer. Vänta {{count}} minut.",
+    "too_many_few": "Du har nått gränsen för kommentarer. Vänta {{count}} minuter.",
+    "too_many_other": "Du har nått gränsen för kommentarer. Vänta {{count}} minuter.",
+    "too_many_unknown": "Du har nått gränsen för kommentarer. Vänta en stund.",
+    "comments_off": "Kommentarer är avstängda för den här berättelsen.",
+    "paused": "Nya kommentarer är pausade till {{when}}.",
+    "paused_unknown": "Nya kommentarer är pausade tills vidare.",
+    "followers_only": "Bara följare kan kommentera. Följ skribenten för att vara med.",
+    "refused": "Det går inte att publicera. Skriv några ord, högst {{limit}} tecken, utan HTML.",
+    "gone": "Kommentaren finns inte längre.",
+    "unreachable": "Det gick inte att spara. Försök igen.",
+    "too_many_links": "Första dagen får nya konton ha en länk per kommentar. Ta bort en och skicka igen.",
+    "too_long": "Kommentarer till ett stycke får ha högst {{limit}} tecken. Korta ner och skicka igen.",
+    "quote_too_long": "Välj högst 1 000 tecken.",
+    "quote_gone": "De orden har ändrats. Välj dem igen."
+  },
+  "comment": {
+    "writer": "Skribent",
+    "spoilerNote": "Märkt som spoiler.",
+    "showSpoiler": "Visa spoiler",
+    "reply": "Svara",
+    "delete": "Ta bort",
+    "deleted": "Kommentaren är borttagen.",
+    "removed": "[Borttaget av moderatorerna]",
+    "hiddenNote": "Dold av moderatorerna. Bara du ser den.",
+    "reportLabel": "kommentaren av {{name}}",
+    "replies": "Svar till {{name}}",
+    "onParagraph": "Till stycke {{number}}",
+    "onEarlierVersion": "Till en tidigare version",
+    "deletedUndo": "Kommentaren är borttagen."
+  },
+  "reactions": {
+    "add": "Lägg till en reaktion",
+    "pick": "Välj en reaktion",
+    "chip": "{{name}}, {{count}}",
+    "chipMine": "{{name}}, {{count}}, du har reagerat",
+    "names": {
+      "heart": "Hjärta",
+      "fire": "Eld",
+      "laugh": "Skratt",
+      "wow": "Wow",
+      "sad": "Ledsen",
+      "star": "Stjärna"
+    },
+    "failures": {
+      "read_only": "Det här kontot kan inte reagera än.",
+      "other": "Det gick inte att spara reaktionen. Försök igen."
+    }
+  },
+  "downvote": {
+    "label": "Rösta ner",
+    "onlyModerators": "syns bara för moderatorerna",
+    "sent": "Rösten är skickad. Den är privat: bara moderatorerna ser den, inte ens skribenten.",
+    "failures": {
+      "read_only": "Det här kontot kan inte rösta ner än.",
+      "other": "Det gick inte att spara rösten. Försök igen."
+    }
+  },
+  "paragraph": {
+    "label": "Kommentarer till stycke {{number}}",
+    "earlierLabel": "Kommentarer till en tidigare version",
+    "loading": "Laddar kommentarerna …",
+    "emptyTitle": "Inga kommentarer till stycket än",
+    "earlierTitle_one": "{{count}} kommentar till en tidigare version",
+    "earlierTitle_few": "{{count}} kommentarer till en tidigare version",
+    "earlierTitle_other": "{{count}} kommentarer till en tidigare version",
+    "earlierNote": "Skribenten har ändrat de här styckena sedan dess.",
+    "close": "Stäng",
+    "notesTitle_one": "{{count}} anteckning",
+    "notesTitle_few": "{{count}} anteckningar",
+    "notesTitle_other": "{{count}} anteckningar",
+    "notesTitleLoading": "Anteckningar",
+    "stanzaNumber": "Strof {{number}}",
+    "paragraphNumber": "Stycke {{number}}",
+    "writerAnswered": "Skribenten har svarat här.",
+    "quotedWords": "”{{words}}”"
+  },
+  "nudge": {
+    "question": "Vi stöttar varandra här. Vill du skicka ändå?",
+    "explain": "Några av orden kan såra. Ändra dem, eller skicka som det är.",
+    "edit": "Ändra",
+    "sendAnyway": "Skicka ändå"
+  },
+  "part": {
+    "groupLabel": "Kommentarer till: {{words}}",
+    "showWords": "Visa orden i texten: {{words}}",
+    "pickLines": "Välj raderna",
+    "pickSentences": "Välj meningarna",
+    "chooseLines": "Välj rader",
+    "chooseSentences": "Välj meningar",
+    "wholeStanza": "Hela strofen i stället",
+    "wholeParagraph": "Hela stycket i stället",
+    "commentingOn": "Kommenterar ”{{words}}”",
+    "pickHint": "Gå med Tabb till en strofs antal, tryck på Enter och sedan Välj rader. Mellanslag markerar en rad.",
+    "pickHintProse": "Gå med Tabb till ett styckes antal, tryck på Enter och sedan Välj meningar. Mellanslag markerar en mening.",
+    "composerLabel": "Kommentera den här delen",
+    "linesLabel": "Kommentera de här raderna",
+    "sentencesLabel": "Kommentera de här meningarna",
+    "addNoteOn": "Lägg till en anteckning till ”{{words}}”",
+    "addNoteOnWords": "Lägg till en anteckning till orden · högst {{limit}} tecken"
+  },
+  "note": {
+    "like": "Gilla",
+    "likes_one": "{{count}} gilla-markering",
+    "likes_few": "{{count}} gilla-markeringar",
+    "likes_other": "{{count}} gilla-markeringar",
+    "likeLabel": "Gilla anteckningen av {{name}}"
+  }
+}

@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(17);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -58,6 +58,9 @@ select throws_ok(
   $$ update public.profiles set locale = 'fi' where id = '00000000-0000-4000-8000-000000000001' $$,
   '23514', null, 'a language the app doesn''t know is refused by the table');
 
+-- S1-E18-04: it also opens only with help numbers where it is read and checked report texts.
+update public.languages set reader_countries = '{RO}', are_report_texts_checked = true where code = 'sv';
+
 -- Staff open Swedish the normal way: a moderator who reads it first (S1-E11-05).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select is(public.admin_set_staff_languages('00000000-0000-4000-8000-000000000010', '{ro,en,sv}'), 3,
@@ -72,6 +75,10 @@ select is(public.forum_name_problems('{"ro": {"name": "Poezie"}, "en": {"name": 
   '{}'::text[], 'a forum named in Romanian and English is complete while Swedish is closed');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 
+-- S1-E18-16: a language opens only once every approved tag, genre and mood has a name in it.
+select ok((public.admin_save_names('sv', (select jsonb_agg(jsonb_build_object('kind', kind, 'key', key,
+  'name', 'sv ' || left(key, 36))) from public.admin_names_to_write('sv'))) ->> 'saved')::int > 0,
+  'an admin gives the tags, genres and moods Swedish names');
 select is(public.admin_set_language_status('sv', 'open'), 'open'::public.language_status,
   'an admin opens Swedish once a moderator reads it');
 reset role;
@@ -82,7 +89,7 @@ select is(public.admin_set_language_status('sv', 'closed'), 'closed'::public.lan
   'Swedish can be closed again, unlike Romanian and English');
 select public.admin_set_language_status('sv', 'open');
 
--- With Swedish open, a member saves it, and support writes back to them in English.
+-- With Swedish open, a member saves it, and their support request keeps it (S1-E18-03).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.set_my_locale('sv'), 'sv', 'once Swedish is open, a member saves it as their language');
 select public.create_my_support_ticket('A question', 'How do I add a chapter?');
@@ -90,7 +97,7 @@ reset role;
 select is(
   (select language from public.support_tickets
    where requester_user_id = '00000000-0000-4000-8000-000000000001' order by created_at desc limit 1),
-  'en', 'support writes to a Swedish account in English until Swedish replies exist');
+  'sv', 'a support request keeps the Swedish of the member who wrote it');
 
 /* ---------- Opening Sweden ---------- */
 

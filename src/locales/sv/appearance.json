@@ -1,0 +1,32 @@
+{
+  "eyebrow": "Utseende",
+  "heading": "Tema",
+  "intro": "Valet följer med till alla dina enheter.",
+  "themeLegend": "Tema",
+  "looks": {
+    "lilac": "Lila dis",
+    "sorbet": "Persikosorbet",
+    "seaglass": "Havsglas",
+    "pistachio": "Pistage och smör",
+    "candy": "Sockervadd",
+    "tmc": "Grädde och körsbär"
+  },
+  "modeLegend": "Läge",
+  "modes": {
+    "light": "Ljust",
+    "night": "Natt",
+    "device": "Som enheten"
+  },
+  "lessMotionLabel": "Mindre rörelse",
+  "lessMotionHint": "Stoppar animationer. Sidorna byts direkt.",
+  "lessMotionDeviceHint": "Enheten ber redan om mindre rörelse, så det är alltid på.",
+  "highContrastLabel": "Hög kontrast",
+  "highContrastHint": "Helt vita sidor (svarta i nattläget) med mörkare text och kanter. Knappar och länkar behåller temat.",
+  "highContrastDeviceHint": "Enheten ber redan om mer kontrast, så det är alltid på.",
+  "on": "På",
+  "off": "Av",
+  "nightNote": "Nattläget behåller temats färg på svart.",
+  "saving": "Sparar …",
+  "saved": "Sparat på alla enheter där du loggar in.",
+  "saveFailed": "Bara sparat på den här enheten. Försök igen senare för att spara det på kontot."
+}

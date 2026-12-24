@@ -20,7 +20,9 @@
  * (as chapter Markdown) and the layout in this browser, the sign-up sends them, and the new
  * account finds them in Write as a draft with the same formatting (KEEPIT-1).
  * Since S1-E11-85 the whole editor is one paper color, with no edges and no shadow.
- * Who uses it: LandingStoryParts. What it calls: LandingSketchToolbar, LandingSketchEditor,
+ * On the Write page (S1-E11-93) it fills the hero band: isWide keeps the text to a readable width
+ * in the middle and makes Join free the quiet button.
+ * Who uses it: LandingStoryParts, TryEditorBlock and TryEditorTool. What it calls: LandingSketchToolbar, LandingSketchEditor,
  * LandingSketchRows, sketchEditor and keepFormattedSketch.
  */
 import { lazy, Suspense, useCallback, useRef, useState, type ComponentProps } from 'react';
@@ -29,6 +31,7 @@ import { Link } from 'react-router';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { keepFormattedSketch, SKETCH_TITLE_LIMIT } from '@/lib/keptSketch';
 import { useIsNear } from '@/lib/use-is-near';
+import { cn } from '@/lib/utils';
 
 import {
   isFieldKind,
@@ -160,25 +163,35 @@ function useSketchState() {
  *
  * @param props.words - the word count
  * @param props.button - the join link's words, from the CMS
+ * @param props.isQuiet - true where the page already has a main button beside the editor
  * @param props.onJoin - keeps the sketch on the way to the sign-up
  * @returns the foot
  */
 function SketchFooter({
   words,
   button,
+  isQuiet,
   onJoin,
 }: {
   words: number;
   button: string;
+  isQuiet: boolean;
   onJoin: () => void;
 }) {
   const { t } = useSketchTranslation();
   return (
     <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-      <p className="m-0 flex-1 type-meta whitespace-nowrap text-ink-muted" aria-live="polite">
+      <p
+        className="m-0 max-w-none flex-1 type-meta whitespace-nowrap text-ink-muted"
+        aria-live="polite"
+      >
         {t('words', { count: words })}
       </p>
-      <Link to="/sign-up" onClick={onJoin} className={buttonClassName()}>
+      <Link
+        to="/sign-up"
+        onClick={onJoin}
+        className={buttonClassName({ variant: isQuiet ? 'secondary' : 'primary' })}
+      >
         {button}
       </Link>
     </div>
@@ -237,29 +250,51 @@ function useSketchChoices() {
 }
 
 /**
- * Renders the small editor.
+ * Keeps the sketch on the way to the sign-up; a visitor who never joins leaves nothing.
  *
- * @param props.button - the join link's words, from the CMS
- * @returns the editor
+ * @param choices - the title, the layout and the boxes
+ * @param sketch - the story field's state
+ * @returns the function the join link calls
  */
-export function LandingWriteSketch({ button }: { button: string }) {
+function useKeepSketch(
+  { kind, title, fields }: ReturnType<typeof useSketchChoices>,
+  { controlsRef }: ReturnType<typeof useSketchState>,
+) {
   const { t } = useSketchTranslation();
-  const choices = useSketchChoices();
-  const { title, kind, textKind, size, fields } = choices;
-  const sketch = useSketchState();
-  // SPEED-2: the editor's code (about 130 KB) downloads only once the band nears the screen.
-  const band = useRef<HTMLDivElement>(null);
-  const isNear = useIsNear(band, EDITOR_LOAD_MARGIN);
-  /** Keeps the sketch on the way to the sign-up; a visitor who never joins leaves nothing. */
-  function keepIt() {
+  return () => {
+    // A layout with boxes is kept as prose with a heading for each box.
     if (isFieldKind(kind)) {
       const body = sketchFieldsMarkdown(kind, fields, (name) => t(`fields.${name}`));
       keepFormattedSketch({ title, body, layout: 'prose' });
       return;
     }
-    const body = sketch.controlsRef.current?.markdown(kind) ?? '';
+    const body = controlsRef.current?.markdown(kind) ?? '';
     keepFormattedSketch({ title, body, layout: kind });
-  }
+  };
+}
+
+/**
+ * Renders the small editor.
+ *
+ * @param props.button - the join link's words, from the CMS
+ * @param props.isWide - true when it fills a whole band (the Write page's hero)
+ * @returns the editor
+ */
+export function LandingWriteSketch({
+  button,
+  isWide = false,
+}: {
+  button: string;
+  isWide?: boolean;
+}) {
+  const { t } = useSketchTranslation();
+  const choices = useSketchChoices();
+  const { title, kind, textKind, size, fields } = choices;
+  const sketch = useSketchState();
+  const keepIt = useKeepSketch(choices, sketch);
+  // SPEED-2: the editor's code (about 130 KB) downloads only once the band nears the screen.
+  const band = useRef<HTMLDivElement>(null);
+  const isNear = useIsNear(band, EDITOR_LOAD_MARGIN);
   const words = isFieldKind(kind) ? countSketchFieldWords(kind, fields) : sketch.snapshot.words;
   return (
     <div
@@ -280,7 +315,9 @@ export function LandingWriteSketch({ button }: { button: string }) {
       {sketch.openRow === 'link' && !isFieldKind(kind) ? (
         <SketchLinkRow onAdd={sketch.onAddLink} onClose={() => sketch.setOpenRow('none')} />
       ) : null}
-      <div className="flex flex-col gap-3 p-5 sm:p-8">
+      <div
+        className={cn('flex flex-col gap-3 p-5 sm:p-8', isWide && 'mx-auto w-full max-w-[864px]')}
+      >
         <SketchTitle kind={kind} title={title} onChange={choices.setTitle} />
         {isFieldKind(kind) && (
           <LandingSketchFields kind={kind} values={fields} onChange={choices.setFields} />
@@ -298,7 +335,7 @@ export function LandingWriteSketch({ button }: { button: string }) {
           />
         </div>
       </div>
-      <SketchFooter words={words} button={button} onJoin={keepIt} />
+      <SketchFooter words={words} button={button} isQuiet={isWide} onJoin={keepIt} />
     </div>
   );
 }

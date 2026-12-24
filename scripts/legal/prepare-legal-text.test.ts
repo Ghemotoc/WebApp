@@ -4,13 +4,19 @@
  * about switched-off features, with every after-the-test line marked and no brand value left in
  * them, and that no word is changed.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
 import { brandDefaults } from '../../src/config/brand';
-import { buildLegalMigration, legalDraftFiles, marksFor } from '../build-legal-migration';
+import { interfaceLanguages } from '../../src/schemas/interfaceLanguages';
+import {
+  buildLegalMigration,
+  legalDraftFiles,
+  legalDraftFolder,
+  marksFor,
+} from '../build-legal-migration';
 
 import {
   afterTheInvitedTestMarker,
@@ -151,15 +157,17 @@ describe('the real drafts in content/legal', () => {
   const marksFile = JSON.parse(
     readFileSync(`${contentFolder}/after-the-invited-test.json`, 'utf8'),
   );
+  // A language joins when its Terms are on disk; from then on it needs every page (S1-E18-05).
+  const draftedLanguages = interfaceLanguages.filter((language) =>
+    existsSync(`${contentFolder}/${legalDraftFolder(language)}01-terms-of-use.md`),
+  );
 
   it.each(Object.entries(legalDraftFiles).filter(([slug]) => slug !== 'contact'))(
-    'the %s draft prepares in English and Romanian with every after-the-test passage found',
+    'the %s draft prepares in every drafted language with every after-the-test passage found',
     (slug, fileName) => {
-      for (const [language, folder] of [
-        ['en', ''],
-        ['ro', 'ro/'],
-      ] as const) {
-        const draft = readFileSync(`${contentFolder}/${folder}${fileName}`, 'utf8');
+      for (const language of draftedLanguages) {
+        const draftPath = `${contentFolder}/${legalDraftFolder(language)}${fileName}`;
+        const draft = readFileSync(draftPath, 'utf8');
         const prepared = prepareLegalText(draft, marksFor(marksFile, slug, language));
         expect(prepared.bodyMarkdown.toLowerCase()).not.toContain(
           brandDefaults.productName.toLowerCase(),
@@ -168,6 +176,27 @@ describe('the real drafts in content/legal', () => {
       }
     },
   );
+
+  it('hides the same switched-off lines in every drafted language', () => {
+    for (const slug of Object.keys(legalDraftFiles)) {
+      const englishCount = marksFor(marksFile, slug, 'en').hidden?.passages.length ?? 0;
+      for (const language of draftedLanguages) {
+        const count = marksFor(marksFile, slug, language).hidden?.passages.length ?? 0;
+        expect(count, `${slug} in ${language}`).toBe(englishCount);
+      }
+    }
+  });
+
+  it('builds one language alone with the time of the English page, and stops without its draft', () => {
+    const request = { versionLabel: '1.1', isMaterial: false, documentSlugs: ['terms'] };
+    const swedishSql = buildLegalMigration({ ...request, languages: ['sv'] }, contentFolder);
+    expect(swedishSql.match(/insert into public\.legal_document_versions/g)).toHaveLength(1);
+    expect(swedishSql).toContain("'sv'");
+    expect(swedishSql).toContain('select english.published_at');
+    expect(() =>
+      buildLegalMigration({ ...request, languages: ['sv'] }, `${contentFolder}/ro`),
+    ).toThrow();
+  });
 
   it('changes no word: every stored line, with its tokens filled, is a line of the draft', () => {
     const draft = readFileSync(`${contentFolder}/01-terms-of-use.md`, 'utf8');
@@ -209,7 +238,9 @@ describe('the real drafts in content/legal', () => {
       },
       contentFolder,
     );
-    expect(sql.match(/insert into public\.legal_document_versions/g)).toHaveLength(6);
+    expect(sql.match(/insert into public\.legal_document_versions/g)).toHaveLength(
+      3 * draftedLanguages.length,
+    );
     expect(sql.toLowerCase()).not.toContain(brandDefaults.productName.toLowerCase());
     expect(sql.toLowerCase()).not.toContain(brandDefaults.contactEmail);
   });

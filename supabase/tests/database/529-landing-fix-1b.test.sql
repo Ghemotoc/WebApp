@@ -84,17 +84,17 @@ select is(
   array['hero', 'try_editor', 'three_ways'],
   'Write keeps its try-it editor for the hero and shows one paragraph three ways after it');
 select ok(
-  public.landing_page('read') #> '{content,blocks}' @> '[{"kind": "story_shelves"}, {"kind": "first_chapter"}]'
+  public.landing_page('read') #> '{content,blocks}' @> '[{"kind": "trending_row"}, {"kind": "completed_row"}]'
   and not (public.landing_page('read') #> '{content,blocks}' @> '[{"id": "read-quote"}]'),
-  'Read has its first chapter and the real shelves, and the quote is gone');
+  'Read has the real shelves, and the quote is gone');
 select ok(
-  public.landing_page('together') #> '{content,blocks}' @> '[{"kind": "noticeboard"}]'
-  and not (public.landing_page('together') #> '{content,blocks}' @> '[{"id": "together-cards"}]'),
-  'Together pins threads and spaces on a noticeboard instead of four cards');
+  public.landing_page('together') #> '{content,blocks}' @> '[{"kind": "try_comments"}, {"kind": "two_lists"}]'
+  and not (public.landing_page('together') #> '{content,blocks}' @> '[{"kind": "noticeboard"}]'),
+  'Together shows comments on a line and two lists instead of the noticeboard (S1-E11-95)');
 select ok(
   public.landing_page('teachers') #> '{content,blocks}' @> '[{"kind": "timeline"}, {"kind": "facts_table"}]'
-  and public.landing_page('teachers') #>> '{content,blocks,0,ro,facts}' like 'Preț pentru fiecare școală.%',
-  'Classes shows facts beside the title, the term on one line and a facts table');
+  and public.landing_page('teachers') #> '{content,blocks}' @> '[{"kind": "class_room"}]',
+  'Classes shows a class, the first weeks and a facts table (S1-E11-96)');
 reset role;
 
 select is(

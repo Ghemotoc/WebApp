@@ -21,8 +21,8 @@ export function SettingsFailureNotice({ failure }: { failure: ShownFailure | nul
   if (failure === null) return null;
   // A known reason word says exactly what to fix; otherwise the general failure is enough.
   const reasonKey = `reasons.${failure.reason ?? ''}`;
-  const hasReason = failure.reason !== null && reasonKey !== t(reasonKey);
-  return (
-    <Notice tone="error">{hasReason ? t(reasonKey) : t(`failures.${failure.failure}`)}</Notice>
-  );
+  const count = failure.count ?? 0;
+  const reasonText = t(reasonKey, { count });
+  const hasReason = failure.reason !== null && reasonText !== reasonKey;
+  return <Notice tone="error">{hasReason ? reasonText : t(`failures.${failure.failure}`)}</Notice>;
 }

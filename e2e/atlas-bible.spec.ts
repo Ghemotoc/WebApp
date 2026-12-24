@@ -111,7 +111,7 @@ const defaults = [
   'World and places',
   'Magic and rules',
   'Cosmology and belief',
-  'Factions and organisations',
+  'Factions and organizations',
   'History',
   'Glossary',
 ];

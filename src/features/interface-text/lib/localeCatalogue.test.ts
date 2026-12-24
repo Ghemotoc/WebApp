@@ -58,6 +58,18 @@ describe('the interface text catalogue', () => {
     expect(placeholdersOf('No placeholders')).toEqual([]);
   });
 
+  it('leaves out the plural form for millions that only other languages have', () => {
+    const catalogue = buildCatalogue({
+      '/src/locales/en/reading.json': { likes_other: '{{count}} likes' },
+      '/src/locales/ro/reading.json': { likes_other: '{{count}} de aprecieri' },
+      '/src/locales/fr/reading.json': {
+        likes_many: '{{count}} de mentions J’aime',
+        likes_other: '{{count}} mentions J’aime',
+      },
+    });
+    expect(catalogue.map((entry) => entry.textKey)).toEqual(['reading:likes_other']);
+  });
+
   it('the real locale files give every key a Romanian and an English text', () => {
     const missing = buildCatalogue().filter(
       (entry) => entry.fileTexts.ro === undefined || entry.fileTexts.en === undefined,

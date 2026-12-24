@@ -176,4 +176,6 @@
         <item quantity="few">%1$s poezii publicate</item>
         <item quantity="other">%1$s de poezii publicate</item>
     </plurals>
+    <string name="manageChapters__storyPage">Pagina poveștii</string>
+    <string name="manageChapters__storyPage_poem">Pagina cărții</string>
 </resources>

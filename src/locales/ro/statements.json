@@ -37,13 +37,14 @@
     "about": "Despre",
     "whatWeDid": "Ce am făcut",
     "did": {
-      "hide": "Am ascuns-o pentru toți în afară de tine. Contul nu e afectat.",
-      "remove": "Am eliminat-o; o notă arată unde era. Contul nu e afectat.",
+      "hide": "Am ascuns-o pentru toți în afară de tine. Contul funcționează ca înainte.",
+      "remove": "Am eliminat-o; o notă arată unde era. Contul funcționează ca înainte.",
       "restrict": "Am limitat cine o poate vedea.",
       "warn": "Un avertisment pe cont. Nimic postat nu s-a schimbat; poți posta în continuare.",
       "suspend": "Doar citire până pe {{date}}: poți citi, dar nu posta, comenta sau trimite mesaje până atunci.",
       "suspendNoDate": "Deocamdată contul poate doar citi.",
-      "ban": "Contul e închis definitiv; adresa de email nu mai poate crea alt cont.",
+      "ban": "Contul rămâne închis. Adresa lui de email nu se poate înscrie din nou cât durează interdicția. Termenii spun cât durează.",
+      "banCanEnd": "Contul este închis. Secțiunea 15 din Termeni spune cât durează interdicția.",
       "public_note": "Am adăugat la poveste o notă că o copiază dintr-o lucrare publicată.",
       "reporting_pause": "Fără raportări până pe {{date}}. Restul funcționează.",
       "reporting_pauseNoDate": "Deocamdată fără raportări. Restul funcționează.",
@@ -76,12 +77,15 @@
       "picture_check": "imagini care nu sunt permise",
       "community_rules": "regulile comunității",
       "rating_rules": "clasificarea poveștilor",
-      "contest_rules": "regulamentul concursului"
+      "contest_rules": "regulamentul concursului",
+      "age_rules": "vârsta și acordul unui părinte"
     },
     "howFound": "Cum am aflat",
     "foundByPerson": "Cineva a raportat-o sau a văzut-o echipa. Un moderator a citit-o și a decis; niciun instrument automat nu a luat decizia.",
     "foundAutomatically": "Verificarea automată a imaginilor a semnalat-o. Un moderator s-a uitat și a decis; niciun instrument automat nu a luat decizia.",
-    "decidedAutomatically": "Site-ul a găsit și a decis asta automat. Un om citește fiecare contestație."
+    "decidedAutomatically": "Site-ul a găsit și a decis asta automat. Un om citește fiecare contestație.",
+    "machineTranslated": "O mașină a tradus textul pentru moderator. Contează cuvintele originale.",
+    "ruleAge": "Termenii, secțiunea 2: {{rule}}"
   },
   "reports": {
     "heading": "Raportările trimise de tine",

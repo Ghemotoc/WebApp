@@ -16,6 +16,8 @@
 export const plainPageStarts: ReadonlySet<string> = new Set([
   'about',
   'account-closing',
+  'account-copy',
+  'account-deleted',
   'age-check',
   'auth',
   'canva',

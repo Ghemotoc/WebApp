@@ -1,0 +1,44 @@
+{
+  "chapters": {
+    "heading": "Aspetto dei capitoli",
+    "intro": "Le stesse scelte di Aa nella pagina di lettura, su ogni dispositivo.",
+    "preview": "Anteprima",
+    "previewText": "Ogni giovedì 14 ragazzi scendono in ascensore di 200 metri, dentro una vecchia miniera di sale, per provare. La direttrice del coro li conta mentre scendono."
+  },
+  "layout": {
+    "heading": "Disposizione della pagina di lettura",
+    "sidePanel": "Pannello laterale quando si apre un capitolo",
+    "shown": "Mostrato",
+    "hidden": "Nascosto",
+    "hint": "Nascosto lascia al capitolo tutta la larghezza. La pagina di lettura ricorda l’ultima scelta."
+  },
+  "days": {
+    "heading": "Giorni di lettura",
+    "intro": "Li vedi solo tu. I minuti di ogni giorno si conservano per due settimane. Il grafico è in Biblioteca.",
+    "targetHint": "Da 1 a 600, o vuoto per non avere un obiettivo.",
+    "remindHint": "Una notifica quel giorno all’ora scelta, mai per un giorno saltato. Non tra le 22:00 e le 07:00, le ore di silenzio per chi ha meno di 18 anni."
+  },
+  "writing": {
+    "heading": "Giorni di scrittura",
+    "intro": "Li vedi solo tu. Un giorno conta quando si salvano parole nuove. La pagina iniziale e l’Angolo della scrittura mostrano la settimana.",
+    "target": "Giorni di scrittura a settimana",
+    "noTarget": "Nessun obiettivo",
+    "daysOption_one": "{{count}} giorno",
+    "daysOption_few": "{{count}} giorni",
+    "daysOption_many": "{{count}} di giorni",
+    "daysOption_other": "{{count}} giorni",
+    "goal": "Obiettivo del mese di scrittura",
+    "goalOption": "{{words}} parole",
+    "streak": "Tieni una serie",
+    "streakHint": "Due giorni di riposo a settimana. Una settimana mancata la chiude; l’ultima serie resta visibile.",
+    "noStreakUnder18": "Sotto i 18 anni: solo giorni e obiettivo, niente serie.",
+    "saved": "Salvato.",
+    "saveFailed": "La modifica non è stata salvata. Riprova.",
+    "loadFailed": "Impossibile caricare i giorni di scrittura. Riprova."
+  },
+  "offline": {
+    "heading": "Lettura offline",
+    "label": "Arriva con le app",
+    "body": "Download, spazio di archiviazione e solo Wi-Fi arrivano qui con le app per computer e telefoni."
+  }
+}

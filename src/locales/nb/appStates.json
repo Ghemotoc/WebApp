@@ -1,0 +1,18 @@
+{
+  "loading": "Laster inn {{page}}",
+  "headingPage": "Kunne ikke laste inn denne siden",
+  "headingPart": "Kunne ikke laste inn denne delen",
+  "pictureNotLoaded": "Kunne ikke laste inn dette bildet",
+  "problems": {
+    "offline": "Ingen forbindelse. Ingenting du har skrevet, er borte.",
+    "signedOut": "Du er logget ut. Logg inn igjen for å se dette.",
+    "notAllowed": "Denne kontoen har ikke tilgang til dette.",
+    "notFound": "Det er flyttet, eller det er blitt privat.",
+    "refused": "{{productName}} avviste forespørselen. Prøv igjen om litt.",
+    "tooMany": "For mange forsøk på kort tid. Vent et minutt, og prøv igjen.",
+    "serverError": "{{productName}} svarte ikke. Sjekk forbindelsen og prøv igjen."
+  },
+  "tryAgain": "Prøv igjen",
+  "reportBug": "Rapporter en feil",
+  "ageQuestion": "{{writer}} har skrevet dette for eldre lesere. Er du 18 år eller eldre?"
+}

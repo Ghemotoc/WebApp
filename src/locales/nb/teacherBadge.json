@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Hvordan vil du vise at du er lærer?",
+  "ways": {
+    "school_email": {
+      "title": "Bekreft e-postadressen på skolen",
+      "text": "Raskest. Åpne lenken vi sender til skoleadressen."
+    },
+    "proof": {
+      "title": "Last opp bevis på at du er lærer",
+      "text": "Et brev fra skolen eller et ansattkort. Kontrolleres innen omtrent to arbeidsdager."
+    }
+  },
+  "email": {
+    "label": "E-postadresse på skolen",
+    "placeholder": "navn@skolen.no",
+    "hint": "Adressen skolen har gitt deg. Gmail og andre private adresser teller ikke.",
+    "send": "Send lenken",
+    "sending": "Sender …",
+    "status": {
+      "not_email": "Dette er ikke en e-postadresse ennå.",
+      "personal": "Dette er en privat adresse. Bruk skoleadressen, eller last opp bevis.",
+      "school": "Dette ser ut som en skoleadresse.",
+      "other": "Vi kontrollerer at den tilhører en skole."
+    }
+  },
+  "proof": {
+    "label": "Bevis på at du er lærer",
+    "hint": "Brev fra skolen eller foto av et ansattkort. JPG, PNG eller PDF, opptil 10 MB.",
+    "whatTitle": "Dette gjør vi med filen",
+    "whatText": "Vi bruker den bare til å kontrollere at du er lærer. Så slettes den.",
+    "untilThen": "I mellomtiden virker kontoen som vanlig, og merket vises som",
+    "send": "Send beviset",
+    "sending": "Sender …"
+  },
+  "pending": "Lærermerke · under behandling",
+  "linkSent": "Lenken er sendt til {{email}}. Du kan åpne den på en hvilken som helst enhet. Finner du den ikke? Se i søppelposten.",
+  "proofSent": "Vi har fått beviset. Vi kontrollerer det innen omtrent to arbeidsdager og sender et varsel. Kontoen virker som vanlig.",
+  "failures": {
+    "signed_out": "Logg inn igjen, og prøv en gang til.",
+    "invalid": "Dette er ikke en e-postadresse ennå.",
+    "personal_address": "Dette er en privat adresse. Bruk skoleadressen, eller last opp bevis.",
+    "not_available": "Det er ikke mulig å be om lærermerket akkurat nå.",
+    "too_soon": "Vent et minutt før du sender en ny lenke.",
+    "unavailable": "Ikke sendt. Prøv igjen om noen minutter.",
+    "wrong_type": "Velg en fil i JPG, PNG eller PDF.",
+    "too_big": "Filen er over 10 MB. Velg en mindre.",
+    "no_file": "Velg en fil først."
+  },
+  "settings": {
+    "heading": "Lærermerke",
+    "intro": "Åpne private klasserom for elever. Profilen viser «Lærer».",
+    "have": "Du har hatt lærermerket siden {{date}}.",
+    "waitingForStaff": "Under kontroll. Du får et varsel.",
+    "linkWaiting": "Åpne lenken vi sendte til adressen på {{domain}}, innen {{date}}.",
+    "rejected": "Den siste forespørselen ble ikke godkjent. Teamet skrev: «{{reason}}»",
+    "tryAgain": "Prøv igjen med en annen skoleadresse eller et annet bevis.",
+    "removed": "Lærermerket er fjernet. Du kan be om det igjen når som helst."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Lærer-",
+      "title2": "merke.",
+      "lead": "Private klasserom uten annonser, som bare klassen kan se."
+    },
+    "documentTitle": "Skoleadresse · {{productName}}",
+    "approved": "Det vises på profilen. Du kan åpne klasserom.",
+    "waiting_for_staff": "En moderator kontrollerer at adressen tilhører en skole. Svaret kommer som et varsel.",
+    "expired": "Be om en ny i Innstillinger.",
+    "gone": "Den er allerede brukt, eller vi har sendt en nyere.",
+    "failed": "Prøv igjen om noen minutter.",
+    "goToSettings": "Gå til Innstillinger",
+    "headings": {
+      "checking": "Kontrollerer lenken",
+      "approved": "Lærermerket er lagt til",
+      "waiting_for_staff": "Skoleadressen er bekreftet",
+      "expired": "Denne lenken er utløpt",
+      "gone": "Denne lenken virker ikke lenger",
+      "failed": "Kunne ikke kontrollere lenken"
+    },
+    "nextHeading": "Dette skjer nå",
+    "steps": {
+      "confirmedTitle": "Skoleadressen er bekreftet",
+      "confirmedNote": "Ferdig",
+      "checkTitle": "En moderator kontrollerer den",
+      "checkNote": "Neste steg",
+      "badgeTitle": "Lærermerket vises på profilen",
+      "badgeNote": "Etter det kan du åpne klasserom"
+    },
+    "goToSpaces": "Gå til Rom"
+  },
+  "teacher": "Lærer"
+}

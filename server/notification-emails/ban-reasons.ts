@@ -10,6 +10,8 @@
  * Who calls it: server/notification-emails.ts. What it calls: nothing outside this file.
  */
 
+import { emailDateLocale } from '../email-texts';
+
 /** The statement of reasons, as ban_reasons_json() answers it (only the parts used). */
 export interface BanReasons {
   reference: string;
@@ -24,6 +26,10 @@ export interface BanReasons {
   ground_key: string;
   automated_detection: boolean;
   automated_decision: boolean;
+  /** A machine translated the text for the moderator (S1-E18-04). */
+  machine_translated?: boolean;
+  /** True once bans end after some years (Terms 1.1, section 15; S1-E13-10). */
+  ban_can_end?: boolean;
   issued_at: string;
   appeal_until: string;
 }
@@ -42,18 +48,22 @@ const decisions = 'statements:decisions';
  * @returns the date in Romania, where the deadline is counted
  */
 function dateOf(isoTime: string, language: string): string {
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'ro', {
+  return new Intl.DateTimeFormat(emailDateLocale(language), {
     timeZone: 'Europe/Bucharest',
     dateStyle: 'long',
   }).format(new Date(isoTime));
 }
 
 /**
- * The rule: our community guidelines or the law, with the rule's name.
+ * The rule: our community guidelines, the Terms (age) or the law, with the rule's name.
  *
  * @returns the sentence
  */
 function ruleLine(reasons: BanReasons, read: ReadText): string {
+  // The age rules are in the Terms, not in the community guidelines (S1-E2-32).
+  if (reasons.ground_key === 'age_rules') {
+    return read(`${decisions}.ruleAge`, { rule: read(`${decisions}.rules.age_rules`) });
+  }
   const known = read(`${decisions}.rules.${reasons.ground_key}`);
   const rule = known === '' ? read(`${decisions}.rules.community_rules`) : known;
   return read(`${decisions}.${reasons.ground === 'law' ? 'ruleLaw' : 'ruleTerms'}`, { rule });
@@ -71,15 +81,19 @@ function aboutWords(reasons: BanReasons, read: ReadText): string {
 }
 
 /**
- * How we found it: the site by itself, the picture check with a person, or a person.
+ * How we found it: the site by itself, the picture check with a person, or a person; and whether a
+ * machine translated the text for that person.
  *
  * @returns the sentence
  */
 function howFound(reasons: BanReasons, read: ReadText): string {
   if (reasons.automated_decision) return read(`${decisions}.decidedAutomatically`);
-  return read(
+  const found = read(
     `${decisions}.${reasons.automated_detection ? 'foundAutomatically' : 'foundByPerson'}`,
   );
+  return reasons.machine_translated === true
+    ? `${found} ${read(`${decisions}.machineTranslated`)}`
+    : found;
 }
 
 /**
@@ -103,7 +117,7 @@ export function banReasonsParagraphs(
       reference: reasons.case_reference ?? reasons.reference,
     }),
     labelled('about', aboutWords(reasons, read)),
-    labelled('whatWeDid', read(`${decisions}.did.ban`)),
+    labelled('whatWeDid', read(`${decisions}.did.${reasons.ban_can_end ? 'banCanEnd' : 'ban'}`)),
     labelled('why', reasons.facts ?? read(`${decisions}.noFacts`)),
     ruleLine(reasons, read),
     labelled('howFound', howFound(reasons, read)),

@@ -28,7 +28,7 @@
       "public_note": "Note added to the story",
       "reporting_pause": "Reports paused",
       "rating_raised": "Story rating raised",
-      "ai_label_added": "Story labelled as AI-written",
+      "ai_label_added": "Story labeled as AI-written",
       "title_hidden": "Story title hidden",
       "cover_hidden": "Story cover hidden",
       "contest_disqualified": "Contest entry disqualified"
@@ -37,13 +37,14 @@
     "about": "About",
     "whatWeDid": "What we did",
     "did": {
-      "hide": "We hid it from everyone but you. The account isn’t affected.",
-      "remove": "We removed it; a note shows where it was. The account isn’t affected.",
+      "hide": "We hid it from everyone but you. The account still works as before.",
+      "remove": "We removed it; a note shows where it was. The account still works as before.",
       "restrict": "We limited who can see it.",
       "warn": "A warning on the account. Nothing posted changed; keep posting.",
       "suspend": "Read-only until {{date}}: reading works, but no posts, comments or messages until then.",
       "suspendNoDate": "The account is read-only for now. Reading still works.",
-      "ban": "The account is closed for good; its email can’t join again.",
+      "ban": "The account stays closed. Its email can’t join again while the ban lasts. The Terms say how long that is.",
+      "banCanEnd": "The account is closed. The Terms, section 15, say how long the ban lasts.",
       "public_note": "We added a note to the story saying it copies a published work.",
       "reporting_pause": "No reports until {{date}}. Everything else works.",
       "reporting_pauseNoDate": "No reports for now. Everything else works.",
@@ -70,18 +71,21 @@
       "spam": "spam",
       "copyright": "copyright",
       "copied_published_work": "copyright: copying a published work",
-      "undisclosed_ai": "labelling AI-written stories",
+      "undisclosed_ai": "labeling AI-written stories",
       "other": "the community guidelines",
       "authority_order": "a removal order from a competent authority (Regulation (EU) 2021/784)",
       "picture_check": "pictures that aren’t allowed",
       "community_rules": "the community guidelines",
       "rating_rules": "story ratings",
-      "contest_rules": "the contest’s rules"
+      "contest_rules": "the contest’s rules",
+      "age_rules": "age and a parent’s consent"
     },
     "howFound": "How we found it",
     "foundByPerson": "Someone reported it or our team saw it. A moderator read it and decided; no automated tools made this decision.",
     "foundAutomatically": "Our automatic picture check flagged it. A moderator looked and decided; no automated tools made this decision.",
-    "decidedAutomatically": "The site found and decided this automatically. A person reads every appeal."
+    "decidedAutomatically": "The site found and decided this automatically. A person reads every appeal.",
+    "machineTranslated": "A machine translated the text for the moderator. The original words count.",
+    "ruleAge": "The Terms, section 2: {{rule}}"
   },
   "reports": {
     "heading": "Reports you sent",

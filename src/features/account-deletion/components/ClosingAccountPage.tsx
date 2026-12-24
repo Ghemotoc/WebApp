@@ -9,16 +9,17 @@
  * art. 15 and 20; bundle INACTIVE-2): downloading doesn't keep the account. An account that
  * closed because nobody used it for 5 years reads its own lead and a line in the card that say
  * so. Nothing else of the app is shown: the account can't write, and its profile, stories and
- * comments are hidden from everyone. Board J18 also draws "Delete now"; it comes with its own
- * pull request (docs/board-fixes.md).
+ * comments are hidden from everyone. While the switch delete_now is on, "Delete now" stands under
+ * Log out and asks once in the delete dialog (S1-E13-16).
  * Who shows it: AccountClosingGate. What it calls: useCancelAccountDeletion, signOutHere
  * (features/auth) for "Log out", which then goes to the home page, JoinBand and its parts, and
  * DownloadMyDataSection (features/data-export), loaded only here so the first load of every
  * other page stays small.
  */
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useNavigate } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
@@ -31,7 +32,10 @@ import { formatLocalDate } from '@/lib/local-time';
 
 import type { ClosingReason } from '../api/accountDeletion';
 import { useCancelAccountDeletion } from '../hooks/useAccountDeletion';
+import { cameBackToConfirm } from '../lib/cameBackToConfirm';
 import { useAccountDeletionTranslation } from '../registerAccountDeletionTranslations';
+
+import { DeleteAccountDialog } from './DeleteAccountDialog';
 
 /** Download my data, fetched when the closing page opens. */
 const DownloadMyDataSection = lazy(async () => {
@@ -46,6 +50,10 @@ interface ClosingAccountPageProps {
   deleteAfter: string;
   /** 'requested' (the person asked) or 'unused' (nobody used it for 5 years). */
   reason: ClosingReason;
+  /** True when the last log-in is recent enough to confirm a deletion. */
+  signedInRecently: boolean;
+  /** True while the switch delete_now is on (S1-E13-16). */
+  canDeleteNow: boolean;
 }
 
 /** One day in milliseconds, for the days left. */
@@ -62,7 +70,10 @@ function daysLeftUntil(deleteAfter: string): number {
 }
 
 /** The band's words at the left: "Closing.", the lead and the two notes. */
-function ClosingIntro({ deleteAfter, reason }: ClosingAccountPageProps) {
+function ClosingIntro({
+  deleteAfter,
+  reason,
+}: Pick<ClosingAccountPageProps, 'deleteAfter' | 'reason'>) {
   const { t, i18n } = useAccountDeletionTranslation();
   const date = formatLocalDate(new Date(deleteAfter), i18n.language);
   const daysLeft = daysLeftUntil(deleteAfter);
@@ -85,8 +96,47 @@ function ClosingIntro({ deleteAfter, reason }: ClosingAccountPageProps) {
   );
 }
 
+/**
+ * "Delete now" under Log out, with its line and the dialog that asks once (S1-E13-16, board J18).
+ *
+ * @returns the line, the button and, once pressed, the dialog
+ */
+function DeleteNowBlock({ signedInRecently }: { signedInRecently: boolean }) {
+  const { t } = useAccountDeletionTranslation();
+  const [isDialogOpen, setIsDialogOpen] = useState(cameBackToConfirm);
+  return (
+    <>
+      <p className="m-0 type-meta text-ink-muted">{t('closing.nowText')}</p>
+      <Button
+        size="lg"
+        variant="destructive"
+        className="w-full"
+        onClick={() => setIsDialogOpen(true)}
+      >
+        <ActionIcon name="bin" size={20} />
+        {t('confirm.deleteNow')}
+      </Button>
+      {isDialogOpen && (
+        <DeleteAccountDialog
+          isOpen
+          isClosing
+          canDeleteNow
+          deletionDays={0}
+          signedInRecently={signedInRecently}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
+    </>
+  );
+}
+
 /** The card: the heading, the state box, the unused account's line and the two buttons. */
-function ClosingCard({ deleteAfter, reason }: ClosingAccountPageProps) {
+function ClosingCard({
+  deleteAfter,
+  reason,
+  signedInRecently,
+  canDeleteNow,
+}: ClosingAccountPageProps) {
   const { t, i18n } = useAccountDeletionTranslation();
   const navigate = useNavigate();
   const keep = useCancelAccountDeletion();
@@ -122,6 +172,7 @@ function ClosingCard({ deleteAfter, reason }: ClosingAccountPageProps) {
         <Button size="lg" variant="secondary" className="w-full" onClick={() => void logOut()}>
           {t('closing.logOut')}
         </Button>
+        {canDeleteNow && <DeleteNowBlock signedInRecently={signedInRecently} />}
       </div>
     </>
   );
@@ -132,12 +183,12 @@ function ClosingCard({ deleteAfter, reason }: ClosingAccountPageProps) {
  *
  * @returns the closing-account page
  */
-export function ClosingAccountPage({ deleteAfter, reason }: ClosingAccountPageProps) {
+export function ClosingAccountPage(account: ClosingAccountPageProps) {
   const { t } = useAccountDeletionTranslation();
   return (
     <JoinBand
-      intro={<ClosingIntro deleteAfter={deleteAfter} reason={reason} />}
-      card={<ClosingCard deleteAfter={deleteAfter} reason={reason} />}
+      intro={<ClosingIntro deleteAfter={account.deleteAfter} reason={account.reason} />}
+      card={<ClosingCard {...account} />}
       cardLabel={t('closing.heading')}
       below={
         <Suspense fallback={null}>

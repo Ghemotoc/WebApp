@@ -54,7 +54,7 @@ describe('landingPreviewFrom', () => {
       description: 'Un poem pe zi.',
       colour: 'sage',
       isHidden: false,
-      visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.' },
+      visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.', parts: [] },
     });
   });
 
@@ -72,7 +72,7 @@ describe('landingPreviewFrom', () => {
       colour: 'sage',
       isHidden: true,
       // The page's own words, never the search title, go into the first HTML.
-      visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.' },
+      visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.', parts: [] },
     });
   });
 
@@ -213,7 +213,7 @@ describe('handleLandingLink', () => {
     );
   });
 
-  it('any language but Romanian reads the English words, as the page itself does', async () => {
+  it('a language the page isn’t complete in reads the English words and names the English address', async () => {
     const asked: string[] = [];
     const host: LandingLinkHost = {
       fetchIndexHtml: async () => new Response(indexHtml),
@@ -224,11 +224,41 @@ describe('handleLandingLink', () => {
     };
     const english = await handleLandingLink(new Request('https://example.test/c/apps'), host);
     const swedish = await handleLandingLink(new Request('https://example.test/sv/c/apps'), host);
-    expect(asked).toEqual(['en', 'en']);
+    expect(asked).toEqual(['en', 'sv']);
     expect(await english.text()).toContain('<html lang="en">');
-    expect(await swedish.text()).toContain(
-      '<link rel="canonical" href="https://example.test/sv/c/apps">',
+    const swedishHtml = await swedish.text();
+    expect(swedishHtml).toContain('<html lang="en">');
+    expect(swedishHtml).toContain('<link rel="canonical" href="https://example.test/c/apps">');
+    expect(swedishHtml).not.toContain('hreflang="sv"');
+  });
+
+  it('a language the page is complete in has its own address, words and links (S1-E18-21)', async () => {
+    const preview = landingPreviewFrom(
+      {
+        languages: ['en', 'ro', 'sv'],
+        content: {
+          theme: 'plum',
+          blocks: [
+            {
+              kind: 'hero',
+              ro: { title: 'Aplicațiile', intro: 'Pe telefon.' },
+              en: { title: 'The apps', intro: 'On a phone.' },
+              sv: { title: 'Apparna', intro: 'På mobilen.' },
+            },
+          ],
+        },
+      },
+      'sv',
     );
+    const response = await handleLandingLink(
+      new Request('https://example.test/sv/c/apps'),
+      fakeHost(preview),
+    );
+    const html = await response.text();
+    expect(html).toContain('<html lang="sv">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/sv/c/apps">');
+    expect(html).toContain('hreflang="sv" href="https://example.test/sv/c/apps"');
+    expect(html).toContain('<h1>Apparna</h1><p>På mobilen.</p>');
   });
 });
 
@@ -250,5 +280,45 @@ describe('landingPreviewWithSiteName (ABOUT-3)', () => {
     expect(html).toContain('content="Who makes Brand and why."');
     expect(html).toContain('<h1>About Brand</h1><p>Why Brand exists.</p>');
     expect(html).not.toContain('{{productName}}');
+  });
+});
+
+describe('the page’s own text in the first HTML (S1-E11-92)', () => {
+  const row = {
+    content: {
+      theme: 'plum',
+      blocks: [
+        { kind: 'hero', en: { title: 'Plays', intro: 'Type a name.' } },
+        {
+          kind: 'picture_cards',
+          en: { heading: 'For the stage', cards: 'A cast | Up to 60. | list | Mara ; Teo' },
+        },
+        {
+          kind: 'questions',
+          en: { heading: 'Before', items: [{ question: 'Free?', answer: '**Yes** <b>.' }] },
+        },
+      ],
+    },
+  };
+
+  it('holds every block’s words, closed answers included, escaped and without marks', async () => {
+    const response = await handleLandingLink(
+      new Request('https://example.test/c/plays'),
+      fakeHost(landingPreviewFrom(row, 'en')),
+    );
+    const html = await response.text();
+    expect(html).toContain('<h2>For the stage</h2><h3>A cast</h3><p>Up to 60.</p><p>Mara, Teo</p>');
+    expect(html).toContain('<h3>Free?</h3><p>Yes &lt;b&gt;.</p>');
+  });
+
+  it('names the page in both languages, with English as the fallback', async () => {
+    const response = await handleLandingLink(
+      new Request('https://example.test/ro/c/plays'),
+      fakeHost(landingPreviewFrom(row, 'en')),
+    );
+    const html = await response.text();
+    expect(html).toContain('hreflang="en" href="https://example.test/c/plays"');
+    expect(html).toContain('hreflang="ro" href="https://example.test/ro/c/plays"');
+    expect(html).toContain('hreflang="x-default" href="https://example.test/c/plays"');
   });
 });

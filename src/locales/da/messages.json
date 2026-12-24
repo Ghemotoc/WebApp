@@ -1,0 +1,176 @@
+{
+  "documentTitle": "Beskeder",
+  "chatDocumentTitle": "Beskeder med {{name}}",
+  "title": "Beskeder",
+  "lead": "Private chats med skribenter og læsere. Kun tekst.",
+  "signedOut": "Log ind for at se beskeder.",
+  "logIn": "Log ind",
+  "list": {
+    "title": "Chats",
+    "tabsLabel": "Hvilke chats",
+    "all": "Chats",
+    "requests": "Anmodninger",
+    "requestsCount": "Anmodninger · {{number}}",
+    "empty": "Ingen chats endnu. Vælg Besked på en profil, eller begynd en ny chat.",
+    "requestsEmpty": "Ingen anmodninger om beskeder.",
+    "requestsHint": "Første beskeder fra dem, du ikke følger, venter her, indtil du godkender dem.",
+    "you": "Dig: {{text}}",
+    "removed": "[Fjernet af moderatorerne]",
+    "waiting": "Venter på godkendelse",
+    "loadFailed": "Kunne ikke hente chatsene. Prøv igen.",
+    "saidNoThanks": "Har sagt nej tak indtil videre",
+    "yesterday": "i går",
+    "new": "Ny"
+  },
+  "rules": {
+    "minors": "Voksne kan aldrig skrive til nogen under 16. Er du 16 eller 17, er beskeder fra voksne slået fra, medmindre du slår dem til.",
+    "audience": {
+      "everyone": "Lige nu kan alle skrive til dig.",
+      "people_i_follow": "Kun dem, du følger, kan skrive til dig.",
+      "nobody": "Ingen kan begynde en ny chat med dig."
+    }
+  },
+  "chat": {
+    "pickTitle": "Vælg en chat",
+    "pick": "Vælg en til venstre, eller begynd en chat med en skribent, du følger.",
+    "newChat": "Ny chat",
+    "notFound": "Der er ingen med det brugernavn, du kan skrive til.",
+    "loadFailed": "Kunne ikke hente chatten. Prøv igen.",
+    "messagesLabel": "Beskeder med {{name}}",
+    "you": "Dig",
+    "removed": "[Fjernet af moderatorerne]",
+    "startHint": "Sig hej. Hvis {{name}} ikke følger dig, venter den første besked blandt anmodningerne.",
+    "waiting": "Venter blandt anmodningerne hos {{name}}. Du kan skrive mere, når den er godkendt.",
+    "notTaking": "{{name}} tager ikke imod beskeder lige nu.",
+    "composerLabel": "Besked til {{name}}",
+    "send": "Send",
+    "reportLabel": "beskeden fra {{name}} kl. {{time}}",
+    "noThanksReply": "{{name}} svarede: »Tak, fordi du skriver, men jeg vil helst ikke chatte lige nu.«",
+    "noThanksAgain": "Du kan sende en ny anmodning fra {{date}}.",
+    "missing": "Skriv en besked først.",
+    "today": "I dag",
+    "moreFor": "Flere valg for beskeden fra {{name}} kl. {{time}}",
+    "adultsOff": "Beskeder fra voksne er slået fra i indstillingerne, så du kan ikke skrive til {{name}}."
+  },
+  "bar": {
+    "back": "Tilbage til Beskeder",
+    "more": "Mere: bloker eller rapportér"
+  },
+  "header": {
+    "kind": {
+      "fiction": "Skønlitterær skribent",
+      "poetry": "Digter",
+      "nonfiction_essays": "Essayist",
+      "other": "Skribent"
+    },
+    "story_one": "{{title}}, {{count}} kapitel",
+    "story_few": "{{title}}, {{count}} kapitler",
+    "story_other": "{{title}}, {{count}} kapitler"
+  },
+  "share": {
+    "pick": "Vælg en chat, eller begynd en, for at sende linket.",
+    "ready": "Linket er tilføjet. Skriv et par ord, og tryk så på Send.",
+    "cancel": "Send ikke"
+  },
+  "request": {
+    "title": "{{name}} vil gerne skrive til dig",
+    "explain": "Der kan ikke sendes mere, før du godkender. Sletter du anmodningen, får personen det ikke at vide.",
+    "accept": "Godkend anmodningen",
+    "delete": "Slet anmodningen",
+    "deleted": "Anmodningen er slettet. {{name}} får det ikke at vide.",
+    "noThanks": "Nej tak",
+    "noThanksExplain": "»Nej tak« sender et kort, venligt svar. Der kan ikke komme en ny anmodning i 30 dage."
+  },
+  "block": {
+    "button": "Bloker",
+    "open": "Bloker {{name}}",
+    "eyebrow": "Bloker",
+    "title": "Vil du blokere {{name}}?",
+    "body": "Ingen af jer kan skrive til, nævne eller følge den anden. {{name}} får det ikke at vide.",
+    "confirm": "Bloker {{name}}",
+    "saving": "Blokerer …",
+    "cancel": "Bloker ikke",
+    "close": "Luk",
+    "failed": "Kunne ikke blokere. Prøv igen."
+  },
+  "about": {
+    "title": "Om denne chat",
+    "viewProfile": "Se profilen for {{name}}",
+    "followEachOther": "I følger hinanden",
+    "iFollow": "du følger personen",
+    "theyFollow": "personen følger dig",
+    "noFollow": "I følger ikke hinanden",
+    "whoTitle": "Hvem kan skrive til dig",
+    "audience": {
+      "everyone": "Alle",
+      "people_i_follow": "Dem, du følger",
+      "nobody": "Ingen"
+    },
+    "adultsTitle": "Beskeder fra voksne",
+    "on": "Til",
+    "off": "Fra",
+    "adultsHint": "Voksne kan aldrig skrive til nogen under 16. Er du 16 eller 17, er beskeder fra voksne slået fra, medmindre du slår dem til. Kun du kan slå dem til, i Indstillinger.",
+    "privacy": "Beskederne er ikke end-to-end-krypterede. Vores team læser dem kun, når de bliver rapporteret, eller når loven kræver det.",
+    "profile": "Profil",
+    "you": "Dig"
+  },
+  "newChat": {
+    "eyebrow": "Beskeder",
+    "title": "Begynd en ny chat",
+    "close": "Luk",
+    "intro": "Dem, du følger, som kan få beskeder. Åbn en for at chatte.",
+    "listLabel": "Dem, du følger",
+    "empty": "Ingen at skrive til endnu. Skribenter, du følger og kan skrive til, vises her.",
+    "loadFailed": "Kunne ikke hente dem, du følger. Prøv igen."
+  },
+  "failures": {
+    "not_taking": "Personen tager ikke imod beskeder lige nu.",
+    "refused": "Skriv mellem 1 og 2.000 tegn.",
+    "not_found": "Der er ingen med det brugernavn.",
+    "too_many": "Du har nået grænsen for denne time. Prøv igen om {{minutes}} minutter.",
+    "unreachable": "Det lykkedes ikke. Prøv igen."
+  },
+  "settings": {
+    "pageLink": "Indstillinger for beskeder",
+    "change": "Ret",
+    "changeWho": "Ret, hvem der kan skrive til dig",
+    "changeAdults": "Ret beskeder fra voksne",
+    "heading": "Hvem kan skrive til dig",
+    "intro": "Vælg, hvem der kan begynde en ny chat. Chats, du allerede har, fortsætter.",
+    "whoLegend": "Hvem kan begynde en chat med dig",
+    "adultHint": "Voksne begynder med »Alle«. »Ingen« stopper nye chats.",
+    "under18Hint": "Er du under 18, begynder du med »Dem, du følger«. »Ingen« stopper nye chats.",
+    "adultsLabel": "Lad voksne skrive til mig",
+    "deleteNote": "Slet en chat under Om denne chat. Når begge har slettet den, er den væk for altid.",
+    "loadFailed": "Kunne ikke hente indstillingerne for beskeder. Prøv igen.",
+    "saveFailed": "Kunne ikke gemme det. Prøv igen.",
+    "on": "Til",
+    "off": "Fra"
+  },
+  "deleteChat": {
+    "button": "Slet chatten",
+    "title": "Vil du slette chatten med {{name}}?",
+    "body": "Den forsvinder fra indbakken nu. {{name}} har stadig en kopi, indtil den også bliver slettet dér.",
+    "confirm": "Slet chatten",
+    "deleting": "Sletter …",
+    "cancel": "Behold chatten",
+    "close": "Luk",
+    "failed": "Kunne ikke slette chatten. Prøv igen."
+  },
+  "emails": {
+    "heading": "E-mails om beskeder",
+    "intro": "Få en e-mail, når der kommer en besked eller en anmodning. Den viser afsenderen, aldrig teksten, og venter 5 minutter, så den ikke kommer midt i en chat.",
+    "emailsLabel": "Send mig en e-mail, når der kommer en besked",
+    "quietLabel": "Stille timer: Hold disse e-mails tilbage til om morgenen",
+    "quietHint": "E-mails venter, til de stille timer er slut.",
+    "under18Hint": "Under 18 er de stille timer altid slået til. Du kan flytte dem, så længe de dækker kl. 22.00 til 07.00.",
+    "quietFrom": "Fra",
+    "quietUntil": "Til",
+    "save": "Gem valgene for e-mail",
+    "saved": "Gemt.",
+    "saveFailed": "Kunne ikke gemme. Start og slut må ikke være det samme klokkeslæt.",
+    "under18Refused": "Kunne ikke gemme. De stille timer skal begynde senest kl. 22.00 og slutte tidligst kl. 07.00.",
+    "localClock": "Tiderne følger uret på din enhed.",
+    "romanianClock": "Rumænsk tid."
+  }
+}

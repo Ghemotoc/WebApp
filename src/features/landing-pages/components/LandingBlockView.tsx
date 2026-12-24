@@ -13,7 +13,8 @@
  * (FirstChapterBlock). The Plans page's cards and table (PLANS-1, board A10b) are PlanCardsBlock
  * and PlanTableBlock. LANDING-FIX-1b adds each page's signature section (SignatureBlockView):
  * three ways, story shelves, a noticeboard, a term timeline and a facts table. ABOUT-3 adds the
- * About us page's nine sections (about/AboutBlockView.tsx, a lazy chunk).
+ * About us page's nine sections (about/AboutBlockView.tsx, a lazy chunk), S1-E11-92 the product
+ * pages' cards, try boxes and last band (tools/ToolBlockView.tsx, a lazy chunk).
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
 import { lazy, type ReactNode } from 'react';
@@ -27,7 +28,7 @@ import { safeLandingLink } from '@/schemas/landingPages';
 import type { LandingExtras } from '../api/landingPages';
 import { wordsOf } from '../lib/blocks';
 import { isBuilderKind } from '../lib/builderKinds';
-import { isAboutKind, isSignatureKind } from '../lib/heroLook';
+import { isAboutKind, isSignatureKind, isToolKind } from '../lib/heroLook';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { BuilderBlockView } from './BuilderBlocks';
@@ -46,6 +47,9 @@ import { TryEditorBlock } from './TryEditorBlock';
  * weighs on the other pages.
  */
 const AboutBlockView = lazy(() => import('./about/AboutBlockView'));
+
+/** The product pages' own blocks (S1-E11-92), loaded only on a page that has one. */
+const ToolBlockView = lazy(() => import('./tools/ToolBlockView'));
 
 /** What a block needs: the block and the language the visitor reads. */
 interface BlockProps {
@@ -198,7 +202,8 @@ function ExtrasOrTextBlock(props: LandingBlockViewProps) {
 
 /**
  * Draws a block that belongs to one of the block families kept in their own files: the page
- * builder's blocks, each landing page's signature section and the About us page's sections.
+ * builder's blocks, each landing page's signature section, the About us page's sections and the
+ * product pages' blocks.
  *
  * @returns the block, or null when its kind belongs to none of them
  */
@@ -213,6 +218,10 @@ function familyBlockView(props: LandingBlockViewProps): ReactNode {
   // The About us page's own sections (ABOUT-3) live in about/. While they load, the whole page
   // waits in LandingPageView's one waiting place, so no block shows first and then jumps (SPEED-2).
   if (isAboutKind(block.kind)) return <AboutBlockView block={block} language={language} />;
+  // The product pages' cards, try boxes and last band (S1-E11-92) live in tools/.
+  if (isToolKind(block.kind)) {
+    return <ToolBlockView block={block} language={language} joinButton={props.joinButton} />;
+  }
   return null;
 }
 

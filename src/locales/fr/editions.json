@@ -1,0 +1,44 @@
+{
+  "readIn": "Lire en : {{language}}",
+  "readInList": "Lire en",
+  "staysOnChapter": "Toujours au chapitre {{number}}. Le choix est retenu pour cette histoire.",
+  "staysOnChapterNamed": "Tu lis toujours {{kindInSentence}}. Le choix est retenu pour cette histoire.",
+  "chapterStays": "Même chapitre. Le choix est retenu pour cette histoire.",
+  "original": "Original",
+  "translatedBy": "Traduction : {{name}}",
+  "shownForPage": "En {{language}}, comme cette page. Existe aussi en {{others}}. Le choix est retenu pour cette histoire.",
+  "shown": "En {{language}}. Existe aussi en {{others}}. Le choix est retenu pour cette histoire.",
+  "theOriginal": "{{language}}, l’original",
+  "alsoInOriginal": "{{language}} (original)",
+  "chaptersIn": "{{count}} sur {{total}} en {{language}}",
+  "onlyForNow": "Seulement en {{language}} pour l’instant",
+  "about": {
+    "heading": "À propos de cette édition",
+    "originalLanguage": "Langue d’origine",
+    "thisEdition": "Cette édition",
+    "translator": "Traduction",
+    "rights": "Droits",
+    "rightsValues": {
+      "public_domain": "Domaine public",
+      "signed_licence": "Traduction sous licence",
+      "made_for_platform": "Traduit pour {{productName}}"
+    },
+    "alsoIn": "Existe aussi en"
+  },
+  "countedOnceTitle": "Une histoire, comptée une fois",
+  "countedOnceBody": "Les J’aime, les ajouts et les lectures de toutes les langues s’additionnent sur une seule histoire, affichée une fois dans les étagères et la recherche.",
+  "missing": {
+    "documentTitle": "{{title}} · {{story}}",
+    "chapter": "Chapitre {{number}}",
+    "title": "Ce chapitre n’existe pas encore en {{language}}",
+    "translatedFirst": "{{translator}} a traduit le chapitre 1.",
+    "translatedThrough": "{{translator}} a traduit les chapitres 1 à {{through}}.",
+    "body": "Lis le chapitre {{number}} dans la version originale ({{original}}), puis reprends en {{language}}.",
+    "bodyNamed": "Lis {{kindInSentence}} dans la version originale ({{original}}), puis reprends en {{language}}.",
+    "readOriginal": "Lire le chapitre {{number}} en {{original}}",
+    "readOriginalNamed": "Lire {{kindInSentence}} en {{original}}",
+    "back": "Retour au chapitre {{number}}",
+    "follow": "Suis l’histoire pour savoir quand le chapitre {{number}} paraîtra en {{language}}.",
+    "followNamed": "Suis l’histoire pour savoir quand {{kindInSentence}} paraîtra en {{language}}."
+  }
+}

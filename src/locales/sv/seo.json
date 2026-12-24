@@ -1,0 +1,28 @@
+{
+  "titleExtras": {
+    "help_home": "Konto, skrivande, läsning och trygghet",
+    "help_page": "Hjälp för skribenter och läsare",
+    "guides_home": "Handling, karaktärer och röst",
+    "guide_area": "Skrivguider",
+    "guide": "Skrivguider",
+    "guide_author": "Författare till skrivguider",
+    "discover": "Gratis berättelser, dikter och klassiker online",
+    "forums": "Skrivargemenskap och forum online",
+    "category": "Läs gratis online",
+    "tag": "Berättelser och dikter att läsa gratis online",
+    "legal": "Regler, rättigheter och integritet",
+    "contact": "Frågor om konton och uppgifter",
+    "profile": "Berättelser, dikter och läslistor",
+    "classics": "Gratis klassiska böcker, kompletta",
+    "genre": "Läs gratis online",
+    "mood": "Läs gratis online",
+    "saved": "Läs gratis online",
+    "spaces": "Bokcirklar och skrivgrupper"
+  },
+  "titleExtrasShort": {
+    "category": "Gratis online",
+    "genre": "Gratis online",
+    "mood": "Gratis online",
+    "saved": "Gratis online"
+  }
+}

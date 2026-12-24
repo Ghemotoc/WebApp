@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Download dataene · {{productName}}",
+  "title1": "Kontoen er lukket.",
+  "title2": "Dataene kan stadig downloades.",
+  "lead": "Én fil med dataene i kontoen: fortællinger, kapitler, kommentarer, indlæg, beskeder og indstillinger.",
+  "loading": "Indlæser …",
+  "loadFailed": "Kunne ikke indlæse siden. Prøv igen om lidt.",
+  "readyHeading": "Download en kopi",
+  "readyBody": "Fortællingerne kommer som Word- og PDF-filer, resten som en datafil. Filen bliver lavet på denne enhed, og det kan tage et par minutter.",
+  "until": "Linket virker indtil {{time}}. Efter det første tryk på knappen virker det i {{minutes}} minutter mere.",
+  "openUntil": "Linket virker indtil {{time}}.",
+  "download": "Download kopien",
+  "again": "Download igen",
+  "making": "Filen bliver lavet. Lad siden være åben.",
+  "done": "Filen ligger i mappen med downloads.",
+  "failed": "Kunne ikke lave filen. Tryk på knappen for at prøve igen.",
+  "leftOutHeading": "Ikke med i kopien",
+  "leftOutBody": "Det her er ulovligt at dele, så det er ikke med i kopien:",
+  "usedHeading": "Linket er brugt",
+  "usedBody": "Linket kan åbnes én gang, og tiden er gået.",
+  "expiredHeading": "Linket er udløbet",
+  "expiredBody": "Linket blev ikke åbnet i tide.",
+  "goneHeading": "Linket virker ikke",
+  "goneBody": "Et nyere link har erstattet det, kontoen er åben igen, eller adressen er ikke fuldstændig. Kopiér hele adressen fra e-mailen.",
+  "newLink": "Vil du have et nyt link, så skriv til {{email}} fra kontoens e-mailadresse.",
+  "item": {
+    "line": "{{item}}: {{reason}} (sag {{reference}})",
+    "story": "Fortællingen »{{story}}«",
+    "chapter": "Kapitel {{position}} i »{{story}}«",
+    "comment": "En kommentar til kapitel {{position}} i »{{story}}«",
+    "picture": "Et billede",
+    "other": "Et element"
+  },
+  "reason": {
+    "terrorism": "terrorindhold",
+    "child_sexual_content": "et seksuelt billede af et barn eller tekst, der viser et barn på en seksuel måde",
+    "authority_order": "en myndighed har påbudt, at det skal fjernes"
+  }
+}

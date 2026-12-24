@@ -6,10 +6,12 @@
  * What it calls next: admin_user_lookup(), admin_user_account(), admin_account_open_cases(),
  * admin_reset_pen_name() and admin_sign_out_everywhere() (…_s1_e11_02_user_management.sql),
  * admin_apply_sanction() (S1-E10-06), admin_approve_username() (S1-E2-04),
- * admin_withdraw_parental_consent() (S1-E2-03) and admin_withdraw_spotlight_consent() (S1-E2-03b). Every function
+ * admin_withdraw_parental_consent() (S1-E2-03), admin_withdraw_spotlight_consent() (S1-E2-03b) and
+ * admin_close_account_for_age() (S1-E2-32). Every function
  * checks the caller's role and staff session itself and writes the audit log; this file only
  * passes the answers on. Staff may use user IDs (architecture 1.6); members never see them.
  */
+import type { AgeClosingReason } from '@/features/moderation/api/sanctions';
 import type { Enums } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
@@ -30,6 +32,11 @@ export const userManagementFailures = [
   'no_consent',
   // S1-E2-03b: there is no yes to suggestions to withdraw.
   'no_spotlight',
+  // S1-E2-32: closing an account because of age can be too early, or wait for a document.
+  'not_yet',
+  'proof_waiting',
+  'proof_not_due',
+  'unknown_reason',
   'refused',
   'unreachable',
 ] as const;
@@ -207,7 +214,14 @@ export type AccountAction =
   // S1-E2-03: a parent or guardian asked staff to withdraw their consent.
   | { kind: 'withdraw_parental_consent'; reason: string }
   // S1-E2-03b: a parent asked staff to withdraw only their yes to suggestions.
-  | { kind: 'withdraw_spotlight_consent'; reason: string };
+  | { kind: 'withdraw_spotlight_consent'; reason: string }
+  // S1-E2-32: the date of birth is in doubt, or the person can't have an account.
+  | {
+      kind: 'close_for_age';
+      ageReason: AgeClosingReason;
+      reason: string;
+      messageToPerson: string;
+    };
 
 /** The actions that take only the account and a reason, and the function each one calls. */
 const reasonOnlyFunctions = {
@@ -264,6 +278,16 @@ async function callForAction(client: AppSupabaseClient, userId: string, action: 
       target_user_id: userId,
       reason_given: action.reason,
       wanted_month: action.month ?? undefined,
+    });
+    return answer.error;
+  }
+  if (action.kind === 'close_for_age') {
+    // A ban with its reason; the database refuses it while the person still has time (S1-E2-32).
+    const answer = await client.rpc('admin_close_account_for_age', {
+      target_user_id: userId,
+      chosen_reason: action.ageReason,
+      note_text: action.reason,
+      message_to_person: action.messageToPerson,
     });
     return answer.error;
   }

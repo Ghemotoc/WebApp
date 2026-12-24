@@ -1,0 +1,58 @@
+{
+  "freeWhileTesting": "Gratis durante la prova.",
+  "whatPremiumAdds": "Che cosa aggiunge Premium",
+  "label": "Premium",
+  "limitMet": {
+    "characters": "Con Gratis tieni {{limit}} personaggi per storia. Con Premium non c’è limite.",
+    "world_entries": "Con Gratis tieni {{limit}} voci del mondo per storia. Con Premium non c’è limite.",
+    "ideas": "Con Gratis tieni {{limit}} idee per storia. Con Premium non c’è limite.",
+    "detail_groups": "Con Gratis tieni {{limit}} gruppi di dettagli tuoi per storia. Con Premium non c’è limite.",
+    "acts": "Con Gratis tieni {{limit}} atti per storia. Con Premium non c’è limite."
+  },
+  "nothingLost": "Tutto quello che hai creato finora resta modificabile.",
+  "plan": {
+    "heading": "Piano",
+    "hint": "Per ora non si può comprare niente.",
+    "loadFailed": "Impossibile caricare il piano. Ricarica la pagina per riprovare.",
+    "free": "Gratis",
+    "pro": {
+      "invite_link": "Pro, gratis per 24 mesi",
+      "early_member": "Pro, gratis per 12 mesi"
+    },
+    "why": {
+      "invite_link": "Iscrizione con un invito · fino al {{date}}",
+      "early_member": "Per chi si iscrive entro il 31 gennaio 2027 · fino al {{date}}"
+    },
+    "openToAll": "Tutte le funzioni di Premium sono gratuite per tutti finché non cominciano i pagamenti.",
+    "compareTitle": "Confronta i piani",
+    "compareHint": "Gratis, Pro e Premium, ognuno per chi legge, per chi scrive o per entrambi",
+    "compare": "Confronta i piani",
+    "caption": "Gratis, Pro e Premium a confronto",
+    "what": "Che cosa",
+    "names": {
+      "free": "Gratis",
+      "pro": "Pro",
+      "premium": "Premium"
+    },
+    "rows": {
+      "adverts": {
+        "label": "Pubblicità",
+        "free": "Sì, mai basata su quello che leggi",
+        "pro": "Sì, mai basata su quello che leggi",
+        "premium": "Nessuna"
+      },
+      "shelves": {
+        "label": "Librerie",
+        "free": "3, da dieci libri ciascuna",
+        "pro": "10",
+        "premium": "Nessun limite"
+      },
+      "price": {
+        "label": "Prezzo",
+        "free": "–",
+        "pro": "Lo pubblichiamo prima dell’apertura dei piani",
+        "premium": "Lo pubblichiamo prima dell’apertura dei piani"
+      }
+    }
+  }
+}

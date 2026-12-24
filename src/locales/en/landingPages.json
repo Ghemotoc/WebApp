@@ -40,11 +40,28 @@
     "goal_cards": "Goal cards",
     "journey": "Journey",
     "icon_tiles": "Icon tiles",
-    "help_band": "Help band"
-  },
-  "languages": {
-    "ro": "Română",
-    "en": "English"
+    "help_band": "Help band",
+    "picture_cards": "Picture cards",
+    "closing": "Closing band",
+    "try_play": "Try a play script",
+    "rename_cast": "Rename a character",
+    "more_links": "More links",
+    "atlas_map": "Story Atlas map",
+    "try_recipe": "Try a recipe",
+    "cook_view": "Cook view",
+    "guide_card": "How-to guide card",
+    "try_atlas": "Try the Story Atlas",
+    "plan_share": "A shared plan",
+    "try_reader": "Try the reader",
+    "classics_languages": "Classics in their languages",
+    "trending_row": "Trending row",
+    "completed_row": "Completed row",
+    "try_comments": "Comments on a line",
+    "two_lists": "Two lists",
+    "class_room": "Class space",
+    "class_points": "Class points to try",
+    "try_certificate": "Certificate to try",
+    "try_space": "Space to try"
   },
   "dates": {
     "entriesOpen": "Entries open",
@@ -97,6 +114,14 @@
       "gold": "Gold",
       "sage": "Sage",
       "sky": "Sky"
+    },
+    "language": {
+      "label": "Language beside English",
+      "hint": "Visitors read a language only when every text of the page is in it. Until then they read the page in English.",
+      "missing_one": "{{count}} text is missing in {{language}}.",
+      "missing_few": "{{count}} texts are missing in {{language}}.",
+      "missing_other": "{{count}} texts are missing in {{language}}.",
+      "complete": "Every text is here in {{language}}."
     },
     "blocks": "Blocks",
     "blocksHint": "Every block is edited the same way: press Edit on a block and its fields open beside this list.",
@@ -209,7 +234,60 @@
       "end_title": "Open end: title",
       "end_words": "Open end: words",
       "tiles": "Tiles",
-      "ways": "Ways to help"
+      "ways": "Ways to help",
+      "cards": "Cards",
+      "second_label": "Second link text",
+      "typed_label": "Typing side: title",
+      "readers_label": "Readers’ side: title",
+      "scene": "Scene",
+      "field_label": "Name field: label",
+      "tint": "Background tint",
+      "links": "Links",
+      "areas": "Areas",
+      "people": "Characters",
+      "ties": "Relationships",
+      "closing_picture": "Picture",
+      "serves": "Serves",
+      "ingredients": "Ingredients",
+      "recipe_steps": "Steps",
+      "parts": "What the guide needs",
+      "cast_lines": "Characters: the list",
+      "sheet_role": "Open character: line under the name",
+      "sheet_lines": "Open character: the page",
+      "world_names": "Story world: entries",
+      "entry_text": "Story world: the open entry’s text",
+      "rules_label": "Story world: name of the rules",
+      "world_rules": "Story world: rules",
+      "act_chapters": "Storyline: chapters",
+      "idea_lines": "Ideas: notes",
+      "reached_label": "Words above the chapter buttons",
+      "story_name": "Story’s name",
+      "shared_cast": "Shared characters",
+      "passage_lines": "Passage",
+      "chapter_path": "Address of the chapter",
+      "classic_lines": "Classics",
+      "talk_lines": "Lines and comments",
+      "left_title": "First list, name",
+      "left_intro": "First list, line under the name",
+      "left_lines": "First list, rows",
+      "left_link": "First list, link",
+      "right_title": "Second list, name",
+      "right_intro": "Second list, line under the name",
+      "right_lines": "Second list, rows",
+      "right_link": "Second list, link",
+      "room_meta": "Beside the class name",
+      "task_title": "Assignment",
+      "task_due": "Due date",
+      "task_reminder": "Reminder",
+      "student_lines": "Students",
+      "point_lines": "Chapters",
+      "person_name": "Name on the certificate",
+      "programme_name": "Competition or program",
+      "class_name": "Class",
+      "teacher_name": "Teacher",
+      "owner_name": "Owner",
+      "thread_lines": "Threads",
+      "space_rules": "Rules"
     },
     "problems": {
       "empty": "fill this in",
@@ -248,7 +326,7 @@
       "bad_format": "the lines don’t follow the format in the hint",
       "plans_unequal": "both languages need the same number of cards",
       "rows_unequal": "both languages need the same plans and the same rows, in the same order",
-      "showcase_unknown": "Pick one of the four pictures, or none.",
+      "showcase_unknown": "Pick one of the pictures, or none.",
       "lines_wrong_number": "the number of lines is outside the limits in the hint, or differs between languages",
       "bad_line": "a line doesn’t follow the format in the hint, or names an icon, photo or goal the page doesn’t have"
     },
@@ -281,7 +359,7 @@
     "archived": "This page is archived. Its address no longer works.",
     "picture": {
       "label": "Picture (optional)",
-      "hint": "A picture: JPEG, PNG or WebP, up to 5 MB.",
+      "hint": "A picture: JPEG, PNG or WebP, up to 25 MB.",
       "remove": "Remove picture",
       "altHint": "Say what the picture shows, for people who can’t see it."
     },
@@ -315,7 +393,7 @@
         "legend": "Step {{number}}, {{language}}",
         "add": "Add a step",
         "remove": "Remove step {{number}}",
-        "howMany": "Add between {{fewest}} and {{most}} steps, the same in both languages. Write the title as “Tag · Name”."
+        "howMany": "Add between {{fewest}} and {{most}} steps, the same in both languages. The number comes by itself; “Tag · Name” shows the tag in its place."
       },
       "facts_table": {
         "legend": "Row {{number}}, {{language}}",
@@ -338,7 +416,7 @@
     "fieldHints": {
       "plans": "Start each card with “## Name | State | Opening line” (the opening line is optional), then one line per item. 2 to 4 cards; the last one stands out.",
       "columns": "One line per plan: “Name | State”. 2 to 4 plans.",
-      "rows": "“# Group” starts a group. Every other line is “Feature | Benefit | one value per plan | tip (optional)”. ✓ draws a tick, ✗ a grey cross; anything else shows as words.",
+      "rows": "“# Group” starts a group. Every other line is “Feature | Benefit | one value per plan | tip (optional)”. ✓ draws a check mark, ✗ a gray cross; anything else shows as words.",
       "forums": "One thread a line: “Title | where it is”. 1 to 6 lines, the same number in both languages.",
       "spaces": "One space a line: “Name | what it is”. 1 to 6 lines, the same number in both languages.",
       "facts": "One fact a line: “Bold start | the rest”. Up to 4 lines, the same number in both languages.",
@@ -350,7 +428,35 @@
       "goals": "One goal a line: “goal number | name | words”. Goal: 4, 5, 8, 10 or 16. Up to 5 lines; **bold** works in the words.",
       "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
+      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with check marks), link (a sentence with [[a name]], then how it was typed), search (what was typed, then each result ; where it is), series (up to three book titles), tags (short words side by side), clock (a time, then the words under it), lock (a word beside a padlock), flag (a word beside the report flag), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
+      "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
+      "links": "One link a line: “Name | words | /address”. One to three lines, one of our own pages each, the same number in both languages.",
+      "areas": "One area a line: “Name | number”. 2 to 8 lines, the same number in both languages. The page shows the second one open.",
+      "people": "One character a line: “Name | who they are”; add “| protagonist” for the main one. 2 to 12 lines, the same number in both languages.",
+      "ties": "One relationship a line: “Name | kind | Name”, with names from Characters. Kinds: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed, or custom with your own words at the end: “Name | custom | Name | words”. 1 to 20 lines, the same number in both languages.",
+      "ingredients": "One ingredient a line: “amount | unit | ingredient”. Leave the unit empty for whole things: “2 | | onions”. 1 to 20 lines, the same number in both languages.",
+      "recipe_steps": "One step a line: “words | minutes | start”. Minutes add a timer, and start marks the step the cook view opens with; both can be left out. 2 to 12 lines, the same number in both languages.",
+      "parts": "One part a line: “Name | words”. 1 to 6 lines, the same number in both languages.",
+      "cast_lines": "One character a line: “Name | who they are”. The first one is open. 1 to 8 lines, the same number in both languages.",
+      "sheet_lines": "One part a line: “part | words”. Parts: appearance, voice, personality, wants, needs, fear_or_wound, secrets, backstory. 1 to 8 lines.",
+      "world_names": "One entry a line. The first one is open. 1 to 10 lines, the same number in both languages.",
+      "world_rules": "One rule a line. 1 to 6 lines, the same number in both languages.",
+      "act_chapters": "One chapter a line: “Act | chapter number | title | who tells it | word count | published or draft”. 1 to 12 lines.",
+      "idea_lines": "One note a line: “kind | what it is about | words”; add “| done” to mark it as done. Kinds: question, idea, todo, decision. 1 to 8 lines.",
+      "shared_cast": "One character a line: “Name | who they are | chapter”, the chapter a reader sees them from (1 is the start). The chapters make the buttons. 2 to 8 lines.",
+      "passage_lines": "One line of the passage a line. The bookmark starts on the third. 3 to 8 lines, the same number in both languages.",
+      "classic_lines": "One classic a line: “language code | the language’s own name | first words | book, author”; add “| open” to show it first. 2 to 6 lines, the same number in both languages.",
+      "talk_lines": "“# a line of the story”, then its comments, one a line: “name | words”, or “> name | words” for the writer. Add “| open” to the story line shown first. 2 to 24 lines, the same number in both languages.",
+      "left_lines": "One row a line: “title | the line under it”. 2 to 6 rows, the same number in both languages.",
+      "left_link": "“words | /address”, a page of ours without a language in front.",
+      "right_lines": "One row a line: “title | the line under it”. 2 to 6 rows, the same number in both languages.",
+      "right_link": "“words | /address”, a page of ours without a language in front.",
+      "student_lines": "One student a line: “pen name | what they did”. 2 to 6 lines, the same number in both languages. Made-up pen names only.",
+      "point_lines": "One chapter a line: “title | pen name | points at first, 0 to 3”. 2 to 5 lines, the same number in both languages.",
+      "programme_name": "It follows “won” in the certificate’s sentence, for example “the Ghost Story Contest”.",
+      "thread_lines": "One thread a line: “title | pen name | what stands beside it”. 1 to 5 lines, the same number in both languages. Made-up pen names only.",
+      "space_rules": "One rule a line, 1 to 6 rules, the same number in both languages."
     },
     "showcase": {
       "none": "No picture",
@@ -358,9 +464,24 @@
       "reader": "The reader at night",
       "forum": "A forum thread",
       "class_space": "A class space",
-      "cover_wall": "A wall of story covers"
+      "cover_wall": "A wall of story covers",
+      "tool": "Try box (the page’s first one)"
     },
-    "buttonDirect": "The button opens the link for visitors too, without Sign up first"
+    "buttonDirect": "The button opens the link for visitors too, without Sign up first",
+    "tints": {
+      "lilac": "Lilac",
+      "sky": "Sky",
+      "yellow": "Yellow",
+      "pink": "Pink",
+      "green": "Green"
+    },
+    "offerLine": "Show the early-member offer until its last day",
+    "closingPictures": {
+      "unravel": "Unravelling yarn",
+      "paper": "Sheet of paper",
+      "yarn": "Balls of yarn",
+      "fluff": "Ball of fluff"
+    }
   },
   "picture": {
     "states": {
@@ -424,7 +545,7 @@
     "three_ways": "One paragraph shown three ways: in a notes app, in the editor and published with a reader’s note.",
     "story_shelves": "The Trending and Completed shelves, with real stories.",
     "noticeboard": "Forum threads and spaces pinned side by side, then a few facts.",
-    "timeline": "Two to six steps in a row, each with a short tag, a name and a line.",
+    "timeline": "Two to six numbered steps in a row, each with a name and a line.",
     "facts_table": "Two to eight questions and short answers in a table.",
     "mission_values": "The mission and vision side by side, then three values with a photo behind each.",
     "name_meanings": "Picture tiles; pressing one shows what the name means. A quote can sit beside them.",
@@ -434,7 +555,23 @@
     "goal_cards": "Up to five UN goal cards with the official icons.",
     "journey": "Stops on a thread, today marked, ending in an open end.",
     "icon_tiles": "Two to four tiles, each an icon, a title and a line.",
-    "help_band": "A dark band with ways to help and an email button."
+    "help_band": "A dark band with ways to help and an email button.",
+    "atlas_map": "A sample story in the Story Atlas: its areas and the working relationship map.",
+    "try_recipe": "A recipe whose amounts follow the servings a visitor picks.",
+    "cook_view": "A recipe one step at a time, with its timers.",
+    "guide_card": "A how-to guide’s name with its materials, tools and safety notes.",
+    "try_atlas": "The Story Atlas’s five parts with a sample story, open one at a time.",
+    "plan_share": "Pick how far a reader got and see which characters show.",
+    "try_reader": "A passage with the reader’s own paper, typeface and text size, and a bookmark to move.",
+    "classics_languages": "The first words of a few classics, one language at a time.",
+    "trending_row": "The Trending shelf alone, with real stories.",
+    "completed_row": "The Completed shelf alone, with real stories.",
+    "try_comments": "A few lines of a story. A press on one shows its comments.",
+    "two_lists": "Two lists side by side, each with a link under it.",
+    "class_room": "A class with one assignment and who handed it in.",
+    "class_points": "Chapters a visitor gives points to, 10 a week and 3 at most for each.",
+    "try_certificate": "The live certificate, with a name, a result and a look to change.",
+    "try_space": "A space to name and color, with its threads and rules."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -600,7 +737,6 @@
     "night": "Night"
   },
   "threeWays": {
-    "tools": "B  I  H  “  •",
     "saved": "Saved"
   },
   "noticeboard": {
@@ -613,5 +749,35 @@
     "meaningsLabel": "What the name means",
     "waysLabel": "Ways to help",
     "sources": "Sources"
+  },
+  "atlasAreas": "Parts of the Story Atlas",
+  "planShare": {
+    "chapter": "Chapter {{number}}",
+    "fromStart": "From the start",
+    "fromChapter": "From chapter {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} comment",
+    "count_few": "{{count}} comments",
+    "count_other": "{{count}} comments"
+  },
+  "classPoints": {
+    "left_one": "point left this week",
+    "left_few": "points left this week",
+    "left_other": "points left this week",
+    "fewer": "Fewer points for {{name}}",
+    "more": "More points for {{name}}"
+  },
+  "tryCertificate": {
+    "name": "Name on the certificate",
+    "result": "Result"
+  },
+  "trySpace": {
+    "name": "Name",
+    "banner": "Banner",
+    "atOnce": "At once",
+    "byRequest": "By request",
+    "threads": "Threads",
+    "by": "by {{name}}"
   }
 }

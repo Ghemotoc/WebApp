@@ -1,0 +1,21 @@
+{
+  "storyCount_one": "{{count}} fortælling",
+  "storyCount_few": "{{count}} fortællinger",
+  "storyCount_other": "{{count}} fortællinger",
+  "followerCount_one": "{{count}} følger",
+  "followerCount_few": "{{count}} følgere",
+  "followerCount_other": "{{count}} følgere",
+  "stories": "Fortællinger",
+  "backToEditing": "Ret det",
+  "accountAndData": "E-mail, adgangskode og data",
+  "onWebsite": "På {{siteDomain}}",
+  "opensInBrowser": "Åbner i browseren",
+  "contactDetailsHint": "Før en biografi, en kommentar, et indlæg eller en besked bliver sendt, tjekker appen, om der står et telefonnummer, en e-mailadresse, en adresse eller navnet på en skole, og spørger først. Intet bliver gemt eller sendt videre.",
+  "contactDetailsHintUnder18": "Altid slået til under 18. Leder efter kontaktoplysninger, før et indlæg bliver sendt.",
+  "askParentOnWebsite": "En forælder eller værge skal også sige ja. Spørg dem i Indstillinger på {{siteDomain}}.",
+  "contactDetailsQuestion": "Det ligner kontaktoplysninger. Vil du gemme alligevel?",
+  "saveAnyway": "Gem alligevel",
+  "notEverythingSaved": "Ikke alt blev gemt. Tjek felterne herunder.",
+  "longDate": "{{day}}. {{month}} {{year}}",
+  "codeOnItsWay": "En kode på 6 cifre er sendt til kontoens e-mail. Den gælder i en time."
+}

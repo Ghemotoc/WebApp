@@ -24,7 +24,7 @@
 import englishEmail from '../src/locales/en/email.json';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
-import { fillPlaceholders } from './notification-emails';
+import { fillPlaceholders } from './email-reader';
 import { letterBrand, letterEmail } from './letter-email';
 import { textOf } from './send-email';
 

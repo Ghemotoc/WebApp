@@ -1,0 +1,124 @@
+{
+  "page": {
+    "documentTitle": "Sök · {{productName}}",
+    "heading": "Sök",
+    "tooShort": "Skriv minst 2 bokstäver.",
+    "loadFailed": "Sökningen fungerar inte. Försök igen om en stund.",
+    "writersToTry": "Skribenter att prova",
+    "sideLabel": "Skribenter att prova",
+    "start": "Sök efter titel, tagg eller skribent."
+  },
+  "form": {
+    "label": "Sök bland berättelser, skribenter och Tillsammans",
+    "placeholder": "Titel, skribent eller tagg",
+    "submit": "Sök",
+    "clear": "Rensa",
+    "clearLabel": "Rensa sökningen"
+  },
+  "results": {
+    "stories_one": "{{count}} berättelse",
+    "stories_few": "{{count}} berättelser",
+    "stories_other": "{{count}} berättelser",
+    "chapters_one": "{{count}} kapitel",
+    "chapters_few": "{{count}} kapitel",
+    "chapters_other": "{{count}} kapitel",
+    "writerHandle": "@{{handle}}",
+    "reads_one": "{{value}} läsning",
+    "reads_few": "{{value}} läsningar",
+    "reads_other": "{{value}} läsningar",
+    "state": {
+      "ongoing": "Pågående",
+      "completed": "Avslutad",
+      "completedWhen": "Avslutad {{when}}",
+      "updatedWhen": "Uppdaterad {{when}}"
+    }
+  },
+  "seeAll": {
+    "writersEyebrow": "Sök",
+    "writersTitle": "Skribenter för ”{{term}}”",
+    "tagsEyebrow": "Sök",
+    "tagsTitle": "Taggar för ”{{term}}”",
+    "backToSearch": "Tillbaka till sökningen",
+    "loadMore": "Ladda fler",
+    "loadingMore": "Laddar …",
+    "none": "Inget hittades.",
+    "count": "Resultat: {{count}}"
+  },
+  "recent": {
+    "heading": "Senaste sökningar",
+    "clear": "Rensa",
+    "remove": "Ta bort ”{{term}}” från senaste sökningar",
+    "note": "Sparas i den här webbläsaren. Bara du ser dem."
+  },
+  "tabs": {
+    "label": "Resultat",
+    "stories": "Berättelser",
+    "writers": "Skribenter",
+    "together": "Tillsammans",
+    "spaces": "Rum",
+    "noneWriters": "Inga skribenter matchar ”{{term}}”.",
+    "noneTogether": "Inga trådar eller inlägg matchar ”{{term}}”.",
+    "noneSpaces": "Inga rum matchar ”{{term}}”."
+  },
+  "filters": {
+    "title": "Filtrera och sortera",
+    "titleWithCount": "Filtrera och sortera · {{count}}",
+    "sortBy": "Sortera efter",
+    "sort": {
+      "relevance": "Bästa träff",
+      "popular": "Mest läst",
+      "updated": "Nyaste kapitlet"
+    },
+    "status": "Status",
+    "language": "Språk",
+    "both": "Båda",
+    "anyLanguage": "Alla språk",
+    "mood": "Stämning",
+    "anyMood": "Alla stämningar",
+    "rating": "Åldersgräns",
+    "anyRating": "Alla åldersgränser",
+    "ratingHint": "Berättelser med en högre gräns än din ålder visas aldrig.",
+    "ratingHiddenFact": "Dolt på grund av ålder",
+    "ratingHiddenTipLabel": "Om dolda åldersgränser",
+    "length": "Längd",
+    "anyLength": "Alla längder",
+    "lengths": {
+      "short": "Under 10 kapitel",
+      "long": "10 kapitel eller fler"
+    },
+    "clear": "Rensa filter",
+    "done": "Klart"
+  },
+  "stories": {
+    "heading_one": "{{count}} berättelse för ”{{term}}”",
+    "heading_few": "{{count}} berättelser för ”{{term}}”",
+    "heading_other": "{{count}} berättelser för ”{{term}}”",
+    "showMore": "Visa fler resultat",
+    "none": "Inga berättelser matchar ”{{term}}”",
+    "noneWithFilters": "Inga berättelser matchar ”{{term}}” med de här filtren",
+    "tipSpelling": "Kontrollera stavningen.",
+    "tipFewer": "Använd färre eller kortare ord.",
+    "tipTag": "Prova en tagg, till exempel ”fantasy”.",
+    "headingFiltered_one": "{{count}} berättelse",
+    "headingFiltered_few": "{{count}} berättelser",
+    "headingFiltered_other": "{{count}} berättelser",
+    "noneFiltered": "Inga berättelser matchar filtren"
+  },
+  "scope": {
+    "label": "Sök i"
+  },
+  "trending": {
+    "heading": "Populära taggar",
+    "tag": "#{{tag}}"
+  },
+  "correction": {
+    "didYouMean": "Menade du <go>{{suggestion}}</go>?",
+    "showing": "Visar resultat för <strong>{{suggestion}}</strong>.",
+    "searchInstead": "Sök efter <go>{{typed}}</go> i stället"
+  },
+  "understood": {
+    "label": "Filter som hämtats från sökningen",
+    "title": "Filter:",
+    "remove": "Ta bort filtret {{filter}}"
+  }
+}

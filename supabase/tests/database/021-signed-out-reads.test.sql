@@ -27,8 +27,9 @@ begin
     order by 1
   loop
     table_name := public_table.name;
-    -- Without a select grant, the API refuses the whole table: nothing is visible.
-    if not has_table_privilege('anon', format('public.%I', public_table.name), 'SELECT') then
+    -- Without a select grant, on the table or on named columns (S1-E10-32), the API refuses the whole
+    -- table: nothing is visible.
+    if not has_any_column_privilege('anon', format('public.%I', public_table.name), 'SELECT') then
       visible_rows := 0;
       return next;
       continue;
@@ -53,6 +54,8 @@ select results_eq(
        ('abuse_image_evidence', 0::bigint),
        -- The uploader's notice, waiting for the police report: safeguarding staff only (S1-E10-18).
        ('abuse_image_notices', 0::bigint),
+       -- Reversed decisions about such images: safeguarding staff only (S1-E10-29).
+       ('abuse_image_reversals', 0::bigint),
        -- Delete my account: each person's own requests (S1-E13-03).
        ('account_deletions', 0::bigint),
        -- The last day each account was used: each person's own row (INACTIVE-1).
@@ -79,6 +82,8 @@ select results_eq(
        -- A student's own "due tomorrow" reminders (MUST-1d).
        ('assignment_reminders', 0::bigint),
        ('audit_log', 0::bigint),
+       -- The link to a banned person's data copy, staff only (S1-E13-10).
+       ('banned_account_copy_links', 0::bigint),
        ('banned_email_hashes', 0::bigint),
        ('blocks', 0::bigint),
        -- The brand slots: owner and admin only; visitors read brand_assets_published() (BRAND-1a).
@@ -249,6 +254,9 @@ select results_eq(
        ('paragraph_shares', 0::bigint),
        ('parental_consents', 0::bigint),
        ('picture_checks', 0::bigint),
+       -- Totals behind a key: visitors get them only through platform_totals() (S1-E1-17).
+       ('platform_total_answers', 0::bigint),
+       ('platform_total_calls', 0::bigint),
        -- Staff changes to a member's details: staff with the Users area only (ADMIN-EDIT).
        ('profile_staff_changes', 0::bigint),
        ('profiles', 0::bigint),
@@ -347,6 +355,8 @@ select results_eq(
        ('story_scores', 0::bigint),
        -- Stored search rows: staff only, visitors search through browse_stories() (QA-2a).
        ('story_search_documents', 0::bigint),
+       -- Stories whose search words wait to be written: staff only (S1-E18-16).
+       ('story_search_waiting', 0::bigint),
        -- Each story's search words: staff only (SEARCH-2a).
        ('story_search_words', 0::bigint),
        -- A writer's series and their books: the writer and moderators only; visitors read

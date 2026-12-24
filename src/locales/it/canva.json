@@ -1,0 +1,51 @@
+{
+  "documentTitle": "Creala in Canva · {{productName}}",
+  "backToWriting": "Torna a Scrivi",
+  "backToSettings": "Torna alle impostazioni della storia",
+  "opening": "Apertura di Canva…",
+  "signedOut": "Accedi, poi premi di nuovo “Creala in Canva” nelle impostazioni della storia.",
+  "working": "Collegamento con Canva…",
+  "cancelled": "L’accesso a Canva è stato rifiutato, quindi non è stato condiviso niente e la copertina non è cambiata. Riprova quando vuoi dalle impostazioni della storia.",
+  "saved": "La copertina è salvata",
+  "savedChecking": "Tu la vedi già. I lettori la vedono dopo il controllo dell’immagine: di solito pochi minuti, fino a due giorni se la guarda un moderatore. Puoi chiudere questa scheda quando vuoi.",
+  "savedVisible": "I lettori la vedono già. Puoi chiudere questa scheda quando vuoi.",
+  "design": "Creala in Canva",
+  "newTab": "(si apre in una nuova scheda)",
+  "note": "Canva apre una copertina vuota della misura giusta; premi lì il pulsante per tornare (in Canva: Return) e la riporti qui. Serve un account Canva, con le regole di Canva. Non condividiamo niente finché non ti colleghi.",
+  "failed": {
+    "switched_off": "Le copertine di Canva per ora sono disattivate.",
+    "account": "Questo account adesso non può cambiare le copertine.",
+    "not_connected": "Canva non è collegato. Premi “Creala in Canva” nelle impostazioni della storia per ricollegarlo.",
+    "declined": "Canva ha rifiutato il collegamento. Riprova dalle impostazioni della storia.",
+    "expired": "Il link è scaduto o non viene da Canva. Ricomincia dalle impostazioni della storia.",
+    "export_failed": "Canva non è riuscito a esportare il disegno. Aprilo in Canva e premi di nuovo il pulsante per tornare.",
+    "unavailable": "Canva non è ancora configurato. Riprova più tardi.",
+    "unreachable": "Impossibile raggiungere Canva. Riprova.",
+    "signed_out": "Prima accedi, poi riprova.",
+    "invalid": "Questa pagina serve solo per andare su Canva e tornare. Comincia dalle impostazioni della storia.",
+    "storyNotFound": "Questa storia non è in questo account."
+  },
+  "settings": {
+    "heading": "Canva",
+    "notConnected": "Non collegato. Canva si collega la prima volta che premi “Creala in Canva” nelle impostazioni della copertina.",
+    "connected": "Collegato dal {{date}}. Serve solo per aprire copertine vuote e riportare qui i disegni.",
+    "disconnect": "Scollega Canva",
+    "disconnectFailed": "Impossibile scollegare Canva. Riprova.",
+    "loadFailed": "Impossibile controllare il collegamento con Canva. Riprova."
+  },
+  "arrived": "La nuova copertina di Canva è qui ed è salvata.",
+  "openingLine": "In Canva si apre una copertina vuota di 1600 × 2560. La prima volta Canva chiede di condividerla con {{productName}}.",
+  "stoppedHeading": "Qualcosa è andato storto",
+  "crumbCover": "Copertina",
+  "workingLine": "Pochi secondi. Tieni aperta questa scheda.",
+  "cancelledHeading": "Non è stato condiviso niente",
+  "waitingCheck": "In attesa di un controllo",
+  "stops": {
+    "heading": "Se qualcosa si blocca",
+    "noAnswer": "Canva non ha risposto",
+    "noAnswerLine": "Riprova tra un minuto. La storia è al sicuro.",
+    "tryAgain": "Riprova",
+    "popUps": "Le finestre pop-up sono bloccate",
+    "popUpsLine": "Consenti i pop-up per {{site}}, poi premi di nuovo “Creala in Canva”."
+  }
+}

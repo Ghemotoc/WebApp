@@ -30,6 +30,14 @@ describe('the classics count in copy', () => {
     );
   });
 
+  it('writes the number and the words the way Swedish and German do (S1-E18-05)', () => {
+    expect(classicsCountWords(4475, 'sv').replace(/\s/g, ' ')).toBe('4 475');
+    expect(classicsCountWords(4475, 'de')).toBe('4.475');
+    expect(fillClassicsCount('{{classicsCount}} klassiker.', null, 'sv')).toBe(
+      'Tusentals klassiker.',
+    );
+  });
+
   it('leaves text without the token alone', () => {
     expect(fillClassicsCount('No token here', 4475, 'en')).toBe('No token here');
   });

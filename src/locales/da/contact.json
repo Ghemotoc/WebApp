@@ -1,0 +1,51 @@
+{
+  "pageName": "Kontakt os",
+  "titleLine1": "Skriv",
+  "titleLine2": "til os.",
+  "lead": "Har du spørgsmål om en konto eller data? Et menneske læser hver besked og svarer på e-mail.",
+  "notes": {
+    "reportTitle": "Vil du rapportere noget?",
+    "reportText": "Brug Rapportér ved siden af det. Så går det direkte til moderatorerne.",
+    "timeTitle": "Inden for en måned",
+    "timeText": "Som regel meget hurtigere."
+  },
+  "form": {
+    "heading": "Send en besked",
+    "topic": "Hvad drejer det sig om?",
+    "topics": {
+      "question": "Et spørgsmål",
+      "account": "Et problem med en konto",
+      "data_request": "Personoplysninger (se, rette, downloade eller slette)",
+      "other": "Noget andet"
+    },
+    "message": "Besked",
+    "messageHint": "Højst {{max}} tegn.",
+    "messageMissing": "Skriv først beskeden.",
+    "messageTooLong": "For lang. Skriv højst 4.000 tegn.",
+    "email": "E-mail",
+    "emailHint": "Svaret og en reference bliver sendt til denne adresse.",
+    "emailInvalid": "Tjek e-mailadressen.",
+    "signedInAs": "Svaret bliver sendt til {{email}}. Brugernavn og bruger-id følger med beskeden. Fødselsdato og alderskontrol gør aldrig.",
+    "website": "Lad dette felt være tomt",
+    "send": "Send besked",
+    "sending": "Sender …"
+  },
+  "sent": {
+    "heading": "Beskeden er sendt",
+    "body": "En kvittering med referencen {{reference}} er på vej. Gem den, hvis du vil følge op.",
+    "bodyWithoutReceipt": "Beskeden er nået frem, men der blev ikke sendt nogen kvittering. Gem referencen {{reference}}, hvis du vil følge op.",
+    "again": "Send en besked til"
+  },
+  "failures": {
+    "invalid": "Beskeden blev afvist. Tjek felterne, og prøv igen.",
+    "limited": "For mange beskeder på kort tid. Prøv igen om en time, eller skriv til {{supportEmail}}.",
+    "unsent": "Kunne ikke sende. Prøv igen om et par minutter, eller skriv til {{supportEmail}}.",
+    "unreachable": "Kunne ikke få forbindelse til vores server. Prøv igen."
+  },
+  "otherWays": {
+    "heading": "Andre måder",
+    "report": "Rapportér noget, uden konto",
+    "help": "Hjælp: svar på almindelige spørgsmål",
+    "bug": "Rapportér en fejl: fortæl os, hvad der ikke virker"
+  }
+}

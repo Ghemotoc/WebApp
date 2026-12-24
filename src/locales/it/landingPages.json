@@ -1,0 +1,123 @@
+{
+  "documentTitle": "Pagina",
+  "loading": "Caricamento della pagina…",
+  "loadFailed": "Impossibile caricare questa pagina. Riprova.",
+  "dates": {
+    "entriesOpen": "Apertura delle iscrizioni",
+    "entriesClose": "Chiusura delle iscrizioni",
+    "results": "Risultati"
+  },
+  "ageGroupsLabel": "Chi può partecipare",
+  "ageGroups": {
+    "13_to_15": "dai 13 ai 15 anni",
+    "16_to_17": "16 e 17 anni",
+    "18_and_over": "dai 18 anni in su"
+  },
+  "ended": {
+    "contest": "Questo concorso è finito.",
+    "campaign": "Questa campagna è finita.",
+    "information": "Questa pagina non è più aggiornata.",
+    "on": "Terminato il {{date}}."
+  },
+  "featured": {
+    "previewNote": "Le storie compaiono qui quando la pagina è pubblicata: solo quelle adatte ai lettori più giovani a cui la pagina si rivolge.",
+    "none": "Ancora nessuna storia da mostrare."
+  },
+  "remindMe": {
+    "offer": "Le iscrizioni aprono il {{date}}. Ricevi una sola notifica quel giorno, nient’altro.",
+    "isSet": "Te lo ricordiamo il {{date}}, con una sola notifica.",
+    "ask": "Ricordamelo",
+    "cancel": "Non ricordarmelo",
+    "open": "Le iscrizioni sono aperte.",
+    "signIn": "Le iscrizioni aprono il {{date}}. Accedi per ricevere un promemoria quel giorno.",
+    "signInLink": "Accedi",
+    "failed": "Impossibile salvare. Riprova.",
+    "previewNote": "Qui chi ha fatto l’accesso può chiedere una sola notifica per il giorno in cui aprono le iscrizioni."
+  },
+  "results": {
+    "heading": "Risultati",
+    "winners": "Vincitori",
+    "finalists": "Finalisti",
+    "with": " con "
+  },
+  "hero": {
+    "howItWorks": "Come funziona",
+    "liveCount": "Conteggio in tempo reale",
+    "wordsSoFar": "parole scritte finora questo mese",
+    "writersLine_one": "{{writers}} persona scrive · aggiornato ogni minuto",
+    "writersLine_few": "{{writers}} persone scrivono · aggiornato ogni minuto",
+    "writersLine_many": "{{writers}} di persone scrivono · aggiornato ogni minuto",
+    "writersLine_other": "{{writers}} persone scrivono · aggiornato ogni minuto"
+  },
+  "questions": {
+    "contact": "Per tutto il resto scrivi a {{email}}."
+  },
+  "plans": {
+    "featureColumn": "Funzione",
+    "included": "Incluso",
+    "notIncluded": "Non incluso",
+    "tipLabel": "Informazioni: {{feature}}"
+  },
+  "showcase": {
+    "bold": "G",
+    "italic": "C",
+    "quote": "“ ”",
+    "textSize": "Aa",
+    "smaller": "A−",
+    "larger": "A+",
+    "publish": "Pubblica"
+  },
+  "firstChapter": {
+    "another": "Un altro",
+    "loading": "Ricerca di un primo capitolo…",
+    "none": "Nessun primo capitolo da mostrare per ora. Riprova più tardi.",
+    "readLabel": "{{label}}: {{title}}",
+    "night": "Notte"
+  },
+  "threeWays": {
+    "saved": "Salvato"
+  },
+  "noticeboard": {
+    "thread": "Discussione",
+    "space": "Spazio"
+  },
+  "about": {
+    "pause": "Pausa",
+    "play": "Riproduci",
+    "meaningsLabel": "Che cosa vuol dire il nome",
+    "waysLabel": "Come dare una mano",
+    "sources": "Fonti"
+  },
+  "atlasAreas": "Le parti dello Story Atlas",
+  "planShare": {
+    "chapter": "Capitolo {{number}}",
+    "fromStart": "Dall’inizio",
+    "fromChapter": "Dal capitolo {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} commento",
+    "count_many": "{{count}} di commenti",
+    "count_other": "{{count}} commenti",
+    "count_few": "{{count}} commenti"
+  },
+  "classPoints": {
+    "left_one": "punto da dare questa settimana",
+    "left_many": "punti da dare questa settimana",
+    "left_other": "punti da dare questa settimana",
+    "fewer": "Meno punti per {{name}}",
+    "more": "Più punti per {{name}}",
+    "left_few": "punti da dare questa settimana"
+  },
+  "tryCertificate": {
+    "name": "Nome sull’attestato",
+    "result": "Risultato"
+  },
+  "trySpace": {
+    "name": "Nome",
+    "banner": "Immagine in alto",
+    "atOnce": "Subito",
+    "byRequest": "Su richiesta",
+    "threads": "Discussioni",
+    "by": "di {{name}}"
+  }
+}

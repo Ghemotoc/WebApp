@@ -8,6 +8,7 @@ import { helpHomeHead } from './help-home-head';
 import { fetchWebsiteHead, handleWebsitePage, type WebsiteHeadHost } from './website-head';
 import englishCommon from '../src/locales/en/common.json';
 import romanianCommon from '../src/locales/ro/common.json';
+import swedishCommon from '../src/locales/sv/common.json';
 
 /** A small index.html like the one the build makes, with the product name as its title. */
 const indexHtml =
@@ -44,9 +45,15 @@ describe('helpHomeHead', () => {
     expect(helpHomeHead({ country: 'ro', language: 'en' }).title).toBe(
       englishCommon.website.help.heading,
     );
+    const finnish = helpHomeHead({ country: 'fi', language: 'fi' });
+    expect(finnish.title).toBe(englishCommon.website.help.heading);
+    expect(finnish.language).toBe('en');
+  });
+
+  it('uses the Swedish words for Swedish (S1-E18-05)', () => {
     const swedish = helpHomeHead({ country: 'se', language: 'sv' });
-    expect(swedish.title).toBe(englishCommon.website.help.heading);
-    expect(swedish.language).toBe('en');
+    expect(swedish.title).toBe(swedishCommon.website.help.heading);
+    expect(swedish.language).toBe('sv');
   });
 });
 

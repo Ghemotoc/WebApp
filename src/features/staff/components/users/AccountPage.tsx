@@ -25,7 +25,10 @@ import { Link, useParams } from 'react-router';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { CustomisationChangeForm } from '@/features/forums/components/CustomisationChangeForm';
+import { useStaffAccountCopy } from '@/features/account-copy/hooks/useStaffAccountCopy';
 import { AccountSanctions } from '@/features/moderation/components/AccountSanctions';
+import { BanAppealPanel } from '@/features/moderation/components/BanAppealPanel';
+import { useBanAppeal } from '@/features/moderation/hooks/useBanAppeal';
 import { registerModerationTranslations } from '@/features/moderation/registerModerationTranslations';
 
 import { useAccount } from '../../hooks/useAccount';
@@ -37,6 +40,7 @@ import { AccountNotes } from './AccountNotes';
 import { AccountOpenCases } from './AccountOpenCases';
 import { AccountStaffHistory } from './AccountStaffHistory';
 import { AccountSummaryRows } from './AccountSummaryRows';
+import { AccountDataCopy } from './AccountDataCopy';
 import { MemberDetails } from './MemberDetails';
 
 /** useAccount's result, passed down once. */
@@ -72,6 +76,44 @@ function sanctionsSection(
 }
 
 /**
+ * The Data copy section (S1-E13-10): only for a banned account, once the database says there is a copy.
+ *
+ * @returns the section, or null
+ */
+function dataCopySection(
+  dataCopy: ReturnType<typeof useStaffAccountCopy>,
+  t: TFunction<'staff'>,
+): RecordSection | null {
+  if (dataCopy.copy === null && !dataCopy.loadFailed) return null;
+  return {
+    id: 'data_copy',
+    title: t('users.sections.dataCopy'),
+    isOpenByDefault: true,
+    content: <AccountDataCopy state={dataCopy} />,
+  };
+}
+
+/**
+ * The Appeal by email section (S1-E10-30): only for a banned account, and only for staff who may record
+ * an appeal (moderation and support).
+ *
+ * @returns the section, or null
+ */
+function banAppealSection(
+  state: ReturnType<typeof useBanAppeal>,
+  t: TFunction<'moderation'>,
+): RecordSection | null {
+  const hasNothing = state.banAppeal === null && state.loadFailure === null;
+  if (hasNothing || state.loadFailure === 'not_allowed') return null;
+  return {
+    id: 'ban_appeal',
+    title: t('banAppeal.section'),
+    isOpenByDefault: true,
+    content: <BanAppealPanel state={state} />,
+  };
+}
+
+/**
  * The Cases section, for a role that may see open cases.
  *
  * @returns the section, or null
@@ -98,7 +140,13 @@ function useAccountSections(
   actions: ReturnType<typeof useAccountActions>,
 ): RecordSection[] {
   const { t } = useTranslation('staff');
+  const { t: moderationText } = useTranslation('moderation');
   const userId = summary.userId;
+  // An address that was never confirmed hides a ban in the status (account_state() names it first), and
+  // that person's copy needs a check too (S1-E13-13). The database answers nothing without a ban.
+  const mayBeBanned = summary.status === 'banned' || summary.status === 'email_unconfirmed';
+  const dataCopy = useStaffAccountCopy(userId, mayBeBanned);
+  const banAppeal = useBanAppeal(userId, mayBeBanned);
   const handle = summary.handle ?? t('shell.noHandle');
   const sections: (RecordSection | null)[] = [
     {
@@ -114,6 +162,8 @@ function useAccountSections(
       ),
     },
     sanctionsSection(account, summary, actions, t),
+    banAppealSection(banAppeal, moderationText),
+    dataCopySection(dataCopy, t),
     casesSection(account, t),
     {
       id: 'notes',

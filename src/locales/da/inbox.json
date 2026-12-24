@@ -1,0 +1,120 @@
+{
+  "title": "Indbakke",
+  "documentTitle": "Indbakke · {{productName}}",
+  "signedOut": "Log ind for at se indbakken.",
+  "logIn": "Log ind",
+  "loadFailed": "Kunne ikke hente indbakken. Prøv igen.",
+  "listLabel": "Indbakkens liste",
+  "markAllRead": "Marker alt som læst",
+  "markFailed": "Kunne ikke markere som læst. Prøv igen.",
+  "showOlder": "Vis ældre noter",
+  "filters": {
+    "label": "Vis",
+    "everything": "Alt",
+    "messages": "Beskeder",
+    "notes": "Noter",
+    "requests": "Anmodninger"
+  },
+  "empty": {
+    "everything": "Her er ikke noget endnu.",
+    "messages": "Ingen beskeder endnu.",
+    "notes": "Ingen noter endnu.",
+    "requests": "Ingen anmodninger venter."
+  },
+  "row": {
+    "new": "Ny",
+    "message": "besked",
+    "request": "beskedanmodning",
+    "you": "Dig: {{text}}",
+    "removed": "[Fjernet af moderatorerne]",
+    "waiting": "Venter på svar",
+    "saidNoThanks": "Sagde nej tak",
+    "notFollowed": "Følges ikke endnu. {{text}}",
+    "notFollowedOnly": "Følges ikke endnu."
+  },
+  "request": {
+    "accept": "Godkend",
+    "decline": "Afvis",
+    "block": "Bloker",
+    "acceptName": "Godkend anmodningen fra {{name}}",
+    "declineName": "Afvis anmodningen fra {{name}}",
+    "blockName": "Bloker {{name}}",
+    "accepted": "Godkendt",
+    "inMessages": "{{name}} ligger nu under Beskeder",
+    "declined": "Afvist. {{name}} får det ikke at vide.",
+    "failed": "Det virkede ikke. Prøv igen."
+  },
+  "panel": {
+    "pick": "Vælg en besked eller en note for at læse den her.",
+    "back": "Tilbage til indbakken",
+    "profile": "Profil",
+    "chatLabel": "Chat med {{name}}",
+    "noteLabel": "Note fra {{name}}",
+    "moreFor": "Flere valg for chatten med {{name}}"
+  },
+  "note": {
+    "openIn": "Åbn i kapitel {{number}}",
+    "openNote": "Åbn i kapitlet",
+    "replyLabel": "Svar {{name}}",
+    "replyHint": "Svaret havner ved kapitlets kommentarer, ikke i Beskeder.",
+    "reply": "Svar",
+    "missing": "Skriv først et svar.",
+    "sent": "Svaret står nu ved kapitlets kommentarer.",
+    "failed": "Kunne ikke sende svaret. Prøv igen."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Afgørelse om en kommentar",
+      "story": "Afgørelse om en fortælling",
+      "chapter": "Afgørelse om et kapitel",
+      "forum_post": "Afgørelse om et indlæg",
+      "forum_thread": "Afgørelse om en tråd",
+      "message": "Afgørelse om en besked",
+      "profile": "Afgørelse om profilen",
+      "picture": "Afgørelse om et billede",
+      "other": "Afgørelse om et indlæg",
+      "account": "Afgørelse om kontoen"
+    },
+    "from": "Fra moderatorerne · sendes altid",
+    "on": "Om",
+    "decision": "Afgørelse",
+    "why": "Hvorfor",
+    "decidedBy": "Afgjort af",
+    "byPerson": "En person i teamet, {{date}}",
+    "wrong": "Mener du, den er forkert?",
+    "howToAsk": "Bed om det inden for 6 måneder. En anden moderator ser på den igen.",
+    "ask": "Bed om at få den set på igen",
+    "history": "Rapporter og afgørelser",
+    "notFound": "Afgørelsens detaljer ligger i",
+    "loadFailed": "Kunne ikke hente afgørelsen her. Den ligger også i"
+  },
+  "newChat": {
+    "button": "Ny chat",
+    "title": "Ny chat",
+    "close": "Luk",
+    "to": "Til",
+    "toHint": "Folk, du følger, og som kan få en besked. Skriv for at filtrere.",
+    "peopleFound": "Fundne personer",
+    "nobodyFound": "Ingen med det navn blandt dem, du følger.",
+    "pickSomeone": "Vælg, hvem beskeden er til.",
+    "writeSomething": "Skriv først en besked.",
+    "cancel": "Annuller"
+  },
+  "settings": {
+    "title": "Indbakkens indstillinger",
+    "savedAtOnce": "Gemmes, så snart du ændrer dem",
+    "back": "Tilbage til chatten",
+    "messages": "Beskeder",
+    "emails": "E-mails",
+    "emailsTipLabel": "Om e-mails, der altid bliver sendt",
+    "emailsTip": "E-mails om afgørelser, kontoen, sikkerhed og jura bliver altid sendt. Ingen reklamemails til medlemmer under 18.",
+    "newMessages": "Nye beskeder",
+    "byEmail": "På e-mail",
+    "off": "Fra",
+    "emailFor": "E-mail for {{label}}",
+    "everyOther": "De stille timer står i Indstillinger › Beskeder. Alle andre e-mails:",
+    "notificationsLink": "Indstillinger › Notifikationer",
+    "loadFailed": "Kunne ikke hente indstillingerne. Prøv igen.",
+    "saveFailed": "Det kunne ikke gemmes. Prøv igen."
+  }
+}

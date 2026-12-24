@@ -397,7 +397,7 @@
     "backLabel": "Back to the text, note {{number}}"
   },
   "classicCredit": {
-    "licenceLabel": "Licence:",
+    "licenceLabel": "License:",
     "licence": {
       "cc-by-sa-4": "CC BY-SA 4.0",
       "cc0": "CC0 (public domain)",
@@ -412,9 +412,9 @@
   },
   "missingParts": {
     "heading": "Parts",
-    "summary_one": "{{have}} of {{count}} part is in the library. The rest show greyed out.",
-    "summary_few": "{{have}} of {{count}} parts are in the library. The rest show greyed out.",
-    "summary_other": "{{have}} of {{count}} parts are in the library. The rest show greyed out.",
+    "summary_one": "{{have}} of {{count}} part is in the library. The rest show grayed out.",
+    "summary_few": "{{have}} of {{count}} parts are in the library. The rest show grayed out.",
+    "summary_other": "{{have}} of {{count}} parts are in the library. The rest show grayed out.",
     "readerSummary_one": "{{have}} of {{count}} part is in the library.",
     "readerSummary_few": "{{have}} of {{count}} parts are in the library.",
     "readerSummary_other": "{{have}} of {{count}} parts are in the library.",

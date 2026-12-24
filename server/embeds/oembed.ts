@@ -11,11 +11,8 @@
  * Nothing here logs the link or who added it (CLAUDE.md rule 12).
  * Who calls it: server/embeds.ts.
  */
-import {
-  EMBED_SERVICE_NAMES,
-  type EmbedService,
-  type ParsedEmbedLink,
-} from '../../src/lib/embed-links';
+import { EMBED_SERVICE_NAMES, type ParsedEmbedLink } from '../../src/lib/embed-links';
+import type { EmbedService } from '../../src/lib/embed-services';
 
 /** What a lookup found. */
 export type OembedAnswer =

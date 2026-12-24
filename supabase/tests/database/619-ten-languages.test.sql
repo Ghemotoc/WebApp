@@ -3,7 +3,8 @@
 -- - the database lists the same ten languages as src/schemas/interfaceLanguages.ts, and the five
 --   new ones arrive closed;
 -- - nobody saves a closed one as their language; once staff open German, a member can;
--- - an account in a new language gets its emails and replies in English until they are translated;
+-- - emails and replies to an account in a new language keep that language (S1-E18-03; whoever writes
+--   the words falls back to English while there are none, test 620);
 -- - a parent's or guardian's email can be in any open language, never in a closed one;
 -- - a parent who agrees on the German page has the English legal texts recorded while there are
 --   no German ones, and the German ones once there are (GDPR art. 7(1)).
@@ -12,7 +13,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -66,8 +67,11 @@ select results_eq(
 select is(
   (select array_agg(public.written_language_for(code) order by place)
    from unnest(array['de', 'fr', 'es', 'it', 'pt', 'ro']) with ordinality as asked (code, place)),
-  array['en', 'en', 'en', 'en', 'en', 'ro'],
-  'emails to the new languages are written in English until they are translated');
+  array['de', 'fr', 'es', 'it', 'pt', 'ro'],
+  'emails to the new languages keep the person''s own language');
+
+-- S1-E18-04: it also opens only with help numbers where it is read and checked report texts.
+update public.languages set reader_countries = '{RO}', are_report_texts_checked = true where code = 'de';
 
 /* ---------- While German is closed ---------- */
 
@@ -84,6 +88,10 @@ select throws_ok($$ select pg_temp.ask_guardian('de') $$, '23514', 'Unknown lang
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select public.admin_set_staff_languages('00000000-0000-4000-8000-000000000010', '{ro,en,de}');
+-- S1-E18-16: a language opens only once every approved tag, genre and mood has a name in it.
+select ok((public.admin_save_names('de', (select jsonb_agg(jsonb_build_object('kind', kind, 'key', key,
+  'name', 'de ' || left(key, 36))) from public.admin_names_to_write('de'))) ->> 'saved')::int > 0,
+  'an admin gives the tags, genres and moods German names');
 select is(public.admin_set_language_status('de', 'open'), 'open'::public.language_status,
   'an admin opens German once a moderator reads it');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000004');
@@ -96,6 +104,8 @@ select is(pg_temp.ask_guardian('de') ->> 'outcome', 'ok', 'a guardian can be ask
 /* ---------- What the parent agreed to ---------- */
 
 reset role;
+-- A language can open before its legal texts are written: here German without its own (S1-E18-08).
+delete from public.legal_document_versions where language = 'de';
 select is(public.latest_legal_version('terms', 'de'), public.latest_legal_version('terms', 'en'),
   'a German page without a German text shows, and records, the English Terms');
 -- The parent says yes on the German page, through our server.

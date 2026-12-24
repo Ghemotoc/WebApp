@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Juridik",
+  "sideMeta": "Reglerna, i klarspråk",
+  "lead": "Varje del börjar med en kort version. Om de två verkar säga olika saker, fråga oss.",
+  "documentsNavLabel": "Juridiska dokument",
+  "documents": {
+    "terms": {
+      "tab": "Villkor",
+      "name": "Villkoren"
+    },
+    "privacy": {
+      "tab": "Integritetspolicy",
+      "name": "Integritetspolicyn"
+    },
+    "guidelines": {
+      "tab": "Riktlinjer för gemenskapen",
+      "name": "Riktlinjer för gemenskapen"
+    },
+    "contact": {
+      "tab": "Kontakt",
+      "name": "Kontakt och juridiska uppgifter"
+    },
+    "accessibility": {
+      "tab": "Tillgänglighet",
+      "name": "Tillgänglighetsredogörelse"
+    }
+  },
+  "status": {
+    "label": "Dokumentets status",
+    "version": "Version {{version}}",
+    "updated": "Senast uppdaterad {{date}}",
+    "inLanguages": "Finns på {{languages}}"
+  },
+  "fallbackLanguage": "Inte översatt än, visas därför på engelska.",
+  "summaryHeading": "I korthet",
+  "shortVersion": "I korthet",
+  "fullText": "Hela texten",
+  "loadFailed": {
+    "title": "Det gick inte att ladda sidan",
+    "body": "Kontrollera anslutningen och försök igen.",
+    "retry": "Försök igen"
+  },
+  "notFound": {
+    "title": "Det finns inget dokument på den här adressen",
+    "body": "Välj ett av dokumenten i listan."
+  },
+  "update": {
+    "regionLabel": "Uppdaterade regler",
+    "eyebrow": "Läs ändringarna",
+    "titleOne": "Vi har uppdaterat: {{document}}",
+    "titleMany": "Vi har uppdaterat våra regler",
+    "change": "Version {{version}} av {{document}}: {{summary}}",
+    "body": "Läs och godkänn den nya versionen innan du lägger upp något igen. Under tiden kan du läsa som vanligt.",
+    "read": "Läs vad som har ändrats",
+    "accept": "Godkänn och fortsätt",
+    "accepting": "Sparar …",
+    "failed": "Det fungerade inte. Försök igen."
+  },
+  "contactUs": {
+    "text": "En fråga eller ett problem med ett konto?",
+    "link": "Skriv till oss"
+  },
+  "reportForm": {
+    "orderLink": "Myndigheter: skicka en avlägsnandeorder"
+  },
+  "country": {
+    "heading": "Land: {{place}}",
+    "yourCountry": "ditt land",
+    "joinFrom": "I {{place}} kan du gå med från {{age}} års ålder.",
+    "consentBelow": "Den som är under {{age}} år behöver först ett ja från en förälder eller vårdnadshavare.",
+    "noConsent": "Ingen förälder eller vårdnadshavare behöver säga ja när du är gammal nog att gå med.",
+    "blockedBelow": "Den som är under {{age}} år kan inte gå med där, inte ens med ett ja från en förälder eller vårdnadshavare.",
+    "toVerify": "En jurist kontrollerar fortfarande den här regeln.",
+    "agesHeading": "Åldersgränser per land",
+    "agesIntro": "Åldern för att gå med och åldern då en förälder eller vårdnadshavare först måste säga ja, per land. En region med egen lag har en egen rad. Länder som inte finns med följer den strängaste regeln.",
+    "defaultName": "Alla andra länder",
+    "unknownRegion": "okänd provins eller delstat",
+    "never": "Aldrig",
+    "columns": {
+      "place": "Land eller region",
+      "join": "Gå med från",
+      "consent": "Föräldern säger ja under",
+      "blocked": "Spärrat under"
+    }
+  },
+  "questions": {
+    "heading": "Frågor eller en anmälan?",
+    "report": "Vill du anmäla olagligt innehåll? Alla kan använda <report>anmälningsformuläret</report>."
+  },
+  "centreName": "Juridiskt center",
+  "sideColumnLabel": "Om dokumentet"
+}

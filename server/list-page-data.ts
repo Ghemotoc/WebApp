@@ -9,11 +9,12 @@
  * (`${home}#website`, server/website-head.ts homeExtraTags), so every list belongs to one entity.
  *
  * Who calls it: listPageResponse() in server/list-page-head.ts, only for a page search engines may
- * list. What it calls: nothing outside this file; locale files give the breadcrumb's middle word.
+ * list. What it calls: server/page-texts.ts for the breadcrumb's middle word in the page's language.
  */
 import englishReading from '../src/locales/en/reading.json';
 import romanianReading from '../src/locales/ro/reading.json';
 import { appPagePathIn } from './app-page-language.ts';
+import { pageTextsIn } from './page-texts.ts';
 
 /** What the structured data needs from the list page. */
 export interface ListPageData {
@@ -45,8 +46,10 @@ export function listPageDataTag(
   const home = `${site.origin}/`;
   const pageUrl = `${site.origin}${appPagePathIn(page.language, page.path)}`;
   const readUrl = `${site.origin}${appPagePathIn(page.language, '/discover')}`;
-  const readWord = (page.language === 'ro' ? romanianReading : englishReading).storyPage
-    .breadcrumbDiscover;
+  const readWord = pageTextsIn(page.language, 'reading', {
+    en: englishReading,
+    ro: romanianReading,
+  }).storyPage.breadcrumbDiscover;
   // Step 2: the stories in the order the page lists them; story pages carry no language prefix.
   const items = page.stories.map((story, index) => ({
     '@type': 'ListItem',

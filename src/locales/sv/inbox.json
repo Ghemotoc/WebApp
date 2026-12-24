@@ -1,0 +1,120 @@
+{
+  "title": "Inkorg",
+  "documentTitle": "Inkorg · {{productName}}",
+  "signedOut": "Logga in för att se Inkorgen.",
+  "logIn": "Logga in",
+  "loadFailed": "Det gick inte att ladda Inkorgen. Försök igen.",
+  "listLabel": "Lista i Inkorgen",
+  "markAllRead": "Markera allt som läst",
+  "markFailed": "Det gick inte att markera som läst. Försök igen.",
+  "showOlder": "Visa äldre notiser",
+  "filters": {
+    "label": "Visa",
+    "everything": "Allt",
+    "messages": "Meddelanden",
+    "notes": "Notiser",
+    "requests": "Förfrågningar"
+  },
+  "empty": {
+    "everything": "Här är det tomt än så länge.",
+    "messages": "Inga meddelanden än.",
+    "notes": "Inga notiser än.",
+    "requests": "Inga förfrågningar väntar."
+  },
+  "row": {
+    "new": "Ny",
+    "message": "meddelande",
+    "request": "meddelandeförfrågan",
+    "you": "Du: {{text}}",
+    "removed": "[Borttaget av moderatorerna]",
+    "waiting": "Väntar på svar",
+    "saidNoThanks": "Tackade nej",
+    "notFollowed": "Du följer inte personen än. {{text}}",
+    "notFollowedOnly": "Du följer inte personen än."
+  },
+  "request": {
+    "accept": "Godkänn",
+    "decline": "Avböj",
+    "block": "Blockera",
+    "acceptName": "Godkänn förfrågan från {{name}}",
+    "declineName": "Avböj förfrågan från {{name}}",
+    "blockName": "Blockera {{name}}",
+    "accepted": "Godkänd",
+    "inMessages": "{{name}} finns nu i Meddelanden",
+    "declined": "Avböjd. {{name}} får inte veta det.",
+    "failed": "Det fungerade inte. Försök igen."
+  },
+  "panel": {
+    "pick": "Välj ett meddelande eller en notis för att läsa här.",
+    "back": "Tillbaka till Inkorgen",
+    "profile": "Profil",
+    "chatLabel": "Chatt med {{name}}",
+    "noteLabel": "Notis från {{name}}",
+    "moreFor": "Mer för chatten med {{name}}"
+  },
+  "note": {
+    "openIn": "Öppna i kapitel {{number}}",
+    "openNote": "Öppna i kapitlet",
+    "replyLabel": "Svara {{name}}",
+    "replyHint": "Svar hamnar bland kapitlets anteckningar, inte i Meddelanden.",
+    "reply": "Svara",
+    "missing": "Skriv ett svar först.",
+    "sent": "Svaret finns nu bland kapitlets anteckningar.",
+    "failed": "Det gick inte att skicka svaret. Försök igen."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Beslut om en kommentar",
+      "story": "Beslut om en berättelse",
+      "chapter": "Beslut om ett kapitel",
+      "forum_post": "Beslut om ett inlägg",
+      "forum_thread": "Beslut om en tråd",
+      "message": "Beslut om ett meddelande",
+      "profile": "Beslut om profilen",
+      "picture": "Beslut om en bild",
+      "other": "Beslut om ett inlägg",
+      "account": "Beslut om kontot"
+    },
+    "from": "Från moderatorerna · skickas alltid",
+    "on": "Gäller",
+    "decision": "Beslut",
+    "why": "Varför",
+    "decidedBy": "Beslutat av",
+    "byPerson": "En person i teamet, {{date}}",
+    "wrong": "Tycker du att det är fel?",
+    "howToAsk": "Be om det inom 6 månader. En annan moderator granskar igen.",
+    "ask": "Be om en ny granskning",
+    "history": "Anmälningar och beslut",
+    "notFound": "Uppgifterna om det här beslutet finns i",
+    "loadFailed": "Beslutet gick inte att ladda här. Det finns också i"
+  },
+  "newChat": {
+    "button": "Ny chatt",
+    "title": "Ny chatt",
+    "close": "Stäng",
+    "to": "Till",
+    "toHint": "Personer du följer som kan få ett meddelande. Skriv för att filtrera.",
+    "peopleFound": "Personer som hittades",
+    "nobodyFound": "Ingen med det namnet bland personer du följer.",
+    "pickSomeone": "Välj vem meddelandet är till.",
+    "writeSomething": "Skriv ett meddelande först.",
+    "cancel": "Avbryt"
+  },
+  "settings": {
+    "title": "Inställningar för Inkorgen",
+    "savedAtOnce": "Sparas direkt när de ändras",
+    "back": "Tillbaka till chatten",
+    "messages": "Meddelanden",
+    "emails": "Mejl",
+    "emailsTipLabel": "Om mejl som alltid skickas",
+    "emailsTip": "Mejl om beslut om inlägg och om konto, säkerhet och juridik skickas alltid. Inga reklammejl till någon under 18 år.",
+    "newMessages": "Nya meddelanden",
+    "byEmail": "Via mejl",
+    "off": "Av",
+    "emailFor": "Mejl för {{label}}",
+    "everyOther": "Tysta timmar finns i Inställningar › Meddelanden. Alla andra mejl:",
+    "notificationsLink": "Inställningar › Notiser",
+    "loadFailed": "Det gick inte att ladda inställningarna. Försök igen.",
+    "saveFailed": "Det gick inte att spara. Försök igen."
+  }
+}

@@ -53,15 +53,6 @@
     <string name="notifications__chapterOfStory">capitolul %1$s din %2$s</string>
     <!-- %1 = kindInSentence, %2 = story -->
     <string name="notifications__chapterOfStoryNamed">%1$s din %2$s</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__newChapter">a publicat %1$s.</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__commentOnChapter">a comentat la %1$s.</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__commentReply">ți-a răspuns la comentariul de la %1$s.</string>
-    <!-- %1 = where -->
-    <string name="notifications__what__commentReactions">a reacționat la comentariul tău de la %1$s.</string>
-    <string name="notifications__what__newFollower">a început să te urmărească.</string>
     <string name="notifications__what__mailReply">ți-a răspuns la mesaj.</string>
     <!-- %1 = title -->
     <string name="notifications__what__tagRejected">a scos o etichetă nouă de la „%1$s”: nu a fost aprobată.</string>
@@ -76,12 +67,6 @@
     <string name="notifications__what__dataExportReady">copia datelor e gata de descărcat.</string>
     <string name="notifications__what__storiesExportReady">poveștile tale sunt gata de descărcat.</string>
     <string name="notifications__what__readingReminder">câteva minute de citit azi?</string>
-    <!-- %1 = story -->
-    <string name="notifications__what__storyFinished">a terminat %1$s și îți mulțumește că ai scris-o.</string>
-    <!-- %1 = story -->
-    <string name="notifications__what__storyCompleted">a terminat %1$s.</string>
-    <!-- %1 = story -->
-    <string name="notifications__what__seriesNewBook">a adăugat %1$s într-o serie pe care o urmărești.</string>
     <!-- %1 = space -->
     <string name="notifications__what__spaceJoinApproved">ai intrat în %1$s. Poți posta acolo.</string>
     <string name="notifications__what__signatureChangeRequested">schimbă semnătura de pe forum în 24 de ore, altfel se șterge.</string>
@@ -145,6 +130,53 @@
     <string name="notifications__what__assignmentDue">„%1$s” are termen în mai puțin de o zi.</string>
     <!-- %1 = detail -->
     <string name="notifications__what__staffChangedProfile">am schimbat %1$s contului.</string>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__newChapter">
+        <item quantity="one">a publicat %1$s.</item>
+        <item quantity="few">au publicat %1$s.</item>
+        <item quantity="other">au publicat %1$s.</item>
+    </plurals>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__commentOnChapter">
+        <item quantity="one">a comentat la %1$s.</item>
+        <item quantity="few">au comentat la %1$s.</item>
+        <item quantity="other">au comentat la %1$s.</item>
+    </plurals>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__commentReply">
+        <item quantity="one">ți-a răspuns la comentariul de la %1$s.</item>
+        <item quantity="few">ți-au răspuns la comentariul de la %1$s.</item>
+        <item quantity="other">ți-au răspuns la comentariul de la %1$s.</item>
+    </plurals>
+    <!-- %1 = where -->
+    <plurals name="notifications__what__commentReactions">
+        <item quantity="one">a reacționat la comentariul tău de la %1$s.</item>
+        <item quantity="few">au reacționat la comentariul tău de la %1$s.</item>
+        <item quantity="other">au reacționat la comentariul tău de la %1$s.</item>
+    </plurals>
+    <plurals name="notifications__what__newFollower">
+        <item quantity="one">a început să te urmărească.</item>
+        <item quantity="few">au început să te urmărească.</item>
+        <item quantity="other">au început să te urmărească.</item>
+    </plurals>
+    <!-- %1 = story -->
+    <plurals name="notifications__what__storyFinished">
+        <item quantity="one">a terminat %1$s și îți mulțumește că ai scris-o.</item>
+        <item quantity="few">au terminat %1$s și îți mulțumesc că ai scris-o.</item>
+        <item quantity="other">au terminat %1$s și îți mulțumesc că ai scris-o.</item>
+    </plurals>
+    <!-- %1 = story -->
+    <plurals name="notifications__what__storyCompleted">
+        <item quantity="one">a terminat %1$s.</item>
+        <item quantity="few">au terminat %1$s.</item>
+        <item quantity="other">au terminat %1$s.</item>
+    </plurals>
+    <!-- %1 = story -->
+    <plurals name="notifications__what__seriesNewBook">
+        <item quantity="one">a adăugat %1$s într-o serie pe care o urmărești.</item>
+        <item quantity="few">au adăugat %1$s într-o serie pe care o urmărești.</item>
+        <item quantity="other">au adăugat %1$s într-o serie pe care o urmărești.</item>
+    </plurals>
     <!-- %1 = space -->
     <plurals name="notifications__what__spaceJoinRequest">
         <item quantity="one">a cerut să intre în %1$s.</item>

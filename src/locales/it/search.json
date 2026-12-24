@@ -1,0 +1,129 @@
+{
+  "page": {
+    "documentTitle": "Cerca · {{productName}}",
+    "heading": "Cerca",
+    "tooShort": "Scrivi almeno 2 lettere.",
+    "loadFailed": "La ricerca non funziona. Riprova tra poco.",
+    "writersToTry": "Autori da provare",
+    "sideLabel": "Autori da provare",
+    "start": "Cerca per titolo, tag o autore."
+  },
+  "form": {
+    "label": "Cerca storie, autori e Insieme",
+    "placeholder": "Titolo, pseudonimo, tag",
+    "submit": "Cerca",
+    "clear": "Cancella",
+    "clearLabel": "Cancella la ricerca"
+  },
+  "results": {
+    "stories_one": "{{count}} storia",
+    "stories_few": "{{count}} storie",
+    "stories_many": "{{count}} di storie",
+    "stories_other": "{{count}} storie",
+    "chapters_one": "{{count}} capitolo",
+    "chapters_few": "{{count}} capitoli",
+    "chapters_many": "{{count}} di capitoli",
+    "chapters_other": "{{count}} capitoli",
+    "writerHandle": "@{{handle}}",
+    "reads_one": "{{value}} lettura",
+    "reads_few": "{{value}} letture",
+    "reads_many": "{{value}} di letture",
+    "reads_other": "{{value}} letture",
+    "state": {
+      "ongoing": "In corso",
+      "completed": "Conclusa",
+      "completedWhen": "Conclusa {{when}}",
+      "updatedWhen": "Aggiornata {{when}}"
+    }
+  },
+  "seeAll": {
+    "writersEyebrow": "Cerca",
+    "writersTitle": "Autori per “{{term}}”",
+    "tagsEyebrow": "Cerca",
+    "tagsTitle": "Tag per “{{term}}”",
+    "backToSearch": "Torna alla ricerca",
+    "loadMore": "Carica altro",
+    "loadingMore": "Caricamento…",
+    "none": "Nessun risultato.",
+    "count": "Risultati: {{count}}"
+  },
+  "recent": {
+    "heading": "Ricerche recenti",
+    "clear": "Cancella",
+    "remove": "Togli “{{term}}” dalle ricerche recenti",
+    "note": "Restano in questo browser. Le vedi solo tu."
+  },
+  "tabs": {
+    "label": "Risultati",
+    "stories": "Storie",
+    "writers": "Autori",
+    "together": "Insieme",
+    "spaces": "Spazi",
+    "noneWriters": "Nessun autore corrisponde a “{{term}}”.",
+    "noneTogether": "Nessuna discussione e nessun post corrisponde a “{{term}}”.",
+    "noneSpaces": "Nessuno spazio corrisponde a “{{term}}”."
+  },
+  "filters": {
+    "title": "Filtra e ordina",
+    "titleWithCount": "Filtra e ordina · {{count}}",
+    "sortBy": "Ordina per",
+    "sort": {
+      "relevance": "Più pertinenti",
+      "popular": "Più lette",
+      "updated": "Capitolo più recente"
+    },
+    "status": "Stato",
+    "language": "Lingua",
+    "both": "Entrambe",
+    "anyLanguage": "Qualsiasi lingua",
+    "mood": "Atmosfera",
+    "anyMood": "Qualsiasi atmosfera",
+    "rating": "Classificazione",
+    "anyRating": "Qualsiasi classificazione",
+    "ratingHint": "Le classificazioni superiori alla tua età non compaiono mai.",
+    "ratingHiddenFact": "Nascoste per l’età",
+    "ratingHiddenTipLabel": "Informazioni sulle classificazioni nascoste",
+    "length": "Lunghezza",
+    "anyLength": "Qualsiasi lunghezza",
+    "lengths": {
+      "short": "Meno di 10 capitoli",
+      "long": "10 capitoli o più"
+    },
+    "clear": "Togli i filtri",
+    "done": "Fatto"
+  },
+  "stories": {
+    "heading_one": "{{count}} storia per “{{term}}”",
+    "heading_few": "{{count}} storie per “{{term}}”",
+    "heading_many": "{{count}} di storie per “{{term}}”",
+    "heading_other": "{{count}} storie per “{{term}}”",
+    "showMore": "Mostra altri risultati",
+    "none": "Nessuna storia corrisponde a “{{term}}”",
+    "noneWithFilters": "Nessuna storia corrisponde a “{{term}}” con questi filtri",
+    "tipSpelling": "Controlla come è scritto.",
+    "tipFewer": "Usa meno parole o parole più corte.",
+    "tipTag": "Prova un tag, come “fantasy”.",
+    "headingFiltered_one": "{{count}} storia",
+    "headingFiltered_few": "{{count}} storie",
+    "headingFiltered_many": "{{count}} di storie",
+    "headingFiltered_other": "{{count}} storie",
+    "noneFiltered": "Nessuna storia corrisponde a questi filtri"
+  },
+  "scope": {
+    "label": "Cerca in"
+  },
+  "trending": {
+    "heading": "Tag di tendenza",
+    "tag": "#{{tag}}"
+  },
+  "correction": {
+    "didYouMean": "Forse cercavi <go>{{suggestion}}</go>?",
+    "showing": "Risultati per <strong>{{suggestion}}</strong>.",
+    "searchInstead": "Cerca invece <go>{{typed}}</go>"
+  },
+  "understood": {
+    "label": "Filtri ricavati dalla ricerca",
+    "title": "Filtri:",
+    "remove": "Togli il filtro {{filter}}"
+  }
+}

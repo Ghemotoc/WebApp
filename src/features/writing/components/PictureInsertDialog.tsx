@@ -3,7 +3,7 @@
  * criterion 1; board 4.3).
  *
  * What it does: a native <dialog> (focus stays inside, Escape closes) with the picture file
- * (JPEG, PNG or WebP up to 5 MB), its alt text (required, 300 characters) and the line on which
+ * (JPEG, PNG or WebP up to 25 MB), its alt text (required, 300 characters) and the line on which
  * pictures are allowed (any picture but a real person, with an "i" tooltip; PICTURES-1; there is no rights tick box since bundle
  * ADMIN-2, part e1). "Add the picture" refuses until both fields are there, then
  * uploads it (metadata removed and resized first, its picture check straight after), closes and

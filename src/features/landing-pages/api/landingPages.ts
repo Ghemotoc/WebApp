@@ -17,6 +17,7 @@ import {
 import { pictureViewsFromJson, type PictureView } from '@/features/pictures/api/pictures';
 import { websiteErrorFrom } from '@/features/website/api/websiteContentStore';
 import type { Json } from '@/lib/database.types';
+import { landingPageArguments } from '@/lib/landingPageRead';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import {
   publicLandingPageSchema,
@@ -103,17 +104,19 @@ function featuredStoriesFrom(
  *
  * @param client - the Supabase client (signed in or not)
  * @param slug - the address part after /c/
+ * @param language - the reader's language; the page's words come in it when it has them all
  * @returns the page, or null when there is none, it is archived or nothing is live yet
  * @throws WebsiteContentError when the server can't be reached
  */
 export async function fetchPublicLandingPage(
   client: AppSupabaseClient,
   slug: string,
+  language: string,
 ): Promise<VisitorLandingPage | null> {
   // Step 1: the page and the classics count together; the count only fills {{classicsCount}}, so
   // a count that can't be read leaves "thousands of" in its place instead of failing the page.
   const [{ data, error }, classicsCount] = await Promise.all([
-    client.rpc('landing_page', { page_slug: slug }),
+    client.rpc('landing_page', landingPageArguments(slug, language)),
     fetchLandingClassicsCount(client).catch(() => null),
   ]);
   if (error) throw websiteErrorFrom(error);

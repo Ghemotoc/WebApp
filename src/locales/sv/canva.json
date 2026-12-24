@@ -1,0 +1,51 @@
+{
+  "documentTitle": "Designa i Canva · {{productName}}",
+  "backToWriting": "Tillbaka till Skriva",
+  "backToSettings": "Tillbaka till berättelsens inställningar",
+  "opening": "Öppnar Canva …",
+  "signedOut": "Logga in och tryck sedan på ”Designa i Canva” igen i berättelsens inställningar.",
+  "working": "Kontaktar Canva …",
+  "cancelled": "Du nekade åtkomst till Canva, så inget har delats och omslaget är oförändrat. Försök igen när du vill från berättelsens inställningar.",
+  "saved": "Omslaget är sparat",
+  "savedChecking": "Du ser det nu. Läsarna ser det efter bildkontrollen: oftast inom några minuter, upp till två dagar om en moderator behöver titta. Du kan stänga fliken när du vill.",
+  "savedVisible": "Läsarna ser det nu. Du kan stänga fliken när du vill.",
+  "design": "Designa i Canva",
+  "newTab": "(öppnas i en ny flik)",
+  "note": "Canva öppnar ett tomt omslag i rätt storlek. Tryck på tillbakaknappen (Return) där för att hämta hit det. Du behöver ett Canva-konto, och Canvas regler gäller. Inget delas förrän du ansluter.",
+  "failed": {
+    "switched_off": "Omslag från Canva är avstängda just nu.",
+    "account": "Det här kontot kan inte ändra omslag just nu.",
+    "not_connected": "Canva är bortkopplat. Tryck på ”Designa i Canva” i berättelsens inställningar för att ansluta igen.",
+    "declined": "Canva nekade anslutningen. Försök igen från berättelsens inställningar.",
+    "expired": "Länken gäller inte längre eller kommer inte från Canva. Börja om från berättelsens inställningar.",
+    "export_failed": "Canva kunde inte exportera designen. Öppna den i Canva och tryck på tillbakaknappen (Return) igen.",
+    "unavailable": "Canva är inte klart att använda än. Försök igen senare.",
+    "unreachable": "Det gick inte att nå Canva. Försök igen.",
+    "signed_out": "Logga in först och försök sedan igen.",
+    "invalid": "Sidan fungerar bara på väg till och från Canva. Börja från berättelsens inställningar.",
+    "storyNotFound": "Berättelsen finns inte på det här kontot."
+  },
+  "settings": {
+    "heading": "Canva",
+    "notConnected": "Inte anslutet. Canva ansluts första gången du trycker på ”Designa i Canva” i omslagets inställningar.",
+    "connected": "Anslutet sedan {{date}}. Används bara för att öppna tomma omslag och hämta hit designer.",
+    "disconnect": "Koppla bort Canva",
+    "disconnectFailed": "Det gick inte att koppla bort Canva. Försök igen.",
+    "loadFailed": "Det gick inte att kontrollera anslutningen till Canva. Försök igen."
+  },
+  "arrived": "Det nya omslaget från Canva är här och sparat.",
+  "openingLine": "Ett tomt omslag på 1600 × 2560 öppnas i Canva. Första gången frågar Canva om det får delas med {{productName}}.",
+  "stoppedHeading": "Något gick fel",
+  "crumbCover": "Omslag",
+  "workingLine": "Några sekunder. Håll fliken öppen.",
+  "cancelledHeading": "Inget har delats",
+  "waitingCheck": "Väntar på kontroll",
+  "stops": {
+    "heading": "Om något hindrar det",
+    "noAnswer": "Canva svarade inte",
+    "noAnswerLine": "Försök igen om en minut. Berättelsen är i trygghet.",
+    "tryAgain": "Försök igen",
+    "popUps": "Popup-fönster är blockerade",
+    "popUpsLine": "Tillåt popup-fönster för {{site}} och tryck sedan på ”Designa i Canva” igen."
+  }
+}

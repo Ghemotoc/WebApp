@@ -1,0 +1,128 @@
+{
+  "settings": {
+    "heading": "Confidentialité",
+    "intro": "Choisis ce que les autres voient. Chaque choix est enregistré aussitôt.",
+    "under18": "Tu as moins de 18 ans. Tout commence donc par le choix le plus privé. Tu peux tout modifier.",
+    "defaultForUnder18": "Réglage de départ avant 18 ans",
+    "loadFailed": "Impossible de charger les réglages de confidentialité. Réessaie bientôt.",
+    "saveFailed": "Impossible d’enregistrer. Réessaie.",
+    "on": "Activé",
+    "off": "Désactivé"
+  },
+  "profile": {
+    "legend": "Qui peut voir le profil",
+    "everyone": "Tout le monde, même sans compte",
+    "members": "Seulement les personnes qui ont un compte",
+    "people_i_follow": "Seulement les personnes que je suis",
+    "hint": "Le nom de plume s’affiche toujours sur les histoires publiées. La bio et le mois d’inscription suivent ce choix."
+  },
+  "messages": {
+    "legend": "Qui peut t’envoyer un message",
+    "change": "Modifier",
+    "changeLabel": "Modifier qui peut t’envoyer un message"
+  },
+  "online": {
+    "label": "Montrer quand je suis en ligne",
+    "hint": "Désactivé au départ. Si tu l’actives, les personnes que tu suis voient un point près de ton nom quand tu es en ligne.",
+    "dot": "En ligne"
+  },
+  "library": {
+    "legend": "Qui peut voir la bibliothèque",
+    "only_me": "Moi seulement",
+    "people_i_follow": "Les personnes que je suis",
+    "everyone": "Tout le monde",
+    "hint": "Les étagères En cours, À lire plus tard et Lu. Si les autres peuvent les voir, elles s’affichent sur le profil.",
+    "publicFrom18": "Tout le monde : possible à partir de 18 ans."
+  },
+  "libraryNote": {
+    "only_me": {
+      "lead": "Privé",
+      "body": "Personne d’autre ne peut voir cette bibliothèque"
+    },
+    "people_i_follow": {
+      "lead": "Partagé",
+      "body": "Les personnes que tu suis voient cette bibliothèque sur le profil"
+    },
+    "everyone": {
+      "lead": "Public",
+      "body": "Tout le monde voit cette bibliothèque sur le profil"
+    },
+    "change": "Modifier",
+    "changeLabel": "Modifier qui peut voir la bibliothèque"
+  },
+  "keep": {
+    "heading": "Combien de temps nous gardons les données",
+    "intro": "Un nettoyage supprime chaque jour les données dont la durée est passée.",
+    "units": {
+      "days_one": "{{count}} jour",
+      "days_few": "{{count}} jours",
+      "days_many": "{{count}} de jours",
+      "days_other": "{{count}} jours",
+      "years_one": "{{count}} an",
+      "years_few": "{{count}} ans",
+      "years_many": "{{count}} d’ans",
+      "years_other": "{{count}} ans"
+    },
+    "kinds": {
+      "notifications": "Notifications : {{length}} après la dernière activité.",
+      "deleted_content": "Histoires, chapitres, commentaires et messages du forum supprimés : {{length}} après la suppression. Personne d’autre ne les voit.",
+      "reported_messages": "Un message privé signalé : {{length}} après la décision.",
+      "moderator_mail": "Messages avec l’équipe de modération : {{length}} après le dernier.",
+      "support_tickets": "Messages à l’assistance : {{length}} après la fermeture de la demande.",
+      "reading_minutes": "Minutes de lecture par jour, pour ta série privée : {{length}}.",
+      "scrambled_ip": "Adresse IP de l’inscription, rendue illisible : {{length}}. Jamais l’adresse elle-même.",
+      "invites": "Invitations que tu as créées : {{length}} après leur expiration.",
+      "account_deletion": "Le compte après une demande de suppression : {{length}}, pour te laisser changer d’avis."
+    },
+    "messages": "Messages privés : jusqu’à ce que les deux personnes suppriment la conversation.",
+    "fullList": "La liste complète est dans la Politique de confidentialité",
+    "loadFailed": "Impossible de charger cette liste. Réessaie dans une minute."
+  },
+  "suggest": {
+    "label": "Me suggérer aux autres, avec mes histoires",
+    "hint": "Tu apparais dans Auteurs à suivre et dans Les nouvelles plumes. Si tu désactives ce choix, tu en disparais aussitôt. Activé pour les adultes, désactivé avant 18 ans.",
+    "askParent": "Un parent ou responsable légal doit aussi dire oui. Nous lui posons une seule question par e-mail.",
+    "askButton": "Demander à un parent",
+    "waiting": "En attente du oui du parent.",
+    "askAgain": "Renvoyer l’e-mail",
+    "sent": "C’est envoyé. Nous avons écrit à ton parent ou responsable légal.",
+    "parentAgreed": "Le parent ou responsable légal est d’accord. Le public peut te voir dans les suggestions.",
+    "failures": {
+      "signed_out": "Reconnecte-toi, puis réessaie.",
+      "not_needed": "Il n’y a rien à demander pour le moment.",
+      "too_soon": "Un e-mail est parti il y a moins d’une heure. Réessaie plus tard.",
+      "unavailable": "L’e-mail n’est pas parti. Réessaie bientôt.",
+      "invalid": "Un problème est survenu. Réessaie bientôt.",
+      "own_email": "Un problème est survenu. Réessaie bientôt.",
+      "gone": "Un problème est survenu. Réessaie bientôt.",
+      "already_answered": "Ton parent ou responsable légal a déjà répondu."
+    }
+  },
+  "readerLevel": {
+    "legend": "Niveau de lecture",
+    "hint": "Il dépend des chapitres lus et des histoires terminées. Masqué, il n’est visible que par toi.",
+    "hidden": "Masqué",
+    "shown": "L’afficher sur le profil"
+  },
+  "personalDetails": {
+    "label": "Me poser la question avant que je partage des coordonnées",
+    "hint": "Avant l’envoi d’un commentaire, d’un message ou d’une bio, ce navigateur y cherche un numéro de téléphone, une adresse e-mail, une adresse postale ou le nom d’une école, et te pose d’abord la question. Rien n’est enregistré ni envoyé.",
+    "hintUnder18": "Activé pour toutes les personnes de moins de 18 ans. Avant chaque envoi, ce navigateur cherche des coordonnées et te pose d’abord la question. Rien n’est enregistré ni envoyé.",
+    "question": "Cela ressemble à des coordonnées. Publier quand même ?",
+    "explain": "Un numéro de téléphone, une adresse e-mail, une adresse postale ou le nom d’une école aide les gens à te trouver. Personne d’autre ne voit ce message.",
+    "change": "Modifier",
+    "postAnyway": "Publier quand même"
+  },
+  "readingSuggestions": {
+    "label": "Suggestions selon mes lectures",
+    "hint": "Les histoires terminées nourrissent « Histoires similaires » sous forme de totaux sans nom, et la page Lire montre « Parce que tu as lu ». Désactivé avant 18 ans."
+  },
+  "writingNow": {
+    "label": "Me montrer dans En train d’écrire",
+    "hint": "Pendant que tu écris, l’avatar et le nom peuvent s’afficher sur la page d’accueil. À partir de 18 ans, avec un profil public. Le texte ne s’affiche jamais."
+  },
+  "storiesInSearch": {
+    "label": "Montrer mes histoires dans les moteurs de recherche",
+    "hint": "Les pages de présentation des histoires (titre, résumé et nom) peuvent apparaître dans Google et d’autres moteurs de recherche. Les chapitres, jamais. Avant 18 ans, ce choix reste désactivé jusqu’à ce que tu l’actives."
+  }
+}

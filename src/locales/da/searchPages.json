@@ -1,0 +1,109 @@
+{
+  "listPages": {
+    "category": "{{name}}: {{forms}}, som du kan læse gratis online på {{productName}}, ét kapitel ad gangen, uden download.",
+    "tag": "Fortællinger og digte med emneordet #{{name}}: Læs gratis online på {{productName}}, ét kapitel ad gangen.",
+    "genre": "{{name}}: {{forms}}, som du kan læse gratis online på {{productName}}, ét kapitel ad gangen, uden download.",
+    "mood": "{{name}}: {{forms}}, som du kan læse gratis online på {{productName}}, ét kapitel ad gangen.",
+    "newest": "Nyeste: {{titles}}.",
+    "storiesHeading": "Nyeste",
+    "formWords": {
+      "fiction": "fortællinger, noveller, kortromaner, romaner og bøger",
+      "poetry": "digte, vers, poesi og digtsamlinger",
+      "drama": "skuespil, manuskripter, filmmanuskripter og monologer",
+      "nonfiction": "essays, erindringer, personlige essays, sande historier, artikler og dagbøger",
+      "any": "fortællinger og digte"
+    },
+    "formWordsShort": {
+      "fiction": "fortællinger og romaner",
+      "poetry": "digte og vers",
+      "drama": "skuespil og manuskripter",
+      "nonfiction": "essays og erindringer",
+      "any": "fortællinger og digte"
+    },
+    "genreWords": {
+      "action_adventure": "eventyrlige fortællinger og actionromaner",
+      "bedtime_stories": "godnathistorier og korte historier for børn",
+      "childrens_fiction": "historier for børn og børnebøger",
+      "coming_of_age": "fortællinger og romaner om at blive voksen",
+      "contemporary_romance": "nutidige kærlighedsromaner, moderne kærlighedshistorier og bøger",
+      "crime": "krimier og kriminalromaner",
+      "dark_romance": "dark romance, romaner og fortællinger",
+      "detective_fiction": "detektivhistorier og detektivromaner",
+      "dystopian": "dystopiske romaner og fortællinger",
+      "elegies": "elegier, sørgelige digte og digte om tab",
+      "epic_fantasy": "episk fantasy, lange fantasyserier og fortællinger",
+      "fairy_tale_retellings": "genfortalte eventyr og eventyr med et tvist",
+      "fairy_tales": "eventyr og folkeeventyr",
+      "fantasy": "fantasyfortællinger, fantasyromaner, korte fantasyhistorier og bøger",
+      "fantasy_romance": "romantisk fantasy, romaner og fortællinger",
+      "flash_fiction": "flash fiction, meget korte fortællinger og mikronoveller",
+      "free_verse": "digte på frie vers og moderne poesi",
+      "ghost_stories": "spøgelseshistorier, uhyggelige historier og fortællinger om hjemsøgte huse",
+      "haiku": "haikudigte og korte digte",
+      "historical_fiction": "historiske romaner og fortællinger",
+      "historical_romance": "historiske kærlighedsromaner og kærlighedshistorier fra gamle dage",
+      "horror": "gys, uhyggelige historier, korte gyserhistorier og gyserromaner",
+      "humorous_fiction": "sjove historier og humoristiske romaner",
+      "literary_fiction": "skønlitterære romaner, noveller og bøger",
+      "love_poetry": "kærlighedsdigte, romantiske digte og kærlighedspoesi",
+      "memoir": "erindringer og sande livshistorier",
+      "monologues": "monologer og monologer til optagelsesprøver",
+      "mystery": "mysterier, mysterieromaner og gådefulde krimier",
+      "nature_poetry": "naturdigte og naturpoesi",
+      "paranormal": "overnaturlige fortællinger og romaner",
+      "personal_essays": "personlige essays og tekster om livet",
+      "plays": "skuespil, manuskripter og dramatik, du kan læse online",
+      "poetry_for_children": "digte for børn og børnerim",
+      "romance": "kærlighedsromaner, kærlighedshistorier, korte romantiske fortællinger og bøger",
+      "romantasy": "romantasy, fantasyfyldte kærlighedshistorier og bøger",
+      "romantic_comedy": "romantiske komedier, sjove kærlighedshistorier og romaner",
+      "science_fiction": "science fiction, sci-fi-romaner, korte sci-fi-historier og bøger",
+      "screenplays": "filmmanuskripter og manuskripter til kortfilm",
+      "short_stories": "noveller, novellesamlinger og fortællinger, du kan læse i ét stræk",
+      "sonnets": "sonetter og sonetkranse",
+      "spoken_word": "spoken word og slam poetry",
+      "thriller": "thrillere, spændingsromaner og bøger, du ikke kan lægge fra dig",
+      "true_crime": "true crime og virkelige kriminalsager",
+      "urban_fantasy": "urban fantasy, romaner og fortællinger",
+      "vampires": "vampyrhistorier og vampyrromaner",
+      "writing_and_craft": "skriveråd, skriveguider og essays om håndværket",
+      "ya_fantasy": "YA-fantasy, romaner og fortællinger",
+      "ya_romance": "YA-romance og kærlighedshistorier for unge",
+      "young_adult": "YA-fortællinger, ungdomsromaner og bøger for unge"
+    },
+    "moodFormShort": "fortællinger og digte",
+    "moodWords": {
+      "feel_good": "feelgood-fortællinger, opløftende bøger og glade digte",
+      "sad": "sørgelige historier, triste digte, bøger, der får dig til at græde, og digte om tab",
+      "scary": "uhyggelige historier, gys, korte gyserhistorier og spøgelseshistorier",
+      "raw": "rå, ærlige fortællinger og digte om det virkelige liv",
+      "twisty": "fortællinger med overraskende drejninger, mysterier og thrillere, du ikke gennemskuer",
+      "dark": "mørke fortællinger, mørk fantasy, dark romance og mørke digte",
+      "hopeful": "håbefulde fortællinger, opløftende digte og bøger om en ny begyndelse",
+      "cosy": "hyggelige fortællinger, hyggekrimier, trøstelæsning og blide bøger",
+      "funny": "sjove historier, humoristiske noveller og sjove digte",
+      "romantic": "romantiske fortællinger, kærlighedshistorier, kærlighedsromaner og kærlighedsdigte",
+      "tense": "spændende fortællinger, thrillere og spænding, du ikke kan lægge fra dig",
+      "nostalgic": "nostalgiske fortællinger, digte om minder og bøger om at blive voksen"
+    },
+    "saved": "{{name}}, som du kan læse gratis online på {{productName}}: {{forms}}, ét kapitel ad gangen."
+  },
+  "plainPages": {
+    "search": {
+      "title": "Søg i gratis fortællinger, digte og klassikere",
+      "description": "Søg på {{productName}} efter gratis fortællinger, digte, klassikere, skribenter og tråde i forummerne. Skriv en titel, et navn eller helt almindelige ord som »sørgelige digte«."
+    },
+    "series": {
+      "title": "{{seriesTitle}}: en serie af {{author}}, gratis online",
+      "titleShort": "{{seriesTitle}}: en serie af {{author}}",
+      "descriptionOne": "Læs {{seriesTitle}} af {{author}} gratis online uden download. Én bog indtil nu, der åbner ved kapitel et.",
+      "descriptionFew": "Læs {{seriesTitle}} af {{author}} i rækkefølge, gratis online uden download. {{bookCount}} bøger, der hver åbner ved kapitel et.",
+      "descriptionMany": "Læs {{seriesTitle}} af {{author}} i rækkefølge, gratis online uden download. {{bookCount}} bøger, der hver åbner ved kapitel et."
+    },
+    "sampleAtlas": {
+      "title": "{{title}}: karakterer, steder og kort over fortællingen",
+      "titleShort": "{{title}} · Story Atlas",
+      "description": "Karaktererne, stederne og forbindelserne i {{title}} af {{author}}, samlet i Story Atlas. Læs hele bogen gratis online på {{productName}}."
+    }
+  }
+}

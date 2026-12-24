@@ -11,9 +11,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(4);
 
--- Step 1: /c/read answers "Is reading free?" with a self-contained sentence.
+-- Step 1: /c/read says that reading is free in a self-contained sentence (new page, S1-E11-94).
 select ok(
-  (select live.content::text like '%Every story and every classic on {{productName}} is free to read.%'
+  (select live.content::text like '%Every classic and every story on {{productName}} is free to read.%'
    from public.landing_pages pages
    cross join lateral public.landing_page_live_version(pages.id) as live
    where pages.slug = 'read'),

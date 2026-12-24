@@ -1,0 +1,51 @@
+{
+  "pageName": "Contattaci",
+  "titleLine1": "Scrivi",
+  "titleLine2": "al team.",
+  "lead": "Domande su un account o sui dati? Una persona legge ogni messaggio e risponde per email.",
+  "notes": {
+    "reportTitle": "Vuoi segnalare qualcosa?",
+    "reportText": "Usa il pulsante Segnala accanto. Arriva subito ai moderatori.",
+    "timeTitle": "Entro un mese",
+    "timeText": "Di solito molto prima."
+  },
+  "form": {
+    "heading": "Invia un messaggio",
+    "topic": "Di che cosa si tratta?",
+    "topics": {
+      "question": "Una domanda",
+      "account": "Un problema con un account",
+      "data_request": "Dati personali (vedere, correggere, scaricare o eliminare)",
+      "other": "Altro"
+    },
+    "message": "Messaggio",
+    "messageHint": "Al massimo {{max}} caratteri.",
+    "messageMissing": "Prima scrivi il messaggio.",
+    "messageTooLong": "Troppo lungo. Resta sotto i 4.000 caratteri.",
+    "email": "Email",
+    "emailHint": "La risposta e un numero di riferimento arrivano a questo indirizzo.",
+    "emailInvalid": "Controlla l’indirizzo email.",
+    "signedInAs": "La risposta arriva a {{email}}. Con il messaggio partono nome utente e ID utente; mai la data di nascita o la verifica dell’età.",
+    "website": "Lascia vuoto questo campo",
+    "send": "Invia il messaggio",
+    "sending": "Invio in corso…"
+  },
+  "sent": {
+    "heading": "Messaggio inviato",
+    "body": "È in arrivo una ricevuta con il riferimento {{reference}}. Conservala per i messaggi successivi.",
+    "bodyWithoutReceipt": "Il messaggio è arrivato, ma la ricevuta non è partita. Conserva il riferimento {{reference}} per i messaggi successivi.",
+    "again": "Invia un altro messaggio"
+  },
+  "failures": {
+    "invalid": "Il messaggio è stato rifiutato. Controlla i campi e riprova.",
+    "limited": "Troppi messaggi in poco tempo. Riprova tra un’ora o scrivi a {{supportEmail}}.",
+    "unsent": "Impossibile inviare. Riprova tra qualche minuto o scrivi a {{supportEmail}}.",
+    "unreachable": "Impossibile raggiungere il nostro server. Riprova."
+  },
+  "otherWays": {
+    "heading": "Altri modi",
+    "report": "Segnala qualcosa, senza account",
+    "help": "Aiuto: risposte alle domande più comuni",
+    "bug": "Segnala un errore: dicci che cosa non funziona"
+  }
+}

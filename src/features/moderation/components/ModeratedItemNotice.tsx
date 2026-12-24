@@ -13,6 +13,7 @@ import { Notice } from '@/components/ui/Notice';
 import type { useSanctions } from '../hooks/useSanctions';
 
 import { ReasonForm } from './ReasonForm';
+import { RefusalNotice } from './RefusalNotice';
 
 /**
  * Renders the notice, or nothing when the case touched no item.
@@ -32,9 +33,7 @@ export function ModeratedItemNotice({ sanctions }: { sanctions: ReturnType<typeo
     <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
       <p className="m-0 font-semibold text-ink-heading">{t(`moderatedItem.${item.state}`)}</p>
       <p className="m-0 type-body text-ink-muted">{t('moderatedItem.explain')}</p>
-      {sanctions.restoreFailure !== null && (
-        <Notice tone="error">{t(`failures.${sanctions.restoreFailure}`)}</Notice>
-      )}
+      <RefusalNotice failure={sanctions.restoreFailure} caseId={sanctions.restoreRefusedCaseId} />
       {!isRestoreOpen && (
         <div>
           <Button variant="secondary" onClick={() => setIsRestoreOpen(true)}>

@@ -1,0 +1,126 @@
+{
+  "settings": {
+    "heading": "Privatsphäre",
+    "intro": "Wähle, was andere sehen. Wird sofort gespeichert.",
+    "under18": "Du bist unter 18, deshalb ist am Anfang überall die privateste Einstellung gewählt. Du kannst jede ändern.",
+    "defaultForUnder18": "Voreinstellung unter 18",
+    "loadFailed": "Die Einstellungen zur Privatsphäre konnten nicht geladen werden. Versuche es gleich noch einmal.",
+    "saveFailed": "Das wurde nicht gespeichert. Versuche es noch einmal.",
+    "on": "An",
+    "off": "Aus"
+  },
+  "profile": {
+    "legend": "Wer das Profil sehen kann",
+    "everyone": "Alle, auch Menschen ohne Konto",
+    "members": "Nur Menschen mit einem Konto",
+    "people_i_follow": "Nur Menschen, denen ich folge",
+    "hint": "Bei veröffentlichten Geschichten steht immer das Pseudonym. Für die Kurzbiografie und den Monat des Beitritts gilt diese Auswahl."
+  },
+  "messages": {
+    "legend": "Wer dir schreiben kann",
+    "change": "Ändern",
+    "changeLabel": "Ändern, wer dir schreiben kann"
+  },
+  "online": {
+    "label": "Zeigen, wann ich online bin",
+    "hint": "Am Anfang aus. Wenn es an ist, sehen Menschen, denen du folgst, einen Punkt neben dem Namen, solange du aktiv bist.",
+    "dot": "Online"
+  },
+  "library": {
+    "legend": "Wer die Bibliothek sehen kann",
+    "only_me": "Nur ich",
+    "people_i_follow": "Menschen, denen ich folge",
+    "everyone": "Alle",
+    "hint": "Die Regale „Lese ich gerade“, „Für später“ und „Gelesen“. Wenn andere sie sehen dürfen, stehen sie im Profil.",
+    "publicFrom18": "„Alle“ ist ab 18 möglich."
+  },
+  "libraryNote": {
+    "only_me": {
+      "lead": "Privat",
+      "body": "Nur du siehst diese Bibliothek"
+    },
+    "people_i_follow": {
+      "lead": "Geteilt",
+      "body": "Menschen, denen du folgst, sehen diese Bibliothek im Profil"
+    },
+    "everyone": {
+      "lead": "Öffentlich",
+      "body": "Alle sehen diese Bibliothek im Profil"
+    },
+    "change": "Ändern",
+    "changeLabel": "Ändern, wer die Bibliothek sehen kann"
+  },
+  "keep": {
+    "heading": "Wie lange wir etwas aufbewahren",
+    "intro": "Jeden Tag löschen wir automatisch Daten, deren Frist abgelaufen ist.",
+    "units": {
+      "days_one": "{{count}} Tag",
+      "days_few": "{{count}} Tage",
+      "days_other": "{{count}} Tage",
+      "years_one": "{{count}} Jahr",
+      "years_few": "{{count}} Jahre",
+      "years_other": "{{count}} Jahre"
+    },
+    "kinds": {
+      "notifications": "Benachrichtigungen: {{length}} nach der letzten Aktivität.",
+      "deleted_content": "Gelöschte Geschichten, Kapitel, Kommentare und Beiträge: {{length}} nach dem Löschen, niemand sonst sieht sie.",
+      "reported_messages": "Eine gemeldete private Nachricht: {{length}} nach der Entscheidung.",
+      "moderator_mail": "Nachrichten mit dem Moderationsteam: {{length}} nach der letzten.",
+      "support_tickets": "Nachrichten an den Support: {{length}} nach dem Abschluss.",
+      "reading_minutes": "Tägliche Leseminuten, für die privaten Tage in Folge: {{length}}.",
+      "scrambled_ip": "IP-Adresse von der Registrierung in umgewandelter Form (als Hash): {{length}}. Nie die Adresse selbst.",
+      "invites": "Einladungen von dir: {{length}} nach ihrem Ablauf.",
+      "account_deletion": "Das Konto nach einem Löschantrag: {{length}}, falls du es dir anders überlegst."
+    },
+    "messages": "Private Nachrichten: bis beide den Chat löschen.",
+    "fullList": "Vollständige Liste in der Datenschutzerklärung",
+    "loadFailed": "Diese Liste konnte nicht geladen werden. Versuche es in einer Minute noch einmal."
+  },
+  "suggest": {
+    "label": "Mich und meine Geschichten anderen vorschlagen",
+    "hint": "Du erscheinst unter „Zum Folgen“ und „Neu und im Kommen“. Wenn du es ausschaltest, verschwindest du dort sofort. Bei Erwachsenen am Anfang an, unter 18 aus.",
+    "askParent": "Ein Elternteil oder eine sorgeberechtigte Person muss auch Ja sagen. Wir schicken ihnen eine E-Mail mit einer einzigen Frage.",
+    "askButton": "Eltern fragen",
+    "waiting": "Wir warten auf das Ja eines Elternteils oder einer sorgeberechtigten Person.",
+    "askAgain": "E-Mail noch einmal senden",
+    "sent": "Gesendet. Wir haben einem Elternteil oder einer sorgeberechtigten Person eine E-Mail geschickt.",
+    "parentAgreed": "Ein Elternteil oder eine sorgeberechtigte Person ist einverstanden. Lesende können dich in Vorschlägen sehen.",
+    "failures": {
+      "signed_out": "Logge dich wieder ein und versuche es dann noch einmal.",
+      "not_needed": "Im Moment gibt es nichts zu fragen.",
+      "too_soon": "Die letzte E-Mail ist noch keine Stunde her. Versuche es später.",
+      "unavailable": "Die E-Mail wurde nicht gesendet. Versuche es gleich noch einmal.",
+      "invalid": "Etwas ist schiefgegangen. Versuche es gleich noch einmal.",
+      "own_email": "Etwas ist schiefgegangen. Versuche es gleich noch einmal.",
+      "gone": "Etwas ist schiefgegangen. Versuche es gleich noch einmal.",
+      "already_answered": "Der Elternteil oder die sorgeberechtigte Person hat schon geantwortet."
+    }
+  },
+  "readerLevel": {
+    "legend": "Lesestufe",
+    "hint": "Ergibt sich aus gelesenen Kapiteln und beendeten Geschichten. Verborgen heißt: Nur du siehst sie.",
+    "hidden": "Verborgen",
+    "shown": "Im Profil zeigen"
+  },
+  "personalDetails": {
+    "label": "Nachfragen, bevor ich Kontaktdaten teile",
+    "hint": "Bevor ein Kommentar, ein Beitrag, eine Nachricht oder eine Kurzbiografie abgeschickt wird, sucht dieser Browser nach Telefonnummer, E-Mail-Adresse, Straße oder Schulname und fragt zuerst nach. Dabei wird nichts gespeichert oder gesendet.",
+    "hintUnder18": "Unter 18 immer an. Bevor etwas abgeschickt wird, sucht dieser Browser nach Kontaktdaten und fragt zuerst nach. Dabei wird nichts gespeichert oder gesendet.",
+    "question": "Das sieht nach Kontaktdaten aus. Trotzdem posten?",
+    "explain": "Mit einer Telefonnummer, E-Mail-Adresse, Straße oder einem Schulnamen kann man dich leichter finden. Nur du siehst diesen Hinweis.",
+    "change": "Ändern",
+    "postAnyway": "Trotzdem posten"
+  },
+  "readingSuggestions": {
+    "label": "Vorschläge aus dem Gelesenen",
+    "hint": "Beendete Geschichten fließen als Summe ohne Namen in „Ähnliche Geschichten“ ein, und unter Lesen steht „Weil du gelesen hast“. Unter 18 aus."
+  },
+  "writingNow": {
+    "label": "Mich unter „Schreibt gerade“ zeigen",
+    "hint": "Während du schreibst, können Avatar und Name auf der Startseite stehen. Ab 18, mit öffentlichem Profil. Der Text ist nie zu sehen."
+  },
+  "storiesInSearch": {
+    "label": "Meine Geschichten in Suchmaschinen zeigen",
+    "hint": "Die Startseiten der Geschichten (Titel, Klappentext und Name) können bei Google und in anderen Suchmaschinen erscheinen. Kapitel nie. Unter 18 bleibt es aus, bis du es einschaltest."
+  }
+}

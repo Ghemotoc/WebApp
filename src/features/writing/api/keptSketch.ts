@@ -14,6 +14,9 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 
 import type { CreateChapterResult } from './chapters';
 
+/** The address of the New story form that turns the sketch into chapter 1. */
+export const newStoryFromSketchPath = '/write/new?from=sketch';
+
 /** What the Write card shows about the kept sketch. */
 export interface KeptSketchSummary {
   /** The chapter title typed on the home page, or an empty string. */

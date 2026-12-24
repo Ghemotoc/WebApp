@@ -21,19 +21,10 @@
  * Who calls it: functions/api/send-email.ts on Cloudflare. Switched on by hand in the Supabase
  * dashboard (Authentication › Hooks); until then Auth uses supabase/templates/ (GO-LIVE list).
  */
-import englishEmail from '../src/locales/en/email.json';
-import romanianEmail from '../src/locales/ro/email.json';
-
 import type { EmailSender, SendEmail } from './contact';
+import { emailLanguageFor, emailTextsIn, type EmailTexts } from './email-texts';
 import { emailLogoUrl, renderEmailHtml, type EmailBrand, type EmailContent } from './email-layout';
 import { sameText } from './same-text';
-import { writtenLanguageFor } from '../src/schemas/interfaceLanguages';
-
-/** The texts of one language, as in email.json. */
-type EmailTexts = Record<string, string | Record<string, string>>;
-
-/** The bundled default texts, Romanian first (decided 17 Oct 2026, 11:48). */
-const defaultTexts: Record<'ro' | 'en', EmailTexts> = { ro: romanianEmail, en: englishEmail };
 
 /** What Supabase Auth sends the hook (only the parts used). */
 export interface SendEmailHookPayload {
@@ -387,16 +378,17 @@ function isConfirmationReminder(payload: SendEmailHookPayload, nowMilliseconds: 
 
 /**
  * The reminder's language (Robert, 27 Nov 2026, 18:31 UTC: "English, unless they are based in
- * Romania or Moldova. Or unless they chose their account language to be Romanian").
+ * Romania or Moldova. Or unless they chose their account language to be Romanian"). Since S1-E18-03
+ * any other language somebody chose counts the same way as Romanian.
  *
  * @param payload - Supabase Auth's call, with the sign-up form's country and language
- * @returns 'ro' or 'en'
+ * @returns the language to write in
  */
-export function reminderLanguageOf(payload: SendEmailHookPayload): 'ro' | 'en' {
+export function reminderLanguageOf(payload: SendEmailHookPayload): string {
   const metadata = payload.user.user_metadata;
   const country = (metadata?.country ?? '').toUpperCase();
   if (country === 'RO' || country === 'MD') return 'ro';
-  return metadata?.locale === 'ro' ? 'ro' : 'en';
+  return emailLanguageFor(metadata?.locale);
 }
 
 /**
@@ -474,14 +466,16 @@ export async function handleSendEmailHook(
       { status: 400 },
     );
   }
-  // Step 2: the person's language, Romanian unless they chose English (the reminder: English
-  // unless they live in Romania or Moldova or chose Romanian), with the admins' wording.
+  // Step 2: the person's language, English when we don't know it (the reminder: Romanian for someone
+  // in Romania or Moldova too), with the admins' wording. The language in Settings is copied to the
+  // log-in record by a trigger, profiles_keep_auth_email_language (S1-E18-03).
   const locale =
     kind === confirmationReminder
       ? reminderLanguageOf(payload)
-      : writtenLanguageFor(payload.user.user_metadata?.locale);
+      : emailLanguageFor(payload.user.user_metadata?.locale);
   const overrides = await options.readOverrides(locale).catch(() => new Map<string, string>());
-  const read = (path: string) => textOf(defaultTexts[locale], overrides, path, options);
+  const texts = emailTextsIn(locale);
+  const read = (path: string) => textOf(texts, overrides, path, options);
   // Step 3: send, and tell Auth plainly when it couldn't be sent.
   try {
     const siteUrl = options.siteUrl.replace(/\/+$/, '');
@@ -508,11 +502,11 @@ const emailTextPrefixes = ['email:', 'statements:decisions.'];
 /**
  * Reads the live overrides of the emails' texts in a locale from the database with the public key.
  *
- * @param supabaseUrl - the project's address
+ * @param supabaseUrl - the project's address; without it every read fails and the file text is used
  * @param anonKey - the public anon key (never the service key)
  * @returns a reader for handleSendEmailHook
  */
-export function overridesFromDatabase(supabaseUrl: string, anonKey: string) {
+export function overridesFromDatabase(supabaseUrl = '', anonKey = '') {
   return async (locale: string): Promise<Map<string, string>> => {
     const response = await fetch(`${supabaseUrl}/rest/v1/rpc/published_interface_text`, {
       method: 'POST',

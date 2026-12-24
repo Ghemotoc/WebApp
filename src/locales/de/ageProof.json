@@ -1,0 +1,135 @@
+{
+  "notes": {
+    "readTitle": "Weiterlesen",
+    "readText": "Posten geht erst nach der Prüfung.",
+    "personTitle": "Ein Mensch entscheidet",
+    "personText": "Danach löschen wir die Datei."
+  },
+  "needed": {
+    "heading": "Alter nicht bestätigt",
+    "result": "Das Gesicht und das Geburtsdatum passen nicht zusammen. Didit hat das Foto gelöscht.",
+    "nextTitle": "Als Nächstes: ein Dokument",
+    "nextText": "Ein Mensch prüft es, meist innerhalb von 2 Arbeitstagen.",
+    "send": "Nachweis senden",
+    "readOnly": "Bis dahin kannst du nur lesen. Ein abgelehntes Dokument allein reicht nicht aus, um das Konto zu schließen.",
+    "readOnlySend": "Bis dahin kannst du nur lesen. Sende es innerhalb von 14 Tagen, sonst löschen wir das Konto.",
+    "readOnlyUntil": "Bis dahin kannst du nur lesen.",
+    "refusedTitle": "Nicht bestätigt",
+    "sendAnother": "Anderes Dokument senden",
+    "staysOpen": "Bis dahin bleibt das Konto, wie es ist."
+  },
+  "page": {
+    "documentTitle": "Altersnachweis senden",
+    "title1": "Zeig uns das",
+    "title2": "Geburtsdatum.",
+    "lead": "Ein Mensch prüft ein Dokument, dann löschen wir es.",
+    "guardianTitle1": "Frag deine Eltern",
+    "guardianTitle2": "oder Sorgeberechtigte.",
+    "guardianLead": "Sie senden ihren Ausweis und die Geburtsurkunde. Beides wird nach der Prüfung gelöscht.",
+    "heading": "Altersnachweis senden",
+    "intro": "Ein Foto oder Scan, auf dem das Geburtsdatum steht.",
+    "notNeeded": "Im Moment ist kein Altersnachweis nötig.",
+    "backToCheck": "Altersprüfung",
+    "loadFailed": "Die Seite wurde nicht geladen. Versuche es gleich noch einmal."
+  },
+  "whose": {
+    "legend": "Wessen Ausweis",
+    "own": "Eigener Ausweis",
+    "ownLine": "Reisepass, Personalausweis, Führerschein, Geburtsurkunde oder Schülerausweis.",
+    "guardian": "Von einem Elternteil oder einer sorgeberechtigten Person",
+    "guardianLine": "Sie senden ihren Ausweis und die Geburtsurkunde."
+  },
+  "kinds": {
+    "label": "Dokument",
+    "passport": "Reisepass",
+    "id_card": "Personalausweis",
+    "driving_licence": "Führerschein",
+    "birth_certificate": "Geburtsurkunde",
+    "school_card": "Schülerausweis mit Geburtsdatum"
+  },
+  "file": {
+    "label": "Die Datei",
+    "hint": "JPG, PNG oder PDF, bis 10 MB",
+    "whole": "Zeig das ganze Dokument, nichts abgedeckt.",
+    "wholeBoth": "Zeig beide Dokumente ganz, nichts abgedeckt.",
+    "deleted": "Nach der Prüfung gelöscht",
+    "deletedTip": "Wird nur für diese Prüfung verwendet (DSGVO) und bei der Entscheidung gelöscht, spätestens nach 30 Tagen. Nur Ergebnis, Datum und Art der Prüfung bleiben gespeichert.",
+    "deletedTipButton": "Was mit der Datei passiert"
+  },
+  "own": {
+    "send": "Nachweis senden",
+    "sending": "Wird gesendet …"
+  },
+  "failures": {
+    "wrong_type": "Wähle eine Datei im Format JPG, PNG oder PDF.",
+    "too_big": "Die Datei ist größer als 10 MB.",
+    "no_file": "Wähle eine Datei.",
+    "unknown_kind": "Wähle die Art des Dokuments.",
+    "not_available": "Im Moment ist kein Altersnachweis nötig.",
+    "unavailable": "Nicht gesendet. Versuche es gleich noch einmal."
+  },
+  "guardianLink": {
+    "intro": "Wir senden ihnen einen privaten Link per E-Mail. Sie brauchen kein Konto.",
+    "emailLabel": "E-Mail-Adresse des Elternteils oder der sorgeberechtigten Person",
+    "languageLegend": "Sprache der E-Mail",
+    "send": "Link senden",
+    "sending": "Wird gesendet …",
+    "sentTitle": "An {{email}} gesendet",
+    "sentText": "Der Link funktioniert 14 Tage lang.",
+    "sendAgain": "Noch einmal senden",
+    "changeEmail": "E-Mail-Adresse ändern",
+    "declined": "{{email}} hat „Betrifft mich nicht“ gewählt. Sende den Link an jemand anderen oder sende ein Dokument.",
+    "failures": {
+      "signed_out": "Logge dich wieder ein und sende dann den Link.",
+      "invalid": "Prüfe die E-Mail-Adresse.",
+      "own_email": "Das ist die E-Mail-Adresse dieses Kontos. Gib die des Elternteils oder der sorgeberechtigten Person ein.",
+      "not_available": "Im Moment ist kein Altersnachweis nötig.",
+      "too_soon": "Warte eine Minute, bevor du noch einmal sendest.",
+      "unavailable": "Nicht gesendet. Versuche es gleich noch einmal."
+    }
+  },
+  "sent": {
+    "documentTitle": "Nachweis eingegangen",
+    "title1": "Vielen",
+    "title2": "Dank.",
+    "lead": "Lies weiter, während wir prüfen.",
+    "heading": "Gesendet",
+    "receivedTitle": "Nachweis eingegangen",
+    "receivedText": "Wird innerhalb von etwa 2 Arbeitstagen geprüft; die Antwort kommt ins Postfach und per E-Mail.",
+    "fileTitle": "Die Datei",
+    "fileText": "Nur das Team sieht sie. Wird nach der Prüfung gelöscht, spätestens am {{date}}.",
+    "keepReading": "Weiterlesen",
+    "sendAnother": "Anderes Dokument senden"
+  },
+  "guardian": {
+    "documentTitle": "Altersnachweis",
+    "title1": "Eine kurze",
+    "title2": "Prüfung.",
+    "lead": "{{name}} braucht Hilfe bei einer Altersprüfung auf {{productName}}, einer Website zum Lesen und Schreiben von Geschichten.",
+    "whyTitle": "Warum diese E-Mail",
+    "whyText": "{{name}} hat keinen Ausweis, deshalb hilft ein Elternteil oder eine sorgeberechtigte Person.",
+    "deletedTitle": "Danach gelöscht",
+    "deletedText": "Wir löschen beide Dateien nach der Prüfung, spätestens nach 30 Tagen.",
+    "heading": "Altersnachweis für {{name}}",
+    "intro": "Sende zwei Dateien. Ein Mensch prüft sie.",
+    "idLabel": "Ausweis des Elternteils oder der sorgeberechtigten Person",
+    "certificateLabel": "Geburtsurkunde von {{name}}",
+    "tick": "Ich bin ein Elternteil von {{name}} oder sorgeberechtigt.",
+    "tickNeeded": "Bestätige das, um zu senden.",
+    "send": "Senden",
+    "sending": "Wird gesendet …",
+    "notForMe": "Betrifft mich nicht",
+    "doneHeading": "Gesendet",
+    "doneText": "Jemand aus dem Team prüft beide Dateien, meist innerhalb von 2 Arbeitstagen. {{name}} bekommt die Antwort im Postfach und per E-Mail.",
+    "declinedHeading": "Danke",
+    "declinedText": "Der Link funktioniert nicht mehr. Das Team weiß Bescheid.",
+    "usedHeading": "Schon gesendet",
+    "usedText": "Dateien eingegangen. Jemand aus dem Team prüft sie.",
+    "expiredHeading": "Der Link ist abgelaufen",
+    "expiredText": "Er galt 14 Tage. {{name}} kann einen neuen senden.",
+    "goneHeading": "Dieser Link funktioniert nicht",
+    "goneText": "Er wurde ersetzt, oder das Konto gibt es nicht mehr.",
+    "loadFailed": "Die Seite wurde nicht geladen. Versuche es gleich noch einmal.",
+    "noToken": "Öffne den vollständigen Link aus der E-Mail."
+  }
+}

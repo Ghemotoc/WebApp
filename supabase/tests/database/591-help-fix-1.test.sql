@@ -82,7 +82,8 @@ select is(
 
 select is(
   (select count(*) from public.cms_live_versions('help_page') as live
-   where live.entry_key = 'reporting-and-safety' and live.content ->> 'isLegal' = 'true'),
+   where live.entry_key = 'reporting-and-safety' and live.content ->> 'isLegal' = 'true'
+     and live.language_code in ('en', 'ro')),
   2::bigint, 'Reporting and safety is still marked as legal text in both languages');
 
 -- 5. The question tells visitors what opens without an account.
@@ -103,7 +104,8 @@ select is(
 select is(
   (select array_agg(live.language_code || ':' || (live.content ->> 'section') order by live.language_code)
    from public.cms_live_versions('help_page') as live
-   where live.entry_key = 'join-as-a-teenager' and live.content ->> 'isLegal' = 'true'),
+   where live.entry_key = 'join-as-a-teenager' and live.content ->> 'isLegal' = 'true'
+     and live.language_code in ('en', 'ro')),
   array['en:Start here', 'ro:Începe de aici'],
   'Join as a teenager is live in both languages, under Start here, marked as legal text');
 

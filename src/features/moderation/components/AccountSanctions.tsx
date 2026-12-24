@@ -4,25 +4,27 @@
  * 8.5's "Sanctions history").
  *
  * Who shows it: CasePage, and the admin site's account page (S1-E11-02) with its own heading.
- * What it calls: lift() from useSanctions, or from useAccountActions on the account page.
+ * What it calls: lift() from useSanctions, or from useAccountActions on the account page, and
+ * EarlyBanEnd for a ban on a person who was under 18 (S1-E13-12).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { InfoPill } from '@/components/ui/InfoPill';
-import { Notice } from '@/components/ui/Notice';
 
 import type { AccountSanction } from '../api/sanctions';
 import type { useSanctions } from '../hooks/useSanctions';
 
+import { EarlyBanEnd } from './EarlyBanEnd';
 import { ReasonForm } from './ReasonForm';
+import { RefusalNotice } from './RefusalNotice';
 import { dateLocaleFor } from '../../../lib/romania-time';
 
 /** The part of useSanctions's result the panel uses; useAccountActions gives the same shape. */
 type Sanctions = Pick<
   ReturnType<typeof useSanctions>,
-  'sanctions' | 'lift' | 'liftFailure' | 'isBusy'
+  'sanctions' | 'lift' | 'liftFailure' | 'liftRefusedCaseId' | 'isBusy'
 >;
 
 /**
@@ -53,6 +55,24 @@ function SanctionMeta({ sanction }: { sanction: AccountSanction }) {
 }
 
 /**
+ * Why an account was closed because of age and, while the ban is live, what lifting it does (S1-E2-32):
+ * a member who can prove the date sends the document on the site, never by email.
+ *
+ * @returns the lines, or null for every other sanction
+ */
+function AgeReasonLines({ sanction }: { sanction: AccountSanction }) {
+  const { t } = useTranslation('moderation');
+  if (sanction.ageReason === null) return null;
+  const reason = t(`sanctions.age.reasons.${sanction.ageReason}`);
+  return (
+    <>
+      <p className="m-0 text-ink-muted">{`${t('sanctions.age.heading')}: ${reason}`}</p>
+      {sanction.isLive && <p className="m-0 text-ink-muted">{t('sanctions.age.lifting')}</p>}
+    </>
+  );
+}
+
+/**
  * One sanction and, while live, its Lift action.
  *
  * @returns a list item
@@ -71,6 +91,7 @@ function SanctionRow({ sanction, sanctions }: { sanction: AccountSanction; sanct
       </div>
       <SanctionMeta sanction={sanction} />
       <p className="m-0 text-ink-muted">{sanction.note}</p>
+      <AgeReasonLines sanction={sanction} />
       {sanction.isLive && !isLiftOpen && (
         <div>
           <Button variant="secondary" onClick={() => setIsLiftOpen(true)}>
@@ -88,6 +109,7 @@ function SanctionRow({ sanction, sanctions }: { sanction: AccountSanction; sanct
           onCancel={() => setIsLiftOpen(false)}
         />
       )}
+      {sanction.isLive && sanction.wasUnder18 && <EarlyBanEnd sanctionId={sanction.id} />}
     </li>
   );
 }
@@ -115,9 +137,7 @@ export function AccountSanctions({
       >
         {heading ?? t('sanctions.heading')}
       </h2>
-      {sanctions.liftFailure !== null && (
-        <Notice tone="error">{t(`failures.${sanctions.liftFailure}`)}</Notice>
-      )}
+      <RefusalNotice failure={sanctions.liftFailure} caseId={sanctions.liftRefusedCaseId} />
       {sanctions.sanctions.length === 0 && (
         <p className="m-0 text-ink-muted">{t('sanctions.none')}</p>
       )}

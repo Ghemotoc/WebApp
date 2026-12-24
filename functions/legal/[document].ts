@@ -1,6 +1,6 @@
 /**
  * Cloudflare Pages Function for a legal page, "/legal/<document>" (bundle SEO-FIX-5), and through
- * functions/ro/[[path]].ts its Romanian page, "/ro/legal/<document>" (S1-E14-10).
+ * server/language-pages-function.ts its page in every other language, such as, "/ro/legal/<document>" (S1-E14-10).
  *
  * The logic lives in server/legal-head.ts, shared with local development and the tests: it takes
  * the app's index.html and writes the document's title, description, canonical link and its
@@ -13,6 +13,7 @@
  */
 import { readBrand, type BrandEnvironment } from '../../src/config/brand';
 import { fetchLegalHead, handleLegalPage } from '../../server/legal-head';
+import { openLanguagesOf } from '../../server/open-languages';
 import { withPageSearchOverride } from '../../server/page-search-override';
 import { withSecurityHeaders } from '../../server/security-headers';
 import { pageReadLimit } from '../../server/page-read';
@@ -48,6 +49,8 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
       // The app's index.html, the page every address of the single-page app starts from.
       fetchIndexHtml: () =>
         context.env.ASSETS.fetch(new Request(new URL('/', context.request.url))),
+      // S1-E18-02: the languages with a page of their own.
+      findOpenLanguages: () => openLanguagesOf(settings),
       findHead: (slug, language) => fetchLegalHead(settings, slug, language),
       brand: readBrand(context.env),
     }),

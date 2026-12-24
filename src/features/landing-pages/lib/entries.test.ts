@@ -42,4 +42,15 @@ describe('cards and steps', () => {
     expect(entriesOf(block, 'en')[0]?.title).toBe('');
     expect(entriesOf(block, 'ro')[1]?.title).toBe('');
   });
+
+  it('a language that joined later keeps its place in the list (S1-E18-21)', () => {
+    const third = addEntry(newBlock('steps', 'block-1'));
+    // Swedish has no step yet, and its third one is written first.
+    const written = withEntryPart(third, { language: 'sv', index: 2, part: 'title' }, 'Publicera');
+    expect(entriesOf(written, 'sv').map((entry) => entry.title)).toEqual(['', '', 'Publicera']);
+    expect(entriesOf(removeEntry(written, 0), 'sv').map((entry) => entry.title)).toEqual([
+      '',
+      'Publicera',
+    ]);
+  });
 });

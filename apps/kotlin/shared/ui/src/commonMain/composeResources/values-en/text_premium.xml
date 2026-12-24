@@ -16,7 +16,7 @@
     <string name="premium__limitMet__acts">Free keeps %1$s acts per story. Premium has no limit.</string>
     <string name="premium__nothingLost">Everything made so far stays editable.</string>
     <string name="premium__plan__heading">Plan</string>
-    <string name="premium__plan__hint">Prices show what each plan will cost once payments start.</string>
+    <string name="premium__plan__hint">Nothing can be bought yet.</string>
     <string name="premium__plan__loadFailed">Couldn’t load the plan. Reload to try again.</string>
     <string name="premium__plan__free">Free</string>
     <string name="premium__plan__pro__invite_link">Pro, free for 24 months</string>
@@ -44,6 +44,6 @@
     <string name="premium__plan__rows__shelves__premium">No limit</string>
     <string name="premium__plan__rows__price__label">Price</string>
     <string name="premium__plan__rows__price__free">–</string>
-    <string name="premium__plan__rows__price__pro">€8.49 a month or €84.99 a year</string>
-    <string name="premium__plan__rows__price__premium">€12.49 a month or €124.99 a year</string>
+    <string name="premium__plan__rows__price__pro">Published before the plans open</string>
+    <string name="premium__plan__rows__price__premium">Published before the plans open</string>
 </resources>

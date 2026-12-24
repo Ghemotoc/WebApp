@@ -20,7 +20,6 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Main</string>
     <string name="common__shell__footer__about">Write and read stories, poems, plays and non-fiction. Free, no tracking ads.</string>
-    <string name="common__shell__footer__read">Read</string>
     <string name="common__shell__footer__trending">Trending this week</string>
     <string name="common__shell__footer__writeAndTalk">Write and talk</string>
     <string name="common__shell__footer__startWriting">Start writing</string>
@@ -33,14 +32,6 @@
     <string name="common__shell__footer__aboutApps">About the apps</string>
     <string name="common__shell__footer__forPartners">For partners</string>
     <string name="common__shell__footer__aboutUs">About us</string>
-    <string name="common__shell__footer__discover">Discover</string>
-    <string name="common__shell__footer__classics">Classics</string>
-    <string name="common__shell__footer__poetry">Poetry</string>
-    <string name="common__shell__footer__guides">Guides</string>
-    <string name="common__shell__footer__write">Write</string>
-    <string name="common__shell__footer__startStory">Start a story</string>
-    <string name="common__shell__footer__storyAtlas">Story Atlas</string>
-    <string name="common__shell__footer__writingGuides">Writing guides</string>
     <string name="common__shell__footer__contact">Contact</string>
     <string name="common__shell__footer__reportProblem">Report a problem</string>
     <string name="common__shell__footer__terms">Terms</string>
@@ -51,6 +42,8 @@
     <string name="common__shell__footer__storeBadge__googlePlay">Get it on Google Play</string>
     <!-- %1 = productName, %2 = network -->
     <string name="common__shell__footer__socialLink">%1$s on %2$s (opens in a new tab)</string>
+    <string name="common__shell__footer__plans">Plans</string>
+    <string name="common__shell__footer__apps">Apps</string>
     <string name="common__shell__search">Search</string>
     <string name="common__shell__searchLabel">Search stories, writers and Together</string>
     <string name="common__shell__back">Back</string>
@@ -108,7 +101,10 @@
     <string name="common__nav__menu__aboutReading">About reading</string>
     <string name="common__nav__menu__aboutWriting">About writing</string>
     <string name="common__nav__menu__aboutTogether">About the community</string>
+    <string name="common__nav__menu__bookClubs">Book clubs and writing groups</string>
     <string name="common__nav__menu__forTeachers">For teachers</string>
+    <string name="common__nav__menu__plays">Plays</string>
+    <string name="common__nav__menu__cookbooks">Cookbooks and how-to guides</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Messages, %1$s chat with new messages</item>
@@ -222,7 +218,7 @@
     <string name="common__pictures__waitingForCheck">Waiting for a check</string>
     <string name="common__pictures__waitingForPerson">Waiting for a person</string>
     <string name="common__pictures__uploading">Uploading the picture…</string>
-    <string name="common__pictures__passed">The picture passed the check.</string>
+    <string name="common__pictures__passed">Picture uploaded.</string>
     <string name="common__pictures__held">A moderator checks this picture before others see it. We’ll let you know.</string>
     <string name="common__pictures__pending">Uploaded. Only you see it until the check is done.</string>
     <string name="common__pictures__failed__wrong_type">Use a JPEG, PNG or WebP picture.</string>
@@ -233,7 +229,7 @@
     <string name="common__pictures__failed__unreachable">Couldn’t upload the picture. Try again.</string>
     <string name="common__pictures__failed__animated">Signature pictures can’t move. Choose a still one.</string>
     <string name="common__pictures__coverLabel">Upload a picture</string>
-    <string name="common__pictures__coverHint">JPEG, PNG or WebP up to 5 MB; tall (5 by 8) fits best. Readers see it after the picture check.</string>
+    <string name="common__pictures__coverHint">JPEG, PNG or WebP up to 25 MB; tall (5 by 8) fits best.</string>
     <string name="common__pictures__coverPreview">Uploaded cover</string>
     <string name="common__pictures__chapter__figureLabel">Picture in this chapter</string>
     <string name="common__pictures__chapter__beingChecked">Picture being checked</string>
@@ -357,7 +353,7 @@
     <string name="common__chapterKinds__names__appendix">Appendix</string>
     <string name="common__chapterKinds__names__notes">Notes</string>
     <string name="common__chapterKinds__names__glossary">Glossary</string>
-    <string name="common__chapterKinds__names__acknowledgements">Acknowledgements</string>
+    <string name="common__chapterKinds__names__acknowledgements">Acknowledgments</string>
     <string name="common__chapterKinds__names__references">References</string>
     <string name="common__chapterKinds__names__part">Part</string>
     <string name="common__chapterKinds__names__interlude">Interlude</string>
@@ -372,7 +368,7 @@
     <string name="common__chapterKinds__inSentence__appendix">the appendix</string>
     <string name="common__chapterKinds__inSentence__notes">the notes</string>
     <string name="common__chapterKinds__inSentence__glossary">the glossary</string>
-    <string name="common__chapterKinds__inSentence__acknowledgements">the acknowledgements</string>
+    <string name="common__chapterKinds__inSentence__acknowledgements">the acknowledgments</string>
     <string name="common__chapterKinds__inSentence__references">the references</string>
     <string name="common__chapterKinds__inSentence__part">the part</string>
     <string name="common__chapterKinds__inSentence__interlude">the interlude</string>

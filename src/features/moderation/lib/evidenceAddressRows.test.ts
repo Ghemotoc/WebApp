@@ -55,7 +55,7 @@ describe('the IP address rows of the record', () => {
 
   it('name the other case that holds an address for the same account', () => {
     const lines = linesFor({ addresses: null, addressesInCase: 'GH-7' });
-    const words = 'None held here. Case GH-7 holds an address for this account.';
+    const words = 'This record lacks an address. Case GH-7 holds one for this account.';
     expect(lines).toContain(`Sign-up IP address, scrambled: ${words}`);
     expect(lines).toContain(`Session IP address: ${words}`);
   });

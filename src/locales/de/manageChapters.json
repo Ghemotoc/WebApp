@@ -1,0 +1,145 @@
+{
+  "documentTitle": "{{title}} · Kapitel",
+  "documentTitleLoading": "Kapitel",
+  "newChapter": "Neues Kapitel",
+  "noChapters": "Noch keine Kapitel",
+  "note": "Ziehe eine Zeile oder nutze Früher und Später",
+  "noteTip": "Bevor ein veröffentlichtes Kapitel verschoben wird, fragen wir nach: Lesende sehen die neue Reihenfolge.",
+  "noteTipLabel": "Über das Verschieben von Kapiteln",
+  "listLabel": "Kapitel in Lesereihenfolge",
+  "moveUp": "Kapitel {{number}} nach vorn verschieben",
+  "moveDown": "Kapitel {{number}} nach hinten verschieben",
+  "rename": "Umbenennen",
+  "renameLabel": "Neuer Titel für Kapitel {{number}}",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "unpublish": "Veröffentlichung zurücknehmen",
+  "publishAgain": "Wieder veröffentlichen",
+  "delete": "Löschen",
+  "untitled": "Kapitel ohne Titel",
+  "summary": {
+    "published_one": "{{count}} veröffentlicht",
+    "published_few": "{{count}} veröffentlicht",
+    "published_other": "{{count}} veröffentlicht",
+    "draft_one": "{{count}} Entwurf",
+    "draft_few": "{{count}} Entwürfe",
+    "draft_other": "{{count}} Entwürfe",
+    "scheduled_one": "{{count}} geplant",
+    "scheduled_few": "{{count}} geplant",
+    "scheduled_other": "{{count}} geplant",
+    "unpublished_one": "{{count}} zurückgenommen",
+    "unpublished_few": "{{count}} zurückgenommen",
+    "unpublished_other": "{{count}} zurückgenommen"
+  },
+  "state": {
+    "published": "Veröffentlicht",
+    "draft": "Entwurf",
+    "scheduled": "Geplant",
+    "unpublished": "Zurückgenommen"
+  },
+  "meta": {
+    "edited": "Lesende sehen „Bearbeitet am {{date}}“",
+    "words_one": "{{count, number}} Wort",
+    "words_few": "{{count, number}} Wörter",
+    "words_other": "{{count, number}} Wörter",
+    "saved": "gespeichert {{date}}"
+  },
+  "deleteDialog": {
+    "title": "„{{title}}“ löschen?",
+    "body": "Lesende sehen es sofort nicht mehr, nach 30 Tagen wird es endgültig gelöscht. Bis dahin lässt es sich unter „Vor Kurzem gelöscht“ wiederherstellen.",
+    "keep": "Kapitel behalten",
+    "confirm": "Kapitel löschen"
+  },
+  "deleted": {
+    "heading": "Vor Kurzem gelöscht",
+    "intro": "Gelöschte Kapitel bleiben 30 Tage hier, dann sind sie endgültig weg.",
+    "undo": "Wiederherstellen",
+    "empty": "In den letzten 30 Tagen wurde nichts gelöscht.",
+    "restoreLabel": "„{{title}}“ wiederherstellen",
+    "deletedOn": "Gelöscht {{date}}",
+    "daysLeft_one": "Noch {{count}} Tag",
+    "daysLeft_few": "Noch {{count}} Tage",
+    "daysLeft_other": "Noch {{count}} Tage"
+  },
+  "problems": {
+    "notActive": "Bestätige die E-Mail-Adresse und wähle einen Benutzernamen, um Kapitel zu ändern.",
+    "empty": "Schreib zuerst etwas; leere Kapitel lassen sich nicht veröffentlichen.",
+    "outOfDate": "In einem anderen Tab oder auf einem anderen Gerät geändert. Die Liste ist jetzt aktuell; versuche es noch einmal.",
+    "adultNeeds18": "Die Freigabe „Erwachsene“ dürfen nur Schreibende ab 18 verwenden. Ändere zuerst, was sie nötig macht, senke dann die Altersfreigabe und veröffentliche.",
+    "failed": "Das hat nicht geklappt. Versuche es noch einmal."
+  },
+  "drag": {
+    "pickedUp": "Kapitel {{position}} aufgenommen, {{title}}.",
+    "over": "{{title}} ist jetzt auf Platz {{position}} von {{total}}.",
+    "dropped": "{{title}} abgelegt auf Platz {{position}} von {{total}}.",
+    "cancelled": "Verschieben abgebrochen. {{title}} bleibt, wo es war."
+  },
+  "namedRowTitle": "{{kind}}: {{title}}",
+  "moveDialog": {
+    "title": "Die Reihenfolge für Lesende ändern?",
+    "body": "„{{title}}“ wird Kapitel {{number}}. Lesende sehen die neuen Nummern sofort; ihre Lesestellen bleiben erhalten.",
+    "keep": "Reihenfolge behalten",
+    "confirm": "Verschieben"
+  },
+  "earlier": "Früher",
+  "later": "Später",
+  "more": "Mehr zu Kapitel {{number}}",
+  "preview": "Vorschau",
+  "schedule": "Planen",
+  "changeSchedule": "Termin ändern",
+  "copyLink": "Link kopieren",
+  "linkCopied": "Link zu Kapitel {{number}} kopiert.",
+  "copyFailed": "Der Link konnte nicht kopiert werden. Öffne das Kapitel in der Leseansicht und kopiere die Adresse.",
+  "showEarlier": "Kapitel 1 bis {{last}} anzeigen",
+  "row": {
+    "today": "heute",
+    "goesLive": "erscheint {{when}}, Ortszeit",
+    "notOpen": "Lesende können es nicht öffnen",
+    "commentsKept": "Kommentare ausgeblendet, aber gespeichert",
+    "movedFrom": "hierher verschoben, vorher Kapitel {{number}}",
+    "wasChapter": "war Kapitel {{number}}",
+    "lastChapter": "das letzte Kapitel"
+  },
+  "download": "Herunterladen",
+  "openPlan": "Plan öffnen",
+  "lead": {
+    "chaptersOut_one": "{{count}} Kapitel erschienen",
+    "chaptersOut_few": "{{count}} Kapitel erschienen",
+    "chaptersOut_other": "{{count}} Kapitel erschienen",
+    "noneOut": "Noch keine Kapitel erschienen",
+    "inDraft": "Kapitel {{number}} im Entwurf"
+  },
+  "numbers": {
+    "notOutYet": "Noch nicht erschienen",
+    "reads_one": "{{count, number}} Aufruf",
+    "reads_few": "{{count, number}} Aufrufe",
+    "reads_other": "{{count, number}} Aufrufe",
+    "likes_one": "{{count, number}} Like",
+    "likes_few": "{{count, number}} Likes",
+    "likes_other": "{{count, number}} Likes",
+    "notes_one": "{{count, number}} Anmerkung",
+    "notes_few": "{{count, number}} Anmerkungen",
+    "notes_other": "{{count, number}} Anmerkungen"
+  },
+  "side": {
+    "label": "Zu dieser Geschichte",
+    "waiting_one": "{{count}} Person wartet",
+    "waiting_few": "{{count}} Personen warten",
+    "waiting_other": "{{count}} Personen warten",
+    "ping": "Sie bekommen eine Benachrichtigung, wenn Kapitel {{number}} erscheint.",
+    "planHeading": "Der Plan",
+    "planText": "Figuren, Orte und Szenen der Geschichte im Story Atlas."
+  },
+  "bookOfPoems": "Ein Gedichtband",
+  "newPoem": "Neues Gedicht",
+  "bookSettings": "Einstellungen des Gedichtbands",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} Gedicht erschienen",
+    "chaptersOut_few": "{{count}} Gedichte erschienen",
+    "chaptersOut_other": "{{count}} Gedichte erschienen",
+    "noneOut": "Noch keine Gedichte erschienen",
+    "inDraft": "Gedicht {{number}} im Entwurf"
+  },
+  "storyPage": "Seite der Geschichte",
+  "storyPage_poem": "Seite des Buchs"
+}

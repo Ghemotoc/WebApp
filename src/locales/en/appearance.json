@@ -25,7 +25,7 @@
   "highContrastDeviceHint": "This device already asks for more contrast, so it stays on.",
   "on": "On",
   "off": "Off",
-  "nightNote": "Night mode keeps the theme colour on black.",
+  "nightNote": "Night mode keeps the theme color on black.",
   "saving": "Saving…",
   "saved": "Saved on every device you log in on.",
   "saveFailed": "Saved on this device only. Try again later to save it to the account."

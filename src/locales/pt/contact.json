@@ -1,0 +1,51 @@
+{
+  "pageName": "Fale conosco",
+  "titleLine1": "Escreva",
+  "titleLine2": "para nós.",
+  "lead": "Dúvidas sobre uma conta ou sobre dados? Uma pessoa lê cada mensagem e responde por e-mail.",
+  "notes": {
+    "reportTitle": "Quer denunciar algo?",
+    "reportText": "Use Denunciar ao lado. Vai direto para os moderadores.",
+    "timeTitle": "Em até um mês",
+    "timeText": "Em geral, bem antes."
+  },
+  "form": {
+    "heading": "Enviar uma mensagem",
+    "topic": "Qual é o assunto?",
+    "topics": {
+      "question": "Uma pergunta",
+      "account": "Um problema com uma conta",
+      "data_request": "Dados pessoais (ver, corrigir, baixar ou excluir)",
+      "other": "Outra coisa"
+    },
+    "message": "Mensagem",
+    "messageHint": "No máximo {{max}} caracteres.",
+    "messageMissing": "Escreva primeiro a mensagem.",
+    "messageTooLong": "Longa demais. Use menos de 4.000 caracteres.",
+    "email": "E-mail",
+    "emailHint": "A resposta e um número de referência vão para este endereço.",
+    "emailInvalid": "Confira o endereço de e-mail.",
+    "signedInAs": "A resposta vai para {{email}}. O nome de usuário e o ID de usuário vão junto com a mensagem; a data de nascimento e a verificação de idade, nunca.",
+    "website": "Deixe este campo vazio",
+    "send": "Enviar mensagem",
+    "sending": "Enviando…"
+  },
+  "sent": {
+    "heading": "Mensagem enviada",
+    "body": "Um comprovante com a referência {{reference}} está a caminho. Guarde-a se quiser escrever de novo sobre isto.",
+    "bodyWithoutReceipt": "A mensagem chegou, mas nenhum comprovante foi enviado. Guarde a referência {{reference}} se quiser escrever de novo sobre isto.",
+    "again": "Enviar outra mensagem"
+  },
+  "failures": {
+    "invalid": "A mensagem foi recusada. Confira os campos e tente de novo.",
+    "limited": "Mensagens demais em pouco tempo. Tente de novo em uma hora ou escreva para {{supportEmail}}.",
+    "unsent": "Não foi possível enviar. Tente de novo em alguns minutos ou escreva para {{supportEmail}}.",
+    "unreachable": "Não foi possível falar com o nosso servidor. Tente de novo."
+  },
+  "otherWays": {
+    "heading": "Outros caminhos",
+    "report": "Denunciar algo, sem precisar de conta",
+    "help": "Ajuda: respostas às perguntas frequentes",
+    "bug": "Informar um erro: conte o que não funciona"
+  }
+}

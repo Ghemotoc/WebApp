@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Baixar os dados · {{productName}}",
+  "title1": "A conta está encerrada.",
+  "title2": "Ainda dá para baixar os dados.",
+  "lead": "Um só arquivo com os dados da conta: histórias, capítulos, comentários, posts, mensagens e configurações.",
+  "loading": "Carregando…",
+  "loadFailed": "Não foi possível carregar a página. Tente de novo daqui a pouco.",
+  "readyHeading": "Baixar uma cópia",
+  "readyBody": "As histórias vêm como arquivos Word e PDF, o resto como arquivos de dados. O arquivo é preparado neste dispositivo, e isso pode levar alguns minutos.",
+  "until": "O link funciona até {{time}}. Depois do primeiro clique no botão, ele funciona por mais {{minutes}} minutos.",
+  "openUntil": "O link funciona até {{time}}.",
+  "download": "Baixar cópia",
+  "again": "Baixar de novo",
+  "making": "Preparando o arquivo. Deixe esta página aberta.",
+  "done": "O arquivo está na pasta de downloads.",
+  "failed": "Não foi possível preparar o arquivo. Clique no botão para tentar de novo.",
+  "leftOutHeading": "O que não está na cópia",
+  "leftOutBody": "É ilegal compartilhar estes itens, por isso eles não estão na cópia:",
+  "usedHeading": "Este link já foi usado",
+  "usedBody": "O link abre uma única vez, e o tempo dele acabou.",
+  "expiredHeading": "Este link expirou",
+  "expiredBody": "O link não foi aberto a tempo.",
+  "goneHeading": "Este link não funciona",
+  "goneBody": "Um link mais novo o substituiu, a conta está aberta de novo ou o endereço está incompleto. Copie o endereço inteiro do e-mail.",
+  "newLink": "Para receber outro link, escreva para {{email}} a partir do endereço de e-mail da conta.",
+  "item": {
+    "line": "{{item}}: {{reason}} (caso {{reference}})",
+    "story": "A história “{{story}}”",
+    "chapter": "O capítulo {{position}} de “{{story}}”",
+    "comment": "Um comentário no capítulo {{position}} de “{{story}}”",
+    "picture": "Uma imagem",
+    "other": "Um item"
+  },
+  "reason": {
+    "terrorism": "conteúdo terrorista",
+    "child_sexual_content": "uma imagem sexual de uma criança ou adolescente, ou um texto que mostra uma criança ou adolescente de forma sexual",
+    "authority_order": "uma autoridade ordenou a remoção"
+  }
+}

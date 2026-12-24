@@ -1,0 +1,30 @@
+{
+  "teaser": {
+    "shared": "Condiviso con te · capitolo {{number}} di {{total}}",
+    "sharedNumberOnly": "Condiviso con te · capitolo {{number}}",
+    "sharedNamed": "Condiviso con te · {{kindInSentence}}",
+    "firstPart": "Stai leggendo la prima parte",
+    "moreChapters_one": "ancora {{count}} capitolo",
+    "moreChapters_few": "ancora {{count}} capitoli",
+    "moreChapters_many": "ancora {{count}} di capitoli",
+    "moreChapters_other": "ancora {{count}} capitoli",
+    "promptTitle": "Accedi per continuare a leggere",
+    "promptBody": "Leggere e scrivere su {{productName}} è gratis, senza pubblicità che ti traccia. Accedi o iscriviti gratis.",
+    "appsNote": "Per ora {{productName}} è sul web. Le app per computer e telefono arrivano più avanti.",
+    "noPreviewTitle": "Nessuna anteprima per questa storia",
+    "noPreviewBody_16_plus": "Classificata Giovani adulti. Chi non ha fatto l’accesso vede i dettagli, non il testo.",
+    "noPreviewBody_18_plus": "Classificata Adulti. Chi non ha fatto l’accesso vede i dettagli, non il testo.",
+    "noPreviewLogIn": "Accedi per sapere se puoi leggerla"
+  },
+  "linkPreview": {
+    "byWriter": "di {{name}}",
+    "matureReaders": "Per lettori adulti",
+    "picture": "Immagine: {{alt}}",
+    "quoted": "“{{passage}}”",
+    "shareStory": "{{genre}} di {{name}}. Leggi gratis su {{site}}.",
+    "shareStoryMature": "{{genre}} per lettori adulti di {{name}}. Leggi su {{site}}.",
+    "shareChapter": "{{chapter}} di {{title}}, di {{name}}. Leggi gratis su {{site}}.",
+    "shareClassic": "{{title}} di {{name}}. Leggi il classico intero gratis su {{site}}.",
+    "storyWord": "storia"
+  }
+}

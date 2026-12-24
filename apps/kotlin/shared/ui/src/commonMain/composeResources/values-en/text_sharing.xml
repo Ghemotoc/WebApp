@@ -55,14 +55,14 @@
     <string name="sharing__quote__own">Own picture</string>
     <string name="sharing__quote__ownUpload">Upload picture</string>
     <string name="sharing__quote__ownChange">Change picture</string>
-    <string name="sharing__quote__ownHint">JPEG, PNG or WebP up to 5 MB that you have the right to use. It’s checked first. Only you see it here.</string>
+    <string name="sharing__quote__ownHint">JPEG, PNG or WebP up to 25 MB that you have the right to use. Only you see it here.</string>
     <string name="sharing__quote__picturesBlurred">Pictures are blurred so the words stay readable.</string>
     <string name="sharing__quote__ownChecking">Checking the picture. Use it once the check is done.</string>
     <string name="sharing__quote__ownWaiting">A moderator is checking the picture. Use it once approved.</string>
     <string name="sharing__quote__ownRemoved">Moderators removed this picture. Upload another.</string>
     <string name="sharing__quote__ownRemove">Remove picture</string>
     <string name="sharing__quote__ownRemoveFailed">Couldn’t remove the picture. Try again.</string>
-    <string name="sharing__quote__ourColours">Or one of these colours:</string>
+    <string name="sharing__quote__ourColours">Or one of these colors:</string>
     <string name="sharing__quote__colours__plum">Plum</string>
     <string name="sharing__quote__colours__violet">Violet</string>
     <string name="sharing__quote__colours__gold">Gold</string>

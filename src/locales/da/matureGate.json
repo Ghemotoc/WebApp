@@ -1,0 +1,19 @@
+{
+  "matureGate": {
+    "title": "Dette værk har indhold for voksne",
+    "work": "<work>{{title}}</work> af {{author}}.",
+    "adultsOnly": "Det er kun for voksne.",
+    "confirm": "Jeg er fyldt 18, åbn det",
+    "decline": "Nej, gå tilbage",
+    "goBack": "Gå tilbage",
+    "askedOnce": "Vi spørger én gang på denne konto.",
+    "askedEachVisit": "Vi spørger igen ved hvert besøg.",
+    "lawAsks": "Dér, hvor du er, kræver loven, at vi kontrollerer din alder, før værket åbnes.",
+    "logInFirst": "Log ind, eller bliv medlem for at bekræfte din alder.",
+    "checkAge": "Kontroller alder",
+    "checkAgeMeta": "Med Didit, cirka et minut: en selfie. Vi gemmer kun resultatet, aldrig billedet.",
+    "logIn": "Log ind",
+    "join": "Bliv medlem gratis",
+    "saveFailed": "Svaret kunne ikke gemmes. Prøv igen om lidt."
+  }
+}

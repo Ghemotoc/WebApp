@@ -52,9 +52,13 @@ select is(public.forum_posting_rules('first-chapters', 'en'),
 select is(public.forum_posting_rules('first-chapters', 'ro') ->> 'hint',
   'În Primele capitole, postează cel mult 2.000 de cuvinte odată și spune ce fel de păreri vrei.',
   'the hint in Romanian');
-select is(public.forum_posting_rules('first-chapters', 'sv') ->> 'hint',
-  'În Primele capitole, postează cel mult 2.000 de cuvinte odată și spune ce fel de păreri vrei.',
-  'a language with no hint falls back to Romanian');
+-- French plays a language without forum names, so its real ones (S1-E18-09) go away for this test.
+reset role;
+delete from public.forum_names where language_code = 'fr';
+set local role anon;
+select is(public.forum_posting_rules('first-chapters', 'fr') ->> 'hint',
+  'In First chapters, post up to 2,000 words at a time and say what kind of feedback you want.',
+  'a language with no hint falls back to English (S1-E18-05)');
 select is(public.forum_posting_rules('worldbuilding', 'en'), '{"hint": "", "word_limit": null}'::jsonb,
   'a forum with no hint and no limit says so');
 select is(public.forum_posting_rules('no-such-forum', 'en'), null, 'an unknown forum answers nothing');

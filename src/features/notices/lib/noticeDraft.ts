@@ -12,6 +12,7 @@ import {
   type NoticeReason,
   type NoticeRequest,
 } from '@/schemas/notice';
+import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /** What the form holds. kind is a report reason, the removal order, or nothing chosen yet. */
 export interface NoticeDraft {
@@ -165,7 +166,7 @@ function copySourceForRequest(draft: NoticeDraft): Partial<CopySource> | undefin
  */
 export function toNoticeRequest(
   draft: NoticeDraft & { kind: NonNullable<NoticeDraft['kind']> },
-  language: 'ro' | 'en',
+  language: InterfaceLanguage,
   openedAt: number,
 ): NoticeRequest {
   if (draft.kind === 'removal_order') {

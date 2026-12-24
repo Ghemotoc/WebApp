@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Scarica i dati · {{productName}}",
+  "title1": "L’account è chiuso.",
+  "title2": "I dati si possono ancora scaricare.",
+  "lead": "Un solo file con i dati dell’account: storie, capitoli, commenti, post, messaggi e impostazioni.",
+  "loading": "Caricamento…",
+  "loadFailed": "Impossibile caricare la pagina. Riprova tra un attimo.",
+  "readyHeading": "Scarica una copia",
+  "readyBody": "Le storie arrivano come file Word e PDF, il resto come file di dati. Il file si prepara su questo dispositivo, e può volerci qualche minuto.",
+  "until": "Il link funziona fino al {{time}}. Dopo il primo clic sul pulsante funziona per altri {{minutes}} minuti.",
+  "openUntil": "Il link funziona fino al {{time}}.",
+  "download": "Scarica la copia",
+  "again": "Scarica di nuovo",
+  "making": "Stiamo preparando il file. Tieni aperta questa pagina.",
+  "done": "Il file è nella cartella dei download.",
+  "failed": "Impossibile preparare il file. Clicca sul pulsante per riprovare.",
+  "leftOutHeading": "Che cosa non è nella copia",
+  "leftOutBody": "Condividere questi elementi è illegale, quindi nella copia non ci sono:",
+  "usedHeading": "Questo link è già stato usato",
+  "usedBody": "Il link si apre una volta sola, e il suo tempo è finito.",
+  "expiredHeading": "Questo link è scaduto",
+  "expiredBody": "Il link non è stato aperto in tempo.",
+  "goneHeading": "Questo link non funziona",
+  "goneBody": "L’ha sostituito un link più recente, l’account è di nuovo aperto, o l’indirizzo non è completo. Copia tutto l’indirizzo dall’email.",
+  "newLink": "Per un nuovo link, scrivi a {{email}} dall’indirizzo email dell’account.",
+  "item": {
+    "line": "{{item}}: {{reason}} (caso {{reference}})",
+    "story": "La storia “{{story}}”",
+    "chapter": "Il capitolo {{position}} di “{{story}}”",
+    "comment": "Un commento al capitolo {{position}} di “{{story}}”",
+    "picture": "Un’immagine",
+    "other": "Un elemento"
+  },
+  "reason": {
+    "terrorism": "contenuto terroristico",
+    "child_sexual_content": "un’immagine sessuale di un minore, o un testo che mostra un minore in modo sessuale",
+    "authority_order": "un’autorità ne ha ordinato la rimozione"
+  }
+}

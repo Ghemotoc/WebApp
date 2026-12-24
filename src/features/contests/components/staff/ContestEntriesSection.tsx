@@ -4,7 +4,8 @@
  *
  * What it shows: each entry by pen name and age group only (never the year of birth or the user
  * ID), the story with a link to read it, its rating (with a "Fan fiction" pill when the story is labelled so now, GAPS-14), its published words, the day it was entered
- * and its status (Valid, Withdrawn, Disqualified with the statement's reference). Staff never edit
+ * and its status (Valid, Withdrawn, Disqualified with the statement's reference, or Story deleted while
+ * the writer has deleted it, S1-E11-91). Staff never edit
  * an entry's words (architecture 1.8.5), so the only action is Disqualify on a valid entry, which
  * opens DisqualifyForm under the table. Plain staff components, no doodles.
  * Part 13b2b adds judging: ContestResultsPanel above the table, and a Placing and a Prize column

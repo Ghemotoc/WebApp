@@ -249,7 +249,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
   }) => {
     // Step 1: the writer picks Sage in the story's settings.
     const settings = await openAs(browser, 'adult_writer', `/write/s/${storySlug}/settings`);
-    const colour = settings.getByLabel('Colour for quote and picture cards');
+    const colour = settings.getByLabel('Color for quote and picture cards');
     await expect(colour).toHaveValue('default');
     await colour.selectOption('sage');
     await settings.getByRole('button', { name: 'Save changes' }).click();

@@ -18,6 +18,7 @@ import { Switch } from '@/components/ui/Switch';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import { storyVisibilities } from '@/schemas/story';
+import { headingInSentence } from '@/lib/wordInSentence';
 import type { SetStoryAnswer, StoryAnswers } from '../hooks/storyAnswers';
 import { settingsRowHintId } from '../lib/settingsRowIds';
 
@@ -43,7 +44,7 @@ function VisibilityRow({ answers, set }: StoryWhoCanReadSectionProps) {
   const line = t(`visibility.hints.${chosen}`);
   const hint = t('visibility.chosenHint', {
     name: t(`visibility.options.${chosen}`),
-    hint: line.charAt(0).toLocaleLowerCase(i18n.language) + line.slice(1),
+    hint: headingInSentence(line, i18n.language),
   });
   return (
     <SettingsRow id="story-visibility" label={t('visibility.label')} hint={hint}>

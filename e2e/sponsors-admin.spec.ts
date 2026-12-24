@@ -91,7 +91,7 @@ test.describe('Staff › Sponsors (S1-E12-02)', () => {
     await card.getByRole('button', { name: 'Approve' }).click();
     // The refusal is the alert; the card's intro line starts with the same words, so match the alert only.
     await expect(
-      page.getByRole('alert').filter({ hasText: 'Tick every check before you approve.' }),
+      page.getByRole('alert').filter({ hasText: 'Select every check before you approve.' }),
     ).toBeVisible();
     for (const check of await card.getByRole('checkbox').all()) await check.check();
     await card.getByRole('button', { name: 'Approve' }).click();

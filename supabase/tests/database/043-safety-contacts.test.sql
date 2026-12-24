@@ -17,9 +17,12 @@ select plan(18);
 
 /* ---------- 1. The seed ---------- */
 
-select set_eq(
-  $$ select distinct country_code from public.safety_contacts where country_code <> 'ZZ' $$,
-  $$ values ('RO'), ('GB'), ('IE'), ('US'), ('CA'), ('AU'), ('NZ'), ('SG'), ('ZA'), ('IN') $$,
+-- More countries join with the languages of the site (S1-E18-05), so only a missing one fails.
+select is_empty(
+  $$ select seeded.country_code
+     from (values ('RO'), ('GB'), ('IE'), ('US'), ('CA'), ('AU'), ('NZ'), ('SG'), ('ZA'), ('IN'))
+       as seeded (country_code)
+     except select country_code from public.safety_contacts $$,
   'every country of the research file is seeded');
 select results_eq(
   $$ select kind::text, link, last_checked_on::text from public.safety_contacts where country_code = 'ZZ' order by kind $$,

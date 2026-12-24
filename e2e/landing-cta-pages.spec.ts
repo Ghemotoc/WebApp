@@ -3,18 +3,17 @@
  * A10d Write, A10e Read, A10f Together and A10g Classes; migration
  * 20270205101123_landing_pages_write_read_together_classes). Since LANDING-FIX-1b (boards A10dp
  * to A10gp, migration …101133_landing_fix_1b_one_look_per_page) each page has its own hero: the
- * Write hero is the try-it editor, the Read hero a page of a first chapter with a Night switch,
- * and Together and Classes keep their product picture beside the words.
+ * Write hero is the try-it editor, the Read hero a passage to try the reader with (S1-E11-94; its
+ * own tests are in read-page.spec.ts), and Classes a class space with an assignment (S1-E11-96;
+ * classes-page.spec.ts).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - each page opens with its h1, its own hero (the try-it editor, a first chapter, or a product
- *   picture with its description as the alt text) and the main button that goes where the board
- *   says: Join free to Sign up for Write and Together, Start reading straight to Discover, Write to us straight to Contact us;
+ * - each page opens with its h1, its own hero (the try-it editor, a passage, a story with its
+ *   comments or a class) and the main button that goes where the board says: Join free to Sign up
+ *   for Write and Together, Start reading straight to Discover, Start a class space straight to
+ *   Contact us;
  * - the Write page's small editor, in the hero, takes typing and counts the words, saving nothing;
- * - the Read page's hero shows a first chapter from a classic, with its link, "Another one" and a
- *   Night switch that darkens only the paper;
- * - Together pins threads and spaces on a noticeboard; Classes shows the term and a facts table;
  * - the visitor's menus open each page;
  * - each page follows the look rules and passes axe at 390, 768 and 1440 px, light and night,
  *   ro and en.
@@ -29,14 +28,12 @@ import { expectNoDoodles } from './support/noDoodles';
 
 /**
  * What each page should show: its address, title, main button and its hero's own part: a region
- * named for the tool it holds (Write, Read) or the product picture's description (Together,
- * Classes).
+ * named for the tool it holds.
  */
 const pages = [
   {
     slug: 'write',
-    title:
-      /^Write stories online, one chapter at a time\.\s*Find the people who want to read them\.$/,
+    title: /^Write stories online, one chapter at a time$/,
     hero: { region: 'Try the editor' },
     button: 'Join free',
     href: '/sign-up?next=%2Fwrite%2Fnew',
@@ -44,23 +41,22 @@ const pages = [
   {
     slug: 'read',
     title: /^Read stories online, free\.\s*For the ride in and the ride home\.$/,
-    hero: { region: 'Read a first chapter now' },
+    hero: { region: 'Marley’s Ghost' },
     button: 'Start reading',
     href: '/discover',
   },
   {
     slug: 'together',
-    title: /^Talk about stories, line by line\.\s*With everyone reading them\.$/,
-    hero: { picture: 'A forum thread where the writer replies' },
+    title: /^An online writing community that talks about stories, line by line$/,
+    hero: { region: 'The Salt Mine Choir, chapter 1' },
     button: 'Join free',
     href: '/sign-up?next=%2Fforums',
   },
   {
     slug: 'teachers',
-    title:
-      /^Creative writing for schools, in a private space\.\s*Pupils write, read and note each other’s lines\.$/,
-    hero: { picture: 'A private class space, teacher’s view' },
-    button: 'Write to us',
+    title: /^Creative writing for schools, in a private space$/,
+    hero: { region: 'Creative writing' },
+    button: 'Start a class space',
     href: '/contact',
   },
 ] as const;
@@ -113,12 +109,8 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
     }) => {
       await page.goto(`/c/${landing.slug}`);
       await expect(page.getByRole('heading', { level: 1, name: landing.title })).toBeVisible();
-      // The Write and Read heroes hold a tool a visitor can use, named for it; the product
-      // picture is one image for screen readers, named by its description.
-      const heroPart =
-        'region' in landing.hero
-          ? page.getByRole('region', { name: landing.hero.region })
-          : page.getByRole('img', { name: landing.hero.picture });
+      // Each hero holds a working part of the product, a region with a name of its own.
+      const heroPart = page.getByRole('region', { name: landing.hero.region, exact: true });
       await expect(heroPart).toBeVisible();
       // The hero's main button comes first in the page's main part (the top bar has its own Join
       // free), before the call to action at the end.
@@ -140,43 +132,10 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
     await expect(editor).toBeVisible();
     await editor.getByLabel('Story text').fill('Three small words');
     await expect(page.getByText('3 words')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Join free to write for real' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Keep it: join free' })).toHaveAttribute(
       'href',
       '/sign-up',
     );
-  });
-
-  test('the Read hero offers a first chapter of a classic, another one and Night', async ({
-    page,
-  }) => {
-    await page.goto('/c/read');
-    const paper = page.getByRole('region', { name: 'Read a first chapter now' });
-    const chapterLink = paper.getByRole('link', { name: /^Read chapter 1: / });
-    await expect(chapterLink).toHaveAttribute('href', /^\/s\/[^/]+\/[^/]+$/);
-    await paper.getByRole('button', { name: 'Another one' }).click();
-    await expect(chapterLink).toBeVisible();
-    // Night darkens the paper only; the page keeps its day look.
-    const night = paper.getByRole('button', { name: 'Night' });
-    await night.click();
-    await expect(night).toHaveAttribute('aria-pressed', 'true');
-    await expect(paper.locator('[data-theme="night"]')).toHaveCount(1);
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'night');
-  });
-
-  test('Together pins threads and spaces; Classes shows the term and the facts', async ({
-    page,
-  }) => {
-    await page.goto('/c/together');
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'Where the talking happens' }),
-    ).toBeVisible();
-    // exact: the hero's forum picture shows a longer thread title that starts the same way.
-    await expect(page.getByText('Who is the forty-first voice?', { exact: true })).toBeVisible();
-    await expect(page.getByText('Poetry Tuesday', { exact: true })).toBeVisible();
-    await page.goto('/c/teachers');
-    await expect(page.getByText('Priced per school.').first()).toBeVisible();
-    await expect(page.getByRole('heading', { level: 3, name: 'Set up the space' })).toBeVisible();
-    await expect(page.getByRole('term').filter({ hasText: 'Countries' })).toBeVisible();
   });
 
   test('a visitor’s Classes menu opens the page for teachers', async ({ page }) => {
@@ -185,7 +144,9 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
     await page.getByRole('button', { name: 'Classes' }).click();
     await page.getByRole('menuitem', { name: 'For teachers' }).click();
     await expect(page).toHaveURL(/\/c\/teachers$/);
-    await expect(page.getByRole('img', { name: pages[3].hero.picture })).toBeVisible();
+    await expect(
+      page.getByRole('region', { name: pages[3].hero.region, exact: true }),
+    ).toBeVisible();
   });
 
   for (const view of everyView(pages.map((landing) => `/c/${landing.slug}`))) {

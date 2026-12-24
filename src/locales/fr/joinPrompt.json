@@ -1,0 +1,18 @@
+{
+  "dialog": {
+    "heading": "Garde chaque histoire commencée",
+    "body": "Retrouve ta page dans chaque livre et suis des auteurs. C’est gratuit et cela prend une minute.",
+    "join": "S’inscrire gratuitement",
+    "orJoinWith": "ou s’inscrire avec",
+    "otherWays": "S’inscrire autrement",
+    "joinWithGoogle": "S’inscrire avec Google",
+    "joinWithApple": "S’inscrire avec Apple",
+    "joinWithMicrosoft": "S’inscrire avec Microsoft",
+    "joinWithDiscord": "S’inscrire avec Discord",
+    "haveAccount": "Tu as déjà un compte ?",
+    "logIn": "Se connecter",
+    "notNow": "Pas maintenant",
+    "covers": "Des histoires pour commencer",
+    "coverName": "{{title}}, de {{writer}}"
+  }
+}

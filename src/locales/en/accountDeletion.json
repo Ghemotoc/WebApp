@@ -4,6 +4,9 @@
     "intro_one": "Closes at once, deleted for good {{count}} day later. Logging in before then cancels it.",
     "intro_few": "Closes at once, deleted for good {{count}} days later. Logging in before then cancels it.",
     "intro_other": "Closes at once, deleted for good {{count}} days later. Logging in before then cancels it.",
+    "introNow_one": "Delete now skips the {{count}} day.",
+    "introNow_few": "Delete now skips the {{count}} days.",
+    "introNow_other": "Delete now skips the {{count}} days.",
     "start": "Delete account",
     "loadFailed": "Couldn’t check the account. Reload the page.",
     "deleteLabel": "Delete the account",
@@ -14,6 +17,11 @@
   "confirm": {
     "heading": "Delete the account?",
     "body": "Closes now, deleted for good on {{date}}. Logging in before then cancels it.",
+    "bodyLater_one": "In {{count}} day: closes now, deleted for good on {{date}}. Logging in before then cancels it.",
+    "bodyLater_few": "In {{count}} days: closes now, deleted for good on {{date}}. Logging in before then cancels it.",
+    "bodyLater_other": "In {{count}} days: closes now, deleted for good on {{date}}. Logging in before then cancels it.",
+    "bodyNow": "Now: deleted for good at once, with no way back.",
+    "copyFirst": "Download a copy of the data first",
     "logInAgainLabel": "Log in again to confirm",
     "logInAgainHint": "So nobody can delete it from a device left signed in.",
     "otherWays": "Log in again with",
@@ -28,16 +36,33 @@
       "failed": "Couldn’t log in again. Try again in a minute.",
       "signInAgain": "Logged in a while ago. Log in again to confirm.",
       "staffAccount": "Staff account. Ask an owner to remove the staff role first.",
-      "deleteFailed": "Couldn’t delete the account. Try again in a minute."
+      "deleteFailed": "Couldn’t delete the account. Try again in a minute.",
+      "signedOut": "Logged out, or the account is already deleted. Reload the page.",
+      "nowIsOff": "Delete now isn’t available at the moment. Nothing was deleted.",
+      "noAnswer": "No answer came back. Reload the page to see if the account is deleted."
     },
     "forumPosts": "Forum posts stay, as “Deleted account” with no profile.",
+    "effects": {
+      "classes_one": "{{count}} class stays without a teacher. Its points and competitions go.",
+      "classes_few": "{{count}} classes stay without a teacher. Their points and competitions go.",
+      "classes_other": "{{count}} classes stay without a teacher. Their points and competitions go.",
+      "spaces_one": "{{count}} space stays without an owner. Hand it over first to keep it running.",
+      "spaces_few": "{{count}} spaces stay without an owner. Hand them over first to keep them running.",
+      "spaces_other": "{{count}} spaces stay without an owner. Hand them over first to keep them running.",
+      "contestEntries_one": "{{count}} contest entry goes too.",
+      "contestEntries_few": "{{count}} contest entries go too.",
+      "contestEntries_other": "{{count}} contest entries go too.",
+      "unknown": "Classes and spaces run from this account lose their owner. Contest entries go too."
+    },
     "typeLabel": "Type {{handle}} to confirm",
     "typeMissing": "Type {{handle}} to confirm first.",
     "typeWrong": "That isn’t {{handle}}. Type the username exactly.",
     "close": "Close",
     "delete_one": "Delete in {{count}} day",
     "delete_few": "Delete in {{count}} days",
-    "delete_other": "Delete in {{count}} days"
+    "delete_other": "Delete in {{count}} days",
+    "deleteNow": "Delete now",
+    "goBack": "Go back"
   },
   "closing": {
     "heading": "Account closing",
@@ -59,7 +84,8 @@
       "mindText": "Keep the account: nothing is lost."
     },
     "stateTitle": "Deleted for good on {{date}}",
-    "stateText": "Profile, stories and comments are hidden until then. Keeping the account brings it all back."
+    "stateText": "Profile, stories and comments are hidden until then. Keeping the account brings it all back.",
+    "nowText": "Delete now skips the days left: deleted for good at once, with no way back."
   },
   "page": {
     "heading": "Delete an account",
@@ -79,6 +105,12 @@
       "daysText_one": "Delete in {{count}} day leaves {{count}} day to change the mind.",
       "daysText_few": "Delete in {{count}} days leaves {{count}} days to change the mind.",
       "daysText_other": "Delete in {{count}} days leaves {{count}} days to change the mind.",
+      "daysOrNowTitle_one": "{{count}} day, or now",
+      "daysOrNowTitle_few": "{{count}} days, or now",
+      "daysOrNowTitle_other": "{{count}} days, or now",
+      "daysOrNowText_one": "Delete in {{count}} day leaves {{count}} day to change the mind. Delete now has no way back.",
+      "daysOrNowText_few": "Delete in {{count}} days leaves {{count}} days to change the mind. Delete now has no way back.",
+      "daysOrNowText_other": "Delete in {{count}} days leaves {{count}} days to change the mind. Delete now has no way back.",
       "staysTitle": "What stays",
       "staysText": "Forum posts, as “Deleted account” with no profile."
     },
@@ -89,7 +121,25 @@
       "confirmBold": "Type the username to confirm,",
       "confirmRest_one": "then choose Delete in {{count}} day.",
       "confirmRest_few": "then choose Delete in {{count}} days.",
-      "confirmRest_other": "then choose Delete in {{count}} days."
+      "confirmRest_other": "then choose Delete in {{count}} days.",
+      "confirmRestOrNow_one": "then choose Delete in {{count}} day or Delete now.",
+      "confirmRestOrNow_few": "then choose Delete in {{count}} days or Delete now.",
+      "confirmRestOrNow_other": "then choose Delete in {{count}} days or Delete now."
+    }
+  },
+  "deleted": {
+    "title": "Deleted.",
+    "lead": "The account is closed for good and logged out on every device.",
+    "heading": "Account deleted",
+    "stateTitle": "{{handle}} is deleted",
+    "emailSent": "An email confirms it.",
+    "emailNotSent": "The email that confirms it didn’t go out. This page is the confirmation.",
+    "done": "Done",
+    "notes": {
+      "staysTitle": "What stays",
+      "staysText": "Forum posts, as “Deleted account” with no profile.",
+      "lawTitle": "Kept for the law",
+      "lawText": "What the law or the Terms make us keep stays out of sight until its time is up."
     }
   }
 }

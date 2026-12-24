@@ -1,0 +1,139 @@
+{
+  "title": "Statistik för berättelser",
+  "intro": "Bara summor. Läsare nämns aldrig med namn, och under 5 visas som färre än 5.",
+  "breadcrumbLabel": "Var du är",
+  "writing": "Skrivande",
+  "everyStory": "Alla berättelser",
+  "download": "Ladda ner CSV",
+  "fileName": "{{title}} statistik {{first}} till {{last}}.csv",
+  "loadFailed": "Det gick inte att ladda statistiken. Försök igen.",
+  "notFound": "Berättelsen finns inte bland dem du skriver.",
+  "fewerThanFive": "färre än 5",
+  "filters": {
+    "story": "Berättelse",
+    "period": "Period",
+    "periods": {
+      "7d": "Senaste 7 dagarna",
+      "30d": "Senaste 30 dagarna",
+      "90d": "Senaste 90 dagarna",
+      "12m": "Senaste 12 månaderna",
+      "sinceStart": "Sedan kapitel 1",
+      "twoDates": "Två datum"
+    },
+    "from": "Från",
+    "to": "Till",
+    "compare": "Jämför med perioden före",
+    "range": "{{first}} till {{last}}",
+    "rangeCompared": "{{first}} till {{last}}, jämfört med {{beforeFirst}} till {{beforeLast}}",
+    "datesMissing": "Välj båda datumen. Det första får inte vara senare än det andra."
+  },
+  "totals": {
+    "heading": "Summor",
+    "reads": "Läsningar",
+    "finished": "Läsare som läste klart",
+    "finishedPercent": "Läste till slutet",
+    "likes": "Gilla-markeringar",
+    "comments": "Kommentarer",
+    "followers": "Nya följare",
+    "followersFree": "Följare",
+    "shares": "Delningar",
+    "up": "upp {{percent}} % mot perioden före",
+    "down": "ner {{percent}} % mot perioden före",
+    "same": "samma som perioden före"
+  },
+  "chapters": {
+    "heading": "Kapitel",
+    "note": "Samma siffror som i skribentens översikt, gratis för alla skribenter.",
+    "chapter": "Kapitel",
+    "chapterNumber": "Kapitel {{position}}",
+    "reads": "Läsningar",
+    "likes": "Gilla-markeringar",
+    "comments": "Kommentarer",
+    "showEarlier": "Visa kapitel 1 till {{last}}",
+    "showFewer": "Visa de senaste 5 kapitlen",
+    "empty": "Inget kapitel är ute än."
+  },
+  "view": {
+    "label": "Visa {{section}} som",
+    "chart": "Diagram",
+    "table": "Tabell"
+  },
+  "readThrough": {
+    "heading": "Läser vidare",
+    "note": "Andel av läsarna av kapitel 1 som nådde varje kapitel.",
+    "oneStory": "Välj en berättelse för att se hur många som läser vidare.",
+    "starters": "Började på kapitel 1 under perioden: {{value}}",
+    "reached": "Läsare som nådde dit",
+    "percent": "Andel",
+    "endLabel": "{{percent}} nådde kapitel {{position}}",
+    "chartName": "Läser vidare, per kapitel: {{summary}}"
+  },
+  "countries": {
+    "heading": "Länder",
+    "note": "Läsningar per land.",
+    "item": "Land",
+    "other": "Andra länder"
+  },
+  "editions": {
+    "heading": "Utgåvor på olika språk",
+    "note": "Läsningar per utgåva av berättelsen.",
+    "item": "Utgåva"
+  },
+  "hours": {
+    "heading": "Bästa tiden att publicera",
+    "note": "Läsningar per veckodag och timme, rumänsk tid (en timme före svensk tid).",
+    "best": "{{day}} {{hour}} ger flest.",
+    "fewer": "Färre än 5",
+    "most": "Flest läsningar",
+    "day": "Dag",
+    "hour": "Timme",
+    "reads": "Läsningar",
+    "empty": "Inga läsningar under perioden än."
+  },
+  "rates": {
+    "heading": "Gilla-markeringar och kommentarer per 100 läsningar",
+    "note": "Per kapitel, så att korta och långa kapitel jämförs rättvist.",
+    "likes": "Gilla-markeringar per 100 läsningar",
+    "comments": "Kommentarer per 100 läsningar"
+  },
+  "sources": {
+    "heading": "Var läsningarna kommer från",
+    "note": "Räknas när en läsning börjar. Ingen webbadress sparas.",
+    "item": "Började från",
+    "names": {
+      "discover": "Läs och Hem",
+      "search": "Sök",
+      "tags": "Taggar",
+      "shared_link": "Delade länkar",
+      "profile": "Skribentens profil",
+      "other": "Annat"
+    }
+  },
+  "saves": {
+    "heading": "Sparat och delat",
+    "bookshelves": "Tillagd i bokhyllor",
+    "savedForLater": "Sparat till senare",
+    "library": "Tillagd i biblioteket",
+    "shares": "Delningar",
+    "quoteCards": "Citatkort"
+  },
+  "supporters": {
+    "heading": "Supportrar och intäkter",
+    "title": "Börjar med ersättningen till skribenter",
+    "body": "Supportrar, Premium-läsningar och annonsandel visas här när ersättningen till skribenter börjar."
+  },
+  "listEmpty": "Inga läsningar under perioden än.",
+  "reads": "Läsningar",
+  "csv": {
+    "section": "Avsnitt",
+    "item": "Post",
+    "value": "Värde",
+    "totals": "Summor",
+    "chapters": "Kapitel",
+    "countries": "Länder",
+    "editions": "Utgåvor på olika språk",
+    "sources": "Var läsningarna kommer från",
+    "saves": "Sparat och delat"
+  },
+  "signedOut": "Logga in för att se statistik för berättelserna du skriver."
+}

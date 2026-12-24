@@ -14,9 +14,17 @@
         <item quantity="few">Se închide imediat și se șterge definitiv după %1$s zile. O conectare până atunci anulează ștergerea.</item>
         <item quantity="other">Se închide imediat și se șterge definitiv după %1$s de zile. O conectare până atunci anulează ștergerea.</item>
     </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__settings__introNow">
+        <item quantity="one">Șterge acum sare peste ziua de așteptare.</item>
+        <item quantity="few">Șterge acum sare peste cele %1$s zile.</item>
+        <item quantity="other">Șterge acum sare peste cele %1$s de zile.</item>
+    </plurals>
     <string name="accountDeletion__confirm__heading">Ștergi contul?</string>
     <!-- %1 = date -->
     <string name="accountDeletion__confirm__body">Se închide acum și se șterge definitiv pe %1$s. O conectare până atunci anulează ștergerea.</string>
+    <string name="accountDeletion__confirm__bodyNow">Acum: se șterge definitiv pe loc, fără cale de întoarcere.</string>
+    <string name="accountDeletion__confirm__copyFirst">Descarcă întâi o copie a datelor</string>
     <string name="accountDeletion__confirm__logInAgainLabel">Conectează-te din nou ca să confirmi</string>
     <string name="accountDeletion__confirm__logInAgainHint">Ca nimeni să nu-l șteargă de pe un dispozitiv rămas conectat.</string>
     <string name="accountDeletion__confirm__otherWays">Conectează-te din nou cu</string>
@@ -31,7 +39,29 @@
     <string name="accountDeletion__confirm__failures__signInAgain">Conectarea e veche. Conectează-te din nou ca să confirmi.</string>
     <string name="accountDeletion__confirm__failures__staffAccount">Cont de echipă. Cere unui proprietar să scoată întâi rolul din echipă.</string>
     <string name="accountDeletion__confirm__failures__deleteFailed">Nu am putut șterge contul. Încearcă din nou peste un minut.</string>
+    <string name="accountDeletion__confirm__failures__signedOut">Ești deconectat sau contul e deja șters. Reîncarcă pagina.</string>
+    <string name="accountDeletion__confirm__failures__nowIsOff">Șterge acum nu e disponibil momentan. Nu s-a șters nimic.</string>
+    <string name="accountDeletion__confirm__failures__noAnswer">Nu a venit niciun răspuns. Reîncarcă pagina ca să vezi dacă s-a șters contul.</string>
     <string name="accountDeletion__confirm__forumPosts">Postările din forum rămân, ca „Cont șters”, fără profil.</string>
+    <string name="accountDeletion__confirm__effects__unknown">Clasele și spațiile conduse de acest cont rămân fără administrator. Dispar și înscrierile la concursuri.</string>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__confirm__effects__classes">
+        <item quantity="one">%1$s clasă rămâne fără profesor. Punctele și concursurile ei dispar.</item>
+        <item quantity="few">%1$s clase rămân fără profesor. Punctele și concursurile lor dispar.</item>
+        <item quantity="other">%1$s de clase rămân fără profesor. Punctele și concursurile lor dispar.</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__confirm__effects__spaces">
+        <item quantity="one">%1$s spațiu rămâne fără administrator. Predă-l întâi, ca să aibă cine să-l conducă.</item>
+        <item quantity="few">%1$s spații rămân fără administrator. Predă-le întâi, ca să aibă cine să le conducă.</item>
+        <item quantity="other">%1$s de spații rămân fără administrator. Predă-le întâi, ca să aibă cine să le conducă.</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__confirm__effects__contestEntries">
+        <item quantity="one">Dispare și %1$s înscriere la concurs.</item>
+        <item quantity="few">Dispar și %1$s înscrieri la concursuri.</item>
+        <item quantity="other">Dispar și %1$s de înscrieri la concursuri.</item>
+    </plurals>
     <!-- %1 = handle -->
     <string name="accountDeletion__confirm__typeLabel">Scrie %1$s ca să confirmi</string>
     <!-- %1 = handle -->
@@ -39,6 +69,14 @@
     <!-- %1 = handle -->
     <string name="accountDeletion__confirm__typeWrong">Nu e %1$s. Scrie numele de utilizator exact.</string>
     <string name="accountDeletion__confirm__close">Închide</string>
+    <string name="accountDeletion__confirm__deleteNow">Șterge acum</string>
+    <string name="accountDeletion__confirm__goBack">Înapoi</string>
+    <!-- %1 = count, %2 = date -->
+    <plurals name="accountDeletion__confirm__bodyLater">
+        <item quantity="one">În %1$s zi: se închide acum și se șterge definitiv pe %2$s. O conectare până atunci anulează ștergerea.</item>
+        <item quantity="few">În %1$s zile: se închide acum și se șterge definitiv pe %2$s. O conectare până atunci anulează ștergerea.</item>
+        <item quantity="other">În %1$s de zile: se închide acum și se șterge definitiv pe %2$s. O conectare până atunci anulează ștergerea.</item>
+    </plurals>
     <!-- %1 = count -->
     <plurals name="accountDeletion__confirm__delete">
         <item quantity="one">Șterge în %1$s zi</item>
@@ -69,6 +107,7 @@
     <!-- %1 = date -->
     <string name="accountDeletion__closing__stateTitle">Se șterge definitiv pe %1$s</string>
     <string name="accountDeletion__closing__stateText">Profilul, poveștile și comentariile sunt ascunse până atunci. Dacă păstrezi contul, totul revine.</string>
+    <string name="accountDeletion__closing__nowText">Șterge acum sare peste zilele rămase: contul se șterge definitiv pe loc, fără cale de întoarcere.</string>
     <string name="accountDeletion__page__heading">Șterge un cont</string>
     <string name="accountDeletion__page__stepsLabel">Cum</string>
     <string name="accountDeletion__page__logIn">Conectează-te</string>
@@ -94,6 +133,18 @@
         <item quantity="few">Șterge în %1$s zile lasă %1$s zile pentru răzgândire.</item>
         <item quantity="other">Șterge în %1$s de zile lasă %1$s de zile pentru răzgândire.</item>
     </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__page__notes__daysOrNowTitle">
+        <item quantity="one">%1$s zi sau acum</item>
+        <item quantity="few">%1$s zile sau acum</item>
+        <item quantity="other">%1$s de zile sau acum</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__page__notes__daysOrNowText">
+        <item quantity="one">Șterge în %1$s zi lasă %1$s zi pentru răzgândire. Șterge acum nu are cale de întoarcere.</item>
+        <item quantity="few">Șterge în %1$s zile lasă %1$s zile pentru răzgândire. Șterge acum nu are cale de întoarcere.</item>
+        <item quantity="other">Șterge în %1$s de zile lasă %1$s de zile pentru răzgândire. Șterge acum nu are cale de întoarcere.</item>
+    </plurals>
     <string name="accountDeletion__page__steps__logIn">Conectează-te.</string>
     <string name="accountDeletion__page__steps__openBold">Deschide Setări, apoi Cont.</string>
     <string name="accountDeletion__page__steps__openRest">Șterge contul e ultima casetă.</string>
@@ -104,4 +155,22 @@
         <item quantity="few">apoi alege Șterge în %1$s zile.</item>
         <item quantity="other">apoi alege Șterge în %1$s de zile.</item>
     </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__page__steps__confirmRestOrNow">
+        <item quantity="one">apoi alege Șterge în %1$s zi sau Șterge acum.</item>
+        <item quantity="few">apoi alege Șterge în %1$s zile sau Șterge acum.</item>
+        <item quantity="other">apoi alege Șterge în %1$s de zile sau Șterge acum.</item>
+    </plurals>
+    <string name="accountDeletion__deleted__title">Șters.</string>
+    <string name="accountDeletion__deleted__lead">Contul e închis definitiv și deconectat de pe toate dispozitivele.</string>
+    <string name="accountDeletion__deleted__heading">Cont șters</string>
+    <!-- %1 = handle -->
+    <string name="accountDeletion__deleted__stateTitle">%1$s e șters</string>
+    <string name="accountDeletion__deleted__emailSent">Un email confirmă ștergerea.</string>
+    <string name="accountDeletion__deleted__emailNotSent">Emailul de confirmare nu a plecat. Pagina aceasta e confirmarea.</string>
+    <string name="accountDeletion__deleted__done">Gata</string>
+    <string name="accountDeletion__deleted__notes__staysTitle">Ce rămâne</string>
+    <string name="accountDeletion__deleted__notes__staysText">Postările din forum, ca „Cont șters”, fără profil.</string>
+    <string name="accountDeletion__deleted__notes__lawTitle">Păstrat pentru lege</string>
+    <string name="accountDeletion__deleted__notes__lawText">Ce ne obligă legea sau Termenii să păstrăm rămâne ascuns până îi trece timpul.</string>
 </resources>
