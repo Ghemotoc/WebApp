@@ -38,9 +38,13 @@ export interface SelectGroup {
 export interface SelectProps {
   /** Unique id; the label points at it. */
   id: string;
-  /** The label. Always present for screen readers; shown on screen when isLabelVisible. */
+  /**
+   * The label. Always present for screen readers; shown on screen when isLabelVisible.
+   * 'from-tablet' shows it from 640 px only, where a heading beside it already says the same
+   * ("Populært" and "Populært i" on Read; S1-E18-22).
+   */
   label: string;
-  isLabelVisible?: boolean;
+  isLabelVisible?: boolean | 'from-tablet';
   options: SelectOption[];
   /** When given, the choices are drawn in these named groups instead of `options`. */
   groups?: SelectGroup[];
@@ -85,7 +89,11 @@ const selectSizeClasses: Record<'md' | 'sm', string> = {
  * @param isLabelStrong - whether a label beside it takes the label style
  * @returns the two class strings
  */
-function labelLayout(isLabelVisible: boolean, isLabelAbove: boolean, isLabelStrong: boolean) {
+function labelLayout(
+  isLabelVisible: boolean | 'from-tablet',
+  isLabelAbove: boolean,
+  isLabelStrong: boolean,
+) {
   // A label above the drop-down is always shown: a form field's label is never hidden
   // (WCAG 3.3.2; bundle 10, boards J11 and J20), so isLabelAbove alone is enough.
   if (isLabelAbove) {
@@ -106,7 +114,10 @@ function labelLayout(isLabelVisible: boolean, isLabelAbove: boolean, isLabelStro
   }
   return {
     wrapper: 'inline-flex flex-wrap items-center gap-2',
-    label: 'type-meta font-semibold text-ink-muted',
+    label: cn(
+      'type-meta font-semibold text-ink-muted',
+      isLabelVisible === 'from-tablet' && 'max-sm:sr-only',
+    ),
   };
 }
 

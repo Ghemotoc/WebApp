@@ -72,11 +72,21 @@ test.describe('the Together page', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/c/together');
     await expect(box.getByRole('listitem').first()).toBeVisible();
-    const wide = await places();
-    expect(wide.comment.left).toBeGreaterThan(wide.line.right);
+    // The page may still move while its pictures and fonts arrive, or after the window changes its
+    // size, and the two places are read one after the other. So the test asks until they are still.
+    await expect
+      .poll(async () => {
+        const { line, comment } = await places();
+        return comment.left - line.right;
+      })
+      .toBeGreaterThan(0);
     await page.setViewportSize({ width: 390, height: 844 });
-    const narrow = await places();
-    expect(narrow.comment.top).toBeGreaterThan(narrow.line.bottom);
+    await expect
+      .poll(async () => {
+        const { line, comment } = await places();
+        return comment.top - line.bottom;
+      })
+      .toBeGreaterThan(0);
   });
 
   test('the buttons go where they say', async ({ page }) => {

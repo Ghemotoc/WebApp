@@ -19,6 +19,7 @@ import { expect, test } from './support/test';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { addEnoughStories, removeEnoughStories } from './support/enoughStories';
 import { storyNumber } from './support/storyNumbers';
 
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
@@ -32,6 +33,7 @@ const defaultShelves =
 
 /** Removes this spec's stories, likes, comments and tag, and puts the setting back. */
 function cleanUp() {
+  removeEnoughStories();
   runSql(`delete from public.chapters where code like 'rnke2e%';
     delete from public.stories where slug like 'rank-e2e-%';
     delete from public.tags where normalised_name = '${tag}';
@@ -41,6 +43,8 @@ function cleanUp() {
 /** Two stories: "Liked" with two likes and a comment, "Quiet" newer but with nothing. */
 function seedStories() {
   cleanUp();
+  // A row shows from five stories on (S1-E5-24): new and finished ones, for every row checked here.
+  addEnoughStories({ isNew: true, isCompleted: true });
   runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
       completion_status, rating, first_published_at, last_chapter_published_at)
     values
