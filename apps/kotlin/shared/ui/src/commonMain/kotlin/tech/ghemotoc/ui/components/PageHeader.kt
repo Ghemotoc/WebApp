@@ -4,8 +4,8 @@
  * Who calls it: HomeScreen, and later the other tabs' first pages.
  * What it calls next: CenteredBar.
  *
- * StatusBarStrip stays put, so nothing scrolls under the clock or the camera; PageTitle scrolls
- * away with the page. Android's frame already keeps the page below the status bar, so there the
+ * Both stay put while the page scrolls under them (ListPage, S1-E16-18a), so nothing scrolls under
+ * the clock or the camera. Android's frame already keeps the page below the status bar, so there the
  * strip has no height; the iPhone's first pages reach the top edge.
  */
 package tech.ghemotoc.ui.components

@@ -51,10 +51,14 @@ class FakeHomeDatabase(
 fun memberDatabase() = FakeHomeDatabase(
     mutableMapOf(
         "my_discover_cards" to """{"continue_reading":{"story":${storyJson("salt")},
-            "place":{"chapter_code":"c-14","percent":60,"kind":"chapter","kind_number":14,"next_code":"c-15"}},"draft":null,"may_write":true}""",
+            "place":{"chapter_code":"c-14","percent":60,"kind":"chapter","kind_number":14,"next_code":"c-15"}},
+            "draft":null,"may_write":true}""",
         "my_reading_languages" to "null",
         "following" to listJson("salt", "poppy"),
         "trending" to listJson("ferry"),
         "completed" to listJson("ward"),
+        "my_member_hints" to """{"is_shown":true,"joined_on":"2026-01-02","today":"2026-12-23","hints":[]}""",
+        "landing_passage" to """{"passage":"I am no bird.","story_slug":"eyre","story_title":"Jane Eyre","author":"Charlotte Brontë",
+            "chapter_code":"c-23","chapter_title":"Chapter 23","choices":[]}""",
     ),
 )

@@ -1,4 +1,5 @@
 {
-  "editorOnWebsite": "Editorul este pe {{siteDomain}}. Intră acolo cu același cont.",
+  "editorOnWebsite": "Editorul este pe {{siteDomain}}",
+  "sameAccount": "Intră acolo cu același cont.",
   "openEditor": "Deschide editorul"
 }

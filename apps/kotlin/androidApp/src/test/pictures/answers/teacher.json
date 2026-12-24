@@ -3415,6 +3415,12 @@
             }
         ]
     },
+    "my_member_hints {}": {
+        "is_shown": false,
+        "joined_on": "2026-12-01",
+        "today": "2026-12-23",
+        "hints": []
+    },
     "my_message_settings {}": {
         "email": {
             "emails_on": true,

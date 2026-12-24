@@ -15,9 +15,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.components.LocalHasLineUnder
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.hasLargeText
 import tech.ghemotoc.ui.theme.GhemotocSpace
+
+/** How many stories a shelf shows with large text (Sasha's rules, 23 Dec 2026). */
+private const val SHELF_ROWS = 5
 
 /**
  * The shelf under its [title]; the covers scroll to the screen's edge.
@@ -41,11 +47,26 @@ internal fun ShelfSection(
             .padding(top = GhemotocSpace.medium),
     ) {
         SectionTitle(title, content.total.toString(), openList, Modifier.padding(horizontal = GhemotocSpace.pageMargin))
+        // The words on a cover can't grow, so with large text the shelf is a short list.
+        if (hasLargeText()) return@Column ShelfRows(content.stories, onOpenStory)
         StoryShelf(
             content.stories,
             edge = GhemotocSpace.pageMargin,
             onOpen = onOpenStory,
             viewMore = ViewMore(title, content.total, openList).takeIf { content.hasMore },
         )
+    }
+}
+
+/** The shelf as rows with title and writer; its name above them still opens the whole list. */
+@Composable
+private fun ShelfRows(stories: List<StoryCardAnswer>, onOpen: (StoryCardAnswer) -> Unit) {
+    val shown = stories.take(SHELF_ROWS)
+    Column(Modifier.padding(horizontal = GhemotocSpace.pageMargin)) {
+        shown.forEachIndexed { index, story ->
+            CompositionLocalProvider(LocalHasLineUnder provides (index < shown.lastIndex)) {
+                StoryRow(story, meta = story.writer.shownName, onOpen = { onOpen(story) })
+            }
+        }
     }
 }

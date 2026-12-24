@@ -61,6 +61,6 @@ fun SectionTitle(title: String, count: String?, onOpen: () -> Unit, modifier: Mo
             Text(title, Modifier.weight(1f, fill = false), style = GhemotocText.titleSection, color = GhemotocTokens.colors.heading)
             if (count != null) Text(count, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
         }
-        if (!hasLargeText()) ForwardArrow()
+        ForwardArrow()
     }
 }

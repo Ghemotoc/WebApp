@@ -3,10 +3,10 @@
 <resources>
     <string name="appHome__visitorTitle">Look around</string>
     <string name="appHome__newChapters">New chapters</string>
-    <string name="appHome__fromFollowed">From followed writers</string>
-    <!-- %1 = writer, %2 = number -->
-    <string name="appHome__poemPlace">%1$s · poem %2$s</string>
-    <string name="appHome__joinLine">Reading is free. Join to follow writers, write and leave notes.</string>
+    <string name="appHome__hideTips">Hide</string>
+    <string name="appHome__genresInSearch">Genres: in Search</string>
+    <string name="appHome__commentsTip">Turn comments on or off in story settings.</string>
+    <string name="appHome__statsTip">See reads for each chapter in Story stats.</string>
     <string name="appHome__ago__now">just now</string>
     <!-- %1 = count -->
     <plurals name="appHome__ago__minutes">
