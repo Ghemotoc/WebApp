@@ -41,6 +41,17 @@ SHEET_KEYS = {"also_known_as", "species", "pronouns", "age_or_born", "life_statu
 AREAS = {"characters", "relationship_map", "family_tree", "bible", "timeline"}
 
 
+
+def part_limits():
+    """The lines right after "begin" in every part: the part's own time limit (PART_MINUTES x 60 - 10
+    seconds, the runner's PART_MINUTES, default 5) and a 60-second limit on waiting for a lock. Both
+    are "set local", so they end with the part's transaction and never stay on a pooled session
+    (SECURITY and the CTO, 24 Dec 2026)."""
+    minutes = os.environ.get("PART_MINUTES", "5")
+    if not re.fullmatch(r"[1-9][0-9]{0,4}", minutes):
+        raise SystemExit("PART_MINUTES must be a whole number, 1 or more.")
+    return f"set local statement_timeout = '{int(minutes) * 60 - 10}s';\nset local lock_timeout = '60s';\n"
+
 def dollar_quote(text):
     """Wrap text in a dollar-quote tag that does not appear inside it."""
     while True:
@@ -176,7 +187,7 @@ def main(arguments):
     for number, calls in enumerate(parts, 1):
         with open(os.path.join(out_dir, f"part-{number:03d}.sql"), "w", encoding="utf-8") as out:
             out.write(f"-- Classic Story Atlases: part {number} of {len(parts)}. Safe to run twice.\n\nbegin;\n"
-                      "set local statement_timeout = 0;\n\n" + loader + "\n" + "".join(calls) + "\ncommit;\n")
+                      + part_limits() + "\n" + loader + "\n" + "".join(calls) + "\ncommit;\n")
     print(f"{len(ready)} atlases in {len(parts)} parts, written to {out_dir}")
     return 0
 

@@ -170,12 +170,23 @@ def read_list(path, vocabulary, genre_slugs):
     return works
 
 
+def part_limits():
+    """The lines right after "begin" in every part: the part's own time limit (PART_MINUTES x 60 - 10
+    seconds, the runner's PART_MINUTES, default 5) and a 60-second limit on waiting for a lock. Both
+    are "set local", so they end with the part's transaction and never stay on a pooled session
+    (SECURITY and the CTO, 24 Dec 2026)."""
+    minutes = os.environ.get("PART_MINUTES", "5")
+    if not re.fullmatch(r"[1-9][0-9]{0,4}", minutes):
+        raise SystemExit("PART_MINUTES must be a whole number, 1 or more.")
+    return f"set local statement_timeout = '{int(minutes) * 60 - 10}s';\nset local lock_timeout = '60s';\n"
+
+
 def part_text(number, total, works, tagger, vocabulary, mood_rules):
     """The full SQL of one part: a header comment, the functions, the tag names and one call per work."""
     head = (
         f"-- Classics tags: part {number} of {total} ({len(works)} works).\n"
         "-- Run the parts in order. Each part is safe to run twice; no chapter text is touched.\n\n"
-        "begin;\nset local statement_timeout = 0;\n\n"
+        "begin;\n" + part_limits() + "\n"
     )
     calls = "".join(
         "select pg_temp.tag_classic("

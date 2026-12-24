@@ -69,8 +69,6 @@ run_part_once() {
   local limit_seconds=$((part_minutes * 60))
   timeout --kill-after=30 "$limit_seconds" psql "$DATABASE_URL" --quiet --no-psqlrc \
     -v ON_ERROR_STOP=1 \
-    --command "set statement_timeout = '$((limit_seconds - 10))s'" \
-    --command "set lock_timeout = '60s'" \
     --file "$1" > /dev/null
 }
 
@@ -88,8 +86,11 @@ run_part() {
       echo "Part $1 failed (code $status). Run again with start_part $1 once it is fixed." >&2
       exit "$status"
     fi
-    echo "Part $1 gave no answer (code $status); trying it again."
-    sleep "$pause_seconds"
+    # The part's statement can go on in the database for up to its own limit (part_minutes x 60
+    # - 10 seconds, set inside the part), holding its rows; a quick retry would wait on them and
+    # stop at the 60-second lock limit. So wait one part's length first (the CTO, 24 Dec 2026).
+    echo "Part $1 gave no answer (code $status); trying it again in $((part_minutes * 60)) seconds."
+    sleep "$((part_minutes * 60))"
   done
 }
 

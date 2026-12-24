@@ -103,6 +103,8 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           PACK: ${{ inputs.pack }}
+          # Each part sets its own time limit from this (part_minutes x 60 - 10 seconds).
+          PART_MINUTES: ${{ inputs.part_minutes }}
         run: |
           # Tags mode: the genres and tags only, checked against the vocabulary before any SQL is
           # written (the script stops with a plain message at the first bad line).

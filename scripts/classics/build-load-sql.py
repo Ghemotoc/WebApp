@@ -223,6 +223,17 @@ def group_into_parts(calls):
     return parts
 
 
+def part_limits():
+    """The lines right after "begin" in every part: the part's own time limit (PART_MINUTES x 60 - 10
+    seconds, the runner's PART_MINUTES, default 5) and a 60-second limit on waiting for a lock. Both
+    are "set local", so they end with the part's transaction and never stay on a pooled session
+    (SECURITY and the CTO, 24 Dec 2026)."""
+    minutes = os.environ.get("PART_MINUTES", "5")
+    if not re.fullmatch(r"[1-9][0-9]{0,4}", minutes):
+        raise SystemExit("PART_MINUTES must be a whole number, 1 or more.")
+    return f"set local statement_timeout = '{int(minutes) * 60 - 10}s';\nset local lock_timeout = '60s';\n"
+
+
 def part_text(number, total, part, loader):
     """The full SQL of one part: a header comment, the loader, the calls and a check query."""
     titles = list(dict.fromkeys(title for title, _ in part))
@@ -231,8 +242,9 @@ def part_text(number, total, part, loader):
         "-- Run the parts in order. Each part is safe to run twice.\n"
         f"-- Works: {'; '.join(titles)[:900]}\n\nbegin;\n"
         # Supabase stops a statement after 2 minutes; a long novel's chapters can take longer to
-        # check and publish (part 298 of the 27 Nov load). This lifts it for this transaction only.
-        "set local statement_timeout = 0;\n"
+        # check and publish (part 298 of the 27 Nov load). The part's own limits replace it, for
+        # this transaction only.
+        + part_limits() +
         # Every chapter added or published made the database count the classics account's whole
         # library again for its writer rank, so a 300-chapter book took half an hour (4 Dec 2026).
         # This switches that count off for this transaction only (migration
