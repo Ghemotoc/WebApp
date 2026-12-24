@@ -51,8 +51,15 @@
       "writingFrom": "Writing from this prompt",
       "loadFailed": "Couldn’t load the writing prompt. Try again.",
       "empty": "A new prompt shows here soon.",
-      "bestThree": "the best three go on Prompt picks",
-      "bestThreeFirst": "The best three go on Prompt picks"
+      "storyTag": "Once published, the story carries the tag “{{name}}” and shows with the others from this prompt.",
+      "storiesHeading": "Stories from this prompt",
+      "storiesOfNamed": "Stories from the prompt “{{name}}”",
+      "noStories": "No stories from this prompt yet.",
+      "storiesFailed": "Couldn’t load the stories from this prompt. Try again."
+    },
+    "campaign": {
+      "until": "Campaign · until {{date}}",
+      "openPage": "About this campaign"
     },
     "promptPicks": {
       "heading": "Prompt picks",
@@ -393,20 +400,42 @@
     "failures": {
       "not_allowed": "This account can’t change the Writers’ hub.",
       "day_taken": "Another prompt already starts on that day. Pick a different day.",
-      "failed": "Couldn’t save the change. Try again."
+      "failed": "Couldn’t save the change. Try again.",
+      "campaign_overlaps": "Another campaign already runs on one of these days. Pick different days.",
+      "page_unknown": "There is no page with that address. Check the part after /c/."
     },
     "prompts": {
       "heading": "Prompt of the week",
-      "intro": "A prompt shows on the hub from its start day for 7 days. Writers can still open earlier prompts with “Another prompt”.",
+      "intro": "A prompt shows on the hub, on Home and on Together from its start day for 7 days. Writers can still open earlier prompts with “Another prompt”.",
       "add": "Add a prompt",
       "enLabel": "Prompt in English",
-      "roLabel": "Prompt in Romanian",
       "dayLabel": "Start day",
       "dayHint": "The first of its 7 days, in Romanian time.",
       "startsOn": "Starts {{day}}",
       "empty": "No prompt yet. The hub shows the card once the first one starts.",
       "listLabel": "Writing prompts, newest first",
-      "refused": "Fill in both texts, up to 300 characters each, and the start day."
+      "refused": "Fill in the prompt in English and the start day. A prompt has up to 300 characters in each language.",
+      "languageLabel": "Language beside English",
+      "wordsLabel": "Prompt · {{language}}",
+      "languagesComplete": "Every language has its own words.",
+      "languagesMissing": "Read in English in: {{languages}}.",
+      "tagEnLabel": "Short name in English",
+      "tagLabel": "Short name · {{language}}",
+      "tagHint": "The tag on the stories written from it, such as “New Year promise”. Up to 30 characters."
+    },
+    "campaigns": {
+      "heading": "Campaign prompts",
+      "intro": "A campaign prompt runs from its first to its last day, in a smaller box under the prompt of the week on the hub. One campaign runs at a time.",
+      "add": "Add a campaign prompt",
+      "dayHint": "The first day, in Romanian time.",
+      "lastDayLabel": "Last day",
+      "lastDayHint": "The last day the prompt shows, in Romanian time.",
+      "pageLabel": "Campaign page (optional)",
+      "pageHint": "The part of the page’s address after /c/, for example retell-a-classic. The link shows while the page is live.",
+      "runs": "{{day}} to {{lastDay}}",
+      "empty": "No campaign prompt yet.",
+      "listLabel": "Campaign prompts, newest first",
+      "refused": "Fill in the prompt in English, the start day and a last day that isn’t before it. A prompt has up to 300 characters in each language."
     },
     "promptPicks": {
       "heading": "Prompt picks",
@@ -544,6 +573,15 @@
       "legalTitle": "Privacy and terms",
       "legalLine": "How we handle data, and the rules of the platform"
     }
+  },
+  "promptsPage": {
+    "pageTitle": "Stories from prompts",
+    "searchTitle": "Writing prompts and the stories people wrote from them",
+    "intro": "Every week there’s a new idea for a story, a poem or an essay. Write your own, or read what other people made of it.",
+    "empty": "Nobody has written from this one yet. Want to go first?",
+    "helpHeading": "Help with writing",
+    "pathLine": "One short lesson and one small task a day",
+    "guidesLine": "How to plan, write and edit"
   },
   "path": {
     "documentTitle": "Learning path · {{productName}}",

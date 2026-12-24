@@ -147,7 +147,7 @@
     "count_other": "{{count}} de povești",
     "seenBy": {
       "onlyYou": "Doar tu",
-      "public": "Oricine are linkul"
+      "public": "Public"
     },
     "new": {
       "button": "Raft nou",
@@ -186,7 +186,7 @@
       "saveName": "Salvează numele",
       "saved": "Salvat",
       "audienceLabel": "Cine îl vede",
-      "audienceHint": "Public arată numele, poveștile și numele de utilizator al celui care l-a făcut.",
+      "audienceHint": "Public arată raftul pe profil, cu numele lui, poveștile și numele de utilizator.",
       "remove": "Scoate",
       "removeLabel": "Scoate {{title}} de pe acest raft",
       "delete": "Șterge raftul",

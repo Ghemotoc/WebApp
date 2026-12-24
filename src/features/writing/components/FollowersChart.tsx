@@ -13,7 +13,6 @@
  * FollowersLinePlot and FollowersTable to draw it.
  */
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { Notice } from '@/components/ui/Notice';
@@ -25,6 +24,7 @@ import {
   type FollowersRange,
 } from '../api/followersLine';
 import { useFollowersLine } from '../hooks/useFollowersLine';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 import { FollowersLinePlot } from './FollowersLinePlot';
 import { FollowersTable } from './FollowersTable';
@@ -44,15 +44,15 @@ function FollowersSwitches({
   view: FollowersView;
   onViewChange: (view: FollowersView) => void;
 }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <CompactSegments
-        legend={t('dashboard.followers.rangeLabel')}
+        legend={t('yourWriting:dashboard.followers.rangeLabel')}
         name="followers-range"
         options={followersRanges.map((days) => ({
           value: String(days),
-          label: t(`dashboard.followers.rangesShort.${days}`),
+          label: t(`yourWriting:dashboard.followers.rangesShort.${days}`),
         }))}
         value={String(range)}
         onChange={(value) => {
@@ -62,11 +62,11 @@ function FollowersSwitches({
         }}
       />
       <CompactSegments
-        legend={t('dashboard.followers.viewLabel')}
+        legend={t('yourWriting:dashboard.followers.viewLabel')}
         name="followers-view"
         options={[
-          { value: 'chart', label: t('dashboard.followers.chart') },
-          { value: 'table', label: t('dashboard.followers.table') },
+          { value: 'chart', label: t('yourWriting:dashboard.followers.chart') },
+          { value: 'table', label: t('yourWriting:dashboard.followers.table') },
         ]}
         value={view}
         onChange={onViewChange}
@@ -81,7 +81,7 @@ function FollowersSwitches({
  * @returns the section
  */
 export function FollowersChart() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   // Step 1: the range (90 days when the page opens; not saved), the view and the points.
   const [range, setRange] = useState<FollowersRange>(defaultFollowersRange);
   const [view, setView] = useState<FollowersView>('chart');
@@ -94,7 +94,7 @@ export function FollowersChart() {
       className="flex min-w-0 flex-col gap-4 rounded-card border border-border p-5 sm:p-6"
     >
       <h2 id="dashboard-followers-heading" className="m-0 type-subheading text-ink-heading">
-        {t('dashboard.followers.boxHeading')}
+        {t('yourWriting:dashboard.followers.boxHeading')}
       </h2>
       <FollowersSwitches
         range={range}
@@ -102,7 +102,9 @@ export function FollowersChart() {
         view={view}
         onViewChange={setView}
       />
-      {loadFailed && <Notice tone="error">{t('dashboard.followers.loadFailed')}</Notice>}
+      {loadFailed && (
+        <Notice tone="error">{t('yourWriting:dashboard.followers.loadFailed')}</Notice>
+      )}
       {points !== null && view === 'chart' && (
         <figure className="m-0">
           <FollowersLinePlot points={points} step={step} range={range} />

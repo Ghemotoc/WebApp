@@ -10,7 +10,6 @@
  * Who uses it: YourWritingPage. What it calls: useReadersWaiting (readers_waiting(), only once a
  * draft is known) and writingLead.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -20,6 +19,7 @@ import { useReadersWaiting } from '@/features/hub/hooks/useReadersWaiting';
 import type { DashboardChapter } from '../api/dashboard';
 import { latestDraftOf } from '../lib/dashboardChapters';
 import { writingLead } from '../lib/writingLead';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
 /** What the header needs. */
 export interface WritingHeaderProps {
@@ -40,7 +40,7 @@ export interface WritingHeaderProps {
  * @returns the row
  */
 function HeaderButtons({ draft }: { draft: DashboardChapter | undefined }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <div className="mt-1 flex flex-wrap items-center gap-3">
       {draft !== undefined && (
@@ -53,7 +53,7 @@ function HeaderButtons({ draft }: { draft: DashboardChapter | undefined }) {
       )}
       <Link to="/write/new" className={buttonClassName({ variant: 'secondary' })}>
         <ActionIcon name="plus" />
-        {t('yourWriting.newStory')}
+        {t('yourWriting:newStory')}
       </Link>
       <Link to="/plan" className={buttonClassName({ variant: 'secondary' })}>
         <ActionIcon name="map" />
@@ -74,7 +74,7 @@ export function WritingHeader({
   chapters,
   storyTitles,
 }: WritingHeaderProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   const draft = showsDetails ? latestDraftOf(chapters) : undefined;
   // The readers waiting are read only once there is a draft to name (null skips the call).
   const readers = useReadersWaiting(draft?.storySlug ?? null);
@@ -86,7 +86,7 @@ export function WritingHeader({
   return (
     <header className="flex flex-col items-start gap-3">
       <h1 id="write-heading" className="m-0 type-display text-ink-heading">
-        {t('yourWriting.heading')}
+        {t('yourWriting:heading')}
       </h1>
       {lead !== '' && <p className="m-0 type-lead text-ink">{lead}</p>}
       {showsDetails && <HeaderButtons draft={draft} />}

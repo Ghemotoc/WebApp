@@ -1,0 +1,111 @@
+/**
+ * PromptsPage: every writing prompt that has started and the stories written from it, at /prompts
+ * and in each other language (/ro/prompts) (S1-E11-107; Robert, 24 Dec 2026, 13:12 UTC: "they
+ * should create a specific area where people can see all the stories that were part of this prompt
+ * thing"; board "Prompts page (proposed)", A21-Prompts and A21b-PromptsEmpty).
+ *
+ * The breadcrumb "Read › Stories from prompts", the title and one line; then this week's prompt,
+ * the campaign and the earlier ones, newest first; "Help with writing" beside them. Anyone can
+ * read it. "/prompts#<ID>" opens it on one prompt: the tag on a story and "View more" on the
+ * Writers' hub lead there.
+ * Who shows it: the router. What it calls: usePromptsPage → prompts_page(), and PromptSection.
+ */
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
+
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
+import { Notice } from '@/components/ui/Notice';
+import { PageContainer } from '@/components/ui/PageContainer';
+import { SearchTitle } from '@/components/ui/SearchTitle';
+
+import type { PromptOnPage } from '../api/promptsPage';
+import { usePromptsPage } from '../hooks/usePromptsPage';
+import { useHubTranslation } from '../registerHubTranslations';
+
+import { PromptsHelpBox } from './PromptsHelpBox';
+import { PromptSection } from './PromptSection';
+
+/**
+ * The breadcrumb, the title and the line under it.
+ *
+ * @returns the page's header
+ */
+function PromptsHeader() {
+  const { t } = useHubTranslation();
+  const { t: tCommon } = useTranslation();
+  const steps = [
+    { label: tCommon('nav.read'), to: '/discover' },
+    { label: t('promptsPage.pageTitle') },
+  ];
+  return (
+    <header className="flex flex-col gap-3">
+      <Breadcrumb label={tCommon('website.help.breadcrumb')} steps={steps} />
+      <h1 className="page-title m-0">{t('promptsPage.pageTitle')}</h1>
+      <p className="m-0 type-long text-balance min-[600px]:type-lead">{t('promptsPage.intro')}</p>
+    </header>
+  );
+}
+
+/**
+ * Moves to the prompt the address names ("/prompts#<ID>"), once the prompts are on the page: the
+ * browser looked for it before they were there.
+ *
+ * @param isLoaded - true once the prompts are drawn
+ */
+function useLinkedPrompt(isLoaded: boolean) {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!isLoaded || hash === '') return;
+    document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [isLoaded, hash]);
+}
+
+/**
+ * The prompts, one under the other.
+ *
+ * @param props.prompts - the prompts in the page's order
+ * @returns the sections, or one line before the first prompt has started
+ */
+function PromptList({ prompts }: { prompts: PromptOnPage[] }) {
+  const { t } = useHubTranslation();
+  const now = new Date();
+  if (prompts.length === 0) return <p className="m-0 text-ink-muted">{t('hub.prompt.empty')}</p>;
+  // One prompt a view has the main button: the newest weekly one that still runs.
+  const thisWeek = prompts.find((prompt) => prompt.isCurrent && prompt.kind === 'weekly');
+  return prompts.map((prompt) => (
+    <PromptSection
+      key={prompt.promptId}
+      prompt={prompt}
+      isThisWeek={prompt === thisWeek}
+      now={now}
+    />
+  ));
+}
+
+/**
+ * Renders the page.
+ *
+ * @returns the header, the prompts with their stories and the box beside them
+ */
+export function PromptsPage() {
+  const { t } = useHubTranslation();
+  const { data: prompts, isError } = usePromptsPage();
+  useLinkedPrompt(prompts !== undefined);
+  return (
+    <PageContainer className="pt-10 pb-12">
+      <SearchTitle title={t('promptsPage.searchTitle')} />
+      <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="flex min-w-0 flex-col gap-10">
+          <PromptsHeader />
+          {isError && <Notice tone="error">{t('hub.prompt.loadFailed')}</Notice>}
+          {/* While it loads the column keeps a screen's height, so the box under it on a phone
+              doesn't jump. */}
+          {prompts === undefined && !isError && <div aria-hidden="true" className="min-h-screen" />}
+          {prompts !== undefined && <PromptList prompts={prompts} />}
+        </div>
+        <PromptsHelpBox />
+      </div>
+    </PageContainer>
+  );
+}

@@ -130,6 +130,16 @@ data class StoryMoodAnswer(
 )
 
 /**
+ * From storyPromptAnswerSchema in src/schemas/readingAnswers.ts.
+ */
+@Serializable
+data class StoryPromptAnswer(
+    @SerialName("prompt_id") val promptId: String,
+    @SerialName("prompt_kind") val promptKind: String,
+    val names: Map<String, String>,
+)
+
+/**
  * From storyPageAnswerSchema in src/schemas/readingAnswers.ts.
  */
 @Serializable
@@ -162,6 +172,7 @@ data class StoryPageAnswer(
     val labels: Labels,
     @SerialName("mature_gate") val matureGate: String? = null,
     @SerialName("historical_document") val historicalDocument: HistoricalDocumentAnswer? = null,
+    @SerialName("writing_prompt") val writingPrompt: StoryPromptAnswer? = null,
 ) {
     /** The values CompletionStatus takes. */
     @Serializable

@@ -30,7 +30,7 @@ describe('FooterSocialLinks', () => {
   });
 
   it('draws each one as a plain link to a new tab, named for the network', () => {
-    renderWithProviders(<FooterSocialLinks />, 'en');
+    renderWithProviders(<FooterSocialLinks footerRef={{ current: null }} />, 'en');
     const list = screen.getByRole('list');
     const links = within(list).getAllByRole('link');
     expect(links).toHaveLength(4);
@@ -42,7 +42,7 @@ describe('FooterSocialLinks', () => {
   });
 
   it('names the links in Romanian too', () => {
-    renderWithProviders(<FooterSocialLinks />, 'ro');
+    renderWithProviders(<FooterSocialLinks footerRef={{ current: null }} />, 'ro');
     expect(
       screen.getByRole('link', {
         name: `${brand.productName} pe TikTok (se deschide într-o filă nouă)`,

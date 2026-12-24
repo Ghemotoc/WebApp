@@ -231,11 +231,7 @@ export function AppLayout() {
   return (
     // While the trial runs on computers only, a phone or tablet sees one page instead (TRIAL-DESKTOP).
     <DesktopOnlyGate>
-      {/* With the tab bar on screen, the frame leaves room at its foot so the footer's last line is
-        never hidden under it: 64 px bar + 14 px gap + 26 px air, plus a phone's home bar. */}
-      <div
-        className={`flex min-h-dvh flex-col text-ink ${hasTabBar ? 'pb-[calc(104px+env(safe-area-inset-bottom))]' : ''}`}
-      >
+      <div className="flex min-h-dvh flex-col text-ink">
         <a
           href="#main"
           className="sr-only z-40 rounded-full bg-surface-solid px-4 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
@@ -263,7 +259,11 @@ export function AppLayout() {
         <LazyJoinPromptHost />
         {/* On a story's pages the footer starts with the story statement (CALM-9s); on the
             others with the page's own summary (FOOTER-SEO-1). */}
-        <PageFooter storyStatement={storyStatement} pageValues={footerPageValues} />
+        <PageFooter
+          storyStatement={storyStatement}
+          pageValues={footerPageValues}
+          hasTabBar={hasTabBar}
+        />
         {/* The floating tab bar, on narrow browse pages only (handoff "App header and tab bar"). */}
         {hasTabBar && <TabBar />}
         {/* "Report a bug" on the right edge, for members while the trial runs (TRIAL-FEEDBACK). */}

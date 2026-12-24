@@ -15,15 +15,18 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { expectStillWhileLoading } from './support/layoutShift';
 
 /** The pages whose whole first screen comes along. */
-const startPages = ['/', '/c/about', '/discover', '/classics', '/forums', '/help'];
+const startPages = ['/', '/c/about', '/discover', '/classics', '/forums', '/prompts', '/help'];
 
 /**
- * The pages that must stay still. Read is left out: the test database has no published story, so
- * its grey rows give way to one short line, which never happens on a site with stories.
+ * The pages that must stay still. Read and the writing prompts are left out: the test database has
+ * no published story and no started prompt, so the room kept for them gives way to one short line,
+ * which never happens on a site with stories. e2e/prompts-page.spec.ts checks the prompts' page
+ * with prompts on it.
  */
-const stillPages = startPages.filter((path) => path !== '/discover');
+const stillPages = startPages.filter((path) => path !== '/discover' && path !== '/prompts');
 
 /**
  * What Read asks for itself, because it shows below the first screen (S1-E4-14): its lower rows,
@@ -32,9 +35,6 @@ const stillPages = startPages.filter((path) => path !== '/discover');
  */
 const belowTheFirstScreen =
   /^(rpc\/(browse_stories .*"list_kind":"(updated|cookbooks|category)"|rising_writers )|categories\?)/;
-
-/** The most a page may move while it loads: Google's "good" (Core Web Vitals, layout shift). */
-const LARGEST_GOOD_SHIFT = 0.1;
 
 /**
  * Notes every read a page asks the server or the database for.
@@ -51,43 +51,6 @@ function readsOf(page: Page): string[] {
     reads.push(`${address.split('/rest/v1/').at(-1)} ${request.postData() ?? ''}`);
   });
   return reads;
-}
-
-/** Where the page keeps the sum of its own jumps (see countShifts). */
-type ShiftWindow = Window & { shifts: { total: number } };
-
-/**
- * Slows the connection to about 20 megabits a second with a 50 ms trip. On this machine's own
- * instant connection every part of a page arrives at once, and a real visitor's jumps never show.
- *
- * @param page - the browser page, before it opens an address
- */
-async function slowConnection(page: Page): Promise<void> {
-  const devTools = await page.context().newCDPSession(page);
-  await devTools.send('Network.enable');
-  await devTools.send('Network.emulateNetworkConditions', {
-    offline: false,
-    latency: 50,
-    downloadThroughput: 2_500_000,
-    uploadThroughput: 1_000_000,
-  });
-}
-
-/**
- * Adds up every jump the browser itself measures, from the first paint on.
- *
- * @param page - the browser page, before it opens an address
- */
-async function countShifts(page: Page): Promise<void> {
-  await page.addInitScript(() => {
-    const shifts = { total: 0 };
-    Object.assign(window, { shifts });
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        shifts.total += (entry as PerformanceEntry & { value: number }).value;
-      }
-    }).observe({ type: 'layout-shift', buffered: true });
-  });
 }
 
 for (const path of startPages) {
@@ -114,13 +77,7 @@ for (const path of stillPages) {
         locale: 'en-GB',
         viewport: { width, height: 900 },
       });
-      const page = await context.newPage();
-      await slowConnection(page);
-      await countShifts(page);
-      await page.goto(path, { waitUntil: 'networkidle' });
-      await expect(page.locator('h1').first()).toBeVisible();
-      const total = await page.evaluate(() => (window as unknown as ShiftWindow).shifts.total);
-      expect(total).toBeLessThan(LARGEST_GOOD_SHIFT);
+      await expectStillWhileLoading(await context.newPage(), path);
       await context.close();
     });
   }

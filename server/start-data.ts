@@ -30,6 +30,7 @@
  * What it calls: the database's REST endpoint, start-data-gate.ts, signup-context.ts and
  * signup-ip.ts.
  */
+import { firstVisitLanguageOf } from '../src/lib/browser-language.ts';
 import { landingPageArguments } from '../src/lib/landingPageRead.ts';
 import {
   START_DATA_ELEMENT_ID,
@@ -38,6 +39,7 @@ import {
   type StartData,
 } from '../src/lib/startDataFormat.ts';
 import { pageLanguageOf, pathWithoutPlace, plainAddressLanguage } from '../src/lib/websitePlace.ts';
+import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages.ts';
 
 import type { DatabaseSettings } from './link-preview.ts';
 import { pageReadLimit, readForPage } from './page-read.ts';
@@ -264,6 +266,11 @@ function forumsReads(page: StartPage): StartRead[] {
   ];
 }
 
+/** The writing prompts with their stories (PromptsPage, S1-E11-107): one read for the whole page. */
+function promptsReads(page: StartPage): StartRead[] {
+  return [{ target: 'rpc/prompts_page', body: { wanted_language: page.language } }];
+}
+
 /** The pages with one fixed address. */
 const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefined> = {
   '/': homeReads,
@@ -271,6 +278,7 @@ const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefi
   '/discover': discoverReads,
   '/classics': classicsReads,
   '/forums': forumsReads,
+  '/prompts': promptsReads,
 };
 
 /**
@@ -303,20 +311,27 @@ export function startReadsFor(page: StartPage): StartRead[] {
 
 /**
  * The language the app will most likely draw this page in: the address's own ("/ro/help"), else
- * the first of English and Romanian the browser asks for, else English (LANG-3). A visitor who
- * chose another language in this browser is not known here; their answers simply aren't used.
+ * the browser's own when the site knows it, else English (LANG-3). A visitor who chose another
+ * language in this browser is not known here, nor whether staff have closed a language; the
+ * answers then simply aren't used.
+ * S1-E18-27: before 24 Dec 2026 only English and Romanian counted, so a German visitor's page
+ * came with English answers and asked for the German ones only after the English page showed.
  *
  * @param request - the page's request
+ * @param offered - the languages the page exists in
  * @returns a language code
  */
-export function likelyLanguageOf(request: Request): string {
+export function likelyLanguageOf(
+  request: Request,
+  offered: readonly InterfaceLanguage[] = interfaceLanguages,
+): string {
   const addressLanguage = pageLanguageOf(new URL(request.url).pathname);
   if (addressLanguage !== plainAddressLanguage) return addressLanguage;
   // "ro-RO,ro;q=0.9,en;q=0.8": browsers write the list in the visitor's own order.
   const asked = (request.headers.get('Accept-Language') ?? '')
     .split(',')
-    .map((part) => part.trim().slice(0, 2).toLowerCase());
-  return asked.find((language) => language === 'ro' || language === 'en') ?? plainAddressLanguage;
+    .map((part) => (part.split(';')[0] ?? '').trim());
+  return firstVisitLanguageOf(asked, offered);
 }
 
 /**

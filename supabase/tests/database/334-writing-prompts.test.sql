@@ -49,6 +49,10 @@ create function pg_temp.prompt_of(wanted_slug text) returns uuid language sql se
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
+-- The weekly prompts loaded for 2027 (S1-E11-104) step aside, so that the start days below are free on
+-- every date.
+update public.writing_prompts set deleted_at = now() where deleted_at is null;
+
 /* ---------- 1. Who may write prompts ---------- */
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
@@ -59,8 +63,8 @@ select is(pg_temp.refusal($$ select public.admin_save_writing_prompt(null, 'Scri
   '42501', 'a moderator, who has no contests area, can''t either');
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
-select is(pg_temp.refusal($$ select public.admin_save_writing_prompt(null, ' ', 'Write', public.romania_today()) $$),
-  '23514', 'a prompt needs words in Romanian');
+select is(pg_temp.refusal($$ select public.admin_save_writing_prompt(null, 'Scrie', ' ', public.romania_today()) $$),
+  '23514', 'a prompt needs words in English');
 select is(pg_temp.refusal($$ select public.admin_save_writing_prompt(null, 'Scrie', 'Write', null) $$),
   '23514', 'and a start day');
 -- This week's prompt (started 2 days ago), last month's and next week's.

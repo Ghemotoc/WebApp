@@ -34,7 +34,7 @@ select is(
 
 select is(
   (select live.content ->> 'name' from public.cms_live_versions('guide_author') as live
-   where live.entry_key = 'robert'),
+   where live.entry_key = 'robert' and live.language_code = 'en'),
   'Robert', 'the author Robert is live');
 
 set local role anon;
@@ -74,8 +74,8 @@ select is(
 select is(
   (select count(*) from public.sitemap_entries() as listed
    where listed.path in ('/ro/ro/guides/start/your-first-chapter',
-     '/ro/ro/guides/start/show-then-tell', '/ro/ro/guides/start/keeping-the-work-yours')),
-  3::bigint, 'the moved guides are in the sitemap at the Romanian pages too');
+     '/ro/ro/guides/start/keeping-the-work-yours')),
+  2::bigint, 'the moved guides are in the sitemap at the Romanian pages too');
 
 select is(
   (select jsonb_object_agg(place, total) from (

@@ -1,12 +1,14 @@
--- Database test: the page about retelling The Wizard of Oz (S1-E11-101).
+-- Database test: the page about retelling The Wizard of Oz (S1-E11-101), with
+-- the book's full title (S1-E11-109).
 -- What it proves: the page waits for 4 January 2027, passes Publish, is a campaign page in the plum
--- theme and has every text in every language of the site; and Prompt picks is off.
+-- theme and has every text in every language of the site; Prompt picks is off; and the page, its
+-- prompt and the guide on story structure name the book, never the film alone.
 -- Test data: the migration's own rows, only read.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(7);
+select plan(12);
 
 /* ---------- 1. The page ---------- */
 
@@ -14,7 +16,7 @@ create temporary table oz_page on commit drop as
   select pages.id, pages.page_type, versions.content, versions.show_from, versions.status
   from public.landing_pages as pages
   join public.landing_page_versions as versions on versions.page_id = pages.id
-  where pages.slug = 'retell-the-wizard-of-oz';
+  where pages.slug = 'retell-the-wonderful-wizard-of-oz';
 
 select is((select row(page_type, status, show_from, content ->> 'theme')::text from oz_page),
   row('campaign', 'published', date '2027-01-04', 'plum')::text,
@@ -43,6 +45,31 @@ select is((select content #>> '{blocks,0,link}' from oz_page), '/hub',
 
 select is((select is_enabled from public.feature_flags where key = 'prompt_picks'), false,
   'Prompt picks is off, so the hub does not say that three stories are chosen');
+
+/* ---------- 3. The book's title, not the film's (S1-E11-109) ---------- */
+
+select is((select count(*)::integer from public.landing_pages where slug = 'retell-the-wizard-of-oz'), 0,
+  'the first address, which nobody saw, is gone');
+select is((select array[content::text like '%The Wizard of Oz%', content::text like '%a Wizard of Oz%',
+             content::text like '%where the Tin Woodman takes the shape%'] from oz_page),
+  array[false, false, true], 'the page has the full title and the Tin Woodman in English');
+select is((select array_agg(languages.code)
+           from oz_page, unnest(public.interface_language_codes()) as languages (code)
+           where not exists (
+             select 1 from jsonb_array_elements(content -> 'blocks') as blocks (block)
+             where blocks.block -> languages.code ->> 'body' like '%L. Frank Baum%1900%')), null,
+  'every language names L. Frank Baum and 1900, so the usual title is clearly the book');
+select is((select row(campaign_slug, prompt_en like 'Reimagine The Wonderful Wizard of Oz in%Tin Woodman%')::text
+           from public.writing_prompts where prompt_kind = 'campaign' and starts_on = date '2027-01-04'),
+  row('retell-the-wonderful-wizard-of-oz', true)::text,
+  'the campaign prompt has the full title too, and its link follows the page');
+select is((select array[versions.content::text like '%The Wizard of Oz%',
+             versions.content ->> 'subtitle' like 'How The Wonderful Wizard of Oz is built%']
+           from public.cms_versions as versions
+           where versions.content_kind = 'guide' and versions.language_code = 'en'
+             and versions.entry_key = 'story-structure-in-three-parts' and versions.status = 'published'
+           order by versions.show_from desc, versions.published_at desc limit 1),
+  array[false, true], 'the newest English guide on story structure has the full title everywhere');
 
 select * from finish();
 rollback;

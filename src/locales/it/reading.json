@@ -180,7 +180,10 @@
     "partsInLibraryFact_many": "{{have}} di {{count}} di parti",
     "partsInLibraryFact_other": "{{have}} di {{count}} parti",
     "visitorPrompt": "Accedi per seguire, mettere Mi piace o salvare.",
-    "moreLikeThis": "Altre storie così"
+    "moreLikeThis": "Altre storie così",
+    "promptTagLabel": "Storie nate dallo spunto “{{name}}”",
+    "weeklyPrompt": "Spunto della settimana",
+    "campaignPrompt": "Spunto di scrittura"
   },
   "reader": {
     "next": "Capitolo successivo",

@@ -4,7 +4,8 @@
  * for how long Undo can bring it back, and asks for the title to be typed before it deletes.
  *
  * What it shows: the title as the heading with Close ×; a body line ("The story is hidden at
- * once and waits 30 days in Recently deleted, with Undo. After that it is deleted for good.");
+ * once and waits 30 days in Recently deleted, with Undo. After that it is deleted for good."), with
+ * what a class and a contest lose (S1-E16-20; always said, because this page doesn't know either);
  * a meta line naming what goes with it ("3 published chapters, 1 draft and their comments and
  * notes go with it."); "Type the title to delete it"; then "Keep the story" (the main button)
  * and "Delete the story" (the red outline with a bin) on the left, in the board's order.
@@ -96,7 +97,9 @@ export function DeleteStoryDialog(props: DeleteStoryDialogProps) {
       title={t('deleteStory.dialogTitle', { title: story.title })}
     >
       <div className="flex flex-col gap-4">
-        <p className="m-0 type-body text-ink">{t('deleteStory.dialogBody')}</p>
+        <p className="m-0 type-body text-ink">
+          {t('deleteStory.dialogBody')} {t('deleteStory.dialogAlso')}
+        </p>
         <p className="m-0 type-meta text-ink-muted">{whatGoes}</p>
         <TextInput
           id={titleFieldId}
