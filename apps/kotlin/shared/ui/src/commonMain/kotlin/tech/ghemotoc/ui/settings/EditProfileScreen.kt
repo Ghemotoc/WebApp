@@ -10,20 +10,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,12 +29,14 @@ import tech.ghemotoc.data.LONGEST_BIO
 import tech.ghemotoc.data.LONGEST_HEADLINE
 import tech.ghemotoc.data.NameOutcome
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BarLink
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LabelledField
-import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.TextField
+import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
 import tech.ghemotoc.ui.library.PushedPage
@@ -83,10 +80,7 @@ import tech.ghemotoc.ui.resources.people__settings__websiteLabel
 import tech.ghemotoc.ui.resources.privacy__personalDetails__explain
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.signin.JoinOrLogIn
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 private const val BIO_LINES = 4
 
@@ -126,7 +120,7 @@ internal fun EditProfileScreen(modifier: Modifier) {
 private fun SaveButton(isBusy: Boolean, onSave: () -> Unit) {
     val words = if (isBusy) Res.string.account__settings__saving else Res.string.account__settings__save
     // While a save is on its way another press does nothing, as the model checks.
-    LinkButton(stringResource(words), onSave)
+    BarLink(stringResource(words), onSave)
 }
 
 /** The five fields. */
@@ -139,7 +133,7 @@ private fun ProfileFields(content: EditProfileContent, form: EditProfileState, m
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide)) {
         pageProblem(problems)?.let { ProblemLine(stringResource(it)) }
         NameFields(words, content, problems, focus, model)
-        LabelledField(
+        TextField(
             stringResource(Res.string.people__settings__headlineLabel),
             words.headline,
             { typed -> model.type { it.copy(headline = typed) } },
@@ -148,7 +142,7 @@ private fun ProfileFields(content: EditProfileContent, form: EditProfileState, m
                 .takeIf { problems.isHeadlineTooLong },
             hint = stringResource(Res.string.people__settings__headlineHint, LONGEST_HEADLINE),
         )
-        LabelledField(
+        TextField(
             stringResource(Res.string.people__settings__websiteLabel),
             words.website,
             { typed -> model.type { it.copy(website = typed) } },
@@ -159,7 +153,7 @@ private fun ProfileFields(content: EditProfileContent, form: EditProfileState, m
             problem = stringResource(Res.string.people__settings__websiteInvalid).takeIf { problems.isWebsiteWrong },
             hint = stringResource(Res.string.people__settings__websiteHint),
         )
-        LabelledField(
+        TextField(
             stringResource(Res.string.people__settings__bioLabel),
             words.bio,
             { typed -> model.type { it.copy(bio = typed) } },
@@ -182,7 +176,7 @@ private fun NameFields(
     model: EditProfileModel,
 ) {
     val days = content.changeDays
-    LabelledField(
+    TextField(
         stringResource(Res.string.account__penName__label),
         words.penName,
         { typed -> model.type { it.copy(penName = typed) } },
@@ -190,7 +184,7 @@ private fun NameFields(
         problem = problems.penName?.let { stringResource(penNameProblem(it), days.penName) },
         hint = stringResource(Res.string.account__settings__penNameHint, days.penName),
     )
-    LabelledField(
+    TextField(
         stringResource(Res.string.account__handle__label),
         words.handle,
         { typed -> model.type { it.copy(handle = typed) } },
@@ -253,27 +247,15 @@ private fun penNameProblem(outcome: NameOutcome): StringResource = when (outcome
 /** Asks before a phone number, an address or a school goes on a public profile. */
 @Composable
 private fun ContactDetailsQuestion(onSave: () -> Unit, onChange: () -> Unit) {
-    val colors = GhemotocTokens.colors
-    AlertDialog(
-        onDismissRequest = onChange,
+    WindowPage(
+        stringResource(Res.string.appProfile__contactDetailsQuestion),
+        onClose = onChange,
         // The safe answer is the main one.
-        confirmButton = { MainButton(stringResource(Res.string.appProfile__backToEditing), onChange) },
-        dismissButton = { QuietButton(stringResource(Res.string.appProfile__saveAnyway), onSave) },
-        title = {
-            Text(
-                stringResource(Res.string.appProfile__contactDetailsQuestion),
-                style = GhemotocText.titleWindow,
-            )
+        buttons = {
+            MainButton(stringResource(Res.string.appProfile__backToEditing), onChange)
+            QuietButton(stringResource(Res.string.appProfile__saveAnyway), onSave)
         },
-        text = {
-            Text(
-                stringResource(Res.string.privacy__personalDetails__explain),
-                style = GhemotocText.body,
-            )
-        },
-        shape = RoundedCornerShape(GhemotocRadii.dialog),
-        containerColor = colors.surfaceDialog,
-        titleContentColor = colors.heading,
-        textContentColor = colors.body,
-    )
+    ) {
+        WindowText(stringResource(Res.string.privacy__personalDetails__explain))
+    }
 }

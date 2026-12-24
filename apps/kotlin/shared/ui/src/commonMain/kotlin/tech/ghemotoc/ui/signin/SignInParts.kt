@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,10 +32,12 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.LabelledField
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.auth__signIn__hidePasswordLabel
 import tech.ghemotoc.ui.resources.auth__signIn__linkCard__sendAgainIn
@@ -85,7 +85,7 @@ internal fun EmailField(
         keyboardType = KeyboardType.Email,
         imeAction = if (onDone == null) ImeAction.Next else ImeAction.Done,
     )
-    LabelledField(
+    TextField(
         label,
         value,
         onChange,
@@ -119,7 +119,7 @@ internal fun PasswordField(
         imeAction = if (onDone == null) ImeAction.Next else ImeAction.Done,
     )
     val look = if (isShown) VisualTransformation.None else PasswordVisualTransformation()
-    LabelledField(
+    TextField(
         label,
         value,
         onChange,
@@ -135,13 +135,7 @@ internal fun PasswordField(
 @Composable
 private fun ShowPasswordButton(isShown: Boolean, onToggle: () -> Unit) {
     val name = if (isShown) Res.string.auth__signIn__hidePasswordLabel else Res.string.auth__signIn__showPasswordLabel
-    IconButton(onClick = onToggle) {
-        Icon(
-            if (isShown) GhemotocIcons.EyeOff else GhemotocIcons.Eye,
-            contentDescription = stringResource(name),
-            tint = GhemotocTokens.colors.heading,
-        )
-    }
+    IconButton(if (isShown) GhemotocIcons.EyeOff else GhemotocIcons.Eye, stringResource(name), onToggle)
 }
 
 /** "Already a member? Log in": a question and the way there, wrapping at large text. */
@@ -167,7 +161,7 @@ internal fun SendAgainButton(text: String, canSendAgainAt: Instant?, isBusy: Boo
     } else {
         stringResource(Res.string.auth__signIn__linkCard__sendAgainIn, clockText(secondsLeft))
     }
-    QuietButton(shown, onSend, Modifier.fillMaxWidth(), isResting = isBusy || secondsLeft > 0)
+    ButtonGroup { QuietButton(shown, onSend, isResting = isBusy || secondsLeft > 0) }
 }
 
 /** The whole seconds until [end], counting down on screen; 0 once it has passed. */

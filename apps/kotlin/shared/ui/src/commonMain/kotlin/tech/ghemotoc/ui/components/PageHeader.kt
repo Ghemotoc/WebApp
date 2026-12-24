@@ -121,14 +121,3 @@ private fun TitleWords(title: String, modifier: Modifier, topGap: Dp) {
         color = GhemotocTokens.colors.heading,
     )
 }
-
-/** A section's heading; screen readers can jump to it. */
-@Composable
-fun SectionHeading(title: String, modifier: Modifier = Modifier) {
-    Text(
-        text = title,
-        modifier = modifier.fillMaxWidth().semantics { heading() },
-        style = GhemotocText.titleSection,
-        color = GhemotocTokens.colors.heading,
-    )
-}

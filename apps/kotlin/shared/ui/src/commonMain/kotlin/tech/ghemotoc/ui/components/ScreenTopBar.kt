@@ -18,17 +18,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -92,7 +88,7 @@ fun ScreenTopBar(
 @Composable
 private fun BackButton() {
     val navigator = LocalAppNavigator.current
-    BarButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
+    IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
 }
 
 /**
@@ -132,20 +128,20 @@ private fun BarTitle(title: String, subtitle: String?, language: String?, isCent
 /** The most lines the title and the line under it take each on a tablet. */
 private const val WIDE_TITLE_LINES = 2
 
+/** A bar's button in words, such as "Save"; the words end on the page's margin. */
+@Composable
+fun BarLink(text: String, onClick: () -> Unit) {
+    // The gap before it keeps a long title off the words. The bar already keeps a tiny one at its edge.
+    val room = Modifier.padding(start = GhemotocSpace.small, end = GhemotocSpace.medium - GhemotocSpace.tiny)
+    LinkButton(text, onClick, room)
+}
+
 /** The button that opens a screen's menu: three dots, upright on Android and in a line on iPhone. */
 @Composable
 fun MoreOptionsButton(onClick: () -> Unit) {
     // Only Android's screens draw their own Back button, so that tells the two apart.
     val turn = if (LocalDrawsBackButton.current) 90f else 0f
     Box(Modifier.rotate(turn)) {
-        BarButton(GhemotocIcons.More, stringResource(Res.string.appStory__moreOptions), onClick)
-    }
-}
-
-/** One icon button of the bar, 48 dp, named for screen readers. */
-@Composable
-fun BarButton(icon: ImageVector, spokenName: String, onClick: () -> Unit, tint: Color = GhemotocTokens.colors.onCard) {
-    IconButton(onClick = onClick, modifier = Modifier.size(GhemotocSize.touch)) {
-        Icon(icon, contentDescription = spokenName, modifier = Modifier.size(GhemotocSize.iconLarge), tint = tint)
+        IconButton(GhemotocIcons.More, stringResource(Res.string.appStory__moreOptions), onClick)
     }
 }

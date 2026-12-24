@@ -19,7 +19,7 @@ import tech.ghemotoc.core.database.NotificationKind
 import tech.ghemotoc.data.EmailChoice
 import tech.ghemotoc.ui.components.ChoiceGroup
 import tech.ghemotoc.ui.components.HintLine
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.notifications__emailSettings__deliveries__daily
@@ -87,7 +87,7 @@ private fun EmailKind(choice: EmailChoice, onPick: (EmailDelivery) -> Unit) {
 @Composable
 private fun AlwaysSent() {
     Column(Modifier.semantics(mergeDescendants = true) { }) {
-        SectionHeading(stringResource(Res.string.notifications__emailSettings__requiredLabel))
+        SectionTitle(stringResource(Res.string.notifications__emailSettings__requiredLabel))
         PageText(stringResource(Res.string.notifications__emailSettings__requiredValue))
     }
 }

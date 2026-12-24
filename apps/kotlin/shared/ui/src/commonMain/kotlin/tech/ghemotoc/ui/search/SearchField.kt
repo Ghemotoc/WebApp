@@ -6,7 +6,9 @@
 package tech.ghemotoc.ui.search
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,21 +17,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.FieldBox
+import tech.ghemotoc.ui.components.FieldTyping
+import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.IconButtonBox
+import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.plainBarColour
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
@@ -40,10 +40,8 @@ import tech.ghemotoc.ui.resources.search__form__clearLabel
 import tech.ghemotoc.ui.resources.search__page__heading
 import tech.ghemotoc.ui.resources.search__page__tooShort
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What the field can do. */
@@ -66,27 +64,21 @@ internal fun SearchBar(typed: String, isTooShort: Boolean, actions: SearchFieldA
             .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.medium),
     ) {
         val fieldName = stringResource(Res.string.search__page__heading)
-        OutlinedTextField(
-            value = typed,
-            onValueChange = { actions.type(it.take(LONGEST_TERM)) },
-            modifier = modifier.fillMaxWidth().semantics { contentDescription = fieldName },
-            textStyle = GhemotocText.body,
-            placeholder = { Text(stringResource(Res.string.appSearch__placeholder), style = GhemotocText.body) },
-            leadingIcon = { LeadingButton() },
-            trailingIcon = if (typed.isEmpty()) null else ({ ClearButton(actions.clear) }),
-            supportingText = if (isTooShort) ({ Text(stringResource(Res.string.search__page__tooShort)) }) else null,
-            isError = isTooShort,
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { actions.search() }),
-            shape = RoundedCornerShape(GhemotocRadii.field),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = GhemotocTokens.colors.paper,
-                unfocusedContainerColor = GhemotocTokens.colors.paper,
-                errorContainerColor = GhemotocTokens.colors.paper,
-                unfocusedBorderColor = GhemotocTokens.colors.controlBorder,
-            ),
-        )
+        val tooShort = stringResource(Res.string.search__page__tooShort).takeIf { isTooShort }
+        Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
+            FieldBox(
+                typed,
+                onValueChange = { actions.type(it.take(LONGEST_TERM)) },
+                fieldName,
+                modifier,
+                FieldTyping(KeyboardOptions(imeAction = ImeAction.Search), onKeyboardDone = actions.search),
+                problem = tooShort,
+                placeholder = stringResource(Res.string.appSearch__placeholder),
+                leading = { LeadingButton() },
+                trailing = if (typed.isEmpty()) null else ({ ClearButton(actions.clear) }),
+            )
+            if (tooShort != null) ProblemLine(tooShort)
+        }
     }
 }
 
@@ -98,16 +90,13 @@ private fun LeadingButton() {
         return
     }
     val navigator = LocalAppNavigator.current
-    IconButton(onClick = navigator::back) {
-        val back = stringResource(Res.string.appStory__back)
-        Icon(GhemotocIcons.ArrowLeft, back, Modifier.size(GhemotocSize.iconLarge), tint = GhemotocTokens.colors.heading)
-    }
+    IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), navigator::back)
 }
 
 /** Empties the field and goes back to the first page. */
 @Composable
 private fun ClearButton(onClear: () -> Unit) {
-    IconButton(onClick = onClear) { CrossIcon(stringResource(Res.string.search__form__clearLabel)) }
+    IconButtonBox(onClear) { CrossIcon(stringResource(Res.string.search__form__clearLabel)) }
 }
 
 /** A cross: the plus of the icon set, turned. */

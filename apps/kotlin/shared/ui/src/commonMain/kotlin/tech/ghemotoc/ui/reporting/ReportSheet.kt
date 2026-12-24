@@ -2,27 +2,13 @@
  * The Report sheet, the one way to report anything in the apps (APPS-HUB-2; boards J12, J12b and
  * J12c; CLAUDE.md rule 6: every content type can be reported).
  * Who calls it: the story page, and later every screen with something to report.
- * What it calls next: ReportFlow for the steps; ReportSteps.kt draws each one.
- *
- * Material's bottom sheet on both phones: swiping it down, the system's back and VoiceOver's
- * escape close it.
+ * What it calls next: ReportFlow for the steps; WindowPage around them, and ReportSteps.kt draws
+ * each one.
  */
 package tech.ghemotoc.ui.reporting
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -31,15 +17,19 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.ReportRepository
 import tech.ghemotoc.data.SafetyContactRepository
 import tech.ghemotoc.data.SafetyContacts
+import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
-import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.reporting__sent__back
+import tech.ghemotoc.ui.resources.reporting__sent__heading
 
 /** Keeps a report and the safety contacts while the phone turns. */
 class ReportViewModel(reports: ReportRepository, safetyContacts: SafetyContactRepository) : ViewModel() {
@@ -75,7 +65,6 @@ class ReportActions(
  * @param item what is reported.
  * @param onClose the sheet is gone; the screen stops drawing it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReportSheet(item: ReportedItem, onClose: () -> Unit) {
     val backend = LocalGhemotocBackend.current
@@ -98,33 +87,34 @@ fun ReportSheet(item: ReportedItem, onClose: () -> Unit) {
         send = { flow.send(item) },
         close = close,
     )
-    ModalBottomSheet(
-        onDismissRequest = close,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = GhemotocTokens.colors.paper,
-    ) {
-        ReportStepContent(item, state, contacts, actions)
+    ReportWindow(item, state, contacts, actions)
+}
+
+/** The step on screen in its window. */
+@Composable
+private fun ReportWindow(item: ReportedItem, state: ReportState, contacts: SafetyContacts?, actions: ReportActions) {
+    val step = state.step
+    // The reasons are one step back, except while the report is on its way.
+    val back = actions.backToReasons.takeIf { step is ReportStep.Details && !state.isSending }
+    val buttons: (@Composable () -> Unit)? = when (step) {
+        ReportStep.Reasons -> null
+        is ReportStep.Details -> ({ SendButton(state, actions.send) })
+        is ReportStep.Sent -> ({ MainButton(stringResource(Res.string.reporting__sent__back), onClick = actions.close) })
+    }
+    // A new key for each step: the next one starts at its top, not where the last was scrolled to.
+    WindowPage(titleOf(step, item), actions.close, onBack = back, buttons = buttons, contentKey = step) {
+        when (step) {
+            ReportStep.Reasons -> ReasonsStep(item, contacts, actions.pickReason)
+            is ReportStep.Details -> DetailsStep(step.reason, state, actions)
+            is ReportStep.Sent -> SentStep(step.receipt)
+        }
     }
 }
 
-/** The step on screen, for a given [state] and no database: what previews and tests draw. */
+/** What is reported, then the reason, then that it is sent. */
 @Composable
-fun ReportStepContent(item: ReportedItem, state: ReportState, contacts: SafetyContacts?, actions: ReportActions) {
-    // A new key for each step: the next one starts at its top, not where the last was scrolled to.
-    key(state.step) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(start = GhemotocSpace.sheetEdgeWide, end = GhemotocSpace.sheetEdgeWide, bottom = GhemotocSpace.sheetFoot),
-            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-        ) {
-            when (val step = state.step) {
-                ReportStep.Reasons -> ReasonsStep(item, contacts, actions.pickReason)
-                is ReportStep.Details -> DetailsStep(step.reason, state, actions)
-                is ReportStep.Sent -> SentStep(step.receipt, actions.close)
-            }
-        }
-    }
+private fun titleOf(step: ReportStep, item: ReportedItem): String = when (step) {
+    ReportStep.Reasons -> stringResource(titleFor(item.type))
+    is ReportStep.Details -> stringResource(labelFor(step.reason))
+    is ReportStep.Sent -> stringResource(Res.string.reporting__sent__heading)
 }

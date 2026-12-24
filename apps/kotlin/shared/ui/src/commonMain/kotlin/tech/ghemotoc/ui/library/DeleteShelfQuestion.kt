@@ -5,42 +5,29 @@
  */
 package tech.ghemotoc.ui.library
 
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__cancel
 import tech.ghemotoc.ui.resources.appLibrary__delete
 import tech.ghemotoc.ui.resources.appLibrary__deleteBody
 import tech.ghemotoc.ui.resources.appLibrary__deleteQuestion
-import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The question. @param onKeep Cancel, the back gesture or a tap outside. */
 @Composable
 internal fun DeleteShelfQuestion(shelfName: String, onDelete: () -> Unit, onKeep: () -> Unit) {
-    val colors = GhemotocTokens.colors
-    AlertDialog(
-        onDismissRequest = onKeep,
-        confirmButton = { MainButton(stringResource(Res.string.appLibrary__delete), onDelete) },
-        dismissButton = { QuietButton(stringResource(Res.string.appLibrary__cancel), onKeep) },
-        title = {
-            Text(
-                stringResource(Res.string.appLibrary__deleteQuestion, shelfName),
-                style = GhemotocText.titleWindow,
-            )
+    WindowPage(
+        stringResource(Res.string.appLibrary__deleteQuestion, shelfName),
+        onClose = onKeep,
+        buttons = {
+            MainButton(stringResource(Res.string.appLibrary__delete), onDelete)
+            QuietButton(stringResource(Res.string.appLibrary__cancel), onKeep)
         },
-        text = {
-            Text(stringResource(Res.string.appLibrary__deleteBody), style = GhemotocText.body)
-        },
-        shape = RoundedCornerShape(GhemotocRadii.dialog),
-        containerColor = colors.surfaceDialog,
-        titleContentColor = colors.heading,
-        textContentColor = colors.body,
-    )
+    ) {
+        WindowText(stringResource(Res.string.appLibrary__deleteBody))
+    }
 }

@@ -6,16 +6,13 @@
  */
 package tech.ghemotoc.ui.story
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,7 +25,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.LibraryShelf
-import tech.ghemotoc.ui.components.BarButton
+import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.MenuIcon
 import tech.ghemotoc.ui.components.MenuLine
@@ -42,9 +39,7 @@ import tech.ghemotoc.ui.resources.people__follow__followingStory
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
-import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -54,12 +49,18 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 @Composable
 internal fun StoryButtons(content: StoryPageContent, actions: StoryActions) {
     val step = readingStep(content.story, content.library)
-    Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth(),
+        // The shelf button already has a little room around it.
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         if (step != null) {
             MainButton(
                 readingStepText(step, content.story.isPoetry),
                 onClick = { actions.openChapter(step.opens) },
-                Modifier.weight(1f),
+                // As wide as any other main button, and less on a narrow phone.
+                Modifier.weight(1f, fill = false).width(GhemotocSize.buttonWidest),
             )
         }
         if (content.isMember && content.story.isPublic) ShelfButton(content.library?.shelf, actions.pickShelf)
@@ -84,19 +85,8 @@ private fun ShelfButton(shelf: LibraryShelf?, onPick: (LibraryShelf?) -> Unit) {
         stringResource(Res.string.appStory__onShelf, stringResource(shelfName(shelf)))
     }
     Box {
-        OutlinedIconButton(
-            onClick = { isOpen = true },
-            modifier = Modifier.size(GhemotocSize.button),
-            shape = RoundedCornerShape(GhemotocRadii.field),
-            border = BorderStroke(GhemotocFixed.line, GhemotocTokens.colors.controlBorder),
-        ) {
-            Icon(
-                if (shelf == null) GhemotocIcons.Plus else GhemotocIcons.Check,
-                contentDescription = spokenName,
-                modifier = Modifier.size(GhemotocSize.iconLarge),
-                tint = GhemotocTokens.colors.heading,
-            )
-        }
+        val icon = if (shelf == null) GhemotocIcons.Plus else GhemotocIcons.Check
+        IconButton(icon, spokenName, onClick = { isOpen = true }, isFramed = true)
         ShelfMenu(isOpen, shelf, onClose = { isOpen = false }, onPick)
     }
 }
@@ -127,7 +117,7 @@ private fun ShelfMenu(isOpen: Boolean, shelf: LibraryShelf?, onClose: () -> Unit
 @Composable
 internal fun StoryMenuButtons(content: StoryPageContent, actions: StoryActions) {
     if (content.story.isPublic) {
-        BarButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = actions.share)
+        IconButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = actions.share)
     }
     // The writer can't report, block or follow themselves, so their own page has no menu.
     if (!content.story.isOwner) MoreButton(content, actions)

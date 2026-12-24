@@ -11,7 +11,6 @@ package tech.ghemotoc.ui.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,14 +29,15 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.HintLine
-import tech.ghemotoc.ui.components.LabelledField
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionHeading
+import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -113,7 +113,7 @@ private fun WhatHappens(deletionDays: Int) {
         PageText(pluralStringResource(Res.plurals.accountDeletion__settings__intro, deletionDays, deletionDays))
         PageText(stringResource(Res.string.accountDeletion__settings__deleteHint))
         DownloadDataLink()
-        SectionHeading(stringResource(Res.string.accountDeletion__settings__staysLabel))
+        SectionTitle(stringResource(Res.string.accountDeletion__settings__staysLabel))
         PageText(stringResource(Res.string.accountDeletion__settings__staysHint))
     }
 }
@@ -194,7 +194,7 @@ private fun UsernameStep(
     val handle = facts.handle
     ConfirmSection(Res.string.accountDeletion__confirm__heading) {
         if (handle != null) {
-            LabelledField(
+            TextField(
                 stringResource(Res.string.accountDeletion__confirm__typeLabel, handle),
                 state.username,
                 model::changeUsername,
@@ -204,18 +204,18 @@ private fun UsernameStep(
             )
         }
         FormMessage(state)
-        MainButton(
-            pluralStringResource(Res.plurals.accountDeletion__confirm__delete, facts.deletionDays, facts.deletionDays),
-            model::delete,
-            Modifier.fillMaxWidth(),
-            isResting = state.isBusy,
-        )
-        QuietButton(
-            stringResource(Res.string.accountDeletion__confirm__keep),
-            onKeep,
-            Modifier.fillMaxWidth(),
-            isResting = state.isBusy,
-        )
+        ButtonGroup {
+            MainButton(
+                pluralStringResource(Res.plurals.accountDeletion__confirm__delete, facts.deletionDays, facts.deletionDays),
+                model::delete,
+                isResting = state.isBusy,
+            )
+            QuietButton(
+                stringResource(Res.string.accountDeletion__confirm__keep),
+                onKeep,
+                isResting = state.isBusy,
+            )
+        }
     }
 }
 
@@ -230,7 +230,7 @@ private val exactKeyboard = KeyboardOptions(
 @Composable
 private fun ConfirmSection(title: StringResource, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        SectionHeading(stringResource(title))
+        SectionTitle(stringResource(title))
         content()
     }
 }

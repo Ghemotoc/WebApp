@@ -93,13 +93,13 @@ object GhemotocText {
     val button: TextStyle
         @Composable get() = GhemotocTypeScale.label.toTextStyle()
 
-    /** The words on a text link. */
+    /** The words on a small button and on a text link. */
     val buttonSmall: TextStyle
         @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Body, 14, 20, 600, 0.0, false), smallTablet = GhemotocTypeScale.label, tablet = GhemotocTypeScale.label).toTextStyle()
 
     /** The words on a filter chip. */
     val chip: TextStyle
-        @Composable get() = GhemotocTypeScale.meta.toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 13, 18, 600, 0.0, false).toTextStyle()
 
     /** The number on the Inbox button. */
     val badge: TextStyle
@@ -180,10 +180,6 @@ object GhemotocSpace {
     val sheetEdge: Dp
         @Composable get() = 16.dp
 
-    /** The margin of the report and text sheets. */
-    val sheetEdgeWide: Dp
-        @Composable get() = 20.dp
-
     /** Under the last thing in a sheet. */
     val sheetFoot: Dp
         @Composable get() = 24.dp
@@ -200,19 +196,47 @@ object GhemotocSpace {
     val panel: Dp
         @Composable get() = 16.dp
 
-    /** Beside the words on a button. */
+    /** Beside the words on a button that is as wide as its words. */
     val buttonSides: Dp
+        @Composable get() = 20.dp
+
+    /** The same in a button group, where the group sets the width. */
+    val buttonSidesInGroup: Dp
+        @Composable get() = 12.dp
+
+    /** The same on a small button. */
+    val buttonSidesSmall: Dp
         @Composable get() = 16.dp
 
     /** Above and below the words on a button. */
     val buttonEnds: Dp
+        @Composable get() = 10.dp
+
+    /** The same on a small button. */
+    val buttonEndsSmall: Dp
+        @Composable get() = 8.dp
+
+    /** Beside the words on a chip. */
+    val chipSides: Dp
         @Composable get() = 12.dp
+
+    /** Above and below the words on a chip. */
+    val chipEnds: Dp
+        @Composable get() = 8.dp
+
+    /** Beside the words in a text field. */
+    val fieldSides: Dp
+        @Composable get() = 12.dp
+
+    /** Above and below the words in a text field. */
+    val fieldEnds: Dp
+        @Composable get() = 10.dp
 
     /** Above and below the words in a row. */
     val rowEnds: Dp
         @Composable get() = forWindow(phone = 8.dp, smallTablet = 12.dp, tablet = 12.dp)
 
-    /** Between the covers of a grid. */
+    /** The least room between the covers of a grid. */
     val gridCovers: Dp
         @Composable get() = 12.dp
 
@@ -238,6 +262,18 @@ object GhemotocSize {
     /** The least height of a button. */
     val button: Dp
         @Composable get() = forWindow(phone = 44.dp, smallTablet = 48.dp, tablet = 48.dp)
+
+    /** The least height of a small button; the finger still has 48. */
+    val buttonSmall: Dp
+        @Composable get() = 36.dp
+
+    /** The width of a button in a group, less on a narrower page. */
+    val buttonWidest: Dp
+        @Composable get() = 300.dp
+
+    /** The least height of a chip; the finger still has 48. */
+    val chip: Dp
+        @Composable get() = 36.dp
 
     /** The least height of a text field. */
     val field: Dp
@@ -291,13 +327,13 @@ object GhemotocSize {
     val coverShelf: Dp
         @Composable get() = forWindow(phone = 96.dp, smallTablet = 112.dp, tablet = 112.dp)
 
-    /** The least width of a cover in a grid. */
-    val coverGrid: Dp
-        @Composable get() = 100.dp
-
     /** The member's circle on Profile. */
     val portrait: Dp
         @Composable get() = forWindow(phone = 72.dp, smallTablet = 80.dp, tablet = 80.dp)
+
+    /** A person's circle in a row. */
+    val portraitRow: Dp
+        @Composable get() = 40.dp
 
     /** A writer's circle on their page. */
     val portraitLarge: Dp
@@ -322,14 +358,6 @@ object GhemotocSize {
     /** The shield over a gate's question. */
     val iconHero: Dp
         @Composable get() = 32.dp
-
-    /** The icon of a page that is empty or did not load. */
-    val iconProblem: Dp
-        @Composable get() = 36.dp
-
-    /** The box behind that icon. */
-    val problemBadge: Dp
-        @Composable get() = 72.dp
 
     /** The least size of the badge on the Inbox button. */
     val badge: Dp
@@ -370,6 +398,14 @@ object GhemotocSize {
     /** The widest a gate's or a bio's text grows. */
     val widestText: Dp
         @Composable get() = 560.dp
+
+    /** How wide the handle at the top of a window from the bottom is, on Android. */
+    val windowHandle: Dp
+        @Composable get() = 32.dp
+
+    /** The widest the words of an empty list or a page that did not load grow. */
+    val widestMessage: Dp
+        @Composable get() = 300.dp
 
     /** The widest a form grows. */
     val widestForm: Dp
