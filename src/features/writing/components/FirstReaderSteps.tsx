@@ -8,9 +8,9 @@
  * corner scale, docs/board-fixes.md), then the step in bold and its line in meta type.
  * Who shows it: WriteEmptyState. What it calls: nothing beyond the translations.
  */
-import { useTranslation } from 'react-i18next';
+import { useYourWritingTranslation } from '../registerYourWritingTranslations';
 
-/** The three steps, in order; their words live under writeEmpty.steps in writing.json. */
+/** The three steps, in order; their words live under firstStory.steps in yourWriting.json. */
 const stepKeys = ['write', 'publish', 'readers'] as const;
 
 /**
@@ -21,7 +21,7 @@ const stepKeys = ['write', 'publish', 'readers'] as const;
  * @returns the list item
  */
 function Step({ number, stepKey }: { number: number; stepKey: (typeof stepKeys)[number] }) {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
     <li className="flex items-start gap-3">
       <span
@@ -31,8 +31,10 @@ function Step({ number, stepKey }: { number: number; stepKey: (typeof stepKeys)[
         {number}
       </span>
       <div className="flex min-w-0 flex-col">
-        <p className="m-0 type-label text-ink-heading">{t(`writeEmpty.steps.${stepKey}.title`)}</p>
-        <p className="m-0 type-meta">{t(`writeEmpty.steps.${stepKey}.line`)}</p>
+        <p className="m-0 type-label text-ink-heading">
+          {t(`yourWriting:firstStory.steps.${stepKey}.title`)}
+        </p>
+        <p className="m-0 type-meta">{t(`yourWriting:firstStory.steps.${stepKey}.line`)}</p>
       </div>
     </li>
   );
@@ -44,11 +46,14 @@ function Step({ number, stepKey }: { number: number; stepKey: (typeof stepKeys)[
  * @returns the aside with its box
  */
 export function FirstReaderSteps() {
-  const { t } = useTranslation('writing');
+  const { t } = useYourWritingTranslation();
   return (
-    <aside aria-label={t('writeEmpty.steps.label')} className="flex min-w-0 flex-col gap-5">
+    <aside
+      aria-label={t('yourWriting:firstStory.steps.label')}
+      className="flex min-w-0 flex-col gap-5"
+    >
       <section className="flex flex-col gap-3 rounded-card border border-border bg-page p-6">
-        <p className="m-0 type-kicker">{t('writeEmpty.steps.kicker')}</p>
+        <p className="m-0 type-kicker">{t('yourWriting:firstStory.steps.kicker')}</p>
         <ol className="m-0 flex list-none flex-col gap-3 p-0">
           {stepKeys.map((stepKey, index) => (
             <Step key={stepKey} number={index + 1} stepKey={stepKey} />
