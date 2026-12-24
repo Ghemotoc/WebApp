@@ -1,5 +1,5 @@
 -- Database tests for the ten corrected Help lines (story S1-E11-102; migration
--- 20270205101516_s1_e11_102_help_lines).
+-- 20270205101517_s1_e11_102_help_lines).
 -- What it proves:
 -- - each corrected page shows its new words, in every language the line changed in;
 -- - no live Help page still shows an old line;
