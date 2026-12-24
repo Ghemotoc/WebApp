@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -38,6 +39,7 @@ import tech.ghemotoc.core.rules.formatQuantity
 import tech.ghemotoc.core.rules.inLargerUnit
 import tech.ghemotoc.core.rules.scaleQuantity
 import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.SectionTitle
@@ -96,7 +98,7 @@ private fun LayoutHead(chapter: ChapterAnswer, facts: String, look: TextLook) {
         // A classic and a translation have their own line over the text already.
         if (!chapter.needsCredit) ChapterCredit(chapter)
         if (facts.isNotEmpty()) {
-            Text(facts, Modifier.padding(top = GhemotocSpace.small), style = look.plain, textAlign = TextAlign.Center)
+            FactsText(facts, Modifier.padding(top = GhemotocSpace.small), style = look.plain, textAlign = TextAlign.Center)
         }
     }
 }
@@ -206,7 +208,7 @@ private fun RecipeStepRow(row: LayoutRow.RecipeStep, cook: CookState, look: Text
 private fun GuideStepRow(row: LayoutRow.GuideStep, cook: CookState, look: TextLook) {
     val check = row.check?.let { stringResource(Res.string.recipes__howTo__check, it) }
     val list = TickList.GUIDE_STEPS
-    TickRow(buildAnnotatedString { append(row.words) }, cook.isTicked(list, row.place), { cook.tick(list, row.place, it) }, look.plain, check)
+    TickRow(AnnotatedString(row.words), cook.isTicked(list, row.place), { cook.tick(list, row.place, it) }, look.plain, check)
 }
 
 /** What can go wrong, on the yellow box. */
@@ -228,7 +230,7 @@ private fun SafetyCard(words: String, look: TextLook) {
 @Composable
 private fun ContainsRow(row: LayoutRow.Contains, look: TextLook) {
     Column(Modifier.fillMaxWidth().padding(top = GhemotocSpace.section), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-        containsText(row.fields)?.let { Text(it, style = look.plain, fontWeight = FontWeight.SemiBold) }
+        containsText(row.fields)?.let { FactsText(it, style = look.plain.copy(fontWeight = FontWeight.SemiBold)) }
         Text(
             stringResource(Res.string.recipes__safety__line, GhemotocBrand.productName),
             style = GhemotocText.meta,

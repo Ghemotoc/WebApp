@@ -14,6 +14,7 @@ import tech.ghemotoc.core.api.RecipeFields
 import tech.ghemotoc.core.rules.RecipeAmount
 import tech.ghemotoc.core.rules.formatQuantity
 import tech.ghemotoc.core.rules.timeParts
+import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.recipes__allergens__celery
 import tech.ghemotoc.ui.resources.recipes__allergens__crustaceans
@@ -113,7 +114,7 @@ internal fun containsText(fields: RecipeFields): String? {
     val allergens = fields.allergens.map { stringResource(allergenName(it)).lowercase() }
     val contains = if (allergens.isEmpty()) null else "${stringResource(Res.string.recipes__contains)} ${allergens.joinToString(", ")}"
     val facts = listOfNotNull(contains) + fields.diet.map { stringResource(dietName(it)) }
-    return if (facts.isEmpty()) null else facts.joinToString(" · ")
+    return if (facts.isEmpty()) null else facts.joinToString(FACT_DOT)
 }
 
 /** The name of a unit the editor offers, or null for one the writer typed. */
