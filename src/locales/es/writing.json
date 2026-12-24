@@ -1,0 +1,779 @@
+{
+  "nav": {
+    "write": "Escribir"
+  },
+  "yourWriting": {
+    "documentTitle": "Escribir · {{productName}}",
+    "heading": "Escribir",
+    "newStory": "Historia nueva",
+    "storiesHeading": "Historia por historia",
+    "signedOut": "Inicia sesión para ver las historias.",
+    "empty": {
+      "filteredTitle": "No hay historias con este estado"
+    },
+    "created": "Historia guardada. Solo la ves tú hasta que salga el capítulo uno.",
+    "lead": {
+      "stories_one": "Una historia.",
+      "stories_few": "{{words}} historias.",
+      "stories_many": "{{words}} de historias.",
+      "stories_other": "{{words}} historias.",
+      "waiting": "El capítulo {{number}} de {{title}} está esperando.",
+      "waitingWithReaders_one": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lector.",
+      "waitingWithReaders_few": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lectores.",
+      "waitingWithReaders_many": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} de lectores.",
+      "waitingWithReaders_other": "El capítulo {{number}} de {{title}} está esperando, y con él {{readers}} lectores.",
+      "numberWords": {
+        "2": "Dos",
+        "3": "Tres",
+        "4": "Cuatro",
+        "5": "Cinco",
+        "6": "Seis",
+        "7": "Siete",
+        "8": "Ocho",
+        "9": "Nueve",
+        "10": "Diez"
+      }
+    },
+    "storyCountLabel_one": "{{count}} historia",
+    "storyCountLabel_few": "{{count}} historias",
+    "storyCountLabel_many": "{{count}} de historias",
+    "storyCountLabel_other": "{{count}} historias"
+  },
+  "breadcrumb": {
+    "label": "Dónde estás",
+    "writing": "Escribir"
+  },
+  "newStory": {
+    "documentTitle": "Empezar una historia nueva · {{productName}}",
+    "back": "Volver",
+    "crumb": "Historia nueva",
+    "heading": "Empezar una historia nueva",
+    "intro": "Cinco pasos rápidos y después el capítulo uno. Todo se puede cambiar más adelante en la configuración de la historia.",
+    "basics": "Lo básico",
+    "title": "Título",
+    "blurb": "Sinopsis",
+    "blurbHint": "{{count}} de {{max}} caracteres.",
+    "language": "Idioma de la historia",
+    "languageHint": "Otros idiomas se agregan después como ediciones.",
+    "languageSearch": "Buscar un idioma",
+    "languageMatches_one": "{{count}} idioma",
+    "languageMatches_few": "{{count}} idiomas",
+    "languageMatches_many": "{{count}} de idiomas",
+    "languageMatches_other": "{{count}} idiomas",
+    "languageNoMatch": "Ningún idioma coincide con “{{text}}”.",
+    "languageRemove": "Quitar {{language}}",
+    "categoryAndTags": "Categoría, etiquetas y lugar",
+    "category": "Categoría",
+    "tags": "Etiquetas",
+    "tagsHint": "{{count}} de {{max}} etiquetas, separadas por comas. Las mayúsculas y las tildes no importan. Las etiquetas nuevas aparecen cuando el equipo las aprueba.",
+    "tagsFull": "{{max}} de {{max}} etiquetas. Quita una para agregar otra.",
+    "tagPlaceholder": "Agregar una etiqueta",
+    "removeTag": "Quitar la etiqueta {{tag}}",
+    "missing": "Falta terminar: {{steps}}.",
+    "cancel": "Cancelar",
+    "create": "Crear y escribir el capítulo uno",
+    "creating": "Creando…",
+    "notActive": "Confirma el correo y elige un nombre de usuario para empezar una historia.",
+    "createFailed": "No se pudo guardar tu historia. Inténtalo de nuevo.",
+    "tagWaiting": "(pendiente de aprobación)",
+    "suggestedTags": "Etiquetas sugeridas",
+    "addSuggestedTag": "Agregar la etiqueta {{tag}}",
+    "allSuggestions_one": "Mostrar {{count}} sugerencia",
+    "allSuggestions_few": "Mostrar las {{count}} sugerencias",
+    "allSuggestions_many": "Mostrar las {{count}} de sugerencias",
+    "allSuggestions_other": "Mostrar las {{count}} sugerencias",
+    "fewerSuggestions": "Mostrar menos sugerencias",
+    "stepsLabel": "Pasos para empezar una historia",
+    "steps": {
+      "categoryLanguage": "Categoría e idioma",
+      "basics": "Lo básico",
+      "book": "El libro",
+      "cover": "Portada",
+      "whoCanRead": "Quién puede leerla",
+      "labels": "Avisos, clasificación e IA"
+    },
+    "summary": {
+      "noTitle": "Todavía sin título",
+      "setIn": "Ambientada en: {{countries}}",
+      "coverAutomatic": "Portada automática",
+      "coverDrawn": "Portada dibujada",
+      "coverUpload": "Tu imagen"
+    },
+    "whatAreYouWriting": "¿Qué vas a escribir?",
+    "languageStartsHint": "Al principio es el idioma del sitio. Otros idiomas se agregan después como ediciones.",
+    "blurbPlaceholder": "¿De quién trata y qué pasa?",
+    "categoryCards": {
+      "fiction": "Capítulos, lugar de la historia y el plan completo en el Story Atlas",
+      "nonfiction_essays": "Capítulos, lugar y un plan con fuentes",
+      "poetry": "Un poemario, cada poema con el formato de poema",
+      "plays": "Escenas con el formato de teatro, un reparto y un plan en actos"
+    },
+    "stepBar": {
+      "step": "Paso {{number}}",
+      "now": "Paso {{number}} · ahora",
+      "done": "Paso {{number}} · {{summary}}"
+    },
+    "next": "Siguiente",
+    "nothingPublic": "Nada es público hasta que salga el capítulo uno.",
+    "createPoem": "Crear y escribir el poema uno",
+    "poetry": {
+      "title": "Título del libro",
+      "blurb": "Sobre los poemas",
+      "blurbHint": "{{count}} de {{max}} caracteres.",
+      "note": "Cada parte es un poema, con el formato de poema."
+    },
+    "preview": {
+      "kicker": "Vista previa",
+      "untitled": "Historia sin título",
+      "noFacts": "La categoría y la clasificación aparecen aquí",
+      "fillsIn": "La portada y la tarjeta se completan a medida que avanzas.",
+      "noBlurb": "La sinopsis aparece aquí.",
+      "coverNote": "La portada automática es de estilo Etiqueta. En el paso 3 hay cuatro estilos más; la clasificación viene en el paso 5.",
+      "poems_one": "{{count}} poema",
+      "poems_few": "{{count}} poemas",
+      "poems_many": "{{count}} de poemas",
+      "poems_other": "{{count}} poemas",
+      "changesTitle": "Qué cambia con cada opción",
+      "changesText": "El teatro usa escenas y un reparto. La poesía usa el formato de poema. Si cambias la categoría después, el texto se conserva."
+    },
+    "categoryRowHint": "{{category}}. Al cambiarla, el texto se conserva.",
+    "optional": "opcional"
+  },
+  "categories": {
+    "fiction": "Ficción",
+    "poetry": "Poesía",
+    "nonfiction_essays": "No ficción",
+    "plays": "Teatro"
+  },
+  "languages": {
+    "ro": "Română",
+    "en": "English",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "nb": "Norsk bokmål",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
+  },
+  "cover": {
+    "heading": "Portada",
+    "kindLabel": "Tipo de portada",
+    "draw": "Dibujar una portada",
+    "preview": "Vista previa",
+    "previewLabel": "Vista previa de la portada: {{design}}, fondo {{background}} con {{accent}} {{part}}. Título: {{title}}, de {{penName}}.",
+    "partLine": "en el subrayado",
+    "partBand": "en la franja",
+    "partPattern": "en el dibujo",
+    "untitled": "Historia sin título",
+    "pickBackground": "Elige un fondo. Nosotros agregamos el título y el seudónimo.",
+    "designs": "Fondos",
+    "tileTitle": "Título",
+    "changeColours": "Cambiar los colores",
+    "background": "Fondo",
+    "accent": "Dibujo o detalle",
+    "backgroundChoice": "Fondo: {{colour}}",
+    "accentChoice": "Dibujo o detalle: {{colour}}",
+    "accentNotePlain": "Da color a la línea que va debajo del título.",
+    "accentNoteTwotone": "Da color a la franja de abajo, la del título.",
+    "accentNotePattern": "Da color al dibujo.",
+    "autoContrast": "Elegimos texto oscuro o claro para que el título siempre se lea bien.",
+    "drawnNote": "Las portadas dibujadas no necesitan derechos de imagen y se ven al momento.",
+    "automatic": {
+      "intro": "Si te saltas esto, elegimos una de estas portadas. Puedes cambiarla cuando quieras.",
+      "current": "Ahora: {{design}}, elegida automáticamente.",
+      "chosen": "Elegiste una portada.",
+      "use": "Usar la portada automática"
+    },
+    "designNames": {
+      "ink": "Tinta",
+      "violet": "Violeta",
+      "raspberry": "Frambuesa",
+      "coral": "Coral",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "turquoise": "Turquesa",
+      "sky": "Cielo",
+      "blue": "Azul",
+      "lilac": "Lila",
+      "pink": "Rosa",
+      "stripes": "Rayas doradas",
+      "dots": "Lunares",
+      "grid": "Papel cuadriculado",
+      "waves": "Olas",
+      "starry": "Noche estrellada",
+      "sparkles": "Destellos",
+      "twotone": "Dos tonos",
+      "arches": "Arcos",
+      "rings": "Anillos",
+      "forestwaves": "Olas del bosque",
+      "blushdots": "Lunares rosa pálido",
+      "skylines": "Líneas del cielo",
+      "goldgrid": "Cuadrícula dorada",
+      "plum": "Ciruela",
+      "gold": "Dorado",
+      "blush": "Rosa pálido",
+      "sage": "Salvia",
+      "paper": "Papel",
+      "crimson": "Carmesí",
+      "seaglass": "Vidrio marino",
+      "peach": "Durazno",
+      "pistachio": "Pistacho",
+      "candy": "Caramelo",
+      "linkblue": "Índigo",
+      "classic_luceafarul": "Lucero de la tarde",
+      "classic_the_raven": "Cuervo",
+      "classic_goblin_market": "Fruta de duendes"
+    },
+    "colourNames": {
+      "ink": "Tinta",
+      "violet": "Violeta",
+      "raspberry": "Frambuesa",
+      "coral": "Coral",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "turquoise": "Turquesa",
+      "sky": "Cielo",
+      "blue": "Azul",
+      "lilac": "Lila",
+      "pink": "Rosa",
+      "plum": "Ciruela",
+      "gold": "Dorado",
+      "blush": "Rosa pálido",
+      "sage": "Salvia",
+      "paper": "Papel",
+      "crimson": "Carmesí",
+      "seaglass": "Vidrio marino",
+      "peach": "Durazno",
+      "pistachio": "Pistacho",
+      "candy": "Caramelo",
+      "linkblue": "Índigo"
+    },
+    "uploadLater": "¿Tienes una imagen propia? Guarda la historia y súbela después en la configuración de la historia.",
+    "uploadChosen": "La imagen subida es la portada. Elige un diseño abajo para cambiarla.",
+    "newDesign": "Nuevo",
+    "designNameNew": "{{name}}, nuevo",
+    "look": {
+      "styleLabel": "Estilo",
+      "fontLabel": "Tipo de letra del título",
+      "styles": {
+        "label": "Etiqueta",
+        "big_title": "Título grande",
+        "initial": "Inicial",
+        "picture": "Imagen",
+        "custom": "Personalizada"
+      },
+      "fonts": {
+        "reading": "Literata",
+        "display": "Funnel Display",
+        "sans": "Inter",
+        "hand": "Playwrite Cuba"
+      },
+      "automaticNote": "Las portadas automáticas siempre llevan una etiqueta. Se puede cambiar el tipo de letra del título.",
+      "saveCoverFirst": "Primero guarda la portada y después elige su estilo.",
+      "saved": "Estilo guardado.",
+      "failed": "No se pudo guardar el estilo. Inténtalo de nuevo.",
+      "doesNotFit": "Ese estilo no va con esta portada. Primero guarda la portada.",
+      "needsForAutomatic": "Título grande e Inicial necesitan uno de los fondos de abajo; Imagen y Personalizada, una imagen subida.",
+      "needsForDrawn": "Imagen y Personalizada necesitan una imagen subida.",
+      "needsForUpload": "Etiqueta, Título grande e Inicial necesitan uno de los fondos de abajo."
+    }
+  },
+  "preview": {
+    "eyebrow": "Así la verán los lectores",
+    "onlyYou": "Solo tú",
+    "noBlurb": "La sinopsis aparece aquí.",
+    "deleteLater": "Puedes eliminarla después en la configuración de la historia. Se oculta al momento y desaparece para siempre a los 30 días; hasta entonces se puede deshacer."
+  },
+  "errors": {
+    "titleMissing": "Ponle un título a la historia.",
+    "titleTooLong": "El título admite 200 caracteres como máximo.",
+    "blurbTooLong": "La sinopsis admite 500 caracteres como máximo.",
+    "languageMissing": "Elige el idioma de la historia.",
+    "categoryMissing": "Elige una categoría.",
+    "tagTooLong": "Cada etiqueta admite 40 caracteres como máximo.",
+    "tooManyTags": "Hasta 10 etiquetas.",
+    "duplicateTag": "Dos etiquetas son iguales, sin contar mayúsculas ni tildes.",
+    "loadFailed": "No se pudo cargar esta página. Inténtalo de nuevo.",
+    "storyIdInvalid": "No se pudo crear la historia. Vuelve a cargar la página e inténtalo de nuevo.",
+    "ratingRequired": "Elige una clasificación.",
+    "aiRequired": "Indica si usaste IA.",
+    "abuseNeedsRating": "Las historias sobre abuso o coacción necesitan la clasificación Jóvenes adultos o Adultos.",
+    "abuseNeedsNote": "Las historias sobre abuso o coacción necesitan un aviso de contenido.",
+    "contentNoteTooLong": "El aviso de contenido admite {{max}} caracteres como máximo.",
+    "chapterCreateFailed": "La historia se guardó, pero el capítulo uno no se abrió. Ábrelo desde Escribir.",
+    "ratingReasonsMissing": "Marca al menos un motivo para la clasificación Jóvenes adultos o Adultos.",
+    "setInInvalid": "Elige un país de la lista.",
+    "setInTooMany": "Hasta 5 países.",
+    "genreInvalid": "Elige un género de la lista.",
+    "genresTooMany": "Hasta 3 géneros.",
+    "pickCategory": "Elige una para seguir.",
+    "blurbMissing": "Escribe una sinopsis de una o dos frases para seguir.",
+    "moodInvalid": "Elige un ambiente de la lista.",
+    "moodsTooMany": "Hasta 2 ambientes."
+  },
+  "storyCard": {
+    "settings": "Configuración de la historia",
+    "seePage": "Ver la página de la historia",
+    "writeChapterOne": "Escribir el capítulo uno",
+    "continueChapter": "Continuar el capítulo {{number}}",
+    "manageChapters": "Administrar los capítulos",
+    "languages": "Idiomas",
+    "atlas": "Story Atlas",
+    "chaptersOut_one": "{{count}} capítulo publicado",
+    "chaptersOut_few": "{{count}} capítulos publicados",
+    "chaptersOut_many": "{{count}} de capítulos publicados",
+    "chaptersOut_other": "{{count}} capítulos publicados",
+    "inDraft": "capítulo {{number}} en borrador",
+    "nothingPublished": "todavía nada publicado",
+    "chapters": "Capítulos",
+    "seeAllStats": "Ver las estadísticas",
+    "open": "Abrir",
+    "reads_one": "{{value}} lectura",
+    "reads_few": "{{value}} lecturas",
+    "reads_many": "{{value}} de lecturas",
+    "reads_other": "{{value}} lecturas"
+  },
+  "status": {
+    "heading": "Estado y comentarios",
+    "label": "Estado",
+    "ongoing": "En curso",
+    "completed": "Terminada",
+    "hint": "Aparece en la tarjeta de la historia y sirve de filtro. Al volver a En curso se quita la marca de último capítulo.",
+    "filterLabel": "Mostrar",
+    "all": "Todas las historias"
+  },
+  "visibility": {
+    "heading": "Quién puede leerla",
+    "label": "Quién puede leerla",
+    "options": {
+      "public": "Pública",
+      "unlisted": "Solo con enlace",
+      "private": "Privada"
+    },
+    "hints": {
+      "public": "Se encuentra en Leer, en la búsqueda, en las etiquetas y en el perfil.",
+      "unlisted": "Solo pueden leerla las personas que tienen el enlace. No aparece en Leer, en la búsqueda, en las etiquetas ni en el perfil. Quien la guardó o la sigue la conserva.",
+      "private": "Solo puedes leerla tú, aunque tenga capítulos publicados. Nadie recibe avisos de capítulos nuevos."
+    },
+    "chosenHint": "{{name}}: {{hint}}"
+  },
+  "readOn": {
+    "hints": {
+      "web_and_app": "Los capítulos se abren en la web y en la aplicación.",
+      "app_only": "La web muestra la portada, la sinopsis y la lista de capítulos. Los capítulos se abren en la aplicación, donde es más difícil copiar."
+    },
+    "notYet": "Las aplicaciones de {{productName}} todavía no han salido, así que quienes inician sesión leen todos los capítulos en la web. Te avisaremos antes de que se aplique “Solo en la aplicación”."
+  },
+  "whoCanReadCard": {
+    "heading": "¿Quién puede leer esta historia?",
+    "visibility": "Visibilidad",
+    "appOnly": "Solo en la aplicación"
+  },
+  "comments": {
+    "label": "Quién puede comentar",
+    "everyone": "Cualquiera",
+    "followers": "Solo seguidores",
+    "nobody": "Nadie",
+    "everyoneNote": "Los lectores pueden comentar todos los capítulos.",
+    "followersNote": "Solo pueden comentar los seguidores. Los comentarios publicados se quedan.",
+    "nobodyNote": "Oculta los comentarios que hay y no admite nuevos."
+  },
+  "commentPause": {
+    "label": "Pausar los comentarios nuevos",
+    "offNote": "Los comentarios publicados se quedan; se puede seguir denunciando.",
+    "until": "En pausa hasta {{when}}.",
+    "lengthLabel": "Durante cuánto tiempo",
+    "lengths": {
+      "24h": "24 horas",
+      "3d": "3 días",
+      "7d": "7 días"
+    }
+  },
+  "quoteCards": {
+    "label": "Tarjetas de cita y enlaces a fragmentos",
+    "on": "Activado. Los lectores pueden compartir un fragmento por capítulo como imagen, además de enlaces que se abren en un fragmento.",
+    "off": "Desactivado. Los lectores solo comparten enlaces a capítulos, sin tarjetas de cita ni enlaces a fragmentos."
+  },
+  "pictureSharing": {
+    "label": "Compartir imágenes",
+    "on": "Activado. Los lectores pueden compartir las imágenes revisadas de los capítulos en una tarjeta con el seudónimo y un enlace.",
+    "off": "Desactivado. Los lectores no pueden compartir las imágenes de los capítulos."
+  },
+  "cardColour": {
+    "label": "Color de las tarjetas de cita y de imagen",
+    "ourDefault": "Predeterminado",
+    "hint": "Las tarjetas nuevas de los lectores empiezan con este color. Cada lector puede elegir otro."
+  },
+  "settings": {
+    "documentTitle": "{{title}} · Configuración",
+    "heading": "Configuración de la historia",
+    "save": "Guardar los cambios",
+    "saving": "Guardando…",
+    "saved": "Guardado.",
+    "saveFailed": "No se pudieron guardar los cambios. Inténtalo de nuevo.",
+    "notFound": "No se encontró la historia en esta cuenta.",
+    "intro": "{{title}}. Los lectores ven los cambios cuando se guardan.",
+    "unsaved": "Tienes cambios sin guardar.",
+    "cancel": "Cancelar",
+    "applyNote": "Los cambios se aplican al pulsar Guardar los cambios."
+  },
+  "deleteStory": {
+    "heading": "Eliminar esta historia",
+    "intro": "La historia y sus capítulos se ocultan al momento y desaparecen para siempre a los 30 días.",
+    "button": "Eliminar la historia",
+    "keep": "Conservar la historia",
+    "deleted": "Historia eliminada. Está oculta y desaparece para siempre el {{date}}.",
+    "undo": "Deshacer",
+    "dialogTitle": "¿Eliminar {{title}}?",
+    "typeTitle": "Escribe el título para eliminarla",
+    "titleMismatch": "Escribe el título exactamente como aparece arriba.",
+    "confirm": "Eliminar la historia",
+    "failed": "No se eliminó la historia. Inténtalo de nuevo.",
+    "undoFailed": "No se pudo recuperar la historia. Inténtalo de nuevo.",
+    "dialogBody": "Se oculta al momento, se guarda 30 días en Eliminadas hace poco con la opción Deshacer y después se elimina para siempre.",
+    "goesPublished_one": "{{count}} capítulo publicado",
+    "goesPublished_few": "{{count}} capítulos publicados",
+    "goesPublished_many": "{{count}} de capítulos publicados",
+    "goesPublished_other": "{{count}} capítulos publicados",
+    "goesDrafts_one": "{{count}} borrador",
+    "goesDrafts_few": "{{count}} borradores",
+    "goesDrafts_many": "{{count}} de borradores",
+    "goesDrafts_other": "{{count}} borradores",
+    "goesComments": "sus comentarios",
+    "goesWith": "También se eliminan: {{list}}.",
+    "goesNothing": "Todavía no hay capítulos, así que no se elimina nada más."
+  },
+  "recentlyDeleted": {
+    "heading": "Eliminadas hace poco",
+    "deletedWhen": "Eliminada {{when}}",
+    "goneOnLine": "desaparece para siempre el {{date}}"
+  },
+  "labels": {
+    "heading": "Avisos",
+    "intro": "Los avisos aparecen en la tarjeta y en la página de la historia. Es obligatorio marcar la fan fiction y la parodia.",
+    "fanFiction": "Fan fiction",
+    "fanFictionHint": "Usa personajes o un mundo de un libro, una película, un juego o una serie de otra persona.",
+    "parody": "Parodia",
+    "parodyHint": "Copia a propósito otra obra para burlarse de ella o comentarla.",
+    "abuse": "Trata sobre abuso o coacción",
+    "abuseHint": "El abuso, la coacción o la captación de menores (grooming) es uno de los temas. Necesita la clasificación Jóvenes adultos o Adultos y un aviso de contenido.",
+    "contentNote": "Aviso de contenido",
+    "contentNoteHint": "Una advertencia breve que los lectores ven primero. {{count}} de {{max}} caracteres.",
+    "rating": "Clasificación",
+    "required": "(obligatorio)",
+    "ratingNoteAllAges": "Cualquiera puede encontrarla y leerla. Elige Jóvenes adultos o Adultos para ocultarla a lectores más jóvenes.",
+    "ratingNoteHidden": "Oculta para menores de {{age}} años en la búsqueda, en Leer y en el perfil. Los lectores ven primero la clasificación.",
+    "ratingUnderSixteen": "Quienes escriben con menos de 16 años pueden elegir Todo público.",
+    "ratingUnderEighteen": "Quienes escriben con menos de 18 años pueden elegir Todo público o Jóvenes adultos.",
+    "adultNeeds18": "La clasificación Adultos es solo para quienes escriben con 18 años o más. Para publicar, cambia lo que la hace necesaria y después baja la clasificación, o deja la historia como privada.",
+    "adultClosed": "Ahora solo tú puedes ver esta historia.",
+    "guide": {
+      "all_ages": {
+        "who": "Para cualquiera con la edad para registrarse, y sirve para la clase",
+        "what": "Puede incluir violencia y peligro leves, algunas groserías, romance sin detalles sexuales, temas tristes o de miedo."
+      },
+      "13_plus": {
+        "who": "Para cualquiera con la edad para registrarse, y sirve para la clase",
+        "what": "Puede incluir violencia y peligro leves, algunas groserías, romance sin detalles sexuales, temas tristes o de miedo."
+      },
+      "16_plus": {
+        "who": "Para lectores de 16 años o más",
+        "what": "Puede incluir groserías fuertes, violencia más intensa, sexo mencionado pero no descrito, drogas y alcohol. También puede incluir la autolesión tratada con cuidado, con un aviso de contenido donde haga falta."
+      },
+      "18_plus": {
+        "who": "Para lectores de 18 años o más",
+        "what": "Puede incluir sexo explícito entre adultos, violencia gráfica y el género Erótica, que siempre lleva la clasificación Adultos."
+      }
+    },
+    "guideRule": "En todas las clasificaciones: ningún contenido sexual con alguien menor de 18 años, real o ficticio. ¿Tienes dudas? Elige la clasificación más alta; nuestro equipo puede cambiarla si un lector la denuncia.",
+    "reasons": "¿Por qué es {{rating}}?",
+    "reasonsHint": "Marca todo lo que corresponda.",
+    "reasonNames": {
+      "sexual_content": "Contenido sexual",
+      "nudity": "Desnudez",
+      "graphic_violence": "Violencia explícita o sangrienta",
+      "strong_language": "Lenguaje fuerte",
+      "drugs": "Drogas",
+      "self_harm": "Autolesiones",
+      "dark_themes": "Temas oscuros"
+    },
+    "ai": "¿Usaste IA?",
+    "aiHint": "Aparece como un aviso. Si alguien denuncia que falta, decide una persona de nuestro equipo. Nunca usamos detectores de IA.",
+    "previewBanner": "{{rating}}: oculta para menores de {{age}} años",
+    "ratingsLink": "Qué significan las clasificaciones",
+    "abuseWithNeeds": "Trata sobre abuso o coacción (necesita la clasificación Jóvenes adultos o Adultos y un aviso de contenido)",
+    "ratingExplained": "Qué significa la clasificación",
+    "choose": "Elegir"
+  },
+  "rating": {
+    "all_ages": "Todo público",
+    "13_plus": "Todo público",
+    "16_plus": "Jóvenes adultos",
+    "18_plus": "Adultos"
+  },
+  "aiDisclosure": {
+    "no_ai": "Sin IA",
+    "ai_brainstorming": "IA para buscar ideas o hacer el esquema",
+    "partly_ai_written": "Escrita en parte con IA",
+    "undisclosed": "Escrita con IA, sin declararlo"
+  },
+  "pills": {
+    "fanFiction": "Fan fiction",
+    "parody": "Parodia"
+  },
+  "rankBadges": {
+    "legend": "Distintivos en la portada",
+    "intro": "La portada muestra los mejores puestos de la historia en sus etiquetas, como “N.º 4 en Fantasía”. Mostramos los 3 mejores, o elige aquí hasta 3 etiquetas. Los puestos aparecen cuando la historia tiene lectores.",
+    "pickLabel": "Etiquetas que se muestran como distintivos",
+    "rankOf": "{{tag}} · n.º {{rank}} de {{count}}",
+    "noRank": "{{tag}} · todavía sin puesto",
+    "automatic": "Se muestran los 3 mejores puestos.",
+    "picked_one": "Se muestra {{count}} etiqueta que elegiste.",
+    "picked_few": "Se muestran las {{count}} etiquetas que elegiste.",
+    "picked_many": "Se muestran las {{count}} de etiquetas que elegiste.",
+    "picked_other": "Se muestran las {{count}} etiquetas que elegiste.",
+    "useBest": "Mostrar los 3 mejores puestos",
+    "full": "Ya elegiste 3. Desactiva una para elegir otra.",
+    "noTags": "Las etiquetas aprobadas aparecen aquí cuando la historia se guarda con etiquetas.",
+    "saved": "Guardado. Los lectores verán los distintivos en unos minutos.",
+    "saveFailed": "No se pudieron guardar los distintivos. Inténtalo de nuevo."
+  },
+  "dashboard": {
+    "fewerThanFive": "menos de 5",
+    "fewerShort": "< 5",
+    "loadFailed": "No se pudieron cargar las cifras. Inténtalo de nuevo.",
+    "totals": {
+      "heading": "Cómo responden los lectores",
+      "periodLabel": "Período",
+      "last30Days": "Últimos 30 días",
+      "allTime": "Desde el principio",
+      "reads": "Lecturas",
+      "likes": "Me gusta",
+      "readers": "Lectores",
+      "notes": "Comentarios",
+      "upFirst": "un {{value}} % más que el mes anterior",
+      "downFirst": "un {{value}} % menos que el mes anterior",
+      "up": "{{value}} % más",
+      "down": "{{value}} % menos",
+      "same": "igual que el mes anterior",
+      "privacyLine": "Quien escribe nunca ve quién leyó. Por debajo de 5 lectores se muestra “menos de 5”.",
+      "privacyFact": "Solo totales",
+      "privacyTipLabel": "Por qué solo se ven totales"
+    },
+    "followers": {
+      "rangeLabel": "Período",
+      "rangesInSentence": {
+        "7": "últimos 7 días",
+        "30": "últimos 30 días",
+        "90": "últimos 90 días",
+        "365": "últimos 365 días"
+      },
+      "plotName": "Seguidores a lo largo del tiempo, {{range}}",
+      "tableCaption": {
+        "day": "Seguidores al final de cada día, {{range}}",
+        "week": "Seguidores al final de cada semana, {{range}}",
+        "month": "Seguidores al final de cada mes, {{range}}"
+      },
+      "whenColumn": {
+        "day": "Día",
+        "week": "Semana del",
+        "month": "Mes"
+      },
+      "totalColumn": "Seguidores",
+      "gainedColumn": {
+        "day": "Nuevos ese día",
+        "week": "Nuevos esa semana",
+        "month": "Nuevos ese mes"
+      },
+      "tipTotal_one": "{{value}} seguidor",
+      "tipTotal_few": "{{value}} seguidores",
+      "tipTotal_many": "{{value}} de seguidores",
+      "tipTotal_other": "{{value}} seguidores",
+      "tipTotalFew": "menos de 5 seguidores",
+      "tipWhen": {
+        "day": "{{date}}",
+        "week": "semana del {{date}}",
+        "month": "{{date}}"
+      },
+      "tipGained": "+{{value}}",
+      "tipGainedFew": "menos de 5 nuevos",
+      "loadFailed": "No se pudieron cargar los seguidores. Inténtalo de nuevo.",
+      "boxHeading": "Seguidores a lo largo del tiempo",
+      "rangesShort": {
+        "7": "7 días",
+        "30": "30 días",
+        "90": "90 días",
+        "365": "12 meses"
+      },
+      "viewLabel": "Ver como",
+      "chart": "Gráfico",
+      "table": "Tabla"
+    },
+    "notPublished": {
+      "heading": "Todavía sin publicar",
+      "empty": "No hay nada pendiente: todos los capítulos están publicados.",
+      "savedWhen": "guardado {{when}}",
+      "edit": "Editar",
+      "reschedule": "Reprogramar",
+      "rowTitle": "{{story}} · capítulo {{number}}"
+    },
+    "table": {
+      "regionLabel": "Cifras por capítulo de {{title}}. En pantallas pequeñas, desplaza la tabla hacia los lados.",
+      "caption": "Cifras por capítulo, desde el principio.",
+      "chapter": "Capítulo",
+      "status": "Estado",
+      "reads": "Lecturas",
+      "likes": "Me gusta",
+      "comments": "Comentarios",
+      "row": "{{number}} · {{title}}"
+    },
+    "comments": {
+      "onChapter": "sobre el capítulo {{number}} · {{when}}",
+      "reply": "Responder",
+      "replyLabel": "Responder a {{name}} en el capítulo {{number}}",
+      "empty": "Todavía no hay comentarios. Los comentarios de los lectores aparecen aquí.",
+      "onChapterOf": "sobre el capítulo {{number}} de {{title}} · {{when}}",
+      "boxHeading": "Comentarios más recientes",
+      "inbox": "Bandeja de entrada",
+      "rowMeta": "{{name}} · comentario sobre {{title}}, capítulo {{number}} · {{when}}",
+      "quote": "“{{text}}”"
+    }
+  },
+  "allComments": {
+    "documentTitle": "Comentarios de los capítulos",
+    "back": "Escribir",
+    "eyebrow": "Escribir · comentarios",
+    "heading": "Comentarios de los capítulos",
+    "lead": "Los comentarios de los lectores en cada capítulo, los más recientes primero.",
+    "storyLabel": "Historia",
+    "everyStory": "Todas las historias",
+    "listLabel": "Comentarios",
+    "showOlder": "Mostrar anteriores",
+    "loadFailed": "No se pudieron cargar los comentarios. Inténtalo de nuevo."
+  },
+  "whereItShows": {
+    "heading": "Dónde se ve",
+    "intro": "Oculta los capítulos en los países que elijas; allí los lectores solo ven la página del libro. Depende de la conexión, así que una VPN puede evitarlo. Los buscadores muestran la página del libro, nunca los capítulos."
+  },
+  "setIn": {
+    "label": "Ambientada en",
+    "search": "Buscar un país",
+    "hint": "Dónde ocurre. {{count}} de {{max}} países.",
+    "full": "{{max}} de {{max}} países. Quita uno para agregar otro.",
+    "remove": "Quitar {{country}}",
+    "groupLabel": "Países donde ocurre la historia",
+    "preview": "Ambientada en: {{countries}}"
+  },
+  "genres": {
+    "label": "Géneros",
+    "search": "Buscar un género",
+    "hint": "Escribe unas letras y elige. {{count}} de {{max}} géneros.",
+    "full": "{{max}} de {{max}} géneros. Quita uno para agregar otro.",
+    "remove": "Quitar {{genre}}",
+    "groupLabel": "Géneros de la historia",
+    "needsAdultRating": "Este género necesita la clasificación Adultos. Elígela en Avisos, clasificación e IA.",
+    "suggested": "Géneros sugeridos",
+    "addSuggested": "Agregar el género {{genre}}"
+  },
+  "moods": {
+    "label": "Ambientes",
+    "hint": "Qué se siente al leerla. Elige hasta {{max}}.",
+    "full": "{{max}} de {{max}} ambientes. Desmarca uno para elegir otro.",
+    "groupLabel": "Ambientes de la historia",
+    "loadFailed": "No se pudieron cargar los ambientes. Inténtalo de nuevo.",
+    "fromTag": "#{{tag}} se parece al ambiente {{mood}}.",
+    "tickFromTag": "Marcar {{mood}}"
+  },
+  "writeEmpty": {
+    "title": "Todavía no hay nada escrito",
+    "lead": "Aquí aparecen las historias, los poemas y las obras de teatro, con las respuestas de los lectores cuando salga el capítulo uno.",
+    "newStory": "Historia nueva",
+    "plan": "Planear antes de escribir",
+    "joinClass": "Unirse a una clase",
+    "box": {
+      "title": "Toda historia empieza con un capítulo",
+      "line": "Escríbelo, publícalo cuando esté listo y tus seguidores se enteran."
+    },
+    "guides": {
+      "heading": "Guías para una primera historia",
+      "all": "Guías de escritura"
+    },
+    "steps": {
+      "label": "Qué pasa después",
+      "kicker": "Tres pasos hasta el primer lector",
+      "write": {
+        "title": "Escribe el capítulo 1",
+        "line": "Los borradores se guardan mientras escribes. Solo tú los ves."
+      },
+      "publish": {
+        "title": "Publica ahora o el día que elijas",
+        "line": "La clasificación y los comentarios se eligen una sola vez, en la historia."
+      },
+      "readers": {
+        "title": "Los lectores la encuentran",
+        "line": "Los seguidores reciben un aviso; sus comentarios y Me gusta aparecen aquí."
+      }
+    }
+  },
+  "linesLoved": {
+    "heading": "Líneas que gustaron a los lectores",
+    "caption": "{{title}}, capítulo {{number}} · gustó a {{count}}",
+    "captionFew": "{{title}}, capítulo {{number}} · gustó a menos de 5",
+    "empty": "Todavía no hay ninguna. Aquí aparecen las líneas que los lectores comparten o comentan.",
+    "loadFailed": "No se pudieron cargar estas líneas. Inténtalo de nuevo.",
+    "quote": "“{{text}}”"
+  },
+  "settingsNav": {
+    "label": "Secciones de la configuración de la historia",
+    "basics": "Lo básico",
+    "cover": "Portada",
+    "rating": "Clasificación y avisos",
+    "comments": "Comentarios y compartir",
+    "status": "Estado y quién la lee",
+    "where": "Dónde se ve",
+    "languages": "Idiomas y clase",
+    "delete": "Eliminar la historia",
+    "ratingHint": "Los lectores ven primero la clasificación.",
+    "deleteHint": "Se oculta al momento, pasa 30 días en Eliminadas hace poco con la opción Deshacer y después desaparece.",
+    "preview": "Vista previa",
+    "previewNote": "Los cambios se ven aquí antes de guardarlos.",
+    "chapterCount_one": "{{count}} capítulo",
+    "chapterCount_few": "{{count}} capítulos",
+    "chapterCount_many": "{{count}} de capítulos",
+    "chapterCount_other": "{{count}} capítulos",
+    "languagesLabel": "Idiomas",
+    "manageLanguages": "Administrar los idiomas",
+    "original": "{{language}}, el original",
+    "edition_one": "Edición en {{language}}, {{published}} de {{count}} capítulo traducido",
+    "edition_few": "Edición en {{language}}, {{published}} de {{count}} capítulos traducidos",
+    "edition_many": "Edición en {{language}}, {{published}} de {{count}} de capítulos traducidos",
+    "edition_other": "Edición en {{language}}, {{published}} de {{count}} capítulos traducidos"
+  },
+  "keptSketch": {
+    "heading": "Borrador de la página de inicio",
+    "untitled": "Capítulo sin título",
+    "layouts": {
+      "prose": "Prosa",
+      "poem": "Poema",
+      "play": "Obra de teatro"
+    },
+    "words_one": "{{count}} palabra",
+    "words_few": "{{count}} palabras",
+    "words_many": "{{count}} de palabras",
+    "words_other": "{{count}} palabras",
+    "savedWhenJoined": "se guardó cuando te registraste",
+    "line": "Se convierte en el capítulo 1 de una historia nueva cuando esta tiene categoría, clasificación e idioma.",
+    "makeChapter": "Convertirlo en el capítulo 1",
+    "delete": "Eliminar",
+    "confirmQuestion": "¿Eliminar el borrador para siempre?",
+    "confirmLine": "No se puede recuperar.",
+    "deleteForGood": "Eliminar para siempre",
+    "keep": "Conservarlo",
+    "deleteFailed": "No se eliminó el borrador. Inténtalo de nuevo.",
+    "newStoryNote": "El borrador de la página de inicio pasa a ser el capítulo 1."
+  }
+}

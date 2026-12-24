@@ -5,7 +5,14 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": [],
+      "da": [],
+      "de": [],
+      "fr": [],
+      "es": [],
+      "it": [],
+      "pt": []
     },
     "hidden": [
       {
@@ -20,6 +27,27 @@
           ],
           "sv": [
             "Vissa saker på ghemotoc kommer från andra tjänster. Exempel är musik och video som du väljer att spela, eller inloggning med Google, Microsoft eller Discord. Deras egna villkor och åldersregler gäller när du använder dem. Vi ansvarar inte för vad de gör."
+          ],
+          "nb": [
+            "Noe av det som finnes på ghemotoc, kommer fra andre tjenester. Eksempler er musikk og video du velger å spille av, eller å logge inn med Google, Microsoft eller Discord. Når du bruker dem, gjelder deres egne vilkår og aldersregler. Vi er ikke ansvarlige for det de gjør."
+          ],
+          "da": [
+            "Noget på ghemotoc kommer fra andre tjenester. Det er for eksempel musik og video, du vælger at afspille, eller at logge ind med Google, Microsoft eller Discord. Deres egne vilkår og aldersregler gælder, når du bruger dem. Vi er ikke ansvarlige for, hvad de gør."
+          ],
+          "de": [
+            "Manches auf ghemotoc kommt von anderen Diensten. Beispiele sind Musik und Videos, die du abspielen möchtest, oder das Einloggen mit Google, Microsoft oder Discord. Wenn du sie nutzt, gelten ihre eigenen Bedingungen und Altersregeln. Für das, was sie tun, sind wir nicht verantwortlich."
+          ],
+          "fr": [
+            "Certaines choses sur ghemotoc viennent d’autres services. C’est le cas de la musique et des vidéos que tu choisis de lancer, ou de la connexion avec Google, Microsoft ou Discord. Leurs propres conditions et règles d’âge s’appliquent quand tu les utilises. Nous ne sommes pas responsables de ce qu’ils font."
+          ],
+          "es": [
+            "Algunas cosas de ghemotoc vienen de otros servicios. Por ejemplo, la música y los videos que decides reproducir, o el inicio de sesión con Google, Microsoft o Discord. Cuando los usas, se aplican sus propias condiciones y reglas de edad. No somos responsables de lo que hacen."
+          ],
+          "it": [
+            "Alcune cose su ghemotoc vengono da altri servizi. Per esempio la musica e i video che scegli di riprodurre, o l’accesso con Google, Microsoft o Discord. Quando li usi si applicano le loro condizioni e le loro regole sull’età. Non siamo responsabili di quello che fanno."
+          ],
+          "pt": [
+            "Algumas coisas no ghemotoc vêm de outros serviços. São exemplos a música e os vídeos que você escolhe tocar, ou entrar com Google, Microsoft ou Discord. Os termos e as regras de idade deles valem quando você os usa. Não somos responsáveis pelo que eles fazem."
           ]
         }
       }
@@ -30,7 +58,14 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": [],
+      "da": [],
+      "de": [],
+      "fr": [],
+      "es": [],
+      "it": [],
+      "pt": []
     },
     "hidden": [
       {
@@ -45,6 +80,27 @@
           ],
           "sv": [
             "Länet eller regionen du väljer, om du väljer en."
+          ],
+          "nb": [
+            "Fylket du velger, hvis du velger et."
+          ],
+          "da": [
+            "Den region, du vælger, hvis du vælger en."
+          ],
+          "de": [
+            "Die Region, falls du eine auswählst."
+          ],
+          "fr": [
+            "Le département ou la région que tu choisis, si tu en choisis un."
+          ],
+          "es": [
+            "La región que eliges, si eliges una."
+          ],
+          "it": [
+            "La provincia o contea che scegli, se ne scegli una."
+          ],
+          "pt": [
+            "O condado ou a região que você escolhe, se escolher."
           ]
         }
       },
@@ -63,6 +119,34 @@
           "sv": [
             "Musik och video. Låtar och videor från andra tjänster laddas bara när du trycker på spela. Innan dess laddas inget från dem. När du trycker på spela kan tjänsten använda sina egna cookies. För YouTube använder vi deras spelare med extra integritetsskydd.",
             "Spelare för musik och video. När du trycker på spela för musik eller en video får företaget bakom den uppgifter enligt sina egna integritetsregler. Företagen är Spotify, Apple Music, YouTube, Vimeo och Loom. Inget laddas från dem förrän du trycker på spela."
+          ],
+          "nb": [
+            "Musikk og video. Sanger og videoer fra andre tjenester lastes bare når du trykker på avspilling. Før det lastes ingenting fra dem. Når du trykker på avspilling, kan den tjenesten bruke sine egne informasjonskapsler. For YouTube bruker vi spilleren med ekstra personvern.",
+            "Musikk- og videospillere. Når du spiller av musikk eller en video, får selskapet bak den opplysninger etter sine egne personvernregler. Disse selskapene er Spotify, Apple Music, YouTube, Vimeo og Loom. Ingenting lastes fra dem før du trykker på avspilling."
+          ],
+          "da": [
+            "Musik og video. Sange og videoer fra andre tjenester bliver kun hentet, når du trykker på afspil. Indtil da bliver intet hentet fra dem. Når du trykker på afspil, kan den tjeneste bruge sine egne cookies. Til YouTube bruger vi deres afspiller med udvidet databeskyttelse.",
+            "Musik- og videoafspillere. Når du trykker på afspil ved musik eller en video, får virksomheden bag data efter sine egne privatlivsregler. De virksomheder er Spotify, Apple Music, YouTube, Vimeo og Loom. Intet bliver hentet fra dem, før du trykker på afspil."
+          ],
+          "de": [
+            "Musik und Video. Lieder und Videos von anderen Diensten laden nur, wenn du auf „Abspielen“ drückst. Bis dahin wird nichts von dort geladen. Wenn du auf „Abspielen“ drückst, kann dieser Dienst eigene Cookies nutzen. Bei YouTube nutzen wir den Player mit erweitertem Datenschutz.",
+            "Musik- und Videoplayer. Wenn du bei Musik oder einem Video auf „Abspielen“ drückst, bekommt das Unternehmen dahinter Daten nach seinen eigenen Datenschutzregeln. Diese Unternehmen sind Spotify, Apple Music, YouTube, Vimeo und Loom. Bevor du auf „Abspielen“ drückst, wird nichts von dort geladen."
+          ],
+          "fr": [
+            "Musique et vidéo. Les chansons et les vidéos d’autres services se chargent seulement quand tu lances la lecture. Avant cela, rien ne se charge depuis ces services. Quand tu lances la lecture, ce service peut utiliser ses propres cookies. Pour YouTube, nous utilisons son lecteur à confidentialité renforcée.",
+            "Lecteurs de musique et de vidéo. Quand tu lances une musique ou une vidéo, la société qui la fournit reçoit des données selon ses propres règles de confidentialité. Ces sociétés sont Spotify, Apple Music, YouTube, Vimeo et Loom. Rien ne se charge depuis leurs services avant que tu lances la lecture."
+          ],
+          "es": [
+            "Música y video. Las canciones y los videos de otros servicios se cargan solo cuando pulsas reproducir. Hasta entonces, no se carga nada de ellos. Cuando pulsas reproducir, ese servicio puede usar sus propias cookies. Para YouTube usamos su reproductor con privacidad mejorada.",
+            "Reproductores de música y video. Cuando pulsas reproducir en una canción o un video, la empresa que está detrás recibe datos según sus propias reglas de privacidad. Estas empresas son Spotify, Apple Music, YouTube, Vimeo y Loom. No se carga nada de ellas hasta que pulsas reproducir."
+          ],
+          "it": [
+            "Musica e video. Canzoni e video di altri servizi si caricano solo quando li avvii. Fino ad allora non si carica niente da loro. Quando li avvii, quel servizio può usare i propri cookie. Per YouTube usiamo il suo lettore con privacy avanzata.",
+            "Lettori di musica e video. Quando avvii una musica o un video, la società che li offre riceve dati secondo le proprie regole sulla privacy. Queste società sono Spotify, Apple Music, YouTube, Vimeo e Loom. Non si carica niente da loro finché non avvii la riproduzione."
+          ],
+          "pt": [
+            "Música e vídeo. Músicas e vídeos de outros serviços só são carregados quando você aperta o play. Até lá, nada deles é carregado. Quando você aperta o play, esse serviço pode usar os próprios cookies. Para o YouTube, usamos o player com privacidade reforçada.",
+            "Players de música e vídeo. Quando você toca uma música ou um vídeo, a empresa por trás recebe dados segundo as próprias regras de privacidade. Essas empresas são Spotify, Apple Music, YouTube, Vimeo e Loom. Nada delas é carregado até você apertar o play."
           ]
         }
       },
@@ -78,6 +162,27 @@
           ],
           "sv": [
             "Annonser. När annonser är på visar Google AdSense bara annonser som inte är personanpassade. Google använder cookies för att begränsa hur ofta du ser samma annons och för att stoppa bedrägerier. Google lagrar dem bara om du säger ja i cookierutan, som Google tillhandahåller åt oss. Om du säger nej ser du begränsade annonser, som inte använder cookies och inte lagrar något på din enhet. Du kan ändra ditt val när som helst via länken längst ner på varje sida. I båda fallen får Google veta vilken sida du är på och din anslutnings ip-adress. Google använder dem för en ungefärlig plats och för att stoppa bedrägerier, enligt sin egen integritetspolicy."
+          ],
+          "nb": [
+            "Annonser. Når annonser er på, viser Google AdSense bare annonser som ikke er tilpasset deg. Det bruker informasjonskapsler til å begrense hvor ofte du ser den samme annonsen, og til å stoppe svindel. Det lagrer dem bare hvis du samtykker i banneret om informasjonskapsler, som Google leverer til oss. Hvis du sier nei, ser du begrensede annonser, som ikke bruker informasjonskapsler og ikke lagrer noe på enheten din. Du kan endre valget ditt når som helst fra lenken nederst på hver side. Uansett får Google vite hvilken side du er på, og IP-adressen til tilkoblingen din. Google bruker dem til å anslå omtrent hvor du er, og til å stoppe svindel, etter sin egen personvernerklæring."
+          ],
+          "da": [
+            "Annoncer. Når annoncer er slået til, viser Google AdSense kun annoncer, der ikke er tilpasset den enkelte. Google AdSense bruger cookies til at begrænse, hvor ofte du ser den samme annonce, og til at stoppe svindel. De bliver kun sat, hvis du siger ja i cookiebanneret, som Google leverer til os. Hvis du siger nej, ser du begrænsede annoncer, der ikke bruger cookies og ikke gemmer noget på din enhed. Du kan ændre dit valg når som helst via linket nederst på hver side. Uanset hvad får Google at vide, hvilken side du er på, og din forbindelses IP-adresse. Google bruger dem til en omtrentlig placering og til at stoppe svindel efter sin egen privatlivspolitik."
+          ],
+          "de": [
+            "Anzeigen. Wenn Anzeigen an sind, zeigt Google AdSense nur nicht personalisierte Anzeigen. Es nutzt Cookies, um zu begrenzen, wie oft du dieselbe Anzeige siehst, und um Betrug zu verhindern. Es setzt sie nur, wenn du im Cookie-Banner zustimmst, das Google für uns bereitstellt. Wenn du Nein sagst, siehst du eingeschränkte Anzeigen, die keine Cookies nutzen und nichts auf deinem Gerät speichern. Du kannst deine Auswahl jederzeit über den Link unten auf jeder Seite ändern. In beiden Fällen bekommt Google die Seite, auf der du bist, und die IP-Adresse deiner Verbindung. Google nutzt sie für einen ungefähren Standort und um Betrug zu verhindern, nach seiner eigenen Datenschutzerklärung."
+          ],
+          "fr": [
+            "Publicité. Quand la publicité est activée, Google AdSense montre seulement des publicités non personnalisées. Il utilise des cookies pour limiter le nombre de fois où tu vois la même publicité et pour empêcher la fraude. Il les place seulement si tu l’acceptes dans le bandeau de cookies, que Google fournit pour nous. Si tu dis non, tu vois des publicités limitées, qui n’utilisent aucun cookie et ne conservent rien sur ton appareil. Tu peux changer ton choix à tout moment avec le lien en bas de chaque page. Dans les deux cas, Google reçoit la page où tu es et l’adresse IP de ta connexion. Il s’en sert pour une position approximative et pour empêcher la fraude, selon sa propre politique de confidentialité."
+          ],
+          "es": [
+            "Anuncios. Cuando la publicidad está activada, Google AdSense muestra solo anuncios no personalizados. Usa cookies para limitar cuántas veces ves el mismo anuncio y para impedir el fraude. Las coloca solo si las aceptas en el aviso de cookies, que Google nos proporciona. Si dices que no, ves anuncios limitados, que no usan cookies y no guardan nada en tu dispositivo. Puedes cambiar tu elección en cualquier momento con el enlace al final de cada página. En los dos casos, Google recibe la página en la que estás y la dirección IP de tu conexión. Las usa para una ubicación aproximada y para impedir el fraude, según su propia política de privacidad."
+          ],
+          "it": [
+            "Annunci. Quando gli annunci sono attivi, Google AdSense mostra solo annunci non personalizzati. Usa i cookie per limitare quante volte vedi lo stesso annuncio e per fermare le frodi. Li imposta solo se accetti nel banner dei cookie, che Google fornisce per noi. Se dici di no, vedi annunci limitati, che non usano cookie e non conservano niente sul tuo dispositivo. Puoi cambiare la tua scelta in qualsiasi momento dal link in fondo a ogni pagina. In ogni caso, Google riceve la pagina in cui ti trovi e l’indirizzo IP della tua connessione. Li usa per una posizione approssimativa e per fermare le frodi, secondo la propria informativa sulla privacy."
+          ],
+          "pt": [
+            "Anúncios. Quando há anúncios ativos, o Google AdSense mostra só anúncios não personalizados. Ele usa cookies para limitar quantas vezes você vê o mesmo anúncio e para impedir fraudes. Só os instala se você concordar no aviso de cookies, que o Google fornece para nós. Se você disser não, vê anúncios limitados, que não usam cookies e não guardam nada no seu dispositivo. Você pode mudar sua escolha a qualquer momento pelo link no fim de cada página. Nos dois casos, o Google recebe a página em que você está e o endereço IP da sua conexão. Ele os usa para uma localização aproximada e para impedir fraudes, segundo a própria política de privacidade."
           ]
         }
       },
@@ -105,6 +210,55 @@
             "Berätta för dig när vi öppnar i ditt land. Innan du har ett konto kan du lämna din e-postadress på sidan ”Vi har inte öppnat i ditt land än”. Vi skickar ett mejl för att bekräfta den och, när du har bekräftat, ett mejl den dag vi öppnar där. Rättslig grund: ditt samtycke, som du ger genom att bekräfta adressen och kan ta tillbaka när som helst med länken i mejlet.",
             "”Berätta när ni öppnar här”: om du inte bekräftar din adress raderar vi den efter 7 dagar. När den är bekräftad sparar vi den tills vi mejlar dig att vi har öppnat, och raderar den 7 dagar senare. Du kan när som helst ta bort den från listan med länken i mejlet.",
             "Om du skapar ett konto från ett land där vi inte har öppnat än: ditt konto väntar på listan med ditt land och din e-postadress. Det väntar tills landet öppnar och vi släpper in dig. Om du inte bekräftar din e-postadress raderar vi kontot efter 7 dagar. Du kan när som helst radera det i Inställningar."
+          ],
+          "nb": [
+            "Før du blir med",
+            "Før du blir med, hvis du ber oss si fra når vi åpner i landet ditt: e-postadressen din, landet ditt og språket på siden. Vi leser landet av tilkoblingen din.",
+            "Å si fra når vi åpner i landet ditt. Før du har en konto, kan du legge igjen e-postadressen din på siden «Vi har ikke åpnet der du er ennå». Vi sender én e-post for å bekrefte den og, når du har bekreftet, én e-post den dagen vi åpner der. Rettslig grunnlag: samtykket ditt, som du gir ved å bekrefte adressen, og som du kan trekke tilbake når som helst med lenken i e-posten.",
+            "«Si fra når dere åpner her»: Hvis du ikke bekrefter adressen din, sletter vi den etter 7 dager. Når den er bekreftet, beholder vi den til vi sender deg en e-post om at vi har åpnet, og sletter den 7 dager senere. Du kan fjerne den fra listen når som helst med lenken i e-posten.",
+            "Å registrere seg fra et land vi ikke har åpnet i ennå: Kontoen din venter på listen med landet og e-postadressen din. Den venter til det landet åpner og vi slipper deg inn. Hvis du ikke bekrefter e-postadressen din, sletter vi kontoen etter 7 dager. Du kan slette den når som helst i Innstillinger."
+          ],
+          "da": [
+            "Før du bliver medlem",
+            "Før du bliver medlem, hvis du beder os sige til, når vi åbner i dit land: din e-mailadresse, dit land og sidens sprog. Vi aflæser landet af din forbindelse.",
+            "Fortælle dig, når vi åbner i dit land. Før du har en konto, kan du skrive din e-mailadresse på siden »Vi har ikke åbnet, hvor du er, endnu«. Vi sender én e-mail for at bekræfte den og, når du har bekræftet, én e-mail den dag, vi åbner der. Retsgrundlag: dit samtykke, som du giver ved at bekræfte adressen og kan trække tilbage når som helst med linket i e-mailen.",
+            "»Sig til, når I åbner her«: Hvis du ikke bekræfter din adresse, sletter vi den efter 7 dage. Når den er bekræftet, beholder vi den, indtil vi skriver til dig, at vi er åbne, og sletter den så 7 dage senere. Du kan tage den af listen når som helst med linket i e-mailen.",
+            "Tilmelding fra et land, vi ikke har åbnet i endnu: Din konto venter på listen med dit land og din e-mail. Den venter, indtil det land åbner, og vi lukker dig ind. Hvis du ikke bekræfter din e-mail, sletter vi kontoen efter 7 dage. Du kan slette den når som helst under Indstillinger."
+          ],
+          "de": [
+            "Bevor du Mitglied wirst",
+            "Bevor du Mitglied wirst, falls du uns bittest, dir Bescheid zu geben, wenn wir in deinem Land öffnen: deine E-Mail-Adresse, dein Land und die Sprache der Seite. Das Land lesen wir aus deiner Verbindung ab.",
+            "Dir Bescheid geben, wenn wir in deinem Land öffnen. Bevor du ein Konto hast, kannst du deine E-Mail-Adresse auf der Seite „Bei dir ist noch nicht geöffnet“ hinterlassen. Wir senden eine E-Mail, um sie zu bestätigen, und, sobald du bestätigt hast, eine E-Mail an dem Tag, an dem wir dort öffnen. Rechtsgrundlage: deine Einwilligung, die du mit dem Bestätigen der Adresse gibst und jederzeit mit dem Link in der E-Mail widerrufen kannst.",
+            "„Sag mir, wenn ihr hier öffnet“: Wenn du deine Adresse nicht bestätigst, löschen wir sie nach 7 Tagen. Nach der Bestätigung speichern wir sie, bis wir dir per E-Mail schreiben, dass wir geöffnet haben, und löschen sie 7 Tage später. Du kannst sie jederzeit mit dem Link in der E-Mail von der Liste nehmen.",
+            "Registrierung aus einem Land, das wir noch nicht geöffnet haben: Dein Konto wartet mit deinem Land und deiner E-Mail-Adresse auf der Liste. Es wartet, bis dieses Land öffnet und wir dich hineinlassen. Wenn du deine E-Mail-Adresse nicht bestätigst, löschen wir das Konto nach 7 Tagen. Du kannst es jederzeit in den Einstellungen löschen."
+          ],
+          "fr": [
+            "Avant l’inscription",
+            "Avant l’inscription, si tu nous demandes de te prévenir quand nous ouvrons dans ton pays : ton adresse e-mail, ton pays et la langue de la page. Nous lisons le pays à partir de ta connexion.",
+            "Te dire quand nous ouvrons dans ton pays. Avant d’avoir un compte, tu peux laisser ton adresse e-mail sur la page qui dit que nous n’avons pas encore ouvert dans ton pays. Nous envoyons un e-mail pour la confirmer et, une fois que tu l’as confirmée, un e-mail le jour où nous y ouvrons. Base légale : ton consentement, que tu donnes en confirmant l’adresse et que tu peux retirer à tout moment avec le lien dans l’e-mail.",
+            "« Préviens-moi quand vous ouvrez ici » : si tu ne confirmes pas ton adresse, nous la supprimons après 7 jours. Une fois confirmée, nous la gardons jusqu’à l’e-mail qui te dit que nous avons ouvert, puis la supprimons 7 jours plus tard. Tu peux la retirer de la liste à tout moment avec le lien dans l’e-mail.",
+            "Une inscription depuis un pays où nous n’avons pas encore ouvert : ton compte attend sur la liste avec ton pays et ton e-mail. Il attend que ce pays ouvre et que nous te laissions entrer. Si tu ne confirmes pas ton e-mail, nous supprimons le compte après 7 jours. Tu peux le supprimer à tout moment dans les Paramètres."
+          ],
+          "es": [
+            "Antes de registrarte",
+            "Antes de registrarte, si nos pides que te avisemos cuando abramos en tu país: tu correo electrónico, tu país y el idioma de la página. El país lo vemos por tu conexión.",
+            "Avisarte cuando abramos en tu país. Antes de tener una cuenta, puedes dejar tu correo electrónico en la página “Todavía no estamos en tu país”. Enviamos un correo para confirmarlo y, cuando lo hayas confirmado, un correo el día en que abramos allí. Base jurídica: tu consentimiento, que das al confirmar la dirección y puedes retirar en cualquier momento con el enlace del correo.",
+            "“Avísame cuando abran aquí”: si no confirmas tu dirección, la eliminamos a los 7 días. Cuando está confirmada, la conservamos hasta que te escribimos que hemos abierto, y la eliminamos 7 días después. Puedes quitarla de la lista en cualquier momento con el enlace del correo.",
+            "Registro desde un país que todavía no hemos abierto: tu cuenta espera en la lista con tu país y tu correo electrónico. Espera hasta que ese país abra y te dejemos entrar. Si no confirmas tu correo electrónico, eliminamos la cuenta a los 7 días. Puedes eliminarla en cualquier momento en Configuración."
+          ],
+          "it": [
+            "Prima di iscriverti",
+            "Prima di iscriverti, se ci chiedi di avvisarti quando apriamo nel tuo paese: il tuo indirizzo email, il tuo paese e la lingua della pagina. Il paese lo leggiamo dalla tua connessione.",
+            "Avvisarti quando apriamo nel tuo paese. Prima di avere un account, puoi lasciare il tuo indirizzo email nella pagina “Non siamo ancora aperti nel tuo paese”. Mandiamo un’email per confermarlo e, dopo la conferma, un’email il giorno in cui apriamo lì. Base giuridica: il tuo consenso, che dai confermando l’indirizzo e che puoi revocare in qualsiasi momento con il link nell’email.",
+            "“Avvisami quando aprite qui”: se non confermi il tuo indirizzo, lo eliminiamo dopo 7 giorni. Dopo la conferma, lo conserviamo finché non ti scriviamo che abbiamo aperto, poi lo eliminiamo 7 giorni dopo. Puoi toglierlo dall’elenco in qualsiasi momento con il link nell’email.",
+            "Iscriversi da un paese in cui non abbiamo ancora aperto: il tuo account aspetta in lista con il tuo paese e la tua email. Aspetta finché quel paese non apre e non ti facciamo entrare. Se non confermi la tua email, eliminiamo l’account dopo 7 giorni. Puoi eliminarlo in qualsiasi momento dalle Impostazioni."
+          ],
+          "pt": [
+            "Antes de criar a conta",
+            "Antes de criar a conta, se você pedir que avisemos quando abrirmos no seu país: seu e-mail, seu país e o idioma da página. Tiramos o país da sua conexão.",
+            "Avisar você quando abrirmos no seu país. Antes de ter uma conta, você pode deixar seu e-mail na página “Ainda não abrimos no seu país”. Mandamos um e-mail para confirmá-lo e, depois que você confirmar, um e-mail no dia em que abrirmos lá. Base legal: seu consentimento, que você dá ao confirmar o endereço e pode retirar a qualquer momento com o link no e-mail.",
+            "“Avisar quando abrir aqui”: se você não confirmar seu endereço, nós o excluímos depois de 7 dias. Depois de confirmado, nós o guardamos até avisarmos você por e-mail de que abrimos, e o excluímos 7 dias depois. Você pode tirá-lo da lista a qualquer momento com o link no e-mail.",
+            "Criar conta em um país que ainda não abrimos: sua conta espera na lista com seu país e seu e-mail. Ela espera até esse país abrir e deixarmos você entrar. Se você não confirmar seu e-mail, excluímos a conta depois de 7 dias. Você pode excluí-la a qualquer momento em Configurações."
           ]
         }
       },
@@ -123,6 +277,34 @@
           "sv": [
             "Påminna lärare nästa termin. Om du på sidan Klasser ber oss att påminna dig nästa termin sparar vi e-postadressen på skolan som du ger oss. Vi skickar dig en påminnelse den första veckan nästa termin, och sedan raderar vi adressen. Om du inte bekräftar adressen raderar vi den efter 30 dagar. Vi använder den inte till något annat. Rättslig grund: ditt samtycke. Du kan ta tillbaka det när som helst via länken i vårt mejl eller Kontakta oss.",
             "Påminn mig nästa termin: e-postadressen på skolan raderas när påminnelsen har skickats. Om du inte bekräftar adressen raderar vi den efter 30 dagar."
+          ],
+          "nb": [
+            "Å minne lærere på neste termin. Hvis du på siden Klasser ber oss om å minne deg på det neste termin, lagrer vi skole-e-postadressen du gir oss. Vi sender deg én påminnelse den første uka i neste termin, og så sletter vi adressen. Hvis du ikke bekrefter adressen, sletter vi den etter 30 dager. Vi bruker den ikke til noe annet. Rettslig grunnlag: samtykket ditt. Du kan trekke det tilbake når som helst med lenken i e-posten eller via Kontakt oss.",
+            "Minn meg på det neste termin: Skole-e-postadressen slettes når påminnelsen er sendt. Hvis du ikke bekrefter adressen, sletter vi den etter 30 dager."
+          ],
+          "da": [
+            "Minde lærere om næste halvår. Hvis du på siden Klasser beder os minde dig om det næste halvår, gemmer vi den skole-e-mail, du giver os. Vi sender dig én påmindelse i den første uge af næste halvår, og derefter sletter vi adressen. Hvis du ikke bekræfter adressen, sletter vi den efter 30 dage. Vi bruger den ikke til andet. Retsgrundlag: dit samtykke. Du kan trække det tilbage når som helst via linket i vores e-mail eller Kontakt os.",
+            "Mind mig om det næste halvår: Skole-e-mailen bliver slettet, når påmindelsen er sendt. Hvis du ikke bekræfter adressen, sletter vi den efter 30 dage."
+          ],
+          "de": [
+            "Lehrkräfte im nächsten Halbjahr erinnern. Wenn du uns auf der Seite Klassen bittest, dich im nächsten Halbjahr zu erinnern, speichern wir die E-Mail-Adresse deiner Schule, die du uns gibst. Wir senden dir eine Erinnerung in der ersten Woche des nächsten Halbjahrs und löschen danach die Adresse. Wenn du die Adresse nicht bestätigst, löschen wir sie nach 30 Tagen. Wir nutzen sie für nichts anderes. Rechtsgrundlage: deine Einwilligung. Du kannst sie jederzeit über den Link in unserer E-Mail oder über Kontakt widerrufen.",
+            "Erinnerung im nächsten Halbjahr: Die E-Mail-Adresse der Schule wird gelöscht, sobald die Erinnerung gesendet ist. Wenn du die Adresse nicht bestätigst, löschen wir sie nach 30 Tagen."
+          ],
+          "fr": [
+            "Un rappel pour la période scolaire suivante. Si, sur la page Classes, tu nous demandes un rappel pour la période scolaire suivante, nous gardons l’adresse e-mail d’école que tu nous donnes. Nous t’envoyons un seul rappel la première semaine de cette période, puis nous supprimons l’adresse. Si tu ne confirmes pas l’adresse, nous la supprimons après 30 jours. Elle ne nous sert à rien d’autre. Base légale : ton consentement. Tu peux le retirer à tout moment avec le lien dans notre e-mail ou par Nous contacter.",
+            "Rappel pour la période scolaire suivante : l’adresse e-mail d’école est supprimée une fois le rappel envoyé. Si tu ne confirmes pas l’adresse, nous la supprimons après 30 jours."
+          ],
+          "es": [
+            "Recordatorio a docentes para el próximo periodo escolar. Si nos pides en la página Clases que te lo recordemos el próximo periodo escolar, guardamos el correo electrónico de la escuela que nos das. Te enviamos un recordatorio en la primera semana del próximo periodo y después eliminamos la dirección. Si no confirmas la dirección, la eliminamos a los 30 días. No la usamos para nada más. Base jurídica: tu consentimiento. Puedes retirarlo en cualquier momento con el enlace de nuestro correo o a través de Contáctanos.",
+            "Recordatorio para el próximo periodo escolar: el correo electrónico de la escuela se elimina cuando se envía el recordatorio. Si no confirmas la dirección, la eliminamos a los 30 días."
+          ],
+          "it": [
+            "Ricordare ai docenti il prossimo periodo scolastico. Se nella pagina Classi ci chiedi di ricordartelo nel prossimo periodo scolastico, conserviamo l’indirizzo email della scuola che ci dai. Ti mandiamo un promemoria nella prima settimana del prossimo periodo, poi eliminiamo l’indirizzo. Se non confermi l’indirizzo, lo eliminiamo dopo 30 giorni. Non lo usiamo per nient’altro. Base giuridica: il tuo consenso. Puoi revocarlo in qualsiasi momento con il link nella nostra email o tramite Contattaci.",
+            "Promemoria per il prossimo periodo scolastico: l’indirizzo email della scuola viene eliminato dopo l’invio del promemoria. Se non confermi l’indirizzo, lo eliminiamo dopo 30 giorni."
+          ],
+          "pt": [
+            "Lembrar docentes no próximo período letivo. Se você nos pedir na página Turmas que lembremos você no próximo período letivo, guardamos o e-mail da escola que nos der. Mandamos um lembrete na primeira semana do próximo período letivo e depois excluímos o endereço. Se você não confirmar o endereço, nós o excluímos depois de 30 dias. Não o usamos para mais nada. Base legal: seu consentimento. Você pode retirá-lo a qualquer momento pelo link no nosso e-mail ou pelo Fale conosco.",
+            "Lembrar no próximo período letivo: o e-mail da escola é excluído depois que o lembrete é enviado. Se você não confirmar o endereço, nós o excluímos depois de 30 dias."
           ]
         }
       },
@@ -141,6 +323,34 @@
           "sv": [
             "Dina ord på våra sidor. Ibland ber vi en läsare om ett kort citat ur en av läsarens kommentarer. Vi vill då visa det på våra sidor, till exempel en landningssida. Vi frågar bara medlemmar som är gamla nog att själva säga ja i sitt land (se ”Åldersgränser per land”). Vi visar citatet först när du har sagt ja i notisen vi skickar dig, med ditt användarnamn eller din pseudonym och din avatar. Medlemmar under 18 år visas aldrig med namn eller ansikte. Du kan ta tillbaka det när som helst från notisen eller via Kontakta oss, och då försvinner citatet från våra sidor inom en minut. Rättslig grund: ditt samtycke.",
             "Citat på våra sidor: tas bort inom en minut från att du tar tillbaka ditt ja. Vi sparar ditt ja eller nej så länge ditt konto finns."
+          ],
+          "nb": [
+            "Ordene dine på sidene våre. Noen ganger spør vi en leser om et kort sitat fra en av kommentarene deres. Vi vil i så fall vise det på sidene våre, for eksempel på en presentasjonsside. Vi spør bare medlemmer som er gamle nok til å samtykke selv i landet sitt (se «Aldersgrenser i hvert land»). Vi viser sitatet først når du har sagt ja i varselet vi sender deg, sammen med brukernavnet eller pseudonymet og profilbildet ditt. Medlemmer under 18 år vises aldri med navn eller ansikt. Du kan trekke samtykket tilbake når som helst fra varselet eller via Kontakt oss, og sitatet forsvinner fra sidene våre innen et minutt. Rettslig grunnlag: samtykket ditt.",
+            "Sitater på sidene våre: fjernes innen et minutt etter at samtykket er trukket tilbake. Vi beholder ja-et eller nei-et ditt så lenge kontoen din finnes."
+          ],
+          "da": [
+            "Dine ord på vores sider. Nogle gange beder vi en læser om et kort citat fra en af deres kommentarer. Vi vil så vise det på vores sider, for eksempel en landingsside. Vi spørger kun medlemmer, der er gamle nok til selv at give samtykke i deres land (se »Aldersgrænser i hvert land«). Vi viser kun citatet, når du har sagt ja til den notifikation, vi sender dig, med dit brugernavn eller pseudonym og din avatar. Medlemmer under 18 bliver aldrig vist med navn eller ansigt. Du kan trække det tilbage når som helst fra notifikationen eller via Kontakt os, og citatet forsvinder fra vores sider inden for et minut. Retsgrundlag: dit samtykke.",
+            "Citater på vores sider: fjernes inden for et minut, efter at du trækker dit samtykke tilbage. Vi gemmer dit ja eller nej, så længe din konto findes."
+          ],
+          "de": [
+            "Deine Worte auf unseren Seiten. Manchmal bitten wir eine lesende Person um ein kurzes Zitat aus einem ihrer Kommentare. Wir würden es auf unseren Seiten zeigen, zum Beispiel auf einer Landingpage. Wir fragen nur Mitglieder, die alt genug sind, um in ihrem Land selbst einzuwilligen (siehe „Altersgrenzen nach Land“). Wir zeigen das Zitat erst, wenn du auf die Mitteilung, die wir dir senden, mit Ja antwortest, zusammen mit deinem Benutzernamen oder Pseudonym und deinem Avatar. Mitglieder unter 18 werden nie mit Namen oder Gesicht gezeigt. Du kannst jederzeit in der Mitteilung oder über Kontakt widerrufen, und das Zitat verschwindet innerhalb einer Minute von unseren Seiten. Rechtsgrundlage: deine Einwilligung.",
+            "Zitate auf unseren Seiten: innerhalb einer Minute nach dem Widerruf entfernt. Dein Ja oder Nein speichern wir, solange dein Konto besteht."
+          ],
+          "fr": [
+            "Tes mots sur nos pages. Nous demandons parfois à quelqu’un une courte citation tirée d’un de ses commentaires. Nous la montrerions sur nos pages, par exemple sur une page de présentation. Nous le demandons seulement aux membres assez âgés pour donner leur accord eux-mêmes dans leur pays (voir « Les âges par pays »). Nous montrons la citation seulement après que tu as dit oui à l’avis que nous t’envoyons, avec ton nom d’utilisateur ou ton nom de plume et ton avatar. Les membres de moins de 18 ans ne sont jamais montrés avec un nom ou un visage. Tu peux retirer ton accord à tout moment depuis l’avis ou par Nous contacter, et la citation quitte nos pages en moins d’une minute. Base légale : ton consentement.",
+            "Citations sur nos pages : retirées en moins d’une minute après le retrait de ton accord. Nous gardons ton oui ou ton non tant que ton compte existe."
+          ],
+          "es": [
+            "Tus palabras en nuestras páginas. A veces pedimos a un lector una cita corta de uno de sus comentarios. La mostraríamos en nuestras páginas, por ejemplo en una página de presentación. Solo se lo pedimos a miembros con la edad suficiente para dar su propio consentimiento en su país (ver “Edades por país”). Mostramos la cita solo después de que digas que sí al aviso que te enviamos, con tu nombre de usuario o seudónimo y tu avatar. Los miembros menores de 18 años nunca aparecen con nombre ni cara. Puedes retirar tu consentimiento en cualquier momento desde el aviso o a través de Contáctanos, y la cita desaparece de nuestras páginas en menos de un minuto. Base jurídica: tu consentimiento.",
+            "Citas en nuestras páginas: desaparecen en menos de un minuto cuando retiras tu consentimiento. Conservamos tu sí o tu no mientras exista tu cuenta."
+          ],
+          "it": [
+            "Le tue parole nelle nostre pagine. A volte chiediamo a un lettore una breve citazione da un suo commento. La mostreremmo nelle nostre pagine, per esempio in una pagina di presentazione. Lo chiediamo solo a membri che nel loro paese hanno l’età per dare il consenso da soli (vedi “Età per paese”). Mostriamo la citazione solo dopo che hai detto di sì all’avviso che ti mandiamo, con il tuo nome utente o pseudonimo e l’avatar. I membri con meno di 18 anni non compaiono mai con un nome o un volto. Puoi revocare il consenso in qualsiasi momento dall’avviso o tramite Contattaci, e la citazione sparisce dalle nostre pagine entro un minuto. Base giuridica: il tuo consenso.",
+            "Citazioni nelle nostre pagine: tolte entro un minuto dalla revoca. Conserviamo il tuo sì o no finché esiste il tuo account."
+          ],
+          "pt": [
+            "Suas palavras nas nossas páginas. Às vezes pedimos a um leitor uma citação curta de um comentário dele. Nós a mostraríamos nas nossas páginas, como uma página de apresentação. Só pedimos a membros com idade para concordar por conta própria no país deles (veja “Idades por país”). Só mostramos a citação depois que você diz sim ao aviso que mandamos, com seu nome de usuário ou pseudônimo e seu avatar. Membros com menos de 18 anos nunca são mostrados com nome ou rosto. Você pode voltar atrás a qualquer momento pelo aviso ou pelo Fale conosco, e a citação sai das nossas páginas em até um minuto. Base legal: seu consentimento.",
+            "Citações nas nossas páginas: removidas em até um minuto depois de você voltar atrás. Guardamos seu sim ou não enquanto sua conta existir."
           ]
         }
       },
@@ -165,6 +375,48 @@
             "Arachnid Shield, som kontrollerar varje bild när den laddas upp.",
             "Arachnid Shield, som drivs av Canadian Centre for Child Protection (bildkontroll mot kända bilder av sexuella övergrepp mot barn). Bilderna kontrolleras i Kanada.",
             "Bilder i Kanada. Arachnid Shield kontrollerar bilder i Kanada, och Europeiska kommissionen har beslutat att landet skyddar uppgifter ordentligt."
+          ],
+          "nb": [
+            "Bildekontrollen. Et bilde som blir flagget, blir bare holdt tilbake. En moderator avgjør hva som skjer med det.",
+            "Arachnid Shield, som kontrollerer alle bilder når de lastes opp.",
+            "Arachnid Shield, som drives av Canadian Centre for Child Protection (kontroll av bilder mot kjente bilder av seksuelle overgrep mot barn). Bildene kontrolleres i Canada.",
+            "Bilder i Canada. Arachnid Shield kontrollerer bilder i Canada, og EU-kommisjonen har besluttet at landet beskytter personopplysninger på en ordentlig måte."
+          ],
+          "da": [
+            "Billedkontrollen. Et billede, der bliver markeret, bliver kun holdt tilbage. En moderator afgør, hvad der skal ske med det.",
+            "Arachnid Shield, der kontrollerer hvert billede, når det bliver uploadet.",
+            "Arachnid Shield, der drives af Canadian Centre for Child Protection (kontrol af billeder mod kendte billeder af seksuelt misbrug af børn). Billederne bliver kontrolleret i Canada.",
+            "Billeder i Canada. Arachnid Shield kontrollerer billeder i Canada, og Europa-Kommissionen har besluttet, at Canada beskytter data ordentligt."
+          ],
+          "de": [
+            "Die Bildprüfung. Ein auffälliges Bild wird nur zurückgehalten. Jemand aus dem Moderationsteam entscheidet, was damit passiert.",
+            "Arachnid Shield, das jedes Bild beim Hochladen prüft.",
+            "Arachnid Shield, betrieben vom Canadian Centre for Child Protection (Abgleich von Bildern mit bekannten Bildern von sexuellem Missbrauch von Kindern). Die Bilder werden in Kanada geprüft.",
+            "Bilder in Kanada. Arachnid Shield prüft Bilder in Kanada. Die Europäische Kommission hat entschieden, dass Kanada Daten angemessen schützt."
+          ],
+          "fr": [
+            "La vérification des images. Une image repérée est seulement mise en attente. Une personne de la modération décide de la suite.",
+            "Arachnid Shield, qui vérifie chaque image quand elle est téléversée.",
+            "Arachnid Shield, géré par le Centre canadien de protection de l’enfance (vérification des images par comparaison avec des images connues de violences sexuelles sur des enfants). Les images sont vérifiées au Canada.",
+            "Images au Canada. Arachnid Shield vérifie les images au Canada, un pays dont la Commission européenne a décidé qu’il protège correctement les données."
+          ],
+          "es": [
+            "La revisión de imágenes. Una imagen señalada solo queda retenida. Una persona del equipo de moderación decide qué pasa con ella.",
+            "Arachnid Shield, que revisa cada imagen cuando se sube.",
+            "Arachnid Shield, del Canadian Centre for Child Protection (comparación de las imágenes con imágenes conocidas de abuso sexual infantil). Las imágenes se revisan en Canadá.",
+            "Imágenes en Canadá. Arachnid Shield revisa las imágenes en Canadá, país que la Comisión Europea ha decidido que protege los datos de forma adecuada."
+          ],
+          "it": [
+            "Il controllo delle immagini. Un’immagine segnalata dal controllo viene solo trattenuta. Un moderatore decide che cosa farne.",
+            "Arachnid Shield, che controlla ogni immagine quando viene caricata.",
+            "Arachnid Shield, gestito dal Canadian Centre for Child Protection (confronto delle immagini con immagini note di abusi sessuali su minori). Le immagini vengono controllate in Canada.",
+            "Immagini in Canada. Arachnid Shield controlla le immagini in Canada, che secondo la Commissione europea protegge i dati in modo adeguato."
+          ],
+          "pt": [
+            "A verificação de imagens. Uma imagem sinalizada fica só retida. Um moderador decide o que acontece com ela.",
+            "O Arachnid Shield, que verifica cada imagem quando é enviada.",
+            "Arachnid Shield, operado pelo Canadian Centre for Child Protection (compara imagens com imagens conhecidas de abuso sexual infantil). As imagens são verificadas no Canadá.",
+            "Imagens no Canadá. O Arachnid Shield verifica imagens no Canadá, país que, segundo decisão da Comissão Europeia, protege os dados de forma adequada."
           ]
         }
       }
@@ -175,7 +427,14 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": [],
+      "da": [],
+      "de": [],
+      "fr": [],
+      "es": [],
+      "it": [],
+      "pt": []
     },
     "hidden": []
   },
@@ -184,7 +443,14 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": [],
+      "da": [],
+      "de": [],
+      "fr": [],
+      "es": [],
+      "it": [],
+      "pt": []
     },
     "hidden": [
       {
@@ -199,6 +465,27 @@
           ],
           "sv": [
             "Musik och video som du väljer att spela kommer också från andra tjänster."
+          ],
+          "nb": [
+            "Musikk og video du velger å spille av, kommer også fra andre tjenester."
+          ],
+          "da": [
+            "Musik og video, du vælger at afspille, kommer også fra andre tjenester."
+          ],
+          "de": [
+            "Musik und Videos, die du abspielen möchtest, kommen ebenfalls von anderen Diensten."
+          ],
+          "fr": [
+            "La musique et les vidéos que tu choisis de lancer viennent aussi d’autres services."
+          ],
+          "es": [
+            "La música y los videos que decides reproducir también vienen de otros servicios."
+          ],
+          "it": [
+            "Anche la musica e i video che scegli di riprodurre vengono da altri servizi."
+          ],
+          "pt": [
+            "A música e os vídeos que você escolhe tocar também vêm de outros serviços."
           ]
         }
       }

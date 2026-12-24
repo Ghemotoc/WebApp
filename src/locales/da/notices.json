@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Rapportér ulovligt indhold · {{productName}}",
+  "title": "Rapportér det.",
+  "lead": "Alle kan bruge denne formular, med eller uden konto. Skriv, hvor indholdet er, og hvorfor det bryder loven.",
+  "contactPoint": "Er nogen i fare lige nu? Ring hertil først. Formularen er også kontaktpunkt for myndigheder, herunder for påbud om fjernelse efter forordning (EU) 2021/784, på engelsk og rumænsk.",
+  "form": {
+    "heading": "Rapportér ulovligt indhold",
+    "kind": "Hvilken slags indhold er det?",
+    "required": "skal udfyldes",
+    "optional": "valgfrit",
+    "removalOrder": "Påbud om fjernelse fra en myndighed",
+    "contentUrl": "Præcist link til indholdet",
+    "contentUrlHint": "Kopiér det fra browserens adressefelt.",
+    "explanation": "Hvorfor mener du, at det er ulovligt?",
+    "explanationHint": "Forklar det med dine egne ord. Hvis det kopierer dit værk, så skriv værkets navn, og hvor det først blev publiceret.",
+    "name": "Navn",
+    "email": "E-mail",
+    "contactHint": "Vi sender en kvittering hertil og derefter vores afgørelse.",
+    "contactOptionalHint": "Navn og e-mail er valgfrit for denne slags rapporter. Uden en e-mailadresse kan vi ikke sende kvittering eller afgørelse.",
+    "goodFaith": "Jeg mener i god tro, at oplysningerne i denne rapport er korrekte og fuldstændige.",
+    "website": "Lad dette felt være tomt",
+    "send": "Send rapporten",
+    "sending": "Sender …",
+    "aPersonReads": "Et menneske læser hver rapport: først en kvittering, så afgørelsen, og hvordan du kan bede os om at se på sagen igen.",
+    "problems": {
+      "kind_missing": "Vælg, hvilken slags indhold det er.",
+      "url_missing": "Indsæt det præcise link til indholdet.",
+      "explanation_missing": "Skriv, hvorfor du mener, at det er ulovligt.",
+      "explanation_too_long": "Skriv højst {{max}} tegn.",
+      "name_missing": "Skriv et navn.",
+      "email_invalid": "Skriv en e-mailadresse, vi kan svare til, for eksempel navn@example.com.",
+      "good_faith_missing": "Sæt kryds ved erklæringen om god tro for at sende.",
+      "authority_missing": "Skriv navnet på den myndighed, der sender påbuddet."
+    },
+    "kindPlaceholder": "Vælg"
+  },
+  "order": {
+    "heading": "Påbud om fjernelse",
+    "intro": "For kompetente myndigheder, der sender et påbud om fjernelse efter forordning (EU) 2021/784. Det når straks frem til den person, der har vagt. Vi handler inden for en time efter modtagelsen.",
+    "authority": "Udstedende myndighed",
+    "orderReference": "Påbuddets reference",
+    "orderText": "Påbuddet eller et sammendrag af det",
+    "orderTextHint": "Indsæt påbuddets tekst, eller sammenfat den, og skriv, hvor den kan læses.",
+    "email": "E-mail til bekræftelsen",
+    "emailHint": "Vi bekræfter straks modtagelsen med klokkeslæt.",
+    "send": "Send påbuddet om fjernelse"
+  },
+  "failures": {
+    "invalid": "Noget er ikke rigtigt. Tjek felterne, og prøv igen.",
+    "unavailable": "Kunne ikke gemme rapporten. Prøv igen om et minut, eller skriv til {{supportEmail}}.",
+    "unreachable": "Kunne ikke få forbindelse til serveren. Prøv igen."
+  },
+  "received": {
+    "heading": "Rapporten er modtaget",
+    "body": "Reference {{reference}}, modtaget {{time}}.",
+    "emailed": "Kvitteringen er sendt til {{email}}. Et menneske læser rapporten og sender vores afgørelse på e-mail.",
+    "noEmail": "Et menneske læser rapporten. Du har ikke skrevet nogen e-mail, så vi kan ikke svare.",
+    "unsent": "Rapporten er gemt, men kvitteringen blev ikke sendt. Gem referencen ovenfor. Vil du tilføje noget, så skriv til {{supportEmail}}.",
+    "orderBody": "Reference {{reference}}. Modtaget: {{time}}. Den person, der har vagt, har fået besked.",
+    "again": "Send en rapport til",
+    "home": "Tilbage til {{productName}}"
+  },
+  "details": {
+    "body": "Vi bruger kun navnet og e-mailadressen til at behandle denne rapport, gemmer dem i 3 år, efter at sagen er lukket, og sletter dem derefter.",
+    "privacy": "Læs privatlivspolitikken"
+  }
+}

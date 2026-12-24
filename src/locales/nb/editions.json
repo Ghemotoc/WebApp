@@ -1,0 +1,44 @@
+{
+  "readIn": "Les på: {{language}}",
+  "readInList": "Les på",
+  "staysOnChapter": "Fortsatt i kapittel {{number}}. Vi husker valget for denne fortellingen.",
+  "staysOnChapterNamed": "Fortsatt i {{kindInSentence}}. Vi husker valget for denne fortellingen.",
+  "chapterStays": "Samme kapittel. Vi husker valget for denne fortellingen.",
+  "original": "Original",
+  "translatedBy": "Oversatt av {{name}}",
+  "shownForPage": "På {{language}}, som resten av siden. Finnes også på {{others}}. Vi husker valget for denne fortellingen.",
+  "shown": "På {{language}}. Finnes også på {{others}}. Vi husker valget for denne fortellingen.",
+  "theOriginal": "{{language}}, originalen",
+  "alsoInOriginal": "{{language}} (original)",
+  "chaptersIn": "{{count}} av {{total}} på {{language}}",
+  "onlyForNow": "Foreløpig bare på {{language}}",
+  "about": {
+    "heading": "Om denne utgaven",
+    "originalLanguage": "Originalspråk",
+    "thisEdition": "Denne utgaven",
+    "translator": "Oversetter",
+    "rights": "Rettigheter",
+    "rightsValues": {
+      "public_domain": "Falt i det fri",
+      "signed_licence": "Oversatt med lisens",
+      "made_for_platform": "Oversatt for {{productName}}"
+    },
+    "alsoIn": "Finnes også på"
+  },
+  "countedOnceTitle": "Én fortelling, telt én gang",
+  "countedOnceBody": "Likerklikk, lagringer og lesninger på alle språk legges sammen på én fortelling, som vises én gang i bokhyller og søk.",
+  "missing": {
+    "documentTitle": "{{title}} · {{story}}",
+    "chapter": "Kapittel {{number}}",
+    "title": "Dette kapittelet finnes ikke på {{language}} ennå",
+    "translatedFirst": "{{translator}} har oversatt kapittel 1.",
+    "translatedThrough": "{{translator}} har oversatt kapittel 1 til {{through}}.",
+    "body": "Les kapittel {{number}} på originalspråket, {{original}}, og kom så tilbake til {{language}}.",
+    "bodyNamed": "Les {{kindInSentence}} på originalspråket, {{original}}, og kom så tilbake til {{language}}.",
+    "readOriginal": "Les kapittel {{number}} på {{original}}",
+    "readOriginalNamed": "Les {{kindInSentence}} på {{original}}",
+    "back": "Tilbake til kapittel {{number}}",
+    "follow": "Følg fortellingen for å få vite når kapittel {{number}} er ute på {{language}}.",
+    "followNamed": "Følg fortellingen for å få vite når {{kindInSentence}} er ute på {{language}}."
+  }
+}

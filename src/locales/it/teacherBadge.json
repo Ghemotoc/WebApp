@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Come vuoi dimostrare che insegni?",
+  "ways": {
+    "school_email": {
+      "title": "Conferma un’email della scuola",
+      "text": "È il modo più veloce. Apri il link inviato all’indirizzo email della scuola."
+    },
+    "proof": {
+      "title": "Carica una prova che insegni",
+      "text": "Una lettera della scuola o un tesserino. La controlliamo in circa due giorni lavorativi."
+    }
+  },
+  "email": {
+    "label": "Indirizzo email della scuola",
+    "placeholder": "nome@latuascuola.edu.it",
+    "hint": "L’indirizzo email che ti ha dato la scuola, per esempio uno che finisce in .edu.it. Gmail e altri indirizzi personali non valgono.",
+    "send": "Invia il link",
+    "sending": "Invio…",
+    "status": {
+      "not_email": "Non è ancora un indirizzo email.",
+      "personal": "È un indirizzo personale. Usa quello della scuola o carica una prova.",
+      "school": "Sembra l’indirizzo di una scuola.",
+      "other": "Controlliamo che sia di una scuola."
+    }
+  },
+  "proof": {
+    "label": "Prova che insegni",
+    "hint": "Lettera della scuola o foto del tesserino. JPG, PNG o PDF, fino a 10 MB.",
+    "whatTitle": "Che cosa ne facciamo",
+    "whatText": "Serve solo a controllare che insegni, poi viene eliminata.",
+    "untilThen": "Intanto l’account funziona normalmente e il badge si vede come",
+    "send": "Invia la prova",
+    "sending": "Invio…"
+  },
+  "pending": "Badge Docente · in attesa",
+  "linkSent": "Link inviato a {{email}}. Aprilo su qualsiasi dispositivo. Non è arrivato? Controlla lo spam.",
+  "proofSent": "Ricevuta. La controlliamo in circa due giorni lavorativi e ti mandiamo una notifica. L’account funziona normalmente.",
+  "failures": {
+    "signed_out": "Accedi di nuovo, poi riprova.",
+    "invalid": "Non è ancora un indirizzo email.",
+    "personal_address": "È un indirizzo personale. Usa quello della scuola o carica una prova.",
+    "not_available": "Per ora non si può chiedere il badge Docente.",
+    "too_soon": "Aspetta un minuto prima di inviare un altro link.",
+    "unavailable": "Non inviato. Riprova tra qualche minuto.",
+    "wrong_type": "Scegli un file JPG, PNG o PDF.",
+    "too_big": "Più di 10 MB. Scegli un file più piccolo.",
+    "no_file": "Prima scegli un file."
+  },
+  "settings": {
+    "heading": "Badge Docente",
+    "intro": "Apri spazi classe privati per gli studenti. Sul profilo si vede “Docente”.",
+    "have": "Hai il badge Docente dal {{date}}.",
+    "waitingForStaff": "Controllo in corso. Ti mandiamo una notifica.",
+    "linkWaiting": "Apri entro il {{date}} il link inviato all’indirizzo {{domain}}.",
+    "rejected": "L’ultima richiesta non è stata approvata. Il team ha scritto: “{{reason}}”",
+    "tryAgain": "Riprova con un altro indirizzo email della scuola o un’altra prova.",
+    "removed": "Badge Docente tolto. Puoi chiederlo di nuovo quando vuoi."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Badge",
+      "title2": "Docente.",
+      "lead": "Spazi classe privati, senza pubblicità, visibili solo alla classe."
+    },
+    "documentTitle": "Indirizzo della scuola · {{productName}}",
+    "approved": "Si vede sul profilo. Ora puoi creare spazi classe.",
+    "waiting_for_staff": "Un moderatore controlla che l’indirizzo sia di una scuola. La risposta arriva nelle notifiche.",
+    "expired": "Chiedine uno nuovo nelle Impostazioni.",
+    "gone": "È già stato usato, oppure ne è stato inviato uno più nuovo.",
+    "failed": "Riprova tra qualche minuto.",
+    "goToSettings": "Vai alle Impostazioni",
+    "headings": {
+      "checking": "Controllo del link",
+      "approved": "Badge Docente aggiunto",
+      "waiting_for_staff": "Indirizzo della scuola confermato",
+      "expired": "Questo link è scaduto",
+      "gone": "Questo link non funziona più",
+      "failed": "Impossibile controllare il link"
+    },
+    "nextHeading": "Che cosa succede adesso",
+    "steps": {
+      "confirmedTitle": "Indirizzo della scuola confermato",
+      "confirmedNote": "Fatto",
+      "checkTitle": "Lo controlla un moderatore",
+      "checkNote": "Il prossimo passaggio",
+      "badgeTitle": "Badge Docente sul profilo",
+      "badgeNote": "Poi si possono creare spazi classe"
+    },
+    "goToSpaces": "Vai agli spazi"
+  },
+  "teacher": "Docente"
+}

@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Tipps für neue Mitglieder",
+      "heading": "Neu hier? Drei Dinge, die gut zu wissen sind",
+      "hide": "Tipps ausblenden",
+      "genres": {
+        "title": "Finde die nächste Lieblingsgeschichte",
+        "text": "Unter „Lesen“ hat jedes Genre ein Regal, von Liebesgeschichten bis Krimis. Folge einem, dann wartet es in der Bibliothek.",
+        "link": "Genres ansehen"
+      },
+      "comments": {
+        "title": "Entscheide, wer kommentieren darf",
+        "text": "Alle, nur Follower oder niemand: Das wählst du für jede Geschichte aus. Neue Kommentare kannst du jederzeit pausieren.",
+        "link": "Einstellungen für Kommentare"
+      },
+      "stats": {
+        "title": "Sieh zu, wie die Geschichte gefunden wird",
+        "text": "Die Statistik zählt Aufrufe, Kommentare und Follower für jedes Kapitel. Kleine Zahlen erscheinen als „Weniger als 5“, damit niemand erkennbar ist.",
+        "link": "Statistik öffnen"
+      }
+    },
+    "hints": {
+      "gotIt": "Verstanden",
+      "read_genres": {
+        "title": "Wähle ein Genre und finde ein Regal.",
+        "text": "Jedes Genre hat ein Regal, wie in einer Buchhandlung."
+      },
+      "story_comments": {
+        "title": "Wer darf kommentieren?",
+        "text": "Das wählst du für jede Geschichte aus. Wenn dir eine Pause guttut, kannst du neue Kommentare pausieren."
+      },
+      "story_stats": {
+        "title": "Jede große Geschichte hat bei null angefangen.",
+        "text": "Am Anfang wachsen die Zahlen langsam. Unter 5 steht dort „Weniger als 5“, damit niemand sehen kann, wer gelesen hat."
+      },
+      "editor_drafts": {
+        "title": "Schreib einfach los. Noch ist nichts öffentlich.",
+        "text": "Der Entwurf wird beim Schreiben gespeichert. Ein Kapitel ist erst sichtbar, wenn du „Veröffentlichen“ drückst oder die geplante Zeit erreicht ist."
+      },
+      "comment_box": {
+        "title": "Der Kommentar, der in Erinnerung bleibt.",
+        "text": "Sag, was gut war und an welcher Zeile du nicht mehr mitgekommen bist. Freundlich und genau ist besser als lang.",
+        "link": "Community-Richtlinien"
+      },
+      "profile_safety": {
+        "title": "Fühlt sich etwas falsch an? Zwei Buttons helfen.",
+        "text": "„Melden“ und „Blockieren“ gibt es bei jedem Profil, jeder Geschichte und jedem Kommentar."
+      },
+      "write_guides": {
+        "title": "Kommst du bei einer Szene nicht weiter?",
+        "text": "In den Schreibratgebern geht es um Schreibblockaden, Erzählperspektiven und vieles mehr, immer mit einer kurzen Übung.",
+        "link": "Schreibratgeber"
+      }
+    }
+  }
+}

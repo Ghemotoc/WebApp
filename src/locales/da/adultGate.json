@@ -1,0 +1,14 @@
+{
+  "adultGate": {
+    "title": "For voksne læsere",
+    "body": "{{writer}} har skrevet dette til ældre læsere. Er du fyldt 18? Svaret bliver i denne browser.",
+    "confirm": "Jeg er fyldt 18, vis teksten",
+    "decline": "Jeg er under 18",
+    "declined": "Teksten er til ældre læsere, så den bliver ved med at være lukket.",
+    "membersOnly": "Fortællingen er for medlemmer, der er fyldt 18. Log ind, eller bliv medlem gratis for at læse den.",
+    "logIn": "Log ind",
+    "join": "Bliv medlem gratis",
+    "logInInstead": "Log ind i stedet",
+    "backToStory": "Tilbage til fortællingen"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "why": {
+    "button": "Warum diese Anzeige?",
+    "ours": "Das ist eine Seite unserer eigenen Website.",
+    "matchesParts": "Sie passt zu dieser Seite: {{parts}}.",
+    "matchesPage": "Sie wurde anhand dieser Seite ausgewählt.",
+    "category": "Kategorie {{name}}",
+    "tag": "Schlagwort {{name}}",
+    "language": "Sprache {{name}}",
+    "promise": "Anzeigen werden nie personalisiert, für niemanden: nicht nach Alter, Leseverlauf oder Gerät.",
+    "sponsored": "{{name}} hat für diese Anzeige bezahlt und unser Team hat geprüft, dass sie für alle Lesenden geeignet ist.",
+    "network": "Aus dem Werbenetzwerk von Google. Es ist so eingestellt, dass es nie personalisiert und Kategorien wie Alkohol und Glücksspiel sperrt."
+  },
+  "house": {
+    "from": "Von {{productName}}",
+    "landing": {
+      "action": "Ansehen"
+    },
+    "staff": {
+      "action": "Ansehen"
+    },
+    "write": {
+      "title": "Jede Geschichte beginnt mit einer Zeile. Schreib deine.",
+      "action": "Losschreiben"
+    },
+    "classics": {
+      "title": "Klassiker aus Rumänien und der ganzen Welt, kostenlos zu lesen.",
+      "action": "Klassiker lesen"
+    },
+    "forums": {
+      "title": "Rede mit anderen Lesenden über Bücher und das Schreiben.",
+      "action": "Foren öffnen"
+    }
+  },
+  "sponsor": {
+    "from": "Von {{name}}",
+    "visit": "Website besuchen",
+    "newTab": "(öffnet einen neuen Tab)",
+    "code": "Code",
+    "copy": "Kopieren",
+    "copyLabel": "Code {{code}} kopieren",
+    "copied": "Kopiert.",
+    "copyFailed": "Der Browser hat das Kopieren blockiert. Markiere den Code, um ihn zu kopieren.",
+    "by": "Gesponsert von"
+  }
+}

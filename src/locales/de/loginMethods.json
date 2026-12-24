@@ -1,0 +1,56 @@
+{
+  "heading": "Wege zum Einloggen",
+  "intro": "Du kannst dich mit jedem dieser Wege einloggen. Jeder ersetzt das Passwort. Behalte mindestens einen.",
+  "ageLine": "Die Altersprüfung gilt trotzdem. Die Anbieter geben das Alter nicht weiter.",
+  "listLabel": "Wege zum Einloggen",
+  "loadFailed": "Die Wege zum Einloggen konnten nicht geladen werden. Versuche es noch einmal.",
+  "connected": "Verbunden",
+  "notConnected": "Nicht verbunden",
+  "connect": "Verbinden",
+  "connectNamed": "{{what}} verbinden",
+  "disconnect": "Trennen",
+  "disconnectNamed": "{{what}} trennen",
+  "lastWay": "Verbinde einen anderen Weg, bevor du den letzten entfernst.",
+  "count_one": "Du hast {{count}} Weg zum Einloggen.",
+  "count_few": "Du hast {{count}} Wege zum Einloggen.",
+  "count_other": "Du hast {{count}} Wege zum Einloggen.",
+  "email": {
+    "name": "E-Mail und Passwort",
+    "detailOn": "E-Mail und Passwort. Das Passwort änderst du auf der Login-Seite über „Passwort vergessen?“.",
+    "detailOff": "Kein Passwort. Lege eins fest, um dich auch mit E-Mail einzuloggen.",
+    "setPassword": "Passwort festlegen"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Google-Konto verwenden"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Apple-Konto verwenden"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Outlook- oder Microsoft-Konto verwenden"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Discord-Konto verwenden"
+  },
+  "passkey": {
+    "name": "Passkey",
+    "anotherName": "Weiterer Passkey",
+    "detail": "Fingerabdruck, Gesicht oder Geräte-PIN",
+    "addedOn": "Hinzugefügt am {{date}}",
+    "named": "Passkey, {{detail}}",
+    "add": "Passkey hinzufügen",
+    "addAnother": "Weiteren Passkey hinzufügen"
+  },
+  "notes": {
+    "lastWay": "Verbinde einen anderen Weg, bevor du den letzten entfernst.",
+    "actionFailed": "Das hat nicht geklappt. Versuche es noch einmal.",
+    "passkeyAdded": "Der Passkey ist hinzugefügt. Wähle beim nächsten Mal „Passkey verwenden“.",
+    "passkeyCancelled": "Es wurde kein Passkey hinzugefügt.",
+    "passwordLinkSent": "Der Link für das Passwort ist per E-Mail unterwegs.",
+    "tooManyAttempts": "Zu viele Versuche. Warte ein paar Minuten."
+  }
+}

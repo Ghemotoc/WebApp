@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Publique histórias, poemas e ensaios um capítulo por vez e encontre quem quer ler.",
+  "facts": {
+    "chapters": "Quem escreve publica histórias, poemas, ensaios e peças um capítulo por vez. Os leitores seguem escritores, curtem capítulos e comentam uma única linha.",
+    "classics": "{{count}} clássicos em domínio público podem ser lidos grátis e na íntegra, cada um com a fonte e a licença na página do livro.",
+    "community": "Os membros falam de escrita e leitura nos fóruns e em espaços públicos.",
+    "ratings": "Cada história tem uma classificação, e os leitores nunca veem uma história com classificação acima da idade deles.",
+    "languages": "A interface está nestes idiomas: {{languages}}."
+  },
+  "sections": {
+    "pages": "Páginas principais",
+    "about": "Sobre a plataforma",
+    "guides": "Guias de escrita",
+    "help": "Ajuda",
+    "questions": "Perguntas",
+    "aiUse": "Uso por ferramentas de IA"
+  },
+  "pages": {
+    "home": "Início",
+    "discover": "Descobrir",
+    "discoverLine": "Histórias, poemas e clássicos grátis por categoria, gênero e tag.",
+    "forums": "Fóruns",
+    "forumsLine": "Tópicos sobre escrita e leitura, abertos para ler.",
+    "guides": "Guias de escrita",
+    "guidesLine": "Guias grátis sobre enredo, personagens e voz.",
+    "help": "Central de ajuda",
+    "helpLine": "Respostas sobre contas, escrita, leitura e segurança.",
+    "contact": "Contato",
+    "contactLine": "Perguntas sobre contas e dados."
+  },
+  "aiUse": {
+    "open": "Assistentes de IA e buscas com IA podem ler e citar as páginas desta lista, as páginas de apresentação das histórias (título, autoria, sinopse e tags), os perfis de membros adultos, Descobrir, os fóruns e os espaços públicos. Coloque um link para a página citada.",
+    "chapters": "O texto das histórias dos membros (os capítulos) nunca é entregue a ferramentas de IA e não pode ser usado para treinar IA. Só a página de apresentação de uma história é aberta.",
+    "classics": "Os clássicos em domínio público, com todos os capítulos, estão abertos a buscadores, assistentes de IA e buscas com IA. Rastreadores que só coletam texto para treinar IA podem ler o que o /robots.txt abre para eles."
+  }
+}

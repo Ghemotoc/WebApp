@@ -1,0 +1,36 @@
+{
+  "block": {
+    "heading": "Ist gerade jemand in Gefahr?",
+    "intro": "Ruf zuerst hier an. Wir lesen Meldungen, können aber in einem Notfall nicht helfen.",
+    "forCountry": "Kontakte für {{country}} aus offiziellen Quellen.",
+    "loading": "Die Kontakte für dieses Land werden gesucht …",
+    "fallbackCall": "Ruf die örtliche Notrufnummer an.",
+    "fallbackNoRow": "Für dieses Land gibt es noch keine geprüften Kontakte. Wähle unten ein anderes Land oder nutze die internationalen Verzeichnisse.",
+    "fallbackUnknown": "Das Land konnte nicht erkannt werden. Wähle es unten aus.",
+    "international": "Internationale Verzeichnisse, geprüft am {{date}}:",
+    "notYourCountry": "Falsches Land?",
+    "chooseCountry": "Land auswählen",
+    "call": "{{label}} anrufen: {{number}}",
+    "officialSite": "Offizielle Website: {{label}} (öffnet einen neuen Tab)"
+  },
+  "kinds": {
+    "emergency": "Notruf",
+    "child_helpline": "Hilfetelefon für Kinder",
+    "csam_hotline": "Darstellungen von sexuellem Kindesmissbrauch melden",
+    "crisis_youth": "Krisentelefon für junge Menschen",
+    "police_online_child": "Polizei",
+    "regulator": "Aufsichtsbehörde"
+  },
+  "rulesWalkthrough": {
+    "intro": "Vier kurze Regeln vor dem ersten Kommentar oder Beitrag. Was du geschrieben hast, bleibt im Feld stehen.",
+    "progress": "{{current}} von {{total}}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "skip": "Regeln überspringen",
+    "done": "Fertig",
+    "guidelines": "Community-Richtlinien (öffnet einen neuen Tab)"
+  },
+  "notes": {
+    "line": "{{kind}}, {{country}}"
+  }
+}

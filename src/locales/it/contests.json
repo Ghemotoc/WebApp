@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Concorsi",
+    "intro": "Iscrivi questa storia a un concorso aperto adesso. Tutti i diritti restano tuoi.",
+    "closesOn": "Le iscrizioni chiudono il {{date}}.",
+    "wordLimit": "Limite di parole: {{limit}}.",
+    "about": "Informazioni su {{name}}",
+    "enter": "Partecipa a {{name}}",
+    "entered": "Questa storia partecipa.",
+    "withdraw": "Ritirala da {{name}}",
+    "disqualified": "“{{title}}” è stata squalificata (decisione {{reference}}). Leggi il motivo e presenta un reclamo entro sei mesi.",
+    "readDecision": "Leggi la decisione e presenta un reclamo",
+    "otherStory": "Partecipi già con “{{title}}”. Una sola storia per autore.",
+    "cantEnter": "Questa storia non può ancora partecipare:",
+    "problems": {
+      "not_active": "Questo account non può ancora partecipare ai concorsi.",
+      "not_readable": "I lettori non possono ancora aprirla. Prima pubblica un capitolo.",
+      "class_only": "È condivisa solo con la classe.",
+      "fan_fiction": "È segnata come fan fiction. I concorsi accettano solo storie originali.",
+      "language": "La sua lingua qui non è ammessa.",
+      "rating": "È aperto anche ad autori con meno di 16 anni, quindi solo storie Per tutti.",
+      "word_limit": "I capitoli pubblicati superano il limite di parole."
+    },
+    "entrySaved": "Storia iscritta. In bocca al lupo!",
+    "withdrawn": "Storia ritirata. Puoi iscriverla di nuovo finché le iscrizioni sono aperte.",
+    "failures": {
+      "already_entered": "Hai già una storia qui. Ritirala per iscriverne un’altra.",
+      "closed": "Le iscrizioni sono chiuse, quindi non si può più cambiare.",
+      "no_contest": "Questo concorso non accetta più questa storia.",
+      "no_story": "Impossibile trovare questa storia.",
+      "no_entry": "Nessuna storia iscritta a questo concorso.",
+      "not_active": "Questo account non può ancora partecipare ai concorsi.",
+      "not_readable": "I lettori non possono ancora aprire questa storia. Prima pubblica un capitolo.",
+      "class_only": "Condivisa solo con la classe.",
+      "fan_fiction": "Segnata come fan fiction. I concorsi accettano solo storie originali.",
+      "language": "Qui non sono ammesse storie in questa lingua.",
+      "rating": "Solo storie Per tutti.",
+      "word_limit": "Supera il limite di parole.",
+      "failed": "Non ha funzionato. Riprova."
+    }
+  }
+}

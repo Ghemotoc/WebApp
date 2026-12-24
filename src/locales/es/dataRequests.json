@@ -1,0 +1,79 @@
+{
+  "mine": {
+    "heading": "Solicitudes de datos",
+    "intro": "Solicitudes para ver, trasladar, corregir o eliminar datos, y cuándo responderemos.",
+    "loadFailed": "No se pudieron cargar las solicitudes de datos. Inténtalo más tarde.",
+    "title": "{{reference}}: {{type}}",
+    "received": "Recibida el {{date}}",
+    "deadline": "Responderemos a más tardar el {{date}}",
+    "extended": "Necesitamos más tiempo: {{reason}}",
+    "answered": "Respondida",
+    "types": {
+      "copy": "una copia de los datos",
+      "move": "trasladar los datos",
+      "correct": "corregir los datos",
+      "delete": "eliminar los datos",
+      "other": "otra cosa sobre los datos"
+    },
+    "channels": {
+      "in_app": "en la aplicación",
+      "email": "por correo electrónico",
+      "post": "por correo postal"
+    },
+    "question": "Esta solicitud nos llegó {{channel}}, no desde tu cuenta. ¿Fuiste tú?",
+    "yes": "Sí, fui yo",
+    "no": "No, no fui yo",
+    "yesLabel": "Sí, la solicitud {{reference}} es mía",
+    "noLabel": "No, la solicitud {{reference}} no es mía",
+    "confirmed": "Confirmaste que fuiste tú.",
+    "denied": "Dijiste que no fuiste tú. No haremos lo que pide y averiguaremos qué pasó.",
+    "answerFailed": "No se pudo guardar la respuesta. Inténtalo de nuevo.",
+    "notWaiting": "Aquí ya no hace falta una respuesta.",
+    "copyReady": "La copia está lista. Descárgala a más tardar el {{date}}; después se elimina.",
+    "download": "Descargar",
+    "downloadLabel": "Descargar {{name}}",
+    "fileLine": "{{name}}, {{size}}"
+  },
+  "parent": {
+    "band": {
+      "title1": "Confirme si lo",
+      "title2": "pidió usted.",
+      "lead": "Antes de que {{productName}} entregue o cambie los datos de un miembro menor de edad, su madre, padre o tutor legal responde una vez.",
+      "checkLead": "Una solicitud pidió {{what}} de la cuenta @{{handle}}. Con una sola respuesta, {{productName}} sabrá si seguir adelante."
+    },
+    "documentTitle": "La solicitud de datos de su hijo o hija",
+    "loading": "Cargando…",
+    "loadFailed": "No se pudo cargar esta página. Inténtelo de nuevo.",
+    "goneHeading": "Este enlace ya no funciona",
+    "goneBody": "Puede que un correo más reciente lo haya reemplazado o que la solicitud esté cerrada. ¿Necesita ayuda? Contáctenos.",
+    "checkHeading": "¿Pidió usted los datos de @{{handle}}?",
+    "checkIntro": "El {{date}} recibimos la solicitud {{reference}} para obtener {{what}} de la cuenta @{{handle}}. Usted dio su consentimiento para esta cuenta como madre, padre o tutor legal, así que le preguntamos antes de hacer nada.",
+    "what": {
+      "copy": "una copia de los datos",
+      "move": "una copia de los datos para llevarla a otro servicio",
+      "correct": "una corrección de los datos",
+      "delete": "la eliminación de los datos",
+      "other": "algo sobre los datos"
+    },
+    "yes": "Sí, lo pedimos",
+    "no": "No, nadie de la familia lo pidió",
+    "answerFailed": "La respuesta no se guardó. Inténtelo de nuevo.",
+    "confirmedHeading": "Muchas gracias",
+    "confirmedBody": "Confirmó la solicitud {{reference}}. Cuando esté hecha, escribiremos a esta misma dirección, nunca a otra.",
+    "deniedHeading": "Gracias por avisarnos",
+    "deniedBody": "Dijo que nadie de la familia hizo la solicitud {{reference}}, así que no enviamos nada. ¿Cree que alguien quiere conseguir los datos de su hijo o hija? Contáctenos.",
+    "copyHeading": "La copia de los datos de @{{handle}}",
+    "copyIntro": "Esta es la copia de la solicitud {{reference}}: todo lo que @{{handle}} puso aquí en un archivo que otras aplicaciones pueden leer (data.json), todas las historias en Word y PDF y su biblioteca en una hoja de cálculo.",
+    "copyOnce": "El enlace funciona una sola vez: después de pulsar Abrir los archivos, tiene una hora para descargarlos. Use un dispositivo de confianza.",
+    "openButton": "Abrir los archivos",
+    "openFailed": "No se pudieron abrir los archivos. Inténtelo de nuevo.",
+    "openUntil": "Puede descargar los archivos hasta las {{time}}.",
+    "fileLine": "{{name}}, {{size}}",
+    "download": "Descargar",
+    "downloadLabel": "Descargar {{name}}",
+    "used": "El enlace ya se usó. ¿Todavía necesita los archivos? Contáctenos y le daremos otro enlace.",
+    "expired": "Los archivos ya no están: duran siete días. ¿Todavía los necesita? Contáctenos.",
+    "questions": "¿Preguntas?",
+    "contactUs": "Contáctenos"
+  }
+}

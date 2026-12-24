@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Note legali",
+  "sideMeta": "Le regole, in parole semplici",
+  "lead": "Ogni parte comincia con una versione breve. Se le due ti sembrano in contrasto, scrivici.",
+  "documentsNavLabel": "Documenti legali",
+  "documents": {
+    "terms": {
+      "tab": "Condizioni",
+      "name": "Condizioni d’uso"
+    },
+    "privacy": {
+      "tab": "Privacy",
+      "name": "Informativa sulla privacy"
+    },
+    "guidelines": {
+      "tab": "Regole della community",
+      "name": "Regole della community"
+    },
+    "contact": {
+      "tab": "Contatti",
+      "name": "Contatti e informazioni legali"
+    },
+    "accessibility": {
+      "tab": "Accessibilità",
+      "name": "Dichiarazione di accessibilità"
+    }
+  },
+  "status": {
+    "label": "Stato del documento",
+    "version": "Versione {{version}}",
+    "updated": "Ultimo aggiornamento: {{date}}",
+    "inLanguages": "Lingue: {{languages}}"
+  },
+  "fallbackLanguage": "Non è ancora tradotto, quindi lo mostriamo in inglese.",
+  "summaryHeading": "In breve",
+  "shortVersion": "In breve",
+  "fullText": "Testo completo",
+  "loadFailed": {
+    "title": "Impossibile caricare questa pagina",
+    "body": "Controlla la connessione e riprova.",
+    "retry": "Riprova"
+  },
+  "notFound": {
+    "title": "A questo indirizzo non c’è nessun documento",
+    "body": "Scegli uno dei documenti dell’elenco."
+  },
+  "update": {
+    "regionLabel": "Regole aggiornate",
+    "eyebrow": "Leggi le modifiche",
+    "titleOne": "Abbiamo aggiornato un documento: {{document}}",
+    "titleMany": "Abbiamo aggiornato le regole",
+    "change": "{{document}}, versione {{version}}: {{summary}}",
+    "body": "Leggi e accetta la nuova versione prima di pubblicare di nuovo. Intanto puoi continuare a leggere.",
+    "read": "Leggi che cosa è cambiato",
+    "accept": "Accetta e continua",
+    "accepting": "Salvataggio…",
+    "failed": "Non ha funzionato. Riprova."
+  },
+  "contactUs": {
+    "text": "Una domanda o un problema con un account?",
+    "link": "Scrivici"
+  },
+  "reportForm": {
+    "orderLink": "Autorità: inviate un ordine di rimozione"
+  },
+  "country": {
+    "heading": "Paese: {{place}}",
+    "yourCountry": "il tuo paese",
+    "joinFrom": "Paese o regione: {{place}}. Qui ci si può iscrivere da questa età: {{age}} anni.",
+    "consentBelow": "Sotto i {{age}} anni, prima deve dare il consenso un genitore o tutore.",
+    "noConsent": "Quando hai l’età per iscriverti, non serve il consenso di un genitore o tutore.",
+    "blockedBelow": "Sotto i {{age}} anni l’iscrizione lì non è possibile, nemmeno con il consenso di un genitore o tutore.",
+    "toVerify": "Un avvocato sta ancora verificando questa regola.",
+    "agesHeading": "Età per paese",
+    "agesIntro": "L’età per iscriversi e l’età sotto la quale prima dà il consenso un genitore o tutore, per paese. Una regione con una legge propria ha una riga propria. I paesi che non sono nell’elenco seguono la regola più severa.",
+    "defaultName": "Qualsiasi altro paese",
+    "unknownRegion": "provincia o stato non noto",
+    "never": "Mai",
+    "columns": {
+      "place": "Paese o regione",
+      "join": "Iscrizione da",
+      "consent": "Consenso di un genitore sotto",
+      "blocked": "Iscrizione non possibile sotto"
+    }
+  },
+  "questions": {
+    "heading": "Domande o una segnalazione?",
+    "report": "Vuoi segnalare un contenuto illegale? Chiunque può usare <report>il modulo di segnalazione</report>."
+  },
+  "centreName": "Note legali",
+  "sideColumnLabel": "Informazioni su questo documento"
+}

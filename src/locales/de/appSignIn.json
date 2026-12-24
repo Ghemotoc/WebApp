@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "readMore": "Mehr lesen.",
+    "writeMore": "Mehr schreiben.",
+    "talk": "Darüber reden."
+  },
+  "paused": {
+    "heading": "Einloggen ist vorübergehend gesperrt",
+    "body_one": "Zu viele falsche Versuche hintereinander. Versuche es in {{count}} Minute noch einmal oder setze das Passwort jetzt zurück.",
+    "body_few": "Zu viele falsche Versuche hintereinander. Versuche es in {{count}} Minuten noch einmal oder setze das Passwort jetzt zurück.",
+    "body_other": "Zu viele falsche Versuche hintereinander. Versuche es in {{count}} Minuten noch einmal oder setze das Passwort jetzt zurück."
+  },
+  "websiteOnly": "Dieses Konto funktioniert nur auf der Website.",
+  "finish": {
+    "heading": "Fast geschafft",
+    "cancel": "Abbrechen"
+  },
+  "logInAfter": "Link geöffnet? Hier einloggen.",
+  "months": {
+    "january": "Januar",
+    "february": "Februar",
+    "march": "März",
+    "april": "April",
+    "may": "Mai",
+    "june": "Juni",
+    "july": "Juli",
+    "august": "August",
+    "september": "September",
+    "october": "Oktober",
+    "november": "November",
+    "december": "Dezember"
+  },
+  "company": {
+    "or": "oder",
+    "hasAccount": "Mit dieser E-Mail-Adresse gibt es schon ein Konto. Logge dich mit dem Passwort oder mit einem Code per E-Mail ein."
+  }
+}

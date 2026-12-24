@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "readMore": "Les mer.",
+    "writeMore": "Skriv mer.",
+    "talk": "Prat om det."
+  },
+  "paused": {
+    "heading": "Innloggingen er satt på pause",
+    "body_one": "For mange feil på rad. Prøv igjen om {{count}} minutt, eller lag et nytt passord nå.",
+    "body_few": "For mange feil på rad. Prøv igjen om {{count}} minutter, eller lag et nytt passord nå.",
+    "body_other": "For mange feil på rad. Prøv igjen om {{count}} minutter, eller lag et nytt passord nå."
+  },
+  "websiteOnly": "Denne kontoen fungerer bare på nettstedet.",
+  "finish": {
+    "heading": "Nesten ferdig",
+    "cancel": "Avbryt"
+  },
+  "logInAfter": "Har du åpnet lenken? Logg inn her.",
+  "months": {
+    "january": "januar",
+    "february": "februar",
+    "march": "mars",
+    "april": "april",
+    "may": "mai",
+    "june": "juni",
+    "july": "juli",
+    "august": "august",
+    "september": "september",
+    "october": "oktober",
+    "november": "november",
+    "december": "desember"
+  },
+  "company": {
+    "or": "eller",
+    "hasAccount": "Det finnes allerede en konto med denne e-postadressen. Logg inn med passordet eller med en kode på e-post."
+  }
+}

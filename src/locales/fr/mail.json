@@ -1,0 +1,67 @@
+{
+  "signedOut": "Connecte-toi pour écrire à l’équipe de modération.",
+  "logIn": "Se connecter",
+  "statuses": {
+    "open": "En attente de l’équipe",
+    "waiting": "Répondu",
+    "closed": "Fermé"
+  },
+  "list": {
+    "documentTitle": "Messages à la modération",
+    "title": "Messages à la modération",
+    "intro": "Des messages pour la boîte commune de l’équipe de modération. Une personne répond.",
+    "write": "Écrire à la modération",
+    "empty": "Aucun message à la modération pour l’instant.",
+    "loadFailed": "Impossible de charger tes messages. Réessaie.",
+    "noAccount": "Pas de compte ? Utilise le <report>formulaire public de signalement</report> ou <contact>Nous contacter</contact>.",
+    "linkedTo": "au sujet de {{decision}}",
+    "open": "Ouvrir",
+    "openThread": "Ouvrir {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Écrire à la modération",
+    "title": "Écrire à la modération",
+    "intro": "Dis de quoi il s’agit. Pas de mots de passe ni d’informations privées sur d’autres personnes.",
+    "about": "Le message est lié à la décision {{reference}}, pour que l’équipe sache de laquelle il s’agit.",
+    "subject": "Objet",
+    "body": "Message",
+    "bodyHint": "4 000 caractères au plus.",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sent": "Envoyé avec la référence {{reference}}. Tu recevras une notification quand l’équipe répondra.",
+    "open": "Ouvrir la conversation",
+    "suspendedNote": "Tu peux écrire même si le compte est suspendu. Pour une réclamation officielle, utilise Contester la décision dans <reports>Signalements et décisions</reports>.",
+    "cancel": "Annuler",
+    "missingSubject": "Écris d’abord un objet.",
+    "missingBody": "Écris d’abord un message."
+  },
+  "thread": {
+    "documentTitle": "Message {{reference}}",
+    "decision": "Au sujet de la décision {{reference}}",
+    "messagesLabel": "Messages",
+    "you": "Toi",
+    "team": "L’équipe de modération",
+    "member": "@{{handle}}",
+    "teamBy": "L’équipe de modération (@{{handle}})",
+    "note": "Note interne de @{{handle}} (visible seulement par notre équipe)",
+    "replyLabel": "Répondre",
+    "send": "Envoyer",
+    "notFound": "Cette conversation est introuvable sur ce compte.",
+    "loadFailed": "Impossible de charger cette conversation. Réessaie.",
+    "textOnly": "Texte uniquement, pas de fichiers.",
+    "reopens": "Répondre à une conversation fermée la rouvre.",
+    "aboutDecision": "au sujet de la décision {{reference}}"
+  },
+  "failures": {
+    "refused": "Remplis tous les champs.",
+    "too_many": "Trop de messages en une heure. Réessaie dans {{minutes}} minutes.",
+    "not_found": "Cette conversation ou cette décision est introuvable sur ce compte.",
+    "not_allowed": "Tu ne peux pas faire cela.",
+    "unreachable": "Impossible d’envoyer. Réessaie."
+  },
+  "breadcrumb": {
+    "label": "Où tu te trouves",
+    "settings": "Paramètres",
+    "privacy": "Confidentialité et sécurité"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Wie möchtest du zeigen, dass du unterrichtest?",
+  "ways": {
+    "school_email": {
+      "title": "E-Mail-Adresse der Schule bestätigen",
+      "text": "Am schnellsten. Öffne den Link, den wir an die Schuladresse senden."
+    },
+    "proof": {
+      "title": "Nachweis hochladen, dass du unterrichtest",
+      "text": "Ein Schreiben der Schule oder ein Dienstausweis. Wir prüfen ihn innerhalb von etwa zwei Arbeitstagen."
+    }
+  },
+  "email": {
+    "label": "E-Mail-Adresse der Schule",
+    "placeholder": "name@deineschule.de",
+    "hint": "Die Adresse, die du von der Schule bekommen hast. Gmail und andere private Adressen zählen nicht.",
+    "send": "Link senden",
+    "sending": "Wird gesendet …",
+    "status": {
+      "not_email": "Das ist noch keine E-Mail-Adresse.",
+      "personal": "Private Adresse. Nimm die der Schule oder lade einen Nachweis hoch.",
+      "school": "Das sieht nach einer Schuladresse aus.",
+      "other": "Wir prüfen, ob sie zu einer Schule gehört."
+    }
+  },
+  "proof": {
+    "label": "Nachweis, dass du unterrichtest",
+    "hint": "Schreiben der Schule oder Foto des Dienstausweises. JPG, PNG oder PDF, höchstens 10 MB.",
+    "whatTitle": "Das machen wir damit",
+    "whatText": "Wir prüfen damit nur, ob du unterrichtest, und löschen es danach.",
+    "untilThen": "In der Zwischenzeit funktioniert das Konto wie gewohnt und das Abzeichen steht auf",
+    "send": "Nachweis senden",
+    "sending": "Wird gesendet …"
+  },
+  "pending": "Lehrkraft-Abzeichen · in Prüfung",
+  "linkSent": "Der Link ging an {{email}}. Öffne ihn auf einem beliebigen Gerät. Nichts angekommen? Sieh im Spam-Ordner nach.",
+  "proofSent": "Eingegangen. Wir prüfen den Nachweis innerhalb von etwa zwei Arbeitstagen und senden eine Benachrichtigung. Das Konto funktioniert wie gewohnt.",
+  "failures": {
+    "signed_out": "Logge dich wieder ein und versuche es noch einmal.",
+    "invalid": "Das ist noch keine E-Mail-Adresse.",
+    "personal_address": "Private Adresse. Nimm die der Schule oder lade einen Nachweis hoch.",
+    "not_available": "Das Lehrkraft-Abzeichen kann gerade nicht beantragt werden.",
+    "too_soon": "Warte eine Minute, bevor du einen weiteren Link sendest.",
+    "unavailable": "Nicht gesendet. Versuche es in ein paar Minuten noch einmal.",
+    "wrong_type": "Wähle eine JPG-, PNG- oder PDF-Datei.",
+    "too_big": "Über 10 MB. Wähle eine kleinere Datei.",
+    "no_file": "Wähle zuerst eine Datei aus."
+  },
+  "settings": {
+    "heading": "Lehrkraft-Abzeichen",
+    "intro": "Damit kannst du private Klassenräume für deine Klassen öffnen. Im Profil steht „Lehrkraft“.",
+    "have": "Du hast das Lehrkraft-Abzeichen seit dem {{date}}.",
+    "waitingForStaff": "Wird geprüft. Wir benachrichtigen dich.",
+    "linkWaiting": "Öffne bis {{date}} den Link, der an die Adresse bei {{domain}} ging.",
+    "rejected": "Die letzte Anfrage wurde nicht genehmigt. Das Team schreibt: „{{reason}}“",
+    "tryAgain": "Versuche es mit einer anderen Schuladresse oder einem anderen Nachweis noch einmal.",
+    "removed": "Das Lehrkraft-Abzeichen wurde entfernt. Du kannst es jederzeit wieder beantragen."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Lehrkraft-",
+      "title2": "Abzeichen.",
+      "lead": "Private Klassenräume ohne Werbung, nur für die Klasse sichtbar."
+    },
+    "documentTitle": "Schuladresse · {{productName}}",
+    "approved": "Es steht im Profil. Klassenräume sind offen.",
+    "waiting_for_staff": "Unser Moderationsteam prüft, ob die Adresse zu einer Schule gehört. Die Antwort kommt als Benachrichtigung.",
+    "expired": "Fordere in den Einstellungen einen neuen an.",
+    "gone": "Er wurde schon benutzt oder es wurde ein neuerer gesendet.",
+    "failed": "Versuche es in ein paar Minuten noch einmal.",
+    "goToSettings": "Zu den Einstellungen",
+    "headings": {
+      "checking": "Link wird geprüft",
+      "approved": "Lehrkraft-Abzeichen hinzugefügt",
+      "waiting_for_staff": "Schuladresse bestätigt",
+      "expired": "Dieser Link ist abgelaufen",
+      "gone": "Dieser Link funktioniert nicht mehr",
+      "failed": "Der Link konnte nicht geprüft werden"
+    },
+    "nextHeading": "So geht es weiter",
+    "steps": {
+      "confirmedTitle": "Schuladresse bestätigt",
+      "confirmedNote": "Fertig",
+      "checkTitle": "Unser Moderationsteam prüft sie",
+      "checkNote": "Als Nächstes",
+      "badgeTitle": "Lehrkraft-Abzeichen im Profil",
+      "badgeNote": "Danach kannst du Klassenräume öffnen"
+    },
+    "goToSpaces": "Zu den Räumen"
+  },
+  "teacher": "Lehrkraft"
+}

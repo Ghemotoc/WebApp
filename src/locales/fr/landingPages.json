@@ -1,0 +1,123 @@
+{
+  "documentTitle": "Page de présentation",
+  "loading": "Chargement de la page…",
+  "loadFailed": "Impossible de charger cette page. Réessaie.",
+  "dates": {
+    "entriesOpen": "Ouverture des participations",
+    "entriesClose": "Clôture des participations",
+    "results": "Résultats"
+  },
+  "ageGroupsLabel": "Qui peut participer",
+  "ageGroups": {
+    "13_to_15": "De 13 à 15 ans",
+    "16_to_17": "16 et 17 ans",
+    "18_and_over": "18 ans et plus"
+  },
+  "ended": {
+    "contest": "Ce concours est terminé.",
+    "campaign": "Cette campagne est terminée.",
+    "information": "Cette page n’est plus à jour.",
+    "on": "Fin le {{date}}."
+  },
+  "featured": {
+    "previewNote": "Les histoires s’affichent ici une fois la page publiée : seulement celles dont la classification convient au plus jeune public de la page.",
+    "none": "Pas encore d’histoires à montrer."
+  },
+  "remindMe": {
+    "offer": "Les participations ouvrent le {{date}}. Reçois une seule notification ce jour-là, rien d’autre.",
+    "isSet": "Nous te le rappellerons le {{date}}, avec une seule notification.",
+    "ask": "Me le rappeler",
+    "cancel": "Ne pas me le rappeler",
+    "open": "Les participations sont ouvertes.",
+    "signIn": "Les participations ouvrent le {{date}}. Connecte-toi pour recevoir un rappel ce jour-là.",
+    "signInLink": "Se connecter",
+    "failed": "Impossible d’enregistrer. Réessaie.",
+    "previewNote": "Les membres connectés peuvent demander ici une seule notification le jour de l’ouverture."
+  },
+  "results": {
+    "heading": "Résultats",
+    "winners": "Lauréats",
+    "finalists": "Finalistes",
+    "with": " avec "
+  },
+  "hero": {
+    "howItWorks": "Comment ça marche",
+    "liveCount": "Compteur en direct",
+    "wordsSoFar": "mots écrits ce mois-ci",
+    "writersLine_one": "{{writers}} personne écrit · mis à jour chaque minute",
+    "writersLine_few": "{{writers}} personnes écrivent · mis à jour chaque minute",
+    "writersLine_many": "{{writers}} de personnes écrivent · mis à jour chaque minute",
+    "writersLine_other": "{{writers}} personnes écrivent · mis à jour chaque minute"
+  },
+  "questions": {
+    "contact": "Pour tout le reste, écris à {{email}}."
+  },
+  "plans": {
+    "featureColumn": "Fonction",
+    "included": "Inclus",
+    "notIncluded": "Non inclus",
+    "tipLabel": "À propos de {{feature}}"
+  },
+  "showcase": {
+    "bold": "G",
+    "italic": "I",
+    "quote": "« »",
+    "textSize": "Aa",
+    "smaller": "A−",
+    "larger": "A+",
+    "publish": "Publier"
+  },
+  "firstChapter": {
+    "another": "Un autre",
+    "loading": "Recherche d’un premier chapitre…",
+    "none": "Aucun premier chapitre à montrer pour le moment. Réessaie plus tard.",
+    "readLabel": "{{label}} : {{title}}",
+    "night": "Nuit"
+  },
+  "threeWays": {
+    "saved": "Enregistré"
+  },
+  "noticeboard": {
+    "thread": "Discussion",
+    "space": "Espace"
+  },
+  "about": {
+    "pause": "Pause",
+    "play": "Lecture",
+    "meaningsLabel": "Ce que le nom veut dire",
+    "waysLabel": "Comment aider",
+    "sources": "Sources"
+  },
+  "atlasAreas": "Les parties du Story Atlas",
+  "planShare": {
+    "chapter": "Chapitre {{number}}",
+    "fromStart": "Dès le début",
+    "fromChapter": "À partir du chapitre {{number}}"
+  },
+  "tryComments": {
+    "count_one": "{{count}} commentaire",
+    "count_many": "{{count}} de commentaires",
+    "count_other": "{{count}} commentaires",
+    "count_few": "{{count}} commentaires"
+  },
+  "classPoints": {
+    "left_one": "point à donner cette semaine",
+    "left_many": "points à donner cette semaine",
+    "left_other": "points à donner cette semaine",
+    "fewer": "Moins de points pour {{name}}",
+    "more": "Plus de points pour {{name}}",
+    "left_few": "points à donner cette semaine"
+  },
+  "tryCertificate": {
+    "name": "Nom sur le diplôme",
+    "result": "Résultat"
+  },
+  "trySpace": {
+    "name": "Nom",
+    "banner": "Bannière",
+    "atOnce": "Tout de suite",
+    "byRequest": "Sur demande",
+    "threads": "Discussions",
+    "by": "par {{name}}"
+  }
+}

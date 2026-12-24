@@ -1,0 +1,126 @@
+{
+  "settings": {
+    "heading": "Personvern",
+    "intro": "Velg hva andre ser. Lagres med en gang.",
+    "under18": "Du er under 18 år, så alt er satt til det mest private valget fra starten. Du kan endre alt.",
+    "defaultForUnder18": "Standard for alle under 18 år",
+    "loadFailed": "Kunne ikke hente personverninnstillingene. Prøv igjen om litt.",
+    "saveFailed": "Det ble ikke lagret. Prøv igjen.",
+    "on": "På",
+    "off": "Av"
+  },
+  "profile": {
+    "legend": "Hvem kan se profilen",
+    "everyone": "Alle, også folk uten konto",
+    "members": "Bare folk med konto",
+    "people_i_follow": "Bare folk jeg følger",
+    "hint": "Pseudonymet vises alltid på publiserte fortellinger. Biografien og måneden du ble med, følger dette valget."
+  },
+  "messages": {
+    "legend": "Hvem kan sende deg meldinger",
+    "change": "Endre",
+    "changeLabel": "Endre hvem som kan sende deg meldinger"
+  },
+  "online": {
+    "label": "Vis når jeg er pålogget",
+    "hint": "Av fra starten. Når det er på, ser folk du følger, en prikk ved navnet mens du er aktiv.",
+    "dot": "Pålogget"
+  },
+  "library": {
+    "legend": "Hvem kan se biblioteket",
+    "only_me": "Bare jeg",
+    "people_i_follow": "Folk jeg følger",
+    "everyone": "Alle",
+    "hint": "Hyllene Leser nå, Lagret til senere og Lest. Når andre kan se dem, vises de på profilen.",
+    "publicFrom18": "Du kan velge Alle fra du er 18 år."
+  },
+  "libraryNote": {
+    "only_me": {
+      "lead": "Privat",
+      "body": "Bare du kan se dette biblioteket"
+    },
+    "people_i_follow": {
+      "lead": "Delt",
+      "body": "Folk du følger, ser dette biblioteket på profilen"
+    },
+    "everyone": {
+      "lead": "Offentlig",
+      "body": "Alle ser dette biblioteket på profilen"
+    },
+    "change": "Endre",
+    "changeLabel": "Endre hvem som kan se biblioteket"
+  },
+  "keep": {
+    "heading": "Hvor lenge vi lagrer ting",
+    "intro": "Hver dag slettes data som er eldre enn dette.",
+    "units": {
+      "days_one": "{{count}} dag",
+      "days_few": "{{count}} dager",
+      "days_other": "{{count}} dager",
+      "years_one": "{{count}} år",
+      "years_few": "{{count}} år",
+      "years_other": "{{count}} år"
+    },
+    "kinds": {
+      "notifications": "Varsler: {{length}} etter den siste aktiviteten.",
+      "deleted_content": "Slettede fortellinger, kapitler, kommentarer og innlegg: {{length}} etter slettingen. Ingen andre ser dem.",
+      "reported_messages": "En rapportert privat melding: {{length}} etter avgjørelsen.",
+      "moderator_mail": "Meldinger med moderatorene: {{length}} etter den siste.",
+      "support_tickets": "Meldinger til hjelpeteamet: {{length}} etter at saken er lukket.",
+      "reading_minutes": "Leste minutter per dag, for den private tellingen av dager på rad: {{length}}.",
+      "scrambled_ip": "Omkodet IP-adresse fra registreringen: {{length}}. Aldri selve adressen.",
+      "invites": "Invitasjoner du har laget: {{length}} etter at de er utløpt.",
+      "account_deletion": "Kontoen etter at du har bedt om å slette den: {{length}}, så du kan ombestemme deg."
+    },
+    "messages": "Private meldinger: til begge har slettet samtalen.",
+    "fullList": "Hele listen står i personvernerklæringen",
+    "loadFailed": "Kunne ikke hente denne listen. Prøv igjen om et minutt."
+  },
+  "suggest": {
+    "label": "Foreslå meg og fortellingene mine for andre",
+    "hint": "Vises under «Skribenter å følge» og «Nye skribenter på vei opp». Slår du det av, fjernes du med en gang. På for voksne, av for alle under 18 år.",
+    "askParent": "En forelder eller foresatt må også si ja. Vi sender dem ett spørsmål på e-post.",
+    "askButton": "Spør en forelder",
+    "waiting": "Venter på at forelderen skal si ja.",
+    "askAgain": "Send e-posten en gang til",
+    "sent": "Sendt. Vi har sendt en e-post til forelderen eller den foresatte.",
+    "parentAgreed": "En forelder eller foresatt har sagt ja. Lesere kan se deg i forslagene.",
+    "failures": {
+      "signed_out": "Logg inn igjen, og prøv en gang til.",
+      "not_needed": "Det er ingenting å spørre om akkurat nå.",
+      "too_soon": "Vi sendte en e-post for mindre enn en time siden. Prøv senere.",
+      "unavailable": "E-posten ble ikke sendt. Prøv igjen om litt.",
+      "invalid": "Noe gikk galt. Prøv igjen om litt.",
+      "own_email": "Noe gikk galt. Prøv igjen om litt.",
+      "gone": "Noe gikk galt. Prøv igjen om litt.",
+      "already_answered": "Forelderen eller den foresatte har allerede svart."
+    }
+  },
+  "readerLevel": {
+    "legend": "Lesenivå",
+    "hint": "Regnes ut fra kapitler du har lest, og fortellinger du har lest ferdig. Når det er skjult, ser bare du det.",
+    "hidden": "Skjult",
+    "shown": "Vis det på profilen"
+  },
+  "personalDetails": {
+    "label": "Spør før jeg deler kontaktopplysninger",
+    "hint": "Før en kommentar, et innlegg, en melding eller en biografi sendes, ser nettleseren etter telefonnummer, e-postadresse, gateadresse og navn på skoler, og spør deg først. Ingenting lagres eller sendes videre.",
+    "hintUnder18": "Alltid på for alle under 18 år. Før noe sendes, ser nettleseren etter kontaktopplysninger og spør deg først. Ingenting lagres eller sendes videre.",
+    "question": "Dette ligner kontaktopplysninger. Vil du publisere likevel?",
+    "explain": "Telefonnummer, e-postadresse, gateadresse eller navn på skolen gjør det lettere å finne deg. Bare du ser dette.",
+    "change": "Endre",
+    "postAnyway": "Publiser likevel"
+  },
+  "readingSuggestions": {
+    "label": "Forslag ut fra det jeg leser",
+    "hint": "Fortellinger du har lest ferdig, teller med i «Lignende fortellinger» som tall uten navn, og Les viser «Fordi du leste». Av for alle under 18 år."
+  },
+  "writingNow": {
+    "label": "Vis meg i «Skriver akkurat nå»",
+    "hint": "Mens du skriver, kan profilbildet og navnet vises på forsiden. Fra du er 18 år, med offentlig profil. Ordene vises aldri."
+  },
+  "storiesInSearch": {
+    "label": "Vis fortellingene mine i søkemotorer",
+    "hint": "Forsiden til fortellinger (tittel, baksidetekst og navn) kan vises på Google og i andre søkemotorer. Kapitlene vises aldri. For alle under 18 år er dette av til de slår det på selv."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "heading": "Moyens de connexion",
+  "intro": "Connecte-toi avec l’un de ces moyens. Chacun remplace le mot de passe. Gardes-en au moins un.",
+  "ageLine": "La vérification de l’âge reste valable. Les services de connexion ne communiquent pas l’âge.",
+  "listLabel": "Moyens de connexion",
+  "loadFailed": "Impossible de charger les moyens de connexion. Réessaie.",
+  "connected": "Associé",
+  "notConnected": "Non associé",
+  "connect": "Associer",
+  "connectNamed": "Associer {{what}}",
+  "disconnect": "Dissocier",
+  "disconnectNamed": "Dissocier {{what}}",
+  "lastWay": "Associe un autre moyen avant de retirer le dernier.",
+  "count_one": "Tu as {{count}} moyen de connexion.",
+  "count_few": "Tu as {{count}} moyens de connexion.",
+  "count_many": "Tu as {{count}} moyens de connexion.",
+  "count_other": "Tu as {{count}} moyens de connexion.",
+  "email": {
+    "name": "E-mail et mot de passe",
+    "detailOn": "E-mail et mot de passe. Change le mot de passe avec « Mot de passe oublié ? » sur la page de connexion.",
+    "detailOff": "Pas de mot de passe. Choisis-en un pour te connecter aussi par e-mail.",
+    "setPassword": "Choisir un mot de passe"
+  },
+  "google": {
+    "name": "Google",
+    "detail": "Utiliser un compte Google"
+  },
+  "apple": {
+    "name": "Apple",
+    "detail": "Utiliser un compte Apple"
+  },
+  "microsoft": {
+    "name": "Microsoft (Outlook)",
+    "detail": "Utiliser un compte Outlook ou Microsoft"
+  },
+  "discord": {
+    "name": "Discord",
+    "detail": "Utiliser un compte Discord"
+  },
+  "passkey": {
+    "name": "Clé d’accès",
+    "anotherName": "Autre clé d’accès",
+    "detail": "Empreinte, visage ou code de l’appareil",
+    "addedOn": "Ajoutée le {{date}}",
+    "named": "clé d’accès, {{detail}}",
+    "add": "Ajouter une clé d’accès",
+    "addAnother": "Ajouter une autre clé d’accès"
+  },
+  "notes": {
+    "lastWay": "Associe un autre moyen avant de retirer le dernier.",
+    "actionFailed": "Cela n’a pas fonctionné. Réessaie.",
+    "passkeyAdded": "La clé d’accès est ajoutée. La prochaine fois, choisis « Utiliser une clé d’accès ».",
+    "passkeyCancelled": "Aucune clé d’accès n’a été ajoutée.",
+    "passwordLinkSent": "Le lien pour le mot de passe a été envoyé par e-mail.",
+    "tooManyAttempts": "Trop d’essais. Attends quelques minutes."
+  }
+}

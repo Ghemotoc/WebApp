@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Concursos",
+    "intro": "Inscreva esta história em um concurso com inscrições abertas. Todos os direitos sobre ela continuam seus.",
+    "closesOn": "As inscrições fecham em {{date}}.",
+    "wordLimit": "Limite de palavras: {{limit}}.",
+    "about": "Sobre {{name}}",
+    "enter": "Participar de {{name}}",
+    "entered": "Esta história está inscrita.",
+    "withdraw": "Sair de {{name}}",
+    "disqualified": "“{{title}}” foi desclassificada (decisão {{reference}}). Leia o motivo e apresente uma reclamação em até seis meses.",
+    "readDecision": "Ler a decisão e contestar",
+    "otherStory": "“{{title}}” já está inscrita. É uma história por pessoa.",
+    "cantEnter": "Esta história ainda não pode ser inscrita:",
+    "problems": {
+      "not_active": "Esta conta ainda não pode participar de concursos.",
+      "not_readable": "Os leitores ainda não podem abri-la. Publique primeiro um capítulo.",
+      "class_only": "Está compartilhada só com a turma.",
+      "fan_fiction": "Está marcada como fanfic. Os concursos aceitam só histórias originais.",
+      "language": "O idioma dela não é aceito aqui.",
+      "rating": "Aberto a quem tem menos de 16 anos, por isso só histórias com a classificação Para todos.",
+      "word_limit": "Os capítulos publicados passam do limite de palavras."
+    },
+    "entrySaved": "História inscrita. Boa sorte!",
+    "withdrawn": "Inscrição retirada. Dá para participar de novo até as inscrições fecharem.",
+    "failures": {
+      "already_entered": "Já há uma história sua aqui. Retire-a para inscrever outra.",
+      "closed": "As inscrições fecharam, por isso a inscrição não pode mudar.",
+      "no_contest": "Este concurso não aceita mais esta inscrição.",
+      "no_story": "História não encontrada.",
+      "no_entry": "Nenhuma inscrição neste concurso.",
+      "not_active": "Esta conta ainda não pode participar de concursos.",
+      "not_readable": "Os leitores ainda não podem abrir esta história. Publique primeiro um capítulo.",
+      "class_only": "Compartilhada só com a turma.",
+      "fan_fiction": "Marcada como fanfic. Os concursos aceitam só histórias originais.",
+      "language": "Histórias neste idioma não são aceitas aqui.",
+      "rating": "Só histórias com a classificação Para todos.",
+      "word_limit": "Passa do limite de palavras.",
+      "failed": "Não funcionou. Tente de novo."
+    }
+  }
+}

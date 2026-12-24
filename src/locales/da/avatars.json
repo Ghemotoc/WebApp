@@ -1,0 +1,178 @@
+{
+  "builder": {
+    "heading": "Avatar",
+    "intro": "Lav en tegnet avatar: Vælg en fane, og tryk på et billede eller en farve. Intet bliver uploadet. Initialerne vises, indtil du gemmer.",
+    "previewAlt": "Forhåndsvisning af den avatar, du er ved at lave",
+    "showingInitials": "Andre ser initialerne.",
+    "showingAvatar": "Andre ser den gemte avatar.",
+    "surprise": "Overrask mig",
+    "undo": "Fortryd",
+    "save": "Gem avataren",
+    "useInitials": "Brug initialer i stedet",
+    "outcomes": {
+      "saved": "Gemt. Avataren vises nu på profilen og i beskeder.",
+      "initials": "Færdig. Initialerne vises igen."
+    },
+    "failures": {
+      "not_allowed": "Denne konto kan ikke ændre sin profil lige nu.",
+      "invalid": "Kunne ikke gemme avataren. Prøv et andet valg.",
+      "unreachable": "Kunne ikke få forbindelse til vores server. Prøv igen."
+    },
+    "tabsLabel": "Avatarens dele",
+    "tabs": {
+      "face": "Ansigt",
+      "hair": "Hår",
+      "extras": "Briller og øreringe"
+    },
+    "choice": "{{part}}: {{choice}}",
+    "credit": "Avatarernes tegninger: »Avatar Illustration System« af Micah Lanier, CC BY 4.0, tegnet med DiceBear.",
+    "creditLink": "Om licensen",
+    "unsaved": "Ændret, ikke gemt endnu."
+  },
+  "parts": {
+    "hair": "Frisure",
+    "eyebrows": "Øjenbryn",
+    "eyes": "Øjne",
+    "mouth": "Mund",
+    "nose": "Næse",
+    "facialHair": "Skæg",
+    "glasses": "Briller",
+    "earrings": "Øreringe",
+    "shirt": "Overdel",
+    "skin": "Hudtone",
+    "hairColour": "Hårfarve",
+    "extrasColour": "Farve på briller og øreringe",
+    "shirtColour": "Farve på overdel",
+    "background": "Baggrundsfarve"
+  },
+  "hair": {
+    "dannyPhantom": "Strøget til siden",
+    "fonze": "Pandehår sat op",
+    "full": "Langt og fyldigt",
+    "pixie": "Page",
+    "mrT": "Hanekam",
+    "dougFunny": "Et par krøller",
+    "mrClean": "Barberet",
+    "turban": "Turban"
+  },
+  "eyebrows": {
+    "up": "Løftede",
+    "down": "Afslappede",
+    "eyelashesUp": "Løftede, med øjenvipper",
+    "eyelashesDown": "Afslappede, med øjenvipper"
+  },
+  "eyes": {
+    "eyes": "Åbne",
+    "round": "Runde",
+    "smiling": "Smilende",
+    "eyesShadow": "Åbne, med øjenskygge",
+    "smilingShadow": "Smilende, med øjenskygge"
+  },
+  "mouth": {
+    "smile": "Smil",
+    "laughing": "Ler",
+    "smirk": "Skævt smil",
+    "surprised": "Overrasket",
+    "nervous": "Nervøs",
+    "pucker": "Trutmund",
+    "sad": "Trist",
+    "frown": "Mut"
+  },
+  "nose": {
+    "curve": "Buet",
+    "pointed": "Spids",
+    "tound": "Rund"
+  },
+  "facialHair": {
+    "none": "Intet",
+    "scruff": "Skægstubbe",
+    "beard": "Fuldskæg"
+  },
+  "glasses": {
+    "none": "Ingen",
+    "round": "Runde",
+    "square": "Firkantede"
+  },
+  "earrings": {
+    "none": "Ingen",
+    "stud": "Ørestikker",
+    "hoop": "Creoler"
+  },
+  "shirt": {
+    "crew": "Rund hals",
+    "collared": "Krave",
+    "open": "Åben hals"
+  },
+  "skin": {
+    "ffdbb4": "Tone 1 (lysest)",
+    "edb98a": "Tone 2",
+    "e0a370": "Tone 3",
+    "d08b5b": "Tone 4",
+    "b8743f": "Tone 5",
+    "ae5d29": "Tone 6",
+    "8a4b2a": "Tone 7",
+    "694d3d": "Tone 8",
+    "4b3328": "Tone 9 (mørkest)"
+  },
+  "hairColour": {
+    "724133": "Brun",
+    "2c1b18": "Sort",
+    "4a312c": "Mørkebrun",
+    "a55728": "Kastanje",
+    "b58143": "Lysebrun",
+    "d6b370": "Blond",
+    "ecdcbf": "Platin",
+    "e8e1e1": "Hvid",
+    "c93305": "Rød",
+    "f59797": "Lyserød",
+    "5b7fd6": "Blå",
+    "8e5bb8": "Lilla"
+  },
+  "extrasColour": {
+    "2c1b18": "Sort",
+    "815e18": "Bronze",
+    "e6c24c": "Guld",
+    "c0c0c0": "Sølv",
+    "8e5bb8": "Lilla",
+    "5b7fd6": "Blå",
+    "e78276": "Koral"
+  },
+  "shirtColour": {
+    "e78276": "Koral",
+    "ffcf77": "Abrikos",
+    "fdea6b": "Gul",
+    "78e185": "Grøn",
+    "9ddadb": "Akvamarin",
+    "8fa7df": "Blå",
+    "e279c7": "Lyserød",
+    "481c5f": "Blomme",
+    "3b3b3b": "Koksgrå",
+    "f4f0ec": "Creme"
+  },
+  "background": {
+    "f1eaf4": "Blomme",
+    "e8f1ec": "Salvie",
+    "fbf3da": "Guld",
+    "e6eef6": "Himmelblå",
+    "f6e9eb": "Rosa",
+    "f4f0ec": "Neutral"
+  },
+  "initials": {
+    "heading": "Initialernes farve",
+    "intro": "Cirklen bag initialerne. Den vises på profilen og ved kommentarer, indlæg og beskeder, indtil du gemmer en avatar.",
+    "preview": "Andre ser disse initialer.",
+    "choicesLabel": "Cirklens farve",
+    "save": "Gem farven",
+    "buildAvatar": "Lav en avatar i stedet",
+    "saved": "Gemt. Cirklen vises i denne farve overalt.",
+    "colours": {
+      "plum": "Blomme",
+      "violet": "Violet",
+      "gold": "Guld",
+      "lilac": "Syren",
+      "blush": "Rosa",
+      "sky": "Himmelblå",
+      "sage": "Salvie"
+    }
+  }
+}

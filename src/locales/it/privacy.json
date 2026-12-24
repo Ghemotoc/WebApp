@@ -1,0 +1,128 @@
+{
+  "settings": {
+    "heading": "Privacy",
+    "intro": "Scegli che cosa vedono gli altri. Si salva subito.",
+    "under18": "Hai meno di 18 anni, quindi tutto parte dalla scelta più privata. Puoi cambiare ogni voce.",
+    "defaultForUnder18": "Scelta iniziale sotto i 18 anni",
+    "loadFailed": "Impossibile caricare le impostazioni della privacy. Riprova tra poco.",
+    "saveFailed": "Non è stato salvato. Riprova.",
+    "on": "Attivato",
+    "off": "Disattivato"
+  },
+  "profile": {
+    "legend": "Chi può vedere il profilo",
+    "everyone": "Tutti, anche chi non ha un account",
+    "members": "Solo chi ha un account",
+    "people_i_follow": "Solo le persone che seguo",
+    "hint": "Lo pseudonimo compare sempre sulle storie pubblicate. La biografia e il mese di iscrizione seguono questa scelta."
+  },
+  "messages": {
+    "legend": "Chi può mandarti messaggi",
+    "change": "Cambia",
+    "changeLabel": "Cambia chi può mandarti messaggi"
+  },
+  "online": {
+    "label": "Mostra quando sono online",
+    "hint": "Di norma è disattivato. Se lo attivi, le persone che segui vedono un puntino accanto al nome mentre usi il sito.",
+    "dot": "Online"
+  },
+  "library": {
+    "legend": "Chi può vedere la biblioteca",
+    "only_me": "Solo io",
+    "people_i_follow": "Le persone che seguo",
+    "everyone": "Tutti",
+    "hint": "Gli scaffali In lettura, Da leggere e Lette. Se li mostri ad altri, compaiono sul profilo.",
+    "publicFrom18": "Tutti si può scegliere dai 18 anni."
+  },
+  "libraryNote": {
+    "only_me": {
+      "lead": "Privata",
+      "body": "Questa biblioteca la vedi solo tu"
+    },
+    "people_i_follow": {
+      "lead": "Condivisa",
+      "body": "Le persone che segui vedono questa biblioteca sul profilo"
+    },
+    "everyone": {
+      "lead": "Pubblica",
+      "body": "Tutti vedono questa biblioteca sul profilo"
+    },
+    "change": "Cambia",
+    "changeLabel": "Cambia chi può vedere la biblioteca"
+  },
+  "keep": {
+    "heading": "Per quanto tempo conserviamo i dati",
+    "intro": "Una pulizia quotidiana elimina ogni tipo di dato dopo questi periodi.",
+    "units": {
+      "days_one": "{{count}} giorno",
+      "days_few": "{{count}} giorni",
+      "days_many": "{{count}} di giorni",
+      "days_other": "{{count}} giorni",
+      "years_one": "{{count}} anno",
+      "years_few": "{{count}} anni",
+      "years_many": "{{count}} di anni",
+      "years_other": "{{count}} anni"
+    },
+    "kinds": {
+      "notifications": "Notifiche: {{length}} dopo l’ultima attività.",
+      "deleted_content": "Storie, capitoli, commenti e post eliminati: {{length}} dopo l’eliminazione, senza che nessun altro li veda.",
+      "reported_messages": "Un messaggio privato segnalato: {{length}} dopo la decisione.",
+      "moderator_mail": "Messaggi con i moderatori: {{length}} dopo l’ultimo.",
+      "support_tickets": "Messaggi all’assistenza: {{length}} dopo la chiusura.",
+      "reading_minutes": "Minuti di lettura quotidiani, per la serie privata: {{length}}.",
+      "scrambled_ip": "Indirizzo di iscrizione reso illeggibile: {{length}}. Mai l’indirizzo vero e proprio.",
+      "invites": "Inviti che hai creato: {{length}} dopo la scadenza.",
+      "account_deletion": "L’account dopo una richiesta di eliminazione: {{length}}, per permettere di cambiare idea."
+    },
+    "messages": "Messaggi privati: finché entrambe le persone non eliminano la conversazione.",
+    "fullList": "Elenco completo nell’Informativa sulla privacy",
+    "loadFailed": "Impossibile caricare questo elenco. Riprova tra un minuto."
+  },
+  "suggest": {
+    "label": "Suggerite me e le mie storie agli altri",
+    "hint": "Compari in Autori da seguire e in Nuove voci. Se lo disattivi, sparisci subito dagli elenchi. Attivato per gli adulti, disattivato sotto i 18 anni.",
+    "askParent": "Deve dire di sì anche un genitore o tutore. Gli mandiamo una sola domanda per email.",
+    "askButton": "Chiedi a un genitore",
+    "waiting": "In attesa del sì del genitore.",
+    "askAgain": "Invia di nuovo l’email",
+    "sent": "Inviata. Abbiamo scritto al tuo genitore o tutore.",
+    "parentAgreed": "Il genitore o tutore ha detto di sì. I lettori possono vederti nei suggerimenti.",
+    "failures": {
+      "signed_out": "Accedi di nuovo, poi riprova.",
+      "not_needed": "Per ora non c’è niente da chiedere.",
+      "too_soon": "Abbiamo inviato un’email meno di un’ora fa. Riprova più tardi.",
+      "unavailable": "Email non inviata. Riprova tra poco.",
+      "invalid": "Qualcosa è andato storto. Riprova tra poco.",
+      "own_email": "Qualcosa è andato storto. Riprova tra poco.",
+      "gone": "Qualcosa è andato storto. Riprova tra poco.",
+      "already_answered": "Il tuo genitore o tutore ha già risposto."
+    }
+  },
+  "readerLevel": {
+    "legend": "Livello di lettura",
+    "hint": "Dipende dai capitoli letti e dalle storie finite. Se è nascosto, lo vedi solo tu.",
+    "hidden": "Nascosto",
+    "shown": "Mostralo sul profilo"
+  },
+  "personalDetails": {
+    "label": "Chiedimelo prima che io condivida dati di contatto",
+    "hint": "Prima che parta un commento, un post, un messaggio o una biografia, questo browser controlla se ci sono un numero di telefono, un’email, un indirizzo o il nome di una scuola, e prima chiede. Niente viene salvato o inviato.",
+    "hintUnder18": "Attivato per chiunque abbia meno di 18 anni. Prima che parta qualcosa, questo browser cerca dati di contatto e prima chiede. Niente viene salvato o inviato.",
+    "question": "Sembrano dati di contatto. Pubblicare lo stesso?",
+    "explain": "Un numero di telefono, un’email, un indirizzo o il nome di una scuola aiutano la gente a trovarti. Questo lo vedi solo tu.",
+    "change": "Cambia il testo",
+    "postAnyway": "Pubblica lo stesso"
+  },
+  "readingSuggestions": {
+    "label": "Suggerimenti in base alle letture",
+    "hint": "Le storie finite servono a “Storie simili a questa”, come totali senza nomi, e in Leggi compare “Perché hai letto”. Disattivato sotto i 18 anni."
+  },
+  "writingNow": {
+    "label": "Mostrami in Chi scrive in questo momento",
+    "hint": "Mentre scrivi, l’avatar e il nome possono comparire sulla pagina iniziale. Dai 18 anni, con un profilo pubblico. Le parole non compaiono mai."
+  },
+  "storiesInSearch": {
+    "label": "Mostra le mie storie nei motori di ricerca",
+    "hint": "Le pagine di presentazione delle storie (titolo, trama e nome) possono comparire su Google e altri motori di ricerca. I capitoli mai. Sotto i 18 anni resta disattivato finché non lo attivi."
+  }
+}

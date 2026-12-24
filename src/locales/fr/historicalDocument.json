@@ -1,0 +1,15 @@
+{
+  "historicalGate": {
+    "title": "Un document historique",
+    "work": "<work>{{title}}</work>, de {{author}} ({{year}}), est un document historique.",
+    "workNoYear": "<work>{{title}}</work>, de {{author}}, est un document historique.",
+    "why": "Beaucoup de personnes trouveront ses opinions choquantes ou dangereuses. Nous le publions sans le modifier, mot pour mot, pour que chacun puisse étudier l’histoire et comprendre comment ces idées se propagent. Nous ne partageons, ne soutenons ni n’approuvons ses opinions.",
+    "acceptance": "Le lire est ton propre choix. En l’ouvrant, tu acceptes de le lire sous ta propre responsabilité et, dans la mesure où la loi le permet, que nous ne soyons pas responsables de ce que toi ou une autre personne faites à la suite de cette lecture (<terms>Conditions d’utilisation, section 16</terms>).",
+    "confirm": "Je comprends et j’accepte, ouvrir",
+    "saveFailed": "Impossible d’enregistrer l’accord. Réessaie dans un instant.",
+    "noteTitle": "Note de contexte",
+    "noteBody": "Ceci est un document historique, publié sans modification pour l’étude et la compréhension. Il contient des opinions qui encouragent la violence ou la haine. Nous ne les partageons, ne les soutenons ni ne les approuvons. Tu le lis sous ta propre responsabilité.",
+    "whyWePublish": "Pourquoi nous le publions",
+    "side": "Document historique. Nous n’approuvons pas ses opinions. Tu le lis sous ta propre responsabilité."
+  }
+}

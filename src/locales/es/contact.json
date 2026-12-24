@@ -1,0 +1,51 @@
+{
+  "pageName": "Contáctanos",
+  "titleLine1": "Escríbenos",
+  "titleLine2": "aquí.",
+  "lead": "¿Preguntas sobre una cuenta o tus datos? Una persona lee cada mensaje y responde por correo.",
+  "notes": {
+    "reportTitle": "¿Quieres denunciar algo?",
+    "reportText": "Usa el botón Denunciar que está al lado. Llega directamente al equipo de moderación.",
+    "timeTitle": "En un mes como máximo",
+    "timeText": "Normalmente mucho antes."
+  },
+  "form": {
+    "heading": "Envía un mensaje",
+    "topic": "¿De qué se trata?",
+    "topics": {
+      "question": "Una pregunta",
+      "account": "Un problema con una cuenta",
+      "data_request": "Datos personales (ver, corregir, descargar o eliminar)",
+      "other": "Otra cosa"
+    },
+    "message": "Mensaje",
+    "messageHint": "Hasta {{max}} caracteres.",
+    "messageMissing": "Primero escribe el mensaje.",
+    "messageTooLong": "Demasiado largo. Usa menos de 4000 caracteres.",
+    "email": "Correo electrónico",
+    "emailHint": "La respuesta y una referencia llegan a esta dirección.",
+    "emailInvalid": "Revisa la dirección de correo.",
+    "signedInAs": "La respuesta llega a {{email}}. Con el mensaje van el nombre de usuario y el identificador; nunca la fecha de nacimiento ni la verificación de edad.",
+    "website": "Deja este campo vacío",
+    "send": "Enviar el mensaje",
+    "sending": "Enviando…"
+  },
+  "sent": {
+    "heading": "Mensaje enviado",
+    "body": "Te llegará un acuse de recibo con la referencia {{reference}}. Guárdala por si vuelves a escribirnos.",
+    "bodyWithoutReceipt": "El mensaje llegó, pero no pudimos enviarte el acuse de recibo. Guarda la referencia {{reference}} por si vuelves a escribirnos.",
+    "again": "Enviar otro mensaje"
+  },
+  "failures": {
+    "invalid": "El mensaje fue rechazado. Revisa los campos e inténtalo de nuevo.",
+    "limited": "Demasiados mensajes en poco tiempo. Inténtalo de nuevo en una hora o escribe a {{supportEmail}}.",
+    "unsent": "No se pudo enviar. Inténtalo de nuevo en unos minutos o escribe a {{supportEmail}}.",
+    "unreachable": "No se pudo conectar con nuestro servidor. Inténtalo de nuevo."
+  },
+  "otherWays": {
+    "heading": "Otras formas",
+    "report": "Denunciar algo, sin necesidad de cuenta",
+    "help": "Ayuda: respuestas a las preguntas más comunes",
+    "bug": "Informar de un error: cuéntanos qué no funciona"
+  }
+}

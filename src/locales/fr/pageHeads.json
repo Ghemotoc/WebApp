@@ -1,0 +1,14 @@
+{
+  "signUp": {
+    "title": "{{productName}} : lire et écrire des histoires, un chapitre à la fois",
+    "description": "Lire plus. Écrire plus. En parler. Des histoires, des poèmes et des essais, un chapitre à la fois."
+  },
+  "invite": {
+    "title": "Un membre t’invite sur {{productName}}",
+    "description": "Un membre t’invite sur {{productName}}. Lire plus, écrire plus, en parler."
+  },
+  "signIn": {
+    "title": "Se connecter à {{productName}} : reprends l’histoire là où tu l’as laissée",
+    "description": "Connecte-toi à {{productName}} pour lire, écrire et parler d’histoires, de poèmes et d’essais. Tout reprend là où tu l’as laissé."
+  }
+}

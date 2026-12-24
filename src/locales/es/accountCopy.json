@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Descargar los datos · {{productName}}",
+  "title1": "La cuenta está cerrada.",
+  "title2": "Los datos todavía se pueden descargar.",
+  "lead": "Un solo archivo con los datos de la cuenta: historias, capítulos, comentarios, mensajes de los foros, mensajes privados y configuración.",
+  "loading": "Cargando…",
+  "loadFailed": "No se pudo cargar la página. Inténtalo de nuevo en un momento.",
+  "readyHeading": "Descargar una copia",
+  "readyBody": "Las historias vienen en Word y PDF, y lo demás en un archivo de datos. El archivo se prepara en este dispositivo y puede tardar unos minutos.",
+  "until": "El enlace funciona hasta el {{time}}. Después del primer clic en el botón, funciona {{minutes}} minutos más.",
+  "openUntil": "El enlace funciona hasta el {{time}}.",
+  "download": "Descargar la copia",
+  "again": "Descargar de nuevo",
+  "making": "Preparando el archivo. Deja esta página abierta.",
+  "done": "El archivo está en la carpeta de descargas.",
+  "failed": "No se pudo preparar el archivo. Haz clic en el botón para intentarlo de nuevo.",
+  "leftOutHeading": "Lo que no está en la copia",
+  "leftOutBody": "Compartir estos elementos es ilegal, así que no están en la copia:",
+  "usedHeading": "Este enlace ya se usó",
+  "usedBody": "El enlace se abre una sola vez y su plazo terminó.",
+  "expiredHeading": "Este enlace caducó",
+  "expiredBody": "El enlace no se abrió a tiempo.",
+  "goneHeading": "Este enlace no funciona",
+  "goneBody": "Lo sustituyó un enlace más reciente, la cuenta está abierta de nuevo o la dirección no está completa. Copia la dirección entera desde el correo.",
+  "newLink": "Para recibir un enlace nuevo, escribe a {{email}} desde el correo de la cuenta.",
+  "item": {
+    "line": "{{item}}: {{reason}} (caso {{reference}})",
+    "story": "La historia “{{story}}”",
+    "chapter": "El capítulo {{position}} de “{{story}}”",
+    "comment": "Un comentario en el capítulo {{position}} de “{{story}}”",
+    "picture": "Una imagen",
+    "other": "Un elemento"
+  },
+  "reason": {
+    "terrorism": "contenido terrorista",
+    "child_sexual_content": "una imagen sexual de un menor o un texto que muestra a un menor de forma sexual",
+    "authority_order": "una autoridad ordenó retirarlo"
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "hub": {
+    "documentTitle": "Hub · {{productName}}",
+    "heading": "Alt til det næste kapitel.",
+    "signedOut": "Log ind for at se konkurrencer, guider og skriveværktøjer.",
+    "logIn": "Log ind",
+    "contests": {
+      "closesToday": "Slutter i dag",
+      "closesIn_one": "Slutter om {{count}} dag",
+      "closesIn_few": "Slutter om {{count}} dage",
+      "closesIn_other": "Slutter om {{count}} dage",
+      "wordLimit_one": "Højst {{words}} ord",
+      "wordLimit_few": "Højst {{words}} ord",
+      "wordLimit_other": "Højst {{words}} ord",
+      "prize": "Præmie: {{prize}}",
+      "entries_one": "{{count}} bidrag",
+      "entries_few": "{{count}} bidrag",
+      "entries_other": "{{count}} bidrag",
+      "howToEnter": "Tilmeld fortællingen i dens indstillinger under Konkurrencer.",
+      "open": "Se konkurrencen",
+      "openLabel": "Se konkurrencen: {{name}}",
+      "none": "Ingen åbne konkurrencer. Nye vises her.",
+      "loadFailed": "Kunne ikke hente konkurrencerne. Prøv igen.",
+      "heading": "Åben for bidrag nu",
+      "enter": "Deltag i konkurrencen",
+      "enterLabel": "Deltag i konkurrencen: {{name}}",
+      "rules": "Regler og præmier",
+      "more": "Flere konkurrencer",
+      "emptyHeading": "Konkurrencer",
+      "empty": "Ingen konkurrence er åben. Nye vises her.",
+      "moreEmpty": "Ingen andre konkurrencer er åbne lige nu.",
+      "andResults": "Konkurrencer og resultater",
+      "ourContest": "Konkurrence fra {{productName}}",
+      "sponsoredBy": "sponsoreret af {{sponsor}}",
+      "classTitle": "{{className}}: {{contestName}}",
+      "classContest": "Klassekonkurrence",
+      "classOnly": "kun klassen ser den"
+    },
+    "prompt": {
+      "eyebrow": "Ugens skriveidé",
+      "earlierEyebrow": "Tidligere skriveidé",
+      "tried_one": "{{count}} skribent har prøvet den",
+      "tried_few": "{{count}} skribenter har prøvet den",
+      "tried_other": "{{count}} skribenter har prøvet den",
+      "endsToday": "slutter i dag",
+      "endsIn_one": "slutter om {{count}} dag",
+      "endsIn_few": "slutter om {{count}} dage",
+      "endsIn_other": "slutter om {{count}} dage",
+      "write": "Skriv ud fra denne idé",
+      "another": "En anden skriveidé",
+      "writingFrom": "Skriver ud fra denne idé",
+      "loadFailed": "Kunne ikke hente skriveidéen. Prøv igen.",
+      "empty": "Snart vises en ny skriveidé her.",
+      "bestThree": "de tre bedste kommer med i Udvalgte tekster",
+      "bestThreeFirst": "De tre bedste kommer med i Udvalgte tekster"
+    },
+    "promptPicks": {
+      "heading": "Udvalgte tekster",
+      "likes_one": "{{formatted}} like",
+      "likes_few": "{{formatted}} likes",
+      "likes_other": "{{formatted}} likes",
+      "reads_one": "{{formatted}} læsning",
+      "reads_few": "{{formatted}} læsninger",
+      "reads_other": "{{formatted}} læsninger"
+    },
+    "guides": {
+      "eyebrow": "Skriveguider",
+      "kind": "Guide",
+      "heading": "Skriveguider",
+      "minutes_one": "{{count}} min. læsning",
+      "minutes_few": "{{count}} min. læsning",
+      "minutes_other": "{{count}} min. læsning",
+      "minutesShort_one": "{{count}} min.",
+      "minutesShort_few": "{{count}} min.",
+      "minutesShort_other": "{{count}} min."
+    },
+    "tools": {
+      "eyebrow": "Værktøjer",
+      "atlasTitle": "Story Atlas",
+      "atlasLine": "Karakterer, steder og handlingen",
+      "goalsTitle": "Ordmål",
+      "goalsLine": "Mål for dagen og måneden",
+      "downloadTitle": "Eksport",
+      "downloadLine": "En fortælling som PDF og EPUB",
+      "heading": "Værktøjer til det næste kapitel",
+      "guidesLink": "Guider",
+      "canvaTitle": "Omslag i Canva",
+      "canvaLine": "Et tomt design i omslagets størrelse"
+    },
+    "calls": {
+      "eyebrow": "Her kan du sende tekster ind",
+      "closesToday": "Slutter i dag",
+      "closesIn_one": "Slutter om {{count}} dag",
+      "closesIn_few": "Slutter om {{count}} dage",
+      "closesIn_other": "Slutter om {{count}} dage",
+      "paid": "Betaler",
+      "openLabel": "{{title}} (åbner arrangørens side i en ny fane)",
+      "outsideNote": "Fra arrangører uden for webstedet. Læs deres regler, før du sender noget.",
+      "loadFailed": "Kunne ikke hente opslagene. Prøv igen.",
+      "intro": "Tidsskrifter og antologier, der leder efter skribenter.",
+      "empty": "Ingen opslag er åbne lige nu."
+    },
+    "week": {
+      "eyebrow": "Denne uge",
+      "chapters": "publicerede kapitler",
+      "reads": "nye læsninger",
+      "comments": "kommentarer",
+      "followers": "følgere",
+      "fewerThanFive": "færre end 5",
+      "seeStatistics": "Alle tal",
+      "loadFailed": "Kunne ikke hente ugens tal. Prøv igen.",
+      "commentsOnParagraphs": "kommentarer, {{paragraphs}} til afsnit",
+      "followersInTotal": "følgere, {{total}} i alt"
+    },
+    "spotlight": {
+      "heading": "Ugens skribent · valgt af teamet",
+      "works_one": "{{count}} fortælling",
+      "works_few": "{{count}} fortællinger",
+      "works_other": "{{count}} fortællinger",
+      "categoryWorks_one": "{{category}} · {{count}} fortælling",
+      "categoryWorks_few": "{{category}} · {{count}} fortællinger",
+      "categoryWorks_other": "{{category}} · {{count}} fortællinger",
+      "interview": "Læs interviewet",
+      "interviewLabel": "Læs interviewet med {{name}}",
+      "categories": {
+        "fiction": "Skønlitteratur",
+        "poetry": "Poesi",
+        "nonfiction_essays": "Faglitteratur",
+        "plays": "Skuespil"
+      },
+      "loadFailed": "Kunne ikke hente ugens skribent. Prøv igen.",
+      "empty": "Ingen ugens skribent endnu. Teamet vælger en hver uge."
+    },
+    "writingDays": {
+      "heading": "Skrivedage",
+      "homeHeading": "Denne uge",
+      "changeTarget": "Ret målet",
+      "ofTargetThisWeek": "{{count}} af {{target}} skrivedage denne uge",
+      "noTargetThisWeek_one": "{{count}} skrivedag denne uge",
+      "noTargetThisWeek_few": "{{count}} skrivedage denne uge",
+      "noTargetThisWeek_other": "{{count}} skrivedage denne uge",
+      "ofTarget": "{{count}} af {{target}} skrivedage",
+      "noTarget_one": "{{count}} skrivedag",
+      "noTarget_few": "{{count}} skrivedage",
+      "noTarget_other": "{{count}} skrivedage",
+      "stripLabel": "Skrivedage denne uge",
+      "day": {
+        "wrote": "{{weekday}}, skrev",
+        "today": "{{weekday}}, i dag",
+        "rest": "{{weekday}}, hviledag"
+      },
+      "missedDay": "Sprang du en dag over? Begynd igen i dag.",
+      "homeNote": "Sprang du en dag over? Begynd igen i dag.",
+      "streak_one": "{{count}} dag i træk, med to hviledage om ugen",
+      "streak_few": "{{count}} dage i træk, med to hviledage om ugen",
+      "streak_other": "{{count}} dage i træk, med to hviledage om ugen",
+      "lastStreak_one": "Senest: {{count}} dag",
+      "lastStreak_few": "Senest: {{count}} dage i træk",
+      "lastStreak_other": "Senest: {{count}} dage i træk",
+      "monthHeading": "Skrivemåned",
+      "closesIn_one": "slutter om {{count}} dag",
+      "closesIn_few": "slutter om {{count}} dage",
+      "closesIn_other": "slutter om {{count}} dage",
+      "closesToday": "slutter i dag",
+      "wordsOfGoal": "{{words}} af {{goal}} ord",
+      "monthLine": "{{words}} af {{goal}} ord · {{percent}} % af målet",
+      "loadFailed": "Kunne ikke hente skrivedagene. Prøv igen."
+    },
+    "milestones": {
+      "heading": "Milepæle denne måned",
+      "names": {
+        "first_5000": "De første 5.000 ord",
+        "notes_10": "10 kommentarer til ét kapitel",
+        "contest_entry": "Det første bidrag til en konkurrence",
+        "goal": "{{words}} ord"
+      },
+      "next": "næste",
+      "note": "Kun markeringer i tekst, ingen mærker at samle på."
+    },
+    "invitation": {
+      "eyebrow": "Invitation",
+      "heading": "Teamet har valgt dig som ugens skribent",
+      "body": "Fra {{from}} til {{to}} viser Skribenthubben medlemmerne dit navn, din avatar og et link til profilen med denne linje:",
+      "status": {
+        "waiting": "Intet vises, før du siger ja.",
+        "agreed": "Du har sagt ja. Medlemmerne ser kortet de dage.",
+        "declined": "Du har sagt nej. Intet vises."
+      },
+      "agree": "Ja tak",
+      "decline": "Nej tak",
+      "withdraw": "Tag kortet ned",
+      "agreeAfterAll": "Sig ja alligevel",
+      "failed": "Kunne ikke gemme svaret. Prøv igen."
+    },
+    "path": {
+      "eyebrow": "Læringsforløb",
+      "heading": "Et første kapitel på 7 dage",
+      "intro": "En kort lektion og en lille opgave hver dag.",
+      "listLabel": "De syv dage",
+      "dayNumber": "Dag {{day}}",
+      "done": "klaret",
+      "start": "Begynd på dag 1",
+      "continue": "Fortsæt med dag {{day}}",
+      "readAgain": "Læs forløbet igen",
+      "loadFailed": "Kunne ikke hente læringsforløbet. Prøv igen.",
+      "next": "næste",
+      "notStarted": "ikke begyndt"
+    },
+    "sessions": {
+      "eyebrow": "Livesendinger",
+      "remind": "Mind mig om det",
+      "remindLabel": "Mind mig om: {{title}}",
+      "reminderSet": "Du får en påmindelse en time før.",
+      "open": "Åbn sessionen",
+      "openLabel": "Åbn sessionen: {{title}} (åbner i en ny fane)",
+      "timeNote": "Tiderne følger uret på denne enhed.",
+      "language": {
+        "en": "Engelsk",
+        "ro": "Rumænsk"
+      },
+      "rating": {
+        "all_ages": "For alle",
+        "13_plus": "For alle",
+        "16_plus": "Unge voksne",
+        "18_plus": "Voksne"
+      },
+      "remindFailed": "Kunne ikke ændre påmindelsen. Sessionen er måske begyndt.",
+      "loadFailed": "Kunne ikke hente livesendingerne. Prøv igen.",
+      "kind": "Session",
+      "liveTitle": "Direkte: {{title}}",
+      "empty": "Ingen livesendinger er planlagt endnu."
+    },
+    "homeComment": {
+      "heading": "Teamet vil gerne vise denne kommentar på forsiden",
+      "body": "Besøgende vil se dit navn, din avatar, kommentaren og den fortælling, den hører til:",
+      "place": "{{story}} · Kapitel {{position}}",
+      "status": {
+        "waiting": "Intet vises, før du siger ja.",
+        "agreed": "Du har sagt ja. Forsiden kan vise den.",
+        "declined": "Du har sagt nej. Intet vises."
+      },
+      "withdraw": "Tag kommentaren ned"
+    },
+    "home": {
+      "sideLabel": "At skrive og læse",
+      "greeting": {
+        "morning": "Godmorgen, {{name}}.",
+        "morningNoName": "Godmorgen.",
+        "afternoon": "God eftermiddag, {{name}}.",
+        "afternoonNoName": "God eftermiddag.",
+        "evening": "Godaften, {{name}}.",
+        "eveningNoName": "Godaften.",
+        "answered_one": "{{count}} læser har svaret.",
+        "answered_few": "{{count}} læsere har svaret.",
+        "answered_other": "{{count}} læsere har svaret.",
+        "birthdayMonth": "Tillykke med fødselsdagsmåneden, {{name}}!",
+        "anniversary": "Tillykke med årsdagen på {{productName}}, {{name}}!"
+      },
+      "newChapter": {
+        "eyebrowNew": "Nyt kapitel fra {{writer}}",
+        "progress": "{{percent}} % læst",
+        "finish": "Læs kapitel {{number}} færdig",
+        "finishNamed": "Læs {{kindInSentence}} til ende",
+        "start": "Begynd på kapitel {{number}}",
+        "startNamed": "Begynd på {{kindInSentence}}",
+        "continue": "Fortsæt med kapitel {{number}}",
+        "continueNamed": "Fortsæt med {{kindInSentence}}",
+        "storyPage": "Fortællingens side",
+        "storyPageLabel": "Fortællingens side: {{title}}"
+      },
+      "saying": {
+        "heading": "Det siger folk",
+        "view_one": "Vis {{count}}",
+        "view_few": "Vis {{count}}",
+        "view_other": "Vis {{count}}",
+        "quote": "»{{words}}«",
+        "answer": "Svar {{name}}"
+      },
+      "since": {
+        "heading": "Siden sidste besøg",
+        "notifications": "Notifikationer",
+        "comments_one": "{{count}} ny kommentar",
+        "comments_few": "{{count}} nye kommentarer",
+        "comments_other": "{{count}} nye kommentarer",
+        "commentsRest": "til kapitler",
+        "followers_one": "{{count}} ny følger",
+        "followers_few": "{{count}} nye følgere",
+        "followers_other": "{{count}} nye følgere",
+        "followersRest": "denne uge",
+        "newChapterRest": "har publiceret et nyt kapitel"
+      },
+      "writing": {
+        "eyebrow": "Skriver",
+        "title": "{{story}}, kapitel {{number}}",
+        "titleNamed": "{{story}}, {{kindInSentence}}",
+        "words_one": "Kladde · {{words}} ord",
+        "words_few": "Kladde · {{words}} ord",
+        "words_other": "Kladde · {{words}} ord",
+        "readersWaiting_one": "{{readers}} læser venter",
+        "readersWaiting_few": "{{readers}} læsere venter",
+        "readersWaiting_other": "{{readers}} læsere venter",
+        "readersWaitingFew": "færre end 5 læsere venter",
+        "keepWriting": "Skriv videre",
+        "noneHeading": "Intet i gang",
+        "none": "En fortælling, et digt eller et essay. Ingen ser det, før det er publiceret.",
+        "newStory": "Begynd på en fortælling",
+        "also": "Også blandt kladderne:",
+        "and": "og",
+        "stateScheduled": "planlagt",
+        "stateDraft": "ikke publiceret endnu",
+        "stateChapterDraft": "et kapitel som kladde",
+        "sketchHeading": "Kladden fra forsiden",
+        "sketch": "Gemt fra forsiden. Den bliver kapitel 1 i en ny fortælling.",
+        "sketchAction": "Gør den til kapitel 1"
+      },
+      "sideContinue": {
+        "library": "Bibliotek",
+        "place": "Kap. {{number}} af {{total}}",
+        "placeNumberOnly": "Kap. {{number}}",
+        "placeNamed": "{{kind}}",
+        "label": "{{title}}, {{place}}"
+      },
+      "hubCard": {
+        "heading": "Skribenthubben",
+        "open": "Åbn",
+        "closesToday": "slutter i dag",
+        "closesIn_one": "slutter om {{count}} dag",
+        "closesIn_few": "slutter om {{count}} dage",
+        "closesIn_other": "slutter om {{count}} dage"
+      }
+    },
+    "continue": {
+      "heading": "Læs videre",
+      "place": "{{writer}} · kapitel {{number}} af {{total}}",
+      "continueLabel": "Læs videre i {{title}}",
+      "placeNumberOnly": "{{writer}} · kapitel {{number}}",
+      "placeNamed": "{{writer}} · {{kindInSentence}}"
+    },
+    "following": {
+      "heading": "Nyt fra skribenter, du følger",
+      "read": "Læs"
+    },
+    "talk": {
+      "heading": "Ugens samtaler",
+      "together": "Sammen",
+      "empty": "Intet nyt i Sammen siden sidste besøg.",
+      "loadFailed": "Kunne ikke hente Sammen. Prøv igen.",
+      "meta_one": "{{forum}} · {{count}} nyt indlæg",
+      "meta_few": "{{forum}} · {{count}} nye indlæg",
+      "meta_other": "{{forum}} · {{count}} nye indlæg"
+    },
+    "homeDocumentTitle": "Hjem · {{productName}}",
+    "writersHub": {
+      "place": "Skribenthubben",
+      "titleFirst": "Alt til det",
+      "titleSecond": "næste kapitel.",
+      "sideLabel": "Skriveværktøjer"
+    },
+    "contestsPage": {
+      "documentTitle": "Konkurrencer og resultater · {{productName}}",
+      "backToHub": "Tilbage til Skribenthubben",
+      "intro": "Åbne konkurrencer, klassekonkurrencer og resultater, alle med regler og fulde placeringer.",
+      "signedOut": "Log ind for at se åbne konkurrencer.",
+      "openHeading": "Åbne for bidrag",
+      "classesHeading": "I klasser",
+      "resultsHeading": "Resultater",
+      "resultsOn": "Resultater {{day}}",
+      "winner": "Vinder: {{name}}",
+      "resultsEmpty": "Ingen resultater endnu. De vises her, når de er publiceret.",
+      "resultsLoadFailed": "Kunne ikke hente resultaterne. Prøv igen."
+    },
+    "readingGoal": {
+      "progress_one": "{{done}} af {{count}} fortælling denne måned",
+      "progress_few": "{{done}} af {{count}} fortællinger denne måned",
+      "progress_other": "{{done}} af {{count}} fortællinger denne måned",
+      "note": "Læsemål · kun du ser det"
+    }
+  },
+  "resources": {
+    "documentTitle": "Ressourcer · {{productName}}",
+    "heading": "Ressourcer",
+    "intro": "Skribenters rettigheder, guider trin for trin, og hvor du kan få hjælp.",
+    "rights": {
+      "heading": "Skribenters rettigheder",
+      "body": "Skribenter beholder alle rettigheder til deres værker. Fortællinger vises kun dér, hvor skribenten vælger det, og kan altid downloades.",
+      "link": "Læs om alle skribenters rettigheder"
+    },
+    "guides": {
+      "heading": "Sådan gør du",
+      "intro": "Hjælp trin for trin til at bruge {{productName}}.",
+      "none": "Guiderne er på vej. Imens er der svar i Hjælpecenter.",
+      "loadFailed": "Kunne ikke hente guiderne. Prøv igen."
+    },
+    "more": {
+      "heading": "Mere hjælp",
+      "helpTitle": "Hjælpecenter",
+      "helpLine": "Svar på almindelige spørgsmål",
+      "guidelinesTitle": "Retningslinjer for fællesskabet",
+      "guidelinesLine": "Hvad der er tilladt, og hvad der ikke er",
+      "contactTitle": "Kontakt os",
+      "contactLine": "Skriv til teamet bag {{productName}}",
+      "legalTitle": "Privatliv og vilkår",
+      "legalLine": "Hvordan vi behandler data, og platformens regler"
+    }
+  },
+  "path": {
+    "documentTitle": "Læringsforløb · {{productName}}",
+    "backToHub": "Tilbage til Skribenthubben",
+    "dayOf": "Dag {{day}} af {{total}}",
+    "task": "Dagens opgave",
+    "markDone": "Markér dag {{day}} som klaret",
+    "markNotDone": "Markér som ikke klaret",
+    "nextDay": "Videre til dag {{day}}",
+    "goWrite": "Åbn Skriv",
+    "markFailed": "Kunne ikke gemme det. Prøv igen.",
+    "loading": "Henter …",
+    "daysLabel": "Dagene i læringsforløbet",
+    "signedOut": "Log ind for at følge læringsforløbet."
+  }
+}

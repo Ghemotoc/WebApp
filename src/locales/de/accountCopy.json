@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Daten herunterladen · {{productName}}",
+  "title1": "Das Konto ist geschlossen.",
+  "title2": "Die Daten lassen sich noch herunterladen.",
+  "lead": "Eine Datei mit den Daten im Konto: Geschichten, Kapitel, Kommentare, Beiträge, Nachrichten und Einstellungen.",
+  "loading": "Wird geladen …",
+  "loadFailed": "Die Seite konnte nicht geladen werden. Versuche es gleich noch einmal.",
+  "readyHeading": "Kopie herunterladen",
+  "readyBody": "Die Geschichten kommen als Word- und PDF-Dateien, der Rest als Datendatei. Die Datei wird auf diesem Gerät erstellt, das kann ein paar Minuten dauern.",
+  "until": "Der Link funktioniert bis {{time}}. Nach dem ersten Druck auf den Button funktioniert er noch {{minutes}} Minuten.",
+  "openUntil": "Der Link funktioniert bis {{time}}.",
+  "download": "Kopie herunterladen",
+  "again": "Noch einmal herunterladen",
+  "making": "Die Datei wird erstellt. Lass diese Seite offen.",
+  "done": "Die Datei liegt im Download-Ordner.",
+  "failed": "Die Datei konnte nicht erstellt werden. Drücke den Button, um es noch einmal zu versuchen.",
+  "leftOutHeading": "Nicht in der Kopie",
+  "leftOutBody": "Es ist verboten, diese Inhalte weiterzugeben, deshalb fehlen sie in der Kopie:",
+  "usedHeading": "Dieser Link wurde schon benutzt",
+  "usedBody": "Der Link lässt sich nur einmal öffnen, und seine Zeit ist um.",
+  "expiredHeading": "Dieser Link ist abgelaufen",
+  "expiredBody": "Der Link wurde nicht rechtzeitig geöffnet.",
+  "goneHeading": "Dieser Link funktioniert nicht",
+  "goneBody": "Ein neuerer Link hat ihn ersetzt, das Konto ist wieder offen, oder die Adresse ist nicht vollständig. Kopiere die ganze Adresse aus der E-Mail.",
+  "newLink": "Für einen neuen Link schreib von der E-Mail-Adresse des Kontos aus an {{email}}.",
+  "item": {
+    "line": "{{item}}: {{reason}} (Fall {{reference}})",
+    "story": "Die Geschichte „{{story}}“",
+    "chapter": "Kapitel {{position}} von „{{story}}“",
+    "comment": "Ein Kommentar zu Kapitel {{position}} von „{{story}}“",
+    "picture": "Ein Bild",
+    "other": "Ein Inhalt"
+  },
+  "reason": {
+    "terrorism": "terroristische Inhalte",
+    "child_sexual_content": "ein sexuelles Bild eines Kindes oder ein Text, der ein Kind auf sexuelle Weise darstellt",
+    "authority_order": "eine Behörde hat die Entfernung angeordnet"
+  }
+}

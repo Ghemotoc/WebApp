@@ -1,0 +1,51 @@
+{
+  "documentTitle": "In Canva gestalten · {{productName}}",
+  "backToWriting": "Zurück zum Schreiben",
+  "backToSettings": "Zurück zu den Einstellungen der Geschichte",
+  "opening": "Canva wird geöffnet …",
+  "signedOut": "Logge dich ein und drücke in den Einstellungen der Geschichte noch einmal auf „In Canva gestalten“.",
+  "working": "Verbindung mit Canva …",
+  "cancelled": "Der Zugriff auf Canva wurde abgelehnt. Es wurde nichts geteilt und das Cover ist unverändert. Du kannst es jederzeit in den Einstellungen der Geschichte noch einmal versuchen.",
+  "saved": "Das Cover ist gespeichert",
+  "savedChecking": "Du siehst es schon jetzt. Andere sehen es nach der Bildprüfung: meistens nach Minuten, höchstens nach zwei Tagen, falls das Moderationsteam es ansieht. Diesen Tab kannst du jederzeit schließen.",
+  "savedVisible": "Es ist jetzt für alle sichtbar. Diesen Tab kannst du jederzeit schließen.",
+  "design": "In Canva gestalten",
+  "newTab": "(öffnet einen neuen Tab)",
+  "note": "Canva öffnet ein leeres Cover in der richtigen Größe. Drücke dort auf „Zurück“, um es hierher zu holen. Du brauchst ein Canva-Konto, dafür gelten die Regeln von Canva. Es wird nichts geteilt, bevor du die Verbindung herstellst.",
+  "failed": {
+    "switched_off": "Cover aus Canva sind vorerst ausgeschaltet.",
+    "account": "Dieses Konto kann gerade keine Cover ändern.",
+    "not_connected": "Canva ist nicht verbunden. Drücke in den Einstellungen der Geschichte auf „In Canva gestalten“, um es wieder zu verbinden.",
+    "declined": "Canva hat die Verbindung abgelehnt. Versuche es in den Einstellungen der Geschichte noch einmal.",
+    "expired": "Der Link ist abgelaufen oder kommt nicht von Canva. Beginne in den Einstellungen der Geschichte noch einmal.",
+    "export_failed": "Canva konnte das Design nicht exportieren. Öffne es in Canva und drücke noch einmal auf „Zurück“.",
+    "unavailable": "Canva ist noch nicht eingerichtet. Versuche es später noch einmal.",
+    "unreachable": "Canva ist nicht erreichbar. Versuche es noch einmal.",
+    "signed_out": "Logge dich zuerst ein und versuche es dann noch einmal.",
+    "invalid": "Diese Seite funktioniert nur auf dem Weg zu Canva und zurück. Beginne in den Einstellungen der Geschichte.",
+    "storyNotFound": "Diese Geschichte gibt es in diesem Konto nicht."
+  },
+  "settings": {
+    "heading": "Canva",
+    "notConnected": "Nicht verbunden. Canva wird verbunden, wenn du in den Cover-Einstellungen zum ersten Mal auf „In Canva gestalten“ drückst.",
+    "connected": "Verbunden seit {{date}}. Wird nur genutzt, um leere Cover zu öffnen und Designs zurückzuholen.",
+    "disconnect": "Canva trennen",
+    "disconnectFailed": "Canva konnte nicht getrennt werden. Versuche es noch einmal.",
+    "loadFailed": "Die Verbindung mit Canva konnte nicht geprüft werden. Versuche es noch einmal."
+  },
+  "arrived": "Das neue Cover aus Canva ist da und gespeichert.",
+  "openingLine": "In Canva öffnet sich ein leeres Cover mit 1600 × 2560 Pixeln. Beim ersten Mal fragt Canva, ob es mit {{productName}} geteilt werden darf.",
+  "stoppedHeading": "Etwas ist schiefgegangen",
+  "crumbCover": "Cover",
+  "workingLine": "Das dauert ein paar Sekunden. Lass diesen Tab offen.",
+  "cancelledHeading": "Es wurde nichts geteilt",
+  "waitingCheck": "Wartet auf eine Prüfung",
+  "stops": {
+    "heading": "Falls etwas nicht klappt",
+    "noAnswer": "Canva hat nicht geantwortet",
+    "noAnswerLine": "Versuche es in einer Minute noch einmal. Der Geschichte ist nichts passiert.",
+    "tryAgain": "Noch einmal versuchen",
+    "popUps": "Pop-ups sind blockiert",
+    "popUpsLine": "Erlaube Pop-ups für {{site}} und drücke dann noch einmal auf „In Canva gestalten“."
+  }
+}

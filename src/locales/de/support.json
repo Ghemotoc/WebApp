@@ -1,0 +1,97 @@
+{
+  "signedOut": "Logge dich ein, um Support-Anfragen zu sehen. Kein Konto? Nutze das Kontaktformular.",
+  "logIn": "Einloggen",
+  "contactUs": "Kontakt",
+  "back": "Zurück zu den Support-Anfragen",
+  "statuses": {
+    "new": "Neu",
+    "open": "Offen",
+    "pending_on_user": "Wartet auf eine Antwort von dir",
+    "on_hold": "Zurückgestellt",
+    "solved": "Gelöst",
+    "closed": "Geschlossen"
+  },
+  "categories": {
+    "account": "Konto",
+    "writing": "Schreiben",
+    "reading": "Lesen",
+    "safety_question": "Eine Frage zur Sicherheit",
+    "school_or_university": "Schule oder Universität",
+    "bug": "Etwas funktioniert nicht",
+    "other": "Etwas anderes"
+  },
+  "list": {
+    "documentTitle": "Support-Anfragen",
+    "title": "Support-Anfragen",
+    "intro": "Hilfe zum Konto, zum Schreiben, zum Lesen oder zu etwas anderem. Jede Anfrage wird von einem Menschen beantwortet.",
+    "write": "Um Hilfe bitten",
+    "empty": "Du hast noch nicht um Hilfe gebeten.",
+    "loadFailed": "Deine Anfragen konnten nicht geladen werden. Versuche es noch einmal.",
+    "requestNumber": "Anfrage {{number}}",
+    "states": {
+      "answered": "Wir haben geantwortet",
+      "new": "Neu",
+      "open": "Offen",
+      "pending_on_user": "Wartet auf dich",
+      "on_hold": "Zurückgestellt",
+      "solved": "Gelöst",
+      "closed": "Geschlossen"
+    },
+    "reportText": "Eine Geschichte, einen Kommentar oder etwas Rechtswidriges meldest du mit „Melden“ direkt dort: Das geht sofort an das Moderationsteam.",
+    "reportLink": "Etwas melden",
+    "open": "Öffnen",
+    "openRequest": "{{subject}} öffnen"
+  },
+  "new": {
+    "documentTitle": "Um Hilfe bitten",
+    "title": "Um Hilfe bitten",
+    "intro": "Schreib, was passiert ist. Keine Passwörter und nichts Privates über andere.",
+    "safety": "Ruf den örtlichen Notruf an (112 in der EU). Um etwas zu melden, das du hier gesehen hast, nutze „Melden“ direkt dort.",
+    "category": "Worum geht es?",
+    "subject": "Betreff",
+    "body": "Nachricht",
+    "bodyHint": "Bis zu 4.000 Zeichen.",
+    "send": "Senden",
+    "sending": "Wird gesendet …",
+    "sent": "Gesendet als Anfrage #{{number}}. Wir antworten hier.",
+    "open": "Anfrage öffnen",
+    "cancel": "Abbrechen",
+    "safetyHeading": "Bist du gerade in Gefahr?",
+    "missingSubject": "Schreib zuerst einen Betreff.",
+    "missingBody": "Schreib, wobei du Hilfe brauchst."
+  },
+  "ticket": {
+    "documentTitle": "Support-Anfrage #{{number}}",
+    "messagesLabel": "Nachrichten",
+    "you": "Du",
+    "team": "Das Support-Team",
+    "replyLabel": "Antwort",
+    "send": "Senden",
+    "closed": "Geschlossen. Brauchst du noch Hilfe? Frag noch einmal und nenne #{{number}}.",
+    "notFound": "Diese Anfrage wurde bei diesem Konto nicht gefunden.",
+    "loadFailed": "Diese Anfrage konnte nicht geladen werden. Versuche es noch einmal.",
+    "mergedInto": "Geht weiter als #{{number}}: mit einer anderen Anfrage zum selben Thema zusammengelegt.",
+    "reopenNote": "Wenn du auf eine gelöste Anfrage antwortest, wird sie wieder geöffnet.",
+    "replyHint": "Nur Text, keine Dateien."
+  },
+  "failures": {
+    "refused": "Fülle jedes Feld aus.",
+    "too_many": "Zu viele Anfragen in dieser Stunde. Versuche es in {{minutes}} Minuten noch einmal.",
+    "not_found": "Diese Anfrage wurde bei diesem Konto nicht gefunden.",
+    "not_allowed": "Das kannst du nicht tun.",
+    "unreachable": "Das konnte nicht gesendet werden. Versuche es noch einmal."
+  },
+  "settings": {
+    "heading": "Support-Anfragen",
+    "intro": "Bitte den Support um Hilfe und lies die Antworten an einem Ort.",
+    "open": "Support-Anfragen ansehen"
+  },
+  "reply": {
+    "missing": "Schreib zuerst etwas."
+  },
+  "breadcrumb": {
+    "label": "Wo du bist",
+    "settings": "Einstellungen",
+    "account": "Konto"
+  }
+}

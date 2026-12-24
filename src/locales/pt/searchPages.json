@@ -1,0 +1,109 @@
+{
+  "listPages": {
+    "category": "{{name}}: {{forms}} para ler grátis online no {{productName}}, um capítulo por vez, sem baixar nada.",
+    "tag": "Histórias e poemas com a tag #{{name}}: leia grátis online no {{productName}}, um capítulo por vez.",
+    "genre": "{{name}}: {{forms}} para ler grátis online no {{productName}}, um capítulo por vez, sem baixar nada.",
+    "mood": "{{name}}: {{forms}}, para ler grátis online no {{productName}}, um capítulo por vez.",
+    "newest": "Novidades: {{titles}}.",
+    "storiesHeading": "Novidades",
+    "formWords": {
+      "fiction": "histórias, contos, novelas, romances e livros",
+      "poetry": "poemas, versos, poesia e coletâneas de poesia",
+      "drama": "peças, textos de teatro, roteiros e monólogos",
+      "nonfiction": "ensaios, memórias, crônicas, histórias reais, artigos e diários",
+      "any": "histórias e poemas"
+    },
+    "formWordsShort": {
+      "fiction": "contos e romances",
+      "poetry": "poemas e versos",
+      "drama": "peças e roteiros",
+      "nonfiction": "ensaios e memórias",
+      "any": "histórias e poemas"
+    },
+    "genreWords": {
+      "action_adventure": "histórias de aventura e romances de ação",
+      "bedtime_stories": "histórias para dormir e contos curtos para crianças",
+      "childrens_fiction": "histórias para crianças e livros infantis",
+      "coming_of_age": "histórias e romances de formação",
+      "contemporary_romance": "romances de amor contemporâneos, histórias de amor atuais e livros",
+      "crime": "histórias de crime e romances policiais",
+      "dark_romance": "dark romance: romances e histórias",
+      "detective_fiction": "histórias de detetive e romances de investigação",
+      "dystopian": "romances distópicos e distopias",
+      "elegies": "elegias, poemas tristes e poemas sobre perda",
+      "epic_fantasy": "romances de fantasia épica, sagas longas e histórias",
+      "fairy_tale_retellings": "releituras de contos de fadas e contos de fadas com reviravolta",
+      "fairy_tales": "contos de fadas e histórias de encantar",
+      "fantasy": "histórias de fantasia, romances de fantasia, contos fantásticos e livros",
+      "fantasy_romance": "romances e histórias de amor com fantasia",
+      "flash_fiction": "microcontos, minicontos e histórias muito curtas",
+      "free_verse": "poemas em verso livre e poesia moderna",
+      "ghost_stories": "histórias de fantasmas, histórias assustadoras e casas assombradas",
+      "haiku": "haicais e poemas curtos",
+      "historical_fiction": "romances históricos e histórias de época",
+      "historical_romance": "romances de época e histórias de amor históricas",
+      "horror": "histórias de terror, contos de terror, histórias assustadoras e romances de terror",
+      "humorous_fiction": "histórias engraçadas e romances de humor",
+      "literary_fiction": "romances literários, contos e livros",
+      "love_poetry": "poemas de amor, poemas românticos e poesia de amor",
+      "memoir": "memórias e histórias de vida reais",
+      "monologues": "monólogos e monólogos para testes de teatro",
+      "mystery": "histórias de mistério, romances de mistério e enigmas",
+      "nature_poetry": "poemas sobre a natureza e poesia da natureza",
+      "paranormal": "histórias e romances paranormais",
+      "personal_essays": "ensaios pessoais, crônicas e escrita de vida",
+      "plays": "peças, textos de teatro e dramas para ler online",
+      "poetry_for_children": "poemas para crianças e poesia infantil",
+      "romance": "romances de amor, histórias de amor, contos românticos e livros",
+      "romantasy": "romantasia: romances, histórias de amor com fantasia e livros",
+      "romantic_comedy": "comédias românticas, histórias de amor engraçadas e romances leves",
+      "science_fiction": "histórias de ficção científica, romances, contos de ficção científica e livros",
+      "screenplays": "roteiros de cinema e roteiros de curta-metragem",
+      "short_stories": "contos, coletâneas de contos e histórias para ler de uma vez",
+      "sonnets": "sonetos e poemas em forma de soneto",
+      "spoken_word": "poesia falada e slam",
+      "thriller": "thrillers, histórias de suspense e livros que não dá para largar",
+      "true_crime": "histórias de crimes reais",
+      "urban_fantasy": "romances e histórias de fantasia urbana",
+      "vampires": "histórias e romances de vampiros",
+      "writing_and_craft": "dicas de escrita, guias de escrita e ensaios sobre a técnica",
+      "ya_fantasy": "romances e histórias de fantasia para jovens adultos",
+      "ya_romance": "romances para jovens adultos e histórias de amor adolescente",
+      "young_adult": "histórias, romances e livros para jovens adultos e adolescentes"
+    },
+    "moodFormShort": "histórias e poemas",
+    "moodWords": {
+      "feel_good": "histórias que fazem bem, livros otimistas e poemas alegres",
+      "sad": "histórias tristes, poemas tristes, livros que fazem chorar e poemas sobre perda",
+      "scary": "histórias assustadoras, histórias de terror, contos arrepiantes e histórias de fantasmas",
+      "raw": "histórias e poemas crus e sinceros sobre a vida real",
+      "twisty": "histórias com reviravoltas, mistérios e thrillers com finais inesperados",
+      "dark": "histórias sombrias, fantasia sombria, dark romance e poemas sombrios",
+      "hopeful": "histórias de esperança, poemas otimistas e livros sobre recomeços",
+      "cosy": "histórias aconchegantes, mistérios leves, leituras de conforto e livros delicados",
+      "funny": "histórias engraçadas, contos de humor e poemas engraçados",
+      "romantic": "histórias românticas, histórias de amor, romances e poemas de amor",
+      "tense": "histórias tensas, thrillers e suspense que não dá para largar",
+      "nostalgic": "histórias nostálgicas, poemas sobre lembranças e livros sobre crescer"
+    },
+    "saved": "{{name}} para ler grátis online no {{productName}}: {{forms}}, um capítulo por vez."
+  },
+  "plainPages": {
+    "search": {
+      "title": "Buscar histórias, poemas e clássicos grátis",
+      "description": "Busque no {{productName}} histórias, poemas, clássicos, escritores e tópicos dos fóruns, grátis. Digite um título, um nome ou palavras comuns, como “poemas tristes”."
+    },
+    "series": {
+      "title": "{{seriesTitle}}: uma série de {{author}}, grátis online",
+      "titleShort": "{{seriesTitle}}: uma série de {{author}}",
+      "descriptionOne": "Leia {{seriesTitle}}, de {{author}}, grátis online, sem baixar nada. Por enquanto um livro, que abre no capítulo um.",
+      "descriptionFew": "Leia {{seriesTitle}}, de {{author}}, em ordem, grátis online, sem baixar nada. {{bookCount}} livros, cada um a partir do capítulo um.",
+      "descriptionMany": "Leia {{seriesTitle}}, de {{author}}, em ordem, grátis online, sem baixar nada. {{bookCount}} livros, cada um a partir do capítulo um."
+    },
+    "sampleAtlas": {
+      "title": "{{title}}: personagens, lugares e mapa da história",
+      "titleShort": "{{title}} · Story Atlas",
+      "description": "Os personagens, os lugares e as ligações de {{title}}, de {{author}}, no mapa do Story Atlas. Leia o livro inteiro grátis online no {{productName}}."
+    }
+  }
+}

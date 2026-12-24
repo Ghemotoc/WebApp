@@ -1,0 +1,67 @@
+{
+  "signedOut": "Logge dich ein, um dem Moderationsteam zu schreiben.",
+  "logIn": "Einloggen",
+  "statuses": {
+    "open": "Wartet auf unser Team",
+    "waiting": "Beantwortet",
+    "closed": "Geschlossen"
+  },
+  "list": {
+    "documentTitle": "Nachrichten an die Moderation",
+    "title": "Nachrichten an die Moderation",
+    "intro": "Nachrichten an das gemeinsame Postfach des Moderationsteams. Ein Mensch antwortet.",
+    "write": "Dem Moderationsteam schreiben",
+    "empty": "Noch keine Nachrichten an das Moderationsteam.",
+    "loadFailed": "Deine Nachrichten konnten nicht geladen werden. Versuche es noch einmal.",
+    "noAccount": "Kein Konto? Nutze das <report>öffentliche Meldeformular</report> oder <contact>Kontakt</contact>.",
+    "linkedTo": "zu {{decision}}",
+    "open": "Öffnen",
+    "openThread": "{{subject}} öffnen"
+  },
+  "new": {
+    "documentTitle": "Dem Moderationsteam schreiben",
+    "title": "Dem Moderationsteam schreiben",
+    "intro": "Schreibe, worum es geht. Keine Passwörter und keine privaten Angaben über andere.",
+    "about": "Mit der Entscheidung {{reference}} verknüpft, damit das Team weiß, um welche es geht.",
+    "subject": "Betreff",
+    "body": "Nachricht",
+    "bodyHint": "Höchstens 4.000 Zeichen.",
+    "send": "Senden",
+    "sending": "Wird gesendet …",
+    "sent": "Gesendet mit der Referenznummer {{reference}}. Du bekommst eine Benachrichtigung, wenn das Team antwortet.",
+    "open": "Unterhaltung öffnen",
+    "suspendedNote": "Schreiben kannst du hier auch, solange das Konto gesperrt ist. Für eine förmliche Beschwerde nutze „Beschwerde einlegen“ unter <reports>Meldungen und Entscheidungen</reports>.",
+    "cancel": "Abbrechen",
+    "missingSubject": "Schreibe zuerst einen Betreff.",
+    "missingBody": "Schreibe zuerst eine Nachricht."
+  },
+  "thread": {
+    "documentTitle": "Nachricht {{reference}}",
+    "decision": "Zur Entscheidung {{reference}}",
+    "messagesLabel": "Nachrichten",
+    "you": "Du",
+    "team": "Das Moderationsteam",
+    "member": "@{{handle}}",
+    "teamBy": "Das Moderationsteam (@{{handle}})",
+    "note": "Interne Notiz von @{{handle}} (nur für das Team sichtbar)",
+    "replyLabel": "Antwort",
+    "send": "Senden",
+    "notFound": "Diese Unterhaltung gibt es in diesem Konto nicht.",
+    "loadFailed": "Die Unterhaltung konnte nicht geladen werden. Versuche es noch einmal.",
+    "textOnly": "Nur Text, keine Dateien.",
+    "reopens": "Wenn du in einer geschlossenen Unterhaltung antwortest, wird sie wieder geöffnet.",
+    "aboutDecision": "zur Entscheidung {{reference}}"
+  },
+  "failures": {
+    "refused": "Fülle jedes Feld aus.",
+    "too_many": "Zu viele Nachrichten in dieser Stunde. Versuche es in {{minutes}} Minuten noch einmal.",
+    "not_found": "Diese Unterhaltung oder Entscheidung gibt es in diesem Konto nicht.",
+    "not_allowed": "Das ist mit diesem Konto nicht möglich.",
+    "unreachable": "Die Nachricht konnte nicht gesendet werden. Versuche es noch einmal."
+  },
+  "breadcrumb": {
+    "label": "Du bist hier",
+    "settings": "Einstellungen",
+    "privacy": "Datenschutz und Sicherheit"
+  }
+}

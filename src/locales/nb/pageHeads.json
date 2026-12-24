@@ -1,0 +1,14 @@
+{
+  "signUp": {
+    "title": "Bli med på {{productName}}: les og skriv fortellinger, ett kapittel om gangen",
+    "description": "Les mer. Skriv mer. Prat om det. Fortellinger, dikt og essay, ett kapittel om gangen."
+  },
+  "invite": {
+    "title": "Et medlem har invitert deg til {{productName}}",
+    "description": "Et medlem har invitert deg til {{productName}}. Les mer, skriv mer, snakk om det."
+  },
+  "signIn": {
+    "title": "Logg inn på {{productName}}: fortsett fortellingen der du slapp",
+    "description": "Logg inn på {{productName}} for å lese, skrive og snakke om fortellinger, dikt og essay. Fortsett der du slapp."
+  }
+}

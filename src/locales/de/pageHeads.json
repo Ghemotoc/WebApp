@@ -1,0 +1,14 @@
+{
+  "signUp": {
+    "title": "Werde Mitglied bei {{productName}}: Geschichten lesen und schreiben, Kapitel für Kapitel",
+    "description": "Mehr lesen. Mehr schreiben. Darüber reden. Geschichten, Gedichte und Essays, Kapitel für Kapitel."
+  },
+  "invite": {
+    "title": "Ein Mitglied hat dich zu {{productName}} eingeladen",
+    "description": "Ein Mitglied hat dich zu {{productName}} eingeladen. Mehr lesen, mehr schreiben, darüber reden."
+  },
+  "signIn": {
+    "title": "Bei {{productName}} einloggen: Lies dort weiter, wo du aufgehört hast",
+    "description": "Logge dich bei {{productName}} ein, um Geschichten, Gedichte und Essays zu lesen, zu schreiben und darüber zu reden. Mach dort weiter, wo du aufgehört hast."
+  }
+}

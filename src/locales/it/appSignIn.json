@@ -1,0 +1,38 @@
+{
+  "welcome": {
+    "readMore": "Leggi di più.",
+    "writeMore": "Scrivi di più.",
+    "talk": "Parlane."
+  },
+  "paused": {
+    "heading": "L’accesso è in pausa",
+    "body_one": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} minuto, o reimposta subito la password.",
+    "body_few": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} minuti, o reimposta subito la password.",
+    "body_many": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} di minuti, o reimposta subito la password.",
+    "body_other": "Troppi tentativi sbagliati di fila. Riprova tra {{count}} minuti, o reimposta subito la password."
+  },
+  "websiteOnly": "Questo account funziona solo sul sito.",
+  "finish": {
+    "heading": "Ci siamo quasi",
+    "cancel": "Annulla"
+  },
+  "logInAfter": "Hai aperto il link? Accedi qui.",
+  "months": {
+    "january": "gennaio",
+    "february": "febbraio",
+    "march": "marzo",
+    "april": "aprile",
+    "may": "maggio",
+    "june": "giugno",
+    "july": "luglio",
+    "august": "agosto",
+    "september": "settembre",
+    "october": "ottobre",
+    "november": "novembre",
+    "december": "dicembre"
+  },
+  "company": {
+    "or": "oppure",
+    "hasAccount": "Esiste già un account con questa email. Accedi con la sua password o con un codice via email."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Signaler un contenu illégal · {{productName}}",
+  "title": "Signale-le.",
+  "lead": "Tout le monde peut utiliser ce formulaire, avec ou sans compte. Indique où se trouve le contenu et pourquoi il est contraire à la loi.",
+  "contactPoint": "Quelqu’un est en danger en ce moment ? Appelle d’abord ces numéros. Ce formulaire est aussi le point de contact pour les autorités, y compris pour les injonctions de retrait au titre du règlement (UE) 2021/784, en anglais et en roumain.",
+  "form": {
+    "heading": "Signaler un contenu illégal",
+    "kind": "De quel type de contenu s’agit-il ?",
+    "required": "obligatoire",
+    "optional": "facultatif",
+    "removalOrder": "Injonction de retrait d’une autorité",
+    "contentUrl": "Lien exact vers le contenu",
+    "contentUrlHint": "Copie-le depuis la barre d’adresse du navigateur.",
+    "explanation": "Pourquoi penses-tu que ce contenu est illégal ?",
+    "explanationHint": "Explique-le avec tes propres mots. S’il copie ton œuvre, indique l’œuvre et l’endroit où elle a été publiée pour la première fois.",
+    "name": "Nom",
+    "email": "E-mail",
+    "contactHint": "Nous y envoyons un accusé de réception, puis notre décision.",
+    "contactOptionalHint": "Le nom et l’e-mail sont facultatifs pour ce type de signalement. Sans adresse e-mail, nous ne pouvons envoyer ni accusé de réception ni décision.",
+    "goodFaith": "Je pense, de bonne foi, que les informations de ce signalement sont exactes et complètes.",
+    "website": "Laisse ce champ vide",
+    "send": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "aPersonReads": "Une personne lit chaque signalement : d’abord un accusé de réception, puis la décision et la façon de demander un nouvel examen.",
+    "problems": {
+      "kind_missing": "Choisis le type de contenu.",
+      "url_missing": "Colle le lien exact vers le contenu.",
+      "explanation_missing": "Dis pourquoi tu penses que ce contenu est illégal.",
+      "explanation_too_long": "Reste sous les {{max}} caractères.",
+      "name_missing": "Écris un nom.",
+      "email_invalid": "Écris une adresse e-mail à laquelle nous pouvons répondre, par exemple nom@example.com.",
+      "good_faith_missing": "Coche la déclaration de bonne foi pour envoyer.",
+      "authority_missing": "Indique l’autorité qui envoie l’injonction."
+    },
+    "kindPlaceholder": "Choisir"
+  },
+  "order": {
+    "heading": "Injonction de retrait",
+    "intro": "Pour les autorités compétentes qui envoient une injonction de retrait au titre du règlement (UE) 2021/784. Elle arrive aussitôt à la personne d’astreinte. Nous agissons dans l’heure qui suit la réception.",
+    "authority": "Autorité d’émission",
+    "orderReference": "Référence de l’injonction",
+    "orderText": "L’injonction ou son résumé",
+    "orderTextHint": "Collez le texte de l’injonction, ou résumez-la et indiquez où la lire.",
+    "email": "E-mail pour l’accusé de réception",
+    "emailHint": "Nous confirmons la réception aussitôt, avec l’heure.",
+    "send": "Envoyer l’injonction de retrait"
+  },
+  "failures": {
+    "invalid": "Quelque chose ne va pas. Vérifie les champs et réessaie.",
+    "unavailable": "Impossible d’enregistrer le signalement. Réessaie dans une minute ou écris à {{supportEmail}}.",
+    "unreachable": "Impossible de joindre le serveur. Réessaie."
+  },
+  "received": {
+    "heading": "Signalement reçu",
+    "body": "Référence {{reference}}, reçu le {{time}}.",
+    "emailed": "L’accusé de réception a été envoyé à {{email}}. Une personne lira le signalement et enverra notre décision par e-mail.",
+    "noEmail": "Une personne lira le signalement. Sans adresse e-mail, nous ne pouvons pas te répondre.",
+    "unsent": "Le signalement est enregistré, mais l’accusé de réception n’est pas parti. Garde la référence ci-dessus. Pour ajouter quelque chose, écris à {{supportEmail}}.",
+    "orderBody": "Référence {{reference}}. Réception : {{time}}. La personne d’astreinte est prévenue.",
+    "again": "Envoyer un autre signalement",
+    "home": "Retour à {{productName}}"
+  },
+  "details": {
+    "body": "Nous utilisons le nom et l’e-mail seulement pour traiter ce signalement. Nous les gardons 3 ans après la fin du dossier, puis nous les supprimons.",
+    "privacy": "Lire la Politique de confidentialité"
+  }
+}

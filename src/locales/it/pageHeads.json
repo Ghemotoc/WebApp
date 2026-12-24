@@ -1,0 +1,14 @@
+{
+  "signUp": {
+    "title": "Iscriviti a {{productName}}: leggi e scrivi storie, un capitolo alla volta",
+    "description": "Leggi di più. Scrivi di più. Parliamone. Storie, poesie e saggi, un capitolo alla volta."
+  },
+  "invite": {
+    "title": "Un membro ti invita su {{productName}}",
+    "description": "Un membro ti invita su {{productName}}. Leggi di più, scrivi di più, parliamone."
+  },
+  "signIn": {
+    "title": "Accedi a {{productName}}: riprendi la storia da dove eri",
+    "description": "Accedi a {{productName}} per leggere, scrivere e parlare di storie, poesie e saggi. Riprendi da dove eri."
+  }
+}

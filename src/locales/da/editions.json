@@ -1,0 +1,44 @@
+{
+  "readIn": "Læs på: {{language}}",
+  "readInList": "Læs på",
+  "staysOnChapter": "Stadig på kapitel {{number}}. Husket for denne fortælling.",
+  "staysOnChapterNamed": "Stadig på {{kindInSentence}}. Husket for denne fortælling.",
+  "chapterStays": "Samme kapitel. Husket for denne fortælling.",
+  "original": "Original",
+  "translatedBy": "Oversat af {{name}}",
+  "shownForPage": "På {{language}}, ligesom denne side. Også på {{others}}. Husket for denne fortælling.",
+  "shown": "På {{language}}. Også på {{others}}. Husket for denne fortælling.",
+  "theOriginal": "{{language}}, originalen",
+  "alsoInOriginal": "{{language}} (original)",
+  "chaptersIn": "{{count}} af {{total}} på {{language}}",
+  "onlyForNow": "Kun på {{language}} indtil videre",
+  "about": {
+    "heading": "Om denne udgave",
+    "originalLanguage": "Originalsprog",
+    "thisEdition": "Denne udgave",
+    "translator": "Oversætter",
+    "rights": "Rettigheder",
+    "rightsValues": {
+      "public_domain": "Fri af ophavsret",
+      "signed_licence": "Oversættelse med licens",
+      "made_for_platform": "Oversat til {{productName}}"
+    },
+    "alsoIn": "Også på"
+  },
+  "countedOnceTitle": "Én fortælling, talt én gang",
+  "countedOnceBody": "Likes, gemte og læsninger fra alle sprog lægges sammen på én fortælling, som vises én gang på boghylder og i søgningen.",
+  "missing": {
+    "documentTitle": "{{title}} · {{story}}",
+    "chapter": "Kapitel {{number}}",
+    "title": "Kapitlet findes ikke på {{language}} endnu",
+    "translatedFirst": "{{translator}} har oversat kapitel 1.",
+    "translatedThrough": "{{translator}} har oversat kapitel 1 til {{through}}.",
+    "body": "Læs kapitel {{number}} på originalsproget, {{original}}, og vend så tilbage til {{language}}.",
+    "bodyNamed": "Læs {{kindInSentence}} på originalsproget, {{original}}, og vend så tilbage til {{language}}.",
+    "readOriginal": "Læs kapitel {{number}} på {{original}}",
+    "readOriginalNamed": "Læs {{kindInSentence}} på {{original}}",
+    "back": "Tilbage til kapitel {{number}}",
+    "follow": "Følg fortællingen for at få at vide, når kapitel {{number}} er ude på {{language}}.",
+    "followNamed": "Følg fortællingen for at få at vide, når {{kindInSentence}} er ude på {{language}}."
+  }
+}

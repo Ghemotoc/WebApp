@@ -1,0 +1,36 @@
+{
+  "block": {
+    "heading": "Alguém está em perigo agora?",
+    "intro": "Ligue primeiro para estes números. Nós lemos as denúncias, mas não podemos ajudar em uma emergência.",
+    "forCountry": "Contatos para {{country}}, de fontes oficiais.",
+    "loading": "Procurando os contatos deste país…",
+    "fallbackCall": "Ligue para o número de emergência local.",
+    "fallbackNoRow": "Ainda não temos contatos verificados para este país. Escolha outro país abaixo ou use as listas internacionais.",
+    "fallbackUnknown": "Não foi possível identificar o país. Escolha abaixo.",
+    "international": "Listas internacionais, verificadas em {{date}}:",
+    "notYourCountry": "País errado?",
+    "chooseCountry": "Escolha um país",
+    "call": "Ligar para {{label}}: {{number}}",
+    "officialSite": "Site oficial: {{label}} (abre em uma nova aba)"
+  },
+  "kinds": {
+    "emergency": "Emergência",
+    "child_helpline": "Linha de ajuda para crianças e adolescentes",
+    "csam_hotline": "Denunciar material de abuso sexual de crianças e adolescentes",
+    "crisis_youth": "Linha de apoio para jovens em crise",
+    "police_online_child": "Polícia",
+    "regulator": "Autoridade reguladora"
+  },
+  "rulesWalkthrough": {
+    "intro": "Quatro regras curtas antes do primeiro comentário ou post. O que você digitou fica na caixa de texto.",
+    "progress": "{{current}} de {{total}}",
+    "back": "Voltar",
+    "next": "Avançar",
+    "skip": "Pular as regras",
+    "done": "Pronto",
+    "guidelines": "Regras da comunidade (abre em uma nova aba)"
+  },
+  "notes": {
+    "line": "{{kind}}, {{country}}"
+  }
+}

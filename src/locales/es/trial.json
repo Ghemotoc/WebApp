@@ -1,0 +1,34 @@
+{
+  "bugReport": {
+    "tab": "Informar de un error",
+    "title": "Informar de un error",
+    "kindLabel": "¿Qué es?",
+    "kinds": {
+      "broke": "Algo dejó de funcionar",
+      "looks_wrong": "Algo se ve mal",
+      "idea": "Una idea"
+    },
+    "message": "¿Qué pasó?",
+    "whatWeSend": "También se envían la dirección de la página, el navegador y el tamaño de la pantalla. Solo texto.",
+    "send": "Enviar",
+    "cancel": "Cancelar",
+    "sentTitle": "Gracias, el informe ya llegó",
+    "sentBody": "El equipo lo recibió como una solicitud. La pestaña vuelve cuando cierres esto.",
+    "close": "Cerrar",
+    "limited": "Demasiados informes en poco tiempo. El texto sigue aquí. Inténtalo de nuevo dentro de una hora.",
+    "unsent": "No se pudo enviar el informe. El texto sigue aquí. Inténtalo de nuevo en unos minutos.",
+    "missing": "Primero cuenta qué pasó."
+  },
+  "computerOnly": {
+    "documentTitle": "Las aplicaciones están en camino · {{productName}}",
+    "heading": "Las aplicaciones están en camino.",
+    "lead": "Los teléfonos y las tabletas tendrán sus propias aplicaciones. Hasta entonces, este enlace se abre en cualquier computadora.",
+    "cardTitle": "Ábrelo en una computadora",
+    "cardBody": "El sitio web está hecho para computadoras. En un teléfono o una tableta, {{productName}} llega como aplicación.",
+    "linkLabel": "Enlace",
+    "copyLink": "Copiar el enlace",
+    "copied": "Copiado.",
+    "copyFailed": "No se pudo copiar el enlace. Cópialo del campo de arriba.",
+    "later": "Las aplicaciones para iPhone, iPad y Android llegan antes de abril de 2027."
+  }
+}

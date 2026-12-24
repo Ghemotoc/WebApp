@@ -38,7 +38,16 @@ export const otherLanguages: readonly string[] = interfaceLanguages.filter(
  * The languages that must have every member text. Add a language in the pull request that brings its
  * last text, before staff open it: the check can't read which languages are open in the database.
  */
-export const completeLanguages: readonly string[] = ['sv'];
+export const completeLanguages: readonly string[] = [
+  'sv',
+  'nb',
+  'da',
+  'de',
+  'fr',
+  'es',
+  'it',
+  'pt',
+];
 
 /** Files no other language needs: the staff pages', and /design, which only developers open. */
 const filesInTwoLanguages: readonly string[] = [...staffFiles, 'design'];

@@ -1,0 +1,67 @@
+{
+  "signedOut": "Log ind for at skrive til moderatorerne.",
+  "logIn": "Log ind",
+  "statuses": {
+    "open": "Venter på teamet",
+    "waiting": "Besvaret",
+    "closed": "Lukket"
+  },
+  "list": {
+    "documentTitle": "Post til moderatorerne",
+    "title": "Post til moderatorerne",
+    "intro": "Beskeder til moderatorernes fælles indbakke. Et menneske svarer.",
+    "write": "Skriv til moderatorerne",
+    "empty": "Ingen beskeder til moderatorerne endnu.",
+    "loadFailed": "Kunne ikke hente dine beskeder. Prøv igen.",
+    "noAccount": "Har du ingen konto? Brug den <report>åbne rapportformular</report> eller <contact>Kontakt os</contact>.",
+    "linkedTo": "om {{decision}}",
+    "open": "Åbn",
+    "openThread": "Åbn {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Skriv til moderatorerne",
+    "title": "Skriv til moderatorerne",
+    "intro": "Skriv, hvad det drejer sig om. Ingen adgangskoder eller andres private oplysninger.",
+    "about": "Knyttet til afgørelse {{reference}}, så teamet ved, hvilken det er.",
+    "subject": "Emne",
+    "body": "Besked",
+    "bodyHint": "Højst 4.000 tegn.",
+    "send": "Send",
+    "sending": "Sender …",
+    "sent": "Sendt med referencen {{reference}}. Du får en notifikation, når teamet svarer.",
+    "open": "Åbn samtalen",
+    "suspendedNote": "Du kan skrive hertil, mens kontoen er midlertidigt lukket. Vil du klage formelt, så brug Klag over denne afgørelse under <reports>Rapporter og afgørelser</reports>.",
+    "cancel": "Annuller",
+    "missingSubject": "Skriv først et emne.",
+    "missingBody": "Skriv først en besked."
+  },
+  "thread": {
+    "documentTitle": "Besked {{reference}}",
+    "decision": "Om afgørelse {{reference}}",
+    "messagesLabel": "Beskeder",
+    "you": "Dig",
+    "team": "Moderatorerne",
+    "member": "@{{handle}}",
+    "teamBy": "Moderatorerne (@{{handle}})",
+    "note": "Intern note af @{{handle}} (kun teamet ser den)",
+    "replyLabel": "Svar",
+    "send": "Send",
+    "notFound": "Kunne ikke finde denne samtale på kontoen.",
+    "loadFailed": "Kunne ikke hente samtalen. Prøv igen.",
+    "textOnly": "Kun tekst, ingen filer.",
+    "reopens": "Når du svarer i en lukket tråd, åbnes den igen.",
+    "aboutDecision": "om afgørelse {{reference}}"
+  },
+  "failures": {
+    "refused": "Udfyld alle felter.",
+    "too_many": "For mange beskeder i denne time. Prøv igen om {{minutes}} minutter.",
+    "not_found": "Kunne ikke finde samtalen eller afgørelsen på kontoen.",
+    "not_allowed": "Du har ikke adgang til at gøre dette.",
+    "unreachable": "Kunne ikke sende. Prøv igen."
+  },
+  "breadcrumb": {
+    "label": "Her er du",
+    "settings": "Indstillinger",
+    "privacy": "Privatliv og sikkerhed"
+  }
+}

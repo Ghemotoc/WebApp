@@ -1,0 +1,34 @@
+{
+  "bugReport": {
+    "tab": "Fehler melden",
+    "title": "Fehler melden",
+    "kindLabel": "Worum geht es?",
+    "kinds": {
+      "broke": "Etwas funktioniert nicht",
+      "looks_wrong": "Etwas sieht falsch aus",
+      "idea": "Eine Idee"
+    },
+    "message": "Was ist passiert?",
+    "whatWeSend": "Die Adresse der Seite, der Browser und die Bildschirmgröße werden mitgesendet. Nur Text.",
+    "send": "Senden",
+    "cancel": "Abbrechen",
+    "sentTitle": "Danke, die Meldung ist da",
+    "sentBody": "Sie ist als Ticket bei unserem Team angekommen. Der Button kommt zurück, wenn du das hier schließt.",
+    "close": "Schließen",
+    "limited": "Zu viele Meldungen in kurzer Zeit. Der Text ist noch da. Versuche es in einer Stunde noch einmal.",
+    "unsent": "Die Meldung konnte nicht gesendet werden. Der Text ist noch da. Versuche es in ein paar Minuten noch einmal.",
+    "missing": "Schreibe zuerst, was passiert ist."
+  },
+  "computerOnly": {
+    "documentTitle": "Die Apps kommen · {{productName}}",
+    "heading": "Die Apps kommen.",
+    "lead": "Handys und Tablets bekommen eigene Apps. Bis dahin öffnet sich dieser Link auf jedem Computer.",
+    "cardTitle": "Öffne ihn auf einem Computer",
+    "cardBody": "Die Website ist für Computer gemacht. Aufs Handy oder Tablet kommt {{productName}} als App.",
+    "linkLabel": "Link",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert.",
+    "copyFailed": "Der Link konnte nicht kopiert werden. Kopiere ihn aus dem Feld oben.",
+    "later": "Die Apps für iPhone, iPad und Android kommen bis März 2027."
+  }
+}

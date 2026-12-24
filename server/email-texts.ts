@@ -19,6 +19,20 @@ import romanianEmail from '../src/locales/ro/email.json';
 import romanianStatements from '../src/locales/ro/statements.json';
 import swedishEmail from '../src/locales/sv/email.json';
 import swedishStatements from '../src/locales/sv/statements.json';
+import norwegianEmail from '../src/locales/nb/email.json';
+import norwegianStatements from '../src/locales/nb/statements.json';
+import danishEmail from '../src/locales/da/email.json';
+import danishStatements from '../src/locales/da/statements.json';
+import germanEmail from '../src/locales/de/email.json';
+import germanStatements from '../src/locales/de/statements.json';
+import frenchEmail from '../src/locales/fr/email.json';
+import frenchStatements from '../src/locales/fr/statements.json';
+import spanishEmail from '../src/locales/es/email.json';
+import spanishStatements from '../src/locales/es/statements.json';
+import italianEmail from '../src/locales/it/email.json';
+import italianStatements from '../src/locales/it/statements.json';
+import portugueseEmail from '../src/locales/pt/email.json';
+import portugueseStatements from '../src/locales/pt/statements.json';
 import { withEnglishBehind } from '../src/lib/withEnglishBehind';
 import { isInterfaceLanguage, type InterfaceLanguage } from '../src/schemas/interfaceLanguages';
 
@@ -40,6 +54,13 @@ export const emailTextsByLanguage: { en: LanguageEmailFiles } & Partial<
   en: { email: englishEmail, statements: englishStatements },
   ro: { email: romanianEmail, statements: romanianStatements },
   sv: { email: swedishEmail, statements: swedishStatements },
+  nb: { email: norwegianEmail, statements: norwegianStatements },
+  da: { email: danishEmail, statements: danishStatements },
+  de: { email: germanEmail, statements: germanStatements },
+  fr: { email: frenchEmail, statements: frenchStatements },
+  es: { email: spanishEmail, statements: spanishStatements },
+  it: { email: italianEmail, statements: italianStatements },
+  pt: { email: portugueseEmail, statements: portugueseStatements },
 };
 
 /**

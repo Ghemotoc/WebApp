@@ -1,0 +1,120 @@
+{
+  "title": "Innboks",
+  "documentTitle": "Innboks · {{productName}}",
+  "signedOut": "Logg inn for å se innboksen.",
+  "logIn": "Logg inn",
+  "loadFailed": "Kunne ikke hente innboksen. Prøv igjen.",
+  "listLabel": "Liste over innboksen",
+  "markAllRead": "Merk alt som lest",
+  "markFailed": "Kunne ikke merke som lest. Prøv igjen.",
+  "showOlder": "Vis eldre notater",
+  "filters": {
+    "label": "Vis",
+    "everything": "Alt",
+    "messages": "Meldinger",
+    "notes": "Notater",
+    "requests": "Forespørsler"
+  },
+  "empty": {
+    "everything": "Ingenting her ennå.",
+    "messages": "Ingen meldinger ennå.",
+    "notes": "Ingen notater ennå.",
+    "requests": "Ingen forespørsler venter."
+  },
+  "row": {
+    "new": "Ny",
+    "message": "melding",
+    "request": "meldingsforespørsel",
+    "you": "Du: {{text}}",
+    "removed": "[Fjernet av moderatorene]",
+    "waiting": "Venter på svar",
+    "saidNoThanks": "Takket nei",
+    "notFollowed": "Du følger ikke denne personen ennå. {{text}}",
+    "notFollowedOnly": "Du følger ikke denne personen ennå."
+  },
+  "request": {
+    "accept": "Godta",
+    "decline": "Avslå",
+    "block": "Blokker",
+    "acceptName": "Godta forespørselen fra {{name}}",
+    "declineName": "Avslå forespørselen fra {{name}}",
+    "blockName": "Blokker {{name}}",
+    "accepted": "Godtatt",
+    "inMessages": "{{name}} er i Meldinger nå",
+    "declined": "Avslått. {{name}} får ikke vite det.",
+    "failed": "Det gikk ikke. Prøv igjen."
+  },
+  "panel": {
+    "pick": "Velg en melding eller et notat for å lese det her.",
+    "back": "Tilbake til innboksen",
+    "profile": "Profil",
+    "chatLabel": "Samtale med {{name}}",
+    "noteLabel": "Notat fra {{name}}",
+    "moreFor": "Flere valg for samtalen med {{name}}"
+  },
+  "note": {
+    "openIn": "Åpne i kapittel {{number}}",
+    "openNote": "Åpne i kapittelet",
+    "replyLabel": "Svar til {{name}}",
+    "replyHint": "Svaret havner blant notatene i kapittelet, ikke i Meldinger.",
+    "reply": "Svar",
+    "missing": "Skriv et svar først.",
+    "sent": "Svaret er publisert blant notatene i kapittelet.",
+    "failed": "Kunne ikke publisere svaret. Prøv igjen."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Avgjørelse om en kommentar",
+      "story": "Avgjørelse om en fortelling",
+      "chapter": "Avgjørelse om et kapittel",
+      "forum_post": "Avgjørelse om et innlegg",
+      "forum_thread": "Avgjørelse om en tråd",
+      "message": "Avgjørelse om en melding",
+      "profile": "Avgjørelse om profilen",
+      "picture": "Avgjørelse om et bilde",
+      "other": "Avgjørelse om et innlegg",
+      "account": "Avgjørelse om kontoen"
+    },
+    "from": "Fra moderatorene · sendes alltid",
+    "on": "Gjelder",
+    "decision": "Avgjørelse",
+    "why": "Hvorfor",
+    "decidedBy": "Avgjort av",
+    "byPerson": "Et menneske på teamet, {{date}}",
+    "wrong": "Mener du at den er feil?",
+    "howToAsk": "Be om en ny vurdering innen 6 måneder. Da ser en annen moderator på saken.",
+    "ask": "Be om en ny vurdering",
+    "history": "Rapporter og avgjørelser",
+    "notFound": "Detaljene om denne avgjørelsen finner du under",
+    "loadFailed": "Avgjørelsen kunne ikke lastes inn her. Du finner den også under"
+  },
+  "newChat": {
+    "button": "Ny samtale",
+    "title": "Ny samtale",
+    "close": "Lukk",
+    "to": "Til",
+    "toHint": "Personer du følger som kan få meldinger. Skriv for å filtrere.",
+    "peopleFound": "Personer vi fant",
+    "nobodyFound": "Du følger ingen med det navnet.",
+    "pickSomeone": "Velg hvem meldingen er til.",
+    "writeSomething": "Skriv en melding først.",
+    "cancel": "Avbryt"
+  },
+  "settings": {
+    "title": "Innstillinger for innboksen",
+    "savedAtOnce": "Endringer lagres med en gang",
+    "back": "Tilbake til samtalen",
+    "messages": "Meldinger",
+    "emails": "E-poster",
+    "emailsTipLabel": "Om e-poster som alltid sendes",
+    "emailsTip": "Avgjørelser om innhold og e-poster om konto, sikkerhet og juridiske forhold sendes alltid. Ingen reklame på e-post til medlemmer under 18 år.",
+    "newMessages": "Nye meldinger",
+    "byEmail": "På e-post",
+    "off": "Av",
+    "emailFor": "E-post for {{label}}",
+    "everyOther": "Stilletid finner du i Innstillinger › Meldinger. Alle andre e-poster:",
+    "notificationsLink": "Innstillinger › Varsler",
+    "loadFailed": "Kunne ikke hente innstillingene. Prøv igjen.",
+    "saveFailed": "Kunne ikke lagre. Prøv igjen."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "eyebrow": "Aparência",
+  "heading": "Tema",
+  "intro": "A escolha acompanha você em todos os dispositivos.",
+  "themeLegend": "Tema",
+  "looks": {
+    "lilac": "Névoa lilás",
+    "sorbet": "Sorvete de pêssego",
+    "seaglass": "Vidro do mar",
+    "pistachio": "Pistache e manteiga",
+    "candy": "Algodão-doce",
+    "tmc": "Creme e cereja"
+  },
+  "modeLegend": "Modo",
+  "modes": {
+    "light": "Claro",
+    "night": "Noturno",
+    "device": "Igual ao dispositivo"
+  },
+  "lessMotionLabel": "Menos movimento",
+  "lessMotionHint": "Para as animações; as páginas mudam na hora.",
+  "lessMotionDeviceHint": "Este dispositivo já pede menos movimento, por isso fica ativado.",
+  "highContrastLabel": "Alto contraste",
+  "highContrastHint": "Páginas todas brancas (pretas à noite), com texto e bordas mais escuros. Botões e links mantêm o tema.",
+  "highContrastDeviceHint": "Este dispositivo já pede mais contraste, por isso fica ativado.",
+  "on": "Ativado",
+  "off": "Desativado",
+  "nightNote": "O modo noturno mantém a cor do tema sobre o preto.",
+  "saving": "Salvando…",
+  "saved": "Salvo em todos os dispositivos em que você entrar.",
+  "saveFailed": "Salvo só neste dispositivo. Tente mais tarde para salvar na conta."
+}

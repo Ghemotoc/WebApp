@@ -46,10 +46,11 @@ grant select on tag_ids to authenticated;
 -- S1-E18-04: it also opens only with help numbers where it is read and checked report texts.
 update public.languages set reader_countries = '{RO}', are_report_texts_checked = true where code = 'sv';
 
--- Swedish plays a language without names, so its real ones (S1-E18-05) go away for this test.
-update public.genres set names = names - 'sv';
-update public.moods set names = names - 'sv';
-delete from public.tag_names where language_code = 'sv';
+-- Swedish plays a language without names, and only English and Romanian have some, so the real names
+-- of the later languages (S1-E18-05 to S1-E18-12) go away for this test.
+update public.genres set names = names - array['sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt'];
+update public.moods set names = names - array['sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt'];
+delete from public.tag_names where language_code not in ('en', 'ro');
 
 /* ---------- Who may write names ---------- */
 

@@ -1,0 +1,51 @@
+{
+  "pageName": "Kontakt oss",
+  "titleLine1": "Skriv",
+  "titleLine2": "til oss.",
+  "lead": "Har du spørsmål om en konto eller om data? Et menneske leser hver melding og svarer på e-post.",
+  "notes": {
+    "reportTitle": "Vil du rapportere noe?",
+    "reportText": "Bruk Rapporter ved siden av det. Da går det rett til moderatorene.",
+    "timeTitle": "Innen en måned",
+    "timeText": "Som regel mye raskere."
+  },
+  "form": {
+    "heading": "Send en melding",
+    "topic": "Hva gjelder det?",
+    "topics": {
+      "question": "Et spørsmål",
+      "account": "Et problem med en konto",
+      "data_request": "Personopplysninger (se, rette, laste ned eller slette)",
+      "other": "Noe annet"
+    },
+    "message": "Melding",
+    "messageHint": "Høyst {{max}} tegn.",
+    "messageMissing": "Skriv meldingen først.",
+    "messageTooLong": "For lang. Hold den under 4 000 tegn.",
+    "email": "E-post",
+    "emailHint": "Svaret og et referansenummer sendes til denne adressen.",
+    "emailInvalid": "Sjekk e-postadressen.",
+    "signedInAs": "Svaret sendes til {{email}}. Brukernavn og bruker-ID følger med meldingen. Fødselsdato og alderskontroll gjør det aldri.",
+    "website": "La dette feltet stå tomt",
+    "send": "Send meldingen",
+    "sending": "Sender …"
+  },
+  "sent": {
+    "heading": "Meldingen er sendt",
+    "body": "En kvittering med referansen {{reference}} er på vei. Ta vare på den hvis du vil skrive mer om saken.",
+    "bodyWithoutReceipt": "Meldingen kom fram, men kvitteringen ble ikke sendt. Ta vare på referansen {{reference}} hvis du vil skrive mer om saken.",
+    "again": "Send en melding til"
+  },
+  "failures": {
+    "invalid": "Meldingen ble avvist. Se på feltene, og prøv igjen.",
+    "limited": "For mange meldinger på kort tid. Prøv igjen om en time, eller send en e-post til {{supportEmail}}.",
+    "unsent": "Kunne ikke sende. Prøv igjen om noen minutter, eller send en e-post til {{supportEmail}}.",
+    "unreachable": "Fikk ikke kontakt med serveren vår. Prøv igjen."
+  },
+  "otherWays": {
+    "heading": "Andre måter",
+    "report": "Rapporter noe, også uten konto",
+    "help": "Hjelp: svar på vanlige spørsmål",
+    "bug": "Rapporter en feil: fortell oss hva som ikke virker"
+  }
+}

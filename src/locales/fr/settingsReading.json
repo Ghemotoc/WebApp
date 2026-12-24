@@ -1,0 +1,44 @@
+{
+  "chapters": {
+    "heading": "L’aspect des chapitres",
+    "intro": "Les mêmes choix que sous Aa dans la page de lecture, synchronisés sur tous les appareils.",
+    "preview": "Aperçu",
+    "previewText": "Chaque jeudi, 14 adolescents prennent l’ascenseur et descendent à 200 mètres sous terre pour répéter dans une ancienne mine de sel. Le chef de chœur les compte pendant la descente."
+  },
+  "layout": {
+    "heading": "Disposition de la page de lecture",
+    "sidePanel": "Panneau latéral à l’ouverture d’un chapitre",
+    "shown": "Affiché",
+    "hidden": "Masqué",
+    "hint": "Masqué, il laisse toute la largeur au chapitre. La page de lecture retient le dernier choix."
+  },
+  "days": {
+    "heading": "Jours de lecture",
+    "intro": "Personne d’autre ne le voit. Les minutes de chaque jour sont gardées deux semaines. Le graphique est dans la Bibliothèque.",
+    "targetHint": "De 1 à 600, ou vide pour aucun objectif.",
+    "remindHint": "Une notification ce jour-là à l’heure choisie, jamais au sujet d’un jour manqué. Pas entre 22 h 00 et 7 h 00, les heures calmes des moins de 18 ans."
+  },
+  "writing": {
+    "heading": "Jours d’écriture",
+    "intro": "Personne d’autre ne le voit. Un jour compte quand de nouveaux mots sont enregistrés. L’accueil et le Coin écriture montrent la semaine.",
+    "target": "Jours d’écriture par semaine",
+    "noTarget": "Aucun objectif",
+    "daysOption_one": "{{count}} jour",
+    "daysOption_few": "{{count}} jours",
+    "daysOption_many": "{{count}} de jours",
+    "daysOption_other": "{{count}} jours",
+    "goal": "Objectif du mois d’écriture",
+    "goalOption": "{{words}} mots",
+    "streak": "Compter les jours d’affilée",
+    "streakHint": "Deux jours de repos par semaine. Une semaine manquée arrête la série, mais la dernière série reste affichée.",
+    "noStreakUnder18": "Avant 18 ans : seulement les jours et l’objectif, pas de série.",
+    "saved": "C’est enregistré.",
+    "saveFailed": "Ce changement n’a pas été enregistré. Réessaie.",
+    "loadFailed": "Impossible de charger les jours d’écriture. Réessaie."
+  },
+  "offline": {
+    "heading": "Lecture hors ligne",
+    "label": "Arrive avec les applis",
+    "body": "Les téléchargements, le stockage et l’option Wi-Fi uniquement arriveront ici avec les applis pour ordinateur et téléphone."
+  }
+}

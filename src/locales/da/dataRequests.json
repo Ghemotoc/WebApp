@@ -1,0 +1,79 @@
+{
+  "mine": {
+    "heading": "Anmodninger om data",
+    "intro": "Anmodninger om at se, flytte, rette eller slette data, og hvornår vi svarer.",
+    "loadFailed": "Kunne ikke hente anmodningerne om data. Prøv igen senere.",
+    "title": "{{reference}}: {{type}}",
+    "received": "Modtaget {{date}}",
+    "deadline": "Vi svarer senest {{date}}",
+    "extended": "Vi har brug for mere tid: {{reason}}",
+    "answered": "Besvaret",
+    "types": {
+      "copy": "en kopi af dataene",
+      "move": "flytning af dataene",
+      "correct": "rettelse af dataene",
+      "delete": "sletning af dataene",
+      "other": "noget andet om dataene"
+    },
+    "channels": {
+      "in_app": "i appen",
+      "email": "på e-mail",
+      "post": "med posten"
+    },
+    "question": "Anmodningen kom til os {{channel}}, ikke inde fra din konto. Var det dig?",
+    "yes": "Ja, det var mig",
+    "no": "Nej, det var ikke mig",
+    "yesLabel": "Ja, anmodning {{reference}} var fra mig",
+    "noLabel": "Nej, anmodning {{reference}} var ikke fra mig",
+    "confirmed": "Du har bekræftet, at det var dig.",
+    "denied": "Du har svaret, at det ikke var dig. Vi gør ikke det, den beder om, og vi undersøger sagen.",
+    "answerFailed": "Kunne ikke gemme svaret. Prøv igen.",
+    "notWaiting": "Venter ikke længere på svar her.",
+    "copyReady": "Kopien er klar. Download den senest {{date}}. Derefter bliver den slettet.",
+    "download": "Download",
+    "downloadLabel": "Download {{name}}",
+    "fileLine": "{{name}}, {{size}}"
+  },
+  "parent": {
+    "band": {
+      "title1": "Var det jer,",
+      "title2": "der spurgte?",
+      "lead": "Før {{productName}} udleverer eller ændrer et ungt medlems data, svarer en forælder eller værge én gang.",
+      "checkLead": "Nogen har bedt om {{what}} for kontoen @{{handle}}. Ét svar fortæller {{productName}}, om vi skal gå videre."
+    },
+    "documentTitle": "Anmodning om dit barns data",
+    "loading": "Henter …",
+    "loadFailed": "Kunne ikke hente siden. Prøv igen.",
+    "goneHeading": "Linket virker ikke længere",
+    "goneBody": "En nyere e-mail kan have erstattet det, eller anmodningen er lukket. Har du brug for hjælp? Kontakt os.",
+    "checkHeading": "Har du bedt om data fra @{{handle}}?",
+    "checkIntro": "Den {{date}} modtog vi anmodning {{reference}} om {{what}} for kontoen @{{handle}}. Du har givet samtykke til kontoen som forælder eller værge, så vi spørger dig, før vi gør noget.",
+    "what": {
+      "copy": "en kopi af dataene",
+      "move": "en kopi af dataene for at flytte dem til et andet sted",
+      "correct": "en rettelse af dataene",
+      "delete": "sletning af dataene",
+      "other": "noget om dataene"
+    },
+    "yes": "Ja, vi har bedt om det",
+    "no": "Nej, ingen i familien har bedt om det",
+    "answerFailed": "Svaret blev ikke gemt. Prøv igen.",
+    "confirmedHeading": "Tak",
+    "confirmedBody": "Du har bekræftet anmodning {{reference}}. Vi skriver til den samme e-mailadresse, når den er klaret, og aldrig til en anden.",
+    "deniedHeading": "Tak, fordi du siger det",
+    "deniedBody": "Du har svaret, at ingen i familien har sendt anmodning {{reference}}, så vi sender ingenting. Tror du, at nogen er ude efter dit barns data? Kontakt os.",
+    "copyHeading": "Kopien af data fra @{{handle}}",
+    "copyIntro": "Dette er kopien til anmodning {{reference}}: alt, hvad @{{handle}} har lagt ind her, som en maskinlæsbar fil (data.json), hver fortælling som Word-fil og PDF og biblioteket som regneark.",
+    "copyOnce": "Linket virker én gang: Når du har trykket på Åbn filerne, har du en time til at downloade. Brug en enhed, du stoler på.",
+    "openButton": "Åbn filerne",
+    "openFailed": "Filerne kunne ikke åbnes. Prøv igen.",
+    "openUntil": "Du kan downloade filerne indtil {{time}}.",
+    "fileLine": "{{name}}, {{size}}",
+    "download": "Download",
+    "downloadLabel": "Download {{name}}",
+    "used": "Linket er allerede brugt. Har du stadig brug for filerne? Kontakt os for at få et nyt link.",
+    "expired": "Filerne er væk. De ligger der i syv dage. Har du stadig brug for dem? Kontakt os.",
+    "questions": "Spørgsmål?",
+    "contactUs": "Kontakt os"
+  }
+}

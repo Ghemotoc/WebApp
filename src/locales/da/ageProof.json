@@ -1,0 +1,135 @@
+{
+  "notes": {
+    "readTitle": "Bliv ved med at læse",
+    "readText": "Du kan først publicere, når kontrollen er klaret.",
+    "personTitle": "Et menneske afgør det",
+    "personText": "Vi sletter filen, når afgørelsen er truffet."
+  },
+  "needed": {
+    "heading": "Alderen er ikke bekræftet",
+    "result": "Ansigtet og fødselsdatoen passer ikke sammen. Didit har slettet billedet.",
+    "nextTitle": "Næste trin: ét dokument",
+    "nextText": "Et menneske kontrollerer det, som regel inden for 2 arbejdsdage.",
+    "send": "Send bevis",
+    "readOnly": "Du kan kun læse indtil da. At et dokument ikke bliver godkendt, er ikke nok til, at kontoen lukkes.",
+    "readOnlySend": "Du kan kun læse indtil da. Send det inden for 14 dage, ellers sletter vi kontoen.",
+    "readOnlyUntil": "Du kan kun læse indtil da.",
+    "refusedTitle": "Ikke bekræftet",
+    "sendAnother": "Send et andet dokument",
+    "staysOpen": "Kontoen er som før indtil da."
+  },
+  "page": {
+    "documentTitle": "Send aldersbevis",
+    "title1": "Vis",
+    "title2": "fødselsdatoen.",
+    "lead": "Et menneske kontrollerer ét dokument. Så sletter vi det.",
+    "guardianTitle1": "Spørg en forælder",
+    "guardianTitle2": "eller værge.",
+    "guardianLead": "De sender deres legitimation og fødselsattesten. Begge dele bliver slettet efter kontrollen.",
+    "heading": "Send aldersbevis",
+    "intro": "Ét foto eller én scanning, der viser fødselsdatoen.",
+    "notNeeded": "Du behøver ikke at sende aldersbevis nu.",
+    "backToCheck": "Alderskontrol",
+    "loadFailed": "Siden kunne ikke hentes. Prøv igen om lidt."
+  },
+  "whose": {
+    "legend": "Hvis legitimation er det?",
+    "own": "Din egen",
+    "ownLine": "Pas, id-kort, kørekort, fødselsattest eller skolekort.",
+    "guardian": "En forælders eller værges",
+    "guardianLine": "De sender deres legitimation og fødselsattesten."
+  },
+  "kinds": {
+    "label": "Dokument",
+    "passport": "Pas",
+    "id_card": "Id-kort",
+    "driving_licence": "Kørekort",
+    "birth_certificate": "Fødselsattest",
+    "school_card": "Skolekort med fødselsdato"
+  },
+  "file": {
+    "label": "Filen",
+    "hint": "JPG, PNG eller PDF, højst 10 MB",
+    "whole": "Vis hele dokumentet, uden at noget er dækket til.",
+    "wholeBoth": "Vis begge dokumenter i deres helhed, uden at noget er dækket til.",
+    "deleted": "Slettes efter kontrollen",
+    "deletedTip": "Bruges kun til denne kontrol (GDPR) og slettes, når afgørelsen er truffet, inden for 30 dage. Kun resultatet, datoen og metoden bliver gemt.",
+    "deletedTipButton": "Det sker der med filen"
+  },
+  "own": {
+    "send": "Send bevis",
+    "sending": "Sender …"
+  },
+  "failures": {
+    "wrong_type": "Vælg en JPG-, PNG- eller PDF-fil.",
+    "too_big": "Filen er større end 10 MB.",
+    "no_file": "Vælg en fil.",
+    "unknown_kind": "Vælg, hvilken slags dokument det er.",
+    "not_available": "Du behøver ikke at sende aldersbevis nu.",
+    "unavailable": "Ikke sendt. Prøv igen om lidt."
+  },
+  "guardianLink": {
+    "intro": "Vi sender dem et privat link på e-mail. De behøver ingen konto.",
+    "emailLabel": "Forælderens eller værgens e-mail",
+    "languageLegend": "E-mailens sprog",
+    "send": "Send link",
+    "sending": "Sender …",
+    "sentTitle": "Sendt til {{email}}",
+    "sentText": "Linket virker i 14 dage.",
+    "sendAgain": "Send igen",
+    "changeEmail": "Ret e-mailen",
+    "declined": "{{email}} har valgt »Det gælder ikke mig«. Send linket til en anden, eller send et dokument.",
+    "failures": {
+      "signed_out": "Log ind igen, og send derefter linket.",
+      "invalid": "Tjek e-mailadressen.",
+      "own_email": "Det er denne kontos e-mail. Brug forælderens eller værgens.",
+      "not_available": "Du behøver ikke at sende aldersbevis nu.",
+      "too_soon": "Vent et minut, før du sender igen.",
+      "unavailable": "Ikke sendt. Prøv igen om lidt."
+    }
+  },
+  "sent": {
+    "documentTitle": "Beviset er modtaget",
+    "title1": "Mange",
+    "title2": "tak.",
+    "lead": "Læs videre, mens vi kontrollerer det.",
+    "heading": "Sendt",
+    "receivedTitle": "Beviset er modtaget",
+    "receivedText": "Kontrolleres inden for cirka 2 arbejdsdage. Svaret kommer i indbakken og på e-mail.",
+    "fileTitle": "Filen",
+    "fileText": "Kun teamet ser den. Den bliver slettet efter kontrollen, senest {{date}}.",
+    "keepReading": "Bliv ved med at læse",
+    "sendAnother": "Send et andet dokument"
+  },
+  "guardian": {
+    "documentTitle": "Aldersbevis",
+    "title1": "En hurtig",
+    "title2": "kontrol.",
+    "lead": "{{name}} har brug for hjælp til en alderskontrol på {{productName}}, et websted, hvor man læser og skriver fortællinger.",
+    "whyTitle": "Derfor får du denne e-mail",
+    "whyText": "{{name}} har ingen legitimation, så en forælder eller værge hjælper.",
+    "deletedTitle": "Slettes bagefter",
+    "deletedText": "Vi sletter begge filer efter kontrollen, inden for 30 dage.",
+    "heading": "Aldersbevis for {{name}}",
+    "intro": "Send to filer. Et menneske kontrollerer dem.",
+    "idLabel": "Forælderens eller værgens legitimation",
+    "certificateLabel": "Fødselsattest for {{name}}",
+    "tick": "Jeg er forælder til eller værge for {{name}}.",
+    "tickNeeded": "Sæt kryds her for at sende.",
+    "send": "Send",
+    "sending": "Sender …",
+    "notForMe": "Det gælder ikke mig",
+    "doneHeading": "Sendt",
+    "doneText": "En person i teamet kontrollerer begge filer, som regel inden for 2 arbejdsdage. {{name}} får svar i indbakken og på e-mail.",
+    "declinedHeading": "Tak",
+    "declinedText": "Linket virker ikke længere. Teamet har fået besked.",
+    "usedHeading": "Allerede sendt",
+    "usedText": "Filerne er modtaget. En person i teamet er ved at kontrollere dem.",
+    "expiredHeading": "Linket er udløbet",
+    "expiredText": "Det gjaldt i 14 dage. {{name}} kan sende et nyt.",
+    "goneHeading": "Linket virker ikke",
+    "goneText": "Det er erstattet af et andet, eller kontoen er væk.",
+    "loadFailed": "Siden kunne ikke hentes. Prøv igen om lidt.",
+    "noToken": "Åbn hele linket fra e-mailen."
+  }
+}

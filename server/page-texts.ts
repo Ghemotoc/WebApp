@@ -32,6 +32,62 @@ import { storyPage as swedishStoryPage } from '../src/locales/sv/reading.json';
 import swedishSearchPages from '../src/locales/sv/searchPages.json';
 import swedishSeo from '../src/locales/sv/seo.json';
 import { categories as swedishCategories } from '../src/locales/sv/writing.json';
+import { website as norwegianWebsite } from '../src/locales/nb/common.json';
+import norwegianContact from '../src/locales/nb/contact.json';
+import norwegianDiscovery from '../src/locales/nb/discovery.json';
+import norwegianForums from '../src/locales/nb/forums.json';
+import { storyPage as norwegianStoryPage } from '../src/locales/nb/reading.json';
+import norwegianSearchPages from '../src/locales/nb/searchPages.json';
+import norwegianSeo from '../src/locales/nb/seo.json';
+import { categories as norwegianCategories } from '../src/locales/nb/writing.json';
+import { website as danishWebsite } from '../src/locales/da/common.json';
+import danishContact from '../src/locales/da/contact.json';
+import danishDiscovery from '../src/locales/da/discovery.json';
+import danishForums from '../src/locales/da/forums.json';
+import { storyPage as danishStoryPage } from '../src/locales/da/reading.json';
+import danishSearchPages from '../src/locales/da/searchPages.json';
+import danishSeo from '../src/locales/da/seo.json';
+import { categories as danishCategories } from '../src/locales/da/writing.json';
+import { website as germanWebsite } from '../src/locales/de/common.json';
+import germanContact from '../src/locales/de/contact.json';
+import germanDiscovery from '../src/locales/de/discovery.json';
+import germanForums from '../src/locales/de/forums.json';
+import { storyPage as germanStoryPage } from '../src/locales/de/reading.json';
+import germanSearchPages from '../src/locales/de/searchPages.json';
+import germanSeo from '../src/locales/de/seo.json';
+import { categories as germanCategories } from '../src/locales/de/writing.json';
+import { website as frenchWebsite } from '../src/locales/fr/common.json';
+import frenchContact from '../src/locales/fr/contact.json';
+import frenchDiscovery from '../src/locales/fr/discovery.json';
+import frenchForums from '../src/locales/fr/forums.json';
+import { storyPage as frenchStoryPage } from '../src/locales/fr/reading.json';
+import frenchSearchPages from '../src/locales/fr/searchPages.json';
+import frenchSeo from '../src/locales/fr/seo.json';
+import { categories as frenchCategories } from '../src/locales/fr/writing.json';
+import { website as spanishWebsite } from '../src/locales/es/common.json';
+import spanishContact from '../src/locales/es/contact.json';
+import spanishDiscovery from '../src/locales/es/discovery.json';
+import spanishForums from '../src/locales/es/forums.json';
+import { storyPage as spanishStoryPage } from '../src/locales/es/reading.json';
+import spanishSearchPages from '../src/locales/es/searchPages.json';
+import spanishSeo from '../src/locales/es/seo.json';
+import { categories as spanishCategories } from '../src/locales/es/writing.json';
+import { website as italianWebsite } from '../src/locales/it/common.json';
+import italianContact from '../src/locales/it/contact.json';
+import italianDiscovery from '../src/locales/it/discovery.json';
+import italianForums from '../src/locales/it/forums.json';
+import { storyPage as italianStoryPage } from '../src/locales/it/reading.json';
+import italianSearchPages from '../src/locales/it/searchPages.json';
+import italianSeo from '../src/locales/it/seo.json';
+import { categories as italianCategories } from '../src/locales/it/writing.json';
+import { website as portugueseWebsite } from '../src/locales/pt/common.json';
+import portugueseContact from '../src/locales/pt/contact.json';
+import portugueseDiscovery from '../src/locales/pt/discovery.json';
+import portugueseForums from '../src/locales/pt/forums.json';
+import { storyPage as portugueseStoryPage } from '../src/locales/pt/reading.json';
+import portugueseSearchPages from '../src/locales/pt/searchPages.json';
+import portugueseSeo from '../src/locales/pt/seo.json';
+import { categories as portugueseCategories } from '../src/locales/pt/writing.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -74,6 +130,83 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     common: { website: swedishWebsite },
     reading: { storyPage: swedishStoryPage },
     writing: { categories: swedishCategories },
+  },
+  // Norwegian (S1-E18-06).
+  nb: {
+    discovery: norwegianDiscovery,
+    forums: norwegianForums,
+    contact: norwegianContact,
+    searchPages: norwegianSearchPages,
+    seo: norwegianSeo,
+    common: { website: norwegianWebsite },
+    reading: { storyPage: norwegianStoryPage },
+    writing: { categories: norwegianCategories },
+  },
+  // Danish (S1-E18-07).
+  da: {
+    discovery: danishDiscovery,
+    forums: danishForums,
+    contact: danishContact,
+    searchPages: danishSearchPages,
+    seo: danishSeo,
+    common: { website: danishWebsite },
+    reading: { storyPage: danishStoryPage },
+    writing: { categories: danishCategories },
+  },
+  // German (S1-E18-08).
+  de: {
+    discovery: germanDiscovery,
+    forums: germanForums,
+    contact: germanContact,
+    searchPages: germanSearchPages,
+    seo: germanSeo,
+    common: { website: germanWebsite },
+    reading: { storyPage: germanStoryPage },
+    writing: { categories: germanCategories },
+  },
+  // French (S1-E18-09).
+  fr: {
+    discovery: frenchDiscovery,
+    forums: frenchForums,
+    contact: frenchContact,
+    searchPages: frenchSearchPages,
+    seo: frenchSeo,
+    common: { website: frenchWebsite },
+    reading: { storyPage: frenchStoryPage },
+    writing: { categories: frenchCategories },
+  },
+  // Spanish (S1-E18-10).
+  es: {
+    discovery: spanishDiscovery,
+    forums: spanishForums,
+    contact: spanishContact,
+    searchPages: spanishSearchPages,
+    seo: spanishSeo,
+    common: { website: spanishWebsite },
+    reading: { storyPage: spanishStoryPage },
+    writing: { categories: spanishCategories },
+  },
+  // Italian (S1-E18-11).
+  it: {
+    discovery: italianDiscovery,
+    forums: italianForums,
+    contact: italianContact,
+    searchPages: italianSearchPages,
+    seo: italianSeo,
+    common: { website: italianWebsite },
+    reading: { storyPage: italianStoryPage },
+    writing: { categories: italianCategories },
+  },
+  // Portuguese (S1-E18-12).
+  pt: {
+    discovery: portugueseDiscovery,
+    forums: portugueseForums,
+    contact: portugueseContact,
+    searchPages: portugueseSearchPages,
+    seo: portugueseSeo,
+    common: { website: portugueseWebsite },
+    reading: { storyPage: portugueseStoryPage },
+    writing: { categories: portugueseCategories },
   },
 };
 

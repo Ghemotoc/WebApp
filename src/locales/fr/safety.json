@@ -1,0 +1,36 @@
+{
+  "block": {
+    "heading": "Quelqu’un est en danger en ce moment ?",
+    "intro": "Appelle d’abord ces numéros. Nous lisons les signalements, mais nous ne pouvons pas aider en cas d’urgence.",
+    "forCountry": "Contacts pour ce pays : {{country}}. Ils viennent de sources officielles.",
+    "loading": "Recherche des contacts pour ce pays…",
+    "fallbackCall": "Appelle le numéro d’urgence local.",
+    "fallbackNoRow": "Nous n’avons pas encore de contacts vérifiés pour ce pays. Choisis un autre pays ci-dessous ou consulte les répertoires internationaux.",
+    "fallbackUnknown": "Impossible de reconnaître le pays. Choisis-le ci-dessous.",
+    "international": "Répertoires internationaux, vérifiés le {{date}} :",
+    "notYourCountry": "Ce n’est pas le bon pays ?",
+    "chooseCountry": "Choisir un pays",
+    "call": "Appeler {{label}} au {{number}}",
+    "officialSite": "Site officiel : {{label}} (s’ouvre dans un nouvel onglet)"
+  },
+  "kinds": {
+    "emergency": "Urgences",
+    "child_helpline": "Ligne d’aide aux enfants",
+    "csam_hotline": "Signaler des contenus d’abus sexuels sur mineurs",
+    "crisis_youth": "Ligne d’écoute pour les jeunes en crise",
+    "police_online_child": "Police",
+    "regulator": "Autorité de régulation"
+  },
+  "rulesWalkthrough": {
+    "intro": "Quatre règles courtes avant un premier commentaire ou message. Le texte déjà écrit reste dans le champ.",
+    "progress": "{{current}} sur {{total}}",
+    "back": "Retour",
+    "next": "Suivant",
+    "skip": "Passer les règles",
+    "done": "Terminé",
+    "guidelines": "Règles de la communauté (s’ouvrent dans un nouvel onglet)"
+  },
+  "notes": {
+    "line": "{{kind}}, {{country}}"
+  }
+}

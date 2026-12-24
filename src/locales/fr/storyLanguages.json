@@ -1,0 +1,137 @@
+{
+  "breadcrumb": {
+    "languages": "Langues"
+  },
+  "page": {
+    "documentTitle": "{{story}} · Langues",
+    "heading": "Langues",
+    "intro": "L’original et toutes les traductions de cette histoire.",
+    "signedOut": "Connecte-toi pour gérer les langues d’une histoire.",
+    "notFound": "Ce compte n’a pas cette histoire.",
+    "loadFailed": "Impossible de charger les langues. Réessaie."
+  },
+  "table": {
+    "caption": "Langues de cette histoire",
+    "language": "Langue",
+    "title": "Titre",
+    "chapters": "Chapitres",
+    "status": "État",
+    "actions": "Actions",
+    "original": "Original",
+    "chaptersOf": "{{count}} sur {{total}}",
+    "published": "Publiée",
+    "draft": "Brouillon",
+    "open": "Ouvrir",
+    "openLabel": "Ouvrir les chapitres de {{title}}",
+    "translate": "Traduire",
+    "translateLabel": "Traduire en {{language}}",
+    "translateOnBiggerScreen": "Traduire sur une tablette ou un ordinateur"
+  },
+  "add": {
+    "heading": "Ajouter une langue",
+    "language": "Langue",
+    "chooseLanguage": "Choisir une langue",
+    "title": "Titre dans cette langue",
+    "blurb": "Résumé dans cette langue",
+    "note": "Tu traduis sans aide, avec l’original à côté. Les chapitres apparaissent quand tu les publies. En attendant, le public voit un lien vers l’original.",
+    "cancel": "Annuler",
+    "submit": "Ajouter la langue",
+    "adding": "Ajout…",
+    "problems": {
+      "languageMissing": "Choisis une langue.",
+      "titleMissing": "Ajoute un titre dans cette langue.",
+      "languageTaken": "Cette histoire a déjà cette langue.",
+      "tooMany": "Une histoire peut avoir {{max}} langues au plus.",
+      "notActive": "Ce compte ne peut pas encore publier.",
+      "failed": "La langue n’a pas été ajoutée. Réessaie."
+    }
+  },
+  "side": {
+    "heading": "Une histoire, plusieurs langues",
+    "body": "Chaque langue est une édition de la même histoire : les J’aime et les lectures s’additionnent, et on peut changer de langue à chaque chapitre. Le choix s’affiche dès qu’il y a deux langues."
+  },
+  "chapters": {
+    "documentTitle": "Traduire · {{story}}",
+    "eyebrow": "Traduction · {{language}}",
+    "intro": "Traduis un chapitre à la fois, à côté de l’original. Publie-le dès que l’original est paru.",
+    "listHeading": "Chapitres",
+    "chapterNumber": "Chapitre {{number}}",
+    "untitled": "Chapitre sans titre",
+    "empty": "L’original n’a pas encore de chapitres.",
+    "originalNotPublished": "Original non publié",
+    "status": {
+      "notStarted": "Pas commencé",
+      "draft": "Brouillon",
+      "scheduled": "Programmé",
+      "published": "Publié"
+    },
+    "start": "Traduire",
+    "startLabel": "Traduire le chapitre {{number}}",
+    "continue": "Continuer",
+    "continueLabel": "Continuer le chapitre {{number}}",
+    "startFailed": "Impossible de commencer la traduction. Réessaie.",
+    "notAnEdition": "C’est l’original. Choisis une langue de traduction.",
+    "backToLanguages": "Langues",
+    "seePage": "Voir la page de l’histoire"
+  },
+  "details": {
+    "heading": "Titre et description",
+    "title": "Titre en {{language}}",
+    "blurb": "Description en {{language}}",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "C’est enregistré.",
+    "titleMissing": "Ajoute un titre.",
+    "failed": "Ce n’est pas enregistré. Réessaie."
+  },
+  "remove": {
+    "heading": "Retirer cette langue",
+    "body": "Supprime l’édition en {{language}} et ses chapitres. L’original et les autres langues restent.",
+    "button": "Retirer : {{language}}",
+    "confirm": "Retirer cette langue ({{language}}) ? Tu peux la récupérer pendant 30 jours dans Supprimés récemment, sur la page Écrire.",
+    "yes": "Oui, retirer",
+    "no": "La garder",
+    "failed": "La langue n’a pas été retirée. Réessaie."
+  },
+  "editor": {
+    "documentTitle": "Traduire le chapitre {{number}} · {{story}}",
+    "place": "Chapitre {{number}} · {{title}}",
+    "saveDraft": "Enregistrer le brouillon",
+    "publish": "Publier en {{language}}",
+    "publishChanges": "Publier les modifications",
+    "working": "En cours…",
+    "progress": "{{count}} mots sur {{total}} pour l’instant",
+    "chapterTitle": "Titre du chapitre en {{language}}",
+    "translateParagraph": "Traduire le paragraphe {{number}}",
+    "tip": "Traduis avec tes propres mots, pas paragraphe par paragraphe. Le public voit l’original jusqu’à la publication.",
+    "fullEditor": "Ouvrir dans l’éditeur complet",
+    "fullEditorHint": "Pour les intertitres, les images, les notes de bas de page et le reste de la mise en forme.",
+    "noParagraphs": "Le chapitre original n’a pas encore de texte.",
+    "unsaved": "Modifications non enregistrées",
+    "notFound": "Ce compte n’a pas ce chapitre traduit.",
+    "loadFailed": "Impossible de charger le chapitre. Réessaie.",
+    "outcomes": {
+      "saved": "Le brouillon est enregistré.",
+      "published": "C’est publié en {{language}}.",
+      "conflict": "Le texte a été enregistré ailleurs depuis que tu l’as ouvert. Recharge la page pour avoir la dernière version.",
+      "originalNotPublished": "Publie d’abord le chapitre original. La traduction est enregistrée comme brouillon.",
+      "empty": "Traduis au moins un paragraphe pour publier.",
+      "notActive": "Ce compte ne peut pas encore publier.",
+      "adultNeeds18": "La classification Adultes est réservée aux auteurs de 18 ans et plus. Pour publier, change ce qui la rend nécessaire, puis baisse la classification.",
+      "tooLong": "C’est trop long pour être enregistré.",
+      "failed": "Ce n’est pas enregistré. Réessaie."
+    },
+    "originalHead": "Original",
+    "translationHead": "Traduction",
+    "wordCount_one": "{{count}} mot",
+    "wordCount_few": "{{count}} mots",
+    "wordCount_many": "{{count}} de mots",
+    "wordCount_other": "{{count}} mots",
+    "scrollTogether": "Faire défiler les deux côtés ensemble",
+    "phone": {
+      "heading": "Traduis sur un écran plus grand",
+      "line": "Pour traduire, il faut une tablette ou un ordinateur, afin que l’original tienne à côté. Le brouillon du chapitre {{number}} en {{language}} est enregistré.",
+      "back": "Retour aux langues"
+    }
+  }
+}

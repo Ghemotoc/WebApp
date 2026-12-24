@@ -1,0 +1,92 @@
+{
+  "wayLegend": "¿Cómo vas a mostrar que das clase?",
+  "ways": {
+    "school_email": {
+      "title": "Confirmar un correo de la escuela",
+      "text": "Lo más rápido. Abre el enlace que llega al correo de la escuela."
+    },
+    "proof": {
+      "title": "Subir una prueba de que das clase",
+      "text": "Una carta de la escuela o la credencial del personal. La revisamos en unos dos días laborables."
+    }
+  },
+  "email": {
+    "label": "Correo electrónico de la escuela",
+    "placeholder": "nombre@tuescuela.edu",
+    "hint": "El correo que te dio la escuela, por ejemplo uno que termina en .edu. Gmail y otros correos personales no valen.",
+    "send": "Enviar el enlace",
+    "sending": "Enviando…",
+    "status": {
+      "not_email": "Todavía no es una dirección de correo.",
+      "personal": "Es una dirección personal. Usa la de la escuela o sube una prueba.",
+      "school": "Parece el correo de una escuela.",
+      "other": "Comprobaremos que es de una escuela."
+    }
+  },
+  "proof": {
+    "label": "Prueba de que das clase",
+    "hint": "Carta de la escuela o foto de la credencial del personal. JPG, PNG o PDF, hasta 10 MB.",
+    "whatTitle": "Qué hacemos con ella",
+    "whatText": "Solo la usamos para comprobar que das clase y después la eliminamos.",
+    "untilThen": "Mientras tanto la cuenta funciona con normalidad y el distintivo se muestra como",
+    "send": "Enviar la prueba",
+    "sending": "Enviando…"
+  },
+  "pending": "Distintivo Docente · pendiente",
+  "linkSent": "Enlace enviado a {{email}}. Ábrelo en cualquier dispositivo. ¿No llegó? Revisa el correo no deseado.",
+  "proofSent": "Recibida. La revisamos en unos dos días laborables y enviamos una notificación. La cuenta funciona con normalidad.",
+  "failures": {
+    "signed_out": "Vuelve a iniciar sesión e inténtalo otra vez.",
+    "invalid": "Todavía no es una dirección de correo.",
+    "personal_address": "Es una dirección personal. Usa la de la escuela o sube una prueba.",
+    "not_available": "Ahora mismo no se puede pedir el distintivo Docente.",
+    "too_soon": "Espera un minuto antes de enviar otro enlace.",
+    "unavailable": "No se envió. Inténtalo de nuevo en unos minutos.",
+    "wrong_type": "Elige un archivo JPG, PNG o PDF.",
+    "too_big": "Supera los 10 MB. Elige un archivo más pequeño.",
+    "no_file": "Primero elige un archivo."
+  },
+  "settings": {
+    "heading": "Distintivo Docente",
+    "intro": "Abre espacios de clase privados para estudiantes. El perfil muestra “Docente”.",
+    "have": "Tienes el distintivo Docente desde el {{date}}.",
+    "waitingForStaff": "Lo estamos comprobando. Te avisaremos.",
+    "linkWaiting": "Abre antes del final del {{date}} el enlace enviado a la dirección de {{domain}}.",
+    "rejected": "La última solicitud no se aprobó. El equipo dijo: “{{reason}}”",
+    "tryAgain": "Inténtalo de nuevo con otro correo de la escuela u otra prueba.",
+    "removed": "Se quitó el distintivo Docente. Puedes volver a pedirlo cuando quieras."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Distintivo",
+      "title2": "Docente.",
+      "lead": "Espacios de clase privados, sin anuncios y visibles solo para la clase."
+    },
+    "documentTitle": "Dirección de la escuela · {{productName}}",
+    "approved": "Se ve en el perfil. Ya puedes abrir espacios de clase.",
+    "waiting_for_staff": "Una persona del equipo comprueba que el correo es de una escuela. La respuesta llega en las notificaciones.",
+    "expired": "Pide uno nuevo en Configuración.",
+    "gone": "Ya se usó o se envió uno más reciente.",
+    "failed": "Inténtalo de nuevo en unos minutos.",
+    "goToSettings": "Ir a Configuración",
+    "headings": {
+      "checking": "Comprobando el enlace",
+      "approved": "Ya tienes el distintivo Docente",
+      "waiting_for_staff": "Dirección de la escuela confirmada",
+      "expired": "Este enlace caducó",
+      "gone": "Este enlace ya no funciona",
+      "failed": "No se pudo comprobar el enlace"
+    },
+    "nextHeading": "Qué pasa después",
+    "steps": {
+      "confirmedTitle": "Dirección de la escuela confirmada",
+      "confirmedNote": "Hecho",
+      "checkTitle": "Una persona del equipo la comprueba",
+      "checkNote": "Siguiente",
+      "badgeTitle": "El distintivo Docente aparece en el perfil",
+      "badgeNote": "Después se pueden abrir espacios de clase"
+    },
+    "goToSpaces": "Ir a Espacios"
+  },
+  "teacher": "Docente"
+}

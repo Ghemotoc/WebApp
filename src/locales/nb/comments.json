@@ -1,0 +1,147 @@
+{
+  "section": {
+    "eyebrow": "Kommentarer",
+    "heading_one": "{{count}} kommentar til kapittelet",
+    "heading_few": "{{count}} kommentarer til kapittelet",
+    "heading_other": "{{count}} kommentarer til kapittelet",
+    "newestFirst": "Nyeste først",
+    "oldestFirst": "Eldste først",
+    "order": "Rekkefølgen på kommentarene",
+    "empty": "Ingen kommentarer ennå. Bli den første som sier hva du syntes.",
+    "off": "Kommentarer er slått av for denne fortellingen.",
+    "followersOnly": "Bare skribentens følgere kan kommentere.",
+    "paused": "Nye kommentarer er satt på pause til {{when}}.",
+    "resumeNow": "Åpne igjen nå",
+    "resumeFailed": "Kunne ikke åpne for kommentarer igjen. Prøv igjen.",
+    "resumeNotActive": "Denne kontoen kan ikke endre fortellinger akkurat nå.",
+    "showMore": "Vis flere kommentarer",
+    "loadFailed": "Kunne ikke hente kommentarene. Prøv igjen.",
+    "logIn": "Logg inn for å kommentere"
+  },
+  "composer": {
+    "label": "Skriv en kommentar",
+    "replyLabel": "Svar til {{name}}",
+    "placeholder": "Hva gjorde dette kapittelet med deg?",
+    "spoiler": "Skjul som spoiler",
+    "counter": "{{count}} / {{limit}}",
+    "counterLabel": "{{count}} av {{limit}} tegn",
+    "post": "Publiser kommentaren",
+    "postReply": "Publiser svaret",
+    "postNote": "Publiser notatet",
+    "cancel": "Avbryt",
+    "kind": "Vær vennlig. Et menneske leser hver rapport.",
+    "posted": "Kommentaren er publisert.",
+    "paragraphLabel": "Skriv et notat · opptil {{limit}} tegn",
+    "missing": "Skriv en kommentar først."
+  },
+  "failures": {
+    "read_only": "Denne kontoen kan ikke kommentere ennå.",
+    "too_many_one": "Du har nådd grensen for kommentarer. Vent {{count}} minutt.",
+    "too_many_few": "Du har nådd grensen for kommentarer. Vent {{count}} minutter.",
+    "too_many_other": "Du har nådd grensen for kommentarer. Vent {{count}} minutter.",
+    "too_many_unknown": "Du har nådd grensen for kommentarer. Vent litt.",
+    "comments_off": "Kommentarer er slått av for denne fortellingen.",
+    "paused": "Nye kommentarer er satt på pause til {{when}}.",
+    "paused_unknown": "Nye kommentarer er satt på pause for øyeblikket.",
+    "followers_only": "Bare følgere kan kommentere. Følg skribenten for å være med.",
+    "refused": "Dette kan ikke publiseres. Skriv noen ord, opptil {{limit}} tegn, uten HTML.",
+    "gone": "Kommentaren er ikke der lenger.",
+    "unreachable": "Kunne ikke lagre. Prøv igjen.",
+    "too_many_links": "Den første dagen kan nye kontoer ha én lenke i hver kommentar. Fjern en lenke, og publiser igjen.",
+    "too_long": "Kommentarer til et avsnitt kan ha opptil {{limit}} tegn. Gjør den kortere, og publiser igjen.",
+    "quote_too_long": "Velg opptil 1 000 tegn.",
+    "quote_gone": "Ordene er endret. Velg dem på nytt."
+  },
+  "comment": {
+    "writer": "Skribent",
+    "spoilerNote": "Merket som spoiler.",
+    "showSpoiler": "Vis spoileren",
+    "reply": "Svar",
+    "delete": "Slett",
+    "deleted": "Kommentaren er slettet.",
+    "removed": "[Fjernet av moderatorene]",
+    "hiddenNote": "Skjult av moderatorene. Bare du ser den.",
+    "reportLabel": "kommentaren fra {{name}}",
+    "replies": "Svar til {{name}}",
+    "onParagraph": "Til avsnitt {{number}}",
+    "onEarlierVersion": "Til en tidligere versjon",
+    "deletedUndo": "Kommentaren er slettet."
+  },
+  "reactions": {
+    "add": "Legg til en reaksjon",
+    "pick": "Velg en reaksjon",
+    "chip": "{{name}}, {{count}}",
+    "chipMine": "{{name}}, {{count}}, du har reagert",
+    "names": {
+      "heart": "Hjerte",
+      "fire": "Ild",
+      "laugh": "Latter",
+      "wow": "Wow",
+      "sad": "Trist",
+      "star": "Stjerne"
+    },
+    "failures": {
+      "read_only": "Denne kontoen kan ikke reagere ennå.",
+      "other": "Kunne ikke lagre reaksjonen. Prøv igjen."
+    }
+  },
+  "downvote": {
+    "label": "Stem ned",
+    "onlyModerators": "bare moderatorene ser det",
+    "sent": "Du har stemt ned. Det er privat: Bare moderatorene ser det, ikke engang skribenten.",
+    "failures": {
+      "read_only": "Denne kontoen kan ikke stemme ned ennå.",
+      "other": "Kunne ikke lagre stemmen. Prøv igjen."
+    }
+  },
+  "paragraph": {
+    "label": "Kommentarer til avsnitt {{number}}",
+    "earlierLabel": "Kommentarer til en tidligere versjon",
+    "loading": "Laster inn kommentarene …",
+    "emptyTitle": "Ingen kommentarer til dette avsnittet ennå",
+    "earlierTitle_one": "{{count}} kommentar til en tidligere versjon",
+    "earlierTitle_few": "{{count}} kommentarer til en tidligere versjon",
+    "earlierTitle_other": "{{count}} kommentarer til en tidligere versjon",
+    "earlierNote": "Skribenten har endret disse avsnittene siden.",
+    "close": "Lukk",
+    "notesTitle_one": "{{count}} notat",
+    "notesTitle_few": "{{count}} notater",
+    "notesTitle_other": "{{count}} notater",
+    "notesTitleLoading": "Notater",
+    "stanzaNumber": "Strofe {{number}}",
+    "paragraphNumber": "Avsnitt {{number}}",
+    "writerAnswered": "Skribenten har svart her.",
+    "quotedWords": "«{{words}}»"
+  },
+  "nudge": {
+    "question": "Her støtter vi hverandre. Vil du sende dette likevel?",
+    "explain": "Noen av ordene kan såre. Endre dem, eller send det slik det er.",
+    "edit": "Rediger",
+    "sendAnyway": "Send likevel"
+  },
+  "part": {
+    "groupLabel": "Kommentarer til: {{words}}",
+    "showWords": "Vis disse ordene i teksten: {{words}}",
+    "pickLines": "Velg linjene",
+    "pickSentences": "Velg setningene",
+    "chooseLines": "Velg linjer",
+    "chooseSentences": "Velg setninger",
+    "wholeStanza": "Hele strofen i stedet",
+    "wholeParagraph": "Hele avsnittet i stedet",
+    "commentingOn": "Du kommenterer «{{words}}»",
+    "pickHint": "Gå med Tab til tallet ved en strofe, trykk på Enter og så på Velg linjer. Mellomrom krysser av en linje.",
+    "pickHintProse": "Gå med Tab til tallet ved et avsnitt, trykk på Enter og så på Velg setninger. Mellomrom krysser av en setning.",
+    "composerLabel": "Kommenter denne delen",
+    "linesLabel": "Kommenter disse linjene",
+    "sentencesLabel": "Kommenter disse setningene",
+    "addNoteOn": "Skriv et notat til «{{words}}»",
+    "addNoteOnWords": "Skriv et notat til disse ordene · opptil {{limit}} tegn"
+  },
+  "note": {
+    "like": "Lik",
+    "likes_one": "{{count}} likerklikk",
+    "likes_few": "{{count}} likerklikk",
+    "likes_other": "{{count}} likerklikk",
+    "likeLabel": "Lik notatet fra {{name}}"
+  }
+}

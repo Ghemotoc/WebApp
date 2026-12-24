@@ -1,0 +1,129 @@
+{
+  "page": {
+    "documentTitle": "Recherche · {{productName}}",
+    "heading": "Recherche",
+    "tooShort": "Saisis au moins 2 lettres.",
+    "loadFailed": "La recherche ne fonctionne pas. Réessaie bientôt.",
+    "writersToTry": "Auteurs à découvrir",
+    "sideLabel": "Auteurs à découvrir",
+    "start": "Cherche par titre, tag ou nom de plume."
+  },
+  "form": {
+    "label": "Rechercher des histoires, des auteurs et dans Ensemble",
+    "placeholder": "Titre, nom de plume, tag",
+    "submit": "Rechercher",
+    "clear": "Effacer",
+    "clearLabel": "Effacer la recherche"
+  },
+  "results": {
+    "stories_one": "{{count}} histoire",
+    "stories_few": "{{count}} histoires",
+    "stories_many": "{{count}} d’histoires",
+    "stories_other": "{{count}} histoires",
+    "chapters_one": "{{count}} chapitre",
+    "chapters_few": "{{count}} chapitres",
+    "chapters_many": "{{count}} de chapitres",
+    "chapters_other": "{{count}} chapitres",
+    "writerHandle": "@{{handle}}",
+    "reads_one": "{{value}} lecture",
+    "reads_few": "{{value}} lectures",
+    "reads_many": "{{value}} de lectures",
+    "reads_other": "{{value}} lectures",
+    "state": {
+      "ongoing": "En cours",
+      "completed": "Terminée",
+      "completedWhen": "Terminée {{when}}",
+      "updatedWhen": "Mise à jour {{when}}"
+    }
+  },
+  "seeAll": {
+    "writersEyebrow": "Recherche",
+    "writersTitle": "Auteurs pour « {{term}} »",
+    "tagsEyebrow": "Recherche",
+    "tagsTitle": "Tags pour « {{term}} »",
+    "backToSearch": "Retour à la recherche",
+    "loadMore": "En charger plus",
+    "loadingMore": "Chargement…",
+    "none": "Aucun résultat.",
+    "count": "Résultats : {{count}}"
+  },
+  "recent": {
+    "heading": "Recherches récentes",
+    "clear": "Effacer",
+    "remove": "Retirer « {{term}} » des recherches récentes",
+    "note": "Gardées dans ce navigateur. Personne d’autre ne les voit."
+  },
+  "tabs": {
+    "label": "Résultats",
+    "stories": "Histoires",
+    "writers": "Auteurs",
+    "together": "Ensemble",
+    "spaces": "Espaces",
+    "noneWriters": "Aucun nom de plume ne correspond à « {{term}} ».",
+    "noneTogether": "Aucune discussion ni aucun message ne correspond à « {{term}} ».",
+    "noneSpaces": "Aucun espace ne correspond à « {{term}} »."
+  },
+  "filters": {
+    "title": "Filtrer et trier",
+    "titleWithCount": "Filtrer et trier · {{count}}",
+    "sortBy": "Trier par",
+    "sort": {
+      "relevance": "Pertinence",
+      "popular": "Plus de lectures",
+      "updated": "Dernier chapitre"
+    },
+    "status": "État",
+    "language": "Langue",
+    "both": "Les deux",
+    "anyLanguage": "Toutes les langues",
+    "mood": "Ambiance",
+    "anyMood": "Toutes les ambiances",
+    "rating": "Classification",
+    "anyRating": "Toutes les classifications",
+    "ratingHint": "Les histoires classées au-dessus de ton âge ne s’affichent jamais.",
+    "ratingHiddenFact": "Masqué selon l’âge",
+    "ratingHiddenTipLabel": "À propos des classifications masquées",
+    "length": "Longueur",
+    "anyLength": "Toutes les longueurs",
+    "lengths": {
+      "short": "Moins de 10 chapitres",
+      "long": "10 chapitres ou plus"
+    },
+    "clear": "Effacer les filtres",
+    "done": "Terminé"
+  },
+  "stories": {
+    "heading_one": "{{count}} histoire pour « {{term}} »",
+    "heading_few": "{{count}} histoires pour « {{term}} »",
+    "heading_many": "{{count}} d’histoires pour « {{term}} »",
+    "heading_other": "{{count}} histoires pour « {{term}} »",
+    "showMore": "Afficher plus de résultats",
+    "none": "Aucune histoire ne correspond à « {{term}} »",
+    "noneWithFilters": "Aucune histoire ne correspond à « {{term}} » avec ces filtres",
+    "tipSpelling": "Vérifie l’orthographe.",
+    "tipFewer": "Utilise des mots moins nombreux ou plus courts.",
+    "tipTag": "Essaie un tag, par exemple « fantasy ».",
+    "headingFiltered_one": "{{count}} histoire",
+    "headingFiltered_few": "{{count}} histoires",
+    "headingFiltered_many": "{{count}} d’histoires",
+    "headingFiltered_other": "{{count}} histoires",
+    "noneFiltered": "Aucune histoire ne correspond à ces filtres"
+  },
+  "scope": {
+    "label": "Rechercher dans"
+  },
+  "trending": {
+    "heading": "Tags populaires",
+    "tag": "#{{tag}}"
+  },
+  "correction": {
+    "didYouMean": "Voulais-tu dire <go>{{suggestion}}</go> ?",
+    "showing": "Résultats pour <strong>{{suggestion}}</strong>.",
+    "searchInstead": "Rechercher plutôt <go>{{typed}}</go>"
+  },
+  "understood": {
+    "label": "Filtres lus dans la recherche",
+    "title": "Filtres :",
+    "remove": "Retirer le filtre {{filter}}"
+  }
+}

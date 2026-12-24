@@ -1,0 +1,67 @@
+{
+  "signedOut": "Entre para escrever aos moderadores.",
+  "logIn": "Entrar",
+  "statuses": {
+    "open": "Esperando a equipe",
+    "waiting": "Respondida",
+    "closed": "Encerrada"
+  },
+  "list": {
+    "documentTitle": "Mensagens aos moderadores",
+    "title": "Mensagens aos moderadores",
+    "intro": "Mensagens para a caixa de entrada compartilhada da equipe de moderação. Uma pessoa responde.",
+    "write": "Escrever aos moderadores",
+    "empty": "Ainda não há mensagens aos moderadores.",
+    "loadFailed": "Não foi possível carregar as mensagens. Tente de novo.",
+    "noAccount": "Não tem conta? Use o <report>formulário público de denúncia</report> ou <contact>Fale conosco</contact>.",
+    "linkedTo": "sobre {{decision}}",
+    "open": "Abrir",
+    "openThread": "Abrir {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Escrever aos moderadores",
+    "title": "Escrever aos moderadores",
+    "intro": "Diga do que se trata. Sem senhas nem dados privados de outras pessoas.",
+    "about": "Ligada à decisão {{reference}}, para a equipe saber qual é.",
+    "subject": "Assunto",
+    "body": "Mensagem",
+    "bodyHint": "Até 4.000 caracteres.",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sent": "Enviada com a referência {{reference}}. Você recebe uma notificação quando a equipe responder.",
+    "open": "Abrir a conversa",
+    "suspendedNote": "Dá para escrever mesmo com a conta suspensa. Para uma reclamação formal, use Contestar a decisão em <reports>Denúncias e decisões</reports>.",
+    "cancel": "Cancelar",
+    "missingSubject": "Escreva primeiro um assunto.",
+    "missingBody": "Escreva primeiro uma mensagem."
+  },
+  "thread": {
+    "documentTitle": "Mensagem {{reference}}",
+    "decision": "Sobre a decisão {{reference}}",
+    "messagesLabel": "Mensagens",
+    "you": "Você",
+    "team": "A equipe de moderação",
+    "member": "@{{handle}}",
+    "teamBy": "A equipe de moderação (@{{handle}})",
+    "note": "Nota interna de @{{handle}} (só a equipe vê)",
+    "replyLabel": "Resposta",
+    "send": "Enviar",
+    "notFound": "Esta conversa não foi encontrada na conta.",
+    "loadFailed": "Não foi possível carregar esta conversa. Tente de novo.",
+    "textOnly": "Só texto; sem arquivos.",
+    "reopens": "Responder a uma conversa encerrada a abre de novo.",
+    "aboutDecision": "sobre a decisão {{reference}}"
+  },
+  "failures": {
+    "refused": "Preencha todos os campos.",
+    "too_many": "Mensagens demais nesta hora. Tente de novo em {{minutes}} minutos.",
+    "not_found": "Esta conversa ou decisão não foi encontrada na conta.",
+    "not_allowed": "Você não pode fazer isto.",
+    "unreachable": "Não foi possível enviar. Tente de novo."
+  },
+  "breadcrumb": {
+    "label": "Onde você está",
+    "settings": "Configurações",
+    "privacy": "Privacidade e segurança"
+  }
+}

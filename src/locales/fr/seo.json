@@ -1,0 +1,28 @@
+{
+  "titleExtras": {
+    "help_home": "Comptes, écriture, lecture et sécurité",
+    "help_page": "Aide pour écrire et lire",
+    "guides_home": "Intrigue, personnages et voix",
+    "guide_area": "Guides d’écriture",
+    "guide": "Guides d’écriture",
+    "guide_author": "Guides d’écriture de cette plume",
+    "discover": "Histoires, poèmes et classiques gratuits en ligne",
+    "forums": "Communauté d’écriture et forums en ligne",
+    "category": "À lire gratuitement en ligne",
+    "tag": "Histoires et poèmes à lire gratuitement en ligne",
+    "legal": "Règles, droits et confidentialité",
+    "contact": "Questions sur le compte et les données",
+    "profile": "Histoires, poèmes et listes de lecture",
+    "classics": "Livres du domaine public, gratuits et complets",
+    "genre": "À lire gratuitement en ligne",
+    "mood": "À lire gratuitement en ligne",
+    "saved": "À lire gratuitement en ligne",
+    "spaces": "Clubs de lecture et groupes d’écriture"
+  },
+  "titleExtrasShort": {
+    "category": "Gratuit en ligne",
+    "genre": "Gratuit en ligne",
+    "mood": "Gratuit en ligne",
+    "saved": "Gratuit en ligne"
+  }
+}

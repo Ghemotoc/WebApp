@@ -1,0 +1,42 @@
+{
+  "visitorTitle": "Se deg rundt",
+  "newChapters": "Nye kapitler",
+  "hideTips": "Skjul",
+  "genresInSearch": "Sjangre: i Søk",
+  "commentsTip": "Slå kommentarer på eller av i fortellingens innstillinger.",
+  "statsTip": "Se lesninger for hvert kapittel i statistikken.",
+  "ago": {
+    "now": "akkurat nå",
+    "minutes_one": "for {{count}} minutt siden",
+    "minutes_few": "for {{count}} minutter siden",
+    "minutes_other": "for {{count}} minutter siden",
+    "hours_one": "for {{count}} time siden",
+    "hours_few": "for {{count}} timer siden",
+    "hours_other": "for {{count}} timer siden",
+    "days_one": "for {{count}} dag siden",
+    "days_few": "for {{count}} dager siden",
+    "days_other": "for {{count}} dager siden",
+    "weeks_one": "for {{count}} uke siden",
+    "weeks_few": "for {{count}} uker siden",
+    "weeks_other": "for {{count}} uker siden",
+    "months_one": "for {{count}} måned siden",
+    "months_few": "for {{count}} måneder siden",
+    "months_other": "for {{count}} måneder siden",
+    "years_one": "for {{count}} år siden",
+    "years_few": "for {{count}} år siden",
+    "years_other": "for {{count}} år siden"
+  },
+  "agoShort": {
+    "now": "nå",
+    "minutes": "{{number}} min",
+    "hours": "{{number}} t",
+    "days": "{{number}} d",
+    "weeks": "{{number}} u",
+    "months_one": "{{count}} md",
+    "months_few": "{{count}} md",
+    "months_other": "{{count}} md",
+    "years_one": "{{count}} år",
+    "years_few": "{{count}} år",
+    "years_other": "{{count}} år"
+  }
+}

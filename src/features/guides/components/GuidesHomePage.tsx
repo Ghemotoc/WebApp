@@ -48,7 +48,8 @@ function GuidesHomeHeader({ home, title }: { home: GuideAreaEntry | undefined; t
   return (
     <header {...languageAttributes(home?.languageCode)} className="flex flex-col gap-3">
       <GuidesBreadcrumb steps={[]} isFromHub homeTitle={title} />
-      <h1 className="m-0 type-display text-ink-heading">{title}</h1>
+      {/* Smaller on phones: "Schreibratgeber" at 48 px is wider than the screen (S1-E18-08). */}
+      <h1 className="m-0 type-title text-ink-heading min-[600px]:type-display">{title}</h1>
       {home !== undefined && (
         <p className="m-0 type-lead text-ink">{withBrand(home.content.summary)}</p>
       )}

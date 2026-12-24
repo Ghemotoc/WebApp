@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Last ned dataene · {{productName}}",
+  "title1": "Kontoen er stengt.",
+  "title2": "Dataene kan fortsatt lastes ned.",
+  "lead": "Én fil med dataene i kontoen: fortellinger, kapitler, kommentarer, innlegg, meldinger og innstillinger.",
+  "loading": "Laster …",
+  "loadFailed": "Kunne ikke laste inn siden. Prøv igjen om litt.",
+  "readyHeading": "Last ned en kopi",
+  "readyBody": "Fortellingene kommer som Word- og PDF-filer, resten som en datafil. Filen lages på denne enheten, og det kan ta noen minutter.",
+  "until": "Lenken virker til {{time}}. Etter det første trykket på knappen virker den i {{minutes}} minutter til.",
+  "openUntil": "Lenken virker til {{time}}.",
+  "download": "Last ned kopien",
+  "again": "Last ned på nytt",
+  "making": "Filen lages. La siden være åpen.",
+  "done": "Filen ligger i nedlastingsmappen.",
+  "failed": "Kunne ikke lage filen. Trykk på knappen for å prøve igjen.",
+  "leftOutHeading": "Ikke med i kopien",
+  "leftOutBody": "Dette er ulovlig å dele, så det er ikke med i kopien:",
+  "usedHeading": "Lenken er brukt",
+  "usedBody": "Lenken kan åpnes én gang, og tiden er ute.",
+  "expiredHeading": "Lenken er utløpt",
+  "expiredBody": "Lenken ble ikke åpnet i tide.",
+  "goneHeading": "Lenken virker ikke",
+  "goneBody": "En nyere lenke har erstattet den, kontoen er åpen igjen, eller adressen er ikke fullstendig. Kopier hele adressen fra e-posten.",
+  "newLink": "Vil du ha en ny lenke, skriv til {{email}} fra e-postadressen til kontoen.",
+  "item": {
+    "line": "{{item}}: {{reason}} (sak {{reference}})",
+    "story": "Fortellingen «{{story}}»",
+    "chapter": "Kapittel {{position}} i «{{story}}»",
+    "comment": "En kommentar til kapittel {{position}} i «{{story}}»",
+    "picture": "Et bilde",
+    "other": "Et element"
+  },
+  "reason": {
+    "terrorism": "terrorinnhold",
+    "child_sexual_content": "et seksuelt bilde av et barn, eller tekst som fremstiller et barn på en seksuell måte",
+    "authority_order": "en myndighet har pålagt oss å fjerne det"
+  }
+}

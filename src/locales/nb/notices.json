@@ -1,0 +1,67 @@
+{
+  "documentTitle": "Rapporter ulovlig innhold · {{productName}}",
+  "title": "Rapporter det.",
+  "lead": "Alle kan bruke dette skjemaet, med eller uten konto. Oppgi hvor innholdet er, og hvorfor det bryter loven.",
+  "contactPoint": "Er noen i fare akkurat nå? Ring disse først. Dette skjemaet er også kontaktpunktet for myndigheter, også for pålegg om fjerning etter forordning (EU) 2021/784, på engelsk og rumensk.",
+  "form": {
+    "heading": "Rapporter ulovlig innhold",
+    "kind": "Hva slags innhold er det?",
+    "required": "obligatorisk",
+    "optional": "valgfritt",
+    "removalOrder": "Pålegg om fjerning fra en myndighet",
+    "contentUrl": "Nøyaktig lenke til innholdet",
+    "contentUrlHint": "Kopier den fra adressefeltet i nettleseren.",
+    "explanation": "Hvorfor mener du at det er ulovlig?",
+    "explanationHint": "Forklar med egne ord. Er det en kopi av noe du har laget, så oppgi hva verket heter, og hvor det først ble publisert.",
+    "name": "Navn",
+    "email": "E-post",
+    "contactHint": "Vi sender en kvittering hit, og deretter avgjørelsen.",
+    "contactOptionalHint": "Navn og e-post er valgfritt for denne typen rapport. Uten e-postadresse kan vi ikke sende kvittering eller avgjørelse.",
+    "goodFaith": "Jeg mener i god tro at opplysningene i denne rapporten er riktige og fullstendige.",
+    "website": "La dette feltet stå tomt",
+    "send": "Send rapporten",
+    "sending": "Sender …",
+    "aPersonReads": "Et menneske leser hver rapport. Du får først en kvittering, så avgjørelsen og hvordan du kan be om en ny vurdering.",
+    "problems": {
+      "kind_missing": "Velg hva slags innhold det er.",
+      "url_missing": "Lim inn den nøyaktige lenken til innholdet.",
+      "explanation_missing": "Skriv hvorfor du mener at det er ulovlig.",
+      "explanation_too_long": "Skriv høyst {{max}} tegn.",
+      "name_missing": "Skriv et navn.",
+      "email_invalid": "Skriv en e-postadresse vi kan svare på, for eksempel navn@example.com.",
+      "good_faith_missing": "Kryss av for at du rapporterer i god tro, for å kunne sende.",
+      "authority_missing": "Oppgi myndigheten som sender pålegget."
+    },
+    "kindPlaceholder": "Velg"
+  },
+  "order": {
+    "heading": "Pålegg om fjerning",
+    "intro": "For kompetente myndigheter som sender et pålegg om fjerning etter forordning (EU) 2021/784. Det når vakthavende med en gang, og vi handler innen én time etter at vi har mottatt det.",
+    "authority": "Myndighet som har utstedt pålegget",
+    "orderReference": "Referansen til pålegget",
+    "orderText": "Pålegget, eller et sammendrag av det",
+    "orderTextHint": "Lim inn teksten i pålegget, eller oppsummer den og oppgi hvor den kan leses.",
+    "email": "E-post for bekreftelsen",
+    "emailHint": "Vi bekrefter med en gang at vi har mottatt det, med klokkeslett.",
+    "send": "Send pålegget"
+  },
+  "failures": {
+    "invalid": "Noe er ikke riktig. Se på feltene, og prøv igjen.",
+    "unavailable": "Kunne ikke lagre rapporten. Prøv igjen om et minutt, eller send en e-post til {{supportEmail}}.",
+    "unreachable": "Fikk ikke kontakt med serveren. Prøv igjen."
+  },
+  "received": {
+    "heading": "Vi har mottatt rapporten",
+    "body": "Referanse {{reference}}, mottatt {{time}}.",
+    "emailed": "Kvitteringen er sendt til {{email}}. Et menneske leser rapporten og sender avgjørelsen på e-post.",
+    "noEmail": "Et menneske leser rapporten. Du oppga ingen e-postadresse, så vi kan ikke svare deg.",
+    "unsent": "Rapporten er lagret, men kvitteringen ble ikke sendt. Ta vare på referansen ovenfor. Vil du legge til noe, kan du sende en e-post til {{supportEmail}}.",
+    "orderBody": "Referanse {{reference}}. Mottatt: {{time}}. Vakthavende er varslet.",
+    "again": "Send en rapport til",
+    "home": "Tilbake til {{productName}}"
+  },
+  "details": {
+    "body": "Vi bruker navnet og e-postadressen bare til å behandle denne rapporten. Vi lagrer dem i 3 år etter at saken er lukket, og sletter dem deretter.",
+    "privacy": "Les personvernerklæringen"
+  }
+}

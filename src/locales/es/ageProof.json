@@ -1,0 +1,135 @@
+{
+  "notes": {
+    "readTitle": "Sigue leyendo",
+    "readText": "Para participar hay que esperar a la revisión.",
+    "personTitle": "Decide una persona",
+    "personText": "Eliminamos el archivo en cuanto decide."
+  },
+  "needed": {
+    "heading": "Edad sin confirmar",
+    "result": "La cara y la fecha de nacimiento no coinciden. Didit eliminó la foto.",
+    "nextTitle": "Siguiente paso: un documento",
+    "nextText": "Lo revisa una persona, normalmente en 2 días hábiles.",
+    "send": "Enviar la prueba",
+    "readOnly": "Hasta entonces, solo puedes leer. Un documento rechazado no basta para cerrar la cuenta.",
+    "readOnlySend": "Hasta entonces, solo puedes leer. Envíala en 14 días o eliminaremos la cuenta.",
+    "readOnlyUntil": "Hasta entonces, solo puedes leer.",
+    "refusedTitle": "Sin confirmar",
+    "sendAnother": "Enviar otro documento",
+    "staysOpen": "Hasta entonces, la cuenta sigue como está."
+  },
+  "page": {
+    "documentTitle": "Enviar una prueba de edad",
+    "title1": "Muestra la",
+    "title2": "fecha de nacimiento.",
+    "lead": "Una persona revisa un documento y después lo eliminamos.",
+    "guardianTitle1": "Pide ayuda a tu madre,",
+    "guardianTitle2": "padre o tutor legal.",
+    "guardianLead": "Envía su documento de identidad y el certificado de nacimiento. Los dos se eliminan después de la revisión.",
+    "heading": "Enviar una prueba de edad",
+    "intro": "Una foto o un escaneo donde se vea la fecha de nacimiento.",
+    "notNeeded": "Ahora no hace falta una prueba de edad.",
+    "backToCheck": "Verificación de edad",
+    "loadFailed": "La página no se cargó. Inténtalo de nuevo en un momento."
+  },
+  "whose": {
+    "legend": "De quién es el documento",
+    "own": "Documento propio",
+    "ownLine": "Pasaporte, documento de identidad, licencia de conducir, certificado de nacimiento o carné escolar.",
+    "guardian": "De mi madre, padre o tutor legal",
+    "guardianLine": "Envía su documento de identidad y el certificado de nacimiento."
+  },
+  "kinds": {
+    "label": "Documento",
+    "passport": "Pasaporte",
+    "id_card": "Documento de identidad",
+    "driving_licence": "Licencia de conducir",
+    "birth_certificate": "Certificado de nacimiento",
+    "school_card": "Carné escolar con la fecha de nacimiento"
+  },
+  "file": {
+    "label": "El archivo",
+    "hint": "JPG, PNG o PDF, hasta 10 MB",
+    "whole": "Muestra el documento completo, sin tapar nada.",
+    "wholeBoth": "Muestra los dos documentos completos, sin tapar nada.",
+    "deleted": "Se elimina después de la revisión",
+    "deletedTip": "Solo se usa para esta revisión (RGPD) y se elimina al tomar la decisión, en un plazo máximo de 30 días. Solo quedan el resultado, la fecha y el método.",
+    "deletedTipButton": "Qué pasa con el archivo"
+  },
+  "own": {
+    "send": "Enviar la prueba",
+    "sending": "Enviando…"
+  },
+  "failures": {
+    "wrong_type": "Elige un archivo JPG, PNG o PDF.",
+    "too_big": "El archivo pesa más de 10 MB.",
+    "no_file": "Elige un archivo.",
+    "unknown_kind": "Elige el tipo de documento.",
+    "not_available": "Ahora no hace falta una prueba de edad.",
+    "unavailable": "No se envió. Inténtalo de nuevo en un momento."
+  },
+  "guardianLink": {
+    "intro": "Le enviamos un enlace privado por correo. No necesita una cuenta.",
+    "emailLabel": "Correo de tu madre, padre o tutor legal",
+    "languageLegend": "Idioma del correo",
+    "send": "Enviar el enlace",
+    "sending": "Enviando…",
+    "sentTitle": "Enviado a {{email}}",
+    "sentText": "El enlace funciona durante 14 días.",
+    "sendAgain": "Enviar de nuevo",
+    "changeEmail": "Cambiar el correo",
+    "declined": "{{email}} eligió “No me corresponde”. Envía el enlace a otra persona o envía un documento.",
+    "failures": {
+      "signed_out": "Vuelve a iniciar sesión y envía el enlace.",
+      "invalid": "Revisa el correo.",
+      "own_email": "Ese es el correo de esta cuenta. Usa el de tu madre, padre o tutor legal.",
+      "not_available": "Ahora no hace falta una prueba de edad.",
+      "too_soon": "Espera un minuto antes de volver a enviarlo.",
+      "unavailable": "No se envió. Inténtalo de nuevo en un momento."
+    }
+  },
+  "sent": {
+    "documentTitle": "Prueba recibida",
+    "title1": "Muchas",
+    "title2": "gracias.",
+    "lead": "Sigue leyendo mientras la revisamos.",
+    "heading": "Enviada",
+    "receivedTitle": "Prueba recibida",
+    "receivedText": "La revisamos en unos 2 días hábiles. La respuesta llega a la bandeja de entrada y por correo.",
+    "fileTitle": "El archivo",
+    "fileText": "Solo lo ve nuestro equipo. Se elimina después de la revisión, como muy tarde el {{date}}.",
+    "keepReading": "Seguir leyendo",
+    "sendAnother": "Enviar otro documento"
+  },
+  "guardian": {
+    "documentTitle": "Prueba de edad",
+    "title1": "Una revisión",
+    "title2": "rápida.",
+    "lead": "{{name}} necesita ayuda con una verificación de edad en {{productName}}, un sitio para leer y escribir historias.",
+    "whyTitle": "Por qué recibió este correo",
+    "whyText": "{{name}} no tiene documento de identidad, así que ayuda su madre, padre o tutor legal.",
+    "deletedTitle": "Se eliminan después",
+    "deletedText": "Eliminamos los dos archivos después de la revisión, en un plazo máximo de 30 días.",
+    "heading": "Prueba de edad de {{name}}",
+    "intro": "Envíe dos archivos. Los revisa una persona.",
+    "idLabel": "Documento de identidad de la madre, el padre o el tutor legal",
+    "certificateLabel": "Certificado de nacimiento de {{name}}",
+    "tick": "Soy la madre, el padre o el tutor legal de {{name}}.",
+    "tickNeeded": "Marque esta casilla para enviar.",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "notForMe": "No me corresponde",
+    "doneHeading": "Enviado",
+    "doneText": "Una persona de nuestro equipo revisa los dos archivos, normalmente en 2 días hábiles. {{name}} recibirá la respuesta en su bandeja de entrada y por correo.",
+    "declinedHeading": "Muchas gracias",
+    "declinedText": "El enlace ya no funciona. Nuestro equipo está al tanto.",
+    "usedHeading": "Ya se envió",
+    "usedText": "Recibimos los archivos. Una persona de nuestro equipo los está revisando.",
+    "expiredHeading": "El enlace venció",
+    "expiredText": "Duraba 14 días. {{name}} puede enviar uno nuevo.",
+    "goneHeading": "Este enlace no funciona",
+    "goneText": "Fue reemplazado o la cuenta ya no existe.",
+    "loadFailed": "La página no se cargó. Inténtelo de nuevo en un momento.",
+    "noToken": "Abra el enlace completo del correo."
+  }
+}
