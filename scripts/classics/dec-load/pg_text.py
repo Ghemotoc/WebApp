@@ -162,13 +162,39 @@ CATALOGUE = re.compile(r"(?i)project[\s-]+gutenberg|projekt[\s-]+gutenberg|guten
                        r"\s+(e-?books?|e-?texts?|literary|license|edition|guidelines|volunteers?))|pglaf")
 
 
+def lines_after_picture(lines):
+    """The block's lines after a picture mark's matching closing bracket, kept line by line (verse
+    keeps its lines). Nothing when nothing follows, or when the bracket never closes (a caption)."""
+    depth = 0
+    for n, line in enumerate(lines):
+        for i, ch in enumerate(line):
+            if ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    rest = [line[i + 1:].strip()] + lines[n + 1:]
+                    rest = [x for x in rest if x.strip()]
+                    if rest and re.match(r"(?i)^\[(illustration|picture|portrait)\b", rest[0].strip()):
+                        return lines_after_picture(rest)
+                    return rest
+    return []
+
+
 def clean_blocks(blocks):
     """Drop the catalogue's own lines, illustration markers and notes that aren't the author's."""
     out = []
     for lines in blocks:
         text = " ".join(lines).strip()
-        if PRODUCER.match(text) or (re.match(r"(?i)^\[(illustration|picture|portrait)\b", text)
-                                      or re.match(r"(?i)^illustration\s*([:.\]]|$)", text)):
+        if re.match(r"(?i)^\[(illustration|picture|portrait)\b", text):
+            # The picture's own words end at its matching bracket. The book's text that follows in
+            # the same block (a story's first paragraph after its picture) stays (source check,
+            # 24 Dec 2026: 18 books had lost that text).
+            lines = lines_after_picture(lines)
+            if not lines:
+                continue
+            text = " ".join(lines).strip()
+        if PRODUCER.match(text) or re.match(r"(?i)^illustration\s*([:.\]]|$)", text):
             continue
         if re.match(r"(?i)^\[(footnote|note)\b", text) and NOT_AUTHORS_NOTE.search(text):
             continue
