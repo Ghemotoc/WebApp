@@ -5565,6 +5565,7 @@ begin
   return jsonb_build_object(
     'is_offered', public.may_translate_case(target)
       and jsonb_array_length(public.case_translation_parts(target)) > 0,
+    'is_firefox_offered', public.may_read_case_in_firefox(target),
     'translated_at', target.translated_at,
     'ban_asked_at', case when target.status = 'open' then target.ban_asked_at end,
     'may_confirm_ban', public.may_confirm_ban(target),
@@ -9513,6 +9514,37 @@ ALTER FUNCTION "public"."admin_mark_appeal_reviewed"("target_appeal_id" "uuid") 
 
 
 COMMENT ON FUNCTION "public"."admin_mark_appeal_reviewed"("target_appeal_id" "uuid") IS 'The owner marks a same-moderator appeal decision as reviewed, logged (QA-7; DSA art. 20(6)).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") RETURNS timestamp with time zone
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.cases;
+begin
+  select * into target from public.cases where id = target_case_id for update;
+  if target.id is null or not public.may_read_case_in_firefox(target) then
+    raise exception 'You can''t decide this case.' using errcode = 'insufficient_privilege';
+  end if;
+  if target.status <> 'open' then
+    raise exception 'This case is already decided.' using errcode = 'check_violation';
+  end if;
+  if target.translated_at is not null then
+    return target.translated_at;
+  end if;
+  update public.cases set translated_at = now() where id = target.id;
+  perform public.log_staff_action('case.read_in_firefox', 'cases', target.id::text, target.user_id);
+  return now();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") IS 'Remembers that a case was read in Firefox: a ban then needs a second yes and the notice says it (S1-E18-22).';
 
 
 
@@ -14719,10 +14751,10 @@ begin
     raise exception 'The interface is in this language, so it stays open.' using errcode = 'check_violation', hint = 'interface_language';
   end if;
   -- Step 2: criterion 2: a language opens only with a moderator who reads it, or once moderators can
-  -- have a reported text translated on the case page (S1-E18-04).
+  -- have a reported text translated: with the button, or in Firefox (S1-E18-04, S1-E18-22).
   select moderators into moderator_count from public.language_moderator_counts() where code = language_code;
   if new_status <> 'closed' and coalesce(moderator_count, 0) = 0
-     and not public.is_feature_enabled('case_translation') then
+     and not public.reports_can_be_translated() then
     raise exception 'No moderator who reads this language is on the rota yet.' using errcode = 'check_violation', hint = 'no_moderator';
   end if;
   -- Step 3 (S1-E18-16): an interface language opens only when every approved tag, genre and mood
@@ -47537,6 +47569,23 @@ COMMENT ON FUNCTION "public"."may_keep_writing"("writer_id" "uuid", "other_id" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select target.id is not null
+    and public.staff_may('moderation', 'act') and public.may_see_case(target.is_safeguarding)
+    and public.is_feature_enabled('reports_read_in_firefox');
+$$;
+
+
+ALTER FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") IS 'Whether the signed-in moderator may say that they read this case in Firefox (S1-E18-22).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."may_review_pictures"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -62264,6 +62313,21 @@ ALTER FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_t
 
 
 COMMENT ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") IS 'The uploaded pictures on a story, profile, space or forum post that the caller sees, for the report dialog (S1-E10-20).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reports_can_be_translated"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.is_feature_enabled('case_translation') or public.is_feature_enabled('reports_read_in_firefox');
+$$;
+
+
+ALTER FUNCTION "public"."reports_can_be_translated"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reports_can_be_translated"() IS 'Whether moderators can read a report in a language nobody of them reads: the Translate button or Firefox (S1-E18-22).';
 
 
 
@@ -99790,6 +99854,11 @@ GRANT ALL ON FUNCTION "public"."admin_mark_appeal_reviewed"("target_appeal_id" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_mark_case_read_in_firefox"("target_case_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_mark_case_translated"("target_case_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_mark_case_translated"("target_case_id" "uuid") TO "authenticated";
 
@@ -105053,6 +105122,10 @@ REVOKE ALL ON FUNCTION "public"."may_keep_writing"("writer_id" "uuid", "other_id
 
 
 
+REVOKE ALL ON FUNCTION "public"."may_read_case_in_firefox"("target" "public"."cases") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."may_review_pictures"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."may_review_pictures"() TO "authenticated";
 
@@ -107074,6 +107147,10 @@ REVOKE ALL ON FUNCTION "public"."reportable_item_summary"("item_type" "public"."
 
 REVOKE ALL ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reportable_pictures"("item_type" "public"."reportable_type", "item_reference" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."reports_can_be_translated"() FROM PUBLIC;
 
 
 
