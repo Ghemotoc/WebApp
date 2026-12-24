@@ -1,0 +1,162 @@
+{
+  "label": "Oppskrift",
+  "facts": {
+    "serves": "Porsjoner",
+    "prep": "Forberedelse",
+    "cook": "Steking og koking",
+    "rest": "Hvile",
+    "total": "Totalt"
+  },
+  "time": {
+    "days": "{{count}} d",
+    "hours": "{{count}} t",
+    "minutes": "{{count}} min"
+  },
+  "servings": {
+    "label": "Porsjoner",
+    "fewer": "Færre porsjoner",
+    "more": "Flere porsjoner",
+    "recipeServes": "Oppskriften er til {{count}}",
+    "reset": "Nullstill",
+    "now": "{{count}} porsjoner"
+  },
+  "ingredients": {
+    "heading": "Ingredienser",
+    "gotIt": "Har: {{item}}",
+    "ticksLine": "Avkryssingene lagres på denne enheten.",
+    "clearTicks": "Fjern avkryssingene"
+  },
+  "steps": {
+    "heading": "Slik gjør du"
+  },
+  "timer": {
+    "start": "Start {{time}}",
+    "pause": "Pause, {{time}} igjen",
+    "resume": "Fortsett, {{time}} igjen",
+    "done": "{{time}} er gått",
+    "finished": "Steg {{number}}: {{time}} er gått."
+  },
+  "cook": {
+    "open": "Åpne kokkevisning",
+    "exit": "Lukk kokkevisning",
+    "stepOf": "Steg {{number}} av {{count}}",
+    "previous": "Forrige",
+    "next": "Neste steg",
+    "keys": "Piltastene flytter deg mellom stegene.",
+    "screenOn": "Skjermen slås ikke av.",
+    "otherTimer": "Steg {{number}}: {{timer}}"
+  },
+  "print": {
+    "button": "Skriv ut",
+    "place": "{{book}} · Oppskrift {{number}}",
+    "quote": "«{{text}}»"
+  },
+  "tips": "Tips",
+  "storyBehind": "Historien bak",
+  "contains": "Inneholder:",
+  "safety": {
+    "title": "Lager du mat til andre?",
+    "line": "Sjekk allergener og steketider for dem som skal spise. {{productName}} tester ikke oppskriftene.",
+    "short": "Sjekk allergener og steketider for dem som skal spise."
+  },
+  "howTo": {
+    "label": "Slik gjør du",
+    "facts": {
+      "difficulty": "Vanskelighetsgrad",
+      "time": "Tid",
+      "makes": "Gir"
+    },
+    "levels": {
+      "easy": "Lett",
+      "some_practice": "Krever litt øving",
+      "advanced": "Vanskelig"
+    },
+    "materials": "Materialer",
+    "tools": "Verktøy",
+    "safetyNotes": "Sikkerhet",
+    "steps": "Steg",
+    "stepDone": "Ferdig: steg {{number}}",
+    "check": "Kontroller: {{check}}"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "dl": "dl",
+    "l": "l",
+    "tsp": "ts",
+    "tbsp": "ss",
+    "cup": "kopp",
+    "piece": "stk.",
+    "to_taste": "etter smak"
+  },
+  "allergens": {
+    "celery": "Selleri",
+    "gluten": "Gluten",
+    "crustaceans": "Skalldyr",
+    "eggs": "Egg",
+    "fish": "Fisk",
+    "lupin": "Lupin",
+    "milk": "Melk",
+    "molluscs": "Bløtdyr",
+    "mustard": "Sennep",
+    "nuts": "Nøtter",
+    "peanuts": "Peanøtter",
+    "sesame": "Sesam",
+    "soya": "Soya",
+    "sulphites": "Sulfitt"
+  },
+  "diets": {
+    "vegetarian": "Vegetar",
+    "vegan": "Vegan",
+    "gluten_free": "Glutenfri"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Oppskrifter",
+      "steps": "Steg"
+    },
+    "count": {
+      "recipes_one": "{{count}} oppskrift",
+      "recipes_few": "{{count}} oppskrifter",
+      "recipes_other": "{{count}} oppskrifter",
+      "steps_one": "{{count}} guide",
+      "steps_few": "{{count}} guider",
+      "steps_other": "{{count}} guider"
+    },
+    "filters": {
+      "recipes": "Filtrer oppskriftene",
+      "steps": "Filtrer guidene"
+    },
+    "under30": "Under 30 min",
+    "number": "Nummer",
+    "titleColumn": {
+      "recipes": "Oppskrift",
+      "steps": "Guide"
+    },
+    "total": "Totalt",
+    "diet": "Kosthold",
+    "notGiven": "Ikke oppgitt",
+    "noMatch": {
+      "recipes": "Ingen oppskrifter passer til filtrene.",
+      "steps": "Ingen guider passer til filteret."
+    },
+    "showMore_one": "Vis {{count}} til",
+    "showMore_few": "Vis {{count}} til",
+    "showMore_other": "Vis {{count}} til"
+  },
+  "book": {
+    "startCooking": "Begynn å lage mat",
+    "print": "Skriv ut boka",
+    "preparing_one": "Klargjør {{count}} side",
+    "preparing_few": "Klargjør {{count}} sider",
+    "preparing_other": "Klargjør {{count}} sider",
+    "printFailed": "Kunne ikke klargjøre boka for utskrift. Prøv igjen.",
+    "contents": "Innhold",
+    "pages_one": "{{count}} side",
+    "pages_few": "{{count}} sider",
+    "pages_other": "{{count}} sider",
+    "guidePlace": "{{book}} · Guide {{number}}",
+    "safety": "Sikkerhet: {{notes}}"
+  }
+}

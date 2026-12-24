@@ -5,7 +5,8 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": []
     },
     "hidden": [
       {
@@ -20,6 +21,9 @@
           ],
           "sv": [
             "Vissa saker på ghemotoc kommer från andra tjänster. Exempel är musik och video som du väljer att spela, eller inloggning med Google, Microsoft eller Discord. Deras egna villkor och åldersregler gäller när du använder dem. Vi ansvarar inte för vad de gör."
+          ],
+          "nb": [
+            "Noe av det som finnes på ghemotoc, kommer fra andre tjenester. Eksempler er musikk og video du velger å spille av, eller å logge inn med Google, Microsoft eller Discord. Når du bruker dem, gjelder deres egne vilkår og aldersregler. Vi er ikke ansvarlige for det de gjør."
           ]
         }
       }
@@ -30,7 +34,8 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": []
     },
     "hidden": [
       {
@@ -45,6 +50,9 @@
           ],
           "sv": [
             "Länet eller regionen du väljer, om du väljer en."
+          ],
+          "nb": [
+            "Fylket du velger, hvis du velger et."
           ]
         }
       },
@@ -63,6 +71,10 @@
           "sv": [
             "Musik och video. Låtar och videor från andra tjänster laddas bara när du trycker på spela. Innan dess laddas inget från dem. När du trycker på spela kan tjänsten använda sina egna cookies. För YouTube använder vi deras spelare med extra integritetsskydd.",
             "Spelare för musik och video. När du trycker på spela för musik eller en video får företaget bakom den uppgifter enligt sina egna integritetsregler. Företagen är Spotify, Apple Music, YouTube, Vimeo och Loom. Inget laddas från dem förrän du trycker på spela."
+          ],
+          "nb": [
+            "Musikk og video. Sanger og videoer fra andre tjenester lastes bare når du trykker på avspilling. Før det lastes ingenting fra dem. Når du trykker på avspilling, kan den tjenesten bruke sine egne informasjonskapsler. For YouTube bruker vi spilleren med ekstra personvern.",
+            "Musikk- og videospillere. Når du spiller av musikk eller en video, får selskapet bak den opplysninger etter sine egne personvernregler. Disse selskapene er Spotify, Apple Music, YouTube, Vimeo og Loom. Ingenting lastes fra dem før du trykker på avspilling."
           ]
         }
       },
@@ -78,6 +90,9 @@
           ],
           "sv": [
             "Annonser. När annonser är på visar Google AdSense bara annonser som inte är personanpassade. Google använder cookies för att begränsa hur ofta du ser samma annons och för att stoppa bedrägerier. Google lagrar dem bara om du säger ja i cookierutan, som Google tillhandahåller åt oss. Om du säger nej ser du begränsade annonser, som inte använder cookies och inte lagrar något på din enhet. Du kan ändra ditt val när som helst via länken längst ner på varje sida. I båda fallen får Google veta vilken sida du är på och din anslutnings ip-adress. Google använder dem för en ungefärlig plats och för att stoppa bedrägerier, enligt sin egen integritetspolicy."
+          ],
+          "nb": [
+            "Annonser. Når annonser er på, viser Google AdSense bare annonser som ikke er tilpasset deg. Det bruker informasjonskapsler til å begrense hvor ofte du ser den samme annonsen, og til å stoppe svindel. Det lagrer dem bare hvis du samtykker i banneret om informasjonskapsler, som Google leverer til oss. Hvis du sier nei, ser du begrensede annonser, som ikke bruker informasjonskapsler og ikke lagrer noe på enheten din. Du kan endre valget ditt når som helst fra lenken nederst på hver side. Uansett får Google vite hvilken side du er på, og IP-adressen til tilkoblingen din. Google bruker dem til å anslå omtrent hvor du er, og til å stoppe svindel, etter sin egen personvernerklæring."
           ]
         }
       },
@@ -105,6 +120,13 @@
             "Berätta för dig när vi öppnar i ditt land. Innan du har ett konto kan du lämna din e-postadress på sidan ”Vi har inte öppnat i ditt land än”. Vi skickar ett mejl för att bekräfta den och, när du har bekräftat, ett mejl den dag vi öppnar där. Rättslig grund: ditt samtycke, som du ger genom att bekräfta adressen och kan ta tillbaka när som helst med länken i mejlet.",
             "”Berätta när ni öppnar här”: om du inte bekräftar din adress raderar vi den efter 7 dagar. När den är bekräftad sparar vi den tills vi mejlar dig att vi har öppnat, och raderar den 7 dagar senare. Du kan när som helst ta bort den från listan med länken i mejlet.",
             "Om du skapar ett konto från ett land där vi inte har öppnat än: ditt konto väntar på listan med ditt land och din e-postadress. Det väntar tills landet öppnar och vi släpper in dig. Om du inte bekräftar din e-postadress raderar vi kontot efter 7 dagar. Du kan när som helst radera det i Inställningar."
+          ],
+          "nb": [
+            "Før du blir med",
+            "Før du blir med, hvis du ber oss si fra når vi åpner i landet ditt: e-postadressen din, landet ditt og språket på siden. Vi leser landet av tilkoblingen din.",
+            "Å si fra når vi åpner i landet ditt. Før du har en konto, kan du legge igjen e-postadressen din på siden «Vi har ikke åpnet der du er ennå». Vi sender én e-post for å bekrefte den og, når du har bekreftet, én e-post den dagen vi åpner der. Rettslig grunnlag: samtykket ditt, som du gir ved å bekrefte adressen, og som du kan trekke tilbake når som helst med lenken i e-posten.",
+            "«Si fra når dere åpner her»: Hvis du ikke bekrefter adressen din, sletter vi den etter 7 dager. Når den er bekreftet, beholder vi den til vi sender deg en e-post om at vi har åpnet, og sletter den 7 dager senere. Du kan fjerne den fra listen når som helst med lenken i e-posten.",
+            "Å registrere seg fra et land vi ikke har åpnet i ennå: Kontoen din venter på listen med landet og e-postadressen din. Den venter til det landet åpner og vi slipper deg inn. Hvis du ikke bekrefter e-postadressen din, sletter vi kontoen etter 7 dager. Du kan slette den når som helst i Innstillinger."
           ]
         }
       },
@@ -123,6 +145,10 @@
           "sv": [
             "Påminna lärare nästa termin. Om du på sidan Klasser ber oss att påminna dig nästa termin sparar vi e-postadressen på skolan som du ger oss. Vi skickar dig en påminnelse den första veckan nästa termin, och sedan raderar vi adressen. Om du inte bekräftar adressen raderar vi den efter 30 dagar. Vi använder den inte till något annat. Rättslig grund: ditt samtycke. Du kan ta tillbaka det när som helst via länken i vårt mejl eller Kontakta oss.",
             "Påminn mig nästa termin: e-postadressen på skolan raderas när påminnelsen har skickats. Om du inte bekräftar adressen raderar vi den efter 30 dagar."
+          ],
+          "nb": [
+            "Å minne lærere på neste termin. Hvis du på siden Klasser ber oss om å minne deg på det neste termin, lagrer vi skole-e-postadressen du gir oss. Vi sender deg én påminnelse den første uka i neste termin, og så sletter vi adressen. Hvis du ikke bekrefter adressen, sletter vi den etter 30 dager. Vi bruker den ikke til noe annet. Rettslig grunnlag: samtykket ditt. Du kan trekke det tilbake når som helst med lenken i e-posten eller via Kontakt oss.",
+            "Minn meg på det neste termin: Skole-e-postadressen slettes når påminnelsen er sendt. Hvis du ikke bekrefter adressen, sletter vi den etter 30 dager."
           ]
         }
       },
@@ -141,6 +167,10 @@
           "sv": [
             "Dina ord på våra sidor. Ibland ber vi en läsare om ett kort citat ur en av läsarens kommentarer. Vi vill då visa det på våra sidor, till exempel en landningssida. Vi frågar bara medlemmar som är gamla nog att själva säga ja i sitt land (se ”Åldersgränser per land”). Vi visar citatet först när du har sagt ja i notisen vi skickar dig, med ditt användarnamn eller din pseudonym och din avatar. Medlemmar under 18 år visas aldrig med namn eller ansikte. Du kan ta tillbaka det när som helst från notisen eller via Kontakta oss, och då försvinner citatet från våra sidor inom en minut. Rättslig grund: ditt samtycke.",
             "Citat på våra sidor: tas bort inom en minut från att du tar tillbaka ditt ja. Vi sparar ditt ja eller nej så länge ditt konto finns."
+          ],
+          "nb": [
+            "Ordene dine på sidene våre. Noen ganger spør vi en leser om et kort sitat fra en av kommentarene deres. Vi vil i så fall vise det på sidene våre, for eksempel på en presentasjonsside. Vi spør bare medlemmer som er gamle nok til å samtykke selv i landet sitt (se «Aldersgrenser i hvert land»). Vi viser sitatet først når du har sagt ja i varselet vi sender deg, sammen med brukernavnet eller pseudonymet og profilbildet ditt. Medlemmer under 18 år vises aldri med navn eller ansikt. Du kan trekke samtykket tilbake når som helst fra varselet eller via Kontakt oss, og sitatet forsvinner fra sidene våre innen et minutt. Rettslig grunnlag: samtykket ditt.",
+            "Sitater på sidene våre: fjernes innen et minutt etter at samtykket er trukket tilbake. Vi beholder ja-et eller nei-et ditt så lenge kontoen din finnes."
           ]
         }
       },
@@ -165,6 +195,12 @@
             "Arachnid Shield, som kontrollerar varje bild när den laddas upp.",
             "Arachnid Shield, som drivs av Canadian Centre for Child Protection (bildkontroll mot kända bilder av sexuella övergrepp mot barn). Bilderna kontrolleras i Kanada.",
             "Bilder i Kanada. Arachnid Shield kontrollerar bilder i Kanada, och Europeiska kommissionen har beslutat att landet skyddar uppgifter ordentligt."
+          ],
+          "nb": [
+            "Bildekontrollen. Et bilde som blir flagget, blir bare holdt tilbake. En moderator avgjør hva som skjer med det.",
+            "Arachnid Shield, som kontrollerer alle bilder når de lastes opp.",
+            "Arachnid Shield, som drives av Canadian Centre for Child Protection (kontroll av bilder mot kjente bilder av seksuelle overgrep mot barn). Bildene kontrolleres i Canada.",
+            "Bilder i Canada. Arachnid Shield kontrollerer bilder i Canada, og EU-kommisjonen har besluttet at landet beskytter personopplysninger på en ordentlig måte."
           ]
         }
       }
@@ -175,7 +211,8 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": []
     },
     "hidden": []
   },
@@ -184,7 +221,8 @@
     "passages": {
       "en": [],
       "ro": [],
-      "sv": []
+      "sv": [],
+      "nb": []
     },
     "hidden": [
       {
@@ -199,6 +237,9 @@
           ],
           "sv": [
             "Musik och video som du väljer att spela kommer också från andra tjänster."
+          ],
+          "nb": [
+            "Musikk og video du velger å spille av, kommer også fra andre tjenester."
           ]
         }
       }

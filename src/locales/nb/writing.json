@@ -1,0 +1,764 @@
+{
+  "nav": {
+    "write": "Skriv"
+  },
+  "yourWriting": {
+    "documentTitle": "Skriv · {{productName}}",
+    "heading": "Skriv",
+    "newStory": "Ny fortelling",
+    "storiesHeading": "Fortelling for fortelling",
+    "signedOut": "Logg inn for å se fortellingene.",
+    "empty": {
+      "filteredTitle": "Ingen fortellinger med denne statusen"
+    },
+    "created": "Fortellingen er lagret. Bare du ser den til kapittel én er publisert.",
+    "lead": {
+      "stories_one": "Én fortelling.",
+      "stories_few": "{{words}} fortellinger.",
+      "stories_other": "{{words}} fortellinger.",
+      "waiting": "Kapittel {{number}} av {{title}} venter.",
+      "waitingWithReaders_one": "Kapittel {{number}} av {{title}} venter, og det gjør {{readers}} leser også.",
+      "waitingWithReaders_few": "Kapittel {{number}} av {{title}} venter, og det gjør {{readers}} lesere også.",
+      "waitingWithReaders_other": "Kapittel {{number}} av {{title}} venter, og det gjør {{readers}} lesere også.",
+      "numberWords": {
+        "2": "To",
+        "3": "Tre",
+        "4": "Fire",
+        "5": "Fem",
+        "6": "Seks",
+        "7": "Sju",
+        "8": "Åtte",
+        "9": "Ni",
+        "10": "Ti"
+      }
+    },
+    "storyCountLabel_one": "{{count}} fortelling",
+    "storyCountLabel_few": "{{count}} fortellinger",
+    "storyCountLabel_other": "{{count}} fortellinger"
+  },
+  "breadcrumb": {
+    "label": "Her er du",
+    "writing": "Skriv"
+  },
+  "newStory": {
+    "documentTitle": "Begynn på en ny fortelling · {{productName}}",
+    "back": "Tilbake",
+    "crumb": "Ny fortelling",
+    "heading": "Begynn på en ny fortelling",
+    "intro": "Fem korte steg, så kommer kapittel én. Alt kan endres senere i innstillingene for fortellingen.",
+    "basics": "Det viktigste",
+    "title": "Tittel",
+    "blurb": "Baksidetekst",
+    "blurbHint": "{{count}} av {{max}} tegn.",
+    "language": "Språket i fortellingen",
+    "languageHint": "Andre språk kan legges til senere som språkutgaver.",
+    "languageSearch": "Finn et språk",
+    "languageMatches_one": "{{count}} språk",
+    "languageMatches_few": "{{count}} språk",
+    "languageMatches_other": "{{count}} språk",
+    "languageNoMatch": "Ingen språk passer med «{{text}}».",
+    "languageRemove": "Fjern {{language}}",
+    "categoryAndTags": "Kategori, emneord og sted",
+    "category": "Kategori",
+    "tags": "Emneord",
+    "tagsHint": "{{count}} av {{max}} emneord, skilt med komma. Store bokstaver og aksenter spiller ingen rolle. Nye emneord vises når teamet har godkjent dem.",
+    "tagsFull": "{{max}} av {{max}} emneord. Fjern ett for å legge til et annet.",
+    "tagPlaceholder": "Legg til et emneord",
+    "removeTag": "Fjern emneordet {{tag}}",
+    "missing": "Dette gjenstår: {{steps}}.",
+    "cancel": "Avbryt",
+    "create": "Opprett og skriv kapittel én",
+    "creating": "Oppretter …",
+    "notActive": "Bekreft e-postadressen og velg et brukernavn for å begynne på en fortelling.",
+    "createFailed": "Kunne ikke lagre fortellingen. Prøv igjen.",
+    "tagWaiting": "(venter på godkjenning)",
+    "suggestedTags": "Forslag til emneord",
+    "addSuggestedTag": "Legg til emneordet {{tag}}",
+    "allSuggestions_one": "Vis {{count}} forslag",
+    "allSuggestions_few": "Vis alle {{count}} forslagene",
+    "allSuggestions_other": "Vis alle {{count}} forslagene",
+    "fewerSuggestions": "Vis færre forslag",
+    "stepsLabel": "Steg for å begynne på en fortelling",
+    "steps": {
+      "categoryLanguage": "Kategori og språk",
+      "basics": "Det viktigste",
+      "book": "Boka",
+      "cover": "Omslag",
+      "whoCanRead": "Hvem som kan lese den",
+      "labels": "Merking, aldersgrense og KI"
+    },
+    "summary": {
+      "noTitle": "Ingen tittel ennå",
+      "setIn": "Foregår i {{countries}}",
+      "coverAutomatic": "Automatisk omslag",
+      "coverDrawn": "Tegnet omslag",
+      "coverUpload": "Eget bilde"
+    },
+    "whatAreYouWriting": "Hva skriver du?",
+    "languageStartsHint": "Begynner med språket på nettstedet. Du kan legge til andre språk som språkutgaver senere.",
+    "blurbPlaceholder": "Hvem handler den om, og hva skjer?",
+    "categoryCards": {
+      "fiction": "Kapitler, land den foregår i, og hele planen i Story Atlas",
+      "nonfiction_essays": "Kapitler, land den foregår i, og en plan med kilder",
+      "poetry": "En diktbok, der hvert dikt har oppsett for dikt",
+      "plays": "Scener med oppsett for skuespill, en personliste og en plan i akter"
+    },
+    "stepBar": {
+      "step": "Steg {{number}}",
+      "now": "Steg {{number}} · nå",
+      "done": "Steg {{number}} · {{summary}}"
+    },
+    "next": "Neste",
+    "nothingPublic": "Ingenting er offentlig før kapittel én er publisert.",
+    "createPoem": "Opprett og skriv dikt nummer én",
+    "poetry": {
+      "title": "Tittelen på boka",
+      "blurb": "Om diktene",
+      "blurbHint": "{{count}} av {{max}} tegn.",
+      "note": "Hver del er et dikt, med oppsett for dikt."
+    },
+    "preview": {
+      "kicker": "Forhåndsvisning",
+      "untitled": "Fortelling uten tittel",
+      "noFacts": "Kategori og aldersgrense vises her",
+      "fillsIn": "Omslaget og kortet fylles ut underveis.",
+      "noBlurb": "Baksideteksten vises her.",
+      "coverNote": "Det automatiske omslaget er en Etikett. I steg 3 finner du fire andre utseender. Aldersgrensen kommer i steg 5.",
+      "poems_one": "{{count}} dikt",
+      "poems_few": "{{count}} dikt",
+      "poems_other": "{{count}} dikt",
+      "changesTitle": "Hva hvert valg endrer",
+      "changesText": "Skuespill har scener og en personliste. Poesi har oppsett for dikt. Teksten blir som den er hvis du bytter kategori senere."
+    },
+    "categoryRowHint": "{{category}}. Teksten blir som den er hvis du bytter.",
+    "optional": "valgfritt"
+  },
+  "categories": {
+    "fiction": "Skjønnlitteratur",
+    "poetry": "Poesi",
+    "nonfiction_essays": "Sakprosa",
+    "plays": "Skuespill"
+  },
+  "languages": {
+    "ro": "Română",
+    "en": "English",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "nb": "Norsk bokmål",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
+  },
+  "cover": {
+    "heading": "Omslag",
+    "kindLabel": "Type omslag",
+    "draw": "Tegn et omslag",
+    "preview": "Forhåndsvisning",
+    "previewLabel": "Forhåndsvisning av omslaget: {{design}}, bakgrunn i {{background}} med {{part}} i {{accent}}. Tittel {{title}}, av {{penName}}.",
+    "partLine": "understreking",
+    "partBand": "felt",
+    "partPattern": "mønster",
+    "untitled": "Fortelling uten tittel",
+    "pickBackground": "Velg en bakgrunn. Vi legger til tittelen og pseudonymet.",
+    "designs": "Bakgrunner",
+    "tileTitle": "Tittel",
+    "changeColours": "Endre fargene",
+    "background": "Bakgrunn",
+    "accent": "Mønster eller aksent",
+    "backgroundChoice": "Bakgrunn: {{colour}}",
+    "accentChoice": "Mønster eller aksent: {{colour}}",
+    "accentNotePlain": "Gir farge til streken under tittelen.",
+    "accentNoteTwotone": "Gir farge til feltet nederst, der tittelen står.",
+    "accentNotePattern": "Dette gir farge til mønsteret.",
+    "autoContrast": "Vi velger mørk eller lys tekst, så tittelen alltid er lett å lese.",
+    "drawnNote": "Tegnede omslag krever ingen bilderettigheter og vises med en gang.",
+    "automatic": {
+      "intro": "Hopp over dette, så velger vi et av disse omslagene. Du kan endre det når som helst.",
+      "current": "Nå: {{design}}, valgt automatisk.",
+      "chosen": "Du har valgt et omslag.",
+      "use": "Bruk det automatiske omslaget"
+    },
+    "designNames": {
+      "ink": "Blekk",
+      "violet": "Fiolett",
+      "raspberry": "Bringebær",
+      "coral": "Korall",
+      "orange": "Oransje",
+      "yellow": "Gul",
+      "green": "Grønn",
+      "turquoise": "Turkis",
+      "sky": "Himmel",
+      "blue": "Blå",
+      "lilac": "Lilla",
+      "pink": "Rosa",
+      "stripes": "Gullstriper",
+      "dots": "Prikker",
+      "grid": "Rutepapir",
+      "waves": "Bølger",
+      "starry": "Stjernenatt",
+      "sparkles": "Glitter",
+      "twotone": "Tofarget",
+      "arches": "Buer",
+      "rings": "Ringer",
+      "forestwaves": "Skogsbølger",
+      "blushdots": "Rosenprikker",
+      "skylines": "Himmellinjer",
+      "goldgrid": "Gullruter",
+      "plum": "Plomme",
+      "gold": "Gull",
+      "blush": "Rosenrød",
+      "sage": "Salvie",
+      "paper": "Papir",
+      "crimson": "Karmosin",
+      "seaglass": "Sjøglass",
+      "peach": "Fersken",
+      "pistachio": "Pistasj",
+      "candy": "Sukkertøy",
+      "linkblue": "Indigo",
+      "classic_luceafarul": "Aftenstjerne",
+      "classic_the_raven": "Ravn",
+      "classic_goblin_market": "Trollfrukt"
+    },
+    "colourNames": {
+      "ink": "Blekk",
+      "violet": "Fiolett",
+      "raspberry": "Bringebær",
+      "coral": "Korall",
+      "orange": "Oransje",
+      "yellow": "Gul",
+      "green": "Grønn",
+      "turquoise": "Turkis",
+      "sky": "Himmel",
+      "blue": "Blå",
+      "lilac": "Lilla",
+      "pink": "Rosa",
+      "plum": "Plomme",
+      "gold": "Gull",
+      "blush": "Rosenrød",
+      "sage": "Salvie",
+      "paper": "Papir",
+      "crimson": "Karmosin",
+      "seaglass": "Sjøglass",
+      "peach": "Fersken",
+      "pistachio": "Pistasj",
+      "candy": "Sukkertøy",
+      "linkblue": "Indigo"
+    },
+    "uploadLater": "Har du et eget bilde? Lagre fortellingen, og last det opp i innstillingene for fortellingen.",
+    "uploadChosen": "Det opplastede bildet er omslaget. Velg et design nedenfor for å bytte.",
+    "newDesign": "Ny",
+    "designNameNew": "{{name}}, ny",
+    "look": {
+      "styleLabel": "Utseende",
+      "fontLabel": "Skrift i tittelen",
+      "styles": {
+        "label": "Etikett",
+        "big_title": "Stor tittel",
+        "initial": "Forbokstav",
+        "picture": "Bilde",
+        "custom": "Eget"
+      },
+      "fonts": {
+        "reading": "Literata",
+        "display": "Funnel Display",
+        "sans": "Inter",
+        "hand": "Playwrite Cuba"
+      },
+      "automaticNote": "Automatiske omslag har alltid en etikett. Skriften i tittelen kan endres.",
+      "saveCoverFirst": "Lagre omslaget først, og velg utseende etterpå.",
+      "saved": "Utseendet er lagret.",
+      "failed": "Kunne ikke lagre utseendet. Prøv igjen.",
+      "doesNotFit": "Det utseendet passer ikke til dette omslaget. Lagre omslaget først.",
+      "needsForAutomatic": "Stor tittel og Forbokstav trenger en bakgrunn nedenfor. Bilde og Eget trenger et opplastet bilde.",
+      "needsForDrawn": "Bilde og Eget trenger et opplastet bilde.",
+      "needsForUpload": "Etikett, Stor tittel og Forbokstav trenger en bakgrunn nedenfor."
+    }
+  },
+  "preview": {
+    "eyebrow": "Slik ser leserne den",
+    "onlyYou": "Bare du",
+    "noBlurb": "Baksideteksten vises her.",
+    "deleteLater": "Du kan slette den senere i innstillingene for fortellingen. Den skjules med en gang og er borte for godt etter 30 dager. Du kan angre til da."
+  },
+  "errors": {
+    "titleMissing": "Gi fortellingen en tittel.",
+    "titleTooLong": "Titler kan ha høyst 200 tegn.",
+    "blurbTooLong": "Baksidetekster kan ha høyst 500 tegn.",
+    "languageMissing": "Velg språket i fortellingen.",
+    "categoryMissing": "Velg en kategori.",
+    "tagTooLong": "Emneord kan ha høyst 40 tegn.",
+    "tooManyTags": "Opptil 10 emneord.",
+    "duplicateTag": "To emneord er like når vi ser bort fra store bokstaver og aksenter.",
+    "loadFailed": "Kunne ikke hente denne siden. Prøv igjen.",
+    "storyIdInvalid": "Kunne ikke opprette fortellingen. Last inn siden på nytt, og prøv igjen.",
+    "ratingRequired": "Velg en aldersgrense.",
+    "aiRequired": "Si om du har brukt KI.",
+    "abuseNeedsRating": "Fortellinger om overgrep, mishandling eller tvang må ha aldersgrensen Unge voksne eller Voksne.",
+    "abuseNeedsNote": "Fortellinger om overgrep, mishandling eller tvang må ha en innholdsmerknad.",
+    "contentNoteTooLong": "Innholdsmerknader kan ha høyst {{max}} tegn.",
+    "chapterCreateFailed": "Fortellingen er lagret, men kapittel én ble ikke åpnet. Åpne det fra Skriv.",
+    "ratingReasonsMissing": "Kryss av for minst én grunn til aldersgrensen Unge voksne eller Voksne.",
+    "setInInvalid": "Velg et land fra listen.",
+    "setInTooMany": "Opptil 5 land.",
+    "genreInvalid": "Velg en sjanger fra listen.",
+    "genresTooMany": "Opptil 3 sjangre.",
+    "pickCategory": "Velg en for å gå videre.",
+    "blurbMissing": "Skriv en baksidetekst på en eller to setninger for å gå videre.",
+    "moodInvalid": "Velg en stemning fra listen.",
+    "moodsTooMany": "Opptil 2 stemninger."
+  },
+  "storyCard": {
+    "settings": "Innstillinger for fortellingen",
+    "seePage": "Se siden til fortellingen",
+    "writeChapterOne": "Skriv kapittel én",
+    "continueChapter": "Fortsett på kapittel {{number}}",
+    "manageChapters": "Administrer kapitler",
+    "languages": "Språk",
+    "atlas": "Story Atlas",
+    "chaptersOut_one": "{{count}} kapittel publisert",
+    "chaptersOut_few": "{{count}} kapitler publisert",
+    "chaptersOut_other": "{{count}} kapitler publisert",
+    "inDraft": "kapittel {{number}} er utkast",
+    "nothingPublished": "ingenting publisert ennå",
+    "chapters": "Kapitler",
+    "seeAllStats": "Se all statistikk",
+    "open": "Åpne",
+    "reads_one": "{{value}} lesning",
+    "reads_few": "{{value}} lesninger",
+    "reads_other": "{{value}} lesninger"
+  },
+  "status": {
+    "heading": "Status og kommentarer",
+    "label": "Status",
+    "ongoing": "Pågår",
+    "completed": "Fullført",
+    "hint": "Vises på kortet til fortellingen, og leserne kan filtrere etter det. Går du tilbake til Pågår, fjernes merket for siste kapittel.",
+    "filterLabel": "Vis",
+    "all": "Alle fortellinger"
+  },
+  "visibility": {
+    "heading": "Hvem som kan lese den",
+    "label": "Hvem som kan lese den",
+    "options": {
+      "public": "Offentlig",
+      "unlisted": "Ikke listet",
+      "private": "Privat"
+    },
+    "hints": {
+      "public": "Finnes i Les, i søk, under emneord og på profilen.",
+      "unlisted": "Bare de som har lenken, kan lese den. Den er skjult i Les, i søk, under emneord og på profilen. De som har lagret eller følger den, beholder det.",
+      "private": "Bare du kan lese den, også når kapitler er publisert. Ingen får vite om nye kapitler."
+    },
+    "chosenHint": "{{name}}: {{hint}}"
+  },
+  "readOn": {
+    "hints": {
+      "web_and_app": "Kapitlene åpnes på nettet og i appen.",
+      "app_only": "På nettet vises omslaget, baksideteksten og kapittellisten. Kapitlene åpnes i appen, der det er vanskeligere å kopiere."
+    },
+    "notYet": "{{productName}}-appene er ikke ute ennå, så innloggede lesere leser alle kapitler på nettet. Vi sier fra før «Bare i appen» begynner å gjelde."
+  },
+  "whoCanReadCard": {
+    "heading": "Hvem kan lese denne fortellingen?",
+    "visibility": "Synlighet",
+    "appOnly": "Bare i appen"
+  },
+  "comments": {
+    "label": "Hvem som kan kommentere",
+    "everyone": "Alle",
+    "followers": "Bare følgere",
+    "nobody": "Ingen",
+    "everyoneNote": "Leserne kan kommentere alle kapitler.",
+    "followersNote": "Bare følgere kan kommentere. Kommentarer som er publisert, blir stående.",
+    "nobodyNote": "Skjuler kommentarene som finnes, og stopper nye."
+  },
+  "commentPause": {
+    "label": "Sett nye kommentarer på pause",
+    "offNote": "Kommentarer som er publisert, blir stående, og de kan fortsatt rapporteres.",
+    "until": "På pause til {{when}}.",
+    "lengthLabel": "Hvor lenge",
+    "lengths": {
+      "24h": "24 timer",
+      "3d": "3 dager",
+      "7d": "7 dager"
+    }
+  },
+  "quoteCards": {
+    "label": "Sitatkort og lenker til tekststeder",
+    "on": "På. Leserne kan dele ett tekststed fra hvert kapittel som bilde, og lenker som åpnes på et tekststed.",
+    "off": "Av. Leserne kan bare dele lenker til kapitler, ikke sitatkort eller lenker til tekststeder."
+  },
+  "pictureSharing": {
+    "label": "Deling av bilder",
+    "on": "På. Leserne kan dele kontrollerte bilder fra kapitlene som et kort med pseudonymet og en lenke.",
+    "off": "Av. Leserne kan ikke dele bilder fra kapitlene."
+  },
+  "cardColour": {
+    "label": "Farge på sitatkort og bildekort",
+    "ourDefault": "Standard",
+    "hint": "Nye kort fra leserne får først denne fargen. Hver leser kan velge en annen."
+  },
+  "settings": {
+    "documentTitle": "{{title}} · Innstillinger",
+    "heading": "Innstillinger for fortellingen",
+    "save": "Lagre endringene",
+    "saving": "Lagrer …",
+    "saved": "Lagret.",
+    "saveFailed": "Kunne ikke lagre endringene. Prøv igjen.",
+    "notFound": "Fant ikke fortellingen på denne kontoen.",
+    "intro": "{{title}}. Leserne ser endringene når de er lagret.",
+    "unsaved": "Du har endringer som ikke er lagret.",
+    "cancel": "Avbryt",
+    "applyNote": "Endringene gjelder når du trykker på Lagre endringene."
+  },
+  "deleteStory": {
+    "heading": "Slett denne fortellingen",
+    "intro": "Fortellingen og kapitlene skjules med en gang og er borte for godt etter 30 dager.",
+    "button": "Slett fortellingen",
+    "keep": "Behold fortellingen",
+    "deleted": "Fortellingen er slettet. Den er skjult nå og borte for godt {{date}}.",
+    "undo": "Angre",
+    "dialogTitle": "Slette {{title}}?",
+    "typeTitle": "Skriv tittelen for å slette den",
+    "titleMismatch": "Skriv tittelen nøyaktig som ovenfor.",
+    "confirm": "Slett fortellingen",
+    "failed": "Fortellingen ble ikke slettet. Prøv igjen.",
+    "undoFailed": "Kunne ikke hente tilbake fortellingen. Prøv igjen.",
+    "dialogBody": "Den skjules med en gang og ligger 30 dager under Nylig slettet, der du kan angre. Deretter slettes den for godt.",
+    "goesPublished_one": "{{count}} publisert kapittel",
+    "goesPublished_few": "{{count}} publiserte kapitler",
+    "goesPublished_other": "{{count}} publiserte kapitler",
+    "goesDrafts_one": "{{count}} utkast",
+    "goesDrafts_few": "{{count}} utkast",
+    "goesDrafts_other": "{{count}} utkast",
+    "goesComments": "kommentarene til dem",
+    "goesWith": "Dette følger med: {{list}}.",
+    "goesNothing": "Ingen kapitler ennå, så ikke noe annet følger med."
+  },
+  "recentlyDeleted": {
+    "heading": "Nylig slettet",
+    "deletedWhen": "Slettet {{when}}",
+    "goneOnLine": "borte for godt {{date}}"
+  },
+  "labels": {
+    "heading": "Merking",
+    "intro": "Merkingen vises på kortet og siden til fortellingen. Du må krysse av for fanfiksjon og parodi.",
+    "fanFiction": "Fanfiksjon",
+    "fanFictionHint": "Bruker karakterer eller en verden fra en annens bok, film, spill eller serie.",
+    "parody": "Parodi",
+    "parodyHint": "Etterligner et annet verk med vilje for å gjøre narr av det eller kommentere det.",
+    "abuse": "Handler om overgrep, mishandling eller tvang",
+    "abuseHint": "Overgrep, mishandling, tvang eller grooming er et tema. Må ha aldersgrensen Unge voksne eller Voksne og en innholdsmerknad.",
+    "contentNote": "Innholdsmerknad",
+    "contentNoteHint": "En kort advarsel som leserne ser først. {{count}} av {{max}} tegn.",
+    "rating": "Aldersgrense",
+    "required": "(må fylles ut)",
+    "ratingNoteAllAges": "Hvem som helst kan finne og lese den. Velg Unge voksne eller Voksne for å skjule den for yngre lesere.",
+    "ratingNoteHidden": "Skjult for alle under {{age}} år i søk, i Les og på profilen. Leserne ser aldersgrensen først.",
+    "ratingUnderSixteen": "Skribenter under 16 år kan velge For alle.",
+    "ratingUnderEighteen": "Skribenter under 18 år kan velge For alle eller Unge voksne.",
+    "adultNeeds18": "Aldersgrensen Voksne er for skribenter som er 18 år eller eldre. Vil du publisere, må du endre det som gjør at fortellingen trenger den, og så senke aldersgrensen, eller la fortellingen være privat.",
+    "adultClosed": "Bare du kan se denne fortellingen nå.",
+    "guide": {
+      "all_ages": {
+        "who": "For alle som er gamle nok til å bli med, og fin å bruke i klassen",
+        "what": "Kan inneholde mild vold og fare, noe banning, romantikk uten seksuelle detaljer, triste eller skumle temaer."
+      },
+      "13_plus": {
+        "who": "For alle som er gamle nok til å bli med, og fin å bruke i klassen",
+        "what": "Kan inneholde mild vold og fare, noe banning, romantikk uten seksuelle detaljer, triste eller skumle temaer."
+      },
+      "16_plus": {
+        "who": "For lesere som er 16 år eller eldre",
+        "what": "Kan inneholde grov banning, mer intens vold, sex som nevnes, men ikke skildres, narkotika og alkohol. Kan også inneholde selvskading som er behandlet med omtanke, med en innholdsmerknad der det trengs."
+      },
+      "18_plus": {
+        "who": "For lesere som er 18 år eller eldre",
+        "what": "Kan inneholde detaljert sex mellom voksne, grafisk vold og sjangeren Erotikk, som alltid gir aldersgrensen Voksne."
+      }
+    },
+    "guideRule": "Ved alle aldersgrenser: ikke noe seksuelt innhold som involverer noen under 18 år, virkelige eller oppdiktede. Usikker? Velg den høyeste aldersgrensen. Teamet vårt kan endre den hvis en leser rapporterer det.",
+    "reasons": "Hvorfor er den {{rating}}?",
+    "reasonsHint": "Kryss av for alt som passer.",
+    "reasonNames": {
+      "sexual_content": "Seksuelt innhold",
+      "nudity": "Nakenhet",
+      "graphic_violence": "Grafisk vold eller blod og gørr",
+      "strong_language": "Grovt språk",
+      "drugs": "Narkotika",
+      "self_harm": "Selvskading",
+      "dark_themes": "Mørke temaer"
+    },
+    "ai": "Har du brukt KI?",
+    "aiHint": "Vises som merking. Hvis noen rapporterer at den mangler, avgjør et menneske i teamet vårt. Vi bruker aldri KI-detektorer.",
+    "previewBanner": "{{rating}}: skjult for lesere under {{age}} år",
+    "ratingsLink": "Hva aldersgrensene betyr",
+    "abuseWithNeeds": "Handler om overgrep, mishandling eller tvang (må ha aldersgrensen Unge voksne eller Voksne og en innholdsmerknad)",
+    "ratingExplained": "Hva aldersgrensen betyr",
+    "choose": "Velg"
+  },
+  "rating": {
+    "all_ages": "For alle",
+    "13_plus": "For alle",
+    "16_plus": "Unge voksne",
+    "18_plus": "Voksne"
+  },
+  "aiDisclosure": {
+    "no_ai": "Ingen KI",
+    "ai_brainstorming": "KI til idémyldring eller disposisjon",
+    "partly_ai_written": "Delvis skrevet av KI",
+    "undisclosed": "Skrevet av KI uten at det er oppgitt"
+  },
+  "pills": {
+    "fanFiction": "Fanfiksjon",
+    "parody": "Parodi"
+  },
+  "rankBadges": {
+    "legend": "Merker på omslaget",
+    "intro": "Omslaget viser de beste plasseringene fortellingen har under emneordene, for eksempel «Nr. 4 i Fantasy». Vi viser de 3 beste, eller du kan velge opptil 3 emneord her. Plasseringene kommer når fortellingen har fått lesere.",
+    "pickLabel": "Emneord som skal vises som merker",
+    "rankOf": "{{tag}} · nr. {{rank}} av {{count}}",
+    "noRank": "{{tag}} · ingen plassering ennå",
+    "automatic": "Viser de 3 beste plasseringene.",
+    "picked_one": "Viser det {{count}} emneordet du har valgt.",
+    "picked_few": "Viser de {{count}} emneordene du har valgt.",
+    "picked_other": "Viser de {{count}} emneordene du har valgt.",
+    "useBest": "Vis de 3 beste plasseringene i stedet",
+    "full": "3 er valgt. Slå av ett for å velge et annet.",
+    "noTags": "Godkjente emneord vises her når fortellingen er lagret med emneord.",
+    "saved": "Lagret. Leserne ser merkene om noen minutter.",
+    "saveFailed": "Kunne ikke lagre merkene. Prøv igjen."
+  },
+  "dashboard": {
+    "fewerThanFive": "færre enn 5",
+    "fewerShort": "< 5",
+    "loadFailed": "Kunne ikke hente tallene. Prøv igjen.",
+    "totals": {
+      "heading": "Slik svarer leserne",
+      "periodLabel": "Tidsrom",
+      "last30Days": "Siste 30 dager",
+      "allTime": "Hele tiden",
+      "reads": "Lesninger",
+      "likes": "Likerklikk",
+      "readers": "Lesere",
+      "notes": "Kommentarer",
+      "upFirst": "opp {{value}} % fra måneden før",
+      "downFirst": "ned {{value}} % fra måneden før",
+      "up": "opp {{value}} %",
+      "down": "ned {{value}} %",
+      "same": "det samme som måneden før",
+      "privacyLine": "Skribenter ser aldri hvem som har lest. Under 5 lesere vises som «færre enn 5».",
+      "privacyFact": "Bare totaler",
+      "privacyTipLabel": "Om bare totaler"
+    },
+    "followers": {
+      "rangeLabel": "Tidsrom",
+      "rangesInSentence": {
+        "7": "siste 7 dager",
+        "30": "siste 30 dager",
+        "90": "siste 90 dager",
+        "365": "siste 365 dager"
+      },
+      "plotName": "Følgere over tid, {{range}}",
+      "tableCaption": {
+        "day": "Følgere ved slutten av hver dag, {{range}}",
+        "week": "Følgere ved slutten av hver uke, {{range}}",
+        "month": "Følgere ved slutten av hver måned, {{range}}"
+      },
+      "whenColumn": {
+        "day": "Dag",
+        "week": "Uka fra",
+        "month": "Måned"
+      },
+      "totalColumn": "Følgere",
+      "gainedColumn": {
+        "day": "Nye den dagen",
+        "week": "Nye den uken",
+        "month": "Nye den måneden"
+      },
+      "tipTotal_one": "{{value}} følger",
+      "tipTotal_few": "{{value}} følgere",
+      "tipTotal_other": "{{value}} følgere",
+      "tipTotalFew": "færre enn 5 følgere",
+      "tipWhen": {
+        "day": "{{date}}",
+        "week": "uken fra {{date}}",
+        "month": "{{date}}"
+      },
+      "tipGained": "+{{value}}",
+      "tipGainedFew": "færre enn 5 nye",
+      "loadFailed": "Kunne ikke hente følgerne. Prøv igjen.",
+      "boxHeading": "Følgere over tid",
+      "rangesShort": {
+        "7": "7 dager",
+        "30": "30 dager",
+        "90": "90 dager",
+        "365": "12 måneder"
+      },
+      "viewLabel": "Vis som",
+      "chart": "Diagram",
+      "table": "Tabell"
+    },
+    "notPublished": {
+      "heading": "Ikke publisert ennå",
+      "empty": "Ingenting venter: Alle kapitler er publisert.",
+      "savedWhen": "lagret {{when}}",
+      "edit": "Rediger",
+      "reschedule": "Endre tidspunktet",
+      "rowTitle": "{{story}} · kapittel {{number}}"
+    },
+    "table": {
+      "regionLabel": "Tall for hvert kapittel av {{title}}. Rull sidelengs på små skjermer.",
+      "caption": "Tall for hvert kapittel, hele tiden.",
+      "chapter": "Kapittel",
+      "status": "Status",
+      "reads": "Lesninger",
+      "likes": "Likerklikk",
+      "comments": "Kommentarer",
+      "row": "{{number}} · {{title}}"
+    },
+    "comments": {
+      "onChapter": "til kapittel {{number}} · {{when}}",
+      "reply": "Svar",
+      "replyLabel": "Svar {{name}} om kapittel {{number}}",
+      "empty": "Ingen kommentarer ennå. Kommentarer fra leserne til kapitlene vises her.",
+      "onChapterOf": "til kapittel {{number}} av {{title}} · {{when}}",
+      "boxHeading": "Siste kommentarer",
+      "inbox": "Innboks",
+      "rowMeta": "{{name}} · kommentar til {{title}}, kapittel {{number}} · {{when}}",
+      "quote": "«{{text}}»"
+    }
+  },
+  "allComments": {
+    "documentTitle": "Kommentarer til kapitlene",
+    "back": "Skriv",
+    "eyebrow": "Skriv · kommentarer",
+    "heading": "Kommentarer til kapitlene",
+    "lead": "Kommentarer fra leserne til hvert kapittel, nyeste først.",
+    "storyLabel": "Fortelling",
+    "everyStory": "Alle fortellinger",
+    "listLabel": "Kommentarer",
+    "showOlder": "Vis eldre",
+    "loadFailed": "Kunne ikke hente kommentarene. Prøv igjen."
+  },
+  "whereItShows": {
+    "heading": "Hvor den vises",
+    "intro": "Skjul kapitlene i land du velger. Leserne der ser bare siden til boka. Det går etter tilkoblingen, så en VPN kan omgå det. Søkemotorer viser siden til boka, aldri kapitlene."
+  },
+  "setIn": {
+    "label": "Foregår i",
+    "search": "Søk etter et land",
+    "hint": "Hvor handlingen foregår. {{count}} av {{max}} land.",
+    "full": "{{max}} av {{max}} land. Fjern ett for å legge til et annet.",
+    "remove": "Fjern {{country}}",
+    "groupLabel": "Land fortellingen foregår i",
+    "preview": "Foregår i {{countries}}"
+  },
+  "genres": {
+    "label": "Sjangre",
+    "search": "Søk etter en sjanger",
+    "hint": "Skriv noen bokstaver, og velg. {{count}} av {{max}} sjangre.",
+    "full": "{{max}} av {{max}} sjangre. Fjern en for å legge til en annen.",
+    "remove": "Fjern {{genre}}",
+    "groupLabel": "Sjangrene til fortellingen",
+    "needsAdultRating": "Denne sjangeren må ha aldersgrensen Voksne. Sett den under Merking, aldersgrense og KI.",
+    "suggested": "Forslag til sjangre",
+    "addSuggested": "Legg til sjangeren {{genre}}"
+  },
+  "moods": {
+    "label": "Stemninger",
+    "hint": "Hvordan det føles å lese den. Velg opptil {{max}}.",
+    "full": "{{max}} av {{max}} stemninger. Fjern krysset ved en for å velge en annen.",
+    "groupLabel": "Stemningene i fortellingen",
+    "loadFailed": "Kunne ikke hente stemningene. Prøv igjen.",
+    "fromTag": "#{{tag}} ligner på stemningen {{mood}}.",
+    "tickFromTag": "Kryss av for {{mood}}"
+  },
+  "writeEmpty": {
+    "title": "Ingenting skrevet ennå",
+    "lead": "Fortellinger, dikt og skuespill vises her, med svar fra leserne når kapittel én er publisert.",
+    "newStory": "Ny fortelling",
+    "plan": "Planlegg før du skriver",
+    "joinClass": "Bli med i en klasse",
+    "box": {
+      "title": "Alle fortellinger begynner med ett kapittel",
+      "line": "Skriv det og publiser når du er klar, så får følgerne vite om det."
+    },
+    "guides": {
+      "heading": "Guider til en første fortelling",
+      "all": "Skriveguider"
+    },
+    "steps": {
+      "label": "Hva som skjer videre",
+      "kicker": "Tre steg til den første leseren",
+      "write": {
+        "title": "Skriv kapittel 1",
+        "line": "Utkast lagres mens du skriver. Bare du ser dem."
+      },
+      "publish": {
+        "title": "Publiser nå eller en dag du velger",
+        "line": "Sett aldersgrense og kommentarer én gang, for hele fortellingen."
+      },
+      "readers": {
+        "title": "Leserne finner den",
+        "line": "Følgerne får beskjed. Kommentarer og likerklikk vises her."
+      }
+    }
+  },
+  "linesLoved": {
+    "heading": "Linjer leserne likte best",
+    "caption": "{{title}}, kapittel {{number}} · {{count}} likte den godt",
+    "captionFew": "{{title}}, kapittel {{number}} · færre enn 5 likte den godt",
+    "empty": "Ingen linjer ennå. Linjer som leserne deler eller kommenterer, vises her.",
+    "loadFailed": "Kunne ikke hente disse linjene. Prøv igjen.",
+    "quote": "«{{text}}»"
+  },
+  "settingsNav": {
+    "label": "Delene i innstillingene for fortellingen",
+    "basics": "Det viktigste",
+    "cover": "Omslag",
+    "rating": "Aldersgrense og merking",
+    "comments": "Kommentarer og deling",
+    "status": "Status og hvem som leser den",
+    "where": "Hvor den vises",
+    "languages": "Språk og klasse",
+    "delete": "Slett fortellingen",
+    "ratingHint": "Leserne ser aldersgrensen først.",
+    "deleteHint": "Skjules med en gang, ligger 30 dager under Nylig slettet, der du kan angre, og er så borte.",
+    "preview": "Forhåndsvisning",
+    "previewNote": "Endringene vises her før du lagrer.",
+    "chapterCount_one": "{{count}} kapittel",
+    "chapterCount_few": "{{count}} kapitler",
+    "chapterCount_other": "{{count}} kapitler",
+    "languagesLabel": "Språk",
+    "manageLanguages": "Administrer språk",
+    "original": "{{language}}, originalen",
+    "edition_one": "{{language}}, språkutgave, {{published}} av {{count}} kapittel oversatt",
+    "edition_few": "{{language}}, språkutgave, {{published}} av {{count}} kapitler oversatt",
+    "edition_other": "{{language}}, språkutgave, {{published}} av {{count}} kapitler oversatt"
+  },
+  "keptSketch": {
+    "heading": "Utkast fra forsiden",
+    "untitled": "Kapittel uten tittel",
+    "layouts": {
+      "prose": "Prosa",
+      "poem": "Dikt",
+      "play": "Skuespill"
+    },
+    "words_one": "{{count}} ord",
+    "words_few": "{{count}} ord",
+    "words_other": "{{count}} ord",
+    "savedWhenJoined": "lagret da du ble med",
+    "line": "Blir kapittel 1 i en ny fortelling når den har kategori, aldersgrense og språk.",
+    "makeChapter": "Gjør det til kapittel 1",
+    "delete": "Slett",
+    "confirmQuestion": "Slette utkastet for godt?",
+    "confirmLine": "Det kan ikke hentes tilbake.",
+    "deleteForGood": "Slett for godt",
+    "keep": "Behold det",
+    "deleteFailed": "Utkastet ble ikke slettet. Prøv igjen.",
+    "newStoryNote": "Utkastet fra forsiden blir kapittel 1."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "sideHeading": "Juridisk",
+  "sideMeta": "Reglene, med enkle ord",
+  "lead": "Hver del begynner med en kort versjon. Spør oss hvis de to ser ut til å si forskjellige ting.",
+  "documentsNavLabel": "Juridiske dokumenter",
+  "documents": {
+    "terms": {
+      "tab": "Vilkår",
+      "name": "Vilkår"
+    },
+    "privacy": {
+      "tab": "Personvernerklæring",
+      "name": "Personvernerklæring"
+    },
+    "guidelines": {
+      "tab": "Retningslinjer for fellesskapet",
+      "name": "Retningslinjer for fellesskapet"
+    },
+    "contact": {
+      "tab": "Kontakt",
+      "name": "Kontakt og juridiske opplysninger"
+    },
+    "accessibility": {
+      "tab": "Tilgjengelighet",
+      "name": "Tilgjengelighetserklæring"
+    }
+  },
+  "status": {
+    "label": "Status for dokumentet",
+    "version": "Versjon {{version}}",
+    "updated": "Sist oppdatert {{date}}",
+    "inLanguages": "På {{languages}}"
+  },
+  "fallbackLanguage": "Ikke oversatt ennå, og vises derfor på engelsk.",
+  "summaryHeading": "Kort sagt",
+  "shortVersion": "Kort sagt",
+  "fullText": "Hele teksten",
+  "loadFailed": {
+    "title": "Kunne ikke laste inn denne siden",
+    "body": "Kontroller forbindelsen, og prøv igjen.",
+    "retry": "Prøv igjen"
+  },
+  "notFound": {
+    "title": "Det finnes ikke noe dokument på denne adressen",
+    "body": "Velg et av dokumentene på listen."
+  },
+  "update": {
+    "regionLabel": "Oppdaterte regler",
+    "eyebrow": "Les endringene",
+    "titleOne": "Vi har oppdatert dokumentet «{{document}}»",
+    "titleMany": "Vi har oppdatert reglene våre",
+    "change": "Versjon {{version}} av «{{document}}»: {{summary}}",
+    "body": "Les og godta den nye versjonen før du publiserer noe igjen. Du kan lese som vanlig så lenge.",
+    "read": "Les hva som er endret",
+    "accept": "Godta og fortsett",
+    "accepting": "Lagrer …",
+    "failed": "Det gikk ikke. Prøv igjen."
+  },
+  "contactUs": {
+    "text": "Har du et spørsmål eller et problem med en konto?",
+    "link": "Skriv til oss"
+  },
+  "reportForm": {
+    "orderLink": "Myndigheter: send et pålegg om fjerning"
+  },
+  "country": {
+    "heading": "Land: {{place}}",
+    "yourCountry": "landet ditt",
+    "joinFrom": "I {{place}} kan du bli med fra du er {{age}} år.",
+    "consentBelow": "Er du under {{age}} år, må en forelder eller foresatt si ja først.",
+    "noConsent": "Når du er gammel nok til å bli med, trenger ingen forelder eller foresatt å si ja.",
+    "blockedBelow": "Er du under {{age}} år, kan du ikke opprette konto der, heller ikke om en forelder eller foresatt sier ja.",
+    "toVerify": "En advokat kontrollerer fortsatt denne regelen.",
+    "agesHeading": "Aldersgrenser i hvert land",
+    "agesIntro": "Alderen for å bli med, og alderen der en forelder eller foresatt må si ja først, land for land. En region med sin egen lov har en egen rad. Land som ikke står på listen, følger den strengeste regelen.",
+    "defaultName": "Alle andre land",
+    "unknownRegion": "provins eller delstat er ukjent",
+    "never": "Aldri",
+    "columns": {
+      "place": "Land eller region",
+      "join": "Kan bli med fra",
+      "consent": "Forelder må si ja under",
+      "blocked": "Sperret under"
+    }
+  },
+  "questions": {
+    "heading": "Har du spørsmål, eller vil du rapportere noe?",
+    "report": "Vil du rapportere ulovlig innhold? Alle kan bruke <report>rapportskjemaet</report>."
+  },
+  "centreName": "Juridisk senter",
+  "sideColumnLabel": "Om dette dokumentet"
+}

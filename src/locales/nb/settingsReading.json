@@ -1,0 +1,43 @@
+{
+  "chapters": {
+    "heading": "Slik ser kapitlene ut",
+    "intro": "De samme valgene som under Aa når du leser. De gjelder på alle enheter.",
+    "preview": "Forhåndsvisning",
+    "previewText": "Hver torsdag tar 14 tenåringer heisen 200 meter ned i en gammel saltgruve for å øve. Kordirigenten teller dem på vei ned."
+  },
+  "layout": {
+    "heading": "Oppsett når du leser",
+    "sidePanel": "Sidepanelet når et kapittel åpnes",
+    "shown": "Vises",
+    "hidden": "Skjult",
+    "hint": "Med «Skjult» får kapittelet hele bredden. Det siste valget ditt huskes."
+  },
+  "days": {
+    "heading": "Lesedager",
+    "intro": "Bare du ser dette. Minutter per dag lagres i to uker. Diagrammet finner du i Bibliotek.",
+    "targetHint": "1 til 600, eller tomt om du ikke vil ha et mål.",
+    "remindHint": "Ett varsel den dagen på klokkeslettet du velger, aldri om en dag du hoppet over. Ikke mellom 22.00 og 07.00, som er stilletid for alle under 18 år."
+  },
+  "writing": {
+    "heading": "Skrivedager",
+    "intro": "Bare du ser dette. En dag teller når du lagrer nye ord. Hjem og Skribenthuben viser uken.",
+    "target": "Skrivedager i uken",
+    "noTarget": "Ikke noe mål",
+    "daysOption_one": "{{count}} dag",
+    "daysOption_few": "{{count}} dager",
+    "daysOption_other": "{{count}} dager",
+    "goal": "Mål for skrivemåneden",
+    "goalOption": "{{words}} ord",
+    "streak": "Tell dager på rad",
+    "streakHint": "To hviledager i uken. Hopper du over en uke, stopper tellingen. Den siste rekken vises fortsatt.",
+    "noStreakUnder18": "Under 18 år: bare dager og mål, ingen telling av dager på rad.",
+    "saved": "Lagret.",
+    "saveFailed": "Endringen ble ikke lagret. Prøv igjen.",
+    "loadFailed": "Kunne ikke hente skrivedagene. Prøv igjen."
+  },
+  "offline": {
+    "heading": "Lesing uten nett",
+    "label": "Kommer med appene",
+    "body": "Nedlasting, lagringsplass og «bare via Wi-Fi» kommer hit sammen med appene for datamaskin og telefon."
+  }
+}

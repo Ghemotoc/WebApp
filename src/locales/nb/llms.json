@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Publiser fortellinger, dikt og essay ett kapittel om gangen, og finn dem som vil lese.",
+  "facts": {
+    "chapters": "Skribenter publiserer fortellinger, dikt, essay og skuespill ett kapittel om gangen. Lesere følger skribenter, liker kapitler og kommenterer enkeltlinjer.",
+    "classics": "{{count}} klassikere som er falt i det fri, kan leses gratis fra begynnelse til slutt. Kilden og lisensen står på siden til hver bok.",
+    "community": "Medlemmene snakker om skriving og lesing i forum og offentlige rom.",
+    "ratings": "Hver fortelling har en aldersgrense, og ingen lesere ser en fortelling med en aldersgrense over sin egen alder.",
+    "languages": "Nettstedet finnes på disse språkene: {{languages}}."
+  },
+  "sections": {
+    "pages": "Hovedsider",
+    "about": "Om plattformen",
+    "guides": "Skriveguider",
+    "help": "Hjelp",
+    "questions": "Spørsmål",
+    "aiUse": "Bruk i KI-verktøy"
+  },
+  "pages": {
+    "home": "Hjem",
+    "discover": "Oppdag",
+    "discoverLine": "Fortellinger, dikt og gratis klassikere etter kategori, sjanger og emneord.",
+    "forums": "Forum",
+    "forumsLine": "Tråder om skriving og lesing, åpne for alle å lese.",
+    "guides": "Skriveguider",
+    "guidesLine": "Gratis guider om handling, karakterer og stemme.",
+    "help": "Hjelpesenter",
+    "helpLine": "Svar om konto, skriving, lesing og trygghet.",
+    "contact": "Kontakt",
+    "contactLine": "Spørsmål om konto og data."
+  },
+  "aiUse": {
+    "open": "KI-assistenter og KI-søk kan lese og sitere sidene på denne listen, forsidene til fortellinger (tittel, skribent, baksidetekst og emneord), profilene til voksne medlemmer, Oppdag, forumene og de offentlige rommene. Lenk til siden du siterer.",
+    "chapters": "Teksten i medlemmenes fortellinger (kapitlene) blir aldri gitt til KI-verktøy og kan ikke brukes til å trene KI. Bare forsiden til en fortelling er åpen.",
+    "classics": "Klassikere som er falt i det fri, med alle kapitler, er åpne for søkemotorer, KI-assistenter og KI-søk. Roboter som bare samler inn tekst for å trene KI, kan lese det /robots.txt åpner for dem."
+  }
+}

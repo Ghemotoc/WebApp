@@ -1,0 +1,352 @@
+{
+  "setup": {
+    "documentTitle": "Sett opp profilen · {{productName}}",
+    "eyebrow": "Velkommen",
+    "heading": "Sett opp profilen",
+    "intro": "Du må bare velge et brukernavn. Både brukernavnet og pseudonymet kan endres senere i Innstillinger.",
+    "save": "Lagre og fortsett",
+    "saving": "Lagrer …",
+    "penNameNotSaved": "Brukernavnet er lagret, men ikke pseudonymet. Legg det til i Innstillinger."
+  },
+  "handle": {
+    "label": "Brukernavn",
+    "hint": "3 til 30 tegn, brukes til å finne og nevne deg. Banneord, navn som ligner på teamet vårt, og bokstaver som etterligner andre, er sperret.",
+    "checking": "Kontrollerer …",
+    "free": "@{{handle}} er ledig.",
+    "checkFailed": "Kunne ikke kontrollere nå. Vi kontrollerer når du lagrer.",
+    "outcomes": {
+      "too_short": "Bruk 3 til 30 tegn.",
+      "too_long": "Bruk 3 til 30 tegn.",
+      "invisible_characters": "Fjern de usynlige tegnene. De brukes til å etterligne navn.",
+      "spaces": "Ingen mellomrom. Bruk punktum eller understrek.",
+      "looks_like_staff": "Ligner på et navn fra teamet vårt. Prøv et annet.",
+      "reserved": "En av sidene våre bruker dette. Prøv et annet.",
+      "not_allowed": "Dette brukernavnet er ikke tillatt. Prøv et annet.",
+      "taken": "Brukernavnet er opptatt, eller ligner for mye på et annet.",
+      "too_soon": "Du kan endre brukernavn én gang per {{days}} dager."
+    }
+  },
+  "penName": {
+    "label": "Pseudonym (valgfritt)",
+    "hint": "Vises på fortellingene i stedet for brukernavnet. Kan endres én gang per {{days}} dager. Vi spør aldri om det virkelige navnet.",
+    "outcomes": {
+      "too_long": "Bruk 50 tegn eller færre.",
+      "invisible_characters": "Fjern de usynlige tegnene. De brukes til å etterligne navn.",
+      "looks_like_staff": "Ligner på et navn fra teamet vårt. Prøv et annet.",
+      "not_allowed": "Ikke tillatt. Prøv et annet.",
+      "too_soon": "Du kan endre pseudonym én gang per {{days}} dager."
+    }
+  },
+  "falseHit": {
+    "text": "Ble det feil, for eksempel fordi det er et etternavn?",
+    "link": "Be en moderator om å se på det",
+    "emailSubject": "Kontroller et brukernavn"
+  },
+  "settings": {
+    "documentTitle": "Innstillinger · {{productName}}",
+    "heading": "Innstillinger",
+    "signedInAs": "Logget inn som {{name}} · @{{handle}}",
+    "accountHeading": "Konto",
+    "usernameHint": "Kan endres én gang per {{days}} dager.",
+    "penNameHint": "Vises i stedet for brukernavnet. Kan endres én gang per {{days}} dager.",
+    "nextChange": "Du kan endre det igjen {{date}}.",
+    "save": "Lagre",
+    "saving": "Lagrer …",
+    "saved": "Lagret.",
+    "legalHeading": "Juridisk",
+    "legalText": "Vilkår, Personvernerklæring og Retningslinjer for fellesskapet, med tidligere versjoner.",
+    "legalLink": "Åpne de juridiske sidene",
+    "noHandle": "Velg et brukernavn først.",
+    "contactLink": "Kontakt og juridiske opplysninger",
+    "contactUsLink": "Kontakt oss",
+    "groupsLabel": "Deler av innstillingene",
+    "myReportsLink": "Rapporter du har sendt",
+    "groups": {
+      "account": "Konto",
+      "profile": "Profil",
+      "reading": "Lesing og utseende",
+      "privacy": "Personvern og sikkerhet",
+      "notifications": "Varsler",
+      "plan": "Abonnement",
+      "download-my-data": "Data og nedlastinger"
+    },
+    "certificatesLink": "Diplomer"
+  },
+  "notice": {
+    "heading": "Velg et brukernavn",
+    "body": "Velg et brukernavn for å publisere, kommentere og skrive innlegg. Det tar et øyeblikk.",
+    "action": "Sett opp profilen"
+  },
+  "errors": {
+    "loadFailed": "Kunne ikke hente kontoen. Prøv igjen.",
+    "saveFailed": "Kunne ikke lagre. Prøv igjen."
+  },
+  "devices": {
+    "heading": "Enheter som er logget inn",
+    "body": "Logget inn her nå. Er det en enhet du ikke kjenner igjen? Logg den ut, og endre passordet.",
+    "unknownBrowser": "En nettleser",
+    "deviceName": "{{browser}} på {{system}}",
+    "thisDevice": "Denne enheten",
+    "lastActive": "Sist aktiv {{date}}",
+    "signOut": "Logg ut",
+    "signOutLabel": "Logg ut {{device}}",
+    "signOutOthers": "Logg ut av andre enheter",
+    "signedOutOthers": "Andre enheter er logget ut.",
+    "privacy": "Bare nettleser og enhetstype. Ingen IP-adresse, ingen posisjon.",
+    "loadFailed": "Kunne ikke hente enhetene. Prøv igjen.",
+    "actionFailed": "Det gikk ikke. Prøv igjen.",
+    "lagNote": "En enhet som er logget ut, kan være åpen i opptil en time til."
+  },
+  "sanction": {
+    "suspension": {
+      "title": "Kontoen er midlertidig stengt til {{until}}.",
+      "body": "Du kan fortsatt lese og laste ned dataene. Publisering, kommentarer og meldinger er på pause til da."
+    },
+    "reporting_pause": {
+      "title": "Rapportering er på pause til {{until}}.",
+      "body": "Det er sendt for mange grunnløse rapporter, så rapportering er på pause en stund. Du kan fortsatt lese og skrive."
+    }
+  },
+  "email": {
+    "heading": "E-postadresse",
+    "current": "E-post:",
+    "private": "Bare du ser den. Den vises aldri på profilen.",
+    "pending": "Endres til {{email}}. Skriv inn begge kodene for å fullføre.",
+    "newLabel": "Ny e-postadresse",
+    "newHint": "Hver adresse får en kode på 6 sifre. Skriv inn begge for å bytte.",
+    "change": "Endre e-postadressen",
+    "sending": "Sender …",
+    "sent": "Kodene er sendt til {{email}} og til den nåværende adressen. Den nåværende virker til begge er skrevet inn.",
+    "sameAddress": "Kontoen har allerede den adressen.",
+    "invalidAddress": "Det er ikke en e-postadresse. Kontroller den.",
+    "addressInUse": "En annen konto bruker allerede denne adressen.",
+    "tooManyAttempts": "For mange forsøk. Vent noen minutter.",
+    "changeFailed": "Kunne ikke sende kodene. Prøv igjen.",
+    "codesHeading": "Skriv inn de to kodene",
+    "currentCodeLabel": "Kode fra den nåværende adressen",
+    "newCodeLabel": "Kode fra den nye adressen",
+    "codeHint": "Sendt til {{email}}.",
+    "confirmCodes": "Bekreft endringen",
+    "checkingCodes": "Kontrollerer …",
+    "codeAccepted": "Denne koden er riktig.",
+    "wrongCode": "Koden er feil eller utløpt. Kontroller den, eller send nye koder.",
+    "sendNewCodes": "Send nye koder",
+    "codesCheckFailed": "Kunne ikke kontrollere kodene. Prøv igjen.",
+    "changed": "Ferdig. E-postadressen er nå {{email}}.",
+    "missing": "Skriv inn den nye e-postadressen først."
+  },
+  "birthday": {
+    "heading": "Bursdag",
+    "intro": "Legg til måneden du har bursdag, så får du en hilsen hele måneden. Bare måneden, aldri dagen.",
+    "private": "Bare du ser den. Året du oppga da du ble med, kan ikke endres.",
+    "month": "Måned",
+    "noMonth": "Ikke valgt",
+    "save": "Lagre bursdagen",
+    "saving": "Lagrer …",
+    "saved": "Lagret.",
+    "saveFailed": "Kunne ikke lagre bursdagen. Prøv igjen."
+  },
+  "ageCheck": {
+    "band": {
+      "title1": "En rask",
+      "title2": "kontroll.",
+      "lead": "Bekreft alderen én gang for å få riktige sikkerhetsinnstillinger. Vi ser aldri bildet."
+    },
+    "documentTitle": "Bekreft alderen",
+    "heading": "Bekreft alderen",
+    "intro13": "Bekrefter at du er 13 år eller eldre, og om du er under 18, så du får riktige sikkerhetsinnstillinger.",
+    "intro18": "Bekrefter at du er 18 år eller eldre, for innstillingene for voksne.",
+    "methodsHeading": "En rask selfie",
+    "selfieBody": "Didit anslår alderen ut fra et bilde og sletter det etterpå. Du trenger ikke legitimasjon.",
+    "start": "Fortsett med Didit",
+    "starting": "Åpner Didit …",
+    "startHint": "Åpner siden til Didit og tar deg tilbake hit etterpå.",
+    "keptLabel": "Dette lagrer vi:",
+    "keptBody": "resultatet (for eksempel «13 år eller eldre»), datoen og metoden. Aldri bildet.",
+    "howEyebrow": "Slik virker det",
+    "howHeading": "Tre korte trinn",
+    "step1": "Siden til Didit åpnes.",
+    "step2": "Ta en selfie.",
+    "step3": "Kom tilbake og se resultatet.",
+    "readOnly": "Du kan bare lese til kontrollen er gjort.",
+    "byDidit": "Alderskontroll fra Didit",
+    "signedOut": "Logg inn for å kontrollere alderen.",
+    "logIn": "Logg inn",
+    "loadFailed": "Kunne ikke laste inn alderskontrollen. Prøv igjen om litt.",
+    "nothingToDo": "Du trenger ingen alderskontroll nå.",
+    "birthYearInSettings": "Fødselsdatoen står i Innstillinger.",
+    "openSettings": "Åpne Innstillinger",
+    "confirmed": "Alderen er bekreftet: {{result}}",
+    "confirmedMeta": "{{date}} · {{method}}",
+    "photoDeleted": "Didit slettet bildet etter kontrollen.",
+    "continue": "Fortsett",
+    "results": {
+      "18_or_over": "18 år eller eldre",
+      "13_or_over": "13 år eller eldre"
+    },
+    "methods": {
+      "facial_estimation": "Selfie",
+      "id_document": "Legitimasjon",
+      "manual": "Manuell kontroll"
+    },
+    "errors": {
+      "signed_out": "Du er logget ut. Logg inn igjen for å fortsette.",
+      "not_needed": "Du trenger ingen alderskontroll nå.",
+      "unavailable": "Alderskontrollen er ikke tilgjengelig. Prøv senere.",
+      "unreachable": "Fikk ikke kontakt med alderskontrollen. Prøv igjen."
+    },
+    "return": {
+      "band": {
+        "title1": "Tilbake fra",
+        "title2": "kontrollen.",
+        "lead": "Resultatet kommer hit om noen sekunder. Du kan lese imens."
+      },
+      "documentTitle": "Alderskontroll",
+      "checkingHeading": "Kontrollerer alderen",
+      "checkingBody": "Venter på resultatet fra Didit. Hold denne siden åpen.",
+      "failedHeading": "Kunne ikke bekrefte alderen",
+      "failedBody": "Resultatet var ikke tydelig. Prøv igjen.",
+      "tryAgain": "Prøv igjen",
+      "notFinishedHeading": "Kontrollen ble ikke fullført",
+      "notFinishedBody": "Siden til Didit ble lukket, eller tiden gikk ut. Ingenting er lagret. Begynn på nytt når du er klar.",
+      "cancelledHeading": "Du avbrøt kontrollen",
+      "cancelledBody": "Du forlot Didit før du var ferdig. Ingenting er lagret. Begynn på nytt når du er klar.",
+      "startAgain": "Begynn på nytt"
+    },
+    "notice": {
+      "heading": "Bekreft alderen",
+      "body": "Du kan bare lese til alderen er bekreftet.",
+      "action": "Kontroller alderen"
+    },
+    "fourteenDays": "Ikke gjort innen 14 dager etter at du ble med? Da slettes kontoen og fødselsdatoen.",
+    "manual": {
+      "stillNotWorking": "Virker det fortsatt ikke?",
+      "askLine": "Be om en manuell kontroll. Et menneske svarer innen 5 virkedager og kan be om aldersbevis.",
+      "ask": "Be om en manuell kontroll",
+      "askFailed": "Forespørselen ble ikke sendt. Prøv igjen om litt.",
+      "openTitle": "Et menneske kontrollerer alderen.",
+      "openBody": "Du får svar innen 5 virkedager. Du kan bare lese til da.",
+      "refusedTitle": "Alderen kunne ikke bekreftes manuelt.",
+      "refusedBody": "Begrunnelse: {{reason}} Start en ny kontroll hos Didit."
+    },
+    "birthDateNotice": {
+      "heading": "Send ett dokument",
+      "body": "Kundestøtte trenger det for å rette fødselsdatoen. Ingenting annet endres i mellomtiden.",
+      "action": "Send dokumentet"
+    }
+  },
+  "parentConsent": {
+    "withdrawnHeading": "Forelderen eller den foresatte har trukket tilbake samtykket",
+    "notice": {
+      "heading": "Spør en forelder eller foresatt",
+      "body": "En forelder eller foresatt må samtykke før du kan publisere, kommentere, skrive innlegg og sende meldinger. Det avhenger av alder og land.",
+      "action": "Spør dem",
+      "withdrawnBody": "Fra nå av kan du bare lese. Du kan fortsatt lese, bruke biblioteket, rapportere og laste ned data, og fortellingene er fortsatt lagret. For å publisere, kommentere, skrive innlegg og sende meldinger må en forelder eller foresatt samtykke igjen.",
+      "withdrawnAction": "Hva du fortsatt kan gjøre",
+      "graceBody": "De lokale reglene krever nå at en forelder eller foresatt samtykker. Spør dem innen {{date}}. Du kan skrive til da. Etterpå kan du bare lese til de samtykker."
+    }
+  },
+  "onboarding": {
+    "documentTitle": "Sett opp profilen · {{productName}}",
+    "heading": "Sett opp profilen",
+    "intro": "Noen korte trinn. Alt kan endres senere i Innstillinger.",
+    "stepOf": "Trinn {{step}} av {{total}}",
+    "next": "Neste",
+    "skip": "Hopp over",
+    "saving": "Lagrer …",
+    "goToDiscover": "Gå til Les",
+    "saveFailed": "Ikke lagret. Prøv igjen om litt.",
+    "loadFailed": "Kunne ikke hente profilen. Prøv igjen om litt.",
+    "name": {
+      "heading": "Navn og språk",
+      "languageLabel": "Språk på nettstedet",
+      "languageHint": "Menyer og knapper, på alle enheter. Du kan endre det her eller i språkmenyen.",
+      "regionLabel": "Fylke (valgfritt)",
+      "regionNone": "Jeg vil helst ikke si det",
+      "regionHint": "Valgfritt. Brukes bare til hylla «Populært i nærheten». Spores aldri.",
+      "headingLanguage": "Språk"
+    },
+    "likes": {
+      "heading": "Hva liker du?",
+      "intro": "Velg så mange du vil. De fyller «Valgt for deg» på Les. Du kan endre dem i Innstillinger.",
+      "read": "Jeg liker å lese",
+      "write": "Jeg vil skrive",
+      "topics": "Emner",
+      "picked_one": "{{count}} valgt",
+      "picked_few": "{{count}} valgt",
+      "picked_other": "{{count}} valgt",
+      "noTopics": "Det er ingen emner å velge ennå."
+    },
+    "safety": {
+      "heading": "Slik holder du deg trygg her",
+      "stepLine": "Trinn {{step}} av {{total}} · for dem under 18 år",
+      "blockHeading": "Blokkere noen",
+      "blockBody": "Trykk på Blokker på en profil eller i en samtale. Personen kan ikke sende deg meldinger, nevne deg eller følge deg, og får ikke vite det.",
+      "reportHeading": "Rapportere noe",
+      "reportBody": "Alle fortellinger, kommentarer, innlegg og meldinger har Rapporter. Et menneske leser hver rapport.",
+      "messagesHeading": "Hvem kan sende deg meldinger",
+      "messagesUnder16": "Voksne kan aldri sende meldinger til noen under 16 år.",
+      "messagesSwitch": "La voksne sende meg meldinger",
+      "messagesTeenBody": "Er du 16 eller 17 år, er meldinger fra voksne av til du slår dem på i Innstillinger.",
+      "guidelinesHeading": "Retningslinjer for fellesskapet, kort fortalt",
+      "guidelineKind": "Vær snill. Ingen mobbing, trusler eller hat.",
+      "guidelineOwnWork": "Publiser bare det du har laget selv. Du står ansvarlig for det.",
+      "guidelinePrivate": "Hold adresse, skole og telefonnummer privat.",
+      "guidelineRate": "Sett en aldersgrense på hver fortelling: For alle, Unge voksne eller Voksne.",
+      "fullGuidelines": "Les retningslinjene"
+    },
+    "notice": {
+      "heading": "Gjør ferdig profilen",
+      "body": "Velg språk og favorittsjangre for å få en bedre Les-side. Det tar ett minutt, og alle trinnene er valgfrie.",
+      "action": "Fortsett med profilen"
+    },
+    "settings": {
+      "heading": "Dette liker du",
+      "intro": "Fylket og valgene bak «Valgt for deg» i Les. Bare du ser dem.",
+      "save": "Lagre",
+      "saved": "Lagret."
+    },
+    "back": "Tilbake"
+  },
+  "waitlist": {
+    "foundingMember": "Med fra starten",
+    "interest": {
+      "write": "Skrive",
+      "read": "Lese",
+      "both": "Begge deler"
+    },
+    "holding": {
+      "documentTitle": "Du står på listen · {{productName}}",
+      "heading": "Du står på listen",
+      "joined": "Du ble med {{date}}",
+      "next": "Det åpnes noen få plasser om gangen, og skribenter kommer først. Vi sender deg en e-post når plassen er din. Imens kan du sette opp profilen i tre valgfrie trinn.",
+      "nextClosed": "Ikke åpent i {{country}} ennå. Vi sender deg en e-post når det åpner. Imens kan du sette opp profilen i tre valgfrie trinn.",
+      "nextClosedUnknown": "Ikke åpent i dette landet ennå. Vi sender deg en e-post når det åpner. Imens kan du sette opp profilen i tre valgfrie trinn.",
+      "interestLabel": "Hva vil du gjøre her?",
+      "saved": "Lagret.",
+      "saveFailed": "Kunne ikke lagre. Prøv igjen.",
+      "settingsLink": "Innstillinger: e-poster, nyheter og konto",
+      "logOut": "Logg ut",
+      "logOutFailed": "Kunne ikke logge deg ut. Prøv igjen.",
+      "identityNote": "Vi kan be deg om å bekrefte identiteten senere."
+    },
+    "steps": {
+      "label": "Trinn for å gjøre profilen klar",
+      "interest": "Hva du vil gjøre her",
+      "avatar": "Profilbilde",
+      "likes": "Dette liker du",
+      "done": "Ferdig",
+      "finished": "Profilen er klar. Du kan endre alle trinnene her eller i Innstillinger.",
+      "summary": {
+        "avatarSaved": "Profilbildet er lagret",
+        "initials": "Initialene vises foreløpig",
+        "likes": "Du kan endre valgene når som helst"
+      }
+    }
+  },
+  "finishAccountNotice": {
+    "heading": "Gjør ferdig kontoen for å skrive innlegg",
+    "body": "Du kan lese nå. Gjør ferdig kontoen for å skrive innlegg, kommentere, like, følge og sende meldinger.",
+    "action": "Gjør ferdig kontoen"
+  }
+}

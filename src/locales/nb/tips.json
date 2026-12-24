@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Tips til nye medlemmer",
+      "heading": "Er du ny her? Tre ting som er greie å vite",
+      "hide": "Skjul disse tipsene",
+      "genres": {
+        "title": "Finn den neste yndlingsfortellingen",
+        "text": "Les har en hylle for hver sjanger, fra romantikk til krim. Følg en sjanger, så venter den i Bibliotek.",
+        "link": "Bla i sjangrene"
+      },
+      "comments": {
+        "title": "Bestem hvem som får kommentere",
+        "text": "Alle, bare følgere eller ingen: Velg for hver fortelling, og sett nye kommentarer på pause når du vil.",
+        "link": "Innstillinger for kommentarer"
+      },
+      "stats": {
+        "title": "Se hvordan lesere finner fortellingen",
+        "text": "Statistikken teller lesninger, kommentarer og følgere for hvert kapittel. Lave tall vises som «Færre enn 5», så ingen lesere kan kjennes igjen.",
+        "link": "Åpne statistikken"
+      }
+    },
+    "hints": {
+      "gotIt": "Skjønner",
+      "read_genres": {
+        "title": "Velg en sjanger, finn en hylle.",
+        "text": "Hver sjanger har en hylle, som i en bokhandel."
+      },
+      "story_comments": {
+        "title": "Hvem får kommentere?",
+        "text": "Velg for hver fortelling, og sett nye kommentarer på pause når du trenger en pause selv."
+      },
+      "story_stats": {
+        "title": "Alle store fortellinger begynte på null.",
+        "text": "Tallene vokser sakte i starten. Tall under 5 vises som «Færre enn 5», så ingen kan se hvem som har lest."
+      },
+      "editor_drafts": {
+        "title": "Skriv fritt. Ingenting er offentlig ennå.",
+        "text": "Utkast lagres mens du skriver. Leserne ser et kapittel først når du trykker på Publiser, eller når tidspunktet du har planlagt, kommer."
+      },
+      "comment_box": {
+        "title": "Kommentaren skribenter husker.",
+        "text": "Si hva som fungerte, og hvor du falt av. Vennlig og konkret er bedre enn langt.",
+        "link": "Retningslinjer for fellesskapet"
+      },
+      "profile_safety": {
+        "title": "Er det noe som ikke føles riktig? To knapper hjelper.",
+        "text": "Rapporter og Blokker finnes på hver profil, fortelling og kommentar."
+      },
+      "write_guides": {
+        "title": "Står du fast i en scene?",
+        "text": "Skriveguidene handler om alt fra skrivesperre til synsvinkel, og hver av dem har en kort øvelse.",
+        "link": "Skriveguider"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "adultGate": {
+    "title": "For voksne lesere",
+    "body": "{{writer}} har skrevet dette for eldre lesere. Er du 18 år eller eldre? Svaret blir bare lagret i denne nettleseren.",
+    "confirm": "Jeg er 18 år eller eldre, vis teksten",
+    "decline": "Jeg er under 18 år",
+    "declined": "Denne teksten er for eldre lesere, så den forblir lukket.",
+    "membersOnly": "Denne fortellingen er for medlemmer som er 18 år eller eldre. Logg inn eller bli med gratis for å lese den.",
+    "logIn": "Logg inn",
+    "join": "Bli med gratis",
+    "logInInstead": "Logg inn i stedet",
+    "backToStory": "Tilbake til fortellingen"
+  }
+}

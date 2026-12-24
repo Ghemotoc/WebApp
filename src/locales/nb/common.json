@@ -1,0 +1,390 @@
+{
+  "yearBeforeChrist": "{{year}} f.Kr.",
+  "titleLimit": "En tittel kan ha opptil {{max}} tegn.",
+  "home": {
+    "documentTitle": "{{productName}}",
+    "eyebrow": "For skribenter og lesere",
+    "welcome": "Velkommen til {{productName}}",
+    "tagline": "Fortellinger, dikt, skuespill og sakprosa.",
+    "comingSoon": "Snart klart. Kom tilbake om litt."
+  },
+  "shell": {
+    "skipToContent": "Hopp til innholdet",
+    "offerBanner": {
+      "label": "Tilbud",
+      "seePlans": "Se abonnementene",
+      "hide": "Skjul meldingen"
+    },
+    "pageTitle": "{{title}} · {{productName}}",
+    "mainNavigation": "Hovedmeny",
+    "footer": {
+      "about": "Skriv og les fortellinger, dikt, skuespill og sakprosa. Gratis, uten annonser som sporer deg.",
+      "trending": "Populært denne uken",
+      "writeAndTalk": "Skriv og snakk sammen",
+      "startWriting": "Begynn å skrive",
+      "firstStory": "Begynn på en første fortelling",
+      "helpAndLegal": "Hjelp og juridisk",
+      "newWriters": "Nye skribenter",
+      "joinClass": "Bli med i en klasse",
+      "legal": "Juridisk",
+      "reportWithoutAccount": "Rapporter uten konto",
+      "aboutApps": "Om appene",
+      "forPartners": "For partnere",
+      "aboutUs": "Om oss",
+      "contact": "Kontakt",
+      "reportProblem": "Rapporter et problem",
+      "terms": "Vilkår",
+      "privacy": "Personvern",
+      "cookies": "Informasjonskapsler",
+      "communityRules": "Regler for fellesskapet",
+      "storeBadge": {
+        "appStore": "Last ned fra App Store",
+        "googlePlay": "Last ned på Google Play"
+      },
+      "socialLink": "{{productName}} på {{network}} (åpnes i en ny fane)",
+      "plans": "Abonnementer",
+      "apps": "Apper"
+    },
+    "search": "Søk",
+    "searchLabel": "Søk etter fortellinger, skribenter og i Sammen",
+    "back": "Tilbake",
+    "home": "{{productName}}, Hjem",
+    "accountTools": "Samtaler, varsler og konto",
+    "focus": {
+      "newStory": "Ny fortelling",
+      "editChapter": "Rediger kapittel",
+      "character": "Karakter",
+      "reading": "Lesing",
+      "newThread": "Ny tråd",
+      "thread": "Tråd"
+    }
+  },
+  "nav": {
+    "home": "Hjem",
+    "hub": "Hub",
+    "read": "Les",
+    "library": "Bibliotek",
+    "together": "Sammen",
+    "messages": "Meldinger",
+    "messagesUnread_one": "Meldinger, {{count}} samtale med nye meldinger",
+    "messagesUnread_few": "Meldinger, {{count}} samtaler med nye meldinger",
+    "messagesUnread_other": "Meldinger, {{count}} samtaler med nye meldinger",
+    "terms": "Vilkår",
+    "privacy": "Personvern",
+    "guidelines": "Retningslinjer for fellesskapet",
+    "viewProfile": "Se den offentlige profilen",
+    "editProfile": "Rediger profilen",
+    "settings": "Innstillinger",
+    "resources": "Ressurser",
+    "accountWithInitials": "Konto og innstillinger, {{initials}}",
+    "logOut": "Logg ut",
+    "logOutFailed": "Kunne ikke logge deg ut. Prøv igjen.",
+    "contact": "Kontakt og juridiske opplysninger",
+    "contactUs": "Kontakt oss",
+    "reportContent": "Rapporter innhold",
+    "notifications": "Varsler",
+    "notificationsUnread_one": "Varsler, {{count}} nytt",
+    "notificationsUnread_other": "Varsler, {{count}} nye",
+    "notificationsUnread_few": "Varsler, {{count}} nye",
+    "accessibility": "Tilgjengelighet",
+    "help": "Hjelp",
+    "write": "Skriv",
+    "notificationsManyUnread": "Varsler, {{number}} nye",
+    "messagesManyUnread": "Meldinger, {{number}} samtaler med nye meldinger",
+    "inbox": "Innboks",
+    "inboxUnread_one": "Innboks, {{count}} ny",
+    "inboxUnread_few": "Innboks, {{count}} nye",
+    "inboxUnread_other": "Innboks, {{count}} nye",
+    "logIn": "Logg inn",
+    "joinFree": "Bli med gratis",
+    "search": "Søk",
+    "classes": "Klasser",
+    "menu": {
+      "discover": "Oppdag",
+      "classics": "Klassikere",
+      "poetry": "Poesi",
+      "startStory": "Begynn på en fortelling",
+      "writingGuides": "Skriveguider",
+      "storyAtlas": "Story Atlas",
+      "forums": "Forum",
+      "spaces": "Rom",
+      "joinClass": "Bli med i en klasse",
+      "aboutReading": "Om å lese",
+      "aboutWriting": "Om å skrive",
+      "aboutTogether": "Om fellesskapet",
+      "forTeachers": "For lærere",
+      "bookClubs": "Bokklubber og skrivegrupper",
+      "plays": "Skuespill",
+      "cookbooks": "Kokebøker og veiledninger"
+    }
+  },
+  "theme": {
+    "label": "Modus",
+    "device": "Enheten",
+    "light": "Lys",
+    "night": "Natt",
+    "dayMode": "Dagmodus",
+    "nightMode": "Nattmodus",
+    "day": "Dag"
+  },
+  "language": {
+    "label": "Språk",
+    "en": "English",
+    "ro": "Română",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "nb": "Norsk bokmål",
+    "savedToAccount": "Språket er lagret på kontoen.",
+    "keptOnDevice": "Bare lagret på denne enheten. Prøv igjen for å lagre det på kontoen.",
+    "settingsHeading": "Språk",
+    "settingsIntro": "Knapper, menyer og e-poster. Gjelder på alle enheter.",
+    "settingsLegend": "Språk på nettstedet",
+    "settingsNote": "Ved første besøk åpnes nettstedet på språket i nettleseren, eller på engelsk hvis nettstedet ikke har det språket. Hver fortelling beholder språket skribenten har valgt.",
+    "readingHeading": "Språk du leser på",
+    "readingIntro": "Les og sjangersidene viser fortellinger på disse språkene. Ingen valgt: {{interface}} og engelsk.",
+    "readingIntroEnglish": "Les og sjangersidene viser fortellinger på disse språkene. Ingen valgt: engelsk.",
+    "readingLegend": "Språk jeg leser",
+    "readingSave": "Lagre",
+    "readingSaving": "Lagrer …",
+    "readingSaved": "Lagret. Listene med fortellinger bruker nå disse språkene.",
+    "readingSaveFailed": "Kunne ikke lagre. Prøv igjen.",
+    "readingLoadFailed": "Kunne ikke hente språkene du leser på. Last inn siden på nytt.",
+    "barLabel": "Språk: {{language}}",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
+  },
+  "shelf": {
+    "rankNumber": "Nummer {{rank}},",
+    "regionLabel": "{{title}}, rulles sidelengs",
+    "previousIn": "Forrige i {{title}}",
+    "nextIn": "Neste i {{title}}",
+    "viewMore": "Se flere",
+    "viewMoreHint": "{{count}} i {{title}}",
+    "viewCount": "Se {{count}}",
+    "inRow": "i {{title}}",
+    "percentRead": "{{percent}} % lest"
+  },
+  "ads": {
+    "regionLabel": "Annonse",
+    "labelAd": "Annonse",
+    "labelSponsored": "Sponset",
+    "whyThisAd": "Hvorfor ser jeg denne annonsen?",
+    "labelHouse": "Fra oss"
+  },
+  "notFound": {
+    "documentTitle": "Fant ikke siden",
+    "titleLine1": "Mistet",
+    "titleLine2": "tråden.",
+    "lead": "Det finnes ingenting på denne adressen. Alt annet er ett klikk unna.",
+    "heading": "Siden er ikke her",
+    "body": "Den er flyttet, eller fortellingen er blitt privat.",
+    "searchLabel": "Søk på {{productName}}",
+    "searchPlaceholder": "Søk etter fortellinger, skribenter og i Sammen",
+    "goDiscover": "Gå til Les",
+    "goHome": "Gå til Hjem"
+  },
+  "errorPage": {
+    "documentTitle": "Noe gikk galt",
+    "heading": "Noe gikk galt hos oss",
+    "body": "Det er ikke din feil. Prøv igjen. Skjer det flere ganger, skriv til oss og oppgi feilkoden.",
+    "code": "Feilkode {{code}}",
+    "tryAgain": "Prøv igjen",
+    "goHome": "Gå til Hjem",
+    "contactUs": "Kontakt oss",
+    "whatWeSendLabel": "Dette sender vi til feilloggen:",
+    "whatWeSend": "typen feil, siden og appversjonen. Aldri e-post, IP-adresse eller noe du har skrevet."
+  },
+  "maintenance": {
+    "documentTitle": "{{productName}} oppdateres",
+    "heading": "Vi oppdaterer {{productName}}",
+    "body": "Du kan ikke lese eller publisere akkurat nå, men det går fort over. Alt som er lagret, er trygt.",
+    "checkAgain": "Sjekk igjen",
+    "checking": "Sjekker …"
+  },
+  "offline": {
+    "offline": "Du er frakoblet. Sidene lastes igjen når du er på nett.",
+    "backOnline": "Du er på nett igjen."
+  },
+  "actions": {
+    "report": "Rapporter",
+    "reportItem": "Rapporter {{item}}"
+  },
+  "pictures": {
+    "beingChecked": "Bildet kontrolleres",
+    "waitingForCheck": "Venter på kontroll",
+    "waitingForPerson": "Venter på en moderator",
+    "uploading": "Laster opp bildet …",
+    "passed": "Bildet er lastet opp.",
+    "held": "En moderator ser på bildet før andre får se det. Du får beskjed.",
+    "pending": "Lastet opp. Bare du ser bildet til kontrollen er ferdig.",
+    "failed": {
+      "wrong_type": "Bruk et bilde i JPEG, PNG eller WebP.",
+      "too_big": "For stort. Velg et mindre bilde.",
+      "too_many": "Du har nådd grensen for opplastinger. Prøv igjen om {{minutes}} minutter.",
+      "not_allowed": "Du kan ikke laste opp dette bildet akkurat nå.",
+      "unreachable": "Kunne ikke laste opp bildet. Prøv igjen.",
+      "animated": "Bilder i signaturen kan ikke bevege seg. Velg et stillbilde."
+    },
+    "coverLabel": "Last opp et bilde",
+    "coverHint": "JPEG, PNG eller WebP, opptil 25 MB. Et høyt bilde i formatet 5:8 passer best.",
+    "coverPreview": "Opplastet omslag",
+    "chapter": {
+      "figureLabel": "Bilde i dette kapittelet",
+      "beingChecked": "Bildet kontrolleres",
+      "beingCheckedNote": "Vises her etter bildekontrollen.",
+      "removed": "[Fjernet av moderatorene]",
+      "reportLabel": "bildet «{{alt}}»",
+      "notLoaded": "Kunne ikke laste inn bildet. Last inn siden på nytt."
+    },
+    "rules": {
+      "headline": "Alle bilder uten en virkelig person er i orden.",
+      "infoLabel": "Hvilke bilder er tillatt",
+      "allowed": "Tillatt: {{kinds}}.",
+      "never": "Aldri en virkelig person eller en kjendis.",
+      "kinds": {
+        "drawing": "tegninger og tegnede figurer",
+        "illustration": "illustrasjoner og vektorgrafikk",
+        "photo_of_places_and_things": "foto av steder og ting",
+        "non_photographic_ai": "KI-bilder som ikke ligner en virkelig person"
+      }
+    }
+  },
+  "website": {
+    "trending": "Populært denne uken",
+    "completed": "Fullførte fortellinger",
+    "readFailed": "Kunne ikke hente teksten på siden. Prøv igjen.",
+    "noticeLabel": "Melding",
+    "noticeMore": "Les mer",
+    "noticeClose": "Lukk meldingen",
+    "help": {
+      "documentTitle": "Hjelp · {{productName}}",
+      "eyebrow": "Hjelp",
+      "heading": "Hva kan vi hjelpe med?",
+      "intro": "Korte guider om å skrive, lese og være trygg, og svar på de vanligste spørsmålene.",
+      "questions": "Vanlige spørsmål",
+      "inThisPage": "På denne siden",
+      "back": "Hjelpesider",
+      "notFoundHeading": "Vi finner ikke den hjelpesiden",
+      "notFound": "Den er flyttet eller tatt bort. Alle hjelpesidene finner du under Hjelp.",
+      "searchLabel": "Søk i Hjelp",
+      "searchPlaceholder": "Søk i hjelpesider og spørsmål",
+      "searchResults_one": "{{count}} hjelpeside eller spørsmål passer.",
+      "searchResults_few": "{{count}} hjelpesider og spørsmål passer.",
+      "searchResults_other": "{{count}} hjelpesider og spørsmål passer.",
+      "searchResults_zero": "Ingen treff. Prøv andre ord, eller spør oss nedenfor.",
+      "breadcrumb": "Du er her",
+      "updatedLine_one": "Oppdatert {{date}} · {{count}} min lesetid",
+      "updatedLine_few": "Oppdatert {{date}} · {{count}} min lesetid",
+      "updatedLine_other": "Oppdatert {{date}} · {{count}} min lesetid",
+      "stillStuck": {
+        "heading": "Står du fortsatt fast?",
+        "line": "Et menneske svarer på alle henvendelser.",
+        "askForHelp": "Be om hjelp",
+        "contact": "Kontakt oss",
+        "report": "Rapporter noe",
+        "safetyLink": "Retningslinjer for fellesskapet: slik holder vi folk trygge"
+      },
+      "plans": {
+        "heading": "Abonnementer",
+        "line": "Dette får du med Gratis, Pro og Premium.",
+        "link": "Se abonnementene"
+      }
+    },
+    "moreHelp": {
+      "label": "Mer hjelp før du blir med",
+      "anythingElse": "Alt annet kan du sende til",
+      "help": "Flere spørsmål i Hjelp",
+      "report": "Rapporter noe uten konto"
+    },
+    "homeComment": {
+      "label": "En kommentar fra en leser",
+      "onParagraph": "til avsnitt {{number}}",
+      "commented": "kommenterte",
+      "place": "{{story}} · Kapittel {{position}}"
+    },
+    "landing": {
+      "passageLabel": "Fra en klassiker",
+      "readFromHere": "Les herfra",
+      "readFromHereLabel": "Les herfra: {{title}}",
+      "anotherPassage": "En annen tekstbit",
+      "writingNow_one": "{{count}} person skriver akkurat nå",
+      "writingNow_few": "{{count}} personer skriver akkurat nå",
+      "writingNow_other": "{{count}} personer skriver akkurat nå",
+      "guessButton": "Hvilken fortelling er dette?",
+      "guessHeading": "Hvilken fortelling er dette?",
+      "guessRight": "Riktig: Det er <b>{{title}}</b> av {{author}}.",
+      "guessWrong": "Ikke den. Det er <b>{{title}}</b> av {{author}}.",
+      "quoteMark": "«"
+    },
+    "allGenres": "Alle sjangre",
+    "genreChips": "Vis populære fortellinger etter sjanger",
+    "noTrending": "Ingenting er populært i denne sjangeren nå. Prøv en annen.",
+    "noTrendingYet": "Ingen fortellinger er populære denne uken ennå."
+  },
+  "sheet": {
+    "close": "Lukk"
+  },
+  "hiddenCountries": {
+    "groupLabel": "Land der fortellingen er skjult",
+    "addLabel": "Legg til et land",
+    "choose": "Velg et land",
+    "hint": "Lesere i disse landene kan verken finne eller åpne fortellingen, og de får ikke vite hvorfor. Velg landet en gang til for å vise fortellingen der igjen."
+  },
+  "wizard": {
+    "back": "Tilbake",
+    "next": "Neste: {{step}}",
+    "skip": "Hopp over dette steget",
+    "change": "Endre",
+    "changeStep": "Endre {{step}}",
+    "done": ", ferdig"
+  },
+  "loading": {
+    "page": "Laster inn siden …",
+    "shelf": "Laster inn fortellingene …"
+  },
+  "undo": {
+    "undo": "Angre",
+    "failed": "Kunne ikke angre. Prøv igjen fra siden."
+  },
+  "chapterKinds": {
+    "numbered": "Kapittel {{number}}",
+    "numbered_poem": "Dikt {{number}}",
+    "names": {
+      "chapter": "Kapittel",
+      "prologue": "Prolog",
+      "epilogue": "Epilog",
+      "foreword": "Forord",
+      "preface": "Innledende ord",
+      "introduction": "Innledning",
+      "afterword": "Etterord",
+      "authors_note": "Forfatterens merknad",
+      "appendix": "Tillegg",
+      "notes": "Noter",
+      "glossary": "Ordliste",
+      "acknowledgements": "Takk",
+      "references": "Kilder",
+      "part": "Del",
+      "interlude": "Mellomspill"
+    },
+    "inSentence": {
+      "chapter": "kapittelet",
+      "prologue": "prologen",
+      "epilogue": "epilogen",
+      "foreword": "forordet",
+      "preface": "de innledende ordene",
+      "introduction": "innledningen",
+      "afterword": "etterordet",
+      "authors_note": "forfatterens merknad",
+      "appendix": "tillegget",
+      "notes": "notene",
+      "glossary": "ordlista",
+      "acknowledgements": "takken",
+      "references": "kildene",
+      "part": "delen",
+      "interlude": "mellomspillet"
+    }
+  }
+}

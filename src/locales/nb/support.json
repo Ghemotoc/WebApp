@@ -1,0 +1,97 @@
+{
+  "signedOut": "Logg inn for å se henvendelsene dine. Har du ingen konto? Bruk skjemaet under Kontakt oss.",
+  "logIn": "Logg inn",
+  "contactUs": "Kontakt oss",
+  "back": "Tilbake til henvendelsene",
+  "statuses": {
+    "new": "Ny",
+    "open": "Åpen",
+    "pending_on_user": "Venter på svar fra deg",
+    "on_hold": "På vent",
+    "solved": "Løst",
+    "closed": "Lukket"
+  },
+  "categories": {
+    "account": "Konto",
+    "writing": "Skriving",
+    "reading": "Lesing",
+    "safety_question": "Et spørsmål om trygghet",
+    "school_or_university": "Skole eller universitet",
+    "bug": "Noe virker ikke",
+    "other": "Noe annet"
+  },
+  "list": {
+    "documentTitle": "Henvendelser",
+    "title": "Henvendelser",
+    "intro": "Hjelp med konto, skriving, lesing eller noe annet. Et menneske svarer på hver henvendelse.",
+    "write": "Be om hjelp",
+    "empty": "Du har ikke bedt om hjelp ennå.",
+    "loadFailed": "Kunne ikke hente henvendelsene. Prøv igjen.",
+    "requestNumber": "Henvendelse {{number}}",
+    "states": {
+      "answered": "Vi har svart",
+      "new": "Ny",
+      "open": "Åpen",
+      "pending_on_user": "Venter på deg",
+      "on_hold": "På vent",
+      "solved": "Løst",
+      "closed": "Lukket"
+    },
+    "reportText": "Vil du rapportere en fortelling, en kommentar eller noe ulovlig, bruker du Rapporter der du ser det. Da går det rett til moderatorene.",
+    "reportLink": "Rapporter noe",
+    "open": "Åpne",
+    "openRequest": "Åpne {{subject}}"
+  },
+  "new": {
+    "documentTitle": "Be om hjelp",
+    "title": "Be om hjelp",
+    "intro": "Si hva som har skjedd. Ikke skriv passord eller private opplysninger om andre.",
+    "safety": "Ring nødnummeret der du er. I Norge er det 113 for ambulanse, 112 for politi og 110 for brann. Vil du rapportere noe du har sett her, bruker du Rapporter der du ser det.",
+    "category": "Hva gjelder det?",
+    "subject": "Emne",
+    "body": "Melding",
+    "bodyHint": "Opptil 4 000 tegn.",
+    "send": "Send",
+    "sending": "Sender …",
+    "sent": "Sendt som henvendelse #{{number}}. Vi svarer her.",
+    "open": "Åpne en henvendelse",
+    "cancel": "Avbryt",
+    "safetyHeading": "Er du i fare akkurat nå?",
+    "missingSubject": "Skriv et emne først.",
+    "missingBody": "Skriv hva du trenger hjelp med."
+  },
+  "ticket": {
+    "documentTitle": "Henvendelse #{{number}}",
+    "messagesLabel": "Meldinger",
+    "you": "Du",
+    "team": "Hjelpeteamet",
+    "replyLabel": "Svar",
+    "send": "Send",
+    "closed": "Lukket. Trenger du mer hjelp? Spør igjen, og nevn #{{number}}.",
+    "notFound": "Fant ikke denne henvendelsen på kontoen.",
+    "loadFailed": "Kunne ikke hente henvendelsen. Prøv igjen.",
+    "mergedInto": "Fortsetter som #{{number}}: slått sammen med en annen om det samme.",
+    "reopenNote": "Når du svarer på en løst henvendelse, åpnes den igjen.",
+    "replyHint": "Bare tekst, ingen filer."
+  },
+  "failures": {
+    "refused": "Fyll ut alle feltene.",
+    "too_many": "For mange henvendelser den siste timen. Prøv igjen om {{minutes}} minutter.",
+    "not_found": "Fant ikke denne henvendelsen på kontoen.",
+    "not_allowed": "Du kan ikke gjøre dette.",
+    "unreachable": "Kunne ikke sende. Prøv igjen."
+  },
+  "settings": {
+    "heading": "Henvendelser",
+    "intro": "Be om hjelp, og les svarene på ett sted.",
+    "open": "Se henvendelsene"
+  },
+  "reply": {
+    "missing": "Skriv noe først."
+  },
+  "breadcrumb": {
+    "label": "Du er her",
+    "settings": "Innstillinger",
+    "account": "Konto"
+  }
+}

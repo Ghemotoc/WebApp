@@ -1,0 +1,58 @@
+{
+  "freeWhileTesting": "Gratis mens vi tester.",
+  "whatPremiumAdds": "Dette får du i tillegg med Premium",
+  "label": "Premium",
+  "limitMet": {
+    "characters": "Gratis har plass til {{limit}} karakterer i hver fortelling. Premium har ingen grense.",
+    "world_entries": "Gratis har plass til {{limit}} oppslag om fortellingens verden i hver fortelling. Premium har ingen grense.",
+    "ideas": "Gratis har plass til {{limit}} ideer i hver fortelling. Premium har ingen grense.",
+    "detail_groups": "Gratis har plass til {{limit}} grupper med egne detaljer i hver fortelling. Premium har ingen grense.",
+    "acts": "Gratis har plass til {{limit}} akter i hver fortelling. Premium har ingen grense."
+  },
+  "nothingLost": "Alt du har laget til nå, kan du fortsatt redigere.",
+  "plan": {
+    "heading": "Abonnement",
+    "hint": "Ingenting kan kjøpes ennå.",
+    "loadFailed": "Kunne ikke hente abonnementet. Last inn siden på nytt for å prøve igjen.",
+    "free": "Gratis",
+    "pro": {
+      "invite_link": "Pro, gratis i 24 måneder",
+      "early_member": "Pro, gratis i 12 måneder"
+    },
+    "why": {
+      "invite_link": "Ble med via en invitasjon · til {{date}}",
+      "early_member": "Alle som blir med senest 31. januar 2027 · til {{date}}"
+    },
+    "openToAll": "Alle funksjonene i Premium er gratis for alle til betalingen starter.",
+    "compareTitle": "Sammenlign abonnementene",
+    "compareHint": "Gratis, Pro og Premium, hvert av dem for lesere, skribenter eller begge deler",
+    "compare": "Sammenlign abonnementer",
+    "caption": "Gratis, Pro og Premium side om side",
+    "what": "Hva",
+    "names": {
+      "free": "Gratis",
+      "pro": "Pro",
+      "premium": "Premium"
+    },
+    "rows": {
+      "adverts": {
+        "label": "Annonser",
+        "free": "Ja, aldri basert på hva du leser",
+        "pro": "Ja, aldri basert på hva du leser",
+        "premium": "Ingen"
+      },
+      "shelves": {
+        "label": "Bokhyller",
+        "free": "3, med ti bøker i hver",
+        "pro": "10",
+        "premium": "Ingen grense"
+      },
+      "price": {
+        "label": "Pris",
+        "free": "–",
+        "pro": "Publiseres før abonnementene åpner",
+        "premium": "Publiseres før abonnementene åpner"
+      }
+    }
+  }
+}

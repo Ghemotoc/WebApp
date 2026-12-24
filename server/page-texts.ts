@@ -32,6 +32,14 @@ import { storyPage as swedishStoryPage } from '../src/locales/sv/reading.json';
 import swedishSearchPages from '../src/locales/sv/searchPages.json';
 import swedishSeo from '../src/locales/sv/seo.json';
 import { categories as swedishCategories } from '../src/locales/sv/writing.json';
+import { website as norwegianWebsite } from '../src/locales/nb/common.json';
+import norwegianContact from '../src/locales/nb/contact.json';
+import norwegianDiscovery from '../src/locales/nb/discovery.json';
+import norwegianForums from '../src/locales/nb/forums.json';
+import { storyPage as norwegianStoryPage } from '../src/locales/nb/reading.json';
+import norwegianSearchPages from '../src/locales/nb/searchPages.json';
+import norwegianSeo from '../src/locales/nb/seo.json';
+import { categories as norwegianCategories } from '../src/locales/nb/writing.json';
 import {
   rememberLanguageTexts,
   textsInLanguage,
@@ -74,6 +82,17 @@ export const pageTextsByLanguage: Partial<Record<OtherLanguage, PageTexts>> = {
     common: { website: swedishWebsite },
     reading: { storyPage: swedishStoryPage },
     writing: { categories: swedishCategories },
+  },
+  // Norwegian (S1-E18-06).
+  nb: {
+    discovery: norwegianDiscovery,
+    forums: norwegianForums,
+    contact: norwegianContact,
+    searchPages: norwegianSearchPages,
+    seo: norwegianSeo,
+    common: { website: norwegianWebsite },
+    reading: { storyPage: norwegianStoryPage },
+    writing: { categories: norwegianCategories },
   },
 };
 

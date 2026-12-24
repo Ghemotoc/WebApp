@@ -1,0 +1,42 @@
+{
+  "card": {
+    "legend": "Konkurranser",
+    "intro": "Meld fortellingen på en konkurranse som er åpen nå. Du beholder alle rettighetene til den.",
+    "closesOn": "Siste frist er {{date}}.",
+    "wordLimit": "Høyst {{limit}} ord.",
+    "about": "Om {{name}}",
+    "enter": "Delta i {{name}}",
+    "entered": "Fortellingen er med.",
+    "withdraw": "Trekk fortellingen fra {{name}}",
+    "disqualified": "«{{title}}» er diskvalifisert (avgjørelse {{reference}}). Les hvorfor, og klag innen seks måneder.",
+    "readDecision": "Les avgjørelsen og klag",
+    "otherStory": "Du deltar med «{{title}}». Hver skribent kan delta med én fortelling.",
+    "cantEnter": "Denne fortellingen kan ikke delta ennå:",
+    "problems": {
+      "not_active": "Denne kontoen kan ikke delta i konkurranser ennå.",
+      "not_readable": "Leserne kan ikke åpne den ennå. Publiser et kapittel først.",
+      "class_only": "Den er bare delt med klassen.",
+      "fan_fiction": "Den er merket som fanfiksjon. Konkurransene tar bare imot egne, originale fortellinger.",
+      "language": "Språket den er skrevet på, godtas ikke her.",
+      "rating": "Skribenter under 16 år kan delta, så bare fortellinger med aldersgrensen «For alle» godtas.",
+      "word_limit": "De publiserte kapitlene har flere ord enn grensen."
+    },
+    "entrySaved": "Fortellingen er med. Lykke til!",
+    "withdrawn": "Fortellingen er trukket. Du kan delta igjen til fristen går ut.",
+    "failures": {
+      "already_entered": "Du deltar allerede med en fortelling her. Trekk den for å delta med en annen.",
+      "closed": "Fristen har gått ut, så bidraget kan ikke endres.",
+      "no_contest": "Konkurransen tar ikke lenger imot dette bidraget.",
+      "no_story": "Fant ikke denne fortellingen.",
+      "no_entry": "Du har ikke noe bidrag i denne konkurransen.",
+      "not_active": "Denne kontoen kan ikke delta i konkurranser ennå.",
+      "not_readable": "Leserne kan ikke åpne fortellingen ennå. Publiser et kapittel først.",
+      "class_only": "Bare delt med klassen.",
+      "fan_fiction": "Merket som fanfiksjon. Konkurransene tar bare imot egne, originale fortellinger.",
+      "language": "Fortellinger på dette språket godtas ikke her.",
+      "rating": "Bare fortellinger med aldersgrensen «For alle».",
+      "word_limit": "Har flere ord enn grensen.",
+      "failed": "Det gikk ikke. Prøv igjen."
+    }
+  }
+}
