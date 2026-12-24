@@ -17,6 +17,14 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(17);
 
+-- This test is about closed languages. The site's own ones opened with S1-E18-22, so they are closed
+-- again here, inside the test's transaction.
+update public.languages set status = 'closed' where is_interface and code not in ('en', 'ro');
+-- They also lose their tag names and the record that the report texts were checked, so the test can
+-- show what a language needs before it opens.
+delete from public.tag_names where language_code not in ('en', 'ro');
+update public.languages set are_report_texts_checked = false where is_interface and code not in ('en', 'ro');
+
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', '{"sub": "' || persona_id || '", "role": "authenticated"}', true);
@@ -42,7 +50,7 @@ select results_eq(
   $$ select code, status::text, is_interface from public.languages
      where code in ('sv', 'da', 'nb') order by code $$,
   $$ values ('da', 'closed', true), ('nb', 'closed', true), ('sv', 'closed', true) $$,
-  'Swedish, Danish and Norwegian Bokmål arrive as closed interface languages');
+  'Swedish, Danish and Norwegian Bokmål are interface languages that can be closed');
 select ok(public.interface_language_codes() @> array['en', 'ro', 'sv', 'da', 'nb'],
   'the three are on the database''s one list of interface languages (the whole list: test 619)');
 
