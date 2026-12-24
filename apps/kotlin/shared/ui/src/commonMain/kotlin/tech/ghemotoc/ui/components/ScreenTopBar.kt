@@ -70,8 +70,10 @@ fun ScreenTopBar(
         .background(background)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
     if (isPhoneWindow()) {
-        CenteredBar(bar, start = { if (drawsBack) BackButton(onBack) }, end = buttons) {
-            // Two times its size would cut nearly every name after a word or two.
+        // Two times its size would cut nearly every name after a word or two, and a button in words
+        // such as Publish would be taller than the bar.
+        val end: @Composable RowScope.() -> Unit = { WithTextLimit(LARGEST_BAR_TITLE_SCALE) { buttons() } }
+        CenteredBar(bar, start = { if (drawsBack) BackButton(onBack) }, end = end) {
             if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleLanguage, isCentered = true) }
         }
         return
