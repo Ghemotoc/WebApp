@@ -12,6 +12,12 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(18);
 
+-- This test is about closed languages. The site's own ones opened with S1-E18-22, so they are closed
+-- again here, inside the test's transaction.
+update public.languages set status = 'closed' where is_interface and code not in ('en', 'ro');
+-- The setting that S1-E18-22 added is off again here, so a language needs a moderator who reads it.
+update public.feature_flags set is_enabled = false where key in ('case_translation', 'reports_read_in_firefox');
+
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', '{"sub": "' || persona_id || '", "role": "authenticated"}', true);
