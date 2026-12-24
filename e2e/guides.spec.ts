@@ -84,14 +84,14 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     await expect(page.getByRole('heading', { name: 'This guide isn’t here' })).toBeVisible();
   });
 
-  test('an English guide area read at /ro keeps its whole tab title in English (S1-E11-61)', async ({
+  test('a guide area at /ro has its whole tab title in Romanian (S1-E11-61, S1-E18-17)', async ({
     browser,
   }) => {
     const context = await browser.newContext({ locale: 'ro-RO' });
     const page = await context.newPage();
     await page.goto('/ro/guides/characters');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page).toHaveTitle(/^Characters · Writing guides/);
+    await expect(page).toHaveTitle(/^Personaje · Ghiduri de scris/);
     await context.close();
   });
 

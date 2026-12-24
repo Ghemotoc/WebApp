@@ -34,7 +34,7 @@ select is(
 
 select is(
   (select live.content ->> 'name' from public.cms_live_versions('guide_author') as live
-   where live.entry_key = 'robert'),
+   where live.entry_key = 'robert' and live.language_code = 'en'),
   'Robert', 'the author Robert is live');
 
 set local role anon;
