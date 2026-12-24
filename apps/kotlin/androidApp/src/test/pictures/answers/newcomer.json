@@ -1,5 +1,5 @@
 {
-    "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\"}": {
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "total": 5,
         "stories": [
             {
@@ -150,7 +150,7 @@
         ],
         "popular_in": null
     },
-    "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\"}": {
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "total": 19,
         "stories": [
             {
@@ -707,7 +707,7 @@
         ],
         "popular_in": null
     },
-    "browse_stories {\"list_kind\":\"following\"}": {
+    "browse_stories {\"list_kind\":\"following\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"updated\"}": {
         "total": 0,
         "stories": [],
         "popular_in": null

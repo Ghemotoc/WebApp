@@ -126,16 +126,16 @@ private fun VisitorHome(content: HomeContent.Visitor, actions: HomeActions) = Pa
     homeShelves(content.shelves, actions)
 }
 
-/** Trending, or one line on a quiet week, then the completed stories when there are any. */
+/** Trending, or one line on a quiet week, then the completed stories; a shelf of one to four doesn't show. */
 private fun LazyListScope.homeShelves(shelves: HomeShelves, actions: HomeActions) {
-    item(key = "trending") {
-        if (shelves.trending.stories.isEmpty()) {
+    if (shelves.trending.stories.isEmpty()) {
+        item(key = "trending") {
             PageSection(top = GhemotocSpace.section) { StartMessage(stringResource(Res.string.common__website__noTrendingYet)) }
-        } else {
-            HomeShelf(stringResource(Res.string.common__website__trending), shelves.trending, actions)
         }
+    } else if (!shelves.trending.isTooSmall) {
+        item(key = "trending") { HomeShelf(stringResource(Res.string.common__website__trending), shelves.trending, actions) }
     }
-    if (shelves.completed.stories.isEmpty()) return
+    if (shelves.completed.isTooSmall) return
     item(key = "completed") { HomeShelf(stringResource(Res.string.common__website__completed), shelves.completed, actions) }
 }
 

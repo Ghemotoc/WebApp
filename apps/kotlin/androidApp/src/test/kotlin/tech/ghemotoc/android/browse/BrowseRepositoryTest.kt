@@ -19,6 +19,7 @@ import tech.ghemotoc.data.GenresRepository
 import tech.ghemotoc.data.TableReads
 import tech.ghemotoc.ui.browse.BrowseRepository
 import tech.ghemotoc.ui.stories.CookbookChip
+import tech.ghemotoc.ui.stories.EVERY_LANGUAGE
 import tech.ghemotoc.ui.stories.StoryLength
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
@@ -49,7 +50,8 @@ class BrowseRepositoryTest {
         when (question.about) {
             "my_reading_languages" -> """["sv","en"]"""
             "featured_stories_now" -> "[]"
-            else -> listJson("${question.about}-${question["language"]}")
+            "cookbook_genre_counts" -> "{}"
+            else -> listJson(*Array(5) { "${question.about}-${question["language"]}-$it" })
         }
     }
     private val lists = StoryListRepository(database, "ro")
@@ -59,7 +61,7 @@ class BrowseRepositoryTest {
     fun `a member's own picks come first, a visitor has none`() = runBlocking<Unit> {
         val member = (pages.browse(isMember = true) as DataResult.Success).value
         val visitor = (pages.browse(isMember = false) as DataResult.Success).value
-        val lists = listOf(StoryListKind.Trending, StoryListKind.Completed, StoryListKind.Classics)
+        val lists = listOf(StoryListKind.Trending, StoryListKind.Completed, StoryListKind.Classics, StoryListKind.Cookbooks)
         assertEquals(listOf(StoryListKind.Picked) + lists, member.shelves.map { it.request.kind })
         assertEquals(lists, visitor.shelves.map { it.request.kind })
     }
@@ -70,6 +72,32 @@ class BrowseRepositoryTest {
         database.answer = { if (it.about == "picked") listJson() else before(it) }
         val browse = (pages.browse(isMember = true) as DataResult.Success).value
         assertEquals(StoryListKind.Trending, browse.shelves.first().request.kind)
+    }
+
+    @Test
+    fun `a public shelf under five fills up with other languages, the reader's first`() = runBlocking<Unit> {
+        val before = database.answer
+        val few = listJson("a")
+        database.answer = { if (it.about == "trending" && it["language"] != null) few else before(it) }
+        val shelf = (pages.browse(isMember = true) as DataResult.Success).value.shelves.single { it.request.kind == StoryListKind.Trending }
+        val asked = database.questions.filter { it.about == "trending" }
+        assertEquals(listOf("sv,en", null), asked.map { it["language"] })
+        assertEquals(listOf(null, "sv,en"), asked.map { it["languages_first"] })
+        assertEquals(5, shelf.stories.size)
+        // The whole list opens on what the shelf counts: every language.
+        assertEquals(EVERY_LANGUAGE, shelf.request.language)
+        lists.page(shelf.request, isMember = true, offset = 24)
+        assertNull(database.questions.last()["language"])
+    }
+
+    @Test
+    fun `a public shelf still under five doesn't show, a member's own picks do`() = runBlocking<Unit> {
+        val before = database.answer
+        database.answer = { if (it.about in setOf("trending", "picked")) listJson("a") else before(it) }
+        val kinds = (pages.browse(isMember = true) as DataResult.Success).value.shelves.map { it.request.kind }
+        assertTrue(StoryListKind.Picked in kinds)
+        assertFalse(StoryListKind.Trending in kinds)
+        assertEquals(1, database.questions.count { it.about == "picked" })
     }
 
     @Test
@@ -119,6 +147,8 @@ class BrowseRepositoryTest {
 
     @Test
     fun `under five cookbooks there is no shelf, and nobody counts the genres`() = runBlocking<Unit> {
+        val before = database.answer
+        database.answer = { if (it.about == "cookbooks") listJson("a", "b") else before(it) }
         val browse = (pages.browse(isMember = false) as DataResult.Success).value
         assertTrue(browse.shelves.none { it.request.kind == StoryListKind.Cookbooks })
         assertTrue(browse.genres.isEmpty())

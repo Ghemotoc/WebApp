@@ -2251,7 +2251,7 @@
         ],
         "popular_in": null
     },
-    "browse_stories {\"list_kind\":\"following\"}": {
+    "browse_stories {\"list_kind\":\"following\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"updated\"}": {
         "total": 23,
         "stories": [
             {
