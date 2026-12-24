@@ -4,15 +4,20 @@
  * The rule: every cover where we draw the title shows the full title, with no ellipsis, line
  * clamp or clipping. Titles wrap on spaces and keep their look's one size whatever their length;
  * a title shrinks only when it would run past the room its look gives it (on a Label cover, the
- * label may grow down to 12% from the cover's bottom), and then just enough to fit, never below
- * 11 px (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC: titles no longer change size with length;
- * it replaces the length steps of 16 Oct 2026). The covers size their titles in cqi, and
- * coverTitleFit() works out how far a title must shrink.
+ * label may grow down to 12% from the cover's bottom), and then just enough to fit (Robert, DESIGN
+ * card, 26 Nov 2026, 21:07 UTC: titles no longer change size with length; it replaces the length
+ * steps of 16 Oct 2026). The room holds the writer's line too. Past the limit the text gets
+ * smaller, a word never breaks and the writer never falls off the cover (Robert, 24 Dec 2026,
+ * 18:07 UTC, after "Yttrandefrihe / t" on the Swedish home page; S1-E3-21). This replaces the
+ * 11 px stop: a title now aims for 8 px or more, and the label grows a little further to keep it
+ * there (Sasha, DESIGN, the same evening), but it goes smaller still rather than break. The covers
+ * size their titles in cqi, and coverTitleFits() works out how far a title must shrink at each
+ * cover width.
  * Who calls it: DrawnCover (src/components/covers/DrawnCover.tsx), which every cover goes through
  * (S1-E3-01), and StoryCoverArt's paper label on a Picture cover.
  */
 
-/** The smallest size a drawn cover title may use (DoD). */
+/** The smallest size a title may take on the EPUB picture (DoD), which is 1000 px wide. */
 export const MINIMUM_COVER_TITLE_SIZE = 11;
 
 /**
@@ -41,24 +46,39 @@ export type CoverTitleFontKey = 'reading' | 'display' | 'sans' | 'hand';
  * the title's one size, the width and height it may fill and its line height. They mirror
  * index.css (cover-label, cover-big, cover-initial), which follow board Q01 (kit/ag.css .cv b,
  * .cv.bigt b and .cv .ini; NEWLOOK-1b re-check, 5 Dec 2026).
+ * wordsHeight is the room the title and the writer's line share, down to the look's lowest point
+ * (S1-E3-21: the title used to take all of its height and push the writer off the cover).
  * - Label: 80.8 wide less 4 padding each side; the title's one size is 12 (Robert, 13 Dec 2026:
  *   "titles also bigger"; 10 on board Q01 before). The label starts 12% from the top (18) and may
  *   grow down to 12% from the bottom (132), so it is at most 114 tall; less 5 padding top and
- *   bottom, the title has 104 (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC). It holds the title
- *   alone. Its lines are 1.25 tall.
+ *   bottom, the title and the writer share 104 (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC).
+ *   Its lines are 1.25 tall.
  * - Big title: 100 wide less 9 each side, from 13.5 down to the pen name's line at the foot
- *   (5% up and 5.2 × 1.3 tall), about 122. Its lines are 1.04 tall.
+ *   (5% up and 5.2 × 1.3 tall), about 122; with the writer, down to 5% from the foot, 129. Its
+ *   lines are 1.04 tall.
  * - Initial: the Big title's words, above the big letter, whose top sits at 62 (112 tall, 16%
  *   below the foot), so about 48.
  */
 const roomForTitle: Record<
   CoverTitleLook,
-  { baseSize: number; width: number; height: number; lineHeight: number }
+  { baseSize: number; width: number; height: number; wordsHeight: number; lineHeight: number }
 > = {
-  label: { baseSize: 12, width: 72.8, height: 104, lineHeight: 1.25 },
-  big_title: { baseSize: 17, width: 82, height: 122, lineHeight: 1.04 },
-  initial: { baseSize: 17, width: 82, height: 48, lineHeight: 1.04 },
+  label: { baseSize: 12, width: 72.8, height: 104, wordsHeight: 104, lineHeight: 1.25 },
+  big_title: { baseSize: 17, width: 82, height: 122, wordsHeight: 129, lineHeight: 1.04 },
+  initial: { baseSize: 17, width: 82, height: 48, wordsHeight: 129, lineHeight: 1.04 },
 };
+
+/** How wide one letter is, in em, by kind. */
+interface LetterWidths {
+  /** An ordinary lower-case Latin letter, a digit or a sign. */
+  lower: number;
+  /** An ordinary lower-case Cyrillic or Greek letter. */
+  cyrillic: number;
+  /** One of the wide lower-case letters. */
+  wide: number;
+  /** A capital. */
+  upper: number;
+}
 
 /**
  * How wide one letter is in each font, in em: lower case, the two wide lower-case letters m and
@@ -68,32 +88,41 @@ const roomForTitle: Record<
  * letters, "Moth Summer" on a 160 px Big title cover broke as "Summe / r" in the variable
  * Literata, where m is 0.93 em and w 0.88 em on average, against 0.57 em for the other letters.
  */
-const letterWidths: Record<CoverTitleFontKey, { lower: number; wide: number; upper: number }> = {
-  reading: { lower: 0.56, wide: 0.94, upper: 0.82 },
-  display: { lower: 0.53, wide: 0.93, upper: 0.78 },
-  sans: { lower: 0.53, wide: 0.88, upper: 0.78 },
-  hand: { lower: 0.64, wide: 1.0, upper: 1.1 },
+const letterWidths: Record<CoverTitleFontKey, LetterWidths> = {
+  reading: { lower: 0.56, cyrillic: 0.65, wide: 0.94, upper: 0.82 },
+  display: { lower: 0.53, cyrillic: 0.66, wide: 0.93, upper: 0.78 },
+  sans: { lower: 0.53, cyrillic: 0.63, wide: 0.88, upper: 0.78 },
+  hand: { lower: 0.64, cyrillic: 0.64, wide: 1.0, upper: 1.1 },
 };
 
-/** The lower-case letters about one and a half times as wide as the rest. */
-const wideLetters = new Set(['m', 'w']);
+/**
+ * The lower-case letters about one and a half times as wide as the rest: m and w, the joined
+ * letters æ and œ, and Cyrillic's wide ones (S1-E3-21, measured on 24 Dec 2026).
+ */
+const wideLetters = new Set('mwæœжшщюыфмњљ');
+
+/** Cyrillic and Greek letters, a little wider than Latin ones. */
+const cyrillicOrGreek = /[\p{Script=Cyrillic}\p{Script=Greek}]/u;
+
+/** A letter of any script beyond those, such as Chinese, Korean or Tamil: about one em wide. */
+const letterOfAnotherScript = /[^\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\P{L}]/u;
 
 /** A little extra width per word, for kerning and the measurement's rounding. */
 const SAFETY = 1.08;
 
 /**
- * How wide one letter is, in em: a capital, a wide lower-case letter or any other.
+ * How wide one letter is, in em: a letter of another script, a capital, a wide lower-case
+ * letter, a Cyrillic or Greek one or any other.
  *
  * @param letter - one letter
  * @param widths - the font's widths
  * @returns the width in em
  */
-function letterWidthInEm(
-  letter: string,
-  widths: { lower: number; wide: number; upper: number },
-): number {
+function letterWidthInEm(letter: string, widths: LetterWidths): number {
+  if (letterOfAnotherScript.test(letter)) return 1;
   if (letter !== letter.toLowerCase()) return widths.upper;
   if (wideLetters.has(letter)) return widths.wide;
+  if (cyrillicOrGreek.test(letter)) return widths.cyrillic;
   return widths.lower;
 }
 
@@ -139,31 +168,48 @@ function linesFor(wordWidths: number[], lineWidth: number, spaceWidth: number): 
 }
 
 /**
+ * Splits words on white space, as the browser wraps them. Chinese and Japanese have no spaces and
+ * wrap after any character, so each character counts as a word of its own (S1-E3-21).
+ *
+ * @param words - a title or a name
+ * @param font - the font it is drawn in
+ * @returns each word's width in em
+ */
+function wordWidthsOf(words: string, font: CoverTitleFontKey): number[] {
+  return words
+    .trim()
+    .split(/\s+|(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])/u)
+    .map((word) => wordWidthInEm(word, font));
+}
+
+/**
  * The step a title's size takes so the whole title fits its cover (CALM-4 break test, 20 Nov
  * 2026: one long word such as "Neîmblânzitele" ran past the edge of a Big title or Initial cover,
  * and a long title pushed the pen name off the foot of a Big title cover).
  *
  * It starts from 1, the look's one size whatever the title's length, and steps down only until
  * the longest word fits one line and every line fits the room the look gives its title (Robert,
- * DESIGN card, 26 Nov 2026, 21:07 UTC). The CSS multiplies the look's size
- * by it (--fit) and still never goes below 11 px; past that, a word too long for the line breaks
- * (overflow-wrap in index.css) rather than being cut off.
+ * DESIGN card, 26 Nov 2026, 21:07 UTC). The CSS multiplies the look's size by it (--fit).
  *
  * @param title - the full story title
  * @param look - where the cover sets its title
  * @param font - the title font
+ * @param writerHeight - the height the writer's line takes under the title, in cqi; 0 for none
+ *   (under 0 when the look may give more room than usual)
  * @returns the multiplier, between 0.3 and 1
  */
 export function coverTitleFit(
   title: string,
   look: CoverTitleLook,
   font: CoverTitleFontKey,
+  writerHeight = 0,
 ): number {
   const room = roomForTitle[look];
-  const wordWidths = title
-    .trim()
-    .split(/\s+/)
-    .map((word) => wordWidthInEm(word, font));
+  const roomHeight = Math.min(
+    Math.max(room.height, room.height - writerHeight),
+    room.wordsHeight - writerHeight,
+  );
+  const wordWidths = wordWidthsOf(title, font);
   const spaceWidth = letterWidths[font].lower * 0.5;
 
   // Step down from the one size, 0.02 at a time, only while the title doesn't fit.
@@ -173,7 +219,7 @@ export function coverTitleFit(
     const lineWidth = room.width / size;
     const longestFits = Math.max(...wordWidths) <= lineWidth;
     const height = linesFor(wordWidths, lineWidth, spaceWidth) * room.lineHeight * size;
-    if (longestFits && height <= room.height) return Math.round(fit * 100) / 100;
+    if (longestFits && height <= roomHeight) return Math.round(fit * 100) / 100;
     fit -= 0.02;
   }
   return 0.3;
@@ -208,10 +254,7 @@ const MOST_WRITER_LINES = 2;
 export function coverWriterFit(name: string, look: CoverTitleLook): number {
   const room = roomForWriter[look];
   // The writer line is Inter 400; the sans widths (measured at 700) err on the small side.
-  const wordWidths = name
-    .trim()
-    .split(/\s+/)
-    .map((word) => wordWidthInEm(word, 'sans'));
+  const wordWidths = wordWidthsOf(name, 'sans');
   const spaceWidth = letterWidths.sans.lower * 0.5;
 
   // Step down from the one size, 0.02 at a time, only while the name doesn't fit.
@@ -224,6 +267,123 @@ export function coverWriterFit(name: string, look: CoverTitleLook): number {
     fit -= 0.02;
   }
   return 0.3;
+}
+
+/** The writer's line is never drawn smaller than this, in pixels (index.css .cover-words-by). */
+const SMALLEST_WRITER_SIZE = 9;
+
+/** Past the 9 px floor, several authors together stop after this many lines (index.css). */
+const MOST_DRAWN_WRITER_LINES = 3;
+
+/**
+ * How tall the writer's line is under the title, in cqi: the 1em gap, the raspberry line with
+ * 0.9em under it, then the name's lines, each 1.3 tall (index.css .cover-words-by).
+ *
+ * A small cover holds the name at 9 px, which is a larger share of the cover than its usual 6%,
+ * so the narrower the cover, the more room the writer takes from the title.
+ *
+ * @param writerName - the name under the title, if the place passes one
+ * @param look - where the cover sets its words
+ * @param coverWidth - the narrowest width this must fit, in pixels
+ * @returns the height in cqi, 0 when no name is drawn
+ */
+function writerHeightInCqi(
+  writerName: string | undefined,
+  look: CoverTitleLook,
+  coverWidth: number,
+): number {
+  if (writerName === undefined || writerName.trim() === '') return 0;
+  const room = roomForWriter[look];
+  const smallestSize = (SMALLEST_WRITER_SIZE * 100) / coverWidth;
+  const size = Math.max(room.baseSize * coverWriterFit(writerName, look), smallestSize);
+  const wordWidths = wordWidthsOf(writerName, 'sans');
+  const allLines = linesFor(wordWidths, room.width / size, letterWidths.sans.lower * 0.5);
+  const lines = Math.min(allLines, MOST_DRAWN_WRITER_LINES);
+  // The raspberry line is 1.5 px.
+  const ruleHeight = 150 / coverWidth;
+  return size * (1 + 0.9 + 1.3 * lines) + ruleHeight;
+}
+
+/** The title's step at each range of cover widths; index.css picks one with container queries. */
+export interface CoverTitleFits {
+  /** Covers of 150 px and wider (--fit). */
+  wide: number;
+  /** Covers from 100 to 149 px (--fit-small). */
+  small: number;
+  /** Covers from 80 to 99 px (--fit-tiny). */
+  tiny: number;
+  /** Covers from 64 to 79 px, which show the title alone (--fit-alone); under 64 px, no words. */
+  alone: number;
+}
+
+/** The size a title on the site aims to stay at or above, in pixels (Sasha, 24 Dec 2026). */
+const SMALLEST_AIM = 8;
+
+/** How much further down a label may grow to keep a title at SMALLEST_AIM, in cqi. */
+const EXTRA_LABEL_ROOM = 13;
+
+/**
+ * The title's step on covers of one width.
+ *
+ * @param coverWidth - the width in pixels
+ * @param writerName - the name under the title, or undefined for none
+ * @returns the step
+ */
+function titleFitAtWidth(
+  coverWidth: number,
+  [title, look, font, writerName]: Parameters<typeof coverTitleFits>,
+): number {
+  // Step 1: the look's usual room, less the writer's line.
+  const writerHeight = writerHeightInCqi(writerName, look, coverWidth);
+  const usualFit = coverTitleFit(title, look, font, writerHeight);
+  const aimedFit = (SMALLEST_AIM * 100) / coverWidth / roomForTitle[look].baseSize;
+  if (look !== 'label' || usualFit >= aimedFit) return usualFit;
+  // Step 2: a title under 8 px lets the label grow, only as far as it takes to reach 8 px.
+  const roomierFit = coverTitleFit(title, look, font, writerHeight - EXTRA_LABEL_ROOM);
+  const cappedFit = Math.floor(Math.min(aimedFit, roomierFit) * 100) / 100;
+  return Math.max(usualFit, cappedFit);
+}
+
+/**
+ * The title's step with the writer's line under it, for every width a cover is drawn at (S1-E3-21;
+ * Robert, 24 Dec 2026). The site doesn't know a cover's width in advance, so this gives one step
+ * per range, each worked out at the range's narrowest width, where the writer takes the most room.
+ *
+ * @param title - the full story title
+ * @param look - where the cover sets its title
+ * @param font - the title font
+ * @param writerName - the name under the title, if the place passes one
+ * @returns the four steps
+ */
+export function coverTitleFits(
+  title: string,
+  look: CoverTitleLook,
+  font: CoverTitleFontKey,
+  writerName?: string,
+): CoverTitleFits {
+  return {
+    wide: titleFitAtWidth(150, [title, look, font, writerName]),
+    small: titleFitAtWidth(100, [title, look, font, writerName]),
+    tiny: titleFitAtWidth(80, [title, look, font, writerName]),
+    alone: titleFitAtWidth(64, [title, look, font]),
+  };
+}
+
+/**
+ * The same steps as the CSS variables index.css reads.
+ *
+ * @returns the variables, for a style attribute
+ */
+export function coverTitleFitVariables(
+  ...cover: Parameters<typeof coverTitleFits>
+): Record<string, string> {
+  const fits = coverTitleFits(...cover);
+  return {
+    '--fit': String(fits.wide),
+    '--fit-small': String(fits.small),
+    '--fit-tiny': String(fits.tiny),
+    '--fit-alone': String(fits.alone),
+  };
 }
 
 /** How much room an anthem's flag gets on a cover (ANTHEM-FLAGS-1, board B24). */
@@ -246,22 +406,16 @@ function wordsBottomInCqi(
   writerName: string | undefined,
 ): number {
   const room = roomForTitle[look];
-  const fit = coverTitleFit(title, look, font);
-  const size = room.baseSize * fit;
-  const wordWidths = title
-    .trim()
-    .split(/\s+/)
-    .map((word) => wordWidthInEm(word, font));
-  const lines = linesFor(wordWidths, room.width / size, letterWidths[font].lower * 0.5);
+  const writerHeight = writerHeightInCqi(writerName, look, 150);
+  const size = room.baseSize * coverTitleFit(title, look, font, writerHeight);
+  const lines = linesFor(
+    wordWidthsOf(title, font),
+    room.width / size,
+    letterWidths[font].lower * 0.5,
+  );
   // The label starts 18 down with 5 padding above and below; Big title and Initial start 13.5 down.
   const top = look === 'label' ? 18 + 5 : 13.5;
   const bottomPadding = look === 'label' ? 5 : 0;
-  let writerHeight = 0;
-  if (writerName !== undefined && writerName.trim() !== '') {
-    // 1em gap, the raspberry line with 0.9em under it, then one or two lines 1.3 tall.
-    const writerSize = roomForWriter[look].baseSize * coverWriterFit(writerName, look);
-    writerHeight = writerSize * (1 + 0.9 + 1.3 * MOST_WRITER_LINES) + 1;
-  }
   return top + lines * room.lineHeight * size + writerHeight + bottomPadding;
 }
 

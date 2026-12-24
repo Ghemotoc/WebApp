@@ -5,7 +5,7 @@
  * The rules (DoD design rules, covers; decided 16 Oct 2026):
  *   - The full title is always shown: it wraps on spaces and keeps its look's one size, shrinking
  *     only when it would run past its room (src/lib/cover-title.ts; Robert, 26 Nov 2026), never
- *     an ellipsis or clipping.
+ *     an ellipsis, a broken word or clipping. The writer's line counts in that room (S1-E3-21).
  *   - The title is real text; the artwork behind it is decorative and hidden from screen readers.
  *   - Dark or light title text is chosen so it always reaches 4.5:1 on its surface.
  *   - On a patterned design the words sit on a solid box, so no line crosses them (FIXES-1b;
@@ -37,7 +37,7 @@
 import type { CSSProperties } from 'react';
 
 import { anthemFlagAddress, anthemFlagRatio } from '@/lib/anthemFlags';
-import { coverFlagRoom, coverTitleFit, type CoverFlagRoom } from '@/lib/cover-title';
+import { coverFlagRoom, coverTitleFitVariables, type CoverFlagRoom } from '@/lib/cover-title';
 import { cn } from '@/lib/utils';
 
 import {
@@ -250,15 +250,15 @@ export function DrawnCover({
   const style = choice.style ?? 'label';
   const background = coverPalette[choice.background];
 
-  // The values the CSS reads: the accent, the title's size step (its length, its longest word and
-  // the room the look leaves it) and, off the label, the ink that reads best on the background
-  // (the label itself is always paper with dark ink).
+  // The values the CSS reads: the accent, the title's size steps (its length, its longest word and
+  // the room the look and the writer's line leave it) and, off the label, the ink that reads best
+  // on the background (the label itself is always paper with dark ink).
   const coverStyle = {
     backgroundColor: paintedBackground(choice),
     color: titleColourOn(background),
     '--cover-glyph-opacity': glyphStrengthOn(background),
     '--book-accent': coverPalette[choice.accent],
-    '--fit': String(coverTitleFit(title, style, choice.titleFont ?? 'reading')),
+    ...coverTitleFitVariables(title, style, choice.titleFont ?? 'reading', penName),
   } as CSSProperties;
 
   return (

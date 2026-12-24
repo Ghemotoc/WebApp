@@ -347,11 +347,13 @@
  *                     8% past the right edge and 16% past the foot)
  *   cover-words-by    the writer under the title, after a short raspberry line (canvas V92,
  *                     kit/ag.css .cv b .lby), wherever a place passes one
- * The title's size comes from --fit (src/lib/cover-title.ts: x0.85 from 19 characters, x0.72 from
- * 29, x0.62 from 41, then smaller until the longest word and every line fit) and never goes below
- * 11 px; only at that floor does a word too long for its line break. Under 100 px a cover is a
- * miniature: the title only, at the cover's own scale, because its title is always written beside
- * it. The title font comes from --cover-font (Literata 600 unless the writer picked another).
+ * The title's size comes from --fit (src/lib/cover-title.ts: one size, then smaller until the
+ * longest word fits its line and the title and the writer fit the cover). There is no
+ * floor in pixels here (S1-E3-21; Robert, 24 Dec 2026, 18:07 UTC: past the limit "the text size
+ * just becomes smaller"): the 11 px floor broke long words and pushed the writer off small covers,
+ * so cover-title.ts aims for 8 px instead. The writer's 9 px floor takes a larger share of a small
+ * cover, so covers of 100 to 149 px read --fit-small and those of 80 to 99 px --fit-tiny. Under
+ * 80 px a cover shows the title alone (--fit-alone). The title font comes from --cover-font (Literata 600 unless the writer picked another).
  */
 .cover-book {
   container-type: inline-size;
@@ -396,14 +398,16 @@
   font-weight: var(--cover-weight);
   letter-spacing: var(--cover-track);
   line-height: 1.05;
-  /* The size step (--fit, coverTitleFit) makes the longest word fit its line; only when the 11 px
-     floor stops it, a word breaks rather than running past the cover's edge (CALM-4 break test). */
+  /* The step for this cover's width; the container queries below pick another on small covers. */
+  --title-fit: var(--fit, 1);
+  /* The size step makes the longest word fit its line. A word of about 40 letters or more reaches
+     the smallest step and breaks rather than running past the cover's edge (CALM-4 break test). */
   overflow-wrap: break-word;
   hyphens: none;
 }
 .cover-label .cover-words-title {
   /* 12cqi (Robert, 13 Dec 2026: "titles also bigger"; 10cqi on board Q01 before). */
-  font-size: max(11px, calc(12cqi * var(--fit, 1)));
+  font-size: calc(12cqi * var(--title-fit));
   line-height: 1.25;
 }
 /* The writer under the title (canvas V92, Robert, 12 Dec 2026, option C; kit/ag.css .cv b .lby):
@@ -435,6 +439,13 @@
 }
 .cover-words-by[data-one-word='true'] {
   white-space: nowrap;
+}
+/* Several authors together stop after three lines with "…", so they never push the words off a
+   small cover (S1-E3-21; MOST_DRAWN_WRITER_LINES in src/lib/cover-title.ts). */
+.cover-words-by:not([data-one-word='true']) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 .cover-words-by::before {
   content: '';
@@ -469,7 +480,7 @@
 }
 .cover-big .cover-words-title,
 .cover-initial .cover-words-title {
-  font-size: max(11px, calc(17cqi * var(--fit, 1)));
+  font-size: calc(17cqi * var(--title-fit));
   line-height: 1.04;
 }
 .cover-glyph {
@@ -487,22 +498,35 @@
   opacity: var(--cover-glyph-opacity, 0.32);
   pointer-events: none;
 }
-@container (max-width: 99px) {
-  .cover-label .cover-words-title {
-    font-size: calc(12cqi * var(--fit, 1));
+@container (max-width: 149px) {
+  .cover-words-title {
+    --title-fit: var(--fit-small, 1);
   }
-  .cover-big .cover-words-title,
-  .cover-initial .cover-words-title {
-    font-size: calc(17cqi * var(--fit, 1));
+}
+@container (max-width: 99px) {
+  .cover-words-title {
+    --title-fit: var(--fit-tiny, 1);
   }
 }
 /* A small cover (64 px on board Q01, .cv.small b): a slightly larger title on a tighter label. */
 @container (max-width: 79px) {
+  .cover-words-title {
+    --title-fit: var(--fit-alone, 1);
+  }
+  /* No room for the writer; the name stays in the text for screen readers. */
+  .cover-words-by {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .cover-label {
     padding: 4cqi 3cqi;
   }
   .cover-label .cover-words-title {
-    font-size: calc(13cqi * var(--fit, 1));
+    font-size: calc(12.3cqi * var(--title-fit));
   }
 }
 

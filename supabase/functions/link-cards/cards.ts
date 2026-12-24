@@ -452,8 +452,8 @@ export function coverColourFor(details: Pick<StoryCardDetails, 'rating' | 'cover
 
 /**
  * The title's size on a cover's paper label: 10% of the cover's width, as the site draws it,
- * smaller only when the title would run past the label's room, never under 11 px (DoD: every
- * cover shows the full title).
+ * smaller only when the title would run past the label's room or its longest word past the line,
+ * never under 11 px (DoD: every cover shows the full title; S1-E3-21: a word never breaks).
  *
  * @param title - the story's title
  * @param coverWidth - the cover's width in pixels
@@ -464,11 +464,16 @@ export function coverTitleSize(title: string, coverWidth: number): number {
   // from the bottom, so about 70% of the cover's height holds words.
   const lineWidth = coverWidth * 0.728;
   const roomHeight = coverWidth * 1.5 * 0.7;
+  // Chinese and Japanese wrap after any character, so there each character is a word.
+  const words = title.split(/\s+|(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])/u);
+  const longestWord = Math.max(...words.map((word) => word.length));
   let size = coverWidth * 0.1;
   while (size > 11) {
     // Literata 600 averages about 0.56 of its size a character.
     const lines = Math.ceil((title.length * size * 0.56) / lineWidth);
-    if (lines * size * 1.25 <= roomHeight) return Math.round(size);
+    // A word can hold many wide letters, so it counts a little more than the average.
+    const longestWordFits = longestWord * size * 0.62 <= lineWidth;
+    if (longestWordFits && lines * size * 1.25 <= roomHeight) return Math.round(size);
     size -= 1;
   }
   return 11;
