@@ -12,7 +12,7 @@
  * database part (docs/board-fixes.md). Since V83 the advert is no longer here: one bigger advert
  * sits in the middle column (StoryMiddleColumn), and the right-hand column has none.
  * A public-domain classic has no writer's box: its author's lighter box (ClassicAuthorCard: the
- * name, "Died 1889" and "12 classics in the library", no bio or Follow; DESIGN, 16 Dec 2026,
+ * name, "Died 1889" and "12 classics", no bio or Follow; DESIGN, 16 Dec 2026,
  * 20:37 UTC, boards B09, B21 and B24) takes its place, and its translator stays in the hero and
  * its source and licence under the blurb (S1-E5-06, S1-E11-16, CLASSIC-CREDIT).
  * Report moved to the links under the numbers (StoryAtGlance), where board B01 puts it.

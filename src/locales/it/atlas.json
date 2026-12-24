@@ -253,7 +253,7 @@
     "custom": {
       "heading": "Campi dei personaggi",
       "none": "Ancora nessun campo personalizzato.",
-      "manage": "Aggiungi o togli campi in In sintesi"
+      "manage": "Aggiungi o togli campi"
     },
     "details": {
       "add": "Aggiungi un dettaglio",
@@ -1025,7 +1025,7 @@
       "heading": "Che cosa vedono i lettori",
       "characterHint": "I lettori vedono questo personaggio finché Personaggi, la mappa o l’albero sono pubblici, e solo con le parti aperte qui sotto.",
       "entryHint": "I lettori vedono questa voce finché il mondo della storia è condiviso.",
-      "settingsLink": "Scegli che cosa possono vedere i lettori",
+      "settingsLink": "Scegli cosa vedono i lettori",
       "keepPrivate": "Tieni privato",
       "keepPrivateNamed": "Tieni privato: {{name}}",
       "groupLabel": "Che cosa vedono i lettori di {{name}}",

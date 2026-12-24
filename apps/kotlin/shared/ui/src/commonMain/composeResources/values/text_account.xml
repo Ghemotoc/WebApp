@@ -84,7 +84,7 @@
     <string name="account__devices__signOut">Deconectează</string>
     <!-- %1 = device -->
     <string name="account__devices__signOutLabel">Deconectează %1$s</string>
-    <string name="account__devices__signOutOthers">Deconectează celelalte dispozitive</string>
+    <string name="account__devices__signOutOthers">Ieși de pe celelalte dispozitive</string>
     <string name="account__devices__signedOutOthers">Celelalte dispozitive sunt deconectate.</string>
     <string name="account__devices__privacy">Doar browserul și tipul de dispozitiv. Fără adresă IP, fără locație.</string>
     <string name="account__devices__loadFailed">Nu am putut încărca dispozitivele. Încearcă din nou.</string>

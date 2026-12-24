@@ -138,7 +138,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
   test('a reader who finished the story tells the writer, once', async ({ browser }) => {
     // Step 1: the button, with what it sends.
     const page = await openAs(browser, 'teacher', `/s/${storySlug}`);
-    const button = page.getByRole('button', { name: 'Tell the writer you finished it' });
+    const button = page.getByRole('button', { name: 'Thank the writer' });
     await expect(button).toBeVisible();
     await expect(button).toHaveAccessibleDescription(/No message, only thanks/);
     // Step 2: it goes once and the button reads "Sent", also after a reload.
@@ -148,9 +148,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     expect(writerThanks()).toBe('1');
     await page.reload();
     await expect(page.getByRole('button', { name: 'Sent' })).toBeDisabled();
-    await expect(page.getByRole('button', { name: 'Tell the writer you finished it' })).toHaveCount(
-      0,
-    );
+    await expect(page.getByRole('button', { name: 'Thank the writer' })).toHaveCount(0);
     expect(writerThanks()).toBe('1');
   });
 
@@ -164,9 +162,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     await expect(page).toHaveURL(new RegExp(`/s/${storySlug}$`));
     // The writer's own story offers no thank-you.
     await expect(page.getByRole('heading', { level: 1, name: storyTitle })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Tell the writer you finished it' })).toHaveCount(
-      0,
-    );
+    await expect(page.getByRole('button', { name: 'Thank the writer' })).toHaveCount(0);
   });
 
   test('it isn’t offered on another shelf', async ({ browser }) => {
@@ -177,9 +173,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     await page.getByRole('button', { name: 'In library' }).click();
     await expect(page.locator(`#library-shelf-${storySlug}`)).toHaveValue('reading');
     await expect(page.getByRole('button', { name: 'Sent' })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Tell the writer you finished it' })).toHaveCount(
-      0,
-    );
+    await expect(page.getByRole('button', { name: 'Thank the writer' })).toHaveCount(0);
     runSql(`update public.library_entries set shelf = 'finished' where user_id = '${readerId}'
       and story_id = (select id from public.stories where slug = '${storySlug}');`);
   });

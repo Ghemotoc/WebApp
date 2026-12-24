@@ -83,7 +83,7 @@ export function useSignInForm() {
 
   /**
    * Moves to another card without sending anything: the log-in email carries both the link and
-   * the code, so "Use a code instead" and "Email me a link instead" need no new email.
+   * the code, so "Use a code" and "Email a link" need no new email.
    *
    * @param nextStep - the card to show; 'form' is "Back to log in"
    */

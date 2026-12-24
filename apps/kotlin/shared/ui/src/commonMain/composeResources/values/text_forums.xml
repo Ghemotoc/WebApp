@@ -287,7 +287,7 @@
     <string name="forums__moderation__failures__next_same">O discuție nu poate trimite spre ea însăși.</string>
     <string name="forums__moderation__reasonHintSpace">Intră în jurnalul de moderare al spațiului, citit de proprietar și de echipa noastră. La închidere, toți văd motivul.</string>
     <string name="forums__moderation__rules">Fă-o discuția cu regulile</string>
-    <string name="forums__moderation__unrules">Nu mai e discuția cu regulile</string>
+    <string name="forums__moderation__unrules">Nu o mai folosi ca reguli</string>
     <string name="forums__moderation__next__label">Discuția care continuă</string>
     <string name="forums__moderation__next__hint">Numărul sau adresa unei discuții. Cititorii de aici primesc un link spre ea.</string>
     <string name="forums__moderation__next__set">Trimite spre acea discuție</string>

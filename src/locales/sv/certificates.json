@@ -127,7 +127,7 @@
     },
     "competitionIntro": "Godkännandet undertecknar ett diplom för varje deltagare, och ett till för Läsarnas val. Det är en elektronisk underskrift: lärarens namn trycks som andra undertecknare, med ”elektroniskt undertecknat” och datumet.",
     "noEntrants": "Ingen deltog, så det finns inget att underteckna.",
-    "otherProgramme": "Underteckna för ett annat program",
+    "otherProgramme": "Underteckna ett annat program",
     "pageIntro": "Diplomen bygger på en tävlings resultat och undertecknas med ditt och skolans namn.",
     "fromCompetitionTitle": "Från {{name}}",
     "filledInOn": "Ifyllt från resultaten som publicerades {{date}}",

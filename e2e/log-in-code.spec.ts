@@ -105,7 +105,7 @@ test.describe('log-in codes', () => {
     await page.getByRole('button', { name: 'Email me a link' }).click();
     await expect(page.getByRole('heading', { name: 'Check email' })).toBeVisible();
     await expect(page.getByRole('button', { name: /Send it again in/ })).toBeDisabled();
-    await page.getByRole('button', { name: 'Use a code instead' }).click();
+    await page.getByRole('button', { name: 'Use a code' }).click();
     await expect(page.getByRole('heading', { name: 'Type the code' })).toBeVisible();
   });
 

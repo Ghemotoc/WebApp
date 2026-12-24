@@ -1,5 +1,5 @@
 /**
- * FinishedThanksButton: "Tell the writer you finished it" on the story page (bundle IDEAS-1,
+ * FinishedThanksButton: "Thank the writer" on the story page (bundle IDEAS-1,
  * part c; idea IDEA-20261031-3).
  *
  * It shows only for a story on the reader's Finished shelf (StoryReadingActions decides). Pressing

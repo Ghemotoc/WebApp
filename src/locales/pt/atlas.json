@@ -253,7 +253,7 @@
     "custom": {
       "heading": "Campos do personagem",
       "none": "Ainda não há campos próprios.",
-      "manage": "Adicione ou tire campos em Visão geral"
+      "manage": "Adicione ou tire campos"
     },
     "details": {
       "add": "Adicionar detalhe",
@@ -1025,7 +1025,7 @@
       "heading": "O que os leitores veem",
       "characterHint": "Os leitores veem este personagem enquanto Personagens, o mapa ou a árvore for público, só com as partes abertas abaixo.",
       "entryHint": "Os leitores veem esta ficha enquanto o mundo da história estiver compartilhado.",
-      "settingsLink": "Escolher o que os leitores podem ver",
+      "settingsLink": "Escolher o que os leitores veem",
       "keepPrivate": "Manter privado",
       "keepPrivateNamed": "Manter privado: {{name}}",
       "groupLabel": "O que os leitores veem de {{name}}",

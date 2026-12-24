@@ -134,7 +134,7 @@
     "targetLine": "{{count}} min"
   },
   "thanks": {
-    "button": "Di’ all’autore che l’hai finita",
+    "button": "Ringrazia chi l’ha scritta",
     "sent": "Inviato",
     "hint": "L’autore vede il tuo nome e che l’hai finita. Nessun messaggio, solo un grazie.",
     "sentNote": "Inviato. L’autore vedrà che l’hai finita.",

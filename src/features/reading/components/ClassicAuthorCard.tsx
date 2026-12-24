@@ -3,7 +3,7 @@
  * ANTHEM-FLAGS-1; DESIGN, 16 Dec 2026, 20:37 UTC, boards B09, B21 and B24, kit `authorCard`).
  *
  * Lighter than a member's writer box, because a classic's author has no account: the name, "Died
- * 1889" (left out for a living or unknown author, LIVING-1) and "12 classics in the library" as a
+ * 1889" (left out for a living or unknown author, LIVING-1) and "12 classics" as a
  * link to the search for the author's name. No bio, no face, no Follow. "The author" stays as a
  * heading for screen readers.
  * Who uses it: StorySideColumn. What it calls: nothing; story_classic_author() sends the count.

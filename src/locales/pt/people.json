@@ -150,7 +150,7 @@
     "progressLabel": "Progresso para {{level}}, {{percent}} por cento",
     "top": "{{name}} alcançou o nível de leitura mais alto.",
     "hiddenNote": "Só você vê isto. Para mostrar no perfil: Configurações › Privacidade › Nível de leitura.",
-    "hiddenLink": "Abrir configurações de privacidade"
+    "hiddenLink": "Configurações de privacidade"
   },
   "share": {
     "button": "Compartilhar",

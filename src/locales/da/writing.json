@@ -492,7 +492,7 @@
     "picked_one": "Viser det {{count}} emneord, du har valgt.",
     "picked_few": "Viser de {{count}} emneord, du har valgt.",
     "picked_other": "Viser de {{count}} emneord, du har valgt.",
-    "useBest": "Vis de 3 bedste placeringer i stedet",
+    "useBest": "Vis de 3 bedste placeringer",
     "full": "3 er valgt. Slå et fra for at vælge et andet.",
     "noTags": "Godkendte emneord vises her, når fortællingen er gemt med emneord.",
     "saved": "Gemt. Læserne ser mærkerne inden for få minutter.",

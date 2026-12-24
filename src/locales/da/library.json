@@ -132,7 +132,7 @@
     "targetLine": "{{count}} min."
   },
   "thanks": {
-    "button": "Fortæl skribenten, at du har læst den færdig",
+    "button": "Sig tak til skribenten",
     "sent": "Sendt",
     "hint": "Skribenten ser dit navn, og at du har læst den færdig. Ingen besked, kun et tak.",
     "sentNote": "Sendt. Skribenten kan se, at du har læst den færdig.",

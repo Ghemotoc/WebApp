@@ -104,7 +104,7 @@
     "chapterTitle": "Kapiteltitel ({{language}})",
     "translateParagraph": "Absatz {{number}} übersetzen",
     "tip": "Übersetze mit eigenen Worten, nicht Absatz für Absatz. Bis du veröffentlichst, sehen Lesende das Original.",
-    "fullEditor": "Im vollständigen Editor öffnen",
+    "fullEditor": "Vollen Editor öffnen",
     "fullEditorHint": "Für Überschriften, Bilder, Fußnoten und andere Formatierungen.",
     "noParagraphs": "Das Originalkapitel hat noch keinen Text.",
     "unsaved": "Nicht gespeicherte Änderungen",

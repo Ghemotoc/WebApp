@@ -39,7 +39,7 @@ describe('a classic’s author box', () => {
     expect(screen.getByRole('heading', { name: 'The author' })).toBeInTheDocument();
     expect(screen.getByText('Ion Creangă')).toBeVisible();
     expect(screen.getByText('Died 1889')).toBeVisible();
-    expect(screen.getByRole('link', { name: '12 classics in the library' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: '12 classics' })).toHaveAttribute(
       'href',
       `/search/stories?q=${encodeURIComponent('Ion Creangă')}`,
     );
@@ -68,6 +68,6 @@ describe('a classic’s author box', () => {
     );
 
     expect(screen.getByText('A murit în 1889')).toBeVisible();
-    expect(screen.getByRole('link', { name: '4 clasice în bibliotecă' })).toBeVisible();
+    expect(screen.getByRole('link', { name: '4 clasice' })).toBeVisible();
   });
 });

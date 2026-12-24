@@ -8,7 +8,7 @@
  * - "Save color" keeps the pick on the profile, says so, and the person's circle in the top bar
  *   takes the new colour (the profile's band draws the initial on white since NEWLOOK-6, board
  *   C04);
- * - "Build an avatar instead" brings the avatar builder into view;
+ * - "Build an avatar" brings the avatar builder into view;
  * - the section passes axe and doesn't scroll sideways at 390, 768 and 1440 px, light and night.
  * Test data: the seed persona teacher (no drawn avatar); the colour is set back to plum afterwards
  * (the column is never empty since CALM-3).
@@ -74,8 +74,8 @@ test.describe('the circle colour (G11a, CALM-3)', () => {
       'sky',
     );
 
-    // "Build an avatar instead" brings the builder into view.
-    await section.getByRole('button', { name: 'Build an avatar instead' }).click();
+    // "Build an avatar" brings the builder into view.
+    await section.getByRole('button', { name: 'Build an avatar' }).click();
     await expect(page.getByRole('heading', { name: 'Avatar', exact: true })).toBeInViewport();
 
     // The circle in the top bar takes the colour (the profile's band draws it on white, C04).

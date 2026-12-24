@@ -77,7 +77,7 @@
     "noWriters": "Du folgst noch keinen Schreibenden. Drücke in einem Profil „Folgen“.",
     "noStories": "Du folgst noch keinen Geschichten. Drücke auf der Seite einer Geschichte „Geschichte folgen“.",
     "new": "Neu",
-    "notificationSettings": "Einstellungen für Benachrichtigungen",
+    "notificationSettings": "Benachrichtigungen einstellen",
     "empty": "Folge Schreibenden und Geschichten, um zu erfahren, wenn etwas Neues erscheint.",
     "topics": "Genres und Schlagwörter · {{count}}"
   },
@@ -132,7 +132,7 @@
     "targetLine": "{{count}} Min."
   },
   "thanks": {
-    "button": "Sag Bescheid, dass du sie zu Ende gelesen hast",
+    "button": "Für die Geschichte danken",
     "sent": "Gesendet",
     "hint": "Die Person, die sie geschrieben hat, sieht deinen Namen und dass du zu Ende gelesen hast. Keine Nachricht, nur ein Dankeschön.",
     "sentNote": "Gesendet. Die Person, die sie geschrieben hat, sieht, dass du zu Ende gelesen hast.",

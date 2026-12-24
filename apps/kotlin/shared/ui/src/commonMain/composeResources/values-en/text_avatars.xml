@@ -9,7 +9,7 @@
     <string name="avatars__builder__surprise">Surprise me</string>
     <string name="avatars__builder__undo">Undo</string>
     <string name="avatars__builder__save">Save avatar</string>
-    <string name="avatars__builder__useInitials">Use initials instead</string>
+    <string name="avatars__builder__useInitials">Use initials</string>
     <string name="avatars__builder__outcomes__saved">Saved. The avatar now shows on the profile and in messages.</string>
     <string name="avatars__builder__outcomes__initials">Done. The initials show again.</string>
     <string name="avatars__builder__failures__not_allowed">This account can’t change its profile right now.</string>
@@ -127,7 +127,7 @@
     <string name="avatars__initials__preview">Others see these initials.</string>
     <string name="avatars__initials__choicesLabel">Color for the circle</string>
     <string name="avatars__initials__save">Save color</string>
-    <string name="avatars__initials__buildAvatar">Build an avatar instead</string>
+    <string name="avatars__initials__buildAvatar">Build an avatar</string>
     <string name="avatars__initials__saved">Saved. The circle shows in this color everywhere.</string>
     <string name="avatars__initials__colours__plum">Plum</string>
     <string name="avatars__initials__colours__violet">Violet</string>

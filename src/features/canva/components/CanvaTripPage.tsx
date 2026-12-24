@@ -4,7 +4,7 @@
  *
  * What it shows: "Story settings / Cover" as a breadcrumb, then a header like every writing
  * page's: an optional state in bold ("Waiting for a check"), the heading that says what is
- * happening, one muted line under it and "Back to story settings". Beside it, from 1024 px, an
+ * happening, one muted line under it and "Back to settings". Beside it, from 1024 px, an
  * optional picture (D11's cover place); under it, an optional section (D10's "If something
  * stops it").
  * Who uses it: CanvaStartPage and CanvaReturnPage. What it calls: WritingBreadcrumb, MetaLine.

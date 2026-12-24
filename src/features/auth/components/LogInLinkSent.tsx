@@ -3,7 +3,7 @@
  *
  * The card says where the link went (in words that are the same whether or not an account
  * exists), that it works once for an hour on any device, then "Send it again" (after a 60-second
- * wait), "Use a code instead" (the same email carries the code, so nothing new is sent) and
+ * wait), "Use a code" (the same email carries the code, so nothing new is sent) and
  * "Back to log in".
  * Who shows it: SignInPage, while the form's step is 'link_sent'. What it calls: the form's
  * emailLink() and showStep().
@@ -21,7 +21,7 @@ import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 /** What the card needs. */
 interface LogInLinkSentProps {
   form: ReturnType<typeof useSignInForm>;
-  /** False while email codes are switched off (email_code_login): no "Use a code instead". */
+  /** False while email codes are switched off (email_code_login): no "Use a code". */
   isCodeLoginOn: boolean;
 }
 

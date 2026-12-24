@@ -8,7 +8,7 @@
     "surprise": "Au hasard",
     "undo": "Annuler",
     "save": "Enregistrer l’avatar",
-    "useInitials": "Utiliser plutôt les initiales",
+    "useInitials": "Utiliser les initiales",
     "outcomes": {
       "saved": "C’est enregistré. L’avatar s’affiche maintenant sur le profil et dans les messages.",
       "initials": "C’est fait. Les initiales sont de retour."

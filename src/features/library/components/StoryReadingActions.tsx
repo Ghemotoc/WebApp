@@ -9,7 +9,7 @@
  *   Library shelf. It opens the "Add to a bookshelf" panel (AddToReadingList), which also holds
  *   the Library drop-down (Reading, Saved for later, Finished)
  *   (bundle 3, user story 3.3). A change saves at once.
- * - StoryFinishedThanks: on a story on the Finished shelf, "Tell the writer you finished it"
+ * - StoryFinishedThanks: on a story on the Finished shelf, "Thank the writer"
  *   beside the main button (FinishedThanksButton, IDEAS-1c), which turns into "Sent" once it went.
  * The story's writer sees none of them (their own story never fills their library). A signed-out
  * visitor sees only the main button.
@@ -215,7 +215,7 @@ export function StoryLibraryButton({ storySlug }: { storySlug: string }) {
 }
 
 /**
- * "Tell the writer you finished it", once the story is on the Finished shelf.
+ * "Thank the writer", once the story is on the Finished shelf.
  *
  * @returns the button, or nothing
  */

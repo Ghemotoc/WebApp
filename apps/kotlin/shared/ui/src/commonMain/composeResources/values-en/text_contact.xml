@@ -42,6 +42,6 @@
     <string name="contact__failures__unreachable">Couldn’t reach our server. Try again.</string>
     <string name="contact__otherWays__heading">Other ways</string>
     <string name="contact__otherWays__report">Report something, no account needed</string>
-    <string name="contact__otherWays__help">Help: answers to common questions</string>
+    <string name="contact__otherWays__help">Help: common questions</string>
     <string name="contact__otherWays__bug">Report a bug: tell us what isn’t working</string>
 </resources>
