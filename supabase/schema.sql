@@ -3022,6 +3022,49 @@ COMMENT ON FUNCTION "public"."add_marketing_detail"("story_slug" "text", "detail
 
 
 
+CREATE OR REPLACE FUNCTION "public"."add_missing_website_link_cards"("group_size" integer) RETURNS integer
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with wanted (subject_kind, subject_id) as (
+    -- Step 1: one card a language for the pages that have no words of their own.
+    select kinds.kind, public.link_card_fixed_subject(codes.code)
+    from unnest(array['site', 'join', 'invite', 'private_space', 'class']) as kinds (kind)
+    cross join unnest(public.interface_language_codes()) as codes (code)
+    union all
+    -- Step 2: help pages and guides.
+    select case versions.content_kind when 'help_page' then 'help' else 'guide' end, versions.id
+    from public.cms_versions as versions
+    where versions.content_kind in ('help_page', 'guide') and versions.status = 'published'
+      and public.link_card_cms_version_counts(versions)
+    union all
+    -- Step 3: landing pages, in the languages they are written in; only the version visitors read.
+    select 'landing', public.link_card_landing_subject(live.id, codes.code)
+    from public.landing_pages as pages
+    cross join lateral public.landing_page_live_version(pages.id) as live
+    cross join lateral unnest(public.link_card_landing_languages(live.content)) as codes (code)
+    where pages.archived_at is null and live.id is not null
+  ), added as (
+    insert into public.link_cards (subject_kind, subject_id)
+    select wanted.subject_kind, wanted.subject_id from wanted
+    where not exists (select 1 from public.link_cards
+                      where link_cards.subject_kind = wanted.subject_kind
+                        and link_cards.subject_id = wanted.subject_id)
+    limit greatest(group_size, 1)
+    on conflict on constraint link_cards_one_per_subject do nothing
+    returning 1
+  )
+  select count(*)::integer from added;
+$$;
+
+
+ALTER FUNCTION "public"."add_missing_website_link_cards"("group_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."add_missing_website_link_cards"("group_size" integer) IS 'Internal: adds the website''s link cards that don''t exist yet, in every language (S1-E18-36).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."add_plan_act"("story_slug" "text", "act_name" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -38239,6 +38282,55 @@ COMMENT ON FUNCTION "public"."generate_invite_code"() IS 'Internal: a random 12-
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."genres" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "slug" "text" NOT NULL,
+    "group_key" "text" NOT NULL,
+    "name_en" "text" NOT NULL,
+    "name_ro" "text" NOT NULL,
+    "minimum_rating" "public"."story_rating" DEFAULT 'all_ages'::"public"."story_rating" NOT NULL,
+    "position" smallint NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    CONSTRAINT "genres_group_is_known" CHECK (("group_key" = ANY (ARRAY['fiction'::"text", 'young_adult'::"text", 'children'::"text", 'poetry'::"text", 'drama'::"text", 'nonfiction'::"text"]))),
+    CONSTRAINT "genres_names_length" CHECK (((("char_length"("name_en") >= 2) AND ("char_length"("name_en") <= 60)) AND (("char_length"("name_ro") >= 2) AND ("char_length"("name_ro") <= 60)))),
+    CONSTRAINT "genres_other_names_are_valid" CHECK ("public"."other_names_are_valid"("names", 60)),
+    CONSTRAINT "genres_slug_is_a_key" CHECK (("slug" ~ '^[a-z_]{2,40}$'::"text"))
+);
+
+
+ALTER TABLE "public"."genres" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."genres" IS 'kind: platform
+The bookshop genres a writer picks for a story, with English and Romanian names; 18+ genres only for 18+ stories (S1-E3-01, Robert 26 Nov 2026).';
+
+
+
+COMMENT ON COLUMN "public"."genres"."names" IS 'The names in the interface languages beyond English and Romanian: {"sv": "Romantik"} (S1-E18-16).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."genre_name_in"("genre" "public"."genres", "wanted_language" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select case public.link_card_language(wanted_language)
+    when 'ro' then genre.name_ro
+    when 'en' then genre.name_en
+    else coalesce(nullif(btrim(genre.names ->> public.link_card_language(wanted_language)), ''), genre.name_en)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."genre_name_in"("genre" "public"."genres", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."genre_name_in"("genre" "public"."genres", "wanted_language" "text") IS 'Internal: a genre''s name in one language of the site, else in English (S1-E18-36).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -38542,6 +38634,9 @@ begin
         'style', story.cover_style, 'title_font', story.cover_title_font),
     'category_slug', (select categories.slug from public.categories where categories.id = story.category_id),
     'genre', public.story_genre_name(story.id, story.language_code),
+    -- S1-E18-36: the same genre in every language of the site, for a preview in the sharer's.
+    'genre_names', (select jsonb_object_agg(codes.code, public.story_genre_name(story.id, codes.code))
+                    from unnest(public.interface_language_codes()) as codes (code)),
     'tags', public.story_search_tags(story.id, story.language_code),
     'first_published_at', story.first_published_at,
     'updated_at', greatest(story.updated_at, story.last_chapter_published_at),
@@ -42962,8 +43057,10 @@ CREATE OR REPLACE FUNCTION "public"."landing_link_card"("page_slug" "text", "wan
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select public.link_card_of('landing', public.link_card_landing_subject(live.id,
-           case when wanted_language = 'ro' then 'ro' else 'en' end))
+  select coalesce(
+    public.link_card_of('landing',
+      public.link_card_landing_subject(live.id, public.link_card_language(wanted_language))),
+    public.link_card_of('landing', public.link_card_landing_subject(live.id, 'en')))
   from public.landing_pages as pages
   cross join lateral public.landing_page_live_version(pages.id) as live
   where pages.slug = lower(btrim(page_slug)) and pages.archived_at is null and live.id is not null
@@ -45143,7 +45240,8 @@ CREATE OR REPLACE FUNCTION "public"."link_card_cms_version_counts"("version_row"
     SET "search_path" TO ''
     AS $$
   select version_row.status = 'published' and version_row.market_code is null
-    and not version_row.is_removal and version_row.language_code in ('ro', 'en')
+    and not version_row.is_removal
+    and version_row.language_code = any (public.interface_language_codes())
     and (version_row.show_from > public.romania_today()
          or exists (select 1 from public.cms_live_versions(version_row.content_kind) as live
                     where live.id = version_row.id));
@@ -45206,10 +45304,9 @@ CREATE OR REPLACE FUNCTION "public"."link_card_fixed_details"("kind" "text", "su
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select case
-    when subject = public.link_card_fixed_subject('ro') then jsonb_build_object('kind', kind, 'language', 'ro')
-    when subject = public.link_card_fixed_subject('en') then jsonb_build_object('kind', kind, 'language', 'en')
-  end;
+  select jsonb_build_object('kind', kind, 'language', fixed.language)
+  from (select public.link_card_fixed_language(subject) as language) as fixed
+  where fixed.language is not null;
 $$;
 
 
@@ -45220,10 +45317,9 @@ CREATE OR REPLACE FUNCTION "public"."link_card_fixed_language"("subject" "uuid")
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select case
-    when subject = public.link_card_fixed_subject('ro') then 'ro'
-    when subject = public.link_card_fixed_subject('en') then 'en'
-  end;
+  select codes.code from unnest(public.interface_language_codes()) as codes (code)
+  where public.link_card_fixed_subject(codes.code) = subject
+  limit 1;
 $$;
 
 
@@ -45336,7 +45432,7 @@ begin
   -- PL/pgSQL takes a row variable only on its own in an INTO list, so the row is read after.
   select versions.id, wanted.language into found_version_id, card_language
   from public.landing_page_versions as versions
-  cross join unnest(array['ro', 'en']) as wanted(language)
+  cross join unnest(public.link_card_landing_languages(versions.content)) as wanted(language)
   where versions.status = 'published'
     and public.link_card_landing_subject(versions.id, wanted.language) = subject
   limit 1;
@@ -45359,6 +45455,8 @@ begin
                                  then version_row.content -> 'blocks' else '[]'::jsonb end) as block
   where block ->> 'kind' = 'hero'
   limit 1;
+  -- Step 4: the card's words. Romanian and English cards keep the details they had, so none of
+  -- them is drawn again; another language adds its own words to the hero.
   return jsonb_build_object(
     'kind', 'landing',
     'language', card_language,
@@ -45366,13 +45464,44 @@ begin
     'theme', version_row.content -> 'theme',
     'hero', jsonb_build_object(
       'ro', jsonb_build_object('title', hero #> '{ro,title}', 'intro', hero #> '{ro,intro}'),
-      'en', jsonb_build_object('title', hero #> '{en,title}', 'intro', hero #> '{en,intro}')),
+      'en', jsonb_build_object('title', hero #> '{en,title}', 'intro', hero #> '{en,intro}'))
+      || case when card_language in ('ro', 'en') then '{}'::jsonb
+              else jsonb_build_object(card_language, jsonb_build_object(
+                'title', hero #> array[card_language, 'title'], 'intro', hero #> array[card_language, 'intro']))
+         end,
     'search', version_row.content -> 'search');
 end;
 $$;
 
 
 ALTER FUNCTION "public"."link_card_landing_details"("subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_landing_languages"("content" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array_agg(codes.code order by codes.place)
+  from unnest(public.interface_language_codes()) with ordinality as codes (code, place)
+  left join lateral (
+    -- The first hero block: the one the page's words come from (landingPageWords()).
+    select blocks.block
+    from jsonb_array_elements(case when jsonb_typeof(content -> 'blocks') = 'array'
+                                   then content -> 'blocks' else '[]'::jsonb end)
+      with ordinality as blocks (block, place)
+    where blocks.block ->> 'kind' = 'hero'
+    order by blocks.place limit 1
+  ) as hero on true
+  where codes.code in ('ro', 'en')
+    or btrim(coalesce(hero.block #>> array[codes.code, 'title'], '')) <> '';
+$$;
+
+
+ALTER FUNCTION "public"."link_card_landing_languages"("content" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_landing_languages"("content" "jsonb") IS 'Internal: the languages a landing page''s version has a link card in (S1-E18-36).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_landing_subject"("version_id" "uuid", "card_language" "text") RETURNS "uuid"
@@ -45390,7 +45519,13 @@ CREATE OR REPLACE FUNCTION "public"."link_card_language"("language_code" "text")
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select case when language_code = 'ro' then 'ro' else 'en' end;
+  select case
+    when public.story_names_in_romanian(given.base) then 'ro'
+    -- "Norwegian" and Nynorsk read the site's Norwegian, which is Bokmål.
+    when given.base in ('no', 'nn') then 'nb'
+    when given.base = any (public.interface_language_codes()) then given.base
+    else 'en' end
+  from (select split_part(lower(coalesce(language_code, '')), '-', 1) as base) as given;
 $$;
 
 
@@ -45453,13 +45588,13 @@ CREATE OR REPLACE FUNCTION "public"."link_card_mark_landing_change"() RETURNS "t
 declare
   changed_page_id uuid;
 begin
-  -- Step 1: which page; a published version gets its two cards.
+  -- Step 1: which page; a published version gets its cards.
   if tg_table_name = 'landing_page_versions' then
     changed_page_id := new.page_id;
     if new.status = 'published' then
       insert into public.link_cards (subject_kind, subject_id)
-      values ('landing', public.link_card_landing_subject(new.id, 'ro')),
-             ('landing', public.link_card_landing_subject(new.id, 'en'))
+      select 'landing', public.link_card_landing_subject(new.id, wanted.language)
+      from unnest(public.link_card_landing_languages(new.content)) as wanted (language)
       on conflict on constraint link_cards_one_per_subject do update set stale = true;
     end if;
   else
@@ -45471,7 +45606,7 @@ begin
     and link_cards.subject_id in (
       select public.link_card_landing_subject(versions.id, wanted.language)
       from public.landing_page_versions as versions
-      cross join unnest(array['ro', 'en']) as wanted(language)
+      cross join unnest(public.interface_language_codes()) as wanted (language)
       where versions.page_id = changed_page_id);
   return null;
 end;
@@ -45896,15 +46031,19 @@ declare
   version text;
   due jsonb := '[]'::jsonb;
   withdrawn jsonb := '[]'::jsonb;
+  wanted_cards integer := least(greatest(coalesce(batch_size, 25), 1), 50);
 begin
   for card in
     select * from public.link_cards
     where link_cards.stale
       and (link_cards.claimed_at is null or link_cards.claimed_at < now() - interval '5 minutes')
     order by (link_cards.subject_kind in ('site', 'join', 'invite')) desc, link_cards.updated_at
-    limit least(greatest(coalesce(batch_size, 25), 1), 50)
+    -- S1-E18-36: look at up to 200, because most cards the hourly job makes due have not changed.
+    -- Only a changed card counts towards the batch; a batch of four unchanged ones used to end the call.
+    limit 200
     for update skip locked
   loop
+    exit when jsonb_array_length(due) >= wanted_cards;
     -- Step 1: a claim that ran out means the call that drew it died (the processor limit): count
     -- it, and give up on this card for now after three in a row.
     if card.claimed_at is not null then
@@ -47280,6 +47419,74 @@ ALTER FUNCTION "public"."mark_learning_step"("target_day" integer, "is_done" boo
 
 
 COMMENT ON FUNCTION "public"."mark_learning_step"("target_day" integer, "is_done" boolean) IS 'The caller marks a learning path day done, or not done again (GAPS-12g).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."mark_link_cards_in_every_language"("group_size" integer DEFAULT 100) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  walk jsonb := public.setting_value('link_card_languages_walk');
+  added integer;
+  looked integer;
+  marked integer;
+  last_card uuid;
+begin
+  -- Step 1: wait for the first half hour, while other cards are due, and while books are being loaded.
+  if now() < (walk ->> 'starts_at')::timestamptz
+     or exists (select 1 from public.link_cards where link_cards.stale)
+     or exists (select 1 from public.classic_works where classic_works.created_at > now() - interval '30 minutes') then
+    return 0;
+  end if;
+  -- Step 2: the website's cards that don't exist yet.
+  added := public.add_missing_website_link_cards(group_size);
+  if added > 0 then
+    update public.settings set value = walk || jsonb_build_object('added', (walk ->> 'added')::integer + added)
+    where settings.key = 'link_card_languages_walk';
+    return added;
+  end if;
+  -- Step 3: the next cards of members' and classic work, in the order of their IDs.
+  with next_cards as (
+    select link_cards.id, link_cards.subject_kind, link_cards.subject_id
+    from public.link_cards
+    where link_cards.subject_kind in ('story', 'chapter', 'writer', 'space', 'thread')
+      and (walk ->> 'after' is null or link_cards.id > (walk ->> 'after')::uuid)
+    order by link_cards.id
+    limit greatest(group_size, 1)
+  ), marked_cards as (
+    -- A card in one of the eight languages that wasn't drawn from these words yet; and a Romanian story
+    -- for adults, whose label "Pentru cititori maturi" was too long for the picture and got cut. Its
+    -- details are the same, so only an empty version makes the worker draw it again.
+    update public.link_cards set stale = true, drawn_version = null
+    from next_cards
+    cross join lateral public.link_card_details(next_cards.subject_kind, next_cards.subject_id) as details
+    where link_cards.id = next_cards.id
+      and (details ->> 'language' not in ('ro', 'en')
+             and link_cards.drawn_version is distinct from public.link_card_fingerprint(details)
+           or details ->> 'kind' = 'story' and details ->> 'language' = 'ro' and details ->> 'rating' = '18_plus')
+    returning link_cards.id
+  )
+  select (select count(*) from next_cards), (select count(*) from marked_cards),
+    (select next_cards.id from next_cards order by next_cards.id desc limit 1)
+  into looked, marked, last_card;
+  -- Step 4: remember the place; nothing left to look at ends the job.
+  update public.settings set value = walk || jsonb_build_object(
+    'after', coalesce(last_card::text, walk ->> 'after'), 'looked', (walk ->> 'looked')::integer + looked,
+    'marked', (walk ->> 'marked')::integer + marked, 'is_done', looked = 0)
+  where settings.key = 'link_card_languages_walk';
+  if looked = 0 then
+    perform cron.unschedule(job.jobname) from cron.job where job.jobname = 'mark-link-cards-in-every-language';
+  end if;
+  return marked;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."mark_link_cards_in_every_language"("group_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."mark_link_cards_in_every_language"("group_size" integer) IS 'Internal: draws the link preview pictures in every language in small groups, then removes its own job (S1-E18-36); pg_cron every 5 minutes.';
 
 
 
@@ -73045,6 +73252,8 @@ declare
   space public.spaces;
   is_searchable boolean;
   card jsonb;
+  -- The no-name card in each language it is drawn in (S1-E18-36); null for a public space.
+  cards jsonb;
   space_description text;
   found_thread_id uuid;
   thread_details jsonb;
@@ -73079,12 +73288,18 @@ begin
     card := coalesce(card, public.link_card_of('space', space.id));
   -- Step 3: any other live space: the card that names nothing (P07), and no description.
   elsif not public.is_moderated_away('space', space.id) then
-    card := public.link_card_of(
-      case when space.kind = 'class' then 'class' else 'private_space' end,
-      public.link_card_fixed_subject('ro'));
+    -- S1-E18-36: in every language, so the page can show the one its link asks for; English is
+    -- the site's main language, so it stands in for the rest.
+    select jsonb_object_agg(drawn.code, drawn.card) into cards
+    from (select codes.code, public.link_card_of(
+                   case when space.kind = 'class' then 'class' else 'private_space' end,
+                   public.link_card_fixed_subject(codes.code)) as card
+          from unnest(public.interface_language_codes()) as codes (code)) as drawn
+    where drawn.card is not null;
+    card := coalesce(cards -> 'en', cards -> 'ro');
   end if;
   return jsonb_build_object('indexable', is_searchable, 'card', card, 'description', space_description,
-    'thread', thread_details);
+    'thread', thread_details, 'cards', cards);
 end;
 $$;
 
@@ -76310,14 +76525,12 @@ CREATE OR REPLACE FUNCTION "public"."story_genre_name"("target_story_id" "uuid",
     AS $$
   select coalesce(
     -- Step 1: the writer's first genre (S1-E3-01).
-    (select case when public.story_names_in_romanian(story_language) then genres.name_ro
-                 else genres.name_en end
+    (select public.genre_name_in(genres, story_language)
      from public.stories
      join public.genres on genres.slug = stories.genre_slugs[1]
      where stories.id = target_story_id),
     -- Step 2: the genre staff linked to one of its tags (TAGLINKS-1), first tag first.
-    (select case when public.story_names_in_romanian(story_language) then genres.name_ro
-                 else genres.name_en end
+    (select public.genre_name_in(genres, story_language)
      from public.story_tags
      join public.tags on tags.id = story_tags.tag_id
      join public.genres on genres.slug = tags.genre_slug
@@ -82364,25 +82577,25 @@ CREATE OR REPLACE FUNCTION "public"."website_link_card"("wanted_kind" "text", "w
     SET "search_path" TO ''
     AS $$
 declare
-  card_language text := case when wanted_language = 'ro' then 'ro' else 'en' end;
-  site_card jsonb := public.link_card_of('site', public.link_card_fixed_subject(card_language));
+  card_language text := public.link_card_language(wanted_language);
+  fixed_kind text := case when wanted_kind in ('join', 'invite') then wanted_kind else 'site' end;
   card jsonb;
 begin
-  if wanted_kind in ('join', 'invite') then
-    return public.link_card_of(wanted_kind, public.link_card_fixed_subject(card_language));
-  end if;
   if wanted_kind in ('help_page', 'guide') then
-    -- The version visitors read today, in the card's language or English.
-    select public.link_card_of(case wanted_kind when 'help_page' then 'help' else 'guide' end, live.id)
-    into card
+    -- The version visitors read today whose picture is drawn, in the card's language or English.
+    select drawn.card into card
     from public.cms_live_versions(wanted_kind) as live
+    cross join lateral (select public.link_card_of(
+      case wanted_kind when 'help_page' then 'help' else 'guide' end, live.id) as card) as drawn
     where live.entry_key = wanted_key and live.market_code is null
-      and live.language_code in (card_language, 'en')
+      and live.language_code in (card_language, 'en') and drawn.card is not null
     order by (live.language_code = card_language) desc
     limit 1;
   end if;
   -- P05: the site card is the home page's and every other page's fallback.
-  return coalesce(card, site_card);
+  return coalesce(card,
+    public.link_card_of(fixed_kind, public.link_card_fixed_subject(card_language)),
+    public.link_card_of(fixed_kind, public.link_card_fixed_subject('en')));
 end;
 $$;
 
@@ -86453,36 +86666,6 @@ COMMENT ON COLUMN "public"."forums"."rules_thread_id" IS 'The thread that holds 
 
 
 COMMENT ON COLUMN "public"."forums"."post_word_limit" IS 'The most words one post in this forum may have; null for no limit beyond 20,000 characters (F04).';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."genres" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "slug" "text" NOT NULL,
-    "group_key" "text" NOT NULL,
-    "name_en" "text" NOT NULL,
-    "name_ro" "text" NOT NULL,
-    "minimum_rating" "public"."story_rating" DEFAULT 'all_ages'::"public"."story_rating" NOT NULL,
-    "position" smallint NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
-    CONSTRAINT "genres_group_is_known" CHECK (("group_key" = ANY (ARRAY['fiction'::"text", 'young_adult'::"text", 'children'::"text", 'poetry'::"text", 'drama'::"text", 'nonfiction'::"text"]))),
-    CONSTRAINT "genres_names_length" CHECK (((("char_length"("name_en") >= 2) AND ("char_length"("name_en") <= 60)) AND (("char_length"("name_ro") >= 2) AND ("char_length"("name_ro") <= 60)))),
-    CONSTRAINT "genres_other_names_are_valid" CHECK ("public"."other_names_are_valid"("names", 60)),
-    CONSTRAINT "genres_slug_is_a_key" CHECK (("slug" ~ '^[a-z_]{2,40}$'::"text"))
-);
-
-
-ALTER TABLE "public"."genres" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."genres" IS 'kind: platform
-The bookshop genres a writer picks for a story, with English and Romanian names; 18+ genres only for 18+ stories (S1-E3-01, Robert 26 Nov 2026).';
-
-
-
-COMMENT ON COLUMN "public"."genres"."names" IS 'The names in the interface languages beyond English and Romanian: {"sv": "Romantik"} (S1-E18-16).';
 
 
 
@@ -99587,6 +99770,10 @@ GRANT ALL ON FUNCTION "public"."add_marketing_detail"("story_slug" "text", "deta
 
 
 
+REVOKE ALL ON FUNCTION "public"."add_missing_website_link_cards"("group_size" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."add_plan_act"("story_slug" "text", "act_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."add_plan_act"("story_slug" "text", "act_name" "text") TO "authenticated";
 
@@ -104394,6 +104581,16 @@ REVOKE ALL ON FUNCTION "public"."generate_invite_code"() FROM PUBLIC;
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."genres" TO "service_role";
+GRANT SELECT ON TABLE "public"."genres" TO "anon";
+GRANT SELECT ON TABLE "public"."genres" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."genre_name_in"("genre" "public"."genres", "wanted_language" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") TO "authenticated";
@@ -105345,6 +105542,10 @@ REVOKE ALL ON FUNCTION "public"."link_card_landing_details"("subject" "uuid") FR
 
 
 
+REVOKE ALL ON FUNCTION "public"."link_card_landing_languages"("content" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_landing_subject"("version_id" "uuid", "card_language" "text") FROM PUBLIC;
 
 
@@ -105597,6 +105798,10 @@ GRANT ALL ON FUNCTION "public"."mark_forums_read"("forum_slug" "text") TO "authe
 
 REVOKE ALL ON FUNCTION "public"."mark_learning_step"("target_day" integer, "is_done" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."mark_learning_step"("target_day" integer, "is_done" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."mark_link_cards_in_every_language"("group_size" integer) FROM PUBLIC;
 
 
 
@@ -111118,12 +111323,6 @@ GRANT UPDATE ON SEQUENCE "public"."forum_threads_thread_number_seq" TO "service_
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."forums" TO "service_role";
 GRANT SELECT ON TABLE "public"."forums" TO "anon";
 GRANT SELECT ON TABLE "public"."forums" TO "authenticated";
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."genres" TO "service_role";
-GRANT SELECT ON TABLE "public"."genres" TO "anon";
-GRANT SELECT ON TABLE "public"."genres" TO "authenticated";
 
 
 

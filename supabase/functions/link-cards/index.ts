@@ -31,11 +31,9 @@
  */
 import { initLayout, initRaster, Resvg, satori } from './vendor/drawing.js';
 
-import englishWords from '../../../src/locales/en/linkCards.json' with { type: 'json' };
-import romanianWords from '../../../src/locales/ro/linkCards.json' with { type: 'json' };
-
+import { cardWordsByLanguage } from './card-words.ts';
 import { CARD_HEIGHT, CARD_WIDTH } from './cards.ts';
-import type { CardBrand, CardNode, CardWords } from './cards.ts';
+import type { CardBrand, CardNode } from './cards.ts';
 import type { DrawingFont } from './vendor/drawing.js';
 import { CARDS_A_CALL, CARDS_FIRST_CALL, handleLinkCards } from './worker.ts';
 
@@ -45,9 +43,6 @@ declare const Deno: {
   env: { get: (name: string) => string | undefined };
   readFile: (path: string | URL) => Promise<Uint8Array>;
 };
-
-/** The card words of each language: the locale files, so staff copy changes reach the cards too. */
-const cardWordsByLanguage: Record<'ro' | 'en', CardWords> = { en: englishWords, ro: romanianWords };
 
 /** One font as the drawing library takes it. */
 type CardFont = DrawingFont;

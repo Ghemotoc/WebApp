@@ -63,6 +63,11 @@ export interface SpaceHeadThread {
 export interface SpaceHead {
   indexable: boolean;
   card: LinkCard | null;
+  /**
+   * A private space's or class's picture that names nothing, in each language it is drawn in
+   * (S1-E18-36); left out for a public space, whose card is in its owner's language.
+   */
+  cards?: Partial<Record<AppPageLanguage, LinkCard>>;
   description: string | null;
   thread: SpaceHeadThread | null;
 }
@@ -127,6 +132,8 @@ export function parseThreadNumber(pathname: string): number | null {
 interface SpaceHeadRow {
   indexable?: boolean;
   card?: { path: string; alt: string } | null;
+  // S1-E18-36: a database from before it leaves the cards by language out.
+  cards?: Record<string, { path: string; alt: string }> | null;
   description?: string | null;
   thread?: { title?: unknown; space_name?: unknown; language?: unknown } | null;
 }
@@ -165,9 +172,29 @@ export async function fetchSpaceHead(
   return {
     indexable: row?.indexable === true,
     card: linkCardFrom(settings.supabaseUrl, row?.card),
+    cards: cardsByLanguage(settings.supabaseUrl, row?.cards),
     description: typeof row?.description === 'string' ? row.description : null,
     thread: threadFrom(row?.thread),
   };
+}
+
+/**
+ * Reads the no-name pictures by language from the database's answer (S1-E18-36).
+ *
+ * @param supabaseUrl - the project's address, where the pictures are
+ * @param cards - the 'cards' part of space_search_head()'s answer
+ * @returns one drawn picture for each language of the site that has one
+ */
+function cardsByLanguage(
+  supabaseUrl: string,
+  cards: SpaceHeadRow['cards'],
+): Partial<Record<AppPageLanguage, LinkCard>> {
+  const drawn: Partial<Record<AppPageLanguage, LinkCard>> = {};
+  for (const [language, row] of Object.entries(cards ?? {})) {
+    const card = linkCardFrom(supabaseUrl, row);
+    if (isAppPageLanguage(language) && card !== null) drawn[language] = card;
+  }
+  return drawn;
 }
 
 /**
@@ -260,7 +287,8 @@ function changesHead(head: SpaceHead): boolean {
 
 /**
  * The tags a space's page adds to its head: noindex for a space search engines may not list, the
- * drawn card's picture tags, and the description words (Version 97, board P04).
+ * drawn card's picture tags, and the description words (Version 97, board P04). A private space's or
+ * class's picture is the one in the link's language when it is drawn (S1-E18-36).
  *
  * @param head - what the database says about the address
  * @param siteName - the product's name, from the page's <title>
@@ -268,7 +296,8 @@ function changesHead(head: SpaceHead): boolean {
  * @returns the tags
  */
 function headTags(head: SpaceHead, siteName: string, language: AppPageLanguage): string[] {
-  const tags = head.card === null ? [] : linkCardTags(head.card);
+  const card = head.cards?.[language] ?? head.card;
+  const tags = card === null ? [] : linkCardTags(card);
   if (!head.indexable) return ['<meta name="robots" content="noindex">', ...tags];
   if (head.thread !== null) {
     tags.push(...descriptionTags(threadDescription(head.thread, siteName, language)));

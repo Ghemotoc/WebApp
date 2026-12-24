@@ -13646,6 +13646,7 @@ export type Database = {
         Returns: number;
       };
       add_marketing_detail: { Args: { detail_name: string; story_slug: string }; Returns: Json };
+      add_missing_website_link_cards: { Args: { group_size: number }; Returns: number };
       add_plan_act: { Args: { act_name: string; story_slug: string }; Returns: Json };
       add_reading_minute: { Args: Record<PropertyKey, never>; Returns: number };
       add_series_story: {
@@ -18460,6 +18461,16 @@ export type Database = {
       free_limit_reached: { Args: { current_count: number; limit_name: string }; Returns: boolean };
       free_story_slug: { Args: { wanted_slug: string }; Returns: string };
       generate_invite_code: { Args: Record<PropertyKey, never>; Returns: string };
+      genre_name_in: {
+        Args: {
+          genre: Omit<
+            Database['public']['Tables']['genres']['Row'],
+            Database['public']['Tables']['genres']['ComputedFields']
+          >;
+          wanted_language: string;
+        };
+        Returns: string;
+      };
       get_chapter: { Args: { chapter_code: string; story_slug: string }; Returns: Json };
       get_link_preview: { Args: { chapter_code?: string; story_slug: string }; Returns: Json };
       get_public_story_plan: { Args: { story_slug: string }; Returns: Json };
@@ -19183,6 +19194,7 @@ export type Database = {
       link_card_help_details: { Args: { version_id: string }; Returns: Json };
       link_card_home_words: { Args: { card_language: string }; Returns: Json };
       link_card_landing_details: { Args: { subject: string }; Returns: Json };
+      link_card_landing_languages: { Args: { content: Json }; Returns: string[] };
       link_card_landing_subject: {
         Args: { card_language: string; version_id: string };
         Returns: string;
@@ -19494,6 +19506,7 @@ export type Database = {
       };
       mark_forums_read: { Args: { forum_slug?: string }; Returns: undefined };
       mark_learning_step: { Args: { is_done: boolean; target_day: number }; Returns: boolean };
+      mark_link_cards_in_every_language: { Args: { group_size?: number }; Returns: number };
       mark_notifications_read: { Args: { notification_ids?: string[] }; Returns: number };
       mark_poem_link_cards: { Args: { group_size?: number }; Returns: number };
       mark_readers_choice: {

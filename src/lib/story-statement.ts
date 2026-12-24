@@ -72,7 +72,7 @@ export interface StoryStatementFacts {
   writerName: string;
   /** The translator, when one is recorded (classics today); null or left out otherwise. */
   translatorName?: string | null;
-  /** The story's language, for the genre's lower case and the article. */
+  /** The language the genre's name is in, for its lower case. */
   languageCode: string;
   /** True for an 18+ story, which adds "For mature readers" (never the rating itself). */
   isMature: boolean;

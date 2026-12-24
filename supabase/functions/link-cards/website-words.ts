@@ -110,17 +110,17 @@ export function guideMinutes(details: GuideCardDetails): number | null {
 }
 
 /**
- * A landing page's title and line in the card's language: the hero's title (the Romanian one when
- * the hero has none in English, as the page itself does), then staff's search description or the
+ * A landing page's title and line in the card's language: the hero's title (the English one when
+ * the hero has none in that language, else the Romanian one, as the page itself does), then staff's search description or the
  * hero's introduction (landingPageWords()).
  *
  * @param details - the landing page's details
  * @returns the title and line
  */
 export function landingWords(details: LandingCardDetails): TitleAndLine {
-  const wanted = details.hero[details.language];
-  const heroWords = textOf(wanted?.title) === '' ? details.hero.ro : wanted;
-  const content = { blocks: [{ kind: 'hero', ro: details.hero.ro, en: details.hero.en }], search: details.search ?? {} };
+  const { hero } = details;
+  const heroWords = [hero[details.language], hero.en, hero.ro].find((words) => textOf(words?.title) !== '');
+  const content = { blocks: [{ kind: 'hero', ...hero }], search: details.search ?? {} };
   const pageWords = landingPageWords(content, details.language);
   return { title: textOf(heroWords?.title), line: shortenedAtWord(pageWords.description, CARD_LINE_LONGEST) };
 }
