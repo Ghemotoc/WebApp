@@ -632,6 +632,19 @@ describe('the email about a closed account, with a copy of the data (S1-E13-10)'
     expect(email?.text).toContain('https://site.test/account-copy#copy-token');
   });
 
+  it('says when a machine translated the text for the moderator (S1-E18-04)', async () => {
+    const ban = {
+      ...nobody,
+      kind: 'moderation_decision',
+      ban_reasons: { ...reasons, machine_translated: true },
+      account_copy: copy,
+    } as const;
+    const [email] = await sendOnce([
+      claimed({ delivery: 'required', unsubscribe_key: null, items: [ban] }),
+    ]);
+    expect(email?.text).toContain('A machine translated the text for the moderator.');
+  });
+
   it('a new link comes in a letter of its own, in the person’s language, with nothing about left-out items when there are none', async () => {
     const noItems: LeftOutItem[] = [];
     const letter: EmailNotificationItem = {

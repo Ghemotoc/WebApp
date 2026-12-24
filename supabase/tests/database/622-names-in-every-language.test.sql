@@ -43,6 +43,9 @@ insert into public.tags (name, normalised_name, status) values
 create temporary table tag_ids on commit drop as select name, id::text as id from public.tags;
 grant select on tag_ids to authenticated;
 
+-- S1-E18-04: it also opens only with help numbers where it is read and checked report texts.
+update public.languages set reader_countries = '{RO}', are_report_texts_checked = true where code = 'sv';
+
 /* ---------- Who may write names ---------- */
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');

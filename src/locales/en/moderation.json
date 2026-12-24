@@ -198,7 +198,8 @@
     "reversal_needed": "This is part of a decision about a suspected sexual image of a child. Reverse the whole decision on its case.",
     "handled_by_other": "Another staff member decides this.",
     "reversal_changed": "Something changed in the meantime, or an answer is missing. Read this part again, then try again.",
-    "police_first": "The police come first. Report the image to them, or wait until the day they asked for. Then reverse the decision."
+    "police_first": "The police come first. Report the image to them, or wait until the day they asked for. Then reverse the decision.",
+    "second_yes_too_early": "Not yet. Another moderator closes this account, or the same one after 24 hours if nobody else can."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",
@@ -826,6 +827,38 @@
         "other_uploader": "The police asked us to wait until {{date}}. The decision can be reversed after that.",
         "not_abuse_image": "The police asked us to wait until {{date}}. Call them before you do this."
       }
+    }
+  },
+  "translation": {
+    "heading": "Translation",
+    "hint": "Translates the reported text, the words around it and the reporters’ notes into English and Romanian. The text goes to a translation service. Nothing is saved.",
+    "translate": "Translate",
+    "translating": "Translating…",
+    "machine": "A machine made these translations. They can be wrong, so quote the original words in the message to the person.",
+    "original": "Original",
+    "english": "English",
+    "romanian": "Romanian",
+    "cut": "The text is longer. Only this part was translated.",
+    "stateFailed": "Couldn’t check if this case can be translated. Load the page again.",
+    "kinds": {
+      "title": "Title",
+      "text": "Reported text",
+      "message": "Message before it",
+      "reportedMessage": "Reported message",
+      "report": "Reporter’s note",
+      "appeal": "Appeal"
+    },
+    "failures": {
+      "signed_out": "Log in again, then press “Translate”.",
+      "not_allowed": "This case can’t be translated.",
+      "unavailable": "The translation service didn’t answer. Try again later, or decide without it."
+    },
+    "hold": {
+      "before": "A machine translated this case, so “Ban” needs a second yes. The first yes suspends the account and tells the person why.",
+      "suspended": "Somebody chose “Ban” on this case. The account is suspended, and the person knows why.",
+      "confirm": "Choose “Ban” to close the account, or decide otherwise to end the suspension.",
+      "another": "Another moderator must confirm it. Any other decision ends the suspension.",
+      "wait": "It can be confirmed from {{when}}. Any other decision ends the suspension."
     }
   }
 }

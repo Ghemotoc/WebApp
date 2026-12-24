@@ -1470,6 +1470,8 @@ export type Database = {
       };
       cases: {
         Row: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -1491,10 +1493,20 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
           add_copied_work_note: undefined | null;
           case_item_content: Json | null;
+          case_item_parts: {
+            part: Json;
+            place: number;
+          } | null;
+          case_translation_parts: Json | null;
+          end_ban_hold: undefined | null;
+          is_child_safety_case: boolean | null;
+          may_confirm_ban: boolean | null;
+          may_translate_case: boolean | null;
           order_timeline_json: Json | null;
           require_story_restrictable_by_case: undefined | null;
           statement_ground_for_case: {
@@ -1505,10 +1517,18 @@ export type Database = {
         ComputedFields:
           | 'add_copied_work_note'
           | 'case_item_content'
+          | 'case_item_parts'
+          | 'case_translation_parts'
+          | 'end_ban_hold'
+          | 'is_child_safety_case'
+          | 'may_confirm_ban'
+          | 'may_translate_case'
           | 'order_timeline_json'
           | 'require_story_restrictable_by_case'
           | 'statement_ground_for_case';
         Insert: {
+          ban_asked_at?: string | null;
+          ban_asked_by_user_id?: string | null;
           claimed_at?: string | null;
           claimed_by_user_id?: string | null;
           created_at?: string;
@@ -1530,10 +1550,13 @@ export type Database = {
           status?: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason?: Database['public']['Enums']['report_reason'] | null;
+          translated_at?: string | null;
           updated_at?: string;
           user_id: string;
         };
         Update: {
+          ban_asked_at?: string | null;
+          ban_asked_by_user_id?: string | null;
           claimed_at?: string | null;
           claimed_by_user_id?: string | null;
           created_at?: string;
@@ -1555,10 +1578,18 @@ export type Database = {
           status?: Database['public']['Enums']['case_status'];
           tier?: Database['public']['Enums']['case_tier'];
           top_reason?: Database['public']['Enums']['report_reason'] | null;
+          translated_at?: string | null;
           updated_at?: string;
           user_id?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: 'cases_ban_asked_by_user_id_fkey';
+            columns: ['ban_asked_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'cases_claimed_by_user_id_fkey';
             columns: ['claimed_by_user_id'];
@@ -3469,7 +3500,15 @@ export type Database = {
           phrase?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'comment_nudge_words_language_fkey';
+            columns: ['language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
       };
       comment_reactions: {
         Row: {
@@ -6105,27 +6144,33 @@ export type Database = {
       };
       languages: {
         Row: {
+          are_report_texts_checked: boolean;
           code: string;
           created_at: string;
           id: string;
           is_interface: boolean;
+          reader_countries: string[];
           status: Database['public']['Enums']['language_status'];
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
+          are_report_texts_checked?: boolean;
           code: string;
           created_at?: string;
           id?: string;
           is_interface?: boolean;
+          reader_countries?: string[];
           status?: Database['public']['Enums']['language_status'];
           updated_at?: string;
         };
         Update: {
+          are_report_texts_checked?: boolean;
           code?: string;
           created_at?: string;
           id?: string;
           is_interface?: boolean;
+          reader_countries?: string[];
           status?: Database['public']['Enums']['language_status'];
           updated_at?: string;
         };
@@ -10548,6 +10593,7 @@ export type Database = {
           item_summary: string | null;
           item_type: Database['public']['Enums']['reportable_type'] | null;
           language: string;
+          machine_translated: boolean;
           reference: string;
           restriction_ends_at: string | null;
           sanction_id: string | null;
@@ -10574,6 +10620,7 @@ export type Database = {
           item_summary?: string | null;
           item_type?: Database['public']['Enums']['reportable_type'] | null;
           language: string;
+          machine_translated?: boolean;
           reference: string;
           restriction_ends_at?: string | null;
           sanction_id?: string | null;
@@ -10596,6 +10643,7 @@ export type Database = {
           item_summary?: string | null;
           item_type?: Database['public']['Enums']['reportable_type'] | null;
           language?: string;
+          machine_translated?: boolean;
           reference?: string;
           restriction_ends_at?: string | null;
           sanction_id?: string | null;
@@ -13049,7 +13097,15 @@ export type Database = {
           updated_at?: string;
           word?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'username_word_lists_language_fkey';
+            columns: ['language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+        ];
       };
       waitlist_entries: {
         Row: {
@@ -13383,6 +13439,8 @@ export type Database = {
       abuse_image_case: {
         Args: { target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -13404,6 +13462,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -13854,6 +13913,8 @@ export type Database = {
       };
       admin_case_statements: { Args: { target_case_id: string }; Returns: Json };
       admin_case_support_contacts: { Args: { target_case_id: string }; Returns: Json };
+      admin_case_texts_to_translate: { Args: { target_case_id: string }; Returns: Json };
+      admin_case_translation: { Args: { target_case_id: string }; Returns: Json };
       admin_certificate: { Args: { code: string }; Returns: Json };
       admin_change_ad_booking: {
         Args: { fields: Json; target_booking_id: string };
@@ -13875,6 +13936,10 @@ export type Database = {
           reason: string;
           request_id: string;
         };
+        Returns: boolean;
+      };
+      admin_check_report_texts: {
+        Args: { is_checked: boolean; language_code: string };
         Returns: boolean;
       };
       admin_claim_case: { Args: { target_case_id: string }; Returns: boolean };
@@ -14424,6 +14489,7 @@ export type Database = {
       };
       admin_march_numbers: { Args: { days?: number }; Returns: Json };
       admin_mark_appeal_reviewed: { Args: { target_appeal_id: string }; Returns: boolean };
+      admin_mark_case_translated: { Args: { target_case_id: string }; Returns: string };
       admin_mark_contest_prize_sent: {
         Args: { parent_consent_on_file: boolean; target_entry_id: string };
         Returns: undefined;
@@ -14552,6 +14618,8 @@ export type Database = {
       admin_passage_case: {
         Args: { case_reference: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -14573,6 +14641,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -15817,6 +15886,17 @@ export type Database = {
         };
         Returns: string;
       };
+      ban_has_second_yes: {
+        Args: {
+          message_to_person: string;
+          note_text: string;
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       ban_reasons_json: { Args: { statement_reference: string }; Returns: Json };
       ban_record_ends_at: {
         Args: {
@@ -15844,6 +15924,7 @@ export type Database = {
           item_summary: string | null;
           item_type: Database['public']['Enums']['reportable_type'] | null;
           language: string;
+          machine_translated: boolean;
           reference: string;
           restriction_ends_at: string | null;
           sanction_id: string | null;
@@ -16296,6 +16377,8 @@ export type Database = {
       case_for_links: {
         Args: { must_act: boolean; target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -16317,6 +16400,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -16337,6 +16421,18 @@ export type Database = {
         };
         Returns: Json;
       };
+      case_item_parts: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: {
+          part: Json;
+          place: number;
+        }[];
+      };
       case_matches_queue_filters: {
         Args: {
           claimed_filter: string;
@@ -16352,6 +16448,19 @@ export type Database = {
       };
       case_record_ends_at: { Args: { target_case_id: string }; Returns: string };
       case_restriction_reason: { Args: { case_reference: string }; Returns: string };
+      case_translation_part: {
+        Args: { is_reported: boolean; longest: number; part_kind: string; words: string };
+        Returns: Json;
+      };
+      case_translation_parts: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
       case_was_overturned: { Args: { target_case_id: string }; Returns: boolean };
       cases_by_tier: { Args: { window_days: number }; Returns: Json };
       certificate_class_for_teacher: {
@@ -16699,6 +16808,8 @@ export type Database = {
       child_image_cases_of: {
         Args: { target_user_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -16720,6 +16831,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         }[];
@@ -17910,6 +18022,15 @@ export type Database = {
         };
         Returns: Json;
       };
+      end_ban_hold: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
       end_class_competition: { Args: { target_competition_id: string }; Returns: Json };
       end_class_invite: { Args: { slug: string }; Returns: boolean };
       end_comment_pauses: { Args: Record<PropertyKey, never>; Returns: number };
@@ -18413,6 +18534,17 @@ export type Database = {
         };
         Returns: undefined;
       };
+      hold_ban: {
+        Args: {
+          message_to_person: string;
+          note_text: string;
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: undefined;
+      };
       home_comment_can_show: { Args: { target_comment: string }; Returns: boolean };
       home_comment_card: {
         Args: Record<PropertyKey, never>;
@@ -18544,6 +18676,15 @@ export type Database = {
       is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
       is_any_staff_account: { Args: { account_id: string }; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
+      is_child_safety_case: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       is_classics_account: { Args: { person_id: string }; Returns: boolean };
       is_email_banned: { Args: { email: string }; Returns: boolean };
       is_feature_enabled: { Args: { flag_key: string }; Returns: boolean };
@@ -18813,6 +18954,8 @@ export type Database = {
         Args: { content: Json };
         Returns: Database['public']['Enums']['story_rating'][];
       };
+      language_countries_without_help: { Args: { language_code: string }; Returns: string[] };
+      language_missing_word_lists: { Args: { language_code: string }; Returns: string[] };
       language_moderator_counts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -18820,6 +18963,16 @@ export type Database = {
           is_interface: boolean;
           moderators: number;
           status: Database['public']['Enums']['language_status'];
+        }[];
+      };
+      language_opening_checks: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          are_report_texts_checked: boolean;
+          code: string;
+          countries_without_help: string[];
+          missing_names: number;
+          missing_word_lists: string[];
         }[];
       };
       latest_age_proof: {
@@ -19300,6 +19453,15 @@ export type Database = {
         Returns: string;
       };
       may_change_own_avatar: { Args: Record<PropertyKey, never>; Returns: boolean };
+      may_confirm_ban: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       may_feature_writer: { Args: { person_id: string }; Returns: boolean };
       may_keep_writing: { Args: { other_id: string; writer_id: string }; Returns: boolean };
       may_review_pictures: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -19307,6 +19469,15 @@ export type Database = {
       may_see_march_numbers: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_send_banned_copy: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_spotlight_writer: { Args: { person_id: string }; Returns: boolean };
+      may_translate_case: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       meaning_worker_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
       meaning_worker_key_matches: { Args: { worker_key: string }; Returns: boolean };
       meaning_worker_save: { Args: { items: Json; worker_key: string }; Returns: number };
@@ -20258,6 +20429,8 @@ export type Database = {
       picture_review_case: {
         Args: { target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -20279,6 +20452,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -21287,6 +21461,8 @@ export type Database = {
       require_case_for_acting: {
         Args: { target_case_id: string };
         Returns: {
+          ban_asked_at: string | null;
+          ban_asked_by_user_id: string | null;
           claimed_at: string | null;
           claimed_by_user_id: string | null;
           created_at: string;
@@ -21308,6 +21484,7 @@ export type Database = {
           status: Database['public']['Enums']['case_status'];
           tier: Database['public']['Enums']['case_tier'];
           top_reason: Database['public']['Enums']['report_reason'] | null;
+          translated_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -21347,6 +21524,7 @@ export type Database = {
       require_free_story: { Args: { target_story_id: string }; Returns: undefined };
       require_guides_staff: { Args: { publishing: boolean }; Returns: undefined };
       require_landing_page_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
+      require_language_safety: { Args: { language_code: string }; Returns: undefined };
       require_live_profile: { Args: Record<PropertyKey, never>; Returns: string };
       require_mail_thread_for_staff: {
         Args: { thread_reference: string };
@@ -23339,6 +23517,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      text_around_passage: { Args: { passage: string; whole_text: string }; Returns: string };
       text_placeholders: { Args: { value: string }; Returns: string[] };
       tier_hours: {
         Args: { target_tier: Database['public']['Enums']['case_tier'] };

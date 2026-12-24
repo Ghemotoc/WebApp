@@ -25,6 +25,7 @@
  * /api/account-copy/picture (server/account-copy-picture.ts, S1-E13-10: the local Supabase),
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
  * POST /api/delete-account-now (server/delete-account-now.ts, S1-E13-16: the email goes to Mailpit),
+ * POST /api/translate-case (server/translate-case.ts, S1-E18-04: always the stand-in translator locally),
  * /api/age-proof/… (server/age-proof.ts, DIDIT-1b: the parent or guardian link, signed with
  * AGE_CHECK_SECRET; the email goes to Mailpit),
  * /api/teacher-check/… (server/teacher-check.ts, S1-E2-11: signed with TEACHER_CHECK_SECRET, the
@@ -81,6 +82,8 @@ import { handleContact, sendWithMailpit } from './contact.ts';
 import { handleAccountCopyPicture } from './account-copy-picture.ts';
 import { handleDataRequestParent } from './data-request-parent.ts';
 import { handleDecisionEmails } from './decision-emails.ts';
+import { standInTranslator } from './case-translator.ts';
+import { handleTranslateCase } from './translate-case.ts';
 import { handleDeleteAccountNow } from './delete-account-now.ts';
 import { handleEmbed } from './embeds.ts';
 import { oembedLookup } from './embeds/oembed.ts';
@@ -776,6 +779,15 @@ function signedLinkHandlerFor(
       handleTeacherCheck(withLocalOrigin(request), {
         ...notificationEmailOptions(environment),
         secret: process.env.TEACHER_CHECK_SECRET,
+      });
+  }
+  if (url === '/api/translate-case') {
+    // The Translate button of a case page (S1-E18-04): the local Supabase and the stand-in translator.
+    return (request) =>
+      handleTranslateCase(request, {
+        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
+        translate: standInTranslator,
       });
   }
   return leavingHandlerFor(url, environment);
