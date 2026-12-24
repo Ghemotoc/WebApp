@@ -269,7 +269,7 @@
     "picture": {
       "heading": "Picture",
       "upload": "Choose a picture",
-      "hint": "A drawing, never a photo of a real person. JPEG, PNG or WebP, up to 5 MB, checked first.",
+      "hint": "A drawing, never a photo of a real person. JPEG, PNG or WebP, up to 25 MB.",
       "alt": "Describe the picture",
       "altHint": "For anyone who can’t see it.",
       "remove": "Remove picture",

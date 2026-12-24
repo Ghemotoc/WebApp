@@ -10,7 +10,7 @@
  * - a writer sees "Enter <contest>" in their story's settings while entries are open, enters the
  *   story and withdraws it (criterion 3);
  * - a story labelled fan fiction can't be entered and its card says why; staff see a story
- *   relabelled as fan fiction after entering (GAPS-14);
+ *   relabelled as fan fiction after entering (GAPS-14), and one whose writer deleted it (S1-E11-91);
  * - an admin disqualifies the entry with a reason, and the writer's card points to the decision
  *   (criteria 5 and 6, part 13b2a);
  * - once entries close, an admin chooses the winner, publishes the results and marks the prize as
@@ -222,7 +222,14 @@ test.describe('Contests (S1-E11-15)', () => {
     runSql(`update public.stories set is_fan_fiction = true where slug = 'statia-meteo-seed01';`);
     await admin.reload();
     await expect(validRow.getByText('Fan fiction', { exact: true })).toBeVisible();
-    runSql(`update public.stories set is_fan_fiction = false where slug = 'statia-meteo-seed01';`);
+    // S1-E11-91: while the writer has deleted the story, the row says so and offers nothing to do.
+    runSql(`update public.stories set is_fan_fiction = false, deleted_at = now()
+      where slug = 'statia-meteo-seed01';`);
+    await admin.reload();
+    await expect(entries.getByRole('cell', { name: 'Story deleted' })).toBeVisible();
+    await expect(entries.getByRole('button', { name: /^Disqualify/ })).toHaveCount(0);
+    runSql(`update public.stories set deleted_at = null where slug = 'statia-meteo-seed01';`);
+    await admin.reload();
     await validRow.getByRole('button', { name: /^Disqualify .+’s entry$/ }).click();
     await admin
       .getByLabel('Why the entry breaks the rules')

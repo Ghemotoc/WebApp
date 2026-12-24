@@ -40,7 +40,13 @@
     "goal_cards": "Goal cards",
     "journey": "Journey",
     "icon_tiles": "Icon tiles",
-    "help_band": "Help band"
+    "help_band": "Help band",
+    "picture_cards": "Picture cards",
+    "closing": "Closing band",
+    "try_play": "Try a play script",
+    "rename_cast": "Rename a character",
+    "more_links": "More links",
+    "atlas_map": "Story Atlas map"
   },
   "languages": {
     "ro": "Română",
@@ -209,7 +215,19 @@
       "end_title": "Open end: title",
       "end_words": "Open end: words",
       "tiles": "Tiles",
-      "ways": "Ways to help"
+      "ways": "Ways to help",
+      "cards": "Cards",
+      "second_label": "Second link text",
+      "typed_label": "Typing side: title",
+      "readers_label": "Readers’ side: title",
+      "scene": "Scene",
+      "field_label": "Name field: label",
+      "tint": "Background tint",
+      "links": "Links",
+      "areas": "Areas",
+      "people": "Characters",
+      "ties": "Relationships",
+      "closing_picture": "Picture"
     },
     "problems": {
       "empty": "fill this in",
@@ -248,7 +266,7 @@
       "bad_format": "the lines don’t follow the format in the hint",
       "plans_unequal": "both languages need the same number of cards",
       "rows_unequal": "both languages need the same plans and the same rows, in the same order",
-      "showcase_unknown": "Pick one of the four pictures, or none.",
+      "showcase_unknown": "Pick one of the pictures, or none.",
       "lines_wrong_number": "the number of lines is outside the limits in the hint, or differs between languages",
       "bad_line": "a line doesn’t follow the format in the hint, or names an icon, photo or goal the page doesn’t have"
     },
@@ -281,7 +299,7 @@
     "archived": "This page is archived. Its address no longer works.",
     "picture": {
       "label": "Picture (optional)",
-      "hint": "A picture: JPEG, PNG or WebP, up to 5 MB.",
+      "hint": "A picture: JPEG, PNG or WebP, up to 25 MB.",
       "remove": "Remove picture",
       "altHint": "Say what the picture shows, for people who can’t see it."
     },
@@ -350,7 +368,13 @@
       "goals": "One goal a line: “goal number | name | words”. Goal: 4, 5, 8, 10 or 16. Up to 5 lines; **bold** works in the words.",
       "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
+      "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
+      "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
+      "links": "One link a line: “Name | words | /address”. One to three lines, one of our own pages each, the same number in both languages.",
+      "areas": "One area a line: “Name | number”. 2 to 8 lines, the same number in both languages. The page shows the second one open.",
+      "people": "One character a line: “Name | who they are”; add “| protagonist” for the main one. 2 to 12 lines, the same number in both languages.",
+      "ties": "One relationship a line: “Name | kind | Name”, with names from Characters. Kinds: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed, or custom with your own words at the end: “Name | custom | Name | words”. 1 to 20 lines, the same number in both languages."
     },
     "showcase": {
       "none": "No picture",
@@ -358,9 +382,24 @@
       "reader": "The reader at night",
       "forum": "A forum thread",
       "class_space": "A class space",
-      "cover_wall": "A wall of story covers"
+      "cover_wall": "A wall of story covers",
+      "tool": "Try box (the page’s first one)"
     },
-    "buttonDirect": "The button opens the link for visitors too, without Sign up first"
+    "buttonDirect": "The button opens the link for visitors too, without Sign up first",
+    "tints": {
+      "lilac": "Lilac",
+      "sky": "Sky",
+      "yellow": "Yellow",
+      "pink": "Pink",
+      "green": "Green"
+    },
+    "offerLine": "Show the early-member offer until its last day",
+    "closingPictures": {
+      "unravel": "Unravelling yarn",
+      "paper": "Sheet of paper",
+      "yarn": "Balls of yarn",
+      "fluff": "Ball of fluff"
+    }
   },
   "picture": {
     "states": {
@@ -434,7 +473,8 @@
     "goal_cards": "Up to five UN goal cards with the official icons.",
     "journey": "Stops on a thread, today marked, ending in an open end.",
     "icon_tiles": "Two to four tiles, each an icon, a title and a line.",
-    "help_band": "A dark band with ways to help and an email button."
+    "help_band": "A dark band with ways to help and an email button.",
+    "atlas_map": "A sample story in the Story Atlas: its areas and the working relationship map."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -600,7 +640,6 @@
     "night": "Night"
   },
   "threeWays": {
-    "tools": "B  I  H  “  •",
     "saved": "Saved"
   },
   "noticeboard": {
@@ -613,5 +652,6 @@
     "meaningsLabel": "What the name means",
     "waysLabel": "Ways to help",
     "sources": "Sources"
-  }
+  },
+  "atlasAreas": "Parts of the Story Atlas"
 }

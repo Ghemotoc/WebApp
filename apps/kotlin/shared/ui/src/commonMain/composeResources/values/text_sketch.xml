@@ -21,7 +21,7 @@
     <string name="sketch__recipeTitlePlaceholder">Numele preparatului</string>
     <string name="sketch__howToTitlePlaceholder">Numele proiectului</string>
     <string name="sketch__textLabel">Textul poveștii</string>
-    <string name="sketch__textPlaceholder">Începe să scrii aici. Înscrie-te ca să-l păstrezi.</string>
+    <string name="sketch__textPlaceholder">Începe să scrii aici. Înscrie-te ca să păstrezi textul.</string>
     <string name="sketch__fields__serves">Porții</string>
     <string name="sketch__fields__ingredients">Ingrediente</string>
     <string name="sketch__fields__materials">Materiale</string>

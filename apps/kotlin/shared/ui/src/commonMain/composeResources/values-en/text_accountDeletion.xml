@@ -14,9 +14,17 @@
         <item quantity="few">Closes at once, deleted for good %1$s days later. Logging in before then cancels it.</item>
         <item quantity="other">Closes at once, deleted for good %1$s days later. Logging in before then cancels it.</item>
     </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__settings__introNow">
+        <item quantity="one">Delete now skips the %1$s day.</item>
+        <item quantity="few">Delete now skips the %1$s days.</item>
+        <item quantity="other">Delete now skips the %1$s days.</item>
+    </plurals>
     <string name="accountDeletion__confirm__heading">Delete the account?</string>
     <!-- %1 = date -->
     <string name="accountDeletion__confirm__body">Closes now, deleted for good on %1$s. Logging in before then cancels it.</string>
+    <string name="accountDeletion__confirm__bodyNow">Now: deleted for good at once, with no way back.</string>
+    <string name="accountDeletion__confirm__copyFirst">Download a copy of the data first</string>
     <string name="accountDeletion__confirm__logInAgainLabel">Log in again to confirm</string>
     <string name="accountDeletion__confirm__logInAgainHint">So nobody can delete it from a device left signed in.</string>
     <string name="accountDeletion__confirm__otherWays">Log in again with</string>
@@ -31,7 +39,29 @@
     <string name="accountDeletion__confirm__failures__signInAgain">Logged in a while ago. Log in again to confirm.</string>
     <string name="accountDeletion__confirm__failures__staffAccount">Staff account. Ask an owner to remove the staff role first.</string>
     <string name="accountDeletion__confirm__failures__deleteFailed">Couldn’t delete the account. Try again in a minute.</string>
+    <string name="accountDeletion__confirm__failures__signedOut">Logged out, or the account is already deleted. Reload the page.</string>
+    <string name="accountDeletion__confirm__failures__nowIsOff">Delete now isn’t available at the moment. Nothing was deleted.</string>
+    <string name="accountDeletion__confirm__failures__noAnswer">No answer came back. Reload the page to see if the account is deleted.</string>
     <string name="accountDeletion__confirm__forumPosts">Forum posts stay, as “Deleted account” with no profile.</string>
+    <string name="accountDeletion__confirm__effects__unknown">Classes and spaces run from this account lose their owner. Contest entries go too.</string>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__confirm__effects__classes">
+        <item quantity="one">%1$s class stays without a teacher. Its points and competitions go.</item>
+        <item quantity="few">%1$s classes stay without a teacher. Their points and competitions go.</item>
+        <item quantity="other">%1$s classes stay without a teacher. Their points and competitions go.</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__confirm__effects__spaces">
+        <item quantity="one">%1$s space stays without an owner. Hand it over first to keep it running.</item>
+        <item quantity="few">%1$s spaces stay without an owner. Hand them over first to keep them running.</item>
+        <item quantity="other">%1$s spaces stay without an owner. Hand them over first to keep them running.</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__confirm__effects__contestEntries">
+        <item quantity="one">%1$s contest entry goes too.</item>
+        <item quantity="few">%1$s contest entries go too.</item>
+        <item quantity="other">%1$s contest entries go too.</item>
+    </plurals>
     <!-- %1 = handle -->
     <string name="accountDeletion__confirm__typeLabel">Type %1$s to confirm</string>
     <!-- %1 = handle -->
@@ -39,6 +69,14 @@
     <!-- %1 = handle -->
     <string name="accountDeletion__confirm__typeWrong">That isn’t %1$s. Type the username exactly.</string>
     <string name="accountDeletion__confirm__close">Close</string>
+    <string name="accountDeletion__confirm__deleteNow">Delete now</string>
+    <string name="accountDeletion__confirm__goBack">Go back</string>
+    <!-- %1 = count, %2 = date -->
+    <plurals name="accountDeletion__confirm__bodyLater">
+        <item quantity="one">In %1$s day: closes now, deleted for good on %2$s. Logging in before then cancels it.</item>
+        <item quantity="few">In %1$s days: closes now, deleted for good on %2$s. Logging in before then cancels it.</item>
+        <item quantity="other">In %1$s days: closes now, deleted for good on %2$s. Logging in before then cancels it.</item>
+    </plurals>
     <!-- %1 = count -->
     <plurals name="accountDeletion__confirm__delete">
         <item quantity="one">Delete in %1$s day</item>
@@ -69,6 +107,7 @@
     <!-- %1 = date -->
     <string name="accountDeletion__closing__stateTitle">Deleted for good on %1$s</string>
     <string name="accountDeletion__closing__stateText">Profile, stories and comments are hidden until then. Keeping the account brings it all back.</string>
+    <string name="accountDeletion__closing__nowText">Delete now skips the days left: deleted for good at once, with no way back.</string>
     <string name="accountDeletion__page__heading">Delete an account</string>
     <string name="accountDeletion__page__stepsLabel">How</string>
     <string name="accountDeletion__page__logIn">Log in</string>
@@ -94,6 +133,18 @@
         <item quantity="few">Delete in %1$s days leaves %1$s days to change the mind.</item>
         <item quantity="other">Delete in %1$s days leaves %1$s days to change the mind.</item>
     </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__page__notes__daysOrNowTitle">
+        <item quantity="one">%1$s day, or now</item>
+        <item quantity="few">%1$s days, or now</item>
+        <item quantity="other">%1$s days, or now</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__page__notes__daysOrNowText">
+        <item quantity="one">Delete in %1$s day leaves %1$s day to change the mind. Delete now has no way back.</item>
+        <item quantity="few">Delete in %1$s days leaves %1$s days to change the mind. Delete now has no way back.</item>
+        <item quantity="other">Delete in %1$s days leaves %1$s days to change the mind. Delete now has no way back.</item>
+    </plurals>
     <string name="accountDeletion__page__steps__logIn">Log in.</string>
     <string name="accountDeletion__page__steps__openBold">Open Settings, then Account.</string>
     <string name="accountDeletion__page__steps__openRest">Delete account is the last box.</string>
@@ -104,4 +155,22 @@
         <item quantity="few">then choose Delete in %1$s days.</item>
         <item quantity="other">then choose Delete in %1$s days.</item>
     </plurals>
+    <!-- %1 = count -->
+    <plurals name="accountDeletion__page__steps__confirmRestOrNow">
+        <item quantity="one">then choose Delete in %1$s day or Delete now.</item>
+        <item quantity="few">then choose Delete in %1$s days or Delete now.</item>
+        <item quantity="other">then choose Delete in %1$s days or Delete now.</item>
+    </plurals>
+    <string name="accountDeletion__deleted__title">Deleted.</string>
+    <string name="accountDeletion__deleted__lead">The account is closed for good and logged out on every device.</string>
+    <string name="accountDeletion__deleted__heading">Account deleted</string>
+    <!-- %1 = handle -->
+    <string name="accountDeletion__deleted__stateTitle">%1$s is deleted</string>
+    <string name="accountDeletion__deleted__emailSent">An email confirms it.</string>
+    <string name="accountDeletion__deleted__emailNotSent">The email that confirms it didn’t go out. This page is the confirmation.</string>
+    <string name="accountDeletion__deleted__done">Done</string>
+    <string name="accountDeletion__deleted__notes__staysTitle">What stays</string>
+    <string name="accountDeletion__deleted__notes__staysText">Forum posts, as “Deleted account” with no profile.</string>
+    <string name="accountDeletion__deleted__notes__lawTitle">Kept for the law</string>
+    <string name="accountDeletion__deleted__notes__lawText">What the law or the Terms make us keep stays out of sight until its time is up.</string>
 </resources>

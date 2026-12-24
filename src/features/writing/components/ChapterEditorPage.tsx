@@ -38,7 +38,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Sheet } from '@/components/ui/Sheet';
-import { chapterHeading, chapterUnitOf, type ChapterUnit } from '@/lib/chapter-kinds';
+import { chapterHeading, chapterUnitOf, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
 import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
@@ -519,21 +519,19 @@ function PaperColumn(props: {
   language: string;
   /** True once the chapter is published: the hint for new members has done its job (A16, H4). */
   isPublished: boolean;
+  unit: ChapterUnit;
 }) {
-  const { chapter, loaded } = props;
+  const { chapter, loaded, conflict, restoredNotice } = props;
   // Under 1024 px the paper carries the heading, Kind and Layout itself (board D05, header A).
   const isWide = useIsWideEditor();
   return (
     <div className="flex min-w-0 flex-col gap-4">
       {/* Board A16, H4: the hint for new members under the top bar, until a chapter is out. */}
       <HintSlot hintKey="editor_drafts" controlId="chapter-title" isDone={props.isPublished} />
-      <AboveThePaper
-        loaded={loaded}
-        conflict={props.conflict}
-        restoredNotice={props.restoredNotice}
-      />
+      <AboveThePaper loaded={loaded} conflict={conflict} restoredNotice={restoredNotice} />
       <EditorPaper
         chapterId={chapter.id}
+        unit={props.unit}
         title={loaded.title}
         onTitleChange={loaded.changeTitle}
         onTitleBlur={() => void loaded.autosave.saveNow()}
@@ -616,14 +614,19 @@ function usePublishHeading(props: {
   loaded: ReturnType<typeof useLoadedEditor>;
   publishing: ReturnType<typeof useChapterPublishing>;
   story: MyStory | null;
+  unit: ChapterUnit;
 }) {
   const { t, i18n } = useEditorTranslation();
   const { t: tWriting } = useTranslation('writing');
   const number = props.publishing.lastState?.number ?? null;
+  // Once it is out, the heading says so instead of asking to publish it again (S1-E3-19).
+  const isOut = props.publishing.state.status === 'published';
+  const numberedKey = isOut ? 'publish.headingOut' : 'publish.headingNumbered';
+  const poem = unitContext(props.unit);
   const words = new Intl.NumberFormat(i18n.language).format(props.loaded.wordCount);
   return {
     publishHeading:
-      number === null ? t('publish.heading') : t('publish.headingNumbered', { number }),
+      number === null ? t('publish.heading', poem) : t(numberedKey, { number, ...poem }),
     publishLine: publishChapterLine({
       title: props.loaded.title,
       words: t('paper.words', { count: props.loaded.wordCount, formatted: words }),
@@ -641,6 +644,7 @@ function EditorSheets(props: {
   panels: ReturnType<typeof usePanels>;
   language: string;
   story: MyStory | null;
+  unit: ChapterUnit;
 }) {
   const { chapter, loaded, panels, publishing } = props;
   const { publishHeading, publishLine } = usePublishHeading(props);
@@ -676,6 +680,8 @@ function EditorSheets(props: {
             panels.closePublish();
           }}
           startsLater={panels.startsLater}
+          readerPath={`/s/${chapter.story.slug}/${chapter.code}`}
+          unit={props.unit}
         />
       </Sheet>
       <PlanSheet chapter={chapter} loaded={loaded} panels={panels} story={props.story} />
@@ -830,6 +836,7 @@ function EditorColumns(props: EditorColumnsProps) {
       >
         <SideColumns side="left" {...sides} />
         <PaperColumn
+          unit={props.unit}
           chapter={chapter}
           loaded={loaded}
           conflict={props.conflict}
@@ -874,6 +881,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         storySlug={chapter.story.slug}
         storyTitle={chapter.story.title}
         storyLanguage={storyLanguage}
+        unit={unit}
         chapterHeading={heading}
         chapterStatus={publishing.state.status}
         wordCount={loaded.wordCount}
@@ -904,6 +912,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         panels={panels}
         language={storyLanguage}
         story={story}
+        unit={unit}
       />
     </>
   );

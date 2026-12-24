@@ -7,9 +7,11 @@
  * link again" asks Supabase to resend it.
  * On the waiting list (WAITLIST-1) the heading says "You're on the list" and a line says what
  * happens next: confirm the email, then wait for the "You're in" email.
+ * It scrolls itself into view when it opens: the form it replaces is long, so on a phone the page
+ * stayed at its foot and showed only the last button (S1-E3-19).
  * Who uses it: SignUpPage, in place of the form.
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
@@ -51,6 +53,10 @@ export function CheckYourEmail({
 }: CheckYourEmailProps) {
   const { t } = useAuthTranslation();
   const [resendState, setResendState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const stepRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    stepRef.current?.scrollIntoView({ block: 'center' });
+  }, []);
 
   /** Sends again and says how it went. */
   async function resend() {
@@ -64,7 +70,7 @@ export function CheckYourEmail({
   }
 
   return (
-    <div role="status" className="flex flex-col gap-3">
+    <div ref={stepRef} role="status" className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
         {/* The board's mail icon on a soft plum square; decorative. */}
         <span

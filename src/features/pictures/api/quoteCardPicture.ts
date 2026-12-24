@@ -24,7 +24,7 @@ import { deleteStoredPicture, registrationFailure, storePicture } from './pictur
  * passed (CLAUDE.md rule 19). Registering retires the picture they had before.
  *
  * @param client - the shared Supabase client
- * @param file - the picture the reader chose: a JPEG, PNG or WebP of 5 MB or less
+ * @param file - the picture the reader chose: a JPEG, PNG or WebP of 25 MB or less
  * @returns the picture's status after the check
  * @throws PictureUploadError as uploadPicture()
  */

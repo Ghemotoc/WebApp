@@ -359,8 +359,8 @@
     <string name="forums__signature__failed__already_asked">Există deja o cerere de schimbare deschisă.</string>
     <string name="forums__signature__failed__unreachable">Nu am putut salva. Încearcă din nou.</string>
     <string name="forums__signature__pictureLabel">Alege o imagine pentru semnătură</string>
-    <string name="forums__signature__pictureHint">O imagine statică JPEG, PNG sau WebP, până la 1 MB. Ceilalți o văd după verificare.</string>
-    <string name="forums__signature__pictureState__visible">Imaginea a trecut verificarea.</string>
+    <string name="forums__signature__pictureHint">O imagine statică JPEG, PNG sau WebP, până la 25 MB.</string>
+    <string name="forums__signature__pictureState__visible">Ceilalți pot vedea imaginea.</string>
     <string name="forums__signature__pictureState__checking">În verificare. Până atunci doar tu o vezi.</string>
     <string name="forums__signature__pictureState__waiting_for_person">Un moderator o verifică înainte s-o vadă ceilalți.</string>
     <string name="forums__signature__pictureState__removed">Ștearsă de moderatori.</string>

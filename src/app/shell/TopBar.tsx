@@ -17,8 +17,8 @@
  * Below 1024 px AppLayout draws PhoneHeader or FocusHeader instead.
  * Decisions: links appear only when their page exists (src/app/navigation.ts).
  * Who uses it: AppLayout, and the /design page with the full board links.
- * What it calls: React Router's NavLink, MenuButton for the visitor's menus, BrandMark and
- * useHomeAddress for where Home goes.
+ * What it calls: React Router's NavLink, MenuButton for the visitor's menus, BrandMark,
+ * useWebsiteLink to keep a visitor in their language and useHomeAddress for where Home goes.
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +37,7 @@ import { brand } from '@/config/brand';
 import { BrandMark } from '@/features/branding/components/BrandMark';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 
 /** What the top bar needs. All optional: AppLayout uses the defaults. */
 export interface TopBarProps {
@@ -101,6 +102,8 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
  */
 function VisitorMenus() {
   const { t } = useTranslation();
+  // On a page at "/ro/…" the links open the Romanian copy, where there is one (S1-E11-100).
+  const linkTo = useWebsiteLink();
   return (
     // 16 px apart under 1,200 px (kit/ag.css .nav.vis), 24 px from there (the board's 28 px is off
     // the spacing scale), so the bar stays one 72 px line at 1024 px in Romanian too.
@@ -116,7 +119,7 @@ function VisitorMenus() {
             items={menu.links.map((link) => ({
               key: link.href,
               label: t(link.labelKey),
-              to: link.href,
+              to: linkTo(link.href),
             }))}
           >
             {t(menu.labelKey)}
@@ -126,7 +129,7 @@ function VisitorMenus() {
         </li>
       ))}
       <li className="flex max-[1199px]:hidden">
-        <NavLink to="/help" className={topBarLinkClasses}>
+        <NavLink to={linkTo('/help')} className={topBarLinkClasses}>
           <span className="font-semibold">{t('nav.help')}</span>
         </NavLink>
       </li>

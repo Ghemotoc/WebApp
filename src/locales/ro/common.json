@@ -19,7 +19,6 @@
     "mainNavigation": "Principal",
     "footer": {
       "about": "Scrie și citește povești, poezii, piese și non-ficțiune. Gratuit, fără reclame care urmăresc.",
-      "read": "Citește",
       "trending": "În tendințe săptămâna aceasta",
       "writeAndTalk": "Scrie și discută",
       "startWriting": "Începe să scrii",
@@ -32,14 +31,6 @@
       "aboutApps": "Despre aplicații",
       "forPartners": "Pentru parteneri",
       "aboutUs": "Despre noi",
-      "discover": "Descoperă",
-      "classics": "Clasici",
-      "poetry": "Poezie",
-      "guides": "Ghiduri",
-      "write": "Scrie",
-      "startStory": "Începe o poveste",
-      "storyAtlas": "Atlasul poveștii",
-      "writingGuides": "Ghiduri de scris",
       "contact": "Contact",
       "reportProblem": "Raportează o problemă",
       "terms": "Termeni",
@@ -50,7 +41,9 @@
         "appStore": "Descarcă din App Store",
         "googlePlay": "Descarcă de pe Google Play"
       },
-      "socialLink": "{{productName}} pe {{network}} (se deschide într-o filă nouă)"
+      "socialLink": "{{productName}} pe {{network}} (se deschide într-o filă nouă)",
+      "plans": "Planuri",
+      "apps": "Aplicații"
     },
     "search": "Caută",
     "searchLabel": "Caută povești, scriitori și în Împreună",
@@ -119,7 +112,8 @@
       "aboutReading": "Despre citit",
       "aboutWriting": "Despre scris",
       "aboutTogether": "Despre comunitate",
-      "forTeachers": "Pentru profesori"
+      "forTeachers": "Pentru profesori",
+      "plays": "Piese de teatru"
     }
   },
   "theme": {
@@ -237,7 +231,7 @@
     "waitingForCheck": "Așteaptă verificarea",
     "waitingForPerson": "Așteaptă un om din echipă",
     "uploading": "Încărcăm imaginea…",
-    "passed": "Imaginea a trecut verificarea.",
+    "passed": "Imagine încărcată.",
     "held": "Un moderator verifică imaginea înainte s-o vadă alții. Te anunțăm.",
     "pending": "Încărcată. O vezi doar tu până la verificare.",
     "failed": {
@@ -249,7 +243,7 @@
       "animated": "Imaginea din semnătură nu se poate mișca. Alege una statică."
     },
     "coverLabel": "Încarcă o imagine",
-    "coverHint": "JPEG, PNG sau WebP de cel mult 5 MB; înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.",
+    "coverHint": "JPEG, PNG sau WebP de cel mult 25 MB; înaltă (5 pe 8) e ideal.",
     "coverPreview": "Coperta încărcată",
     "chapter": {
       "figureLabel": "Imagine din acest capitol",

@@ -364,6 +364,16 @@ const accountDeletionRoutes: RouteObject[] = [
     },
   },
   {
+    // What Delete now opens (S1-E13-16); anyone else who opens it goes to the home page.
+    path: '/account-deleted',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { AccountDeletedPage } =
+        await import('@/features/account-deletion/components/AccountDeletedPage');
+      return { Component: AccountDeletedPage };
+    },
+  },
+  {
     // Where the closing email's link lands after logging in (INACTIVE-2). While the account is
     // closing, AccountClosingGate shows the closing page here instead; this route only sends
     // everyone else on.

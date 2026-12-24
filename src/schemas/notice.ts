@@ -13,7 +13,7 @@
  */
 import { z } from 'zod';
 
-import { writtenLanguages } from './interfaceLanguages';
+import { interfaceLanguages } from './interfaceLanguages';
 
 import { Constants } from '../lib/database.types';
 
@@ -45,7 +45,7 @@ export const minimumFillMilliseconds = 3000;
 const sharedFields = {
   contentUrl: z.string().trim().min(1).max(noticeLimits.url),
   explanation: z.string().trim().min(1).max(noticeLimits.explanation),
-  language: z.enum(writtenLanguages),
+  language: z.enum(interfaceLanguages),
 };
 
 /** An email address, or nothing when the field was left empty. */

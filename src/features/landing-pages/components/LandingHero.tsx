@@ -17,7 +17,8 @@
  * LANDING-FIX-1b: each landing page has its own hero look (lib/heroLook.ts, HeroLooks.tsx): the
  * Write editor on pink, the Read paper on sky, the Together conversation on yellow and the
  * Classes laptop on Isabelline. ABOUT-3: About us has its wall of story covers on lilac
- * (about/CoverWallHero.tsx, a lazy chunk). Any other page keeps this open hero. The words side is
+ * (about/CoverWallHero.tsx, a lazy chunk). S1-E11-92: a product page has its try box in a tinted
+ * band (tools/ToolHero.tsx, a lazy chunk). Any other page keeps this open hero. The words side is
  * HeroText.
  * Who shows it: LandingPageView. What it calls: HeroText, the looks in HeroLooks.tsx,
  * useLandingWordsThisMonth, useLandingWritersThisMonth and LandingShowcase.
@@ -46,6 +47,9 @@ import { LandingShowcase } from './showcase/LandingShowcase';
  * and its covers never weigh on the other pages.
  */
 const CoverWallHero = lazy(() => import('./about/CoverWallHero'));
+
+/** The product pages' hero with its try box (S1-E11-92), loaded only on those pages. */
+const ToolHero = lazy(() => import('./tools/ToolHero'));
 
 /** What the hero needs. */
 interface LandingHeroProps {
@@ -179,5 +183,6 @@ export function LandingHero(props: LandingHeroProps) {
   if (look === 'forum' || look === 'class_space') return <TintedHero {...props} look={look} />;
   // Its chunk loads behind LandingPageView's one waiting place (SPEED-2).
   if (look === 'cover_wall') return <CoverWallHero {...props} />;
+  if (look === 'tool') return <ToolHero {...props} />;
   return <OpenHero {...props} />;
 }

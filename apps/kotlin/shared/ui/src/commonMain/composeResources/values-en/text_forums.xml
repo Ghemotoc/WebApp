@@ -359,8 +359,8 @@
     <string name="forums__signature__failed__already_asked">A change request is already open.</string>
     <string name="forums__signature__failed__unreachable">Couldn’t save that. Try again.</string>
     <string name="forums__signature__pictureLabel">Choose a signature picture</string>
-    <string name="forums__signature__pictureHint">One still JPEG, PNG or WebP, up to 1 MB. Others see it after the picture check.</string>
-    <string name="forums__signature__pictureState__visible">The picture passed the check.</string>
+    <string name="forums__signature__pictureHint">One still JPEG, PNG or WebP, up to 25 MB.</string>
+    <string name="forums__signature__pictureState__visible">Others can see the picture.</string>
     <string name="forums__signature__pictureState__checking">Being checked. Only you see it until then.</string>
     <string name="forums__signature__pictureState__waiting_for_person">A moderator checks it before others can see it.</string>
     <string name="forums__signature__pictureState__removed">Removed by moderators.</string>

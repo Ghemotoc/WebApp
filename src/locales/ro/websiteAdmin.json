@@ -280,7 +280,7 @@
     "heading": "Logo și emblemă",
     "intro": "Încarcă logoul și emblema pentru tema luminoasă și cea de noapte. Emblema stă lângă nume în bara de sus și e iconița din fila browserului. Fiecare imagine e verificată întâi; până atunci rămâne cea actuală. Fiecare schimbare e înregistrată.",
     "upload": "Încarcă o imagine",
-    "hint": "Cel mai bine merge PNG sau WebP cu fundal transparent, de cel mult 2 MB. Latura cea mai lungă este redusă la 1.024 px.",
+    "hint": "Cel mai bine merge PNG sau WebP cu fundal transparent, de cel mult 25 MB. Latura cea mai lungă este redusă la 1.024 px.",
     "useDefault": "Folosește varianta implicită",
     "defaultAlt": "Emblema implicită: o pisică",
     "uploadedAlt": "Imaginea încărcată pentru {{slot}}",

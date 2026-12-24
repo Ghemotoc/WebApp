@@ -36,14 +36,14 @@
     <string name="statements__decisions__meta">Decided %1$s · %2$s</string>
     <string name="statements__decisions__about">About</string>
     <string name="statements__decisions__whatWeDid">What we did</string>
-    <string name="statements__decisions__did__hide">We hid it from everyone but you. The account isn’t affected.</string>
-    <string name="statements__decisions__did__remove">We removed it; a note shows where it was. The account isn’t affected.</string>
+    <string name="statements__decisions__did__hide">We hid it from everyone but you. The account still works as before.</string>
+    <string name="statements__decisions__did__remove">We removed it; a note shows where it was. The account still works as before.</string>
     <string name="statements__decisions__did__restrict">We limited who can see it.</string>
     <string name="statements__decisions__did__warn">A warning on the account. Nothing posted changed; keep posting.</string>
     <!-- %1 = date -->
     <string name="statements__decisions__did__suspend">Read-only until %1$s: reading works, but no posts, comments or messages until then.</string>
     <string name="statements__decisions__did__suspendNoDate">The account is read-only for now. Reading still works.</string>
-    <string name="statements__decisions__did__ban">The account is closed for good; its email can’t join again.</string>
+    <string name="statements__decisions__did__ban">The account stays closed. Its email can’t join again while the ban lasts. The Terms say how long that is.</string>
     <string name="statements__decisions__did__banCanEnd">The account is closed. The Terms, section 15, say how long the ban lasts.</string>
     <string name="statements__decisions__did__public_note">We added a note to the story saying it copies a published work.</string>
     <!-- %1 = date -->

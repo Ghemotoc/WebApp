@@ -411,7 +411,7 @@
     "visible": "Banner picture is up.",
     "removed": "Moderators removed this picture. The space colour shows.",
     "upload": "Choose a banner picture",
-    "hint": "2800 × 400 px (7 to 1). JPEG, PNG or WebP, up to 5 MB.",
+    "hint": "2800 × 400 px (7 to 1). JPEG, PNG or WebP, up to 25 MB.",
     "remove": "Use the colour instead",
     "removeFailed": "Couldn’t remove the picture. Try again.",
     "removedNotice": "The space uses its colour again."
@@ -675,7 +675,7 @@
     "visible": "The logo is up.",
     "removed": "Moderators removed this logo. No picture shows.",
     "upload": "Choose a logo",
-    "hint": "Square, 512 × 512 px or bigger. JPEG, PNG or WebP, up to 5 MB.",
+    "hint": "Square, 512 × 512 px or bigger. JPEG, PNG or WebP, up to 25 MB.",
     "remove": "Remove",
     "removeFailed": "Couldn’t remove the logo. Try again.",
     "removedNotice": "Logo removed. No picture shows now."

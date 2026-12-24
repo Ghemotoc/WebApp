@@ -2612,6 +2612,14 @@ html:has(.tmc-chapter-bar) {
   text-align: center;
 }
 
+/* A play in a try box on a landing page (S1-E11-92, PlayLines): half a page wide, so the names'
+   column is 112 px instead of 176, and on phones the names stand above their lines. */
+@media (min-width: 600px) {
+  .tmc-chapter-text--reader.tmc-play.tmc-play--box {
+    --play-who: 112px;
+  }
+}
+
 /* A cast member's name in the Characters box and panel (LAYOUTS-3, board B16, the kit's .cast dt):
    drawn like a speaker's name in the play, Inter 600 13 px capitals in the heading colour. */
 .tmc-play-cast-name {

@@ -176,4 +176,6 @@
         <item quantity="few">%1$s poems out</item>
         <item quantity="other">%1$s poems out</item>
     </plurals>
+    <string name="manageChapters__storyPage">Story page</string>
+    <string name="manageChapters__storyPage_poem">Book page</string>
 </resources>

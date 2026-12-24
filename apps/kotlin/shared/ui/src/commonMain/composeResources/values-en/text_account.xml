@@ -217,10 +217,8 @@
     <string name="account__parentConsent__notice__graceBody">Local rules now need a parent or guardian to agree. Ask them by %1$s. Writing works until then; after, read-only until they agree.</string>
     <!-- %1 = productName -->
     <string name="account__onboarding__documentTitle">Set up profile · %1$s</string>
-    <!-- %1 = productName -->
-    <string name="account__onboarding__eyebrow">Welcome to %1$s</string>
     <string name="account__onboarding__heading">Set up profile</string>
-    <string name="account__onboarding__intro">Three short steps. Only the username is required.</string>
+    <string name="account__onboarding__intro">A few short steps. Change anything later in Settings.</string>
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__stepOf">Step %1$s of %2$s</string>
     <string name="account__onboarding__next">Next</string>
@@ -235,8 +233,9 @@
     <string name="account__onboarding__name__regionLabel">County (optional)</string>
     <string name="account__onboarding__name__regionNone">I’d rather not say</string>
     <string name="account__onboarding__name__regionHint">Optional. Used only for the “Popular in your area” shelf. Never tracked.</string>
+    <string name="account__onboarding__name__headingLanguage">Language</string>
     <string name="account__onboarding__likes__heading">What do you like?</string>
-    <string name="account__onboarding__likes__intro">Pick any. They fill the home page. Change them in Settings.</string>
+    <string name="account__onboarding__likes__intro">Pick any. They fill “Picked for you” on Read. Change them in Settings.</string>
     <string name="account__onboarding__likes__read">I like to read</string>
     <string name="account__onboarding__likes__write">I want to write</string>
     <string name="account__onboarding__likes__topics">Topics</string>
@@ -271,6 +270,7 @@
     <string name="account__onboarding__settings__intro">County and picks behind “Picked for you” on Read. Only you see them.</string>
     <string name="account__onboarding__settings__save">Save</string>
     <string name="account__onboarding__settings__saved">Saved.</string>
+    <string name="account__onboarding__back">Back</string>
     <string name="account__waitlist__foundingMember">Founding member</string>
     <string name="account__waitlist__interest__write">Write</string>
     <string name="account__waitlist__interest__read">Read</string>

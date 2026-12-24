@@ -39,6 +39,8 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
   if (!field.startsWith('showcase_')) return true;
   // The About us cover wall (ABOUT-3) draws real covers, so it needs only its description.
   if (block.showcase === 'cover_wall') return field === 'showcase_alt';
+  // A product page's try box (S1-E11-92) is a block of its own with its own words.
+  if (block.showcase === 'tool') return false;
   return block.showcase !== undefined;
 }
 
@@ -63,6 +65,15 @@ const lineFormatFields = new Set([
   'stops',
   'tiles',
   'ways',
+  // S1-E11-92 (product pages, lib/pictureCardLines.ts and lib/typedPlay.ts).
+  'cards',
+  'scene',
+  // S1-E11-100 (lib/moreLinkLines.ts).
+  'links',
+  // S1-E11-93 (lib/atlasSample.ts).
+  'areas',
+  'people',
+  'ties',
 ]);
 
 /** What the column needs. */

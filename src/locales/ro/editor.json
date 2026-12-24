@@ -9,6 +9,7 @@
     "published": "Publicat"
   },
   "titleLabel": "Titlul capitolului",
+  "titleLabel_poem": "Titlul poeziei",
   "titlePromptRecipe": "Numele preparatului",
   "titlePromptHowTo": "Numele proiectului",
   "bodyLabel": "Textul capitolului",
@@ -118,7 +119,20 @@
     "backToOngoing": "Povestea redevine În curs; cititorii văd „Capitolul {{number}}”.",
     "saveDraft": "Salvează ciorna",
     "lastHintOngoing": "Cititorii văd capitolul {{number}} dintr-o poveste în curs.",
-    "headingNumbered": "Publică capitolul {{number}}"
+    "headingNumbered": "Publică capitolul {{number}}",
+    "heading_poem": "Publică poezia",
+    "publishButton_poem": "Publică poezia",
+    "scheduleButton_poem": "Programează poezia",
+    "publishNumbered_poem": "Publică poezia {{number}}",
+    "scheduleNumbered_poem": "Programează poezia {{number}}",
+    "updateButton_poem": "Actualizează poezia",
+    "updateNote_poem": "Modificările se salvează ca ciornă. Cititorii le văd după Actualizează poezia.",
+    "unpublish_poem": "Retrage poezia",
+    "headingNumbered_poem": "Publică poezia {{number}}",
+    "headingOut": "Capitolul {{number}} e publicat",
+    "headingOut_poem": "Poezia {{number}} e publicată",
+    "seeIt": "Vezi capitolul",
+    "seeIt_poem": "Vezi poezia"
   },
   "details": {
     "heading": "Detaliile poveștii",
@@ -183,10 +197,10 @@
   "pictureDialog": {
     "heading": "Adaugă o imagine",
     "fileLabel": "Imagine",
-    "fileHint": "JPEG, PNG sau WebP, până la 5 MB. Scoatem datele de locație și cameră și o redimensionăm.",
+    "fileHint": "JPEG, PNG sau WebP, până la 25 MB. Scoatem datele de locație și cameră și o redimensionăm.",
     "altLabel": "Text alternativ",
     "altHint": "Descrie imaginea pentru cei care folosesc un cititor de ecran.",
-    "checkNote": "Orice imagine, în afară de o persoană reală, niciodată nud sau sexual. Cititorii o pot raporta.",
+    "checkNote": "Niciodată nud sau sexual. Cititorii o pot raporta.",
     "add": "Adaugă imaginea",
     "cancel": "Renunță",
     "uploading": "Încărcăm imaginea…",
@@ -201,14 +215,14 @@
     "remove": "Scoate imaginea",
     "replace": "Înlocuiește imaginea",
     "replaceFileLabel": "Imagine nouă",
-    "replaceHint": "JPEG, PNG sau WebP, până la 5 MB. Actualizează textul alternativ dacă imaginea se schimbă.",
+    "replaceHint": "JPEG, PNG sau WebP, până la 25 MB. Actualizează textul alternativ dacă imaginea se schimbă.",
     "replaceCancel": "Renunță",
     "replaced": "Imagine înlocuită.",
     "notLoaded": "Nu am putut încărca imaginea. E tot în capitol.",
     "state": {
       "checking": "În verificare",
       "waiting_for_person": "Așteaptă un om din echipă",
-      "visible": "Verificată",
+      "visible": "Vizibilă",
       "removed": "Eliminată"
     },
     "noteTitle": {
@@ -220,7 +234,7 @@
     "note": {
       "checking": "Cititorii o văd după verificare. Datele de locație au fost scoase.",
       "waiting_for_person": "Semnalată la verificare, deci decide un moderator. Până atunci cititorii văd „Imagine în verificare”.",
-      "visible": "A trecut verificarea. Datele de locație au fost scoase.",
+      "visible": "Datele de locație au fost scoase.",
       "removed": "Cititorii văd „[Eliminat de echipa de moderare]” în locul ei. O poți scoate din capitol."
     }
   },
@@ -344,6 +358,10 @@
     "publish": "Publică",
     "schedule": "Programează",
     "publishChapter": "Publică capitolul",
+    "publishChapter_poem": "Publică poezia",
+    "updateChapter": "Actualizează capitolul",
+    "updateChapter_poem": "Actualizează poezia",
+    "update": "Actualizează",
     "status": {
       "draft": "Ciornă",
       "scheduled": "Programat",

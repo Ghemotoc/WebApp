@@ -7,10 +7,10 @@
  */
 import { z } from 'zod';
 
-import { writtenLanguages } from './interfaceLanguages';
+import { interfaceLanguages } from './interfaceLanguages';
 
-/** The two languages the school email can be in. */
-export const teacherCheckLanguages = writtenLanguages;
+/** The languages the school email can be asked in; English while one has no emails (S1-E18-03). */
+export const teacherCheckLanguages = interfaceLanguages;
 export type TeacherCheckLanguage = (typeof teacherCheckLanguages)[number];
 
 /**

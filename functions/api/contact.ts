@@ -16,6 +16,7 @@
  */
 import { brandDefaults } from '../../src/config/brand';
 import { handleContact, sendWithBrevo } from '../../server/contact';
+import { overridesFromDatabase } from '../../server/send-email';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -54,6 +55,11 @@ export const onRequestPost = (context: PagesContext): Promise<Response> => {
       anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
       secret: context.env.SUPPORT_TICKET_SECRET,
     },
+    // Staff's own wording of the emails (S1-E11-19).
+    readOverrides: overridesFromDatabase(
+      context.env.VITE_SUPABASE_URL,
+      context.env.VITE_SUPABASE_ANON_KEY,
+    ),
     // Without the key nothing can be sent: the form then says so (502), and the by-hand step is
     // still to do.
     sendEmail:

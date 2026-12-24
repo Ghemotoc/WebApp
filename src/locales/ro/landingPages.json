@@ -40,7 +40,13 @@
     "goal_cards": "Carduri cu obiective",
     "journey": "Drum",
     "icon_tiles": "Plăci cu pictograme",
-    "help_band": "Bandă de ajutor"
+    "help_band": "Bandă de ajutor",
+    "picture_cards": "Carduri cu imagine",
+    "closing": "Bandă de încheiere",
+    "try_play": "Încearcă un text de teatru",
+    "rename_cast": "Redenumește un personaj",
+    "more_links": "Alte pagini",
+    "atlas_map": "Harta din Atlasul poveștii"
   },
   "languages": {
     "ro": "Română",
@@ -209,7 +215,19 @@
       "end_title": "Final deschis: titlu",
       "end_words": "Final deschis: text",
       "tiles": "Plăci",
-      "ways": "Moduri de a ajuta"
+      "ways": "Moduri de a ajuta",
+      "cards": "Carduri",
+      "second_label": "Textul celui de-al doilea link",
+      "typed_label": "Partea de scris: titlu",
+      "readers_label": "Partea cititorilor: titlu",
+      "scene": "Scenă",
+      "field_label": "Câmpul pentru nume: etichetă",
+      "tint": "Culoarea fundalului",
+      "links": "Linkuri",
+      "areas": "Părți",
+      "people": "Personaje",
+      "ties": "Relații",
+      "closing_picture": "Imagine"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -248,7 +266,7 @@
       "bad_format": "rândurile nu urmează formatul din indicație",
       "plans_unequal": "ambele limbi au nevoie de același număr de carduri",
       "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine",
-      "showcase_unknown": "Alege una dintre cele patru imagini sau niciuna.",
+      "showcase_unknown": "Alege una dintre imagini sau niciuna.",
       "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi",
       "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are"
     },
@@ -281,7 +299,7 @@
     "archived": "Pagina este arhivată. Adresa ei nu mai funcționează.",
     "picture": {
       "label": "Imagine (opțional)",
-      "hint": "O imagine: JPEG, PNG sau WebP, până la 5 MB.",
+      "hint": "O imagine: JPEG, PNG sau WebP, până la 25 MB.",
       "remove": "Elimină imaginea",
       "altHint": "Spune ce arată imaginea, pentru cei care nu o pot vedea."
     },
@@ -350,7 +368,13 @@
       "goals": "Un obiectiv pe rând: „număr | nume | text”. Obiectiv: 4, 5, 8, 10 sau 16. Până la 5 rânduri; **îngroșat** merge în text.",
       "stops": "O oprire pe rând: „pictogramă | când | titlu | text”; adaugă „| now” după oprirea de azi. 2 până la 10 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
+      "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
+      "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze.",
+      "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și trei rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi.",
+      "areas": "Câte o parte pe rând: „Nume | număr”. Între 2 și 8 rânduri, același număr în ambele limbi. Pagina o arată deschisă pe a doua.",
+      "people": "Câte un personaj pe rând: „Nume | cine este”; adaugă „| protagonist” la cel principal. Între 2 și 12 rânduri, același număr în ambele limbi.",
+      "ties": "Câte o relație pe rând: „Nume | fel | Nume”, cu nume din Personaje. Feluri: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed sau custom, cu propriile cuvinte la final: „Nume | custom | Nume | cuvinte”. Între 1 și 20 de rânduri, același număr în ambele limbi."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -358,9 +382,24 @@
       "reader": "Cititorul, noaptea",
       "forum": "O discuție pe forum",
       "class_space": "Un spațiu de clasă",
-      "cover_wall": "Un perete de coperți"
+      "cover_wall": "Un perete de coperți",
+      "tool": "Caseta de încercat (prima de pe pagină)"
     },
-    "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte"
+    "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte",
+    "tints": {
+      "lilac": "Liliac",
+      "sky": "Bleu",
+      "yellow": "Galben",
+      "pink": "Roz",
+      "green": "Verde"
+    },
+    "offerLine": "Arată oferta pentru primii membri până în ultima ei zi",
+    "closingPictures": {
+      "unravel": "Fir care se deșiră",
+      "paper": "Foaie de hârtie",
+      "yarn": "Gheme de lână",
+      "fluff": "Ghem de puf"
+    }
   },
   "picture": {
     "states": {
@@ -434,7 +473,8 @@
     "goal_cards": "Până la cinci carduri cu obiective ONU și pictogramele oficiale.",
     "journey": "Opriri pe un fir, cu ziua de azi marcată, care se termină deschis.",
     "icon_tiles": "Două până la patru plăci, fiecare cu o pictogramă, un titlu și un rând.",
-    "help_band": "O bandă închisă la culoare cu moduri de a ajuta și un buton de email."
+    "help_band": "O bandă închisă la culoare cu moduri de a ajuta și un buton de email.",
+    "atlas_map": "O poveste de probă în Atlasul poveștii: părțile lui și harta relațiilor, care funcționează."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -600,7 +640,6 @@
     "night": "Noapte"
   },
   "threeWays": {
-    "tools": "B  I  H  „  •",
     "saved": "Salvat"
   },
   "noticeboard": {
@@ -613,5 +652,6 @@
     "meaningsLabel": "Ce înseamnă numele",
     "waysLabel": "Moduri de a ajuta",
     "sources": "Surse"
-  }
+  },
+  "atlasAreas": "Părțile Atlasului poveștii"
 }

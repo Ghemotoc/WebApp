@@ -20,21 +20,18 @@
  * (rule 12). Who calls it: functions/api/age-proof/[[path]].ts on Cloudflare,
  * server/pages-functions-plugin.ts locally; src/features/age-check/api/ageProof.ts.
  */
-import englishEmail from '../src/locales/en/email.json';
-import romanianEmail from '../src/locales/ro/email.json';
 import {
   guardianLinkRequestSchema,
   type AgeProofLanguage,
   type GuardianLinkFailure,
 } from '../src/schemas/ageProof';
 
-import { writtenLanguageFor, type WrittenLanguage } from '../src/schemas/interfaceLanguages';
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
+import { emailWordsFor } from './email-reader';
 import { letterBrand, letterEmail } from './letter-email';
 import { consentDate } from './parent-consent/emails';
 import { newConsentToken, userIdOf } from './parent-consent/shared';
 import { bearerToken } from './picture-check';
-import { textOf } from './send-email';
 import { hmacHex } from './signup-context';
 
 /** What the handler needs from its surroundings. */
@@ -49,15 +46,6 @@ export interface AgeProofOptions {
   sendEmail: SendEmail;
   readOverrides: (locale: string) => Promise<Map<string, string>>;
 }
-
-/** The texts of one language, as in email.json. */
-type EmailTexts = Record<string, string | Record<string, string>>;
-
-/** The bundled default texts. */
-const defaultTexts: Record<WrittenLanguage, EmailTexts> = {
-  ro: romanianEmail,
-  en: englishEmail,
-};
 
 /** The answer's HTTP status for each failure. */
 const statusForFailure: Record<GuardianLinkFailure, number> = {
@@ -163,17 +151,9 @@ async function linkEmail(
 ): Promise<OutgoingEmail> {
   // Step 1: the wording, with the admins' overrides and the values filled in. A language whose
   // emails aren't translated yet gets them in English (S1-E18-01; S1-E18-03).
-  const language = writtenLanguageFor(pickedLanguage);
-  const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
+  const { language, read: readText } = await emailWordsFor(pickedLanguage, options);
   const names = { productName: options.productName, companyName: options.companyName };
-  const read = (path: string) =>
-    textOf(defaultTexts[language], overrides, path, names)
-      .split('{{link}}')
-      .join(values.link)
-      .split('{{name}}')
-      .join(values.name)
-      .split('{{deadline}}')
-      .join(values.deadline);
+  const read = (path: string) => readText(path, values);
   const lines = [
     'ageProof.guardianBody',
     'ageProof.guardianAction',

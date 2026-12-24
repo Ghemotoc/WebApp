@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
 
 import type { MyOnboarding, Preferences } from '../api/onboarding';
@@ -26,6 +27,8 @@ export interface LikesStepProps {
   /** Goes to the next step, or finishes setup when isLast. */
   onNext: () => void;
   isLast: boolean;
+  /** Goes back to step 1. */
+  onBack: () => void;
 }
 
 /**
@@ -33,7 +36,7 @@ export interface LikesStepProps {
  *
  * @returns the intro, the chips and the buttons
  */
-export function LikesStep({ onboarding, state, onNext, isLast }: LikesStepProps) {
+export function LikesStep({ onboarding, state, onNext, isLast, onBack }: LikesStepProps) {
   const { t } = useTranslation('account');
   const [preferences, setPreferences] = useState<Preferences>({
     readCategories: onboarding.readCategories,
@@ -52,14 +55,18 @@ export function LikesStep({ onboarding, state, onNext, isLast }: LikesStepProps)
       <p className="m-0 text-ink-muted">{t('onboarding.likes.intro')}</p>
       <LikesFields value={preferences} onChange={setPreferences} />
       {state.saveFailed && <Notice tone="error">{t('onboarding.saveFailed')}</Notice>}
-      <div className="flex flex-wrap gap-3">
-        <Button variant="secondary" disabled={state.isSaving} onClick={onNext}>
-          {t('onboarding.skip')}
-        </Button>
+      {/* The main button first, then the quiet ones (the DoD's form footers). */}
+      <ButtonRow>
         <Button disabled={state.isSaving} onClick={() => void next().catch(errorShownByHook)}>
           {isLast ? t('onboarding.goToDiscover') : t('onboarding.next')}
         </Button>
-      </div>
+        <Button variant="secondary" disabled={state.isSaving} onClick={onNext}>
+          {t('onboarding.skip')}
+        </Button>
+        <Button variant="text" disabled={state.isSaving} onClick={onBack}>
+          {t('onboarding.back')}
+        </Button>
+      </ButtonRow>
     </div>
   );
 }

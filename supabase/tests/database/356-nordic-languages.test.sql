@@ -86,7 +86,7 @@ select is(public.admin_set_language_status('sv', 'closed'), 'closed'::public.lan
   'Swedish can be closed again, unlike Romanian and English');
 select public.admin_set_language_status('sv', 'open');
 
--- With Swedish open, a member saves it, and support writes back to them in English.
+-- With Swedish open, a member saves it, and their support request keeps it (S1-E18-03).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.set_my_locale('sv'), 'sv', 'once Swedish is open, a member saves it as their language');
 select public.create_my_support_ticket('A question', 'How do I add a chapter?');
@@ -94,7 +94,7 @@ reset role;
 select is(
   (select language from public.support_tickets
    where requester_user_id = '00000000-0000-4000-8000-000000000001' order by created_at desc limit 1),
-  'en', 'support writes to a Swedish account in English until Swedish replies exist');
+  'sv', 'a support request keeps the Swedish of the member who wrote it');
 
 /* ---------- Opening Sweden ---------- */
 

@@ -22,6 +22,7 @@ import {
   type TicketCategory,
   type TicketStatus,
 } from './supportTickets';
+import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /** How urgent a ticket is. */
 export type TicketPriority = Enums<'support_ticket_priority'>;
@@ -123,7 +124,7 @@ export interface StaffTicket {
   category: TicketCategory;
   channel: TicketChannel;
   /** The language the person writes in, so a canned reply uses it (part h3b). */
-  language: 'ro' | 'en';
+  language: InterfaceLanguage;
   tags: string[];
   assignedHandle: string | null;
   /** The closed ticket this one follows up (criterion 7), or null. */

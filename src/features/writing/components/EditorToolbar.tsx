@@ -362,8 +362,10 @@ export function EditorToolbar(props: EditorToolbarProps) {
       role="toolbar"
       aria-label={t(toolbarLabelKey(props))}
       // From 1024 px the bar runs across the top of the paper over a hairline, its buttons
-      // centred (kit .edtools); below, it is the floating pill, scrolling sideways if need be.
-      className={`flex items-center gap-1 max-lg:box-surface max-lg:rounded-full max-lg:p-1 lg:justify-center lg:border-b lg:border-hairline lg:p-2 ${isOneLineOnPhones ? 'flex-wrap max-lg:flex-nowrap max-lg:overflow-x-auto' : 'flex-wrap'}`}
+      // centred (kit .edtools); below, it is the floating pill, scrolling sideways if need be. The
+      // pill's fill is spelled out: box-surface is a plain class, so "max-lg:box-surface" drew
+      // nothing and the text showed through (S1-E3-19).
+      className={`flex items-center gap-1 max-lg:border max-lg:border-border max-lg:bg-surface max-lg:rounded-full max-lg:p-1 lg:justify-center lg:border-b lg:border-hairline lg:p-2 ${isOneLineOnPhones ? 'flex-wrap max-lg:flex-nowrap max-lg:overflow-x-auto' : 'flex-wrap'}`}
     >
       {actions.map((action, index) => (
         <ToolbarActionButton

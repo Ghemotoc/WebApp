@@ -17,7 +17,8 @@
  * itself does); each sets <html lang> and names itself as canonical, so search engines list one
  * address per language. The hero's title and introduction also go into the first
  * HTML as real text (as GROWTH-1 does for the home and help pages), so a crawler that never runs
- * JavaScript doesn't see an empty page.
+ * JavaScript doesn't see an empty page. S1-E11-92: the text of every other block follows them
+ * (server/landing-words.ts), and the head names the page in both languages (hreflang).
  * Who calls it: functions/c/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts
  * locally (npm run dev, npm run preview and the end-to-end tests).
  * What it calls: the Supabase REST endpoints /rest/v1/rpc/landing_page and landing_link_card with
@@ -37,9 +38,16 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { appPageAlternates } from './app-page-language.ts';
+import { landingPartsHtml, landingTextParts, type LandingTextPart } from './landing-words.ts';
 import { missingPageAnswer } from './missing-page.ts';
 import { linkPreviewPalette } from './link-preview-palette.ts';
 import { readForPage, standInPage } from './page-read.ts';
+import { fetchClassicsCount, withoutTokens } from './website-head.ts';
+import {
+  classicsCountToken,
+  fillClassicsCount,
+} from '../src/features/landing-pages/lib/classicsCount.ts';
 import {
   landingBlocksOf,
   landingPageWords,
@@ -58,9 +66,10 @@ export interface LandingPreview {
   isHidden: boolean;
   /**
    * The hero's own title and introduction in the page's language (never staff's search fields),
-   * written into the first HTML as real text (SEO-FIX-1). Missing in older callers and tests.
+   * written into the first HTML as real text (SEO-FIX-1), and the text of the blocks under it
+   * (S1-E11-92). Missing in older callers and tests.
    */
-  visible?: { heading: string; intro: string };
+  visible?: { heading: string; intro: string; parts?: LandingTextPart[] };
   /**
    * The page's drawn link card in this language (NEWLOOK-13b, board P05), or null (or left out)
    * while none is drawn, and the preview keeps the plain colour square.
@@ -137,13 +146,17 @@ export function landingPreviewFrom(
   const hero = landingBlocksOf(row.content.blocks).find((block) => block.kind === 'hero');
   const heroIntro = textOf(hero?.[language]?.intro);
   const intro = heroIntro === '' ? textOf(hero?.ro?.intro) : heroIntro;
-  // Step 3: the theme's colour, plum when the theme isn't one of the pictures.
+  // Step 3: the other blocks' text, and the theme's colour, plum when the theme isn't one of the pictures.
   return {
     title: words.title,
     description: words.description,
     colour: landingPreviewColour(row.content.theme),
     isHidden: words.isHidden,
-    visible: { heading: ownWords.title, intro },
+    visible: {
+      heading: ownWords.title,
+      intro,
+      parts: landingTextParts(row.content.blocks, language),
+    },
   };
 }
 
@@ -173,7 +186,7 @@ export function landingCanonicalOf(url: URL): string {
 }
 
 /**
- * The hero's words as HTML for the app's root, where they show until the app starts and replaces
+ * The page's words as HTML for the app's root, where they show until the app starts and replaces
  * them with the same words (as the website pages do, GROWTH-1). Never hidden text; every word is
  * escaped.
  *
@@ -183,7 +196,8 @@ export function landingCanonicalOf(url: URL): string {
 export function landingVisibleHtml(preview: LandingPreview): string {
   if (preview.visible === undefined || preview.visible.heading === '') return '';
   const intro = preview.visible.intro === '' ? '' : `<p>${escapeHtml(preview.visible.intro)}</p>`;
-  return `<main><h1>${escapeHtml(preview.visible.heading)}</h1>${intro}</main>`;
+  const rest = landingPartsHtml(preview.visible.parts ?? [], (text) => text);
+  return `<main><h1>${escapeHtml(preview.visible.heading)}</h1>${intro}${rest}</main>`;
 }
 
 /**
@@ -215,7 +229,15 @@ export function landingPreviewWithSiteName(
   const visible =
     preview.visible === undefined
       ? undefined
-      : { heading: named(preview.visible.heading), intro: named(preview.visible.intro) };
+      : {
+          heading: named(preview.visible.heading),
+          intro: named(preview.visible.intro),
+          // Any other token only the live page knows is left out, as on the home page.
+          parts: preview.visible.parts?.map((part) => ({
+            ...part,
+            text: withoutTokens(part.text, siteName),
+          })),
+        };
   return {
     ...preview,
     title: named(preview.title),
@@ -256,8 +278,36 @@ export async function fetchLandingPreview(
   if (row === null) return null;
   const preview = landingPreviewFrom(row, language);
   // Step 4 (NEWLOOK-13b): the drawn card joins a live page's preview.
-  if (preview !== null) preview.card = await drawnCard;
+  if (preview === null) return null;
+  preview.card = await drawnCard;
+  await fillClassicsCountIn(preview, settings, language);
   return preview;
+}
+
+/**
+ * Writes the number of classics into the page's text, as the page itself does. The number is read
+ * only when the text asks for it, so other pages don't wait for a second trip.
+ *
+ * @param preview - the page's preview; its text is changed in place
+ * @param settings - the Supabase address and public anon key
+ * @param language - the page's language, for the number's own form
+ */
+async function fillClassicsCountIn(
+  preview: LandingPreview,
+  settings: DatabaseSettings,
+  language: LandingLanguage,
+): Promise<void> {
+  const visible = preview.visible;
+  if (visible === undefined) return;
+  const texts = [visible.intro, ...(visible.parts ?? []).map((part) => part.text)];
+  if (!texts.some((text) => text.includes(classicsCountToken))) return;
+  const count = await fetchClassicsCount(settings);
+  const filled = (text: string) => fillClassicsCount(text, count, language);
+  preview.visible = {
+    heading: visible.heading,
+    intro: filled(visible.intro),
+    parts: visible.parts?.map((part) => ({ ...part, text: filled(part.text) })),
+  };
 }
 
 /**
@@ -318,6 +368,22 @@ export function landingPictureTags(preview: LandingPreview, origin: string): str
 }
 
 /**
+ * The links to the page in each of its two languages, for search engines (S1-E11-92): the same
+ * rule as every other page of the site (server/app-page-language.ts).
+ *
+ * @param url - the page's canonical address
+ * @param origin - the site's origin
+ * @returns one link per language and x-default, the English page
+ */
+function landingAlternateTags(url: string, origin: string): string[] {
+  const ownPath = pathWithoutPlace(new URL(url).pathname);
+  return appPageAlternates(origin, ownPath).map(
+    (alternate) =>
+      `<link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeHtml(alternate.url)}">`,
+  );
+}
+
+/**
  * Everything the preview adds to the page's <head>.
  *
  * @param preview - the page's preview
@@ -330,6 +396,7 @@ export function landingHeadTags(
 ): string {
   const tags = [
     `<link rel="canonical" href="${escapeHtml(page.url)}">`,
+    ...landingAlternateTags(page.url, page.origin),
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`,
     `<meta property="og:title" content="${escapeHtml(preview.title)}">`,

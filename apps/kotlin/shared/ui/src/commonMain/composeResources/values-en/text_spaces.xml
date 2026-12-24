@@ -469,7 +469,7 @@
     <string name="spaces__bannerPicture__visible">Banner picture is up.</string>
     <string name="spaces__bannerPicture__removed">Moderators removed this picture. The space colour shows.</string>
     <string name="spaces__bannerPicture__upload">Choose a banner picture</string>
-    <string name="spaces__bannerPicture__hint">2800 × 400 px (7 to 1). JPEG, PNG or WebP, up to 5 MB.</string>
+    <string name="spaces__bannerPicture__hint">2800 × 400 px (7 to 1). JPEG, PNG or WebP, up to 25 MB.</string>
     <string name="spaces__bannerPicture__remove">Use the colour instead</string>
     <string name="spaces__bannerPicture__removeFailed">Couldn’t remove the picture. Try again.</string>
     <string name="spaces__bannerPicture__removedNotice">The space uses its colour again.</string>
@@ -730,7 +730,7 @@
     <string name="spaces__logo__visible">The logo is up.</string>
     <string name="spaces__logo__removed">Moderators removed this logo. No picture shows.</string>
     <string name="spaces__logo__upload">Choose a logo</string>
-    <string name="spaces__logo__hint">Square, 512 × 512 px or bigger. JPEG, PNG or WebP, up to 5 MB.</string>
+    <string name="spaces__logo__hint">Square, 512 × 512 px or bigger. JPEG, PNG or WebP, up to 25 MB.</string>
     <string name="spaces__logo__remove">Remove</string>
     <string name="spaces__logo__removeFailed">Couldn’t remove the logo. Try again.</string>
     <string name="spaces__logo__removedNotice">Logo removed. No picture shows now.</string>

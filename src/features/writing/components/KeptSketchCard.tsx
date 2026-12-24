@@ -22,12 +22,9 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 
-import type { KeptSketchSummary } from '../api/keptSketch';
+import { newStoryFromSketchPath, type KeptSketchSummary } from '../api/keptSketch';
 import { useKeptSketch } from '../hooks/useKeptSketch';
 import { readableOpening } from '../lib/readableOpening';
-
-/** The address of the New story form that turns the sketch into chapter 1. */
-export const newStoryFromSketchPath = '/write/new?from=sketch';
 
 /** The inline confirm Delete opens: a question, Delete for good and Keep it (board V65). */
 function DeleteConfirm({

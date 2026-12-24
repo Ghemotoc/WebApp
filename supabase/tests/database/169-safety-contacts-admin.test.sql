@@ -54,7 +54,7 @@ insert into named select 'new', public.admin_save_safety_contact('{"country_code
   "label": "ANSPDCP", "link": "https://www.dataprotection.ro", "opening_hours": "Mon to Fri 09:00 to 16:00",
   "opening_hours_ro": "Luni-vineri 09:00-16:00", "confidence": "High"}'::jsonb);
 select results_eq(
-  $$ select checked_by, last_checked_on = current_date, opening_hours_ro from public.safety_contacts where id = (select id from named where label = 'new') $$,
+  $$ select checked_by, last_checked_on = current_date, opening_hours_ro from public.admin_safety_contact_list() where id = (select id from named where label = 'new') $$,
   $$ values ('support', true, 'Luni-vineri 09:00-16:00') $$,
   'support adds a contact in both languages, recorded as checked today by them');
 reset role;

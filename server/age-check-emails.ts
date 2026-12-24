@@ -19,19 +19,11 @@
  * Who calls it: functions/api/age-check-emails.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally (emails go to Mailpit).
  */
-import englishEmail from '../src/locales/en/email.json';
-import romanianEmail from '../src/locales/ro/email.json';
 
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
 import { letterBrand, letterEmail } from './letter-email';
-import { fillPlaceholders } from './notification-emails';
-import { textOf } from './send-email';
-
-/** The texts of one language, as in email.json. */
-type EmailTexts = Record<string, string | Record<string, string>>;
-
-/** The bundled default texts. */
-const defaultTexts: Record<'ro' | 'en', EmailTexts> = { ro: romanianEmail, en: englishEmail };
+import { emailWordsFor } from './email-reader';
+import { emailDateLocale } from './email-texts';
 
 /** What the worker needs from its surroundings. */
 export interface AgeCheckEmailOptions {
@@ -65,7 +57,7 @@ export interface ClaimedAgeCheckEmail {
   id: string;
   kind: AgeCheckEmailKind;
   to: string;
-  language: 'ro' | 'en';
+  language: string;
   country_code: string;
   /** The last whole day to act, "2027-01-06"; the account is deleted or closed after it. */
   last_day: string;
@@ -105,16 +97,16 @@ function callDatabase(
  * @param day - "2027-01-06"
  * @returns "6 January 2027" or "6 ianuarie 2027"
  */
-function dayInWords(day: string, language: 'ro' | 'en'): string {
+function dayInWords(day: string, language: string): string {
   // Day, month as a word, year: the date style of the site's English (Robert, 23 Dec 2026).
-  const locale = language === 'ro' ? 'ro-RO' : 'en-GB';
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(`${day}T00:00:00Z`),
-  );
+  return new Intl.DateTimeFormat(emailDateLocale(language), {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(`${day}T00:00:00Z`));
 }
 
 /** Names a country in the email's language; the code itself when the name isn't known. */
-function countryInWords(countryCode: string, language: 'ro' | 'en'): string {
+function countryInWords(countryCode: string, language: string): string {
   try {
     return new Intl.DisplayNames([language], { type: 'region' }).of(countryCode) ?? countryCode;
   } catch {
@@ -162,8 +154,7 @@ export async function ageCheckEmail(
   siteUrl: string,
 ): Promise<OutgoingEmail> {
   // Step 1: the member's language, with the admins' wording laid over the file text.
-  const language = claimed.language === 'ro' ? 'ro' : 'en';
-  const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
+  const { language, read: readText } = await emailWordsFor(claimed.language, options);
   const names = { productName: options.productName, companyName: options.companyName };
   const values = {
     country: countryInWords(claimed.country_code, language),
@@ -171,8 +162,7 @@ export async function ageCheckEmail(
     link: `${siteUrl}${actionPath(claimed)}`,
     downloadLink: `${siteUrl}/settings#download-my-data`,
   };
-  const read = (path: string) =>
-    fillPlaceholders(textOf(defaultTexts[language], overrides, path, names), values);
+  const read = (path: string) => readText(path, values);
   // Step 2: the plain text and the branded layout (server/letter-email.ts).
   return letterEmail({
     to: claimed.to,

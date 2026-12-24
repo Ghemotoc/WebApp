@@ -21,6 +21,7 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 import { parentLinkFailures } from '../../../schemas/dataRequestParent';
 
 import { DataRequestError, type DataRequestFailure } from './dataRequests';
+import { interfaceLanguages, type InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /** Which link staff send: the identity check, or the copy. */
 export type ParentLinkKind = 'ask' | 'send';
@@ -80,7 +81,7 @@ const parentLinkSchema = z.union([
   z.object({
     outcome: z.literal('ok'),
     link: z.literal('check'),
-    language: z.enum(['ro', 'en']),
+    language: z.enum(interfaceLanguages),
     handle: z.string().nullable(),
     reference: z.string(),
     request_type: z.string(),
@@ -90,7 +91,7 @@ const parentLinkSchema = z.union([
   z.object({
     outcome: z.literal('ok'),
     link: z.literal('copy'),
-    language: z.enum(['ro', 'en']),
+    language: z.enum(interfaceLanguages),
     handle: z.string().nullable(),
     reference: z.string(),
     state: z.enum(['ready', 'open', 'used', 'expired']),
@@ -102,7 +103,7 @@ const parentLinkSchema = z.union([
 /** What the parent's page shows for a check link. */
 export interface ParentCheckLink {
   link: 'check';
-  language: 'ro' | 'en';
+  language: InterfaceLanguage;
   handle: string;
   reference: string;
   /** "copy" or "move": what was asked for. */
@@ -115,7 +116,7 @@ export interface ParentCheckLink {
 /** What the parent's page shows for a copy link. */
 export interface ParentCopyLink {
   link: 'copy';
-  language: 'ro' | 'en';
+  language: InterfaceLanguage;
   handle: string;
   reference: string;
   state: ParentCopyState;

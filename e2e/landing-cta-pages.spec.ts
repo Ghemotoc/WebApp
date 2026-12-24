@@ -35,8 +35,7 @@ import { expectNoDoodles } from './support/noDoodles';
 const pages = [
   {
     slug: 'write',
-    title:
-      /^Write stories online, one chapter at a time\.\s*Find the people who want to read them\.$/,
+    title: /^Write stories online, one chapter at a time$/,
     hero: { region: 'Try the editor' },
     button: 'Join free',
     href: '/sign-up?next=%2Fwrite%2Fnew',
@@ -140,7 +139,7 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
     await expect(editor).toBeVisible();
     await editor.getByLabel('Story text').fill('Three small words');
     await expect(page.getByText('3 words')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Join free to write for real' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Keep it: join free' })).toHaveAttribute(
       'href',
       '/sign-up',
     );

@@ -358,9 +358,10 @@
     <string name="hub__hub__home__writing__and">și</string>
     <string name="hub__hub__home__writing__stateScheduled">programată</string>
     <string name="hub__hub__home__writing__stateDraft">nepublicată încă</string>
-    <string name="hub__hub__home__writing__state__public">publică</string>
-    <string name="hub__hub__home__writing__state__unlisted">nelistată</string>
-    <string name="hub__hub__home__writing__state__private">privată</string>
+    <string name="hub__hub__home__writing__stateChapterDraft">un capitol în ciornă</string>
+    <string name="hub__hub__home__writing__sketchHeading">Ciorna de pe pagina principală</string>
+    <string name="hub__hub__home__writing__sketch">Păstrată de pe pagina principală. Devine capitolul 1 al unei povești noi.</string>
+    <string name="hub__hub__home__writing__sketchAction">Fă-l capitolul 1</string>
     <!-- %1 = words -->
     <plurals name="hub__hub__home__writing__words">
         <item quantity="one">Ciornă · %1$s cuvânt</item>

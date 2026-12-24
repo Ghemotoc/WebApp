@@ -3,7 +3,8 @@
 -- - the database lists the same ten languages as src/schemas/interfaceLanguages.ts, and the five
 --   new ones arrive closed;
 -- - nobody saves a closed one as their language; once staff open German, a member can;
--- - an account in a new language gets its emails and replies in English until they are translated;
+-- - emails and replies to an account in a new language keep that language (S1-E18-03; whoever writes
+--   the words falls back to English while there are none, test 620);
 -- - a parent's or guardian's email can be in any open language, never in a closed one;
 -- - a parent who agrees on the German page has the English legal texts recorded while there are
 --   no German ones, and the German ones once there are (GDPR art. 7(1)).
@@ -66,8 +67,8 @@ select results_eq(
 select is(
   (select array_agg(public.written_language_for(code) order by place)
    from unnest(array['de', 'fr', 'es', 'it', 'pt', 'ro']) with ordinality as asked (code, place)),
-  array['en', 'en', 'en', 'en', 'en', 'ro'],
-  'emails to the new languages are written in English until they are translated');
+  array['de', 'fr', 'es', 'it', 'pt', 'ro'],
+  'emails to the new languages keep the person''s own language');
 
 /* ---------- While German is closed ---------- */
 

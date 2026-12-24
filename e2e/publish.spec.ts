@@ -70,7 +70,10 @@ async function openEditor(
 
 /** The Publish panel: a sheet the editor's bar opens since board D05 (user story 5.5). */
 function publishPanel(page: Page) {
-  return page.getByRole('dialog', { name: /^Publish chapter( \d+)?$/ });
+  return page.getByRole('dialog', {
+    // Once the chapter is out the heading says so (S1-E3-19).
+    name: /^(Publish chapter( \d+)?|Chapter \d+ is published)$/,
+  });
 }
 
 /** "When to publish" › Later: the segment's radio lies over its words, so the click goes to the radio. */

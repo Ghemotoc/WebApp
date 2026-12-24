@@ -115,13 +115,13 @@ async function checkPreviewDialog(page: Page) {
   const preview = page.getByRole('button', { name: /^(Preview|Previzualizare)$/ });
   // Board D06 numbers the dialog's heading: "Publish chapter 2".
   const publishSheet = page.getByRole('dialog', {
-    name: /^(Publish chapter|Publică capitolul)( \d+)?$/,
+    name: /^((Publish chapter|Publică capitolul)( \d+)?|Chapter \d+ is published|Capitolul \d+ e publicat)$/,
   });
   const throughSheet = (await preview.count()) === 0;
   if (throughSheet) {
     await page
       .getByRole('navigation', { name: /^(Chapter editor|Editorul capitolului)$/ })
-      .getByRole('button', { name: /^(Publish|Publică)$/ })
+      .getByRole('button', { name: /^(Publish|Publică|Update|Actualizează)$/ })
       .filter({ visible: true })
       .click();
     await expect(publishSheet).toBeVisible();

@@ -411,7 +411,7 @@
     "visible": "Imaginea de banner este afișată.",
     "removed": "Moderatorii au scos imaginea. Apare culoarea spațiului.",
     "upload": "Alege o imagine de banner",
-    "hint": "2800 × 400 px (7 la 1). JPEG, PNG sau WebP, până la 5 MB.",
+    "hint": "2800 × 400 px (7 la 1). JPEG, PNG sau WebP, până la 25 MB.",
     "remove": "Folosește culoarea",
     "removeFailed": "Nu am putut scoate imaginea. Încearcă din nou.",
     "removedNotice": "Spațiul își folosește din nou culoarea."
@@ -675,7 +675,7 @@
     "visible": "Logoul este afișat.",
     "removed": "Moderatorii au scos logoul. Nu apare nicio imagine.",
     "upload": "Alege un logo",
-    "hint": "Pătrată, 512 × 512 px sau mai mare. JPEG, PNG sau WebP, până la 5 MB.",
+    "hint": "Pătrată, 512 × 512 px sau mai mare. JPEG, PNG sau WebP, până la 25 MB.",
     "remove": "Scoate",
     "removeFailed": "Nu am putut scoate logoul. Încearcă din nou.",
     "removedNotice": "Logo scos. Nu mai apare nicio imagine."

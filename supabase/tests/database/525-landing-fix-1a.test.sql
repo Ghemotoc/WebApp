@@ -100,7 +100,9 @@ select is(
   null::text[], 'no live landing page shows an invented activity count');
 select is(
   (select array_agg(slug order by slug) from live_pages
-   where (content -> 'blocks' -> -1 ->> 'kind') = 'call_to_action'
+   where slug in ('write', 'together')
+     -- The redrawn pages end in a closing band (S1-E11-93); the others in a call to action.
+     and (content -> 'blocks' -> -1 ->> 'kind') in ('call_to_action', 'closing')
      and (content -> 'blocks' -> -1 ->> 'offer_line')::boolean),
   array['together', 'write'], 'the last Join free on Write and Together carries the offer line');
 select ok(

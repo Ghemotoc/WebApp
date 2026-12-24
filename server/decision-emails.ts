@@ -14,12 +14,13 @@
  * 2. sends each in the notifier's language: the outcome only ("removed", "acted on" or "no
  *    breach found"), never someone else's sanction; an authority's order gets its own words;
  * 3. marks the ones that left with admin_mark_decision_emails_sent(), so a failed one stays due.
- * Never logged: the addresses or the notices (CLAUDE.md rule 12). The words are draft text that
- * moves into the admin-editable templates with S1-E11-19.
+ * Never logged: the addresses or the notices (CLAUDE.md rule 12). The words are in email.json and
+ * staff can edit them (S1-E11-19, S1-E18-03).
  * Who calls it: functions/api/decision-emails.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally.
  */
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
+import { emailWordsFor, type ReadEmailText } from './email-reader';
 import { formatReceiptTime } from './notice';
 import { withLetterLayout } from './letter-email';
 
@@ -33,6 +34,8 @@ export interface DecisionEmailOptions {
   companyName?: string;
   companySiteUrl?: string;
   sendEmail: SendEmail;
+  /** The staff's wording of the emails (S1-E11-19); left out, the file text is used. */
+  readOverrides?: (locale: string) => Promise<Map<string, string>>;
 }
 
 /** One due email, as admin_due_decision_emails() answers it. */
@@ -40,83 +43,37 @@ export interface DueDecisionEmail {
   notice_id: string;
   reference: string;
   kind: 'notice' | 'removal_order';
-  language: 'ro' | 'en';
+  language: string;
   notifier_email: string;
   outcome: 'removed' | 'acted' | 'no_action';
   decided_at: string;
 }
 
-/** What we did, in each language, as a reporter may hear it. */
-const outcomeWords = {
-  en: {
-    removed: 'We removed the content you reported.',
-    acted: 'We took action on the content you reported.',
-    no_action:
-      'We checked the content you reported and found that it doesn’t break our rules or the law.',
-  },
-  ro: {
-    removed: 'Am eliminat conținutul raportat de tine.',
-    acted: 'Am luat măsuri privind conținutul raportat de tine.',
-    no_action: 'Am verificat conținutul raportat de tine și nu încalcă regulile noastre sau legea.',
-  },
-};
-
-/** The rest of the email, in each language. */
-const decisionWords = {
-  en: {
-    subject: (reference: string, product: string) =>
-      `Our decision on your report (${reference}) · ${product}`,
-    notice: (reference: string, outcome: string, time: string, product: string) =>
-      `Your report ${reference}: our decision.\n\n${outcome}\n\nA person on our moderation team decided this on ${time} (Romania time). No automated system made the decision.\n\nIf you disagree, reply to this email within six months and quote ${reference}. A different moderator will look at it where possible.\n\nThe ${product} team`,
-    order: (reference: string, outcome: string, time: string, product: string) =>
-      `Our reference: ${reference}\n\n${outcome}\n\nTime of the decision: ${time} (Romania time).\n\nThe content and related data are preserved for six months, as Regulation (EU) 2021/784 art. 6 requires.\n\nThe ${product} team`,
-  },
-  ro: {
-    subject: (reference: string, product: string) =>
-      `Decizia noastră privind raportarea ta (${reference}) · ${product}`,
-    notice: (reference: string, outcome: string, time: string, product: string) =>
-      `Raportarea ta ${reference}: decizia noastră.\n\n${outcome}\n\nO persoană din echipa noastră de moderare a decis pe ${time} (ora României). Niciun sistem automat nu a luat decizia.\n\nDacă nu ești de acord, răspunde la acest email în cel mult șase luni și menționează ${reference}. Un alt moderator se va uita, unde se poate.\n\nEchipa ${product}`,
-    order: (reference: string, outcome: string, time: string, product: string) =>
-      `Referința noastră: ${reference}\n\n${outcome}\n\nOra deciziei: ${time} (ora României).\n\nConținutul și datele legate de el sunt păstrate șase luni, așa cum cere art. 6 din Regulamentul (UE) 2021/784.\n\nEchipa ${product}`,
-  },
-};
-
-/** An order's outcome, said to the authority. */
-const orderOutcomeWords = {
-  en: {
-    removed:
-      'We removed the content named in your removal order. It is no longer available anywhere on our service.',
-    acted: 'We acted on your removal order.',
-    no_action:
-      'We did not remove the content named in your removal order. We will write separately with our reasons.',
-  },
-  ro: {
-    removed:
-      'Am eliminat conținutul indicat în ordinul de eliminare. Nu mai este disponibil nicăieri în serviciul nostru.',
-    acted: 'Am dat curs ordinului de eliminare.',
-    no_action:
-      'Nu am eliminat conținutul indicat în ordinul de eliminare. Vă vom scrie separat motivele.',
-  },
+/** The text of each outcome in email.json: to a person who reported, and to an authority. */
+const outcomeKeys: Record<DueDecisionEmail['kind'], Record<DueDecisionEmail['outcome'], string>> = {
+  notice: { removed: 'removed', acted: 'acted', no_action: 'noAction' },
+  removal_order: { removed: 'orderRemoved', acted: 'orderActed', no_action: 'orderNoAction' },
 };
 
 /**
- * The email for one due decision.
+ * The email for one due decision ("noticeDecision" in email.json, S1-E18-03).
  *
  * @param due - the notice, its language and the outcome
- * @param productName - the product's name (src/config/brand.ts)
+ * @param read - the words in the notifier's language
  * @returns the email to send
  */
-export function decisionEmail(due: DueDecisionEmail, productName: string): OutgoingEmail {
-  const words = decisionWords[due.language];
-  const time = formatReceiptTime(due.decided_at, due.language);
-  const isOrder = due.kind === 'removal_order';
-  const outcome = isOrder
-    ? orderOutcomeWords[due.language][due.outcome]
-    : outcomeWords[due.language][due.outcome];
-  const body = isOrder
-    ? words.order(due.reference, outcome, time, productName)
-    : words.notice(due.reference, outcome, time, productName);
-  return { to: due.notifier_email, subject: words.subject(due.reference, productName), text: body };
+export function decisionEmail(due: DueDecisionEmail, read: ReadEmailText): OutgoingEmail {
+  const values = {
+    reference: due.reference,
+    outcome: read(`noticeDecision.${outcomeKeys[due.kind][due.outcome]}`),
+    time: formatReceiptTime(due.decided_at, due.language),
+  };
+  const body = due.kind === 'removal_order' ? 'noticeDecision.order' : 'noticeDecision.notice';
+  return {
+    to: due.notifier_email,
+    subject: read('noticeDecision.subject', values),
+    text: [read(body, values), read('signOff')].join('\n\n'),
+  };
 }
 
 /**
@@ -161,11 +118,8 @@ async function sendEach(
   for (const due of dueEmails) {
     try {
       // The plain text and the branded layout (server/letter-email.ts).
-      const email = withLetterLayout(
-        decisionEmail(due, options.productName),
-        due.language,
-        options,
-      );
+      const { read } = await emailWordsFor(due.language, options);
+      const email = withLetterLayout(decisionEmail(due, read), due.language, options);
       await options.sendEmail(email, from);
       sentIds.push(due.notice_id);
     } catch {

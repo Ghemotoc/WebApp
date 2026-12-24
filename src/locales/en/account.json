@@ -248,9 +248,8 @@
   },
   "onboarding": {
     "documentTitle": "Set up profile · {{productName}}",
-    "eyebrow": "Welcome to {{productName}}",
     "heading": "Set up profile",
-    "intro": "Three short steps. Only the username is required.",
+    "intro": "A few short steps. Change anything later in Settings.",
     "stepOf": "Step {{step}} of {{total}}",
     "next": "Next",
     "skip": "Skip",
@@ -264,11 +263,12 @@
       "languageHint": "Menus and buttons, on every device. Change it here or in the language menu.",
       "regionLabel": "County (optional)",
       "regionNone": "I’d rather not say",
-      "regionHint": "Optional. Used only for the “Popular in your area” shelf. Never tracked."
+      "regionHint": "Optional. Used only for the “Popular in your area” shelf. Never tracked.",
+      "headingLanguage": "Language"
     },
     "likes": {
       "heading": "What do you like?",
-      "intro": "Pick any. They fill the home page. Change them in Settings.",
+      "intro": "Pick any. They fill “Picked for you” on Read. Change them in Settings.",
       "read": "I like to read",
       "write": "I want to write",
       "topics": "Topics",
@@ -305,7 +305,8 @@
       "intro": "County and picks behind “Picked for you” on Read. Only you see them.",
       "save": "Save",
       "saved": "Saved."
-    }
+    },
+    "back": "Back"
   },
   "waitlist": {
     "foundingMember": "Founding member",

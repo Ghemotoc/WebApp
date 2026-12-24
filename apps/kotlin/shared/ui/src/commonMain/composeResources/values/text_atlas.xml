@@ -273,7 +273,7 @@
     <string name="atlas__characters__details__groupNameTaken">Alt grup are acest nume.</string>
     <string name="atlas__characters__picture__heading">Imagine</string>
     <string name="atlas__characters__picture__upload">Alege o imagine</string>
-    <string name="atlas__characters__picture__hint">Un desen, niciodată fotografia unei persoane reale. JPEG, PNG sau WebP, până la 5 MB, verificat întâi.</string>
+    <string name="atlas__characters__picture__hint">Un desen, niciodată fotografia unei persoane reale. JPEG, PNG sau WebP, până la 25 MB.</string>
     <string name="atlas__characters__picture__alt">Descrie imaginea</string>
     <string name="atlas__characters__picture__altHint">Pentru cine nu o poate vedea.</string>
     <string name="atlas__characters__picture__remove">Scoate imaginea</string>

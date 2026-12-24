@@ -185,7 +185,8 @@
       "status": {
         "valid": "Valid",
         "withdrawn": "Withdrawn",
-        "disqualified": "Disqualified"
+        "disqualified": "Disqualified",
+        "story_deleted": "Story deleted"
       },
       "statusWithReference": "{{status}} ({{reference}})",
       "disqualifyEntry": "Disqualify {{name}}’s entry",
@@ -240,7 +241,8 @@
         "parent_consent_needed": "Winner is under 16. Confirm a parent’s or guardian’s consent is on file first.",
         "not_allowed": "Only the owner and admins can judge contests.",
         "failed": "That didn’t work. Try again.",
-        "no_contest": "This contest no longer exists."
+        "no_contest": "This contest no longer exists.",
+        "story_deleted": "The writer deleted this story, so it can’t place or win a prize. If the writer undoes that, the entry counts again."
       },
       "certificatesHint": "Every valid entry gets a certificate under Certificates: winners and finalists by placing, everyone else for taking part. Pen name only. Changed a placing? Issue again; only changed certificates update.",
       "issueCertificates": "Issue certificates"

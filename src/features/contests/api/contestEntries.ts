@@ -67,7 +67,7 @@ export async function disqualifyContestEntry(
  * @param client - the signed-in admin's client
  * @param entryId - the entry
  * @param placing - winner, finalist or null for none
- * Errors: a ContestError (entries_open, not_valid, bad_placing, not_allowed).
+ * Errors: a ContestError (entries_open, not_valid, story_deleted, bad_placing, not_allowed).
  */
 export async function setContestPlacing(
   client: AppSupabaseClient,
@@ -106,7 +106,8 @@ export async function publishContestResults(
  * @param entryId - the winning entry
  * @param parentConsentOnFile - staff confirm a parent's or guardian's consent is on file (needed
  *   for a winner under 16)
- * Errors: a ContestError (parent_consent_needed, not_a_winner, not_published, already_sent).
+ * Errors: a ContestError (parent_consent_needed, not_a_winner, story_deleted, not_published,
+ *   already_sent).
  */
 export async function markContestPrizeSent(
   client: AppSupabaseClient,

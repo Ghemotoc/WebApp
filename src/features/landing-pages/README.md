@@ -48,6 +48,14 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   `ThreeWaysBlock.tsx`, `NoticeboardBlock.tsx` and `TermBlocks.tsx`) and `lib/signatureLines.ts`:
   each landing page's own hero and signature section (bundle LANDING-FIX-1b, boards A10dp to
   A10gp).
+- `components/tools/`, `lib/typedPlay.ts`, `lib/pictureCardLines.ts`, `lib/tints.ts` and
+  `hooks/useTriedValue.ts`: the product pages (S1-E11-92, Plays first): a hero with a try box, the
+  rename box, picture cards and the closing band, in a lazy chunk of their own.
+- `components/tools/MoreLinksBlock.tsx` and `lib/moreLinkLines.ts`: "More to try", links to other
+  pages above a page's last band (S1-E11-100).
+- `components/tools/TryEditorTool.tsx`, `AtlasMapBlock.tsx`, `AtlasMapSample.tsx`,
+  `PictureCardNote.tsx`, `lib/atlasSample.ts` and `lib/atlasSampleCast.ts`: the Write page's
+  editor hero, the Story Atlas's real map with a sample story and the cards' notes (S1-E11-93).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

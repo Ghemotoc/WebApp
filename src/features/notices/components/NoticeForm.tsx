@@ -30,10 +30,11 @@ import {
 import { ContentNoticeFields } from './ContentNoticeFields';
 import { NoticeKindPicker } from './NoticeKindPicker';
 import { RemovalOrderFields } from './RemovalOrderFields';
+import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /** What the form needs. */
 export interface NoticeFormProps {
-  language: 'ro' | 'en';
+  language: InterfaceLanguage;
   isSending: boolean;
   failure: NoticeFailure | null;
   onSend: (notice: NoticeRequest) => Promise<unknown>;

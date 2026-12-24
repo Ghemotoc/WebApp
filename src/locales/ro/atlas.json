@@ -269,7 +269,7 @@
     "picture": {
       "heading": "Imagine",
       "upload": "Alege o imagine",
-      "hint": "Un desen, niciodată fotografia unei persoane reale. JPEG, PNG sau WebP, până la 5 MB, verificat întâi.",
+      "hint": "Un desen, niciodată fotografia unei persoane reale. JPEG, PNG sau WebP, până la 25 MB.",
       "alt": "Descrie imaginea",
       "altHint": "Pentru cine nu o poate vedea.",
       "remove": "Scoate imaginea",

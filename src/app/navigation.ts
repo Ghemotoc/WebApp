@@ -75,15 +75,27 @@ export interface NavigationMenu {
 }
 
 /**
- * The visitor's four top bar menus (board A02: "Read ▾", "Write ▾", "Together ▾", "Classes ▾").
- * The boards draw the words, not what each menu holds; the links below are the builder's reading,
- * one entry per page that already exists (noted in docs/board-fixes.md): Read opens Discover,
- * Classics and Poetry; Write opens Start a story, Writing guides and Story Atlas; Together opens
- * Forums and Spaces; Classes opens Join a class (/class, S1-E8-11). A page for members only asks a
- * visitor to join first, as everywhere else (TRIAL-WALL).
- * LANDING-CTA (boards A10d to A10g) puts each menu's landing page first: About reading (/c/read),
- * About writing (/c/write), About the community (/c/together) and For teachers (/c/teachers), the
- * pages staff edit in Website › Landing pages.
+ * The Write links, the same in the visitor's menu and in the footer (S1-E11-100; Robert, 23 Dec
+ * 2026: approved the drawing "Top menu, footer and links"). Story Atlas asks a visitor to log in at
+ * /plan, so a visitor reads its Help page until its own public page (/c/story-atlas, S1-E11-97) is
+ * live; a member goes to /plan. The Cookbooks link comes with its page (S1-E11-99).
+ */
+const writeLinks: NavigationItem[] = [
+  { href: '/c/write', labelKey: 'nav.menu.aboutWriting' },
+  { href: '/help/how-to-story-atlas', memberHref: '/plan', labelKey: 'nav.menu.storyAtlas' },
+  { href: '/c/plays', labelKey: 'nav.menu.plays' },
+  { href: '/guides', labelKey: 'nav.menu.writingGuides' },
+  { href: '/write/new', labelKey: 'nav.menu.startStory' },
+];
+
+/**
+ * The visitor's four top bar menus (board A02: "Read ▾", "Write ▾", "Together ▾", "Classes ▾"),
+ * one entry per page that already exists. LANDING-CTA (boards A10d to A10g) puts each menu's
+ * landing page first: About reading (/c/read), About writing (/c/write), About the community
+ * (/c/together) and For teachers (/c/teachers), the pages staff edit in Website › Landing pages.
+ * S1-E11-100 adds the product pages, each once it is live: Plays now; Story Atlas, Cookbooks and
+ * Book clubs with their own stories. A page for members only asks a visitor to join first, as
+ * everywhere else (TRIAL-WALL).
  */
 export const visitorMenus: NavigationMenu[] = [
   {
@@ -97,12 +109,7 @@ export const visitorMenus: NavigationMenu[] = [
   },
   {
     labelKey: 'nav.write',
-    links: [
-      { href: '/c/write', labelKey: 'nav.menu.aboutWriting' },
-      { href: '/write/new', labelKey: 'nav.menu.startStory' },
-      { href: '/guides', labelKey: 'nav.menu.writingGuides' },
-      { href: '/plan', labelKey: 'nav.menu.storyAtlas' },
-    ],
+    links: writeLinks,
   },
   {
     labelKey: 'nav.together',
@@ -128,42 +135,42 @@ export interface FooterColumn {
 }
 
 /**
- * The footer's four columns, as every new-look board draws them (bundle NEWLOOK-2; Robert, 4 Dec
- * 2026, 19:17 UTC: one slim band, the words for search engines beside the links): Read, Write,
- * the site's own name and Legal.
- * Board links and where they go: Discover, Classics (the Classics See all page) and Poetry (the
- * poetry category) on Read; Start a story, Story Atlas (/plan) and Writing guides on Write; About
- * us, Help, Contact and Report a problem (the one report form, S1-E10-02; DSA art. 16) under the
- * site's name; Terms, Privacy and Community rules on Legal. Two differences from the boards, in
- * docs/board-fixes.md: the boards' Cookies link has no page of its own (the privacy notice covers
- * cookies), and Accessibility stays one click from every page (the European Accessibility Act and
- * WCAG 2.2 conformance statement, S1-E14-03).
- * The site's name heads the third column: its titleKey is left empty and the footer writes the
+ * The footer's five columns (S1-E11-100, the drawing Robert approved on 23 Dec 2026; four columns
+ * since NEWLOOK-2): Read, Write, Together, the site's own name and Legal. The link words are the
+ * menu's own wherever a page is in both, so one page never has two names.
+ * About us goes straight to /c/about, because only a landing page's own address has a copy at /ro.
+ * Report a problem is the one report form (S1-E10-02; DSA art. 16). Accessibility stays one click
+ * from every page (the European Accessibility Act, S1-E14-03).
+ * The site's name heads the fourth column: its titleKey is left empty and the footer writes the
  * brand name there (names are settings, CLAUDE.md).
  */
 export const footerColumns: FooterColumn[] = [
   {
-    titleKey: 'shell.footer.read',
+    titleKey: 'nav.read',
     links: [
-      { href: '/discover', labelKey: 'shell.footer.discover' },
-      { href: '/classics', labelKey: 'shell.footer.classics' },
-      { href: '/discover/c/poetry', labelKey: 'shell.footer.poetry' },
-      { href: '/guides', labelKey: 'shell.footer.guides' },
+      { href: '/c/read', labelKey: 'nav.menu.aboutReading' },
+      { href: '/discover', labelKey: 'nav.menu.discover' },
+      { href: '/classics', labelKey: 'nav.menu.classics' },
+      { href: '/discover/c/poetry', labelKey: 'nav.menu.poetry' },
     ],
   },
+  { titleKey: 'nav.write', links: writeLinks },
   {
-    titleKey: 'shell.footer.write',
+    titleKey: 'nav.together',
     links: [
-      { href: '/write/new', labelKey: 'shell.footer.startStory' },
-      { href: '/plan', labelKey: 'shell.footer.storyAtlas' },
-      { href: '/guides', labelKey: 'shell.footer.writingGuides' },
+      { href: '/c/together', labelKey: 'nav.menu.aboutTogether' },
+      { href: '/forums', labelKey: 'nav.menu.forums' },
+      { href: '/c/teachers', labelKey: 'nav.menu.forTeachers' },
+      { href: '/class', labelKey: 'nav.menu.joinClass' },
     ],
   },
   {
     titleKey: '',
     links: [
-      // About us (bundle ABOUT-1, board J35): a landing page staff edit in Website › Landing pages.
-      { href: '/about', labelKey: 'shell.footer.aboutUs' },
+      { href: '/c/about', labelKey: 'shell.footer.aboutUs' },
+      { href: '/c/plans', labelKey: 'shell.footer.plans' },
+      { href: '/c/apps', labelKey: 'shell.footer.apps' },
+      { href: '/c/partners', labelKey: 'shell.footer.forPartners' },
       // Help: the CMS help pages and questions (S1-E11-12).
       { href: '/help', labelKey: 'nav.help' },
       // The one "Contact us": the form (S1-E14-04).

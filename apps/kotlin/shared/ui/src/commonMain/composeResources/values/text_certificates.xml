@@ -199,14 +199,14 @@
     <string name="certificates__look__crestColourChoices__white">Alb pe culoarea diplomei</string>
     <string name="certificates__look__crestColoursHint">Păstrează stema colorată pe un sigiliu alb sau arat-o albă pe culoarea diplomei.</string>
     <string name="certificates__look__crestUpload">Încarcă stema sau sigla</string>
-    <string name="certificates__look__crestHint">PNG, SVG, JPEG sau WebP, până la 2 MB; pătrată arată cel mai bine. Verificată automat înainte să apară.</string>
+    <string name="certificates__look__crestHint">PNG, SVG, JPEG sau WebP, până la 2 MB; pătrată arată cel mai bine.</string>
     <string name="certificates__look__crestRemove">Șterge stema</string>
     <string name="certificates__look__crestRemoveFailed">Nu am putut șterge stema. Încearcă din nou.</string>
     <string name="certificates__look__crestPreviewAlt">Stema încărcată</string>
     <string name="certificates__look__crestStates__none">Nicio stemă încă. Apare pisica până se încarcă și se verifică una.</string>
     <string name="certificates__look__crestStates__checking">Se verifică. Apare în câteva minute; până atunci, pisica.</string>
     <string name="certificates__look__crestStates__waiting_for_person">Un moderator o verifică întâi. Până atunci, pisica.</string>
-    <string name="certificates__look__crestStates__visible">Verificată. Apare în sigiliu.</string>
+    <string name="certificates__look__crestStates__visible">Apare în sigiliu.</string>
     <string name="certificates__look__crestStates__removed">Stema a fost scoasă. Încarcă alta sau alege pisica.</string>
     <string name="certificates__look__sealHint">Stema: PNG, SVG, JPEG sau WebP până la 2 MB (până atunci, pisica). Fără fotografii cu oameni.</string>
     <string name="certificates__look__previewTitle">Previzualizare</string>
