@@ -6,31 +6,37 @@ loader's own cleaning. It only reads; it changes nothing anywhere.
 
 How it compares, without exporting any text (the CTO's seven conditions, 24 Dec 2026):
 1. The database works out an md5 per chapter over its published title, a newline and its published
-   body. This script works out the same from the pack, after the loader's cleaning (see clean_title
-   and clean_body: btrim, Romanian letters, the 120-character title). Only a chapter whose md5
-   differs is read, one at a time, and compared in memory.
-2. No book text goes into a log or a file. Output: address, chapter number, equal or not, word
-   counts and the place (word number) of the first difference. md5s are not text.
+   body. This script works out the same from the pack, after the loader's cleaning (clean_title and
+   clean_body: btrim, Romanian letters, the 120-character title). Only md5s and each work's place
+   in its pack file stay in memory; a pack's text is read again only for a chapter that differs,
+   and that chapter is read from the database, one at a time, and compared in memory.
+2. No book text goes into a log or a file. Output: address, chapter number, result, word counts,
+   line counts and the places (word number, line number) of the first difference. Errors are told
+   in fixed words; nothing the database says is printed.
 3. Only the classics account (public.classics_account_id()), only published, not deleted chapters of
    public, not deleted books; only the tables stories and chapters, and the account's one profile
    (inside classics_account_id()).
-4. default_transaction_read_only = on before the first query, and a test that a write is refused.
+4. default_transaction_read_only = on before the first query, and a write must be refused first.
 5. The loader's existing secret, CLASSICS_DATABASE_URL, given as DATABASE_URL; never printed.
-6. 200 chapters at a time, by id; a 10 s limit per query; at least 2 s rest; the home page must
-   answer within 5 s before each query (the loader's stop rule: three slow tries stop the run).
-   Never beside a load or a release: the workflow shares the loader's run group.
-7. Carries on after a stop: the state file holds the last book id done and the md5s so far.
+6. 200 chapters at a time, by id; a 10 s limit per query; at least 2 s rest. The load's stop rule:
+   the home page over 3 s or failing twice in a row stops the run, and so does a query that takes
+   too long twice. Never beside a load or a release: the workflow shares the loader's run group.
+7. Carries on after a stop: a book counts as done only once its last chapter is compared, and the
+   log's last line gives the book id to start from.
+At the end it counts the public classics; a full run (from the start, every book) stops with an
+error unless it checked every one.
 
 Which pack a book comes from: the packs in load order (status/load-order.txt); for each work id the
 last pack that gave it chapters wins. A live book is matched by its title and language; when
 several works share them, the one whose chapters match wins, else the closest.
 
 Usage: python3 -I scripts/classics/word-check.py --order <load-order.txt> --state <state.json>
-         --out <results.tsv> [--books 100] [--rest 2]
+         --out <results.tsv> [--books 100] [--rest 2] [--from-story <book id>]
 Environment: DATABASE_URL (required, never printed), SITE_URL (the home page for the stop rule;
 leave out only for a local test database).
-Exit: 0 finished or the --books limit reached (the state says where to carry on); 3 a write was not
-refused (nothing else ran); 75 the site or the database stayed slow (carry on later); 64 bad input.
+Exit: 0 finished, or the --books limit reached; 1 an error, or a full run that missed books;
+3 a write was not refused (nothing else ran); 75 the site or the database stayed slow (carry on
+later from the last book id); 64 bad input.
 """
 import argparse
 import base64
@@ -47,7 +53,17 @@ import urllib.request
 PACKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "content", "classics", "bulk-2026-11")
 ROMANIAN = {"ro", "ron", "rum", "mo", "mol"}
 BATCH = 200
-TRIES = 3
+SITE_LIMIT_SECONDS = 3
+UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+PUBLIC = "s.user_id = public.classics_account_id() and s.visibility = 'public' and s.deleted_at is null"
+
+
+class Slow(Exception):
+    """The site or the database stayed slow: carry on later (exit 75)."""
+
+
+class Failed(Exception):
+    """Any other error (exit 1). Its message is fixed words, never the database's own."""
 
 
 def uses_romanian_letters(language):
@@ -77,19 +93,34 @@ def clean_body(body, language):
 
 
 def md5(title, body):
-    return hashlib.md5((title + "\n" + body).encode("utf-8")).hexdigest()
+    return hashlib.md5((title + "\n" + body).encode("utf-8")).digest()
 
 
 def words(text):
     return re.findall(r"\w+", text)
 
 
+def lines(text):
+    """A chapter's lines with their outer spaces taken off; a poem's line breaks count."""
+    return [line.strip() for line in text.split("\n")]
+
+
 def first_difference(a, b):
-    """The word number (from 1) where two word lists part, or None when they are the same."""
+    """The place (from 1) where two lists part, or None when they are the same."""
     for i, (x, y) in enumerate(zip(a, b)):
         if x != y:
             return i + 1
     return None if len(a) == len(b) else min(len(a), len(b)) + 1
+
+
+def error_kind(stderr):
+    """Fixed words for what went wrong; the database's own message (host, user) is never shown."""
+    if "statement timeout" in stderr or "canceling statement" in stderr:
+        return "query took too long"
+    if any(sign in stderr for sign in ("could not connect", "connection to server", "could not translate host",
+                                       "password authentication", "timeout expired", "Connection refused")):
+        return "connection failed"
+    return "other database error"
 
 
 class Database:
@@ -97,66 +128,97 @@ class Database:
 
     def __init__(self, site_url):
         self.site_url = site_url
+        # Only for the local test (word-check.check.sh), and only on 127.0.0.1: stop as if the
+        # database were slow after this many queries.
+        local = "@127.0.0.1:" in os.environ.get("DATABASE_URL", "")
+        self.stop_after = int(os.environ.get("WORD_CHECK_TEST_STOP_AFTER", "0")) if local else 0
+        self.queries = 0
 
-    def site_is_quick(self):
+    def site_check(self):
+        """The load's stop rule: over 3 s or a failure twice in a row stops the run."""
         if not self.site_url:
-            return True
-        for _ in range(TRIES):
+            return
+        for attempt in range(2):
+            began = time.time()
             try:
                 request = urllib.request.Request(self.site_url, headers={"User-Agent": "classics-text-checker/1.0"})
-                with urllib.request.urlopen(request, timeout=5) as response:
-                    if response.status == 200:
-                        return True
+                with urllib.request.urlopen(request, timeout=10) as response:
+                    if response.status == 200 and time.time() - began <= SITE_LIMIT_SECONDS:
+                        return
             except Exception:
                 pass
-            time.sleep(60)
-        return False
+            if attempt == 0:
+                time.sleep(30)
+        raise Slow("the home page was slow or failing twice in a row")
 
-    def run(self, sql, check_site=True):
-        if check_site and not self.site_is_quick():
-            raise TimeoutError("the home page stayed slow")
+    def psql(self, sql):
+        return subprocess.run(
+            ["psql", os.environ["DATABASE_URL"], "--no-psqlrc", "-X", "-q", "-At", "-F", "\t", "-v", "ON_ERROR_STOP=1",
+             "-c", "set default_transaction_read_only = on", "-c", "set statement_timeout = '10s'", "-c", sql],
+            capture_output=True, text=True)
+
+    def run(self, sql):
+        self.site_check()
+        self.queries += 1
+        if self.stop_after and self.queries > self.stop_after:
+            raise Slow("query took too long")
         for attempt in range(2):
-            result = subprocess.run(
-                ["psql", os.environ["DATABASE_URL"], "--no-psqlrc", "-X", "-q", "-At", "-F", "\t", "-v", "ON_ERROR_STOP=1",
-                 "-c", "set default_transaction_read_only = on", "-c", "set statement_timeout = '10s'", "-c", sql],
-                capture_output=True, text=True)
+            result = self.psql(sql)
             if result.returncode == 0:
                 return [line.split("\t") for line in result.stdout.splitlines() if line]
-            if "statement timeout" in result.stderr and attempt == 0:
+            kind = error_kind(result.stderr)
+            if kind != "query took too long":
+                raise Failed(kind)
+            if attempt == 0:
                 time.sleep(10)
-                continue
-            # psql's own message names the problem, never the URL; a timeout twice stops the run.
-            raise TimeoutError(result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "psql failed")
-        raise TimeoutError("a query took over 10 s twice")
+        raise Slow("query took too long")
 
     def write_is_refused(self):
-        result = subprocess.run(
-            ["psql", os.environ["DATABASE_URL"], "--no-psqlrc", "-X", "-q", "-At",
-             "-c", "set default_transaction_read_only = on", "-c", "update public.stories set title = title where false"],
-            capture_output=True, text=True)
-        return result.returncode != 0 and "read-only transaction" in result.stderr
+        result = self.psql("update public.stories set title = title where false")
+        if result.returncode != 0 and "read-only transaction" in result.stderr:
+            return True
+        if result.returncode != 0:
+            raise Failed(error_kind(result.stderr))
+        return False
 
 
 def pack_works(order_file):
-    """{(title, language): [work, ...]}, the last version of each work id in load order."""
+    """{(title, language): [entry, ...]} for the last version of each work id in load order.
+
+    An entry keeps only the chapters' md5s and where the work sits (pack, line number), never its
+    text; pack_chapter() reads one chapter again when it is needed.
+    """
     latest = {}
-    for line in open(order_file, encoding="utf-8"):
-        pack = line.strip()
+    for name in open(order_file, encoding="utf-8"):
+        pack = name.strip()
         path = os.path.join(PACKS, f"works-{pack}.jsonl.gz")
         if not pack or pack.startswith("#") or not os.path.exists(path):
             continue
-        for row in gzip.open(path, "rt", encoding="utf-8"):
+        for number, row in enumerate(gzip.open(path, "rt", encoding="utf-8")):
             work = json.loads(row)
-            if work.get("chapters") and not (work.get("delete") or work.get("withdraw")):
-                latest[work.get("id") or (work.get("title"), work.get("language"))] = (pack, work)
+            if not work.get("chapters") or work.get("delete") or work.get("withdraw"):
+                continue
+            language = work.get("language")
+            latest[work.get("id") or (work.get("title"), language)] = {
+                "pack": pack, "row": number, "language": language,
+                "title": clean_story_title(work.get("title"), language),
+                "md5s": [md5(clean_title(c.get("title"), language), clean_body(c.get("body"), language))
+                         for c in work["chapters"]]}
+            del work
     by_title = {}
-    for pack, work in latest.values():
-        language = work.get("language")
-        chapters = [(clean_title(c.get("title"), language), clean_body(c.get("body"), language)) for c in work["chapters"]]
-        entry = {"pack": pack, "id": work.get("id"), "language": language,
-                 "md5s": [md5(t, b) for t, b in chapters], "chapters": chapters}
-        by_title.setdefault((clean_story_title(work.get("title"), language), language), []).append(entry)
+    for entry in latest.values():
+        by_title.setdefault((entry["title"], entry["language"]), []).append(entry)
     return by_title
+
+
+def pack_chapter(entry, position):
+    """The cleaned title and body of one chapter, read again from its pack file."""
+    path = os.path.join(PACKS, f"works-{entry['pack']}.jsonl.gz")
+    for number, row in enumerate(gzip.open(path, "rt", encoding="utf-8")):
+        if number == entry["row"]:
+            chapter = json.loads(row)["chapters"][position - 1]
+            return clean_title(chapter.get("title"), entry["language"]), clean_body(chapter.get("body"), entry["language"])
+    raise Failed("a pack changed while the check ran")
 
 
 def best_match(candidates, live_md5s):
@@ -164,6 +226,77 @@ def best_match(candidates, live_md5s):
         same = sum(1 for p, m in live_md5s.items() if p <= len(entry["md5s"]) and entry["md5s"][p - 1] == m)
         return (same, -abs(len(entry["md5s"]) - len(live_md5s)))
     return max(candidates, key=score) if candidates else None
+
+
+def compare_chapter(db, args, entry, position, chapter_id):
+    """Reads one differing chapter from the database and its pack, compares them in memory and
+    returns only counts and places: (result, live words, pack words, word, live lines, pack lines, line)."""
+    row = db.run(f"select translate(encode(convert_to(coalesce(published_title, '') || chr(10) || "
+                 f"coalesce(published_body, ''), 'UTF8'), 'base64'), chr(10), '') "
+                 f"from public.chapters where id = '{chapter_id}'")
+    time.sleep(args.rest)
+    live_text = base64.b64decode(row[0][0]).decode("utf-8") if row else ""
+    pack_text = "\n".join(pack_chapter(entry, position))
+    lw, pw, ll, pl = words(live_text), words(pack_text), lines(live_text), lines(pack_text)
+    word_place, line_place = first_difference(lw, pw), first_difference(ll, pl)
+    result = "differs" if word_place else ("differs in lines" if line_place else "differs only in spaces or marks")
+    return result, len(lw), len(pw), word_place or "", len(ll), len(pl), line_place or ""
+
+
+def check(args, db, out, state, totals):
+    packs = pack_works(args.order)
+    books = 0
+    while not args.books or books < args.books:
+        take = min(50, args.books - books) if args.books else 50
+        stories = db.run(
+            f"select s.id, s.slug, translate(s.title, chr(9) || chr(10), '  '), coalesce(s.language_code, '') "
+            f"from public.stories s where {PUBLIC} "
+            f"and s.id > '{state['last_story'] or '00000000-0000-0000-0000-000000000000'}' order by s.id limit {take}")
+        time.sleep(args.rest)
+        if not stories:
+            break
+        ids = ",".join(f"'{s[0]}'" for s in stories)
+        live, last_chapter = {}, "00000000-0000-0000-0000-000000000000"
+        while True:
+            rows = db.run(
+                f"select c.id, c.story_id, c.position, md5(coalesce(c.published_title, '') || chr(10) || "
+                f"coalesce(c.published_body, '')), c.published_word_count from public.chapters c "
+                f"where c.story_id in ({ids}) and c.status = 'published' and c.deleted_at is null "
+                f"and c.id > '{last_chapter}' order by c.id limit {BATCH}")
+            time.sleep(args.rest)
+            for chapter_id, story_id, position, digest, word_count in rows:
+                live.setdefault(story_id, {})[int(position)] = (chapter_id, bytes.fromhex(digest), word_count)
+            if len(rows) < BATCH:
+                break
+            last_chapter = rows[-1][0]
+        for story_id, slug, title, language in stories:
+            language = language or None
+            chapters = live.get(story_id, {})
+            entry = best_match(packs.get((title, language), []), {p: c[1] for p, c in chapters.items()})
+            book_lines = []
+            if entry is None:
+                book_lines.append(f"{slug}\t\tno pack\t\t\t\t\t\t\t")
+                totals["no pack"] = totals.get("no pack", 0) + 1
+            else:
+                for position in sorted(set(chapters) | set(range(1, len(entry["md5s"]) + 1))):
+                    found = ("", "", "", "", "", "")
+                    if position not in chapters:
+                        result = "missing on the site"
+                    elif position > len(entry["md5s"]):
+                        result, found = "not in the pack", (chapters[position][2], "", "", "", "", "")
+                    elif chapters[position][1] == entry["md5s"][position - 1]:
+                        result, found = "equal", (chapters[position][2], "", "", "", "", "")
+                    else:
+                        result, *found = compare_chapter(db, args, entry, position, chapters[position][0])
+                    totals[result] = totals.get(result, 0) + 1
+                    book_lines.append("\t".join([slug, str(position), result] + [str(x) for x in found] + [entry["pack"]]))
+            # Done only now, after the book's last chapter: a stop above leaves it for next time.
+            out.write("\n".join(book_lines) + "\n")
+            out.flush()
+            books += 1
+            state["last_story"], state["done"] = story_id, state["done"] + 1
+            json.dump(state, open(args.state, "w"))
+    return books
 
 
 def main():
@@ -175,91 +308,42 @@ def main():
     parser.add_argument("--rest", type=float, default=2.0)
     parser.add_argument("--from-story", default="", help="carry on after this book id (from the last run's log)")
     args = parser.parse_args()
-    if args.from_story and not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", args.from_story):
+    if args.from_story and not re.fullmatch(UUID, args.from_story):
         print("--from-story must be a book id.", file=sys.stderr)
         return 64
-    if "DATABASE_URL" not in os.environ or args.rest < 2:
-        print("DATABASE_URL is missing, or the rest is under 2 s.", file=sys.stderr)
+    if "DATABASE_URL" not in os.environ or args.rest < 2 or args.books < 0:
+        print("DATABASE_URL is missing, the rest is under 2 s, or books is below 0.", file=sys.stderr)
         return 64
     db = Database(os.environ.get("SITE_URL"))
-    if not db.write_is_refused():
-        print("Stopped: the database did not refuse a write in a read-only session.", file=sys.stderr)
-        return 3
-    print("A write is refused: the session is read only.")
-    packs = pack_works(args.order)
     state = json.load(open(args.state)) if os.path.exists(args.state) else {"last_story": args.from_story, "done": 0}
+    full = not args.books and not state["last_story"]
     out = open(args.out, "a", encoding="utf-8")
     if os.path.getsize(args.out) == 0:
-        out.write("address\tchapter\tresult\tlive words\tpack words\tfirst difference (word)\tpack\n")
-    started, books, totals = time.time(), 0, {}
-    account = "public.classics_account_id()"
+        out.write("address\tchapter\tresult\tlive words\tpack words\tfirst different word"
+                  "\tlive lines\tpack lines\tfirst different line\tpack\n")
+    started, totals = time.time(), {}
     try:
-        while not args.books or books < args.books:
-            take = min(50, args.books - books) if args.books else 50
-            stories = db.run(
-                f"select s.id, s.slug, translate(s.title, chr(9) || chr(10), '  '), coalesce(s.language_code, '') from public.stories s "
-                f"where s.user_id = {account} and s.visibility = 'public' and s.deleted_at is null "
-                f"and s.id > '{state['last_story'] or '00000000-0000-0000-0000-000000000000'}' "
-                f"order by s.id limit {take}")
-            time.sleep(args.rest)
-            if not stories:
-                break
-            ids = ",".join(f"'{s[0]}'" for s in stories)
-            live, last_chapter = {}, "00000000-0000-0000-0000-000000000000"
-            while True:
-                rows = db.run(
-                    f"select c.id, c.story_id, c.position, md5(coalesce(c.published_title, '') || chr(10) || "
-                    f"coalesce(c.published_body, '')), c.published_word_count from public.chapters c "
-                    f"where c.story_id in ({ids}) and c.status = 'published' and c.deleted_at is null "
-                    f"and c.id > '{last_chapter}' order by c.id limit {BATCH}")
-                time.sleep(args.rest)
-                for chapter_id, story_id, position, digest, word_count in rows:
-                    live.setdefault(story_id, {})[int(position)] = (chapter_id, digest, word_count)
-                if len(rows) < BATCH:
-                    break
-                last_chapter = rows[-1][0]
-            for story_id, slug, title, language in stories:
-                language = language or None
-                chapters = live.get(story_id, {})
-                entry = best_match(packs.get((title, language), []), {p: c[1] for p, c in chapters.items()})
-                books += 1
-                state = {"last_story": story_id, "done": state["done"] + 1}
-                if entry is None:
-                    out.write(f"{slug}\t\tno pack\t\t\t\t\n")
-                    totals["no pack"] = totals.get("no pack", 0) + 1
-                    continue
-                for position in sorted(set(chapters) | set(range(1, len(entry["md5s"]) + 1))):
-                    if position not in chapters:
-                        result, live_words, pack_words, where = "missing on the site", "", str(len(words(entry["chapters"][position - 1][1]))), ""
-                    elif position > len(entry["md5s"]):
-                        result, live_words, pack_words, where = "not in the pack", chapters[position][2], "", ""
-                    elif chapters[position][1] == entry["md5s"][position - 1]:
-                        result, live_words, pack_words, where = "equal", chapters[position][2], "", ""
-                    else:
-                        # The one place text is read: this chapter, compared in memory, never written out.
-                        # base64 without line breaks, so a body's own lines and tabs come through whole.
-                        row = db.run(f"select translate(encode(convert_to(coalesce(published_title, '') || chr(10) || "
-                                     f"coalesce(published_body, ''), 'UTF8'), 'base64'), chr(10), '') "
-                                     f"from public.chapters where id = '{chapters[position][0]}'")
-                        time.sleep(args.rest)
-                        live_text = words(base64.b64decode(row[0][0]).decode("utf-8") if row else "")
-                        pack_text = words("\n".join(entry["chapters"][position - 1]))
-                        place = first_difference(live_text, pack_text)
-                        result = "differs" if place else "differs only in spaces or marks"
-                        live_words, pack_words, where = str(len(live_text)), str(len(pack_text)), str(place or "")
-                        del live_text, pack_text
-                    totals[result] = totals.get(result, 0) + 1
-                    out.write(f"{slug}\t{position}\t{result}\t{live_words}\t{pack_words}\t{where}\t{entry['pack']}\n")
-            out.flush()
-            json.dump(state, open(args.state, "w"))
-    except TimeoutError as stop:
-        json.dump(state, open(args.state, "w"))
-        print(f"Stopped ({stop}); carry on with from_story {state['last_story']}. Books this run: {books}.", file=sys.stderr)
+        if not db.write_is_refused():
+            print("Stopped: the database did not refuse a write in a read-only session.", file=sys.stderr)
+            return 3
+        print("A write is refused: the session is read only.")
+        books = check(args, db, out, state, totals)
+        public = int(db.run(f"select count(*) from public.stories s where {PUBLIC}")[0][0])
+    except Slow as stop:
+        print(f"Stopped: {stop}. Carry on with from_story {state['last_story'] or '(the start)'}.", file=sys.stderr)
         print(json.dumps(totals))
         return 75
-    print(f"Books this run: {books}, in {time.time() - started:.0f} s; books done in all: {state['done']}; "
-          f"last book id: {state['last_story']} (give it as from_story to carry on).")
+    except Failed as stop:
+        print(f"Stopped: {stop}. Carry on with from_story {state['last_story'] or '(the start)'}.", file=sys.stderr)
+        print(json.dumps(totals))
+        return 1
     print(json.dumps(totals))
+    print(f"Books this run: {books}, in {time.time() - started:.0f} s; books checked in all: {state['done']}; "
+          f"public classics in the database: {public}; last book id: {state['last_story']} "
+          f"(give it as from_story to carry on).")
+    if full and state["done"] != public:
+        print(f"Stopped: {public} public classics in the database, but {state['done']} checked.", file=sys.stderr)
+        return 1
     return 0
 
 
