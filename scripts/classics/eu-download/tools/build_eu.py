@@ -24,10 +24,31 @@ DROP_SUBPAGES = re.compile(r"^(ДО|Весь текст|Полный текст|
                            r"całość|cały tekst|tekst całości|texto completo|texto integral|testo completo|"
                            r"testo integrale|volledige tekst)$", re.I)
 # Wikisource's licence line at the foot of a page ("Tekst jest własnością publiczną ..."), not the author's text.
-LICENCE_LINE = re.compile(r"^.{0,80}(własnością publiczną|public domain|domaine public|gemeinfrei|dominio p[úu]blico|"
-                          r"pubblico dominio|dom[íi]nio p[úu]blico|publiek domein|общественным достоянием|"
-                          r"общественное достояние|јавном власништву|javnom vlasništvu|суспільному надбанні).{0,400}$\n?",
-                          re.I | re.M)
+# Only a site's notice, in its known wordings, goes: a line is never removed just because the words
+# "public domain" stand in it. The rule before 25 Dec 2026 took any line with them in its first 80
+# characters, and with it the authors' own sentences ("Siendo del dominio público la razón...",
+# "O fato está no domínio público..."); test_licence_line.py keeps them.
+_NOTICE = (
+    r"(Tekst|Muzyka) (jest|lub tłumaczenie polskie jest) \**własnością publiczną|Ten tekst nie podlega pod prawa autorskie|"
+    r"La teksto estas \**publika havaĵo|"
+    r"(Ця|Цей|Робота|Автор)[^\n]{0,120}суспільному надбанні|"
+    r"Th(is|e) (work|text|translation|file)[^\n]{0,80} in the \**public domain|"
+    r"(Universal )?\(?CC0 1\.0\)? Public Domain Dedication|"
+    r"(Ce texte|Cette (œuvre|traduction))[^\n.]{0,40} (est|sont) dans le domaine public|"
+    r"(Dieses|Das) (Werk|Text)[^\n.]{0,40} ist \**gemeinfrei|"
+    r"Esta obra[^\n.]{0,40} (está|se encuentra|es) (en el |de )?\**dominio público|"
+    r"(Tódalas|Todas as) obras[^\n]{0,80}dominio público|As traducións poden[^\n]{0,30}dominio público|"
+    r"(Questo testo|Quest'opera)[^\n.]{0,40} è (nel|di) \**pubblico dominio|"
+    r"(Esta obra|Este (texto|trabalho))[^\n.]{0,40} (está|é|encontra-se) (em|no|de) \**domínio público|"
+    r"Por ser obra oficial[^\n]{0,120}domínio público|"
+    r"Dit werk[^\n.]{0,40} publiek domein|"
+    r"(Это )?[Пп]роизведение[^\n.]{0,60} (находится|перешло) в общественно[ем] достояни|"
+    r"(Овај|Ово) (текст|дело)[^\n]{0,40}јавном власништву|(Ovaj|Ovo) (tekst|djelo|delo)[^\n]{0,40}javnom vlasništvu"
+)
+# A notice line, or a bare label ("Public domain", "Publiek domein", "Public domainPublic domainfalsefalse").
+LICENCE_LINE = re.compile(r"^[ \t*#>_]*(?:(?:" + _NOTICE + r")[^\n]{0,600}|"
+                          r"(public domain|domaine public|gemeinfrei|dominio p[úu]blico|pubblico dominio|dom[íi]nio p[úu]blico|"
+                          r"publiek domein)(public domain|false|true|[^\w\n]){0,12})$\n?", re.I | re.M)
 # Serbian and Ukrainian Wikisource print their public-domain notice on every page; with tables kept
 # (1 Dec 2026) it came through on every chapter and made whole works look like two editions mixed.
 
