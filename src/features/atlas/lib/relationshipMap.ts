@@ -9,7 +9,9 @@
  *   a friend of the youngest sits beside the youngest (board E25: Teo Stan beside Mara Rus).
  * - With no family at all, the circle fills rows of four.
  * - Lines run from card centre to card centre, under the cards. Two characters with more than one
- *   relationship get curved lines that bend apart, so each one can be seen.
+ *   relationship get curved lines that bend apart, so each one can be seen. A line that would run
+ *   behind somebody else's card bends round it (S1-E17-36): behind the card it read as a line to
+ *   that person.
  * Who calls it: RelationshipMap. What it calls: categoryOf.
  */
 import type { CharacterRelationship } from '../api/characters';
@@ -199,12 +201,32 @@ function pairKey(relationship: CharacterRelationship): string {
   return [relationship.fromId, relationship.toId].sort().join('|');
 }
 
+/** A point on the map, in map pixels. */
+interface MapPoint {
+  x: number;
+  y: number;
+}
+
+/** One line's three points: its two ends and the point that bends it. */
+interface MapCurve {
+  start: MapPoint;
+  control: MapPoint;
+  end: MapPoint;
+}
+
+/** The bends tried, smallest first, until a line clears every other card. */
+const bendsToTry = [0, 44, -44, 56, -56, 68, -68, 80, -80, 100, -100];
+/** The room a line keeps from a card it goes round. */
+const cardClearance = 4;
+/** How many points of a line are checked against the cards. */
+const curveSteps = 40;
+
 /**
  * One line from a card's centre to another's, bent sideways by `bend` pixels at its middle.
  *
- * @returns the SVG path
+ * @returns the line's ends and the point that bends it
  */
-function line(from: MapNode, to: MapNode, bend: number): string {
+function curveBetween(from: MapNode, to: MapNode, bend: number): MapCurve {
   const start = { x: from.x + cardWidth / 2, y: from.y + cardHeight / 2 };
   const end = { x: to.x + cardWidth / 2, y: to.y + cardHeight / 2 };
   const length = Math.hypot(end.x - start.x, end.y - start.y) || 1;
@@ -214,7 +236,55 @@ function line(from: MapNode, to: MapNode, bend: number): string {
     x: (start.x + end.x) / 2 + side.x * bend * 2,
     y: (start.y + end.y) / 2 + side.y * bend * 2,
   };
+  return { start, control, end };
+}
+
+/** The line as an SVG path. */
+function pathOf({ start, control, end }: MapCurve): string {
   return `M ${round(start.x)} ${round(start.y)} Q ${round(control.x)} ${round(control.y)} ${round(end.x)} ${round(end.y)}`;
+}
+
+/** Points along the line, from one end to the other (the formula of a quadratic curve). */
+function pointsAlong({ start, control, end }: MapCurve): MapPoint[] {
+  return Array.from({ length: curveSteps + 1 }, (_, step) => {
+    const done = step / curveSteps;
+    const left = 1 - done;
+    return {
+      x: left * left * start.x + 2 * left * done * control.x + done * done * end.x,
+      y: left * left * start.y + 2 * left * done * control.y + done * done * end.y,
+    };
+  });
+}
+
+/** True when a point lies on a card, or closer to it than the clearance. */
+function isOnCard(point: MapPoint, card: MapNode): boolean {
+  const isAcross = point.x > card.x - cardClearance && point.x < card.x + cardWidth + cardClearance;
+  const isDown = point.y > card.y - cardClearance && point.y < card.y + cardHeight + cardClearance;
+  return isAcross && isDown;
+}
+
+/**
+ * The bend a line needs to stay clear of everybody else's card: 0 when the straight line does.
+ *
+ * @param from - the card the line starts at
+ * @param to - the card it ends at
+ * @param nodes - every card
+ * @returns the smallest bend that clears them, or 0 when none of the bends does
+ */
+function clearBend(from: MapNode, to: MapNode, nodes: MapNode[]): number {
+  const others = nodes.filter((node) => node.id !== from.id && node.id !== to.id);
+  const isClear = (bend: number) =>
+    pointsAlong(curveBetween(from, to, bend)).every(
+      (point) => point.y > 0 && point.x > 0 && !others.some((card) => isOnCard(point, card)),
+    );
+  return bendsToTry.find(isClear) ?? 0;
+}
+
+/** A line and the lowest and furthest points it reaches, so the map can hold it. */
+interface DrawnEdge {
+  edge: MapEdge;
+  bottom: number;
+  right: number;
 }
 
 /**
@@ -222,7 +292,7 @@ function line(from: MapNode, to: MapNode, bend: number): string {
  *
  * @returns the lines between cards that are both on the map
  */
-function edgesFor(nodes: MapNode[], relationships: CharacterRelationship[]): MapEdge[] {
+function edgesFor(nodes: MapNode[], relationships: CharacterRelationship[]): DrawnEdge[] {
   const nodeById = new Map(nodes.map((node) => [node.id, node]));
   // Step 1: the relationships between each pair, so lines between the same two bend apart.
   const pairs = new Map<string, CharacterRelationship[]>();
@@ -231,19 +301,26 @@ function edgesFor(nodes: MapNode[], relationships: CharacterRelationship[]): Map
     pairs.set(key, [...(pairs.get(key) ?? []), relationship]);
   }
   // Step 2: each line, measured on the pair's own sorted direction, so opposite lines still
-  // bend apart; a pair's only line is straight.
-  const edges: MapEdge[] = [];
+  // bend apart; a pair's only line is straight unless a card stands in its way.
+  const drawn: DrawnEdge[] = [];
   for (const group of pairs.values()) {
+    const [firstId, secondId] = pairKey(group[0] as CharacterRelationship).split('|');
+    const first = nodeById.get(firstId ?? '');
+    const second = nodeById.get(secondId ?? '');
+    if (first === undefined || second === undefined) continue;
+    const detour = clearBend(first, second, nodes);
     group.forEach((relationship, index) => {
-      const from = nodeById.get(relationship.fromId);
-      const to = nodeById.get(relationship.toId);
-      if (from === undefined || to === undefined) return;
-      const sameWay = [relationship.fromId, relationship.toId].sort()[0] === relationship.fromId;
       const spread = (index - (group.length - 1) / 2) * 24;
-      edges.push({ relationship, path: line(from, to, sameWay ? spread : -spread) });
+      const curve = curveBetween(first, second, detour + spread);
+      const points = pointsAlong(curve);
+      drawn.push({
+        edge: { relationship, path: pathOf(curve) },
+        bottom: Math.max(...points.map((point) => point.y)),
+        right: Math.max(...points.map((point) => point.x)),
+      });
     });
   }
-  return edges;
+  return drawn;
 }
 
 /**
@@ -279,14 +356,19 @@ export function layoutRelationshipMap(
   shown: CharacterRelationship[],
 ): MapLayout {
   const nodes = placeCards(ids, relationships);
-  // Big enough for every card, with room round the edge.
+  const drawn = edgesFor(nodes, shown);
+  // The lines of every relationship, hidden ones too, so the map keeps its size with the switches.
+  const all = edgesFor(nodes, relationships);
+  // Big enough for every card and every line that goes round one, with room round the edge.
   const width = Math.max(
     cardWidth + 2 * margin,
     ...nodes.map((node) => node.x + cardWidth + margin),
+    ...all.map((line) => line.right + margin),
   );
   const height = Math.max(
     cardHeight + 2 * margin,
     ...nodes.map((node) => node.y + cardHeight + margin),
+    ...all.map((line) => line.bottom + margin),
   );
-  return { width, height, nodes, edges: edgesFor(nodes, shown) };
+  return { width, height, nodes, edges: drawn.map((line) => line.edge) };
 }

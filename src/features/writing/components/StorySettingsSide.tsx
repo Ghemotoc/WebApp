@@ -157,7 +157,10 @@ export function StorySettingsSide({ story, answers, penName }: StorySettingsSide
             { label: t('settings.heading') },
           ]}
         />
-        <h1 className="m-0 type-display text-ink-heading">{t('settings.heading')}</h1>
+        {/* A long German word breaks with a hyphen inside the narrow column (S1-E18-37). */}
+        <h1 className="m-0 type-display hyphens-auto wrap-break-word text-ink-heading">
+          {t('settings.heading')}
+        </h1>
       </div>
       <SettingsMenu />
       <SettingsPreview story={story} answers={answers} penName={penName} />

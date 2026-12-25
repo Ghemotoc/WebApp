@@ -8,15 +8,22 @@
  * (useStoryPlan's savePlan or saveStory).
  * How it works: the field keeps the typed value itself. Each change starts a short wait; when the
  * wait ends (or the field loses focus) the value is saved. A failed save keeps the typed value and
- * says so; the next change tries again.
+ * says so; the next change tries again. A text the database refuses for what it holds (an HTML tag
+ * or an unsafe link) is 'refused': trying again can't help, so the note says what to change
+ * (S1-E17-36).
  */
 import { useEffect, useRef, useState } from 'react';
+
+import { refusalHintOf } from '../api/checkedAnswer';
 
 /** The pause after the last change before saving: within "about a second" of typing. */
 export const autosaveDelayMilliseconds = 800;
 
 /** Where the field's save is: nothing to save, waiting or saving, saved, failed, or refused. */
-export type AutosaveStatus = 'idle' | 'saving' | 'saved' | 'failed' | 'invalid';
+export type AutosaveStatus = 'idle' | 'saving' | 'saved' | 'failed' | 'refused' | 'invalid';
+
+/** The database's hints for a text it never takes as it stands (check_bible_text() and its kin). */
+const textRefusalHints: ReadonlySet<string | null> = new Set(['html', 'script_link']);
 
 /** What the hook needs. */
 export interface AutosaveFieldOptions<Value> {
@@ -70,9 +77,9 @@ export function useAutosaveField<Value>({
     try {
       await latestSave.current(waiting.value);
       setStatus('saved');
-    } catch {
+    } catch (error) {
       // Keep the text on screen and say so; the next change tries again.
-      setStatus('failed');
+      setStatus(textRefusalHints.has(refusalHintOf(error)) ? 'refused' : 'failed');
     }
   }
 

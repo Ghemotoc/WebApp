@@ -156,6 +156,7 @@ function runOptions(client: AppSupabaseClient, choices: StoriesExportChoices) {
     formatDate: (isoDate: string) => isoDate.slice(0, 10),
     planText: {
       atlas: (key: string) => key,
+      formatNumber: (count: number) => String(count),
       own: (key: string, values?: Record<string, string | number>) =>
         key === 'plan.title' ? `The plan of ${values?.title}` : key,
     },

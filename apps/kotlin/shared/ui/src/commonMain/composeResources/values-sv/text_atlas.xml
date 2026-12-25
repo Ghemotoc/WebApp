@@ -76,11 +76,12 @@
     <string name="atlas__save__saving">Sparar …</string>
     <string name="atlas__save__saved">Sparat</string>
     <string name="atlas__save__failed">Inte sparat. Texten finns kvar här, och vi försöker igen vid nästa ändring.</string>
+    <string name="atlas__save__refused">Inte sparat. Ta bort HTML-taggar, till exempel &lt;b&gt;, och länkar som inte börjar med https://.</string>
     <string name="atlas__details__heading">Om berättelsen</string>
     <string name="atlas__details__sharedHint">Titel, genre och åldersgräns ändras också på berättelsens sida. Resten är privat.</string>
     <string name="atlas__details__title">Titel</string>
     <string name="atlas__details__titleRequired">Ge berättelsen en titel.</string>
-    <string name="atlas__details__genre">Genre</string>
+    <string name="atlas__details__genre">Kategori</string>
     <string name="atlas__details__audience">Åldersgräns</string>
     <string name="atlas__details__logline">Logline</string>
     <string name="atlas__details__loglineHint">Berättelsen i en mening eller två.</string>
@@ -1449,7 +1450,7 @@
     <string name="atlas__download__part__storyline">Handling</string>
     <string name="atlas__download__part__chapterPlans">Kapitlens planer</string>
     <string name="atlas__download__part__marketing">Marknadsföring</string>
-    <string name="atlas__download__partNote__cast">Karaktärer, uppgifter om dem, relationer och släktträdet</string>
+    <string name="atlas__download__partNote__cast">Karaktärer, uppgifter om dem och relationer</string>
     <string name="atlas__download__partNote__world">Platser, saker och alla avdelningar i världen</string>
     <string name="atlas__download__partNote__ideas">Idéer sparade till senare</string>
     <string name="atlas__download__partNote__storyline">Händelser på tidslinjen, tidigast först</string>
@@ -1457,7 +1458,7 @@
     <string name="atlas__download__partNote__marketing">Baksidestext, säljtext och målgrupp</string>
     <string name="atlas__download__partsRequired">Markera minst en del.</string>
     <string name="atlas__download__pictures">Bilder</string>
-    <string name="atlas__download__picturesNote">Bara kontrollerade bilder. Andra visar initialer.</string>
+    <string name="atlas__download__picturesNote">Karaktärer utan bild visas med initialer.</string>
     <string name="atlas__download__private">Privata anteckningar</string>
     <string name="atlas__download__privateNote">Anteckningar som bara skribenten ser. Slå av innan du skickar filen till en redaktör.</string>
     <string name="atlas__download__premiumNote">Nedladdning av atlasen ingår i Premium.</string>

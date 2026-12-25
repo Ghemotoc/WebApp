@@ -15,6 +15,7 @@
 import { cn } from '@/lib/utils';
 
 import type { Storyline, StorylineChapter } from '../api/storyline';
+import { shownActName } from '../lib/actNames';
 import { chapterNumbers } from '../lib/boardColumns';
 import { actRuns, isToldBy, type LaneTeller } from '../lib/povLanes';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
@@ -39,7 +40,10 @@ function ActHeadings({ storyline }: { storyline: Storyline }) {
     const act = storyline.acts.find((candidate) => candidate.id === actId);
     if (act === undefined) return { text: t('storyline.board.noAct'), title: undefined };
     const number = storyline.acts.indexOf(act) + 1;
-    return { text: t('storyline.board.actNumber', { number }), title: act.name };
+    return {
+      text: t('storyline.board.actNumber', { number }),
+      title: shownActName(act.name, number, t),
+    };
   }
   return (
     <tr>

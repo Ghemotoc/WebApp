@@ -76,11 +76,12 @@
     <string name="atlas__save__saving">Wird gespeichert …</string>
     <string name="atlas__save__saved">Gespeichert</string>
     <string name="atlas__save__failed">Nicht gespeichert. Der Text ist noch da; bei der nächsten Änderung versuchen wir es wieder.</string>
+    <string name="atlas__save__refused">Nicht gespeichert. Entferne HTML-Tags wie &lt;b&gt; und Links, die nicht mit https:// beginnen.</string>
     <string name="atlas__details__heading">Angaben zur Geschichte</string>
     <string name="atlas__details__sharedHint">Titel, Genre und Altersfreigabe ändern sich auch auf der Seite der Geschichte. Der Rest bleibt privat.</string>
     <string name="atlas__details__title">Titel</string>
     <string name="atlas__details__titleRequired">Gib der Geschichte einen Titel.</string>
-    <string name="atlas__details__genre">Genre</string>
+    <string name="atlas__details__genre">Kategorie</string>
     <string name="atlas__details__audience">Altersfreigabe</string>
     <string name="atlas__details__logline">Logline</string>
     <string name="atlas__details__loglineHint">Die Geschichte in ein, zwei Sätzen.</string>
@@ -678,7 +679,7 @@
     <string name="atlas__storyline__board__draft">Entwurf</string>
     <string name="atlas__storyline__board__addChapter">Kapitel hinzufügen</string>
     <!-- %1 = name -->
-    <string name="atlas__storyline__board__addChapterIn">Kapitel zu %1$s hinzufügen</string>
+    <string name="atlas__storyline__board__addChapterIn">Kapitel hinzufügen: %1$s</string>
     <string name="atlas__storyline__board__addFailed">Das Kapitel konnte nicht hinzugefügt werden. Versuche es noch einmal.</string>
     <string name="atlas__storyline__board__moveFailed">Das Kapitel konnte nicht verschoben werden. Die Tafel zeigt die gespeicherte Reihenfolge.</string>
     <!-- %1 = number -->
@@ -1449,7 +1450,7 @@
     <string name="atlas__download__part__storyline">Handlungsstrang</string>
     <string name="atlas__download__part__chapterPlans">Kapitelpläne</string>
     <string name="atlas__download__part__marketing">Marketingseite</string>
-    <string name="atlas__download__partNote__cast">Figuren mit ihren Angaben, Beziehungen und Stammbaum</string>
+    <string name="atlas__download__partNote__cast">Figuren mit ihren Angaben und Beziehungen</string>
     <string name="atlas__download__partNote__world">Orte, Dinge und alle Abschnitte zur Welt</string>
     <string name="atlas__download__partNote__ideas">Ideen, für später aufgehoben</string>
     <string name="atlas__download__partNote__storyline">Ereignisse auf der Zeitachse, die frühesten zuerst</string>
@@ -1457,7 +1458,7 @@
     <string name="atlas__download__partNote__marketing">Klappentext, Pitch und Zielgruppe</string>
     <string name="atlas__download__partsRequired">Wähle mindestens einen Teil aus.</string>
     <string name="atlas__download__pictures">Bilder</string>
-    <string name="atlas__download__picturesNote">Nur geprüfte Bilder. Sonst stehen dort Initialen.</string>
+    <string name="atlas__download__picturesNote">Bei Figuren ohne Bild stehen Initialen.</string>
     <string name="atlas__download__private">Private Notizen</string>
     <string name="atlas__download__privateNote">Notizen, die nur du siehst. Schalte sie aus, bevor du die Datei an ein Lektorat schickst.</string>
     <string name="atlas__download__premiumNote">Downloads des Atlas gehören zu Premium.</string>

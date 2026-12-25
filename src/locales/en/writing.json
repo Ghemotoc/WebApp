@@ -531,6 +531,7 @@
     "remove": "Remove {{genre}}",
     "groupLabel": "Genres of the story",
     "needsAdultRating": "This genre needs the Adult rating. Set it under Labels, rating and AI.",
+    "unknown": "No genre has that name. Pick one from the list, or add the word as a tag.",
     "suggested": "Suggested genres",
     "addSuggested": "Add the genre {{genre}}"
   },

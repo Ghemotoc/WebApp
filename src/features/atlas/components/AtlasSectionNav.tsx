@@ -20,6 +20,7 @@
  * Who uses it: AtlasFrame. What it calls: useBookSeries, useAtlasSectionCounts, useSectionName and
  * AddPlanAreasLink.
  */
+import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -112,11 +113,12 @@ export function AtlasSectionNav({
   // The side column stacks the links; the line keeps them on one row that scrolls.
   const listLayout =
     layout === 'side' ? 'flex-col gap-1' : 'flex-nowrap gap-1 overflow-x-auto pb-1';
+  const listRef = useCurrentInView(current, counts !== undefined);
   return (
     <nav aria-label={t('nav.label')} className="flex min-w-0 flex-col gap-2">
       {layout === 'side' && <SeriesHeading slug={slug} />}
       {layout === 'side' && <p className="m-0 eyebrow">{t('nav.label')}</p>}
-      <ul className={cn('m-0 flex list-none p-0', listLayout)}>
+      <ul ref={listRef} className={cn('m-0 flex list-none p-0', listLayout)}>
         {layout === 'line' && <SeriesLineItem slug={slug} />}
         {sections
           .filter((section) => isSectionShown(section, counts?.areas))
@@ -134,6 +136,29 @@ export function AtlasSectionNav({
       {layout === 'side' && <AddPlanAreasLink slug={slug} areas={counts?.areas} />}
     </nav>
   );
+}
+
+/**
+ * Scrolls the sideways line so the section open now stands in it: on a phone Marketing and Readers
+ * are past the edge, and the line said nothing about where the writer was (S1-E17-36). Only the
+ * line moves, never the page.
+ *
+ * @param current - the section open now
+ * @param areCountsLoaded - true once the counts widened the links, so the place is final
+ * @returns the ref for the list
+ */
+function useCurrentInView(current: AtlasSection | null, areCountsLoaded: boolean) {
+  const listRef = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const link = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!list || !link) return;
+    // The link's middle over the line's middle; the browser stops at either end by itself.
+    const listBox = list.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    list.scrollLeft += linkBox.left + linkBox.width / 2 - (listBox.left + listBox.width / 2);
+  }, [current, areCountsLoaded]);
+  return listRef;
 }
 
 /** The series' Atlas address and name for a book in a series, or null. */

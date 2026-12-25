@@ -51,8 +51,12 @@ export function useMissingField(isMissing: boolean, fieldId: string): MissingFie
 
   /** Stops the send and says what is missing, or lets it go on. */
   function isReadyToSend(): boolean {
-    // Nothing missing: the form sends as usual.
-    if (!isMissing) return true;
+    // Nothing missing: the form sends as usual, and forgets an earlier empty press, so a form that
+    // empties itself after sending doesn't open with the message again (S1-E17-36).
+    if (!isMissing) {
+      setWasPressedEmpty(false);
+      return true;
+    }
     // Missing: show the message and take the member to the field.
     setWasPressedEmpty(true);
     document.getElementById(fieldId)?.focus();

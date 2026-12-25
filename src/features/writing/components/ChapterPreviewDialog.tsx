@@ -85,20 +85,24 @@ export function ChapterPreviewDialog({
           </Button>
         </div>
         <p className="m-0 type-meta text-ink-muted">{t('preview.note')}</p>
-        <h2 {...languageAttributes(language)} className="m-0 type-title text-ink-heading">
-          {title}
-        </h2>
-        <ChapterText
-          markdown={markdown}
-          isPoem={isPoem}
-          isCentredPoem={isCentredPoem}
-          hasLineNumbers={hasLineNumbers}
-          isPlay={isPlay}
-          language={language}
-          className="mx-auto w-full max-w-[680px]"
-          pictures={pictures}
-          embeds={embeds}
-        />
+        {/* The reader's own column and story font (S1-E3-22): the title starts where the text does,
+            and the letters are the ones readers get before they change anything. */}
+        <div data-reading-font="serif" className="mx-auto flex w-full max-w-[680px] flex-col gap-4">
+          <h2 {...languageAttributes(language)} className="m-0 type-title text-ink-heading">
+            {title}
+          </h2>
+          <ChapterText
+            markdown={markdown}
+            isPoem={isPoem}
+            isCentredPoem={isCentredPoem}
+            hasLineNumbers={hasLineNumbers}
+            isPlay={isPlay}
+            language={language}
+            className="tmc-chapter-text--reader"
+            pictures={pictures}
+            embeds={embeds}
+          />
+        </div>
       </div>
     </dialog>
   );

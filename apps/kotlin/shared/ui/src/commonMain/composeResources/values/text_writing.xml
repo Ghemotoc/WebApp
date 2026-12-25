@@ -500,6 +500,7 @@
     <string name="writing__genres__remove">Remove %1$s</string>
     <string name="writing__genres__groupLabel">Genres of the story</string>
     <string name="writing__genres__needsAdultRating">This genre needs the Adult rating. Set it under Labels, rating and AI.</string>
+    <string name="writing__genres__unknown">No genre has that name. Pick one from the list, or add the word as a tag.</string>
     <string name="writing__genres__suggested">Suggested genres</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Add the genre %1$s</string>

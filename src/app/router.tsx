@@ -1027,16 +1027,19 @@ const writeRoutes: RouteObject[] = [
   },
   // The parts of a story's plan its writer shares (S1-E17-33): /s/<story>/atlas/<area>, and one
   // character's or one world entry's page (GAPS-4). "atlas" is five letters, so it can never be a chapter's 8-character code.
-  ...['/s/:storySlug/atlas/:areaPath', '/s/:storySlug/atlas/:areaPath/:itemId'].map(
-    (path): RouteObject => ({
-      path,
-      HydrateFallback: PageFallback,
-      lazy: async () => {
-        const { PublicPlanPage } = await import('@/features/atlas/components/PublicPlanPage');
-        return { Component: PublicPlanPage };
-      },
-    }),
-  ),
+  // "/s/<story>/atlas" alone opens the first part readers may see (S1-E17-36).
+  ...[
+    '/s/:storySlug/atlas',
+    '/s/:storySlug/atlas/:areaPath',
+    '/s/:storySlug/atlas/:areaPath/:itemId',
+  ].map((path): RouteObject => ({
+    path,
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { PublicPlanPage } = await import('@/features/atlas/components/PublicPlanPage');
+      return { Component: PublicPlanPage };
+    },
+  })),
   // The chapter reader (S1-E4-01a): a chapter by the story's slug and the chapter's code; the
   // same rules as the story page, through get_chapter() (ADR 0004).
   {

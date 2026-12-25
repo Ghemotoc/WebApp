@@ -18,7 +18,7 @@
  * SeriesListTools and AddFromSeriesDialog for the series.
  */
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { NavIcon } from '@/components/icons/NavIcon';
@@ -30,6 +30,7 @@ import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryCast } from '../api/characters';
+import { isNewItemState, newItemState, useFocusNewItem } from '../hooks/useFocusNewItem';
 import { useStoryCast } from '../hooks/useStoryCast';
 import { countAtlasVisit, showsAddHints } from '../lib/addHintVisits';
 import { filterBySeries, type SeriesFilter } from '../lib/seriesFilter';
@@ -58,6 +59,8 @@ function OpenCharacter({
   const navigate = useNavigate();
   const changers = useStoryCast(slug);
   const character = cast.characters.find((candidate) => candidate.id === characterId);
+  const { state } = useLocation();
+  useFocusNewItem('atlas-character-name', character !== undefined && isNewItemState(state));
 
   // Step 1: an address for a character that no longer exists (deleted, or a typo).
   if (character === undefined)
@@ -222,7 +225,7 @@ function CastNewCharacter({ slug }: { slug: string }) {
   /** Makes one with the default name and opens its sheet. */
   async function create() {
     const newId = await changers.create(t('characters.newName'));
-    await navigate(`/plan/s/${slug}/characters/${newId}`);
+    await navigate(`/plan/s/${slug}/characters/${newId}`, { state: newItemState });
   }
 
   return (

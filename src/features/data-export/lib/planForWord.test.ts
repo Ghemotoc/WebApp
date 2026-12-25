@@ -11,6 +11,7 @@ const words: PlanWords = {
   own: (key, values) => (values === undefined ? key : `${key} ${JSON.stringify(values)}`),
   chapterNumber: (position) => `Chapter ${position}`,
   formatDate: (isoDate) => isoDate.slice(0, 10),
+  formatNumber: (count) => new Intl.NumberFormat('en').format(count),
 };
 
 /** A data file with one story and the given Story Atlas tables. */
@@ -237,5 +238,54 @@ describe('plansFrom', () => {
     expect(plan?.details).toContainEqual({ label: 'chapterPlan.present', value: 'Ana' });
     expect(plan?.details.at(-1)?.value).toBe('Door · chapterPlan.statuses.idea');
     expect(plan?.markdown).toBe('She arrives.');
+  });
+
+  it('reads as print: names without link brackets, whole numbers and acts in words (S1-E17-36)', () => {
+    const [entry] = plansFrom(
+      dataFile({
+        story_plans: [
+          {
+            story_id: 's1',
+            logline: 'What [[Ana]] hides.',
+            series_name: '',
+            word_target: 60000,
+            writing_status: 'drafting',
+            publishing_route: 'undecided',
+            linked_project_label: '',
+            linked_project_url: '',
+          },
+        ],
+        story_plan_acts: [
+          { id: 'a2', story_id: 's1', name: 'Act II', position: 2 },
+          { id: 'a1', story_id: 's1', name: 'Fifteen', position: 1 },
+        ],
+        chapter_plans: [
+          {
+            chapter_id: 'c1',
+            story_id: 's1',
+            kind: 'chapter',
+            planning_status: 'outlined',
+            act_id: 'a2',
+            word_target: null,
+            summary: '[[Ana]] arrives.',
+          },
+        ],
+      }),
+      words,
+    );
+    const [glance, chapterPlan] = (entry?.plan.parts ?? []).map((part) => part.entries[0]);
+    expect(glance?.details).toContainEqual({
+      label: 'details.logline',
+      value: 'What Ana hides.',
+    });
+    expect(glance?.details).toContainEqual({
+      label: 'details.wordTarget',
+      value: '60,000',
+    });
+    expect(chapterPlan?.details).toContainEqual({
+      label: 'chapterPlan.act',
+      value: 'storyline.board.actNumber {"number":2}',
+    });
+    expect(chapterPlan?.markdown).toBe('Ana arrives.');
   });
 });

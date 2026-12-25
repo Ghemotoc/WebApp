@@ -28,6 +28,8 @@ import {
 } from '../api/characters';
 import { storyPlanQueryKey } from '../api/storyPlans';
 
+import { useRefreshSectionCounts } from './useRefreshSectionCounts';
+
 /**
  * Follows one story's cast.
  *
@@ -38,6 +40,7 @@ import { storyPlanQueryKey } from '../api/storyPlans';
 export function useStoryCast(slug: string) {
   const { userId } = useSession();
   const queryClient = useQueryClient();
+  const refreshCounts = useRefreshSectionCounts(slug);
   const queryKey = storyCastQueryKey(userId, slug);
   const cast = useQuery<StoryCast | null>({
     queryKey,
@@ -52,6 +55,7 @@ export function useStoryCast(slug: string) {
   async function refresh() {
     await queryClient.invalidateQueries({ queryKey: storyCastQueryKey(userId, slug).slice(0, 2) });
     await queryClient.invalidateQueries({ queryKey: storyPlanQueryKey(userId, slug) });
+    await refreshCounts();
   }
 
   /** "New character": returns the new character's ID so its sheet opens. */

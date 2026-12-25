@@ -69,7 +69,10 @@ function ForumHeader({ path, forum }: { path: ForumEntry[]; forum: ForumEntry })
     <header className="flex flex-col items-start gap-3">
       <ForumBreadcrumb path={path} />
       <p className="eyebrow m-0">{countLine}</p>
-      <h1 className="m-0 type-display">{forum.name}</h1>
+      {/* 34 px under 1024 px, and a long word may break: "Schreibhandwerk" (S1-E18-37). */}
+      <h1 className="m-0 max-w-full type-title wrap-break-word min-[1024px]:type-display">
+        {forum.name}
+      </h1>
       {forum.description !== '' && <p className="m-0 type-lead">{forum.description}</p>}
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <NewThreadLink to={newThreadAddress} />

@@ -28,6 +28,8 @@ import {
   type StoryEventChange,
 } from '../api/storyline';
 
+import { useRefreshSectionCounts } from './useRefreshSectionCounts';
+
 /**
  * Follows a story's storyline.
  *
@@ -40,6 +42,7 @@ import {
 export function useStoryline(slug: string) {
   const { userId } = useSession();
   const queryClient = useQueryClient();
+  const refreshCounts = useRefreshSectionCounts(slug);
   const queryKey = storylineQueryKey(userId, slug);
   const storyline = useQuery<Storyline | null>({
     queryKey,
@@ -52,6 +55,7 @@ export function useStoryline(slug: string) {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey }),
       queryClient.invalidateQueries({ queryKey: chapterProgressQueryKey(userId, slug) }),
+      refreshCounts(),
     ]);
   }
 

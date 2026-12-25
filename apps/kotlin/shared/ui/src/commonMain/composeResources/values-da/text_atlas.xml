@@ -76,11 +76,12 @@
     <string name="atlas__save__saving">Gemmer …</string>
     <string name="atlas__save__saved">Gemt</string>
     <string name="atlas__save__failed">Ikke gemt. Teksten er her stadig, og vi prøver igen ved næste ændring.</string>
+    <string name="atlas__save__refused">Ikke gemt. Fjern HTML-tags, for eksempel &lt;b&gt;, og links, der ikke begynder med https://.</string>
     <string name="atlas__details__heading">Om fortællingen</string>
     <string name="atlas__details__sharedHint">Titel, genre og aldersgrænse ændres også på fortællingens side. Resten er stadig privat.</string>
     <string name="atlas__details__title">Titel</string>
     <string name="atlas__details__titleRequired">Giv fortællingen en titel.</string>
-    <string name="atlas__details__genre">Genre</string>
+    <string name="atlas__details__genre">Kategori</string>
     <string name="atlas__details__audience">Aldersgrænse</string>
     <string name="atlas__details__logline">Kort resumé</string>
     <string name="atlas__details__loglineHint">Fortællingen i en sætning eller to.</string>
@@ -1449,7 +1450,7 @@
     <string name="atlas__download__part__storyline">Handling</string>
     <string name="atlas__download__part__chapterPlans">Kapitelplaner</string>
     <string name="atlas__download__part__marketing">Siden om markedsføring</string>
-    <string name="atlas__download__partNote__cast">Karakterer, deres oplysninger, relationer og stamtræet</string>
+    <string name="atlas__download__partNote__cast">Karakterer, deres oplysninger og relationer</string>
     <string name="atlas__download__partNote__world">Steder, ting og alle afsnit om verdenen</string>
     <string name="atlas__download__partNote__ideas">Idéer gemt til senere</string>
     <string name="atlas__download__partNote__storyline">Begivenheder på tidslinjen, de tidligste først</string>
@@ -1457,7 +1458,7 @@
     <string name="atlas__download__partNote__marketing">Bagsidetekst, pitch og målgruppe</string>
     <string name="atlas__download__partsRequired">Sæt kryds ved mindst én del.</string>
     <string name="atlas__download__pictures">Billeder</string>
-    <string name="atlas__download__picturesNote">Kun kontrollerede billeder. Ellers vises forbogstaver.</string>
+    <string name="atlas__download__picturesNote">Karakterer uden billede vises med forbogstaver.</string>
     <string name="atlas__download__private">Private noter</string>
     <string name="atlas__download__privateNote">Noter, som kun skribenten ser. Slå dem fra, før du sender filen til en redaktør.</string>
     <string name="atlas__download__premiumNote">Download af Atlas følger med Premium.</string>

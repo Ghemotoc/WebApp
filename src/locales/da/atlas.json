@@ -59,14 +59,15 @@
   "save": {
     "saving": "Gemmer …",
     "saved": "Gemt",
-    "failed": "Ikke gemt. Teksten er her stadig, og vi prøver igen ved næste ændring."
+    "failed": "Ikke gemt. Teksten er her stadig, og vi prøver igen ved næste ændring.",
+    "refused": "Ikke gemt. Fjern HTML-tags, for eksempel <b>, og links, der ikke begynder med https://."
   },
   "details": {
     "heading": "Om fortællingen",
     "sharedHint": "Titel, genre og aldersgrænse ændres også på fortællingens side. Resten er stadig privat.",
     "title": "Titel",
     "titleRequired": "Giv fortællingen en titel.",
-    "genre": "Genre",
+    "genre": "Kategori",
     "audience": "Aldersgrænse",
     "logline": "Kort resumé",
     "loglineHint": "Fortællingen i en sætning eller to.",
@@ -1396,7 +1397,7 @@
       "marketing": "Siden om markedsføring"
     },
     "partNote": {
-      "cast": "Karakterer, deres oplysninger, relationer og stamtræet",
+      "cast": "Karakterer, deres oplysninger og relationer",
       "world": "Steder, ting og alle afsnit om verdenen",
       "ideas": "Idéer gemt til senere",
       "storyline": "Begivenheder på tidslinjen, de tidligste først",
@@ -1405,7 +1406,7 @@
     },
     "partsRequired": "Sæt kryds ved mindst én del.",
     "pictures": "Billeder",
-    "picturesNote": "Kun kontrollerede billeder. Ellers vises forbogstaver.",
+    "picturesNote": "Karakterer uden billede vises med forbogstaver.",
     "private": "Private noter",
     "privateNote": "Noter, som kun skribenten ser. Slå dem fra, før du sender filen til en redaktør.",
     "premiumNote": "Download af Atlas følger med Premium.",

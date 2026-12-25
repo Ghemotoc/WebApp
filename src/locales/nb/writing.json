@@ -531,6 +531,7 @@
     "remove": "Fjern {{genre}}",
     "groupLabel": "Sjangrene til fortellingen",
     "needsAdultRating": "Denne sjangeren må ha aldersgrensen Voksne. Sett den under Merking, aldersgrense og KI.",
+    "unknown": "Ingen sjanger har det navnet. Velg en fra listen, eller legg til ordet som emneord.",
     "suggested": "Forslag til sjangre",
     "addSuggested": "Legg til sjangeren {{genre}}"
   },

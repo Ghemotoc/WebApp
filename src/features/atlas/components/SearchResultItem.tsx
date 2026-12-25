@@ -11,6 +11,7 @@ import { Link } from 'react-router';
 
 import type { SearchResult } from '../api/search';
 import { itemAddress } from '../lib/itemAddress';
+import { plainSnippet } from '../lib/plainSnippet';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { HighlightedSnippet } from './HighlightedSnippet';
@@ -36,7 +37,7 @@ function useResultTitle(result: SearchResult): string {
   if (result.kind === 'marketing') return t(`marketing.fields.${result.ref}`);
   if (chapterTitle !== null) return chapterTitle;
   if (result.title.trim() === '') return t('chapterPlan.untitled');
-  return result.title;
+  return plainSnippet(result.title);
 }
 
 /**
@@ -69,7 +70,7 @@ export function SearchResultItem({
         {title}
       </Link>
       <span className="type-body wrap-anywhere text-ink-muted">
-        <HighlightedSnippet snippet={result.snippet} query={query} />
+        <HighlightedSnippet snippet={plainSnippet(result.snippet)} query={query} />
       </span>
     </li>
   );

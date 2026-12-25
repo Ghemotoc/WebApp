@@ -25,16 +25,18 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 export interface EditActFormProps {
   slug: string;
   act: { id: string; name: string };
+  /** What the screen calls the act: its name, or "Act 2" while it has none of its own. */
+  shownName: string;
   /** How many chapters the act holds, for the question before deleting. */
   chapterCount: number;
 }
 
 /** "Delete act", then the question with "Delete act" and "Keep act". */
 function DeleteAct({
-  act,
+  shownName,
   chapterCount,
   onDelete,
-}: Pick<EditActFormProps, 'act' | 'chapterCount'> & { onDelete: () => void }) {
+}: Pick<EditActFormProps, 'shownName' | 'chapterCount'> & { onDelete: () => void }) {
   const { t } = useAtlasTranslation();
   const [isAsking, setIsAsking] = useState(false);
   if (!isAsking) {
@@ -48,8 +50,8 @@ function DeleteAct({
     <div role="group" aria-label={t('storyline.board.acts.delete')} className="flex flex-col gap-2">
       <p className="m-0 type-body text-ink-muted">
         {chapterCount === 0
-          ? t('storyline.board.acts.deleteQuestionEmpty', { name: act.name })
-          : t('storyline.board.acts.deleteQuestion', { name: act.name, count: chapterCount })}
+          ? t('storyline.board.acts.deleteQuestionEmpty', { name: shownName })
+          : t('storyline.board.acts.deleteQuestion', { name: shownName, count: chapterCount })}
       </p>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => setIsAsking(false)}>
@@ -63,7 +65,7 @@ function DeleteAct({
   );
 }
 
-/** "Edit act": a round pen button named after its act ("Edit act: Act I", WCAG 4.1.2). */
+/** "Edit act": a round pen button named after its act ("Edit act: Act 1", WCAG 4.1.2). */
 function EditActButton({ name, onOpen }: { name: string; onOpen: () => void }) {
   const { t } = useAtlasTranslation();
   const label = t('storyline.board.acts.editNamed', { name });
@@ -85,7 +87,7 @@ function EditActButton({ name, onOpen }: { name: string; onOpen: () => void }) {
  *
  * @returns "Edit act", or the name box with Save, Cancel and Delete act
  */
-export function EditActForm({ slug, act, chapterCount }: EditActFormProps) {
+export function EditActForm({ slug, act, shownName, chapterCount }: EditActFormProps) {
   const { t } = useAtlasTranslation();
   const { renameAct, deleteAct } = useStoryline(slug);
   const [isOpen, setIsOpen] = useState(false);
@@ -120,7 +122,7 @@ export function EditActForm({ slug, act, chapterCount }: EditActFormProps) {
     setIsOpen(true);
   }
 
-  if (!isOpen) return <EditActButton name={act.name} onOpen={open} />;
+  if (!isOpen) return <EditActButton name={shownName} onOpen={open} />;
   return (
     // The open form takes the whole row under the act's name.
     <div className="flex min-w-0 basis-full flex-col gap-3">
@@ -147,7 +149,7 @@ export function EditActForm({ slug, act, chapterCount }: EditActFormProps) {
           </Button>
         </div>
       </form>
-      <DeleteAct act={act} chapterCount={chapterCount} onDelete={remove} />
+      <DeleteAct shownName={shownName} chapterCount={chapterCount} onDelete={remove} />
       <div aria-live="polite">{message !== null && <Notice tone="error">{message}</Notice>}</div>
     </div>
   );

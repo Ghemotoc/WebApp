@@ -9,7 +9,7 @@
  * Who uses it: AtAGlance. What it calls: useStoryPlan's savePlan, lib/linkedProject.ts.
  */
 import type { PlanFields, StoryPlanPage } from '../api/storyPlans';
-import { isLinkableAddress } from '../lib/linkedProject';
+import { fullWebAddress, isLinkableAddress } from '../lib/linkedProject';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasFlatSection } from './AtlasFlatSection';
@@ -64,10 +64,10 @@ export function LinkedProjectSection({ page, savePlan }: LinkedProjectSectionPro
           hint={t('linked.addressHint')}
           type="url"
           maxLength={2000}
-          isValid={(address) => isLinkableAddress(address.trim())}
+          isValid={(address) => isLinkableAddress(fullWebAddress(address))}
           invalidMessage={t('linked.invalid')}
           savedValue={page.plan.linkedProjectUrl}
-          save={async (address) => savePlan('linkedProjectUrl', address.trim())}
+          save={async (address) => savePlan('linkedProjectUrl', fullWebAddress(address))}
         />
       </div>
       <OpenLinkedProject

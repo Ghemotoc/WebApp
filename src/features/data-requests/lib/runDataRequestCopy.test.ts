@@ -152,7 +152,11 @@ function runOptions(client: AppSupabaseClient, format: DataRequestCopyFormat) {
       chapter: { draft: 'Ciornă', scheduled: 'Programat', published: 'Publicat' },
     },
     formatDate: (isoDate: string) => isoDate.slice(0, 10),
-    planText: { atlas: (key: string) => key, own: (key: string) => key },
+    planText: {
+      atlas: (key: string) => key,
+      own: (key: string) => key,
+      formatNumber: (count: number) => String(count),
+    },
     libraryLabels: {
       shelf: 'Raft',
       title: 'Titlu',

@@ -59,14 +59,15 @@
   "save": {
     "saving": "Se salvează…",
     "saved": "Salvat",
-    "failed": "Nesalvat. Textul e tot aici; reîncercăm la următoarea schimbare."
+    "failed": "Nesalvat. Textul e tot aici; reîncercăm la următoarea schimbare.",
+    "refused": "Nesalvat. Scoate etichetele HTML, de exemplu <b>, și linkurile care nu încep cu https://."
   },
   "details": {
     "heading": "Detaliile poveștii",
     "sharedHint": "Titlul, genul și clasificarea se schimbă și pe pagina poveștii. Restul rămâne privat.",
     "title": "Titlu",
     "titleRequired": "Dă-i poveștii un titlu.",
-    "genre": "Gen",
+    "genre": "Categorie",
     "audience": "Clasificare",
     "logline": "Rezumat",
     "loglineHint": "Povestea în una-două propoziții.",
@@ -1396,7 +1397,7 @@
       "marketing": "Pagina de promovare"
     },
     "partNote": {
-      "cast": "Personajele, detaliile lor, relațiile și arborele genealogic",
+      "cast": "Personajele, detaliile și relațiile lor",
       "world": "Locuri, obiecte și fiecare secțiune a lumii",
       "ideas": "Idei păstrate pentru mai târziu",
       "storyline": "Evenimentele de pe cronologie, de la cel mai vechi",
@@ -1405,7 +1406,7 @@
     },
     "partsRequired": "Bifează cel puțin o parte.",
     "pictures": "Imagini",
-    "picturesNote": "Doar imaginile verificate. Celelalte arată inițialele.",
+    "picturesNote": "Personajele fără imagine apar cu inițiale.",
     "private": "Notițe private",
     "privateNote": "Notițe doar pentru autor. Oprește-le înainte să trimiți unui editor.",
     "premiumNote": "Descărcarea Atlasului vine cu Premium.",

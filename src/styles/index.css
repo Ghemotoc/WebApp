@@ -789,7 +789,8 @@
   line-height: 18px;
   color: var(--body);
 }
-.meta-line > li + li::before {
+/* The dot belongs to the fact before it, so a wrapped line never starts with one (S1-E17-36). */
+.meta-line > li:not(:last-child)::after {
   content: '·';
   margin: 0 6px;
   font-weight: 400;
@@ -3165,7 +3166,7 @@ html[data-comment-bar] .tmc-quote-share-bar {
 .tmc-comment-on-raspberry .text-link,
 .tmc-comment-on-raspberry a,
 .tmc-comment-on-raspberry .meta-line,
-.tmc-comment-on-raspberry .meta-line > li + li::before,
+.tmc-comment-on-raspberry .meta-line > li:not(:last-child)::after,
 .tmc-comment-on-raspberry .text-ink-muted,
 .tmc-comment-on-raspberry button {
   color: var(--on-plum);

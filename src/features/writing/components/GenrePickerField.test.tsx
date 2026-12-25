@@ -44,6 +44,18 @@ describe('GenrePickerField', () => {
     expect(onChange).toHaveBeenCalledWith(['erotica']);
   });
 
+  it('Enter on a name that is no genre says so, until the name changes (S1-E3-22)', () => {
+    const onChange = vi.fn();
+    renderWithProviders(<GenrePickerField genreSlugs={[]} onChange={onChange} rating="all_ages" />);
+    const field = screen.getByRole('combobox');
+    fireEvent.change(field, { target: { value: 'Smugglers' } });
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(screen.getByRole('alert')).toHaveTextContent('Nu există niciun gen cu numele acesta.');
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: 'Smuggler' } });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('the field waits while the list of genres is loading, so nothing typed is lost', () => {
     vi.mocked(useGenres).mockReturnValue({ genres: [], isLoaded: false, loadFailed: false });
     renderWithProviders(<GenrePickerField genreSlugs={[]} onChange={vi.fn()} rating="18_plus" />);

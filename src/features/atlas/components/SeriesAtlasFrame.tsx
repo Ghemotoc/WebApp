@@ -132,7 +132,8 @@ function SeriesColumn({ atlas }: { atlas: SeriesAtlas }) {
 export function SeriesAtlasFrame({ atlas, onSettings, aside, children }: SeriesAtlasFrameProps) {
   const { t } = useAtlasTranslation();
   return (
-    <div className="tmc-rise min-h-dvh bg-editor-page pb-8">
+    // -mb-24 takes the tint down to the footer, over the footer's own 96 px gap (S1-E17-36).
+    <div className="tmc-rise -mb-24 min-h-dvh bg-editor-page pb-8">
       <SeriesTopBar atlas={atlas} onSettings={onSettings} />
       <div className="grid min-w-0 items-start gap-6 px-4 pt-5 min-[640px]:px-6 min-[1024px]:grid-cols-[240px_minmax(0,1fr)] min-[1024px]:gap-8 min-[1024px]:px-8 min-[1440px]:grid-cols-[240px_minmax(0,1fr)_300px]">
         <SeriesColumn atlas={atlas} />

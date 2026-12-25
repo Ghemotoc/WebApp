@@ -18,6 +18,7 @@ const words: PlanWords = {
   own: (key) => key,
   chapterNumber: (position) => `Chapter ${position}`,
   formatDate: (isoDate) => isoDate.slice(0, 10),
+  formatNumber: (count) => String(count),
 };
 
 const names = { title: 'Cărțile minei', writerName: 'Lia M.', emptyNote: 'plan.empty' };

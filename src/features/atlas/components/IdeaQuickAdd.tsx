@@ -72,7 +72,7 @@ function LineField({
           value={line}
           aria-describedby={describedBy}
           aria-invalid={isMissingShown ? true : undefined}
-          className="field-box h-12 min-w-0 flex-1 px-4 font-body type-body"
+          className="field-box h-11 min-w-0 flex-1 px-4 font-body type-body"
           onChange={typed}
         />
         <Button type="submit">

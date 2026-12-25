@@ -93,7 +93,7 @@
     "write": "Escrever",
     "notificationsManyUnread": "Notificações, {{number}} novas",
     "messagesManyUnread": "Mensagens, {{number}} conversas com mensagens novas",
-    "inbox": "Caixa de entrada",
+    "inbox": "Entrada",
     "inboxUnread_one": "Caixa de entrada, {{count}} novidade",
     "inboxUnread_few": "Caixa de entrada, {{count}} novidades",
     "inboxUnread_many": "Caixa de entrada, {{count}} de novidades",

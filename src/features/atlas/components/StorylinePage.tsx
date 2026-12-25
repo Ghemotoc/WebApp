@@ -147,7 +147,9 @@ function ViewToggle({
           onChange={onChange}
         />
         {viewsWithHintBeside.includes(view) && (
-          <p className="m-0 min-w-0 flex-1 type-meta text-ink-muted">
+          // basis-60: on a phone the hint takes its own line, never a strip one word wide
+          // beside the switch (S1-E18-37).
+          <p className="m-0 min-w-0 flex-1 basis-60 type-meta text-ink-muted">
             {t(`storyline.${view}.hint`)}
           </p>
         )}

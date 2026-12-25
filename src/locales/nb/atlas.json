@@ -59,14 +59,15 @@
   "save": {
     "saving": "Lagrer …",
     "saved": "Lagret",
-    "failed": "Ikke lagret. Teksten er her fortsatt, og vi prøver igjen ved neste endring."
+    "failed": "Ikke lagret. Teksten er her fortsatt, og vi prøver igjen ved neste endring.",
+    "refused": "Ikke lagret. Fjern HTML-tagger, for eksempel <b>, og lenker som ikke begynner med https://."
   },
   "details": {
     "heading": "Om fortellingen",
     "sharedHint": "Tittel, sjanger og aldersgrense endres også på siden til fortellingen. Resten er privat.",
     "title": "Tittel",
     "titleRequired": "Gi fortellingen en tittel.",
-    "genre": "Sjanger",
+    "genre": "Kategori",
     "audience": "Aldersgrense",
     "logline": "Logline",
     "loglineHint": "Fortellingen på en setning eller to.",
@@ -1396,7 +1397,7 @@
       "marketing": "Markedsføring"
     },
     "partNote": {
-      "cast": "Karakterene, detaljene om dem, relasjonene og slektstreet",
+      "cast": "Karakterene, detaljene om dem og relasjonene",
       "world": "Steder, ting og alle delene i verdenen",
       "ideas": "Ideer til senere",
       "storyline": "Hendelsene på tidslinjen, de tidligste først",
@@ -1405,7 +1406,7 @@
     },
     "partsRequired": "Kryss av for minst én del.",
     "pictures": "Bilder",
-    "picturesNote": "Bare kontrollerte bilder. Ellers vises initialene.",
+    "picturesNote": "Karakterer uten bilde vises med initialer.",
     "private": "Private notater",
     "privateNote": "Notater bare skribenten ser. Slå dem av før du sender filen til en redaktør.",
     "premiumNote": "Nedlasting av atlaset følger med Premium.",

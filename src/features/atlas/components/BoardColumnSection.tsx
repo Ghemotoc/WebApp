@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 
 import type { Storyline } from '../api/storyline';
+import { hasOwnActName, shownActName } from '../lib/actNames';
 import type { BoardColumn, BoardTarget } from '../lib/boardColumns';
 import { columnDropId, landingGapDropId } from '../lib/boardDrag';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
@@ -156,13 +157,16 @@ function ColumnCardSlot(props: { showGap: boolean; gapLabel: string; children: R
   );
 }
 
-/** "Act 1 · Fifteen" for an act, counted among the acts; "No act" for the last column. */
+/**
+ * "Act 1 · Fifteen" for an act, counted among the acts; "Act 1" while it still has the name a new
+ * plan gives it; "No act" for the last column.
+ */
 function useColumnHeading(columns: BoardColumn[], columnIndex: number, name: string): string {
   const { t } = useAtlasTranslation();
   const column = columns[columnIndex];
   if (column === undefined || column.actId === null) return name;
   const act = t('storyline.board.actNumber', { number: columnIndex + 1 });
-  return t('storyline.board.actLabel', { act, name });
+  return hasOwnActName(name) ? t('storyline.board.actLabel', { act, name }) : act;
 }
 
 /** "5 chapters · 11,110 words": the column's chapters and their words together. */
@@ -177,12 +181,13 @@ function useColumnFacts(column: BoardColumn): string {
 
 /** The column's head: "Act 1 · Fifteen", "5 chapters · 11,110 words" and "Edit act". */
 function ColumnHead(props: BoardColumnSectionProps & { column: BoardColumn; name: string }) {
+  const { t } = useAtlasTranslation();
   const { column, columnIndex, name } = props;
   const heading = useColumnHeading(props.columns, columnIndex, name);
   const facts = useColumnFacts(column);
   const headingId = `atlas-board-column-${columnIndex}`;
   return (
-    <div className="flex items-start gap-2 px-1 pt-1">
+    <div className="flex items-start gap-2 pt-1">
       <div className="flex min-w-0 flex-1 flex-col">
         <h2
           id={headingId}
@@ -199,6 +204,7 @@ function ColumnHead(props: BoardColumnSectionProps & { column: BoardColumn; name
           key={name}
           slug={props.slug}
           act={{ id: column.actId, name }}
+          shownName={shownActName(name, columnIndex + 1, t)}
           chapterCount={column.chapters.length}
         />
       )}
@@ -227,6 +233,7 @@ export function BoardColumnSection(props: BoardColumnSectionProps) {
   const { setNodeRef } = useDroppable({ id: columnDropId(column?.actId ?? null) });
   if (column === undefined) return null;
   const name = column.name ?? t('storyline.board.noAct');
+  const shownName = column.actId === null ? name : shownActName(name, columnIndex + 1, t);
   const headingId = `atlas-board-column-${columnIndex}`;
   const isTargeted = draggedCode !== null && dropTarget?.actId === column.actId;
 
@@ -238,7 +245,7 @@ export function BoardColumnSection(props: BoardColumnSectionProps) {
           <p className="m-0 type-meta text-ink-muted">{t('storyline.board.empty')}</p>
         )}
         <ColumnCards {...props} column={column} />
-        <AddChapterButton name={name} onAdd={async () => props.addChapter(column.actId)} />
+        <AddChapterButton name={shownName} onAdd={async () => props.addChapter(column.actId)} />
       </div>
     </section>
   );

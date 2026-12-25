@@ -24,6 +24,8 @@ import {
   type StoryIdeas,
 } from '../api/ideas';
 
+import { useRefreshSectionCounts } from './useRefreshSectionCounts';
+
 /**
  * Follows a story's notes.
  *
@@ -35,6 +37,7 @@ import {
 export function useStoryIdeas(slug: string) {
   const { userId } = useSession();
   const queryClient = useQueryClient();
+  const refreshCounts = useRefreshSectionCounts(slug);
   const queryKey = storyIdeasQueryKey(userId, slug);
   const ideas = useQuery<StoryIdeas | null>({
     queryKey,
@@ -45,7 +48,7 @@ export function useStoryIdeas(slug: string) {
   /** Runs one change, then reads the notes again; hands back what the change returned. */
   async function changeThenRefresh<Result>(change: () => Promise<Result>): Promise<Result> {
     const result = await change();
-    await queryClient.invalidateQueries({ queryKey });
+    await Promise.all([queryClient.invalidateQueries({ queryKey }), refreshCounts()]);
     return result;
   }
 

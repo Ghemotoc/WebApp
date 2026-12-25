@@ -22,6 +22,8 @@ import {
   type PlanVisibility,
 } from '../api/readerView';
 
+import { useRefreshSectionCounts } from './useRefreshSectionCounts';
+
 /**
  * Follows one story's switches.
  *
@@ -32,6 +34,7 @@ import {
 export function usePlanVisibility(slug: string) {
   const { userId } = useSession();
   const queryClient = useQueryClient();
+  const refreshCounts = useRefreshSectionCounts(slug);
   const queryKey = planVisibilityQueryKey(userId, slug);
   const visibility = useQuery<PlanVisibility | null>({
     queryKey,
@@ -45,6 +48,7 @@ export function usePlanVisibility(slug: string) {
       queryClient.invalidateQueries({ queryKey }),
       queryClient.invalidateQueries({ queryKey: ['plan-preview'] }),
       queryClient.invalidateQueries({ queryKey: ['public-story-plan'] }),
+      refreshCounts(),
     ]);
   }
 

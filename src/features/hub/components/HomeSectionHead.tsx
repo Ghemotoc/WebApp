@@ -36,12 +36,13 @@ export function HomeSectionHead({
 }: HomeSectionHeadProps) {
   const headingType = size === 'main' ? 'type-h2' : 'type-subheading';
   return (
+    // The link may take two lines: a long German one pushed the page sideways (S1-E18-37).
     <div className="flex items-baseline justify-between gap-4">
       <h2 id={headingId} className={`m-0 break-words text-ink-heading ${headingType}`}>
         {heading}
       </h2>
       {linkTo !== undefined && linkWords !== undefined && (
-        <Link to={linkTo} className="shrink-0 font-semibold text-link underline">
+        <Link to={linkTo} className="min-w-0 text-right font-semibold text-link underline">
           {linkWords}
         </Link>
       )}

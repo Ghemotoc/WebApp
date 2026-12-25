@@ -16,6 +16,7 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import { storyBibleQueryKey } from '../api/bible';
 import { storyCastQueryKey } from '../api/characters';
 import { storyIdeasQueryKey } from '../api/ideas';
+import { atlasSectionCountsQueryKey } from '../api/sectionCounts';
 import { storyPlanQueryKey } from '../api/storyPlans';
 import {
   addSeriesItemToBook,
@@ -86,6 +87,7 @@ export function useSeriesItemChangers(storySlug: string) {
       storyIdeasQueryKey(userId, storySlug).slice(0, 2),
       seriesItemsToAddQueryKey(userId, storySlug).slice(0, 2),
       storyPlanQueryKey(userId, storySlug).slice(0, 2),
+      atlasSectionCountsQueryKey(userId, storySlug).slice(0, 2),
     ];
     await Promise.all(
       prefixes.map(async (queryKey) => queryClient.invalidateQueries({ queryKey })),

@@ -27,6 +27,7 @@ function noteFor(
   if (status === 'saving') return t('save.saving');
   if (status === 'saved') return t('save.saved');
   if (status === 'failed') return t('save.failed');
+  if (status === 'refused') return t('save.refused');
   if (status === 'invalid') return invalidMessage ?? '';
   return '';
 }
@@ -38,7 +39,7 @@ function noteFor(
  */
 export function SaveNote({ id, status, invalidMessage }: SaveNoteProps) {
   const { t } = useAtlasTranslation();
-  const isProblem = status === 'failed' || status === 'invalid';
+  const isProblem = status === 'failed' || status === 'refused' || status === 'invalid';
   return (
     <p
       id={id}

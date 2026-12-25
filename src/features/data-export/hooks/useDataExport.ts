@@ -26,7 +26,7 @@ import {
   startDataExport,
   subscribeToDataExportRun,
 } from '../lib/exportRunStore';
-import type { PlanWords } from '../lib/planForWord';
+import type { PlanText } from '../lib/planForWord';
 import type { StatusLabels } from '../lib/storiesForWord';
 
 /** The copies' cache key, per person. */
@@ -183,13 +183,18 @@ export function useExportGuideWords(language?: string): ExportGuideWordsFor {
  * and the few of its own in dataExport.json (S1-E13-05).
  *
  * @param language - as for useWordLabels()
- * @returns the two translators the plan builder takes
+ * @returns the two translators and the number format the plan builder takes
  */
-export function usePlanText(language?: string): Pick<PlanWords, 'atlas' | 'own'> {
+export function usePlanText(language?: string): PlanText {
   const t = useDataExportText(language);
   const { t: interfaceAtlasT, i18n } = useAtlasTranslation();
   const atlasT = language === undefined ? interfaceAtlasT : i18n.getFixedT(language, 'atlas');
-  return { atlas: (key, values) => atlasT(key, values), own: (key, values) => t(key, values) };
+  const numbers = new Intl.NumberFormat(language ?? i18n.language);
+  return {
+    atlas: (key, values) => atlasT(key, values),
+    own: (key, values) => t(key, values),
+    formatNumber: (count) => numbers.format(count),
+  };
 }
 
 /**

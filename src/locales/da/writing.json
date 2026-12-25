@@ -531,6 +531,7 @@
     "remove": "Fjern {{genre}}",
     "groupLabel": "Fortællingens genrer",
     "needsAdultRating": "Denne genre kræver aldersgrænsen Voksne. Vælg den under Mærkning, aldersgrænse og AI.",
+    "unknown": "Ingen genre har det navn. Vælg en fra listen, eller tilføj ordet som emneord.",
     "suggested": "Foreslåede genrer",
     "addSuggested": "Tilføj genren {{genre}}"
   },

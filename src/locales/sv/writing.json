@@ -531,6 +531,7 @@
     "remove": "Ta bort {{genre}}",
     "groupLabel": "Berättelsens genrer",
     "needsAdultRating": "Den här genren kräver åldersgränsen Vuxna. Ställ in den under Märkning, åldersgräns och AI.",
+    "unknown": "Ingen genre heter så. Välj en i listan eller lägg till ordet som tagg.",
     "suggested": "Föreslagna genrer",
     "addSuggested": "Lägg till genren {{genre}}"
   },

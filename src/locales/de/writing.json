@@ -531,6 +531,7 @@
     "remove": "{{genre}} entfernen",
     "groupLabel": "Genres der Geschichte",
     "needsAdultRating": "Dieses Genre braucht die Freigabe „Erwachsene“. Stelle sie unter „Kennzeichnung, Altersfreigabe und KI“ ein.",
+    "unknown": "Kein Genre heißt so. Wähle eines aus der Liste oder füge das Wort als Schlagwort hinzu.",
     "suggested": "Vorgeschlagene Genres",
     "addSuggested": "Genre {{genre}} hinzufügen"
   },

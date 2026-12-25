@@ -20,6 +20,8 @@ import {
   type NewRelationship,
 } from '../api/characters';
 
+import { useRefreshSectionCounts } from './useRefreshSectionCounts';
+
 /**
  * The two relationship changers for one story.
  *
@@ -30,10 +32,12 @@ import {
 export function useRelationshipChangers(slug: string) {
   const { userId } = useSession();
   const queryClient = useQueryClient();
+  const refreshCounts = useRefreshSectionCounts(slug);
 
   /** Refreshes the cast, which carries the relationships. */
   async function refresh() {
     await queryClient.invalidateQueries({ queryKey: storyCastQueryKey(userId, slug) });
+    await refreshCounts();
   }
 
   /** Records a relationship between two characters. */

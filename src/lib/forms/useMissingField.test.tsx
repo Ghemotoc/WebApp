@@ -63,4 +63,16 @@ describe('useMissingField', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     expect(onSend).toHaveBeenCalledWith('Hello');
   });
+
+  it('says nothing when the form empties itself after sending (S1-E17-36)', () => {
+    render(<SampleForm onSend={vi.fn()} />);
+    const send = screen.getByRole('button', { name: 'Send' });
+    const box = screen.getByLabelText('Your reply');
+    // An empty press, then a real one; the form then empties its box, as "Add event" does.
+    fireEvent.click(send);
+    fireEvent.change(box, { target: { value: 'Hello' } });
+    fireEvent.click(send);
+    fireEvent.change(box, { target: { value: '' } });
+    expect(screen.queryByText('Write your reply first.')).toBeNull();
+  });
 });

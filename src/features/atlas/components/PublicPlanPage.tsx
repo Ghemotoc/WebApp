@@ -1,5 +1,5 @@
 /**
- * PublicPlanPage: /s/:storySlug/atlas/:area, /s/:storySlug/atlas/characters/:itemId and
+ * PublicPlanPage: /s/:storySlug/atlas (it opens the first shared part), /s/:storySlug/atlas/:area, /s/:storySlug/atlas/characters/:itemId and
  * /s/:storySlug/atlas/world/:itemId (GAPS-4), the parts of a story's plan its writer shares with
  * readers (story S1-E17-33).
  *
@@ -12,14 +12,14 @@
  * Who calls it: src/app/router.tsx. What it calls: usePublicPlan, PublicPlanHero, PublicPlanView and
  * PublicPlanStoryCard.
  */
-import { useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
 import type { PlanArea, PublicPlan } from '../api/publicPlan';
 import { usePublicPlan } from '../hooks/usePublicPlan';
-import { areaFromPath, readerPlanBase } from '../lib/publicPlanAreas';
+import { areaFromPath, areaPaths, readerPlanBase } from '../lib/publicPlanAreas';
 import { findPublicEntry } from '../lib/worldEntries';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
@@ -94,6 +94,35 @@ function openEntryTitle(
 }
 
 /**
+ * The browser tab's title: the area (or the open world entry) and the story, or the plain "not
+ * available" message.
+ *
+ * @returns the title
+ */
+function pageTitle(
+  t: ReturnType<typeof useAtlasTranslation>['t'],
+  plan: PublicPlan | null | undefined,
+  area: PlanArea | null,
+  itemId: string | undefined,
+): string {
+  if (!plan || area === null) return t('publicPlan.notFound');
+  return t('publicPlan.documentTitle', {
+    area: openEntryTitle(plan, area, itemId) ?? t(`publicPlan.areas.${area}`),
+    title: plan.storyTitle,
+  });
+}
+
+/**
+ * Where "/s/<story>/atlas" without a part goes: the first part the writer shares (S1-E17-36).
+ *
+ * @returns that part's address, or null while the plan loads and when nothing is shared
+ */
+function firstAreaAddress(storySlug: string, plan: PublicPlan | null | undefined): string | null {
+  const firstArea = plan?.areas[0];
+  return firstArea === undefined ? null : `${readerPlanBase(storySlug)}/${areaPaths[firstArea]}`;
+}
+
+/**
  * Renders the page.
  *
  * @returns the readers' page, a wait or a plain message
@@ -104,16 +133,12 @@ export function PublicPlanPage() {
   const { plan, loadFailed } = usePublicPlan(storySlug);
   // FOOTER-SEO-1: the footer's summary names the story whose plan this is.
   useFooterPageValues(plan ? { title: plan.storyTitle } : null);
+  const firstAddress = areaPath === undefined ? firstAreaAddress(storySlug, plan) : null;
+  if (firstAddress !== null) return <Navigate to={firstAddress} replace />;
   // Step 1: the area from the address, kept only when the writer turned it on.
   const area = shownArea(plan, areaFromPath(areaPath));
   // Step 2: the tab's title names the area and the story, or says there is nothing to see.
-  const title =
-    plan && area !== null
-      ? t('publicPlan.documentTitle', {
-          area: openEntryTitle(plan, area, itemId) ?? t(`publicPlan.areas.${area}`),
-          title: plan.storyTitle,
-        })
-      : t('publicPlan.notFound');
+  const title = pageTitle(t, plan, area, itemId);
   return (
     <PageContainer className="tmc-rise flex flex-col gap-4 pt-6 pb-12">
       <title>{title}</title>

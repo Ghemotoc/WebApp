@@ -500,6 +500,7 @@
     <string name="writing__genres__remove">Scoate %1$s</string>
     <string name="writing__genres__groupLabel">Genurile poveștii</string>
     <string name="writing__genres__needsAdultRating">Acest gen cere clasificarea Adulți. Setează-l la Etichete, clasificare și AI.</string>
+    <string name="writing__genres__unknown">Nu există niciun gen cu numele acesta. Alege unul din listă sau adaugă cuvântul ca etichetă.</string>
     <string name="writing__genres__suggested">Genuri sugerate</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Adaugă genul %1$s</string>

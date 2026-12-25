@@ -66,14 +66,15 @@
   "save": {
     "saving": "Guardando…",
     "saved": "Guardado",
-    "failed": "No se guardó. El texto sigue aquí; lo intentaremos de nuevo con el próximo cambio."
+    "failed": "No se guardó. El texto sigue aquí; lo intentaremos de nuevo con el próximo cambio.",
+    "refused": "No se guardó. Quita las etiquetas HTML, como <b>, y los enlaces que no empiecen por https://."
   },
   "details": {
     "heading": "Datos de la historia",
     "sharedHint": "El título, el género y la clasificación también cambian en la página de la historia. El resto es privado.",
     "title": "Título",
     "titleRequired": "Ponle un título a la historia.",
-    "genre": "Género",
+    "genre": "Categoría",
     "audience": "Clasificación",
     "logline": "Resumen en una frase",
     "loglineHint": "La historia en una o dos frases.",
@@ -1434,7 +1435,7 @@
       "marketing": "Página de promoción"
     },
     "partNote": {
-      "cast": "Los personajes, sus detalles, sus relaciones y el árbol genealógico",
+      "cast": "Los personajes, sus detalles y sus relaciones",
       "world": "Lugares, objetos y todas las secciones del mundo",
       "ideas": "Ideas guardadas para más adelante",
       "storyline": "Sucesos de la cronología, del más antiguo al más reciente",
@@ -1443,7 +1444,7 @@
     },
     "partsRequired": "Marca al menos una parte.",
     "pictures": "Imágenes",
-    "picturesNote": "Solo las imágenes revisadas. En las demás se ven las iniciales.",
+    "picturesNote": "Los personajes sin imagen aparecen con iniciales.",
     "private": "Notas privadas",
     "privateNote": "Notas que solo ve quien escribe. Desactívalas antes de enviarlo a una editorial.",
     "premiumNote": "Las descargas del Atlas vienen con Premium.",

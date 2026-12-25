@@ -69,7 +69,8 @@ export function AtlasFrame({
   }
   const hasAside = aside !== undefined;
   return (
-    <div className="tmc-rise min-h-dvh bg-editor-page pb-8">
+    // -mb-24 takes the tint down to the footer, over the footer's own 96 px gap (S1-E17-36).
+    <div className="tmc-rise -mb-24 min-h-dvh bg-editor-page pb-8">
       <AtlasTopBar slug={slug} writeAddress={writeAddress} />
       <div
         className={cn(

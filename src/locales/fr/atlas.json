@@ -66,14 +66,15 @@
   "save": {
     "saving": "Enregistrement…",
     "saved": "Enregistré",
-    "failed": "Pas enregistré. Le texte est toujours ici ; nous réessayons à la prochaine modification."
+    "failed": "Pas enregistré. Le texte est toujours ici ; nous réessayons à la prochaine modification.",
+    "refused": "Pas enregistré. Retire les balises HTML, comme <b>, et les liens qui ne commencent pas par https://."
   },
   "details": {
     "heading": "Détails de l’histoire",
     "sharedHint": "Le titre, le genre et la classification changent aussi sur la page de l’histoire. Le reste demeure privé.",
     "title": "Titre",
     "titleRequired": "Donne un titre à l’histoire.",
-    "genre": "Genre",
+    "genre": "Catégorie",
     "audience": "Classification",
     "logline": "Résumé en une phrase",
     "loglineHint": "L’histoire en une phrase ou deux.",
@@ -1434,7 +1435,7 @@
       "marketing": "Page de promotion"
     },
     "partNote": {
-      "cast": "Les personnages, leurs détails, leurs relations et l’arbre généalogique",
+      "cast": "Les personnages, leurs détails et leurs relations",
       "world": "Les lieux, les choses et chaque section de l’univers",
       "ideas": "Les idées gardées pour plus tard",
       "storyline": "Les événements de la chronologie, du plus ancien au plus récent",
@@ -1443,7 +1444,7 @@
     },
     "partsRequired": "Coche au moins une partie.",
     "pictures": "Images",
-    "picturesNote": "Seulement les images vérifiées. Les autres montrent des initiales.",
+    "picturesNote": "Les personnages sans image apparaissent avec leurs initiales.",
     "private": "Notes privées",
     "privateNote": "Les notes que personne d’autre ne voit. Désactive-les avant un envoi à un éditeur ou une éditrice.",
     "premiumNote": "Télécharger l’Atlas fait partie de Premium.",

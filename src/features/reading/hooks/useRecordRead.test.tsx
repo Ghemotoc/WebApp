@@ -10,12 +10,17 @@ const recordChapterRead = vi.fn();
 vi.mock('../api/chapter', () => ({
   recordChapterRead: (...args: unknown[]) => recordChapterRead(...args),
 }));
-vi.mock('@/lib/supabase', () => ({ getSupabaseClient: async () => ({}) }));
+const getSession = vi.fn();
+vi.mock('@/lib/supabase', () => ({
+  getSupabaseClient: async () => ({ auth: { getSession: () => getSession() } }),
+}));
 
 describe('useRecordRead', () => {
   beforeEach(() => {
     recordChapterRead.mockReset();
     recordChapterRead.mockResolvedValue(true);
+    getSession.mockReset();
+    getSession.mockResolvedValue({ data: { session: { user: {} } } });
     window.sessionStorage.clear();
   });
 
@@ -36,6 +41,13 @@ describe('useRecordRead', () => {
     renderHook(() => useRecordRead('statia-meteo', 'abcdefgh', true));
     expect(recordChapterRead).toHaveBeenCalledTimes(1);
     expect(window.sessionStorage.getItem(COUNTED_CHAPTERS_KEY)).toBe('["abcdefgh"]');
+  });
+
+  it('sends nothing for a visitor: the database counts members only', async () => {
+    getSession.mockResolvedValue({ data: { session: null } });
+    renderHook(() => useRecordRead('statia-meteo', 'abcdefgh', true));
+    await waitFor(() => expect(getSession).toHaveBeenCalled());
+    expect(recordChapterRead).not.toHaveBeenCalled();
   });
 
   it('counts another chapter separately', async () => {
