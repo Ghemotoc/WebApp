@@ -71,7 +71,7 @@
     "notFound": "No se encontró esta solicitud en la cuenta.",
     "loadFailed": "No se pudo cargar esta solicitud. Inténtalo de nuevo.",
     "mergedInto": "Continúa en la n.º {{number}}: se unió a otra sobre el mismo tema.",
-    "reopenNote": "Si respondes a una solicitud resuelta, se vuelve a abrir.",
+    "reopenNote": "Si respondes a una solicitud cerrada, se vuelve a abrir.",
     "replyHint": "Solo texto; sin archivos."
   },
   "failures": {

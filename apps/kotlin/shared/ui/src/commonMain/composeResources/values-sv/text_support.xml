@@ -68,7 +68,7 @@
     <string name="support__ticket__loadFailed">Det gick inte att ladda ärendet. Försök igen.</string>
     <!-- %1 = number -->
     <string name="support__ticket__mergedInto">Fortsätter som #%1$s: ihopslaget med ett annat om samma sak.</string>
-    <string name="support__ticket__reopenNote">Om du svarar på ett löst ärende öppnas det igen.</string>
+    <string name="support__ticket__reopenNote">Om du svarar på ett avslutat ärende öppnas det igen.</string>
     <string name="support__ticket__replyHint">Bara text, inga filer.</string>
     <string name="support__failures__refused">Fyll i alla fält.</string>
     <!-- %1 = minutes -->

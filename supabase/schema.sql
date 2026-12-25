@@ -1331,6 +1331,21 @@ COMMENT ON TYPE "public"."support_ticket_channel" IS 'How a support ticket arriv
 
 
 
+CREATE TYPE "public"."support_ticket_close_reason" AS ENUM (
+    'solved',
+    'no_answer',
+    'duplicate',
+    'cannot_help'
+);
+
+
+ALTER TYPE "public"."support_ticket_close_reason" OWNER TO "postgres";
+
+
+COMMENT ON TYPE "public"."support_ticket_close_reason" IS 'How a closed support ticket ended (S1-E11-115). Spam is not here: it has its own mark and list.';
+
+
+
 CREATE TYPE "public"."support_ticket_priority" AS ENUM (
     'low',
     'normal',
@@ -2912,9 +2927,13 @@ CREATE TABLE IF NOT EXISTS "public"."support_tickets" (
     "is_spam" boolean DEFAULT false NOT NULL,
     "marked_spam_at" timestamp with time zone,
     "merged_into_ticket_id" "uuid",
+    "close_reason" "public"."support_ticket_close_reason",
+    CONSTRAINT "support_tickets_closed_has_its_date" CHECK ((("status" = 'closed'::"public"."support_ticket_status") = ("closed_at" IS NOT NULL))),
     CONSTRAINT "support_tickets_email_shape" CHECK ((("requester_email" IS NULL) OR (("char_length"("requester_email") <= 254) AND ("requester_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text")))),
     CONSTRAINT "support_tickets_language_is_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "support_tickets_not_merged_into_itself" CHECK ((("merged_into_ticket_id" IS NULL) OR ("merged_into_ticket_id" <> "id"))),
+    CONSTRAINT "support_tickets_only_closed_has_a_reason" CHECK ((("status" = 'closed'::"public"."support_ticket_status") OR ("close_reason" IS NULL))),
+    CONSTRAINT "support_tickets_solved_is_closed" CHECK (("status" <> 'solved'::"public"."support_ticket_status")),
     CONSTRAINT "support_tickets_someone_to_answer" CHECK ((("requester_user_id" IS NOT NULL) OR ("requester_email" IS NOT NULL))),
     CONSTRAINT "support_tickets_subject_length" CHECK ((("char_length"("btrim"("subject")) >= 1) AND ("char_length"("btrim"("subject")) <= 150))),
     CONSTRAINT "support_tickets_tags_shape" CHECK ((("cardinality"("tags") <= 10) AND (("cardinality"("tags") = 0) OR ("array_to_string"("tags", ' '::"text") ~ '^[a-z0-9-]{1,30}( [a-z0-9-]{1,30})*$'::"text"))))
@@ -2937,7 +2956,15 @@ COMMENT ON COLUMN "public"."support_tickets"."requester_email" IS 'Personal data
 
 
 
+COMMENT ON COLUMN "public"."support_tickets"."solved_at" IS 'When the ticket was marked solved, before Solved and Closed became one state (S1-E11-115). A record only: closed_at is the date that counts.';
+
+
+
 COMMENT ON COLUMN "public"."support_tickets"."follow_up_of_ticket_id" IS 'The closed ticket this one follows up, when the person answered it after it closed (S1-E11-13 criterion 7).';
+
+
+
+COMMENT ON COLUMN "public"."support_tickets"."close_reason" IS 'How a closed ticket ended; staff see it and it is in the person''s data copy. Empty while the ticket is open, and for tickets closed before 25 Dec 2026 without being solved first (S1-E11-115).';
 
 
 
@@ -2949,8 +2976,8 @@ begin
   insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, email_message_id)
   values (ticket.id, 'from_requester', ticket.requester_user_id, body, 'email', email_message_id);
   update public.support_tickets set last_message_at = now() where id = ticket.id;
-  if ticket.status in ('solved', 'pending_on_user') and not ticket.is_spam then
-    update public.support_tickets set status = 'open', solved_at = null where id = ticket.id;
+  if ticket.status in ('closed', 'pending_on_user') and not ticket.is_spam then
+    update public.support_tickets set status = 'open', closed_at = null, close_reason = null where id = ticket.id;
     perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('open'::text));
   end if;
   return ticket.number;
@@ -6242,7 +6269,7 @@ begin
   where manual_age_checks.user_id = target_user_id and manual_age_checks.status = 'open';
   update public.age_proof_guardian_links set status = 'replaced'
   where age_proof_guardian_links.user_id = target_user_id and age_proof_guardian_links.status = 'sent';
-  update public.support_tickets set status = 'solved', solved_at = now()
+  update public.support_tickets set status = 'closed', closed_at = now(), close_reason = 'solved'
   where support_tickets.id = public.open_age_check_ticket_of(target_user_id);
   perform public.log_staff_action('account.closed_for_age', 'sanctions', ban_id::text, target_user_id,
     btrim(note_text), null, jsonb_build_object('age_reason', chosen_reason));
@@ -9819,7 +9846,7 @@ begin
   where id = target.id;
   -- Step 4: the merged ticket closes and points to the one that stays.
   update public.support_tickets
-  set status = 'closed', closed_at = now(), merged_into_ticket_id = target.id
+  set status = 'closed', closed_at = now(), close_reason = 'duplicate', merged_into_ticket_id = target.id
   where id = source.id;
   perform public.record_support_event(source.id, 'merged_into', null, to_jsonb(target.number::text));
   perform public.record_support_event(target.id, 'merged_from', null, to_jsonb(source.number::text));
@@ -16190,7 +16217,7 @@ COMMENT ON FUNCTION "public"."admin_submit_sponsor_campaign"("target_campaign_id
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_support_inbox"("status_filter" "text" DEFAULT NULL::"text", "assigned_filter" "text" DEFAULT NULL::"text") RETURNS TABLE("number" bigint, "subject" "text", "status" "public"."support_ticket_status", "priority" "public"."support_ticket_priority", "category" "public"."support_ticket_category", "channel" "public"."support_ticket_channel", "requester_handle" "text", "email_only" boolean, "assigned_handle" "text", "assigned_to_me" boolean, "message_count" integer, "last_message_at" timestamp with time zone, "created_at" timestamp with time zone, "first_reply_due_at" timestamp with time zone, "first_replied_at" timestamp with time zone)
+CREATE OR REPLACE FUNCTION "public"."admin_support_inbox"("status_filter" "text" DEFAULT NULL::"text", "assigned_filter" "text" DEFAULT NULL::"text") RETURNS TABLE("number" bigint, "subject" "text", "status" "public"."support_ticket_status", "priority" "public"."support_ticket_priority", "category" "public"."support_ticket_category", "channel" "public"."support_ticket_channel", "requester_handle" "text", "email_only" boolean, "assigned_handle" "text", "assigned_to_me" boolean, "message_count" integer, "last_message_at" timestamp with time zone, "created_at" timestamp with time zone, "first_reply_due_at" timestamp with time zone, "first_replied_at" timestamp with time zone, "close_reason" "public"."support_ticket_close_reason")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -16205,20 +16232,21 @@ begin
       (select count(*)::integer from public.support_ticket_messages as messages
        where messages.ticket_id = tickets.id and messages.kind <> 'internal_note'),
       tickets.last_message_at, tickets.created_at,
-      public.support_first_reply_due(tickets.created_at), tickets.first_replied_at
+      public.support_first_reply_due(tickets.created_at), tickets.first_replied_at, tickets.close_reason
     from public.support_tickets as tickets
     left join public.profiles as requester on requester.id = tickets.requester_user_id
     left join public.profiles as assignee on assignee.id = tickets.assigned_to_user_id
     where tickets.is_spam = coalesce(status_filter = 'spam', false)
       and (case
-             when nullif(status_filter, '') is null then tickets.status not in ('solved', 'closed')
+             when nullif(status_filter, '') is null then tickets.status <> 'closed'
              when status_filter in ('all', 'spam') then true
              else tickets.status::text = status_filter
            end)
       and (assigned_filter is null
            or (assigned_filter = 'mine' and tickets.assigned_to_user_id = (select auth.uid()))
            or (assigned_filter = 'nobody' and tickets.assigned_to_user_id is null))
-    order by array_position(array['urgent', 'high', 'normal', 'low'], tickets.priority::text), tickets.last_message_at;
+    order by case when status_filter = 'closed' then tickets.closed_at end desc nulls last,
+      array_position(array['urgent', 'high', 'normal', 'low'], tickets.priority::text), tickets.last_message_at;
 end;
 $$;
 
@@ -16226,7 +16254,7 @@ $$;
 ALTER FUNCTION "public"."admin_support_inbox"("status_filter" "text", "assigned_filter" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_support_inbox"("status_filter" "text", "assigned_filter" "text") IS 'The support inbox, most urgent and longest waiting first, with the first-reply due time (S1-E11-13 criteria 6).';
+COMMENT ON FUNCTION "public"."admin_support_inbox"("status_filter" "text", "assigned_filter" "text") IS 'The support inbox, most urgent and longest waiting first, closed tickets newest first, with the first-reply due time and how a closed ticket ended (S1-E11-13 criterion 6; S1-E11-115).';
 
 
 
@@ -16252,6 +16280,7 @@ begin
   return (
     select jsonb_build_object(
       'number', ticket.number, 'subject', ticket.subject, 'status', ticket.status,
+      'close_reason', ticket.close_reason,
       'priority', ticket.priority, 'category', ticket.category, 'channel', ticket.channel,
       'language', ticket.language, 'tags', to_jsonb(ticket.tags), 'created_at', ticket.created_at,
       'is_spam', ticket.is_spam,
@@ -16299,13 +16328,13 @@ begin
   end if;
   return (
     select jsonb_build_object(
-      'mine', count(*) filter (where not tickets.is_spam and tickets.status not in ('solved', 'closed')
+      'mine', count(*) filter (where not tickets.is_spam and tickets.status <> 'closed'
                                  and tickets.assigned_to_user_id = (select auth.uid())),
-      'unassigned', count(*) filter (where not tickets.is_spam and tickets.status not in ('solved', 'closed')
+      'unassigned', count(*) filter (where not tickets.is_spam and tickets.status <> 'closed'
                                        and tickets.assigned_to_user_id is null),
-      'all_open', count(*) filter (where not tickets.is_spam and tickets.status not in ('solved', 'closed')),
+      'all_open', count(*) filter (where not tickets.is_spam and tickets.status <> 'closed'),
       'pending_on_user', count(*) filter (where not tickets.is_spam and tickets.status = 'pending_on_user'),
-      'solved', count(*) filter (where not tickets.is_spam and tickets.status = 'solved'),
+      'closed', count(*) filter (where not tickets.is_spam and tickets.status = 'closed'),
       'spam', count(*) filter (where tickets.is_spam))
     from public.support_tickets as tickets);
 end;
@@ -16782,9 +16811,17 @@ declare
   new_category public.support_ticket_category;
   new_assignee uuid := ticket.assigned_to_user_id;
   new_tags text[] := ticket.tags;
+  new_reason public.support_ticket_close_reason;
 begin
   -- Step 1: the new values; a key that isn't given keeps the ticket's value.
   new_status := coalesce((changes ->> 'status')::public.support_ticket_status, ticket.status);
+  if new_status = 'solved' then
+    new_status := 'closed';
+  end if;
+  if new_status = 'closed' then
+    new_reason := coalesce((changes ->> 'close_reason')::public.support_ticket_close_reason,
+      case when ticket.status = 'closed' then ticket.close_reason else 'solved' end);
+  end if;
   new_priority := coalesce((changes ->> 'priority')::public.support_ticket_priority, ticket.priority);
   new_category := coalesce((changes ->> 'category')::public.support_ticket_category, ticket.category);
   if changes ? 'assignee' then
@@ -16795,16 +16832,22 @@ begin
     select coalesce(array_agg(distinct lower(btrim(tag)) order by lower(btrim(tag))), '{}')
     into new_tags from jsonb_array_elements_text(changes -> 'tags') as tag where btrim(tag) <> '';
   end if;
-  -- Step 2: the ticket (the table's checks refuse tags of the wrong shape).
+  -- Step 2: a merged ticket stays closed, because its messages live in the ticket that stayed.
+  if ticket.merged_into_ticket_id is not null and new_status <> 'closed' then
+    raise exception 'A merged ticket can''t be opened again.' using errcode = 'check_violation';
+  end if;
+  -- Step 3: the ticket (the table's checks refuse tags of the wrong shape).
   update public.support_tickets set
     status = new_status, priority = new_priority, category = new_category,
     assigned_to_user_id = new_assignee, tags = new_tags,
-    solved_at = case when new_status = 'solved' and ticket.status <> 'solved' then now()
-                     when new_status in ('solved', 'closed') then solved_at else null end,
-    closed_at = case when new_status = 'closed' then coalesce(closed_at, now()) else null end
+    closed_at = case when new_status = 'closed' then coalesce(closed_at, now()) else null end,
+    close_reason = new_reason
   where id = ticket.id;
-  -- Step 3: one history line and one audit line per field that changed.
+  -- Step 4: one history line and one audit line per field that changed.
   perform public.apply_support_change(ticket, 'status', to_jsonb(ticket.status), to_jsonb(new_status));
+  if new_reason is not null then
+    perform public.apply_support_change(ticket, 'close_reason', to_jsonb(ticket.close_reason), to_jsonb(new_reason));
+  end if;
   perform public.apply_support_change(ticket, 'priority', to_jsonb(ticket.priority), to_jsonb(new_priority));
   perform public.apply_support_change(ticket, 'category', to_jsonb(ticket.category), to_jsonb(new_category));
   perform public.apply_support_change(ticket, 'assignee',
@@ -18701,9 +18744,9 @@ begin
   -- Step 3: a pass ends the ticket, and so does any answer about a wrong date of birth: that account
   -- waits for nothing. Another refusal leaves the ticket waiting on the member.
   if decision <> 'refused' or is_for_birth_date then
-    update public.support_tickets set status = 'solved', solved_at = now(), last_message_at = now()
+    update public.support_tickets set status = 'closed', closed_at = now(), close_reason = 'solved', last_message_at = now()
     where support_tickets.id = ticket.id;
-    perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('solved'::text));
+    perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('closed'::text));
   else
     update public.support_tickets set status = 'pending_on_user', last_message_at = now()
     where support_tickets.id = ticket.id;
@@ -20249,10 +20292,11 @@ begin
     where status = 'pending_on_user' and last_message_at < now() - make_interval(days => wait_days)
     for update skip locked
   loop
-    update public.support_tickets set status = 'solved', solved_at = now() where id = ticket.id;
+    update public.support_tickets set status = 'closed', closed_at = now(), close_reason = 'no_answer' where id = ticket.id;
     -- No one is signed in here, so the history says "the system".
     insert into public.support_ticket_events (ticket_id, actor_user_id, change, value_before, value_after)
-    values (ticket.id, null, 'status', to_jsonb('pending_on_user'::text), to_jsonb('solved'::text));
+    values (ticket.id, null, 'status', to_jsonb('pending_on_user'::text), to_jsonb('closed'::text)),
+      (ticket.id, null, 'close_reason', null, to_jsonb('no_answer'::text));
     insert into public.support_ticket_emails (ticket_id, kind) values (ticket.id, 'auto_solved');
     solved_count := solved_count + 1;
   end loop;
@@ -20264,7 +20308,7 @@ $$;
 ALTER FUNCTION "public"."auto_solve_support_tickets"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."auto_solve_support_tickets"() IS 'Internal: solves support tickets left waiting for the person, with a polite email (S1-E11-13 criterion 7); pg_cron hourly.';
+COMMENT ON FUNCTION "public"."auto_solve_support_tickets"() IS 'Internal: closes support tickets left waiting for the person, with a polite email (S1-E11-13 criterion 7; S1-E11-115); pg_cron hourly.';
 
 
 
@@ -35739,7 +35783,7 @@ CREATE OR REPLACE FUNCTION "public"."export_support_tickets_of"("owner_id" "uuid
       'number', tickets.number, 'subject', tickets.subject, 'status', tickets.status,
       'category', tickets.category, 'channel', tickets.channel, 'language', tickets.language,
       'email_given', tickets.requester_email, 'created_at', tickets.created_at,
-      'solved_at', tickets.solved_at, 'closed_at', tickets.closed_at,
+      'closed_at', tickets.closed_at, 'close_reason', tickets.close_reason,
       'merged_into', (select later.number from public.support_tickets as later where later.id = tickets.merged_into_ticket_id),
       'messages', coalesce((select jsonb_agg(jsonb_build_object(
           'from', case when messages.kind = 'staff_reply' then 'support_team' else 'you' end,
@@ -53607,7 +53651,7 @@ CREATE OR REPLACE FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid
   select support_tickets.id from public.support_tickets
   where support_tickets.requester_user_id = person_id
     and 'age-check' = any (support_tickets.tags)
-    and support_tickets.status not in ('solved', 'closed')
+    and support_tickets.status <> 'closed'
   order by support_tickets.created_at desc
   limit 1;
 $$;
@@ -53640,7 +53684,7 @@ begin
   if exists (select 1 from public.support_tickets
              where support_tickets.requester_user_id = person_id
                and 'age-check' = any (support_tickets.tags)
-               and support_tickets.status not in ('solved', 'closed')) then
+               and support_tickets.status <> 'closed') then
     return;
   end if;
   -- Step 3: the ticket in the member's language, waiting on them, high priority.
@@ -58211,8 +58255,8 @@ declare
   deleted_count integer;
 begin
   delete from public.support_tickets
-  where status in ('closed', 'solved')
-    and coalesce(closed_at, solved_at) < now() - make_interval(years => keep_years);
+  where status = 'closed'
+    and closed_at < now() - make_interval(years => keep_years);
   get diagnostics deleted_count = row_count;
   return deleted_count;
 end;
@@ -58222,7 +58266,7 @@ $$;
 ALTER FUNCTION "public"."purge_old_support_tickets"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."purge_old_support_tickets"() IS 'Job: deletes support tickets closed or solved more than support_ticket_keep_years (2) ago (S1-E11-13 criterion 14).';
+COMMENT ON FUNCTION "public"."purge_old_support_tickets"() IS 'Job: deletes support tickets closed more than support_ticket_keep_years (2) ago (S1-E11-13 criterion 14; S1-E11-115).';
 
 
 
@@ -59508,9 +59552,9 @@ begin
   -- Step 3: the words, trimmed to what a ticket holds; an empty email still makes a ticket.
   clean_subject := coalesce(nullif(left(btrim(coalesce(fields ->> 'subject', '')), 150), ''), '(no subject)');
   clean_body := coalesce(nullif(left(btrim(coalesce(fields ->> 'text', '')), 10000), ''), '(This email had no text.)');
-  -- Step 4: an answer to an open ticket joins it; to a closed one starts a linked follow-up.
+  -- Step 4: an answer joins its ticket; to one that was merged away it starts a linked follow-up.
   ticket := public.support_ticket_for_email(sender, clean_subject, fields ->> 'threadHeaders');
-  if ticket.id is not null and ticket.status <> 'closed' then
+  if ticket.id is not null and ticket.merged_into_ticket_id is null then
     return jsonb_build_object('number', public.add_email_to_support_ticket(ticket, clean_body, email_id),
       'created', false, 'acknowledged', false);
   end if;
@@ -62516,16 +62560,16 @@ begin
   if ticket.id is null then
     raise exception 'There is no such request.' using errcode = 'no_data_found';
   end if;
-  if ticket.status = 'closed' then
-    raise exception 'This request is closed. Start a new one and mention #%.', ticket.number using errcode = 'check_violation';
+  if ticket.merged_into_ticket_id is not null then
+    raise exception 'This request was joined with another one. Answer there.' using errcode = 'check_violation';
   end if;
-  -- Step 2: the message, then the ticket opens again when it was waiting or solved.
+  -- Step 2: the message, then the ticket opens again when it was waiting or closed.
   perform public.take_rate_limit('support_ticket');
   insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel)
   values (ticket.id, 'from_requester', caller_id, clean_body, 'in_app');
   update public.support_tickets set last_message_at = now() where id = ticket.id;
-  if ticket.status in ('solved', 'pending_on_user') then
-    update public.support_tickets set status = 'open', solved_at = null where id = ticket.id;
+  if ticket.status in ('closed', 'pending_on_user') then
+    update public.support_tickets set status = 'open', closed_at = null, close_reason = null where id = ticket.id;
     perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('open'::text));
   end if;
   return true;
@@ -62536,7 +62580,7 @@ $$;
 ALTER FUNCTION "public"."reply_my_support_ticket"("ticket_number" bigint, "body" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."reply_my_support_ticket"("ticket_number" bigint, "body" "text") IS 'The member answers in their own support ticket; a solved or waiting one opens again (S1-E11-13 criterion 7).';
+COMMENT ON FUNCTION "public"."reply_my_support_ticket"("ticket_number" bigint, "body" "text") IS 'The member answers in their own support ticket; a closed or waiting one opens again, a merged one refuses (S1-E11-13 criterion 7; S1-E11-115).';
 
 
 
@@ -74701,7 +74745,7 @@ begin
     (select max(cases.decided_at) from public.cases
       where public.staff_may('moderation', 'act') and public.may_see_case(cases.is_safeguarding)),
     (select max(appeals.decided_at) from public.appeals where public.staff_may('appeals', 'act')),
-    (select max(coalesce(tickets.solved_at, tickets.closed_at)) from public.support_tickets as tickets
+    (select max(tickets.closed_at) from public.support_tickets as tickets
       where public.staff_may('support_tickets', 'act')),
     (select max(checks.decided_at) from public.manual_age_checks as checks
       where public.staff_may('users', 'act')),
@@ -89428,7 +89472,7 @@ CREATE TABLE IF NOT EXISTS "public"."support_ticket_events" (
     "value_after" "jsonb",
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "support_ticket_events_change_is_known" CHECK (("change" = ANY (ARRAY['created'::"text", 'status'::"text", 'priority'::"text", 'category'::"text", 'assignee'::"text", 'tags'::"text", 'spam_marked'::"text", 'spam_cleared'::"text", 'merged_into'::"text", 'merged_from'::"text", 'converted_to_report'::"text", 'data_request_opened'::"text"])))
+    CONSTRAINT "support_ticket_events_change_is_known" CHECK (("change" = ANY (ARRAY['created'::"text", 'status'::"text", 'close_reason'::"text", 'priority'::"text", 'category'::"text", 'assignee'::"text", 'tags'::"text", 'spam_marked'::"text", 'spam_cleared'::"text", 'merged_into'::"text", 'merged_from'::"text", 'converted_to_report'::"text", 'data_request_opened'::"text"])))
 );
 
 

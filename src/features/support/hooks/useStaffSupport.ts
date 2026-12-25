@@ -26,7 +26,7 @@ import {
 import { supportFailureOf } from './useMySupport';
 
 /**
- * The inbox: everything not yet solved or closed, to start with.
+ * The inbox: everything not yet closed, to start with.
  *
  * @returns the filters, how to change them and the query
  */

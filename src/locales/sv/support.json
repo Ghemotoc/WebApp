@@ -71,7 +71,7 @@
     "notFound": "Det gick inte att hitta ärendet på kontot.",
     "loadFailed": "Det gick inte att ladda ärendet. Försök igen.",
     "mergedInto": "Fortsätter som #{{number}}: ihopslaget med ett annat om samma sak.",
-    "reopenNote": "Om du svarar på ett löst ärende öppnas det igen.",
+    "reopenNote": "Om du svarar på ett avslutat ärende öppnas det igen.",
     "replyHint": "Bara text, inga filer."
   },
   "failures": {

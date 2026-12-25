@@ -68,7 +68,7 @@
     <string name="support__ticket__loadFailed">Couldn’t load this request. Try again.</string>
     <!-- %1 = number -->
     <string name="support__ticket__mergedInto">Continues as #%1$s: joined with another on the same topic.</string>
-    <string name="support__ticket__reopenNote">Answering a solved request reopens it.</string>
+    <string name="support__ticket__reopenNote">Answering a closed request reopens it.</string>
     <string name="support__ticket__replyHint">Text only; no files.</string>
     <string name="support__failures__refused">Fill in every field.</string>
     <!-- %1 = minutes -->

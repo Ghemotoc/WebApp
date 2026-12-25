@@ -224,8 +224,8 @@
     "replyInApp": "Lee toda la conversación en Solicitudes de ayuda: {{link}}",
     "safetyLine": "¿Alguien está en peligro? Llama al número de emergencias de tu país (112 en la UE). Para denunciar algo en {{productName}}, usa el botón Denunciar que lo acompaña, no este correo.",
     "signOff": "El equipo de ayuda de {{productName}}",
-    "autoSolvedSubject": "Solicitud marcada como resuelta [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "No hubo respuesta sobre la #{{number}}: “{{subject}}”, así que la marcamos como resuelta.\n\n¿Todavía necesitas ayuda? Responde y deja [#{{number}}] en el asunto; la solicitud se vuelve a abrir.",
+    "autoSolvedSubject": "Solicitud cerrada [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "No hubo respuesta sobre la #{{number}}: “{{subject}}”, así que la cerramos.\n\n¿Todavía necesitas ayuda? Responde y deja [#{{number}}] en el asunto; la solicitud se vuelve a abrir.",
     "mergedSubject": "La solicitud #{{number}} continúa como #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "La solicitud #{{number}}: “{{subject}}” trataba de lo mismo que la #{{mergedInto}}, así que las unimos. Responderemos en la #{{mergedInto}}.\n\nPara agregar algo, responde con [#{{mergedInto}}] en el asunto."
   },

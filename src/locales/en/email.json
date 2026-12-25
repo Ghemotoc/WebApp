@@ -244,8 +244,8 @@
     "replyInApp": "Read the whole conversation under Support requests: {{link}}",
     "safetyLine": "Anyone in danger? Call the local emergency number (112 in the EU). To report something on {{productName}}, use Report on it, not this email.",
     "signOff": "The support team at {{productName}}",
-    "autoSolvedSubject": "Request marked solved [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "No reply about #{{number}}: “{{subject}}”, so we marked it solved.\n\nStill need help? Reply and keep [#{{number}}] in the subject; the request opens again.",
+    "autoSolvedSubject": "Request closed [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "No reply about #{{number}}: “{{subject}}”, so we closed it.\n\nStill need help? Reply and keep [#{{number}}] in the subject; the request opens again.",
     "mergedSubject": "Request #{{number}} continues as #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "Request #{{number}}: “{{subject}}” was about the same thing as #{{mergedInto}}, so we joined them. We’ll answer in #{{mergedInto}}.\n\nTo add something, reply with [#{{mergedInto}}] in the subject."
   },

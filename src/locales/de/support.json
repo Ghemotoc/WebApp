@@ -71,7 +71,7 @@
     "notFound": "Diese Anfrage wurde bei diesem Konto nicht gefunden.",
     "loadFailed": "Diese Anfrage konnte nicht geladen werden. Versuche es noch einmal.",
     "mergedInto": "Geht weiter als #{{number}}: mit einer anderen Anfrage zum selben Thema zusammengelegt.",
-    "reopenNote": "Wenn du auf eine gelöste Anfrage antwortest, wird sie wieder geöffnet.",
+    "reopenNote": "Wenn du auf eine geschlossene Anfrage antwortest, wird sie wieder geöffnet.",
     "replyHint": "Nur Text, keine Dateien."
   },
   "failures": {

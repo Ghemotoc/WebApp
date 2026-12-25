@@ -224,8 +224,8 @@
     "replyInApp": "Läs hela konversationen under Supportärenden: {{link}}",
     "safetyLine": "Är någon i fara? Ring det lokala nödnumret (112 i EU). Vill du anmäla något på {{productName}}? Använd Anmäl där det finns, inte det här mejlet.",
     "signOff": "Supporten på {{productName}}",
-    "autoSolvedSubject": "Ärendet är markerat som löst [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Vi har inte fått något svar om #{{number}}: ”{{subject}}”, så vi har markerat ärendet som löst.\n\nBehöver du fortfarande hjälp? Svara och behåll [#{{number}}] i ämnesraden, så öppnas ärendet igen.",
+    "autoSolvedSubject": "Ärendet är avslutat [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Vi har inte fått något svar om #{{number}}: ”{{subject}}”, så vi har avslutat ärendet.\n\nBehöver du fortfarande hjälp? Svara och behåll [#{{number}}] i ämnesraden, så öppnas ärendet igen.",
     "mergedSubject": "Ärende #{{number}} fortsätter som #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "Ärende #{{number}}: ”{{subject}}” gällde samma sak som #{{mergedInto}}, så vi har slagit ihop dem. Vi svarar i #{{mergedInto}}.\n\nVill du lägga till något? Svara med [#{{mergedInto}}] i ämnesraden."
   },

@@ -68,7 +68,7 @@
     <string name="support__ticket__loadFailed">Diese Anfrage konnte nicht geladen werden. Versuche es noch einmal.</string>
     <!-- %1 = number -->
     <string name="support__ticket__mergedInto">Geht weiter als #%1$s: mit einer anderen Anfrage zum selben Thema zusammengelegt.</string>
-    <string name="support__ticket__reopenNote">Wenn du auf eine gelöste Anfrage antwortest, wird sie wieder geöffnet.</string>
+    <string name="support__ticket__reopenNote">Wenn du auf eine geschlossene Anfrage antwortest, wird sie wieder geöffnet.</string>
     <string name="support__ticket__replyHint">Nur Text, keine Dateien.</string>
     <string name="support__failures__refused">Fülle jedes Feld aus.</string>
     <!-- %1 = minutes -->

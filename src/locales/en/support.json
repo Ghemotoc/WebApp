@@ -71,7 +71,7 @@
     "notFound": "Couldn’t find this request on the account.",
     "loadFailed": "Couldn’t load this request. Try again.",
     "mergedInto": "Continues as #{{number}}: joined with another on the same topic.",
-    "reopenNote": "Answering a solved request reopens it.",
+    "reopenNote": "Answering a closed request reopens it.",
     "replyHint": "Text only; no files."
   },
   "failures": {
@@ -92,7 +92,7 @@
     "intro": "Every request from email, Contact us and the app, as one numbered ticket. Answers go out from support; internal notes stay with staff.",
     "filtersLabel": "Narrow the inbox",
     "status": "Status",
-    "openStatuses": "Not yet solved",
+    "openStatuses": "Not closed",
     "allStatuses": "All",
     "assigned": "Assigned",
     "assignedAll": "Anyone or nobody",
@@ -136,6 +136,20 @@
       "saved": "Saved.",
       "failed": "Couldn’t save. Check the username and tags, then try again."
     },
+    "closing": {
+      "heading": "Close ticket",
+      "reason": "Reason for closing",
+      "reasons": {
+        "solved": "Solved",
+        "no_answer": "No answer from the member",
+        "duplicate": "Duplicate",
+        "cannot_help": "Not something we can help with"
+      },
+      "close": "Close ticket",
+      "closedAs": "Reason: {{reason}}",
+      "reopen": "Open again",
+      "failed": "Couldn’t save. Try again."
+    },
     "requester": {
       "heading": "Who is asking",
       "account": "Account",
@@ -172,7 +186,7 @@
       "label": "Answer the person, or add a note",
       "send": "Send answer",
       "addNote": "Add an internal note",
-      "closed": "Closed ticket: notes only, no answers.",
+      "closed": "Closed ticket: notes only. Open it again to answer.",
       "spam": "Marked as spam: notes only, no answers."
     },
     "history": {
@@ -184,6 +198,7 @@
       "changes": {
         "created": "Ticket created",
         "status": "Status from {{before}} to {{after}}",
+        "close_reason": "Reason for closing: {{after}}",
         "priority": "Priority from {{before}} to {{after}}",
         "category": "Category from {{before}} to {{after}}",
         "assignee": "Assigned from {{before}} to {{after}}",
@@ -203,7 +218,7 @@
       "unassigned": "Unassigned",
       "all_open": "Open",
       "pending_on_user": "Pending on user",
-      "solved": "Solved",
+      "closed": "Closed",
       "spam": "Spam"
     },
     "timer": {

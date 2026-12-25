@@ -8,7 +8,7 @@
 --   in Romanian with both languages in its acknowledgement;
 -- - an answer threads into its ticket by "[#number]" or by our Message-ID, and reopens it; a
 --   stranger quoting the number gets a ticket of their own; a repeat of the same email is dropped;
--- - a reply to a closed ticket starts a follow-up linked to it; an automatic reply isn't acknowledged;
+-- - a reply to a closed ticket opens it again (S1-E11-115); an automatic reply isn't acknowledged;
 -- - the staff ticket page says which answers were emailed (allowed and denied for the outbox policy).
 begin;
 
@@ -120,19 +120,18 @@ reset role;
 select is((select status::text from public.support_tickets where number = (select number from app_ticket)), 'open',
   'and the ticket waiting for the person opens again');
 
-/* ---------- 5. In: follow-ups and automatic replies ---------- */
+/* ---------- 5. In: a closed ticket and automatic replies ---------- */
 
 update public.support_tickets set status = 'closed', closed_at = now() where number = (select number from app_ticket);
 select pg_temp.sign_out();
-create temporary table follow_up on commit drop as
+create temporary table late_answer on commit drop as
   select pg_temp.receive('adult_writer@personas.test', 'Re: Email test [#' || (select number from app_ticket) || ']',
     'One more thing.', '<m5@example.test>') as answer;
-grant select on follow_up to anon, authenticated;
+grant select on late_answer to anon, authenticated;
 reset role;
-select is((select earlier.number from public.support_tickets as tickets
-           join public.support_tickets as earlier on earlier.id = tickets.follow_up_of_ticket_id
-           where tickets.number = (select (answer ->> 'number')::bigint from follow_up)),
-  (select number from app_ticket), 'a reply to a closed ticket starts a follow-up linked to it');
+select is((select row(tickets.number, tickets.status, tickets.closed_at)::text from public.support_tickets as tickets
+           where tickets.number = (select (answer ->> 'number')::bigint from late_answer)),
+  (select format('(%s,open,)', number) from app_ticket), 'a reply to a closed ticket opens the same ticket again');
 select pg_temp.sign_out();
 select is((pg_temp.receive('robot@example.test', 'Out of office', 'I am away.', '<m6@example.test>', '', true) ->> 'acknowledged')::boolean,
   false, 'an automatic reply isn''t acknowledged');

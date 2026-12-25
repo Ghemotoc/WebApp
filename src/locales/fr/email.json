@@ -224,8 +224,8 @@
     "replyInApp": "Toute la conversation est dans Demandes d’aide : {{link}}",
     "safetyLine": "Quelqu’un est en danger ? Appelle le numéro d’urgence local (112 dans l’UE). Pour signaler un contenu sur {{productName}}, utilise le bouton Signaler à côté de ce contenu, pas cet e-mail.",
     "signOff": "L’équipe d’assistance de {{productName}}",
-    "autoSolvedSubject": "Demande marquée comme résolue [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Nous n’avons pas eu de réponse sur la demande #{{number}} : « {{subject}} ». Nous l’avons donc marquée comme résolue.\n\nTu as encore besoin d’aide ? Réponds en gardant [#{{number}}] dans l’objet : la demande s’ouvre de nouveau.",
+    "autoSolvedSubject": "Demande fermée [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Nous n’avons pas eu de réponse sur la demande #{{number}} : « {{subject}} ». Nous l’avons donc fermée.\n\nTu as encore besoin d’aide ? Réponds en gardant [#{{number}}] dans l’objet : la demande s’ouvre de nouveau.",
     "mergedSubject": "La demande #{{number}} continue sous le numéro #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "La demande #{{number}} : « {{subject}} » portait sur la même chose que la demande #{{mergedInto}}. Nous les avons donc réunies. Nous répondrons dans la demande #{{mergedInto}}.\n\nPour ajouter quelque chose, réponds avec [#{{mergedInto}}] dans l’objet."
   },

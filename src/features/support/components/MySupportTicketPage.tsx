@@ -3,9 +3,9 @@
  * bundle ADMIN-2h1).
  *
  * The messages ("You" and "The support team", never which person on the team, and never an
- * internal note), then a box to answer: answering a solved request, or one waiting for the
- * person, opens it again (criterion 7). A closed request says to ask again; one staff merged
- * into another links to it (part h4a, criterion 9). A number that isn't theirs reads as "not
+ * internal note), then a box to answer: answering a closed request, or one waiting for the
+ * person, opens it again (criterion 7; S1-E11-115). One staff merged into another links to it and
+ * takes no answer (part h4a, criterion 9). A number that isn't theirs reads as "not
  * found". Since NEWLOOK-12b it is board J21 inside Settings' frame (SupportFrame, the trail
  * "Settings / Account / Support requests / Request 2041"): the subject as the title with one meta
  * line under it (the state in bold, the request number, what it is about), the messages as blocks
@@ -79,16 +79,13 @@ function LoadedTicket({
           </Link>
         </p>
       )}
-      {ticket.status === 'closed' && ticket.mergedInto === null && (
-        <p className="m-0 text-ink-muted">{t('ticket.closed', { number: ticket.number })}</p>
-      )}
-      {ticket.status !== 'closed' && <ReplyCard ticket={ticket} state={state} />}
+      {ticket.mergedInto === null && <ReplyCard ticket={ticket} state={state} />}
     </div>
   );
 }
 
 /**
- * The answer box, with the line that says answering opens a solved request.
+ * The answer box, with the line that says answering opens a closed request.
  *
  * @returns the box and the line
  */
@@ -107,7 +104,7 @@ function ReplyCard({ ticket, state }: { ticket: MyTicket; state: ReturnType<type
         waitMinutes={state.waitMinutes}
         onSend={(body) => state.reply(body)}
       />
-      {ticket.status === 'solved' && (
+      {ticket.status === 'closed' && (
         <p className="m-0 type-body text-ink-muted">{t('ticket.reopenNote')}</p>
       )}
     </div>
