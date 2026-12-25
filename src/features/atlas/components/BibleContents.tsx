@@ -88,10 +88,11 @@ function ContentsSection({
   const headingId = `atlas-bible-contents-${section.id}`;
   return (
     <li className="flex min-w-0 flex-col gap-1">
+      {/* The section's name starts at the same left edge as its entries' words (S1-E3-23). */}
       <div className="flex items-center justify-between gap-2">
         <h2
           id={headingId}
-          className="m-0 min-w-0 type-label font-semibold break-words text-ink-heading"
+          className="m-0 min-w-0 pl-3 type-label font-semibold break-words text-ink-heading"
         >
           {sectionName}
         </h2>
@@ -149,7 +150,7 @@ export function BibleContents({ slug, bible, openEntryId, onCreateEntry }: Bible
         {failure === 'other' && <Notice tone="error">{t('bible.contents.createFailed')}</Notice>}
         {failure === 'freeLimit' && <FreeLimitRefusal kind="world_entries" />}
       </div>
-      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+      <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {bible.sections.map((section) => (
           <ContentsSection
             key={section.id}
@@ -163,7 +164,7 @@ export function BibleContents({ slug, bible, openEntryId, onCreateEntry }: Bible
       </ul>
       {/* Board E27: a text button at the foot, its words lined up with the entries. */}
       <Link
-        to={`/plan/s/${slug}/world`}
+        to={`/plan/s/${slug}/world?sections=1`}
         className={buttonClassName({ variant: 'text' }, 'self-start')}
       >
         {t('bible.contents.manage')}

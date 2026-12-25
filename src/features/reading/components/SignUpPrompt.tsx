@@ -13,6 +13,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { brand } from '@/config/brand';
 
@@ -52,16 +53,10 @@ export function SignUpPrompt({ storySlug, chaptersAfter }: SignUpPromptProps) {
           {tSharedLink('teaser.promptBody', { productName: brand.productName })}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <Link
-            to="/sign-in"
-            className="inline-flex h-11 items-center rounded-full button-main px-4 type-body font-semibold no-underline"
-          >
+          <Link to="/sign-in" className={buttonClassName()}>
             {t('reader.signIn')}
           </Link>
-          <Link
-            to={`/s/${storySlug}`}
-            className="inline-flex h-11 items-center rounded-full button-glass px-4 type-body font-semibold no-underline"
-          >
+          <Link to={`/s/${storySlug}`} className={buttonClassName({ variant: 'secondary' })}>
             {t('reader.backToStory')}
           </Link>
         </div>

@@ -99,7 +99,7 @@ function labelLayout(
   if (isLabelAbove) {
     return {
       wrapper: 'flex flex-col items-start gap-2',
-      label: 'type-body font-semibold wrap-anywhere text-ink',
+      label: 'type-label font-semibold wrap-anywhere text-ink-heading',
     };
   }
   if (!isLabelVisible) {

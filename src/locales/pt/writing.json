@@ -91,7 +91,7 @@
       "noFacts": "A categoria e a classificação aparecem aqui",
       "fillsIn": "A capa e o cartão se completam enquanto você avança.",
       "noBlurb": "A sinopse aparece aqui.",
-      "coverNote": "A capa automática é uma Etiqueta. O passo 3 tem mais quatro estilos; a classificação vem no passo 5.",
+      "coverNote": "Nós escolhemos esta capa. Escolha outra no passo 3.",
       "poems_one": "{{count}} poema",
       "poems_few": "{{count}} poemas",
       "poems_many": "{{count}} de poemas",
@@ -217,8 +217,6 @@
     },
     "uploadLater": "Tem uma imagem própria? Salve a história e depois envie a imagem nas configurações dela.",
     "uploadChosen": "A imagem enviada é a capa. Escolha um desenho abaixo para trocar.",
-    "newDesign": "Novo",
-    "designNameNew": "{{name}}, novo",
     "look": {
       "styleLabel": "Estilo",
       "fontLabel": "Fonte do título",

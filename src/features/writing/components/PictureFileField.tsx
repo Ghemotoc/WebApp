@@ -37,7 +37,7 @@ export function PictureFileField({
       : 'chapter-picture-file-hint chapter-picture-file-error';
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor="chapter-picture-file" className="type-body font-semibold text-ink">
+      <label htmlFor="chapter-picture-file" className="type-label font-semibold text-ink-heading">
         {t('pictureDialog.fileLabel')}
       </label>
       <input

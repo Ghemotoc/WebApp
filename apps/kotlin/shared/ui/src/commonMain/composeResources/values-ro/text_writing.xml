@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">Categoria și clasificarea apar aici</string>
     <string name="writing__newStory__preview__fillsIn">Coperta și fișa se completează pe parcurs.</string>
     <string name="writing__newStory__preview__noBlurb">Descrierea apare aici.</string>
-    <string name="writing__newStory__preview__coverNote">Coperta automată e o Etichetă. Pasul 3 are încă patru variante; clasificarea vine la pasul 5.</string>
+    <string name="writing__newStory__preview__coverNote">Coperta asta am ales-o noi. Poți alege alta la pasul 3.</string>
     <string name="writing__newStory__preview__changesTitle">Ce schimbă fiecare alegere</string>
     <string name="writing__newStory__preview__changesText">Teatrul folosește scene și o listă de personaje. Poezia folosește așezarea pentru poezie. Dacă schimbi categoria mai târziu, textul rămâne.</string>
     <!-- %1 = count -->
@@ -215,9 +215,6 @@
     <string name="writing__cover__colourNames__linkblue">Indigo</string>
     <string name="writing__cover__uploadLater">Imagine proprie? Salvează povestea, apoi încarc-o din setările ei.</string>
     <string name="writing__cover__uploadChosen">Imaginea încărcată e coperta. Alege un model mai jos ca să schimbi.</string>
-    <string name="writing__cover__newDesign">Nou</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, nou</string>
     <string name="writing__cover__look__styleLabel">Aspect</string>
     <string name="writing__cover__look__fontLabel">Fontul titlului</string>
     <string name="writing__cover__look__styles__label">Etichetă</string>

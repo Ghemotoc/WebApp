@@ -55,20 +55,28 @@ function UserSearchForm({ lookup }: { lookup: Lookup }) {
       role="search"
       aria-label={t('users.searchFormLabel')}
       onSubmit={handleSubmit}
-      className="flex flex-wrap items-end gap-3"
+      className="flex flex-col gap-2"
     >
-      <div className="w-full max-w-[480px]">
-        <TextInput
-          id="users-search"
-          label={t('users.searchLabel')}
-          hint={t('users.searchHint')}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-        />
+      {/* The hint stands under the row, not in the field's own column, so the field and the button
+          share their bottom edge; both are 44 px tall (Sasha, DESIGN, 25 Dec 2026; S1-E3-23). */}
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="w-full max-w-[480px]">
+          <TextInput
+            id="users-search"
+            label={t('users.searchLabel')}
+            aria-describedby="users-search-hint"
+            className="h-11"
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+          />
+        </div>
+        <Button type="submit" disabled={lookup.isSearching}>
+          {t('users.search')}
+        </Button>
       </div>
-      <Button type="submit" disabled={lookup.isSearching}>
-        {t('users.search')}
-      </Button>
+      <p id="users-search-hint" className="m-0 type-meta text-ink-muted">
+        {t('users.searchHint')}
+      </p>
     </form>
   );
 }

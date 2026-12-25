@@ -89,7 +89,7 @@
       "noFacts": "Category and rating show here",
       "fillsIn": "The cover and card fill in as you go.",
       "noBlurb": "The blurb shows here.",
-      "coverNote": "The automatic cover is a Label. Step 3 has four more looks; rating comes in step 5.",
+      "coverNote": "We picked this cover. Choose another in step 3.",
       "poems_one": "{{count}} poem",
       "poems_few": "{{count}} poems",
       "poems_other": "{{count}} poems",
@@ -214,8 +214,6 @@
     },
     "uploadLater": "Own picture? Save the story, then upload it in story settings.",
     "uploadChosen": "The uploaded picture is the cover. Pick a design below to switch.",
-    "newDesign": "New",
-    "designNameNew": "{{name}}, new",
     "look": {
       "styleLabel": "Look",
       "fontLabel": "Title font",

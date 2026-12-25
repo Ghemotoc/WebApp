@@ -62,8 +62,8 @@ test.describe('from a new story to a published chapter (S1-E3-19)', () => {
       // Step 1: Next with nothing picked goes to the category cards, where the message is.
       await page.getByRole('button', { name: 'Next', exact: true }).click();
       const fiction = page
-        .getByRole('group', { name: 'What are you writing?' })
-        .getByRole('button', { name: /^Fiction/ });
+        .getByRole('radiogroup', { name: 'What are you writing?' })
+        .getByRole('radio', { name: /^Fiction/ });
       await expect(fiction).toBeFocused();
       await expect(fiction).toBeInViewport();
 

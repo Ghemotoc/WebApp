@@ -89,7 +89,7 @@
       "noFacts": "Hier stehen Kategorie und Altersfreigabe",
       "fillsIn": "Cover und Karte füllen sich, während du schreibst.",
       "noBlurb": "Hier steht der Klappentext.",
-      "coverNote": "Das automatische Cover hat ein Etikett. In Schritt 3 gibt es vier weitere Stile; die Altersfreigabe kommt in Schritt 5.",
+      "coverNote": "Dieses Cover haben wir ausgesucht. In Schritt 3 kannst du ein anderes wählen.",
       "poems_one": "{{count}} Gedicht",
       "poems_few": "{{count}} Gedichte",
       "poems_other": "{{count}} Gedichte",
@@ -214,8 +214,6 @@
     },
     "uploadLater": "Hast du ein eigenes Bild? Speichere die Geschichte und lade es dann in ihren Einstellungen hoch.",
     "uploadChosen": "Das hochgeladene Bild ist das Cover. Wähle unten ein Design, um zu wechseln.",
-    "newDesign": "Neu",
-    "designNameNew": "{{name}}, neu",
     "look": {
       "styleLabel": "Stil",
       "fontLabel": "Schrift des Titels",

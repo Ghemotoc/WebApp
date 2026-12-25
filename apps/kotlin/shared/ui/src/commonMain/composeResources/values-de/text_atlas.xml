@@ -190,11 +190,12 @@
     <string name="atlas__characters__newName">Neue Figur</string>
     <string name="atlas__characters__filter">Figuren filtern</string>
     <string name="atlas__characters__filterHint">Nach Namen oder nach dem, wie sie sonst noch heißen</string>
-    <string name="atlas__characters__none">Noch keine Figuren. Füge mit „Neue Figur“ eine hinzu.</string>
+    <string name="atlas__characters__none">Noch keine Figuren</string>
+    <string name="atlas__characters__noneNote">Füge die erste hinzu. Ein Name genügt.</string>
     <!-- %1 = filter -->
     <string name="atlas__characters__noMatch">Keine Figur passt zu „%1$s“.</string>
     <string name="atlas__characters__choose">Wähle eine Figur, um ihren Steckbrief zu öffnen</string>
-    <string name="atlas__characters__chooseNote">Oder füge mit „Neue Figur“ eine hinzu. Dieser Hinweis verschwindet nach 3 Besuchen.</string>
+    <string name="atlas__characters__chooseNote">Oder füge mit „Neue Figur“ eine hinzu.</string>
     <string name="atlas__characters__backToCast">Figuren</string>
     <string name="atlas__characters__notFound">Diese Figur gibt es in dieser Geschichte nicht mehr.</string>
     <string name="atlas__characters__createFailed">Die Figur wurde nicht hinzugefügt. Versuche es noch einmal.</string>
@@ -511,7 +512,8 @@
     <string name="atlas__bible__contents__newEntryName">Neuer Eintrag</string>
     <string name="atlas__bible__contents__noEntries">Noch keine Einträge.</string>
     <string name="atlas__bible__contents__createFailed">Der Eintrag wurde nicht angelegt. Versuche es noch einmal.</string>
-    <string name="atlas__bible__pick">Wähle einen Eintrag zum Lesen oder verwalte hier die Abschnitte.</string>
+    <string name="atlas__bible__pick">Wähle einen Eintrag zum Lesen</string>
+    <string name="atlas__bible__pickNote">Oder füge mit „Neuer Eintrag“ einen hinzu.</string>
     <string name="atlas__bible__entryNotFound">Diesen Eintrag gibt es in dieser Welt nicht mehr.</string>
     <string name="atlas__bible__sections__heading">Abschnitte verwalten</string>
     <string name="atlas__bible__sections__hint">Zieh einen Abschnitt oder nutze „Nach oben“ und „Nach unten“, um die Reihenfolge zu ändern. Nur leere Abschnitte lassen sich löschen.</string>

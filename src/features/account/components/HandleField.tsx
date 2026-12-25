@@ -68,7 +68,7 @@ export function HandleField(props: HandleFieldProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="type-body font-semibold text-ink">
+      <label htmlFor={id} className="type-label font-semibold text-ink-heading">
         {t('handle.label')}
       </label>
       <div className="relative">

@@ -136,7 +136,7 @@ export function LanguagePicker(props: LanguagePickerProps) {
   return (
     <div className="flex flex-col gap-2">
       {/* The visible label; SearchInput carries the same words as the field's own label. */}
-      <span aria-hidden="true" className="type-body font-semibold text-ink">
+      <span aria-hidden="true" className="type-label font-semibold text-ink-heading">
         {label}
       </span>
       {chosen !== null && <LanguageChip label={chosen} onRemove={() => onChange('')} />}

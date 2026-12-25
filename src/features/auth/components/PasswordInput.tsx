@@ -55,7 +55,7 @@ export function PasswordInput({
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="type-body font-semibold text-ink">
+      <label htmlFor={id} className="type-label font-semibold text-ink-heading">
         {label}
       </label>
       <div className="relative">

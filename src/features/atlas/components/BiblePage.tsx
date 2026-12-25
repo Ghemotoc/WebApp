@@ -4,9 +4,9 @@
  * (stories S1-E17-17 and S1-E17-18).
  *
  * The Story Atlas top bar, the heading with "New entry" under it, then the contents (every
- * section and its entries) and beside them either the open entry or "Manage sections" (user
- * stories bundle 6, story 6.8, board E27). "New entry" makes an entry and opens it ready to write
- * (?edit). On a phone the contents are their own screen: an open entry hides them and shows
+ * section and its entries) and beside them the open entry, or a box that says to pick one (user
+ * stories bundle 6, story 6.8, board E27). "Manage sections" opens at ?sections=1 (S1-E3-23). "New entry" makes an entry and opens it ready to write
+ * (?edit). On a phone the contents are their own screen: an open entry or the form hides them and shows
  * "Sections" to go back. Only the writer sees any of it.
  * For a book in a series (PREMIUM-2b, board E42): "Add from the series" beside New entry, and the
  * filter (Everything in this book, From the series, This book only) with its count line above
@@ -38,6 +38,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 import { AtlasPageHeading } from './AtlasPageHeading';
 import { AtlasFrame } from './AtlasFrame';
 import { AddFromSeriesButton } from './AddFromSeriesDialog';
+import { AtlasEmptyBox } from './AtlasEmptyBox';
 import { BibleContents } from './BibleContents';
 import { BibleEntryView } from './BibleEntryView';
 import { BibleSectionsManager } from './BibleSectionsManager';
@@ -88,7 +89,47 @@ function EntriesSeriesNote({ bible }: { bible: StoryBible }) {
   return <SeriesListNote kind="entries" seriesName={bible.series.name} />;
 }
 
-/** The contents and the right-hand side: the open entry, or the section manager. */
+/** What stands beside the contents. */
+interface BiblePaneProps {
+  slug: string;
+  bible: StoryBible;
+  entryId: string | undefined;
+  /** True at ?sections=1, the address of "Manage sections". */
+  isManaging: boolean;
+}
+
+/**
+ * The right-hand side: the open entry, "Manage sections" at its own address, or a box that says to
+ * pick an entry. On a phone the box is left out, because the list stands alone there.
+ */
+function BiblePane({ slug, bible, entryId, isManaging }: BiblePaneProps) {
+  const { t } = useAtlasTranslation();
+  const changers = useStoryBible(slug);
+  if (entryId === undefined && !isManaging) {
+    return (
+      <div className="hidden min-w-0 lg:block">
+        <AtlasEmptyBox icon="book" title={t('bible.pick')} note={t('bible.pickNote')} />
+      </div>
+    );
+  }
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <BackToSections slug={slug} />
+      {entryId !== undefined && <OpenEntry slug={slug} bible={bible} entryId={entryId} />}
+      {isManaging && (
+        <BibleSectionsManager
+          bible={bible}
+          addSection={changers.addSection}
+          renameSection={changers.renameSection}
+          moveSection={changers.moveSection}
+          removeSection={changers.removeSection}
+        />
+      )}
+    </div>
+  );
+}
+
+/** The contents and the right-hand side: the open entry, the form or the box. */
 function BibleBody({
   slug,
   bible,
@@ -101,9 +142,14 @@ function BibleBody({
   const { t } = useAtlasTranslation();
   const navigate = useNavigate();
   const changers = useStoryBible(slug);
+  const [searchParams] = useSearchParams();
   const bibleAddress = `/plan/s/${slug}/world`;
-  // Story 6.8: on a phone the sections list is its own screen, so an open entry hides it.
-  const contentsClass = entryId === undefined ? 'flex' : 'hidden lg:flex';
+  // "Manage sections" has its own address, so Back works (S1-E3-23). A story world with no section
+  // left has nothing else to show, so the form opens there too.
+  const isManaging =
+    entryId === undefined && (searchParams.has('sections') || bible.sections.length === 0);
+  // Story 6.8: on a phone the sections list is its own screen, so an open entry or the form hides it.
+  const contentsClass = entryId === undefined && !isManaging ? 'flex' : 'hidden lg:flex';
   // PREMIUM-2b: in a book of a series the filter narrows the contents' entries.
   const [seriesFilter, setSeriesFilter] = useState<SeriesFilter>('all');
   const shownBible = { ...bible, entries: filterBySeries(bible.entries, seriesFilter) };
@@ -138,20 +184,7 @@ function BibleBody({
         />
         <EntriesSeriesNote bible={bible} />
       </div>
-      <div className="flex min-w-0 flex-col gap-4">
-        {entryId !== undefined && <BackToSections slug={slug} />}
-        {entryId === undefined && <p className="m-0 type-body text-ink-muted">{t('bible.pick')}</p>}
-        {entryId !== undefined && <OpenEntry slug={slug} bible={bible} entryId={entryId} />}
-        {entryId === undefined && (
-          <BibleSectionsManager
-            bible={bible}
-            addSection={changers.addSection}
-            renameSection={changers.renameSection}
-            moveSection={changers.moveSection}
-            removeSection={changers.removeSection}
-          />
-        )}
-      </div>
+      <BiblePane slug={slug} bible={bible} entryId={entryId} isManaging={isManaging} />
     </div>
   );
 }

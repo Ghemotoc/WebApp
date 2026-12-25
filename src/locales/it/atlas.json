@@ -183,10 +183,11 @@
     "count_other": "{{count}} personaggi",
     "filter": "Filtra i personaggi",
     "filterHint": "Per nome, o per un altro nome con cui sono conosciuti",
-    "none": "Ancora nessun personaggio. Aggiungine uno con Nuovo personaggio.",
+    "none": "Ancora nessun personaggio",
+    "noneNote": "Aggiungi il primo. Basta un nome.",
     "noMatch": "Nessuno corrisponde a “{{filter}}”.",
     "choose": "Scegli un personaggio per aprire la sua scheda",
-    "chooseNote": "Oppure aggiungine uno con Nuovo personaggio. Questo consiglio sparisce dopo 3 visite.",
+    "chooseNote": "Oppure aggiungine uno con Nuovo personaggio.",
     "backToCast": "Personaggi",
     "notFound": "Questo personaggio non è più nella storia.",
     "createFailed": "Il personaggio non è stato aggiunto. Riprova.",
@@ -505,7 +506,8 @@
       "noEntries": "Ancora nessuna voce.",
       "createFailed": "La voce non è stata creata. Riprova."
     },
-    "pick": "Scegli una voce da leggere, o gestisci qui le sezioni.",
+    "pick": "Scegli una voce da leggere",
+    "pickNote": "Oppure aggiungine una con Nuova voce.",
     "entryNotFound": "Questa voce non è più nel mondo della storia.",
     "sections": {
       "heading": "Gestisci le sezioni",

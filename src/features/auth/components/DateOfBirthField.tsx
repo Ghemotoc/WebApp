@@ -161,7 +161,7 @@ function boxLinks(whyId: string, errorId: string, problem: string | undefined): 
 function BirthDateLegend({ whyId }: { whyId: string }) {
   const { t } = useAuthTranslation();
   return (
-    <legend className="relative mb-2 flex items-center gap-2 p-0 type-body font-semibold text-ink">
+    <legend className="relative mb-2 flex items-center gap-2 p-0 type-label font-semibold text-ink-heading">
       {t('signUp.birthDate.label')}
       <InfoTooltip
         tooltipId={whyId}

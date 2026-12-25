@@ -183,10 +183,11 @@
     "count_other": "{{count}} personajes",
     "filter": "Filtrar los personajes",
     "filterHint": "Por su nombre o por otros nombres que tenga",
-    "none": "Todavía no hay personajes. Agrega uno con Personaje nuevo.",
+    "none": "Todavía no hay personajes",
+    "noneNote": "Agrega el primero. Basta con un nombre.",
     "noMatch": "Nadie coincide con “{{filter}}”.",
     "choose": "Elige un personaje para abrir su ficha",
-    "chooseNote": "O agrega uno con Personaje nuevo. Este consejo desaparece después de 3 visitas.",
+    "chooseNote": "O agrega uno con Personaje nuevo.",
     "backToCast": "Personajes",
     "notFound": "Ese personaje ya no está en esta historia.",
     "createFailed": "No se agregó el personaje. Inténtalo de nuevo.",
@@ -505,7 +506,8 @@
       "noEntries": "Todavía no hay entradas.",
       "createFailed": "No se creó la entrada. Inténtalo de nuevo."
     },
-    "pick": "Elige una entrada para leerla o gestiona aquí las secciones.",
+    "pick": "Elige una entrada para leer",
+    "pickNote": "O agrega una con Entrada nueva.",
     "entryNotFound": "Esa entrada ya no está en este mundo.",
     "sections": {
       "heading": "Administrar las secciones",

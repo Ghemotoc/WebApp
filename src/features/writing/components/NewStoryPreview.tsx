@@ -5,8 +5,9 @@
  * name, the facts line (newStoryPreviewFacts) and the blurb in small type, in italics while it is
  * empty ("The blurb shows here."; on step 1 "The cover and the card fill in as the steps go.").
  * Under it, what the open step needs said: on step 1 a second box, "What each pick changes"; on
- * step 2 of a story (not a book of poems) the line about the automatic cover and step 5.
- * Who shows it: NewStoryPage, beside the steps from 1200 px and after them below that. What it
+ * step 2 of a story (not a book of poems) the line about the cover we picked.
+ * Who shows it: NewStoryPage, beside the steps from 1200 px and after them below that, except on
+ * step 3, where the form has the cover's own preview below 1200 px (S1-E3-23). What it
  * calls: DrawnCover with the automatic cover (S1-E3-13), useGenres and MetaLine.
  */
 import { useTranslation } from 'react-i18next';
@@ -19,6 +20,9 @@ import { cn } from '@/lib/utils';
 import type { StoryAnswers } from '../hooks/storyAnswers';
 import { useGenres } from '../hooks/useGenres';
 import { newStoryPreviewFacts } from '../lib/newStoryPreviewFacts';
+
+/** Step 3, the cover, counted from 0. */
+const coverStepIndex = 2;
 
 /** What the preview needs. */
 export interface NewStoryPreviewProps {
@@ -72,7 +76,10 @@ export function NewStoryPreview({ answers, penName, openIndex }: NewStoryPreview
   const shownTitle = answers.title.trim() === '' ? t('newStory.preview.untitled') : answers.title;
   const hasCoverNote = openIndex === 1 && answers.categorySlug !== 'poetry';
   return (
-    <aside aria-label={t('newStory.preview.kicker')} className="flex flex-col gap-6">
+    <aside
+      aria-label={t('newStory.preview.kicker')}
+      className={cn('flex flex-col gap-6', openIndex === coverStepIndex && 'max-[1199px]:hidden')}
+    >
       <section className="flex flex-col gap-3 rounded-card border border-border bg-page p-6">
         <p className="m-0 type-kicker">{t('newStory.preview.kicker')}</p>
         <div className="grid grid-cols-[112px_minmax(0,1fr)] items-start gap-4">

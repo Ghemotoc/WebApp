@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">Kategori och åldersgräns visas här</string>
     <string name="writing__newStory__preview__fillsIn">Omslaget och kortet fylls i medan du skriver.</string>
     <string name="writing__newStory__preview__noBlurb">Baksidestexten visas här.</string>
-    <string name="writing__newStory__preview__coverNote">Det automatiska omslaget är en Etikett. I steg 3 finns fyra stilar till. Åldersgränsen kommer i steg 5.</string>
+    <string name="writing__newStory__preview__coverNote">Vi valde det här omslaget. Välj ett annat i steg 3.</string>
     <string name="writing__newStory__preview__changesTitle">Vad varje val ändrar</string>
     <string name="writing__newStory__preview__changesText">Pjäser har scener och en rollista. Poesi visas som vers. Om du byter kategori senare finns texten kvar.</string>
     <!-- %1 = count -->
@@ -215,9 +215,6 @@
     <string name="writing__cover__colourNames__linkblue">Indigo</string>
     <string name="writing__cover__uploadLater">Egen bild? Spara berättelsen och ladda sedan upp bilden i berättelsens inställningar.</string>
     <string name="writing__cover__uploadChosen">Den uppladdade bilden är omslaget. Välj ett motiv nedan för att byta.</string>
-    <string name="writing__cover__newDesign">Ny</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, ny</string>
     <string name="writing__cover__look__styleLabel">Stil</string>
     <string name="writing__cover__look__fontLabel">Titelns typsnitt</string>
     <string name="writing__cover__look__styles__label">Etikett</string>

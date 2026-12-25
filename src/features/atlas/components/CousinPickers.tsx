@@ -35,7 +35,7 @@ export function CousinPickers({ idPrefix, degree, removed, change }: CousinPicke
       <Select
         id={`${idPrefix}-cousin-degree`}
         label={t('connections.add.cousinDegree')}
-        isLabelVisible
+        isLabelAbove
         options={degrees.map((value) => ({
           value: String(value),
           label: t(`connections.add.cousinDegree${value}`),
@@ -46,7 +46,7 @@ export function CousinPickers({ idPrefix, degree, removed, change }: CousinPicke
       <Select
         id={`${idPrefix}-cousin-removed`}
         label={t('connections.add.cousinRemoved')}
-        isLabelVisible
+        isLabelAbove
         options={generationsApart.map((value) => ({
           value: String(value),
           label: t(`connections.add.cousinRemoved${value}`),

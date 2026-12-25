@@ -29,6 +29,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { CanvaCoverLink } from '@/features/canva/components/CanvaCoverLink';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { CoverUploadField } from '@/features/pictures/components/CoverUploadField';
+import { cn } from '@/lib/utils';
 import type { StoryCoverChoice } from '@/schemas/story';
 
 import { CoverColourSwatches } from './CoverColourSwatches';
@@ -45,6 +46,11 @@ export interface CoverSectionProps {
   onChange: (cover: StoryCoverChoice) => void;
   /** False on Story settings, which shows the preview at the side of the page (board D07). */
   isPreviewShown?: boolean;
+  /**
+   * True on a new story, whose page has the preview at its side from 1200 px: this one then shows
+   * only on narrower screens, so the cover is never drawn twice (S1-E3-23).
+   */
+  isPreviewBeside?: boolean;
   /** True in Story settings, where the story exists and a picture can be uploaded (S1-E10-05). */
   canUpload?: boolean;
   /**
@@ -106,26 +112,29 @@ function usePreviewLabel(choice: DrawnCoverChoice, title: string, penName: strin
   });
 }
 
-/** The preview and its label. */
+/** The preview under its kicker, and what a screen reader hears for it. */
 function CoverPreview({
   choice,
   title,
   penName,
-}: {
+  isPreviewBeside,
+}: Required<Pick<CoverSectionProps, 'title' | 'penName' | 'isPreviewBeside'>> & {
   choice: DrawnCoverChoice;
-  title: string;
-  penName: string;
 }) {
+  const { t } = useTranslation('writing');
   const label = usePreviewLabel(choice, title, penName);
   return (
-    <div className="flex flex-col gap-2" role="img" aria-label={label}>
-      <DrawnCover
-        title={title}
-        penName={penName}
-        choice={choice}
-        size="preview"
-        className="w-[180px]"
-      />
+    <div className={cn('flex flex-col gap-2', isPreviewBeside && 'min-[1200px]:hidden')}>
+      <Eyebrow>{t('cover.preview')}</Eyebrow>
+      <div role="img" aria-label={label}>
+        <DrawnCover
+          title={title}
+          penName={penName}
+          choice={choice}
+          size="preview"
+          className="w-[180px]"
+        />
+      </div>
     </div>
   );
 }
@@ -179,6 +188,7 @@ export function CoverSection({
   canUpload = false,
   look,
   isPreviewShown = true,
+  isPreviewBeside = false,
 }: CoverSectionProps) {
   const { t } = useTranslation('writing');
   const drawnChoice = cover.kind === 'drawn' ? cover : null;
@@ -202,10 +212,12 @@ export function CoverSection({
       <div className="flex flex-col gap-6 md:flex-row md:items-start">
         {/* Story settings shows the preview at the side of the page (board D07), so not here. */}
         {isPreviewShown && (
-          <div className="flex flex-col gap-2">
-            <Eyebrow>{t('cover.preview')}</Eyebrow>
-            <CoverPreview choice={previewChoice} title={shownTitle} penName={penName} />
-          </div>
+          <CoverPreview
+            choice={previewChoice}
+            title={shownTitle}
+            penName={penName}
+            isPreviewBeside={isPreviewBeside}
+          />
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <p className="m-0 type-body font-semibold text-ink">{t('cover.pickBackground')}</p>

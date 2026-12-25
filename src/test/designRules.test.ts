@@ -201,7 +201,6 @@ const infoPillUsers = new Set([
   '/src/features/website/lib/listBackgrounds.ts',
   '/src/features/writing/components/ChapterEmbedNodeView.tsx',
   '/src/features/writing/components/ChapterPictureCard.tsx',
-  '/src/features/writing/components/DrawnCoverPicker.tsx',
 ]);
 
 /**

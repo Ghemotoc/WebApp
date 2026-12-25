@@ -28,9 +28,13 @@ import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './su
 
 const writerStoryId = '00000000-0000-4000-9000-000000000001';
 const bibleAddress = '/plan/s/statia-meteo-seed01/world';
+/** "Manage sections" has its own address (S1-E3-23). */
+const sectionsAddress = `${bibleAddress}?sections=1`;
 const suspendedUserId = '00000000-0000-4000-8000-000000000013';
 const axeEntryId = 'e2e17170-0000-4000-8000-000000000001';
 const axeBible = '/plan/s/atlas-bible-seed01/world';
+/** The heading of the sections form, in the two languages the views use. */
+const manageSections = /^(Manage sections|Organizează secțiunile)$/;
 
 /** Puts the writer's bible back to the seven defaults and removes this spec's story. */
 function cleanUp() {
@@ -134,6 +138,16 @@ test.describe('Story Atlas story world, once the bible (S1-E17-17 and S1-E17-18)
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', bibleAddress);
+    // With no entry open the page says to pick one; the form opens only when asked for, and Back
+    // closes it (S1-E3-23).
+    const formHeading = page.getByRole('heading', { name: 'Manage sections' });
+    await expect(page.getByText('Pick an entry to read')).toBeVisible();
+    await expect(formHeading).toHaveCount(0);
+    await page.getByRole('link', { name: 'Manage sections' }).click();
+    await expect(formHeading).toBeVisible();
+    await page.goBack();
+    await expect(formHeading).toHaveCount(0);
+    await page.getByRole('link', { name: 'Manage sections' }).click();
     await expect(page.getByRole('link', { name: 'Story world' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -205,7 +219,7 @@ test.describe('Story Atlas story world, once the bible (S1-E17-17 and S1-E17-18)
   });
 
   test('only an empty section can be deleted, and each delete asks twice', async ({ browser }) => {
-    const page = await openAs(browser, 'adult_writer', bibleAddress);
+    const page = await openAs(browser, 'adult_writer', sectionsAddress);
     await page.getByRole('button', { name: 'Delete Creatures' }).click();
     await expect(page.getByText('Delete “Creatures”? No undo.')).toBeFocused();
     await page.getByRole('button', { name: 'Yes, delete' }).click();
@@ -231,6 +245,7 @@ test.describe('Story Atlas story world, once the bible (S1-E17-17 and S1-E17-18)
     await expect(page).toHaveURL(/\/world$/);
     await expect(page.getByRole('link', { name: 'Old harbour' })).toHaveCount(0);
     // Now empty, the section goes.
+    await page.getByRole('link', { name: 'Manage sections' }).click();
     await page.getByRole('button', { name: 'Delete Creatures' }).click();
     await page.getByRole('button', { name: 'Yes, delete' }).click();
     await expect.poll(async () => contentsOrder(page)).toEqual(defaults);
@@ -252,11 +267,17 @@ test.describe('Story Atlas story world, once the bible (S1-E17-17 and S1-E17-18)
     await page.getByRole('link', { name: 'Sections', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${axeBible}$`));
     await expect(contents).toBeVisible();
+    // "Manage sections" is a screen of its own too, with the same way back (S1-E3-23).
+    await page.getByRole('link', { name: 'Manage sections' }).click();
+    await expect(page.getByRole('heading', { name: 'Manage sections' })).toBeVisible();
+    await expect(contents).toBeHidden();
+    await page.getByRole('link', { name: 'Sections', exact: true }).click();
+    await expect(contents).toBeVisible();
     await context.close();
   });
 
-  for (const view of everyView([`${axeBible}/${axeEntryId}`, axeBible])) {
-    test(`the bible passes axe at ${view.address.endsWith('world') ? 'sections' : 'entry'}, ${view.width} px, ${view.theme}, ${view.language}`, async ({
+  for (const view of everyView([`${axeBible}/${axeEntryId}`, axeBible, `${axeBible}?sections=1`])) {
+    test(`the bible passes axe at ${view.address.split('/world')[1] ?? ''}, ${view.width} px, ${view.theme}, ${view.language}`, async ({
       browser,
     }) => {
       runSql(
@@ -269,6 +290,8 @@ test.describe('Story Atlas story world, once the bible (S1-E17-17 and S1-E17-18)
       // With an entry open a phone shows only the entry; the sections list is its own screen.
       if (view.address.endsWith('world')) {
         await expect(page.getByRole('link', { name: 'Farul', exact: true })).toBeVisible();
+      } else if (view.address.endsWith('sections=1')) {
+        await expect(page.getByRole('heading', { name: manageSections })).toBeVisible();
       } else {
         await expect(page.getByRole('heading', { level: 2, name: 'Farul' })).toBeVisible();
       }

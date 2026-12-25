@@ -89,7 +89,7 @@
       "noFacts": "Kategori och åldersgräns visas här",
       "fillsIn": "Omslaget och kortet fylls i medan du skriver.",
       "noBlurb": "Baksidestexten visas här.",
-      "coverNote": "Det automatiska omslaget är en Etikett. I steg 3 finns fyra stilar till. Åldersgränsen kommer i steg 5.",
+      "coverNote": "Vi valde det här omslaget. Välj ett annat i steg 3.",
       "poems_one": "{{count}} dikt",
       "poems_few": "{{count}} dikter",
       "poems_other": "{{count}} dikter",
@@ -214,8 +214,6 @@
     },
     "uploadLater": "Egen bild? Spara berättelsen och ladda sedan upp bilden i berättelsens inställningar.",
     "uploadChosen": "Den uppladdade bilden är omslaget. Välj ett motiv nedan för att byta.",
-    "newDesign": "Ny",
-    "designNameNew": "{{name}}, ny",
     "look": {
       "styleLabel": "Stil",
       "fontLabel": "Titelns typsnitt",

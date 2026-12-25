@@ -6,12 +6,15 @@
  * Every step but the last is a link, underlined and at least 24 px tall (CLAUDE.md rule 9). The
  * last step is the page itself: plain text marked aria-current="page". The chevrons are drawn for
  * the eye only (aria-hidden), so a screen reader reads a list of steps.
- * Who shows it: the account pages (reports, support requests, moderator mail). What it calls:
- * React Router's Link.
+ * Who shows it: the account pages (reports, support requests, moderator mail) and, since S1-E3-23
+ * (Sasha, DESIGN, 25 Dec 2026: always the small chevron), the writing, forum and space pages
+ * through WritingBreadcrumb, ForumBreadcrumb and SpaceBreadcrumb. What it calls: React Router's
+ * Link and languageAttributes for a title in another language.
  */
 import { Link } from 'react-router';
 
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One step of the trail: a linked step has an address, the current page has none. */
 export interface BreadcrumbStep {
@@ -19,6 +22,8 @@ export interface BreadcrumbStep {
   label: string;
   /** Where the step leads; left out on the last step, the page itself. */
   to?: string;
+  /** The step's language, when it is a title in another language than the interface (WCAG 3.1.2). */
+  lang?: string;
 }
 
 /** What the trail needs. */
@@ -65,12 +70,17 @@ function BreadcrumbItem({
       {step.to === undefined ? (
         <span
           aria-current="page"
+          {...languageAttributes(step.lang)}
           className={`min-w-0 font-semibold wrap-anywhere ${currentColour}`}
         >
           {step.label}
         </span>
       ) : (
-        <Link to={step.to} className={`${stepLinkClassName} ${linkColour}`}>
+        <Link
+          to={step.to}
+          {...languageAttributes(step.lang)}
+          className={`${stepLinkClassName} ${linkColour}`}
+        >
           {step.label}
         </Link>
       )}

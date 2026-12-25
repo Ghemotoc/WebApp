@@ -190,11 +190,12 @@
     <string name="atlas__characters__newName">Ny karaktär</string>
     <string name="atlas__characters__filter">Filtrera karaktärer</string>
     <string name="atlas__characters__filterHint">På namn eller på andra namn de har</string>
-    <string name="atlas__characters__none">Inga karaktärer än. Lägg till en med Ny karaktär.</string>
+    <string name="atlas__characters__none">Inga karaktärer än</string>
+    <string name="atlas__characters__noneNote">Lägg till den första. Det räcker med ett namn.</string>
     <!-- %1 = filter -->
     <string name="atlas__characters__noMatch">Ingen stämmer med ”%1$s”.</string>
     <string name="atlas__characters__choose">Välj en karaktär för att öppna karaktärsbladet</string>
-    <string name="atlas__characters__chooseNote">Eller lägg till en med Ny karaktär. Tipset försvinner efter 3 besök.</string>
+    <string name="atlas__characters__chooseNote">Eller lägg till en med Ny karaktär.</string>
     <string name="atlas__characters__backToCast">Karaktärer</string>
     <string name="atlas__characters__notFound">Karaktären finns inte längre i berättelsen.</string>
     <string name="atlas__characters__createFailed">Det gick inte att lägga till karaktären. Försök igen.</string>
@@ -511,7 +512,8 @@
     <string name="atlas__bible__contents__newEntryName">Ny post</string>
     <string name="atlas__bible__contents__noEntries">Inga poster än.</string>
     <string name="atlas__bible__contents__createFailed">Det gick inte att skapa posten. Försök igen.</string>
-    <string name="atlas__bible__pick">Välj en post att läsa, eller hantera avdelningarna här.</string>
+    <string name="atlas__bible__pick">Välj en post att läsa</string>
+    <string name="atlas__bible__pickNote">Eller lägg till en med Ny post.</string>
     <string name="atlas__bible__entryNotFound">Posten finns inte längre i berättelsens värld.</string>
     <string name="atlas__bible__sections__heading">Hantera avdelningar</string>
     <string name="atlas__bible__sections__hint">Dra en avdelning eller använd Upp och Ned för att ändra ordningen. Bara tomma avdelningar kan raderas.</string>

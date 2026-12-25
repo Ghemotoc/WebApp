@@ -1,9 +1,10 @@
 /**
  * SpaceBreadcrumb: "Forums › Spaces › Fantasy writers' circle", every step but the last a link
  * (bundle FORUMS-2, part a; S1-E8-06; the board's breadcrumb).
+ * The shared Breadcrumb draws it, with the small chevron between the steps (S1-E3-23).
  * Who uses it: SpacePage, NewSpacePage, SpaceSettingsPage and SpaceNewThreadPage.
  */
-import { Link } from 'react-router';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
@@ -15,9 +16,6 @@ interface SpaceBreadcrumbProps {
   current: string;
 }
 
-/** The link style every step shares. */
-const stepLink = 'inline-flex min-h-6 items-center text-link underline';
-
 /**
  * Renders the breadcrumb.
  *
@@ -25,35 +23,17 @@ const stepLink = 'inline-flex min-h-6 items-center text-link underline';
  */
 export function SpaceBreadcrumb({ space, current }: SpaceBreadcrumbProps) {
   const { t } = useSpacesTranslation();
+  // The space is a step of its own only on the pages under it.
+  const spaceStep = space === undefined ? [] : [{ label: space.name, to: `/spaces/${space.slug}` }];
   return (
-    <nav aria-label={t('space.breadcrumb')}>
-      <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 type-body text-ink-muted">
-        <li>
-          <Link to="/forums" className={stepLink}>
-            {t('space.forums')}
-          </Link>
-        </li>
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true">›</span>
-          <Link to="/spaces" className={stepLink}>
-            {t('title')}
-          </Link>
-        </li>
-        {space !== undefined && (
-          <li className="flex items-center gap-2">
-            <span aria-hidden="true">›</span>
-            <Link to={`/spaces/${space.slug}`} className={stepLink}>
-              {space.name}
-            </Link>
-          </li>
-        )}
-        <li className="flex min-w-0 items-center gap-2">
-          <span aria-hidden="true">›</span>
-          <span aria-current="page" className="min-w-0 wrap-anywhere">
-            {current}
-          </span>
-        </li>
-      </ol>
-    </nav>
+    <Breadcrumb
+      label={t('space.breadcrumb')}
+      steps={[
+        { label: t('space.forums'), to: '/forums' },
+        { label: t('title'), to: '/spaces' },
+        ...spaceStep,
+        { label: current },
+      ]}
+    />
   );
 }

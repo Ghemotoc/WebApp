@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">Kategori og aldersgrense vises her</string>
     <string name="writing__newStory__preview__fillsIn">Omslaget og kortet fylles ut underveis.</string>
     <string name="writing__newStory__preview__noBlurb">Baksideteksten vises her.</string>
-    <string name="writing__newStory__preview__coverNote">Det automatiske omslaget er en Etikett. I steg 3 finner du fire andre utseender. Aldersgrensen kommer i steg 5.</string>
+    <string name="writing__newStory__preview__coverNote">Vi valgte dette omslaget. Velg et annet i steg 3.</string>
     <string name="writing__newStory__preview__changesTitle">Hva hvert valg endrer</string>
     <string name="writing__newStory__preview__changesText">Skuespill har scener og en personliste. Poesi har oppsett for dikt. Teksten blir som den er hvis du bytter kategori senere.</string>
     <!-- %1 = count -->
@@ -215,9 +215,6 @@
     <string name="writing__cover__colourNames__linkblue">Indigo</string>
     <string name="writing__cover__uploadLater">Har du et eget bilde? Lagre fortellingen, og last det opp i innstillingene for fortellingen.</string>
     <string name="writing__cover__uploadChosen">Det opplastede bildet er omslaget. Velg et design nedenfor for å bytte.</string>
-    <string name="writing__cover__newDesign">Ny</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, ny</string>
     <string name="writing__cover__look__styleLabel">Utseende</string>
     <string name="writing__cover__look__fontLabel">Skrift i tittelen</string>
     <string name="writing__cover__look__styles__label">Etikett</string>

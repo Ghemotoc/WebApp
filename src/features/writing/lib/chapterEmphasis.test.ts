@@ -3,23 +3,20 @@
  * still format them, and a sum keeps its asterisks.
  */
 import { Editor } from '@tiptap/core';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { editorDocumentToMarkdown, type EditorNode } from './chapterMarkdown';
 import { chapterEditorExtensions } from './editorExtensions';
 
-let editor: Editor | null = null;
-afterEach(() => {
-  editor?.destroy();
-  editor = null;
-});
-
-/** Types a text one character at a time in an empty chapter and gives back what is stored. */
+/**
+ * Types a text one character at a time in an empty chapter and gives back what is stored. Each
+ * editor is closed before the answer: one left open looks at the page a moment later, when the test
+ * page is already gone, and that fails the whole run.
+ */
 function storedAfterTyping(text: string): string {
   const chapter = new Editor({
     extensions: chapterEditorExtensions({ openLinkDialog: () => undefined }),
   });
-  editor = chapter;
   chapter.commands.focus('end');
   for (const character of text) {
     const { from, to } = chapter.state.selection;
@@ -30,7 +27,9 @@ function storedAfterTyping(text: string): string {
     );
     if (handled !== true) chapter.view.dispatch(chapter.state.tr.insertText(character, from, to));
   }
-  return editorDocumentToMarkdown(chapter.getJSON() as EditorNode).trim();
+  const stored = editorDocumentToMarkdown(chapter.getJSON() as EditorNode).trim();
+  chapter.destroy();
+  return stored;
 }
 
 describe('typing emphasis signs', () => {
