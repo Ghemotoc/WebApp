@@ -1,0 +1,18 @@
+goes_into	id	source_notes	already_in_pack	placed_at_existing_mark	placed_with_new_mark	outside_the_book	on_a_title_left_out	not_placed	not_placed_labels	words_added
+decnotes	en-dec-indian-currency-and-finance	127	0	127	0	0	0	0		5205
+decreligiousa	en-dec-geology-and-revelation	178	0	169	0	0	0	9	1 2 3 4 5 6 7 8 9	2410
+decrepairb	en-dec-witchcraft-and-superstitious-record-in-the-south-western-dis	48	0	47	0	0	0	1	32	1709
+decsciencea	en-dec-the-advance-of-science-in-the-last-half-century	10	0	10	0	0	0	0		665
+decnotes	en-dec-psychology-briefer-course	55	0	53	0	0	2	0		1993
+decnotes	en-dec-the-influence-of-darwin-on-philosophy-and-other-essays-in-co	63	0	52	2	0	9	0		4023
+decnotes	en-dec-a-century-of-science-and-other-essays	53	0	43	2	0	7	1	31	660
+decnotes	en-dec-myths-and-dreams	103	0	103	0	0	0	0		1716
+decnotes	en-dec-the-three-additions-to-daniel-a-study	86	0	86	0	0	0	0		2308
+decnotes	en-dec-legends-of-the-city-of-mexico	10	1	0	5	0	4	0		20
+unchanged (notes already in decmythsb)	en-dec-the-worlds-desire	3	3	0	0	0	0	0		0
+decrepairg	en-dec-flatland-a-romance-of-many-dimensions	4	0	0	2	1	0	1	1	147
+unchanged (notes already in decreligiousb)	en-dec-the-man-with-the-book-or-the-bible-among-the-people	11	2	0	0	9	0	0		0
+unchanged (notes already in decwomena)	en-dec-under-two-flags	5	5	0	0	0	0	0		0
+decnotes	en-dec-studies-in-logical-theory	208	0	205	0	0	2	1	42	9107
+# First group, catalogue part (25 Dec 2026): books in their original language, no translator or editor named, the notes the author's. Left out of the group: translations, antiquity, scripture, anthologies and poems, editions with an editor's notes, and false counts (licence points, figure letters, page markers).
+# outside_the_book: the mark stands in text the book does not hold (an editor's preface, a reviewer's appendix). on_a_title_left_out: the mark is on an essay's or chapter's title, which has no place for a mark in our form.
