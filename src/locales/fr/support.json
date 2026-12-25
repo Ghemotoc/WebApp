@@ -71,7 +71,7 @@
     "notFound": "Cette demande est introuvable sur ce compte.",
     "loadFailed": "Impossible de charger cette demande. Réessaie.",
     "mergedInto": "La suite est dans la demande n° {{number}} : elle a été réunie avec une autre sur le même sujet.",
-    "reopenNote": "Répondre à une demande résolue la rouvre.",
+    "reopenNote": "Répondre à une demande fermée la rouvre.",
     "replyHint": "Texte uniquement, pas de fichiers."
   },
   "failures": {

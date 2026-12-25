@@ -56,7 +56,7 @@ test.describe('support tickets to reports and data requests (S1-E11-13, ADMIN-2h
   test('support converts a ticket about a child into a report', async ({ browser }) => {
     const number = addTicket(`Worried about a friend ${stamp}`);
     const page = await openAsSupport(browser, `/staff/support/${number}`);
-    await page.getByLabel('Reason').selectOption('threat_to_minor');
+    await page.getByLabel('Reason', { exact: true }).selectOption('threat_to_minor');
     await page.getByLabel('What the ticket says is wrong').fill('A friend may be in danger.');
     await page.getByRole('button', { name: 'Convert to report' }).click();
     await expect(page.getByText(/Moderators check it by hand/)).toBeVisible();

@@ -1,7 +1,7 @@
 -- Database tests for support tickets, part 1 (story S1-E11-13, part 13a; bundle ADMIN-2h1).
 -- What it proves:
--- - a member starts a numbered ticket and answers it; a solved ticket opens again, a closed one
---   refuses; a signed-out visitor can't start one;
+-- - a member starts a numbered ticket and answers it; a waiting or closed ticket opens
+--   again (S1-E11-115); a signed-out visitor can't start one;
 -- - a member reads only their own tickets, through the functions, and never an internal note or
 --   who on the team answered;
 -- - support, admin and owner read the inbox and every ticket; a moderator and a member don't
@@ -122,8 +122,8 @@ select is((select status from public.my_support_tickets() where number = (select
 reset role;
 update public.support_tickets set status = 'closed', closed_at = now() where number = (select number from first_ticket);
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
-select throws_ok(format('select public.reply_my_support_ticket(%s, %L)', (select number from first_ticket), 'One more'),
-  '23514', null, 'a closed ticket can''t be answered');
+select ok(public.reply_my_support_ticket((select number from first_ticket), 'One more'),
+  'a closed ticket can be answered (S1-E11-115)');
 
 /* ---------- 5. Contact us ---------- */
 

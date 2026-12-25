@@ -71,7 +71,7 @@
     "notFound": "Kunne ikke finde henvendelsen på kontoen.",
     "loadFailed": "Kunne ikke hente henvendelsen. Prøv igen.",
     "mergedInto": "Fortsætter som nr. {{number}}: lagt sammen med en anden om det samme emne.",
-    "reopenNote": "Når du svarer på en løst henvendelse, åbnes den igen.",
+    "reopenNote": "Når du svarer på en lukket henvendelse, åbnes den igen.",
     "replyHint": "Kun tekst, ingen filer."
   },
   "failures": {

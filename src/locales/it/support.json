@@ -71,7 +71,7 @@
     "notFound": "Questa richiesta non risulta sull’account.",
     "loadFailed": "Impossibile caricare questa richiesta. Riprova.",
     "mergedInto": "Continua con il n. {{number}}: l’abbiamo unita a un’altra sullo stesso argomento.",
-    "reopenNote": "Se rispondi a una richiesta risolta, si riapre.",
+    "reopenNote": "Se rispondi a una richiesta chiusa, si riapre.",
     "replyHint": "Solo testo, niente file."
   },
   "failures": {

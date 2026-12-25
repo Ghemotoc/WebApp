@@ -68,7 +68,7 @@
     <string name="support__ticket__loadFailed">Impossible de charger cette demande. Réessaie.</string>
     <!-- %1 = number -->
     <string name="support__ticket__mergedInto">La suite est dans la demande n° %1$s : elle a été réunie avec une autre sur le même sujet.</string>
-    <string name="support__ticket__reopenNote">Répondre à une demande résolue la rouvre.</string>
+    <string name="support__ticket__reopenNote">Répondre à une demande fermée la rouvre.</string>
     <string name="support__ticket__replyHint">Texte uniquement, pas de fichiers.</string>
     <string name="support__failures__refused">Remplis tous les champs.</string>
     <!-- %1 = minutes -->

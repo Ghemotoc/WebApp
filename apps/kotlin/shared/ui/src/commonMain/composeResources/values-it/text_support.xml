@@ -68,7 +68,7 @@
     <string name="support__ticket__loadFailed">Impossibile caricare questa richiesta. Riprova.</string>
     <!-- %1 = number -->
     <string name="support__ticket__mergedInto">Continua con il n. %1$s: l’abbiamo unita a un’altra sullo stesso argomento.</string>
-    <string name="support__ticket__reopenNote">Se rispondi a una richiesta risolta, si riapre.</string>
+    <string name="support__ticket__reopenNote">Se rispondi a una richiesta chiusa, si riapre.</string>
     <string name="support__ticket__replyHint">Solo testo, niente file.</string>
     <string name="support__failures__refused">Compila tutti i campi.</string>
     <!-- %1 = minutes -->

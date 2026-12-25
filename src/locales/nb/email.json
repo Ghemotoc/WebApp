@@ -224,8 +224,8 @@
     "replyInApp": "Les hele samtalen under Henvendelser: {{link}}",
     "safetyLine": "Er noen i fare? Ring nødnummeret der du er. I Norge er det 113 for ambulanse, 112 for politi og 110 for brann. Vil du rapportere noe på {{productName}}, bruker du Rapporter der det står, ikke denne e-posten.",
     "signOff": "Hilsen hjelpeteamet på {{productName}}",
-    "autoSolvedSubject": "Henvendelsen er merket som løst [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Vi har ikke fått svar om #{{number}}: «{{subject}}», så vi har merket henvendelsen som løst.\n\nTrenger du fortsatt hjelp? Svar og behold [#{{number}}] i emnefeltet, så åpnes henvendelsen igjen.",
+    "autoSolvedSubject": "Henvendelsen er lukket [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Vi har ikke fått svar om #{{number}}: «{{subject}}», så vi har lukket henvendelsen.\n\nTrenger du fortsatt hjelp? Svar og behold [#{{number}}] i emnefeltet, så åpnes henvendelsen igjen.",
     "mergedSubject": "Henvendelsen #{{number}} fortsetter som #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "Henvendelsen #{{number}}: «{{subject}}» gjaldt det samme som #{{mergedInto}}, så vi har slått dem sammen. Vi svarer i #{{mergedInto}}.\n\nVil du legge til noe, kan du svare med [#{{mergedInto}}] i emnefeltet."
   },

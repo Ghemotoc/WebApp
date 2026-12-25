@@ -9,7 +9,8 @@
  * Part h2 adds whether each answer was emailed and the link to the closed ticket a follow-up
  * continues. Part h3b adds the canned reply picker above the reply box; part h4a the spam and
  * merge actions, and a line saying a ticket is spam or where it was merged; part h4b Convert to
- * report and Open data request (TicketLinksPanel).
+ * report and Open data request (TicketLinksPanel). Closing with a reason and opening again sit
+ * under the answer box (TicketClosing, S1-E11-115).
  * Who shows it: the router, inside StaffLayout. What it calls: useStaffTicket.
  */
 import { Link, useParams } from 'react-router';
@@ -24,6 +25,7 @@ import { useSupportTranslation } from '../registerSupportTranslations';
 import { CannedReplyPicker } from './CannedReplyPicker';
 import { RequesterPanel } from './RequesterPanel';
 import { SupportReplyForm } from './SupportReplyForm';
+import { TicketClosing } from './TicketClosing';
 import { TicketActionsPanel } from './TicketActionsPanel';
 import { TicketLinksPanel } from './TicketLinksPanel';
 import { TicketFieldsPanel } from './TicketFieldsPanel';
@@ -72,7 +74,7 @@ function useMessageItems(messages: StaffTicketMessage[]): TicketMessageItem[] {
 }
 
 /**
- * The conversation column: messages and the reply box.
+ * The conversation column: messages, the reply box and closing the ticket.
  *
  * @returns the column
  */
@@ -113,6 +115,11 @@ function Conversation({
             }}
           />
         )}
+      />
+      <TicketClosing
+        ticket={ticket}
+        isBusy={state.isChanging}
+        onSave={(changes) => state.change({ kind: 'fields', changes })}
       />
     </div>
   );

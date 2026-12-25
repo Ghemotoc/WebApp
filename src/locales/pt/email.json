@@ -224,8 +224,8 @@
     "replyInApp": "Leia a conversa inteira em Pedidos de suporte: {{link}}",
     "safetyLine": "Alguém está em perigo? Ligue para o número de emergência local (112 na UE). Para denunciar algo no {{productName}}, use o botão Denunciar ao lado do conteúdo, não este e-mail.",
     "signOff": "Equipe de suporte do {{productName}}",
-    "autoSolvedSubject": "Pedido marcado como resolvido [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Não houve resposta sobre o pedido #{{number}}: “{{subject}}”, por isso ele foi marcado como resolvido.\n\nAinda precisa de ajuda? Responda e mantenha [#{{number}}] no assunto; o pedido abre de novo.",
+    "autoSolvedSubject": "Pedido encerrado [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Não houve resposta sobre o pedido #{{number}}: “{{subject}}”, por isso ele foi encerrado.\n\nAinda precisa de ajuda? Responda e mantenha [#{{number}}] no assunto; o pedido abre de novo.",
     "mergedSubject": "O pedido #{{number}} continua como #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "O pedido #{{number}}: “{{subject}}” era sobre o mesmo assunto que o #{{mergedInto}}, por isso juntamos os dois. Respondemos no #{{mergedInto}}.\n\nPara acrescentar algo, responda com [#{{mergedInto}}] no assunto."
   },

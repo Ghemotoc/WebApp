@@ -12782,6 +12782,7 @@ export type Database = {
           assigned_to_user_id: string | null;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at: string | null;
           created_at: string;
           first_replied_at: string | null;
@@ -12808,6 +12809,7 @@ export type Database = {
           assigned_to_user_id?: string | null;
           category?: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason?: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at?: string | null;
           created_at?: string;
           first_replied_at?: string | null;
@@ -12832,6 +12834,7 @@ export type Database = {
           assigned_to_user_id?: string | null;
           category?: Database['public']['Enums']['support_ticket_category'];
           channel?: Database['public']['Enums']['support_ticket_channel'];
+          close_reason?: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at?: string | null;
           created_at?: string;
           first_replied_at?: string | null;
@@ -15526,6 +15529,7 @@ export type Database = {
           assigned_to_me: boolean;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'];
           created_at: string;
           email_only: boolean;
           first_replied_at: string;
@@ -21833,6 +21837,7 @@ export type Database = {
           assigned_to_user_id: string | null;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at: string | null;
           created_at: string;
           first_replied_at: string | null;
@@ -23717,6 +23722,7 @@ export type Database = {
           assigned_to_user_id: string | null;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at: string | null;
           created_at: string;
           first_replied_at: string | null;
@@ -24537,6 +24543,7 @@ export type Database = {
         | 'bug'
         | 'other';
       support_ticket_channel: 'email' | 'contact_form' | 'in_app';
+      support_ticket_close_reason: 'solved' | 'no_answer' | 'duplicate' | 'cannot_help';
       support_ticket_priority: 'low' | 'normal' | 'high' | 'urgent';
       support_ticket_status: 'new' | 'open' | 'pending_on_user' | 'on_hold' | 'solved' | 'closed';
       tag_status: 'waiting' | 'approved' | 'rejected';
@@ -24967,6 +24974,7 @@ export const Constants = {
         'other',
       ],
       support_ticket_channel: ['email', 'contact_form', 'in_app'],
+      support_ticket_close_reason: ['solved', 'no_answer', 'duplicate', 'cannot_help'],
       support_ticket_priority: ['low', 'normal', 'high', 'urgent'],
       support_ticket_status: ['new', 'open', 'pending_on_user', 'on_hold', 'solved', 'closed'],
       tag_status: ['waiting', 'approved', 'rejected'],

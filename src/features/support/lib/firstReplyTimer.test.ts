@@ -24,6 +24,7 @@ function row(changes: Partial<StaffTicketSummary> = {}): StaffTicketSummary {
     lastMessageAt: '2026-11-03T10:00:00Z',
     firstReplyDueAt: '2026-11-04T10:00:00Z',
     firstRepliedAt: null,
+    closeReason: null,
     ...changes,
   };
 }
@@ -40,6 +41,6 @@ describe('the first-reply timer', () => {
   it('shows nothing once staff answered or the ticket is finished', () => {
     const later = new Date('2026-11-05T12:00:00Z');
     expect(firstReplyTimer(row({ firstRepliedAt: '2026-11-03T11:00:00Z' }), later)).toBeNull();
-    expect(firstReplyTimer(row({ status: 'solved' }), later)).toBeNull();
+    expect(firstReplyTimer(row({ status: 'closed' }), later)).toBeNull();
   });
 });

@@ -68,7 +68,7 @@
     <string name="support__ticket__loadFailed">Nu am putut încărca această cerere. Încearcă din nou.</string>
     <!-- %1 = number -->
     <string name="support__ticket__mergedInto">Continuă ca #%1$s: unită cu alta pe același subiect.</string>
-    <string name="support__ticket__reopenNote">Un răspuns la o cerere rezolvată o redeschide.</string>
+    <string name="support__ticket__reopenNote">Un răspuns la o cerere închisă o redeschide.</string>
     <string name="support__ticket__replyHint">Doar text; fără fișiere.</string>
     <string name="support__failures__refused">Completează toate câmpurile.</string>
     <!-- %1 = minutes -->

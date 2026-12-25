@@ -16,8 +16,7 @@ describe('ticketStatusPill', () => {
     expect(ticketStatusPill('on_hold', false)).toEqual({ state: 'on_hold', tone: 'neutral' });
   });
 
-  it('a solved or closed request says so, whoever wrote last', () => {
-    expect(ticketStatusPill('solved', true)).toEqual({ state: 'solved', tone: 'sage' });
+  it('a closed request says so, whoever wrote last', () => {
     expect(ticketStatusPill('closed', true)).toEqual({ state: 'closed', tone: 'sage' });
   });
 });

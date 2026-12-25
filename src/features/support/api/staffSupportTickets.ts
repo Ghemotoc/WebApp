@@ -33,6 +33,17 @@ export type TicketMessageKind = Enums<'support_message_kind'>;
 /** The age group the person's panel shows (never the year of birth, criterion 12). */
 export type AgeGroup = Enums<'age_band'>;
 
+/** How a closed ticket ended (S1-E11-115). */
+export type TicketCloseReason = Enums<'support_ticket_close_reason'>;
+
+/** Every reason to close a ticket, the usual one first: it is chosen from the start. */
+export const ticketCloseReasons: TicketCloseReason[] = [
+  'solved',
+  'no_answer',
+  'duplicate',
+  'cannot_help',
+];
+
 /** Every priority, lowest first. */
 export const ticketPriorities: TicketPriority[] = ['low', 'normal', 'high', 'urgent'];
 
@@ -61,11 +72,13 @@ export interface StaffTicketSummary {
   firstReplyDueAt: string;
   /** When staff first answered, or null. */
   firstRepliedAt: string | null;
+  /** How a closed ticket ended; null while it is open, and for some closed before S1-E11-115. */
+  closeReason: TicketCloseReason | null;
 }
 
-/** The inbox's saved views (criterion 6); Spam joined in part h4a. */
+/** The inbox's saved views (criterion 6); Spam joined in part h4a, Closed in S1-E11-115. */
 export type SupportViewName =
-  'mine' | 'unassigned' | 'all_open' | 'pending_on_user' | 'solved' | 'spam';
+  'mine' | 'unassigned' | 'all_open' | 'pending_on_user' | 'closed' | 'spam';
 
 /** Each view as the filters it sets, in the order the inbox shows them. */
 export const supportViews: { name: SupportViewName; filters: SupportInboxFilters }[] = [
@@ -73,7 +86,7 @@ export const supportViews: { name: SupportViewName; filters: SupportInboxFilters
   { name: 'unassigned', filters: { status: '', assigned: 'nobody' } },
   { name: 'all_open', filters: { status: '', assigned: '' } },
   { name: 'pending_on_user', filters: { status: 'pending_on_user', assigned: '' } },
-  { name: 'solved', filters: { status: 'solved', assigned: '' } },
+  { name: 'closed', filters: { status: 'closed', assigned: '' } },
   { name: 'spam', filters: { status: 'spam', assigned: '' } },
 ];
 
@@ -129,6 +142,8 @@ export interface StaffTicket {
   assignedHandle: string | null;
   /** The closed ticket this one follows up (criterion 7), or null. */
   followUpOf: number | null;
+  /** How a closed ticket ended, or null (S1-E11-115). */
+  closeReason: TicketCloseReason | null;
   /** Marked as spam: in the Spam view only, and it can't be answered (part h4a). */
   isSpam: boolean;
   /** The ticket this one was merged into (part h4a), or null. */
@@ -141,6 +156,8 @@ export interface StaffTicket {
 /** The fields staff can change; a missing key stays as it is. */
 export interface TicketChanges {
   status?: TicketStatus;
+  /** Goes with the status 'closed'. */
+  closeReason?: TicketCloseReason;
   priority?: TicketPriority;
   category?: TicketCategory;
   /** A username, or "" for nobody. */
@@ -160,6 +177,11 @@ function objectsOf(value: Json | undefined): Record<string, Json | undefined>[] 
 /** Reads another ticket's number (a follow-up's or a merge's), or null for none. */
 function ticketNumberOf(value: Json | undefined): number | null {
   return typeof value === 'number' ? value : null;
+}
+
+/** Reads why a ticket was closed, or null for none and for a reason the page doesn't know. */
+function closeReasonOf(value: unknown): TicketCloseReason | null {
+  return ticketCloseReasons.find((reason) => reason === value) ?? null;
 }
 
 /** Reads an answer's email state; anything unknown is "not emailed". */
@@ -214,6 +236,7 @@ export function staffTicketFromJson(json: Json | null): StaffTicket | null {
     tags: Array.isArray(ticket.tags) ? ticket.tags.filter((tag) => typeof tag === 'string') : [],
     assignedHandle: textOf(ticket, 'assigned_handle'),
     followUpOf: ticketNumberOf(ticket.follow_up_of),
+    closeReason: closeReasonOf(ticket.close_reason),
     isSpam: ticket.is_spam === true,
     mergedInto: ticketNumberOf(ticket.merged_into),
     requester: requesterFrom(ticket.requester),
@@ -245,7 +268,7 @@ export async function fetchSupportInbox(
   return data.map((row) => ({
     number: row.number,
     subject: row.subject,
-    status: row.status,
+    status: statusOf(row.status),
     priority: row.priority,
     category: row.category,
     channel: row.channel,
@@ -259,6 +282,7 @@ export async function fetchSupportInbox(
     firstReplyDueAt: row.first_reply_due_at,
     // The generated types say string, but it is empty until staff answer.
     firstRepliedAt: (row.first_replied_at as string | null) ?? null,
+    closeReason: closeReasonOf(row.close_reason),
   }));
 }
 
@@ -282,7 +306,7 @@ export async function fetchSupportViewCounts(
     unassigned: countOf('unassigned'),
     all_open: countOf('all_open'),
     pending_on_user: countOf('pending_on_user'),
-    solved: countOf('solved'),
+    closed: countOf('closed'),
     spam: countOf('spam'),
   };
 }
@@ -311,9 +335,12 @@ export async function updateStaffTicket(
   ticketNumber: number,
   changes: TicketChanges,
 ): Promise<void> {
+  // The database names the reason close_reason; every other field has the same name.
+  const { closeReason, ...fields } = changes;
+  const sent = closeReason === undefined ? fields : { ...fields, close_reason: closeReason };
   const { error } = await client.rpc('admin_update_support_ticket', {
     ticket_number: ticketNumber,
-    changes: changes as Json,
+    changes: sent as Json,
   });
   if (error !== null) throw supportErrorFrom(error);
 }

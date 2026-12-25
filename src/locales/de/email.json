@@ -224,8 +224,8 @@
     "replyInApp": "Lies das ganze Gespräch unter „Support-Anfragen“: {{link}}",
     "safetyLine": "Ist jemand in Gefahr? Ruf den örtlichen Notruf an (112 in der EU). Um etwas auf {{productName}} zu melden, nutze „Melden“ direkt dort, nicht diese E-Mail.",
     "signOff": "Das Support-Team von {{productName}}",
-    "autoSolvedSubject": "Anfrage als gelöst markiert [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Zu #{{number}}: „{{subject}}“ kam keine Antwort, deshalb haben wir die Anfrage als gelöst markiert.\n\nBrauchst du noch Hilfe? Antworte und lass [#{{number}}] im Betreff stehen; dann wird die Anfrage wieder geöffnet.",
+    "autoSolvedSubject": "Anfrage geschlossen [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Zu #{{number}}: „{{subject}}“ kam keine Antwort, deshalb haben wir die Anfrage geschlossen.\n\nBrauchst du noch Hilfe? Antworte und lass [#{{number}}] im Betreff stehen; dann wird die Anfrage wieder geöffnet.",
     "mergedSubject": "Anfrage #{{number}} geht als #{{mergedInto}} weiter [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "In der Anfrage #{{number}}: „{{subject}}“ ging es um dasselbe wie in #{{mergedInto}}, deshalb haben wir beide zusammengelegt. Wir antworten in #{{mergedInto}}.\n\nWenn du etwas ergänzen willst, antworte mit [#{{mergedInto}}] im Betreff."
   },

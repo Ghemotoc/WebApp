@@ -8,6 +8,8 @@
  *   changes the status, priority, assignee and tags (kept in the history), adds an internal note
  *   and answers; the member sees the answer from "The support team", never the note, and their
  *   answer opens the ticket again;
+ * - support closes the ticket in one press, finds it in the Closed view with its reason and opens it
+ *   again; the member's answer to a closed request opens it too (S1-E11-115);
  * - a Contact us message from a visitor becomes an "email only" ticket, numbered in the reply;
  * - a ticket from someone under 16 shows the safeguarding banner;
  * - a moderator can't read the inbox;
@@ -137,6 +139,54 @@ test.describe('support tickets (S1-E11-13, ADMIN-2h1)', () => {
     // The status is a pill since G11c: the team wrote last, so it says "We answered".
     await expect(page.getByText('We answered', { exact: true })).toBeVisible();
     await page.getByLabel('Answer').fill('Found them, thank you!');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByText('Open', { exact: true })).toBeVisible();
+  });
+
+  test('support closes the ticket in one press and finds it under Closed (S1-E11-115)', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'support', `/staff/support/${memberTicketNumber()}`);
+    const closing = page.getByRole('region', { name: 'Close ticket' });
+    await expect(closing.getByLabel('Reason for closing')).toHaveValue('solved');
+    await closing.getByRole('button', { name: 'Close ticket' }).click();
+    const closed = page.getByRole('region', { name: 'Closed' });
+    await expect(closed.getByText('Reason: Solved')).toBeVisible();
+    await expect(
+      page.getByText('Closed ticket: notes only. Open it again to answer.'),
+    ).toBeVisible();
+
+    // The inbox has a Closed view with a count; the ticket is there and not among the open ones.
+    await page.getByRole('link', { name: 'Back to the inbox' }).click();
+    await expect(page.getByRole('button', { name: /^Open \(\d+\)$/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: subject })).toHaveCount(0);
+    await page.getByRole('button', { name: /^Closed \([1-9]\d*\)$/ }).click();
+    const row = page.getByRole('listitem').filter({ hasText: subject });
+    await expect(row.getByText('Solved', { exact: true })).toBeVisible();
+
+    // Opened again, then closed for another reason.
+    await row.getByRole('link', { name: subject }).click();
+    await page.getByRole('button', { name: 'Open again' }).click();
+    await closing
+      .getByLabel('Reason for closing')
+      .selectOption({ label: 'Not something we can help with' });
+    await closing.getByRole('button', { name: 'Close ticket' }).click();
+    await expect(closed.getByText('Reason: Not something we can help with')).toBeVisible();
+    await expect(
+      page
+        .getByRole('region', { name: 'History' })
+        .getByText('@support: Reason for closing: Not something we can help with'),
+    ).toBeVisible();
+  });
+
+  test('the member sees Closed, never the reason, and an answer opens it again (S1-E11-115)', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'adult_writer', `/support/${memberTicketNumber()}`);
+    await expect(page.getByText('Closed', { exact: true })).toBeVisible();
+    await expect(page.getByText(/we can help with/)).toHaveCount(0);
+    await expect(page.getByText('Answering a closed request reopens it.')).toBeVisible();
+    await page.getByLabel('Answer').fill('It happened again.');
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(page.getByText('Open', { exact: true })).toBeVisible();
   });

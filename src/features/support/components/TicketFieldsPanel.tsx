@@ -5,6 +5,8 @@
  * Only the fields that changed are sent; each goes into the ticket's history and the audit log.
  * The database refuses an assignee who can't answer tickets and tags of the wrong shape, and the
  * panel says so.
+ * Closing and opening again are not here but in TicketClosing, which asks for the reason
+ * (S1-E11-115): the status list has the open states only, and a closed ticket shows none.
  * Who shows it: StaffSupportTicketPage. What it calls: the onSave it is given.
  */
 import { useState } from 'react';
@@ -47,8 +49,11 @@ function valuesOf(ticket: StaffTicket): TicketFieldValues {
   };
 }
 
+/** The states a ticket can be moved between here. */
+const openStatuses = ticketStatuses.filter((status) => status !== 'closed');
+
 /**
- * The three drop-downs.
+ * The drop-downs: status (while the ticket is open), priority and category.
  *
  * @returns the selects
  */
@@ -62,15 +67,17 @@ function FieldSelects({
   const { t } = useSupportTranslation();
   return (
     <>
-      <Select
-        id="ticket-status"
-        label={t('staff.fields.status')}
-        isLabelVisible
-        placement="form"
-        value={values.status}
-        onChange={(value) => onChange({ ...values, status: value as TicketStatus })}
-        options={ticketStatuses.map((value) => ({ value, label: t(`statuses.${value}`) }))}
-      />
+      {values.status !== 'closed' && (
+        <Select
+          id="ticket-status"
+          label={t('staff.fields.status')}
+          isLabelVisible
+          placement="form"
+          value={values.status}
+          onChange={(value) => onChange({ ...values, status: value as TicketStatus })}
+          options={openStatuses.map((value) => ({ value, label: t(`statuses.${value}`) }))}
+        />
+      )}
       <Select
         id="ticket-priority"
         label={t('staff.fields.priority')}

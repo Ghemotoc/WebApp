@@ -188,7 +188,7 @@ reset role;
 select is(pg_temp.born(3), pg_temp.day_parts(pg_temp.aged(20)), 'the date is saved');
 select is(public.age_band_of(pg_temp.member(3))::text, '18_plus', 'and the member is an adult');
 select ok(pg_temp.last_reply(3) like '%We corrected the date of birth%', 'the reply says so');
-select is((select status::text from public.support_tickets where requester_user_id = pg_temp.member(3)), 'solved', 'and the ticket ends');
+select is((select status::text from public.support_tickets where requester_user_id = pg_temp.member(3)), 'closed', 'and the ticket ends');
 select pg_temp.sign_in_as_moderator();
 select is(pg_temp.set_date(3, pg_temp.aged(16)), pg_temp.aged(16), 'put back to 16');
 select throws_ok($$ select pg_temp.set_date(3, pg_temp.aged(22)) $$, '23514', null,

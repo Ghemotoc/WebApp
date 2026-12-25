@@ -68,7 +68,7 @@
     <string name="support__ticket__loadFailed">Kunne ikke hente henvendelsen. Prøv igjen.</string>
     <!-- %1 = number -->
     <string name="support__ticket__mergedInto">Fortsetter som #%1$s: slått sammen med en annen om det samme.</string>
-    <string name="support__ticket__reopenNote">Når du svarer på en løst henvendelse, åpnes den igjen.</string>
+    <string name="support__ticket__reopenNote">Når du svarer på en lukket henvendelse, åpnes den igjen.</string>
     <string name="support__ticket__replyHint">Bare tekst, ingen filer.</string>
     <string name="support__failures__refused">Fyll ut alle feltene.</string>
     <!-- %1 = minutes -->

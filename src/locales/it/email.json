@@ -224,8 +224,8 @@
     "replyInApp": "Leggi tutta la conversazione in Richieste di assistenza: {{link}}",
     "safetyLine": "Qualcuno è in pericolo? Chiama il numero di emergenza locale (112 nell’UE). Per segnalare qualcosa su {{productName}}, usa il pulsante Segnala accanto al contenuto, non questa email.",
     "signOff": "Il team di assistenza di {{productName}}",
-    "autoSolvedSubject": "Richiesta segnata come risolta [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Non abbiamo ricevuto risposta sulla n. {{number}}: “{{subject}}”, quindi l’abbiamo segnata come risolta.\n\nServe ancora aiuto? Rispondi e lascia [#{{number}}] nell’oggetto; la richiesta si riapre.",
+    "autoSolvedSubject": "Richiesta chiusa [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Non abbiamo ricevuto risposta sulla n. {{number}}: “{{subject}}”, quindi l’abbiamo chiusa.\n\nServe ancora aiuto? Rispondi e lascia [#{{number}}] nell’oggetto; la richiesta si riapre.",
     "mergedSubject": "La richiesta n. {{number}} continua come n. {{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "La richiesta n. {{number}}: “{{subject}}” riguardava la stessa cosa della n. {{mergedInto}}, quindi le abbiamo unite. Risponderemo nella n. {{mergedInto}}.\n\nPer aggiungere qualcosa, rispondi con [#{{mergedInto}}] nell’oggetto."
   },

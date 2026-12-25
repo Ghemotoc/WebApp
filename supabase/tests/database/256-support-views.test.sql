@@ -5,7 +5,7 @@
 -- - each saved view counts the right tickets (Spam joined in part h4a); a moderator can't read
 --   the counts;
 -- - the inbox gives each ticket its due time and first answer;
--- - a ticket left pending on the person for 7 days is solved by the system with a polite email,
+-- - a ticket left pending on the person for 7 days is closed by the system with a polite email,
 --   and one waiting 3 days is left alone.
 begin;
 
@@ -34,18 +34,18 @@ select is(public.support_first_reply_due('2026-11-06 10:00:00+02'), '2026-11-10 
 
 /* ---------- 2. Views and counts ---------- */
 
-insert into public.support_tickets (number, requester_user_id, subject, channel, status, assigned_to_user_id, last_message_at) values
-  (900001, '00000000-0000-4000-8000-000000000001', 'Mine', 'in_app', 'open', '00000000-0000-4000-8000-000000000011', now()),
-  (900002, '00000000-0000-4000-8000-000000000001', 'Nobody''s', 'in_app', 'new', null, now()),
-  (900003, '00000000-0000-4000-8000-000000000001', 'Waiting long', 'in_app', 'pending_on_user', null, now() - interval '8 days'),
-  (900004, '00000000-0000-4000-8000-000000000001', 'Waiting a little', 'in_app', 'pending_on_user', null, now() - interval '3 days'),
-  (900005, '00000000-0000-4000-8000-000000000001', 'Done', 'in_app', 'solved', null, now());
+insert into public.support_tickets (number, requester_user_id, subject, channel, status, assigned_to_user_id, last_message_at, closed_at) values
+  (900001, '00000000-0000-4000-8000-000000000001', 'Mine', 'in_app', 'open', '00000000-0000-4000-8000-000000000011', now(), null),
+  (900002, '00000000-0000-4000-8000-000000000001', 'Nobody''s', 'in_app', 'new', null, now(), null),
+  (900003, '00000000-0000-4000-8000-000000000001', 'Waiting long', 'in_app', 'pending_on_user', null, now() - interval '8 days', null),
+  (900004, '00000000-0000-4000-8000-000000000001', 'Waiting a little', 'in_app', 'pending_on_user', null, now() - interval '3 days', null),
+  (900005, '00000000-0000-4000-8000-000000000001', 'Done', 'in_app', 'closed', null, now(), now());
 -- In-app tickets queue an acknowledgement; these were made by hand, so the queue starts empty.
 update public.support_ticket_emails set sent_at = now() where sent_at is null;
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000011');
 select is(public.admin_support_view_counts(),
-  '{"mine": 1, "unassigned": 3, "all_open": 4, "pending_on_user": 2, "solved": 1, "spam": 0}'::jsonb,
+  '{"mine": 1, "unassigned": 3, "all_open": 4, "pending_on_user": 2, "closed": 1, "spam": 0}'::jsonb,
   'each view counts its tickets for the support persona');
 select ok((select first_reply_due_at is not null and first_replied_at is null
            from public.admin_support_inbox() where number = 900002),
@@ -53,17 +53,17 @@ select ok((select first_reply_due_at is not null and first_replied_at is null
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
 select throws_ok($$ select public.admin_support_view_counts() $$, '42501', null, 'a moderator can''t read the counts');
 
-/* ---------- 3. Auto-solve ---------- */
+/* ---------- 3. A ticket nobody answers ---------- */
 
 reset role;
 select is(public.auto_solve_support_tickets(), 1, 'one ticket has waited longer than 7 days');
-select is((select status::text from public.support_tickets where number = 900003), 'solved', 'it is solved');
+select is((select status::text from public.support_tickets where number = 900003), 'closed', 'it is closed');
 select is((select status::text from public.support_tickets where number = 900004), 'pending_on_user',
   'the one waiting 3 days is left alone');
 select is((select actor_user_id from public.support_ticket_events as events
            join public.support_tickets as tickets on tickets.id = events.ticket_id
            where tickets.number = 900003 and events.change = 'status'), null,
-  'its history says the system solved it');
+  'its history says the system closed it');
 select is((select kind from public.support_ticket_emails as emails
            join public.support_tickets as tickets on tickets.id = emails.ticket_id
            where tickets.number = 900003 and emails.sent_at is null), 'auto_solved',

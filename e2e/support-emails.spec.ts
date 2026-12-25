@@ -13,7 +13,7 @@
  * - an email from an unknown address starts an "email only" ticket, acknowledged in both languages;
  * - the inbound webhook refuses a wrong key;
  * - the inbox shows its saved views with counts and the first-reply timer (part h3a);
- * - a ticket left waiting for the person is solved with a polite email (part h3a).
+ * - a ticket left waiting for the person is closed with a polite email (part h3a).
  * Test data: teen_17 and the support persona; the tickets made here are removed afterwards.
  */
 import { type Browser, type Page } from '@playwright/test';
@@ -195,7 +195,7 @@ test.describe('support ticket emails (S1-E11-13, ADMIN-2h2)', () => {
     await expect(strangerRow.getByText(/^Answer by /)).toBeVisible();
   });
 
-  test('a ticket left waiting for the person is solved with a polite email', async ({
+  test('a ticket left waiting for the person is closed with a polite email', async ({
     request,
   }) => {
     runSql(`
@@ -203,10 +203,10 @@ test.describe('support ticket emails (S1-E11-13, ADMIN-2h2)', () => {
       where subject = '${subject}';
       select public.auto_solve_support_tickets();`);
     expect(runSql(`select status from public.support_tickets where subject = '${subject}'`)).toBe(
-      'solved',
+      'closed',
     );
     await runWorker(request);
-    const email = await waitForEmail(memberEmail, 15_000, 'marcat');
+    const email = await waitForEmail(memberEmail, 15_000, 'închisă');
     expect(email.Subject).toContain(`[#${ticketNumber()}]`);
   });
 
