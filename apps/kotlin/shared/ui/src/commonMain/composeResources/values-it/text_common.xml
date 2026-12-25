@@ -84,7 +84,7 @@
     <string name="common__nav__notificationsManyUnread">Notifiche, %1$s nuove</string>
     <!-- %1 = number -->
     <string name="common__nav__messagesManyUnread">Messaggi, %1$s conversazioni con nuovi messaggi</string>
-    <string name="common__nav__inbox">Posta in arrivo</string>
+    <string name="common__nav__inbox">Posta</string>
     <string name="common__nav__logIn">Accedi</string>
     <string name="common__nav__joinFree">Iscriviti gratis</string>
     <string name="common__nav__search">Cerca</string>

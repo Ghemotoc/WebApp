@@ -93,7 +93,7 @@
     "write": "Écrire",
     "notificationsManyUnread": "Notifications, {{number}} nouvelles",
     "messagesManyUnread": "Messages, {{number}} conversations avec de nouveaux messages",
-    "inbox": "Boîte de réception",
+    "inbox": "Réception",
     "inboxUnread_one": "Boîte de réception, {{count}} nouveau",
     "inboxUnread_few": "Boîte de réception, {{count}} nouveaux",
     "inboxUnread_many": "Boîte de réception, {{count}} nouveaux",

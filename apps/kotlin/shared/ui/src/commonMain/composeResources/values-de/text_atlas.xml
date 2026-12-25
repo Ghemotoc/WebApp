@@ -679,7 +679,7 @@
     <string name="atlas__storyline__board__draft">Entwurf</string>
     <string name="atlas__storyline__board__addChapter">Kapitel hinzufügen</string>
     <!-- %1 = name -->
-    <string name="atlas__storyline__board__addChapterIn">Kapitel zu %1$s hinzufügen</string>
+    <string name="atlas__storyline__board__addChapterIn">Kapitel hinzufügen: %1$s</string>
     <string name="atlas__storyline__board__addFailed">Das Kapitel konnte nicht hinzugefügt werden. Versuche es noch einmal.</string>
     <string name="atlas__storyline__board__moveFailed">Das Kapitel konnte nicht verschoben werden. Die Tafel zeigt die gespeicherte Reihenfolge.</string>
     <!-- %1 = number -->

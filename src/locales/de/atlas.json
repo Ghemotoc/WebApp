@@ -660,7 +660,7 @@
       "words_few": "{{words}} Wörter",
       "words_other": "{{words}} Wörter",
       "addChapter": "Kapitel hinzufügen",
-      "addChapterIn": "Kapitel zu {{name}} hinzufügen",
+      "addChapterIn": "Kapitel hinzufügen: {{name}}",
       "addFailed": "Das Kapitel konnte nicht hinzugefügt werden. Versuche es noch einmal.",
       "moveFailed": "Das Kapitel konnte nicht verschoben werden. Die Tafel zeigt die gespeicherte Reihenfolge.",
       "becomesChapter": "Wird Kapitel {{number}}",

@@ -223,12 +223,12 @@
   "overview": {
     "stories": "Geschichten",
     "view": "{{shown}} ansehen",
-    "viewStoriesLabel_one": "{{shown}} Geschichte ansehen",
-    "viewStoriesLabel_few": "{{shown}} Geschichten ansehen",
-    "viewStoriesLabel_other": "{{shown}} Geschichten ansehen",
-    "viewPostsLabel_one": "{{shown}} Beitrag unter „Gemeinsam“ ansehen",
-    "viewPostsLabel_few": "{{shown}} Beiträge unter „Gemeinsam“ ansehen",
-    "viewPostsLabel_other": "{{shown}} Beiträge unter „Gemeinsam“ ansehen",
+    "viewStoriesLabel_one": "{{shown}} ansehen: Geschichte",
+    "viewStoriesLabel_few": "{{shown}} ansehen: Geschichten",
+    "viewStoriesLabel_other": "{{shown}} ansehen: Geschichten",
+    "viewPostsLabel_one": "{{shown}} ansehen: Beitrag unter „Gemeinsam“",
+    "viewPostsLabel_few": "{{shown}} ansehen: Beiträge unter „Gemeinsam“",
+    "viewPostsLabel_other": "{{shown}} ansehen: Beiträge unter „Gemeinsam“",
     "readingLists_one": "{{count}} Leseliste",
     "readingLists_few": "{{count}} Leselisten",
     "readingLists_other": "{{count}} Leselisten"

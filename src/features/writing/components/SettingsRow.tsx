@@ -44,7 +44,8 @@ export function SettingsRow({ id, label, hint, children }: SettingsRowProps) {
           </p>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-2">{children}</div>
+      {/* max-w-full: a long option shortens inside the row on a phone (S1-E18-37). */}
+      <div className="flex max-w-full shrink-0 items-center gap-2">{children}</div>
     </div>
   );
 }

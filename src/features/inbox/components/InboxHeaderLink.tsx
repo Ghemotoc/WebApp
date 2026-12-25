@@ -43,7 +43,12 @@ export function InboxHeaderLink() {
     <NavLink
       to="/inbox"
       aria-label={badgeLinkName(t, linkNameKeys, unreadCount)}
-      className={buttonClassName({ variant: 'secondary', size: 'md' }, 'gap-2 no-underline')}
+      // On a phone the word sits closer to the edges, so "Réception" and its number stay beside
+      // the account button (S1-E18-37).
+      className={buttonClassName(
+        { variant: 'secondary', size: 'md' },
+        'gap-2 no-underline max-[599px]:gap-1 max-[599px]:px-3',
+      )}
     >
       {t('nav.inbox')}
       {/* The count is drawn by CSS from data-glyph, so it is no text node: axe's

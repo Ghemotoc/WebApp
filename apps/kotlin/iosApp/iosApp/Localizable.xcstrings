@@ -415,19 +415,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bandeja de entrada"
+            "value": "Bandeja"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Boîte de réception"
+            "value": "Réception"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posta in arrivo"
+            "value": "Posta"
           }
         },
         "nb": {
@@ -439,7 +439,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Caixa de entrada"
+            "value": "Entrada"
           }
         },
         "ro": {

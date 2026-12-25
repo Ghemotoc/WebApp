@@ -93,7 +93,7 @@
     "write": "Escribir",
     "notificationsManyUnread": "Notificaciones, {{number}} nuevas",
     "messagesManyUnread": "Mensajes, {{number}} chats con mensajes nuevos",
-    "inbox": "Bandeja de entrada",
+    "inbox": "Bandeja",
     "inboxUnread_one": "Bandeja de entrada, {{count}} nuevo",
     "inboxUnread_few": "Bandeja de entrada, {{count}} nuevos",
     "inboxUnread_many": "Bandeja de entrada, {{count}} nuevos",

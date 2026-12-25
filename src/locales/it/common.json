@@ -93,7 +93,7 @@
     "write": "Scrivi",
     "notificationsManyUnread": "Notifiche, {{number}} nuove",
     "messagesManyUnread": "Messaggi, {{number}} conversazioni con nuovi messaggi",
-    "inbox": "Posta in arrivo",
+    "inbox": "Posta",
     "inboxUnread_one": "Posta in arrivo, {{count}} novità",
     "inboxUnread_few": "Posta in arrivo, {{count}} novità",
     "inboxUnread_many": "Posta in arrivo, {{count}} di novità",

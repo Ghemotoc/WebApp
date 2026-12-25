@@ -272,15 +272,15 @@
     <string name="people__overview__view">%1$s ansehen</string>
     <!-- %1 = shown -->
     <plurals name="people__overview__viewStoriesLabel">
-        <item quantity="one">%1$s Geschichte ansehen</item>
-        <item quantity="few">%1$s Geschichten ansehen</item>
-        <item quantity="other">%1$s Geschichten ansehen</item>
+        <item quantity="one">%1$s ansehen: Geschichte</item>
+        <item quantity="few">%1$s ansehen: Geschichten</item>
+        <item quantity="other">%1$s ansehen: Geschichten</item>
     </plurals>
     <!-- %1 = shown -->
     <plurals name="people__overview__viewPostsLabel">
-        <item quantity="one">%1$s Beitrag unter „Gemeinsam“ ansehen</item>
-        <item quantity="few">%1$s Beiträge unter „Gemeinsam“ ansehen</item>
-        <item quantity="other">%1$s Beiträge unter „Gemeinsam“ ansehen</item>
+        <item quantity="one">%1$s ansehen: Beitrag unter „Gemeinsam“</item>
+        <item quantity="few">%1$s ansehen: Beiträge unter „Gemeinsam“</item>
+        <item quantity="other">%1$s ansehen: Beiträge unter „Gemeinsam“</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="people__overview__readingLists">
