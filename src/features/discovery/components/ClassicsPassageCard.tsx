@@ -2,12 +2,12 @@
  * ClassicsPassageCard: the passage on paper in the Classics page's hero (NEWLOOK-4e; board A18
  * `.clpass`).
  *
- * A short passage from the first chapter of a classic rated for all ages, in the language the
+ * A short passage from any chapter of a classic, never one rated above 13+, in the language the
  * page's chips picked (English when that language has none), with the raspberry bookmark at the
  * top right, where it comes from ("Author · Title"), Read from here and Another passage. The card
  * stays away while no classic fits, so the hero's words take the room.
  * Who shows it: ClassicsHero. What it calls: useLandingPassage (the landing's passage, migration
- * newlook_3b_landing's landing_passage(), which only quotes classics every country may read).
+ * s1_e11_113's landing_passage(), which only quotes classics every country may read).
  */
 import { Link } from 'react-router';
 

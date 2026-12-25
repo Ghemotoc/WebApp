@@ -2,7 +2,7 @@
  * LandingPassagePanel: the passage beside the home page's title (NEWLOOK-3b; redrawn in S1-E11-85,
  * the drawing Robert approved on 23 Dec 2026).
  *
- * A passage from the first chapter of a classic rated for all ages, on paper with the raspberry
+ * A passage from any chapter of a classic, never one rated above 13+, on paper with the raspberry
  * bookmark at its top right and a big quotation mark behind the words. A poem keeps its lines.
  * Which story is this? (Robert, canvas comment 4 Dec 2026, 12:53 UTC) hides the source behind a
  * guess with three choices (HERO-1, LandingPassageGuess); only when the database sends fewer than

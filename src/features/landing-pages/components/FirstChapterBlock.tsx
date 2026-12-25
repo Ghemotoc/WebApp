@@ -4,8 +4,8 @@
  * a first chapter on paper, picked at random among the classics every reader may open, with the
  * link to read the whole chapter and "Another one" for a different story.
  *
- * The passage comes from landing_passage() (the same random, all-ages first chapter the home
- * page's passage panel shows; NEWLOOK-3b), in the page's language, so no account is needed and
+ * The passage comes from first_chapter_passage() (S1-E11-113; the home page's guess takes a paragraph
+ * from any chapter instead), in the page's language, so no account is needed and
  * nothing rated above all ages can appear. While it loads the card says so; when no chapter fits,
  * or the read fails, it says that plainly instead of an empty box. The block's own words come
  * from the CMS (CLAUDE.md rule 4); "Another one" and the states are interface text.

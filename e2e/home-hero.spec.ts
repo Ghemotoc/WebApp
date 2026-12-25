@@ -46,10 +46,12 @@ function seedClassics() {
   cleanUp();
   runSql(`insert into public.classic_authors (name, died_year) values ('${authorName}', 1889);
     insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
-      completion_status, rating, first_published_at, last_chapter_published_at, classic_author_id)
+      completion_status, rating, first_published_at, last_chapter_published_at, genre_slugs,
+      classic_author_id)
     select '00000000-0000-4000-8000-000000000001', 'landing-e2e-' || number, 'Pasaj clasic ' || number,
       'x', 'ro', (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages',
-      now(), now(), (select id from public.classic_authors where name = '${authorName}')
+      now(), now(), array['short_stories'],
+      (select id from public.classic_authors where name = '${authorName}')
     from generate_series(1, 3) as number;
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
       word_count, status, published_title, published_body, published_word_count, first_published_at)

@@ -1,11 +1,12 @@
 /**
- * The passage beside the landing's title (NEWLOOK-3b, board A02): one short passage from the
- * first chapter of a classic rated for all ages, with its title, author and chapter, and three
- * choices for "Which story is this?" (HERO-1).
+ * The passage beside the landing's title (NEWLOOK-3b, board A02): one paragraph from any chapter of a
+ * classic, with its title, author and chapter, and three choices for "Which story is this?" (HERO-1).
+ * "Read a first chapter now" on landing pages asks for an opening instead (S1-E11-113).
  *
  * Who calls it: hooks/useLandingPassage.ts (the landing's passage panel).
- * What it calls next: landing_passage() (migration newlook_3b_landing), which anyone may call,
- * visitors included, and which picks only classics every country may read.
+ * What it calls next: landing_passage() or first_chapter_passage() (migration
+ * s1_e11_113_guess_game_passages), which anyone may call, visitors included. They pick only classics
+ * every country may read, and leave out the genres and tags listed in Staff › Settings.
  */
 import { z } from 'zod';
 
@@ -42,22 +43,34 @@ export interface LandingPassage {
   choices: LandingPassageChoice[];
 }
 
+/** Where in the work the passage comes from: any chapter, or the start of the first one. */
+export type PassagePlace = 'anywhere' | 'opening';
+
+/** What to ask the database for. */
+export interface PassageRequest {
+  /** The interface language; a classic in it comes first, else one in English. */
+  language: string;
+  /** The story shown now, so "Another passage" moves on; null for the first one. */
+  skipSlug: string | null;
+  /** Any chapter for the guess, the opening for "Read a first chapter now". */
+  place: PassagePlace;
+}
+
 /**
  * Reads one passage.
  *
  * @param client - the shared Supabase client
- * @param language - the interface language; a classic in it comes first, else one in English
- * @param skipSlug - the story shown now, so "Another passage" moves on; null for the first one
+ * @param request - the language, the story to skip and where in the work to look
  * @returns the passage, or null when no classic fits (the panel then stays away)
  * @throws when the read fails or the answer has another shape
  */
 export async function fetchLandingPassage(
   client: AppSupabaseClient,
-  language: string,
-  skipSlug: string | null,
+  { language, skipSlug, place }: PassageRequest,
 ): Promise<LandingPassage | null> {
   // Step 1: ask the database, which picks at random among the classics that fit.
-  const { data, error } = await client.rpc('landing_passage', {
+  const databaseFunction = place === 'opening' ? 'first_chapter_passage' : 'landing_passage';
+  const { data, error } = await client.rpc(databaseFunction, {
     wanted_language: language,
     ...(skipSlug === null ? {} : { skip_slug: skipSlug }),
   });
