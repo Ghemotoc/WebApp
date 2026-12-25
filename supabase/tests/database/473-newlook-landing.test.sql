@@ -7,18 +7,20 @@
 --   and a text over its limit is too long;
 -- - a page in a new language need not carry the retired LOOK-2/LOOK-3 fields to count as fully
 --   translated (cms_is_fully_translated());
--- - landing_passage() for a visitor (allowed): a passage of 12 to 60 words from the first chapter
---   of a classic rated for all ages, with its title, author and chapter; never a classic rated
---   older, hidden in a country or removed by staff (denied), and "Another passage" skips the
+-- - landing_passage() for a visitor (allowed): a passage of up to 60 words from a classic, with its
+--   title, author and chapter; never a classic rated above 13+, hidden in a country or removed by staff (denied), and "Another passage" skips the
 --   story shown; the internal helpers stay closed to visitors and members;
 -- - HERO-1: with it come three choices for "Which story is this?", the passage's own story and two
 --   others from the same pool (never a classic rated older, hidden in a country or removed), each
---   title once; fewer when the pool is that small.
+--   title once; fewer when the pool is that small;
+-- - S1-E11-113: the paragraph comes from any chapter and never holds the title or the author's name;
+--   genres and tags on the two lists in Staff › Settings, classics
+--   without a genre stay out; first_chapter_passage() keeps to the first chapter.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(20);
+select plan(30);
 
 /* ---------- 1. Version 1 and the checks ---------- */
 
@@ -80,10 +82,10 @@ select ok(not public.cms_is_fully_translated(
 update public.stories set hidden_in_countries = array['ZZ'] where classic_author_id is not null;
 insert into public.classic_authors (name, died_year) values ('Landing Author 473', 1890);
 insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
-  completion_status, rating, first_published_at, last_chapter_published_at, classic_author_id)
+  completion_status, rating, first_published_at, last_chapter_published_at, genre_slugs, classic_author_id)
 select '00000000-0000-4000-8000-000000000001', 'landing-473-' || name, 'Landing ' || name, 'x', 'en',
   (select id from public.categories where slug = 'fiction'), 'completed',
-  (case when name = 'older' then '16_plus' else 'all_ages' end)::public.story_rating, now(), now(),
+  (case when name = 'older' then '16_plus' else 'all_ages' end)::public.story_rating, now(), now(), array['short_stories'],
   (select id from public.classic_authors where name = 'Landing Author 473')
 from unnest(array['open', 'older', 'blocked', 'removed', 'second']) as name;
 update public.stories set hidden_in_countries = array['DE'] where slug = 'landing-473-blocked';
@@ -100,16 +102,16 @@ select user_id, 'story', id, 'hidden', '00000000-0000-4000-8000-000000000009', '
 from public.stories where slug = 'landing-473-removed';
 -- HERO-1: a third classic for all ages with no chapter yet: never the passage, but a wrong choice.
 insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
-  completion_status, rating, first_published_at, last_chapter_published_at, classic_author_id)
+  completion_status, rating, first_published_at, last_chapter_published_at, genre_slugs, classic_author_id)
 values ('00000000-0000-4000-8000-000000000001', 'landing-473-third', 'Landing third', 'x', 'en',
-  (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages', now(), now(),
+  (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages', now(), now(), array['short_stories'],
   (select id from public.classic_authors where name = 'Landing Author 473'));
 
 set local role anon;
 select ok((select bool_and(public.landing_passage('en', null) ->> 'story_slug'
                            in ('landing-473-open', 'landing-473-second'))
            from generate_series(1, 40)),
-  'allowed: a visitor gets a passage only from an all-ages classic every country may read, never one rated older, hidden in a country or removed');
+  'allowed: a visitor gets a passage only from a classic every country may read, never one rated older, hidden in a country or removed');
 select is(public.landing_passage('en', 'landing-473-second') - 'story_slug' - 'story_title' - 'choices',
   jsonb_build_object('passage', 'The open river ran quietly past the mill, and the miller''s daughter counted the boats until the evening bell called her home.',
     'author', 'Landing Author 473', 'chapter_code', 'lnd47ope', 'chapter_title', 'One'),
@@ -137,6 +139,60 @@ select isnt(public.landing_passage('en', 'landing-473-second') ->> 'story_slug',
 select throws_ok($$ select * from public.landing_paragraphs('x', false) $$, '42501', null,
   'denied: the paragraph helper stays closed to visitors');
 reset role;
+
+/* ---------- 4. What the game leaves out, and where a paragraph comes from (S1-E11-113) ---------- */
+
+select is((select count(*)::integer from public.tags
+           where normalised_name in ('hymn', 'anthem', 'carol') and status = 'approved'), 3,
+  'S1-E11-113: Hymn, Anthem and Carol are approved tags');
+
+-- With "second" left out one way at a time, only "open" can be the passage.
+create function pg_temp.only_open_shows() returns boolean language sql as $$
+  select bool_and(public.landing_passage('en', null) ->> 'story_slug' = 'landing-473-open')
+  from generate_series(1, 15);
+$$;
+update public.stories set genre_slugs = array['short_stories', 'religious_fiction'] where slug = 'landing-473-second';
+select ok(pg_temp.only_open_shows(), 'S1-E11-113: a classic in a genre on the list never shows');
+update public.stories set genre_slugs = '{}' where slug = 'landing-473-second';
+select ok(pg_temp.only_open_shows(), 'S1-E11-113: a classic without a genre waits until it has one');
+update public.stories set genre_slugs = array['short_stories'] where slug = 'landing-473-second';
+insert into public.story_tags (story_id, tag_id, user_id)
+select stories.id, tags.id, stories.user_id from public.stories, public.tags
+where stories.slug = 'landing-473-second' and tags.normalised_name = 'carol';
+select ok(pg_temp.only_open_shows(), 'S1-E11-113: a classic with a tag on the list never shows');
+update public.settings set value = '["hymn"]' where key = 'guess_game_hidden_tags';
+select ok((select bool_or(public.landing_passage('en', null) ->> 'story_slug' = 'landing-473-second')
+           from generate_series(1, 60)),
+  'S1-E11-113: staff take a tag off the list and its classics show again');
+
+-- A second chapter: over many tries both chapters are quoted, never the one with an older rating.
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
+  status, published_title, published_body, published_word_count, first_published_at, own_rating)
+select id, user_id, given.code, given.place, given.title, 'x', 1, 'published', given.title,
+  'In the ' || given.title || ' chapter the ferry came back at dawn, and nobody on the quay could say who had steered it home.',
+  24, now(), given.own_rating::public.story_rating
+from public.stories
+cross join (values ('lnd47two', 2, 'second', null), ('lnd47hig', 3, 'older', '16_plus'))
+  as given (code, place, title, own_rating)
+where slug = 'landing-473-open';
+select is((select array_agg(distinct public.landing_passage('en', 'landing-473-second') ->> 'chapter_code')
+           from generate_series(1, 60)), array['lnd47ope', 'lnd47two'],
+  'S1-E11-113: the paragraph comes from any chapter, never from one rated older');
+
+set local role anon;
+select ok((select bool_and(public.first_chapter_passage('en', 'landing-473-second') ->> 'chapter_code' = 'lnd47ope')
+           from generate_series(1, 20)),
+  'S1-E11-113, allowed: a visitor asks for an opening and always gets the first chapter');
+reset role;
+
+select ok(not public.passage_reads_alone(given.passage, 'The Raven: a poem', 'Edgar Allan Poe', false), given.why)
+from (values
+  ('Nobody in the whole house had ever heard the raven speak before that long and very cold night.',
+   'S1-E11-113: a paragraph with the title in it is never the puzzle'),
+  ('Nobody in the whole house had ever seen Poe write a line before that long and very cold night.',
+   'S1-E11-113: a paragraph with the author''s name in it is never the puzzle'),
+  ('and nobody in the whole house had ever said a word about it before that long and cold night,',
+   'S1-E11-113: a paragraph that is half a sentence is never the puzzle')) as given (passage, why);
 
 -- When no classic fits, the panel stays away.
 update public.stories set rating = '16_plus'

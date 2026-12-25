@@ -22,8 +22,13 @@ const entryBase = {
  *
  * @returns a parsed help page
  */
-function helpPage(entryKey: string, title: string, section: string): ParsedEntry<HelpPageContent> {
-  return { ...entryBase, entryKey, content: { title, section, body: 'Text.', isLegal: false } };
+function helpPage(
+  entryKey: string,
+  title: string,
+  section: string,
+  body = 'Text.',
+): ParsedEntry<HelpPageContent> {
+  return { ...entryBase, entryKey, content: { title, section, body, isLegal: false } };
 }
 
 /**
@@ -64,6 +69,24 @@ describe('matchingHelpPages', () => {
   it('finds a page by its section, and every typed word must appear', () => {
     expect(matchingHelpPages(pages, 'siguranta').map((page) => page.entryKey)).toEqual(['report']);
     expect(matchingHelpPages(pages, 'siguranta capitol')).toEqual([]);
+  });
+
+  it('finds a page by a word that stands only in its text, title matches first (S1-E5-30)', () => {
+    const accountPages = [
+      helpPage('log-in', 'Log in', 'Account', 'Choose **Forgot your password?**'),
+      helpPage('new-password', 'Change the password', 'Account'),
+      helpPage('comments', 'Comments', 'Reading'),
+    ];
+    expect(matchingHelpPages(accountPages, 'password').map((page) => page.entryKey)).toEqual([
+      'new-password',
+      'log-in',
+    ]);
+  });
+
+  it('the address inside a link is not a word of the page (S1-E5-30)', () => {
+    const linkPages = [helpPage('safety', 'Safety', 'Account', 'Go to [this page](/support/new).')];
+    expect(matchingHelpPages(linkPages, 'support')).toEqual([]);
+    expect(matchingHelpPages(linkPages, 'this page')).toHaveLength(1);
   });
 });
 

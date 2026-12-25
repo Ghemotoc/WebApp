@@ -15,6 +15,7 @@
  *   filters brings the stories back (S1-E5-16);
  * - the Spaces tab finds a seeded 16+ space by a word of its description, and never the seeded
  *   under-16 space for a visitor (board A08);
+ * - the field shows one ×, ours, and never the browser's beside it (S1-E5-30);
  * - before a search, the Spaces chip under the field makes the search open on the Spaces tab
  *   (board A07);
  * - the Writers tab finds a writer by username and opens their profile;
@@ -219,6 +220,70 @@ test.describe('search (S1-E5-04)', () => {
     // The seed's "Young poets" is an under-16 space, so a visitor never finds it.
     await page.goto('/search?q=young%20poets&in=spaces');
     await expect(page.getByText('No spaces match “young poets”.')).toBeVisible();
+  });
+
+  test('the Language filter and the story page name a language the browser doesn’t know (S1-E5-29)', async ({
+    page,
+  }) => {
+    // Beaver ("bea") is one of the languages the live filter showed as a code.
+    runSql("update public.stories set language_code = 'bea' where slug = 'search-e2e-3'");
+    try {
+      await page.goto(`/search?q=${foldedWord}`);
+      const filter = page.getByRole('group', { name: 'Language' });
+      await expect(filter.getByRole('radio', { name: 'Beaver' })).toBeVisible();
+      await expect(filter.getByRole('radio', { name: 'Bea', exact: true })).toHaveCount(0);
+      await page.goto('/s/search-e2e-3');
+      await expect(page.getByRole('main').getByText('Beaver').first()).toBeVisible();
+    } finally {
+      runSql("update public.stories set language_code = 'ro' where slug = 'search-e2e-3'");
+    }
+  });
+
+  test('the search field shows one ×, ours, never the browser’s too (S1-E5-30)', async ({
+    page,
+  }) => {
+    await page.goto('/search');
+    const field = page.getByRole('main').getByRole('searchbox');
+    await field.fill('drac');
+    await expect(
+      page.getByRole('main').getByRole('button', { name: 'Clear the search' }),
+    ).toHaveCount(1);
+    // The browser's own × would sit just left of ours: a press there must not empty the field.
+    const box = await field.boundingBox();
+    if (!box) throw new Error('The search field is not on the page.');
+    await page.mouse.click(box.x + box.width - 64, box.y + box.height / 2);
+    await expect(field).toHaveValue('drac');
+  });
+
+  test('typing shows nothing; Search does, on a phone too (S1-E5-28)', async ({ page }) => {
+    // Robert, 25 Dec 2026: results wait until the person presses Search.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const searched: string[] = [];
+    page.on('request', (request) => {
+      if (/browse_stories|search_writers|search_suggestion/.test(request.url()))
+        searched.push(request.url());
+    });
+    await page.goto('/search');
+    const form = page.getByRole('search');
+    await form.getByRole('searchbox').pressSequentially(foldedWord, { delay: 60 });
+    // The old search started 300 ms after the last key, so wait well past it.
+    await page.waitForTimeout(1200);
+    await expect(page).toHaveURL(/\/search$/);
+    expect(searched).toEqual([]);
+    await form.getByRole('button', { name: 'Search', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/search\\?q=${foldedWord}$`));
+    await expect(page.getByRole('heading', { name: /^21 / })).toBeVisible();
+    // New words leave the last results in place until Search or Enter.
+    await form.getByRole('searchbox').fill(missingWord);
+    await page.waitForTimeout(1200);
+    await expect(page.getByRole('heading', { name: /^21 / })).toBeVisible();
+    await form.getByRole('searchbox').press('Enter');
+    await expect(
+      page.getByRole('heading', { name: `No stories match “${missingWord}”` }),
+    ).toBeVisible();
+    // One step Back is the search before, so typing left no steps of its own.
+    await page.goBack();
+    await expect(form.getByRole('searchbox')).toHaveValue(foldedWord);
   });
 
   test('before a search, the Spaces chip makes the search open on the Spaces tab', async ({

@@ -158,6 +158,8 @@
       "march_target_return_rate": "Return rate (%)",
       "rank_badge_min_stories": "Rank badges: fewest stories a tag needs before a cover shows a rank in it",
       "picture_allowed_kinds": "Kinds of picture allowed (shown on every upload screen)",
+      "guess_game_hidden_genres": "Genres left out of Guess the title (short names, such as spiritual_poetry)",
+      "guess_game_hidden_tags": "Tags left out of Guess the title (English names)",
       "picture_reject_reasons": "Reasons for rejecting a picture (labels in interface text)",
       "waitlist_alert_email": "Email for new people on the waiting list (empty: the support address)"
     }

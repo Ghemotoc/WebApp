@@ -26,6 +26,8 @@ export const settingGroups: { id: string; keys: string[] }[] = [
       'pen_name_change_days',
       'classics_account_handle',
       'picture_allowed_kinds',
+      'guess_game_hidden_genres',
+      'guess_game_hidden_tags',
     ],
   },
   {

@@ -216,7 +216,7 @@ select is((select count(*)::integer from public.audit_log
   where action = 'sensitive_read.age_proof_opened' and target_user_id = '00000000-0000-4000-8000-000000000006'), 3,
   'each opening is logged as a sensitive read: the view, then each of the two files to delete it');
 select is((select status::text from public.support_tickets
-  where requester_user_id = '00000000-0000-4000-8000-000000000006' and 'age-check' = any (tags)), 'solved',
+  where requester_user_id = '00000000-0000-4000-8000-000000000006' and 'age-check' = any (tags)), 'closed',
   'the age-check ticket gets the answer and closes');
 
 /* ---------- 5. Nothing stays past 30 days ---------- */

@@ -71,7 +71,7 @@
     "notFound": "Nu am găsit cererea în cont.",
     "loadFailed": "Nu am putut încărca această cerere. Încearcă din nou.",
     "mergedInto": "Continuă ca #{{number}}: unită cu alta pe același subiect.",
-    "reopenNote": "Un răspuns la o cerere rezolvată o redeschide.",
+    "reopenNote": "Un răspuns la o cerere închisă o redeschide.",
     "replyHint": "Doar text; fără fișiere."
   },
   "failures": {
@@ -92,7 +92,7 @@
     "intro": "Fiecare cerere din email, Contact și aplicație, ca un tichet numerotat. Răspunsurile pleacă de la suport; notele interne rămân la echipă.",
     "filtersLabel": "Restrânge lista",
     "status": "Stare",
-    "openStatuses": "Încă nerezolvate",
+    "openStatuses": "Neînchise",
     "allStatuses": "Toate",
     "assigned": "Atribuit",
     "assignedAll": "Oricui sau nimănui",
@@ -136,6 +136,20 @@
       "saved": "Salvat.",
       "failed": "Nu am putut salva. Verifică numele de utilizator și etichetele, apoi încearcă din nou."
     },
+    "closing": {
+      "heading": "Închide tichetul",
+      "reason": "Motivul închiderii",
+      "reasons": {
+        "solved": "Rezolvat",
+        "no_answer": "Fără răspuns de la membru",
+        "duplicate": "Duplicat",
+        "cannot_help": "Nu putem ajuta cu asta"
+      },
+      "close": "Închide tichetul",
+      "closedAs": "Motiv: {{reason}}",
+      "reopen": "Redeschide",
+      "failed": "Nu am putut salva. Încearcă din nou."
+    },
     "requester": {
       "heading": "Cine cere ajutor",
       "account": "Cont",
@@ -172,7 +186,7 @@
       "label": "Răspunde persoanei sau adaugă o notă",
       "send": "Trimite răspunsul",
       "addNote": "Adaugă o notă internă",
-      "closed": "Tichet închis: doar note, fără răspunsuri.",
+      "closed": "Tichet închis: doar note. Redeschide-l ca să răspunzi.",
       "spam": "Marcat ca spam: doar note, fără răspunsuri."
     },
     "history": {
@@ -184,6 +198,7 @@
       "changes": {
         "created": "Tichet creat",
         "status": "Starea din {{before}} în {{after}}",
+        "close_reason": "Motivul închiderii: {{after}}",
         "priority": "Prioritatea din {{before}} în {{after}}",
         "category": "Categoria din {{before}} în {{after}}",
         "assignee": "Atribuirea din {{before}} în {{after}}",
@@ -203,7 +218,7 @@
       "unassigned": "Nealocate",
       "all_open": "Deschise",
       "pending_on_user": "Așteaptă persoana",
-      "solved": "Rezolvate",
+      "closed": "Închise",
       "spam": "Spam"
     },
     "timer": {

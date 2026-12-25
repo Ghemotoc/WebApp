@@ -33,9 +33,9 @@ select is(public.passage_with_lines(null, true), '', 'no words give an empty pas
 update public.stories set hidden_in_countries = array['ZZ'] where classic_author_id is not null;
 insert into public.classic_authors (name, died_year) values ('Poem Author 644', 1890);
 insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
-  completion_status, rating, first_published_at, last_chapter_published_at, classic_author_id)
+  completion_status, rating, first_published_at, last_chapter_published_at, genre_slugs, classic_author_id)
 values ('00000000-0000-4000-8000-000000000001', 'poem-644', 'Poem 644', 'x', 'en',
-  (select id from public.categories where slug = 'poetry'), 'completed', 'all_ages', now(), now(),
+  (select id from public.categories where slug = 'poetry'), 'completed', 'all_ages', now(), now(), array['lyric_poetry'],
   (select id from public.classic_authors where name = 'Poem Author 644'));
 insert into public.chapters (id, story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)

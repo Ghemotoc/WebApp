@@ -12782,6 +12782,7 @@ export type Database = {
           assigned_to_user_id: string | null;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at: string | null;
           created_at: string;
           first_replied_at: string | null;
@@ -12808,6 +12809,7 @@ export type Database = {
           assigned_to_user_id?: string | null;
           category?: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason?: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at?: string | null;
           created_at?: string;
           first_replied_at?: string | null;
@@ -12832,6 +12834,7 @@ export type Database = {
           assigned_to_user_id?: string | null;
           category?: Database['public']['Enums']['support_ticket_category'];
           channel?: Database['public']['Enums']['support_ticket_channel'];
+          close_reason?: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at?: string | null;
           created_at?: string;
           first_replied_at?: string | null;
@@ -15526,6 +15529,7 @@ export type Database = {
           assigned_to_me: boolean;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'];
           created_at: string;
           email_only: boolean;
           first_replied_at: string;
@@ -18295,6 +18299,10 @@ export type Database = {
         };
         Returns: boolean;
       };
+      first_chapter_passage: {
+        Args: { skip_slug?: string; wanted_language?: string };
+        Returns: Json;
+      };
       first_other_book: {
         Args: {
           item_id: string;
@@ -20598,6 +20606,10 @@ export type Database = {
         Args: { chapter_code: string; story_slug: string };
         Returns: boolean;
       };
+      passage_reads_alone: {
+        Args: { author_name: string; is_verse: boolean; passage: string; story_title: string };
+        Returns: boolean;
+      };
       passage_text: {
         Args: { body: string; first_block: number; last_block: number };
         Returns: string;
@@ -20618,6 +20630,10 @@ export type Database = {
         Returns: Database['public']['Enums']['age_band'];
       };
       person_time_zone: { Args: { person_id: string }; Returns: string };
+      pick_classic_passage: {
+        Args: { opening_only: boolean; skip_slug: string; wanted_language: string };
+        Returns: Json;
+      };
       picture_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
       picture_is_visible: { Args: { bucket: string; path: string }; Returns: boolean };
       picture_item_content: { Args: { picture_id: string }; Returns: Json };
@@ -21821,6 +21837,7 @@ export type Database = {
           assigned_to_user_id: string | null;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at: string | null;
           created_at: string;
           first_replied_at: string | null;
@@ -23705,6 +23722,7 @@ export type Database = {
           assigned_to_user_id: string | null;
           category: Database['public']['Enums']['support_ticket_category'];
           channel: Database['public']['Enums']['support_ticket_channel'];
+          close_reason: Database['public']['Enums']['support_ticket_close_reason'] | null;
           closed_at: string | null;
           created_at: string;
           first_replied_at: string | null;
@@ -24058,6 +24076,7 @@ export type Database = {
       with_comma_below: { Args: { value: string }; Returns: string };
       withdraw_contest_entry: { Args: { target_contest_id: string }; Returns: undefined };
       word_total: { Args: { any_text: string }; Returns: number };
+      words_between_spaces: { Args: { words: string }; Returns: string };
       words_in_language: { Args: { texts: Json; wanted_language: string }; Returns: Json };
       working_days_after: { Args: { day_count: number; start_moment: string }; Returns: string };
       workspace_sign_in_holds: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -24524,6 +24543,7 @@ export type Database = {
         | 'bug'
         | 'other';
       support_ticket_channel: 'email' | 'contact_form' | 'in_app';
+      support_ticket_close_reason: 'solved' | 'no_answer' | 'duplicate' | 'cannot_help';
       support_ticket_priority: 'low' | 'normal' | 'high' | 'urgent';
       support_ticket_status: 'new' | 'open' | 'pending_on_user' | 'on_hold' | 'solved' | 'closed';
       tag_status: 'waiting' | 'approved' | 'rejected';
@@ -24954,6 +24974,7 @@ export const Constants = {
         'other',
       ],
       support_ticket_channel: ['email', 'contact_form', 'in_app'],
+      support_ticket_close_reason: ['solved', 'no_answer', 'duplicate', 'cannot_help'],
       support_ticket_priority: ['low', 'normal', 'high', 'urgent'],
       support_ticket_status: ['new', 'open', 'pending_on_user', 'on_hold', 'solved', 'closed'],
       tag_status: ['waiting', 'approved', 'rejected'],

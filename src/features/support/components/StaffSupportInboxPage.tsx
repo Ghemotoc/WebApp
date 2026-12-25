@@ -2,7 +2,7 @@
  * StaffSupportInboxPage: /staff/support, the one inbox of support tickets (story S1-E11-13;
  * bundle ADMIN-2h1; architecture 1.8.2: "Support tickets").
  *
- * Every ticket not yet solved or closed to start with, most urgent and longest waiting first,
+ * Every ticket not yet closed to start with, most urgent and longest waiting first,
  * with filters for the status and who it is assigned to. Part h3a adds the saved views with their
  * counts above the filters and the first-reply timer on each row; part h3b links to the canned
  * replies. Plain components, no doodles (staff screens). The database refuses anyone without the
@@ -71,6 +71,9 @@ function InboxRow({ ticket }: { ticket: StaffTicketSummary }) {
           <InfoPill tone={ticket.status === 'new' ? 'gold' : 'neutral'}>
             {t(`statuses.${ticket.status}`)}
           </InfoPill>
+          {ticket.closeReason !== null && (
+            <InfoPill tone="neutral">{t(`staff.closing.reasons.${ticket.closeReason}`)}</InfoPill>
+          )}
         </div>
       </div>
       <p className="m-0 type-body text-ink-muted">

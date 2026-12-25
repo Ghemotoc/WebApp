@@ -1331,6 +1331,21 @@ COMMENT ON TYPE "public"."support_ticket_channel" IS 'How a support ticket arriv
 
 
 
+CREATE TYPE "public"."support_ticket_close_reason" AS ENUM (
+    'solved',
+    'no_answer',
+    'duplicate',
+    'cannot_help'
+);
+
+
+ALTER TYPE "public"."support_ticket_close_reason" OWNER TO "postgres";
+
+
+COMMENT ON TYPE "public"."support_ticket_close_reason" IS 'How a closed support ticket ended (S1-E11-115). Spam is not here: it has its own mark and list.';
+
+
+
 CREATE TYPE "public"."support_ticket_priority" AS ENUM (
     'low',
     'normal',
@@ -2912,9 +2927,13 @@ CREATE TABLE IF NOT EXISTS "public"."support_tickets" (
     "is_spam" boolean DEFAULT false NOT NULL,
     "marked_spam_at" timestamp with time zone,
     "merged_into_ticket_id" "uuid",
+    "close_reason" "public"."support_ticket_close_reason",
+    CONSTRAINT "support_tickets_closed_has_its_date" CHECK ((("status" = 'closed'::"public"."support_ticket_status") = ("closed_at" IS NOT NULL))),
     CONSTRAINT "support_tickets_email_shape" CHECK ((("requester_email" IS NULL) OR (("char_length"("requester_email") <= 254) AND ("requester_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text")))),
     CONSTRAINT "support_tickets_language_is_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "support_tickets_not_merged_into_itself" CHECK ((("merged_into_ticket_id" IS NULL) OR ("merged_into_ticket_id" <> "id"))),
+    CONSTRAINT "support_tickets_only_closed_has_a_reason" CHECK ((("status" = 'closed'::"public"."support_ticket_status") OR ("close_reason" IS NULL))),
+    CONSTRAINT "support_tickets_solved_is_closed" CHECK (("status" <> 'solved'::"public"."support_ticket_status")),
     CONSTRAINT "support_tickets_someone_to_answer" CHECK ((("requester_user_id" IS NOT NULL) OR ("requester_email" IS NOT NULL))),
     CONSTRAINT "support_tickets_subject_length" CHECK ((("char_length"("btrim"("subject")) >= 1) AND ("char_length"("btrim"("subject")) <= 150))),
     CONSTRAINT "support_tickets_tags_shape" CHECK ((("cardinality"("tags") <= 10) AND (("cardinality"("tags") = 0) OR ("array_to_string"("tags", ' '::"text") ~ '^[a-z0-9-]{1,30}( [a-z0-9-]{1,30})*$'::"text"))))
@@ -2937,7 +2956,15 @@ COMMENT ON COLUMN "public"."support_tickets"."requester_email" IS 'Personal data
 
 
 
+COMMENT ON COLUMN "public"."support_tickets"."solved_at" IS 'When the ticket was marked solved, before Solved and Closed became one state (S1-E11-115). A record only: closed_at is the date that counts.';
+
+
+
 COMMENT ON COLUMN "public"."support_tickets"."follow_up_of_ticket_id" IS 'The closed ticket this one follows up, when the person answered it after it closed (S1-E11-13 criterion 7).';
+
+
+
+COMMENT ON COLUMN "public"."support_tickets"."close_reason" IS 'How a closed ticket ended; staff see it and it is in the person''s data copy. Empty while the ticket is open, and for tickets closed before 25 Dec 2026 without being solved first (S1-E11-115).';
 
 
 
@@ -2949,8 +2976,8 @@ begin
   insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, email_message_id)
   values (ticket.id, 'from_requester', ticket.requester_user_id, body, 'email', email_message_id);
   update public.support_tickets set last_message_at = now() where id = ticket.id;
-  if ticket.status in ('solved', 'pending_on_user') and not ticket.is_spam then
-    update public.support_tickets set status = 'open', solved_at = null where id = ticket.id;
+  if ticket.status in ('closed', 'pending_on_user') and not ticket.is_spam then
+    update public.support_tickets set status = 'open', closed_at = null, close_reason = null where id = ticket.id;
     perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('open'::text));
   end if;
   return ticket.number;
@@ -6242,7 +6269,7 @@ begin
   where manual_age_checks.user_id = target_user_id and manual_age_checks.status = 'open';
   update public.age_proof_guardian_links set status = 'replaced'
   where age_proof_guardian_links.user_id = target_user_id and age_proof_guardian_links.status = 'sent';
-  update public.support_tickets set status = 'solved', solved_at = now()
+  update public.support_tickets set status = 'closed', closed_at = now(), close_reason = 'solved'
   where support_tickets.id = public.open_age_check_ticket_of(target_user_id);
   perform public.log_staff_action('account.closed_for_age', 'sanctions', ban_id::text, target_user_id,
     btrim(note_text), null, jsonb_build_object('age_reason', chosen_reason));
@@ -9819,7 +9846,7 @@ begin
   where id = target.id;
   -- Step 4: the merged ticket closes and points to the one that stays.
   update public.support_tickets
-  set status = 'closed', closed_at = now(), merged_into_ticket_id = target.id
+  set status = 'closed', closed_at = now(), close_reason = 'duplicate', merged_into_ticket_id = target.id
   where id = source.id;
   perform public.record_support_event(source.id, 'merged_into', null, to_jsonb(target.number::text));
   perform public.record_support_event(target.id, 'merged_from', null, to_jsonb(source.number::text));
@@ -16190,7 +16217,7 @@ COMMENT ON FUNCTION "public"."admin_submit_sponsor_campaign"("target_campaign_id
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_support_inbox"("status_filter" "text" DEFAULT NULL::"text", "assigned_filter" "text" DEFAULT NULL::"text") RETURNS TABLE("number" bigint, "subject" "text", "status" "public"."support_ticket_status", "priority" "public"."support_ticket_priority", "category" "public"."support_ticket_category", "channel" "public"."support_ticket_channel", "requester_handle" "text", "email_only" boolean, "assigned_handle" "text", "assigned_to_me" boolean, "message_count" integer, "last_message_at" timestamp with time zone, "created_at" timestamp with time zone, "first_reply_due_at" timestamp with time zone, "first_replied_at" timestamp with time zone)
+CREATE OR REPLACE FUNCTION "public"."admin_support_inbox"("status_filter" "text" DEFAULT NULL::"text", "assigned_filter" "text" DEFAULT NULL::"text") RETURNS TABLE("number" bigint, "subject" "text", "status" "public"."support_ticket_status", "priority" "public"."support_ticket_priority", "category" "public"."support_ticket_category", "channel" "public"."support_ticket_channel", "requester_handle" "text", "email_only" boolean, "assigned_handle" "text", "assigned_to_me" boolean, "message_count" integer, "last_message_at" timestamp with time zone, "created_at" timestamp with time zone, "first_reply_due_at" timestamp with time zone, "first_replied_at" timestamp with time zone, "close_reason" "public"."support_ticket_close_reason")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -16205,20 +16232,21 @@ begin
       (select count(*)::integer from public.support_ticket_messages as messages
        where messages.ticket_id = tickets.id and messages.kind <> 'internal_note'),
       tickets.last_message_at, tickets.created_at,
-      public.support_first_reply_due(tickets.created_at), tickets.first_replied_at
+      public.support_first_reply_due(tickets.created_at), tickets.first_replied_at, tickets.close_reason
     from public.support_tickets as tickets
     left join public.profiles as requester on requester.id = tickets.requester_user_id
     left join public.profiles as assignee on assignee.id = tickets.assigned_to_user_id
     where tickets.is_spam = coalesce(status_filter = 'spam', false)
       and (case
-             when nullif(status_filter, '') is null then tickets.status not in ('solved', 'closed')
+             when nullif(status_filter, '') is null then tickets.status <> 'closed'
              when status_filter in ('all', 'spam') then true
              else tickets.status::text = status_filter
            end)
       and (assigned_filter is null
            or (assigned_filter = 'mine' and tickets.assigned_to_user_id = (select auth.uid()))
            or (assigned_filter = 'nobody' and tickets.assigned_to_user_id is null))
-    order by array_position(array['urgent', 'high', 'normal', 'low'], tickets.priority::text), tickets.last_message_at;
+    order by case when status_filter = 'closed' then tickets.closed_at end desc nulls last,
+      array_position(array['urgent', 'high', 'normal', 'low'], tickets.priority::text), tickets.last_message_at;
 end;
 $$;
 
@@ -16226,7 +16254,7 @@ $$;
 ALTER FUNCTION "public"."admin_support_inbox"("status_filter" "text", "assigned_filter" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_support_inbox"("status_filter" "text", "assigned_filter" "text") IS 'The support inbox, most urgent and longest waiting first, with the first-reply due time (S1-E11-13 criteria 6).';
+COMMENT ON FUNCTION "public"."admin_support_inbox"("status_filter" "text", "assigned_filter" "text") IS 'The support inbox, most urgent and longest waiting first, closed tickets newest first, with the first-reply due time and how a closed ticket ended (S1-E11-13 criterion 6; S1-E11-115).';
 
 
 
@@ -16252,6 +16280,7 @@ begin
   return (
     select jsonb_build_object(
       'number', ticket.number, 'subject', ticket.subject, 'status', ticket.status,
+      'close_reason', ticket.close_reason,
       'priority', ticket.priority, 'category', ticket.category, 'channel', ticket.channel,
       'language', ticket.language, 'tags', to_jsonb(ticket.tags), 'created_at', ticket.created_at,
       'is_spam', ticket.is_spam,
@@ -16299,13 +16328,13 @@ begin
   end if;
   return (
     select jsonb_build_object(
-      'mine', count(*) filter (where not tickets.is_spam and tickets.status not in ('solved', 'closed')
+      'mine', count(*) filter (where not tickets.is_spam and tickets.status <> 'closed'
                                  and tickets.assigned_to_user_id = (select auth.uid())),
-      'unassigned', count(*) filter (where not tickets.is_spam and tickets.status not in ('solved', 'closed')
+      'unassigned', count(*) filter (where not tickets.is_spam and tickets.status <> 'closed'
                                        and tickets.assigned_to_user_id is null),
-      'all_open', count(*) filter (where not tickets.is_spam and tickets.status not in ('solved', 'closed')),
+      'all_open', count(*) filter (where not tickets.is_spam and tickets.status <> 'closed'),
       'pending_on_user', count(*) filter (where not tickets.is_spam and tickets.status = 'pending_on_user'),
-      'solved', count(*) filter (where not tickets.is_spam and tickets.status = 'solved'),
+      'closed', count(*) filter (where not tickets.is_spam and tickets.status = 'closed'),
       'spam', count(*) filter (where tickets.is_spam))
     from public.support_tickets as tickets);
 end;
@@ -16782,9 +16811,17 @@ declare
   new_category public.support_ticket_category;
   new_assignee uuid := ticket.assigned_to_user_id;
   new_tags text[] := ticket.tags;
+  new_reason public.support_ticket_close_reason;
 begin
   -- Step 1: the new values; a key that isn't given keeps the ticket's value.
   new_status := coalesce((changes ->> 'status')::public.support_ticket_status, ticket.status);
+  if new_status = 'solved' then
+    new_status := 'closed';
+  end if;
+  if new_status = 'closed' then
+    new_reason := coalesce((changes ->> 'close_reason')::public.support_ticket_close_reason,
+      case when ticket.status = 'closed' then ticket.close_reason else 'solved' end);
+  end if;
   new_priority := coalesce((changes ->> 'priority')::public.support_ticket_priority, ticket.priority);
   new_category := coalesce((changes ->> 'category')::public.support_ticket_category, ticket.category);
   if changes ? 'assignee' then
@@ -16795,16 +16832,22 @@ begin
     select coalesce(array_agg(distinct lower(btrim(tag)) order by lower(btrim(tag))), '{}')
     into new_tags from jsonb_array_elements_text(changes -> 'tags') as tag where btrim(tag) <> '';
   end if;
-  -- Step 2: the ticket (the table's checks refuse tags of the wrong shape).
+  -- Step 2: a merged ticket stays closed, because its messages live in the ticket that stayed.
+  if ticket.merged_into_ticket_id is not null and new_status <> 'closed' then
+    raise exception 'A merged ticket can''t be opened again.' using errcode = 'check_violation';
+  end if;
+  -- Step 3: the ticket (the table's checks refuse tags of the wrong shape).
   update public.support_tickets set
     status = new_status, priority = new_priority, category = new_category,
     assigned_to_user_id = new_assignee, tags = new_tags,
-    solved_at = case when new_status = 'solved' and ticket.status <> 'solved' then now()
-                     when new_status in ('solved', 'closed') then solved_at else null end,
-    closed_at = case when new_status = 'closed' then coalesce(closed_at, now()) else null end
+    closed_at = case when new_status = 'closed' then coalesce(closed_at, now()) else null end,
+    close_reason = new_reason
   where id = ticket.id;
-  -- Step 3: one history line and one audit line per field that changed.
+  -- Step 4: one history line and one audit line per field that changed.
   perform public.apply_support_change(ticket, 'status', to_jsonb(ticket.status), to_jsonb(new_status));
+  if new_reason is not null then
+    perform public.apply_support_change(ticket, 'close_reason', to_jsonb(ticket.close_reason), to_jsonb(new_reason));
+  end if;
   perform public.apply_support_change(ticket, 'priority', to_jsonb(ticket.priority), to_jsonb(new_priority));
   perform public.apply_support_change(ticket, 'category', to_jsonb(ticket.category), to_jsonb(new_category));
   perform public.apply_support_change(ticket, 'assignee',
@@ -18701,9 +18744,9 @@ begin
   -- Step 3: a pass ends the ticket, and so does any answer about a wrong date of birth: that account
   -- waits for nothing. Another refusal leaves the ticket waiting on the member.
   if decision <> 'refused' or is_for_birth_date then
-    update public.support_tickets set status = 'solved', solved_at = now(), last_message_at = now()
+    update public.support_tickets set status = 'closed', closed_at = now(), close_reason = 'solved', last_message_at = now()
     where support_tickets.id = ticket.id;
-    perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('solved'::text));
+    perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('closed'::text));
   else
     update public.support_tickets set status = 'pending_on_user', last_message_at = now()
     where support_tickets.id = ticket.id;
@@ -20249,10 +20292,11 @@ begin
     where status = 'pending_on_user' and last_message_at < now() - make_interval(days => wait_days)
     for update skip locked
   loop
-    update public.support_tickets set status = 'solved', solved_at = now() where id = ticket.id;
+    update public.support_tickets set status = 'closed', closed_at = now(), close_reason = 'no_answer' where id = ticket.id;
     -- No one is signed in here, so the history says "the system".
     insert into public.support_ticket_events (ticket_id, actor_user_id, change, value_before, value_after)
-    values (ticket.id, null, 'status', to_jsonb('pending_on_user'::text), to_jsonb('solved'::text));
+    values (ticket.id, null, 'status', to_jsonb('pending_on_user'::text), to_jsonb('closed'::text)),
+      (ticket.id, null, 'close_reason', null, to_jsonb('no_answer'::text));
     insert into public.support_ticket_emails (ticket_id, kind) values (ticket.id, 'auto_solved');
     solved_count := solved_count + 1;
   end loop;
@@ -20264,7 +20308,7 @@ $$;
 ALTER FUNCTION "public"."auto_solve_support_tickets"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."auto_solve_support_tickets"() IS 'Internal: solves support tickets left waiting for the person, with a polite email (S1-E11-13 criterion 7); pg_cron hourly.';
+COMMENT ON FUNCTION "public"."auto_solve_support_tickets"() IS 'Internal: closes support tickets left waiting for the person, with a polite email (S1-E11-13 criterion 7; S1-E11-115); pg_cron hourly.';
 
 
 
@@ -35739,7 +35783,7 @@ CREATE OR REPLACE FUNCTION "public"."export_support_tickets_of"("owner_id" "uuid
       'number', tickets.number, 'subject', tickets.subject, 'status', tickets.status,
       'category', tickets.category, 'channel', tickets.channel, 'language', tickets.language,
       'email_given', tickets.requester_email, 'created_at', tickets.created_at,
-      'solved_at', tickets.solved_at, 'closed_at', tickets.closed_at,
+      'closed_at', tickets.closed_at, 'close_reason', tickets.close_reason,
       'merged_into', (select later.number from public.support_tickets as later where later.id = tickets.merged_into_ticket_id),
       'messages', coalesce((select jsonb_agg(jsonb_build_object(
           'from', case when messages.kind = 'staff_reply' then 'support_team' else 'you' end,
@@ -36374,6 +36418,21 @@ ALTER FUNCTION "public"."finishes_story"("target_chapter" "public"."chapters", "
 
 
 COMMENT ON FUNCTION "public"."finishes_story"("target_chapter" "public"."chapters", "read_percent" integer) IS 'Internal: whether a place is the end of a completed story (S1-E4-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."first_chapter_passage"("wanted_language" "text" DEFAULT 'en'::"text", "skip_slug" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.pick_classic_passage(wanted_language, skip_slug, true);
+$$;
+
+
+ALTER FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") IS 'A paragraph near the start of a classic''s first chapter, for anyone: "Read a first chapter now" on landing pages (LANDING-CTA, S1-E11-113).';
 
 
 
@@ -43481,93 +43540,14 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with candidates as (
-    -- Step 1: up to 30 classics in random order, the wanted language first, then English. The CTE
-    -- is read twice below, so Postgres works it out once and both reads see the same 30.
-    select stories.id, stories.slug, stories.title, authors.name as author,
-      (stories.language_code = wanted_language) as is_wanted
-    from public.stories
-    join public.classic_authors as authors on authors.id = stories.classic_author_id
-    where stories.deleted_at is null and stories.visibility = 'public'
-      and stories.first_published_at is not null and stories.rating = 'all_ages'
-      and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
-      and cardinality(stories.hidden_in_countries) = 0
-      and stories.language_code in (wanted_language, 'en')
-      and not public.is_moderated_away('story', stories.id)
-    order by (stories.language_code = wanted_language) desc, random()
-    limit 30
-  ),
-  answer as (
-    -- Step 2: the first classic other than the one shown now (skip_slug) whose first published
-    -- chapter has a paragraph that reads alone; one of that chapter's first ten such paragraphs, at
-    -- random. The one shown now may still be a wrong choice, so a small pool keeps three titles.
-    select candidates.id, candidates.slug, candidates.title, candidates.author, candidates.is_wanted,
-      first_chapter.code, coalesce(first_chapter.published_title, '') as chapter_title,
-      picked.passage
-    from candidates
-    cross join lateral (
-      select chapters.id, chapters.code, chapters.published_title, chapters.published_body,
-        chapters.own_rating,
-        chapters.layout in ('poem', 'play') as keeps_every_line
-      from public.chapters
-      where chapters.story_id = candidates.id and chapters.status = 'published'
-        and chapters.deleted_at is null
-        and not public.is_moderated_away('chapter', chapters.id)
-      order by chapters.position
-      limit 1
-    ) as first_chapter
-    cross join lateral (
-      select paragraphs.passage
-      from (select * from public.landing_paragraphs(first_chapter.published_body,
-                                                    first_chapter.keeps_every_line) limit 10) as paragraphs
-      order by random()
-      limit 1
-    ) as picked
-    where candidates.slug is distinct from skip_slug
-      and coalesce(first_chapter.own_rating, 'all_ages') = 'all_ages'
-    order by candidates.is_wanted desc
-    limit 1
-  ),
-  other_titles as (
-    -- Step 3: two other classics from the same 30 for the wrong choices, the passage's language
-    -- first, each with a title of its own (a classic loaded in two languages can share a title).
-    select distinct on (candidates.title) candidates.title, candidates.author, candidates.is_wanted
-    from candidates
-    cross join answer
-    where candidates.id <> answer.id and candidates.title <> answer.title
-    order by candidates.title, random()
-  ),
-  wrong_choices as (
-    select other_titles.title, other_titles.author
-    from other_titles
-    cross join answer
-    order by (other_titles.is_wanted = answer.is_wanted) desc, random()
-    limit 2
-  )
-  -- Step 4: the passage and its source as before, plus the three choices in random order.
-  select jsonb_build_object(
-      'passage', answer.passage,
-      'story_slug', answer.slug,
-      'story_title', answer.title,
-      'author', answer.author,
-      'chapter_code', answer.code,
-      'chapter_title', answer.chapter_title,
-      'choices', (
-        select coalesce(jsonb_agg(jsonb_build_object('title', choice.title, 'author', choice.author)
-          order by random()), '[]'::jsonb)
-        from (
-          select answer.title, answer.author
-          union all
-          select wrong_choices.title, wrong_choices.author from wrong_choices
-        ) as choice))
-  from answer;
+  select public.pick_classic_passage(wanted_language, skip_slug, false);
 $$;
 
 
 ALTER FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") IS 'The landing''s passage panel for anyone: a short passage from the first chapter of an all-ages classic every country may read, with its title, author, chapter and three choices for "Which story is this?" (NEWLOOK-3b, HERO-1, board A02).';
+COMMENT ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") IS 'The passage in Guess the title, for anyone: a random paragraph from any chapter of a classic, with its source and three choices (NEWLOOK-3b, HERO-1, S1-E11-113).';
 
 
 
@@ -45198,9 +45178,15 @@ CREATE OR REPLACE FUNCTION "public"."library_is_open_to"("owner" "public"."profi
     SET "search_path" TO ''
     AS $$
   select case
+    -- The owner always sees their own.
     when viewer_id is not null and viewer_id = owner.id then true
+    when public.is_moderated_away('profile', owner.id) then false
+    when exists (
+      select 1 from public.blocks
+      where (blocks.user_id = owner.id and blocks.blocked_user_id = viewer_id)
+         or (blocks.user_id = viewer_id and blocks.blocked_user_id = owner.id)) then false
     else case owner.library_visible_to
-      when 'everyone' then true
+      when 'everyone' then public.message_age_group(owner) = 'adult'
       when 'people_i_follow' then exists (
         select 1 from public.follows_users
         where follows_users.user_id = owner.id and follows_users.followed_user_id = viewer_id)
@@ -46650,12 +46636,31 @@ declare
     when list_kind = 'classic_author'
       and list_key ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(:[a-z_]+)?$'
     then split_part(list_key, ':', 1)::uuid end;
+  -- S1-E5-27: the categories and topics this member picked at sign-up or in Settings.
+  picked_category_ids uuid[] := case when list_kind = 'picked' then array(
+    select likes.category_id from public.reading_preferences as likes
+    where likes.user_id = caller_id and likes.preference_kind = 'read') end;
+  picked_tag_ids uuid[] := case when list_kind = 'picked' then array(
+    select likes.tag_id from public.reading_preferences as likes
+    where likes.user_id = caller_id and likes.preference_kind = 'topic') end;
+  -- S1-E5-27: whose library is asked for, or null when there is no such person or they don't let
+  -- this reader see it.
+  library_owner_id uuid := case when list_kind = 'reader_library' then (
+    select owner.id from public.profile_for_handle(list_key) as owner
+    where public.library_is_open_to(owner, caller_id)) end;
   -- Rising: a writer whose first story came out after this moment.
   rising_since timestamptz := now() - make_interval(
     days => coalesce(public.setting_value('rising_writer_days') #>> '{}', '90')::integer);
   search_terms tsquery;
   search_pattern text;
 begin
+  -- Step 0 (S1-E5-27): nothing picked (a visitor never has), or no library this reader may see:
+  -- the list is empty, and no story has to be read to know it.
+  if (list_kind = 'picked' and cardinality(picked_category_ids || picked_tag_ids) = 0)
+     or (list_kind = 'reader_library' and library_owner_id is null) then
+    return;
+  end if;
+
   -- Step 1: for a search, the stories that answer it, found through the two indexes.
   if is_search then
     if char_length(public.search_fold(list_key)) < 2 then
@@ -46779,7 +46784,17 @@ begin
               -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the
               -- search too; every rule above still decides whether this reader sees them.
               or documents.story_id = any (meaning_story_ids)))
-      or (list_kind in ('picked', 'reader_library', 'reading_list')
+      -- S1-E5-27: a picked category or a picked topic, tested on the whole set.
+      or (list_kind = 'picked' and (
+            stories.category_id = any (picked_category_ids)
+            or stories.id in (
+              select tagged.story_id from public.story_tags as tagged
+              where tagged.tag_id = any (picked_tag_ids))))
+      -- S1-E5-27: the books on the shelves of a library that is open to this reader.
+      or (list_kind = 'reader_library' and stories.id in (
+            select entries.story_id from public.library_entries as entries
+            where entries.user_id = library_owner_id))
+      or (list_kind = 'reading_list'
           and public.list_holds_story(stories, list_kind, list_key)));
 end;
 $_$;
@@ -53636,7 +53651,7 @@ CREATE OR REPLACE FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid
   select support_tickets.id from public.support_tickets
   where support_tickets.requester_user_id = person_id
     and 'age-check' = any (support_tickets.tags)
-    and support_tickets.status not in ('solved', 'closed')
+    and support_tickets.status <> 'closed'
   order by support_tickets.created_at desc
   limit 1;
 $$;
@@ -53669,7 +53684,7 @@ begin
   if exists (select 1 from public.support_tickets
              where support_tickets.requester_user_id = person_id
                and 'age-check' = any (support_tickets.tags)
-               and support_tickets.status not in ('solved', 'closed')) then
+               and support_tickets.status <> 'closed') then
     return;
   end if;
   -- Step 3: the ticket in the member's language, waiting on them, high priority.
@@ -54691,6 +54706,46 @@ COMMENT ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select
+    -- Step 1: it ends where a sentence ends, closing quotes and brackets allowed after the mark.
+    passage ~ '[.!?…]["''”’“»«)\]]*$'
+    -- Step 2: prose starts with a capital or a number, opening quotes and dashes allowed before it, and
+    -- has 16 words or more, so it says enough to guess from. A line of verse may start with a small
+    -- letter, and a short stanza is whole. A bracket first is a stage direction, never the puzzle.
+    and passage !~ '^[(\[]'
+    and (is_verse
+         or (passage ~ '^["''“„‘«»—–¿¡ ]*[[:upper:][:digit:]]'
+             and array_length(regexp_split_to_array(btrim(passage), '\s+'), 1) >= 16))
+    -- Step 3: the title isn't in it, neither whole nor without what follows a colon or a bracket.
+    and strpos(public.words_between_spaces(passage), public.words_between_spaces(story_title)) = 0
+    and strpos(public.words_between_spaces(passage),
+               public.words_between_spaces(regexp_replace(story_title, '\s*[:;(/].*$', ''))) = 0
+    -- Step 4: no part of the author's name is in it as a name, with its capital: the last word at any
+    -- length ("Poe"), the others from four letters, so "The" and "de" don't rule out every paragraph.
+    and not exists (
+      select 1
+      from regexp_split_to_table(btrim(regexp_replace(author_name, '[^[:alnum:]]+', ' ', 'g')), ' ')
+        with ordinality as parts (word, place)
+      where parts.word ~ '^[[:upper:]]'
+        and (char_length(parts.word) >= 4
+             or parts.place = array_length(regexp_split_to_array(
+                  btrim(regexp_replace(author_name, '[^[:alnum:]]+', ' ', 'g')), ' '), 1))
+        and strpos(' ' || regexp_replace(passage, '[^[:alnum:]]+', ' ', 'g') || ' ',
+                   ' ' || parts.word || ' ') > 0);
+$_$;
+
+
+ALTER FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) IS 'Internal: may a paragraph be the puzzle in Guess the title? Whole sentences, without the work''s title or its author''s name (S1-E11-113).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."passage_text"("body" "text", "first_block" integer, "last_block" integer) RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -54796,6 +54851,134 @@ ALTER FUNCTION "public"."person_time_zone"("person_id" "uuid") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."person_time_zone"("person_id" "uuid") IS 'Internal: the time zone that counts for a member''s quiet hours and reminders (S1-E7-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with hidden_genres as materialized (
+    -- Step 1: the two lists, read once. A list that is missing leaves nothing out.
+    select coalesce(array_agg(item.slug), '{}') as slugs
+    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_genres')) as item (slug)
+  ),
+  hidden_tags as materialized (
+    select tags.id
+    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_tags')) as item (name)
+    join public.tags on tags.normalised_name = public.normalise_tag(item.name)
+  ),
+  candidates as (
+    -- Step 2: up to 30 classics in random order, the wanted language first, then English. The CTE is read
+    -- more than once below, so Postgres works it out once and every read sees the same 30.
+    select stories.id, stories.slug, stories.title, authors.name as author,
+      (stories.language_code = wanted_language) as is_wanted, random() as luck
+    from public.stories
+    join public.classic_authors as authors on authors.id = stories.classic_author_id
+    where stories.deleted_at is null and stories.visibility = 'public'
+      and stories.first_published_at is not null
+      -- A work with a historical note is always 18+ (stories_context_note_is_adult), so it stays out too.
+      -- "Read a first chapter now" promises a work for all ages; the game takes 13+ too.
+      and (stories.rating = 'all_ages' or (stories.rating = '13_plus' and not opening_only))
+      and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
+      and cardinality(stories.hidden_in_countries) = 0
+      and stories.language_code in (wanted_language, 'en')
+      -- A classic nobody has given a genre yet could be a sermon, so it waits until it has one.
+      and cardinality(stories.genre_slugs) > 0
+      and not stories.genre_slugs && (select hidden_genres.slugs from hidden_genres)
+      and not exists (select 1 from public.story_tags
+                      where story_tags.story_id = stories.id
+                        and story_tags.tag_id in (select hidden_tags.id from hidden_tags))
+      and not exists (select 1 from public.classic_works
+                      where classic_works.story_id = stories.id and classic_works.anthem_kind is not null)
+      and not public.is_moderated_away('story', stories.id)
+    order by is_wanted desc, luck
+    limit 30
+  ),
+  tries as (
+    -- Step 3: the classics to look for a passage in: 12 in the wanted language and 4 in English, so a
+    -- language whose chapters hold nothing suitable still gets a passage. Never the one shown now.
+    select ranked.*
+    from (select candidates.*,
+            row_number() over (partition by candidates.is_wanted order by candidates.luck) as place
+          from candidates
+          where candidates.slug is distinct from skip_slug) as ranked
+    where ranked.place <= case when ranked.is_wanted then 12 else 4 end
+    order by ranked.is_wanted desc, ranked.luck
+  ),
+  answer as (
+    -- Step 4: one chapter of each, a random one or the first, and one random paragraph of it that reads
+    -- alone (of its first ten for an opening). The first classic with such a paragraph wins, and the
+    -- others are never opened.
+    select tries.id, tries.slug, tries.title, tries.author, tries.is_wanted,
+      any_chapter.code, coalesce(any_chapter.published_title, '') as chapter_title, picked.passage
+    from tries
+    cross join lateral (
+      select chapters.code, chapters.published_title, chapters.published_body,
+        chapters.layout in ('poem', 'play') as keeps_every_line, chapters.layout = 'poem' as is_verse
+      from public.chapters
+      where chapters.story_id = tries.id and chapters.status = 'published'
+        and chapters.deleted_at is null
+        and (coalesce(chapters.own_rating, 'all_ages') = 'all_ages'
+             or (chapters.own_rating = '13_plus' and not opening_only))
+        and not public.is_moderated_away('chapter', chapters.id)
+      order by case when opening_only then chapters.position end, random()
+      limit 1
+    ) as any_chapter
+    cross join lateral (
+      -- The paragraphs are shuffled first and read one by one until one fits, so a chapter with
+      -- thousands of them stays quick. "offset 0" keeps Postgres from checking them all before it sorts.
+      select shuffled.passage
+      from (select paragraphs.passage
+            from (select * from public.landing_paragraphs(any_chapter.published_body, any_chapter.keeps_every_line)
+                  order by place limit case when opening_only then 10 end) as paragraphs
+            order by random() offset 0) as shuffled
+      where public.passage_reads_alone(shuffled.passage, tries.title, tries.author, any_chapter.is_verse)
+      limit 1
+    ) as picked
+    order by tries.is_wanted desc, tries.luck
+    limit 1
+  ),
+  other_titles as (
+    -- Step 5: two other classics from the same 30 for the wrong choices, the passage's language
+    -- first, each with a title of its own (a classic loaded in two languages can share a title).
+    select distinct on (candidates.title) candidates.title, candidates.author, candidates.is_wanted
+    from candidates
+    cross join answer
+    where candidates.id <> answer.id and candidates.title <> answer.title
+    order by candidates.title, random()
+  ),
+  wrong_choices as (
+    select other_titles.title, other_titles.author
+    from other_titles
+    cross join answer
+    order by (other_titles.is_wanted = answer.is_wanted) desc, random()
+    limit 2
+  )
+  -- Step 6: the passage and its source, plus the three choices in random order.
+  select jsonb_build_object(
+      'passage', answer.passage,
+      'story_slug', answer.slug,
+      'story_title', answer.title,
+      'author', answer.author,
+      'chapter_code', answer.code,
+      'chapter_title', answer.chapter_title,
+      'choices', (
+        select coalesce(jsonb_agg(jsonb_build_object('title', choice.title, 'author', choice.author)
+          order by random()), '[]'::jsonb)
+        from (
+          select answer.title, answer.author
+          union all
+          select wrong_choices.title, wrong_choices.author from wrong_choices
+        ) as choice))
+  from answer;
+$$;
+
+
+ALTER FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) IS 'Internal: a random paragraph of a classic rated up to 13+ that every country may read, without its title or author''s name, with its source and three choices. Genres and tags on the two lists in Staff › Settings stay out (S1-E11-113).';
 
 
 
@@ -58072,8 +58255,8 @@ declare
   deleted_count integer;
 begin
   delete from public.support_tickets
-  where status in ('closed', 'solved')
-    and coalesce(closed_at, solved_at) < now() - make_interval(years => keep_years);
+  where status = 'closed'
+    and closed_at < now() - make_interval(years => keep_years);
   get diagnostics deleted_count = row_count;
   return deleted_count;
 end;
@@ -58083,7 +58266,7 @@ $$;
 ALTER FUNCTION "public"."purge_old_support_tickets"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."purge_old_support_tickets"() IS 'Job: deletes support tickets closed or solved more than support_ticket_keep_years (2) ago (S1-E11-13 criterion 14).';
+COMMENT ON FUNCTION "public"."purge_old_support_tickets"() IS 'Job: deletes support tickets closed more than support_ticket_keep_years (2) ago (S1-E11-13 criterion 14; S1-E11-115).';
 
 
 
@@ -59369,9 +59552,9 @@ begin
   -- Step 3: the words, trimmed to what a ticket holds; an empty email still makes a ticket.
   clean_subject := coalesce(nullif(left(btrim(coalesce(fields ->> 'subject', '')), 150), ''), '(no subject)');
   clean_body := coalesce(nullif(left(btrim(coalesce(fields ->> 'text', '')), 10000), ''), '(This email had no text.)');
-  -- Step 4: an answer to an open ticket joins it; to a closed one starts a linked follow-up.
+  -- Step 4: an answer joins its ticket; to one that was merged away it starts a linked follow-up.
   ticket := public.support_ticket_for_email(sender, clean_subject, fields ->> 'threadHeaders');
-  if ticket.id is not null and ticket.status <> 'closed' then
+  if ticket.id is not null and ticket.merged_into_ticket_id is null then
     return jsonb_build_object('number', public.add_email_to_support_ticket(ticket, clean_body, email_id),
       'created', false, 'acknowledged', false);
   end if;
@@ -62377,16 +62560,16 @@ begin
   if ticket.id is null then
     raise exception 'There is no such request.' using errcode = 'no_data_found';
   end if;
-  if ticket.status = 'closed' then
-    raise exception 'This request is closed. Start a new one and mention #%.', ticket.number using errcode = 'check_violation';
+  if ticket.merged_into_ticket_id is not null then
+    raise exception 'This request was joined with another one. Answer there.' using errcode = 'check_violation';
   end if;
-  -- Step 2: the message, then the ticket opens again when it was waiting or solved.
+  -- Step 2: the message, then the ticket opens again when it was waiting or closed.
   perform public.take_rate_limit('support_ticket');
   insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel)
   values (ticket.id, 'from_requester', caller_id, clean_body, 'in_app');
   update public.support_tickets set last_message_at = now() where id = ticket.id;
-  if ticket.status in ('solved', 'pending_on_user') then
-    update public.support_tickets set status = 'open', solved_at = null where id = ticket.id;
+  if ticket.status in ('closed', 'pending_on_user') then
+    update public.support_tickets set status = 'open', closed_at = null, close_reason = null where id = ticket.id;
     perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('open'::text));
   end if;
   return true;
@@ -62397,7 +62580,7 @@ $$;
 ALTER FUNCTION "public"."reply_my_support_ticket"("ticket_number" bigint, "body" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."reply_my_support_ticket"("ticket_number" bigint, "body" "text") IS 'The member answers in their own support ticket; a solved or waiting one opens again (S1-E11-13 criterion 7).';
+COMMENT ON FUNCTION "public"."reply_my_support_ticket"("ticket_number" bigint, "body" "text") IS 'The member answers in their own support ticket; a closed or waiting one opens again, a merged one refuses (S1-E11-13 criterion 7; S1-E11-115).';
 
 
 
@@ -74562,7 +74745,7 @@ begin
     (select max(cases.decided_at) from public.cases
       where public.staff_may('moderation', 'act') and public.may_see_case(cases.is_safeguarding)),
     (select max(appeals.decided_at) from public.appeals where public.staff_may('appeals', 'act')),
-    (select max(coalesce(tickets.solved_at, tickets.closed_at)) from public.support_tickets as tickets
+    (select max(tickets.closed_at) from public.support_tickets as tickets
       where public.staff_may('support_tickets', 'act')),
     (select max(checks.decided_at) from public.manual_age_checks as checks
       where public.staff_may('users', 'act')),
@@ -83034,6 +83217,21 @@ COMMENT ON FUNCTION "public"."word_total"("any_text" "text") IS 'How many words 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."words_between_spaces"("words" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select ' ' || btrim(regexp_replace(lower(coalesce(words, '')), '[^[:alnum:]]+', ' ', 'g')) || ' ';
+$$;
+
+
+ALTER FUNCTION "public"."words_between_spaces"("words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."words_between_spaces"("words" "text") IS 'Internal: a text as plain lower-case words with one space around each, to look one text up in another (S1-E11-113).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."words_in_language"("texts" "jsonb", "wanted_language" "text") RETURNS "jsonb"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -89274,7 +89472,7 @@ CREATE TABLE IF NOT EXISTS "public"."support_ticket_events" (
     "value_after" "jsonb",
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "support_ticket_events_change_is_known" CHECK (("change" = ANY (ARRAY['created'::"text", 'status'::"text", 'priority'::"text", 'category'::"text", 'assignee'::"text", 'tags'::"text", 'spam_marked'::"text", 'spam_cleared'::"text", 'merged_into'::"text", 'merged_from'::"text", 'converted_to_report'::"text", 'data_request_opened'::"text"])))
+    CONSTRAINT "support_ticket_events_change_is_known" CHECK (("change" = ANY (ARRAY['created'::"text", 'status'::"text", 'close_reason'::"text", 'priority'::"text", 'category'::"text", 'assignee'::"text", 'tags'::"text", 'spam_marked'::"text", 'spam_cleared'::"text", 'merged_into'::"text", 'merged_from'::"text", 'converted_to_report'::"text", 'data_request_opened'::"text"])))
 );
 
 
@@ -104606,6 +104804,12 @@ REVOKE ALL ON FUNCTION "public"."finishes_story"("target_chapter" "public"."chap
 
 
 
+REVOKE ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."first_other_book"("target_series_id" "uuid", "leaving_story_id" "uuid", "item_kind" "text", "item_id" "uuid") FROM PUBLIC;
 
 
@@ -107176,6 +107380,10 @@ GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) FROM PUBLIC;
 
 
@@ -107189,6 +107397,10 @@ REVOKE ALL ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_ye
 
 
 REVOKE ALL ON FUNCTION "public"."person_time_zone"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) FROM PUBLIC;
 
 
 
@@ -110941,6 +111153,10 @@ GRANT ALL ON FUNCTION "public"."withdraw_contest_entry"("target_contest_id" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."word_total"("any_text" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."words_between_spaces"("words" "text") FROM PUBLIC;
 
 
 

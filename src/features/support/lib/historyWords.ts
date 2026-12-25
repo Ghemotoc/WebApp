@@ -1,5 +1,6 @@
 /**
- * The words for one value in a support ticket's history: a status, priority or category in the
+ * The words for one value in a support ticket's history: a status, priority, category or
+ * reason for closing (S1-E11-115) in the
  * staff member's language, a username, a ticket number after a merge (part h4a), or the tags
  * (story S1-E11-13 criterion 4; bundle ADMIN-2h1).
  *
@@ -14,6 +15,7 @@ const valueKeyPrefixes: Record<string, string> = {
   status: 'statuses',
   priority: 'staff.priorities',
   category: 'categories',
+  close_reason: 'staff.closing.reasons',
 };
 
 /**

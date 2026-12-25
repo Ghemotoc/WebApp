@@ -224,8 +224,8 @@
     "replyInApp": "Læs hele samtalen under Henvendelser: {{link}}",
     "safetyLine": "Er nogen i fare? Ring til det lokale alarmnummer (112 i EU). Vil du rapportere noget på {{productName}}, så brug Rapportér dér, ikke denne e-mail.",
     "signOff": "Hjælpeteamet på {{productName}}",
-    "autoSolvedSubject": "Henvendelsen er markeret som løst [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Vi har ikke fået svar om #{{number}}: »{{subject}}«, så vi har markeret den som løst.\n\nHar du stadig brug for hjælp? Svar på e-mailen, og behold [#{{number}}] i emnet, så åbner henvendelsen igen.",
+    "autoSolvedSubject": "Henvendelsen er lukket [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Vi har ikke fået svar om #{{number}}: »{{subject}}«, så vi har lukket den.\n\nHar du stadig brug for hjælp? Svar på e-mailen, og behold [#{{number}}] i emnet, så åbner henvendelsen igen.",
     "mergedSubject": "Henvendelse #{{number}} fortsætter som #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
     "mergedBody": "Henvendelse #{{number}}: »{{subject}}« handlede om det samme som #{{mergedInto}}, så vi har slået dem sammen. Vi svarer i #{{mergedInto}}.\n\nVil du tilføje noget, så svar med [#{{mergedInto}}] i emnet."
   },

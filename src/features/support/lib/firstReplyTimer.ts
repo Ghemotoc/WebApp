@@ -15,12 +15,12 @@ export type FirstReplyTimer = { kind: 'due' | 'overdue'; at: Date } | null;
  *
  * @param ticket - the inbox row
  * @param now - the time now
- * @returns the timer, or null once staff answered or the ticket is solved or closed
+ * @returns the timer, or null once staff answered or the ticket is closed
  */
 export function firstReplyTimer(ticket: StaffTicketSummary, now: Date): FirstReplyTimer {
   // Step 1: nothing to time once staff answered or the ticket is finished.
   if (ticket.firstRepliedAt !== null) return null;
-  if (ticket.status === 'solved' || ticket.status === 'closed') return null;
+  if (ticket.status === 'closed') return null;
   // Step 2: still in time, or late.
   const dueAt = new Date(ticket.firstReplyDueAt);
   return { kind: dueAt.getTime() > now.getTime() ? 'due' : 'overdue', at: dueAt };

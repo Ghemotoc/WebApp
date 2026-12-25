@@ -1,9 +1,9 @@
 /**
  * ticketStatusPill: which words and which pill colour a member sees for one of their support
- * requests (bundle G11c; the canvas's Support board: "We answered", "Open", "Solved").
+ * requests (bundle G11c; the canvas's Support board: "We answered", "Open"; "Closed" is the one final state since S1-E11-115).
  *
  * "We answered" wins while the request is still going and the team wrote last, because that is
- * the one state that asks the member to look. Solved and closed requests are sage, open ones sky,
+ * the one state that asks the member to look. Closed requests are sage, open ones sky,
  * waiting ones gold and on hold neutral, so the words carry the meaning and the colour helps.
  * Who calls it: MySupportPage and MySupportTicketPage. What it calls: nothing.
  */
@@ -27,7 +27,6 @@ const toneOfState: Record<TicketPillState, PillTone> = {
   open: 'sky',
   pending_on_user: 'gold',
   on_hold: 'neutral',
-  solved: 'sage',
   closed: 'sage',
 };
 
@@ -43,7 +42,7 @@ export function ticketStatusPill(
   teamRepliedLast: boolean,
 ): TicketStatusPill {
   // Step 1: a finished request says so, whoever wrote last.
-  const isFinished = status === 'solved' || status === 'closed';
+  const isFinished = status === 'closed';
   // Step 2: otherwise the team's answer is what the member needs to see.
   const state: TicketPillState = !isFinished && teamRepliedLast ? 'answered' : status;
   return { state, tone: toneOfState[state] };

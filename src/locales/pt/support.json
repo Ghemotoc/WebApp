@@ -71,7 +71,7 @@
     "notFound": "Este pedido não foi encontrado na conta.",
     "loadFailed": "Não foi possível carregar este pedido. Tente de novo.",
     "mergedInto": "Continua como nº {{number}}: foi unido a outro sobre o mesmo assunto.",
-    "reopenNote": "Responder a um pedido resolvido o reabre.",
+    "reopenNote": "Responder a um pedido encerrado o reabre.",
     "replyHint": "Só texto, sem arquivos."
   },
   "failures": {

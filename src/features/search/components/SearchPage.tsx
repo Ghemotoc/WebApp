@@ -10,8 +10,8 @@
  * device only); the 400 px side column holds Writers to try (WriterSideBox, rising_writers()) and
  * the side advert. With a term (board A08): the results tabs across the page (SearchResults),
  * with their own advert under the filters. A term under 2 letters says so instead of searching.
- * The term lives in the address, so a search can be shared; it follows what is typed
- * (SearchForm).
+ * The term lives in the address, so a search can be shared; it changes when the member presses
+ * Search or Enter, never while they type (SearchForm, S1-E5-28).
  * On phones the title is for screen readers only and the field sits at the top (bundle CALM-7c).
  * What it calls: SearchForm, SearchScopeChips, RecentSearches, TrendingTags, SearchResults,
  * WriterSideBox and useRisingWriters.

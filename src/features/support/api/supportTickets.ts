@@ -10,8 +10,11 @@
 import type { Enums, Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-/** Where a ticket is in its life, as the database names it. */
-export type TicketStatus = Enums<'support_ticket_status'>;
+/**
+ * Where a ticket is in its life, as the database names it. The database's list still holds 'solved',
+ * which no ticket has since S1-E11-115: closed is the one final state, with a reason for staff.
+ */
+export type TicketStatus = Exclude<Enums<'support_ticket_status'>, 'solved'>;
 /** What a ticket is about. */
 export type TicketCategory = Enums<'support_ticket_category'>;
 
@@ -21,7 +24,6 @@ export const ticketStatuses: TicketStatus[] = [
   'open',
   'pending_on_user',
   'on_hold',
-  'solved',
   'closed',
 ];
 
@@ -170,7 +172,7 @@ export async function createMyTicket(
 }
 
 /**
- * Answers in one's own ticket; a solved or waiting ticket opens again.
+ * Answers in one's own ticket; a closed or waiting ticket opens again.
  *
  * @throws SupportError (refused: an empty answer or a closed ticket)
  */
@@ -197,7 +199,7 @@ export async function fetchMyTickets(client: AppSupabaseClient): Promise<MyTicke
   return data.map((row) => ({
     number: row.number,
     subject: row.subject,
-    status: row.status,
+    status: statusOf(row.status),
     category: row.category,
     lastMessageAt: row.last_message_at,
     teamRepliedLast: row.team_replied_last,

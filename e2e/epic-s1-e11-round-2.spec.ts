@@ -114,7 +114,7 @@ test.describe('epic S1-E11, round two', () => {
     await support
       .getByLabel('Address of what is reported (optional)')
       .fill('/s/statia-meteo-seed01');
-    await support.getByLabel('Reason').selectOption('copyright');
+    await support.getByLabel('Reason', { exact: true }).selectOption('copyright');
     await support
       .getByLabel('What the ticket says is wrong')
       .fill('The person says the story copies their poem.');

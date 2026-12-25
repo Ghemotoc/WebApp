@@ -209,11 +209,40 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await expect(questions.nth(0)).not.toHaveAttribute('open', '');
     await expect(questions.nth(1)).toHaveAttribute('open', '');
     // Searching keeps only what matches; accents and capitals don't matter.
-    await page.getByRole('searchbox', { name: 'Search help' }).fill('REPORTING');
-    await expect(page.getByRole('link', { name: 'Reporting and safety' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Getting started' })).toHaveCount(0);
-    await page.getByRole('searchbox', { name: 'Search help' }).fill('zzzz nothing');
+    // Nothing changes until Search is pressed (S1-E5-28).
+    const helpField = page.getByRole('searchbox', { name: 'Search help' });
+    await helpField.pressSequentially('REPORTING');
+    await expect(page.getByRole('link', { name: 'Reading settings' })).toBeVisible();
+    await page.getByRole('search').getByRole('button', { name: 'Search' }).click();
+    await expect(page.getByRole('link', { name: 'Reading settings' })).toHaveCount(0);
+    // "Getting started" has the word in its text only, so the page with it in the title is first.
+    const foundPages = page.getByRole('main').locator('a[href^="/help/"]');
+    await expect(foundPages.first()).toHaveText('Reporting and safety');
+    await expect(page.getByRole('link', { name: 'Getting started' })).toBeVisible();
+    await helpField.fill('zzzz nothing');
+    await helpField.press('Enter');
     await expect(page.getByText('No match. Try other words, or ask us below.')).toBeVisible();
+    // Emptying the field brings the whole page back at once.
+    await helpField.fill('');
+    await expect(page.getByRole('link', { name: 'Getting started' })).toBeVisible();
+  });
+
+  test('Help finds a page by a word in its text, in English and Romanian (S1-E5-30)', async ({
+    browser,
+  }) => {
+    const searches = [
+      { address: '/help', languageCode: 'en', word: 'password' },
+      { address: '/ro/help', languageCode: 'ro', word: 'parola' },
+    ] as const;
+    for (const { address, languageCode, word } of searches) {
+      const page = await openAs(browser, null, address, languageCode);
+      const field = page.getByRole('main').getByRole('searchbox');
+      await field.fill(word);
+      await field.press('Enter');
+      await expect(page.locator('a[href$="/help/how-to-log-in"]')).toBeVisible();
+      await expect(page.locator('a[href$="/help/how-to-story-atlas"]')).toHaveCount(0);
+      await page.close();
+    }
   });
 
   test('a moderator is told the page is not theirs', async ({ browser }) => {
