@@ -5,9 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import englishWords from '../../../src/locales/en/linkCards.json';
-import romanianWords from '../../../src/locales/ro/linkCards.json';
-
+import { cardWordsByLanguage } from './card-words';
 import type { StoryCardDetails } from './cards';
 import {
   MAX_CARD_BYTES,
@@ -85,7 +83,7 @@ function fakeProject(answers: FakeAnswers, drawing: Uint8Array = pngBytes) {
     serviceRoleKey: 'service-key',
     workerKey: 'worker-key',
     brand: { name: 'Example', mark: 'data:,c', markOnDark: 'data:,d' },
-    wordsByLanguage: { en: englishWords, ro: romanianWords },
+    wordsByLanguage: cardWordsByLanguage,
     draw: async () => drawing,
     newName: () => `00000000-0000-4000-8000-00000000000${(nameNumber += 1)}`,
     fetchFunction,

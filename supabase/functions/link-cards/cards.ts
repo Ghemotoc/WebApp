@@ -21,6 +21,14 @@ import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
 
 import { websiteCardTexts } from './website-words.ts';
 
+import type { InterfaceLanguage } from '../../../src/schemas/interfaceLanguages.ts';
+
+/**
+ * The language of a card's own words: any language of the site (S1-E18-36), as
+ * link_card_language() gives it.
+ */
+export type CardLanguage = InterfaceLanguage;
+
 /** The card's size in pixels (board P07: Facebook's large card, 1.91:1). */
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
@@ -42,7 +50,7 @@ export const cardColours = {
 /** A story's details as link_card_story_details() gives them. */
 export interface StoryCardDetails {
   kind: 'story' | 'classic';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   title: string;
   writer: string;
   blurb: string | null;
@@ -76,7 +84,7 @@ export interface StoryCardDetails {
 /** A writer's details as link_card_writer_details() gives them. */
 export interface WriterCardDetails {
   kind: 'writer';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   name: string;
   line: string | null;
   story_count: number;
@@ -86,7 +94,7 @@ export interface WriterCardDetails {
 /** A chapter's details as link_card_chapter_details() gives them (13b-2, board P02 sky). */
 export interface ChapterCardDetails {
   kind: 'chapter';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   story_title: string;
   writer: string;
   genre: string | null;
@@ -109,7 +117,7 @@ export interface ChapterCardDetails {
  */
 export interface SpaceCardDetails {
   kind: 'space';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   name: string;
   posting: 'anyone' | 'members';
 }
@@ -117,7 +125,7 @@ export interface SpaceCardDetails {
 /** A thread's details as link_card_thread_details() gives them (board P04, green). */
 export interface ThreadCardDetails {
   kind: 'thread';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   title: string;
   space_name: string;
 }
@@ -125,7 +133,7 @@ export interface ThreadCardDetails {
 /** A card that names nothing: a private space or a class (board P04). */
 export interface NoNameCardDetails {
   kind: 'private_space' | 'class';
-  language: 'ro' | 'en';
+  language: CardLanguage;
 }
 
 /**
@@ -142,7 +150,7 @@ export interface HomeWords {
 /** The site's own card (board P05 "Home"): the home page's words and two classics' covers. */
 export interface SiteCardDetails {
   kind: 'site';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   home: HomeWords;
   /** Up to two Everyone classics' details, as link_card_story_details() gives them. */
   covers: StoryCardDetails[] | null;
@@ -151,20 +159,20 @@ export interface SiteCardDetails {
 /** The sign-up page's card (board P05, raspberry): a call to join, with no offer line. */
 export interface JoinCardDetails {
   kind: 'join';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   home: HomeWords;
 }
 
 /** An invite link's card (board P05, deep plum): the invitation, with no offer line. */
 export interface InviteCardDetails {
   kind: 'invite';
-  language: 'ro' | 'en';
+  language: CardLanguage;
 }
 
 /** A help page's card (board P05, lilac), from its live version (link_card_help_details()). */
 export interface HelpCardDetails {
   kind: 'help';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   title: unknown;
   /** The page's first 1,200 characters of Markdown. */
   body: string;
@@ -174,7 +182,7 @@ export interface HelpCardDetails {
 /** A writing guide's card (board P05, pink), from its live version (link_card_guide_details()). */
 export interface GuideCardDetails {
   kind: 'guide';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   title: unknown;
   summary: unknown;
   minutes: unknown;
@@ -186,14 +194,12 @@ export interface GuideCardDetails {
 /** A landing page's card in one language (board P05, the page's own colour). */
 export interface LandingCardDetails {
   kind: 'landing';
-  language: 'ro' | 'en';
+  language: CardLanguage;
   page_type: 'contest' | 'campaign' | 'information';
   theme: unknown;
-  hero: {
-    ro: { title?: unknown; intro?: unknown } | null;
-    en: { title?: unknown; intro?: unknown } | null;
-  };
-  search: { hidden?: unknown; ro?: unknown; en?: unknown } | null;
+  /** The hero's words in Romanian and English, and in the card's own language when it is another. */
+  hero: Partial<Record<CardLanguage, { title?: unknown; intro?: unknown } | null>>;
+  search: ({ hidden?: unknown } & Partial<Record<CardLanguage, unknown>>) | null;
 }
 
 /** The website's cards (13b part 3, board P05). */
@@ -298,6 +304,9 @@ export interface CardWords {
     invite: string;
   };
 }
+
+/** The card words of every language of the site (card-words.ts). */
+export type CardWordsByLanguage = Record<CardLanguage, CardWords>;
 
 /** The brand the card carries: read from the Edge Function's secrets, never written in code. */
 export interface CardBrand {

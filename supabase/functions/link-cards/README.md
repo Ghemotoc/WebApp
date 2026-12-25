@@ -22,6 +22,8 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   `website-words.ts` picks a website card's words the same way the page heads do
   (`src/lib/searchWords.ts`). Tested by `cards.test.ts`, `more-drawings.test.ts` and
   `website-drawings.test.ts`.
+- `card-words.ts`: the site's own words on the cards, in every language (S1-E18-36), from the locale
+  files. Tested by `card-words.test.ts`.
 - `fonts/`: Inter 400 and 600 and Literata 600 as WOFF (satori can't read
   WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`). Each weight is one
   file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate

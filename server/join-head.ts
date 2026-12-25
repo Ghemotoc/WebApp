@@ -213,7 +213,7 @@ export async function fetchJoinCard(
  *
  * @param settings - the Supabase address and public anon key
  * @param inviteCode - the code from the invite link
- * @returns "ro" or "en", or null when the code is unknown
+ * @returns the language, or null when the code is unknown
  * Errors: throws when the database answers with an error or can't be reached.
  */
 export async function fetchInviteLanguage(

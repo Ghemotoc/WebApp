@@ -85,7 +85,7 @@ test.describe('a shared link’s preview follows the sharer’s language (S1-E18
   }) => {
     const html = await (await request.get(`${storyPath}?lang=sv`)).text();
     expect(meta(html, 'og:title')).toContain('The Salt Mine');
-    expect(meta(html, 'og:description')).toMatch(/^Skönlitteratur av .+\. Läs gratis på .+\.$/);
+    expect(meta(html, 'og:description')).toMatch(/^Mysterier av .+\. Läs gratis på .+\.$/);
     expect(html).toMatch(new RegExp(`<link rel="canonical" href="[^"?]*${storyPath}">`));
     // Facebook reads the preview from the shared address, so that one keeps the language.
     expect(new URL(meta(html, 'og:url')).search).toBe('?lang=sv');

@@ -26,7 +26,7 @@
  */
 import { cardAltText, cardTreeFor } from './drawings.ts';
 import { canDrawCard } from './cards.ts';
-import type { CardBrand, CardDetails, CardNode, CardWords } from './cards.ts';
+import type { CardBrand, CardDetails, CardNode, CardWordsByLanguage } from './cards.ts';
 
 /** The public bucket the cards live in (migration 20270205101029). */
 export const CARD_BUCKET = 'link-cards';
@@ -71,7 +71,7 @@ export interface WorkerOptions {
   workerKey: string | undefined;
   brand: CardBrand | null;
   /** The card words of each language. */
-  wordsByLanguage: Record<'ro' | 'en', CardWords>;
+  wordsByLanguage: CardWordsByLanguage;
   /** Turns a card's tree into PNG bytes (satori and resvg in index.ts; a fake in the tests). */
   draw: (tree: CardNode) => Promise<Uint8Array>;
   /** A new file name; crypto.randomUUID() in index.ts. */
@@ -213,7 +213,8 @@ export async function drawAndUpload(options: WorkerOptions, brand: CardBrand, du
   try {
     // Step 1: the drawing, in the card's language. Building the tree is inside the try too: a
     // card whose words the sizing can't place must fail alone (LINKCARDS-V88).
-    const cardWords = options.wordsByLanguage[due.details.language];
+    // English for a language the database knows before this function does (S1-E18-36).
+    const cardWords = options.wordsByLanguage[due.details.language] ?? options.wordsByLanguage.en;
     const bytes = await options.draw(cardTreeFor(due.details, cardWords, brand));
     if (!isPng(bytes) || bytes.length > MAX_CARD_BYTES) {
       logCardFailure(due, 'the picture was not a PNG under 600 KB');

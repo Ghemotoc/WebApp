@@ -143,6 +143,11 @@ export interface LinkPreview {
    * recommended tag (CALM-9s), or null.
    */
   genre: string | null;
+  /**
+   * The same genre in every language of the site, by code (S1-E18-36), for a preview in the
+   * sharer's language; left out by a database from before it.
+   */
+  genreNames?: Record<string, string | null> | null;
   /** The writer's username for the profile link; null for a classic, whose author has none. */
   writerHandle: string | null;
   /** When the story was first published and last changed, for the JSON-LD dates. */
@@ -295,6 +300,8 @@ interface PreviewRow {
   is_app_only?: boolean;
   is_hidden_somewhere?: boolean;
   genre?: string | null;
+  // S1-E18-36: the genre by language; a database from before it leaves it out.
+  genre_names?: Record<string, string | null> | null;
   first_published_at?: string | null;
   updated_at?: string | null;
   editions?: { slug: string; language_code: string }[] | null;
@@ -397,6 +404,7 @@ function searchDetailsFromRow(row: PreviewRow) {
     isAppOnly: row.is_app_only ?? false,
     isHiddenSomewhere: row.is_hidden_somewhere ?? false,
     genre: row.genre ?? null,
+    genreNames: row.genre_names ?? null,
     writerHandle: row.writer?.handle ?? null,
     firstPublishedAt: row.first_published_at ?? null,
     updatedAt: row.updated_at ?? null,
@@ -500,16 +508,18 @@ export function categoryName(preview: LinkPreview): string | null {
 }
 
 /**
- * The genre, when its name is in the preview's language. The database names it in Romanian for a
- * Romanian story and in English for every other one, so a preview in another language says the form
- * instead ("Skönlitteratur", not "Mystery"; S1-E18-35).
+ * The genre in the preview's language: "Mysterium" in a Swedish preview of an English story
+ * (S1-E18-36).
  *
  * @param preview - the story's preview
- * @returns the genre's name, or null
+ * @returns the genre's name, or null when it has none in that language, so the preview says the
+ *   form instead ("Skönlitteratur")
  */
 function genreInWords(preview: LinkPreview): string | null {
-  const genreLanguage = ownPreviewLanguage(preview.languageCode) === 'ro' ? 'ro' : 'en';
-  return wordsLanguageOf(preview) === genreLanguage ? preview.genre : null;
+  const language = wordsLanguageOf(preview);
+  // The story's own genre name is in the story's language, so it fits only a preview in it.
+  const ownName = language === ownPreviewLanguage(preview.languageCode) ? preview.genre : null;
+  return preview.genreNames?.[language] ?? ownName;
 }
 
 /**
@@ -608,7 +618,8 @@ export function statementFacts(preview: LinkPreview): StoryStatementFacts {
     genre: genreInWords(preview),
     writerName: writerNameInWords(preview) ?? '',
     translatorName: preview.translatorName ?? null,
-    languageCode: preview.languageCode,
+    // The genre's language, for its small first letter: German nouns keep their capital (S1-E18-36).
+    languageCode: wordsLanguageOf(preview),
     isMature: preview.rating === '18_plus',
   };
 }
