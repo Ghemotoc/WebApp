@@ -33,8 +33,16 @@ export const singleIconFiles: Readonly<Record<string, string>> = {
 /** App names for website icons, where the apps use another word (the Profile tab is a person). */
 export const iconAliases: Readonly<Record<string, string>> = { profile: 'person' };
 
-/** The icons the iPhone's SwiftUI tab bar draws itself, written as image sets (board X38). */
-export const iosTabIcons: readonly string[] = ['home', 'library', 'write', 'profile', 'search'];
+/** The icons SwiftUI draws itself in the iPhone's tab bar and the iPad's menu, written as image sets (board X38). */
+export const iosTabIcons: readonly string[] = [
+  'home',
+  'library',
+  'write',
+  'profile',
+  'search',
+  'messages',
+  'people',
+];
 
 /** Where the iPhone shell's asset catalogue lives. */
 export const iosAssetCatalog = 'apps/kotlin/iosApp/iosApp/Assets.xcassets';

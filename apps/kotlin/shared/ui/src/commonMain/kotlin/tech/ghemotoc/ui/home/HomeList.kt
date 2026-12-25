@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
@@ -27,9 +29,10 @@ import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
-import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.inbox.InboxButton
+import tech.ghemotoc.ui.navigation.LocalSideMenu
+import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__newChapters
 import tech.ghemotoc.ui.resources.common__nav__together
@@ -56,6 +59,8 @@ private const val WAITING_ROWS = 6
 /** The bar: the title, with Search on Android and, for a member, the Inbox (boards A01 and K09). */
 @Composable
 internal fun HomeBar(title: String, inboxCount: Int?, actions: HomeActions) {
+    // A side menu has Search and the Inbox itself.
+    if (LocalSideMenu.current.hasEveryPage) return PageTitle(title)
     val openSearch = actions.openSearch
     if (openSearch == null && inboxCount == null) return PageTitle(title)
     PageTitle(title) {
@@ -76,27 +81,36 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: H
         }
     }
 
-/** The cards and the new chapters: one under the other, or side by side on a wide window. */
+/** The cards, then the new chapters, or the shelves for a member who follows nobody yet. */
 @Composable
 private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
     val shelves = content.shelves
-    if (shelves != null) {
-        PageList {
-            memberCards(content, actions)
-            homeShelves(shelves, actions)
-        }
-    } else {
-        TwoColumnPage(head = { memberCards(content, actions) }, rest = { newChapters(content.newChapters, actions) })
+    val menu = LocalSideMenu.current
+    val list = rememberLazyListState()
+    // The list holds on to the row in sight, so a card that comes back when the menu closes would
+    // stand above the screen. At the top of the page, stay at the top.
+    DisposableEffect(menu.hasContinue) {
+        val isAtTop = list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0
+        if (isAtTop) list.requestScrollToItem(0)
+        onDispose { }
+    }
+    PageList(list) {
+        memberCards(content, menu, actions)
+        if (shelves != null) homeShelves(shelves, actions) else newChapters(content.newChapters, actions)
     }
 }
 
-/** The tips of the first two weeks, the story to go on with, and the way to the forums and spaces. */
-private fun LazyListScope.memberCards(content: HomeContent.Member, actions: HomeActions) {
+/**
+ * The tips of the first two weeks, the story to go on with, and the way to the forums and spaces.
+ *
+ * @param menu what the menu beside the page shows already is left out here.
+ */
+private fun LazyListScope.memberCards(content: HomeContent.Member, menu: SideMenu, actions: HomeActions) {
     if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
-    content.continueReading?.let { reading ->
+    content.continueReading?.takeUnless { menu.hasContinue }?.let { reading ->
         item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
     }
-    item(key = "together") {
+    if (!menu.hasEveryPage) item(key = "together") {
         PageSection { LastRow { SettingRow(stringResource(Res.string.common__nav__together), actions.openTogether) } }
     }
 }
@@ -146,7 +160,9 @@ private fun HomeShelf(title: String, content: StoryShelfContent, actions: HomeAc
 /** Grey blocks in the shape of the card, the section's name and the rows (board X39). */
 @Composable
 internal fun ColumnScope.HomeSkeleton() {
-    SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderCard), RoundedCornerShape(GhemotocRadii.card))
+    if (!LocalSideMenu.current.hasContinue) {
+        SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderCard), RoundedCornerShape(GhemotocRadii.card))
+    }
     SkeletonBlock(
         Modifier.padding(top = GhemotocSpace.section, bottom = GhemotocSpace.small)
             .fillMaxWidth(0.4f).height(GhemotocSize.placeholderSectionTitle),

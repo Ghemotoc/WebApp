@@ -5,6 +5,8 @@
   "genresInSearch": "Generi: in Cerca",
   "commentsTip": "Attiva o disattiva i commenti nelle impostazioni della storia.",
   "statsTip": "Guarda le letture di ogni capitolo nelle statistiche.",
+  "openMenu": "Apri il menu",
+  "closeMenu": "Chiudi il menu",
   "ago": {
     "now": "proprio ora",
     "minutes_one": "{{count}} minuto fa",

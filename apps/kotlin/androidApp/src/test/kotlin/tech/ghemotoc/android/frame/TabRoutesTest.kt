@@ -10,6 +10,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.stories.StoryListKind
@@ -17,49 +18,57 @@ import tech.ghemotoc.ui.stories.StoryListKind
 class TabRoutesTest {
     @Test
     fun aTabsFirstScreenBelongsToThatTab() {
-        TopLevelDestination.entries.forEach { destination ->
-            assertEquals(destination, tabForScreen(destination.rootRoute))
+        MenuPage.entries.forEach { destination ->
+            assertEquals(destination, pageForScreen(destination.rootRoute))
         }
     }
 
     @Test
     fun aDeeperScreenBelongsToTheTabNamedBeforeTheSlash() {
-        assertEquals(TopLevelDestination.Library, tabForScreen("library/shelf"))
+        assertEquals(MenuPage.Library, pageForScreen("library/shelf"))
     }
 
     @Test
     fun aScreenOutsideTheTabsHidesTheBottomBar() {
-        assertNull(tabForScreen("elsewhere"))
+        assertNull(pageForScreen("elsewhere"))
         assertFalse(showsBottomBar("elsewhere"))
     }
 
     @Test
     fun theBottomBarShowsOnEveryTabScreen() {
-        TopLevelDestination.entries.forEach { destination ->
+        MenuPage.entries.forEach { destination ->
             assertTrue(showsBottomBar(destination.rootRoute))
         }
     }
 
     @Test
     fun noScreenYetMeansNoTabAndNoBar() {
-        assertNull(tabForScreen(null))
+        assertNull(pageForScreen(null))
         assertFalse(showsBottomBar(null))
     }
 
     @Test
     fun tappingTheOpenTabGoesBackToItsFirstScreen() {
-        assertEquals(TabTap.BackToTabRoot, tabTapFor(TopLevelDestination.Write, TopLevelDestination.Write))
+        assertEquals(TabTap.BackToTabRoot, tabTapFor(MenuPage.Write, MenuPage.Write))
     }
 
     @Test
     fun tappingAnotherTabSwitchesTabs() {
-        assertEquals(TabTap.SwitchTab, tabTapFor(TopLevelDestination.Profile, TopLevelDestination.Home))
-        assertEquals(TabTap.SwitchTab, tabTapFor(TopLevelDestination.Home, null))
+        assertEquals(TabTap.SwitchTab, tabTapFor(MenuPage.Profile, MenuPage.Home))
+        assertEquals(TabTap.SwitchTab, tabTapFor(MenuPage.Home, null))
+    }
+
+    @Test
+    fun onAPhoneSearchInboxAndTogetherBelongToHome() {
+        val home = listOf(MenuPage.Search, MenuPage.Inbox, MenuPage.Together)
+        assertEquals(List(home.size) { TopLevelDestination.Home }, home.map { barTabFor(it) })
+        assertEquals(TopLevelDestination.Write, barTabFor(MenuPage.Write))
+        assertNull(barTabFor(null))
     }
 
     @Test
     fun theAppOpensOnHome() {
-        assertEquals(TopLevelDestination.Home, TopLevelDestination.start)
+        assertEquals(MenuPage.Home, MenuPage.start)
     }
 }
 
@@ -123,15 +132,37 @@ class PushedScreenTest {
 
     @Test
     fun aPushedScreenBelongsToItsTabAndKeepsTheBar() {
-        val screenRoute = pushedScreenRoute(TopLevelDestination.Library, AppRoute.Writer(handle = "inkwolf"))
+        val screenRoute = pushedScreenRoute(MenuPage.Library, AppRoute.Writer(handle = "inkwolf"))
         assertEquals("library/screen/writer%2Finkwolf", screenRoute)
-        assertEquals(TopLevelDestination.Library, tabForScreen(screenRoute))
-        assertTrue(showsBottomBar(TopLevelDestination.Library.pushedScreenPattern))
+        assertEquals(MenuPage.Library, pageForScreen(screenRoute))
+        assertTrue(showsBottomBar(MenuPage.Library.pushedScreenPattern))
+    }
+
+    @Test
+    fun aTabletKeepsItsMenuBesideAChatAndAThreadButNotBesideAChapterOrLogIn() {
+        val pattern = MenuPage.Home.pushedScreenPattern
+        listOf(AppRoute.Chat("inkwolf"), AppRoute.Thread(12)).forEach { route ->
+            assertTrue(showsSideMenu(pattern, route.key))
+            assertFalse(showsBottomBar(pattern, route.key))
+        }
+        listOf(AppRoute.Chapter("salt", "c-2"), AppRoute.LogIn, AppRoute.Join).forEach { route ->
+            assertFalse(showsSideMenu(pattern, route.key))
+        }
+    }
+
+    @Test
+    fun aThreadOrAChatIsMarkedUnderItsOwnPageWhereverItWasOpened() {
+        assertEquals(MenuPage.Together, menuMarkFor(MenuPage.Home, AppRoute.Thread(12)))
+        assertEquals(MenuPage.Together, menuMarkFor(MenuPage.Inbox, AppRoute.Space("fantasy")))
+        assertEquals(MenuPage.Inbox, menuMarkFor(MenuPage.Profile, AppRoute.Chat("inkwolf")))
+        assertEquals(MenuPage.Search, menuMarkFor(MenuPage.Library, AppRoute.Search))
+        assertEquals(MenuPage.Search, menuMarkFor(MenuPage.Search, AppRoute.Story("salt")))
+        assertEquals(MenuPage.Library, menuMarkFor(MenuPage.Library, route = null))
     }
 
     @Test
     fun theReaderTakesTheWholePhoneAndAStoryPageDoesNot() {
-        val pattern = TopLevelDestination.Home.pushedScreenPattern
+        val pattern = MenuPage.Home.pushedScreenPattern
         assertFalse(showsBottomBar(pattern, AppRoute.Chapter(storySlug = "salt", chapterCode = "c-2").key))
         assertTrue(showsBottomBar(pattern, AppRoute.Story(storySlug = "salt").key))
     }

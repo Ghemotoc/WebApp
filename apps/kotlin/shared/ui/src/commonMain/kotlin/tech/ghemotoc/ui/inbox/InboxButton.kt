@@ -1,6 +1,6 @@
 /*
  * The Inbox button with its count (APPS-HUB-4; board K09: 1 to 9, then 9+, nothing at 0).
- * Who calls it: HomeList, in the bar above the title.
+ * Who calls it: HomeList, in the bar above the title; a tablet's menu, for the badge alone.
  * What it calls next: nothing; the screen says what a tap opens.
  */
 package tech.ghemotoc.ui.inbox
@@ -64,35 +64,41 @@ fun KeepInboxCounted(inbox: InboxCountLoader) {
 fun InboxButton(count: Int, onClick: () -> Unit) {
     Box {
         IconButton(GhemotocIcons.Messages, inboxName(count), onClick)
-        val words = badgeText(count) ?: return@Box
-        Box(
-            Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = -GhemotocSize.badgeInwards, y = GhemotocSize.badgeDown)
-                .background(GhemotocTokens.colors.plumTo, RoundedCornerShape(percent = 50))
-                .sizeIn(minWidth = GhemotocSize.badge, minHeight = GhemotocSize.badge)
-                .padding(horizontal = GhemotocSpace.hairline)
-                // The button's name says the number already.
-                .clearAndSetSemantics { },
-            contentAlignment = Alignment.Center,
-        ) {
-            val scale = LocalDensity.current.fontScale
-            val limit = minOf(scale, LARGEST_BADGE_TEXT) / scale
-            val badge = GhemotocText.badge
-            Text(
-                words,
-                style = badge.copy(fontSize = badge.fontSize * limit, lineHeight = badge.lineHeight * limit),
-                fontWeight = FontWeight.SemiBold,
-                color = GhemotocTokens.colors.onPlum,
-                maxLines = 1,
-            )
-        }
+        InboxBadge(
+            count,
+            Modifier.align(Alignment.TopEnd).offset(x = -GhemotocSize.badgeInwards, y = GhemotocSize.badgeDown),
+        )
+    }
+}
+
+/** The number on its pill; nothing at 0. A screen reader hears it in the button's own name. */
+@Composable
+fun InboxBadge(count: Int, modifier: Modifier = Modifier) {
+    val words = badgeText(count) ?: return
+    Box(
+        modifier
+            .background(GhemotocTokens.colors.plumTo, RoundedCornerShape(percent = 50))
+            .sizeIn(minWidth = GhemotocSize.badge, minHeight = GhemotocSize.badge)
+            .padding(horizontal = GhemotocSpace.hairline)
+            .clearAndSetSemantics { },
+        contentAlignment = Alignment.Center,
+    ) {
+        val scale = LocalDensity.current.fontScale
+        val limit = minOf(scale, LARGEST_BADGE_TEXT) / scale
+        val badge = GhemotocText.badge
+        Text(
+            words,
+            style = badge.copy(fontSize = badge.fontSize * limit, lineHeight = badge.lineHeight * limit),
+            fontWeight = FontWeight.SemiBold,
+            color = GhemotocTokens.colors.onPlum,
+            maxLines = 1,
+        )
     }
 }
 
 /** "Inbox" or "Inbox, 23 new": the exact number, also when the badge stops at 9+ (Robert, 22 Dec 2026). */
 @Composable
-private fun inboxName(count: Int): String =
+fun inboxName(count: Int): String =
     if (count <= 0) {
         stringResource(Res.string.common__nav__inbox)
     } else {

@@ -5,6 +5,8 @@
   "genresInSearch": "Genrer: i Sök",
   "commentsTip": "Slå på eller av kommentarer i berättelsens inställningar.",
   "statsTip": "Se läsningar för varje kapitel i statistiken.",
+  "openMenu": "Öppna menyn",
+  "closeMenu": "Stäng menyn",
   "ago": {
     "now": "nyss",
     "minutes_one": "för {{count}} minut sedan",

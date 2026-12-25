@@ -34,11 +34,11 @@ import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The main button and, for a member, the shelf button beside it. */
+/** The main button and, for a member, the shelf button beside it. @param isBesideCover on a wide window's head. */
 @Composable
-internal fun StoryButtons(content: StoryPageContent, actions: StoryActions) {
+internal fun StoryButtons(content: StoryPageContent, actions: StoryActions, isBesideCover: Boolean = false) {
     val step = readingStep(content.story, content.library)
-    ButtonGroup {
+    ButtonGroup(isBesideCover = isBesideCover) {
         if (step != null) {
             // A cookbook starts at its first recipe, not at an introduction before it.
             val firstRecipe = if (step is ReadingStep.Start) content.story.firstRecipe else null

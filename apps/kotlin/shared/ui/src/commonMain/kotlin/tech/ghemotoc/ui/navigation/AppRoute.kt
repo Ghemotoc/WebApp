@@ -25,6 +25,12 @@ sealed interface AppRoute {
     /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, E13, F05 and A13). */
     val isFullScreen: Boolean get() = this is Chapter || this is Chat || this is Thread || this is Guide
 
+    /** True for a screen that opens before anyone is signed in. */
+    val isWayIn: Boolean get() = this == LogIn || this == Join || this == FinishJoining
+
+    /** True for a screen that has no menu beside it on a tablet: a page to read, and the ways in (boards B02, A13 and H01). */
+    val hidesSideMenu: Boolean get() = this is Chapter || this is Guide || isWayIn
+
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
         override val key: String get() = "$STORY/$storySlug"

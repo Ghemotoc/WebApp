@@ -15,6 +15,7 @@ import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -42,6 +43,7 @@ import tech.ghemotoc.data.SessionRepository
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
@@ -77,6 +79,8 @@ enum class Device(val qualifiers: String) {
     PhoneNight("w390dp-h844dp-night-xhdpi"),
     SmallPhone("w320dp-h640dp-notnight-xhdpi"),
     Tablet("w1024dp-h768dp-notnight-hdpi"),
+    TabletNight("w1024dp-h768dp-night-hdpi"),
+    UprightTablet("w800dp-h1280dp-notnight-mdpi"),
 }
 
 /**
@@ -128,7 +132,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
 
     // Step 3: the tab, then the screen on top of it.
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
-    shot.route?.let { navigation.navigate(pushedScreenRoute(shot.tab, it)) }
+    shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
 
     shot.searchFor?.let { words ->
@@ -213,10 +217,14 @@ private fun scrollToFoot(screen: View) {
     pageIn(screen)?.config?.get(SemanticsActions.ScrollBy)?.action?.invoke(0f, LONG_WAY)
 }
 
-/** The page that goes up and down, or null while it isn't there yet; a shelf of covers goes sideways. */
+/**
+ * The page that goes up and down, or null while it isn't there yet. A shelf of covers goes sideways,
+ * and a tablet's menu goes up and down too, but the page is wider.
+ */
 private fun pageIn(screen: View): SemanticsNode? =
     everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode)
-        .firstOrNull { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
+        .filter { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
+        .maxByOrNull { it.size.width }
 
 /** Presses the control called [words], in the window on top when it is there twice. */
 private fun tapOn(words: String) {

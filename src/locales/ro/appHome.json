@@ -5,6 +5,8 @@
   "genresInSearch": "Genuri: în Căutare",
   "commentsTip": "Pornește sau oprește comentariile din setările poveștii.",
   "statsTip": "Vezi citirile fiecărui capitol în Statistici.",
+  "openMenu": "Deschide meniul",
+  "closeMenu": "Închide meniul",
   "ago": {
     "now": "chiar acum",
     "minutes_one": "acum {{count}} minut",

@@ -1,6 +1,6 @@
 /*
- * The story the Continue reading strip offers, kept once for the whole app (APPS-HUB-9).
- * Who calls it: each phone's frame makes one, and ContinueStripPlace draws what it knows.
+ * The story a tablet's menu offers to continue, kept once for the whole app (APPS-HUB-9; S1-E16-18g).
+ * Who calls it: each system's frame makes one, and ContinueBox draws what it knows.
  * What it calls next: my_discover_cards(), the same answer as Home's Continue reading card, so the
  * two never offer different stories. It leaves out stories the reader may not open.
  */
@@ -47,7 +47,7 @@ class ContinueReadingKeeper(
     /** The keeper for the app's one backend. */
     constructor(scope: CoroutineScope, backend: GhemotocBackend) : this(scope, backend.session.signInState, backend.calls)
 
-    /** A chapter was closed: the strip moves on to the new place. */
+    /** A chapter was closed: the box moves on to the new place. */
     fun readingEnded() {
         scope.launch {
             delay(TIME_TO_SAVE_THE_PLACE)

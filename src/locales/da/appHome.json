@@ -5,6 +5,8 @@
   "genresInSearch": "Genrer: i Søg",
   "commentsTip": "Slå kommentarer til eller fra i fortællingens indstillinger.",
   "statsTip": "Se læsninger for hvert kapitel i statistikken.",
+  "openMenu": "Åbn menuen",
+  "closeMenu": "Luk menuen",
   "ago": {
     "now": "lige nu",
     "minutes_one": "for {{count}} minut siden",

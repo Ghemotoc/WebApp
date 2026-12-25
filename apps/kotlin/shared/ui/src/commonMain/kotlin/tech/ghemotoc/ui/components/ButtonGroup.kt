@@ -22,15 +22,22 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
  *
  * @param isStacked true to keep them under each other also where they would fit, such as the
  *   Google and Apple buttons.
+ * @param isBesideCover true beside a story's cover: the buttons start where the words do, and are
+ *   only as wide as they need to be.
  * @param buttons the main button first, then the quiet ones.
  */
 @Composable
-fun ButtonGroup(modifier: Modifier = Modifier, isStacked: Boolean = false, buttons: @Composable () -> Unit) {
+fun ButtonGroup(
+    modifier: Modifier = Modifier,
+    isStacked: Boolean = false,
+    isBesideCover: Boolean = false,
+    buttons: @Composable () -> Unit,
+) {
     // A button lower than a finger already has room around it; that room is part of the gap.
     val roomAround = (GhemotocSize.touch - GhemotocSize.button).coerceAtLeast(GhemotocSpace.none)
     val gapBetweenLines = GhemotocSpace.medium - roomAround
     val gapBeside = GhemotocSpace.medium
-    val usualWidth = GhemotocSize.buttonWidest
+    val usualWidth = if (isBesideCover) GhemotocSize.buttonBesideCover else GhemotocSize.buttonWidest
     Layout(
         content = { CompositionLocalProvider(LocalIsInButtonGroup provides true, buttons) },
         modifier = modifier.fillMaxWidth(),
@@ -46,9 +53,9 @@ fun ButtonGroup(modifier: Modifier = Modifier, isStacked: Boolean = false, butto
         } else {
             placeables.sumOf { it.height } + lineGap * (placeables.size - 1).coerceAtLeast(0)
         }
-        // Step 3: put them in the middle.
+        // Step 3: put them in the middle, or under the words beside a cover.
         layout(constraints.maxWidth, height) {
-            var x = (constraints.maxWidth - plan.lineWidth) / 2
+            var x = if (isBesideCover) 0 else (constraints.maxWidth - plan.lineWidth) / 2
             var y = 0
             placeables.forEach { button ->
                 button.placeRelative(x, y)
