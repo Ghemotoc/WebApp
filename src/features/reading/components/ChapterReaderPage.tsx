@@ -35,6 +35,7 @@ import { releaseForReader } from '@/lib/readerFirst';
 import type { ReaderChapter } from '../api/chapter';
 import { useChapter } from '../hooks/useChapter';
 import { useStoryStatement } from '../hooks/useStoryStatement';
+import { useStoryLanguageNames } from '../hooks/useStoryLanguageNames';
 
 import { ChapterReading } from './ChapterReading';
 import { chapterHeading } from '@/lib/chapter-kinds';
@@ -171,6 +172,7 @@ export function ChapterReaderPage() {
   // A shared passage's spot (S1-E4-11); anything that isn't one is read as no spot.
   const sharedSpot = useMemo(() => parseSpot(spot), [spot]);
   const { chapter, isLoaded, loadFailed } = useChapter(storySlug, chapterCode);
+  useStoryLanguageNames(chapter?.story.languageCode, chapter?.edition);
   // CALM-9s: the footer under the reader says what the story is, as on the story page, but only
   // when this reader may see the chapter (a rating or a missing chapter keeps it out).
   // FOOTER-SEO-1: the footer's closing line names the chapter ("Read Chapter 3 of …").

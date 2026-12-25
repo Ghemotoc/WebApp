@@ -16,24 +16,63 @@
  * Story S1-E18-01 adds the row, languageNamesIn(['en', 'ro'], 'en') = "English and Romanian", for the
  * legal pages' line under the title and /llms.txt (server/llms-txt.ts), so opening a language changes
  * those lines and no locale file.
+ * Story S1-E5-29 adds the English name for a language the browser can't name ("Beaver" instead of
+ * "bea"), once useRareLanguageNames() has downloaded the list.
  */
 import { dateLocaleFor } from './romania-time';
+
+/** Gives a language's English name, or its code when it has none; null until the list is loaded. */
+let rareLanguageName: ((languageCode: string) => string) | null = null;
+
+/**
+ * Keeps the long list of English names for the languages the browser can't name (S1-E5-29).
+ *
+ * @param nameOf - worldLanguageEnglishName() from world-languages.ts
+ */
+export function rememberRareLanguageNames(nameOf: (languageCode: string) => string): void {
+  rareLanguageName = nameOf;
+}
+
+/**
+ * Whether the browser itself can name a language, so the long list isn't needed for it.
+ *
+ * @param languageCode - the language to name
+ * @param sentenceLanguage - the language of the sentence
+ * @returns false for a language it doesn't know
+ */
+export function hasLanguageName(languageCode: string, sentenceLanguage: string): boolean {
+  return browserLanguageName(languageCode, sentenceLanguage) !== null;
+}
+
+/**
+ * The browser's own name for a language.
+ *
+ * @returns the name, or null when the browser doesn't know the language
+ */
+function browserLanguageName(languageCode: string, sentenceLanguage: string): string | null {
+  try {
+    const names = new Intl.DisplayNames([sentenceLanguage], { type: 'language', fallback: 'none' });
+    const name = names.of(languageCode);
+    // Some browsers answer the code itself for a language they don't know.
+    return name === undefined || name === languageCode ? null : name;
+  } catch {
+    // An odd code, or a very old browser.
+    return null;
+  }
+}
 
 /**
  * The name of a language inside a sentence written in another (or the same) language.
  *
  * @param languageCode - the language to name, such as 'ro' or 'en-GB'
  * @param sentenceLanguage - the language of the sentence, such as the interface language
- * @returns the name ("Romanian", "română"), or the code itself when the browser doesn't know it
+ * @returns the name ("Romanian", "română"); where the browser doesn't know it, the English name
+ *   once the long list is loaded, else the code itself
  */
 export function languageNameIn(languageCode: string, sentenceLanguage: string): string {
-  try {
-    const names = new Intl.DisplayNames([sentenceLanguage], { type: 'language' });
-    return names.of(languageCode) ?? languageCode;
-  } catch {
-    // An odd code (or a very old browser): the code is still better than nothing.
-    return languageCode;
-  }
+  const browserName = browserLanguageName(languageCode, sentenceLanguage);
+  // The code is still better than nothing.
+  return browserName ?? rareLanguageName?.(languageCode) ?? languageCode;
 }
 
 /**

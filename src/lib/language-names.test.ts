@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  hasLanguageName,
   languageChoices,
   languageMatchesSearch,
   languageMenuName,
@@ -11,7 +12,9 @@ import {
   languageNamesIn,
   languageOwnName,
   languagesToList,
+  rememberRareLanguageNames,
 } from './language-names';
+import { worldLanguageEnglishName } from './world-languages';
 
 describe('language names', () => {
   it('names a language in the language of the sentence', () => {
@@ -31,6 +34,20 @@ describe('language names', () => {
   });
 
   it('falls back to the code for something that is not a language', () => {
+    expect(languageNameIn('not a code', 'en')).toBe('not a code');
+  });
+});
+
+describe('languages the browser can’t name (S1-E5-29)', () => {
+  it('shows the code until the long list is here, then the English name', () => {
+    expect(hasLanguageName('bea', 'en')).toBe(false);
+    expect(hasLanguageName('sv', 'en')).toBe(true);
+    expect(languageMenuName('bea', 'ro')).toBe('Bea');
+    rememberRareLanguageNames(worldLanguageEnglishName);
+    expect(languageMenuName('bea', 'ro')).toBe('Beaver');
+    expect(languageMenuName('csy', 'en')).toBe('Siyin Chin');
+    // The browser's own name still wins where it has one.
+    expect(languageMenuName('ja', 'ro')).toBe('Japoneză');
     expect(languageNameIn('not a code', 'en')).toBe('not a code');
   });
 });

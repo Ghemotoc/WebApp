@@ -14,6 +14,8 @@ and one row per story.
   address.
 - `components/SearchMoodFilter.tsx`: the Mood drop-down among those filters (S1-E5-16): the twelve
   moods writers tick, `?mood=` in the address, filtered by `browse_stories()`.
+- `components/SearchLanguageFilter.tsx`: the Language group; a language the browser can't name gets its
+  English name from `src/lib/useRareLanguageNames.ts` (S1-E5-29).
 - `lib/recentSearches.ts`: the last five searches, in this browser's localStorage only.
 - `api/search.ts`: `search_writers()` and `search_tags()`. Stories come through the story list
   machinery (`browse_stories('search', term)`), so ratings, blocks and moderation are checked in

@@ -221,6 +221,23 @@ test.describe('search (S1-E5-04)', () => {
     await expect(page.getByText('No spaces match “young poets”.')).toBeVisible();
   });
 
+  test('the Language filter and the story page name a language the browser doesn’t know (S1-E5-29)', async ({
+    page,
+  }) => {
+    // Beaver ("bea") is one of the languages the live filter showed as a code.
+    runSql("update public.stories set language_code = 'bea' where slug = 'search-e2e-3'");
+    try {
+      await page.goto(`/search?q=${foldedWord}`);
+      const filter = page.getByRole('group', { name: 'Language' });
+      await expect(filter.getByRole('radio', { name: 'Beaver' })).toBeVisible();
+      await expect(filter.getByRole('radio', { name: 'Bea', exact: true })).toHaveCount(0);
+      await page.goto('/s/search-e2e-3');
+      await expect(page.getByRole('main').getByText('Beaver').first()).toBeVisible();
+    } finally {
+      runSql("update public.stories set language_code = 'ro' where slug = 'search-e2e-3'");
+    }
+  });
+
   test('typing shows nothing; Search does, on a phone too (S1-E5-28)', async ({ page }) => {
     // Robert, 25 Dec 2026: results wait until the person presses Search.
     await page.setViewportSize({ width: 390, height: 844 });

@@ -5,7 +5,7 @@
  *
  * Who calls it: StoryListFilters (See all), SearchFilterFields (Search) and ReadingLanguagesSection
  * (Settings). What it calls: api/writtenLanguages.ts → story_languages_written_in(), and
- * languageChoices() for the names. The answer depends on who is looking (ratings and blocks), so
+ * languageChoices() and useRareLanguageNames() for the names. The answer depends on who is looking (ratings and blocks), so
  * the cache key carries the session.
  */
 import { useQuery } from '@tanstack/react-query';
@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/features/auth/hooks/useSession';
 import { languageChoices, type LanguageChoice } from '@/lib/language-names';
+import { useRareLanguageNames } from '@/lib/useRareLanguageNames';
 
 import { fetchLanguagesWrittenIn } from '../api/writtenLanguages';
 
@@ -54,12 +55,16 @@ export function useLanguagesWrittenIn(alreadyChosen: readonly string[] = []): {
   });
   // The chosen codes as one string, so a new array with the same codes doesn't sort again.
   const chosenKey = alreadyChosen.join(',');
-  const languages = useMemo(() => {
-    const codes = filterLanguageCodes(
-      writtenIn.data ?? [],
-      chosenKey === '' ? [] : chosenKey.split(','),
-    );
-    return languageChoices(codes, interfaceLanguage);
-  }, [writtenIn.data, chosenKey, interfaceLanguage]);
+  const codes = useMemo(
+    () => filterLanguageCodes(writtenIn.data ?? [], chosenKey === '' ? [] : chosenKey.split(',')),
+    [writtenIn.data, chosenKey],
+  );
+  // Classics are written in languages the browser can't name; their names come a moment later.
+  const isEveryLanguageNamed = useRareLanguageNames(codes, interfaceLanguage);
+  const languages = useMemo(
+    () => languageChoices(codes, interfaceLanguage),
+    // Named again once the rare names are here, which languageChoices() reads by itself.
+    [codes, interfaceLanguage, isEveryLanguageNamed],
+  );
   return { languages, hasFailed: writtenIn.isError };
 }
