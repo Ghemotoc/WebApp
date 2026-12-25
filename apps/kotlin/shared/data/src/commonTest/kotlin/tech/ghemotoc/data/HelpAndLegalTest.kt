@@ -58,18 +58,17 @@ class HelpAndLegalTest {
     fun aRequestIsAnsweredOnlyWhileItIsOpen() = runTest {
         fun row(number: Int, status: String) =
             """{"number":$number,"status":"$status","subject":"Cover","team_replied_last":true,"last_message_at":null}"""
-        val support = SupportRepository(FakeDatabaseCalls("[${row(7, "pending_on_user")},${row(6, "solved")}]"))
+        val support = SupportRepository(FakeDatabaseCalls("[${row(7, "pending_on_user")},${row(6, "closed")}]"))
         val requests = assertIs<DataResult.Success<List<SupportRequestLine>>>(support.requests()).value
         assertEquals(listOf(true, false), requests.map { it.isAnswered })
         assertEquals(listOf(7, 6), requests.map { it.number })
     }
 
     @Test
-    fun aClosedOrJoinedRequestTakesNoAnswer() {
-        val open = SupportThread(7, "Cover", SupportTicketStatus.SOLVED)
-        assertTrue(open.takesAnswers)
-        assertFalse(open.copy(status = SupportTicketStatus.CLOSED).takesAnswers)
-        assertFalse(open.copy(mergedInto = 6).takesAnswers)
+    fun onlyAJoinedRequestTakesNoAnswer() {
+        val closed = SupportThread(7, "Cover", SupportTicketStatus.CLOSED)
+        assertTrue(closed.takesAnswers)
+        assertFalse(closed.copy(mergedInto = 6).takesAnswers)
     }
 
     @Test

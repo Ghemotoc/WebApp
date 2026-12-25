@@ -49,15 +49,15 @@ data class SupportThread(
     @SerialName("merged_into") val mergedInto: Int? = null,
     val messages: List<SupportMessage> = emptyList(),
 ) {
-    /** Closed and joined requests take no more answers. */
-    val takesAnswers: Boolean get() = status != SupportTicketStatus.CLOSED && mergedInto == null
+    /** An answer opens a closed request again (S1-E11-115); only a joined one takes none, its number goes on elsewhere. */
+    val takesAnswers: Boolean get() = mergedInto == null
 }
 
 /** The answer to a new request. */
 @Serializable
 private data class CreatedRequest(val number: Int)
 
-/** The states in which "We answered" is news; a solved or closed request says so instead. */
+/** The states in which "We answered" is news; a closed request says so instead. */
 private val openStates = setOf(SupportTicketStatus.NEW, SupportTicketStatus.OPEN, SupportTicketStatus.PENDING_ON_USER)
 
 /** Reads and writes support requests. */
@@ -89,7 +89,7 @@ class SupportRepository internal constructor(private val calls: DatabaseCalls) {
             CreatedRequest.serializer(),
         ).map { it.number }
 
-    /** Adds an answer; a solved request opens again. */
+    /** Adds an answer; a closed request opens again. */
     suspend fun answer(number: Int, message: String): DataResult<Boolean> =
         calls.call(
             ReplyMySupportTicketRpc.NAME,

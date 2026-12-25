@@ -52,7 +52,6 @@ import tech.ghemotoc.ui.library.LibraryPageLoader
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.support__list__requestNumber
-import tech.ghemotoc.ui.resources.support__ticket__closed
 import tech.ghemotoc.ui.resources.support__ticket__mergedInto
 import tech.ghemotoc.ui.resources.support__ticket__reopenNote
 import tech.ghemotoc.ui.resources.support__ticket__replyLabel
@@ -86,7 +85,7 @@ class SupportRequestModel(private val backend: GhemotocBackend, private val numb
         if (it.isSending) it else it.copy(text = text.take(SUPPORT_MESSAGE_MAX_LENGTH), problem = null)
     }
 
-    /** Sends the answer once, then reads the messages again: a solved request is open now. */
+    /** Sends the answer once, then reads the messages again: a closed request is open now. */
     fun send() {
         val state = current.value
         if (state.isSending) return
@@ -139,8 +138,7 @@ private fun Messages(request: SupportThread) {
         request.messages.forEach { MessageBlock(it) }
         val note = when {
             request.mergedInto != null -> stringResource(Res.string.support__ticket__mergedInto, request.mergedInto.toString())
-            request.status == SupportTicketStatus.CLOSED -> stringResource(Res.string.support__ticket__closed, request.number.toString())
-            request.status == SupportTicketStatus.SOLVED -> stringResource(Res.string.support__ticket__reopenNote)
+            request.status == SupportTicketStatus.CLOSED -> stringResource(Res.string.support__ticket__reopenNote)
             else -> null
         }
         if (note != null) HintLine(note)
