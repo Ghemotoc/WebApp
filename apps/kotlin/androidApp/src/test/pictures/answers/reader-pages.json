@@ -717,6 +717,14 @@
     "liked": true,
     "like_count": 214
   },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide\"}": {
+    "liked": false,
+    "like_count": 0
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide-steps\"}": {
+    "liked": false,
+    "like_count": 0
+  },
   "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"historical\"}": {
     "liked": false,
     "like_count": 0
@@ -729,10 +737,31 @@
     "liked": false,
     "like_count": 0
   },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe\"}": {
+    "liked": false,
+    "like_count": 0
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-cook\"}": {
+    "liked": false,
+    "like_count": 0
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-end\"}": {
+    "liked": false,
+    "like_count": 0
+  },
+  "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-steps\"}": {
+    "liked": false,
+    "like_count": 0
+  },
   "chapter_like_state {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": {
     "liked": false,
     "like_count": 3
   },
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000009\"}": null,
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000013\"}": null,
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000017\"}": null,
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000112\"}": null,
+  "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9600-000000000121\"}": null,
   "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"classic\"}": {
     "id": "00000000-0000-4000-9600-000000000017",
     "body": "On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly, as though in hesitation, towards K. bridge.\n\nHe had successfully avoided meeting his landlady on the staircase. His garret was under the roof of a high, five-storied house and was more like a cupboard than a room.\n\nHe had successfully avoided meeting his landlady on the staircase. His garret was under the roof of a high, five-storied house and was more like a cupboard than a room.\n\nHe had successfully avoided meeting his landlady on the staircase. His garret was under the roof of a high, five-storied house and was more like a cupboard than a room.\n\nHe had successfully avoided meeting his landlady on the staircase. His garret was under the roof of a high, five-storied house and was more like a cupboard than a room.\n\nHe had successfully avoided meeting his landlady on the staircase. His garret was under the roof of a high, five-storied house and was more like a cupboard than a room.\n\n",
@@ -857,6 +886,194 @@
     "minutes_to_read": 7,
     "last_kind_number": null,
     "next_kind_number": 15,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide\"}": {
+    "id": "00000000-0000-4000-9600-000000000120",
+    "body": "",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "guide",
+      "title": "Build a Stool in a Weekend",
+      "writer": {
+        "handle": "tudor.makes",
+        "display_name": "tudor.makes",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "Cut the legs",
+    "total": 6,
+    "embeds": {},
+    "layout": "how_to",
+    "number": 3,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {
+      "00000000-0000-4000-9700-000000000001": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "dish.jpg"
+      }
+    },
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 3,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": {
+      "picture": { "id": "00000000-0000-4000-9700-000000000001", "alt": "Four pine legs on a workbench" },
+      "difficulty": "some_practice",
+      "total_minutes": 120,
+      "makes": "4 legs",
+      "materials": [
+        {
+          "quantity": 2,
+          "item": "pine battens",
+          "note": "45 × 45 mm"
+        },
+        {
+          "quantity": 1,
+          "unit": "sheet",
+          "item": "sandpaper",
+          "note": "grit 120"
+        }
+      ],
+      "tools": [
+        "tape measure",
+        "try square",
+        "hand saw"
+      ],
+      "safety_notes": "Clamp the batten before sawing. Never hold it on the knee.\nWear eye protection with a miter saw.",
+      "steps": [
+        {
+          "text": "Mark 45 cm all round the batten."
+        },
+        {
+          "text": "Wrap tape over the line."
+        },
+        {
+          "text": "Clamp, then saw on the waste side.",
+          "check": "the cut is square on every side."
+        },
+        {
+          "text": "Sand the ends until they are smooth."
+        }
+      ]
+    },
+    "needs_sign_in": false,
+    "previous_code": null,
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 6,
+    "last_kind_number": null,
+    "next_kind_number": 4,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide-steps\"}": {
+    "id": "00000000-0000-4000-9600-000000000121",
+    "body": "",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "guide-steps",
+      "title": "Build a Stool in a Weekend",
+      "writer": {
+        "handle": "tudor.makes",
+        "display_name": "tudor.makes",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "Cut the legs",
+    "total": 6,
+    "embeds": {},
+    "layout": "how_to",
+    "number": 3,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {
+      "00000000-0000-4000-9700-000000000002": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "step.jpg"
+      }
+    },
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 3,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": {
+      "difficulty": "some_practice",
+      "total_minutes": 120,
+      "makes": "4 legs",
+      "materials": [
+        {
+          "quantity": 2,
+          "item": "pine battens",
+          "note": "45 × 45 mm"
+        },
+        {
+          "quantity": 1,
+          "unit": "sheet",
+          "item": "sandpaper",
+          "note": "grit 120"
+        }
+      ],
+      "tools": [
+        "tape measure",
+        "try square",
+        "hand saw"
+      ],
+      "safety_notes": "Clamp the batten before sawing. Never hold it on the knee.\nWear eye protection with a miter saw.",
+      "steps": [
+        {
+          "text": "Mark 45 cm all round the batten."
+        },
+        {
+          "text": "Wrap tape over the line."
+        },
+        {
+          "text": "Clamp, then saw on the waste side.",
+          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "A saw on the waste side of the line" },
+          "check": "the cut is square on every side."
+        },
+        {
+          "text": "Sand the ends until they are smooth."
+        }
+      ]
+    },
+    "needs_sign_in": false,
+    "previous_code": null,
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 6,
+    "last_kind_number": null,
+    "next_kind_number": 4,
     "show_line_numbers": false,
     "needs_adult_answer": false,
     "last_chapter_number": null
@@ -1047,6 +1264,583 @@
     "previous_code": null,
     "editions": []
   },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe\"}": {
+    "id": "00000000-0000-4000-9600-000000000110",
+    "body": "",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "recipe",
+      "title": "The Sunday Kitchen",
+      "writer": {
+        "handle": "mara.cooks",
+        "display_name": "mara.cooks",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "Plum dumplings",
+    "total": 24,
+    "embeds": {},
+    "layout": "recipe",
+    "number": 7,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {
+      "00000000-0000-4000-9700-000000000001": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "dish.jpg"
+      }
+    },
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 7,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": {
+      "picture": { "id": "00000000-0000-4000-9700-000000000001", "alt": "Seven golden dumplings on a white plate" },
+      "serves": {
+        "amount": 4
+      },
+      "prep_minutes": 30,
+      "cook_minutes": 15,
+      "ingredients": [
+        {
+          "heading": "Dough"
+        },
+        {
+          "quantity": 500,
+          "unit": "g",
+          "item": "floury potatoes",
+          "note": "boiled"
+        },
+        {
+          "quantity": 150,
+          "unit": "g",
+          "item": "plain flour"
+        },
+        {
+          "quantity": 1,
+          "item": "egg"
+        },
+        {
+          "heading": "Filling"
+        },
+        {
+          "quantity": 12,
+          "item": "small plums",
+          "note": "stones out"
+        },
+        {
+          "quantity": 12,
+          "item": "sugar cubes"
+        },
+        {
+          "heading": "Coating"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "item": "butter"
+        },
+        {
+          "quantity": 1.5,
+          "unit": "cup",
+          "item": "breadcrumbs"
+        },
+        {
+          "unit": "to_taste",
+          "item": "cinnamon"
+        }
+      ],
+      "steps": [
+        {
+          "text": "Peel the cooled potatoes and press them through a ricer."
+        },
+        {
+          "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
+          "timer_minutes": 5
+        },
+        {
+          "text": "Put a sugar cube where each stone was."
+        },
+        {
+          "text": "Wrap each plum in a palm of dough and roll it smooth."
+        },
+        {
+          "text": "Lower the dumplings into simmering salted water. They are done a few minutes after they float.",
+          "timer_minutes": 12
+        },
+        {
+          "text": "Toast the breadcrumbs golden in the butter, stir in the sugar.",
+          "timer_minutes": 4
+        }
+      ],
+      "tips": [
+        "Dust the hands with flour before each plum."
+      ],
+      "story_behind": "Every August my grandmother counted the plums twice: once for the pot and once for us.",
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk"
+      ],
+      "diet": [
+        "vegetarian"
+      ]
+    },
+    "needs_sign_in": false,
+    "previous_code": null,
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 6,
+    "last_kind_number": null,
+    "next_kind_number": 8,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-cook\"}": {
+    "id": "00000000-0000-4000-9600-000000000113",
+    "body": "",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "recipe-cook",
+      "title": "The Sunday Kitchen",
+      "writer": {
+        "handle": "mara.cooks",
+        "display_name": "mara.cooks",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "Plum dumplings",
+    "total": 24,
+    "embeds": {},
+    "layout": "recipe",
+    "number": 7,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {
+      "00000000-0000-4000-9700-000000000002": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "step.jpg"
+      }
+    },
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 7,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": {
+      "serves": {
+        "amount": 4
+      },
+      "prep_minutes": 30,
+      "cook_minutes": 15,
+      "ingredients": [
+        {
+          "heading": "Dough"
+        },
+        {
+          "quantity": 500,
+          "unit": "g",
+          "item": "floury potatoes",
+          "note": "boiled"
+        },
+        {
+          "quantity": 150,
+          "unit": "g",
+          "item": "plain flour"
+        },
+        {
+          "quantity": 1,
+          "item": "egg"
+        },
+        {
+          "heading": "Filling"
+        },
+        {
+          "quantity": 12,
+          "item": "small plums",
+          "note": "stones out"
+        },
+        {
+          "quantity": 12,
+          "item": "sugar cubes"
+        },
+        {
+          "heading": "Coating"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "item": "butter"
+        },
+        {
+          "quantity": 1.5,
+          "unit": "cup",
+          "item": "breadcrumbs"
+        },
+        {
+          "unit": "to_taste",
+          "item": "cinnamon"
+        }
+      ],
+      "steps": [
+        {
+          "text": "Peel the cooled potatoes and press them through a ricer."
+        },
+        {
+          "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
+          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "Dough in a bowl" },
+          "timer_minutes": 5
+        },
+        {
+          "text": "Put a sugar cube where each stone was."
+        },
+        {
+          "text": "Wrap each plum in a palm of dough and roll it smooth."
+        },
+        {
+          "text": "Lower the dumplings into simmering salted water. They are done a few minutes after they float.",
+          "timer_minutes": 12
+        },
+        {
+          "text": "Toast the breadcrumbs golden in the butter, stir in the sugar.",
+          "timer_minutes": 4
+        }
+      ],
+      "tips": [
+        "Dust the hands with flour before each plum."
+      ],
+      "story_behind": "Every August my grandmother counted the plums twice: once for the pot and once for us.",
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk"
+      ],
+      "diet": [
+        "vegetarian"
+      ]
+    },
+    "needs_sign_in": false,
+    "previous_code": null,
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 6,
+    "last_kind_number": null,
+    "next_kind_number": 8,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-end\"}": {
+    "id": "00000000-0000-4000-9600-000000000112",
+    "body": "",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "recipe-end",
+      "title": "The Sunday Kitchen",
+      "writer": {
+        "handle": "mara.cooks",
+        "display_name": "mara.cooks",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "Plum dumplings",
+    "total": 24,
+    "embeds": {},
+    "layout": "recipe",
+    "number": 7,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {},
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 7,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": {
+      "serves": {
+        "amount": 4
+      },
+      "prep_minutes": 30,
+      "cook_minutes": 15,
+      "ingredients": [
+        {
+          "heading": "Dough"
+        },
+        {
+          "quantity": 500,
+          "unit": "g",
+          "item": "floury potatoes",
+          "note": "boiled"
+        },
+        {
+          "quantity": 150,
+          "unit": "g",
+          "item": "plain flour"
+        },
+        {
+          "quantity": 1,
+          "item": "egg"
+        },
+        {
+          "heading": "Filling"
+        },
+        {
+          "quantity": 12,
+          "item": "small plums",
+          "note": "stones out"
+        },
+        {
+          "quantity": 12,
+          "item": "sugar cubes"
+        },
+        {
+          "heading": "Coating"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "item": "butter"
+        },
+        {
+          "quantity": 1.5,
+          "unit": "cup",
+          "item": "breadcrumbs"
+        },
+        {
+          "unit": "to_taste",
+          "item": "cinnamon"
+        }
+      ],
+      "steps": [
+        {
+          "text": "Peel the cooled potatoes and press them through a ricer."
+        },
+        {
+          "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
+          "timer_minutes": 5
+        },
+        {
+          "text": "Put a sugar cube where each stone was."
+        },
+        {
+          "text": "Wrap each plum in a palm of dough and roll it smooth."
+        },
+        {
+          "text": "Lower the dumplings into simmering salted water. They are done a few minutes after they float.",
+          "timer_minutes": 12
+        },
+        {
+          "text": "Toast the breadcrumbs golden in the butter, stir in the sugar.",
+          "timer_minutes": 4
+        }
+      ],
+      "tips": [
+        "Dust the hands with flour before each plum."
+      ],
+      "story_behind": "Every August my grandmother counted the plums twice: once for the pot and once for us.",
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk"
+      ],
+      "diet": [
+        "vegetarian"
+      ]
+    },
+    "needs_sign_in": false,
+    "previous_code": null,
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 6,
+    "last_kind_number": null,
+    "next_kind_number": 8,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
+  "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-steps\"}": {
+    "id": "00000000-0000-4000-9600-000000000111",
+    "body": "",
+    "code": "rdr1",
+    "kind": "chapter",
+    "story": {
+      "slug": "recipe-steps",
+      "title": "The Sunday Kitchen",
+      "writer": {
+        "handle": "mara.cooks",
+        "display_name": "mara.cooks",
+        "classic_author": null
+      },
+      "language_code": "en",
+      "historical_document": null
+    },
+    "title": "Plum dumplings",
+    "total": 24,
+    "embeds": {},
+    "layout": "recipe",
+    "number": 7,
+    "edition": null,
+    "is_poem": false,
+    "app_only": false,
+    "editions": [],
+    "is_owner": false,
+    "pictures": {
+      "00000000-0000-4000-9700-000000000002": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "step.jpg"
+      }
+    },
+    "edited_at": null,
+    "is_teaser": false,
+    "next_code": "rdr2",
+    "next_kind": "chapter",
+    "play_cast": [],
+    "adult_gate": null,
+    "kind_number": 7,
+    "mature_gate": null,
+    "next_chapter": null,
+    "published_at": "2026-11-13T06:55:43.260085+00:00",
+    "layout_fields": {
+      "serves": {
+        "amount": 4
+      },
+      "prep_minutes": 30,
+      "cook_minutes": 15,
+      "ingredients": [
+        {
+          "heading": "Dough"
+        },
+        {
+          "quantity": 500,
+          "unit": "g",
+          "item": "floury potatoes",
+          "note": "boiled"
+        },
+        {
+          "quantity": 150,
+          "unit": "g",
+          "item": "plain flour"
+        },
+        {
+          "quantity": 1,
+          "item": "egg"
+        },
+        {
+          "heading": "Filling"
+        },
+        {
+          "quantity": 12,
+          "item": "small plums",
+          "note": "stones out"
+        },
+        {
+          "quantity": 12,
+          "item": "sugar cubes"
+        },
+        {
+          "heading": "Coating"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "item": "butter"
+        },
+        {
+          "quantity": 1.5,
+          "unit": "cup",
+          "item": "breadcrumbs"
+        },
+        {
+          "unit": "to_taste",
+          "item": "cinnamon"
+        }
+      ],
+      "steps": [
+        {
+          "text": "Peel the cooled potatoes and press them through a ricer."
+        },
+        {
+          "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
+          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "Dough in a bowl" },
+          "timer_minutes": 5
+        },
+        {
+          "text": "Put a sugar cube where each stone was."
+        },
+        {
+          "text": "Wrap each plum in a palm of dough and roll it smooth."
+        },
+        {
+          "text": "Lower the dumplings into simmering salted water. They are done a few minutes after they float.",
+          "timer_minutes": 12
+        },
+        {
+          "text": "Toast the breadcrumbs golden in the butter, stir in the sugar.",
+          "timer_minutes": 4
+        }
+      ],
+      "tips": [
+        "Dust the hands with flour before each plum."
+      ],
+      "story_behind": "Every August my grandmother counted the plums twice: once for the pot and once for us.",
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk"
+      ],
+      "diet": [
+        "vegetarian"
+      ]
+    },
+    "needs_sign_in": false,
+    "previous_code": null,
+    "poem_alignment": "left",
+    "text_continues": false,
+    "minutes_to_read": 6,
+    "last_kind_number": null,
+    "next_kind_number": 8,
+    "show_line_numbers": false,
+    "needs_adult_answer": false,
+    "last_chapter_number": null
+  },
   "get_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": {
     "id": "00000000-0000-4000-9600-000000000021",
     "body": "The lamps went out at nine, as they did every Thursday, and the singing started.\n\nMara had counted forty voices on her first night. Tonight she counted **forty-one**. The last one was low and a little late, the way an echo is late, but no wall in the salt mine had ever known the words.\n\n> “Again,” said the foreman. “From the river.”\n\nSo they sang it again, from the river. Mara put down her pencil. *She had not written that verse.* Nobody had.\n\n***\n\nIn the morning there were footprints in the salt, small ones, going the wrong way.\n\n## Below the third gallery\n\nThe foreman kept a list of things that should not be there:\n\n- a window\n- the smell of apples\n- a child’s glove, still warm\n\nHe read it to the new men on their first day. He never said which of them he had seen for himself, and nobody had the courage to ask. The lift went down for eleven minutes. After the ninth minute people stopped talking.\n\n“You’ll hear it,” he said. “Everybody hears it. The trick is not to answer.”\n\nMara had answered on the very first night.",
@@ -1141,11 +1935,25 @@
   },
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"classic\"}": null,
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"ends\"}": null,
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide\"}": null,
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide-steps\"}": {
+    "percent": 80
+  },
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"historical\"}": {
     "percent": 40
   },
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"last\"}": null,
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"latest\"}": null,
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe\"}": null,
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-cook\"}": {
+    "percent": 20
+  },
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-end\"}": {
+    "percent": 96
+  },
+  "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-steps\"}": {
+    "percent": 60
+  },
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": null,
   "my_reading_languages {}": [
     "en"
@@ -1154,9 +1962,15 @@
   "reading_settings?font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel": [],
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"classic\"}": true,
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"ends\"}": true,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide\"}": true,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"guide-steps\"}": true,
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"historical\"}": true,
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"last\"}": true,
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"latest\"}": true,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe\"}": true,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-cook\"}": true,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-end\"}": true,
+  "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-steps\"}": true,
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": true,
   "unread_message_count {}": 0
 }

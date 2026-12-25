@@ -39,12 +39,12 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The chips beside each other; where the line is full they go on under it. */
+/** The chips beside each other; where the line is full they go on under it. @param from the side they start at. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ChipRow(modifier: Modifier = Modifier, chips: @Composable () -> Unit) {
+fun ChipRow(modifier: Modifier = Modifier, from: Alignment.Horizontal = Alignment.Start, chips: @Composable () -> Unit) {
     // No gap between lines: each chip has 6 dp above and below it, so 12 dp are there already.
-    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) { chips() }
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small, from)) { chips() }
 }
 
 /**

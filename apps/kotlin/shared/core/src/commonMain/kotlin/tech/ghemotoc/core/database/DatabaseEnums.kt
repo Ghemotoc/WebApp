@@ -59,6 +59,14 @@ enum class CompletionStatus {
     @SerialName("completed") COMPLETED,
 }
 
+/** The database enum conversation_status. */
+@Serializable
+enum class ConversationStatus {
+    @SerialName("request") REQUEST,
+    @SerialName("accepted") ACCEPTED,
+    @SerialName("declined") DECLINED,
+}
+
 /** The database enum cover_kind. */
 @Serializable
 enum class CoverKind {
@@ -92,6 +100,16 @@ enum class EmailDelivery {
     @SerialName("instant") INSTANT,
     @SerialName("daily") DAILY,
     @SerialName("off") OFF,
+}
+
+/** The database enum forum_accent. */
+@Serializable
+enum class ForumAccent {
+    @SerialName("plum") PLUM,
+    @SerialName("sky") SKY,
+    @SerialName("blush") BLUSH,
+    @SerialName("sage") SAGE,
+    @SerialName("gold") GOLD,
 }
 
 /** The database enum language_status. */

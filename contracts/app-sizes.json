@@ -554,6 +554,10 @@
       "value": 160,
       "use": "The place of a picture that is on its way."
     },
+    "tallestStepPhoto": {
+      "value": 320,
+      "use": "The most height of a photo under a step, so the next step stays near."
+    },
     "listMark": {
       "value": 24,
       "use": "The least width of a list's dot or number."

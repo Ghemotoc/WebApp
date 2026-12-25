@@ -8,15 +8,33 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.ListSerializer
 import tech.ghemotoc.android.home.listJson
 import tech.ghemotoc.android.search.FakeListDatabase
 import tech.ghemotoc.core.database.StoryRating
+import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.GenresRepository
+import tech.ghemotoc.data.TableReads
 import tech.ghemotoc.ui.browse.BrowseRepository
+import tech.ghemotoc.ui.stories.CookbookChip
 import tech.ghemotoc.ui.stories.StoryLength
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.stories.hasCookbookChips
+import tech.ghemotoc.ui.stories.toggled
+
+/** Answers with three of the genres. */
+private class FakeGenres : TableReads {
+    override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> {
+        val genres = """[{"slug":"food_writing","name_en":"Food and drink","name_ro":"Gastronomie"},
+            {"slug":"crafts_and_making","name_en":"Crafts and making","name_ro":"Lucru manual"},
+            {"slug":"cookery","name_en":"Cookery","name_ro":"Bucătărie"}]"""
+        return DataResult.Success(DataJson.decodeFromString(ListSerializer(row), genres))
+    }
+}
 
 class BrowseRepositoryTest {
     private val database = FakeListDatabase { question ->
@@ -27,7 +45,7 @@ class BrowseRepositoryTest {
         }
     }
     private val lists = StoryListRepository(database, "ro")
-    private val pages = BrowseRepository(database, lists)
+    private val pages = BrowseRepository(database, lists, GenresRepository(FakeGenres()))
 
     @Test
     fun `a member's own picks come first, a visitor has none`() = runBlocking<Unit> {
@@ -71,6 +89,52 @@ class BrowseRepositoryTest {
         val romanian = StoryListRequest(StoryListKind.Classics, language = "ro")
         assertFalse(romanian.isFiltered)
         assertEquals(romanian, romanian.withoutFilters())
+    }
+
+    @Test
+    fun `cookbooks show once five are out, with the genres that have any`() = runBlocking<Unit> {
+        val before = database.answer
+        val five = listJson("a", "b", "c", "d", "e")
+        database.answer = {
+            when (it.about) {
+                "cookbooks" -> five
+                "cookbook_genre_counts" -> """{"cookery":264,"crafts_and_making":0,"food_writing":48}"""
+                else -> before(it)
+            }
+        }
+        val browse = (pages.browse(isMember = true) as DataResult.Success).value
+        assertEquals(StoryListKind.Cookbooks, browse.shelves.last().request.kind)
+        assertEquals(listOf("cookery" to 264, "food_writing" to 48), browse.genres.map { it.genre.slug to it.books })
+        // The rows promise what the shelf's own languages hold.
+        assertEquals("sv,en", database.questions.last { it.name == "cookbook_genre_counts" }["language"])
+    }
+
+    @Test
+    fun `under five cookbooks there is no shelf, and nobody counts the genres`() = runBlocking<Unit> {
+        val browse = (pages.browse(isMember = false) as DataResult.Success).value
+        assertTrue(browse.shelves.none { it.request.kind == StoryListKind.Cookbooks })
+        assertTrue(browse.genres.isEmpty())
+        assertTrue(database.questions.none { it.name == "cookbook_genre_counts" })
+    }
+
+    @Test
+    fun `a genre lists its most read stories, and with chips on its cookbooks`() = runBlocking<Unit> {
+        val cookery = StoryListRequest(StoryListKind.Genre, "cookery")
+        val asked = { listOf("list_kind", "list_key", "genre_slug").map { database.questions.last()[it] } }
+        lists.page(cookery, isMember = false)
+        assertEquals(listOf("popular", null, "cookery"), asked())
+        val quickRecipes = cookery.toggled(CookbookChip.Quick).toggled(CookbookChip.Recipes)
+        lists.page(quickRecipes, isMember = false)
+        assertEquals(listOf("cookbooks", "recipes,quick", "cookery"), asked())
+        assertEquals(cookery, quickRecipes.withoutFilters())
+        assertEquals(cookery, quickRecipes.toggled(CookbookChip.Quick).toggled(CookbookChip.Recipes))
+    }
+
+    @Test
+    fun `only the genres people cook and make things from have the chips`() {
+        assertTrue(StoryListRequest(StoryListKind.Genre, "cookery").hasCookbookChips)
+        assertFalse(StoryListRequest(StoryListKind.Genre, "horror").hasCookbookChips)
+        assertFalse(StoryListRequest(StoryListKind.Cookbooks).hasCookbookChips)
     }
 
     @Test

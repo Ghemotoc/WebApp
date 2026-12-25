@@ -6,5 +6,9 @@
   "endOfChapter": "Slut på kapitel {{number}}",
   "font": "Typsnitt",
   "joinToRead": "Gå med gratis för att läsa vidare",
-  "readItIn": "Läs på {{language}}"
+  "readItIn": "Läs på {{language}}",
+  "placeInBook": "{{number}} av {{total}}",
+  "recipeDone": "Receptet är läst",
+  "guideDone": "Guiden är läst",
+  "cookView": "Matlagningsläge"
 }

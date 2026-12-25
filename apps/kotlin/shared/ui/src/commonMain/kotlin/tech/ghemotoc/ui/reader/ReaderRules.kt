@@ -59,6 +59,7 @@ private fun weightOf(part: ChapterPart): Int = when (part) {
     is ChapterPart.Heading -> part.runs.plainText.length
     is ChapterPart.Quote -> part.parts.sumOf { weightOf(it) }
     is ChapterPart.ItemList -> part.items.sumOf { item -> item.sumOf { weightOf(it) } }
+    is LayoutRow -> part.words.length
     ChapterPart.SceneBreak, is ChapterPart.Picture, is ChapterPart.Card -> CHARACTERS_WITHOUT_WORDS
 }
 

@@ -26,6 +26,8 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param handle the username, which the circle's color goes by.
  * @param line the facts under the name, or null.
  * @param onOpen opens the person's page, or null for a row that opens nothing.
+ * @param isNew puts a bold "New" before the line.
+ * @param linesUnder how many lines the facts may take.
  * @param button the one thing to do here, such as Unblock.
  */
 @Composable
@@ -35,8 +37,19 @@ internal fun PersonRow(
     line: String?,
     onOpen: (() -> Unit)?,
     end: RowEnd? = null,
+    isNew: Boolean = false,
+    linesUnder: Int = Int.MAX_VALUE,
     button: @Composable () -> Unit = {},
-) = ListRow(name, line, titleLook(), onOpen, end = end, before = { CircleInRow(name, handle) }, after = button)
+) = ListRow(
+    name,
+    line,
+    titleLook(linesUnder = linesUnder),
+    onOpen,
+    end = end,
+    isNew = isNew,
+    before = { CircleInRow(name, handle) },
+    after = button,
+)
 
 /** The circle; a quiet one while its color is on its way, so it never changes color in front of you. */
 @Composable

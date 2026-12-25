@@ -19,7 +19,11 @@ import tech.ghemotoc.ui.stories.StoryListKind
 
 private const val READER = "teacher"
 private const val SHELF = "00000000-0000-4000-9200-000000000001"
+private val COOKERY = AppRoute.StoryList(StoryListKind.Genre, "cookery")
 private const val LARGEST_TEXT = 2f
+
+/** The button that goes to a saved place. */
+private const val GO_THERE = "Go back there"
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -34,8 +38,11 @@ class ScreenPicturesTest {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
         photograph("story-pages", storyPageShots())
-        photograph("reader-pages", readerShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
+        photograph("reader-pages", readerShots() + cookingShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots() + guideShots())
+        photograph("inbox", inboxShots())
+        photograph("forums", forumShots())
+        photograph("classes", classShots())
     }
 
     /** What a person without an account can open. */
@@ -46,6 +53,7 @@ class ScreenPicturesTest {
         Shot("visitor-home-night", device = Device.PhoneNight),
         Shot("visitor-library", TopLevelDestination.Library),
         Shot("visitor-write", TopLevelDestination.Write),
+        Shot("visitor-guide-end", route = AppRoute.Guide("how-to-start-a-story"), isAtFoot = true),
         Shot("visitor-profile", TopLevelDestination.Profile),
         Shot("visitor-log-in", route = AppRoute.LogIn),
         Shot("visitor-log-in-night", route = AppRoute.LogIn, device = Device.PhoneNight),
@@ -63,6 +71,7 @@ class ScreenPicturesTest {
 
     /** The other forms of a story's page and its windows (answers/story-pages.json, written by hand). */
     private fun storyPageShots(): List<Shot> {
+        val cookbook = Shot("cookbook", route = AppRoute.Story("cookbook"))
         val long = Shot("story-long", route = AppRoute.Story("long"))
         val gate = Shot("gate-mature", route = AppRoute.Story("mature"))
         return listOf(
@@ -75,6 +84,11 @@ class ScreenPicturesTest {
             Shot("story-contents-long", route = AppRoute.StoryContents("long")),
             Shot("story-two-languages", route = AppRoute.Story("two-languages")),
             Shot("story-poems", route = AppRoute.Story("poems")),
+            cookbook,
+            cookbook.copy(name = "cookbook-night", device = Device.PhoneNight),
+            cookbook.copy(name = "cookbook-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            cookbook.copy(name = "cookbook-filtered", taps = listOf("Vegetarian", "Under\u00a030\u00a0min")),
+            Shot("cookbook-contents", route = AppRoute.StoryContents("cookbook")),
             Shot("story-not-here", route = AppRoute.Story("not-here")),
             gate,
             gate.copy(name = "gate-mature-night", device = Device.PhoneNight),
@@ -102,6 +116,31 @@ class ScreenPicturesTest {
             Shot("reader-missing-language", route = chapterOf("missing")),
             historical,
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
+        )
+    }
+
+    /** A recipe, a guide and Cook view, whose timer starts with a tap. */
+    private fun cookingShots(): List<Shot> {
+        fun chapterOf(story: String) = AppRoute.Chapter(story, "rdr1")
+        val recipe = Shot("recipe", route = chapterOf("recipe"), hasPhoto = true)
+        val steps = Shot("recipe-steps", route = chapterOf("recipe-steps"), taps = listOf(GO_THERE), hasPhoto = true)
+        val guide = Shot("guide", route = chapterOf("guide"), hasPhoto = true)
+        val cook = Shot("cook-view", route = chapterOf("recipe-cook"), taps = listOf(GO_THERE, "Cook view", "Next step"))
+        return listOf(
+            recipe,
+            recipe.copy(name = "recipe-night", device = Device.PhoneNight),
+            recipe.copy(name = "recipe-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            recipe.copy(name = "recipe-more-servings", taps = listOf("More servings", "More servings")),
+            steps,
+            Shot("recipe-end", route = chapterOf("recipe-end"), taps = listOf(GO_THERE)),
+            guide,
+            guide.copy(name = "guide-large", textSize = LARGEST_TEXT),
+            Shot("guide-steps", route = chapterOf("guide-steps"), taps = listOf(GO_THERE), hasPhoto = true),
+            cook,
+            cook.copy(name = "cook-view-timer", taps = cook.taps + "Start 5\u00a0min"),
+            cook.copy(name = "cook-view-other-timer", taps = cook.taps + listOf("Start 5\u00a0min", "Next step")),
+            cook.copy(name = "cook-view-night", device = Device.PhoneNight),
+            cook.copy(name = "cook-view-large", textSize = LARGEST_TEXT, device = Device.SmallPhone),
         )
     }
 
@@ -141,6 +180,11 @@ class ScreenPicturesTest {
         Shot("writer-shelves", route = AppRoute.WriterShelves("adult_writer")),
         Shot("list-trending", route = AppRoute.StoryList(StoryListKind.Trending)),
         Shot("browse", route = AppRoute.Browse),
+        Shot("browse-foot", route = AppRoute.Browse, isAtFoot = true),
+        Shot("cookery", route = COOKERY),
+        Shot("cookery-recipes", route = COOKERY, taps = listOf("Recipes")),
+        Shot("cookery-none", route = COOKERY, taps = listOf("Recipes", "Under\u00a030\u00a0min")),
+        Shot("cookery-large", route = COOKERY, textSize = LARGEST_TEXT, taps = listOf("Recipes")),
         Shot("classics", route = AppRoute.Classics),
         Shot("search", route = AppRoute.Search),
         Shot("search-results", route = AppRoute.Search, searchFor = "salt"),
@@ -185,6 +229,107 @@ class ScreenPicturesTest {
         )
     }
 
+    /** The Inbox: notifications, chats, requests and each way a chat can stand (S1-E16-23). */
+    private fun inboxShots(): List<Shot> {
+        val notes = Shot("inbox", route = AppRoute.Inbox)
+        val chats = Shot("inbox-chats", route = AppRoute.Inbox, taps = listOf("Messages"))
+        val requests = Shot("inbox-requests", route = AppRoute.MessageRequests)
+        val chat = Shot("chat", route = AppRoute.Chat("inkwolf"))
+        // An open menu is a window that the pictures don't show.
+        return listOf(
+            notes,
+            notes.copy(name = "inbox-night", device = Device.PhoneNight),
+            notes.copy(name = "inbox-ro-small", language = "ro", device = Device.SmallPhone),
+            notes.copy(name = "inbox-large", textSize = LARGEST_TEXT),
+            chats,
+            chats.copy(name = "inbox-chats-large", textSize = LARGEST_TEXT),
+            chats.copy(name = "inbox-new-chat", taps = listOf("Messages", "New chat")),
+            requests,
+            requests.copy(name = "inbox-requests-large", textSize = LARGEST_TEXT),
+            chat,
+            chat.copy(name = "chat-night", device = Device.PhoneNight),
+            chat.copy(name = "chat-large", textSize = LARGEST_TEXT),
+            chat.copy(name = "chat-delete", taps = listOf("More options", "Delete chat")),
+        ) + listOf("mircea.p", "poppy", "moth", "mira", "adult_writer", "nobody").map {
+            Shot("chat-with-$it", route = AppRoute.Chat(it))
+        }
+    }
+
+    /** Forums and spaces (answers/forums.json, written by hand). */
+    private fun forumShots(): List<Shot> {
+        val together = Shot("together", route = AppRoute.Together)
+        val forum = Shot("forum", route = AppRoute.Forum("writing-help"))
+        val newThread = forum.copy(name = "forum-new-thread", taps = listOf("New thread"))
+        val thread = Shot("thread", route = AppRoute.Thread(THREAD, post = 1))
+        val locked = Shot("thread-locked", route = AppRoute.Thread(LOCKED_THREAD))
+        val spaces = Shot("spaces", route = AppRoute.Spaces)
+        val space = Shot("space", route = AppRoute.Space("fantasy"))
+        val search = Shot("forum-search", route = AppRoute.ForumSearch(), searchFor = "present tense")
+        return listOf(together, forum, newThread, thread, locked, spaces, space, search).flatMap(::inEveryLook) + listOf(
+            Shot("home-with-together"),
+            Shot("forum-empty", route = AppRoute.Forum("playwrights")),
+            Shot("forum-missing", route = AppRoute.Forum("nowhere")),
+            newThread.copy(name = "forum-new-thread-problems", taps = listOf("New thread", "Post")),
+            thread.copy(name = "thread-foot", isAtFoot = true),
+            thread.copy(name = "thread-quote", taps = listOf("Reply")),
+            Shot("thread-in-a-space-to-join", route = AppRoute.Thread(SPACE_THREAD)),
+            Shot("forum-search-nothing", route = AppRoute.ForumSearch(), searchFor = "tence"),
+            Shot("space-search", route = AppRoute.SpaceSearch, searchFor = "poetry"),
+            spaces.copy(name = "spaces-create", taps = listOf("Create a space")),
+            space.copy(name = "space-new-thread", taps = listOf("New thread")),
+        ) + listOf("poetry-ro", "asked", "under-16", "class-9b", "blocked").map { Shot("space-$it", route = AppRoute.Space(it)) }
+    }
+
+    /** Classes and certificates (answers/classes.json, written by hand). */
+    private fun classShots(): List<Shot> {
+        val code = Shot("class-code", route = AppRoute.JoinClass())
+        val invite = Shot("class-invite", route = AppRoute.JoinClass("AB12CD34"))
+        val pupil = Shot("class-pupil", route = AppRoute.Space("class-8b"))
+        val stories = Shot("class-stories", route = AppRoute.ClassStories("class-8b"))
+        val certificates = Shot("certificates", route = AppRoute.Certificates)
+        val certificate = Shot("certificate", route = AppRoute.Certificate("won"))
+        fun chapter(name: String, code: String, button: String) =
+            Shot(name, route = AppRoute.Chapter("sample-1", code), taps = listOf(button), isAtFoot = true)
+        val give = chapter("points-give", "classmate", "Give class points")
+        return listOf(code, invite, pupil, stories, certificates, certificate).flatMap(::inEveryLook) + listOf(
+            code.copy(name = "class-code-empty", taps = listOf("Find the class")),
+            code.copy(name = "class-code-teacher", taps = listOf("Create a class space")),
+            Shot("class-code-ended", route = AppRoute.JoinClass("OLD")),
+            pupil.copy(name = "class-pupil-foot", isAtFoot = true),
+            Shot("class-teacher", route = AppRoute.Space("class-7a")),
+            Shot("class-winner", route = AppRoute.Space("class-won")),
+            stories.copy(name = "class-stories-share", taps = listOf("Share a story")),
+            Shot("class-stories-none", route = AppRoute.ClassStories("class-7a")),
+            give,
+            give.copy(name = "points-give-large", textSize = LARGEST_TEXT),
+            give.copy(name = "points-give-night", device = Device.PhoneNight),
+            chapter("points-received", "writer", "Points received"),
+            chapter("points-teacher", "teacher", "Teacher points: 7"),
+            Shot("certificate-revoked", route = AppRoute.Certificate("revoked")),
+            Shot("certificate-contest", route = AppRoute.Certificate("contest")),
+        )
+    }
+
+    /** The writing guides, with the website's own first ones as they went live. */
+    private fun guideShots(): List<Shot> {
+        val guides = Shot("writing-guides", route = AppRoute.Guides)
+        val guide = Shot("writing-guide", route = AppRoute.Guide("how-to-start-a-story"))
+        val end = guide.copy(name = "writing-guide-end", isAtFoot = true)
+        return listOf(guides, guide, end).flatMap(::inEveryLook) + listOf(
+            guides.copy(name = "writing-guides-hub", taps = listOf("Writers’ hub"), isAtFoot = true),
+            guide.copy(name = "writing-guide-text", taps = listOf("Text size, page and font")),
+            Shot("writing-guide-missing", route = AppRoute.Guide("nowhere")),
+        )
+    }
+
+    /** By day, at night, on a small phone in Romanian, and with the largest text. */
+    private fun inEveryLook(shot: Shot): List<Shot> = listOf(
+        shot,
+        shot.copy(name = "${shot.name}-night", device = Device.PhoneNight),
+        shot.copy(name = "${shot.name}-ro-small", language = "ro", device = Device.SmallPhone, taps = shot.taps.map(IN_ROMANIAN::getValue)),
+        shot.copy(name = "${shot.name}-large", textSize = LARGEST_TEXT),
+    )
+
     /** Takes [shots] as [person], and fails when a screen asked for something not recorded. */
     private fun photograph(person: String?, shots: List<Shot>) {
         val publicKey = System.getenv("RECORD_WITH_LOCAL_KEY")
@@ -196,6 +341,14 @@ class ScreenPicturesTest {
     }
 
     private companion object {
+        /** The buttons that open what a picture shows, on a phone in Romanian. */
+        val IN_ROMANIAN = mapOf("New thread" to "Discuție nouă")
+
+        /** The threads of answers/forums.json. */
+        const val THREAD = 12L
+        const val LOCKED_THREAD = 13L
+        const val SPACE_THREAD = 14L
+
         /** The first words of the blurb that opens Details. */
         const val DETAILS_OF_LONG = "A choir sings 300 meters under Slănic…"
 

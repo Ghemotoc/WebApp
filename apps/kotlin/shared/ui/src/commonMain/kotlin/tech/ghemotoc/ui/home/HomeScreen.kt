@@ -42,6 +42,7 @@ class HomeActions(
     val openChapter: (storySlug: String, chapterCode: String) -> Unit,
     val openInbox: () -> Unit,
     val openSearch: (() -> Unit)?,
+    val openTogether: () -> Unit,
     val openList: (StoryListRequest) -> Unit,
     val tips: HomeTipActions,
     val tryAgain: () -> Unit,
@@ -82,10 +83,11 @@ fun HomeScreen(modifier: Modifier = Modifier) {
     val actions = HomeActions(
         openStory = { navigator.open(AppRoute.Story(it)) },
         openChapter = { slug, code -> navigator.open(AppRoute.Chapter(slug, code)) },
-        // The Inbox is on the website until the app has its own; the count is asked for again on return.
-        openInbox = { browser.openUri("${GhemotocBrand.siteUrl}/inbox") },
+        // The count is asked for again on return.
+        openInbox = { navigator.open(AppRoute.Inbox) },
         // The iPhone's Search tab is always in sight; Android has the button.
         openSearch = if (LocalHasSearchTab.current) null else ({ navigator.open(AppRoute.Search) }),
+        openTogether = { navigator.open(AppRoute.Together) },
         openList = { navigator.open(AppRoute.StoryList(it.kind, it.key, it.language)) },
         tips = HomeTipActions(
             openGenres = { navigator.open(AppRoute.Browse) },

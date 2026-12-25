@@ -60,6 +60,7 @@ class WriterActions(
     val follow: (Boolean) -> Unit,
     val unblock: () -> Unit,
     val share: () -> Unit,
+    val message: () -> Unit,
     val report: () -> Unit,
     val block: () -> Unit,
     val tryAgain: () -> Unit,
@@ -122,6 +123,7 @@ private fun writerActions(
         follow = writer::follow,
         unblock = writer::unblock,
         share = { share("${GhemotocBrand.siteUrl}/u/$handle") },
+        message = { navigator.open(AppRoute.Chat(handle)) },
         // Without an account the website's form takes the report (DSA art. 16: anyone can report).
         report = { if (isMember) onOverlay(WriterOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report") },
         block = { onOverlay(WriterOverlay.BLOCK) },

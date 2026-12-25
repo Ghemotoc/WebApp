@@ -15,6 +15,19 @@ import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
+import tech.ghemotoc.ui.certificates.CertificateScreen
+import tech.ghemotoc.ui.certificates.CertificatesScreen
+import tech.ghemotoc.ui.classes.ClassStoriesScreen
+import tech.ghemotoc.ui.classes.JoinClassScreen
+import tech.ghemotoc.ui.forums.ForumScreen
+import tech.ghemotoc.ui.forums.ForumSearchScreen
+import tech.ghemotoc.ui.forums.ThreadScreen
+import tech.ghemotoc.ui.forums.TogetherScreen
+import tech.ghemotoc.ui.guides.GuideScreen
+import tech.ghemotoc.ui.guides.GuidesScreen
+import tech.ghemotoc.ui.inbox.ChatScreen
+import tech.ghemotoc.ui.inbox.InboxScreen
+import tech.ghemotoc.ui.inbox.RequestsScreen
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
@@ -25,6 +38,9 @@ import tech.ghemotoc.ui.settings.SettingsPartScreen
 import tech.ghemotoc.ui.settings.SettingsScreen
 import tech.ghemotoc.ui.signin.SignInPage
 import tech.ghemotoc.ui.signin.SignInScreen
+import tech.ghemotoc.ui.spaces.SpaceScreen
+import tech.ghemotoc.ui.spaces.SpaceSearchScreen
+import tech.ghemotoc.ui.spaces.SpacesScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
 import tech.ghemotoc.ui.writer.WriterScreen
@@ -73,6 +89,22 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.EditShelf -> EditShelfScreen(route.shelfId, modifier)
         is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)
         AppRoute.Following -> FollowingScreen(modifier)
+        AppRoute.Inbox -> InboxScreen(modifier)
+        AppRoute.MessageRequests -> RequestsScreen(modifier)
+        is AppRoute.Chat -> ChatScreen(route.handle, modifier)
+        AppRoute.Together -> TogetherScreen(modifier)
+        is AppRoute.ForumSearch -> ForumSearchScreen(route.forumSlug, modifier)
+        is AppRoute.Forum -> ForumScreen(route.slug, modifier)
+        is AppRoute.Thread -> ThreadScreen(route.number, route.post, modifier)
+        AppRoute.Spaces -> SpacesScreen(modifier)
+        AppRoute.SpaceSearch -> SpaceSearchScreen(modifier)
+        is AppRoute.Space -> SpaceScreen(route.slug, modifier)
+        is AppRoute.JoinClass -> JoinClassScreen(route.code, modifier)
+        is AppRoute.ClassStories -> ClassStoriesScreen(route.slug, modifier)
+        AppRoute.Certificates -> CertificatesScreen(modifier)
+        is AppRoute.Certificate -> CertificateScreen(route.id, modifier)
+        AppRoute.Guides -> GuidesScreen(modifier)
+        is AppRoute.Guide -> GuideScreen(route.guideKey, modifier)
     }
 }
 

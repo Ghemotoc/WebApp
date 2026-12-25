@@ -1,0 +1,31 @@
+{
+  "rows": {
+    "published_one": "{{who}} publicó {{chapter}}",
+    "published_many": "{{who}} publicaron {{chapter}}",
+    "published_other": "{{who}} publicaron {{chapter}}",
+    "commented_one": "{{who}} comentó {{chapter}}",
+    "commented_many": "{{who}} comentaron {{chapter}}",
+    "commented_other": "{{who}} comentaron {{chapter}}",
+    "replied_one": "{{who}} respondió a un comentario",
+    "replied_many": "{{who}} respondieron a un comentario",
+    "replied_other": "{{who}} respondieron a un comentario",
+    "reacted_one": "{{who}} reaccionó a un comentario",
+    "reacted_many": "{{who}} reaccionaron a un comentario",
+    "reacted_other": "{{who}} reaccionaron a un comentario",
+    "following_one": "{{who}} empezó a seguirte",
+    "following_many": "{{who}} empezaron a seguirte",
+    "following_other": "{{who}} empezaron a seguirte",
+    "chapterNumber": "el capítulo {{number}}"
+  },
+  "noNotifications": "Todavía no hay notificaciones",
+  "noMessages": "Todavía no hay mensajes",
+  "noRequests": "No hay solicitudes",
+  "markAsRead": "Marcar como leído",
+  "notificationSettings": "Configuración de notificaciones",
+  "requestsHint": "De personas que no sigues. No se enteran si eliminas.",
+  "message": "Mensaje",
+  "viewProfile": "Ver el perfil",
+  "copyText": "Copiar el texto",
+  "nameOrUsername": "Nombre o nombre de usuario",
+  "nobodyFound": "Nadie con ese nombre"
+}

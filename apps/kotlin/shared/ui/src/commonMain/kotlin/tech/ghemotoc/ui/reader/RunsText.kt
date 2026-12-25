@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.em
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.reading.paperColours
+import tech.ghemotoc.ui.reading.plainTextStyle
 import tech.ghemotoc.ui.reading.readingColumn
 import tech.ghemotoc.ui.reading.readingTextStyle
 import tech.ghemotoc.ui.stories.inLanguage
@@ -40,12 +41,14 @@ private const val MARK_SIZE = 0.65
  * How a chapter's words look and what a tap in the text does.
  *
  * @property body the ordinary paragraph.
+ * @property plain a recipe's and a guide's words: the interface's own font, one step smaller than the story text.
  * @property column the widest a line gets.
  * @property onFootnote opens a footnote.
  * @property onReportPicture reports a picture, or null on the writer's own chapter.
  */
 class TextLook(
     val body: TextStyle,
+    val plain: TextStyle,
     val column: Dp,
     val onFootnote: (TextRun.Footnote) -> Unit,
     val onReportPicture: ((ChapterPart.Picture) -> Unit)?,
@@ -65,7 +68,14 @@ internal fun textLook(
 ): TextLook {
     val window = windowSize()
     val style = readingTextStyle(settings, window).copy(color = paperColours(settings.paper).words)
-    return TextLook(style.inLanguage(languageCode), readingColumn(settings), onFootnote, onReportPicture)
+    val plain = plainTextStyle(style, settings, window)
+    return TextLook(
+        style.inLanguage(languageCode),
+        plain.inLanguage(languageCode),
+        readingColumn(settings),
+        onFootnote,
+        onReportPicture,
+    )
 }
 
 /**

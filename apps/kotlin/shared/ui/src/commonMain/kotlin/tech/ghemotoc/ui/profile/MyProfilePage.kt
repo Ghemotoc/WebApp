@@ -1,7 +1,8 @@
 /*
  * The Profile tab for a member: who they are, and their published stories (APPS-ME-1; board X30).
  * Who calls it: ProfileRoot.
- * What it calls next: MyProfileRepository.page(), and the routes Settings, Edit profile and Story.
+ * What it calls next: MyProfileRepository.page(), and the routes Edit profile, Certificates
+ * and Story.
  */
 package tech.ghemotoc.ui.profile
 
@@ -28,9 +29,11 @@ import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.MyProfile
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FactsText
+import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.library.LibraryPageLoader
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -40,6 +43,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appProfile__followerCount
 import tech.ghemotoc.ui.resources.appProfile__stories
 import tech.ghemotoc.ui.resources.appProfile__storyCount
+import tech.ghemotoc.ui.resources.certificates__my__title
 import tech.ghemotoc.ui.resources.common__nav__editProfile
 import tech.ghemotoc.ui.resources.people__profile__noStoriesMine
 import tech.ghemotoc.ui.resources.people__profile__noStoriesTitle
@@ -74,6 +78,8 @@ internal fun MyProfilePage(page: MyProfile) {
             )
         }
         Spacer(Modifier.height(GhemotocSpace.huge))
+        LastRow { SettingRow(stringResource(Res.string.certificates__my__title), { navigator.open(AppRoute.Certificates) }) }
+        Spacer(Modifier.height(GhemotocSpace.wide))
         SectionTitle(stringResource(Res.string.appProfile__stories))
         if (page.stories.isEmpty()) NoStories()
         page.stories.forEach { story ->

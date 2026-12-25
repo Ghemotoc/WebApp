@@ -128,19 +128,20 @@ internal fun moodNames(story: StoryPageAnswer): List<String> {
     return story.moods.map { it.nameIn(language) }
 }
 
-/** "15 chapters" or "15 poems", or null before the first one. */
+/** "15 chapters", "15 poems" or "24 recipes", or null before the first one. */
 @Composable
 internal fun chapterCountLine(story: StoryPageAnswer): String? {
+    story.cookbook?.let { kind -> return laidOutCountLine(kind, story.laidOutCount(kind)) }
     val count = story.publishedChapters.size
     if (count == 0) return null
     val text = if (story.isPoetry) Res.plurals.reading__storyPage__poemCountFact else Res.plurals.discovery__card__chapters
     return pluralStringResource(text, count, count)
 }
 
-/** "32,400 words", or null while a chapter has no count. */
+/** "32,400 words", or null while a chapter has no count and for a cookbook, whose words say little. */
 @Composable
 internal fun wordCountLine(story: StoryPageAnswer): String? {
-    val words = story.totalWords ?: return null
+    val words = story.totalWords?.takeIf { story.cookbook == null } ?: return null
     return pluralStringResource(Res.plurals.reading__storyPage__words, words, groupedNumber(words, interfaceLanguage()))
 }
 

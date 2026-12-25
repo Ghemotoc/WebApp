@@ -1,0 +1,102 @@
+/*
+ * Which screen of the app shows a page of the website (S1-E16-23).
+ * Who calls it: the Inbox, for what a notification is about and for links in chats.
+ * What it calls next: nothing. SitePathTest covers it.
+ *
+ * A page the app doesn't have yet opens in the browser, so no link leads nowhere.
+ */
+package tech.ghemotoc.ui.navigation
+
+
+
+/** A chapter's address may name a passage, "/p12" or "/p12-15"; the app opens the chapter. */
+private const val STORY_PARTS = 2
+private const val CHAPTER_PARTS = 3
+private const val PASSAGE_PARTS = 4
+
+/** "/forums/writing-help/12". */
+private const val THREAD_PARTS = 3
+
+/** "/spaces/class-8b/stories". */
+private const val SPACE_PARTS = 3
+
+/** "/guides/start/how-to-start-a-story". */
+private const val GUIDE_PARTS = 3
+
+/** Stands where an area would in the address of a guide's author. */
+private const val GUIDE_AUTHORS = "authors"
+
+/** Pages of the website whose address looks like a space's. */
+private val SPACE_PAGES = setOf("new", "join")
+
+/**
+ * The app's screen for a page of the website.
+ *
+ * @param path the address without the site, such as "/s/the-salt-mine-choir".
+ * @return null when the app has no such page, or not the part of it that is meant.
+ */
+fun routeForSitePath(path: String): AppRoute? {
+    val page = path.substringBefore('#').substringBefore('?')
+    val place = path.substringAfter('#', missingDelimiterValue = "")
+    val parts = page.trim('/').split('/')
+    return when (parts.first()) {
+        // The app's reader has no comments yet, so a link to one goes to the website.
+        "s" -> if (place.isEmpty()) storyRoute(parts) else null
+        "u" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Writer(it) }
+        "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
+        "forums" -> forumRoute(parts, path.substringBefore('#'))
+        "spaces" -> spaceRoute(parts)
+        "class" -> AppRoute.JoinClass(parts.getOrNull(1)).takeIf { parts.size <= 2 }
+        "certificates" -> certificateRoute(parts)
+        "guides" -> guideRoute(parts)
+        "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
+        else -> null
+    }
+}
+
+/** A story or one of its chapters. */
+private fun storyRoute(parts: List<String>): AppRoute? = when (parts.size) {
+    STORY_PARTS -> AppRoute.Story(parts[1])
+    CHAPTER_PARTS, PASSAGE_PARTS -> AppRoute.Chapter(parts[1], parts[2])
+    else -> null
+}
+
+/** Together, a forum, or a thread at the post its "?post=12" names. */
+private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Together
+    2 -> AppRoute.Forum(parts[1])
+    THREAD_PARTS -> parts[2].toLongOrNull()?.let { number ->
+        val post = path.substringAfter("?post=", "").substringBefore('&').toIntOrNull()
+        AppRoute.Thread(number, post)
+    }
+    else -> null
+}
+
+/** The guides or one of them; an area's page and an author's are on the website. */
+private fun guideRoute(parts: List<String>): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Guides
+    GUIDE_PARTS -> AppRoute.Guide(parts[2]).takeUnless { parts[1] == GUIDE_AUTHORS }
+    else -> null
+}
+
+/** The spaces or one of them; their settings and member lists are on the website. */
+private fun spaceRoute(parts: List<String>): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Spaces
+    2 -> AppRoute.Space(parts[1]).takeUnless { parts[1] in SPACE_PAGES }
+    SPACE_PARTS -> AppRoute.ClassStories(parts[1]).takeIf { parts[2] == "stories" }
+    else -> null
+}
+
+/** The certificates or one of them; checking someone's code is on the website. */
+private fun certificateRoute(parts: List<String>): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Certificates
+    2 -> AppRoute.Certificate(parts[1])
+    else -> null
+}
+
+/** Settings, or the one of its pages the app has under the same name. */
+private fun settingsRoute(place: String): AppRoute? = when (place) {
+    "" -> AppRoute.Settings
+    "privacy" -> AppRoute.SettingsPart(SettingsPage.Privacy)
+    else -> null
+}

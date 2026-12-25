@@ -29,6 +29,12 @@ interface SessionRepository {
     /** The sign-in state now and every change after it. */
     val signInState: Flow<SignInState>
 
+    /**
+     * Which account this device holds, or null for none. Only for telling two members of one phone
+     * apart on the phone itself: never show it, log it or put it in an address (CLAUDE.md rule 15).
+     */
+    val accountKey: String? get() = null
+
     /** Signs out on this device. */
     suspend fun signOut(): DataResult<Unit>
 }
@@ -44,6 +50,8 @@ internal class SupabaseSessionRepository(private val client: SupabaseClient) : S
                 else -> SignInState.SignedOut
             }
         }
+
+    override val accountKey: String? get() = client.auth.currentUserOrNull()?.id
 
     override suspend fun signOut(): DataResult<Unit> = runCatchingData { client.auth.signOut() }
 }

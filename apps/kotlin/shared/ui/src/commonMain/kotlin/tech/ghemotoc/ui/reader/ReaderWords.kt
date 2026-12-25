@@ -14,6 +14,9 @@ import tech.ghemotoc.ui.covers.coverWriterName
 import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__endOfChapter
+import tech.ghemotoc.ui.resources.appReader__guideDone
+import tech.ghemotoc.ui.resources.appReader__placeInBook
+import tech.ghemotoc.ui.resources.appReader__recipeDone
 import tech.ghemotoc.ui.resources.editions__translatedBy
 import tech.ghemotoc.ui.resources.reading__editions__translatedFromBy
 import tech.ghemotoc.ui.resources.reading__reader__by
@@ -41,6 +44,12 @@ internal val ChapterAnswer.isStoryEnd: Boolean get() = nextCode == null && lastC
 /** True for a poem, which is called a poem in every line around it. */
 internal val ChapterAnswer.isAPoem: Boolean get() = isPoem == true
 
+/** True for a recipe with its own fields. */
+private val ChapterAnswer.isRecipe: Boolean get() = layout == "recipe" && layoutFields != null
+
+/** True for a how-to guide with its own fields. */
+private val ChapterAnswer.isGuide: Boolean get() = layout == "how_to" && layoutFields != null
+
 /** True when a visitor got the start of the text and an account opens the rest. */
 internal val ChapterAnswer.isFirstPartOnly: Boolean get() = isTeaser || textContinues
 
@@ -48,6 +57,11 @@ internal val ChapterAnswer.isFirstPartOnly: Boolean get() = isTeaser || textCont
 @Composable
 internal fun titleOf(chapter: ChapterAnswer): String =
     chapterTitle(chapter.shownKind, chapter.shownNumber, chapter.title.trim(), chapter.isAPoem)
+
+/** "7 of 24": where a recipe or a guide is in its book. */
+@Composable
+internal fun placeInBook(chapter: ChapterAnswer): String =
+    stringResource(Res.string.appReader__placeInBook, chapter.number, chapter.total)
 
 /** The classic author's name, or the writer's pen name or "@username". */
 internal val ChapterAnswer.shownWriter: String
@@ -83,11 +97,15 @@ internal fun progressWords(chapter: ChapterAnswer, percent: Int): String? {
     return pluralStringResource(Res.plurals.reading__reader__minutesLeft, minutes, minutes)
 }
 
-/** "End of chapter 14"; null for a poem or a named chapter, which have no number to say. */
+/** "End of chapter 14" or "Recipe done"; null for a poem or a named chapter, which have no number to say. */
 @Composable
 internal fun endOfChapterWords(chapter: ChapterAnswer): String? =
-    if (chapter.isAPoem || chapter.shownKind != NUMBERED_CHAPTER) null
-    else stringResource(Res.string.appReader__endOfChapter, chapter.shownNumber)
+    when {
+        chapter.isRecipe -> stringResource(Res.string.appReader__recipeDone)
+        chapter.isGuide -> stringResource(Res.string.appReader__guideDone)
+        chapter.isAPoem || chapter.shownKind != NUMBERED_CHAPTER -> null
+        else -> stringResource(Res.string.appReader__endOfChapter, chapter.shownNumber)
+    }
 
 /** "Next chapter", "Next: poem 4" or "Next: Epilogue". */
 @Composable

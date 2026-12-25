@@ -10,6 +10,7 @@ import {
   appTextFiles,
   buildAppTextFiles,
   entryXml,
+  eachLanguageTexts,
   escapeResourceText,
   flattenGroup,
   iosStringCatalog,
@@ -109,6 +110,14 @@ describe('app texts', () => {
     const catalog = JSON.parse(files.get(iosStringCatalog) ?? '{}');
     expect(catalog.sourceLanguage).toBe('ro');
     expect(catalog.strings['common:nav.home'].localizations.en.stringUnit.value).toBe('Home');
+  });
+
+  it('gives every app the words of a certificate in Romanian and in English (S1-E16-25)', () => {
+    const texts = eachLanguageTexts(root, ['en', 'ro']);
+    const names = texts.map((text) => text.name);
+    expect(names).toContain('eachLanguage__en__certificates__sheet__didWinner');
+    expect(names).toContain('eachLanguage__ro__certificates__sheet__didWinner');
+    expect(names).toContain('eachLanguage__ro__appSignIn__months__january');
   });
 
   it('matches the committed files', () => {

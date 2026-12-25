@@ -1,0 +1,42 @@
+{
+  "$comment": "Shared cases for src/lib/recipe-amounts.ts and ingredientAmountText() in src/features/reading/recipe/recipeReading.ts, and their Kotlin port (S1-E16-26): amounts that follow the servings, how an amount and a time are written, and the servings that can be picked.",
+  "scale": [
+    { "quantity": 500, "recipeServes": 4, "chosenServes": 2, "expected": 250 },
+    { "quantity": 500, "recipeServes": 4, "chosenServes": 4, "expected": 500 },
+    { "quantity": 1, "recipeServes": 4, "chosenServes": 6, "expected": 1.5 },
+    { "quantity": 3, "recipeServes": 0, "chosenServes": 6, "expected": 3 },
+    { "quantity": null, "recipeServes": 4, "chosenServes": 8, "expected": null }
+  ],
+  "format": [
+    { "quantity": 250.4, "language": "en", "expected": "250" },
+    { "quantity": 312.5, "language": "en", "expected": "313" },
+    { "quantity": 1.5, "language": "en", "expected": "1.5" },
+    { "quantity": 1.15, "language": "en", "expected": "1.2" },
+    { "quantity": 9.96, "language": "en", "expected": "10" },
+    { "quantity": 2, "language": "en", "expected": "2" },
+    { "quantity": 0.3333333333333333, "language": "en", "expected": "0.33" },
+    { "quantity": 0.145, "language": "en", "expected": "0.15" },
+    { "quantity": 0.25, "language": "ro", "expected": "0,25" },
+    { "quantity": 1.5, "language": "ro", "expected": "1,5" },
+    { "quantity": 1200, "language": "en", "expected": "1,200" },
+    { "quantity": 1200, "language": "ro", "expected": "1.200" },
+    { "quantity": 1234567, "language": "ro", "expected": "1.234.567" }
+  ],
+  "largerUnit": [
+    { "quantity": 1500, "unit": "g", "expectedQuantity": 1.5, "expectedUnit": "kg" },
+    { "quantity": 1000, "unit": "ml", "expectedQuantity": 1, "expectedUnit": "l" },
+    { "quantity": 999, "unit": "g", "expectedQuantity": 999, "expectedUnit": "g" },
+    { "quantity": 2000, "unit": "cup", "expectedQuantity": 2000, "expectedUnit": "cup" }
+  ],
+  "clampServings": [
+    { "value": 4, "expected": 4 },
+    { "value": 0, "expected": 1 },
+    { "value": 100, "expected": 99 },
+    { "value": 2.5, "expected": 3 }
+  ],
+  "timeParts": [
+    { "minutes": 0, "days": 0, "hours": 0, "rest": 0 },
+    { "minutes": 80, "days": 0, "hours": 1, "rest": 20 },
+    { "minutes": 1560, "days": 1, "hours": 2, "rest": 0 }
+  ]
+}

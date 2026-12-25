@@ -28,6 +28,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param text what it says; it wraps at large text instead of being cut.
  * @param color the link color, unless it stands on a colored band or deletes something.
  * @param isResting true while a press is being answered.
+ * @param isCentered true in the middle of a card or a window, so words on two lines are centered too.
  */
 @Composable
 fun LinkButton(
@@ -36,6 +37,7 @@ fun LinkButton(
     modifier: Modifier = Modifier,
     color: Color = GhemotocTokens.colors.link,
     isResting: Boolean = false,
+    isCentered: Boolean = false,
 ) {
     Box(
         modifier
@@ -44,6 +46,7 @@ fun LinkButton(
             .heightIn(min = GhemotocSize.touch),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(text, style = GhemotocText.buttonSmall, color = if (isResting) GhemotocTokens.colors.meta else color)
+        val style = if (isCentered) GhemotocText.buttonSmall.centered() else GhemotocText.buttonSmall
+        Text(text, style = style, color = if (isResting) GhemotocTokens.colors.meta else color)
     }
 }

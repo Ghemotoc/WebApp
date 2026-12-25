@@ -33,6 +33,12 @@ enum class StoryListKind(val key: String) {
     Classics("classics"),
     Search("search"),
     Writer("writer"),
+
+    /** Books with a recipe or a how-to guide in them. */
+    Cookbooks("cookbooks"),
+
+    /** The stories of one genre, the most read first. */
+    Genre("popular"),
     ;
 
     /** True when the list keeps to the languages the reader reads (MARKETS-2c). */
@@ -72,11 +78,12 @@ enum class StoryLength(val key: String) {
 /**
  * Which list, with its filters.
  *
- * @property key the category, the tag, the writer or the search words, for those lists.
+ * @property key the category, the genre, the tag, the writer or the search words, for those lists.
  * @property rating only stories with this rating's name; ALL_AGES stands for Everyone, which is stored
  *   as ALL_AGES or V13_PLUS (S1-E3-15).
  * @property language only this language, or null for the list's own rule.
  * @property mood the slug of a mood.
+ * @property cookbookChips what a book must hold; only the pages of COOKBOOK_GENRES offer it.
  */
 data class StoryListRequest(
     val kind: StoryListKind,
@@ -87,6 +94,7 @@ data class StoryListRequest(
     val language: String? = null,
     val mood: String? = null,
     val length: StoryLength? = null,
+    val cookbookChips: Set<CookbookChip> = emptySet(),
 ) {
     /**
      * True when the reader may pick one language. The other lists follow the reading languages of
@@ -98,7 +106,20 @@ data class StoryListRequest(
     private val pickedLanguage: String? get() = language.takeIf { canPickLanguage }
 
     /** True when a filter narrows the list, so an empty one can offer to take it off. */
-    val isFiltered: Boolean get() = listOf(completion, rating, mood, length, pickedLanguage).any { it != null }
+    val isFiltered: Boolean
+        get() = cookbookChips.isNotEmpty() || listOf(completion, rating, mood, length, pickedLanguage).any { it != null }
+
+    /** The database's list: with a chip on, a genre lists only its books of recipes and guides. */
+    internal val askedKind: StoryListKind get() = if (cookbookChips.isEmpty()) kind else StoryListKind.Cookbooks
+
+    /** What the database takes as the list's key: a genre goes in a place of its own, and the chips here. */
+    internal val askedKey: String?
+        get() = when {
+            // In one order, so that the same chips always ask the same question.
+            cookbookChips.isNotEmpty() -> CookbookChip.entries.filter { it in cookbookChips }.joinToString(",") { it.key }
+            kind == StoryListKind.Genre -> null
+            else -> key
+        }
 
     /** The same list without its filters. */
     fun withoutFilters(): StoryListRequest = copy(
@@ -107,6 +128,7 @@ data class StoryListRequest(
         mood = null,
         length = null,
         language = if (canPickLanguage) null else language,
+        cookbookChips = emptySet(),
     )
 }
 
@@ -130,13 +152,13 @@ class StoryListRepository(private val calls: DatabaseCalls, private val interfac
         offset: Int = 0,
         size: Int = STORIES_A_PAGE,
     ): DataResult<StoryListAnswer> {
-        // Step 1: a list in the reader's own languages, unless the page asks for one language.
-        val isOwnLanguages = request.language == null && request.kind.followsReadingLanguages
-        val languages = if (isOwnLanguages) languagesToRead(isMember) else request.language
+        // Step 1: the languages the list is in.
+        val languages = languagesOf(request, isMember)
         // Step 2: the page itself.
         val args = BrowseStoriesRpc.Args(
-            listKind = request.kind.key,
-            listKey = request.key,
+            listKind = request.askedKind.key,
+            listKey = request.askedKey,
+            genreSlug = request.key.takeIf { request.kind == StoryListKind.Genre },
             completion = request.completion,
             storyRating = request.rating.takeUnless { it.isForEveryone },
             // Everyone is two stored ratings, and "up to 13_plus" finds both, as on the website.
@@ -149,6 +171,12 @@ class StoryListRepository(private val calls: DatabaseCalls, private val interfac
             pageOffset = offset.toDouble(),
         )
         return calls.call(BrowseStoriesRpc.NAME, args, BrowseStoriesRpc.Args.serializer(), StoryListAnswer.serializer())
+    }
+
+    /** The reader's own languages, unless the page asks for one language or the list has its own rule. */
+    suspend fun languagesOf(request: StoryListRequest, isMember: Boolean): String? {
+        val isOwnLanguages = request.language == null && request.kind.followsReadingLanguages
+        return if (isOwnLanguages) languagesToRead(isMember) else request.language
     }
 
     /** The languages the member picked in Settings; a visitor reads in the app's language. */

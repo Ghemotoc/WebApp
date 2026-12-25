@@ -29,6 +29,7 @@ import tech.ghemotoc.ui.resources.appStory__reportStory
 import tech.ghemotoc.ui.resources.people__follow__followStory
 import tech.ghemotoc.ui.resources.people__follow__followingStory
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
+import tech.ghemotoc.ui.resources.recipes__book__startCooking
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -39,7 +40,14 @@ internal fun StoryButtons(content: StoryPageContent, actions: StoryActions) {
     val step = readingStep(content.story, content.library)
     ButtonGroup {
         if (step != null) {
-            MainButton(readingStepText(step, content.story.isPoetry), onClick = { actions.openChapter(step.opens) })
+            // A cookbook starts at its first recipe, not at an introduction before it.
+            val firstRecipe = if (step is ReadingStep.Start) content.story.firstRecipe else null
+            val words = if (firstRecipe == null) {
+                readingStepText(step, content.story.isPoetry)
+            } else {
+                stringResource(Res.string.recipes__book__startCooking)
+            }
+            MainButton(words, onClick = { actions.openChapter(firstRecipe ?: step.opens) })
         }
         if (content.isMember && content.story.isPublic) ShelfButton(content.library?.shelf, actions.pickShelf)
     }

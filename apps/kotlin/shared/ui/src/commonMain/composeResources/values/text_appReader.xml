@@ -11,4 +11,9 @@
     <string name="appReader__joinToRead">Înscrie-te gratuit ca să citești mai departe</string>
     <!-- %1 = language -->
     <string name="appReader__readItIn">Citește în %1$s</string>
+    <!-- %1 = number, %2 = total -->
+    <string name="appReader__placeInBook">%1$s din %2$s</string>
+    <string name="appReader__recipeDone">Rețetă gata</string>
+    <string name="appReader__guideDone">Ghid gata</string>
+    <string name="appReader__cookView">Mod de gătit</string>
 </resources>

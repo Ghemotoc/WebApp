@@ -1,6 +1,6 @@
 /*
  * One whole list of stories: Trending, a category, a tag, every classic (APPS-HUB-5; S1-E16-18b;
- * boards A05 and C05).
+ * S1-E16-26; boards A05, C05 and K06b).
  * Who calls it: RouteScreen, for AppRoute.StoryList.
  * What it calls next: StoryListViewModel; the story page through LocalAppNavigator.
  */
@@ -39,7 +39,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.Genre
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.map
@@ -64,6 +70,7 @@ import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.state.PagedLoader
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.stories.CookbookChipLine
 import tech.ghemotoc.ui.stories.CountLine
 import tech.ghemotoc.ui.stories.CoverColumns
 import tech.ghemotoc.ui.stories.FilterChoicesLoader
@@ -76,7 +83,9 @@ import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.stories.StoryRow
+import tech.ghemotoc.ui.stories.hasCookbookChips
 import tech.ghemotoc.ui.stories.listTitle
+import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.stories.storyFactsOfOneWriter
 import tech.ghemotoc.ui.stories.storyGrid
 import tech.ghemotoc.ui.story.interfaceLanguage
@@ -96,6 +105,13 @@ class StoryListViewModel(backend: GhemotocBackend, language: String, first: Stor
     ) { request, isMember, offset ->
         repository.page(request, isMember, offset).map { Listed(it.total, it.stories) }
     }
+
+    /** The genre on a genre's page; null while its name is read, and when it can't be. */
+    val genre: StateFlow<Genre?> = flow {
+        if (first.kind != StoryListKind.Genre) return@flow
+        val answer = backend.genres.all()
+        if (answer is DataResult.Success) emit(answer.value.firstOrNull { it.slug == first.key })
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** What the Filter window offers. */
     val filters = FilterChoicesLoader(viewModelScope, backend.moods, backend.calls)
@@ -135,22 +151,29 @@ fun StoryListScreen(kind: StoryListKind, listKey: String?, onlyIn: String?, modi
         readFilters = model.filters::read,
     )
     val choices by model.filters.choices.collectAsStateWithLifecycle()
-    StoryListPage(StoryFilterState(request ?: first, choices, loader::show), state, actions, modifier)
+    val genre by model.genre.collectAsStateWithLifecycle()
+    StoryListPage(StoryFilterState(request ?: first, choices, loader::show), state, actions, modifier, genre?.nameIn(language))
 }
 
-/** The page for a given [state], with no database: what previews and tests draw. */
+/** The page for a given [state], with no database: what previews and tests draw. @param genreName a genre page's title. */
 @Composable
 internal fun StoryListPage(
     filter: StoryFilterState,
     state: ScreenState<Listed<StoryCardAnswer>>,
     actions: StoryListActions,
     modifier: Modifier = Modifier,
+    genreName: String? = null,
 ) {
     val request = filter.request
     val listed = (state as? ScreenState.Ready)?.value
-    val title = pageTitle(request, listed?.items.orEmpty())
+    val title = genreName ?: pageTitle(request, listed?.items.orEmpty())
     var isFilterOpen by rememberSaveable { mutableStateOf(false) }
-    ListPage(modifier, bar = { ScreenTopBar(title) }) {
+    val bar = @Composable {
+        ScreenTopBar(title)
+        // Outside the list, so that the chips stay while another list is read.
+        if (request.hasCookbookChips) CookbookChipLine(request, filter.change)
+    }
+    ListPage(modifier, bar) {
         ListPageState(state, title, actions.tryAgain, { CoversSkeleton() }) { stories ->
             // Other filters are another list, so it starts at the top.
             key(request) {
@@ -210,7 +233,7 @@ private fun StoryListGrid(
 @Composable
 private fun ListHead(filter: StoryFilterState, total: Int, onOpenFilter: () -> Unit) {
     if (filter.request.kind == StoryListKind.Writer) {
-        CountLine(total) { SortLink(filter.request, filter.change) }
+        CountLine(total?.takeIf { it > 0 }?.let { storyCount(it) }) { SortLink(filter.request, filter.change) }
     } else {
         StoryListHead(filter, total, onOpenFilter)
     }

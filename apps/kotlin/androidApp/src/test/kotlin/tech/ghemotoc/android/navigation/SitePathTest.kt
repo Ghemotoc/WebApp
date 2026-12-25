@@ -1,0 +1,67 @@
+/* Which pages of the website open in the app (S1-E16-23). */
+package tech.ghemotoc.android.navigation
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.SettingsPage
+import tech.ghemotoc.ui.navigation.routeForSitePath
+
+class SitePathTest {
+    @Test
+    fun `stories, chapters and people open in the app`() {
+        assertEquals(AppRoute.Story("salt"), routeForSitePath("/s/salt"))
+        assertEquals(AppRoute.Chapter("salt", "abcd1234"), routeForSitePath("/s/salt/abcd1234"))
+        assertEquals(AppRoute.Chapter("salt", "abcd1234"), routeForSitePath("/s/salt/abcd1234/p12-15"))
+        assertEquals(AppRoute.Writer("inkwolf"), routeForSitePath("/u/inkwolf"))
+        assertEquals(AppRoute.SettingsPart(SettingsPage.Privacy), routeForSitePath("/settings#privacy"))
+    }
+
+    @Test
+    fun `a comment and a page the app doesn't have open on the website`() {
+        assertNull(routeForSitePath("/s/salt/abcd1234#comment-1"))
+        assertNull(routeForSitePath("/settings#teacher-badge"))
+        assertNull(routeForSitePath("/spaces/class-7b/settings"))
+        assertNull(routeForSitePath("/spaces/new"))
+        assertNull(routeForSitePath("/my-reports#SR-1"))
+    }
+
+    @Test
+    fun `the Inbox's screens come back after the phone closed the app`() {
+        for (route in listOf(AppRoute.Inbox, AppRoute.MessageRequests, AppRoute.Chat("inkwolf"))) {
+            assertEquals(route, AppRoute.fromKey(route.key))
+        }
+    }
+
+    @Test
+    fun `forums, threads and spaces open in the app`() {
+        assertEquals(AppRoute.Together, routeForSitePath("/forums"))
+        assertEquals(AppRoute.Forum("writing-help"), routeForSitePath("/forums/writing-help"))
+        assertEquals(AppRoute.Thread(12), routeForSitePath("/forums/writing-help/12"))
+        assertEquals(AppRoute.Thread(12, post = 30), routeForSitePath("/forums/writing-help/12?post=30"))
+        assertEquals(AppRoute.Spaces, routeForSitePath("/spaces"))
+        assertEquals(AppRoute.Space("class-7b"), routeForSitePath("/spaces/class-7b"))
+    }
+
+    @Test
+    fun `a class code, a class's stories and certificates open in the app`() {
+        assertEquals(AppRoute.JoinClass(), routeForSitePath("/class"))
+        assertEquals(AppRoute.JoinClass("AB12CD34"), routeForSitePath("/class/AB12CD34"))
+        assertEquals(AppRoute.ClassStories("class-7b"), routeForSitePath("/spaces/class-7b/stories"))
+        assertEquals(AppRoute.Certificates, routeForSitePath("/certificates"))
+        assertEquals(AppRoute.Certificate("c-1"), routeForSitePath("/certificates/c-1"))
+        assertNull(routeForSitePath("/spaces/class-7b/points"))
+        val routes = listOf(AppRoute.JoinClass(), AppRoute.JoinClass("AB12"), AppRoute.ClassStories("x"), AppRoute.Certificate("c"))
+        for (route in routes + AppRoute.Certificates) assertEquals(route, AppRoute.fromKey(route.key))
+    }
+
+    @Test
+    fun `the writing guides open in the app, and an area's and an author's page on the website`() {
+        assertEquals(AppRoute.Guides, routeForSitePath("/guides"))
+        assertEquals(AppRoute.Guide("how-to-start-a-story"), routeForSitePath("/guides/start/how-to-start-a-story"))
+        assertNull(routeForSitePath("/guides/start"))
+        assertNull(routeForSitePath("/guides/authors/robert"))
+        for (route in listOf(AppRoute.Guides, AppRoute.Guide("x"))) assertEquals(route, AppRoute.fromKey(route.key))
+    }
+}

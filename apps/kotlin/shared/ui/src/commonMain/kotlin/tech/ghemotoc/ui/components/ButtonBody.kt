@@ -22,7 +22,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -71,8 +70,7 @@ internal fun ButtonBody(
         Text(
             text,
             spoken,
-            style = if (isSmall) GhemotocText.buttonSmall else GhemotocText.button,
-            textAlign = TextAlign.Center,
+            style = (if (isSmall) GhemotocText.buttonSmall else GhemotocText.button).centered(),
         )
     }
 }

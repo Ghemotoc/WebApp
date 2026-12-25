@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -47,6 +48,22 @@ fun IconButton(
 ) {
     IconButtonBox(onClick, modifier, isFramed, isResting) {
         Icon(icon, contentDescription = spokenName, modifier = Modifier.size(GhemotocSize.iconLarge), tint = tint)
+    }
+}
+
+/** The one main thing to do beside a field, such as Send: the icon on the main button's color. */
+@Composable
+fun MainIconButton(icon: ImageVector, spokenName: String, onClick: () -> Unit, modifier: Modifier = Modifier, isResting: Boolean = false) {
+    Box(
+        modifier
+            .minimumInteractiveComponentSize()
+            .size(GhemotocSize.button)
+            .clip(RoundedCornerShape(GhemotocRadii.field))
+            .background(MaterialTheme.colorScheme.primary)
+            .clickable(enabled = !isResting, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, spokenName, Modifier.size(GhemotocSize.iconLarge), tint = MaterialTheme.colorScheme.onPrimary)
     }
 }
 

@@ -2,13 +2,10 @@
  * A chapter on screen: the bars, the text and its end (APPS-HUB-3; boards B02, B03, B15 to B17 and
  * X11).
  * Who calls it: ReaderScreen, once the chapter is there.
- * What it calls next: ReaderText for each part, ReaderActions for the buttons.
+ * What it calls next: TextPage for the bars, ReaderText for each part, ReaderActions for the buttons.
  */
 package tech.ghemotoc.ui.reader
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -42,11 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.isTraversalGroup
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Dp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -62,13 +53,16 @@ private const val ITEMS_ABOVE = 1
 private const val PLACE_FROM_TOP = 0.7f
 
 /** Where the reader is in the list, as a percent of the text. */
-internal fun percentRead(list: LazyListState, text: ReaderText): Double {
+internal fun percentRead(list: LazyListState, text: ReaderText): Double = percentRead(list, text.length, ITEMS_ABOVE)
+
+/** The same for any text of [length] with [itemsAbove] items over its first part. */
+internal fun percentRead(list: LazyListState, length: ChapterLength, itemsAbove: Int): Double {
     val layout = list.layoutInfo
     val last = layout.visibleItemsInfo.lastOrNull() ?: return 0.0
     // The bottom bar covers the padding under the list, so the reading edge is above it.
     val edge = layout.viewportEndOffset - layout.afterContentPadding
     val shown = (edge - last.offset).toFloat() / last.size.coerceAtLeast(1)
-    return text.length.percentAt(last.index - ITEMS_ABOVE, shown)
+    return length.percentAt(last.index - itemsAbove, shown)
 }
 
 /**
@@ -90,30 +84,27 @@ internal fun ReaderPage(
 ) {
     val list = rememberLazyListState()
     val percent by remember(text) { derivedStateOf { percentRead(list, text).roundToInt() } }
-    var areBarsShown by rememberSaveable { mutableStateOf(true) }
-    var barHeight by remember { mutableIntStateOf(0) }
-    var footHeight by remember { mutableIntStateOf(0) }
     ReportMoves(list, text, onMoved)
-    Box(Modifier.fillMaxSize()) {
-        // The bars lie over the text and the text keeps clear of them, so hiding them moves no line.
-        val room = with(LocalDensity.current) { PaddingValues(top = barHeight.toDp(), bottom = footHeight.toDp() + GhemotocSpace.small) }
-        ChapterList(content, text, look, list, room, actions) { areBarsShown = !areBarsShown }
-        AnimatedVisibility(areBarsShown, enter = fadeIn(), exit = fadeOut()) {
-            // Drawn over the text, but read out before it.
-            val readFirst = Modifier.semantics {
-                isTraversalGroup = true
-                traversalIndex = -1f
-            }
-            Box(readFirst.onSizeChanged { barHeight = it.height }) { ReaderBar(content.answer, pageColour, actions) }
-        }
-        ReaderFoot(
-            content.answer,
-            percent,
-            pageColour,
-            // "At the foot of the page" keeps the minutes in sight; "In the chapter bar" hides them with it.
-            isWhole = areBarsShown || timeLeft == TimeLeftPlace.Page,
-            Modifier.align(Alignment.BottomCenter).onSizeChanged { footHeight = maxOf(footHeight, it.height) },
-        )
+    text.cook?.let { Cooking(it, text, look, list) }
+    TextPage(
+        percent,
+        progressWords(content.answer, percent),
+        pageColour,
+        timeLeft,
+        bar = { ReaderBar(content.answer, pageColour, actions, hasOwnHead = text.cook != null) },
+    ) { room, onTap -> ChapterList(content, text, look, list, room, actions, onTap) }
+}
+
+/** Runs a recipe's timers, shows Cook view over the page and, once it closes, the step it was on. */
+@Composable
+private fun Cooking(cook: CookState, text: ReaderText, look: TextLook, list: LazyListState) {
+    RunTimers(cook)
+    if (cook.isCooking && text.steps.isNotEmpty()) CookView(cook, text.steps, look, text.pictures)
+    val step = cook.stepToShow ?: return
+    LaunchedEffect(cook, step) {
+        val index = text.indexOfStep(step)
+        if (index >= 0) list.scrollToItem(index + ITEMS_ABOVE)
+        cook.stepShown()
     }
 }
 
@@ -164,7 +155,7 @@ private fun ChapterList(
 /** One item for each part of the text. */
 private fun LazyListScope.textItems(text: ReaderText, look: TextLook) {
     items(text.parts.size, key = { "part-$it" }) { index ->
-        TextWidth(look.column) { text.Part(index, look) }
+        TextWidth(look.column, text.hasGapUnder(index)) { text.Part(index, look) }
     }
 }
 
@@ -180,13 +171,14 @@ private fun HeadItems(content: ReaderContent.Chapter, isOfferOpen: Boolean, onGo
     }
 }
 
-/** Keeps an item inside the margins, clear of a camera at the side, with the gap under it. */
+/** Keeps an item inside the margins, clear of a camera at the side, with a paragraph's space under it when it [hasGap]. */
 @Composable
-private fun TextWidth(widest: Dp, content: @Composable () -> Unit) {
+internal fun TextWidth(widest: Dp, hasGap: Boolean = true, content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = GhemotocSpace.readerMargin, end = GhemotocSpace.readerMargin, bottom = GhemotocSpace.paragraphs),
+            .padding(horizontal = GhemotocSpace.readerMargin)
+            .then(if (hasGap) Modifier.padding(bottom = GhemotocSpace.paragraphs) else Modifier),
         contentAlignment = Alignment.TopCenter,
     ) {
         Box(Modifier.widthIn(max = widest).fillMaxWidth()) { content() }

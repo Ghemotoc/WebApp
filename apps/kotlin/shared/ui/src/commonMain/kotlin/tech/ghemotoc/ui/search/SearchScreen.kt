@@ -27,6 +27,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ListPage
@@ -38,6 +39,10 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.platform.DeviceNotes
 import tech.ghemotoc.ui.platform.rememberDeviceNotes
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appSearch__placeholder
+import tech.ghemotoc.ui.resources.search__page__heading
+import tech.ghemotoc.ui.resources.search__page__tooShort
 import tech.ghemotoc.ui.state.Listed
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.FilterChoices
@@ -134,14 +139,19 @@ fun SearchScreen(modifier: Modifier = Modifier) {
     val recent by model.loader.recent.terms.collectAsStateWithLifecycle()
 
     val field = focusOnOpening(isFirstPage = model.typed.isEmpty())
-    ListPage(modifier.imePadding(), bar = { SearchBar(model.typed, model.isTooShort, fieldActions, field) }) {
+    val words = SearchFieldWords(
+        stringResource(Res.string.search__page__heading),
+        stringResource(Res.string.appSearch__placeholder),
+        stringResource(Res.string.search__page__tooShort),
+    )
+    ListPage(modifier.imePadding(), bar = { SearchBar(words, model.typed, model.isTooShort, fieldActions, field) }) {
         SearchPage(currentResults(model.loader), recent, actions)
     }
 }
 
 /** On Android the page opens with the keyboard up (board A07); an iPhone tab waits for a tap. */
 @Composable
-private fun focusOnOpening(isFirstPage: Boolean): Modifier {
+internal fun focusOnOpening(isFirstPage: Boolean): Modifier {
     val requester = remember { FocusRequester() }
     val opensKeyboard = LocalDrawsBackButton.current
     LaunchedEffect(Unit) { if (opensKeyboard && isFirstPage) requester.requestFocus() }

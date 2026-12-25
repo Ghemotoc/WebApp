@@ -48,7 +48,7 @@ internal fun TabsRow(names: List<String>, picked: Int, onPick: (Int) -> Unit, mo
         // Large text gets wider tabs, up to the page.
         val widest = GhemotocSize.tabsWidest * LocalDensity.current.fontScale.coerceAtLeast(1f)
         val width = minOf(widest, maxWidth)
-        val roomForAName = (width - GhemotocSpace.hairline * 2) / names.size - GhemotocSpace.tiny * 2
+        val roomForAName = (width - GhemotocSpace.hairline * 2) / names.size - GhemotocSpace.medium * 2
         val track = Modifier
             .width(width)
             .background(GhemotocTokens.colors.surfaceBox, RoundedCornerShape(GhemotocRadii.field))
@@ -87,7 +87,7 @@ private fun TabChoice(name: String, isPicked: Boolean, onPick: () -> Unit, modif
             .then(fill)
             // The track shows around the tab, and the two together are as tall as the tabs.
             .heightIn(min = GhemotocSize.tabs - GhemotocSpace.hairline * 2)
-            .padding(horizontal = GhemotocSpace.tiny, vertical = GhemotocSpace.small),
+            .padding(horizontal = GhemotocSpace.medium, vertical = GhemotocSpace.small),
         contentAlignment = Alignment.Center,
     ) {
         Text(

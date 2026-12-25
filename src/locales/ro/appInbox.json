@@ -1,0 +1,31 @@
+{
+  "rows": {
+    "published_one": "{{who}} a publicat {{chapter}}",
+    "published_few": "{{who}} au publicat {{chapter}}",
+    "published_other": "{{who}} au publicat {{chapter}}",
+    "commented_one": "{{who}} a comentat la {{chapter}}",
+    "commented_few": "{{who}} au comentat la {{chapter}}",
+    "commented_other": "{{who}} au comentat la {{chapter}}",
+    "replied_one": "{{who}} a răspuns la un comentariu",
+    "replied_few": "{{who}} au răspuns la un comentariu",
+    "replied_other": "{{who}} au răspuns la un comentariu",
+    "reacted_one": "{{who}} a reacționat la un comentariu",
+    "reacted_few": "{{who}} au reacționat la un comentariu",
+    "reacted_other": "{{who}} au reacționat la un comentariu",
+    "following_one": "{{who}} a început să te urmărească",
+    "following_few": "{{who}} au început să te urmărească",
+    "following_other": "{{who}} au început să te urmărească",
+    "chapterNumber": "capitolul {{number}}"
+  },
+  "noNotifications": "Nicio notificare deocamdată",
+  "noMessages": "Niciun mesaj deocamdată",
+  "noRequests": "Nicio cerere",
+  "markAsRead": "Marchează ca citite",
+  "notificationSettings": "Setări notificări",
+  "requestsHint": "De la persoane pe care nu le urmărești. Nu află dacă ștergi.",
+  "message": "Mesaj",
+  "viewProfile": "Vezi profilul",
+  "copyText": "Copiază textul",
+  "nameOrUsername": "Nume sau nume de utilizator",
+  "nobodyFound": "Nimeni cu acest nume"
+}

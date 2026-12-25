@@ -25,6 +25,7 @@ import tech.ghemotoc.core.rules.readingLineHeight
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocFonts
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.WindowWidth
 import tech.ghemotoc.ui.theme.phoneTextScale
@@ -56,6 +57,26 @@ fun readingTextStyle(settings: ReadingSettings, window: DpSize): TextStyle {
         fontSize = fontSize,
         lineHeight = fontSize * readingLineHeight(settings.lineSpacing),
         letterSpacing = if (settings.font == ReadingFont.DYSLEXIA_FRIENDLY) dyslexiaLetterSpacing else 0.em,
+    )
+}
+
+/**
+ * The style for a recipe's and a guide's words (S1-E16-26): ingredients and steps are read at a
+ * glance, so they use the interface's font. It grows and shrinks with the reader's own size, and an
+ * easy-to-read font the reader picked stays.
+ *
+ * @param story the style of the same reader's chapter text.
+ */
+@Composable
+fun plainTextStyle(story: TextStyle, settings: ReadingSettings, window: DpSize): TextStyle {
+    val usual = GhemotocText.body
+    val share = usual.fontSize.value / GhemotocFixed.readerTextOnPhone.value
+    val size = (readingTextSize(settings, phoneTextScale(), window) * share).coerceAtLeast(GhemotocText.meta.fontSize.value)
+    val fontSize = with(LocalDensity.current) { size.dp.toSp() }
+    return story.copy(
+        fontFamily = if (settings.font == ReadingFont.SERIF) GhemotocTokens.fonts.body else story.fontFamily,
+        fontSize = fontSize,
+        lineHeight = fontSize * (usual.lineHeight.value / usual.fontSize.value),
     )
 }
 

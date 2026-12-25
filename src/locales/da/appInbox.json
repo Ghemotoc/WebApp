@@ -1,0 +1,26 @@
+{
+  "rows": {
+    "published_one": "{{who}} har publiceret {{chapter}}",
+    "published_other": "{{who}} har publiceret {{chapter}}",
+    "commented_one": "{{who}} har kommenteret {{chapter}}",
+    "commented_other": "{{who}} har kommenteret {{chapter}}",
+    "replied_one": "{{who}} har svaret på en kommentar",
+    "replied_other": "{{who}} har svaret på en kommentar",
+    "reacted_one": "{{who}} har reageret på en kommentar",
+    "reacted_other": "{{who}} har reageret på en kommentar",
+    "following_one": "{{who}} er begyndt at følge dig",
+    "following_other": "{{who}} er begyndt at følge dig",
+    "chapterNumber": "kapitel {{number}}"
+  },
+  "noNotifications": "Ingen notifikationer endnu",
+  "noMessages": "Ingen beskeder endnu",
+  "noRequests": "Ingen anmodninger",
+  "markAsRead": "Marker som læst",
+  "notificationSettings": "Indstillinger for notifikationer",
+  "requestsHint": "Fra personer, du ikke følger. De får ikke besked, hvis du sletter.",
+  "message": "Besked",
+  "viewProfile": "Se profilen",
+  "copyText": "Kopiér teksten",
+  "nameOrUsername": "Navn eller brugernavn",
+  "nobodyFound": "Ingen med det navn"
+}

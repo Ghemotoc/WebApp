@@ -20,6 +20,7 @@ import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appInbox__message
 import tech.ghemotoc.ui.resources.people__follow__follow
 import tech.ghemotoc.ui.resources.people__follow__followNamed
 import tech.ghemotoc.ui.resources.people__follow__following
@@ -70,6 +71,9 @@ internal fun WriterMenuButtons(content: WriterContent, actions: WriterActions) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
+            if (content.profile.canMessage == true) {
+                MenuLine(stringResource(Res.string.appInbox__message), close, onPick = actions.message)
+            }
             MenuLine(stringResource(Res.string.reading__storyPage__reportShort), close, onPick = actions.report)
             // Someone already blocked has Unblock on the page itself.
             if (content.isMember && !content.profile.iBlocked) {
