@@ -45134,9 +45134,15 @@ CREATE OR REPLACE FUNCTION "public"."library_is_open_to"("owner" "public"."profi
     SET "search_path" TO ''
     AS $$
   select case
+    -- The owner always sees their own.
     when viewer_id is not null and viewer_id = owner.id then true
+    when public.is_moderated_away('profile', owner.id) then false
+    when exists (
+      select 1 from public.blocks
+      where (blocks.user_id = owner.id and blocks.blocked_user_id = viewer_id)
+         or (blocks.user_id = viewer_id and blocks.blocked_user_id = owner.id)) then false
     else case owner.library_visible_to
-      when 'everyone' then true
+      when 'everyone' then public.message_age_group(owner) = 'adult'
       when 'people_i_follow' then exists (
         select 1 from public.follows_users
         where follows_users.user_id = owner.id and follows_users.followed_user_id = viewer_id)
@@ -46586,12 +46592,31 @@ declare
     when list_kind = 'classic_author'
       and list_key ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(:[a-z_]+)?$'
     then split_part(list_key, ':', 1)::uuid end;
+  -- S1-E5-27: the categories and topics this member picked at sign-up or in Settings.
+  picked_category_ids uuid[] := case when list_kind = 'picked' then array(
+    select likes.category_id from public.reading_preferences as likes
+    where likes.user_id = caller_id and likes.preference_kind = 'read') end;
+  picked_tag_ids uuid[] := case when list_kind = 'picked' then array(
+    select likes.tag_id from public.reading_preferences as likes
+    where likes.user_id = caller_id and likes.preference_kind = 'topic') end;
+  -- S1-E5-27: whose library is asked for, or null when there is no such person or they don't let
+  -- this reader see it.
+  library_owner_id uuid := case when list_kind = 'reader_library' then (
+    select owner.id from public.profile_for_handle(list_key) as owner
+    where public.library_is_open_to(owner, caller_id)) end;
   -- Rising: a writer whose first story came out after this moment.
   rising_since timestamptz := now() - make_interval(
     days => coalesce(public.setting_value('rising_writer_days') #>> '{}', '90')::integer);
   search_terms tsquery;
   search_pattern text;
 begin
+  -- Step 0 (S1-E5-27): nothing picked (a visitor never has), or no library this reader may see:
+  -- the list is empty, and no story has to be read to know it.
+  if (list_kind = 'picked' and cardinality(picked_category_ids || picked_tag_ids) = 0)
+     or (list_kind = 'reader_library' and library_owner_id is null) then
+    return;
+  end if;
+
   -- Step 1: for a search, the stories that answer it, found through the two indexes.
   if is_search then
     if char_length(public.search_fold(list_key)) < 2 then
@@ -46715,7 +46740,17 @@ begin
               -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the
               -- search too; every rule above still decides whether this reader sees them.
               or documents.story_id = any (meaning_story_ids)))
-      or (list_kind in ('picked', 'reader_library', 'reading_list')
+      -- S1-E5-27: a picked category or a picked topic, tested on the whole set.
+      or (list_kind = 'picked' and (
+            stories.category_id = any (picked_category_ids)
+            or stories.id in (
+              select tagged.story_id from public.story_tags as tagged
+              where tagged.tag_id = any (picked_tag_ids))))
+      -- S1-E5-27: the books on the shelves of a library that is open to this reader.
+      or (list_kind = 'reader_library' and stories.id in (
+            select entries.story_id from public.library_entries as entries
+            where entries.user_id = library_owner_id))
+      or (list_kind = 'reading_list'
           and public.list_holds_story(stories, list_kind, list_key)));
 end;
 $_$;
