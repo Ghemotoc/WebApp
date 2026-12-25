@@ -236,11 +236,14 @@ as $$
       limit 1
     ) as any_chapter
     cross join lateral (
-      select paragraphs.passage
-      from (select * from public.landing_paragraphs(any_chapter.published_body, any_chapter.keeps_every_line)
-            order by place limit case when opening_only then 10 end) as paragraphs
-      where public.passage_reads_alone(paragraphs.passage, tries.title, tries.author, any_chapter.is_verse)
-      order by random()
+      -- The paragraphs are shuffled first and read one by one until one fits, so a chapter with
+      -- thousands of them stays quick. "offset 0" keeps Postgres from checking them all before it sorts.
+      select shuffled.passage
+      from (select paragraphs.passage
+            from (select * from public.landing_paragraphs(any_chapter.published_body, any_chapter.keeps_every_line)
+                  order by place limit case when opening_only then 10 end) as paragraphs
+            order by random() offset 0) as shuffled
+      where public.passage_reads_alone(shuffled.passage, tries.title, tries.author, any_chapter.is_verse)
       limit 1
     ) as picked
     order by tries.is_wanted desc, tries.luck
