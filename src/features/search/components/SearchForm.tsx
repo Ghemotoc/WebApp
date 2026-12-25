@@ -11,7 +11,8 @@
  * Both keep the results tab in use (the scope chips before a search, the tabs after it), so the
  * search opens where the member asked (user story 1.7, board A07).
  * Look (board A07): one bordered field the width of the page, with a quiet Search button beside
- * it; Clear is a round × named "Clear the search", shown once there is text. The button shows on
+ * it; Clear is a round × named "Clear the search", shown once there is text, and the browser's own ×
+ * is hidden, so there is one (S1-E5-30). The button shows on
  * phones too, under the field so the words keep their room, as in the forum search (S1-E5-28; it
  * replaces CALM-7c, which hid it there).
  * Who uses it: SearchPage. What it calls: the router and lib/recentSearches.ts.
@@ -77,7 +78,7 @@ export function SearchForm({ initialTerm = '', scope = 'stories' }: SearchFormPr
           placeholder={t('form.placeholder')}
           value={term}
           onChange={(event) => setTerm(event.target.value)}
-          className="h-14 w-full rounded-field border border-control-border bg-field pr-14 pl-12 font-body type-long text-ink"
+          className="h-14 w-full rounded-field border border-control-border bg-field pr-14 pl-12 font-body type-long text-ink [&::-webkit-search-cancel-button]:appearance-none"
         />
         {term !== '' && (
           <button
