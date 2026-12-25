@@ -1,0 +1,14 @@
+book,what,why,next
+gl-new-leaves,Follas novas (Rosalía de Castro): the missing poems,"Most poems in Varia and Viudas are red links on gl.wikisource (the pages do not exist), so the book cannot be made complete from this source; Castelar's prologue stays out as decided",listed; not added
+fa-dec-0a1402717f,"حکمت سقراط و افلاطون: Foroughi's lectures","The author on our record is Plato (افلاطون); Foroughi's own lectures are not his work",listed; not added
+es-dec-vicente-blasco-ibanez-obras-escogidas,Source address,"source_url points to A los pies de Venus (oldid 1224137); the author page is https://es.wikisource.org/w/index.php?oldid=1497279 (Autor:Vicente Blasco Ibáñez, revision of 19 Dec 2024, the one standing on the download day)",address fix for a later metadata pack; text unchanged
+zh-dec-ccc63ce749,"宣和奉使高麗圖經 卷二十九 and 卷三十八","The book holds both already; the fetched pages differ only by the page header and contents box",nothing to do
+zh-dec-1d500dfc84,吳梅村集 卷19,"The book holds it already; the fetched page differs only by the page header and contents box",nothing to do
+zh-dec-b7091f99cd zh-dec-34a3b672eb,"高麗史 and 新元史 tables","They convert to a heading line only and do not read as plain lines",listed; not added
+fr-caliste-or-letters-written-from-lausanne,Caliste,"Out, as decided",listed; not added
+fa-divan-of-salman-savoji-ghazals,"Ghazal حلقه زلف تو، سرمایه هر سودایی است","The page holds no text on the download day (title only)",listed; not added
+pt-bras-bexiga-and-barra-funda,Notas Biográficas do Novo Deputado,"Alcântara Machado's own story; its heading looked like an editor's note, so it is kept whole",added
+ta-dec-2015,"சிலையெழுபது subpage 007, மூலமும் உரையும் (1896)","The live book is the old poem alone, with no living editor's front matter. Subpage 007 is a separate 1896 printed edition with its editor's glosses (Anur Ethiraja Mudaliar), public domain by age, but it is another edition's commentary, not part of the poem",listed; not added
+fa-the-ways-of-the-beneficent-masalek-al-mohsenin,مسالک المحسنین,"A false flag: the waiting copy already holds all six parts",nothing to do
+it-the-two-tigers,Le due tigri Capitolo I,"A false flag: the chapter is there (2754 words); its title carries wiki quote marks (''Marianna'')",title fix in decnotes
+la-satires-1031,Juvenal book headings Liber I III IV V,"Each is only a list of its satires' titles: a contents list, left out; the live Liber II is renamed Liber II, Satura VI to match",done in decmissing
