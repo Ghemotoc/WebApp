@@ -61,6 +61,21 @@ class HelpWordsTest {
     }
 
     @Test
+    fun aWordOnlyInThePagesTextIsFoundAfterTheTitles() {
+        val account = HelpContent(
+            pages = listOf(
+                HelpPage("log-in", "Log in", "Account", "Choose **Forgot your password?** It’s [here](/support/new)."),
+                HelpPage("new-password", "Change the password", "Account", "Text."),
+                HelpPage("comments", "Comments", "Reading", "Text."),
+            ),
+            questions = emptyList(),
+        )
+        assertEquals(listOf("new-password", "log-in"), account.matching("password").pages.map { it.key })
+        assertEquals(listOf("log-in"), account.matching("it's here").pages.map { it.key })
+        assertTrue(account.matching("support").pages.isEmpty(), "The address inside a link is not a word of the page")
+    }
+
+    @Test
     fun anEmptySearchLeavesEverything() = assertEquals(help, help.matching("  "))
 
     @Test

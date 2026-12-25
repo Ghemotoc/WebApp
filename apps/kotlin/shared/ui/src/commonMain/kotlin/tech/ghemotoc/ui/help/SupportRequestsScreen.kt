@@ -42,7 +42,6 @@ import tech.ghemotoc.ui.resources.support__list__states__new
 import tech.ghemotoc.ui.resources.support__list__states__on_hold
 import tech.ghemotoc.ui.resources.support__list__states__open
 import tech.ghemotoc.ui.resources.support__list__states__pending_on_user
-import tech.ghemotoc.ui.resources.support__list__states__solved
 import tech.ghemotoc.ui.resources.support__list__title
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsSkeleton
@@ -97,6 +96,6 @@ private fun nameOf(status: SupportTicketStatus): StringResource = when (status) 
     SupportTicketStatus.OPEN -> Res.string.support__list__states__open
     SupportTicketStatus.PENDING_ON_USER -> Res.string.support__list__states__pending_on_user
     SupportTicketStatus.ON_HOLD -> Res.string.support__list__states__on_hold
-    SupportTicketStatus.SOLVED -> Res.string.support__list__states__solved
-    SupportTicketStatus.CLOSED -> Res.string.support__list__states__closed
+    // The database keeps the older word "solved" in its list but gives it to no request (S1-E11-115).
+    SupportTicketStatus.SOLVED, SupportTicketStatus.CLOSED -> Res.string.support__list__states__closed
 }
