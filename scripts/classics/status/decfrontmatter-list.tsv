@@ -1,0 +1,106 @@
+# decfrontmatter: the author's own front and back sections the first Standard Ebooks converter dropped (comparison of fetched originals, 25 Dec 2026).
+# Whole books; every live chapter stays as it is and in its order; the source's title; the kind from the source. Same Standard Ebooks revision as the saved source.
+id	live_pack	kind	title	words	place
+en-northanger-abbey	en	authors_note	Advertisement	135	before pack chapter 1
+en-jane-eyre	en	preface	Preface	816	before pack chapter 1
+en-jane-eyre	en	authors_note	Note to the Third Edition	93	before pack chapter 1
+en-the-tenant-of-wildfell-hall	en	preface	Author’s Preface to the Second Edition	1064	before pack chapter 1
+en-a-tale-of-two-cities	en	preface	Preface	185	before pack chapter 1
+en-david-copperfield	en	preface	Preface to the 1850 Edition	272	before pack chapter 1
+en-david-copperfield	en	preface	Preface to the Charles Dickens Edition	296	before pack chapter 1
+en-frankenstein-1818-text	en	introduction	Introduction	2263	before pack chapter 3
+en-kidnapped	en	afterword	Afterword	137	at the end
+en-the-picture-of-dorian-gray	en	preface	Preface	384	before pack chapter 1
+en-the-lost-world	en	foreword	Foreword	56	before pack chapter 2
+en-through-the-looking-glass	en	preface	The Chess Game	176	before pack chapter 1
+en-the-adventures-of-tom-sawyer	en	preface	Preface	161	before pack chapter 1
+en-the-adventures-of-tom-sawyer	en	afterword	Conclusion	125	at the end
+en-adventures-of-huckleberry-finn	en	authors_note	Notice	46	before pack chapter 1
+en-adventures-of-huckleberry-finn	en	authors_note	Explanatory	94	before pack chapter 1
+en-ethan-frome	en	introduction	Introduction	1034	before pack chapter 1
+en-dracula	en	preface	Preface	77	before pack chapter 2
+en-moby-dick	en	foreword	Etymology: (Supplied by a Late Consumptive Usher to a Grammar School)	184	before pack chapter 1
+en-moby-dick	en	foreword	Extracts: (Supplied by a Sub-Sub-Librarian)	3511	before pack chapter 1
+en-the-scarlet-letter	en	preface	Preface to the Second Edition	271	before pack chapter 1
+en-the-scarlet-letter	en	introduction	The Customhouse: Introductory to *The Scarlet Letter*	15103	before pack chapter 1
+en-a-little-princess	en	preface	The Whole of the Story	559	before pack chapter 1
+en-middlemarch	en	prologue	Prelude	501	before pack chapter 1
+en-gulliver-s-travels	en	introduction	Introduction: The Publisher to the Reader	459	before pack chapter 1
+en-gulliver-s-travels	en	preface	Preface: A Letter from Captain Gulliver to His Cousin Sympson	1492	before pack chapter 1
+en-tess-of-the-d-urbervilles	en	preface	Explanatory Note to the First Edition	162	before pack chapter 2
+en-the-wonderful-wizard-of-oz	en	introduction	Introduction	184	before pack chapter 1
+en-leaves-of-grass	en	afterword	A Backward Glance O’er Travel’d Roads	6232	at the end
+en-lyrical-ballads	en	preface	Preface	9827	before pack chapter 2
+en-lyrical-ballads	en	appendix	Appendix	1693	at the end
+en-pygmalion	en	preface	Preface: A Professor of Phonetics	1510	before pack chapter 1
+en-mrs-warren-s-profession	en	preface	The Author’s Apology	10304	before pack chapter 2
+en-saint-joan	en	preface	Preface to Saint Joan (part 1)	16289	before pack chapter 1
+en-saint-joan	en	preface	Preface to Saint Joan (part 2)	3228	before pack chapter 1
+en-the-playboy-of-the-western-world	en	preface	Preface	571	before pack chapter 1
+en-on-the-origin-of-species	nonfiction	introduction	An Historical Sketch of the Progress of Opinion on the Origin of Species, Previously to the Publication of the First Edi	3421	before pack chapter 2
+en-on-the-origin-of-species	nonfiction	introduction	Introduction	1637	before pack chapter 2
+en-the-voyage-of-the-beagle	nonfiction	preface	Preface	659	before pack chapter 2
+en-the-communist-manifesto	nonfiction	preface	Preface	1752	before pack chapter 1
+en-the-communist-manifesto	nonfiction	introduction	Introduction	172	before pack chapter 1
+en-beyond-good-and-evil	nonfiction	preface	Preface	714	before pack chapter 1
+en-discourses	nonfiction	preface	Preface: Arrian to Lucius Gellius, with Wishes for His Happiness	273	before pack chapter 1
+en-on-liberty	nonfiction	introduction	Introduction	4005	before pack chapter 1
+en-leviathan	nonfiction	introduction	Introduction	824	before pack chapter 2
+en-pragmatism	nonfiction	preface	Preface	389	before pack chapter 2
+en-the-varieties-of-religious-experience	nonfiction	preface	Preface	412	before pack chapter 2
+en-the-varieties-of-religious-experience	nonfiction	afterword	Postscript	2082	at the end
+en-discourse-on-method-and-meditations	nonfiction	appendix	Appendix: Reasons Which Establish the Existence of God, and the Distinction Between the Mind and Body of Man, Disposed i	2942	at the end
+en-reflections-on-the-revolution-in-france	nonfiction	preface	Preface	273	before pack chapter 1
+en-two-treatises-of-government	nonfiction	preface	Preface	783	before pack chapter 1
+en-a-confession	nonfiction	afterword	Afterword	970	at the end
+en-the-wealth-of-nations	nonfiction	introduction	Introduction and Plan of the Work	1059	before pack chapter 1
+en-the-wealth-of-nations	nonfiction	appendix	Appendix	665	at the end
+en-a-vindication-of-the-rights-of-woman	nonfiction	introduction	Introduction	1908	before pack chapter 2
+en-narrative-of-the-life-of-frederick-douglass	nonfiction	appendix	Appendix	1905	at the end
+en-man-and-superman	en	appendix	Preface to the Revolutionist’s Handbook	258	at the end
+en-man-and-superman	en	appendix	I: On Good Breeding	693	at the end
+en-man-and-superman	en	appendix	II: Property and Marriage	2121	at the end
+en-man-and-superman	en	appendix	III: The Perfectioninst Experiment at Oneida Creek	826	at the end
+en-man-and-superman	en	appendix	IV: Man’s Objection to His Own Improvement	427	at the end
+en-man-and-superman	en	appendix	V: The Political Need for the Superman	637	at the end
+en-man-and-superman	en	appendix	VI: Prudery Explained	564	at the end
+en-man-and-superman	en	appendix	VII: Progress an Illusion	2201	at the end
+en-man-and-superman	en	appendix	VIII: The Conceit of Civilization	2463	at the end
+en-man-and-superman	en	appendix	IX: The Verdict of History	1017	at the end
+en-man-and-superman	en	appendix	X: The Method	1369	at the end
+en-man-and-superman	en	appendix	The Golden Rule	67	at the end
+en-man-and-superman	en	appendix	Idoldatry	122	at the end
+en-man-and-superman	en	appendix	Royalty	73	at the end
+en-man-and-superman	en	appendix	Democracy	70	at the end
+en-man-and-superman	en	appendix	Imperialism	70	at the end
+en-man-and-superman	en	appendix	Liberty and Equality	122	at the end
+en-man-and-superman	en	appendix	Education	254	at the end
+en-man-and-superman	en	appendix	Marriage	282	at the end
+en-man-and-superman	en	appendix	Crime and Punishment	257	at the end
+en-man-and-superman	en	appendix	Honor	69	at the end
+en-man-and-superman	en	appendix	Servants	166	at the end
+en-man-and-superman	en	appendix	How To Beat Children	111	at the end
+en-man-and-superman	en	appendix	Religion	30	at the end
+en-man-and-superman	en	appendix	Virtues and Vices	118	at the end
+en-man-and-superman	en	appendix	Greatness	124	at the end
+en-man-and-superman	en	appendix	Beauty and Happiness, Art and Riches	191	at the end
+en-man-and-superman	en	appendix	The Perfect Gentleman	197	at the end
+en-man-and-superman	en	appendix	Moderation	32	at the end
+en-man-and-superman	en	appendix	The Unconscious Self	41	at the end
+en-man-and-superman	en	appendix	Reason	48	at the end
+en-man-and-superman	en	appendix	Experience	33	at the end
+en-man-and-superman	en	appendix	Natural Rights	33	at the end
+en-man-and-superman	en	appendix	Faute de Mieux	73	at the end
+en-man-and-superman	en	appendix	Charity	48	at the end
+en-man-and-superman	en	appendix	Civilization	79	at the end
+en-man-and-superman	en	appendix	Gambling	60	at the end
+en-man-and-superman	en	appendix	Stray Sayings	532	at the end
+en-man-and-superman	en	appendix	Self-Sacrifice	32	at the end
+# Left out, not the author's: en-the-histories Preface (translator Macaulay); en-tusculan-disputations Introduction (editor); en-tao-te-ching Legge's preface and four essays; Jowett's prefaces, introductions and appendices to every Plato dialogue
+# Left out, not the author's: en-dec-beautiful-stories-from-shakespeare Preface (E. T. R.); en-dec-hindu-tales-from-the-sanskrit Introductory Note (Nancy Bell); en-dec-the-wonderful-adventures-of-nils Introduction (translator); en-dec-zuni-folktales Introduction (J. W. Powell); en-dec-our-baseball-club Introduction (A. G. Spalding)
+# Left out, not the author's: en-arms-and-the-man Introduction (signed M.); en-doctor-faustus Editor's Note; en-the-school-for-scandal Introduction; en-the-book-of-nonsense Introduction (obituary and editor); en-the-autobiography-of-benjamin-franklin Introduction (F. W. Pine)
+# Left out, not the author's: en-on-the-origin-of-species Glossary (W. S. Dallas); en-discourses Introduction (translator); en-the-prince Introduction and The Man and His Works; en-the-federalist-papers Introduction and The Text of the Federalist; en-the-wealth-of-nations Editor's Introduction (Cannan)
+# Left out, not the author's: en-narrative-of-the-life-of-frederick-douglass Preface (Garrison) and Letter from Wendell Phillips; classic-17-the-fall-of-the-house-of-usher three Poe essays by others
+# Left out, unclear author: en-frankenstein-1818-text Preface (generally held to be Percy Shelley's)
+# Left out, the author's but a chapter of its own by the converter: en-the-jungle-book Epigraph; en-the-book-of-nonsense epigraph poem "How Pleasant to Know Mr. Lear!"
+# Left out, a list of scenes like a contents page: en-the-importance-of-being-earnest and en-lady-windermere-s-fan The Scenes of the Play; en-the-hairy-ape Scenes
