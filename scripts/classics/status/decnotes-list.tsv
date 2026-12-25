@@ -39,7 +39,21 @@ decnotes	uk-vistuny	5	0	0	5	0	0	0		26
 decnotes	uk-works	5	0	0	4	0	1	0		30
 decrepaird	uk-za-kozatskym-khlibom	5	0	0	5	0	0	0		29
 decnotes	uk-zlodii-klenovi-lystky	9	0	0	9	0	0	0		38
+decnotes	en-dec-stories-of-my-dogs	1	0	0	1	0	0	0		16
+decnotes	fr-journey-around-my-room	6	0	0	6	0	0	0		135
+decnotes	fr-lorenzaccio	5	0	0	5	0	0	0		135
+decnotes	fr-the-war-of-the-buttons	1	0	0	1	0	0	0		32
+decnotes	fr-an-old-mistress	5	0	0	5	0	0	0		351
+decnotes	fr-long-live-life	1	0	0	1	0	0	0		30
+decnotes	fr-the-bewitched	1	0	0	1	0	0	0		126
+decnotes	fr-the-chevalier-des-touches	1	0	0	1	0	0	0		25
+decnotes	fr-the-paternal-land	1	0	0	1	0	0	0		55
+decnotes	pl-the-carpathian-highlanders	5	0	0	5	0	0	0		234
+decnotes	uk-zakhar-berkut	1	0	0	1	0	0	0		99
 # First group, catalogue part (25 Dec 2026): books in their original language, no translator or editor named, the notes the author's. Left out of the group: translations, antiquity, scripture, anthologies and poems, editions with an editor's notes, and false counts (licence points, figure letters, page markers).
 # outside_the_book: the mark stands in text the book does not hold (an editor's preface, a reviewer's appendix). on_a_title_left_out: the mark is on an essay's or chapter's title, which has no place for a mark in our form.
 # Checked again for the coordinator (25 Dec): 33 more original-language books from the 139. None joins the first group: their notes are an editor's or publisher's (Voltaire's B. and K., the pulp magazines' --Ed., Kline's Ace Books, Underhill in Roger Williams, Eddy's later editions), so they go to the second group; others have no notes in the source, or only references to plates we do not show (Micrographia), or labels that are not notes. Hume's Political Discourses has a named editor: second group. Wells's Anticipations already has its 49 notes in decnonfictiona.
 # Wikisource part of the first group (25 Dec): only notes whose mark and text stand on a page proofread from a scan of an edition printed in the author's lifetime (the year in the scan's file name), with no sign of an editor, a volunteer, a publisher or an erratum. 25 books in it, pl, pt and uk. Left out and listed in the working files: books whose scan has no year or is later than the author's death (Goldoni's 1907-1915 Opere complete, Ariosto, Alfieri and others), books whose pages repeat each other so that notes came twice (Dewajtis, With Fire and Sword), one with a note out of order, one with an erratum note, and Kuban, whose notes are the publisher's. Russian books: no first-group notes (editors' notes, no scans).
+# Second group (25 Dec): notes the source marks as the author's ("Note de l'auteur", "Przyp. Aut.", "Author's Note"), taken only when the note stands on a page proofread from a scan; every other note of these books stays out. 11 books.
+# Second group, left out and listed: fr-the-capitan (its 12 author's notes mark text the book does not hold); fr-ghosts-and-puppets and ru-dec-000dc200da (the note is on a title).
+# Second group, waiting for the coordinator: marked as the author's but not on a scan page, 34 books: ru-dec-a5c4760095 ru-dec-12ee7e9352 ru-dec-23a40fb736 ru-dec-31a2a84630 ru-dec-34a2f4060d ru-dec-497356c1f7 ru-dec-5180649045 ru-dec-56dbe6e5a7 ru-dec-5770c2591f ru-dec-64eb5c1de8 ru-dec-66dc45aae6 ru-dec-67885a788c ru-dec-734bff5fc2 ru-dec-766cc3cef3 ru-dec-7a52c242c6 ru-dec-8229c02821 ru-dec-83d30dc367 ru-dec-859a4ddf85 ru-dec-87669b32a3 ru-dec-8d61ac7a14 ru-dec-ab4793fdb7 ru-dec-ae29aab835 ru-dec-aeb7c43fc8 ru-dec-ba679f7910 ru-dec-be16c144fa ru-dec-c2b4d9662b ru-dec-c39829156c ru-dec-c6f73783fc ru-dec-c8124ea4db ru-dec-d55360fd95 ru-dec-d60521d642 ru-dec-d6fcffce29 it-the-pirates-of-malaysia it-the-two-tigers
