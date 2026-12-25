@@ -18,6 +18,7 @@
 import { fetchBookContents } from '../../server/book-contents-html';
 import { fetchChapterBody } from '../../server/chapter-text-html';
 import { fetchLinkPreview, handleSharedLink } from '../../server/link-preview';
+import { openLanguagesOf } from '../../server/open-languages';
 import {
   fetchSampleAtlasHead,
   handleSampleAtlasPage,
@@ -60,7 +61,9 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   }
   const answer = handleSharedLink(context.request, {
     fetchIndexHtml,
-    findPreview: (address) => fetchLinkPreview(settings, address),
+    findPreview: (address, chooseLanguage) => fetchLinkPreview(settings, address, chooseLanguage),
+    // S1-E18-35: the languages a link may ask its preview for.
+    findOpenLanguages: () => openLanguagesOf(settings),
     // A classic's chapter text, written into the first HTML (SEO-FIX-2).
     findChapterBody: (address) => fetchChapterBody(settings, address),
     // A book page's title and contents, with links to a classic's chapters (SEO-FIX-3).

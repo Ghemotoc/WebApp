@@ -4,7 +4,8 @@
  *
  * It works like the chapter's ShareButton: on a phone or tablet whose browser has a share menu, it
  * opens the system share sheet; on a computer it copies the link and opens "Share this story".
- * The link is the story page's address with nothing added: no sharer ID, no tracking code. A
+ * The link is the story page's address, plus the sharer's language when it isn't English
+ * (S1-E18-35): no sharer ID, no tracking code. A
  * whole-story share isn't counted anywhere (the ranking counts chapter shares only).
  * Who uses it: StoryAtGlance (the Share link) and StoryHeroActions (where the story is
  * hidden). What it calls: lib/shareLink.ts, lib/clipboard.ts and

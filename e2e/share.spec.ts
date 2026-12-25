@@ -6,7 +6,8 @@
  * What it proves:
  * - on a computer, Share copies the chapter's link and opens "Share this chapter"; on a phone it
  *   opens the system share sheet instead (S1-E4-05, first criterion);
- * - the link is the chapter's address with no query string: no sharer ID, no tracking code
+ * - in English the link is the chapter's address with no query string: no sharer ID, no tracking code;
+ *   another language adds only its code (e2e/translated-link-previews.spec.ts, S1-E18-35)
  *   (second criterion);
  * - each share adds one to the chapter's daily total (third criterion);
  * - selecting up to 280 characters offers "Quote card", which makes a card with the passage and

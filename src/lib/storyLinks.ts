@@ -7,7 +7,8 @@
  * pressed (messages are plain text, S1-E9-01), so it must never be free text or another website.
  * Only "/s/<story>", "/s/<story>/<chapter code>" and "/s/<story>/<chapter code>/p<n>[-<m>]" pass,
  * the same shapes the database allows (stories_slug_shape, chapters_code_shape) and
- * lib/chapter-blocks.ts makes (spotFor).
+ * lib/chapter-blocks.ts makes (spotFor). A share link may name its preview's language
+ * ("?lang=sv", linkLanguage.ts; S1-E18-35): the path is taken without it.
  * Who calls it: the share dialogs (the "Send in Messages" link), the Messages page (reading the
  * link back) and ChatMessages (drawing a story link inside a message). What it calls: the brand
  * config for the website's address (CLAUDE.md: names and domains are settings, not code).
@@ -20,6 +21,9 @@ export const shareParameter = 'share';
 /** A story, a chapter or a passage address, and nothing else. */
 const storyPathPattern =
   /^\/s\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]{8}(?:\/p\d{1,4}(?:-\d{1,4})?)?)?$/;
+
+/** The preview's language at the end of a share link (S1-E18-35), which isn't part of the path. */
+const linkLanguagePattern = /\?lang=[a-z]{2}$/;
 
 /** The longest path that can be real: "/s/" + an 80-character story address + chapter + spot. */
 const longestStoryPath = 110;
@@ -66,7 +70,7 @@ export function linkForStoryPath(path: string, siteUrl: string = brand.siteUrl):
 export function storyPathOfLink(link: string, siteUrl: string = brand.siteUrl): string | null {
   const base = siteUrl.replace(/\/+$/, '');
   if (!link.startsWith(`${base}/`)) return null;
-  const path = link.slice(base.length);
+  const path = link.slice(base.length).replace(linkLanguagePattern, '');
   return isStoryPath(path) ? path : null;
 }
 

@@ -18,7 +18,7 @@ import {
 } from '../src/lib/appPageLanguages.ts';
 import type { PageAlternate } from './website-head.ts';
 
-export { appPageLanguages, type AppPageLanguage };
+export { appPageLanguages, isAppPageLanguage, type AppPageLanguage };
 
 /**
  * Splits an app page's address into its language and its own path.

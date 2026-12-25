@@ -16,6 +16,8 @@ select plan(27);
 
 -- The switch is on since S1-E14-12; this test begins with it off, so it goes off first.
 update public.feature_flags set is_enabled = false where key = 'banned_account_rights';
+-- The day the switch first went on goes too: a database built before midnight and tested after it kept yesterday.
+delete from public.settings where key = 'banned_account_rights_since';
 
 -- A fresh password sign-in, as Supabase's tokens carry it in "amr": staff changes need one.
 create function pg_temp.sign_in(persona text) returns void language sql as $$

@@ -118,7 +118,8 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     shot.searchFor?.let { app.typeAndSend(it) }
     if (shot.isAtFoot || shot.taps.isNotEmpty()) app.measureParts()
     if (shot.isAtFoot) app.scrollToFoot()
-    shot.taps.forEach(app::tapOn)
+    // What came late made the page longer, so its foot is looked for again.
+    shot.taps.forEach { words -> app.tapOn(words, whileWaiting = { if (shot.isAtFoot) app.scrollToFoot() }) }
     shot.scrolledTo?.let { app.scrollTo(it) }
     if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
     if (shot.hasPhoto) app.waitForPhotos()
@@ -201,15 +202,27 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         return Bitmap.createBitmap(screen.width, screen.height, Bitmap.Config.ARGB_8888)
     }
 
-    /** Presses the control called [words], in the window on top when it is there twice. */
-    fun tapOn(words: String) {
-        // A busy computer can still be reading the page, so the control gets a few moments to appear.
+    /**
+     * Gives what a screen needs a few moments to arrive. The reader waits for the saved text settings,
+     * which are read in the background, in real time: on a busy computer they come after the first
+     * drawing. New parts are measured, and can be found, only once they are drawn, so it draws again.
+     *
+     * @param isThere whether it has arrived.
+     */
+    private fun waitFor(isThere: () -> Boolean, whileWaiting: () -> Unit = {}) {
         var triesLeft = TRIES
-        while (controlCalled(words) == null && triesLeft > 0) {
+        while (!isThere() && triesLeft > 0) {
             Thread.sleep(PAUSE_MILLIS)
             letItSettle()
+            measureParts()
+            whileWaiting()
             triesLeft -= 1
         }
+    }
+
+    /** Presses the control called [words], in the window on top when it is there twice. */
+    fun tapOn(words: String, whileWaiting: () -> Unit = {}) {
+        waitFor({ controlCalled(words) != null }, whileWaiting)
         val control = checkNotNull(controlCalled(words)) {
             "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
         }
@@ -221,11 +234,14 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
 
     /** Scrolls the page to its end, as a screen reader would. */
     fun scrollToFoot() {
-        // Only what goes up and down: a shelf of covers scrolls sideways.
-        val page = nodes.first { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
-        page.config[SemanticsActions.ScrollBy].action?.invoke(0f, LONG_WAY)
+        waitFor({ pageIn() != null })
+        pageIn()?.config?.get(SemanticsActions.ScrollBy)?.action?.invoke(0f, LONG_WAY)
         letItSettle()
     }
+
+    /** The page that goes up and down, or null while it isn't there yet; a shelf of covers goes sideways. */
+    private fun pageIn(): SemanticsNode? =
+        nodes.firstOrNull { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
 
     /**
      * A photo is read from the disk in real time, which the app's own clock doesn't move. Its file is

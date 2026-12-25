@@ -13,6 +13,7 @@
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
 import { injectIntoHead, injectIntoRoot, siteNameOf } from './link-preview.ts';
+import { withLanguageInSharedAddress } from './preview-language.ts';
 import {
   visibleWordsHtml,
   websiteHeadTags,
@@ -58,13 +59,20 @@ export async function readIndexPage(
  * @param html - the app's index.html, already read
  * @param head - the page's words
  * @param page - the page's canonical address (no query: no tracking codes, S1-E4-05), the site's
- *   name and the HTTP status and headers the host answered with
+ *   name, the HTTP status and headers the host answered with, and the link as it was opened when its
+ *   preview may name a language (S1-E18-35)
  * @returns the answer, with an X-Robots-Tag header when the page stays out of search
  */
 export function pageWithHead(
   html: string,
   head: PlainPageHead,
-  page: { canonicalUrl: string; siteName: string; status: number; headers: Headers },
+  page: {
+    canonicalUrl: string;
+    siteName: string;
+    status: number;
+    headers: Headers;
+    openedUrl?: URL;
+  },
 ): Response {
   // Step 1: the page's text changes, so the static file's length and version tag no longer apply.
   const headers = new Headers(page.headers);
@@ -74,18 +82,22 @@ export function pageWithHead(
   // Step 2: the tags the older heads write, through the same writer (canonical, description,
   // share tags, the site's share picture).
   const origin = new URL(page.canonicalUrl).origin;
+  const { canonicalUrl, siteName, openedUrl } = page;
+  const plainTags = websiteHeadTags(
+    {
+      title: head.title,
+      tabTitle: head.title,
+      description: head.description,
+      language: head.language,
+      isHidden: false,
+      homeExtras: null,
+    },
+    { url: canonicalUrl, siteName, origin },
+  );
   const tagList = [
-    websiteHeadTags(
-      {
-        title: head.title,
-        tabTitle: head.title,
-        description: head.description,
-        language: head.language,
-        isHidden: false,
-        homeExtras: null,
-      },
-      { url: page.canonicalUrl, siteName: page.siteName, origin },
-    ),
+    openedUrl === undefined
+      ? plainTags
+      : withLanguageInSharedAddress(plainTags, openedUrl, head.language),
   ];
   // Step 3: a page kept out of search says so in the page and in the header.
   if (head.robots !== 'index') {
