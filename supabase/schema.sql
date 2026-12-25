@@ -2859,21 +2859,6 @@ COMMENT ON FUNCTION "public"."add_copied_work_note"("target" "public"."cases") I
 
 
 
-CREATE OR REPLACE FUNCTION "public"."first_chapter_passage"("wanted_language" "text" DEFAULT 'en'::"text", "skip_slug" "text" DEFAULT NULL::"text") RETURNS "jsonb"
-    LANGUAGE "sql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select public.pick_classic_passage(wanted_language, skip_slug, true);
-$$;
-
-
-ALTER FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") IS 'A paragraph near the start of a classic''s first chapter, for anyone: "Read a first chapter now" on landing pages (LANDING-CTA, S1-E11-113).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."is_interface_language"("code" "text") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -17550,171 +17535,6 @@ ALTER FUNCTION "public"."is_profile_website"("address" "text") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."is_profile_website"("address" "text") IS 'Whether a web address may go on a profile: http or https, a real host, no spaces or user part (C04).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) RETURNS boolean
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $_$
-  select
-    -- Step 1: it ends where a sentence ends, closing quotes and brackets allowed after the mark.
-    passage ~ '[.!?…]["''”’“»«)\]]*$'
-    -- Step 2: prose starts with a capital or a number, opening quotes and dashes allowed before it, and
-    -- has 16 words or more, so it says enough to guess from. A line of verse may start with a small
-    -- letter, and a short stanza is whole. A bracket first is a stage direction, never the puzzle.
-    and passage !~ '^[(\[]'
-    and (is_verse
-         or (passage ~ '^["''“„‘«»—–¿¡ ]*[[:upper:][:digit:]]'
-             and array_length(regexp_split_to_array(btrim(passage), '\s+'), 1) >= 16))
-    -- Step 3: the title isn't in it, neither whole nor without what follows a colon or a bracket.
-    and strpos(public.words_between_spaces(passage), public.words_between_spaces(story_title)) = 0
-    and strpos(public.words_between_spaces(passage),
-               public.words_between_spaces(regexp_replace(story_title, '\s*[:;(/].*$', ''))) = 0
-    -- Step 4: no part of the author's name is in it as a name, with its capital: the last word at any
-    -- length ("Poe"), the others from four letters, so "The" and "de" don't rule out every paragraph.
-    and not exists (
-      select 1
-      from regexp_split_to_table(btrim(regexp_replace(author_name, '[^[:alnum:]]+', ' ', 'g')), ' ')
-        with ordinality as parts (word, place)
-      where parts.word ~ '^[[:upper:]]'
-        and (char_length(parts.word) >= 4
-             or parts.place = array_length(regexp_split_to_array(
-                  btrim(regexp_replace(author_name, '[^[:alnum:]]+', ' ', 'g')), ' '), 1))
-        and strpos(' ' || regexp_replace(passage, '[^[:alnum:]]+', ' ', 'g') || ' ',
-                   ' ' || parts.word || ' ') > 0);
-$_$;
-
-
-ALTER FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) IS 'Internal: may a paragraph be the puzzle in Guess the title? Whole sentences, without the work''s title or its author''s name (S1-E11-113).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) RETURNS "jsonb"
-    LANGUAGE "sql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  with hidden_genres as materialized (
-    -- Step 1: the two lists, read once. A list that is missing leaves nothing out.
-    select coalesce(array_agg(item.slug), '{}') as slugs
-    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_genres')) as item (slug)
-  ),
-  hidden_tags as materialized (
-    select tags.id
-    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_tags')) as item (name)
-    join public.tags on tags.normalised_name = public.normalise_tag(item.name)
-  ),
-  candidates as (
-    -- Step 2: up to 30 classics in random order, the wanted language first, then English. The CTE is read
-    -- more than once below, so Postgres works it out once and every read sees the same 30.
-    select stories.id, stories.slug, stories.title, authors.name as author,
-      (stories.language_code = wanted_language) as is_wanted, random() as luck
-    from public.stories
-    join public.classic_authors as authors on authors.id = stories.classic_author_id
-    where stories.deleted_at is null and stories.visibility = 'public'
-      and stories.first_published_at is not null
-      -- A work with a historical note is always 18+ (stories_context_note_is_adult), so it stays out too.
-      -- "Read a first chapter now" promises a work for all ages; the game takes 13+ too.
-      and (stories.rating = 'all_ages' or (stories.rating = '13_plus' and not opening_only))
-      and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
-      and cardinality(stories.hidden_in_countries) = 0
-      and stories.language_code in (wanted_language, 'en')
-      -- A classic nobody has given a genre yet could be a sermon, so it waits until it has one.
-      and cardinality(stories.genre_slugs) > 0
-      and not stories.genre_slugs && (select hidden_genres.slugs from hidden_genres)
-      and not exists (select 1 from public.story_tags
-                      where story_tags.story_id = stories.id
-                        and story_tags.tag_id in (select hidden_tags.id from hidden_tags))
-      and not exists (select 1 from public.classic_works
-                      where classic_works.story_id = stories.id and classic_works.anthem_kind is not null)
-      and not public.is_moderated_away('story', stories.id)
-    order by is_wanted desc, luck
-    limit 30
-  ),
-  tries as (
-    -- Step 3: the classics to look for a passage in: 12 in the wanted language and 4 in English, so a
-    -- language whose chapters hold nothing suitable still gets a passage. Never the one shown now.
-    select ranked.*
-    from (select candidates.*,
-            row_number() over (partition by candidates.is_wanted order by candidates.luck) as place
-          from candidates
-          where candidates.slug is distinct from skip_slug) as ranked
-    where ranked.place <= case when ranked.is_wanted then 12 else 4 end
-    order by ranked.is_wanted desc, ranked.luck
-  ),
-  answer as (
-    -- Step 4: one chapter of each, a random one or the first, and one random paragraph of it that reads
-    -- alone (of its first ten for an opening). The first classic with such a paragraph wins, and the
-    -- others are never opened.
-    select tries.id, tries.slug, tries.title, tries.author, tries.is_wanted,
-      any_chapter.code, coalesce(any_chapter.published_title, '') as chapter_title, picked.passage
-    from tries
-    cross join lateral (
-      select chapters.code, chapters.published_title, chapters.published_body,
-        chapters.layout in ('poem', 'play') as keeps_every_line, chapters.layout = 'poem' as is_verse
-      from public.chapters
-      where chapters.story_id = tries.id and chapters.status = 'published'
-        and chapters.deleted_at is null
-        and (coalesce(chapters.own_rating, 'all_ages') = 'all_ages'
-             or (chapters.own_rating = '13_plus' and not opening_only))
-        and not public.is_moderated_away('chapter', chapters.id)
-      order by case when opening_only then chapters.position end, random()
-      limit 1
-    ) as any_chapter
-    cross join lateral (
-      select paragraphs.passage
-      from (select * from public.landing_paragraphs(any_chapter.published_body, any_chapter.keeps_every_line)
-            order by place limit case when opening_only then 10 end) as paragraphs
-      where public.passage_reads_alone(paragraphs.passage, tries.title, tries.author, any_chapter.is_verse)
-      order by random()
-      limit 1
-    ) as picked
-    order by tries.is_wanted desc, tries.luck
-    limit 1
-  ),
-  other_titles as (
-    -- Step 5: two other classics from the same 30 for the wrong choices, the passage's language
-    -- first, each with a title of its own (a classic loaded in two languages can share a title).
-    select distinct on (candidates.title) candidates.title, candidates.author, candidates.is_wanted
-    from candidates
-    cross join answer
-    where candidates.id <> answer.id and candidates.title <> answer.title
-    order by candidates.title, random()
-  ),
-  wrong_choices as (
-    select other_titles.title, other_titles.author
-    from other_titles
-    cross join answer
-    order by (other_titles.is_wanted = answer.is_wanted) desc, random()
-    limit 2
-  )
-  -- Step 6: the passage and its source, plus the three choices in random order.
-  select jsonb_build_object(
-      'passage', answer.passage,
-      'story_slug', answer.slug,
-      'story_title', answer.title,
-      'author', answer.author,
-      'chapter_code', answer.code,
-      'chapter_title', answer.chapter_title,
-      'choices', (
-        select coalesce(jsonb_agg(jsonb_build_object('title', choice.title, 'author', choice.author)
-          order by random()), '[]'::jsonb)
-        from (
-          select answer.title, answer.author
-          union all
-          select wrong_choices.title, wrong_choices.author from wrong_choices
-        ) as choice))
-  from answer;
-$$;
-
-
-ALTER FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) IS 'Internal: a random paragraph of a classic rated up to 13+ that every country may read, without its title or author''s name, with its source and three choices. Genres and tags on the two lists in Staff › Settings stay out (S1-E11-113).';
 
 
 
@@ -36557,6 +36377,21 @@ COMMENT ON FUNCTION "public"."finishes_story"("target_chapter" "public"."chapter
 
 
 
+CREATE OR REPLACE FUNCTION "public"."first_chapter_passage"("wanted_language" "text" DEFAULT 'en'::"text", "skip_slug" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.pick_classic_passage(wanted_language, skip_slug, true);
+$$;
+
+
+ALTER FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") IS 'A paragraph near the start of a classic''s first chapter, for anyone: "Read a first chapter now" on landing pages (LANDING-CTA, S1-E11-113).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."first_other_book"("target_series_id" "uuid", "leaving_story_id" "uuid", "item_kind" "text", "item_id" "uuid") RETURNS "uuid"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -54792,6 +54627,46 @@ COMMENT ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select
+    -- Step 1: it ends where a sentence ends, closing quotes and brackets allowed after the mark.
+    passage ~ '[.!?…]["''”’“»«)\]]*$'
+    -- Step 2: prose starts with a capital or a number, opening quotes and dashes allowed before it, and
+    -- has 16 words or more, so it says enough to guess from. A line of verse may start with a small
+    -- letter, and a short stanza is whole. A bracket first is a stage direction, never the puzzle.
+    and passage !~ '^[(\[]'
+    and (is_verse
+         or (passage ~ '^["''“„‘«»—–¿¡ ]*[[:upper:][:digit:]]'
+             and array_length(regexp_split_to_array(btrim(passage), '\s+'), 1) >= 16))
+    -- Step 3: the title isn't in it, neither whole nor without what follows a colon or a bracket.
+    and strpos(public.words_between_spaces(passage), public.words_between_spaces(story_title)) = 0
+    and strpos(public.words_between_spaces(passage),
+               public.words_between_spaces(regexp_replace(story_title, '\s*[:;(/].*$', ''))) = 0
+    -- Step 4: no part of the author's name is in it as a name, with its capital: the last word at any
+    -- length ("Poe"), the others from four letters, so "The" and "de" don't rule out every paragraph.
+    and not exists (
+      select 1
+      from regexp_split_to_table(btrim(regexp_replace(author_name, '[^[:alnum:]]+', ' ', 'g')), ' ')
+        with ordinality as parts (word, place)
+      where parts.word ~ '^[[:upper:]]'
+        and (char_length(parts.word) >= 4
+             or parts.place = array_length(regexp_split_to_array(
+                  btrim(regexp_replace(author_name, '[^[:alnum:]]+', ' ', 'g')), ' '), 1))
+        and strpos(' ' || regexp_replace(passage, '[^[:alnum:]]+', ' ', 'g') || ' ',
+                   ' ' || parts.word || ' ') > 0);
+$_$;
+
+
+ALTER FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) IS 'Internal: may a paragraph be the puzzle in Guess the title? Whole sentences, without the work''s title or its author''s name (S1-E11-113).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."passage_text"("body" "text", "first_block" integer, "last_block" integer) RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -54897,6 +54772,131 @@ ALTER FUNCTION "public"."person_time_zone"("person_id" "uuid") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."person_time_zone"("person_id" "uuid") IS 'Internal: the time zone that counts for a member''s quiet hours and reminders (S1-E7-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with hidden_genres as materialized (
+    -- Step 1: the two lists, read once. A list that is missing leaves nothing out.
+    select coalesce(array_agg(item.slug), '{}') as slugs
+    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_genres')) as item (slug)
+  ),
+  hidden_tags as materialized (
+    select tags.id
+    from jsonb_array_elements_text(public.setting_value('guess_game_hidden_tags')) as item (name)
+    join public.tags on tags.normalised_name = public.normalise_tag(item.name)
+  ),
+  candidates as (
+    -- Step 2: up to 30 classics in random order, the wanted language first, then English. The CTE is read
+    -- more than once below, so Postgres works it out once and every read sees the same 30.
+    select stories.id, stories.slug, stories.title, authors.name as author,
+      (stories.language_code = wanted_language) as is_wanted, random() as luck
+    from public.stories
+    join public.classic_authors as authors on authors.id = stories.classic_author_id
+    where stories.deleted_at is null and stories.visibility = 'public'
+      and stories.first_published_at is not null
+      -- A work with a historical note is always 18+ (stories_context_note_is_adult), so it stays out too.
+      -- "Read a first chapter now" promises a work for all ages; the game takes 13+ too.
+      and (stories.rating = 'all_ages' or (stories.rating = '13_plus' and not opening_only))
+      and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
+      and cardinality(stories.hidden_in_countries) = 0
+      and stories.language_code in (wanted_language, 'en')
+      -- A classic nobody has given a genre yet could be a sermon, so it waits until it has one.
+      and cardinality(stories.genre_slugs) > 0
+      and not stories.genre_slugs && (select hidden_genres.slugs from hidden_genres)
+      and not exists (select 1 from public.story_tags
+                      where story_tags.story_id = stories.id
+                        and story_tags.tag_id in (select hidden_tags.id from hidden_tags))
+      and not exists (select 1 from public.classic_works
+                      where classic_works.story_id = stories.id and classic_works.anthem_kind is not null)
+      and not public.is_moderated_away('story', stories.id)
+    order by is_wanted desc, luck
+    limit 30
+  ),
+  tries as (
+    -- Step 3: the classics to look for a passage in: 12 in the wanted language and 4 in English, so a
+    -- language whose chapters hold nothing suitable still gets a passage. Never the one shown now.
+    select ranked.*
+    from (select candidates.*,
+            row_number() over (partition by candidates.is_wanted order by candidates.luck) as place
+          from candidates
+          where candidates.slug is distinct from skip_slug) as ranked
+    where ranked.place <= case when ranked.is_wanted then 12 else 4 end
+    order by ranked.is_wanted desc, ranked.luck
+  ),
+  answer as (
+    -- Step 4: one chapter of each, a random one or the first, and one random paragraph of it that reads
+    -- alone (of its first ten for an opening). The first classic with such a paragraph wins, and the
+    -- others are never opened.
+    select tries.id, tries.slug, tries.title, tries.author, tries.is_wanted,
+      any_chapter.code, coalesce(any_chapter.published_title, '') as chapter_title, picked.passage
+    from tries
+    cross join lateral (
+      select chapters.code, chapters.published_title, chapters.published_body,
+        chapters.layout in ('poem', 'play') as keeps_every_line, chapters.layout = 'poem' as is_verse
+      from public.chapters
+      where chapters.story_id = tries.id and chapters.status = 'published'
+        and chapters.deleted_at is null
+        and (coalesce(chapters.own_rating, 'all_ages') = 'all_ages'
+             or (chapters.own_rating = '13_plus' and not opening_only))
+        and not public.is_moderated_away('chapter', chapters.id)
+      order by case when opening_only then chapters.position end, random()
+      limit 1
+    ) as any_chapter
+    cross join lateral (
+      select paragraphs.passage
+      from (select * from public.landing_paragraphs(any_chapter.published_body, any_chapter.keeps_every_line)
+            order by place limit case when opening_only then 10 end) as paragraphs
+      where public.passage_reads_alone(paragraphs.passage, tries.title, tries.author, any_chapter.is_verse)
+      order by random()
+      limit 1
+    ) as picked
+    order by tries.is_wanted desc, tries.luck
+    limit 1
+  ),
+  other_titles as (
+    -- Step 5: two other classics from the same 30 for the wrong choices, the passage's language
+    -- first, each with a title of its own (a classic loaded in two languages can share a title).
+    select distinct on (candidates.title) candidates.title, candidates.author, candidates.is_wanted
+    from candidates
+    cross join answer
+    where candidates.id <> answer.id and candidates.title <> answer.title
+    order by candidates.title, random()
+  ),
+  wrong_choices as (
+    select other_titles.title, other_titles.author
+    from other_titles
+    cross join answer
+    order by (other_titles.is_wanted = answer.is_wanted) desc, random()
+    limit 2
+  )
+  -- Step 6: the passage and its source, plus the three choices in random order.
+  select jsonb_build_object(
+      'passage', answer.passage,
+      'story_slug', answer.slug,
+      'story_title', answer.title,
+      'author', answer.author,
+      'chapter_code', answer.code,
+      'chapter_title', answer.chapter_title,
+      'choices', (
+        select coalesce(jsonb_agg(jsonb_build_object('title', choice.title, 'author', choice.author)
+          order by random()), '[]'::jsonb)
+        from (
+          select answer.title, answer.author
+          union all
+          select wrong_choices.title, wrong_choices.author from wrong_choices
+        ) as choice))
+  from answer;
+$$;
+
+
+ALTER FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) IS 'Internal: a random paragraph of a classic rated up to 13+ that every country may read, without its title or author''s name, with its source and three choices. Genres and tags on the two lists in Staff › Settings stay out (S1-E11-113).';
 
 
 
@@ -100198,12 +100198,6 @@ REVOKE ALL ON FUNCTION "public"."add_copied_work_note"("target" "public"."cases"
 
 
 
-REVOKE ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") TO "authenticated";
-
-
-
 GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "authenticated";
 
@@ -102036,14 +102030,6 @@ REVOKE ALL ON FUNCTION "public"."initials_colour_names"() FROM PUBLIC;
 
 REVOKE ALL ON FUNCTION "public"."is_profile_website"("address" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_profile_website"("address" "text") TO "authenticated";
-
-
-
-REVOKE ALL ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) FROM PUBLIC;
 
 
 
@@ -104736,6 +104722,12 @@ REVOKE ALL ON FUNCTION "public"."finishes_story"("target_chapter" "public"."chap
 
 
 
+REVOKE ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."first_chapter_passage"("wanted_language" "text", "skip_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."first_other_book"("target_series_id" "uuid", "leaving_story_id" "uuid", "item_kind" "text", "item_id" "uuid") FROM PUBLIC;
 
 
@@ -107306,6 +107298,10 @@ GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."passage_reads_alone"("passage" "text", "story_title" "text", "author_name" "text", "is_verse" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."passage_with_lines"("words" "text", "keeps_every_line" boolean) FROM PUBLIC;
 
 
@@ -107319,6 +107315,10 @@ REVOKE ALL ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_ye
 
 
 REVOKE ALL ON FUNCTION "public"."person_time_zone"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."pick_classic_passage"("wanted_language" "text", "skip_slug" "text", "opening_only" boolean) FROM PUBLIC;
 
 
 
