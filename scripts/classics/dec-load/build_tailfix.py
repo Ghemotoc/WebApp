@@ -7,15 +7,16 @@ on the author. Three books lack text of their own, and get it here, from the sou
 download day (the same revision the live book names):
 
 - Les Misérables (fr): the last ten chapters, Tome 5 Livres 8 and 9 (the death of Jean Valjean),
-  built the same way as the 355 chapters live. Hugo's letter to Daelli (the Notes page) stays out,
-  as notes do elsewhere.
+  built the same way as the 355 chapters live, then Hugo's letter to Daelli (18 October 1862), the
+  source's Notes page, as an appendix: it is the author's own text, printed with the book.
 - Rapsodies (Pétrus Borel): the live book is its preface only. The 34 poems follow it, one chapter
   each, named as the book's own table names them; the title pages and the table stay out.
 - 花間集 (四部叢刊本): the edition's supplement is live as 補卷上 only; 補卷下 follows it.
 
 Every row is the live pack row with the chapters added after the ones it has; nothing live changes.
-Usage: build_tailfix.py <out.jsonl.gz>   (appends nothing: writes the three rows; the caller adds
-them to works-decmissing.jsonl.gz)
+The rows go in their own small pack, decendings, loaded right after decreligiousb, so they don't wait
+for the repairs (the coordinator, 25 Dec 2026, after a clean comments and likes check of the three pages).
+Usage: build_tailfix.py <out.jsonl.gz>
 """
 import gzip
 import json
@@ -30,6 +31,7 @@ TOOLS = os.path.join(ROOT, "scripts", "classics", "eu-download", "tools")
 WS_INDEX = os.path.expanduser("~/Ghemotoc/dec-raw/rechap/tools/ws-index.json")
 sys.path.insert(0, TOOLS)
 import build_eu  # noqa: E402
+import convert_ws  # noqa: E402
 from mdtools import split_long  # noqa: E402
 
 WS = json.load(open(WS_INDEX, encoding="utf-8"))
@@ -76,6 +78,11 @@ def miserables():
         made = built(w, subs[t])
         assert len(made) == 1, t
         new.append(made[0])
+    # The Notes page is Hugo's letter, kept whole (as his "NOTE." after Ruy Blas is).
+    items = convert_ws.page_items(subs["Les Misérables/Tome 5/Notes"]["html"], author_notes=True)
+    (t, letter), = convert_ws.chapters_from_items(items, "Notes")
+    assert letter.startswith("### LETTRE À M. DAELLI") and letter.rstrip().endswith("Victor Hugo."), letter[:80]
+    new.append(("Appendice : lettre à M. Daelli", letter))
     return add(w, new)
 
 

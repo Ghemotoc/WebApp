@@ -186,7 +186,7 @@ decnonfictionc	nl-dec-ethica	Ethica	7634	105498	notes	notes, glossary or variant
 decnonfictionc	nl-dec-maximes	Maximes	1484	26475	others on the work	other writers on the work, or the editor's matter
 decownpage	zh-dec-82487bd6e3-2	棠陰比事	664	18066	chinese others	序, 目録, 附録, 跋 or 年譜 by others
 decowntext	zh-dec-1cb3394a5f	慎子 (四部叢刊本)	1468	17153	to read	read: notes, another edition or spelling of the same text, or other writers
-decowntext	zh-dec-744721c78e-2	花間集 (四部叢刊本)	1463	26536	to read	completed in decmissing: 補卷下, the other half of the supplement already live
+decowntext	zh-dec-744721c78e-2	花間集 (四部叢刊本)	1463	26536	to read	completed in decendings: 補卷下, the other half of the supplement already live
 decowntext	zh-dec-744721c78e	花間集	1835	27641	to read	read: notes, another edition or spelling of the same text, or other writers
 decowntext	zh-dec-8e14f4fc7a-2	谷音 (四部叢刊本)	368	7859	chinese others	序, 目録, 附録, 跋 or 年譜 by others
 decowntext	zh-dec-selected-works-324-3e51681b	范文正公集	39952	195705	to read	補編 卷二 to 五 are edicts, colophons and shrine records by others
@@ -268,7 +268,7 @@ fa	fa-saadi-treatises	رسائل سعدی	133221	149691	to read	the other pages 
 fr	fr-caliste-or-letters-written-from-lausanne	Caliste ou Lettres écrites de Lausanne	162602	232626	others on the work	other writers on the work, or the editor's matter
 fr	fr-candide	Candide ou l'Optimisme	1018	36533	to read	read: notes, another edition or spelling of the same text, or other writers
 fr	fr-journey-around-my-room	Voyage autour de ma chambre	586	20307	to read	read: notes, another edition or spelling of the same text, or other writers
-fr	fr-les-miserables	Les Misérables	20035	559477	to read	completed in decmissing: Tome 5 Livres 8 and 9, 10 chapters
+fr	fr-les-miserables	Les Misérables	20035	559477	to read	completed in decendings: Tome 5 Livres 8 and 9 (10 chapters) and Hugo's letter to Daelli as an appendix
 fr	fr-the-imaginary-invalid	Le Malade imaginaire	2149	26929	others on the work	other writers on the work, or the editor's matter
 fr	fr-the-misanthrope	Le Misanthrope	2615	21138	others on the work	other writers on the work, or the editor's matter
 fr	fr-the-mysteries-of-paris	Les Mystères de Paris	79299	668031	others on the work	other writers on the work, or the editor's matter
@@ -285,7 +285,7 @@ newca	ca-visanteta-s-virtue-and-the-mayor-of-favara	El virgo de Visanteta y el a
 newde	de-estonian-fairy-tales	Esthnische Märchen	656	1732	to read	read: notes, another edition or spelling of the same text, or other writers
 newfra	fr-elizabeth-or-the-exiles-of-siberia	Élisabeth	2075	36081	others on the work	other writers on the work, or the editor's matter
 newfra	fr-intendant-bigot	L’intendant Bigot	2705	93150	to read	read: notes, another edition or spelling of the same text, or other writers
-newfrb	fr-rhapsodies	Rapsodies	13505	15187	to read	completed in decmissing: the 34 poems after the preface
+newfrb	fr-rhapsodies	Rapsodies	13505	15187	to read	completed in decendings: the 34 poems after the preface
 newfrb	fr-smarra-or-the-demons-of-the-night	Smarra, ou les démons de la nuit	763	20634	to read	read: notes, another edition or spelling of the same text, or other writers
 newfrb	fr-the-song-of-the-beggars	La Chanson des gueux	2042	40257	notes	notes, glossary or variant readings
 newit	it-naja-tripudians	Naja Tripudians	2744	34520	others on the work	other writers on the work, or the editor's matter
