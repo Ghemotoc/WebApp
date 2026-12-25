@@ -18,6 +18,7 @@ import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibrarySt
 import type { StoryCharacter } from '../api/characters';
 import type { PublicPlan } from '../api/publicPlan';
 import { groupCast } from '../lib/castGroups';
+import { withoutLinkBrackets } from '../lib/crossLinks';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CharacterFace } from './CharacterFace';
@@ -27,8 +28,8 @@ import { ReaderSeriesLabel } from './ReaderSeriesLabel';
 /** A card's line: the one-line summary, else what they do, else nothing (the role is above). */
 function cardLineOf(character: StoryCharacter): string {
   const summary = (character.sheet.summary ?? '').trim();
-  if (summary !== '') return summary;
-  return (character.sheet.occupation ?? '').trim();
+  if (summary !== '') return withoutLinkBrackets(summary);
+  return withoutLinkBrackets((character.sheet.occupation ?? '').trim());
 }
 
 /** "8 characters", or "8 characters, up to chapter 14" once the reader has a place. */

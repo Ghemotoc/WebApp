@@ -2,7 +2,7 @@
  * StorySummary: the lilac hero at the top of the at-a-glance paper (story S1-E17-06; redrawn in
  * NEWLOOK-8a as board E21 draws it, the kit's .athero).
  *
- * Three columns from 1440 px: the 120 px cover; the writer's handle as a kicker, the title, the
+ * Three columns from 1440 px: the 120 px cover; the writer's pen name (else the handle, S1-E17-36) as a kicker, the title, the
  * logline in Literata and a meta line with the writer's own writing status first in bold, then
  * the genre, the audience and the publishing route ("Drafting · Mystery · Young Adult · Chapter
  * by chapter on the site"); then the numbers: Words (the big number, "of 40,000 · 79% of the
@@ -11,7 +11,7 @@
  * stacks. A book of poems shows its own numbers (PoemNumbers: Poems against the target, then Lines,
  * NEWLOOK-8a-2, board E38) and "Poem by poem" for its route.
  * Who uses it: AtAGlance. What it calls: StoryCoverArt and DrawnCover for the cover, MetaLine,
- * useMyNames (the handle), useStoryKindName, WordsProgress and ChaptersAtAGlance.
+ * useMyNames (the writer's name), useStoryKindName, WordsProgress and ChaptersAtAGlance.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -63,7 +63,13 @@ function routeWords(t: ReturnType<typeof useAtlasTranslation>['t'], page: StoryP
   return t(`publishingRoute.${route}`);
 }
 
-/** The handle kicker, the title, the logline and the meta line beside the cover. */
+/** The name readers see: the pen name when there is one, else the handle (S1-E17-36). */
+function shownWriterName(names: ReturnType<typeof useMyNames>['names']): string {
+  if (!names) return '';
+  return names.penName === null || names.penName === '' ? (names.handle ?? '') : names.penName;
+}
+
+/** The writer's name as a kicker, the title, the logline and the meta line beside the cover. */
 function SummaryText({ page, story }: { page: StoryPlanPage; story: MyStory | undefined }) {
   const { t } = useAtlasTranslation();
   const { t: tWriting } = useTranslation('writing');
@@ -75,11 +81,10 @@ function SummaryText({ page, story }: { page: StoryPlanPage; story: MyStory | un
     categorySlug: page.story.categorySlug,
   });
   const { plan } = page;
+  const writerName = shownWriterName(names);
   return (
     <div className="flex min-w-0 flex-col">
-      {typeof names?.handle === 'string' && names.handle !== '' && (
-        <p className="m-0 eyebrow">{names.handle}</p>
-      )}
+      {writerName !== '' && <p className="m-0 eyebrow">{writerName}</p>}
       <h2 id="atlas-summary-title" className="m-0 mt-1 type-h2 break-words text-ink-heading">
         {page.story.title}
       </h2>
@@ -91,7 +96,8 @@ function SummaryText({ page, story }: { page: StoryPlanPage; story: MyStory | un
           { text: t(`writingStatus.${plan.writingStatus}`), kind: 'state' },
           { text: kindName },
           { text: tWriting(`rating.${page.story.rating}`) },
-          { text: routeWords(t, page) },
+          // No route picked yet says nothing here: "Not decided yet" alone reads as a riddle.
+          { text: plan.publishingRoute === 'undecided' ? '' : routeWords(t, page) },
         ]}
       />
     </div>

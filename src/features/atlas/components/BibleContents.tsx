@@ -89,12 +89,12 @@ function ContentsSection({
   return (
     <li className="flex min-w-0 flex-col gap-1">
       <div className="flex items-center justify-between gap-2">
-        <h3
+        <h2
           id={headingId}
           className="m-0 min-w-0 type-label font-semibold break-words text-ink-heading"
         >
           {sectionName}
-        </h3>
+        </h2>
         {/* The "+" has no words, so its name says what it adds and where (WCAG 4.1.2); 44 px
             is over the 24 px smallest target (WCAG 2.5.8). */}
         <button

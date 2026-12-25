@@ -87,7 +87,7 @@ async function deleteOpenEntry(page: Page, title: string, answer: 'Keep it' | 'Y
 async function contentsOrder(page: Page): Promise<string[]> {
   return page
     .getByRole('navigation', { name: 'Sections of the story world' })
-    .getByRole('heading', { level: 3 })
+    .getByRole('heading', { level: 2 })
     .allTextContents();
 }
 

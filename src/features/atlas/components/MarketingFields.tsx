@@ -129,6 +129,8 @@ export function MarketingFields({ slug, notes, saveNote }: MarketingFieldsProps)
         <div className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
           <div className="min-w-0 sm:col-span-2">
             <NoteField field="back_cover_blurb" hint={blurbHint} {...fields} />
+            {/* Under the text it copies, not under the query pitch (S1-E17-36). */}
+            <UseBlurbOnStoryPage slug={slug} blurb={notes.back_cover_blurb} />
           </div>
           <NoteField field="comparable_titles" {...fields} />
           <NoteField field="hooks_keywords" {...fields} />
@@ -141,7 +143,6 @@ export function MarketingFields({ slug, notes, saveNote }: MarketingFieldsProps)
             />
           </div>
         </div>
-        <UseBlurbOnStoryPage slug={slug} blurb={notes.back_cover_blurb} />
       </FieldGroup>
       <FieldGroup id="atlas-marketing-launch-heading" heading={t('marketing.launchHeading')}>
         <NoteField field="launch_notes" {...fields} />

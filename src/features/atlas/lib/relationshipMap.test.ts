@@ -119,6 +119,20 @@ describe('layoutRelationshipMap', () => {
     expect(bent.edges[0]?.path).not.toBe(bent.edges[1]?.path);
   });
 
+  it('bends a line round the card that stands between its two ends (S1-E17-36)', () => {
+    // Four people in one row: a is linked to c, and b stands between them.
+    const links = [link('1', 'a', 'b'), link('2', 'a', 'c'), link('3', 'c', 'd')];
+    const layout = layoutRelationshipMap(['a', 'b', 'c', 'd'], links, links);
+    const between = layout.nodes.find((node) => node.id === 'b');
+    const path = layout.edges.find((edge) => edge.relationship.id === '2')?.path ?? '';
+    const numbers = path.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+    const [, startY = 0, , controlY = 0, , endY = 0] = numbers;
+    // Halfway along, right under b, the line runs below the card, and the map has room for it.
+    const middleY = startY / 4 + controlY / 2 + endY / 4;
+    expect(middleY).toBeGreaterThan((between?.y ?? 0) + 52);
+    expect(middleY).toBeLessThan(layout.height);
+  });
+
   it('sizes the map to hold every card', () => {
     const layout = layoutRelationshipMap(saltMineIds, saltMine, saltMine);
     for (const node of layout.nodes) {

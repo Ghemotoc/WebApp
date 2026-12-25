@@ -76,11 +76,12 @@
     <string name="atlas__save__saving">Se salvează…</string>
     <string name="atlas__save__saved">Salvat</string>
     <string name="atlas__save__failed">Nesalvat. Textul e tot aici; reîncercăm la următoarea schimbare.</string>
+    <string name="atlas__save__refused">Nesalvat. Scoate etichetele HTML, de exemplu &lt;b&gt;, și linkurile care nu încep cu https://.</string>
     <string name="atlas__details__heading">Detaliile poveștii</string>
     <string name="atlas__details__sharedHint">Titlul, genul și clasificarea se schimbă și pe pagina poveștii. Restul rămâne privat.</string>
     <string name="atlas__details__title">Titlu</string>
     <string name="atlas__details__titleRequired">Dă-i poveștii un titlu.</string>
-    <string name="atlas__details__genre">Gen</string>
+    <string name="atlas__details__genre">Categorie</string>
     <string name="atlas__details__audience">Clasificare</string>
     <string name="atlas__details__logline">Rezumat</string>
     <string name="atlas__details__loglineHint">Povestea în una-două propoziții.</string>
@@ -1449,7 +1450,7 @@
     <string name="atlas__download__part__storyline">Firul poveștii</string>
     <string name="atlas__download__part__chapterPlans">Planurile capitolelor</string>
     <string name="atlas__download__part__marketing">Pagina de promovare</string>
-    <string name="atlas__download__partNote__cast">Personajele, detaliile lor, relațiile și arborele genealogic</string>
+    <string name="atlas__download__partNote__cast">Personajele, detaliile și relațiile lor</string>
     <string name="atlas__download__partNote__world">Locuri, obiecte și fiecare secțiune a lumii</string>
     <string name="atlas__download__partNote__ideas">Idei păstrate pentru mai târziu</string>
     <string name="atlas__download__partNote__storyline">Evenimentele de pe cronologie, de la cel mai vechi</string>
@@ -1457,7 +1458,7 @@
     <string name="atlas__download__partNote__marketing">Prezentarea, argumentul și publicul</string>
     <string name="atlas__download__partsRequired">Bifează cel puțin o parte.</string>
     <string name="atlas__download__pictures">Imagini</string>
-    <string name="atlas__download__picturesNote">Doar imaginile verificate. Celelalte arată inițialele.</string>
+    <string name="atlas__download__picturesNote">Personajele fără imagine apar cu inițiale.</string>
     <string name="atlas__download__private">Notițe private</string>
     <string name="atlas__download__privateNote">Notițe doar pentru autor. Oprește-le înainte să trimiți unui editor.</string>
     <string name="atlas__download__premiumNote">Descărcarea Atlasului vine cu Premium.</string>

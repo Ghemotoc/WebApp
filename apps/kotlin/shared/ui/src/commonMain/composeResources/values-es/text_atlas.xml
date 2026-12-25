@@ -83,11 +83,12 @@
     <string name="atlas__save__saving">Guardando…</string>
     <string name="atlas__save__saved">Guardado</string>
     <string name="atlas__save__failed">No se guardó. El texto sigue aquí; lo intentaremos de nuevo con el próximo cambio.</string>
+    <string name="atlas__save__refused">No se guardó. Quita las etiquetas HTML, como &lt;b&gt;, y los enlaces que no empiecen por https://.</string>
     <string name="atlas__details__heading">Datos de la historia</string>
     <string name="atlas__details__sharedHint">El título, el género y la clasificación también cambian en la página de la historia. El resto es privado.</string>
     <string name="atlas__details__title">Título</string>
     <string name="atlas__details__titleRequired">Ponle un título a la historia.</string>
-    <string name="atlas__details__genre">Género</string>
+    <string name="atlas__details__genre">Categoría</string>
     <string name="atlas__details__audience">Clasificación</string>
     <string name="atlas__details__logline">Resumen en una frase</string>
     <string name="atlas__details__loglineHint">La historia en una o dos frases.</string>
@@ -1487,7 +1488,7 @@
     <string name="atlas__download__part__storyline">Trama</string>
     <string name="atlas__download__part__chapterPlans">Planes de los capítulos</string>
     <string name="atlas__download__part__marketing">Página de promoción</string>
-    <string name="atlas__download__partNote__cast">Los personajes, sus detalles, sus relaciones y el árbol genealógico</string>
+    <string name="atlas__download__partNote__cast">Los personajes, sus detalles y sus relaciones</string>
     <string name="atlas__download__partNote__world">Lugares, objetos y todas las secciones del mundo</string>
     <string name="atlas__download__partNote__ideas">Ideas guardadas para más adelante</string>
     <string name="atlas__download__partNote__storyline">Sucesos de la cronología, del más antiguo al más reciente</string>
@@ -1495,7 +1496,7 @@
     <string name="atlas__download__partNote__marketing">Texto, presentación y público</string>
     <string name="atlas__download__partsRequired">Marca al menos una parte.</string>
     <string name="atlas__download__pictures">Imágenes</string>
-    <string name="atlas__download__picturesNote">Solo las imágenes revisadas. En las demás se ven las iniciales.</string>
+    <string name="atlas__download__picturesNote">Los personajes sin imagen aparecen con iniciales.</string>
     <string name="atlas__download__private">Notas privadas</string>
     <string name="atlas__download__privateNote">Notas que solo ve quien escribe. Desactívalas antes de enviarlo a una editorial.</string>
     <string name="atlas__download__premiumNote">Las descargas del Atlas vienen con Premium.</string>

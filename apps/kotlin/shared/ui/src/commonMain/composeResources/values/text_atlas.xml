@@ -76,11 +76,12 @@
     <string name="atlas__save__saving">Saving…</string>
     <string name="atlas__save__saved">Saved</string>
     <string name="atlas__save__failed">Not saved. The text is still here; we retry on the next change.</string>
+    <string name="atlas__save__refused">Not saved. Take out HTML tags, such as &lt;b&gt;, and links that don’t start with https://.</string>
     <string name="atlas__details__heading">Story details</string>
     <string name="atlas__details__sharedHint">Title, genre and rating also change on the story page. The rest stays private.</string>
     <string name="atlas__details__title">Title</string>
     <string name="atlas__details__titleRequired">Give the story a title.</string>
-    <string name="atlas__details__genre">Genre</string>
+    <string name="atlas__details__genre">Category</string>
     <string name="atlas__details__audience">Rating</string>
     <string name="atlas__details__logline">Logline</string>
     <string name="atlas__details__loglineHint">The story in a sentence or two.</string>
@@ -1449,7 +1450,7 @@
     <string name="atlas__download__part__storyline">Storyline</string>
     <string name="atlas__download__part__chapterPlans">Chapter plans</string>
     <string name="atlas__download__part__marketing">Marketing page</string>
-    <string name="atlas__download__partNote__cast">Characters, their details, relationships and the family tree</string>
+    <string name="atlas__download__partNote__cast">Characters, their details and relationships</string>
     <string name="atlas__download__partNote__world">Places, things and every world section</string>
     <string name="atlas__download__partNote__ideas">Ideas kept for later</string>
     <string name="atlas__download__partNote__storyline">Events on the timeline, earliest first</string>
@@ -1457,7 +1458,7 @@
     <string name="atlas__download__partNote__marketing">Blurb, pitch and audience</string>
     <string name="atlas__download__partsRequired">Select at least one part.</string>
     <string name="atlas__download__pictures">Pictures</string>
-    <string name="atlas__download__picturesNote">Only checked pictures. Others show initials.</string>
+    <string name="atlas__download__picturesNote">Characters without a picture show initials.</string>
     <string name="atlas__download__private">Private notes</string>
     <string name="atlas__download__privateNote">Writer-only notes. Turn off before sending to an editor.</string>
     <string name="atlas__download__premiumNote">Atlas downloads come with Premium.</string>

@@ -12,6 +12,7 @@ import { MetaLine } from '@/components/ui/MetaLine';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 
 import type { JoinOtherItem, OtherItemChoice } from '../api/seriesJoin';
+import { withoutLinkBrackets } from '../lib/crossLinks';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 /** What the list needs. */
@@ -38,14 +39,14 @@ function OtherItemRow({
     <li className="flex flex-col gap-3 border-t border-border py-3 md:flex-row md:items-center md:justify-between">
       <div className="min-w-0">
         <p className="m-0 line-clamp-2 type-label font-semibold break-words text-ink-heading">
-          {item.name}
+          {withoutLinkBrackets(item.name)}
         </p>
         <MetaLine
           facts={[{ text: t(`series.join.kind.${item.kind}`), kind: 'state' }, { text: where }]}
         />
       </div>
       <SegmentedControl
-        legend={t('series.join.others.legend', { name: item.name })}
+        legend={t('series.join.others.legend', { name: withoutLinkBrackets(item.name) })}
         isLegendVisible={false}
         name={`join-other-${item.id}`}
         options={[

@@ -23,6 +23,8 @@ import {
   type StoryBible,
 } from '../api/bible';
 
+import { useRefreshSectionCounts } from './useRefreshSectionCounts';
+
 /**
  * Follows one story's bible.
  *
@@ -34,6 +36,7 @@ import {
 export function useStoryBible(slug: string) {
   const { userId } = useSession();
   const queryClient = useQueryClient();
+  const refreshCounts = useRefreshSectionCounts(slug);
   const queryKey = storyBibleQueryKey(userId, slug);
   const bible = useQuery<StoryBible | null>({
     queryKey,
@@ -44,7 +47,7 @@ export function useStoryBible(slug: string) {
   /** Runs one change, then reads the bible again. */
   async function changeThenRefresh<Result>(change: () => Promise<Result>): Promise<Result> {
     const result = await change();
-    await queryClient.invalidateQueries({ queryKey });
+    await Promise.all([queryClient.invalidateQueries({ queryKey }), refreshCounts()]);
     return result;
   }
 

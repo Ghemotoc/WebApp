@@ -40,7 +40,7 @@ export function AtlasSearchParts({ ticked, onChange }: AtlasSearchPartsProps) {
       <h2 id="atlas-parts-heading" className="m-0 type-subheading text-ink-heading">
         {t('search.side.heading')}
       </h2>
-      <fieldset className="m-0 flex flex-col border-0 border-b border-border p-0 pb-4">
+      <fieldset className="m-0 flex flex-col border-0 p-0">
         <legend className="mb-1 p-0 type-label font-semibold text-ink-heading">
           {t('search.side.legend')}
         </legend>

@@ -152,8 +152,8 @@ async function showView(page: Page, name: string) {
 }
 
 /**
- * One column of the board by its act's name: "Act 2 · Act II" on the board (board E28,
- * NEWLOOK-8b), or "No act".
+ * One column of the board by its act's name: "Act 2" until the writer names it, then
+ * "Act 2 · Aftermath" (board E28, NEWLOOK-8b; S1-E17-36), or "No act".
  */
 function actColumn(page: Page, name: string) {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -292,10 +292,10 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
   }) => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await showView(page, 'Board');
-    for (const name of ['Act I', 'Act II', 'Act III', 'No act']) {
+    for (const name of ['Act 1', 'Act 2', 'Act 3', 'No act']) {
       await expect(actColumn(page, name)).toBeVisible();
     }
-    expect(await columnTitles(page, 'Act I')).toEqual(['Furtuna', 'Calmul']);
+    expect(await columnTitles(page, 'Act 1')).toEqual(['Furtuna', 'Calmul']);
     const storm = page.getByTestId('atlas-board-card').filter({ hasText: 'Furtuna' });
     await expect(storm).toContainText('Chapter 1');
     // The new look's card (board E28, NEWLOOK-8b): what readers see first, then who tells it.
@@ -349,7 +349,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
   }) => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await moveByMenu(page, 'Calmul', 'Earlier');
-    await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Calmul', 'Furtuna']);
+    await expect.poll(() => columnTitles(page, 'Act 1')).toEqual(['Calmul', 'Furtuna']);
     await expect(page.getByTestId('atlas-board-move-notice')).toHaveCount(0);
     await expect.poll(bookOrder).toBe('Calmul,Furtuna,Zorii');
     // The chapter numbers follow by themselves.
@@ -358,7 +358,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     );
     await expectMoveUnavailable(page, 'Calmul', 'Earlier');
     await moveByMenu(page, 'Calmul', 'Next act');
-    await expect.poll(() => columnTitles(page, 'Act II')).toEqual(['Calmul']);
+    await expect.poll(() => columnTitles(page, 'Act 2')).toEqual(['Calmul']);
     await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
     await expectMoveUnavailable(page, 'Zorii', 'Next act');
     await page.context().close();
@@ -367,19 +367,19 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
   test('with a keyboard, Space picks a card up by its grip, the arrow keys move it and Space puts it down', async ({
     browser,
   }) => {
-    // Board E28 (NEWLOOK-8b). The test before leaves Calmul alone in Act II; this one takes it to
-    // Act I and back, so the order the next tests start from stays the same.
+    // Board E28 (NEWLOOK-8b). The test before leaves Calmul alone in Act 2; this one takes it to
+    // Act 1 and back, so the order the next tests start from stays the same.
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     const grip = page.getByRole('button', { name: 'Pick up Chapter 2: Calmul', exact: true });
     await grip.focus();
     await page.keyboard.press('Space');
     await expect(grip).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('ArrowLeft');
-    await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Furtuna', 'Calmul']);
+    await expect.poll(() => columnTitles(page, 'Act 1')).toEqual(['Furtuna', 'Calmul']);
     // Focus stays on the grip, so the next arrow key moves the same card again.
     await expect(grip).toBeFocused();
     await page.keyboard.press('ArrowRight');
-    await expect.poll(() => columnTitles(page, 'Act II')).toEqual(['Calmul']);
+    await expect.poll(() => columnTitles(page, 'Act 2')).toEqual(['Calmul']);
     await expect(grip).toBeFocused();
     await page.keyboard.press('Space');
     await expect(grip).toHaveAttribute('aria-pressed', 'false');
@@ -397,14 +397,14 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
       await route.fulfill({ status: 500, body: '{"message":"broken on purpose"}' });
     });
     await moveByMenu(page, 'Calmul', 'Previous act');
-    // Within the held second the card already sits in Act I (design books 13).
+    // Within the held second the card already sits in Act 1 (design books 13).
     await expect
-      .poll(() => columnTitles(page, 'Act I'), { timeout: 500 })
+      .poll(() => columnTitles(page, 'Act 1'), { timeout: 500 })
       .toEqual(['Furtuna', 'Calmul']);
     await expect(
       page.getByText('Couldn’t move the chapter. The board shows the saved order'),
     ).toBeVisible();
-    await expect.poll(() => columnTitles(page, 'Act II')).toContain('Calmul');
+    await expect.poll(() => columnTitles(page, 'Act 2')).toContain('Calmul');
     await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
     await page.context().close();
   });
@@ -417,7 +417,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     // shard 4), though it passes on a quieter machine. It gets three times the time, not fewer steps.
     test.slow();
     const page = await openAs(browser, 'adult_writer', storylineAddress);
-    await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Furtuna']);
+    await expect.poll(() => columnTitles(page, 'Act 1')).toEqual(['Furtuna']);
     // While held, a dashed gap opens where the card will land; Zorii is the epilogue, so it has
     // no number to become.
     await dragCard(page, 'Zorii', 'Furtuna', async () => {
@@ -434,22 +434,22 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     // before the board takes it up (#823 shard 1 hung here once, then passed in 7 s on retry).
     await dragUntilAsked(page, 'Zorii', 'Furtuna', question);
     await question.getByRole('button', { name: 'Move it' }).click();
-    await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Zorii', 'Furtuna']);
+    await expect.poll(() => columnTitles(page, 'Act 1')).toEqual(['Zorii', 'Furtuna']);
     await expect.poll(bookOrder).toBe('Zorii,Furtuna,Calmul');
     // Back again with a button: Furtuna earlier also changes what readers see.
     await moveByMenu(page, 'Furtuna', 'Earlier');
     await question.getByRole('button', { name: 'Move it' }).click();
-    await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Furtuna', 'Zorii']);
+    await expect.poll(() => columnTitles(page, 'Act 1')).toEqual(['Furtuna', 'Zorii']);
     await expect.poll(bookOrder).toBe('Furtuna,Zorii,Calmul');
     await page.context().close();
   });
 
   test('"Add chapter" adds a draft at the end of its act', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
-    await page.getByRole('button', { name: 'Add chapter to Act I', exact: true }).click();
-    await expect(actColumn(page, 'Act I').getByTestId('atlas-board-card')).toHaveCount(3);
+    await page.getByRole('button', { name: 'Add chapter to Act 1', exact: true }).click();
+    await expect(actColumn(page, 'Act 1').getByTestId('atlas-board-card')).toHaveCount(3);
     await expect.poll(bookOrder).toBe('Furtuna,Zorii,,Calmul');
-    await expect(actColumn(page, 'Act I').getByTestId('atlas-board-card').last()).toContainText(
+    await expect(actColumn(page, 'Act 1').getByTestId('atlas-board-card').last()).toContainText(
       'Untitled chapter',
     );
     await page.context().close();
@@ -651,9 +651,9 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await page.getByRole('button', { name: 'Add', exact: true }).dblclick();
     // The new act is a column after the others, before "No act".
     await expect(page.getByTestId('atlas-board-column').getByRole('heading')).toHaveText([
-      'Act 1 · Act I',
-      'Act 2 · Act II',
-      'Act 3 · Act III',
+      'Act 1',
+      'Act 2',
+      'Act 3',
       'Act 4 · Epilogue',
       'No act',
     ]);

@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { LinkTarget } from '../api/links';
 
-import { buildLinkIndex, linkNamesIn, resolveCrossLink, splitCrossLinks } from './crossLinks';
+import {
+  buildLinkIndex,
+  linkNamesIn,
+  resolveCrossLink,
+  splitCrossLinks,
+  withoutLinkBrackets,
+} from './crossLinks';
 
 const ana: LinkTarget = { kind: 'character', ref: 'a1', title: 'Ana', names: ['Ana', 'Ani'] };
 const lighthouse: LinkTarget = { kind: 'entry', ref: 'e1', title: 'Farul', names: ['Farul'] };
@@ -59,5 +65,13 @@ describe('resolveCrossLink', () => {
 
   it('answers null for a name nothing has yet', () => {
     expect(resolveCrossLink('Bogdan', index)).toBeNull();
+  });
+});
+
+describe('withoutLinkBrackets (S1-E17-36)', () => {
+  it('shows a link as its name where only words fit', () => {
+    expect(withoutLinkBrackets('Daughter of [[Ilie]], from [[Port]]')).toBe(
+      'Daughter of Ilie, from Port',
+    );
   });
 });

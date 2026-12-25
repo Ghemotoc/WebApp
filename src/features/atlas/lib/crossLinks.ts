@@ -53,6 +53,17 @@ export function splitCrossLinks(text: string): TextPiece[] {
 }
 
 /**
+ * A text with its [[Name]] links as plain names, for places that show words only: a card that is
+ * one link already, a search result, a page's title (S1-E17-36).
+ *
+ * @param text - any text the writer typed
+ * @returns the text without the link brackets, also a bracket a snippet cut in half
+ */
+export function withoutLinkBrackets(text: string): string {
+  return text.replaceAll('[[', '').replaceAll(']]', '');
+}
+
+/**
  * The different link names in a text, in the order they first appear (for the chips under an
  * editing field).
  *

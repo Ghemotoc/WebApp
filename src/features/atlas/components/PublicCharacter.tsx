@@ -19,9 +19,11 @@ import { ReportButton } from '@/features/reporting/components/ReportButton';
 
 import { sheetGroups, type SheetGroup, type StoryCharacter } from '../api/characters';
 import type { PublicPlan } from '../api/publicPlan';
+import { withoutLinkBrackets } from '../lib/crossLinks';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CharacterFace } from './CharacterFace';
+import { CrossLinkText } from './CrossLinkText';
 import { PlanGuardPill } from './PlanGuardPill';
 import { PublicCharacterConnections } from './PublicCharacterConnections';
 import { PublicSheetSection, type SheetFact } from './PublicSheetSection';
@@ -44,7 +46,7 @@ function useExtraFacts(plan: PublicPlan, character: StoryCharacter): SheetFact[]
     .map((field) => ({
       key: field.id,
       label: field.name,
-      value: character.customValues[field.id],
+      value: <CrossLinkText text={character.customValues[field.id] ?? ''} />,
     }));
   // Step 2: the first appearance, as a link to that chapter.
   const chapter = plan.chapters.find((candidate) => candidate.code === character.firstAppearance);
@@ -98,7 +100,7 @@ function CharacterHead({
         <MetaLine
           facts={[
             { text: t(`characters.role.${character.role}`), kind: 'state' },
-            { text: character.sheet.age_or_born ?? '' },
+            { text: withoutLinkBrackets(character.sheet.age_or_born ?? '') },
             { text: character.sheet.pronouns ?? '' },
           ]}
         />

@@ -151,7 +151,11 @@ function runOptions(client: AppSupabaseClient) {
       chapter: { draft: 'Draft', scheduled: 'Scheduled', published: 'Published' },
     },
     formatDate: (isoDate: string) => isoDate.slice(0, 10),
-    planText: { atlas: (key: string) => key, own: (key: string) => key },
+    planText: {
+      atlas: (key: string) => key,
+      own: (key: string) => key,
+      formatNumber: (count: number) => String(count),
+    },
     libraryLabels: {
       shelf: 'Shelf',
       title: 'Title',

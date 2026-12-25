@@ -54,7 +54,7 @@ import { buildExportZip, type ZipEntry } from './buildExportZip';
 import { exportGuideFile, type ExportGuideWords } from './exportGuide';
 import { libraryCsvFile, withLibraryLinks, type LibraryCsvLabels } from './libraryForExport';
 import { pictureForWord } from './pictureForWord';
-import { plansFrom, type PlanWords } from './planForWord';
+import { plansFrom, type PlanText } from './planForWord';
 import { wordFileName, wordInputFrom, type StatusLabels, type WordInput } from './storiesForWord';
 
 /** What a run needs from the screen: the client and the words, already translated. */
@@ -64,7 +64,7 @@ export interface DataExportRunOptions {
   statusLabels: StatusLabels;
   formatDate: WordDateFormatter;
   /** The atlas and dataExport texts, for the plan's Word file. */
-  planText: Pick<PlanWords, 'atlas' | 'own'>;
+  planText: PlanText;
   /** Draws a picture for Word; the browser's canvas by default, a fake in tests. */
   preparePicture?: (file: Blob) => Promise<WordPicture | null>;
   /**

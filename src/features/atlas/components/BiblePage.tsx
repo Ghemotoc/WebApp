@@ -16,7 +16,7 @@
  * SeriesListTools and AddFromSeriesDialog for the series.
  */
 import { useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { ChevronLeftIcon } from '@/components/icons/ChevronLeftIcon';
@@ -28,6 +28,7 @@ import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryBible } from '../api/bible';
+import { isNewItemState, newItemState, useFocusNewItem } from '../hooks/useFocusNewItem';
 import { useStoryBible } from '../hooks/useStoryBible';
 import { filterBySeries, type SeriesFilter } from '../lib/seriesFilter';
 import { writeAddressFor } from '../lib/writeAddress';
@@ -63,6 +64,8 @@ function OpenEntry({ slug, bible, entryId }: { slug: string; bible: StoryBible; 
   const [searchParams] = useSearchParams();
   const changers = useStoryBible(slug);
   const entry = bible.entries.find((candidate) => candidate.id === entryId);
+  const { state } = useLocation();
+  useFocusNewItem('atlas-bible-entry-title', entry !== undefined && isNewItemState(state));
   if (entry === undefined) return <Notice tone="info">{t('bible.entryNotFound')}</Notice>;
   return (
     <BibleEntryView
@@ -108,7 +111,7 @@ function BibleBody({
   /** "New entry in …": makes one with the default title and opens it for writing. */
   async function createEntry(sectionId: string) {
     const newId = await changers.createEntry(sectionId, t('bible.contents.newEntryName'));
-    await navigate(`${bibleAddress}/${newId}?edit`);
+    await navigate(`${bibleAddress}/${newId}?edit`, { state: newItemState });
   }
 
   return (
@@ -180,7 +183,7 @@ function NewEntryButton({
     setFailed(false);
     try {
       const newId = await changers.createEntry(inSection, t('bible.contents.newEntryName'));
-      await navigate(`/plan/s/${slug}/world/${newId}?edit`);
+      await navigate(`/plan/s/${slug}/world/${newId}?edit`, { state: newItemState });
     } catch {
       setFailed(true);
     }

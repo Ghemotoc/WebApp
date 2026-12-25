@@ -22,7 +22,7 @@
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 
 import {
   homeNavigationPlaceholder,
@@ -75,6 +75,8 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
   const { t } = useTranslation();
   // Where "Home" goes: "/", the member's Home or the public home page (user story 1.1).
   const homeAddress = useHomeAddress();
+  // Story Atlas (/plan) belongs to Write, so the bar says where the writer is (S1-E17-36).
+  const isInStoryAtlas = /^\/plan(\/|$)/.test(useLocation().pathname);
   return (
     // 20 px apart under 1,200 px, 24 px from there (kit/ag.css .nav).
     <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 p-0 min-[1200px]:gap-x-6">
@@ -83,7 +85,11 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
           <NavLink
             to={item.href === homeNavigationPlaceholder ? homeAddress : item.href}
             end={item.href !== '/write'}
-            className={topBarLinkClasses}
+            className={({ isActive }) =>
+              topBarLinkClasses({
+                isActive: isActive || (isInStoryAtlas && item.href === '/write'),
+              })
+            }
           >
             {t(item.labelKey)}
           </NavLink>

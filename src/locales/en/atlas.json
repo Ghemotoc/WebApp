@@ -59,14 +59,15 @@
   "save": {
     "saving": "Saving…",
     "saved": "Saved",
-    "failed": "Not saved. The text is still here; we retry on the next change."
+    "failed": "Not saved. The text is still here; we retry on the next change.",
+    "refused": "Not saved. Take out HTML tags, such as <b>, and links that don’t start with https://."
   },
   "details": {
     "heading": "Story details",
     "sharedHint": "Title, genre and rating also change on the story page. The rest stays private.",
     "title": "Title",
     "titleRequired": "Give the story a title.",
-    "genre": "Genre",
+    "genre": "Category",
     "audience": "Rating",
     "logline": "Logline",
     "loglineHint": "The story in a sentence or two.",
@@ -1396,7 +1397,7 @@
       "marketing": "Marketing page"
     },
     "partNote": {
-      "cast": "Characters, their details, relationships and the family tree",
+      "cast": "Characters, their details and relationships",
       "world": "Places, things and every world section",
       "ideas": "Ideas kept for later",
       "storyline": "Events on the timeline, earliest first",
@@ -1405,7 +1406,7 @@
     },
     "partsRequired": "Select at least one part.",
     "pictures": "Pictures",
-    "picturesNote": "Only checked pictures. Others show initials.",
+    "picturesNote": "Characters without a picture show initials.",
     "private": "Private notes",
     "privateNote": "Writer-only notes. Turn off before sending to an editor.",
     "premiumNote": "Atlas downloads come with Premium.",

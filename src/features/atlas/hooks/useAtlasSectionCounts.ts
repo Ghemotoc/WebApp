@@ -28,8 +28,8 @@ export function useAtlasSectionCounts(slug: string): AtlasSectionCounts | undefi
   const counts = useQuery<AtlasSectionCounts | null>({
     queryKey: atlasSectionCountsQueryKey(userId, slug),
     enabled: userId !== null && slug !== '',
-    // Read again each time an Atlas page opens (the frame mounts with it), so an add on one page
-    // shows in the counts on the next.
+    // Read again each time an Atlas page opens (the frame mounts with it), and after each
+    // add on the page itself (useRefreshSectionCounts).
     queryFn: async () => fetchAtlasSectionCounts(await requireClient(), slug),
   });
   return counts.data ?? undefined;

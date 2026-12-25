@@ -44,7 +44,8 @@ export function FirstStepsCard({ page }: { page: StoryPlanPage }) {
   const { t } = useAtlasTranslation();
   // Counted once per page load; later pages of the same session don't count (story 6.2).
   const [visits] = useState(countAtlasVisit);
-  if (!showsAddHints(visits)) return null;
+  // Two characters and more: the first steps are taken (S1-E17-36).
+  if (!showsAddHints(visits) || page.cast.count >= 2) return null;
   const linkClass = 'text-link underline';
   return (
     <section

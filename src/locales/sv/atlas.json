@@ -59,14 +59,15 @@
   "save": {
     "saving": "Sparar …",
     "saved": "Sparat",
-    "failed": "Inte sparat. Texten finns kvar här, och vi försöker igen vid nästa ändring."
+    "failed": "Inte sparat. Texten finns kvar här, och vi försöker igen vid nästa ändring.",
+    "refused": "Inte sparat. Ta bort HTML-taggar, till exempel <b>, och länkar som inte börjar med https://."
   },
   "details": {
     "heading": "Om berättelsen",
     "sharedHint": "Titel, genre och åldersgräns ändras också på berättelsens sida. Resten är privat.",
     "title": "Titel",
     "titleRequired": "Ge berättelsen en titel.",
-    "genre": "Genre",
+    "genre": "Kategori",
     "audience": "Åldersgräns",
     "logline": "Logline",
     "loglineHint": "Berättelsen i en mening eller två.",
@@ -1396,7 +1397,7 @@
       "marketing": "Marknadsföring"
     },
     "partNote": {
-      "cast": "Karaktärer, uppgifter om dem, relationer och släktträdet",
+      "cast": "Karaktärer, uppgifter om dem och relationer",
       "world": "Platser, saker och alla avdelningar i världen",
       "ideas": "Idéer sparade till senare",
       "storyline": "Händelser på tidslinjen, tidigast först",
@@ -1405,7 +1406,7 @@
     },
     "partsRequired": "Markera minst en del.",
     "pictures": "Bilder",
-    "picturesNote": "Bara kontrollerade bilder. Andra visar initialer.",
+    "picturesNote": "Karaktärer utan bild visas med initialer.",
     "private": "Privata anteckningar",
     "privateNote": "Anteckningar som bara skribenten ser. Slå av innan du skickar filen till en redaktör.",
     "premiumNote": "Nedladdning av atlasen ingår i Premium.",

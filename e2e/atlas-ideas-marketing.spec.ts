@@ -256,7 +256,7 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     // Board E32: the page doesn't repeat the logline, genre, audience or route; it says where
     // they are written.
     await expect(page.getByRole('textbox', { name: 'Logline' })).toHaveCount(0);
-    await expect(page.getByLabel('Genre')).toHaveCount(0);
+    await expect(page.getByLabel('Category')).toHaveCount(0);
     await expect(page.getByText('Logline and publishing route match At a glance')).toBeVisible();
     const notes = [
       ['back_cover_blurb', 'Back-cover blurb', 'A dark lighthouse and a quiet island.'],

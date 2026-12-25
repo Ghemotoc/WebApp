@@ -14,6 +14,8 @@ import type { ReactNode } from 'react';
 import { sheetGroups, type SheetGroup, type StoryCharacter } from '../api/characters';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { CrossLinkText } from './CrossLinkText';
+
 /** One label and its value, already worded. */
 export interface SheetFact {
   key: string;
@@ -39,7 +41,8 @@ function useGroupFacts(group: SheetGroup, character: StoryCharacter): SheetFact[
     .map((key) => ({
       key,
       label: t(`characters.fields.${key}`),
-      value: character.sheet[key],
+      // [[Name]] reads as the name: a link when readers can open it, plain words when not.
+      value: <CrossLinkText text={character.sheet[key] ?? ''} />,
     }));
 }
 

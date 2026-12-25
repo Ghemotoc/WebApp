@@ -131,7 +131,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await expect(plan.getByText('Point of view, date, act, place and scenes.')).toBeVisible();
     await pick(page, 'atlas-chapter-kind', 'Prologue');
     await pick(page, 'atlas-chapter-pov', 'Ana');
-    await pick(page, 'atlas-chapter-act', 'Act I');
+    await pick(page, 'atlas-chapter-act', 'Act 1');
     await type(page, 'atlas-chapter-target', '3,000');
     await expect(page.getByTestId('atlas-chapter-words')).toHaveText('4 / 3,000 words');
     await expect(plan.getByText('4 of 3,000 words', { exact: true })).toBeVisible();

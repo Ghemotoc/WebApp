@@ -116,7 +116,7 @@ function ShownNotes({
       <IdeaRows slug={slug} ideas={ideas} shown={open} id={listId} label={t('ideas.openLabel')} />
       {done.length > 0 && (
         <div className="flex min-w-0 flex-col gap-2 pt-4">
-          <h3 id="atlas-ideas-done-heading" className="m-0 eyebrow pl-3">
+          <h3 id="atlas-ideas-done-heading" className="m-0 eyebrow">
             {t('ideas.doneHeading')}
           </h3>
           <IdeaRows

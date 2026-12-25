@@ -59,14 +59,15 @@
   "save": {
     "saving": "Wird gespeichert …",
     "saved": "Gespeichert",
-    "failed": "Nicht gespeichert. Der Text ist noch da; bei der nächsten Änderung versuchen wir es wieder."
+    "failed": "Nicht gespeichert. Der Text ist noch da; bei der nächsten Änderung versuchen wir es wieder.",
+    "refused": "Nicht gespeichert. Entferne HTML-Tags wie <b> und Links, die nicht mit https:// beginnen."
   },
   "details": {
     "heading": "Angaben zur Geschichte",
     "sharedHint": "Titel, Genre und Altersfreigabe ändern sich auch auf der Seite der Geschichte. Der Rest bleibt privat.",
     "title": "Titel",
     "titleRequired": "Gib der Geschichte einen Titel.",
-    "genre": "Genre",
+    "genre": "Kategorie",
     "audience": "Altersfreigabe",
     "logline": "Logline",
     "loglineHint": "Die Geschichte in ein, zwei Sätzen.",
@@ -1396,7 +1397,7 @@
       "marketing": "Marketingseite"
     },
     "partNote": {
-      "cast": "Figuren mit ihren Angaben, Beziehungen und Stammbaum",
+      "cast": "Figuren mit ihren Angaben und Beziehungen",
       "world": "Orte, Dinge und alle Abschnitte zur Welt",
       "ideas": "Ideen, für später aufgehoben",
       "storyline": "Ereignisse auf der Zeitachse, die frühesten zuerst",
@@ -1405,7 +1406,7 @@
     },
     "partsRequired": "Wähle mindestens einen Teil aus.",
     "pictures": "Bilder",
-    "picturesNote": "Nur geprüfte Bilder. Sonst stehen dort Initialen.",
+    "picturesNote": "Bei Figuren ohne Bild stehen Initialen.",
     "private": "Private Notizen",
     "privateNote": "Notizen, die nur du siehst. Schalte sie aus, bevor du die Datei an ein Lektorat schickst.",
     "premiumNote": "Downloads des Atlas gehören zu Premium.",

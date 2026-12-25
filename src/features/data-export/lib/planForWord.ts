@@ -18,7 +18,9 @@ import {
   type RelationshipKind,
   type SheetKey,
 } from '@/features/atlas/api/characters';
+import { shownActName } from '@/features/atlas/lib/actNames';
 import { cousinPhrase } from '@/features/atlas/lib/cousinWords';
+import { withoutLinkBrackets } from '@/features/atlas/lib/crossLinks';
 import { familyWording } from '@/features/atlas/lib/familyWords';
 import { initialsOf } from '@/features/people/lib/formatting';
 import type { Tables } from '@/lib/database.types';
@@ -38,7 +40,12 @@ export interface PlanWords {
   /** "Chapter {{number}}" filled in, as the story's own file prints it. */
   chapterNumber: (position: number) => string;
   formatDate: (isoDate: string) => string;
+  /** "60,000" the way the language writes it (S1-E17-36). */
+  formatNumber: (count: number) => string;
 }
+
+/** The part of the words that comes from the texts of one language (usePlanText()). */
+export type PlanText = Pick<PlanWords, 'atlas' | 'own' | 'formatNumber'>;
 
 /** One story's plan, with the slug its file is named after. */
 export interface PlanForWord {
@@ -143,6 +150,22 @@ function characterGender(rows: StoryRows, characterId: string | null): Character
   return characterGenders.find((known) => known === gender) ?? null;
 }
 
+/** A word target as the language writes numbers, or an empty text when there is none. */
+function targetText(target: number | null, words: PlanWords): string {
+  return target === null ? '' : words.formatNumber(target);
+}
+
+/**
+ * An act's name as the board shows it: the writer's own, or its number ("Act 2") while it still
+ * has the English name a new plan starts with (S1-E17-36).
+ */
+function actNameOf(rows: StoryRows, words: PlanWords, actId: string | null): string {
+  const acts = [...rows.acts].sort((first, second) => first.position - second.position);
+  const index = acts.findIndex((act) => act.id === actId);
+  const act = acts[index];
+  return act === undefined ? '' : shownActName(act.name, index + 1, words.atlas);
+}
+
 /** At a glance: the logline, the series, the target, the status, the route and the link. */
 function glancePart(rows: StoryRows, words: PlanWords): WordPlanPart | null {
   const plan = rows.plan;
@@ -151,7 +174,7 @@ function glancePart(rows: StoryRows, words: PlanWords): WordPlanPart | null {
   const details = filledDetails([
     { label: words.atlas('details.logline'), value: plan.logline },
     { label: words.atlas('details.seriesName'), value: plan.series_name },
-    { label: words.atlas('details.wordTarget'), value: String(plan.word_target ?? '') },
+    { label: words.atlas('details.wordTarget'), value: targetText(plan.word_target, words) },
     {
       label: words.atlas('details.writingStatus'),
       value: words.atlas(`writingStatus.${plan.writing_status}`),
@@ -329,7 +352,6 @@ function chapterPlanEntry(
     .filter((row) => row.chapter_id === chapterPlan.chapter_id)
     .map((row) => characterName(rows, row.character_id))
     .join(', ');
-  const actName = rows.acts.find((act) => act.id === chapterPlan.act_id)?.name ?? '';
   const details = filledDetails([
     {
       label: words.atlas('chapterPlan.kind'),
@@ -346,8 +368,11 @@ function chapterPlanEntry(
         ? words.atlas('chapterPlan.narrator')
         : characterName(rows, chapterPlan.pov_character_id),
     },
-    { label: words.atlas('chapterPlan.act'), value: actName },
-    { label: words.atlas('chapterPlan.wordTarget'), value: String(chapterPlan.word_target ?? '') },
+    { label: words.atlas('chapterPlan.act'), value: actNameOf(rows, words, chapterPlan.act_id) },
+    {
+      label: words.atlas('chapterPlan.wordTarget'),
+      value: targetText(chapterPlan.word_target, words),
+    },
     { label: words.atlas('chapterPlan.worldDate'), value: chapterPlan.world_date },
     { label: words.atlas('chapterPlan.location'), value: chapterPlan.location },
     { label: words.atlas('chapterPlan.present'), value: present },
@@ -444,6 +469,22 @@ const partBuilders: Record<
 };
 
 /**
+ * One entry with its [[Name]] links as plain names: a printed page has nothing to press, so the
+ * brackets would only be noise (S1-E17-36). The machine-readable data file keeps them.
+ */
+function printableEntry(entry: WordPlanEntry): WordPlanEntry {
+  return {
+    ...entry,
+    title: entry.title === null ? null : withoutLinkBrackets(entry.title),
+    details: entry.details.map((detail) => ({
+      ...detail,
+      value: withoutLinkBrackets(detail.value),
+    })),
+    markdown: entry.markdown === null ? null : withoutLinkBrackets(entry.markdown),
+  };
+}
+
+/**
  * The chosen parts of one story's plan, in Story Atlas's order, the empty ones left out.
  *
  * @param rows - the story's rows
@@ -459,7 +500,9 @@ export function planPartsOf(
   const parts = planPartKeys
     .filter((key) => keys.includes(key))
     .map((key) => partBuilders[key](rows, words));
-  return parts.filter((part): part is WordPlanPart => part !== null);
+  return parts
+    .filter((part): part is WordPlanPart => part !== null)
+    .map((part) => ({ ...part, entries: part.entries.map(printableEntry) }));
 }
 
 /**

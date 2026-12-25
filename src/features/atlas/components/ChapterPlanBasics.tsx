@@ -7,6 +7,7 @@
  */
 import { chapterKinds, type ChapterPlan } from '../api/chapterPlans';
 import type { ChapterPlanChange } from '../api/chapterPlans';
+import { shownActName } from '../lib/actNames';
 import { narratorValue, pointOfViewChange, pointOfViewValue } from '../lib/pointOfView';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
@@ -34,7 +35,11 @@ export function ChapterPlanBasics({ plan, save }: ChapterPlanBasicsProps) {
   ];
   const actOptions = [
     { value: '', label: t('chapterPlan.none') },
-    ...plan.acts.map((act) => ({ value: act.id, label: act.name })),
+    // An act the writer hasn't named reads by its number, in their language.
+    ...plan.acts.map((act, index) => ({
+      value: act.id,
+      label: shownActName(act.name, index + 1, t),
+    })),
   ];
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-2">
