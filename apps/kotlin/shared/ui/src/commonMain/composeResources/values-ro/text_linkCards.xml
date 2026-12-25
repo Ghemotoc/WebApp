@@ -3,7 +3,7 @@
 <resources>
     <string name="linkCards__card__ongoing">În curs</string>
     <string name="linkCards__card__completed">Încheiată</string>
-    <string name="linkCards__card__forMatureReaders">Pentru cititori maturi</string>
+    <string name="linkCards__card__forMatureReaders">Pentru adulți</string>
     <string name="linkCards__card__historicalDocument">Document istoric</string>
     <string name="linkCards__card__adult">Adult</string>
     <string name="linkCards__card__classic">Clasic</string>

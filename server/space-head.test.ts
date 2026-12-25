@@ -5,6 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { interfaceLanguages } from '../src/schemas/interfaceLanguages';
+
 import {
   descriptionTags,
   handleSpacePage,
@@ -27,6 +29,7 @@ type FakeAnswer = boolean | SpaceHead | Error;
 function fakeHost(answer: FakeAnswer, asked: string[] = []): SpaceHeadHost {
   return {
     fetchIndexHtml: async () => new Response(indexHtml, { headers: { ETag: '"abc"' } }),
+    findOpenLanguages: async () => interfaceLanguages,
     findHead: async (spaceSlug, threadNumber) => {
       asked.push(threadNumber === null ? spaceSlug : `${spaceSlug}#${threadNumber}`);
       if (answer instanceof Error) throw answer;
@@ -137,6 +140,23 @@ describe('handleSpacePage', () => {
     expect(page.html).toContain('class-ro.png');
     expect(page.html).not.toContain('clasa-a-noua');
     expect(page.robots).toBe('noindex');
+  });
+
+  it('shows a class’s picture in the language the link asks for, else in English (S1-E18-36)', async () => {
+    const picture = (language: string) => ({
+      url: `https://db.example.test/class-${language}.png`,
+      alt: 'A class.',
+    });
+    const head = {
+      indexable: false,
+      card: picture('en'),
+      cards: { en: picture('en'), sv: picture('sv') },
+      description: null,
+      thread: null,
+    };
+    expect((await open('/spaces/clasa-a-noua?lang=sv', head)).html).toContain('class-sv.png');
+    expect((await open('/spaces/clasa-a-noua?lang=de', head)).html).toContain('class-en.png');
+    expect((await open('/spaces/clasa-a-noua', head)).html).toContain('class-en.png');
   });
 
   it('puts a public space’s description in its page head, since its card no longer draws it (Version 97)', async () => {

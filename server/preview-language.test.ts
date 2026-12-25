@@ -128,16 +128,28 @@ describe('a shared story’s preview', () => {
   });
 
   it('follows the story’s own language when the link names none', async () => {
-    // The database names a French story's genre in English, so the French words say the form.
-    const french = { ...story, languageCode: 'fr' };
-    const line = meta(await openStory('', french), 'og:description');
-    expect(line).toContain('inkwolf');
-    expect(line).not.toMatch(/Mystery|Read free/);
-    // In English that genre fits.
-    expect(meta(await openStory('?lang=en', french), 'og:description')).toMatch(/^Mystery by/);
+    const french = { ...story, languageCode: 'fr', genre: 'Policier' };
+    expect(meta(await openStory('', french), 'og:description')).toMatch(
+      /^Policier (de|par) inkwolf/,
+    );
+    // That name fits French only, so English words say the form.
+    expect(meta(await openStory('?lang=en', french), 'og:description')).toMatch(/^Fiction by/);
     expect(meta(await openStory(''), 'og:description')).toBe(
       'Mystery by inkwolf. Read free on Brand.',
     );
+  });
+
+  it('names the genre in the link’s language once the database gives it (S1-E18-36)', async () => {
+    const named = {
+      ...story,
+      genreNames: { en: 'Mystery', sv: 'Mysterier', de: 'Krimi', fr: null },
+    };
+    expect(meta(await openStory('?lang=sv', named), 'og:description')).toMatch(/^Mysterier av/);
+    // The footer's sentence keeps a German noun's capital.
+    expect(await openStory('?lang=de', named)).toContain('Krimi');
+    expect(await openStory('?lang=de', named)).not.toContain('krimi');
+    // A genre without a name in the language leaves the form.
+    expect(meta(await openStory('?lang=fr', named), 'og:description')).toMatch(/^Fiction (de|par)/);
   });
 
   it('has words of its own in all ten languages', async () => {

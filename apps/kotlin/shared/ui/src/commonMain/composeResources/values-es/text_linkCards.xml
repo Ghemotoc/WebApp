@@ -3,7 +3,7 @@
 <resources>
     <string name="linkCards__card__ongoing">En curso</string>
     <string name="linkCards__card__completed">Terminada</string>
-    <string name="linkCards__card__forMatureReaders">Para lectores adultos</string>
+    <string name="linkCards__card__forMatureReaders">Para adultos</string>
     <string name="linkCards__card__historicalDocument">Texto histórico</string>
     <string name="linkCards__card__adult">Adultos</string>
     <string name="linkCards__card__classic">Clásico</string>

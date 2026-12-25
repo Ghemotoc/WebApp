@@ -682,7 +682,7 @@ export function linkCardRequestOf(address: WebsiteAddress): { kind: string; key:
  *
  * @param settings - the Supabase address and public anon key
  * @param address - the website address
- * @param language - the page's language; the cards exist in Romanian and English
+ * @param language - the page's language; the cards exist in every language of the site (S1-E18-36)
  * @returns the card, or null while none is drawn or when the database can't answer (the page then
  *   keeps the site's share picture: the card is a nicety)
  */
