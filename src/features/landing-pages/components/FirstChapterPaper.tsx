@@ -5,8 +5,8 @@
  * Read page's hero, with a Night switch the visitor can try: it turns this paper only to the night
  * reading colours, never the page or the visitor's own setting.
  *
- * The passage comes from landing_passage() (the same random, all-ages first chapter the home
- * page's passage panel shows; NEWLOOK-3b), in the page's language, so no account is needed and
+ * The passage comes from first_chapter_passage() (S1-E11-113; the home page's guess takes a paragraph
+ * from any chapter instead), in the page's language, so no account is needed and
  * nothing rated above all ages can appear. While it loads the paper says so; when no chapter fits,
  * or the read fails, it says that plainly instead of an empty box. "Another one", "Night" and the
  * states are interface text; the button's words come from the CMS.
@@ -127,7 +127,7 @@ function ChapterCard(props: ChapterCardProps) {
  */
 export function FirstChapterPaper({ language, ...props }: FirstChapterPaperProps) {
   const { t } = useLandingPageTranslation();
-  const { passage, isLoading, showAnother } = useLandingPassage(language);
+  const { passage, isLoading, showAnother } = useLandingPassage(language, 'opening');
   if (passage !== null) {
     return <ChapterCard {...props} passage={passage} onAnother={showAnother} />;
   }

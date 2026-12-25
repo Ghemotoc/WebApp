@@ -58,7 +58,7 @@ describe('FirstChapterBlock', () => {
       showAnother: vi.fn(),
     });
     renderWithProviders(<FirstChapterBlock block={block} language="ro" />, 'ro');
-    expect(useLandingPassage).toHaveBeenCalledWith('ro');
+    expect(useLandingPassage).toHaveBeenCalledWith('ro', 'opening');
     expect(screen.getByRole('button', { name: 'Altul' })).toBeVisible();
   });
 

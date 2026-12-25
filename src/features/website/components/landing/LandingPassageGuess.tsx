@@ -10,8 +10,10 @@
  * the guess lives only in this component's state.
  * One order at every step (Robert, 24 Dec 2026, 18:12 UTC): the full-width words, then one button,
  * then "Another passage" as a text button on its own, centered under it. Every line starts and ends
- * at the card's own margin, so no button reaches the card's edge in any language. It replaces the
- * two buttons on one line of S1-E11-85.
+ * at the card's own margin, so no button reaches the card's edge in any language.
+ * On a wide card the two buttons of the first step share one line; once the choices are open,
+ * "Another passage" goes underneath again (Robert, 25 Dec 2026, 10:56 UTC). A phone keeps them one
+ * under the other.
  * Who shows it: LandingPassagePanel's PassageCard, only when the passage came with three choices.
  * What it calls: nothing outside React and the locale files.
  */
@@ -182,17 +184,32 @@ function ReadFromHere({ passage }: { passage: LandingPassage }) {
 }
 
 /**
- * The end of every step: its one button, if it has one, then "Another passage" on its own line,
- * centered, which asks for a passage from another story and starts a new guess.
+ * The end of every step: its one button, if it has one, then "Another passage", which asks for a
+ * passage from another story and starts a new guess.
  *
  * @param props.children - the step's one button
+ * @param props.isOneLine - on a wide card, "Another passage" stands beside the button (the first
+ *   step); without it, it stands underneath at every width
  * @param props.onAnother - asks for a passage from another story
- * @returns the two actions, one under the other
+ * @returns the two actions, centered
  */
-function StepActions({ children, onAnother }: { children?: ReactNode; onAnother: () => void }) {
+function StepActions({
+  children,
+  isOneLine = false,
+  onAnother,
+}: {
+  children?: ReactNode;
+  isOneLine?: boolean;
+  onAnother: () => void;
+}) {
   const { t } = useTranslation();
   return (
-    <div className="relative flex flex-col items-center gap-2">
+    <div
+      className={cn(
+        'relative flex flex-col items-center gap-2',
+        isOneLine && '@min-[420px]:flex-row @min-[420px]:justify-center @min-[420px]:gap-4',
+      )}
+    >
       {children}
       <button type="button" onClick={onAnother} className={buttonClassName({ variant: 'text' })}>
         <ActionIcon name="shuffle" size={20} className="shrink-0" />
@@ -232,7 +249,7 @@ export function LandingPassageGuess({
       );
     };
     return (
-      <StepActions onAnother={onAnother}>
+      <StepActions isOneLine onAnother={onAnother}>
         <button type="button" aria-expanded={false} onClick={open} className={stepButtonClass}>
           <ActionIcon name="eye" size={20} className="shrink-0" />
           {t('website.landing.guessButton')}

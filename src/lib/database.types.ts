@@ -18295,6 +18295,10 @@ export type Database = {
         };
         Returns: boolean;
       };
+      first_chapter_passage: {
+        Args: { skip_slug?: string; wanted_language?: string };
+        Returns: Json;
+      };
       first_other_book: {
         Args: {
           item_id: string;
@@ -20598,6 +20602,10 @@ export type Database = {
         Args: { chapter_code: string; story_slug: string };
         Returns: boolean;
       };
+      passage_reads_alone: {
+        Args: { author_name: string; is_verse: boolean; passage: string; story_title: string };
+        Returns: boolean;
+      };
       passage_text: {
         Args: { body: string; first_block: number; last_block: number };
         Returns: string;
@@ -20618,6 +20626,10 @@ export type Database = {
         Returns: Database['public']['Enums']['age_band'];
       };
       person_time_zone: { Args: { person_id: string }; Returns: string };
+      pick_classic_passage: {
+        Args: { opening_only: boolean; skip_slug: string; wanted_language: string };
+        Returns: Json;
+      };
       picture_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
       picture_is_visible: { Args: { bucket: string; path: string }; Returns: boolean };
       picture_item_content: { Args: { picture_id: string }; Returns: Json };
@@ -24058,6 +24070,7 @@ export type Database = {
       with_comma_below: { Args: { value: string }; Returns: string };
       withdraw_contest_entry: { Args: { target_contest_id: string }; Returns: undefined };
       word_total: { Args: { any_text: string }; Returns: number };
+      words_between_spaces: { Args: { words: string }; Returns: string };
       words_in_language: { Args: { texts: Json; wanted_language: string }; Returns: Json };
       working_days_after: { Args: { day_count: number; start_moment: string }; Returns: string };
       workspace_sign_in_holds: { Args: Record<PropertyKey, never>; Returns: boolean };
