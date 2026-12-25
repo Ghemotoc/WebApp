@@ -2254,7 +2254,21 @@ both → api/storyLists.ts → browse_stories(list_kind, list_key, filters, sort
 
 Quick with a big library (SPEED-1): `listed_story_ids()` holds the rules above and returns only IDs, `browse_stories()` sorts on a few columns and builds whole cards for the 21 stories it answers with, and `readable_chapter_ids()` says which of a story's chapters this reader may open, for the whole story at once. A function that needs a few stories only (`more_by_writer()`, `paired_cards()`, `visible_story_by_slug()`) passes them as `only_story_ids`, so the library is never read to find one story. Test: `572-speed1-fast-story-lists.test.sql`.
 
-There is no new table: everything is read through the functions. A shelf asks for 21 so it knows there are more than 20 (rule 20) and passes the total to "View more". A follow or a block refreshes every list (the `story-list` query key).
+Quick rows as the library grows (S1-E5-26): the first 21 stories of a plain row (Recently updated, New, Popular, Trending, Completed, Classics, a category) don't go through every story any more.
+
+```
+pg_cron refresh-story-row-entries (every 10 minutes) → refresh_story_row_entries()
+  story_row_candidates(): one line per published story, every rating, no reader's own rules
+  ▼  story_row_entries (only the changed lines are written; nobody signed in or out can read it)
+browse_stories(), step 1d: is_kept_story_row()? → kept_story_row()
+  counts and orders the lines for this reader (rating, blocks, country, language), takes the first 60
+  ▼  listed_story_ids(only those 60): the live rules, asked for this reader, now
+  the first 21 that pass → story_card_json(); too few left → the long way, as before
+```
+
+The kept lines never decide who may read a story: `listed_story_ids()` does, at the moment of the visit, so a story that was hidden, removed, restricted, blocked or given a higher rating a second ago is gone. The number beside "View" counts lines of ratings this reader may open and can be ten minutes old; a new story can take ten minutes to join a row, and is on every See all page at once. Everything else goes the long way: a second page, a filter, a picked sort, a search, a library under 2,000 stories (so local development and the browser tests see a change at once) and a copy older than an hour (if the job stops, the rows get slower, never wrong). Test: `698-quick-story-rows.test.sql`.
+
+Apart from that copy, everything is read through the functions. A shelf asks for 21 so it knows there are more than 20 (rule 20) and passes the total to "View more". A follow or a block refreshes every list (the `story-list` query key).
 
 The six sorts (S1-E5-02) are lines of `browse_stories()`'s order, titles and writer names in the ICU Romanian collation (`"ro-x-icu"`); a picked sort goes into the address and into `sessionStorage` (`lib/sortMemory.ts`) for the next list in this tab.
 
@@ -2515,10 +2529,10 @@ What the discovery epic has in place. S1-E5-08, the public home page, and S1-E5-
 | Kind | Where | Story |
 | --- | --- | --- |
 | Screens | `/discover` (`DiscoverPage`), the See all, category, tag and writer list pages (`StoryListPage`) in `src/features/discovery/`; the writer profile `/u/:handle` in `src/features/people/`; the story numbers on the story page (`StoryAtGlance`) | 5-01, 5-09, 5-02, 5-03, 5-05 |
-| Tables | `story_scores` (staff may read it); `blocks` (S1-E5-05); the lists add no table of their own | 5-03, 5-05 |
+| Tables | `story_scores` (staff may read it); `blocks` (S1-E5-05); `story_row_entries` and `story_row_refreshes` (the copy behind the rows, closed to everyone) | 5-03, 5-05, 5-26 |
 | Functions | `browse_stories()` with `listed_stories()`, `list_holds_story()`, `list_default_sort()`; `compute_story_scores()` and `story_signals()`; `get_writer_profile()`, `set_block()`; `get_story_page()`'s `stats` | 5-01, 5-02, 5-03, 5-05 |
 | Settings | `discover_shelves` and `rising_writer_days` (public), `ranking_weight_*`, `ranking_half_life_days`, `ranking_window_days` | 5-03 |
-| Jobs | `compute-story-scores`, 13 minutes past every hour | 5-03 |
+| Jobs | `compute-story-scores`, 13 minutes past every hour; `refresh-story-row-entries`, every 10 minutes | 5-03, 5-26 |
 | Tests | `151`, `152`, `155` and `098` (the epic); `e2e/discover.spec.ts`, `e2e/ranking.spec.ts`, `e2e/writer-profile.spec.ts`, `e2e/epic-s1-e5.spec.ts` | 5-01 to 5-09, S1-E5-QA |
 
 **One main journey:** teacher likes a chapter in the reader (`like_chapter()`) → on the hour `compute_story_scores()` adds the like, halved for every 7 days of age, to the story's score → a visitor opens `/discover/c/fiction` → `StoryListPage` asks `browse_stories('category', 'fiction')` with no sort → `list_default_sort()` says popular → the story comes first, as long as `rating_allows()`, the blocks and the moderation checks let this reader see it.

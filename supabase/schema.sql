@@ -22302,6 +22302,17 @@ begin
      and public.is_feature_enabled('semantic_search') then
     meaning_ids := public.stories_closest_in_meaning(query_meaning);
   end if;
+  -- Step 1d (S1-E5-26): a row on Home or Read, with no filter or sort of the reader's own, comes
+  -- from the lines kept for it, each story checked live. No answer means: read the list below.
+  if num_nonnulls(sort_order, story_rating, story_length, genre_slug, mood_slug, highest_rating,
+                  nullif(left_out_labels, '{}')) = 0
+     and public.is_kept_story_row(list_kind, page_size, page_offset) then
+    page := public.kept_story_row(list_kind, list_key, category_slug, completion, language,
+                                  first_languages, ranked_country);
+    if page is not null then
+      return page;
+    end if;
+  end if;
   -- Step 2: the list once, numbered in the chosen order and counted in the same pass (QA-2a; it
   -- used to be read twice). Only one of the sort lines is switched on (the others are null for
   -- every row); the last two break ties: the newer story, then the address, so pages never
@@ -40680,6 +40691,25 @@ COMMENT ON FUNCTION "public"."is_in_quiet_hours"("time_of_day" time without time
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_kept_story_row"("list_kind" "text", "page_size" integer, "page_offset" integer) RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select list_kind in ('updated', 'new', 'popular', 'trending', 'completed', 'classics', 'category')
+    and page_size = 21 and coalesce(page_offset, 0) = 0
+    and exists (select 1 from public.story_row_refreshes
+                where story_row_refreshes.refreshed_at > now() - interval '1 hour'
+                  and story_row_refreshes.line_count >= 2000);
+$$;
+
+
+ALTER FUNCTION "public"."is_kept_story_row"("list_kind" "text", "page_size" integer, "page_offset" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_kept_story_row"("list_kind" "text", "page_size" integer, "page_offset" integer) IS 'Internal: whether browse_stories() may read a row from story_row_entries (S1-E5-26).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."is_known_time_zone"("zone_name" "text") RETURNS boolean
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -42341,6 +42371,125 @@ ALTER FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "
 
 
 COMMENT ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") IS 'Before a writer''s pick between two versions is applied, puts the other one in History, boxes included: the saved draft, or this device''s text when it is sent: {status: kept | already_kept | nothing_to_keep | not_active | not_found} (S1-E3-16, S1-E3-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    SET "plan_cache_mode" TO 'force_custom_plan'
+    AS $$
+declare
+  -- A row's 21 stories, and how many are checked to find them: some may have just been hidden.
+  wanted_rows constant integer := 21;
+  checked_rows constant integer := 60;
+  caller_id uuid := (select auth.uid());
+  -- The reader's own rules, asked once, exactly as listed_story_ids() asks them (CLAUDE.md rules 6
+  -- and 18; COUNTRY-1).
+  allowed_ratings public.story_rating[] := array(
+    select rating from unnest(enum_range(null::public.story_rating)) as rating
+    where public.rating_allows(rating));
+  blocked_ids uuid[] := array(
+    select blocks.blocked_user_id from public.blocks where blocks.user_id = caller_id
+    union
+    select blocks.user_id from public.blocks where blocks.blocked_user_id = caller_id);
+  reader_country text := public.viewer_country();
+  wanted_languages text[] := case when language is not null then string_to_array(language, ',') end;
+  -- For a story in several languages: the order best_edition_id() picks an edition in.
+  shown_language text := public.page_language();
+  reader_languages text[] := (
+    select coalesce(profiles.reading_languages, array[profiles.locale, 'en'])
+    from public.profiles where profiles.id = caller_id);
+  ordering text := public.list_default_sort(list_kind);
+  candidate_ids uuid[];
+  open_ids uuid[];
+  kept_total integer;
+  cards jsonb;
+begin
+  -- Step 1: the lines of this list that this reader may open, counted, and the first 60 in order.
+  with in_language as (
+    select entries.* from public.story_row_entries as entries
+    where wanted_languages is null or entries.language_code = any (wanted_languages)
+  ),
+  -- TRANSLATE-1a: a story in several languages counts once, in this reader's edition.
+  one_edition as (
+    select in_language.* from in_language where not in_language.has_other_editions
+    union all
+    (select distinct on (in_language.first_edition_id) in_language.* from in_language
+     where in_language.has_other_editions
+     order by in_language.first_edition_id,
+       (in_language.language_code = shown_language) desc nulls last,
+       array_position(reader_languages, in_language.language_code) asc nulls last,
+       (in_language.story_id = in_language.first_edition_id) desc,
+       in_language.story_created_at)
+  ),
+  in_list as (
+    select one_edition.* from one_edition
+    -- The reader's rules: the rating, blocks and the country; their own stories always count.
+    where (one_edition.writer_user_id = caller_id
+           or (one_edition.rating = any (allowed_ratings)
+               and not (one_edition.writer_user_id = any (blocked_ids))
+               and (reader_country is null
+                    or not (reader_country = any (one_edition.hidden_in_countries)))))
+      -- The list's own rule, as in listed_story_ids().
+      and (list_kind <> 'completed' or one_edition.completion_status = 'completed')
+      and (list_kind <> 'classics' or one_edition.is_classic)
+      and (list_kind <> 'trending' or one_edition.score > 0)
+      and (list_kind <> 'category' or one_edition.category_slug = list_key)
+      and (wanted_category_slug is null or one_edition.category_slug = wanted_category_slug)
+      and (wanted_completion is null or one_edition.completion_status = wanted_completion)
+  ),
+  first_ones as (
+    -- The same order as browse_stories() step 2, for the orders a row can have.
+    select in_list.story_id, count(*) over () as list_total, row_number() over (order by
+      case when first_languages is not null then in_list.language_code = any (first_languages) end desc,
+      case when ranked_country is not null then coalesce(country_scores.score, -1) end desc,
+      case when ordering = 'popular' then in_list.score end desc,
+      case when ordering = 'updated' then in_list.last_chapter_published_at end desc nulls last,
+      in_list.first_published_at desc nulls last,
+      in_list.slug) as position
+    from in_list
+    left join public.story_country_scores as country_scores
+      on ranked_country is not null and country_scores.story_id = in_list.story_id
+      and country_scores.country_code = ranked_country
+    order by position
+    limit checked_rows
+  )
+  select coalesce(array_agg(first_ones.story_id order by first_ones.position), '{}'),
+         coalesce(max(first_ones.list_total), 0)
+    into candidate_ids, kept_total
+  from first_ones;
+
+  -- Step 2: the live check. The lines may be 10 minutes old, so listed_story_ids() is asked now,
+  -- for this reader, which of these stories the list holds. Only what it answers is shown.
+  open_ids := array(
+    select listed.story_id
+    from public.listed_story_ids(list_kind, list_key, wanted_category_slug, wanted_completion,
+                                 language, null, candidate_ids) as listed
+    order by array_position(candidate_ids, listed.story_id));
+
+  -- Step 3: too many of the 60 have gone and more stories follow: the long way answers.
+  if cardinality(open_ids) < wanted_rows and kept_total > cardinality(candidate_ids) then
+    return null;
+  end if;
+
+  -- Step 4: the cards, and the total without the stories the live check left out.
+  select coalesce(jsonb_agg(public.story_card_json(shown.story_id)
+                            || public.story_list_row_extras(list_kind, shown.story_id)
+                            order by shown.place), '[]'::jsonb)
+    into cards
+  from unnest(open_ids[1:wanted_rows]) with ordinality as shown (story_id, place);
+  return jsonb_build_object(
+    'total', kept_total - cardinality(candidate_ids) + cardinality(open_ids),
+    'stories', cards, 'popular_in', ranked_country);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") IS 'Internal: a row of 21 stories from story_row_entries, each one checked live for this reader (S1-E5-26).';
 
 
 
@@ -60086,6 +60235,72 @@ ALTER FUNCTION "public"."refresh_sitemap_rows"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."refresh_sitemap_rows"() IS 'Internal: rebuilds the sitemap copy from sitemap_entries() (SITEMAP-1); pg_cron every hour.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."refresh_story_row_entries"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed_count integer;
+  written_count integer;
+begin
+  -- Step 1: never two runs at once; the second one has nothing to add.
+  if not pg_try_advisory_xact_lock(hashtext('refresh_story_row_entries')) then
+    return 0;
+  end if;
+
+  -- Step 2: the lines as they should be now.
+  create temporary table wanted_entries on commit drop as
+    select * from public.story_row_candidates();
+
+  -- Step 3: stories that no row may show any more go.
+  delete from public.story_row_entries as kept
+  where not exists (select 1 from pg_temp.wanted_entries as wanted where wanted.story_id = kept.story_id);
+  get diagnostics removed_count = row_count;
+
+  -- Step 4: new stories come in, and a line that differs is replaced.
+  insert into public.story_row_entries as kept (story_id, writer_user_id, first_edition_id,
+    has_other_editions, language_code, category_slug, completion_status, rating,
+    hidden_in_countries, is_classic, score, first_published_at, last_chapter_published_at, slug,
+    story_created_at)
+  select wanted.* from pg_temp.wanted_entries as wanted
+  on conflict (story_id) do update set
+    writer_user_id = excluded.writer_user_id, first_edition_id = excluded.first_edition_id,
+    has_other_editions = excluded.has_other_editions, language_code = excluded.language_code,
+    category_slug = excluded.category_slug, completion_status = excluded.completion_status,
+    rating = excluded.rating, hidden_in_countries = excluded.hidden_in_countries,
+    is_classic = excluded.is_classic, score = excluded.score,
+    first_published_at = excluded.first_published_at,
+    last_chapter_published_at = excluded.last_chapter_published_at, slug = excluded.slug,
+    story_created_at = excluded.story_created_at, updated_at = now()
+  where (kept.writer_user_id, kept.first_edition_id, kept.has_other_editions, kept.language_code,
+      kept.category_slug, kept.completion_status, kept.rating, kept.hidden_in_countries,
+      kept.is_classic, kept.score, kept.first_published_at, kept.last_chapter_published_at,
+      kept.slug, kept.story_created_at)
+    is distinct from (excluded.writer_user_id, excluded.first_edition_id,
+      excluded.has_other_editions, excluded.language_code, excluded.category_slug,
+      excluded.completion_status, excluded.rating, excluded.hidden_in_countries,
+      excluded.is_classic, excluded.score, excluded.first_published_at,
+      excluded.last_chapter_published_at, excluded.slug, excluded.story_created_at);
+  get diagnostics written_count = row_count;
+  drop table pg_temp.wanted_entries;
+
+  -- Step 5: say when and how many, so the rows know whether to use the lines.
+  insert into public.story_row_refreshes (is_only_line, refreshed_at, line_count)
+  values (true, now(), (select count(*) from public.story_row_entries))
+  on conflict (is_only_line) do update set refreshed_at = excluded.refreshed_at,
+    line_count = excluded.line_count, updated_at = now();
+  return removed_count + written_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refresh_story_row_entries"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refresh_story_row_entries"() IS 'Internal: writes the changed lines of story_row_entries (S1-E5-26); pg_cron every 10 minutes.';
 
 
 
@@ -78002,6 +78217,56 @@ COMMENT ON FUNCTION "public"."story_reading_lists"("story_slug" "text") IS 'The 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_row_candidates"() RETURNS TABLE("story_id" "uuid", "writer_user_id" "uuid", "first_edition_id" "uuid", "has_other_editions" boolean, "language_code" "text", "category_slug" "text", "completion_status" "public"."completion_status", "rating" "public"."story_rating", "hidden_in_countries" "text"[], "is_classic" boolean, "score" double precision, "first_published_at" timestamp with time zone, "last_chapter_published_at" timestamp with time zone, "slug" "text", "story_created_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select stories.id, stories.user_id, coalesce(stories.edition_of_story_id, stories.id),
+    stories.edition_of_story_id is not null or stories.id in (
+      select editions.edition_of_story_id from public.stories as editions
+      where editions.edition_of_story_id is not null and editions.deleted_at is null),
+    stories.language_code, categories.slug, stories.completion_status, stories.rating,
+    stories.hidden_in_countries, stories.classic_author_id is not null,
+    coalesce(scores.score, 0), stories.first_published_at, stories.last_chapter_published_at,
+    stories.slug, stories.created_at
+  from public.stories
+  join public.categories on categories.id = stories.category_id
+  left join public.story_scores as scores on scores.story_id = stories.id
+  where stories.deleted_at is null
+    and stories.visibility = 'public'
+    and not stories.class_only
+    -- At least one published chapter that moderators haven't removed.
+    and exists (
+      select 1 from public.chapters
+      where chapters.story_id = stories.id
+        and chapters.status = 'published'
+        and chapters.deleted_at is null
+        and (chapters.translation_of_chapter_id is null
+             or public.chapter_is_readable(chapters.translation_of_chapter_id))
+        and not exists (
+          select 1 from public.moderated_items
+          where moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id
+            and moderated_items.restored_at is null))
+    -- Not hidden or removed by moderators.
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
+        and moderated_items.restored_at is null)
+    -- S1-E11-08: no list promotes a restricted story, in any of its languages.
+    and not exists (
+      select 1 from public.story_restrictions
+      where story_restrictions.story_id in (stories.id, stories.edition_of_story_id)
+        and story_restrictions.lifted_at is null);
+$$;
+
+
+ALTER FUNCTION "public"."story_row_candidates"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_row_candidates"() IS 'Internal: every story that a public row could show, with the rules that are the same for every reader (S1-E5-26).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_search_document"("target_story_id" "uuid") RETURNS "tsvector"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -88773,6 +89038,52 @@ Stories staff restricted (S1-E11-08, proposal for Robert): the story still opens
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."story_row_entries" (
+    "story_id" "uuid" NOT NULL,
+    "writer_user_id" "uuid" NOT NULL,
+    "first_edition_id" "uuid" NOT NULL,
+    "has_other_editions" boolean NOT NULL,
+    "language_code" "text" NOT NULL,
+    "category_slug" "text" NOT NULL,
+    "completion_status" "public"."completion_status" NOT NULL,
+    "rating" "public"."story_rating" NOT NULL,
+    "hidden_in_countries" "text"[] NOT NULL,
+    "is_classic" boolean NOT NULL,
+    "score" double precision NOT NULL,
+    "first_published_at" timestamp with time zone,
+    "last_chapter_published_at" timestamp with time zone,
+    "slug" "text" NOT NULL,
+    "story_created_at" timestamp with time zone NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."story_row_entries" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_row_entries" IS 'kind: platform. One short line per story that a row on Home or Read could show, written again every 10 minutes (S1-E5-26). Only candidates: listed_story_ids() still decides what each reader sees. Read only by kept_story_row().';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."story_row_refreshes" (
+    "is_only_line" boolean DEFAULT true NOT NULL,
+    "refreshed_at" timestamp with time zone NOT NULL,
+    "line_count" integer NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "story_row_refreshes_is_only_line_check" CHECK ("is_only_line"),
+    CONSTRAINT "story_row_refreshes_line_count_check" CHECK (("line_count" >= 0))
+);
+
+
+ALTER TABLE "public"."story_row_refreshes" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_row_refreshes" IS 'kind: platform. One line: when story_row_entries was last written (S1-E5-26). A copy over an hour old is not used.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."story_scores" (
     "story_id" "uuid" NOT NULL,
     "score" double precision DEFAULT 0 NOT NULL,
@@ -90946,6 +91257,16 @@ ALTER TABLE ONLY "public"."story_restrictions"
 
 ALTER TABLE ONLY "public"."story_revisions"
     ADD CONSTRAINT "story_revisions_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."story_row_entries"
+    ADD CONSTRAINT "story_row_entries_pkey" PRIMARY KEY ("story_id");
+
+
+
+ALTER TABLE ONLY "public"."story_row_refreshes"
+    ADD CONSTRAINT "story_row_refreshes_pkey" PRIMARY KEY ("is_only_line");
 
 
 
@@ -99209,6 +99530,20 @@ COMMENT ON POLICY "story_revisions_select_staff" ON "public"."story_revisions" I
 
 
 
+ALTER TABLE "public"."story_row_entries" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_row_entries_select_nobody" ON "public"."story_row_entries" FOR SELECT TO "service_role" USING (false);
+
+
+
+ALTER TABLE "public"."story_row_refreshes" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_row_refreshes_select_nobody" ON "public"."story_row_refreshes" FOR SELECT TO "service_role" USING (false);
+
+
+
 ALTER TABLE "public"."story_scores" ENABLE ROW LEVEL SECURITY;
 
 
@@ -104882,6 +105217,10 @@ REVOKE ALL ON FUNCTION "public"."is_in_quiet_hours"("time_of_day" time without t
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_kept_story_row"("list_kind" "text", "page_size" integer, "page_offset" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_known_time_zone"("zone_name" "text") FROM PUBLIC;
 
 
@@ -105127,6 +105466,10 @@ REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
 
 REVOKE ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text", "unpicked_fields" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") FROM PUBLIC;
 
 
 
@@ -107621,6 +107964,10 @@ REVOKE ALL ON FUNCTION "public"."refresh_sitemap_rows"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."refresh_story_row_entries"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."refresh_story_search_document"("target_story_id" "uuid") FROM PUBLIC;
 
 
@@ -109977,6 +110324,10 @@ GRANT ALL ON FUNCTION "public"."story_reading_lists"("story_slug" "text") TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_row_candidates"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_search_document"("target_story_id" "uuid") FROM PUBLIC;
 
 
@@ -111906,6 +112257,14 @@ GRANT SELECT("created_at") ON TABLE "public"."story_restrictions" TO "authentica
 
 
 GRANT SELECT("updated_at") ON TABLE "public"."story_restrictions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_row_entries" TO "service_role";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_row_refreshes" TO "service_role";
 
 
 

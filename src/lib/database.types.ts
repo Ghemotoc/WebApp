@@ -12092,6 +12092,92 @@ export type Database = {
           },
         ];
       };
+      story_row_entries: {
+        Row: {
+          category_slug: string;
+          completion_status: Database['public']['Enums']['completion_status'];
+          created_at: string;
+          first_edition_id: string;
+          first_published_at: string | null;
+          has_other_editions: boolean;
+          hidden_in_countries: string[];
+          is_classic: boolean;
+          language_code: string;
+          last_chapter_published_at: string | null;
+          rating: Database['public']['Enums']['story_rating'];
+          score: number;
+          slug: string;
+          story_created_at: string;
+          story_id: string;
+          updated_at: string;
+          writer_user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category_slug: string;
+          completion_status: Database['public']['Enums']['completion_status'];
+          created_at?: string;
+          first_edition_id: string;
+          first_published_at?: string | null;
+          has_other_editions: boolean;
+          hidden_in_countries: string[];
+          is_classic: boolean;
+          language_code: string;
+          last_chapter_published_at?: string | null;
+          rating: Database['public']['Enums']['story_rating'];
+          score: number;
+          slug: string;
+          story_created_at: string;
+          story_id: string;
+          updated_at?: string;
+          writer_user_id: string;
+        };
+        Update: {
+          category_slug?: string;
+          completion_status?: Database['public']['Enums']['completion_status'];
+          created_at?: string;
+          first_edition_id?: string;
+          first_published_at?: string | null;
+          has_other_editions?: boolean;
+          hidden_in_countries?: string[];
+          is_classic?: boolean;
+          language_code?: string;
+          last_chapter_published_at?: string | null;
+          rating?: Database['public']['Enums']['story_rating'];
+          score?: number;
+          slug?: string;
+          story_created_at?: string;
+          story_id?: string;
+          updated_at?: string;
+          writer_user_id?: string;
+        };
+        Relationships: [];
+      };
+      story_row_refreshes: {
+        Row: {
+          created_at: string;
+          is_only_line: boolean;
+          line_count: number;
+          refreshed_at: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          is_only_line?: boolean;
+          line_count: number;
+          refreshed_at: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          is_only_line?: boolean;
+          line_count?: number;
+          refreshed_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       story_scores: {
         Row: {
           computed_at: string;
@@ -18764,6 +18850,10 @@ export type Database = {
       };
       is_in_quiet_hours: { Args: { time_of_day: string }; Returns: boolean };
       is_interface_language: { Args: { code: string }; Returns: boolean };
+      is_kept_story_row: {
+        Args: { list_kind: string; page_offset: number; page_size: number };
+        Returns: boolean;
+      };
       is_known_time_zone: { Args: { zone_name: string }; Returns: boolean };
       is_moderated_away: {
         Args: { item_id: string; item_type: Database['public']['Enums']['reportable_type'] };
@@ -18897,6 +18987,18 @@ export type Database = {
           unpicked_body?: string;
           unpicked_fields?: Json;
           unpicked_title?: string;
+        };
+        Returns: Json;
+      };
+      kept_story_row: {
+        Args: {
+          first_languages: string[];
+          language: string;
+          list_key: string;
+          list_kind: string;
+          ranked_country: string;
+          wanted_category_slug: string;
+          wanted_completion: Database['public']['Enums']['completion_status'];
         };
         Returns: Json;
       };
@@ -21368,6 +21470,7 @@ export type Database = {
         Returns: undefined;
       };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
+      refresh_story_row_entries: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_search_document: { Args: { target_story_id: string }; Returns: undefined };
       refresh_story_search_words: { Args: { target_story_id: string }; Returns: undefined };
       refresh_waiting_story_search: { Args: { at_most?: number }; Returns: number };
@@ -23432,6 +23535,26 @@ export type Database = {
       };
       story_read_total: { Args: { target_story_id: string }; Returns: number };
       story_reading_lists: { Args: { story_slug: string }; Returns: Json };
+      story_row_candidates: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          category_slug: string;
+          completion_status: Database['public']['Enums']['completion_status'];
+          first_edition_id: string;
+          first_published_at: string;
+          has_other_editions: boolean;
+          hidden_in_countries: string[];
+          is_classic: boolean;
+          language_code: string;
+          last_chapter_published_at: string;
+          rating: Database['public']['Enums']['story_rating'];
+          score: number;
+          slug: string;
+          story_created_at: string;
+          story_id: string;
+          writer_user_id: string;
+        }[];
+      };
       story_search_document: { Args: { target_story_id: string }; Returns: unknown };
       story_search_rank: {
         Args: {
