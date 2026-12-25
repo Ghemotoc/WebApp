@@ -1,6 +1,6 @@
 /**
  * helpSearch: the Help centre's search field, which narrows the help pages and questions already
- * on the page as the visitor types (G5b; board Help, "How can we help?" with "Search help").
+ * on the page when the visitor presses Search (G5b, S1-E5-28; board Help, "How can we help?" with "Search help").
  *
  * Nothing is sent anywhere: the published pages and questions are already loaded, so the filter
  * runs in the browser. Accents and capitals are ignored, so "intrebari" finds "Întrebări".

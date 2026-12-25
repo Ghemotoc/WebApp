@@ -71,6 +71,7 @@ import { StoryTagChips } from './StoryTagChips';
 import { StoryLabels } from './StoryLabels';
 import { StorySideColumn } from './StorySideColumn';
 import { useStoryStatement } from '../hooks/useStoryStatement';
+import { useStoryLanguageNames } from '../hooks/useStoryLanguageNames';
 
 /** MATURE-1: the gate (boards B23 and B23b), loaded only for a mature work. */
 /** A cookbook's contents (COOK-4c): a lazy chunk, so ordinary story pages never load it. */
@@ -286,6 +287,7 @@ export function StoryPage() {
   const { t } = useTranslation('reading');
   const { storySlug = '' } = useParams();
   const { story, isLoaded, loadFailed } = useStoryPage(storySlug);
+  useStoryLanguageNames(story?.languageCode, story?.edition);
   // TRANSLATE-1b: a story in several languages opens in this reader's language.
   useOpeningEdition(story);
   // CALM-9s: the footer says what this story is, for readers and search engines, once the

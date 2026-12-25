@@ -5,7 +5,8 @@
  * Top to bottom, as on board J25 (NEWLOOK-12b): a lilac band across the page with the big heading
  * and the wide search field, the sections as Isabelline tiles, then Popular questions beside the
  * "Still stuck?" box with the Plans box under it. The search narrows the tiles and the
- * questions in the browser as the visitor types (helpSearch); a line read by screen readers says
+ * questions in the browser once the visitor presses Search or Enter (helpSearch; S1-E5-28, Robert,
+ * 25 Dec 2026), and emptying the field brings every one back; a line read by screen readers says
  * how many match. The pages and questions are the published CMS content for the visitor's market
  * and language; the page's own title, labels and the "Still stuck?" links are interface text. One
  * h1, real headings, the content's `lang`. The questions carry FAQPage data for search engines.
@@ -13,9 +14,10 @@
  * questions, matchingHelpPages and matchingQuestions, HelpTopicTiles, QuestionList,
  * QuestionsStructuredData, HelpStillStuck and HelpPlansBox (the plans, Robert, 13 Dec 2026).
  */
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
@@ -37,41 +39,55 @@ import { QuestionList } from './QuestionList';
 import { QuestionsStructuredData } from './QuestionsStructuredData';
 
 /**
- * The lilac band with the heading and the wide search field (board J25, kit `.hlband`).
+ * The lilac band with the heading, the wide search field and Search (board J25, kit `.hlband`).
  *
- * @param props.query - what is typed in the field
- * @param props.onQueryChange - called with the new words as the visitor types
+ * @param props.onSearch - called with the words when the visitor presses Search or Enter, and with
+ * '' as soon as the field is empty, so the whole page comes back
  * @returns the page header
  */
-function HelpHeader({
-  query,
-  onQueryChange,
-}: {
-  query: string;
-  onQueryChange: (query: string) => void;
-}) {
+function HelpHeader({ onSearch }: { onSearch: (words: string) => void }) {
   const { t } = useTranslation();
+  const [typed, setTyped] = useState('');
+
+  /** Keeps what is typed; only an empty field changes the page before Search is pressed. */
+  function handleTyping(words: string) {
+    setTyped(words);
+    if (words.trim() === '') onSearch('');
+  }
+
+  /** Searches for the words in the field. */
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    onSearch(typed);
+  }
+
   return (
     <header className="bg-hero">
       <PageContainer className="flex flex-col gap-6 pt-12 pb-12 lg:pt-16 lg:pb-14">
         <h1 className="m-0 type-title text-ink-heading min-[600px]:type-display-2 lg:type-display-1">
           {t('website.help.heading')}
         </h1>
-        {/* role="search" names the landmark; the results change as the visitor types, so the
-            form is never sent anywhere. */}
+        {/* role="search" names the landmark; the search runs on this page, so the form is never
+            sent anywhere. */}
         <form
           role="search"
-          className="w-full max-w-[960px]"
-          onSubmit={(event) => event.preventDefault()}
+          className="flex w-full max-w-[960px] items-center gap-3 max-sm:flex-col max-sm:items-start"
+          onSubmit={handleSubmit}
         >
-          <SearchInput
-            isLarge
-            id="help-search"
-            label={t('website.help.searchLabel')}
-            placeholder={t('website.help.searchPlaceholder')}
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
-          />
+          <div className="min-w-0 flex-1 max-sm:w-full">
+            <SearchInput
+              isLarge
+              id="help-search"
+              enterKeyHint="search"
+              label={t('website.help.searchLabel')}
+              placeholder={t('website.help.searchPlaceholder')}
+              value={typed}
+              onChange={(event) => handleTyping(event.target.value)}
+            />
+          </div>
+          <Button type="submit" variant="secondary" className="h-16 max-sm:h-11">
+            {t('nav.search')}
+          </Button>
         </form>
       </PageContainer>
     </header>
@@ -124,7 +140,7 @@ export function HelpCentrePage() {
     <>
       {/* SEO-FIX-4: "Help · Accounts, writing, reading and safety · SiteName", as the server. */}
       <title>{searchTitle}</title>
-      <HelpHeader query={query} onQueryChange={setQuery} />
+      <HelpHeader onSearch={setQuery} />
       <PageContainer className="flex flex-col gap-12 pt-12 pb-16 lg:gap-14">
         {(pages.readFailed || questions.readFailed) && (
           <Notice tone="error">{t('website.readFailed')}</Notice>
