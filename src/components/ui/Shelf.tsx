@@ -158,19 +158,17 @@ interface ShelfHeaderProps {
  * (underlined) and the arrows 16 px apart, 16 px above the covers. A control in the row goes
  * under a heading that leaves it no room, never over it (S1-E18-22: "Populært" and its drop-down
  * crossed on a phone). The control and View also wrap when a long country name leaves no room for
- * both on a narrow phone (S1-E18-38).
+ * both on a narrow phone, and View goes under a heading whose longest word leaves it no room
+ * ("Gemeinfreie Klassiker"; S1-E18-38).
  *
  * @returns the heading and the controls
  */
 function ShelfHeader({ headingId, title, eyebrow, headerAction, children }: ShelfHeaderProps) {
   return (
-    <div
-      className={cn(
-        'mb-4 flex items-center justify-between gap-4',
-        headerAction !== undefined && 'flex-wrap',
-      )}
-    >
-      <div className="min-w-0">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+      {/* Without a control the heading starts from its longest word: View stays beside a heading of
+          two lines and goes under it only when that word leaves no room. */}
+      <div className={cn('min-w-0', headerAction === undefined && 'grow basis-[min-content]')}>
         {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
         <h2 id={headingId} className="m-0 type-h2">
           {title}
