@@ -6,7 +6,8 @@ Gibran, Barrie and Orwell, written as rules. A work is free in a country from 1 
 year given:
 - Mexico, and Antarctica, Eritrea, Somalia and South Sudan (no term of their own, held to
   Mexico's): death + 101.  Cote d'Ivoire: death + 100.
-- Spain, Colombia, Guinea and Equatorial Guinea: death + 81.  Guatemala and Honduras: death + 76.
+- Spain, Colombia, Guinea and Equatorial Guinea: death + 81.  Guatemala, Honduras, Saint Vincent
+  and the Grenadines and Samoa: death + 76.
 - France and its overseas territories: death + 71, plus the war extensions for works published
   before them (6 years 152 days for the First World War, before 1921; 8 years 120 days for the
   Second, before 1948).
@@ -33,7 +34,7 @@ from prepare import ALL_COUNTRIES, LIFE_PLUS_70, US_AND_TERRITORIES  # noqa: E40
 FRANCE = ["BL", "FR", "GF", "GP", "MF", "MQ", "NC", "PF", "PM", "RE", "TF", "WF", "YT"]
 MEXICO_LIKE = ["AQ", "ER", "MX", "SO", "SS"]
 SPAIN_LIKE = ["CO", "ES", "GN", "GQ"]
-GT_HN = ["GT", "HN"]
+GT_HN = ["GT", "HN", "VC", "WS"]  # life + 75 (Guatemala, Honduras, Saint Vincent, Samoa)
 GOSH = ["GB", "GG", "IM", "JE"]
 SPECIAL = set(FRANCE + MEXICO_LIKE + SPAIN_LIKE + GT_HN + ["CI"] + US_AND_TERRITORIES)
 

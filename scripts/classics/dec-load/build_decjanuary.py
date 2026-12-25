@@ -39,11 +39,34 @@ BOOKS = {
                                        "no illustrations in our text, so Frank R. Paul (1963) does not count; US renewal not found"),
     "en-dec-wanted7-fearless-engineers": ([1956], 1939, True,
                                           "Frederick Orlin Tremaine (1956); Amazing Stories, February 1939; US renewal not found"),
+    "en-dec-leon-trotsky-selected-works-9bb3487a": ([1940, 1956], 1937, True,
+                                                    "Leon Trotsky (1940), translated by Joseph Vanzler (John G. Wright, 1956); "
+                                                    "Pioneer Publishers, New York, 1937; US renewal not found"),
 }
+
+# Lessons of October (the coordinator, 25 Dec 2026 09:18 UTC): opens on 1 January with the US, 18+
+# and its historical note kept; Laura's extra countries for Lenin and Trotsky stay hidden on top of
+# the term. Its row starts from the political pack's row, so the note, reason and translator stay.
+BASE = {"en-dec-leon-trotsky-selected-works-9bb3487a": "works-decpolitical.jsonl.gz"}
+EXTRA_HIDDEN = {"en-dec-leon-trotsky-selected-works-9bb3487a": ["ID", "KR", "UA"]}
+RIGHTS_NOTE = {"en-dec-leon-trotsky-selected-works-9bb3487a": (
+    "US renewal search, 25 Dec 2026: a 1937 book had to be renewed in 1964 or 1965. The Stanford "
+    "Copyright Renewal Database answered with a bot check, so it was not used. Instead the Copyright "
+    "Office's Catalog of Copyright Entries renewal lists for January-June and July-December of 1964 "
+    "and 1965 (the Online Distributed Proofreading transcriptions, about 127,000 lines) were searched "
+    "as text for Trotsky, Lessons of October, Pioneer Publishers, John G. Wright and Vanzler. No "
+    "renewal was found; the only Trotsky entry is The Case of Leon Trotsky (the Dewey commission), "
+    "another book. This was a text search of transcriptions, so an entry with a misread word could "
+    "be missed: high confidence, not certainty.")}
 
 
 def latest_records():
     found = {}
+    for work_id, pack in BASE.items():
+        for line in gzip.open(os.path.join(PACKS, pack), "rt", encoding="utf-8"):
+            work = json.loads(line)
+            if work.get("id") == work_id:
+                found[work_id] = work
     for path in sorted(glob.glob(os.path.join(PACKS, "works-*.jsonl.gz"))):
         if path.endswith("works-decjanuary.jsonl.gz"):
             continue
@@ -63,16 +86,26 @@ def main():
         hidden, _ = fc.countries(deaths, published, False, DAY)
         if us_free:
             hidden = [code for code in hidden if code not in fc.US_AND_TERRITORIES]
+        hidden = sorted(set(hidden) | set(EXTRA_HIDDEN.get(work_id, [])))
         years = {}
         for death in deaths:
             for code, year in fc.free_years(death, published).items():
                 years[code] = max(years.get(code, 0), year)
         by_year = {}
         for code in hidden:
+            if code in EXTRA_HIDDEN.get(work_id, []) and years[code] <= DAY.year:
+                continue
             by_year.setdefault(years[code], []).append(code)
         free_from = "; ".join(f"{year}: {' '.join(sorted(c))}" for year, c in sorted(by_year.items()))
-        row = {key: work[key] for key in ("id", "title", "author", "author_died", "language", "source_url")}
+        if work_id in BASE:
+            row = dict(work)
+        else:
+            row = {key: work[key] for key in ("id", "title", "author", "author_died", "language", "source_url")}
         row.update(details_only=True, flags_only=True, chapters=[], hidden_in_countries=hidden, free_from=free_from)
+        if work_id in EXTRA_HIDDEN:
+            row["free_from"] += f"; held by the safety lead's list: {' '.join(EXTRA_HIDDEN[work_id])}"
+        if work_id in RIGHTS_NOTE:
+            row["rights_note"] = RIGHTS_NOTE[work_id]
         rows.append(row)
         print(f"{work_id}: {len(work.get('hidden_in_countries', []))} hidden now, {len(hidden)} from 1 Jan 2027; {free_from}; {why}")
     with gzip.open(os.path.join(PACKS, "works-decjanuary.jsonl.gz"), "wt", encoding="utf-8") as out:
