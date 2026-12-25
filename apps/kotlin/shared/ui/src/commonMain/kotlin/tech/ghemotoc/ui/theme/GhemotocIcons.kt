@@ -644,6 +644,13 @@ object GhemotocIcons {
         ))
     }
 
+    val SideMenu: ImageVector by lazy {
+        lineIcon("sideMenu", listOf(
+            Line("M4 5h16v14H4z"),
+            Line("M10 5v14"),
+        ))
+    }
+
     val Sliders: ImageVector by lazy {
         lineIcon("sliders", listOf(
             Line("M4 6h9"),

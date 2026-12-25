@@ -7,6 +7,8 @@
     <string name="appHome__genresInSearch">Géneros: en Buscar</string>
     <string name="appHome__commentsTip">Activa o desactiva los comentarios en la configuración de la historia.</string>
     <string name="appHome__statsTip">Mira las lecturas de cada capítulo en las estadísticas.</string>
+    <string name="appHome__openMenu">Abrir el menú</string>
+    <string name="appHome__closeMenu">Cerrar el menú</string>
     <string name="appHome__ago__now">ahora mismo</string>
     <!-- %1 = count -->
     <plurals name="appHome__ago__minutes">

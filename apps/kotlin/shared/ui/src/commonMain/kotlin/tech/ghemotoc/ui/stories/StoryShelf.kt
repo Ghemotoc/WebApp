@@ -9,6 +9,7 @@ package tech.ghemotoc.ui.stories
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
@@ -19,6 +20,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +30,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.hasLargeText
+import tech.ghemotoc.ui.components.hasSideMenu
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.covers.CoverChoice
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coversForRow
@@ -61,16 +65,27 @@ fun StoryShelf(
 ) {
     // Chosen together, so two neighbours never share a pattern.
     val covers = remember(stories) { coversForRow(stories.map { it.coverSource }) }
-    LazyRow(
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = edge),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-    ) {
-        itemsIndexed(stories) { index, story ->
-            CoverCard(story, covers[index], GhemotocSize.coverShelf, onOpen = { onOpen(story) })
+    BoxWithConstraints(modifier) {
+        // A tablet shows whole covers only; a phone's half cover says that there is more.
+        val showsWhole = hasSideMenu(windowSize())
+        val gap = if (showsWhole) wholeCoverGap(maxWidth, GhemotocSize.coverShelf, GhemotocSpace.gridCovers) else GhemotocSpace.large
+        LazyRow(contentPadding = PaddingValues(horizontal = edge), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            itemsIndexed(stories) { index, story ->
+                CoverCard(story, covers[index], GhemotocSize.coverShelf, onOpen = { onOpen(story) })
+            }
+            if (viewMore != null) item(key = "view-more") { ViewMoreCard(viewMore) }
         }
-        if (viewMore != null) item(key = "view-more") { ViewMoreCard(viewMore) }
     }
+}
+
+/**
+ * The gap that lets whole covers fill a line from edge to edge.
+ *
+ * @param least the smallest gap; a line too short for two covers takes it.
+ */
+fun wholeCoverGap(room: Dp, cover: Dp, least: Dp): Dp {
+    val count = ((room + least) / (cover + least)).toInt()
+    return if (count < 2) least else (room - cover * count) / (count - 1)
 }
 
 /**

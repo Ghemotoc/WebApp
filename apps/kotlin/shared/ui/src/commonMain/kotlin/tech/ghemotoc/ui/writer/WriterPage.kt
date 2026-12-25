@@ -22,12 +22,12 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartPage
-import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__activity__publicBookshelves
 import tech.ghemotoc.ui.resources.people__bookshelves__publicHeading
@@ -83,24 +83,19 @@ internal fun WriterUnavailable() =
 @Composable
 internal fun WriterPage(content: WriterContent, actions: WriterActions) {
     val profile = content.profile
-    TwoColumnPage(
-        headColour = GhemotocTokens.colors.cardPink,
-        head = {
-            item(key = "head") { WriterHead(content) }
-            if (content.canFollow) {
-                item(key = "follow") {
-                    PageSection { FollowButton(content.follow.following, profile.displayName, actions.follow) }
-                }
+    PageList {
+        item(key = "head") { WriterHead(content) }
+        if (content.canFollow) {
+            item(key = "follow") {
+                PageSection { FollowButton(content.follow.following, profile.displayName, actions.follow) }
             }
-        },
-        rest = {
-            if (profile.iBlocked) {
-                item(key = "blocked") { BlockedPart(profile, actions.unblock) }
-            } else {
-                openProfile(content, actions)
-            }
-        },
-    )
+        }
+        if (profile.iBlocked) {
+            item(key = "blocked") { BlockedPart(profile, actions.unblock) }
+        } else {
+            openProfile(content, actions)
+        }
+    }
 }
 
 /** The stories and the way to the bookshelves. */

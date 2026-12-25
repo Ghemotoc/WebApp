@@ -42,7 +42,7 @@ class ScreenPicturesTest {
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots() + cookingShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots())
         photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
         photograph("forums", forumShots() + inLongLanguages(forumShots()))
         photograph("classes", classShots() + inLongLanguages(classShots()))
@@ -59,6 +59,8 @@ class ScreenPicturesTest {
     /** What a person without an account can open. */
     private fun visitorShots(): List<Shot> = listOf(
         Shot("visitor-home"),
+        Shot("visitor-home-tablet", device = Device.Tablet),
+        Shot("visitor-log-in-tablet", route = AppRoute.LogIn, device = Device.Tablet),
         Shot("visitor-home-large", textSize = LARGEST_TEXT),
         Shot("visitor-home-ro", language = "ro"),
         Shot("visitor-home-sv", language = "sv"),
@@ -216,6 +218,48 @@ class ScreenPicturesTest {
             )
         }
 
+    /** The menu at the side of a tablet, open, closed and upright, with the pages beside it (S1-E16-18g). */
+    private fun tabletShots(): List<Shot> {
+        val home = Shot("tablet-home", device = Device.Tablet)
+        val closed = home.copy(name = "tablet-home-closed", taps = listOf("Close menu"))
+        val story = Shot("tablet-story", route = AppRoute.Story("sample-1"), device = Device.Tablet)
+        val upright = listOf(
+            Shot("upright-home"),
+            Shot("upright-library", TopLevelDestination.Library),
+            Shot("upright-story", route = AppRoute.Story("sample-1")),
+            Shot("upright-reader", route = AppRoute.Chapter("sample-1", "smp00101")),
+            Shot("upright-report", route = AppRoute.Writer("adult_writer"), taps = listOf("More options", "Report", "Other")),
+            Shot("upright-large", textSize = LARGEST_TEXT),
+        )
+        return listOf(
+            home.copy(name = "tablet-home-night", device = Device.TabletNight),
+            home.copy(name = "tablet-home-romanian", language = "ro"),
+            home.copy(name = "tablet-home-largest", textSize = LARGEST_TEXT),
+            closed,
+            closed.copy(name = "tablet-home-closed-night", device = Device.TabletNight),
+            home.copy(name = "tablet-home-opened-again", taps = listOf("Close menu", "Open menu")),
+            home.copy(name = "tablet-search", taps = listOf("Search")),
+            home.copy(name = "tablet-foot", isAtFoot = true),
+            story.copy(name = "tablet-story-foot", isAtFoot = true),
+            Shot("tablet-reader", route = AppRoute.Chapter("sample-1", "smp00101"), device = Device.Tablet),
+            Shot("tablet-trending", route = AppRoute.StoryList(StoryListKind.Trending), device = Device.Tablet),
+            Shot("tablet-settings", TopLevelDestination.Profile, AppRoute.Settings, Device.Tablet),
+        ) + upright.map { it.copy(device = Device.UprightTablet) } + writerOnTablet()
+    }
+
+    /** The Write tab, a story's chapters, the editor and the writing prompts beside the menu. */
+    private fun writerOnTablet(): List<Shot> {
+        val write = Shot("tablet-write", TopLevelDestination.Write, device = Device.Tablet)
+        val editor = write.copy(name = "tablet-editor", route = AppRoute.ChapterEditor("smp00507"))
+        return listOf(
+            write.copy(name = "upright-write", device = Device.UprightTablet),
+            write.copy(name = "tablet-write-chapters", route = AppRoute.StoryChapters("sample-5")),
+            write.copy(name = "tablet-write-chapter-delete", route = AppRoute.StoryChapters("sample-5"), taps = listOf(MENU_OF_DRAFT, "Delete chapter")),
+            editor.copy(name = "upright-editor", device = Device.UprightTablet),
+            write.copy(name = "tablet-prompts", route = AppRoute.Prompts()),
+        )
+    }
+
     /** Every screen a member can open. */
     private fun memberShots(): List<Shot> = listOf(
         Shot("home"),
@@ -297,6 +341,9 @@ class ScreenPicturesTest {
         // An open menu is a window that the pictures don't show.
         return listOf(
             notes,
+            Shot("tablet-inbox-member", device = Device.Tablet),
+            Shot("tablet-inbox-closed", device = Device.Tablet, taps = listOf("Close menu")),
+            chat.copy(name = "tablet-chat", device = Device.Tablet),
             notes.copy(name = "inbox-night", device = Device.PhoneNight),
             notes.copy(name = "inbox-ro-small", language = "ro", device = Device.SmallPhone),
             notes.copy(name = "inbox-large", textSize = LARGEST_TEXT),
@@ -326,6 +373,9 @@ class ScreenPicturesTest {
         val search = Shot("forum-search", route = AppRoute.ForumSearch(), searchFor = "present tense")
         return listOf(together, forum, newThread, thread, locked, spaces, space, search).flatMap(::inEveryLook) + listOf(
             Shot("home-with-together"),
+            Shot("tablet-together", device = Device.Tablet, taps = listOf("Together")),
+            thread.copy(name = "tablet-thread", device = Device.Tablet),
+            newThread.copy(name = "tablet-new-thread", device = Device.Tablet),
             Shot("forum-empty", route = AppRoute.Forum("playwrights")),
             Shot("forum-missing", route = AppRoute.Forum("nowhere")),
             newThread.copy(name = "forum-new-thread-problems", taps = listOf("New thread", "Post")),

@@ -9,6 +9,7 @@
 // SceneStorage, so the app reopens on the same screen after iOS closed it in the background.
 import SwiftUI
 import SharedUi
+import UIKit
 
 /// One tab's (or Search's) navigation stack.
 struct NavigationHost: View {
@@ -91,13 +92,16 @@ private struct PushedScreen: View {
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         // The reader takes the whole phone, so its own line of progress sits at the foot (board B02).
-        .toolbar(isFullScreen || asksForWholeScreen ? .hidden : .automatic, for: .tabBar)
+        .toolbar(isFullScreen || (asksForWholeScreen && !isPad) ? .hidden : .automatic, for: .tabBar)
     }
 
     /// True for a screen that has no tab bar under it; Kotlin decides, so both phones agree.
     private var isFullScreen: Bool {
-        PhoneShellBridgeKt.isFullScreenRouteKey(routeKey: routeKey)
+        PhoneShellBridgeKt.hidesTabs(routeKey: routeKey, isPad: isPad)
     }
+
+    /// True on an iPad, where the menu beside the page stays while a form is open.
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 }
 
 private extension View {

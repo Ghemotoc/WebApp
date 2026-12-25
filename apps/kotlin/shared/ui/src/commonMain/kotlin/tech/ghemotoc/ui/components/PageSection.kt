@@ -41,6 +41,15 @@ fun PageSection(top: Dp = GhemotocSpace.large, content: @Composable () -> Unit) 
     }
 }
 
+/**
+ * The margin at each side of a grid or a list that scrolls over the whole page while its content
+ * stays in the page's column.
+ *
+ * @param page the page's width.
+ */
+@Composable
+internal fun columnMargin(page: Dp): Dp = maxOf(GhemotocSpace.pageMargin, (page - GhemotocSize.columnMax) / 2)
+
 /** Room to scroll the last line clear of the bars at the foot. */
 @Composable
 fun PageFoot() {

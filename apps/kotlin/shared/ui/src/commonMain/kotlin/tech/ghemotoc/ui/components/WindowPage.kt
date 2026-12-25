@@ -1,23 +1,30 @@
 /*
- * A window that comes up from the foot of the screen, as tall as what it holds (S1-E16-17c;
- * WindowPage on the design boards). It carries a short task or a question: a new shelf, a report,
- * the text settings, "Delete this shelf?".
+ * A window that comes up from the foot of the screen, as tall as what it holds, or stands in the middle
+ * of a tablet's page (S1-E16-17c; S1-E16-18g; WindowPage on the design boards).
+ * It carries a short task or a question: a new shelf, a report, the text settings, "Delete this shelf?".
  * Who calls it: every sheet and every question of the apps.
  * What it calls next: Material's bottom sheet, on both phones. Swiping it down, a tap outside, the
  * system's Back and VoiceOver's escape close it, and so does its own button.
  */
 package tech.ghemotoc.ui.components
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -32,7 +39,9 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,12 +49,15 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__close
 import tech.ghemotoc.ui.resources.appStory__back
@@ -85,10 +97,14 @@ fun WindowPage(
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val isPhone = !hasSideMenu(windowSize())
     ModalBottomSheet(
         onDismissRequest = onClose,
         // Open or closed, never half: the button must stay above the keyboard.
         sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
+        // On a tablet the sheet is the whole screen, and the window stands in its middle.
+        sheetMaxWidth = if (isPhone) BottomSheetDefaults.SheetMaxWidth else Dp.Unspecified,
+        sheetGesturesEnabled = isPhone,
         // WindowBox draws the window: Material's own sheet can't cast a shadow.
         shape = RectangleShape,
         containerColor = Color.Transparent,
@@ -105,8 +121,13 @@ fun WindowPage(
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
         val foot: (@Composable () -> Unit)? = if (buttons == null) null else ({ WindowFoot(buttons, problem) })
         WithTextLimit {
-            WindowBox(hasShadow = mustAnswer) {
-                WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, foot, contentKey, content)
+            val close = onClose.takeUnless { mustAnswer }
+            if (isPhone) {
+                WindowBox(hasShadow = mustAnswer) { WindowContent(title, close, onBack, foot, contentKey, content) }
+            } else {
+                MiddleWindow(hasShadow = mustAnswer, onTapOutside = close) {
+                    MiddleContent(title, close, onBack, foot, contentKey, content)
+                }
             }
         }
     }
@@ -157,9 +178,69 @@ private fun Handle() {
 }
 
 /**
- * What stands in the window: its bar, what it holds, and its buttons, which stay in sight while a
- * tall window scrolls. A line above them says that there is more under them.
+ * A tablet's window: in the middle of the page, clear of the keyboard, with room above and under it.
+ *
+ * @param onTapOutside null where a tap outside does nothing.
  */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MiddleWindow(hasShadow: Boolean, onTapOutside: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+    val shape = RoundedCornerShape(GhemotocRadii.dialog)
+    val shadow = Shadow(radius = GhemotocSpace.wide, color = BottomSheetDefaults.ScrimColor)
+    // The tap listener outlives a new step of the window, so it always does what the newest one says.
+    val currentTap by rememberUpdatedState(onTapOutside)
+    Box(
+        Modifier
+            .fillMaxSize()
+            // Not a button to a screen reader: the window's own cross is.
+            .pointerInput(Unit) { detectTapGestures { currentTap?.invoke() } }
+            .padding(start = LocalSideMenu.current.width)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(GhemotocSpace.section),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .width(GhemotocSize.widestForm)
+                .then(if (hasShadow) Modifier.dropShadow(shape, shadow) else Modifier)
+                .clip(shape)
+                .background(GhemotocTokens.colors.surfaceDialog)
+                // A tap in the window stays in the window.
+                .pointerInput(Unit) { detectTapGestures { } },
+            content = content,
+        )
+    }
+}
+
+/** The same in a tablet's window, where the buttons stay in sight while a long content scrolls. */
+@Composable
+private fun ColumnScope.MiddleContent(
+    title: String,
+    onClose: (() -> Unit)?,
+    onBack: (() -> Unit)?,
+    foot: (@Composable () -> Unit)?,
+    contentKey: Any?,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val scroll = key(contentKey) { rememberScrollState() }
+    WindowBar(title, onClose, onBack)
+    Column(
+        Modifier.weight(1f, fill = false).verticalScroll(scroll).padding(horizontal = GhemotocSpace.sheetEdge),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
+        content = content,
+    )
+    if (foot != null) StayingFoot(scroll, foot)
+    Spacer(Modifier.height(GhemotocSpace.sheetFoot))
+}
+
+/** The foot, which stays in sight while the window scrolls. A line above it says that there is more under it. */
+@Composable
+private fun StayingFoot(scroll: ScrollState, foot: @Composable () -> Unit) {
+    if (scroll.canScrollForward) HorizontalDivider(color = GhemotocTokens.colors.border)
+    Box(Modifier.padding(horizontal = GhemotocSpace.sheetEdge)) { foot() }
+}
+
+/** What stands in a phone's window: its bar, what it holds and its foot. */
 @Composable
 private fun WindowContent(
     title: String,
@@ -177,10 +258,7 @@ private fun WindowContent(
             verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
             content = content,
         )
-        if (foot != null) {
-            if (scroll.canScrollForward) HorizontalDivider(color = GhemotocTokens.colors.border)
-            Box(Modifier.padding(horizontal = GhemotocSpace.sheetEdge)) { foot() }
-        }
+        if (foot != null) StayingFoot(scroll, foot)
     }
 }
 

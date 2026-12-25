@@ -5,6 +5,8 @@
   "genresInSearch": "Genres: in Search",
   "commentsTip": "Turn comments on or off in story settings.",
   "statsTip": "See reads for each chapter in Story stats.",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
   "ago": {
     "now": "just now",
     "minutes_one": "{{count}} minute ago",

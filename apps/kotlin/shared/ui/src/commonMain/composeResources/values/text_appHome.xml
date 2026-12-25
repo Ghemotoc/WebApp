@@ -7,6 +7,8 @@
     <string name="appHome__genresInSearch">Genres: in Search</string>
     <string name="appHome__commentsTip">Turn comments on or off in story settings.</string>
     <string name="appHome__statsTip">See reads for each chapter in Story stats.</string>
+    <string name="appHome__openMenu">Open menu</string>
+    <string name="appHome__closeMenu">Close menu</string>
     <string name="appHome__ago__now">just now</string>
     <!-- %1 = count -->
     <plurals name="appHome__ago__minutes">

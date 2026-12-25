@@ -8,18 +8,13 @@
 package tech.ghemotoc.ui.write
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,13 +33,9 @@ import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.PullToRefresh
-import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
-import tech.ghemotoc.ui.components.TwoColumnPage
-import tech.ghemotoc.ui.components.hasTwoColumns
-import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -119,20 +110,19 @@ private fun WriterPage(modifier: Modifier) {
             if (problem != null && problem != DataProblem.SignedOut && kept.isNotEmpty()) {
                 KeptTextsPage(kept, problem, model.loader::tryAgain)
             } else {
-                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { JoinOrLogIn() }) { ReadyPage(it, model) }
+                ListPageState(state, name, model.loader::tryAgain, { WriteSkeleton() }, { JoinOrLogIn() }) { ReadyPage(it) }
             }
         }
     }
 }
 
-/** What fits the member: a first story, the list, or the list with chapters beside it. */
+/** What fits the member: a first story, or the list. */
 @Composable
-private fun ReadyPage(content: WriteContent, model: WriteViewModel) {
+private fun ReadyPage(content: WriteContent) {
     when {
         content.stories.isEmpty() -> StartPage(foot = { Column { PromptsAndGuides() } }) {
             if (content.off != null) WritingOffMessage(content.off) else NoStoriesYet()
         }
-        hasTwoColumns(windowSize()) -> StoriesBesideChapters(content, model)
         else -> StoriesPage(content)
     }
 }
@@ -151,41 +141,15 @@ private fun NoStoriesYet() {
     }
 }
 
-/** The page on a phone. */
+/** The member's stories, one column on every device. */
 @Composable
 private fun StoriesPage(content: WriteContent) {
     val navigator = LocalAppNavigator.current
     PageList {
         topOfPage(content)
-        storyRows(content, selected = null) { navigator.open(AppRoute.StoryChapters(it)) }
+        storyRows(content) { navigator.open(AppRoute.StoryChapters(it)) }
         item(key = "links") { PageSection(top = GhemotocSpace.section) { WriterLinks() } }
     }
-}
-
-/** The stories at the side and the chosen one's chapters beside them (the foldable board). */
-@Composable
-private fun StoriesBesideChapters(content: WriteContent, model: WriteViewModel) {
-    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
-    val story = content.stories.firstOrNull { it.slug == chosen } ?: content.stories.first()
-    val chapters = rememberChapterList(story, model, canWrite = content.off == null)
-    TwoColumnPage(
-        head = {
-            storyRows(content, selected = story.slug) { chosen = it }
-            item(key = "links") { PageSection(top = GhemotocSpace.section) { WriterLinks() } }
-        },
-        rest = {
-            topOfPage(content)
-            item(key = "story") {
-                PageSection(top = GhemotocSpace.section) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        SectionTitle(story.title, Modifier.weight(1f))
-                        if (content.off == null) NewChapterButton(story, model)
-                    }
-                }
-            }
-            chaptersOf(chapters, hasTitle = false)
-        },
-    )
 }
 
 /** Why writing is off, or the draft to go on with; nothing when neither is so. */

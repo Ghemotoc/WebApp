@@ -95,6 +95,14 @@ const drawings = {
       <path d="M5 12h14" />
     </>
   ),
+  // The menu at the left of a tablet: a page with a side part, which the button opens and closes. Only
+  // the apps draw it (S1-E16-18g, board A01).
+  sideMenu: (
+    <>
+      <path d="M4 5h16v14H4z" />
+      <path d="M10 5v14" />
+    </>
+  ),
   // Fewer: a minus, beside plus on the recipe reader's servings scaler (COOK-2b, board K01).
   minus: <path d="M5 12h14" />,
   // Bug: a beetle with feelers and legs, on the quiet "Report a bug" tab (TRIAL-FEEDBACK; Robert,

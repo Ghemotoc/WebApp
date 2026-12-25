@@ -7,6 +7,8 @@
     <string name="appHome__genresInSearch">Genres: unter Suchen</string>
     <string name="appHome__commentsTip">Kommentare schaltest du in den Einstellungen der Geschichte ein oder aus.</string>
     <string name="appHome__statsTip">In der Statistik siehst du, wie oft jedes Kapitel gelesen wurde.</string>
+    <string name="appHome__openMenu">Menü öffnen</string>
+    <string name="appHome__closeMenu">Menü schließen</string>
     <string name="appHome__ago__now">gerade eben</string>
     <!-- %1 = count -->
     <plurals name="appHome__ago__minutes">

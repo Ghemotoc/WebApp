@@ -1,5 +1,7 @@
-// The iPhone app's frame: Apple's own tab bar with Home, Library, Write and Profile, and Search
-// apart at the trailing end of the bar (APPS-IOS-1, APPS Apple).
+// The iPhone and iPad app's frame: Apple's own tab bar with Home, Library, Write and Profile, and
+// Search apart at the trailing end of the bar (APPS-IOS-1, APPS Apple). On an iPad the tabs stand in
+// Apple's menu at the left, with Inbox and Together, until the member closes it; iOS remembers that,
+// and then the tabs stand at the top (S1-E16-18g; Robert, 23 Dec 2026).
 // Who calls it: ContentView.swift.
 // What it calls next: PhoneShellBridgeKt in the SharedUi framework, for the list of tabs and the
 // Compose screen of each tab and of Search; NavigationHost for each one's stack of screens; TabLabel
@@ -10,6 +12,7 @@
 // Search apart. iOS 26 draws a Tab with the .search role as its own round glass button at the end
 // of the bar, which is that design.
 import SwiftUI
+import UIKit
 import SharedUi
 
 /// The tab bar and the screen of the selected tab.
@@ -29,6 +32,15 @@ struct RootTabView: View {
     /// so the app reopens on the tab the member left (Apple HIG, Tab bars: restore state).
     @SceneStorage("rootTab.selectedRoute")
     private var selectedRoute: String = PhoneShellBridgeKt.startTabRoute()
+
+    /// Which tabs the member's menu shows and whether it is open; iOS fills it in and we keep it.
+    @AppStorage("rootTab.menu") private var menuCustomization: TabViewCustomization
+
+    /// The height of the box with the story to continue; it grows with the member's text size.
+    @ScaledMetric private var continueBoxHeight: CGFloat = 84
+
+    /// True on an iPad, also in a small window: only the iPad has a menu.
+    private let isPad = UIDevice.current.userInterfaceIdiom == .pad
 
     /// Each tab's stack of screens, kept here so a second tap on a tab can empty it.
     @State private var stacks = ShellStacks()
@@ -63,6 +75,7 @@ struct RootTabView: View {
                             goBack: back
                         )
                     }
+                    .tellingWhereTabsStand()
                 } label: {
                     TabLabel(destination: destination)
                 }
@@ -78,17 +91,57 @@ struct RootTabView: View {
                 ) { open, back in
                     PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back)
                 }
+                .tellingWhereTabsStand()
+            }
+
+            // Step 3: the iPad's menu also has Inbox and Together. At the top or at the foot there is
+            // no room for them, so there Home leads to them, as on iPhone.
+            if isPad {
+                ForEach(PhoneShellBridgeKt.menuOnlyPages(), id: \.route) { page in
+                    Tab(value: page.route) {
+                        NavigationHost(
+                            storageKey: page.route,
+                            titleKey: MenuPageLabel.titleKey(of: page),
+                            stack: stacks.stack(for: page.route)
+                        ) { open, back in
+                            PhoneShellBridgeKt.MenuPageViewController(page: page, openRouteKey: open, goBack: back)
+                        }
+                        .tellingWhereTabsStand()
+                    } label: {
+                        MenuPageLabel(page: page)
+                    }
+                    .customizationID("ghemotoc.\(page.route)")
+                    .defaultVisibility(.hidden, for: .tabBar)
+                }
             }
         }
-        // Step 3: a route saved by an older version may name a tab that no longer exists; fall
+        // Step 4: Apple's menu at the left of an iPad, open until the member closes it. On iPhone
+        // these change nothing.
+        .tabViewStyle(.sidebarAdaptable)
+        .defaultAdaptableTabBarPlacement(.sidebar)
+        .tabViewCustomization($menuCustomization)
+        .tabViewSidebarBottomBar { continueBox }
+        // Step 5: a route saved by an older version may name a tab that no longer exists; fall
         // back to the start tab instead of showing nothing.
         .onAppear(perform: dropUnknownSavedTab)
     }
 
-    /// Replaces a saved selection that is neither a known tab nor Search with the start tab.
+    /// The story to go on with, at the foot of the menu. It opens on the tab in sight.
+    private var continueBox: some View {
+        ComposeScreen {
+            PhoneShellBridgeKt.ContinueBoxViewController(openRouteKey: { routeKey in
+                stacks.stack(for: selectedRoute).open(routeKey: routeKey)
+            })
+        }
+        .frame(height: continueBoxHeight)
+    }
+
+    /// Replaces a saved selection that is neither a known tab, Search nor a page of the iPad's menu
+    /// with the start tab.
     private func dropUnknownSavedTab() {
         let isSearch = selectedRoute == Self.searchSelection
-        if !isSearch && !PhoneShellBridgeKt.isKnownTabRoute(route: selectedRoute) {
+        let isMenuPage = isPad && PhoneShellBridgeKt.menuOnlyPages().contains { $0.route == selectedRoute }
+        if !isSearch && !isMenuPage && !PhoneShellBridgeKt.isKnownTabRoute(route: selectedRoute) {
             selectedRoute = PhoneShellBridgeKt.startTabRoute()
         }
     }
@@ -109,5 +162,49 @@ struct TabLabel: View {
         } icon: {
             Image("ghemotoc.\(destination.iconName)")
         }
+    }
+}
+
+/// The name and line icon of a page that only the iPad's menu has.
+struct MenuPageLabel: View {
+    let page: MenuPage
+
+    /// The page's name in the generated Localizable.xcstrings (APPS-2b).
+    static func titleKey(of page: MenuPage) -> String {
+        "common:nav.\(page.route)"
+    }
+
+    var body: some View {
+        Label {
+            Text(LocalizedStringKey(Self.titleKey(of: page)))
+        } icon: {
+            // The website's line icons: two speech bubbles, and people (NavIcon.tsx).
+            Image(page.route == "inbox" ? "ghemotoc.messages" : "ghemotoc.people")
+        }
+    }
+}
+
+/// Tells the shared Kotlin screens where Apple's tabs stand, so Home leaves out what the iPad's menu
+/// already shows. iOS says it only to the views inside a tab, so each tab carries this.
+private struct TabsPlaceReporter: ViewModifier {
+    @Environment(\.tabBarPlacement) private var placement
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear(perform: report)
+            .onChange(of: placement) { report() }
+    }
+
+    /// Passes the place on; a tab that isn't in sight has none and says nothing.
+    private func report() {
+        guard let placement else { return }
+        PhoneShellBridgeKt.tabsMoved(isInMenu: placement == .sidebar, isAtTop: placement == .topBar)
+    }
+}
+
+private extension View {
+    /// See ``TabsPlaceReporter``.
+    func tellingWhereTabsStand() -> some View {
+        modifier(TabsPlaceReporter())
     }
 }

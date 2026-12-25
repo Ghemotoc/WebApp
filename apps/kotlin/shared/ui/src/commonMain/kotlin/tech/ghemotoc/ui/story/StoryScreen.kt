@@ -27,9 +27,9 @@ import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.components.WindowText
-import tech.ghemotoc.ui.components.headBarColour
+import tech.ghemotoc.ui.components.hasHeadBeside
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__story
 import tech.ghemotoc.ui.resources.reading__storyPage__notPublicYet
@@ -57,7 +57,7 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
         shownSlug,
         modifier,
         bar = { content, actions ->
-            ScreenTopBar(background = headBarColour(headColour(content?.story))) {
+            ScreenTopBar(background = headColour(content?.story)) {
                 if (content != null) StoryMenuButtons(content, actions)
             }
         },
@@ -74,25 +74,28 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
     // The folded chapters stay open when the reader comes back from one of them.
     var isOpen by rememberSaveable(story.slug) { mutableStateOf(false) }
     var filters by rememberSaveable(story.slug, stateSaver = CookbookFiltersSaver) { mutableStateOf(CookbookFilters()) }
-    TwoColumnPage(
-        headColour = headColour(story),
-        head = {
-            item(key = "hero") { StoryHero(story, actions.openWriter) }
-            if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
-            if (story.editions.size > 1) item(key = "languages") { StoryLanguages(story, actions.openEdition) }
-            item(key = "buttons") { PageSection { StoryButtons(content, actions) } }
-        },
-        rest = {
-            item(key = "blurb") { PageSection { StoryBlurb(story, onOpenDetails = actions.openDetails) } }
-            val cookbook = story.cookbook
-            if (cookbook == null) {
-                storyChapters(content, actions, isOpen, onUnfold = { isOpen = true })
-            } else {
-                cookbookChapters(cookbook, content, actions, CookbookView(filters, { filters = it }, isOpen, { isOpen = true }))
+    val isBeside = hasHeadBeside(windowSize())
+    PageList {
+        item(key = "hero") {
+            StoryHero(story, actions.openWriter) {
+                StoryBlurb(story, onOpenDetails = actions.openDetails, isOnBand = true)
+                StoryButtons(content, actions, isBesideCover = true)
             }
-            item(key = "story-world") { StoryWorldRow(story.slug) }
-        },
-    )
+        }
+        if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
+        if (story.editions.size > 1) item(key = "languages") { StoryLanguages(story, actions.openEdition) }
+        if (!isBeside) {
+            item(key = "buttons") { PageSection { StoryButtons(content, actions) } }
+            item(key = "blurb") { PageSection { StoryBlurb(story, onOpenDetails = actions.openDetails) } }
+        }
+        val cookbook = story.cookbook
+        if (cookbook == null) {
+            storyChapters(content, actions, isOpen, onUnfold = { isOpen = true })
+        } else {
+            cookbookChapters(cookbook, content, actions, CookbookView(filters, { filters = it }, isOpen, { isOpen = true }))
+        }
+        item(key = "story-world") { StoryWorldRow(story.slug) }
+    }
 }
 
 /** The writer sees their story before anyone else does, and is told so. */

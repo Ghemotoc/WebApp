@@ -7,6 +7,8 @@
     <string name="appHome__genresInSearch">Genrer: i Søg</string>
     <string name="appHome__commentsTip">Slå kommentarer til eller fra i fortællingens indstillinger.</string>
     <string name="appHome__statsTip">Se læsninger for hvert kapitel i statistikken.</string>
+    <string name="appHome__openMenu">Åbn menuen</string>
+    <string name="appHome__closeMenu">Luk menuen</string>
     <string name="appHome__ago__now">lige nu</string>
     <!-- %1 = count -->
     <plurals name="appHome__ago__minutes">

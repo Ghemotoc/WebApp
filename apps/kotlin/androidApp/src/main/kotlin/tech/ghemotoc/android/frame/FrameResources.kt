@@ -1,6 +1,7 @@
 /*
- * Where the Android frame gets each tab's name and icon (APPS-ANDROID-1).
- * Who calls it: PhoneFrame's bottom bar.
+ * Where the Android frame gets the name and icon of each tab and of each page of a tablet's menu
+ * (APPS-ANDROID-1; S1-E16-18g).
+ * Who calls it: PhoneBottomBar and SideMenuBar.
  * What it calls next: the generated texts in :shared:ui (APPS-2b, Res in tech.ghemotoc.ui.resources),
  * English by default and a folder for each other language, following the app language.
  *
@@ -16,11 +17,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__settings__groups__profile
 import tech.ghemotoc.ui.resources.common__nav__home
+import tech.ghemotoc.ui.resources.common__nav__inbox
 import tech.ghemotoc.ui.resources.common__nav__library
+import tech.ghemotoc.ui.resources.common__nav__search
+import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.common__nav__write
 import tech.ghemotoc.ui.theme.GhemotocIcons
 
@@ -68,4 +73,21 @@ fun tabIconVector(destination: TopLevelDestination): ImageVector = when (destina
     TopLevelDestination.Library -> GhemotocIcons.Library
     TopLevelDestination.Write -> GhemotocIcons.Write
     TopLevelDestination.Profile -> GhemotocIcons.Profile
+}
+
+/** The name of a page in a tablet's menu; the four tabs have the same one as in the bar. */
+@Composable
+fun menuPageName(page: MenuPage): String = when (page) {
+    MenuPage.Search -> stringResource(Res.string.common__nav__search)
+    MenuPage.Inbox -> stringResource(Res.string.common__nav__inbox)
+    MenuPage.Together -> stringResource(Res.string.common__nav__together)
+    else -> tabLabel(checkNotNull(page.tab))
+}
+
+/** The line icon of a page in a tablet's menu. */
+fun menuPageIcon(page: MenuPage): ImageVector = when (page) {
+    MenuPage.Search -> GhemotocIcons.Search
+    MenuPage.Inbox -> GhemotocIcons.Messages
+    MenuPage.Together -> GhemotocIcons.People
+    else -> tabIconVector(checkNotNull(page.tab))
 }

@@ -27,7 +27,17 @@ private fun atlas(page: AtlasPage, itemId: String? = null): Shot =
     Shot("atlas-${page.pageName}", TopLevelDestination.Write, AppRoute.Atlas(WRITTEN, page, itemId))
 
 /** Every page of the Atlas and Series with their windows. */
-internal fun atlasShots(): List<Shot> = writerShots() + windowsOfTheAtlas() + storyWorldShots() + seriesShots()
+internal fun atlasShots(): List<Shot> = writerShots() + windowsOfTheAtlas() + storyWorldShots() + seriesShots() + onTablet()
+
+/** The Atlas and Series beside a tablet's menu. */
+private fun onTablet(): List<Shot> = listOf(
+    atlas(AtlasPage.Home),
+    atlas(AtlasPage.Character, MIRA),
+    atlas(AtlasPage.Characters).copy(name = "window-new-character", taps = listOf("New character")),
+    Shot("story-world", route = AppRoute.StoryWorld(READ)),
+    Shot("series", TopLevelDestination.Write, AppRoute.StorySeries(WRITTEN)),
+    Shot("series-new", TopLevelDestination.Write, AppRoute.StorySeries(ON_ITS_OWN)),
+).map { it.copy(name = "tablet-${it.name}", device = Device.Tablet) }
 
 private fun writerShots(): List<Shot> {
     val home = atlas(AtlasPage.Home)

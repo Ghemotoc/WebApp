@@ -133,7 +133,7 @@ private fun ChaptersPage(story: MyStory, off: WritingOff?, model: WriteViewModel
         if (off != null) {
             item(key = "off") { PageSection(top = GhemotocSpace.huge) { WritingOffMessage(off, Modifier.padding(bottom = GhemotocSpace.small)) } }
         }
-        chaptersOf(chapters, hasTitle = true)
+        chaptersOf(chapters)
     }
 }
 
@@ -141,7 +141,7 @@ private fun WriteContent.storyNamed(slug: String): MyStory? = stories.firstOrNul
 
 /** The plus that adds a chapter or a poem and opens it; without a chapter the page has a button for it. */
 @Composable
-internal fun NewChapterButton(story: MyStory, model: WriteViewModel) {
+private fun NewChapterButton(story: MyStory, model: WriteViewModel) {
     if (story.chapters.isEmpty()) return
     val adding by model.newChapter.collectAsStateWithLifecycle()
     IconButton(
@@ -165,7 +165,7 @@ private fun newChapterText(story: MyStory): String =
  * @property menu what the menu of a chapter does.
  * @property showsEarlier true once the writer asked for the earlier chapters of a long book.
  */
-internal class ChapterList(
+private class ChapterList(
     val story: MyStory,
     val canWrite: Boolean,
     val adding: NewChapter,
@@ -180,7 +180,7 @@ internal class ChapterList(
 
 /** Keeps the list for one story, and opens a chapter the plus has made. */
 @Composable
-internal fun rememberChapterList(story: MyStory, model: WriteViewModel, canWrite: Boolean): ChapterList {
+private fun rememberChapterList(story: MyStory, model: WriteViewModel, canWrite: Boolean): ChapterList {
     val adding by model.newChapter.collectAsStateWithLifecycle()
     var showsEarlier by rememberSaveable(story.slug) { mutableStateOf(false) }
     OpenNewChapter(adding, model)
@@ -188,12 +188,8 @@ internal fun rememberChapterList(story: MyStory, model: WriteViewModel, canWrite
     return ChapterList(story, canWrite, adding, menu, showsEarlier, { showsEarlier = true }, { model.addChapter(story.slug) })
 }
 
-/**
- * The chapters in reading order, and what the website does with the story.
- *
- * @param hasTitle false when the story's name stands right above the list.
- */
-internal fun LazyListScope.chaptersOf(list: ChapterList, hasTitle: Boolean) {
+/** The chapters in reading order, and what the website does with the story. */
+private fun LazyListScope.chaptersOf(list: ChapterList) {
     val story = list.story
     if (list.adding == NewChapter.Failed) {
         item(key = "failed") { PageSection { ProblemLine(stringResource(Res.string.editor__errors__createFailed)) } }
@@ -201,7 +197,7 @@ internal fun LazyListScope.chaptersOf(list: ChapterList, hasTitle: Boolean) {
     if (story.chapters.isEmpty()) {
         item(key = "empty") { PageSection(top = GhemotocSpace.huge) { NoChaptersYet(list) } }
     } else {
-        if (hasTitle) item(key = "chapters") { PageSection { ChaptersTitle(story) } }
+        item(key = "chapters") { PageSection { ChaptersTitle(story) } }
         if (list.isCut) item(key = "earlier") { PageSection(top = GhemotocSpace.none) { EarlierRow(list) } }
         pageRows(list.rows, key = { it.code }) { ChapterRow(it, list) }
     }

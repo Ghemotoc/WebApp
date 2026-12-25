@@ -11,43 +11,39 @@ import androidx.compose.ui.unit.dp
 object GhemotocText {
     /** The headline of a page without a bar, such as Join free, and a tab's name on a tablet. */
     val titlePage: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTypeScale.heading, smallTablet = GhemotocTypeScale.h2, tablet = GhemotocTypeScale.h2).toTextStyle()
+        @Composable get() = GhemotocTypeScale.heading.toTextStyle()
 
     /** The name of a page in the top bar. */
     val titleBar: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false), smallTablet = GhemotocTypeScale.subheading, tablet = GhemotocTypeScale.subheading).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false).toTextStyle()
 
     /** The same when a second line stands under it. */
     val titleBarWithLine: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false), smallTablet = GhemotocTypeScale.cardTitle, tablet = GhemotocTypeScale.cardTitle).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false).toTextStyle()
 
     /** The name of a story or a writer on their own page. */
     val titleStory: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTypeScale.heading, smallTablet = GhemotocTypeScale.h2, tablet = GhemotocTypeScale.h2).toTextStyle()
+        @Composable get() = GhemotocTypeScale.heading.toTextStyle()
 
     /** A section's name, such as New chapters or a shelf. */
     val titleSection: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTypeScale.cardTitle, smallTablet = GhemotocTypeScale.subheading, tablet = GhemotocTypeScale.subheading).toTextStyle()
+        @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
 
     /** The story's name on the Continue reading card. */
     val titleCard: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false), smallTablet = GhemotocTypeScale.subheading, tablet = GhemotocTypeScale.subheading).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false).toTextStyle()
 
     /** A story or a chapter in a list. */
     val titleRow: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 16, 20, 600, 0.0, false), smallTablet = GhemotocTypeScale.cardTitle, tablet = GhemotocTypeScale.cardTitle).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 16, 20, 600, 0.0, false).toTextStyle()
 
     /** The story's name under a cover on a shelf. */
     val titleUnderCover: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Body, 13, 18, 600, 0.0, false), smallTablet = GhemotocTypeScale.label, tablet = GhemotocTypeScale.label).toTextStyle()
-
-    /** The story's name in the Continue reading strip. */
-    val titleStrip: TextStyle
-        @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 13, 18, 600, 0.0, false).toTextStyle()
 
     /** The heading inside a box, such as the safety contacts. */
     val titleBox: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false), smallTablet = GhemotocTypeScale.cardTitle, tablet = GhemotocTypeScale.cardTitle).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false).toTextStyle()
 
     /** The heading of a full page: a gate, or a page that did not load. */
     val titleMessage: TextStyle
@@ -55,11 +51,11 @@ object GhemotocText {
 
     /** The heading of an empty list inside a page. */
     val titleEmpty: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTypeScale.cardTitle, smallTablet = GhemotocTypeScale.heading, tablet = GhemotocTypeScale.heading).toTextStyle()
+        @Composable get() = GhemotocTypeScale.cardTitle.toTextStyle()
 
     /** The title of a window that asks something. */
     val titleWindow: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false), smallTablet = GhemotocTypeScale.heading, tablet = GhemotocTypeScale.heading).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 17, 22, 600, 0.0, false).toTextStyle()
 
     /** The member's name on Profile. */
     val titleProfile: TextStyle
@@ -67,7 +63,7 @@ object GhemotocText {
 
     /** A few lines quoted from a story or a poem. */
     val passage: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Story, 18, 30, 400, 0.0, false), smallTablet = GhemotocTypeScale.reading, tablet = GhemotocTypeScale.reading).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Story, 18, 30, 400, 0.0, false).toTextStyle()
 
     /** One digit of the code from the email. */
     val codeDigit: TextStyle
@@ -75,11 +71,11 @@ object GhemotocText {
 
     /** Running text: blurbs, messages, menu lines. */
     val body: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Body, 15, 22, 400, 0.0, false), smallTablet = GhemotocTypeScale.body, tablet = GhemotocTypeScale.body).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 15, 22, 400, 0.0, false).toTextStyle()
 
     /** Text of more than a few lines, and what a member types in a field. */
     val long: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Body, 15, 22, 400, 0.0, false), smallTablet = GhemotocTypeScale.long, tablet = GhemotocTypeScale.long).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 15, 22, 400, 0.0, false).toTextStyle()
 
     /** The second line of a row, times, hints. */
     val meta: TextStyle
@@ -95,7 +91,7 @@ object GhemotocText {
 
     /** The words on a small button and on a text link. */
     val buttonSmall: TextStyle
-        @Composable get() = forWindow(phone = GhemotocTextStyle(GhemotocFontRole.Body, 14, 20, 600, 0.0, false), smallTablet = GhemotocTypeScale.label, tablet = GhemotocTypeScale.label).toTextStyle()
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 14, 20, 600, 0.0, false).toTextStyle()
 
     /** The words on a filter chip. */
     val chip: TextStyle
@@ -120,6 +116,18 @@ object GhemotocText {
     /** The large A at its end. */
     val letterLarge: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 28, 32, 600, 0.0, false).toTextStyle()
+
+    /** The story to continue, at the foot of the side menu. */
+    val titleMenuStory: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 15, 20, 600, 0.0, false).toTextStyle()
+
+    /** A page in the open side menu; the open one is semibold. */
+    val menuRow: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 15, 20, 400, 0.0, false).toTextStyle()
+
+    /** The product's name beside the cat; it is drawn in the logo's own font. */
+    val wordmark: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 18, 24, 600, 0.0, false).toTextStyle()
 }
 
 /** Every gap and margin. */
@@ -166,7 +174,7 @@ object GhemotocSpace {
 
     /** The page's margin at both sides. */
     val pageMargin: Dp
-        @Composable get() = 16.dp
+        @Composable get() = forWindow(phone = 16.dp, smallTablet = 32.dp, tablet = 32.dp)
 
     /** The reader's margin at both sides of the text. */
     val readerMargin: Dp
@@ -234,11 +242,11 @@ object GhemotocSpace {
 
     /** Above and below the words in a row. */
     val rowEnds: Dp
-        @Composable get() = forWindow(phone = 8.dp, smallTablet = 12.dp, tablet = 12.dp)
+        @Composable get() = 8.dp
 
     /** The least room between the covers of a grid. */
     val gridCovers: Dp
-        @Composable get() = 12.dp
+        @Composable get() = forWindow(phone = 12.dp, smallTablet = 8.dp, tablet = 8.dp)
 
     /** Between the covers of a bookshelf in Library. */
     val shelfBandCovers: Dp
@@ -265,7 +273,7 @@ object GhemotocSize {
 
     /** The least height of a button. */
     val button: Dp
-        @Composable get() = forWindow(phone = 44.dp, smallTablet = 48.dp, tablet = 48.dp)
+        @Composable get() = 44.dp
 
     /** The least height of a small button; the finger still has 48. */
     val buttonSmall: Dp
@@ -281,7 +289,7 @@ object GhemotocSize {
 
     /** The least height of a text field. */
     val field: Dp
-        @Composable get() = forSystem(iphone = forWindow(phone = 44.dp, smallTablet = 50.dp, tablet = 50.dp), android = forWindow(phone = 48.dp, smallTablet = 50.dp, tablet = 50.dp))
+        @Composable get() = forSystem(iphone = 44.dp, android = 48.dp)
 
     /** The same for a date part and a digit of the code. */
     val fieldTall: Dp
@@ -289,43 +297,39 @@ object GhemotocSize {
 
     /** The least height of a row with two lines. */
     val row: Dp
-        @Composable get() = forWindow(phone = 56.dp, smallTablet = 72.dp, tablet = 72.dp)
+        @Composable get() = 56.dp
 
     /** The least height of a row with one line. */
     val rowShort: Dp
-        @Composable get() = forWindow(phone = 48.dp, smallTablet = 56.dp, tablet = 56.dp)
+        @Composable get() = 48.dp
 
     /** The tabs inside a page, such as Shelves and Lists. */
     val tabs: Dp
-        @Composable get() = forWindow(phone = 40.dp, smallTablet = 52.dp, tablet = 52.dp)
+        @Composable get() = 40.dp
 
     /** The widest those tabs grow. */
     val tabsWidest: Dp
-        @Composable get() = forWindow(phone = 300.dp, smallTablet = 720.dp, tablet = 720.dp)
+        @Composable get() = 300.dp
 
     /** The top bar. */
     val bar: Dp
-        @Composable get() = forSystem(iphone = forWindow(phone = 48.dp, smallTablet = 64.dp, tablet = 64.dp), android = forWindow(phone = 56.dp, smallTablet = 64.dp, tablet = 64.dp))
+        @Composable get() = forSystem(iphone = 48.dp, android = 56.dp)
 
     /** The reader's bar at the foot. */
     val progressBar: Dp
         @Composable get() = 44.dp
 
-    /** The Continue reading strip. */
-    val continueStrip: Dp
-        @Composable get() = 60.dp
-
     /** The width of the cover on a story's page. */
     val coverStory: Dp
-        @Composable get() = forWindow(phone = 120.dp, smallTablet = 184.dp, tablet = 184.dp)
+        @Composable get() = 120.dp
 
     /** The width of a cover on a shelf and a card. */
     val coverShelf: Dp
-        @Composable get() = forWindow(phone = 96.dp, smallTablet = 112.dp, tablet = 112.dp)
+        @Composable get() = 96.dp
 
     /** The member's circle on Profile. */
     val portrait: Dp
-        @Composable get() = forWindow(phone = 72.dp, smallTablet = 80.dp, tablet = 80.dp)
+        @Composable get() = 72.dp
 
     /** A person's circle in a row. */
     val portraitRow: Dp
@@ -333,7 +337,7 @@ object GhemotocSize {
 
     /** A writer's circle on their page. */
     val portraitLarge: Dp
-        @Composable get() = forWindow(phone = 72.dp, smallTablet = 88.dp, tablet = 88.dp)
+        @Composable get() = 72.dp
 
     /** The arrow of a drop-down. */
     val iconArrow: Dp
@@ -486,6 +490,38 @@ object GhemotocSize {
     /** Apple's wheels for a time. */
     val pickerWheels: Dp
         @Composable get() = 216.dp
+
+    /** The open menu at the left of a tablet. */
+    val menu: Dp
+        @Composable get() = 240.dp
+
+    /** The same when it is closed: icons with their names under them. */
+    val menuNarrow: Dp
+        @Composable get() = 80.dp
+
+    /** The least height of a row in the closed menu. */
+    val menuNarrowRow: Dp
+        @Composable get() = 60.dp
+
+    /** The colored mark behind the open page's icon in the closed menu. */
+    val menuMarkWidth: Dp
+        @Composable get() = 56.dp
+
+    /** Its height. */
+    val menuMark: Dp
+        @Composable get() = 28.dp
+
+    /** The cat beside the name at the top of the menu. */
+    val menuLogoWidth: Dp
+        @Composable get() = 24.dp
+
+    /** Its height. */
+    val menuLogo: Dp
+        @Composable get() = 27.dp
+
+    /** The usual width of a button beside a cover, on a wide window. */
+    val buttonBesideCover: Dp
+        @Composable get() = 180.dp
 }
 
 /** Lines, corners and the widths where a layout changes: the same in every window. */
@@ -502,14 +538,11 @@ object GhemotocFixed {
     /** The size of chapter text on a phone until the reader picks one with Aa. */
     val readerTextOnPhone = 18.dp
 
-    /** From this width the tabs stand in a side menu. */
+    /** From this width the pages of the bar at the foot stand in a menu at the left. */
     val sideMenuFromWidth = 600.dp
 
     /** Lower than this, the side menu does not fit. */
     val sideMenuFromHeight = 480.dp
-
-    /** From this width a page has two columns. */
-    val twoColumnsFromWidth = 760.dp
 
     /** From this width day, month and year stand on one line. */
     val narrowestDateRow = 300.dp
@@ -525,9 +558,6 @@ object GhemotocFixed {
 
     /** The line that shows how far the reader is. */
     val progressLine = 3.dp
-
-    /** The same on the Continue reading strip. */
-    val progressLineThin = 2.dp
 
     /** The corners of the picked tab. */
     val cornerTab = 10.dp
@@ -564,4 +594,10 @@ object GhemotocFixed {
 
     /** The smallest the writer's name gets on a cover. */
     val coverSmallestWriter = 9.dp
+
+    /** From this width the side menu has room to stand open. */
+    val openMenuFromWidth = 1000.dp
+
+    /** From this width a story's cover stands beside its title. */
+    val headBesideFromWidth = 600.dp
 }

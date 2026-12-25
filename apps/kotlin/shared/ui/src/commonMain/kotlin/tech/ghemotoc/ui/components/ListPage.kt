@@ -46,7 +46,7 @@ class PullToRefresh(val isRunning: Boolean, val refresh: () -> Unit)
  * @param bar the page's name and its buttons: PageTitle on a tab, ScreenTopBar on a page with Back.
  * @param pull reads the page again when it is pulled down, or null where there is nothing to read.
  * @param foot a BottomBar that stays under the content, or null.
- * @param content a PageList, a StartPage or a TwoColumnPage; it fills the room under the bar.
+ * @param content a PageList or a StartPage; it fills the room under the bar.
  */
 @Composable
 fun ListPage(

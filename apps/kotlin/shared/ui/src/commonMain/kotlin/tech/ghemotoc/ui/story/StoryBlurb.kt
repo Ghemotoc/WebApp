@@ -20,6 +20,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
@@ -40,12 +41,22 @@ private const val BLURB_LINES = 3
  *
  * The link follows the last word when both fit in three lines. After a longer blurb, which ends in
  * "…", it has its own line.
+ *
+ * @param isOnBand true on the colored band beside a cover, where the words take the band's own color.
  */
 @Composable
-internal fun StoryBlurb(story: StoryPageAnswer, onOpenDetails: () -> Unit) {
+internal fun StoryBlurb(story: StoryPageAnswer, onOpenDetails: () -> Unit, isOnBand: Boolean = false) {
     val details = stringResource(Res.string.appStory__details)
     val style = GhemotocText.body.inLanguage(story.languageCode)
-    val together = withDetails(story.blurb.trim(), details)
+    val colors = GhemotocTokens.colors
+    val words = if (isOnBand) colors.onCard else colors.body
+    // The link's own color is too faint on the band, so there it is underlined, as the writer's name is.
+    val link = if (isOnBand) {
+        SpanStyle(colors.onCard, fontWeight = FontWeight.SemiBold, textDecoration = TextDecoration.Underline)
+    } else {
+        SpanStyle(colors.link, fontWeight = FontWeight.SemiBold)
+    }
+    val together = withDetails(story.blurb.trim(), details, link)
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(
         Modifier
@@ -57,28 +68,24 @@ internal fun StoryBlurb(story: StoryPageAnswer, onOpenDetails: () -> Unit) {
         val room = Constraints(maxWidth = constraints.maxWidth)
         val fits = measurer.measure(together, style, constraints = room).lineCount <= BLURB_LINES
         if (fits) {
-            Text(together, style = style, color = GhemotocTokens.colors.body)
+            Text(together, style = style, color = words)
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
                 Text(
                     story.blurb.trim(),
                     style = style,
-                    color = GhemotocTokens.colors.body,
+                    color = words,
                     maxLines = BLURB_LINES,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(details, style = GhemotocText.buttonSmall, color = GhemotocTokens.colors.link)
+                Text(withDetails("", details, link), style = GhemotocText.buttonSmall)
             }
         }
     }
 }
 
 /** The blurb, a space and the link; the link alone for a story without a blurb. */
-@Composable
-private fun withDetails(blurb: String, details: String): AnnotatedString {
-    val link = SpanStyle(color = GhemotocTokens.colors.link, fontWeight = FontWeight.SemiBold)
-    return buildAnnotatedString {
-        if (blurb.isNotEmpty()) append("$blurb ")
-        withStyle(link) { append(details) }
-    }
+private fun withDetails(blurb: String, details: String, link: SpanStyle): AnnotatedString = buildAnnotatedString {
+    if (blurb.isNotEmpty()) append("$blurb ")
+    withStyle(link) { append(details) }
 }

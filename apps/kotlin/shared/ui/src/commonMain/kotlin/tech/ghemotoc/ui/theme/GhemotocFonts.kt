@@ -19,6 +19,7 @@ package tech.ghemotoc.ui.theme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -67,6 +68,10 @@ data class GhemotocFonts(
         GhemotocFontRole.Story -> story
     }
 }
+
+/** The product's name: the one text in Funnel Display 700, as on the website. */
+val wordmarkStyle: TextStyle
+    @Composable get() = GhemotocText.wordmark.copy(fontFamily = GhemotocTokens.fonts.display, fontWeight = FontWeight.Bold)
 
 /** The phone's own nearest fonts, for text drawn outside GhemotocTheme (a preview of one piece). */
 private val phoneFonts = GhemotocFonts(

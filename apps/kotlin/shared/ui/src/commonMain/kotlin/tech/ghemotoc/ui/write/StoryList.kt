@@ -6,7 +6,6 @@
  */
 package tech.ghemotoc.ui.write
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,9 +15,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.KeptDraft
@@ -61,24 +57,14 @@ internal fun LastDraftCard(story: MyStory, chapter: MyChapter) {
     ActionCard(story.title, facts, action, GhemotocTokens.colors.cardSky)
 }
 
-/** A line for each story. @param selected the story shown beside the list, or null. */
-internal fun LazyListScope.storyRows(content: WriteContent, selected: String?, onOpen: (String) -> Unit) {
+/** A line for each story. */
+internal fun LazyListScope.storyRows(content: WriteContent, onOpen: (String) -> Unit) {
     item(key = "stories") {
         PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.appProfile__stories)) }
     }
     pageRows(content.stories, key = { it.slug }) { story ->
-        val look = if (selected == null) Modifier else Modifier.inPickedList(story.slug == selected)
-        TitleRow(story.title, storyFacts(story).orEmpty(), onOpen = { onOpen(story.slug) }, look, end = storyStage(story))
+        TitleRow(story.title, storyFacts(story).orEmpty(), onOpen = { onOpen(story.slug) }, end = storyStage(story))
     }
-}
-
-/** A row beside the chapters it opens: the story on show has a tinted box. */
-@Composable
-private fun Modifier.inPickedList(isPicked: Boolean): Modifier {
-    val background = if (isPicked) GhemotocTokens.colors.cardPink else Color.Transparent
-    return background(background, RoundedCornerShape(GhemotocRadii.field))
-        .semantics { selected = isPicked }
-        .padding(horizontal = GhemotocSpace.medium)
 }
 
 /** The texts only this device has, while there is no connection, and why the rest did not load. */

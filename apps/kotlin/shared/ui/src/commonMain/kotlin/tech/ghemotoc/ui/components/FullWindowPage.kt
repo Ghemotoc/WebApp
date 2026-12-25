@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.navigation.LocalSideMenu
 import tech.ghemotoc.ui.platform.isApplePhone
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__close
@@ -48,7 +49,6 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.WithTextLimit
-import tech.ghemotoc.ui.theme.isPhoneWindow
 
 /**
  * The window.
@@ -71,7 +71,7 @@ internal fun FullWindowPage(
     buttons: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
-    val fillsScreen = isPhoneWindow()
+    val fillsScreen = !hasSideMenu(windowSize())
     WindowFrame(onClose, isSheet = fillsScreen && isApplePhone, fillsScreen) {
         val barColor = if (fillsScreen) GhemotocTokens.colors.navGlass else Color.Transparent
         Column(if (fillsScreen) Modifier.fillMaxSize() else Modifier) {
@@ -109,7 +109,12 @@ private fun WindowFrame(onClose: () -> Unit, isSheet: Boolean, fillsScreen: Bool
         return
     }
     val shape = if (fillsScreen) RectangleShape else RoundedCornerShape(GhemotocRadii.dialog)
-    val size = if (fillsScreen) Modifier.fillMaxSize() else Modifier.padding(GhemotocSpace.section).widthIn(max = GhemotocSize.widestForm)
+    val size = if (fillsScreen) {
+        Modifier.fillMaxSize()
+    } else {
+        // In the middle of the page, so the room of the menu beside it counts at the start.
+        Modifier.padding(start = LocalSideMenu.current.width).padding(GhemotocSpace.section).widthIn(max = GhemotocSize.widestForm)
+    }
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
         WithTextLimit { Box(size.clip(shape).background(paper).imePadding()) { page() } }
     }
