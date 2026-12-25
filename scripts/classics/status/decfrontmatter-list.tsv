@@ -9,6 +9,7 @@ en-a-tale-of-two-cities	en	preface	Preface	185	before pack chapter 1
 en-david-copperfield	en	preface	Preface to the 1850 Edition	272	before pack chapter 1
 en-david-copperfield	en	preface	Preface to the Charles Dickens Edition	296	before pack chapter 1
 en-frankenstein-1818-text	en	introduction	Introduction	2263	before pack chapter 3
+en-frankenstein-1818-text	en	preface	Preface	573	before pack chapter 3
 en-kidnapped	en	afterword	Afterword	137	at the end
 en-the-picture-of-dorian-gray	en	preface	Preface	384	before pack chapter 1
 en-the-lost-world	en	foreword	Foreword	56	before pack chapter 2
@@ -96,11 +97,11 @@ en-man-and-superman	en	appendix	Civilization	79	at the end
 en-man-and-superman	en	appendix	Gambling	60	at the end
 en-man-and-superman	en	appendix	Stray Sayings	532	at the end
 en-man-and-superman	en	appendix	Self-Sacrifice	32	at the end
+en-the-book-of-nonsense	en	chapter	“How Pleasant to Know Mr. Lear!”	249	before pack chapter 1
 # Left out, not the author's: en-the-histories Preface (translator Macaulay); en-tusculan-disputations Introduction (editor); en-tao-te-ching Legge's preface and four essays; Jowett's prefaces, introductions and appendices to every Plato dialogue
 # Left out, not the author's: en-dec-beautiful-stories-from-shakespeare Preface (E. T. R.); en-dec-hindu-tales-from-the-sanskrit Introductory Note (Nancy Bell); en-dec-the-wonderful-adventures-of-nils Introduction (translator); en-dec-zuni-folktales Introduction (J. W. Powell); en-dec-our-baseball-club Introduction (A. G. Spalding)
 # Left out, not the author's: en-arms-and-the-man Introduction (signed M.); en-doctor-faustus Editor's Note; en-the-school-for-scandal Introduction; en-the-book-of-nonsense Introduction (obituary and editor); en-the-autobiography-of-benjamin-franklin Introduction (F. W. Pine)
 # Left out, not the author's: en-on-the-origin-of-species Glossary (W. S. Dallas); en-discourses Introduction (translator); en-the-prince Introduction and The Man and His Works; en-the-federalist-papers Introduction and The Text of the Federalist; en-the-wealth-of-nations Editor's Introduction (Cannan)
 # Left out, not the author's: en-narrative-of-the-life-of-frederick-douglass Preface (Garrison) and Letter from Wendell Phillips; classic-17-the-fall-of-the-house-of-usher three Poe essays by others
-# Left out, unclear author: en-frankenstein-1818-text Preface (generally held to be Percy Shelley's)
-# Left out, the author's but a chapter of its own by the converter: en-the-jungle-book Epigraph; en-the-book-of-nonsense epigraph poem "How Pleasant to Know Mr. Lear!"
+# Left out, the author's but a chapter of its own by the converter: en-the-jungle-book Epigraph
 # Left out, a list of scenes like a contents page: en-the-importance-of-being-earnest and en-lady-windermere-s-fan The Scenes of the Play; en-the-hairy-ape Scenes
