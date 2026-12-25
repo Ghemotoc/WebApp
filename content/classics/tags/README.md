@@ -13,7 +13,7 @@ A work in a classics pack (`content/classics/bulk-*/works-*.jsonl.gz`, or any pa
 | Field | Type | Rule |
 | --- | --- | --- |
 | `genres` | array of genre slugs | 1 to 3 slugs from `public.genres` (seeded in `supabase/migrations/20270205100814_s1_e3_01_genres.sql`); an 18+ genre (`erotic_romance`, `erotica`, `erotic_poetry`) only on an 18+ work. Stored in `stories.genre_slugs`. |
-| `tags` | array of tag names | 1 to 6 names from `vocabulary.txt`, written exactly as there (lower case, spaces). At most 5 themes plus 1 period tag. Stored as approved rows in `tags` and linked through `story_tags`. |
+| `tags` | array of tag names | 1 to 6 names from `vocabulary.txt`, written exactly as there (lower case, spaces). At most 5 themes plus 1 period tag; a hymn, anthem or carol may carry a 7th, its kind. Stored as approved rows in `tags` and linked through `story_tags`. |
 
 Example:
 
@@ -64,3 +64,16 @@ second sets `stories.genre_slugs` and `stories.mood_slugs` (the moods on every l
 work's `story_tags` exactly the listed ones and writes one audit row per changed work. It never
 reads or writes chapter text. Running it twice changes nothing the second time; a work that isn't
 on the platform is skipped.
+
+## Hymns, anthems and carols
+
+Robert, 25 Dec 2026: hymns, anthems and carols get a tag for their kind: `hymn` (Imn religios),
+`anthem` (Imn național sau local) and `carol` (Colind). A work gets it when the whole work, or most
+of its chapters, is one of these; a work that is truly two (a Christmas hymn) gets both; single
+songs inside a larger mixed book get none. The kind comes after the work's other tags and may be
+its 7th, so no tag is dropped, and none of the three has a mood rule, so no mood changes.
+`scripts/classics/dec-load/build_hac_tags.py` chooses the works (from the hymn, carol and anthem
+lists, `anthem_kind`, and a reading of the rest), adds the kinds to `classic-tags.jsonl`, and writes
+`classic-tags-hac.jsonl`: the works already live, each with the genres and tags it carries now plus
+its kind. The works where the choice needed judgement are in
+`content/classics/plan-2026-12/hymn-anthem-carol-doubtful.tsv`.

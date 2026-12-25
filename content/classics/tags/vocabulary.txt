@@ -62,6 +62,9 @@ time	Time	Timp
 seasons	Seasons	Anotimpuri
 mountains	Mountains	Munți
 folk tradition	Folk tradition	Tradiție populară
+hymn	Hymn	Imn religios
+anthem	Anthem	Imn național sau local
+carol	Carol	Colind
 ancient world	Ancient world	Antichitate
 middle ages	Middle Ages	Evul Mediu
 16th century	16th century	Secolul al XVI-lea

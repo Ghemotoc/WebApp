@@ -40,6 +40,8 @@ ADULT_GENRES = {"erotic_romance", "erotica", "erotic_poetry"}
 # The period tags; a work carries at most one (README: at most 5 themes plus 1 period tag).
 PERIOD_TAGS = {"ancient world", "middle ages", "16th century", "17th century", "18th century",
                "19th century", "20th century"}
+# The song kinds (Robert, 25 Dec 2026); a work with one of them may carry 7 tags instead of 6.
+KIND_TAGS = {"hymn", "anthem", "carol"}
 # About 200 works a part keeps each transaction short on the session pooler.
 WORKS_PER_PART = 200
 
@@ -133,8 +135,11 @@ def problems_in(work, vocabulary, genre_slugs):
     found += [f"genre '{genre}' is not a seeded genre" for genre in genres if genre not in genre_slugs]
     if ADULT_GENRES & set(genres):
         found.append("an 18+ genre can't go on a classic in this list")
-    if not 1 <= len(tags) <= 6 or len(set(tags)) != len(tags):
-        found.append("needs 1 to 6 different tags")
+    # A hymn, anthem or carol may carry a 7th tag, so the kind is added without dropping one
+    # (Robert, 25 Dec 2026: hymns, anthems and carols get a tag of their own).
+    limit = 7 if KIND_TAGS & set(tags) else 6
+    if not 1 <= len(tags) <= limit or len(set(tags)) != len(tags):
+        found.append(f"needs 1 to {limit} different tags")
     found += [f"tag '{tag}' is not in vocabulary.txt" for tag in tags if tag not in vocabulary]
     if sum(1 for tag in tags if tag in PERIOD_TAGS) > 1:
         found.append("has more than one period tag")

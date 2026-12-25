@@ -43,6 +43,9 @@ const periodTags = new Set([
   '20th century',
 ]);
 
+/** The song kinds (Robert, 25 Dec 2026); a work with one of them may carry 7 tags. */
+const kindTags = new Set(['hymn', 'anthem', 'carol']);
+
 /** The genre slugs the genres migration seeds: rows read (position, 'group_key', 'slug', ...). */
 function seededGenreSlugs(): Set<string> {
   const migration = readRepositoryFile('supabase/migrations/20270205100814_s1_e3_01_genres.sql');
@@ -52,9 +55,9 @@ function seededGenreSlugs(): Set<string> {
   return new Set(slugs);
 }
 
-/** Every line of the tag list, parsed. */
-function tagLines(): ClassicTagLine[] {
-  return readRepositoryFile('content/classics/tags/classic-tags.jsonl')
+/** Every line of a tag list (the main list by default), parsed. */
+function tagLines(path = 'content/classics/tags/classic-tags.jsonl'): ClassicTagLine[] {
+  return readRepositoryFile(path)
     .split('\n')
     .filter((line) => line.trim() !== '')
     .map((line) => JSON.parse(line) as ClassicTagLine);
@@ -99,7 +102,9 @@ function genreProblems(line: ClassicTagLine, genres: Set<string>): string[] {
 /** The tag rules one line breaks (empty when its tags are fine). */
 function tagProblems(line: ClassicTagLine, allowedTags: Set<string>): string[] {
   const problems: string[] = [];
-  if (line.tags.length < 1 || line.tags.length > 6) problems.push('needs 1 to 6 tags');
+  // Robert, 25 Dec 2026: a hymn, anthem or carol may carry a 7th tag, its kind, so none is dropped.
+  const limit = line.tags.some((tag) => kindTags.has(tag)) ? 7 : 6;
+  if (line.tags.length < 1 || line.tags.length > limit) problems.push(`needs 1 to ${limit} tags`);
   if (new Set(line.tags).size !== line.tags.length) problems.push('a tag is listed twice');
   const unknown = line.tags.filter((tag) => !allowedTags.has(tag));
   problems.push(...unknown.map((tag) => `tag not in vocabulary.txt: ${tag}`));
@@ -123,6 +128,19 @@ describe('the classics tag list (CLASSICS-TAGS)', () => {
       .map((line) => ({ id: line.id, problems: problemsIn(line, genres, allowedTags) }))
       .filter((line) => line.problems.length > 0);
     expect(broken).toEqual([]);
+  });
+
+  it('keeps the hymn, anthem and carol list for live works within the same rules', () => {
+    // Robert, 25 Dec 2026: the live works get their kind without losing a tag or a genre.
+    const genres = seededGenreSlugs();
+    const allowedTags = vocabulary();
+    const lines = tagLines('content/classics/tags/classic-tags-hac.jsonl');
+    expect(lines.length).toBeGreaterThan(0);
+    const broken = lines
+      .map((line) => ({ id: line.id, problems: problemsIn(line, genres, allowedTags) }))
+      .filter((line) => line.problems.length > 0);
+    expect(broken).toEqual([]);
+    for (const line of lines) expect(line.tags.some((tag) => kindTags.has(tag))).toBe(true);
   });
 
   it('lists each work once, with the author and title the loader finds it by', () => {
