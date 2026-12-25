@@ -92,6 +92,7 @@ enum class Device(val qualifiers: String) {
  * One picture to take.
  *
  * @property searchFor typed into the screen's field and sent, for Search's results.
+ * @property typed typed into the screen's field and not sent.
  * @property isAtFoot the page scrolled to its end before the taps.
  * @property taps the names of the controls to press before the picture, in order.
  * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
@@ -107,6 +108,7 @@ data class Shot(
     val language: String = "en",
     val textSize: Float = 1f,
     val searchFor: String? = null,
+    val typed: String? = null,
     val isAtFoot: Boolean = false,
     val taps: List<String> = emptyList(),
     val scrolledTo: String? = null,
@@ -120,6 +122,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database, auth = FakeAuth())
     val app = openApp(shot, backend)
     shot.searchFor?.let { app.typeAndSend(it) }
+    shot.typed?.let { app.typeWords(it) }
     if (shot.isAtFoot || shot.taps.isNotEmpty()) app.measureParts()
     if (shot.isAtFoot) app.scrollToFoot()
     // What came late made the page longer, so its foot is looked for again.
@@ -271,11 +274,21 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>) {
         letItSettle()
     }
 
-    /** Types [words] into the one text field on screen and presses the keyboard's Search key. */
-    fun typeAndSend(words: String) {
-        val field = { nodes.first { SemanticsActions.SetText in it.config } }
+    /** The one text field on screen. */
+    private fun field(): SemanticsNode = nodes.first { SemanticsActions.SetText in it.config }
+
+    /** Types [words] into the one text field on screen. */
+    fun typeWords(words: String) {
+        waitFor({ nodes.any { SemanticsActions.SetText in it.config } })
         field().config[SemanticsActions.SetText].action?.invoke(AnnotatedString(words))
         letItSettle()
+        // What appears beside the words can be pressed only once it is drawn.
+        measureParts()
+    }
+
+    /** Types [words] and presses the keyboard's Search key. */
+    fun typeAndSend(words: String) {
+        typeWords(words)
         field().config[SemanticsActions.OnImeAction].action?.invoke()
         letItSettle()
     }
@@ -327,7 +340,7 @@ internal class FixedSession(isSignedIn: Boolean) : SessionRepository {
 }
 
 /** The photos the sample chapters name, from src/test/pictures/photos; both are drawn, not taken. */
-private object SamplePhotos : FileAddresses {
+internal object SamplePhotos : FileAddresses {
     override suspend fun signed(bucket: String, path: String, life: KotlinDuration): DataResult<String> =
         DataResult.Success(File("src/test/pictures/photos/$path").toURI().toString())
 }
