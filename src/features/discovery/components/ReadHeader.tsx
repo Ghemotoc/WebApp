@@ -3,7 +3,7 @@
  * board A04 of the website new look, approved by Robert on 4 Dec 2026, 19:39 UTC; kit `.hm-h`).
  *
  * What it shows: the eyebrow "Read · Friday 20 November" (the page's name and today's date), the
- * heading "Stories, poems, plays and essays." in the 48 px display style, then the lead line:
+ * heading "Stories, poems, plays and essays." in the 48 px display style (34 px under 390 px, S1-E18-38), then the lead line:
  * new chapters from writers here and how many classics there are, with "How ranking works" (the
  * terms' ranking section, DSA art. 27; S1-E5-03). The classics count is the classics list's own
  * total, so it stays true as staff load more; while it loads, or when there are none, the line
@@ -67,7 +67,9 @@ export function ReadHeader() {
   return (
     <header className="flex flex-col">
       <p className="m-0 eyebrow">{t('discover.eyebrow', { date: todayWords(i18n.language) })}</p>
-      <h1 className="mt-2 mb-0 type-display">{t('discover.heading')}</h1>
+      {/* Under 390 px the smaller title size: "Theaterstücke" in German is wider than such a phone
+          at the bigger one (S1-E18-38). */}
+      <h1 className="mt-2 mb-0 type-title min-[390px]:type-display">{t('discover.heading')}</h1>
       <p className="mt-3 mb-0 type-lead">
         {intro}{' '}
         <Link

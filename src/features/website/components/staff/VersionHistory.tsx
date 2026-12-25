@@ -47,7 +47,7 @@ export function VersionHistory({ entry, state, describe }: VersionHistoryProps) 
   const language = i18n.language;
   return (
     <section className="flex flex-col gap-2" aria-label={t('history.heading')}>
-      <h3 className="m-0 type-subheading text-ink-heading">{t('history.heading')}</h3>
+      <h2 className="m-0 type-subheading text-ink-heading">{t('history.heading')}</h2>
       <dl className="m-0 flex flex-col type-body">
         <div className="flex flex-wrap gap-x-3 border-b border-hairline py-2">
           <dt className="font-semibold text-ink">{t('history.live')}</dt>
