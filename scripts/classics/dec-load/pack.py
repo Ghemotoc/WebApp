@@ -83,6 +83,8 @@ def on_the_shelf():
             continue
         for line in gzip.open(path, "rt", encoding="utf-8"):
             work = json.loads(line)
+            if "author" not in work or "title" not in work:  # a details-only or label-only row, not a book
+                continue
             seen.add((work["author"].lower(), work["title"].lower()))
     for line in open(TAGS, encoding="utf-8"):
         work = json.loads(line)

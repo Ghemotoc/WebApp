@@ -32,6 +32,8 @@ PACK_OF_GROUP = {
     "Romanian interwar": "decromanian", "Asia": "decasia",
     # Robert, 16 Dec 2026 19:38 UTC: modern anthems load and show everywhere.
     "Anthems recheck": "decanthems", "Brazilian anthems": "decbrhinos",
+    # The coordinator, 25 Dec 2026: the first-list books with no page on the site (first-list-lookup.csv).
+    "First list": "decfirstlist",
 }
 
 # Every ISO 3166-1 alpha-2 code, so "everywhere outside the US" can be written out.

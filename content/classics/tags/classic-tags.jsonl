@@ -25023,3 +25023,18 @@
 {"id": "da-dec-holger-danske", "author": "Hans Christian Andersen", "title": "Holger Danske", "genres": ["fairy_tales"], "tags": ["legend", "homeland", "19th century"]}
 {"id": "da-dec-den-lille-pige-med-svovlstikkerne", "author": "Hans Christian Andersen", "title": "Den lille Pige med Svovlstikkerne", "genres": ["fairy_tales"], "tags": ["poverty", "death", "19th century"]}
 {"id": "lzh-dec-d43f927bef", "author": "李毓秀", "title": "弟子規", "genres": ["poetry_for_children", "epigrams"], "tags": ["education", "morality", "family", "18th century"]}
+{"id": "en-dec-north-of-boston", "author": "Robert Frost", "title": "North of Boston", "genres": ["narrative_poetry", "nature_poetry"], "tags": ["rural life", "marriage", "grief", "nature", "20th century"]}
+{"id": "en-dec-peter-pan-or-the-boy-who-would-not-grow-up", "author": "J. M. Barrie", "title": "Peter Pan, or The Boy Who Would Not Grow Up", "genres": ["plays", "childrens_fantasy"], "tags": ["childhood", "adventure", "magic", "family", "20th century"]}
+{"id": "en-dec-poems", "author": "Wilfred Owen", "title": "Poems", "genres": ["political_poetry", "elegies"], "tags": ["war", "death", "grief", "20th century"]}
+{"id": "en-dec-prufrock-and-other-observations", "author": "T. S. Eliot", "title": "Prufrock and Other Observations", "genres": ["lyric_poetry", "free_verse"], "tags": ["city life", "loneliness", "love", "time", "20th century"]}
+{"id": "en-dec-salome", "author": "Oscar Wilde", "title": "Salomé", "genres": ["plays"], "tags": ["desire", "power", "faith", "death", "19th century"]}
+{"id": "en-dec-the-mysterious-affair-at-styles", "author": "Agatha Christie", "title": "The Mysterious Affair at Styles", "genres": ["detective_fiction", "mystery"], "tags": ["crime", "family", "justice", "20th century"]}
+{"id": "en-dec-the-secret-adversary", "author": "Agatha Christie", "title": "The Secret Adversary", "genres": ["thriller", "espionage", "mystery"], "tags": ["adventure", "friendship", "crime", "20th century"]}
+{"id": "en-dec-the-waste-land", "author": "T. S. Eliot", "title": "The Waste Land", "genres": ["experimental_poetry", "free_verse"], "tags": ["city life", "death", "faith", "myth", "20th century"]}
+{"id": "en-dec-ulysses", "author": "James Joyce", "title": "Ulysses", "genres": ["literary_fiction", "experimental_fiction"], "tags": ["city life", "marriage", "memory", "desire", "20th century"]}
+{"id": "en-dec-verses-1889-1896", "author": "Rudyard Kipling", "title": "Verses 1889-1896", "genres": ["ballads", "narrative_poetry"], "tags": ["war", "colonialism", "the sea", "adventure", "19th century"]}
+{"id": "en-dec-winnie-the-pooh", "author": "A. A. Milne", "title": "Winnie-the-Pooh", "genres": ["childrens_fiction", "funny_stories_for_children", "bedtime_stories"], "tags": ["friendship", "childhood", "animals", "humour", "20th century"]}
+{"id": "ro-dec-cersetorii", "author": "Hortensia Papadat-Bengescu", "title": "Cerșetorii", "genres": ["short_stories", "prose_poetry"], "tags": ["poverty", "dreams", "loneliness", "20th century"]}
+{"id": "ro-dec-de-doua-mii-de-ani", "author": "Mihail Sebastian", "title": "De două mii de ani...", "genres": ["literary_fiction", "political_fiction"], "tags": ["national identity", "injustice", "friendship", "politics", "20th century"]}
+{"id": "ro-dec-nuvele", "author": "Ion Luca Caragiale", "title": "Nuvele", "genres": ["short_stories", "literary_fiction"], "tags": ["guilt", "madness", "the supernatural", "morality", "20th century"]}
+{"id": "ro-dec-pe-cine-a-iubit-alicia", "author": "Hortensia Papadat-Bengescu", "title": "Pe cine a iubit Alicia?", "genres": ["short_stories", "psychological_fiction"], "tags": ["love", "memory", "women's lives", "20th century"]}
