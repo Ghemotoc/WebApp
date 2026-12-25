@@ -48,6 +48,15 @@ function pinnedList(page: Page) {
   return page.getByRole('navigation', { name: 'Staff' }).getByRole('region', { name: 'Pinned' });
 }
 
+/**
+ * How many pages the moderator has pinned in the database. The menu changes before the save is done,
+ * so a test asks with `expect.poll()` until the number is there.
+ */
+function savedPinCount(): string {
+  return runSql(`select cardinality(pinned_pages) from public.staff_preferences
+    where user_id = (select id from public.profiles where handle = 'moderator');`);
+}
+
 test.describe('pinned pages and recent records (S1-E11-42)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(forgetPreferences);
@@ -69,9 +78,11 @@ test.describe('pinned pages and recent records (S1-E11-42)', () => {
     const note = page.locator('[aria-live]').filter({ hasText: 'Pinned.' });
     await note.getByRole('button', { name: 'Undo' }).click();
     await expect(pinnedList(page)).toHaveCount(0);
+    await expect.poll(savedPinCount).toBe('0');
     // Step 3: pinned again, it survives a reload: it is kept in the database.
     await page.getByRole('button', { name: 'Pin to menu' }).click();
     await expect(pinnedList(page).getByRole('link', { name: 'Moderation' })).toBeVisible();
+    await expect.poll(savedPinCount).toBe('1');
     await page.reload();
     await expect(pinnedList(page).getByRole('link', { name: 'Moderation' })).toBeVisible();
     await page.context().close();
@@ -82,10 +93,7 @@ test.describe('pinned pages and recent records (S1-E11-42)', () => {
     await pinnedList(page).getByRole('button', { name: 'Unpin Moderation' }).click();
     await expect(pinnedList(page)).toHaveCount(0);
     await expect(page.locator('[aria-live]').filter({ hasText: 'Unpinned.' })).toBeVisible();
-    expect(
-      runSql(`select cardinality(pinned_pages) from public.staff_preferences
-        where user_id = (select id from public.profiles where handle = 'moderator');`),
-    ).toBe('0');
+    await expect.poll(savedPinCount).toBe('0');
     await page.context().close();
   });
 
