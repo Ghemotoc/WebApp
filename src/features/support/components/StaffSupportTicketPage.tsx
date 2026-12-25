@@ -88,7 +88,8 @@ function Conversation({
   const { t } = useSupportTranslation();
   const items = useMessageItems(ticket.messages);
   const isClosed = ticket.status === 'closed';
-  // A spam ticket takes notes only: nothing is ever sent to a spammer (part h4a).
+  // A closed or spam ticket takes notes only: nothing is ever sent to a spammer (part h4a). The box
+  // then names the note alone, and the ready answers go, because no answer can be sent (S1-E11-117).
   const allowsReply = !isClosed && !ticket.isSpam;
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -97,7 +98,7 @@ function Conversation({
       {ticket.isSpam && <p className="m-0 text-ink-muted">{t('staff.reply.spam')}</p>}
       <SupportReplyForm
         id="staff-support-reply"
-        label={t('staff.reply.label')}
+        label={t(allowsReply ? 'staff.reply.label' : 'staff.reply.addNote')}
         sendLabel={t('staff.reply.send')}
         noteLabel={t('staff.reply.addNote')}
         allowsReply={allowsReply}
@@ -105,16 +106,18 @@ function Conversation({
         failure={state.failure}
         waitMinutes={state.waitMinutes}
         onSend={(body, isNote) => state.change({ kind: 'reply', body, isNote })}
-        renderTools={(insert) => (
-          <CannedReplyPicker
-            insert={insert}
-            ticket={{
-              number: ticket.number,
-              language: ticket.language,
-              displayName: ticket.requester.displayName,
-            }}
-          />
-        )}
+        renderTools={(insert) =>
+          allowsReply && (
+            <CannedReplyPicker
+              insert={insert}
+              ticket={{
+                number: ticket.number,
+                language: ticket.language,
+                displayName: ticket.requester.displayName,
+              }}
+            />
+          )
+        }
       />
       <TicketClosing
         ticket={ticket}
