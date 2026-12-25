@@ -114,7 +114,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     );
 
     // The Preview keeps the gap between the two stanzas (tester feedback, 29 Nov 2026: it ran
-    // them into one block, because the paragraph margin beat the gap between blocks).
+    // them into one block, because the paragraph margin beat the gap between blocks). It is the
+    // reader's own gap, 24 px, since the preview uses the reader's text styles (S1-E3-22).
     // The editor bar's Preview (the publish panel, which has one too, is closed here).
     await page.getByRole('button', { name: 'Preview', exact: true }).first().click();
     const previewStanzas = page.getByRole('dialog').locator('.tmc-poem p');
@@ -122,7 +123,7 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     const stanzaGap = await previewStanzas
       .nth(1)
       .evaluate((stanza) => getComputedStyle(stanza).marginTop);
-    expect(stanzaGap).toBe('18px');
+    expect(stanzaGap).toBe('24px');
     await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
 
     // Centre, from the panel: saved, and the bar's Centre shows as pressed.
