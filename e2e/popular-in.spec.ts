@@ -292,6 +292,36 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
     });
   }
 
+  // S1-E18-38: on the live site "23449 ansehen" lay over the end of "Gemeinfreie" at 320 px.
+  test('View never lies over a long heading on a narrow phone', async ({ browser }) => {
+    addEnoughStories({ count: 21 });
+    const context = await browser.newContext({ viewport: { width: 320, height: 800 } });
+    await context.addInitScript((key) => localStorage.setItem(key, 'de'), LANGUAGE_STORAGE_KEY);
+    const page = await context.newPage();
+    await page.goto('/discover');
+    // The Stories row has View and no drop-down. The test database has too few classics for
+    // their row to have View, so this row takes the classics row's words. It is found by its
+    // heading's ID, because its words change.
+    const headingId = await page.getByRole('heading', { name: 'Erzählungen' }).getAttribute('id');
+    const heading = page.locator(`[id="${headingId}"]`);
+    const seeAll = page
+      .locator(`section[aria-labelledby="${headingId}"]`)
+      .getByRole('link', { name: /ansehen/ })
+      .first();
+    await expect(seeAll).toBeVisible();
+    await heading.evaluate((element) => (element.textContent = 'Gemeinfreie Klassiker'));
+    await seeAll.evaluate((element) => (element.textContent = '23449 ansehen'));
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      const room = await heading.evaluate((element) => element.clientWidth - element.scrollWidth);
+      expect(room, `the heading's words stay in its box at ${width} px`).toBeGreaterThanOrEqual(0);
+      const link = await seeAll.boundingBox();
+      expect(link === null ? Infinity : link.x + link.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    await context.close();
+  });
+
   for (const view of everyView(['/discover/all/popular?country=SE'])) {
     test(`axe, Popular See all: ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
