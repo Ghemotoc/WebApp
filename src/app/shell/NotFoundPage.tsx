@@ -4,7 +4,7 @@
  * NEWLOOK-12b, board J29).
  *
  * As on board J29: the lilac band with "Lost the thread." and a lead at the left, and a white card
- * at the right with the heading, one line, a search field (Enter opens Search with the words), the
+ * at the right with the heading, one line, a search field with Search beside it (S1-E5-28), the
  * main "Go to Read" and the quiet "Go to Home" under it, both as wide as the card.
  * It asks search engines to leave the address out (noindex) and shows the general footer text
  * (S1-E1-13).
@@ -15,6 +15,7 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 
+import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
@@ -24,7 +25,7 @@ import { brand } from '@/config/brand';
 import { useFooterPageValues } from './useFooterPageValues';
 
 /**
- * The search field in the card: Enter opens Search with the words typed, or Search itself when
+ * The search field in the card: Search or Enter opens Search with the words typed, or Search itself when
  * the field is blank.
  *
  * @returns the search form
@@ -42,14 +43,24 @@ function NotFoundSearch() {
   }
 
   return (
-    <form role="search" onSubmit={handleSubmit}>
-      <SearchInput
-        id="not-found-search"
-        label={t('notFound.searchLabel', { productName: brand.productName })}
-        placeholder={t('notFound.searchPlaceholder')}
-        value={words}
-        onChange={(event) => setWords(event.target.value)}
-      />
+    <form
+      role="search"
+      onSubmit={handleSubmit}
+      className="flex items-center gap-3 max-sm:flex-col max-sm:items-start"
+    >
+      <div className="min-w-0 flex-1 max-sm:w-full">
+        <SearchInput
+          id="not-found-search"
+          enterKeyHint="search"
+          label={t('notFound.searchLabel', { productName: brand.productName })}
+          placeholder={t('notFound.searchPlaceholder')}
+          value={words}
+          onChange={(event) => setWords(event.target.value)}
+        />
+      </div>
+      <Button type="submit" variant="secondary" className="h-13 max-sm:h-11">
+        {t('nav.search')}
+      </Button>
     </form>
   );
 }

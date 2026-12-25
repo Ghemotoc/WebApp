@@ -221,6 +221,37 @@ test.describe('search (S1-E5-04)', () => {
     await expect(page.getByText('No spaces match “young poets”.')).toBeVisible();
   });
 
+  test('typing shows nothing; Search does, on a phone too (S1-E5-28)', async ({ page }) => {
+    // Robert, 25 Dec 2026: results wait until the person presses Search.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const searched: string[] = [];
+    page.on('request', (request) => {
+      if (/browse_stories|search_writers|search_suggestion/.test(request.url()))
+        searched.push(request.url());
+    });
+    await page.goto('/search');
+    const form = page.getByRole('search');
+    await form.getByRole('searchbox').pressSequentially(foldedWord, { delay: 60 });
+    // The old search started 300 ms after the last key, so wait well past it.
+    await page.waitForTimeout(1200);
+    await expect(page).toHaveURL(/\/search$/);
+    expect(searched).toEqual([]);
+    await form.getByRole('button', { name: 'Search', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/search\\?q=${foldedWord}$`));
+    await expect(page.getByRole('heading', { name: /^21 / })).toBeVisible();
+    // New words leave the last results in place until Search or Enter.
+    await form.getByRole('searchbox').fill(missingWord);
+    await page.waitForTimeout(1200);
+    await expect(page.getByRole('heading', { name: /^21 / })).toBeVisible();
+    await form.getByRole('searchbox').press('Enter');
+    await expect(
+      page.getByRole('heading', { name: `No stories match “${missingWord}”` }),
+    ).toBeVisible();
+    // One step Back is the search before, so typing left no steps of its own.
+    await page.goBack();
+    await expect(form.getByRole('searchbox')).toHaveValue(foldedWord);
+  });
+
   test('before a search, the Spaces chip makes the search open on the Spaces tab', async ({
     page,
   }) => {

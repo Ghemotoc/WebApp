@@ -31,7 +31,8 @@ and one row per story.
   that goes to `browse_stories()` as `query_meaning`; without it, search is by words alone.
 - `hooks/useSearchGroupList.ts`: writers and tags, 24 a page with Load more (the Writers tab and the
   writers and tags See all pages).
-- `components/`: `SearchForm` (the field, a round × to clear, and Search), `SearchPage`,
+- `components/`: `SearchForm` (the field, a round × to clear, and Search; nothing is searched before
+  Search or Enter, S1-E5-28), `SearchPage`,
   `RecentSearches`, `SearchResults` (the tabs), `SearchStoriesTab` with `SearchFilterFields` and
   `StoryResultRow`, `WriterResultRow`, `SearchGroupPage`, `WriterResultCard` and `TagResultCard`.
   The stories See all page is the shared `StoryListPage` at `/search/stories`, sorted by best

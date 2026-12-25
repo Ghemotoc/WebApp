@@ -209,11 +209,19 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await expect(questions.nth(0)).not.toHaveAttribute('open', '');
     await expect(questions.nth(1)).toHaveAttribute('open', '');
     // Searching keeps only what matches; accents and capitals don't matter.
-    await page.getByRole('searchbox', { name: 'Search help' }).fill('REPORTING');
+    // Nothing changes until Search is pressed (S1-E5-28).
+    const helpField = page.getByRole('searchbox', { name: 'Search help' });
+    await helpField.pressSequentially('REPORTING');
+    await expect(page.getByRole('link', { name: 'Getting started' })).toBeVisible();
+    await page.getByRole('search').getByRole('button', { name: 'Search' }).click();
     await expect(page.getByRole('link', { name: 'Reporting and safety' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Getting started' })).toHaveCount(0);
-    await page.getByRole('searchbox', { name: 'Search help' }).fill('zzzz nothing');
+    await helpField.fill('zzzz nothing');
+    await helpField.press('Enter');
     await expect(page.getByText('No match. Try other words, or ask us below.')).toBeVisible();
+    // Emptying the field brings the whole page back at once.
+    await helpField.fill('');
+    await expect(page.getByRole('link', { name: 'Getting started' })).toBeVisible();
   });
 
   test('a moderator is told the page is not theirs', async ({ browser }) => {
