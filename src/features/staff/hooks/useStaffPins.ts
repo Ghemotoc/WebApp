@@ -49,7 +49,10 @@ export function useStaffPins(): StaffPins {
   const pins = query.data ?? [];
 
   // Step 1: save a new list, showing it at once and putting the old one back on a refusal.
+  // Saves run one after another: a quick Undo could otherwise reach the database before the pin it
+  // takes back, and the page would stay pinned there.
   const save = useMutation({
+    scope: { id: 'staff-pins' },
     mutationFn: async (next: string[]) => {
       if (userId === null) throw new Error('Not signed in.');
       await saveStaffPins(await requireStaffClient(), userId, next);

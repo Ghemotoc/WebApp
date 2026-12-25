@@ -155,6 +155,10 @@ test.describe('support tickets (S1-E11-13, ADMIN-2h1)', () => {
     await expect(
       page.getByText('Closed ticket: notes only. Open it again to answer.'),
     ).toBeVisible();
+    // Only a note can be written there, so the box says so and offers no ready answers (S1-E11-117).
+    await expect(page.getByRole('textbox', { name: 'Add an internal note' })).toBeVisible();
+    await expect(page.getByLabel('Answer the person, or add a note')).toHaveCount(0);
+    await expect(page.getByLabel('Canned reply')).toHaveCount(0);
 
     // The inbox has a Closed view with a count; the ticket is there and not among the open ones.
     await page.getByRole('link', { name: 'Back to the inbox' }).click();
