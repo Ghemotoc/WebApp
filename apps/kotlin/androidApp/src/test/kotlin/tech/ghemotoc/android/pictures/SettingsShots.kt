@@ -22,6 +22,7 @@ private fun pushed(name: String, route: AppRoute): Shot = Shot(name, TopLevelDes
 internal fun settingsShots(): List<Shot> {
     val settings = pushed("settings", AppRoute.Settings)
     val help = shotOf(SettingsPage.Help)
+    val center = shotOf(SettingsPage.HelpCenter)
     val legal = pushed("legal-document", AppRoute.LegalDocument("guidelines"))
     val request = pushed("support-request", AppRoute.SupportRequest(1042))
     val delete = shotOf(SettingsPage.DeleteAccount)
@@ -35,6 +36,9 @@ internal fun settingsShots(): List<Shot> {
         help.copy(name = "window-ask-for-help-missing", taps = listOf("Ask for help", "Send")),
         help.copy(name = "window-report-a-bug", taps = listOf("Report a bug")),
         help.copy(name = "window-report-a-bug-ro-large", language = "ro", textSize = LARGEST, taps = listOf("Raportează o eroare")),
+        center.copy(name = "help-typed", typed = "chapter"),
+        center.copy(name = "help-found", searchFor = "chapter"),
+        center.copy(name = "help-found-large", searchFor = "chapter", textSize = LARGEST),
         pushed("help-topic", AppRoute.HelpTopic("Writing")),
         pushed("help-page", AppRoute.HelpPage("schedule-a-chapter")),
         request,
