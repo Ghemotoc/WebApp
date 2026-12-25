@@ -47,10 +47,11 @@ on:
         required: false
         default: '5'
       rest_seconds:
-        description: 'LOAD only: the rest between two parts, 20 or 10 seconds (10 only while the Read page is quick; the CTO, 24 Dec 2026)'
+        description: 'LOAD only: the rest between two parts, 40, 20 or 10 seconds (10 only while the Read page is quick; the CTO, 24 Dec 2026; 40 while Discover counts the whole library, the CTO, 25 Dec 2026)'
         required: false
         type: choice
         options:
+          - '40'
           - '20'
           - '10'
         default: '20'
