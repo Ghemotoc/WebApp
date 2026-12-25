@@ -10,9 +10,10 @@ decnotes	en-dec-myths-and-dreams	103	0	103	0	0	0	0		1716
 decnotes	en-dec-the-three-additions-to-daniel-a-study	86	0	86	0	0	0	0		2308
 decnotes	en-dec-legends-of-the-city-of-mexico	10	1	0	5	0	4	0		20
 unchanged (notes already in decmythsb)	en-dec-the-worlds-desire	3	3	0	0	0	0	0		0
-decrepairg	en-dec-flatland-a-romance-of-many-dimensions	4	0	0	2	1	0	1	1	147
+unchanged (notes already in decrepairg as [Note: ...])	en-dec-flatland-a-romance-of-many-dimensions	4	4	0	0	1	0	1	1	0
 unchanged (notes already in decreligiousb)	en-dec-the-man-with-the-book-or-the-bible-among-the-people	11	2	0	0	9	0	0		0
 unchanged (notes already in decwomena)	en-dec-under-two-flags	5	5	0	0	0	0	0		0
 decnotes	en-dec-studies-in-logical-theory	208	0	205	0	0	2	1	42	9107
 # First group, catalogue part (25 Dec 2026): books in their original language, no translator or editor named, the notes the author's. Left out of the group: translations, antiquity, scripture, anthologies and poems, editions with an editor's notes, and false counts (licence points, figure letters, page markers).
 # outside_the_book: the mark stands in text the book does not hold (an editor's preface, a reviewer's appendix). on_a_title_left_out: the mark is on an essay's or chapter's title, which has no place for a mark in our form.
+# Checked again for the coordinator (25 Dec): 33 more original-language books from the 139. None joins the first group: their notes are an editor's or publisher's (Voltaire's B. and K., the pulp magazines' --Ed., Kline's Ace Books, Underhill in Roger Williams, Eddy's later editions), so they go to the second group; others have no notes in the source, or only references to plates we do not show (Micrographia), or labels that are not notes. Hume's Political Discourses has a named editor: second group. Wells's Anticipations already has its 49 notes in decnonfictiona.
