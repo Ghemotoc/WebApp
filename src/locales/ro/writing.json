@@ -89,7 +89,7 @@
       "noFacts": "Categoria și clasificarea apar aici",
       "fillsIn": "Coperta și fișa se completează pe parcurs.",
       "noBlurb": "Descrierea apare aici.",
-      "coverNote": "Coperta automată e o Etichetă. Pasul 3 are încă patru variante; clasificarea vine la pasul 5.",
+      "coverNote": "Coperta asta am ales-o noi. Poți alege alta la pasul 3.",
       "poems_one": "{{count}} poezie",
       "poems_few": "{{count}} poezii",
       "poems_other": "{{count}} de poezii",
@@ -214,8 +214,6 @@
     },
     "uploadLater": "Imagine proprie? Salvează povestea, apoi încarc-o din setările ei.",
     "uploadChosen": "Imaginea încărcată e coperta. Alege un model mai jos ca să schimbi.",
-    "newDesign": "Nou",
-    "designNameNew": "{{name}}, nou",
     "look": {
       "styleLabel": "Aspect",
       "fontLabel": "Fontul titlului",

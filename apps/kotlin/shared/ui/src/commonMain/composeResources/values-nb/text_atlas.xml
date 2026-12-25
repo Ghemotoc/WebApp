@@ -190,11 +190,12 @@
     <string name="atlas__characters__newName">Ny karakter</string>
     <string name="atlas__characters__filter">Filtrer karakterer</string>
     <string name="atlas__characters__filterHint">Etter navn, eller etter hva de også kalles</string>
-    <string name="atlas__characters__none">Ingen karakterer ennå. Legg til en med Ny karakter.</string>
+    <string name="atlas__characters__none">Ingen karakterer ennå</string>
+    <string name="atlas__characters__noneNote">Legg til den første. Det holder med et navn.</string>
     <!-- %1 = filter -->
     <string name="atlas__characters__noMatch">Ingen passer med «%1$s».</string>
     <string name="atlas__characters__choose">Velg en karakter for å åpne arket</string>
-    <string name="atlas__characters__chooseNote">Eller legg til en med Ny karakter. Dette tipset forsvinner etter 3 besøk.</string>
+    <string name="atlas__characters__chooseNote">Eller legg til en med Ny karakter.</string>
     <string name="atlas__characters__backToCast">Karakterer</string>
     <string name="atlas__characters__notFound">Den karakteren er ikke lenger i denne fortellingen.</string>
     <string name="atlas__characters__createFailed">Karakteren ble ikke lagt til. Prøv igjen.</string>
@@ -511,7 +512,8 @@
     <string name="atlas__bible__contents__newEntryName">Ny side</string>
     <string name="atlas__bible__contents__noEntries">Ingen sider ennå.</string>
     <string name="atlas__bible__contents__createFailed">Siden ble ikke laget. Prøv igjen.</string>
-    <string name="atlas__bible__pick">Velg en side for å lese den, eller administrer delene her.</string>
+    <string name="atlas__bible__pick">Velg en side å lese</string>
+    <string name="atlas__bible__pickNote">Eller legg til en med Ny side.</string>
     <string name="atlas__bible__entryNotFound">Den siden er ikke lenger med i denne verdenen.</string>
     <string name="atlas__bible__sections__heading">Administrer delene</string>
     <string name="atlas__bible__sections__hint">Dra en del, eller bruk Opp og Ned for å endre rekkefølgen. Bare tomme deler kan slettes.</string>

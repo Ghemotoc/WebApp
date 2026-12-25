@@ -9,6 +9,8 @@
 import { useContext, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
+
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 
 import { LazyParagraphThread } from './LazyParagraphThread';
@@ -42,7 +44,7 @@ export function EarlierVersionComments() {
         aria-expanded={isOpen}
         aria-controls={isOpen ? threadId : undefined}
         onClick={() => comments.setOpenPlace(isOpen ? null : 'earlier')}
-        className="inline-flex h-11 items-center self-start justify-self-start rounded-full button-glass px-4 type-body font-semibold"
+        className={buttonClassName({ variant: 'secondary' }, 'justify-self-start')}
       >
         {t('reader.paragraphComments.earlier', { count: comments.counts.earlier })}
       </button>

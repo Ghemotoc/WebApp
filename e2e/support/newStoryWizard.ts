@@ -49,9 +49,9 @@ export interface NewStoryStart {
  */
 export async function startNewStory(page: Page, start: NewStoryStart) {
   // Step 1: the category, nothing picked at first (FORMS-1), and the language.
-  const cards = page.getByRole('group', { name: /^(What are you writing\?|Ce scrii\?)$/ });
+  const cards = page.getByRole('radiogroup', { name: /^(What are you writing\?|Ce scrii\?)$/ });
   const category = start.category ?? '(Fiction|Ficțiune)';
-  await cards.getByRole('button', { name: new RegExp(`^${category}`) }).click();
+  await cards.getByRole('radio', { name: new RegExp(`^${category}`) }).click();
   if (start.language !== undefined) {
     await page.getByLabel(/^(Language of the story|Limba poveștii)$/).fill(start.language);
   }

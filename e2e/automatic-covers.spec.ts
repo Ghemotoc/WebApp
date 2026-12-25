@@ -67,7 +67,8 @@ test.describe('automatic covers (S1-E3-13)', () => {
     expect(namedDesign).toBeTruthy();
 
     // The preview already draws that design (its data attribute is the design key).
-    const preview = page.getByRole('img', { name: /^Cover preview:/ });
+    // From 1200 px it is the one beside the steps (S1-E3-23).
+    const preview = page.getByRole('complementary', { name: 'Preview' });
     const previewDesign = await preview
       .locator('[data-cover-design]')
       .getAttribute('data-cover-design');

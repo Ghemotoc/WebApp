@@ -91,7 +91,7 @@
       "noFacts": "Qui si vedono categoria e classificazione",
       "fillsIn": "La copertina e la scheda si completano mentre procedi.",
       "noBlurb": "Qui si vede la trama.",
-      "coverNote": "La copertina automatica ha un’etichetta con il titolo. Nel passaggio 3 trovi altri quattro stili; la classificazione arriva nel passaggio 5.",
+      "coverNote": "Questa copertina l’abbiamo scelta noi. Puoi sceglierne un’altra nel passaggio 3.",
       "poems_one": "{{count}} poesia",
       "poems_few": "{{count}} poesie",
       "poems_many": "{{count}} di poesie",
@@ -217,8 +217,6 @@
     },
     "uploadLater": "Hai un’immagine tua? Salva la storia, poi caricala nelle impostazioni della storia.",
     "uploadChosen": "La copertina è l’immagine caricata. Per cambiarla, scegli un disegno qui sotto.",
-    "newDesign": "Nuovo",
-    "designNameNew": "{{name}}, nuovo",
     "look": {
       "styleLabel": "Stile",
       "fontLabel": "Carattere del titolo",

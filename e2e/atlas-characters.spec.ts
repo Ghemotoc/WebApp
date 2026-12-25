@@ -114,7 +114,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
 
   test('New character opens its sheet, and every field saves by itself', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', castAddress);
-    await expect(page.getByText('No characters yet.')).toBeVisible();
+    await expect(page.getByText('No characters yet', { exact: true })).toBeVisible();
     await newCharacter(page, 'Ana Mureșan');
     await expect(page).toHaveURL(/\/characters\/[0-9a-f-]{36}$/);
     await page.getByLabel('Role').selectOption('protagonist');

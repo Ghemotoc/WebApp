@@ -13,6 +13,7 @@ import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { UnavailableHereNotice } from '@/features/country-block/components/UnavailableHereNotice';
 import { useUnavailableHere } from '@/features/country-block/hooks/useUnavailableHere';
 
@@ -36,10 +37,7 @@ function ChapterUnavailable() {
         {t('reader.unavailableTitle')}
       </h1>
       <p className="m-0 type-body text-ink-muted">{t('reader.unavailableBody')}</p>
-      <Link
-        to="/"
-        className="inline-flex h-11 items-center rounded-full button-main px-4 type-body font-semibold no-underline"
-      >
+      <Link to="/" className={buttonClassName()}>
         {t('storyPage.goHome')}
       </Link>
     </div>

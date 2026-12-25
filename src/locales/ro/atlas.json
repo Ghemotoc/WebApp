@@ -172,10 +172,11 @@
     "count_other": "{{count}} de personaje",
     "filter": "Filtrează personajele",
     "filterHint": "După nume sau după cum mai sunt cunoscute",
-    "none": "Încă nu ai personaje. Adaugă unul cu Personaj nou.",
+    "none": "Încă nu e niciun personaj",
+    "noneNote": "Adaugă-l pe primul. E de ajuns un nume.",
     "noMatch": "Niciun personaj nu se potrivește cu „{{filter}}”.",
     "choose": "Alege un personaj ca să-i deschizi fișa",
-    "chooseNote": "Sau adaugă unul cu Personaj nou. Indiciul dispare după 3 vizite.",
+    "chooseNote": "Sau adaugă unul cu Personaj nou.",
     "backToCast": "Personaje",
     "notFound": "Personajul nu mai e în poveste.",
     "createFailed": "Personajul nu a fost adăugat. Încearcă din nou.",
@@ -491,7 +492,8 @@
       "noEntries": "Încă nu ai intrări.",
       "createFailed": "Intrarea nu a fost creată. Încearcă din nou."
     },
-    "pick": "Alege o intrare de citit sau organizează secțiunile aici.",
+    "pick": "Alege o intrare de citit",
+    "pickNote": "Sau adaugă una cu Intrare nouă.",
     "entryNotFound": "Intrarea nu mai e în lumea poveștii.",
     "sections": {
       "heading": "Organizează secțiunile",

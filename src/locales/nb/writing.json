@@ -89,7 +89,7 @@
       "noFacts": "Kategori og aldersgrense vises her",
       "fillsIn": "Omslaget og kortet fylles ut underveis.",
       "noBlurb": "Baksideteksten vises her.",
-      "coverNote": "Det automatiske omslaget er en Etikett. I steg 3 finner du fire andre utseender. Aldersgrensen kommer i steg 5.",
+      "coverNote": "Vi valgte dette omslaget. Velg et annet i steg 3.",
       "poems_one": "{{count}} dikt",
       "poems_few": "{{count}} dikt",
       "poems_other": "{{count}} dikt",
@@ -214,8 +214,6 @@
     },
     "uploadLater": "Har du et eget bilde? Lagre fortellingen, og last det opp i innstillingene for fortellingen.",
     "uploadChosen": "Det opplastede bildet er omslaget. Velg et design nedenfor for å bytte.",
-    "newDesign": "Ny",
-    "designNameNew": "{{name}}, ny",
     "look": {
       "styleLabel": "Utseende",
       "fontLabel": "Skrift i tittelen",

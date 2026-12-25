@@ -3,13 +3,17 @@
  * step (board D16, NEWLOOK-7a; Robert, 27 Nov 2026: nothing picked at first).
  *
  * Four pick cards in two columns (one under 600 px), in the board's order: Fiction, Non-fiction,
- * Poetry, Plays. Each is one button with aria-pressed: the category's line icon, its name, a
- * small check box at the right and a line saying what the pick changes. The picked card gets the
- * 2 px Revolver edge, the lilac fill and a filled check (the kit's .pick4 .pk[aria-pressed]).
+ * Poetry, Plays. One choice out of four, so the cards are a radio group (Sasha, DESIGN, 25 Dec
+ * 2026; S1-E3-23): Tab lands on the picked card, or on the first while none is picked, and the
+ * arrow keys move the choice, as on the cover picker. Each card has the category's line icon, its
+ * name and a line saying what the pick changes. The picked card gets the 2 px Revolver edge, the
+ * lilac fill and a filled check at the right; the others show no empty box, which looked like
+ * something to tick.
  * Pressing Next with nothing picked shows "Pick one to go on." under the cards (FieldProblem) and
  * the group says it is invalid.
  * Who shows it: NewStoryCategoryStep. What it calls: ActionIcon, CheckIcon and FieldProblem.
  */
+import { useId, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ActionIcon, type ActionIconName } from '@/components/icons/ActionIcon';
@@ -45,22 +49,29 @@ export interface CategoryPickCardsProps {
   errorMessage: string | undefined;
 }
 
-/** One card. */
-function PickCard({
-  slug,
-  isPicked,
-  onPick,
-}: {
+/** What one card needs. */
+interface PickCardProps {
+  id: string;
   slug: string;
   isPicked: boolean;
+  /** True for the one card the Tab key lands on (roving tab index). */
+  isTabStop: boolean;
   onPick: () => void;
-}) {
+  onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
+}
+
+/** One card, a radio button drawn as a card. */
+function PickCard({ id, slug, isPicked, isTabStop, onPick, onKeyDown }: PickCardProps) {
   const { t } = useTranslation('writing');
   return (
     <button
+      id={id}
       type="button"
-      aria-pressed={isPicked}
+      role="radio"
+      aria-checked={isPicked}
+      tabIndex={isTabStop ? 0 : -1}
       onClick={onPick}
+      onKeyDown={onKeyDown}
       className={cn(
         'grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] content-start items-start gap-x-4 gap-y-1 rounded-card p-4 text-left text-ink-heading',
         isPicked ? 'border-2 border-chip-on bg-hero' : 'border border-control-border bg-page',
@@ -73,13 +84,12 @@ function PickCard({
       <span className="type-long font-semibold">
         {t(`categories.${slug}`, { defaultValue: slug })}
       </span>
+      {/* The check's place stays kept on the other cards, so no word moves when one is picked. */}
       <span
         aria-hidden="true"
         className={cn(
-          'col-start-3 row-start-1 grid size-6 place-items-center rounded-cover border',
-          isPicked
-            ? 'border-chip-on bg-chip-on text-chip-on-text'
-            : 'border-control-border text-transparent',
+          'col-start-3 row-start-1 grid size-6 place-items-center rounded-cover bg-chip-on text-chip-on-text',
+          !isPicked && 'invisible',
         )}
       >
         <CheckIcon size={14} />
@@ -106,22 +116,41 @@ export function CategoryPickCards({
   // The board's order, whatever order the categories come in from the database.
   const ordered = [...categories].sort((a, b) => boardOrder(a.slug) - boardOrder(b.slug));
   const problemId = 'story-category-problem';
+  const groupId = useId();
+  const pickedIndex = ordered.findIndex((category) => category.slug === value);
+
+  /** Arrow keys move the choice, round from the last card to the first; the picked one is focused. */
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (step === undefined) return;
+    event.preventDefault();
+    const next = (index + step + ordered.length) % ordered.length;
+    const category = ordered[next];
+    if (category === undefined) return;
+    onChange(category.slug);
+    document.getElementById(`${groupId}-${next}`)?.focus();
+  }
+
   return (
     <div className="flex flex-col gap-2">
       <div
-        role="group"
+        role="radiogroup"
+        aria-required="true"
         aria-labelledby={headingId}
         aria-describedby={errorMessage === undefined ? undefined : problemId}
-        // Read by useWizardArrival, which takes a refused Next here (S1-E3-19).
-        data-invalid={errorMessage === undefined ? undefined : true}
+        // Read by useWizardArrival too, which takes a refused Next here (S1-E3-19).
+        aria-invalid={errorMessage === undefined ? undefined : true}
         className="grid gap-3 sm:grid-cols-2"
       >
-        {ordered.map((category) => (
+        {ordered.map((category, index) => (
           <PickCard
             key={category.slug}
+            id={`${groupId}-${index}`}
             slug={category.slug}
-            isPicked={value === category.slug}
+            isPicked={index === pickedIndex}
+            isTabStop={index === Math.max(pickedIndex, 0)}
             onPick={() => onChange(category.slug)}
+            onKeyDown={(event) => handleKeyDown(event, index)}
           />
         ))}
       </div>

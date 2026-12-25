@@ -190,11 +190,12 @@
     <string name="atlas__characters__newName">Personaj nou</string>
     <string name="atlas__characters__filter">Filtrează personajele</string>
     <string name="atlas__characters__filterHint">După nume sau după cum mai sunt cunoscute</string>
-    <string name="atlas__characters__none">Încă nu ai personaje. Adaugă unul cu Personaj nou.</string>
+    <string name="atlas__characters__none">Încă nu e niciun personaj</string>
+    <string name="atlas__characters__noneNote">Adaugă-l pe primul. E de ajuns un nume.</string>
     <!-- %1 = filter -->
     <string name="atlas__characters__noMatch">Niciun personaj nu se potrivește cu „%1$s”.</string>
     <string name="atlas__characters__choose">Alege un personaj ca să-i deschizi fișa</string>
-    <string name="atlas__characters__chooseNote">Sau adaugă unul cu Personaj nou. Indiciul dispare după 3 vizite.</string>
+    <string name="atlas__characters__chooseNote">Sau adaugă unul cu Personaj nou.</string>
     <string name="atlas__characters__backToCast">Personaje</string>
     <string name="atlas__characters__notFound">Personajul nu mai e în poveste.</string>
     <string name="atlas__characters__createFailed">Personajul nu a fost adăugat. Încearcă din nou.</string>
@@ -511,7 +512,8 @@
     <string name="atlas__bible__contents__newEntryName">Intrare nouă</string>
     <string name="atlas__bible__contents__noEntries">Încă nu ai intrări.</string>
     <string name="atlas__bible__contents__createFailed">Intrarea nu a fost creată. Încearcă din nou.</string>
-    <string name="atlas__bible__pick">Alege o intrare de citit sau organizează secțiunile aici.</string>
+    <string name="atlas__bible__pick">Alege o intrare de citit</string>
+    <string name="atlas__bible__pickNote">Sau adaugă una cu Intrare nouă.</string>
     <string name="atlas__bible__entryNotFound">Intrarea nu mai e în lumea poveștii.</string>
     <string name="atlas__bible__sections__heading">Organizează secțiunile</string>
     <string name="atlas__bible__sections__hint">Trage o secțiune sau folosește Sus și Jos ca să reordonezi. Doar secțiunile goale se pot șterge.</string>

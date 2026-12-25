@@ -64,7 +64,6 @@ function BookFirstFields({ page, saveStory, savePlan }: BookDetailsSectionProps)
         ]}
         savedValue={page.plan.poemKind}
         save={async (kind) => savePlan('poemKind', kind as PlanFields['poemKind'])}
-        isLabelAbove
       />
       <PlanSegmentField
         id="atlas-audience"
@@ -82,7 +81,6 @@ function BookFirstFields({ page, saveStory, savePlan }: BookDetailsSectionProps)
         }))}
         savedValue={page.plan.writingStatus}
         save={async (status) => savePlan('writingStatus', status as PlanFields['writingStatus'])}
-        isLabelAbove
       />
     </>
   );
@@ -151,7 +149,6 @@ export function BookDetailsSection({ page, saveStory, savePlan }: BookDetailsSec
           save={async (route) =>
             savePlan('publishingRoute', route as PlanFields['publishingRoute'])
           }
-          isLabelAbove
         />
       </div>
     </AtlasFlatSection>

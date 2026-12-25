@@ -96,7 +96,7 @@ export function PictureReplaceControl(props: PictureReplaceControlProps) {
       </div>
       {isOpen && (
         <div className="flex flex-col gap-2">
-          <label htmlFor={fieldId} className="type-body font-semibold text-ink">
+          <label htmlFor={fieldId} className="type-label font-semibold text-ink-heading">
             {t('picture.replaceFileLabel')}
           </label>
           <input

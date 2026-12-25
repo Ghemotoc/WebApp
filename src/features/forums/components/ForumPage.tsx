@@ -4,10 +4,11 @@
  *
  * Who shows it: the router; the forum names on Together link here. Anyone can read it.
  * What it shows, as board F03 draws it (kit .hm, .ptop-l, .fogrp):
- * - the breadcrumb (Together › category › forum), the small capital line "Writing craft · 312
- *   threads · 4.1k posts", the name in 48/52, the forum's line as the lead, then New thread (the
- *   one main button, the forum already picked; Log in to post signed out) and Mark as read
- *   (quiet, with a tick; signed in only; S1-E8-04);
+ * - the breadcrumb (Together › category › forum), the name in 48/52, the forum's line as the lead
+ *   and "312 threads · 4.1k posts" as a small line under it (none while the forum has no threads;
+ *   Sasha, DESIGN, 25 Dec 2026, S1-E3-23: it stood above the name in capitals and repeated the
+ *   category), then New thread (the one main button, the forum already picked; Log in to post
+ *   signed out) and Mark as read (quiet, with a tick; signed in only; S1-E8-04);
  * - "Subforums 2" with the same rows as Together (ForumRow);
  * - the threads (ThreadList, S1-E8-02), pinned first;
  * - from 1200 px a 400 px side column with "Before posting here" (the forum's posting hint, or
@@ -39,11 +40,11 @@ import { NewThreadLink } from './NewThreadLink';
 import { ThreadList } from './ThreadList';
 
 /**
- * The small capital line: the category, then the forum's threads and posts.
+ * The small line under the forum's description: how many threads and posts it holds.
  *
- * @returns "Writing craft · 312 threads · 4.1k posts"
+ * @returns "312 threads · 4.1k posts"
  */
-function useForumCountLine(forum: ForumEntry, category: ForumEntry | undefined): string {
+function useForumCountLine(forum: ForumEntry): string {
   const { t, i18n } = useForumsTranslation();
   // Locale-aware short numbers, as on Together's rows (DoD: locale-aware numbers).
   const format = new Intl.NumberFormat(i18n.language, { notation: 'compact' });
@@ -55,25 +56,23 @@ function useForumCountLine(forum: ForumEntry, category: ForumEntry | undefined):
     count: forum.postCount,
     formatted: format.format(forum.postCount),
   });
-  return [category?.name, threads, posts].filter((part) => part !== undefined).join(' · ');
+  return `${threads} · ${posts}`;
 }
 
-/** The heading block: the breadcrumb, the count line, the name, the lead and the two buttons. */
+/** The heading block: the breadcrumb, the name, the lead, the count line and the two buttons. */
 function ForumHeader({ path, forum }: { path: ForumEntry[]; forum: ForumEntry }) {
-  // A forum's line names its category; a category's own page has none.
-  const category = path.length > 1 ? path[0] : undefined;
-  const countLine = useForumCountLine(forum, category);
+  const countLine = useForumCountLine(forum);
   // A category holds forums, not threads, so New thread opens the forum picker there.
   const newThreadAddress = forum.level > 0 ? `/forums/${forum.slug}/new` : '/forums/new';
   return (
     <header className="flex flex-col items-start gap-3">
       <ForumBreadcrumb path={path} />
-      <p className="eyebrow m-0">{countLine}</p>
       {/* 34 px under 1024 px, and a long word may break: "Schreibhandwerk" (S1-E18-37). */}
       <h1 className="m-0 max-w-full type-title wrap-break-word min-[1024px]:type-display">
         {forum.name}
       </h1>
       {forum.description !== '' && <p className="m-0 type-lead">{forum.description}</p>}
+      {forum.threadCount > 0 && <p className="m-0 type-meta">{countLine}</p>}
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <NewThreadLink to={newThreadAddress} />
         <MarkReadButton forumSlug={forum.slug} forumName={forum.name} />

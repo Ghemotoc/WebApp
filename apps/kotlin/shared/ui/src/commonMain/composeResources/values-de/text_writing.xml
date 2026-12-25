@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">Hier stehen Kategorie und Altersfreigabe</string>
     <string name="writing__newStory__preview__fillsIn">Cover und Karte füllen sich, während du schreibst.</string>
     <string name="writing__newStory__preview__noBlurb">Hier steht der Klappentext.</string>
-    <string name="writing__newStory__preview__coverNote">Das automatische Cover hat ein Etikett. In Schritt 3 gibt es vier weitere Stile; die Altersfreigabe kommt in Schritt 5.</string>
+    <string name="writing__newStory__preview__coverNote">Dieses Cover haben wir ausgesucht. In Schritt 3 kannst du ein anderes wählen.</string>
     <string name="writing__newStory__preview__changesTitle">Was sich mit der Kategorie ändert</string>
     <string name="writing__newStory__preview__changesText">Theaterstücke haben Szenen und eine Besetzung. Lyrik hat das Layout für Gedichte. Wenn du die Kategorie später änderst, bleibt der Text erhalten.</string>
     <!-- %1 = count -->
@@ -215,9 +215,6 @@
     <string name="writing__cover__colourNames__linkblue">Indigo</string>
     <string name="writing__cover__uploadLater">Hast du ein eigenes Bild? Speichere die Geschichte und lade es dann in ihren Einstellungen hoch.</string>
     <string name="writing__cover__uploadChosen">Das hochgeladene Bild ist das Cover. Wähle unten ein Design, um zu wechseln.</string>
-    <string name="writing__cover__newDesign">Neu</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, neu</string>
     <string name="writing__cover__look__styleLabel">Stil</string>
     <string name="writing__cover__look__fontLabel">Schrift des Titels</string>
     <string name="writing__cover__look__styles__label">Etikett</string>

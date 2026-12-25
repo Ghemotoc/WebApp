@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">Category and rating show here</string>
     <string name="writing__newStory__preview__fillsIn">The cover and card fill in as you go.</string>
     <string name="writing__newStory__preview__noBlurb">The blurb shows here.</string>
-    <string name="writing__newStory__preview__coverNote">The automatic cover is a Label. Step 3 has four more looks; rating comes in step 5.</string>
+    <string name="writing__newStory__preview__coverNote">We picked this cover. Choose another in step 3.</string>
     <string name="writing__newStory__preview__changesTitle">What each pick changes</string>
     <string name="writing__newStory__preview__changesText">Plays use scenes and a cast list. Poetry uses the poem layout. Changing the category later keeps the text.</string>
     <!-- %1 = count -->
@@ -215,9 +215,6 @@
     <string name="writing__cover__colourNames__linkblue">Indigo</string>
     <string name="writing__cover__uploadLater">Own picture? Save the story, then upload it in story settings.</string>
     <string name="writing__cover__uploadChosen">The uploaded picture is the cover. Pick a design below to switch.</string>
-    <string name="writing__cover__newDesign">New</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, new</string>
     <string name="writing__cover__look__styleLabel">Look</string>
     <string name="writing__cover__look__fontLabel">Title font</string>
     <string name="writing__cover__look__styles__label">Label</string>

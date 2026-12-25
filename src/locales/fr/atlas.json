@@ -183,10 +183,11 @@
     "count_other": "{{count}} personnages",
     "filter": "Filtrer les personnages",
     "filterHint": "Par nom ou par un autre nom",
-    "none": "Pas encore de personnages. Ajoutes-en un avec Nouveau personnage.",
+    "none": "Pas encore de personnages",
+    "noneNote": "Ajoute le premier. Un nom suffit.",
     "noMatch": "Personne ne correspond à « {{filter}} ».",
     "choose": "Choisis un personnage pour ouvrir sa fiche",
-    "chooseNote": "Ou ajoutes-en un avec Nouveau personnage. Cette aide disparaît après 3 visites.",
+    "chooseNote": "Ou ajoutes-en un avec Nouveau personnage.",
     "backToCast": "Personnages",
     "notFound": "Ce personnage n’est plus dans cette histoire.",
     "createFailed": "Impossible d’ajouter le personnage. Réessaie.",
@@ -505,7 +506,8 @@
       "noEntries": "Pas encore de fiches.",
       "createFailed": "Impossible de créer la fiche. Réessaie."
     },
-    "pick": "Choisis une fiche à lire, ou gère les sections ici.",
+    "pick": "Choisis une fiche à lire",
+    "pickNote": "Ou ajoutes-en une avec Nouvelle fiche.",
     "entryNotFound": "Cette fiche n’est plus dans cet univers.",
     "sections": {
       "heading": "Gérer les sections",

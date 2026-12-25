@@ -6,7 +6,7 @@
  * Who uses it: NewStoryPage, which shows the open step's fields under NewStoryStepBar. Steps 1
  * and 2 are drawn for the new story only (NewStoryCategoryStep, NewStoryBasicsStep); steps 3 to
  * 5 wrap the same form sections story settings uses, drawn without their own card
- * (InWizardFormSections). Each step says in a few words what it holds once done ("Fiction,
+ * (InWizardFormSections), under a heading with the step's name (S1-E3-23). Each step says in a few words what it holds once done ("Fiction,
  * English").
  * What it calls: the step and form sections, lib/setInCountries.ts for the "Set in" summary and
  * useGenres with lib/genreChoices.ts for the genres in it (S1-E3-01).
@@ -121,19 +121,20 @@ export function useNewStorySteps(input: NewStoryStepsInput): WizardStep[] {
       set={set}
     />,
     <NewStoryBasicsStep key="basics" answers={answers} errors={errors} set={set} />,
-    <InWizardFormSections key="cover">
+    <InWizardFormSections key="cover" heading={t('newStory.steps.cover')}>
       <CoverSection
         storyId={answers.storyId}
         title={answers.title}
         penName={input.penName}
         cover={answers.cover}
         onChange={(cover) => set('cover', cover)}
+        isPreviewBeside
       />
     </InWizardFormSections>,
-    <InWizardFormSections key="whoCanRead">
+    <InWizardFormSections key="whoCanRead" heading={t('newStory.steps.whoCanRead')}>
       <StoryVisibilitySection answers={answers} set={set} />
     </InWizardFormSections>,
-    <InWizardFormSections key="labels">
+    <InWizardFormSections key="labels" heading={t('newStory.steps.labels')}>
       <StoryLabelsSection answers={answers} errors={errors} set={set} />
     </InWizardFormSections>,
   ];

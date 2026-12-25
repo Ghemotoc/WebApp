@@ -190,11 +190,12 @@
     <string name="atlas__characters__newName">Ny karakter</string>
     <string name="atlas__characters__filter">Filtrér karakterer</string>
     <string name="atlas__characters__filterHint">Efter navn, eller hvad de også kaldes</string>
-    <string name="atlas__characters__none">Ingen karakterer endnu. Tilføj en med Ny karakter.</string>
+    <string name="atlas__characters__none">Ingen karakterer endnu</string>
+    <string name="atlas__characters__noneNote">Tilføj den første. Et navn er nok.</string>
     <!-- %1 = filter -->
     <string name="atlas__characters__noMatch">Ingen passer til »%1$s«.</string>
     <string name="atlas__characters__choose">Vælg en karakter for at åbne karakterens ark</string>
-    <string name="atlas__characters__chooseNote">Eller tilføj en med Ny karakter. Dette tip forsvinder efter 3 besøg.</string>
+    <string name="atlas__characters__chooseNote">Eller tilføj en med Ny karakter.</string>
     <string name="atlas__characters__backToCast">Karakterer</string>
     <string name="atlas__characters__notFound">Karakteren er ikke længere med i denne fortælling.</string>
     <string name="atlas__characters__createFailed">Karakteren blev ikke tilføjet. Prøv igen.</string>
@@ -511,7 +512,8 @@
     <string name="atlas__bible__contents__newEntryName">Nyt opslag</string>
     <string name="atlas__bible__contents__noEntries">Ingen opslag endnu.</string>
     <string name="atlas__bible__contents__createFailed">Opslaget blev ikke oprettet. Prøv igen.</string>
-    <string name="atlas__bible__pick">Vælg et opslag for at læse det, eller administrer afsnittene her.</string>
+    <string name="atlas__bible__pick">Vælg et opslag at læse</string>
+    <string name="atlas__bible__pickNote">Eller tilføj et med Nyt opslag.</string>
     <string name="atlas__bible__entryNotFound">Opslaget er ikke længere i fortællingens verden.</string>
     <string name="atlas__bible__sections__heading">Administrer afsnit</string>
     <string name="atlas__bible__sections__hint">Træk i et afsnit, eller brug Op og Ned for at ændre rækkefølgen. Kun tomme afsnit kan slettes.</string>

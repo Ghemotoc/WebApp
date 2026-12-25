@@ -103,9 +103,9 @@ test.describe('forum categories and subforums (FORUMS-1a, S1-E8-01)', () => {
     const breadcrumb = page.getByRole('navigation', { name: 'Where you are' });
     await expect(breadcrumb.getByRole('listitem')).toHaveText([
       'Together',
-      '›Writing craft',
-      '›First chapters',
-      '›Fantasy and sci-fi openings',
+      'Writing craft',
+      'First chapters',
+      'Fantasy and sci-fi openings',
     ]);
     await expect(page.getByText('No threads here yet.')).toBeVisible();
     await breadcrumb.getByRole('link', { name: 'Writing craft' }).click();

@@ -200,11 +200,12 @@
     <string name="atlas__characters__newName">Nuovo personaggio</string>
     <string name="atlas__characters__filter">Filtra i personaggi</string>
     <string name="atlas__characters__filterHint">Per nome, o per un altro nome con cui sono conosciuti</string>
-    <string name="atlas__characters__none">Ancora nessun personaggio. Aggiungine uno con Nuovo personaggio.</string>
+    <string name="atlas__characters__none">Ancora nessun personaggio</string>
+    <string name="atlas__characters__noneNote">Aggiungi il primo. Basta un nome.</string>
     <!-- %1 = filter -->
     <string name="atlas__characters__noMatch">Nessuno corrisponde a “%1$s”.</string>
     <string name="atlas__characters__choose">Scegli un personaggio per aprire la sua scheda</string>
-    <string name="atlas__characters__chooseNote">Oppure aggiungine uno con Nuovo personaggio. Questo consiglio sparisce dopo 3 visite.</string>
+    <string name="atlas__characters__chooseNote">Oppure aggiungine uno con Nuovo personaggio.</string>
     <string name="atlas__characters__backToCast">Personaggi</string>
     <string name="atlas__characters__notFound">Questo personaggio non è più nella storia.</string>
     <string name="atlas__characters__createFailed">Il personaggio non è stato aggiunto. Riprova.</string>
@@ -525,7 +526,8 @@
     <string name="atlas__bible__contents__newEntryName">Nuova voce</string>
     <string name="atlas__bible__contents__noEntries">Ancora nessuna voce.</string>
     <string name="atlas__bible__contents__createFailed">La voce non è stata creata. Riprova.</string>
-    <string name="atlas__bible__pick">Scegli una voce da leggere, o gestisci qui le sezioni.</string>
+    <string name="atlas__bible__pick">Scegli una voce da leggere</string>
+    <string name="atlas__bible__pickNote">Oppure aggiungine una con Nuova voce.</string>
     <string name="atlas__bible__entryNotFound">Questa voce non è più nel mondo della storia.</string>
     <string name="atlas__bible__sections__heading">Gestisci le sezioni</string>
     <string name="atlas__bible__sections__hint">Trascina una sezione o usa Su e Giù per cambiare l’ordine. Si possono eliminare solo le sezioni vuote.</string>

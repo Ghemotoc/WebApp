@@ -172,10 +172,11 @@
     "count_other": "{{count}} Figuren",
     "filter": "Figuren filtern",
     "filterHint": "Nach Namen oder nach dem, wie sie sonst noch heißen",
-    "none": "Noch keine Figuren. Füge mit „Neue Figur“ eine hinzu.",
+    "none": "Noch keine Figuren",
+    "noneNote": "Füge die erste hinzu. Ein Name genügt.",
     "noMatch": "Keine Figur passt zu „{{filter}}“.",
     "choose": "Wähle eine Figur, um ihren Steckbrief zu öffnen",
-    "chooseNote": "Oder füge mit „Neue Figur“ eine hinzu. Dieser Hinweis verschwindet nach 3 Besuchen.",
+    "chooseNote": "Oder füge mit „Neue Figur“ eine hinzu.",
     "backToCast": "Figuren",
     "notFound": "Diese Figur gibt es in dieser Geschichte nicht mehr.",
     "createFailed": "Die Figur wurde nicht hinzugefügt. Versuche es noch einmal.",
@@ -491,7 +492,8 @@
       "noEntries": "Noch keine Einträge.",
       "createFailed": "Der Eintrag wurde nicht angelegt. Versuche es noch einmal."
     },
-    "pick": "Wähle einen Eintrag zum Lesen oder verwalte hier die Abschnitte.",
+    "pick": "Wähle einen Eintrag zum Lesen",
+    "pickNote": "Oder füge mit „Neuer Eintrag“ einen hinzu.",
     "entryNotFound": "Diesen Eintrag gibt es in dieser Welt nicht mehr.",
     "sections": {
       "heading": "Abschnitte verwalten",

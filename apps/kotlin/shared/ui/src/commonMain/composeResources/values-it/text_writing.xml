@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">Qui si vedono categoria e classificazione</string>
     <string name="writing__newStory__preview__fillsIn">La copertina e la scheda si completano mentre procedi.</string>
     <string name="writing__newStory__preview__noBlurb">Qui si vede la trama.</string>
-    <string name="writing__newStory__preview__coverNote">La copertina automatica ha un’etichetta con il titolo. Nel passaggio 3 trovi altri quattro stili; la classificazione arriva nel passaggio 5.</string>
+    <string name="writing__newStory__preview__coverNote">Questa copertina l’abbiamo scelta noi. Puoi sceglierne un’altra nel passaggio 3.</string>
     <string name="writing__newStory__preview__changesTitle">Che cosa cambia con ogni scelta</string>
     <string name="writing__newStory__preview__changesText">Il teatro usa le scene e un elenco dei personaggi. La poesia ha la sua impaginazione. Se poi cambi categoria, il testo resta.</string>
     <!-- %1 = count -->
@@ -218,9 +218,6 @@
     <string name="writing__cover__colourNames__linkblue">Indaco</string>
     <string name="writing__cover__uploadLater">Hai un’immagine tua? Salva la storia, poi caricala nelle impostazioni della storia.</string>
     <string name="writing__cover__uploadChosen">La copertina è l’immagine caricata. Per cambiarla, scegli un disegno qui sotto.</string>
-    <string name="writing__cover__newDesign">Nuovo</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, nuovo</string>
     <string name="writing__cover__look__styleLabel">Stile</string>
     <string name="writing__cover__look__fontLabel">Carattere del titolo</string>
     <string name="writing__cover__look__styles__label">Etichetta</string>

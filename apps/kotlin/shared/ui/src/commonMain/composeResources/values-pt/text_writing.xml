@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">A categoria e a classificação aparecem aqui</string>
     <string name="writing__newStory__preview__fillsIn">A capa e o cartão se completam enquanto você avança.</string>
     <string name="writing__newStory__preview__noBlurb">A sinopse aparece aqui.</string>
-    <string name="writing__newStory__preview__coverNote">A capa automática é uma Etiqueta. O passo 3 tem mais quatro estilos; a classificação vem no passo 5.</string>
+    <string name="writing__newStory__preview__coverNote">Nós escolhemos esta capa. Escolha outra no passo 3.</string>
     <string name="writing__newStory__preview__changesTitle">O que cada escolha muda</string>
     <string name="writing__newStory__preview__changesText">As peças usam cenas e um elenco. A poesia usa o formato de poema. Mudar a categoria depois mantém o texto.</string>
     <!-- %1 = count -->
@@ -218,9 +218,6 @@
     <string name="writing__cover__colourNames__linkblue">Índigo</string>
     <string name="writing__cover__uploadLater">Tem uma imagem própria? Salve a história e depois envie a imagem nas configurações dela.</string>
     <string name="writing__cover__uploadChosen">A imagem enviada é a capa. Escolha um desenho abaixo para trocar.</string>
-    <string name="writing__cover__newDesign">Novo</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, novo</string>
     <string name="writing__cover__look__styleLabel">Estilo</string>
     <string name="writing__cover__look__fontLabel">Fonte do título</string>
     <string name="writing__cover__look__styles__label">Etiqueta</string>

@@ -62,7 +62,6 @@ function StoryOwnFields({ page, saveStory }: Omit<StoryDetailsSectionProps, 'sav
           options={genreOptions}
           savedValue={page.story.categorySlug}
           save={async (slug) => saveStory('categorySlug', slug)}
-          isLabelAbove
         />
       )}
       <PlanSegmentField
@@ -90,7 +89,6 @@ function PlanShortFields({ page, savePlan }: Omit<StoryDetailsSectionProps, 'sav
         }))}
         savedValue={page.plan.writingStatus}
         save={async (status) => savePlan('writingStatus', status as PlanFields['writingStatus'])}
-        isLabelAbove
       />
       <WordTargetField
         savedTarget={page.plan.wordTarget}
@@ -105,7 +103,6 @@ function PlanShortFields({ page, savePlan }: Omit<StoryDetailsSectionProps, 'sav
         }))}
         savedValue={page.plan.publishingRoute}
         save={async (route) => savePlan('publishingRoute', route as PlanFields['publishingRoute'])}
-        isLabelAbove
       />
     </>
   );

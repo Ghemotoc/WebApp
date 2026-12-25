@@ -128,11 +128,14 @@ function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answe
   if (errors.rating !== undefined) {
     return <span className="text-destructive">{t(errors.rating)}</span>;
   }
-  // The note follows the choice: Everyone says anyone can read it; the rest say who is kept out.
+  // The note follows the choice: before a pick it only says readers see the rating (S1-E3-23), then
+  // Everyone says anyone can read it and the rest say who is kept out.
   const chosen = answers.rating;
-  let note = t('labels.ratingNoteAllAges');
-  if (chosen !== null && !isForEveryone(chosen)) {
-    note = t('labels.ratingNoteHidden', { age: ratingMinimumAge[chosen] });
+  let note = t('settingsNav.ratingHint');
+  if (chosen !== null) {
+    note = isForEveryone(chosen)
+      ? t('labels.ratingNoteAllAges')
+      : t('labels.ratingNoteHidden', { age: ratingMinimumAge[chosen] });
   }
   // A writer under 16 sees only Everyone (Robert, 2 Nov 2026; bundle ADMIN-2, part e1),
   // and one under 18 no Adult (Robert, 22 Dec 2026; ADULT-18a).

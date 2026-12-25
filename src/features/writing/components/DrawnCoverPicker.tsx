@@ -21,7 +21,6 @@ import {
   type DrawnCoverChoice,
 } from '@/components/covers/coverDesigns';
 import { DrawnCover } from '@/components/covers/DrawnCover';
-import { InfoPill } from '@/components/ui/InfoPill';
 import { cn } from '@/lib/utils';
 
 /** What the picker needs. */
@@ -59,22 +58,19 @@ function CoverTile({
   onKeyDown,
 }: CoverTileProps) {
   const { t } = useTranslation('writing');
-  // A new design says so in its name too, so the pill is not the only way to know.
   const designName = t(`cover.designNames.${design.key}`);
-  const tileLabel =
-    design.isNew === true ? t('cover.designNameNew', { name: designName }) : designName;
   return (
     <button
       id={id}
       type="button"
       role="radio"
       aria-checked={isChosen}
-      aria-label={tileLabel}
+      aria-label={designName}
       tabIndex={isTabStop ? 0 : -1}
       onClick={onPick}
       onKeyDown={onKeyDown}
       className={cn(
-        'relative flex flex-col items-center gap-1 rounded-field border-2 bg-transparent p-1 text-center',
+        'flex flex-col items-center gap-1 rounded-field border-2 bg-transparent p-1 text-center',
         isChosen ? 'border-link' : 'border-transparent hover:border-border',
       )}
     >
@@ -88,11 +84,6 @@ function CoverTile({
       <span className="type-meta leading-tight text-ink-muted" aria-hidden="true">
         {designName}
       </span>
-      {design.isNew === true && (
-        <span className="absolute top-2 right-2 z-10" aria-hidden="true">
-          <InfoPill tone="plum">{t('cover.newDesign')}</InfoPill>
-        </span>
-      )}
     </button>
   );
 }

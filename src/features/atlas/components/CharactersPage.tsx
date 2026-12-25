@@ -20,7 +20,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
 import { NavIcon } from '@/components/icons/NavIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
@@ -39,6 +38,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AddFromSeriesButton } from './AddFromSeriesDialog';
 import { AtlasPageHeading } from './AtlasPageHeading';
+import { AtlasEmptyBox } from './AtlasEmptyBox';
 import { AtlasFrame } from './AtlasFrame';
 import { CastList } from './CastList';
 import { CharacterSheet } from './CharacterSheet';
@@ -85,17 +85,17 @@ function OpenCharacter({
 }
 
 /**
- * The right-hand place before a character is chosen (board E22): a dashed box with a person, what
- * to do, and where New character is.
+ * The dashed box while no character is open (board E22): beside the list it says to choose one, and
+ * with nobody in the story yet it stands alone, across the page, and says how to start (S1-E3-23).
  */
-function ChooseCharacter() {
+function NobodyOpen({ hasCharacters }: { hasCharacters: boolean }) {
   const { t } = useAtlasTranslation();
   return (
-    <div className="flex min-h-130 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-control-border p-6 text-center">
-      <ActionIcon name="person" size={24} />
-      <p className="m-0 type-label font-semibold text-ink-heading">{t('characters.choose')}</p>
-      <p className="m-0 type-meta">{t('characters.chooseNote')}</p>
-    </div>
+    <AtlasEmptyBox
+      icon="person"
+      title={t(hasCharacters ? 'characters.choose' : 'characters.none')}
+      note={t(hasCharacters ? 'characters.chooseNote' : 'characters.noneNote')}
+    />
   );
 }
 
@@ -196,13 +196,11 @@ function CastBody({
           <OpenCharacter slug={slug} cast={cast} characterId={characterId} />
         </div>
       ) : (
-        cast.characters.length > 0 && (
-          <div className="hidden min-w-0 min-[1024px]:block">
-            <ChooseCharacter />
-          </div>
-        )
+        <div className="hidden min-w-0 min-[1024px]:block">
+          <NobodyOpen hasCharacters />
+        </div>
       )}
-      {cast.series !== null && !isOpen && cast.characters.length > 0 && (
+      {cast.series !== null && !isOpen && (
         <div className="min-w-0 min-[1024px]:col-span-2">
           <SeriesListNote kind="characters" seriesName={cast.series.name} />
         </div>
@@ -230,6 +228,38 @@ function CastNewCharacter({ slug }: { slug: string }) {
 
   return (
     <NewCharacterButton onCreate={create} isMain isCompact={!showsAddHints(visits)} icon="plus" />
+  );
+}
+
+/** The heading with its buttons, then the list and the open sheet, or the box while there is nobody. */
+function LoadedCast({
+  slug,
+  cast,
+  characterId,
+}: {
+  slug: string;
+  cast: StoryCast;
+  characterId: string | undefined;
+}) {
+  const { t } = useAtlasTranslation();
+  const hasNobody = cast.characters.length === 0 && characterId === undefined;
+  return (
+    <>
+      <AtlasPageHeading
+        title={t('characters.heading')}
+        action={
+          <>
+            <CastNewCharacter slug={slug} />
+            {cast.series !== null && <AddFromSeriesButton storySlug={slug} kind="character" />}
+          </>
+        }
+      />
+      {hasNobody ? (
+        <NobodyOpen hasCharacters={false} />
+      ) : (
+        <CastBody slug={slug} cast={cast} characterId={characterId} />
+      )}
+    </>
   );
 }
 
@@ -261,20 +291,7 @@ export function CharactersPage() {
       {loadFailed && <Notice tone="error">{t('loadFailed')}</Notice>}
       {cast === null && <Notice tone="error">{t('notFound')}</Notice>}
       {cast !== undefined && cast !== null && (
-        <>
-          <AtlasPageHeading
-            title={t('characters.heading')}
-            action={
-              <>
-                <CastNewCharacter slug={storySlug} />
-                {cast.series !== null && (
-                  <AddFromSeriesButton storySlug={storySlug} kind="character" />
-                )}
-              </>
-            }
-          />
-          <CastBody slug={storySlug} cast={cast} characterId={characterId} />
-        </>
+        <LoadedCast slug={storySlug} cast={cast} characterId={characterId} />
       )}
     </AtlasFrame>
   );

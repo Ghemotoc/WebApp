@@ -172,10 +172,11 @@
     "count_other": "{{count}} characters",
     "filter": "Filter characters",
     "filterHint": "By name, or by what they’re also known as",
-    "none": "No characters yet. Add one with New character.",
+    "none": "No characters yet",
+    "noneNote": "Add the first one. A name is enough.",
     "noMatch": "No one matches “{{filter}}”.",
     "choose": "Choose a character to open their sheet",
-    "chooseNote": "Or add one with New character. This hint hides after 3 visits.",
+    "chooseNote": "Or add one with New character.",
     "backToCast": "Characters",
     "notFound": "That character is no longer in this story.",
     "createFailed": "The character wasn’t added. Try again.",
@@ -491,7 +492,8 @@
       "noEntries": "No entries yet.",
       "createFailed": "The entry wasn’t made. Try again."
     },
-    "pick": "Choose an entry to read, or manage sections here.",
+    "pick": "Pick an entry to read",
+    "pickNote": "Or add one with New entry.",
     "entryNotFound": "That entry is no longer in this story world.",
     "sections": {
       "heading": "Manage sections",

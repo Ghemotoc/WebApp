@@ -84,8 +84,8 @@ test.describe('create a story (S1-E3-01)', () => {
     // Step 1 (board D16): nothing is picked at first, and Next says to pick a category
     // (FORMS-1, Robert, 27 Nov 2026).
     await expect(openNewStoryStep(page)).toHaveText('Category and language');
-    const cards = page.getByRole('group', { name: 'What are you writing?' });
-    await expect(cards.getByRole('button', { pressed: true })).toHaveCount(0);
+    const cards = page.getByRole('radiogroup', { name: 'What are you writing?' });
+    await expect(cards.getByRole('radio', { checked: true })).toHaveCount(0);
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     await expect(page.getByText('Pick one to go on.')).toBeVisible();
     await expect(openNewStoryStep(page)).toHaveText('Category and language');

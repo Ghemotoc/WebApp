@@ -9,6 +9,8 @@
  * category switches filter the map and the list together. "Add a relationship" is the page's
  * heading button, which opens a dialog (boards E24 and E25, NEWLOOK-8b); the form no longer sits
  * at the foot of the map.
+ * With no relationship yet, one line says so and nothing else shows (S1-E3-23): the switches, the
+ * key and the colours have nothing to filter or explain.
  * Who uses it: ConnectionsPage. What it calls: RelationshipMap, RelationshipList,
  * ItemVisibilityControls, useRelationshipChangers and useRelationshipColour.
  */
@@ -82,12 +84,17 @@ function RelationshipsSection({
 /**
  * Renders the map and the list.
  *
- * @returns the Map view
+ * @returns the Map view, or one line while there is no relationship
  */
 export function ConnectionsMapView({ slug, cast, words, addressOf }: ConnectionsMapViewProps) {
+  const { t } = useAtlasTranslation();
   const { pickColour } = useRelationshipColour(slug);
   // The switches the map and the list share (story 6.6: "filters the map and the list together").
   const [hiddenCategories, setHiddenCategories] = useState<RelationshipCategory[]>([]);
+  // "Add a relationship" at the top of the page is the one thing to do now.
+  if (cast.relationships.length === 0) {
+    return <p className="m-0 type-body text-ink-muted">{t('connections.list.none')}</p>;
+  }
   return (
     <div className="flex min-w-0 flex-col gap-8">
       <RelationshipMap

@@ -59,7 +59,10 @@ export function TextInput({
           sheet) breaks inside its column and never pushes the page sideways (rule 21). */}
       <label
         htmlFor={id}
-        className={cn('type-body font-semibold wrap-anywhere text-ink', isLabelHidden && 'sr-only')}
+        className={cn(
+          'type-label font-semibold wrap-anywhere text-ink-heading',
+          isLabelHidden && 'sr-only',
+        )}
       >
         {label}
       </label>

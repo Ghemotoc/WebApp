@@ -95,7 +95,7 @@ function RoleGroup({
 }) {
   const { t } = useAtlasTranslation();
   return (
-    <li className="flex flex-col gap-1 not-first:pt-3">
+    <li className="flex flex-col gap-1 not-first:pt-4">
       <p className="m-0 eyebrow px-3">{t(`characters.role.${group.role}`)}</p>
       <ul className="m-0 flex list-none flex-col p-0">
         {group.characters.map((character) => (
@@ -126,11 +126,7 @@ export function CastList({
   showsSeriesLabels = false,
 }: CastListProps) {
   const { t } = useAtlasTranslation();
-  // Step 1: a story with no characters yet says how to add the first.
-  if (characters.length === 0) {
-    return <p className="m-0 type-body text-ink-muted">{t('characters.none')}</p>;
-  }
-  // Step 2: role order, then name order inside each role (lib/castGroups.ts), narrowed by the
+  // Role order, then name order inside each role (lib/castGroups.ts), narrowed by the
   // filter.
   const groups = groupCast(characters, filter);
   return (

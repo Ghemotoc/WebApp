@@ -117,7 +117,7 @@ export function AtlasSectionNav({
   return (
     <nav aria-label={t('nav.label')} className="flex min-w-0 flex-col gap-2">
       {layout === 'side' && <SeriesHeading slug={slug} />}
-      {layout === 'side' && <p className="m-0 eyebrow">{t('nav.label')}</p>}
+      {layout === 'side' && <p className="m-0 eyebrow px-3">{t('nav.label')}</p>}
       <ul ref={listRef} className={cn('m-0 flex list-none p-0', listLayout)}>
         {layout === 'line' && <SeriesLineItem slug={slug} />}
         {sections

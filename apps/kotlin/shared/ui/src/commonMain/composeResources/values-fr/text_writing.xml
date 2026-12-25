@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">La catégorie et la classification s’affichent ici</string>
     <string name="writing__newStory__preview__fillsIn">La couverture et la carte se remplissent au fur et à mesure.</string>
     <string name="writing__newStory__preview__noBlurb">Le résumé s’affiche ici.</string>
-    <string name="writing__newStory__preview__coverNote">La couverture automatique a le style Étiquette. L’étape 3 en propose quatre autres ; la classification vient à l’étape 5.</string>
+    <string name="writing__newStory__preview__coverNote">Nous avons choisi cette couverture. Tu peux en prendre une autre à l’étape 3.</string>
     <string name="writing__newStory__preview__changesTitle">Ce que change chaque choix</string>
     <string name="writing__newStory__preview__changesText">Le théâtre utilise des scènes et une distribution. La poésie utilise la mise en page Poème. Changer la catégorie plus tard garde le texte.</string>
     <!-- %1 = count -->
@@ -218,9 +218,6 @@
     <string name="writing__cover__colourNames__linkblue">Indigo</string>
     <string name="writing__cover__uploadLater">Tu as ta propre image ? Enregistre l’histoire, puis importe-la dans les paramètres de l’histoire.</string>
     <string name="writing__cover__uploadChosen">L’image importée est la couverture. Choisis un modèle ci-dessous pour en changer.</string>
-    <string name="writing__cover__newDesign">Nouveau</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, nouveau</string>
     <string name="writing__cover__look__styleLabel">Style</string>
     <string name="writing__cover__look__fontLabel">Police du titre</string>
     <string name="writing__cover__look__styles__label">Étiquette</string>

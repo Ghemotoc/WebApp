@@ -5,13 +5,15 @@
  * Funnel Display 700 at 26 px in the heading colour, 20 px between fields.
  * Inside the new story wizard (CALM-9, board D02) the wizard's step is already the card and its
  * title already says what the step is, so a section there drops its own card and keeps its
- * legend for screen readers only (InWizardFormSections).
+ * legend for screen readers only (InWizardFormSections). A new story's steps 3 to 5 give their
+ * heading here: it is drawn once above the fields and names them, in place of the hidden legend, so
+ * nobody hears the name twice (S1-E3-23).
  * On Story settings (board D07, user story 5.7) every section is a flat group instead: a 1 px
  * line above, 24 px under it, the legend as a heading and no card (FlatFormSections).
  * Who uses it: StoryBasicsSection, CategoryTagsSection, CoverSection, StoryVisibilitySection,
  * StoryLabelsSection and the other story settings sections (S1-E3-05, S1-E3-06).
  */
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useId, type ReactNode } from 'react';
 
 /** How a section draws: its own card, plain inside a wizard step, or a flat group (D07). */
 type SectionLook = 'card' | 'wizard' | 'flat';
@@ -19,17 +21,43 @@ type SectionLook = 'card' | 'wizard' | 'flat';
 /** The look for the sections below; a card unless a wrapper says otherwise. */
 const SectionLookContext = createContext<SectionLook>('card');
 
+/** The id of the visible heading that names the section below, or null when its legend does. */
+const SectionHeadingContext = createContext<string | null>(null);
+
 /** The flat group's classes, shared with the settings cards that aren't a fieldset (D07). */
 export const flatGroupClassName = 'flex min-w-0 flex-col gap-4 border-t border-border pt-6';
 
 /**
  * Wraps a wizard step's sections so they draw without their own card.
  *
- * @param props.children - the sections
+ * @param props.heading - the step's name, drawn as its heading; left out where the box around the
+ *   sections has a heading of its own (Story settings)
+ * @param props.children - the sections; with a heading, one section
  * @returns the children, told they are inside a wizard step
  */
-export function InWizardFormSections({ children }: { children: ReactNode }) {
-  return <SectionLookContext.Provider value="wizard">{children}</SectionLookContext.Provider>;
+export function InWizardFormSections({
+  heading,
+  children,
+}: {
+  heading?: string;
+  children: ReactNode;
+}) {
+  const headingId = useId();
+  if (heading === undefined) {
+    return <SectionLookContext.Provider value="wizard">{children}</SectionLookContext.Provider>;
+  }
+  return (
+    <SectionLookContext.Provider value="wizard">
+      <SectionHeadingContext.Provider value={headingId}>
+        <div className="flex min-w-0 flex-col gap-4">
+          <h2 id={headingId} className="m-0 type-heading text-ink-heading">
+            {heading}
+          </h2>
+          {children}
+        </div>
+      </SectionHeadingContext.Provider>
+    </SectionLookContext.Provider>
+  );
 }
 
 /**
@@ -55,10 +83,14 @@ export interface FormSectionProps {
  */
 export function FormSection({ legend, children }: FormSectionProps) {
   const look = useContext(SectionLookContext);
+  const headingId = useContext(SectionHeadingContext);
   if (look === 'wizard') {
     return (
-      <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
-        <legend className="sr-only">{legend}</legend>
+      <fieldset
+        aria-labelledby={headingId ?? undefined}
+        className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0"
+      >
+        {headingId === null && <legend className="sr-only">{legend}</legend>}
         {children}
       </fieldset>
     );

@@ -172,10 +172,11 @@
     "count_other": "{{count}} karaktärer",
     "filter": "Filtrera karaktärer",
     "filterHint": "På namn eller på andra namn de har",
-    "none": "Inga karaktärer än. Lägg till en med Ny karaktär.",
+    "none": "Inga karaktärer än",
+    "noneNote": "Lägg till den första. Det räcker med ett namn.",
     "noMatch": "Ingen stämmer med ”{{filter}}”.",
     "choose": "Välj en karaktär för att öppna karaktärsbladet",
-    "chooseNote": "Eller lägg till en med Ny karaktär. Tipset försvinner efter 3 besök.",
+    "chooseNote": "Eller lägg till en med Ny karaktär.",
     "backToCast": "Karaktärer",
     "notFound": "Karaktären finns inte längre i berättelsen.",
     "createFailed": "Det gick inte att lägga till karaktären. Försök igen.",
@@ -491,7 +492,8 @@
       "noEntries": "Inga poster än.",
       "createFailed": "Det gick inte att skapa posten. Försök igen."
     },
-    "pick": "Välj en post att läsa, eller hantera avdelningarna här.",
+    "pick": "Välj en post att läsa",
+    "pickNote": "Eller lägg till en med Ny post.",
     "entryNotFound": "Posten finns inte längre i berättelsens värld.",
     "sections": {
       "heading": "Hantera avdelningar",

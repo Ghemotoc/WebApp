@@ -172,10 +172,11 @@
     "count_other": "{{count}} karakterer",
     "filter": "Filtrér karakterer",
     "filterHint": "Efter navn, eller hvad de også kaldes",
-    "none": "Ingen karakterer endnu. Tilføj en med Ny karakter.",
+    "none": "Ingen karakterer endnu",
+    "noneNote": "Tilføj den første. Et navn er nok.",
     "noMatch": "Ingen passer til »{{filter}}«.",
     "choose": "Vælg en karakter for at åbne karakterens ark",
-    "chooseNote": "Eller tilføj en med Ny karakter. Dette tip forsvinder efter 3 besøg.",
+    "chooseNote": "Eller tilføj en med Ny karakter.",
     "backToCast": "Karakterer",
     "notFound": "Karakteren er ikke længere med i denne fortælling.",
     "createFailed": "Karakteren blev ikke tilføjet. Prøv igen.",
@@ -491,7 +492,8 @@
       "noEntries": "Ingen opslag endnu.",
       "createFailed": "Opslaget blev ikke oprettet. Prøv igen."
     },
-    "pick": "Vælg et opslag for at læse det, eller administrer afsnittene her.",
+    "pick": "Vælg et opslag at læse",
+    "pickNote": "Eller tilføj et med Nyt opslag.",
     "entryNotFound": "Opslaget er ikke længere i fortællingens verden.",
     "sections": {
       "heading": "Administrer afsnit",

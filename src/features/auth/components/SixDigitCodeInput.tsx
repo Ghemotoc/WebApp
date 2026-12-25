@@ -46,7 +46,7 @@ export function SixDigitCodeInput({
   const boxes = Array.from({ length: logInCodeLength }, (_, index) => value[index] ?? '');
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="type-body font-semibold text-ink">
+      <label htmlFor={id} className="type-label font-semibold text-ink-heading">
         {label}
       </label>
       {/* The keyboard focus ring sits round the whole row (focus ring for the keyboard only). */}

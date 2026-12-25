@@ -83,7 +83,7 @@
     <string name="writing__newStory__preview__noFacts">La categoría y la clasificación aparecen aquí</string>
     <string name="writing__newStory__preview__fillsIn">La portada y la tarjeta se completan a medida que avanzas.</string>
     <string name="writing__newStory__preview__noBlurb">La sinopsis aparece aquí.</string>
-    <string name="writing__newStory__preview__coverNote">La portada automática es de estilo Etiqueta. En el paso 3 hay cuatro estilos más; la clasificación viene en el paso 5.</string>
+    <string name="writing__newStory__preview__coverNote">Elegimos esta portada. Puedes elegir otra en el paso 3.</string>
     <string name="writing__newStory__preview__changesTitle">Qué cambia con cada opción</string>
     <string name="writing__newStory__preview__changesText">El teatro usa escenas y un reparto. La poesía usa el formato de poema. Si cambias la categoría después, el texto se conserva.</string>
     <!-- %1 = count -->
@@ -218,9 +218,6 @@
     <string name="writing__cover__colourNames__linkblue">Índigo</string>
     <string name="writing__cover__uploadLater">¿Tienes una imagen propia? Guarda la historia y súbela después en la configuración de la historia.</string>
     <string name="writing__cover__uploadChosen">La imagen subida es la portada. Elige un diseño abajo para cambiarla.</string>
-    <string name="writing__cover__newDesign">Nuevo</string>
-    <!-- %1 = name -->
-    <string name="writing__cover__designNameNew">%1$s, nuevo</string>
     <string name="writing__cover__look__styleLabel">Estilo</string>
     <string name="writing__cover__look__fontLabel">Tipo de letra del título</string>
     <string name="writing__cover__look__styles__label">Etiqueta</string>

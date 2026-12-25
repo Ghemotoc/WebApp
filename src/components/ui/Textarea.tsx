@@ -57,7 +57,7 @@ export function Textarea({
     <div className="flex flex-col gap-2">
       {/* wrap-anywhere: a label a member typed as one long word (a detail's name on a character
           sheet) breaks inside its column and never pushes the page sideways (rule 21). */}
-      <label htmlFor={id} className="type-body font-semibold wrap-anywhere text-ink">
+      <label htmlFor={id} className="type-label font-semibold wrap-anywhere text-ink-heading">
         {label}
         {labelNote !== undefined && (
           <span className="type-meta font-normal text-ink-muted"> {labelNote}</span>

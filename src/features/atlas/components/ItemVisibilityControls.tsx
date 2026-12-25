@@ -109,6 +109,7 @@ export function ItemVisibilityControls({
         <PlanSelectField
           id={`atlas-show-from-${itemId}`}
           label={t('readers.item.showFrom')}
+          isLabelBeside
           options={chapterOptions}
           savedValue={item.showFrom ?? ''}
           save={async (chapterCode) => saveShowFrom(itemId, chapterCode)}
