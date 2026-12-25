@@ -50,7 +50,8 @@ function StepWhere({
   }
   return (
     <span className="inline-flex min-w-0 items-center gap-1">
-      <CheckIcon />
+      {/* A long summary is cut with "…"; the tick keeps its size beside it (S1-E3-22). */}
+      <CheckIcon className="shrink-0" />
       <span className="min-w-0 truncate">{t('newStory.stepBar.done', { number, summary })}</span>
     </span>
   );

@@ -344,6 +344,9 @@ function usePanels() {
   const [isPublishOpen, setPublishOpen] = useState(searchParams.has('publish'));
   // "?publish=later" (the Schedule item) and the bar's Schedule open the dialog on Later.
   const [startsLater, setStartsLater] = useState(searchParams.get('publish') === 'later');
+  // The dialog stays on the page while closed, so each opening gets a number: a new one starts its
+  // choices again, and Schedule opens on Later after an earlier Publish (S1-E3-22).
+  const [publishOpening, setPublishOpening] = useState(0);
   // Board D05 leaves the plan out of the first screen, so it starts folded to its button.
   const [isPlanOpen, setPlanOpen] = useState(false);
   const [isPlanSheetOpen, setPlanSheetOpen] = useState(false);
@@ -353,9 +356,11 @@ function usePanels() {
     setPreviewOpen,
     isPublishOpen,
     startsLater,
+    publishOpening,
     /** Opens the publish dialog, on Now or on Later. */
     openPublish: (isLater: boolean) => {
       setStartsLater(isLater);
+      setPublishOpening((opening) => opening + 1);
       setPublishOpen(true);
     },
     closePublish: () => setPublishOpen(false),
@@ -672,6 +677,7 @@ function EditorSheets(props: {
         placement="centre"
       >
         <PublishPanel
+          key={panels.publishOpening}
           {...publishing}
           onAction={publishing.run}
           onPreview={() => panels.setPreviewOpen(true)}

@@ -23,6 +23,7 @@ import { promptIdFrom, startStoryFromPrompt } from '@/features/hub/api/hubPrompt
 import { hubPromptsKey } from '@/features/hub/hooks/useHubPrompts';
 import { newStorySchema, type NewStoryInput } from '@/schemas/story';
 import { trackEvent } from '@/lib/analytics/track';
+import { useUnsavedWarning } from '@/lib/forms/useUnsavedWarning';
 
 import { createChapter, type CreateChapterResult } from '../api/chapters';
 import { startChapterFromKeptSketch } from '../api/keptSketch';
@@ -233,6 +234,20 @@ function answersToSend(answers: StoryAnswers): StoryAnswers {
 }
 
 /**
+ * What the writer came from, read from the page's address: Story Atlas (?from=plan, S1-E17-01),
+ * the Write card of the home page's sketch (?from=sketch, KEEPIT-1) or the hub's "Write from this
+ * prompt" (?prompt=<ID>, GAPS-12c).
+ */
+function useWhereStoryStarted() {
+  const [searchParams] = useSearchParams();
+  return {
+    startedFromAtlas: searchParams.get('from') === 'plan',
+    startedFromSketch: searchParams.get('from') === 'sketch',
+    promptId: promptIdFrom(searchParams.get('prompt')),
+  };
+}
+
+/**
  * Keeps the answers, checks them and creates the story.
  *
  * @returns answers, set (changes one field), errors, formError ('notActive' | 'adultNeeds18' | 'createFailed'
@@ -246,17 +261,12 @@ export function useNewStoryForm() {
   );
   const [errors, setErrors] = useState<StoryFieldErrors>({});
   const [formError, setFormError] = useState<NewStoryFormError | null>(null);
+  // Nothing is saved before the last step, so a reload asks first once something is typed (S1-E3-22).
+  const [hasAnswers, setHasAnswers] = useState(false);
   const { userId } = useSession();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  // "New story" in Story Atlas links here with ?from=plan (S1-E17-01).
-  const [searchParams] = useSearchParams();
-  const startedFromAtlas = searchParams.get('from') === 'plan';
-  // The Write card of the home page's sketch links here with ?from=sketch (KEEPIT-1).
-  const startedFromSketch = searchParams.get('from') === 'sketch';
-
-  // The hub's "Write from this prompt" links here with ?prompt=<ID> (GAPS-12c).
-  const promptId = promptIdFrom(searchParams.get('prompt'));
+  const { startedFromAtlas, startedFromSketch, promptId } = useWhereStoryStarted();
 
   const create = useMutation({
     mutationFn: async (input: NewStoryInput) => createStory(await requireClient(), input),
@@ -292,10 +302,13 @@ export function useNewStoryForm() {
     onError: () => setFormError('createFailed'),
   });
 
+  useUnsavedWarning(hasAnswers && !create.isSuccess);
+
   /** Changes one answer and clears that field's error, so the message goes as the writer fixes it. */
   function set<Field extends keyof StoryAnswers>(field: Field, value: StoryAnswers[Field]) {
     setAnswers((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
+    setHasAnswers(true);
   }
 
   /**

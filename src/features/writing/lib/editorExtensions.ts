@@ -8,6 +8,7 @@
  * chapterEmbedNode.ts), footnotes (BOOKS-D05b, chapterFootnoteNode.ts), poem mode (MUST-2, poemMode.ts), which keeps a poem's lines,
  * and the play's speeches and directions with play mode (LAYOUTS-2, playNodes.ts, playMode.ts). Code, strike-through and underline are switched off because the stored Markdown subset has no
  * place for them (CLAUDE.md rule 8).
+ * Bold and italic come from chapterEmphasis.ts, so a sum's asterisks stay (S1-E3-22).
  * Keyboard shortcuts follow board 4.3: Bold Ctrl+B and Italic Ctrl+I (TipTap's own), Heading
  * Ctrl+Alt+2, Quote Ctrl+Shift+9, List Ctrl+Shift+8, Link Ctrl+K, Scene break Ctrl+Enter, and
  * Footnote Ctrl+Alt+F (board D13, in chapterFootnoteNode.ts).
@@ -17,6 +18,7 @@ import { Extension } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 
 import { isAllowedLink } from './chapterMarkdown';
+import { ChapterBold, ChapterItalic } from './chapterEmphasis';
 import { ChapterEmbedNode } from './chapterEmbedNode';
 import { ChapterFootnoteNode } from './chapterFootnoteNode';
 import { ChapterPictureNode } from './chapterPictureNode';
@@ -62,6 +64,9 @@ export function chapterEditorExtensions(options: ChapterShortcutOptions) {
       code: false,
       codeBlock: false,
       strike: false,
+      // Ours, below: the shipped ones turn "7 * 8 * 9" into italics (S1-E3-22).
+      bold: false,
+      italic: false,
       underline: false,
       link: {
         openOnClick: false,
@@ -74,6 +79,8 @@ export function chapterEditorExtensions(options: ChapterShortcutOptions) {
         HTMLAttributes: { rel: 'nofollow ugc noopener', target: '_blank' },
       },
     }),
+    ChapterBold,
+    ChapterItalic,
     ChapterShortcuts.configure(options),
     // Pictures (S1-E3-09): only through Insert › Picture, never pasted.
     ChapterPictureNode,

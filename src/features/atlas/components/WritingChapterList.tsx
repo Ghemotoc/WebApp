@@ -52,12 +52,18 @@ function rowTagKey(chapter: ChapterProgress, isOpen: boolean, unit: ChapterUnit)
   return null;
 }
 
-/** The tag itself, muted on a row that isn't open; nothing when the row has none. */
+/** The tag itself, white on the open row and muted on the others; nothing when there is none. */
 function RowTag({ tagKey, isOpen }: { tagKey: string | null; isOpen: boolean }) {
   const { t } = useAtlasTranslation();
   if (tagKey === null) return null;
   return (
-    <span className={cn('shrink-0 type-meta font-normal', !isOpen && 'text-ink-muted')}>
+    <span
+      className={cn(
+        'shrink-0 type-meta font-normal',
+        // The open row is dark, and type-meta brings its own grey, so it names its white.
+        isOpen ? 'text-chip-on-text' : 'text-ink-muted',
+      )}
+    >
       {t(tagKey)}
     </span>
   );
@@ -113,7 +119,9 @@ function ChapterLine({
           <RowTag tagKey={tagKey} isOpen={isOpen} />
         </span>
         {wordsLine !== null && (
-          <span className={cn('type-meta font-normal', !isOpen && 'text-ink-muted')}>
+          <span
+            className={cn('type-meta font-normal', isOpen ? 'text-chip-on-text' : 'text-ink-muted')}
+          >
             {wordsLine}
           </span>
         )}

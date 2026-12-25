@@ -539,6 +539,7 @@
     "remove": "Togli {{genre}}",
     "groupLabel": "Generi della storia",
     "needsAdultRating": "Questo genere richiede la classificazione Adulti. Impostala in Etichette, classificazione e IA.",
+    "unknown": "Nessun genere ha questo nome. Scegline uno dalla lista o aggiungi la parola come tag.",
     "suggested": "Generi suggeriti",
     "addSuggested": "Aggiungi il genere {{genre}}"
   },

@@ -11,11 +11,12 @@
  * tab with unsaved changes closes.
  */
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { fetchMyChapter, saveChapterDraft, type MyChapter } from '@/features/writing/api/chapters';
+import { useUnsavedWarning } from '@/lib/forms/useUnsavedWarning';
 import { MAXIMUM_CHAPTER_CHARACTERS, MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
 
 import {
@@ -90,19 +91,6 @@ function refusalFor(outcome: string): TranslationOutcome {
   if (outcome === 'not_active') return 'notActive';
   if (outcome === 'adult_needs_18') return 'adultNeeds18';
   return 'failed';
-}
-
-/** Warns before the tab closes while something is unsaved (the browser shows its own words). */
-function useUnsavedWarning(isDirty: boolean) {
-  useEffect(() => {
-    if (!isDirty) return undefined;
-    /** Asks the browser to confirm leaving. */
-    function warn(event: BeforeUnloadEvent) {
-      event.preventDefault();
-    }
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [isDirty]);
 }
 
 /**

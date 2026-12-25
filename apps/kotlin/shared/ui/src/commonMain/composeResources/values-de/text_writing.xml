@@ -500,6 +500,7 @@
     <string name="writing__genres__remove">%1$s entfernen</string>
     <string name="writing__genres__groupLabel">Genres der Geschichte</string>
     <string name="writing__genres__needsAdultRating">Dieses Genre braucht die Freigabe „Erwachsene“. Stelle sie unter „Kennzeichnung, Altersfreigabe und KI“ ein.</string>
+    <string name="writing__genres__unknown">Kein Genre heißt so. Wähle eines aus der Liste oder füge das Wort als Schlagwort hinzu.</string>
     <string name="writing__genres__suggested">Vorgeschlagene Genres</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Genre %1$s hinzufügen</string>

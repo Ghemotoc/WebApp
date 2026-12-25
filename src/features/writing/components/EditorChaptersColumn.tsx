@@ -6,12 +6,18 @@
  * Add chapter as a quiet button the column's width with a plus, then the yellow Today box with
  * the words written today in big Literata ("Today · 412 · words written"). Manage chapters left
  * the column: the bar's back button opens it (docs/board-fixes.md, D05).
+ * Each finished save reads the list again, so a new title shows at once (S1-E3-22).
  * Who uses it: ChapterEditorPage. What it calls: WritingChapterList (Story Atlas),
  * NewChapterButton and useWordsToday.
  */
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
+
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
+import { chapterProgressQueryKey } from '@/features/atlas/api/chapterPlans';
 import { WritingChapterList } from '@/features/atlas/components/WritingChapterList';
+import { useSession } from '@/features/auth/hooks/useSession';
 
 import type { SaveState } from '../hooks/useAutosave';
 import { useWordsToday } from '../hooks/useWordsToday';
@@ -29,11 +35,31 @@ export interface EditorChaptersColumnProps {
   unit: ChapterUnit;
 }
 
+/** When the last save landed, as a number that changes with each save; -1 before the first. */
+function saveMoment(saveState: SaveState): number {
+  return saveState.kind === 'saved' ? saveState.at.getTime() : -1;
+}
+
+/**
+ * Reads the chapter list again after each save: the list names every chapter and counts its words,
+ * and a list read when the page opened still said "Untitled" after the title was saved.
+ *
+ * @param storySlug - the story's address
+ * @param savedAt - the last save's moment (saveMoment())
+ */
+function useListAfterSaves(storySlug: string, savedAt: number) {
+  const queryClient = useQueryClient();
+  const { userId } = useSession();
+  useEffect(() => {
+    if (savedAt === -1) return;
+    void queryClient.invalidateQueries({ queryKey: chapterProgressQueryKey(userId, storySlug) });
+  }, [queryClient, userId, storySlug, savedAt]);
+}
+
 /** The yellow Today box: the words written today (kit .edtoday). */
 function EditorTodayBox({ saveState }: { saveState: SaveState }) {
   const { t, i18n } = useEditorTranslation();
-  const freshness = saveState.kind === 'saved' ? saveState.at.getTime() : -1;
-  const words = useWordsToday(freshness);
+  const words = useWordsToday(saveMoment(saveState));
   if (words === null) return null;
   return (
     <section
@@ -56,6 +82,7 @@ function EditorTodayBox({ saveState }: { saveState: SaveState }) {
  */
 export function EditorChaptersColumn(props: EditorChaptersColumnProps) {
   const { t } = useEditorTranslation();
+  useListAfterSaves(props.storySlug, saveMoment(props.saveState));
   return (
     <div className="hidden min-w-0 flex-col gap-4 lg:flex">
       <WritingChapterList

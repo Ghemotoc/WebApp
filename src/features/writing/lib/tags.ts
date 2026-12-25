@@ -40,6 +40,20 @@ export function tidyTag(tagName: string): string {
 }
 
 /**
+ * The tags in a text with commas or new lines between them, as the box's hint says and as a
+ * pasted list comes (S1-E3-22): "smugglers, Adventure, " gives two tags.
+ *
+ * @param text - what was typed or pasted
+ * @returns the tags' names, without the empty ones
+ */
+export function splitTags(text: string): string[] {
+  return text
+    .split(/[,\n]/)
+    .map(tidyTag)
+    .filter((name) => name !== '');
+}
+
+/**
  * Adds a tag to a list unless it is empty, too long, a look-alike of one already there, or
  * the list is full.
  *

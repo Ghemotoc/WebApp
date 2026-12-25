@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { addTag, normaliseTag, tidyTag } from './tags';
+import { addTag, normaliseTag, splitTags, tidyTag } from './tags';
 
 describe('normaliseTag', () => {
   it('lower-cases, trims and removes diacritics, so Fantezie and fantezie are one tag', () => {
@@ -35,5 +35,13 @@ describe('addTag', () => {
 
   it('corrects ş and ţ in the shown form', () => {
     expect(tidyTag('poveşti')).toBe('povești');
+  });
+});
+
+describe('splitTags', () => {
+  it('a pasted list gives one tag for each name between commas or lines (S1-E3-22)', () => {
+    expect(splitTags('smugglers, Adventure, ')).toEqual(['smugglers', 'Adventure']);
+    expect(splitTags('one\ntwo,three')).toEqual(['one', 'two', 'three']);
+    expect(splitTags('  ')).toEqual([]);
   });
 });

@@ -99,7 +99,9 @@ function EditionState({ languages, storySlug }: { languages: StoryLanguages; sto
   if (edition.isFirstEdition) {
     return (
       <>
+        <title>{t('chapters.documentTitle', { story: original.title })}</title>
         <LanguagesBreadcrumb story={original} />
+        <h1 className="m-0 type-title text-ink-heading">{original.title}</h1>
         <p className="m-0 text-ink-muted">{t('chapters.notAnEdition')}</p>
         <Link
           to={`/write/s/${original.slug}/languages`}

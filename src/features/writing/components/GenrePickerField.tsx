@@ -98,7 +98,8 @@ function ChosenGenres({
  * How typing turns into genres: picking a name from the pop-up list, or typing one in full and
  * pressing Enter, adds it and clears the field.
  *
- * @returns the typed text and the field's two handlers
+ * @returns the typed text, isUnknown (Enter was pressed on a name that is no genre) and the
+ *   field's two handlers
  */
 function useGenreTyping({
   genreSlugs,
@@ -112,6 +113,7 @@ function useGenreTyping({
   isFull: boolean;
 }) {
   const [typed, setTyped] = useState('');
+  const [isUnknown, setUnknown] = useState(false);
 
   /** Adds the genre the text names, if any, and clears the field. */
   function addFrom(text: string): boolean {
@@ -125,6 +127,7 @@ function useGenreTyping({
   /** Picking a name from the list fills the field with it exactly, so it is added at once. */
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const text = event.target.value;
+    setUnknown(false);
     if (!addFrom(text)) setTyped(text);
   }
 
@@ -132,10 +135,11 @@ function useGenreTyping({
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key !== 'Enter') return;
     event.preventDefault();
-    addFrom(typed);
+    // A name that is no genre used to do nothing at all; now the field says so (S1-E3-22).
+    if (!addFrom(typed)) setUnknown(typed.trim() !== '');
   }
 
-  return { typed, handleChange, handleKeyDown };
+  return { typed, isUnknown, handleChange, handleKeyDown };
 }
 
 /** The line under the field: how many are left, or that the field is full. */
@@ -233,6 +237,7 @@ export function GenrePickerField({
   const listedGenres = useStoryListGenres(true);
   const offered = typing.typed.trim() === '' ? suggestedGenres(choices, listedGenres) : choices;
   const hint = useGenreHint(genreSlugs.length);
+  const problem = typing.isUnknown ? t('genres.unknown') : errorMessage;
   return (
     <div className="flex flex-col gap-3">
       <label htmlFor={fieldId} className="type-label font-semibold text-ink-heading">
@@ -244,7 +249,7 @@ export function GenrePickerField({
         listId={listId}
         typing={typing}
         isDisabled={isFull || isWaitingForList}
-        isInvalid={errorMessage !== undefined}
+        isInvalid={problem !== undefined}
         chosen={<ChosenGenres genreSlugs={genreSlugs} genres={genres} onChange={onChange} />}
       />
       <datalist id={listId}>
@@ -264,7 +269,7 @@ export function GenrePickerField({
       )}
       <GenreFieldNotes
         needsAdult={needsAdultRating(genreSlugs, genres, rating)}
-        errorMessage={errorMessage}
+        errorMessage={problem}
       />
     </div>
   );

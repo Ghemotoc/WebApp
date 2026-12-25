@@ -38,8 +38,10 @@ import { TeaserStoryCard } from './TeaserStoryCard';
 import { chapterHeading } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 
-/** The fade at the end of a teaser that goes on: the last 200 px of text become transparent. */
-const fadeClass = '[mask-image:linear-gradient(to_bottom,black_calc(100%-200px),transparent)]';
+/** The fade at the end of a teaser that goes on: the last 200 px become transparent, and never
+ *  more than two fifths, so a chapter of a few lines can still be read (S1-E3-22). */
+const fadeClass =
+  '[mask-image:linear-gradient(to_bottom,black_calc(100%-min(200px,40%)),transparent)]';
 
 /** The chapter's heading and the teaser text. */
 function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
@@ -58,7 +60,8 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
         {chapter.title === '' ? t('reader.untitled') : chapter.title}
       </h2>
       <p className="m-0 pb-4 type-body text-ink-muted">{metaParts.join(' · ')}</p>
-      <div className={chapter.textContinues ? fadeClass : undefined}>
+      {/* The story font, as in the reader before anyone changes it (Literata). */}
+      <div data-reading-font="serif" className={chapter.textContinues ? fadeClass : undefined}>
         <ProtectedChapterText
           markdown={chapter.body ?? ''}
           // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.

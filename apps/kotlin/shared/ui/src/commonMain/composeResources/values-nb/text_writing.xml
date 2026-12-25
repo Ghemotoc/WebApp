@@ -500,6 +500,7 @@
     <string name="writing__genres__remove">Fjern %1$s</string>
     <string name="writing__genres__groupLabel">Sjangrene til fortellingen</string>
     <string name="writing__genres__needsAdultRating">Denne sjangeren må ha aldersgrensen Voksne. Sett den under Merking, aldersgrense og KI.</string>
+    <string name="writing__genres__unknown">Ingen sjanger har det navnet. Velg en fra listen, eller legg til ordet som emneord.</string>
     <string name="writing__genres__suggested">Forslag til sjangre</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Legg til sjangeren %1$s</string>

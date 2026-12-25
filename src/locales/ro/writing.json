@@ -531,6 +531,7 @@
     "remove": "Scoate {{genre}}",
     "groupLabel": "Genurile poveștii",
     "needsAdultRating": "Acest gen cere clasificarea Adulți. Setează-l la Etichete, clasificare și AI.",
+    "unknown": "Nu există niciun gen cu numele acesta. Alege unul din listă sau adaugă cuvântul ca etichetă.",
     "suggested": "Genuri sugerate",
     "addSuggested": "Adaugă genul {{genre}}"
   },

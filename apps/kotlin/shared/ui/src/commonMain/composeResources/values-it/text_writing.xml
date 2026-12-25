@@ -508,6 +508,7 @@
     <string name="writing__genres__remove">Togli %1$s</string>
     <string name="writing__genres__groupLabel">Generi della storia</string>
     <string name="writing__genres__needsAdultRating">Questo genere richiede la classificazione Adulti. Impostala in Etichette, classificazione e IA.</string>
+    <string name="writing__genres__unknown">Nessun genere ha questo nome. Scegline uno dalla lista o aggiungi la parola come tag.</string>
     <string name="writing__genres__suggested">Generi suggeriti</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Aggiungi il genere %1$s</string>

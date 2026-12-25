@@ -5,7 +5,8 @@
  * Board values (NewStory 4.2): a 28 px-radius box; each tag a 40 px chip in the plum tint with a
  * 36 px remove button ("Remove tag <tag>"); the field says "Add a tag"; the hint reads
  * "3 of 10 tags. Capital letters and diacritics don’t matter…". Enter or a comma adds the typed
- * tag; Backspace in an empty field removes the last one. Look-alikes are merged by
+ * tag, a pasted list with commas becomes one tag each (S1-E3-22); Backspace in an empty field
+ * removes the last one. Look-alikes are merged by
  * src/features/writing/lib/tags.ts, the same rule as the database's normalise_tag().
  * CMS-1e (Robert, 30 Oct 2026): each chip shows its tag in the interface language, a name typed
  * in another language becomes the interface language's name ("fantezie" → "Fantasy" in English),
@@ -13,13 +14,13 @@
  * under the box (TagSuggestions).
  * Who uses it: CategoryTagsSection. What it calls: useTagCatalogue().
  */
-import { useId, useState, type KeyboardEvent } from 'react';
+import { useId, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useTagCatalogue, type TagCatalogue } from '@/features/tags/hooks/useTagCatalogue';
 import { normaliseTypedText } from '@/lib/romanian-text';
 
-import { addTag, MAXIMUM_TAG_LENGTH, MAXIMUM_TAGS, normaliseTag } from '../lib/tags';
+import { addTag, MAXIMUM_TAG_LENGTH, MAXIMUM_TAGS, normaliseTag, splitTags } from '../lib/tags';
 
 import { TagSuggestions } from './TagSuggestions';
 
@@ -71,12 +72,12 @@ function TagChip({
 }
 
 /**
- * How typing turns into tags: Enter or a comma adds the typed tag, Backspace on an empty field
- * removes the last one.
+ * How typing turns into tags: Enter or a comma adds the typed tag, a pasted list adds each of its
+ * tags, Backspace on an empty field removes the last one.
  *
  * @param props - the tags, onChange and the tag catalogue
- * @returns the typed text and its setter, addName (the suggestions), addTyped (also used on
- *   blur) and the key handler
+ * @returns the typed text, addName (the suggestions), addTyped (also used on blur) and the
+ *   change, key and paste handlers
  */
 function useTagTyping({
   tags,
@@ -89,20 +90,45 @@ function useTagTyping({
 }) {
   const [typed, setTyped] = useState('');
 
-  /** Adds a tag, by the interface language's name when it is a known tag in any language. */
-  function addName(name: string) {
+  /** The list with one more tag, by the interface language's name when it is a known tag. */
+  function withName(current: string[], name: string): string[] {
     const shown = catalogue.showTag(name);
     // A name for a tag the story already has, in another language, adds nothing.
-    const isAlreadyThere = tags.some(
+    const isAlreadyThere = current.some(
       (existing) => normaliseTag(catalogue.showTag(existing)) === normaliseTag(shown),
     );
-    const next = isAlreadyThere ? tags : addTag(tags, shown);
+    return isAlreadyThere ? current : addTag(current, shown);
+  }
+
+  /** Adds every tag in a text with commas between them. */
+  function addNames(text: string) {
+    const next = splitTags(text).reduce(withName, tags);
     if (next !== tags) onChange(next);
   }
 
   /** Adds what was typed, if it is a new tag, and clears the field. */
   function addTyped() {
-    addName(typed);
+    addNames(typed);
+    setTyped('');
+  }
+
+  /**
+   * Keeps what is typed. A comma that came without its key (some phone keyboards, an
+   * autocomplete) adds what stands before it, and the rest stays in the field.
+   */
+  function handleChange(text: string) {
+    const lastComma = text.lastIndexOf(',');
+    if (lastComma === -1) return setTyped(text);
+    addNames(text.slice(0, lastComma));
+    setTyped(text.slice(lastComma + 1).trimStart());
+  }
+
+  /** A pasted list becomes one tag each; the browser would cut it at one tag's length. */
+  function handlePaste(event: ClipboardEvent<HTMLInputElement>) {
+    const pasted = event.clipboardData.getData('text');
+    if (!/[,\n]/.test(pasted.trim())) return;
+    event.preventDefault();
+    addNames(`${typed}${pasted}`);
     setTyped('');
   }
 
@@ -116,7 +142,7 @@ function useTagTyping({
     }
   }
 
-  return { typed, setTyped, addName, addTyped, handleKeyDown };
+  return { typed, addName: addNames, addTyped, handleChange, handleKeyDown, handlePaste };
 }
 
 /**
@@ -190,9 +216,10 @@ export function TagInput({ tags, onChange, errorMessage }: TagInputProps) {
           maxLength={MAXIMUM_TAG_LENGTH}
           onChange={(event) => {
             normaliseTypedText(event.target);
-            typing.setTyped(event.target.value);
+            typing.handleChange(event.target.value);
           }}
           onKeyDown={typing.handleKeyDown}
+          onPaste={typing.handlePaste}
           onBlur={typing.addTyped}
           className="h-10 min-w-[160px] flex-1 border-0 bg-transparent px-3 font-body type-body text-ink outline-none placeholder:text-ink-muted"
         />

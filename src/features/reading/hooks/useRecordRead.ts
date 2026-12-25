@@ -48,7 +48,7 @@ function rememberCounted(code: string) {
  *
  * @param storySlug - the story's address
  * @param chapterCode - the chapter's code
- * @param isShowingText - true once a signed-in reader has the text on screen
+ * @param isShowingText - true once the text is on screen, for a member or a visitor
  */
 export function useRecordRead(storySlug: string, chapterCode: string, isShowingText: boolean) {
   useEffect(() => {
@@ -60,7 +60,10 @@ export function useRecordRead(storySlug: string, chapterCode: string, isShowingT
     void (async () => {
       try {
         const client = await getSupabaseClient();
-        if (client !== null)
+        // A visitor reading a classic isn't counted: the database takes reads from members only
+        // and would refuse the call (S1-E3-22).
+        const session = (await client?.auth.getSession())?.data.session;
+        if (client !== null && session)
           await recordChapterRead(client, storySlug, chapterCode, currentReadSource());
       } catch (error) {
         console.warn('A chapter read was not counted.', error);

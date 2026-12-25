@@ -500,6 +500,7 @@
     <string name="writing__genres__remove">Ta bort %1$s</string>
     <string name="writing__genres__groupLabel">Berättelsens genrer</string>
     <string name="writing__genres__needsAdultRating">Den här genren kräver åldersgränsen Vuxna. Ställ in den under Märkning, åldersgräns och AI.</string>
+    <string name="writing__genres__unknown">Ingen genre heter så. Välj en i listan eller lägg till ordet som tagg.</string>
     <string name="writing__genres__suggested">Föreslagna genrer</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Lägg till genren %1$s</string>
