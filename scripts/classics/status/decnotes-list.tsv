@@ -14,6 +14,32 @@ unchanged (notes already in decrepairg as [Note: ...])	en-dec-flatland-a-romance
 unchanged (notes already in decreligiousb)	en-dec-the-man-with-the-book-or-the-bible-among-the-people	11	2	0	0	9	0	0		0
 unchanged (notes already in decwomena)	en-dec-under-two-flags	5	5	0	0	0	0	0		0
 decnotes	en-dec-studies-in-logical-theory	208	0	205	0	0	2	1	42	9107
+decnotes	it-abracadabra	3	0	0	3	0	0	0		290
+decnotes	it-broken-idylls	3	0	0	3	0	0	0		25
+decnotes	it-doves-and-hawks	9	0	0	9	0	0	0		60
+decnotes	it-elias-portolu	10	0	0	10	0	0	0		106
+decnotes	it-ettore-fieramosca	12	0	0	12	0	0	0		157
+decnotes	it-little-stories-of-the-great-world	4	0	0	3	0	1	0		59
+decnotes	it-on-blue-water	1	0	0	1	0	0	0		6
+decnotes	it-reeds-in-the-wind	6	0	0	6	0	0	0		90
+decnotes	it-the-ass	2	0	0	2	0	0	0		12
+decnotes	it-the-betrothed	26	0	0	26	0	0	0		342
+decnotes	it-the-column-of-infamy	89	0	0	89	0	0	0		1436
+decnotes	it-the-old-man-and-the-children	6	0	0	6	0	0	0		127
+decnotes	pt-my-formation	4	0	0	3	0	1	0		192
+decnotes	uk-a-human-being	44	1	0	43	0	0	0		222
+decnotes	uk-idu-na-vas	53	37	0	15	0	1	0		85
+decnotes	uk-klenovi-lystky	7	0	0	7	0	0	0		32
+decnotes	uk-novely	24	0	0	24	0	0	0		92
+decnotes	uk-palii-mai	16	0	0	16	0	0	0		70
+decnotes	uk-tales	6	0	0	1	5	0	0		2
+decnotes	uk-the-freemasons	3	0	0	3	0	0	0		9
+decnotes	uk-vedmedi-tantsiuiut	1	0	0	1	0	0	0		4
+decnotes	uk-vistuny	5	0	0	5	0	0	0		26
+decnotes	uk-works	5	0	0	4	0	1	0		30
+decrepaird	uk-za-kozatskym-khlibom	5	0	0	5	0	0	0		29
+decnotes	uk-zlodii-klenovi-lystky	9	0	0	9	0	0	0		38
 # First group, catalogue part (25 Dec 2026): books in their original language, no translator or editor named, the notes the author's. Left out of the group: translations, antiquity, scripture, anthologies and poems, editions with an editor's notes, and false counts (licence points, figure letters, page markers).
 # outside_the_book: the mark stands in text the book does not hold (an editor's preface, a reviewer's appendix). on_a_title_left_out: the mark is on an essay's or chapter's title, which has no place for a mark in our form.
 # Checked again for the coordinator (25 Dec): 33 more original-language books from the 139. None joins the first group: their notes are an editor's or publisher's (Voltaire's B. and K., the pulp magazines' --Ed., Kline's Ace Books, Underhill in Roger Williams, Eddy's later editions), so they go to the second group; others have no notes in the source, or only references to plates we do not show (Micrographia), or labels that are not notes. Hume's Political Discourses has a named editor: second group. Wells's Anticipations already has its 49 notes in decnonfictiona.
+# Wikisource part of the first group (25 Dec): only notes whose mark and text stand on a page proofread from a scan of an edition printed in the author's lifetime (the year in the scan's file name), with no sign of an editor, a volunteer, a publisher or an erratum. 25 books in it, pl, pt and uk. Left out and listed in the working files: books whose scan has no year or is later than the author's death (Goldoni's 1907-1915 Opere complete, Ariosto, Alfieri and others), books whose pages repeat each other so that notes came twice (Dewajtis, With Fire and Sword), one with a note out of order, one with an erratum note, and Kuban, whose notes are the publisher's. Russian books: no first-group notes (editors' notes, no scans).
