@@ -6,7 +6,8 @@
  *
  * What it does (first criterion): on a phone or tablet whose browser has a share menu, it opens
  * the system share sheet; on a computer it copies the link and opens "Share this chapter", which
- * says it was copied. The link is the chapter's public address with nothing added (second
+ * says it was copied. The link is the chapter's public address, plus the sharer's language when it
+ * isn't English (S1-E18-35), with no sharer and no tracking code (second
  * criterion, lib/shareLink.ts). Each share adds one to the chapter's share total for the ranking,
  * never who shared (third criterion; record_chapter_share()).
  * Cancelling the system sheet is not a share and isn't counted.

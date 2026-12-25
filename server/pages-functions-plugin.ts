@@ -93,6 +93,7 @@ import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './l
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
 import { fetchOpenLanguages } from './open-languages.ts';
+import { askedPreviewLanguage } from './preview-language.ts';
 import { withPageSearchOverride } from './page-search-override.ts';
 import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
 import {
@@ -264,10 +265,11 @@ function localCountryOf(request: Request): string {
 function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<string, string>) {
   // SEO-META-1: staff's own search words go over every page's automatic ones, as on Cloudflare
   // (server/page-search-override.ts reads only for the addresses that take them). The joining
-  // pages' words are English, so staff's English words are the ones used there.
+  // pages' words are English unless the link asks for a language (S1-E18-35), and so are staff's.
   return (request: Request) => {
-    const pathname = new URL(request.url).pathname;
-    const pageLanguage = parseJoinAddress(pathname) !== null ? 'en' : undefined;
+    const url = new URL(request.url);
+    const isJoiningPage = parseJoinAddress(url.pathname) !== null;
+    const pageLanguage = isJoiningPage ? (askedPreviewLanguage(url) ?? 'en') : undefined;
     // SPEED-2: the first screen's reads start now and go out with the page, as on Cloudflare.
     const { settings, intoPage } = localStartData(request, environment);
     const answer = pageAnswer(request, settings);
@@ -287,6 +289,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
         headers: { 'Content-Type': 'text/html' },
       });
     // /llms.txt (GEO-1) and a help page that became a writing guide (GUIDES-6) are answered first.
+    const findOpenLanguages = () => fetchOpenLanguages(settings);
     const early = earlyAnswer(request, settings, fetchIndexHtml);
     if (early !== null) return early;
     // The home page, the help pages and the writing guides have search and share tags of their
@@ -308,6 +311,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
       return handleProfilePage(request, {
         fetchIndexHtml,
         findHead: (handle) => fetchProfileHead(settings, handle),
+        findOpenLanguages,
       });
     }
     // A space's page or thread says noindex unless the space is fully public (GROWTH-4).
@@ -315,6 +319,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
       return handleSpacePage(request, {
         fetchIndexHtml,
         findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
+        findOpenLanguages,
       });
     }
     // The joining and signing-in pages, Search, a series and a story's shared plan in Story
@@ -330,7 +335,8 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
     }
     return handleSharedLink(request, {
       fetchIndexHtml,
-      findPreview: (address) => fetchLinkPreview(settings, address),
+      findPreview: (address, chooseLanguage) => fetchLinkPreview(settings, address, chooseLanguage),
+      findOpenLanguages,
       // A classic's chapter text in the first HTML, as on Cloudflare (SEO-FIX-2).
       findChapterBody: (address) => fetchChapterBody(settings, address),
       // A book page's title and contents, with links to a classic's chapters (SEO-FIX-3).
@@ -397,11 +403,14 @@ function joinOrPlainPageAnswer(
   fetchIndexHtml: () => Promise<Response>,
 ): Promise<Response> | null {
   const pathname = new URL(request.url).pathname;
+  // The languages a link may ask its preview for (S1-E18-35), read fresh so a test can open one.
+  const findOpenLanguages = () => fetchOpenLanguages(settings);
   // The sign-up page and invite links show the join and invitation cards (NEWLOOK-13b); they,
   // the log-in page and the staff sign-in page get their titles and descriptions
   // (LINKCARDS-V88).
   if (parseJoinAddress(pathname) !== null) {
-    return handleJoinPage(request, joinHeadHostFor(settings, fetchIndexHtml));
+    const host = joinHeadHostFor(settings, fetchIndexHtml);
+    return handleJoinPage(request, { ...host, findOpenLanguages });
   }
   // Search, a series and a story's shared plan in Story Atlas (FOOTER-SEO-1, part 2).
   if (isSearchPageAddress(pathname)) return handleSearchPage(request, { fetchIndexHtml });
@@ -409,6 +418,7 @@ function joinOrPlainPageAnswer(
     return handleSeriesPage(request, {
       fetchIndexHtml,
       findHead: (seriesSlug) => fetchSeriesHead(settings, seriesSlug),
+      findOpenLanguages,
     });
   }
   if (parseSampleAtlasAddress(pathname) !== null) {

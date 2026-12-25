@@ -56,18 +56,16 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     return withSecurityHeaders(listAnswer, context.env.VITE_SUPABASE_URL ?? '');
   }
   // Step 2: a space's page or thread, noindex unless the space is fully public (GROWTH-4).
+  const settings = {
+    supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
+    anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
+    giveUp: pageReadLimit(),
+  };
   const answer = await handleSpacePage(context.request, {
     fetchIndexHtml,
-    findHead: (spaceSlug, threadNumber) =>
-      fetchSpaceHead(
-        {
-          supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-          anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-          giveUp: pageReadLimit(),
-        },
-        spaceSlug,
-        threadNumber,
-      ),
+    findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
+    // S1-E18-35: the languages a link may ask its preview for.
+    findOpenLanguages: () => openLanguagesOf(settings),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');

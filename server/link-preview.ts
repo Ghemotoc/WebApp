@@ -35,6 +35,10 @@
  * one, and the preview keeps the blurb. A link to one picture that may be shared
  * shows the picture itself as og:image, served by /api/picture-preview/… (server/picture-
  * preview.ts, IDEAS-2f); a picture still in its check or removed keeps the cover colour.
+ * Language (S1-E18-35; Robert, 24 Dec 2026: "The link previews also need to be localised and
+ * translated"): the site's own words follow the language the link asks for ("?lang=sv", which the
+ * share buttons add), else the story's language when the site is open in it, else English
+ * (server/preview-language.ts). The title, blurb and passage stay as they were written.
  * Never logged: the request, the visitor or any user text (CLAUDE.md rule 12).
  */
 // The wording comes from the app's own locale files (CLAUDE.md rule 4). Nothing else from src/
@@ -42,6 +46,7 @@
 // Plain JSON imports, without `with { type: 'json' }`: Cloudflare's Pages build bundles
 // functions/ with an older esbuild that can't read import attributes ("Expected ';' but found
 // 'with'"), and every bundler that loads this file (Wrangler, Vite, Vitest) inlines the JSON anyway.
+import { classicAuthorName } from '../src/lib/classicAuthorName';
 import { fitSearchTitle } from '../src/lib/searchTitle';
 import englishReading from '../src/locales/en/reading.json';
 import englishSharedLink from '../src/locales/en/sharedLink.json';
@@ -52,9 +57,15 @@ import romanianWriting from '../src/locales/ro/writing.json';
 
 import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
 import { chapterTextHtml } from './chapter-text-html.ts';
-import type { AppPageLanguage } from './app-page-language.ts';
+import type { AppPageLanguage, OpenLanguagesHost } from './app-page-language.ts';
 import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
 import { readForPage, standInPage } from './page-read.ts';
+import { pageTextsIn } from './page-texts.ts';
+import {
+  ownPreviewLanguage,
+  previewLanguageFor,
+  withLanguageInSharedAddress,
+} from './preview-language.ts';
 import { moreLinksHtml, type MoreLink } from './story-more-links.ts';
 import {
   shortenForDescription,
@@ -93,6 +104,11 @@ export interface LinkPreview {
   title: string;
   rating: 'all_ages' | '13_plus' | '16_plus' | '18_plus';
   languageCode: string;
+  /**
+   * The language of the site's own words around the story (S1-E18-35); left out, the story's own
+   * language when the site has words in it, else English.
+   */
+  wordsLanguage?: AppPageLanguage;
   /**
    * True for 16+ and 18+: visitors who aren't logged in never see the text, so no passage or
    * picture is shared (Q6, S1-E11-36).
@@ -192,12 +208,18 @@ export interface DatabaseSettings {
   fetch?: typeof fetch;
 }
 
+/** Picks the preview's language once the story's own is known (S1-E18-35). */
+export type ChooseWordsLanguage = (storyLanguage: string) => Promise<AppPageLanguage>;
+
 /** What the handler needs from its host (Cloudflare or the local plugin). */
-export interface SharedLinkHost {
+export interface SharedLinkHost extends OpenLanguagesHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
   /** The preview for an address, or null when there is none. */
-  findPreview: (address: SharedAddress) => Promise<LinkPreview | null>;
+  findPreview: (
+    address: SharedAddress,
+    chooseLanguage: ChooseWordsLanguage,
+  ) => Promise<LinkPreview | null>;
   /**
    * A chapter's whole text as a visitor reads it, or null when a visitor gets none (SEO-FIX-2,
    * server/chapter-text-html.ts). Asked only for an indexable chapter; left out, no text is added.
@@ -285,12 +307,14 @@ interface PreviewRow {
  *
  * @param settings - the Supabase address and public anon key
  * @param address - the story and chapter
+ * @param chooseLanguage - picks the language of the site's own words; left out, the story's own
  * @returns the preview, or null when the story or chapter has none; with a spot, the passage too
  * Errors: throws when the database answers with an error or can't be reached.
  */
 export async function fetchLinkPreview(
   settings: DatabaseSettings,
   address: SharedAddress,
+  chooseLanguage: ChooseWordsLanguage = async (language) => ownPreviewLanguage(language),
 ): Promise<LinkPreview | null> {
   // Step 1: call the function through Supabase's REST endpoint, as a visitor (the anon key).
   const response = await readForPage(
@@ -310,6 +334,7 @@ export async function fetchLinkPreview(
   // Step 2: turn the database's names into ours.
   const row = (await response.json()) as PreviewRow | null;
   if (row === null) return null;
+  const wordsLanguage = await chooseLanguage(row.language_code);
   // Step 3: the passage, for a spot in a story whose text visitors may see (S1-E4-11).
   const passage =
     address.spot === null || address.chapterCode === null || row.hides_text
@@ -319,13 +344,14 @@ export async function fetchLinkPreview(
           storySlug: address.storySlug,
           chapterCode: address.chapterCode,
           spot: address.spot,
-          pictureWords: previewWords(row.language_code).picture,
+          pictureWords: previewWords(wordsLanguage).picture,
         });
   // Step 4: a link to one picture that may be shared shows the picture itself (IDEAS-2f).
   const picture = await findSharedPicture(settings, address, row.hides_text);
   const card = linkCardFrom(settings.supabaseUrl, row.card);
   return {
     ...previewFromRow(row),
+    wordsLanguage,
     isChapter: address.chapterCode !== null,
     passage,
     picture,
@@ -420,16 +446,15 @@ export function escapeHtml(text: string): string {
 }
 
 /**
- * Whether a story's preview is worded in Romanian: only a story in Romanian is. Every other
- * language, English included, gets the English words, since the app has text only in ro and en
- * and a Russian or Polish classic's preview shouldn't start in Romanian (CONTENT, 27 Nov 2026;
- * a parked follow-up of the design books bundle, Robert: "all of them").
+ * The language of the site's own words in a preview: the one picked for this link, else the story's
+ * own when the site has words in it, else English (a Russian classic's preview never starts in
+ * Romanian: CONTENT, 27 Nov 2026).
  *
- * @param languageCode - the story's language
- * @returns true for a story in Romanian
+ * @param preview - the story's preview
+ * @returns the language
  */
-function isWordedInRomanian(languageCode: string): boolean {
-  return languageCode === 'ro';
+function wordsLanguageOf(preview: LinkPreview): AppPageLanguage {
+  return preview.wordsLanguage ?? ownPreviewLanguage(preview.languageCode);
 }
 
 /**
@@ -437,40 +462,66 @@ function isWordedInRomanian(languageCode: string): boolean {
  * the statement's words are in another language: a Russian classic's statement is English
  * around a Russian title, so a screen reader says each in its own voice.
  *
- * @param languageCode - the story's language
+ * @param preview - the story's preview
  * @returns ' lang="ru"', or an empty text when the book's language is the statement's
  */
-function bookLanguageAttribute(languageCode: string): string {
-  const wordsLanguage = isWordedInRomanian(languageCode) ? 'ro' : 'en';
-  if (languageCode === wordsLanguage || languageCode === '') return '';
+function bookLanguageAttribute(preview: LinkPreview): string {
+  const { languageCode } = preview;
+  if (languageCode === wordsLanguageOf(preview) || languageCode === '') return '';
   return ` lang="${escapeHtml(languageCode)}"`;
 }
 
 /**
- * The preview's wording in the story's language (Romanian for a story in Romanian, English for
- * every other language; isWordedInRomanian()).
+ * The preview's wording in one language.
  *
- * @param languageCode - the story's language
- * @returns the sharedLink namespace's linkPreview keys for that language
+ * @param language - the preview's language (wordsLanguageOf())
+ * @returns the sharedLink namespace's linkPreview keys, with English for a text it doesn't have
  */
-function previewWords(languageCode: string) {
-  return isWordedInRomanian(languageCode)
-    ? romanianSharedLink.linkPreview
-    : englishSharedLink.linkPreview;
+function previewWords(language: AppPageLanguage) {
+  return pageTextsIn(language, 'sharedLink', {
+    en: { linkPreview: englishSharedLink.linkPreview },
+    ro: { linkPreview: romanianSharedLink.linkPreview },
+  }).linkPreview;
 }
 
 /**
- * The category's name in the story's language, from the writing namespace's category labels.
+ * The category's name in the preview's language, from the writing namespace's category labels.
  *
  * @param preview - the story's preview
  * @returns the name, for example "Poetry", or null when the story has no known category
  */
 export function categoryName(preview: LinkPreview): string | null {
   if (preview.categorySlug === null) return null;
-  const labels: Record<string, string> = isWordedInRomanian(preview.languageCode)
-    ? romanianWriting.categories
-    : englishWriting.categories;
+  const labels: Record<string, string> = pageTextsIn(wordsLanguageOf(preview), 'writing', {
+    en: { categories: englishWriting.categories },
+    ro: { categories: romanianWriting.categories },
+  }).categories;
   return labels[preview.categorySlug] ?? null;
+}
+
+/**
+ * The genre, when its name is in the preview's language. The database names it in Romanian for a
+ * Romanian story and in English for every other one, so a preview in another language says the form
+ * instead ("Skönlitteratur", not "Mystery"; S1-E18-35).
+ *
+ * @param preview - the story's preview
+ * @returns the genre's name, or null
+ */
+function genreInWords(preview: LinkPreview): string | null {
+  const genreLanguage = ownPreviewLanguage(preview.languageCode) === 'ro' ? 'ro' : 'en';
+  return wordsLanguageOf(preview) === genreLanguage ? preview.genre : null;
+}
+
+/**
+ * The writer's name as the preview says it: a member's as it is; for a classic with no known author
+ * the description in the preview's language, "Traditionell" for "Traditional" (S1-E18-29, S1-E18-35).
+ *
+ * @param preview - the story's preview; a classic has no username
+ * @returns the name, or null when the preview names no writer
+ */
+function writerNameInWords(preview: LinkPreview): string | null {
+  if (preview.writerName === null || preview.writerHandle !== null) return preview.writerName;
+  return classicAuthorName(preview.writerName, wordsLanguageOf(preview));
 }
 
 /** The palette's colour names, one picture each in public/link-previews/. */
@@ -501,7 +552,7 @@ export function previewColour(preview: LinkPreview): string {
 export function cardWriterName(preview: LinkPreview): string | null {
   if (preview.writerName === null) return null;
   const isBareHandle = preview.writerHandle !== null && preview.writerName === preview.writerHandle;
-  return isBareHandle ? `@${preview.writerName}` : preview.writerName;
+  return isBareHandle ? `@${preview.writerName}` : writerNameInWords(preview);
 }
 
 /**
@@ -512,7 +563,7 @@ export function cardWriterName(preview: LinkPreview): string | null {
  * @returns { title, description } as plain text
  */
 export function previewText(preview: LinkPreview): { title: string; description: string } {
-  const words = previewWords(preview.languageCode);
+  const words = previewWords(wordsLanguageOf(preview));
   // Step 1: a chapter shows "Story · Chapter"; a story page its title.
   const title =
     preview.chapterTitle === null ? preview.title : `${preview.title} · ${preview.chapterTitle}`;
@@ -531,17 +582,17 @@ export function previewText(preview: LinkPreview): { title: string; description:
 }
 
 /**
- * The story statement's words in the story's language (CALM-9s): the reading namespace's
- * storyFooter keys, Romanian for a story in Romanian and English otherwise, like the rest of the
- * preview (isWordedInRomanian()).
+ * The story statement's words (CALM-9s): the reading namespace's storyFooter keys, in the same
+ * language as the rest of the preview.
  *
- * @param languageCode - the story's language
+ * @param preview - the story's preview
  * @returns the words
  */
-function statementWords(languageCode: string): StoryStatementWords {
-  return isWordedInRomanian(languageCode)
-    ? romanianReading.storyFooter
-    : englishReading.storyFooter;
+function statementWords(preview: LinkPreview): StoryStatementWords {
+  return pageTextsIn(wordsLanguageOf(preview), 'reading', {
+    en: { storyFooter: englishReading.storyFooter },
+    ro: { storyFooter: romanianReading.storyFooter },
+  }).storyFooter;
 }
 
 /**
@@ -554,8 +605,8 @@ export function statementFacts(preview: LinkPreview): StoryStatementFacts {
   return {
     title: preview.title,
     categorySlug: preview.categorySlug,
-    genre: preview.genre,
-    writerName: preview.writerName ?? '',
+    genre: genreInWords(preview),
+    writerName: writerNameInWords(preview) ?? '',
     translatorName: preview.translatorName ?? null,
     languageCode: preview.languageCode,
     isMature: preview.rating === '18_plus',
@@ -586,7 +637,7 @@ export function pageDescription(preview: LinkPreview, siteName: string): string 
   if (preview.isChapter || preview.passage !== null || !carriesStatement(preview)) {
     return previewText(preview).description;
   }
-  const words = statementWords(preview.languageCode);
+  const words = statementWords(preview);
   return shortenForDescription(
     statementText(statementFacts(preview), words, siteName, preview.blurb ?? ''),
   );
@@ -610,14 +661,14 @@ export function cardDescription(preview: LinkPreview, siteName: string): string 
     title: preview.title,
     chapterTitle: preview.chapterTitle,
     writerName: cardWriterName(preview) ?? preview.writerName,
-    genre: preview.genre ?? categoryName(preview),
+    genre: genreInWords(preview) ?? categoryName(preview),
     blurb: preview.blurb,
     isMature: preview.rating === '18_plus',
     // A classic's author has no username here (GROWTH-4 reads it the same way).
     isClassic: preview.writerHandle === null,
     isChapter: preview.isChapter,
   };
-  return shareLine(facts, previewWords(preview.languageCode), siteName);
+  return shareLine(facts, previewWords(wordsLanguageOf(preview)), siteName);
 }
 
 /**
@@ -634,10 +685,10 @@ export function pageTitle(preview: LinkPreview, siteName: string): string {
   // Step 1: a preview that names no writer has no credit, only the work and the site.
   const writerName = cardWriterName(preview);
   if (writerName === null) return fitSearchTitle(previewText(preview).title, [], siteName);
-  // Step 2: the credit in the story's language, as the footer's statement says it.
+  // Step 2: the credit in the preview's language, as the footer's statement says it.
   const credit = workCredit(
     { title: preview.title, writerName, translatorName: preview.translatorName ?? null },
-    statementWords(preview.languageCode),
+    statementWords(preview),
   );
   // Step 3: a chapter leads with its own title; a chapter without one shows the story's.
   if (preview.chapterTitle === null || preview.chapterTitle === '') {
@@ -655,7 +706,7 @@ export function pageTitle(preview: LinkPreview, siteName: string): string {
  */
 function breadcrumbData(preview: LinkPreview, page: { url: string; origin: string }) {
   const trail: { name: string; item: string }[] = [
-    { name: statementWords(preview.languageCode).breadcrumbRead, item: `${page.origin}/discover` },
+    { name: statementWords(preview).breadcrumbRead, item: `${page.origin}/discover` },
   ];
   const category = categoryName(preview);
   if (category !== null && preview.categorySlug !== null) {
@@ -698,7 +749,8 @@ function structuredData(
     publisher: { '@type': 'Organization', name: page.siteName, url: page.origin },
   };
   if (preview.writerName !== null) {
-    const author: Record<string, string> = { '@type': 'Person', name: preview.writerName };
+    const name = writerNameInWords(preview) ?? preview.writerName;
+    const author: Record<string, string> = { '@type': 'Person', name };
     if (preview.writerHandle !== null) author.url = `${page.origin}/u/${preview.writerHandle}`;
     work.author = author;
   }
@@ -893,10 +945,10 @@ export function injectIntoHead(html: string, title: string | null, tags: string)
  */
 export function visibleStatementFor(preview: LinkPreview, siteName: string): string {
   if (!carriesStatement(preview)) return '';
-  const words = statementWords(preview.languageCode);
+  const words = statementWords(preview);
   // The book's title and blurb keep the book's language when the words around them are in
   // another (a Russian classic's statement is in English).
-  const bookLanguage = bookLanguageAttribute(preview.languageCode);
+  const bookLanguage = bookLanguageAttribute(preview);
   // Step 1: the sentence, with the title as a <cite> and the writer as a profile link.
   const sentence = statementSentence(statementFacts(preview), words, siteName)
     .map((piece) => {
@@ -922,9 +974,8 @@ export function visibleStatementFor(preview: LinkPreview, siteName: string): str
     siteName,
   );
   paragraphs.push(`<p>${escapeHtml(closingLine)}</p>`);
-  // The footer is in the statement's language: Romanian for a story in Romanian, English otherwise.
-  const wordsLanguage = isWordedInRomanian(preview.languageCode) ? 'ro' : 'en';
-  return `<footer lang="${wordsLanguage}">${paragraphs.join('')}</footer>`;
+  // The footer is in the statement's language, which may not be the story's.
+  return `<footer lang="${wordsLanguageOf(preview)}">${paragraphs.join('')}</footer>`;
 }
 
 /**
@@ -998,7 +1049,9 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
   // Step 2: the preview; when the database can't be reached, the page still loads, unchanged.
   let preview: LinkPreview | null;
   try {
-    preview = await host.findPreview(address);
+    preview = await host.findPreview(address, (storyLanguage) =>
+      previewLanguageFor(url, host, storyLanguage),
+    );
   } catch {
     console.warn(
       'Link preview: the database could not be reached; the page went out without tags.',
@@ -1013,13 +1066,15 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
       headers,
     });
   }
-  // Step 4: the tags; the page's address carries no query (no tracking codes, S1-E4-05).
+  // Step 4: the tags; the page's address carries no query (no tracking codes, S1-E4-05), and the
+  // shared one only the link's language (S1-E18-35).
   const pageUrl = `${url.origin}${url.pathname}`;
-  const tags = headTagsFor(preview, {
+  const plainTags = headTagsFor(preview, {
     url: pageUrl,
     siteName: siteNameOf(html),
     origin: url.origin,
   });
+  const tags = withLanguageInSharedAddress(plainTags, url, wordsLanguageOf(preview));
   if (!isIndexable(preview)) headers.set('X-Robots-Tag', 'noindex');
   // Step 5: the title and, for a story that carries it, the visible statement (CALM-9s); for a
   // classic's chapter, its text before it (SEO-FIX-2).
@@ -1100,8 +1155,8 @@ async function indexableMoreLinks(
   // Step 1: only a book page's own address, and only one search engines may list.
   if (address.chapterCode !== null || host.findMoreLinks === undefined) return '';
   if (preview.isChapter || !isIndexable(preview)) return '';
-  // Step 2: Romanian stories link the Romanian pages; every other story the English ones (LANG-1).
-  const language: AppPageLanguage = ['ro', 'ron'].includes(preview.languageCode) ? 'ro' : 'en';
+  // Step 2: the lists open in the language of the preview's own words (LANG-1; S1-E18-35).
+  const language = wordsLanguageOf(preview);
   try {
     return moreLinksHtml(await host.findMoreLinks(address.storySlug, language), language);
   } catch {
