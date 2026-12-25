@@ -157,7 +157,8 @@ interface ShelfHeaderProps {
  * NEWLOOK-4 (boards A01 and A04, kit `.sh`): the heading in Literata 28/34, then View N
  * (underlined) and the arrows 16 px apart, 16 px above the covers. A control in the row goes
  * under a heading that leaves it no room, never over it (S1-E18-22: "Populært" and its drop-down
- * crossed on a phone).
+ * crossed on a phone). The control and View also wrap when a long country name leaves no room for
+ * both on a narrow phone (S1-E18-38).
  *
  * @returns the heading and the controls
  */
@@ -175,7 +176,12 @@ function ShelfHeader({ headingId, title, eyebrow, headerAction, children }: Shel
           {title}
         </h2>
       </div>
-      <div className="flex flex-none items-center gap-4">
+      <div
+        className={cn(
+          'flex items-center gap-4',
+          headerAction === undefined ? 'flex-none' : 'max-w-full min-w-0 flex-wrap',
+        )}
+      >
         {headerAction}
         {children}
       </div>

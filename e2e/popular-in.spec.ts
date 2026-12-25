@@ -8,7 +8,8 @@
  * - the Popular See all page keeps the country in its address, and a country with too few ranked
  *   stories says it shows the overall ranking;
  * - a member's drop-down starts on the country on their profile;
- * - on a phone the shelf's heading never touches the drop-down, in every open language;
+ * - on a phone the shelf's heading never touches the drop-down, in every open language, and
+ *   Discover is never wider than a 320 px screen (S1-E18-38);
  * - the Popular See all page passes axe and doesn't scroll sideways at 390, 768 and 1440 px,
  *   light and night, Romanian and English.
  * How the country is faked: the local server reads an X-Fake-Country header (never on Cloudflare).
@@ -252,6 +253,40 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
       for (const width of [320, 360, 390]) {
         await page.setViewportSize({ width, height: 844 });
         expect(await headingGap(page), `the gap at ${width} px`).toBeGreaterThanOrEqual(8);
+      }
+      await context.close();
+    });
+  }
+
+  // S1-E18-38: Discover was 357 px wide in German on a 320 px phone, because of the heading's
+  // "Theaterstücke". The drop-down and "View 420" also go on lines of their own when they
+  // don't fit on one.
+  for (const language of ['de', 'da', 'fr']) {
+    test(`Discover fits a narrow phone: ${language}`, async ({ browser }) => {
+      // View shows only when the row has more than 20 stories.
+      addEnoughStories({ count: 21 });
+      const context = await browser.newContext({
+        extraHTTPHeaders: { 'X-Fake-Country': 'GB' },
+        viewport: { width: 320, height: 800 },
+      });
+      await context.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+        LANGUAGE_STORAGE_KEY,
+        language,
+      ] as const);
+      const page = await context.newPage();
+      await page.goto('/discover');
+      const dropDown = page.locator('#discover-popular-in');
+      const shelf = page.locator('section', { has: dropDown }).last();
+      const seeAll = shelf.locator('a[href*="/all/popular"]').first();
+      await expect(dropDown).toBeVisible();
+      await expect(seeAll).toBeVisible();
+      for (const width of [320, 360, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        for (const control of [dropDown, seeAll]) {
+          const box = await control.boundingBox();
+          expect(box === null ? Infinity : box.x + box.width).toBeLessThanOrEqual(width);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       }
       await context.close();
     });
