@@ -20,7 +20,17 @@
     { "quantity": 1.5, "language": "ro", "expected": "1,5" },
     { "quantity": 1200, "language": "en", "expected": "1,200" },
     { "quantity": 1200, "language": "ro", "expected": "1.200" },
-    { "quantity": 1234567, "language": "ro", "expected": "1.234.567" }
+    { "quantity": 1234567, "language": "ro", "expected": "1.234.567" },
+    { "quantity": 1.5, "language": "sv", "expected": "1,5" },
+    { "quantity": 1200, "language": "sv", "expected": "1\u00a0200" },
+    { "quantity": 1200, "language": "nb", "expected": "1\u00a0200" },
+    { "quantity": 1200, "language": "da", "expected": "1.200" },
+    { "quantity": 1200, "language": "de", "expected": "1.200" },
+    { "quantity": 1200, "language": "fr", "expected": "1\u202f200" },
+    { "quantity": 1200, "language": "es", "expected": "1200" },
+    { "quantity": 12000, "language": "es", "expected": "12.000" },
+    { "quantity": 0.25, "language": "it", "expected": "0,25" },
+    { "quantity": 1200, "language": "pt", "expected": "1.200" }
   ],
   "largerUnit": [
     { "quantity": 1500, "unit": "g", "expectedQuantity": 1.5, "expectedUnit": "kg" },

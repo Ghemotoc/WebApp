@@ -10,6 +10,15 @@ enum class SettingsPage(val pageName: String) {
     /** Pen name, username, headline, website and bio. */
     EditProfile("edit-profile"),
 
+    /** The email address, the ways to log in and the devices that are logged in. */
+    EmailAndSignIn("sign-in"),
+
+    /** Another email address. */
+    ChangeEmail("change-email"),
+
+    /** Day or night. */
+    Appearance("appearance"),
+
     /** How chapters look. */
     Reading("reading"),
 
@@ -24,6 +33,30 @@ enum class SettingsPage(val pageName: String) {
 
     /** Accounts the member blocked. */
     BlockedAccounts("blocked"),
+
+    /** The language of the app and of the stories. */
+    Language("language"),
+
+    /** The languages stories are read in. */
+    StoryLanguages("story-languages"),
+
+    /** A copy of the data. */
+    DownloadData("download"),
+
+    /** The ways to get help. */
+    Help("help"),
+
+    /** The help pages, by topic, with their search. */
+    HelpCenter("help-center"),
+
+    /** What the member asked support, with the answers. */
+    SupportRequests("requests"),
+
+    /** Other ways to write, for authorities too. */
+    ContactUs("contact"),
+
+    /** The list of legal pages. */
+    Legal("legal"),
 
     /** Closing the account. */
     DeleteAccount("delete-account"),

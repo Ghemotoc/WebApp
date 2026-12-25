@@ -12,7 +12,7 @@ import tech.ghemotoc.data.GhemotocBackend
 
 /** Holds Home's [loader] for as long as the tab lives. */
 class HomeViewModel(backend: GhemotocBackend, interfaceLanguage: String) : ViewModel() {
-    private val repository = HomeRepository(backend.calls)
+    private val repository = HomeRepository(backend.calls, backend::noticeOnHome)
 
     /** Loads and refreshes Home. */
     val loader = HomeLoader(

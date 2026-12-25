@@ -28,6 +28,7 @@ internal class BackendServices(
     val tables: TableReads,
     val visitor: VisitorAnswers = VisitorAnswers(),
     val device: DeviceStore = MemoryDeviceStore(),
+    val website: WebsiteCalls = UnavailableWebsiteCalls,
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
@@ -44,6 +45,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Signing in: password, emailed code, Google and Apple. */
     val signIn: SignInRepository = SignInRepository(services.auth, calls)
 
+    /** The account's email address, ways to log in and other devices. */
+    val loginSettings: LoginSettingsRepository = LoginSettingsRepository(services.auth, calls)
+
     /** Which of Google and Apple people can continue with now. */
     val signInCompanies: SignInCompaniesRepository = SignInCompaniesRepository(services.tables)
 
@@ -53,6 +57,12 @@ class GhemotocBackend private constructor(services: BackendServices) {
 
     /** The rules for joining now, which the Join screen reads first. */
     val joinRules: JoinRulesRepository = JoinRulesRepository(services.tables, services.connection)
+
+    /** The member's own age check. */
+    val ageCheck: AgeCheckRepository = AgeCheckRepository(calls, services.website)
+
+    /** The request to a parent or guardian. */
+    val parentConsent: ParentConsentRepository = ParentConsentRepository(calls, services.website)
 
     /** The moods Search can filter by. */
     val moods: MoodsRepository = MoodsRepository(services.tables)
@@ -86,6 +96,18 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The emergency number and helplines a report shows. */
     val safetyContacts: SafetyContactRepository = SafetyContactRepository(calls, services.connection)
 
+    /** The help pages and questions. */
+    val help: HelpRepository = HelpRepository(calls, services.connection)
+
+    /** The member's own support requests. */
+    val support: SupportRepository = SupportRepository(calls)
+
+    /** The legal pages. */
+    val legal: LegalRepository = LegalRepository(services.tables)
+
+    /** Bug reports. */
+    val bugReports: BugReportRepository = BugReportRepository(services.website, services.auth, services.tables)
+
     /** The member's own names, words and stories. */
     val myProfile: MyProfileRepository = MyProfileRepository(calls, services.tables)
 
@@ -98,6 +120,37 @@ class GhemotocBackend private constructor(services: BackendServices) {
      */
     val accountDeletion: AccountDeletionKeeper by lazy {
         AccountDeletionKeeper(AccountDeletionRepository(calls), session)
+    }
+
+    /** The member's own stories, drafts and chapters. */
+    val writing: WritingRepository = WritingRepository(calls, services.tables)
+
+    /** Moves, unpublishes and deletes the member's own chapters. */
+    val chapterList: ChapterListRepository = ChapterListRepository(calls)
+
+    /** The Story Atlas of the member's own stories. */
+    val atlas: AtlasRepository = AtlasRepository(calls)
+
+    /** What writers share of an Atlas with readers. */
+    val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)
+
+    /** The member's own series. */
+    val series: SeriesRepository = SeriesRepository(calls, services.tables)
+
+    /** Whether the member can write now, and if not, why. */
+    val writeAccess: WriteAccessRepository = WriteAccessRepository(calls, services.tables)
+
+    /**
+     * Saves the chapters being written, for as long as the app runs: a save must not stop because
+     * its screen closed. Made on first use, because it follows the sign-in state from then on.
+     */
+    val writingDesk: WritingDesk by lazy {
+        WritingDesk(
+            repository = writing,
+            kept = KeptDrafts(services.device),
+            session = session,
+            publishing = PublishingRepository(calls, services.tables),
+        )
     }
 
     /** Blocks. */
@@ -125,8 +178,10 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 tables = SupabaseTableReads(client),
                 visitor = visitor,
                 device = PhoneDeviceStore(),
+                website = SignedInWebsiteCalls(client),
             )
-            return GhemotocBackend(services)
+            // Text a member wrote without a connection goes to their account as soon as there is one.
+            return GhemotocBackend(services).also { it.writingDesk.sendKeptDrafts() }
         }
 
         /**
@@ -143,6 +198,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             auth: AuthCalls = UnavailableAuthCalls,
             files: FileAddresses = UnavailableFileAddresses,
             tables: TableReads = UnavailableTableReads,
+            website: WebsiteCalls = UnavailableWebsiteCalls,
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
@@ -152,6 +208,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 connection = { SignUpConnection() },
                 leakedHashes = { null },
                 tables = tables,
+                website = website,
             )
             return GhemotocBackend(services)
         }

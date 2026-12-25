@@ -62,3 +62,10 @@ inline fun <T, R> DataResult<T>.map(transform: (T) -> R): DataResult<R> =
         is DataResult.Success -> DataResult.Success(transform(value))
         is DataResult.Failure -> this
     }
+
+/** Goes on to [next] with the value of a [DataResult.Success]; a failure passes through as it is. */
+inline fun <T, R> DataResult<T>.then(next: (T) -> DataResult<R>): DataResult<R> =
+    when (this) {
+        is DataResult.Success -> next(value)
+        is DataResult.Failure -> this
+    }

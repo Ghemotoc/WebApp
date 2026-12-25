@@ -1,5 +1,5 @@
 {
-  "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\"}": {
+  "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
     "popular_in": null,
     "stories": [
       {
@@ -150,7 +150,7 @@
     ],
     "total": 5
   },
-  "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\"}": {
+  "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
     "popular_in": null,
     "stories": [
       {
@@ -707,7 +707,7 @@
     ],
     "total": 19
   },
-  "browse_stories {\"list_kind\":\"following\"}": {
+  "browse_stories {\"list_kind\":\"following\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"updated\"}": {
     "popular_in": null,
     "stories": [],
     "total": 0
@@ -934,7 +934,10 @@
     "next_chapter": null,
     "published_at": "2026-11-13T06:55:43.260085+00:00",
     "layout_fields": {
-      "picture": { "id": "00000000-0000-4000-9700-000000000001", "alt": "Four pine legs on a workbench" },
+      "picture": {
+        "id": "00000000-0000-4000-9700-000000000001",
+        "alt": "Four pine legs on a workbench"
+      },
       "difficulty": "some_practice",
       "total_minutes": 120,
       "makes": "4 legs",
@@ -1059,7 +1062,10 @@
         },
         {
           "text": "Clamp, then saw on the waste side.",
-          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "A saw on the waste side of the line" },
+          "picture": {
+            "id": "00000000-0000-4000-9700-000000000002",
+            "alt": "A saw on the waste side of the line"
+          },
           "check": "the cut is square on every side."
         },
         {
@@ -1308,7 +1314,10 @@
     "next_chapter": null,
     "published_at": "2026-11-13T06:55:43.260085+00:00",
     "layout_fields": {
-      "picture": { "id": "00000000-0000-4000-9700-000000000001", "alt": "Seven golden dumplings on a white plate" },
+      "picture": {
+        "id": "00000000-0000-4000-9700-000000000001",
+        "alt": "Seven golden dumplings on a white plate"
+      },
       "serves": {
         "amount": 4
       },
@@ -1514,7 +1523,10 @@
         },
         {
           "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
-          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "Dough in a bowl" },
+          "picture": {
+            "id": "00000000-0000-4000-9700-000000000002",
+            "alt": "Dough in a bowl"
+          },
           "timer_minutes": 5
         },
         {
@@ -1799,7 +1811,10 @@
         },
         {
           "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
-          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "Dough in a bowl" },
+          "picture": {
+            "id": "00000000-0000-4000-9700-000000000002",
+            "alt": "Dough in a bowl"
+          },
           "timer_minutes": 5
         },
         {
@@ -1972,5 +1987,39 @@
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-end\"}": true,
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"recipe-steps\"}": true,
   "record_chapter_read {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": true,
-  "unread_message_count {}": 0
+  "unread_message_count {}": 0,
+  "my_age_check {}": {
+    "proof": {
+      "route": null,
+      "sent_at": null,
+      "can_send": false,
+      "guardian": null,
+      "delete_by": null,
+      "ticket_id": null,
+      "deleted_at": null
+    },
+    "method": "facial_estimation",
+    "result": "18_or_over",
+    "outcome": "ok",
+    "can_start": false,
+    "threshold": 18,
+    "checked_at": "2026-12-23T11:26:41.833624+00:00",
+    "is_checking": false,
+    "needs_check": false,
+    "manual_check": null,
+    "can_ask_manual": false,
+    "face_minimum_age": 13
+  },
+  "my_parental_consent {}": {
+    "status": null,
+    "outcome": "ok",
+    "sent_at": null,
+    "can_send": false,
+    "deadline": "2027-01-06T11:26:41.833624+00:00",
+    "language": null,
+    "decided_at": null,
+    "grace_until": null,
+    "parent_email": null,
+    "needs_consent": false
+  }
 }

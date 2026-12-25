@@ -1,6 +1,6 @@
 /*
- * Continue with Google and Continue with Apple, above the email form (APPS-SOCIAL-1; board H05).
- * Who calls it: LogInPage and JoinPage.
+ * Continue with Google and Continue with Apple, above the email form (APPS-SOCIAL-1; boards X02 and H05).
+ * Who calls it: LogInPage and JoinWaysPage.
  * What it calls next: CompanySignInFlow for each press.
  *
  * The buttons keep the companies' own logos and colours, which their brand rules ask for (DoD,
@@ -13,19 +13,15 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -38,6 +34,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SignInCompany
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.ProblemLine
+import tech.ghemotoc.ui.components.SmallLine
 import tech.ghemotoc.ui.components.buttonPadding
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__company__hasAccount
@@ -55,7 +52,6 @@ import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /** How a company wants its button drawn. */
@@ -84,11 +80,14 @@ private fun appleLook(isNight: Boolean): CompanyLook {
     return CompanyLook(GhemotocBrandLogos.Apple, Res.string.auth__social__continueWithApple, fill, ink, fill, ink)
 }
 
-/** The buttons with "or" under them; nothing at all while no company is switched on. */
+/**
+ * The buttons under each other, with what went wrong below them.
+ *
+ * @param others the page's own buttons in the same group, such as Continue with email.
+ */
 @Composable
-internal fun CompanyButtons(flow: CompanySignInFlow) {
+internal fun CompanyButtons(flow: CompanySignInFlow, others: @Composable () -> Unit = {}) {
     val state by flow.state.collectAsStateWithLifecycle()
-    if (state.companies.isEmpty()) return
     val isNight = LocalGhemotocColors.current === GhemotocNightColors
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         ButtonGroup(isStacked = true) {
@@ -99,10 +98,19 @@ internal fun CompanyButtons(flow: CompanySignInFlow) {
                 }
                 CompanyButton(look, isResting = state.isBusy) { flow.open(company) }
             }
+            others()
         }
         state.message?.let { ProblemLine(stringResource(textFor(it))) }
-        OrLine()
     }
+}
+
+/** The buttons with "or" under them, above a form; nothing while no company is switched on. */
+@Composable
+internal fun CompanyButtonsOrForm(flow: CompanySignInFlow) {
+    val state by flow.state.collectAsStateWithLifecycle()
+    if (state.companies.isEmpty()) return
+    CompanyButtons(flow)
+    SmallLine(stringResource(Res.string.appSignIn__company__or))
 }
 
 /** One button; its words wrap at large text instead of being cut. */
@@ -124,25 +132,6 @@ private fun CompanyButton(look: CompanyLook, isResting: Boolean, onClick: () -> 
             colorFilter = look.logoTint?.let { ColorFilter.tint(it) },
         )
         Text(stringResource(look.words), style = GhemotocText.button, textAlign = TextAlign.Center)
-    }
-}
-
-/** "or" between two lines: the form under it is the other way in. */
-@Composable
-private fun OrLine() {
-    Row(
-        Modifier.fillMaxWidth().padding(top = GhemotocSpace.tiny),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val colors = GhemotocTokens.colors
-        HorizontalDivider(Modifier.weight(1f), color = colors.border)
-        Text(
-            stringResource(Res.string.appSignIn__company__or),
-            style = GhemotocText.meta,
-            color = colors.meta,
-        )
-        HorizontalDivider(Modifier.weight(1f), color = colors.border)
     }
 }
 

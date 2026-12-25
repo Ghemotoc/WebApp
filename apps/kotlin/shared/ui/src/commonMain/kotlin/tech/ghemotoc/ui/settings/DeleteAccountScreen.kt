@@ -10,38 +10,45 @@ package tech.ghemotoc.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.FieldTyping
-import tech.ghemotoc.ui.components.HintLine
-import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingRow
+import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.TextField
+import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.components.WindowText
+import tech.ghemotoc.ui.components.longDate
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.LibraryPage
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.accountDeletion__confirm__body
 import tech.ghemotoc.ui.resources.accountDeletion__confirm__delete
 import tech.ghemotoc.ui.resources.accountDeletion__confirm__failures__deleteFailed
 import tech.ghemotoc.ui.resources.accountDeletion__confirm__failures__failed
@@ -55,12 +62,13 @@ import tech.ghemotoc.ui.resources.accountDeletion__confirm__typeLabel
 import tech.ghemotoc.ui.resources.accountDeletion__confirm__typeMissing
 import tech.ghemotoc.ui.resources.accountDeletion__confirm__typeWrong
 import tech.ghemotoc.ui.resources.accountDeletion__settings__deleteHint
+import tech.ghemotoc.ui.resources.accountDeletion__settings__deleteLabel
 import tech.ghemotoc.ui.resources.accountDeletion__settings__heading
 import tech.ghemotoc.ui.resources.accountDeletion__settings__intro
+import tech.ghemotoc.ui.resources.accountDeletion__settings__start
 import tech.ghemotoc.ui.resources.accountDeletion__settings__staysHint
 import tech.ghemotoc.ui.resources.accountDeletion__settings__staysLabel
 import tech.ghemotoc.ui.resources.appProfile__codeOnItsWay
-import tech.ghemotoc.ui.resources.appProfile__opensInBrowser
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__expired
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__label
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__missing
@@ -72,7 +80,7 @@ import tech.ghemotoc.ui.resources.auth__signIn__passwordMissing
 import tech.ghemotoc.ui.resources.auth__signIn__submit
 import tech.ghemotoc.ui.resources.auth__signIn__submitting
 import tech.ghemotoc.ui.resources.auth__signIn__tooManyAttempts
-import tech.ghemotoc.ui.resources.notifications__actions__downloadMyData
+import tech.ghemotoc.ui.resources.dataExport__stories__heading
 import tech.ghemotoc.ui.signin.BusyButton
 import tech.ghemotoc.ui.signin.CodeField
 import tech.ghemotoc.ui.signin.JoinOrLogIn
@@ -89,19 +97,23 @@ internal fun DeleteAccountScreen(modifier: Modifier) {
     val model = viewModel(key = "delete-account") { DeleteAccountViewModel(backend) }.model
     val page by model.loader.state.collectAsStateWithLifecycle()
     val state by model.state.collectAsStateWithLifecycle()
+    var isConfirming by rememberSaveable { mutableStateOf(false) }
     // Closed: whoever keeps the account later comes back to Settings, not to this page.
     LaunchedEffect(state.isDone) { if (state.isDone) navigator.back() }
     val title = stringResource(Res.string.accountDeletion__settings__heading)
     SettingsFrame(title, modifier) {
-        LibraryPage(page, title, model.loader::tryAgain, { SettingsSkeleton() }, signedOut = { JoinOrLogIn() }) {
+        LibraryPage(page, title, model.loader::tryAgain, { SettingsSkeleton() }, signedOut = { JoinOrLogIn() }) { facts ->
             Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
-                WhatHappens(it.deletionDays)
-                when (state.step) {
-                    DeleteAccountStep.Password -> PasswordStep(state, model)
-                    DeleteAccountStep.Code -> CodeStep(state, model)
-                    DeleteAccountStep.Username -> UsernameStep(state, model, it, navigator::back)
+                WhatHappens(facts.deletionDays)
+                ButtonGroup {
+                    MainButton(stringResource(Res.string.accountDeletion__settings__start), onClick = { isConfirming = true })
+                    QuietButton(
+                        stringResource(Res.string.dataExport__stories__heading),
+                        onClick = { navigator.open(AppRoute.SettingsPart(SettingsPage.DownloadData)) },
+                    )
                 }
             }
+            if (isConfirming) ConfirmWindow(state, model, facts) { isConfirming = false }
         }
     }
 }
@@ -109,25 +121,36 @@ internal fun DeleteAccountScreen(modifier: Modifier) {
 /** What goes, when, and what stays. */
 @Composable
 private fun WhatHappens(deletionDays: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
-        PageText(pluralStringResource(Res.plurals.accountDeletion__settings__intro, deletionDays, deletionDays))
-        PageText(stringResource(Res.string.accountDeletion__settings__deleteHint))
-        DownloadDataLink()
-        SectionTitle(stringResource(Res.string.accountDeletion__settings__staysLabel))
-        PageText(stringResource(Res.string.accountDeletion__settings__staysHint))
+    PageText(pluralStringResource(Res.plurals.accountDeletion__settings__intro, deletionDays, deletionDays))
+    SettingsGroup {
+        row {
+            SettingRow(
+                stringResource(Res.string.accountDeletion__settings__deleteLabel),
+                onOpen = null,
+                line = stringResource(Res.string.accountDeletion__settings__deleteHint),
+            )
+        }
+        row {
+            SettingRow(
+                stringResource(Res.string.accountDeletion__settings__staysLabel),
+                onOpen = null,
+                line = stringResource(Res.string.accountDeletion__settings__staysHint),
+            )
+        }
     }
 }
 
-/** "Download data", which the website does for now. */
+/** The questions before the account closes, one step at a time. */
 @Composable
-internal fun DownloadDataLink() {
-    val browser = LocalUriHandler.current
-    Column {
-        LinkButton(
-            stringResource(Res.string.notifications__actions__downloadMyData),
-            onClick = { browser.openUri(GhemotocBrand.siteUrl + "/settings") },
-        )
-        HintLine(stringResource(Res.string.appProfile__opensInBrowser))
+private fun ConfirmWindow(state: DeleteAccountState, model: DeleteAccountModel, facts: DeleteAccountFacts, onClose: () -> Unit) {
+    val isLast = state.step == DeleteAccountStep.Username
+    val title = if (isLast) Res.string.accountDeletion__confirm__heading else Res.string.accountDeletion__confirm__logInAgainLabel
+    WindowPage(stringResource(title), onClose, contentKey = state.step) {
+        when (state.step) {
+            DeleteAccountStep.Password -> PasswordStep(state, model)
+            DeleteAccountStep.Code -> CodeStep(state, model)
+            DeleteAccountStep.Username -> UsernameStep(state, model, facts, onClose)
+        }
     }
 }
 
@@ -136,52 +159,38 @@ internal fun DownloadDataLink() {
 private fun PasswordStep(state: DeleteAccountState, model: DeleteAccountModel) {
     val focus = remember { FocusRequester() }
     FocusOnMessage(state, focus)
-    ConfirmSection(Res.string.accountDeletion__confirm__logInAgainLabel) {
-        PageText(stringResource(Res.string.accountDeletion__confirm__logInAgainHint))
-        PasswordField(
-            stringResource(Res.string.auth__signIn__password),
-            state.password,
-            model::changePassword,
-            ContentType.Password,
-            Modifier.focusRequester(focus),
-            problem = messageAt(state, fieldOf(DeleteAccountStep.Password)),
-            onDone = model::submitPassword,
-        )
-        FormMessage(state)
-        LogInButton(state, model::submitPassword)
-        SendAgainButton(
-            stringResource(Res.string.auth__signIn__emailMeCode),
-            state.canSendAgainAt,
-            state.isBusy,
-            model::sendCode,
-        )
-    }
+    WindowText(stringResource(Res.string.accountDeletion__confirm__logInAgainHint))
+    PasswordField(
+        stringResource(Res.string.auth__signIn__password),
+        state.password,
+        model::changePassword,
+        ContentType.Password,
+        Modifier.focusRequester(focus),
+        problem = messageAt(state, fieldOf(DeleteAccountStep.Password)),
+        onDone = model::submitPassword,
+    )
+    FormMessage(state)
+    LogInButton(state, model::submitPassword)
+    SendAgainButton(stringResource(Res.string.auth__signIn__emailMeCode), state.canSendAgainAt, state.isBusy, model::sendCode)
 }
 
 /** The six digits from the email. */
 @Composable
 private fun CodeStep(state: DeleteAccountState, model: DeleteAccountModel) {
-    ConfirmSection(Res.string.accountDeletion__confirm__logInAgainLabel) {
-        PageText(stringResource(Res.string.appProfile__codeOnItsWay))
-        CodeField(
-            stringResource(Res.string.auth__signIn__codeCard__label),
-            state.code,
-            model::changeCode,
-            problem = messageAt(state, fieldOf(DeleteAccountStep.Code)),
-            onDone = model::submitCode,
-        )
-        FormMessage(state)
-        LogInButton(state, model::submitCode)
-        SendAgainButton(
-            stringResource(Res.string.auth__signIn__codeCard__newCode),
-            state.canSendAgainAt,
-            state.isBusy,
-            model::sendCode,
-        )
-    }
+    WindowText(stringResource(Res.string.appProfile__codeOnItsWay))
+    CodeField(
+        stringResource(Res.string.auth__signIn__codeCard__label),
+        state.code,
+        model::changeCode,
+        problem = messageAt(state, fieldOf(DeleteAccountStep.Code)),
+        onDone = model::submitCode,
+    )
+    FormMessage(state)
+    LogInButton(state, model::submitCode)
+    SendAgainButton(stringResource(Res.string.auth__signIn__codeCard__newCode), state.canSendAgainAt, state.isBusy, model::sendCode)
 }
 
-/** Type the username, then delete; or keep the account. */
+/** The date, the username to type, then delete; or keep the account. */
 @Composable
 private fun UsernameStep(
     state: DeleteAccountState,
@@ -192,30 +201,26 @@ private fun UsernameStep(
     val focus = remember { FocusRequester() }
     FocusOnMessage(state, focus)
     val handle = facts.handle
-    ConfirmSection(Res.string.accountDeletion__confirm__heading) {
-        if (handle != null) {
-            TextField(
-                stringResource(Res.string.accountDeletion__confirm__typeLabel, handle),
-                state.username,
-                model::changeUsername,
-                fieldModifier = Modifier.focusRequester(focus),
-                typing = FieldTyping(exactKeyboard, model::delete),
-                problem = messageAt(state, fieldOf(DeleteAccountStep.Username), handle),
-            )
-        }
-        FormMessage(state)
-        ButtonGroup {
-            MainButton(
-                pluralStringResource(Res.plurals.accountDeletion__confirm__delete, facts.deletionDays, facts.deletionDays),
-                model::delete,
-                isResting = state.isBusy,
-            )
-            QuietButton(
-                stringResource(Res.string.accountDeletion__confirm__keep),
-                onKeep,
-                isResting = state.isBusy,
-            )
-        }
+    val goneOn = remember(facts.deletionDays) { Clock.System.now() + facts.deletionDays.days }
+    WindowText(stringResource(Res.string.accountDeletion__confirm__body, longDate(goneOn)))
+    if (handle != null) {
+        TextField(
+            stringResource(Res.string.accountDeletion__confirm__typeLabel, handle),
+            state.username,
+            model::changeUsername,
+            fieldModifier = Modifier.focusRequester(focus),
+            typing = FieldTyping(exactKeyboard, model::delete),
+            problem = messageAt(state, fieldOf(DeleteAccountStep.Username), handle),
+        )
+    }
+    FormMessage(state)
+    ButtonGroup {
+        MainButton(
+            pluralStringResource(Res.plurals.accountDeletion__confirm__delete, facts.deletionDays, facts.deletionDays),
+            model::delete,
+            isResting = state.isBusy,
+        )
+        QuietButton(stringResource(Res.string.accountDeletion__confirm__keep), onKeep, isResting = state.isBusy)
     }
 }
 
@@ -225,15 +230,6 @@ private val exactKeyboard = KeyboardOptions(
     autoCorrectEnabled = false,
     imeAction = ImeAction.Done,
 )
-
-/** The step's heading and its fields. */
-@Composable
-private fun ConfirmSection(title: StringResource, content: @Composable ColumnScope.() -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        SectionTitle(stringResource(title))
-        content()
-    }
-}
 
 /** "Log in", for a password and for a code. */
 @Composable

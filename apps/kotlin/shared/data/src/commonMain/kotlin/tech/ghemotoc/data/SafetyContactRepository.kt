@@ -36,7 +36,11 @@ data class SafetyContact(
  * @property countryCode the country they are for, or null when they are the international
  *   directories; the sheet then also says to call the local emergency number.
  */
-data class SafetyContacts(val countryCode: String?, val contacts: List<SafetyContact>)
+data class SafetyContacts(val countryCode: String?, val contacts: List<SafetyContact>) {
+    /** False for a country whose emergency number we don't have: the local number comes first (S1-E10-24). */
+    val hasEmergencyNumber: Boolean
+        get() = contacts.any { it.kind == SafetyContactKind.EMERGENCY && it.phoneNumber != null }
+}
 
 /** Reads the safety contacts. */
 class SafetyContactRepository internal constructor(

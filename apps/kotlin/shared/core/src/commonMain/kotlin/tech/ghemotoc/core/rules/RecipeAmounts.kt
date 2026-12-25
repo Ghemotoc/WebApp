@@ -3,8 +3,9 @@
  * (S1-E16-26 port of src/lib/recipe-amounts.ts and of the larger units in recipeReading.ts).
  *
  * Who calls it: the recipe pages in :shared:ui.
- * What it calls next: nothing. contracts/rule-cases/recipe-amounts.json holds the cases the
- * website and this file both pass; change the website first, then here.
+ * What it calls next: groupedNumber() and decimalText() for each language's marks.
+ * contracts/rule-cases/recipe-amounts.json holds the cases the website and this file both pass;
+ * change the website first, then here.
  */
 package tech.ghemotoc.core.rules
 
@@ -23,9 +24,6 @@ private val largerUnits = mapOf("g" to "kg", "ml" to "l")
 
 private const val MINUTES_IN_HOUR = 60
 private const val MINUTES_IN_DAY = 1440
-
-/** Digits between two separators in a long number. */
-private const val DIGITS_IN_GROUP = 3
 
 /** Lifts a number that a computer keeps a hair too low, such as 1.15, so that it rounds as written. */
 private const val HAIR = 1e-9
@@ -73,17 +71,12 @@ fun formatQuantity(quantity: Double, language: String): String {
     val scale = 10.0.pow(digits)
     val rounded = floor(quantity * scale + 0.5 + HAIR).toLong()
     // Step 2: the whole number, in groups of three.
-    val isRomanian = language == "ro"
-    val whole = grouped(rounded / scale.toLong(), if (isRomanian) "." else ",")
+    val whole = groupedNumber((rounded / scale.toLong()).toInt(), language)
     // Step 3: the decimals, without zeros at the end.
     val rest = (rounded % scale.toLong()).toString().padStart(digits, '0').trimEnd('0')
     if (rest.isEmpty()) return whole
-    return whole + (if (isRomanian) "," else ".") + rest
+    return whole + decimalText(".$rest", language)
 }
-
-/** "1234567" as "1,234,567". */
-private fun grouped(number: Long, separator: String): String =
-    number.toString().reversed().chunked(DIGITS_IN_GROUP).joinToString(separator).reversed()
 
 /** Splits [totalMinutes] into days, hours and minutes. */
 fun timeParts(totalMinutes: Int): TimeParts = TimeParts(

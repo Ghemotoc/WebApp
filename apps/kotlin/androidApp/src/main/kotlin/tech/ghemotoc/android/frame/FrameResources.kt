@@ -3,7 +3,7 @@
  * (APPS-ANDROID-1; S1-E16-18g).
  * Who calls it: PhoneBottomBar and SideMenuBar.
  * What it calls next: the generated texts in :shared:ui (APPS-2b, Res in tech.ghemotoc.ui.resources),
- * Romanian by default and English in values-en, following the app language.
+ * English by default and a folder for each other language, following the app language.
  *
  * The words are generated from src/locales, never typed here (CLAUDE.md rule 4); each tab's
  * resource is the one named by TopLevelDestination.labelKey (file__key path). The icons are the

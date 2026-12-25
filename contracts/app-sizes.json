@@ -357,6 +357,10 @@
     "quoteIndent": {
       "value": 24,
       "use": "Before the words of a quote."
+    },
+    "belowTyping": {
+      "value": 96,
+      "use": "Under the last line a writer types, so it can stand above the keyboard."
     }
   },
   "size": {
@@ -474,6 +478,26 @@
       "value": 320,
       "use": "The most height of a photo under a step, so the next step stays near."
     },
+    "pickMark": {
+      "value": 20,
+      "use": "The circle in front of one of several choices."
+    },
+    "pickTick": {
+      "value": 12,
+      "use": "The tick in that circle."
+    },
+    "switchWidth": {
+      "value": 44,
+      "use": "A switch at the end of a row."
+    },
+    "switchHeight": {
+      "value": 24,
+      "use": "The same switch from top to foot."
+    },
+    "switchKnob": {
+      "value": 16,
+      "use": "The round part of a switch that moves."
+    },
     "listMark": {
       "value": 24,
       "use": "The least width of a list's dot or number."
@@ -561,6 +585,14 @@
     "placeholderCard": {
       "value": 64,
       "use": "In place of the Continue reading card."
+    },
+    "pickerCalendar": {
+      "value": 340,
+      "use": "Apple's month calendar, which has a height of its own."
+    },
+    "pickerWheels": {
+      "value": 216,
+      "use": "Apple's wheels for a time."
     },
     "menu": {
       "value": 240,

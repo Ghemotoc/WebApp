@@ -9,8 +9,9 @@
  * apps/kotlin/shared/ui/src/commonMain/composeResources/values[-<language>]/text_<file>.xml,
  * and the iPhone shell's string catalog (iosApp/iosApp/Localizable.xcstrings) for the few texts
  * SwiftUI draws itself, such as the tab bar.
- * Romanian is the default folder (`values/`), because an app opens in the phone's language when we
- * have it and in Romanian otherwise (Robert, 4 Dec 2026).
+ * English is the default folder (`values/`), because an app opens in the phone's language when we
+ * have it and in English otherwise, like the website (LANG-3; S1-E18-15). The list of languages and
+ * the files that name them come from app-languages.ts.
  *
  * Staff never reach an app (Robert, 1 Dec 2026): staff files are left out by name, any subtree
  * named `staff` or `admin…` is dropped, and a locale file must be listed below as app text or as
@@ -20,6 +21,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { appLanguages, buildLanguageFiles, defaultLanguage } from './app-languages';
 import { isStaffPath, staffFiles } from './staff-texts';
 
 /** Where the website's locale files live. */
@@ -28,24 +30,16 @@ export const localesFolder = 'src/locales';
 /** Where the generated app text files go. */
 export const composeResourcesFolder = 'apps/kotlin/shared/ui/src/commonMain/composeResources';
 
-/** The language whose texts are the app default (`values/`). */
-export const defaultLanguage = 'ro';
-
-/**
- * The languages the apps have. A new website language joins here with the app story S1-E18-15, not on
- * its own: a phone picks its language by itself, so its texts would show before the language opens.
- */
-export const appLanguages: readonly string[] = ['en', 'ro'];
+/** The language whose word order numbers the placeholders of a text in every language. */
+const numberingLanguage = 'en';
 
 /**
  * Website-only locale files: emails, search-engine text, the website's design-system page,
- * the descriptions that stand for a classic's author (S1-E18-29; the apps get them with a story of
- * their own), landing pages, the Canva flow (a website-only sheet in the native design, W06) and the page behind a
+ * landing pages, the Canva flow (a website-only sheet in the native design, W06) and the page behind a
  * banned person's data copy link, which opens from an email, signed out (S1-E13-10).
  */
 export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
-  'authorNames',
   'canva',
   'design',
   'email',
@@ -67,16 +61,20 @@ export const appFiles: readonly string[] = [
   'ads',
   'adultGate',
   'ageProof',
+  'appAtlas',
   'appClasses',
   'appForums',
   'appGuides',
+  'appHelp',
   'appHome',
   'appInbox',
   'appLibrary',
+  'appLinks',
   'appProfile',
   'appReader',
   'appReporting',
   'appSearch',
+  'appSettings',
   'appSignIn',
   'appStates',
   'appStory',
@@ -84,6 +82,7 @@ export const appFiles: readonly string[] = [
   'appearance',
   'atlas',
   'auth',
+  'authorNames',
   'avatars',
   'certificates',
   'chapterEndAbout',
@@ -311,10 +310,12 @@ export function escapeResourceText(text: string): string {
  * Writes one app text as XML lines, with a comment naming its placeholders when it has any.
  *
  * @param entry the text to write.
+ * @param numberedNames the placeholder names in their English order (placeholderOrder); a name
+ *   the English text doesn't have comes after them.
  * @returns the XML lines for it.
  */
-export function entryXml(entry: AppText): string[] {
-  const order: string[] = [];
+export function entryXml(entry: AppText, numberedNames: string[] = []): string[] {
+  const order = [...numberedNames];
   const format = (text: string) => escapeResourceText(positionalPlaceholders(text, order));
   let lines: string[];
   if (entry.kind === 'string') {
@@ -335,20 +336,49 @@ export function entryXml(entry: AppText): string[] {
   return [...note, ...lines];
 }
 
+/** The sentences of one app text: one for a plain text, several for a list or a plural. */
+function textsOf(entry: AppText): string[] {
+  if (entry.kind === 'string') return [entry.text];
+  if (entry.kind === 'array') return entry.items;
+  return Object.values(entry.forms);
+}
+
+/**
+ * Lists the placeholder names of a text in the order they first appear.
+ *
+ * Every language uses the English order (S1-E16-28): a screen fills placeholder 1 with the same
+ * value in every language, and "{{from}} killed {{to}}" names the two the other way round in
+ * Romanian. Numbered by its own order, that sentence would name the wrong killer.
+ *
+ * @param entry one English app text.
+ * @returns the names, the first one first.
+ */
+export function placeholderOrder(entry: AppText): string[] {
+  const order: string[] = [];
+  textsOf(entry).forEach((text) => positionalPlaceholders(text, order));
+  return order;
+}
+
 /**
  * Builds one whole strings file.
  *
  * @param sourceFile the locale file it comes from, named in the header.
  * @param entries the app texts in it.
+ * @param orders each text's placeholder names in English order, by resource name.
  * @returns the file's contents.
  */
-export function stringsFile(sourceFile: string, entries: AppText[]): string {
+export function stringsFile(
+  sourceFile: string,
+  entries: AppText[],
+  orders: Map<string, string[]> = new Map(),
+): string {
   const header = [
     '<?xml version="1.0" encoding="utf-8"?>',
     `<!-- Generated by scripts/contracts/app-texts.ts from ${sourceFile} (APPS-2b). Don't edit: change the locale file and run npm run apps:texts. -->`,
     '<resources>',
   ];
-  return [...header, ...entries.flatMap(entryXml), '</resources>', ''].join('\n');
+  const lines = entries.flatMap((entry) => entryXml(entry, orders.get(entry.name)));
+  return [...header, ...lines, '</resources>', ''].join('\n');
 }
 
 /**
@@ -433,6 +463,25 @@ export function eachLanguageTexts(root: string, languages: readonly string[]): A
 }
 
 /**
+ * Reads the placeholder order of every English app text.
+ *
+ * @param root the repository root.
+ * @returns the names in order, by resource name.
+ */
+function englishPlaceholderOrders(root: string): Map<string, string[]> {
+  const orders = new Map<string, string[]>();
+  const seenNames = new Set<string>();
+  for (const fileName of appFiles) {
+    const source = `${localesFolder}/${numberingLanguage}/${fileName}.json`;
+    if (!existsSync(join(root, source))) continue;
+    for (const entry of textsOfFile(root, source, fileName, seenNames)) {
+      orders.set(entry.name, placeholderOrder(entry));
+    }
+  }
+  return orders;
+}
+
+/**
  * Works out every generated file: its path and contents.
  *
  * @param root the repository root.
@@ -440,7 +489,8 @@ export function eachLanguageTexts(root: string, languages: readonly string[]): A
  * @throws Error when two texts in one language get the same resource name.
  */
 export function buildAppTextFiles(root: string): Map<string, string> {
-  const files = new Map<string, string>();
+  const files = buildLanguageFiles();
+  const orders = englishPlaceholderOrders(root);
   for (const language of appLanguages) {
     const folderName = language === defaultLanguage ? 'values' : `values-${language}`;
     const fileNames = readdirSync(join(root, localesFolder, language))
@@ -453,7 +503,7 @@ export function buildAppTextFiles(root: string): Map<string, string> {
       const entries = textsOfFile(root, source, fileName, seenNames);
       files.set(
         `${composeResourcesFolder}/${folderName}/text_${fileName}.xml`,
-        stringsFile(source, entries),
+        stringsFile(source, entries, orders),
       );
     }
     files.set(
@@ -490,7 +540,7 @@ export function lookUpText(root: string, language: string, key: string): string 
 
 /**
  * Builds the iPhone shell's string catalog (Localizable.xcstrings) from the shell keys.
- * Romanian is the source language, so iOS falls back to it, like the Compose texts.
+ * English is the source language, so iOS falls back to it, like the Compose texts.
  *
  * @param root the repository root.
  * @param languages the languages the apps have.

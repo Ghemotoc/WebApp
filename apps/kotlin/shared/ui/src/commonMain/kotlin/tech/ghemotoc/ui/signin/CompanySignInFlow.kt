@@ -17,6 +17,7 @@ import tech.ghemotoc.data.SignInCompany
 import tech.ghemotoc.data.SignInRepository
 import tech.ghemotoc.data.SignInResult
 import tech.ghemotoc.ui.platform.CompanyPageEvents
+import tech.ghemotoc.ui.platform.isApplePhone
 
 /** What the buttons have to say; CompanyButtons holds the words. */
 enum class CompanyMessage { HasAccount, TooManyTries, Banned, WebsiteOnly, Failed }
@@ -39,10 +40,14 @@ data class CompanySignInState(
 /**
  * The buttons to show of the companies [switchedOn]. On an iPhone or iPad, Google shows only
  * beside Apple: the App Store asks an app that offers another company's sign-in to offer one that
- * can hide the email address too (App Review Guidelines, 4.8).
+ * can hide the email address too (App Review Guidelines, 4.8). Apple's button stands first there.
  */
 fun companiesToShow(switchedOn: List<SignInCompany>, isApplePhone: Boolean): List<SignInCompany> =
-    if (isApplePhone && SignInCompany.Apple !in switchedOn) emptyList() else switchedOn
+    when {
+        !isApplePhone -> switchedOn
+        SignInCompany.Apple !in switchedOn -> emptyList()
+        else -> switchedOn.sortedByDescending { it == SignInCompany.Apple }
+    }
 
 /**
  * Runs the buttons.

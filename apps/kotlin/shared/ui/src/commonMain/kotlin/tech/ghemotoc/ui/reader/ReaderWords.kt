@@ -28,6 +28,7 @@ import tech.ghemotoc.ui.resources.reading__reader__reportLabel
 import tech.ghemotoc.ui.resources.reading__reader__reportLabelNamed
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.stories.chapterKindName
+import tech.ghemotoc.ui.stories.classicAuthorName
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.story.interfaceLanguage
@@ -65,7 +66,8 @@ internal fun placeInBook(chapter: ChapterAnswer): String =
 
 /** The classic author's name, or the writer's pen name or "@username". */
 internal val ChapterAnswer.shownWriter: String
-    get() = story.writer.classicAuthor?.name ?: coverWriterName(story.writer.handle, story.writer.displayName)
+    @Composable get() =
+        story.writer.classicAuthor?.let { classicAuthorName(it.name) } ?: coverWriterName(story.writer.handle, story.writer.displayName)
 
 /** True for a classic and for a translation: their author and translator are named above the text (board B27). */
 internal val ChapterAnswer.needsCredit: Boolean

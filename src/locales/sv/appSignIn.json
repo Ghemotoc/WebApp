@@ -11,11 +11,30 @@
     "body_other": "För många fel i rad. Försök igen om {{count}} minuter, eller återställ lösenordet nu."
   },
   "websiteOnly": "Kontot fungerar bara på webbplatsen.",
+  "company": {
+    "or": "eller",
+    "hasAccount": "Det finns redan ett konto med den här e-postadressen. Logga in med kontots lösenord eller med en kod via mejl."
+  },
   "finish": {
     "heading": "Nästan klart",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "signedInAs": "Inloggad som {{email}}."
   },
   "logInAfter": "Har du öppnat länken? Logga in här.",
+  "joinWithEmail": "Gå med via e-post",
+  "continueWithEmail": "Fortsätt med e-post",
+  "openEmailApp": "Öppna e-postappen",
+  "changeEmail": "Byt e-post",
+  "confirmHelp": "Hittar du det inte? Titta i skräpposten. Länken gäller i en timme. Bekräftas inte adressen inom 30 dagar raderas kontot.",
+  "linkHour": "Länken gäller i en timme.",
+  "available": "Ledigt",
+  "discord": "Gick du med via Discord? Logga in med en kod.",
+  "ageCheck": {
+    "stillHeading": "Kontrollen pågår fortfarande",
+    "stillBody": "Det kan ta några minuter innan resultatet kommer.",
+    "checkAgain": "Kontrollera igen",
+    "manualReply": "En person svarar inom 5 arbetsdagar och kan be om ett åldersbevis."
+  },
   "months": {
     "january": "januari",
     "february": "februari",
@@ -29,9 +48,5 @@
     "october": "oktober",
     "november": "november",
     "december": "december"
-  },
-  "company": {
-    "or": "eller",
-    "hasAccount": "Det finns redan ett konto med den här e-postadressen. Logga in med kontots lösenord eller med en kod via mejl."
   }
 }

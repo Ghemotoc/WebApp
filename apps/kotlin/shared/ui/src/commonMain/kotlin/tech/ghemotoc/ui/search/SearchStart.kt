@@ -58,7 +58,7 @@ internal fun LazyListScope.browseChips(actions: SearchActions) {
                 ChipRow {
                     LinkChip(stringResource(Res.string.appSearch__todaysPicks), actions.browse)
                     BROWSE_KINDS.forEach { slug ->
-                        LinkChip(listTitle(StoryListKind.Category, slug)) { actions.openList(StoryListKind.Category, slug) }
+                        LinkChip(listTitle(StoryListKind.Category, slug), { actions.openList(StoryListKind.Category, slug) })
                     }
                     LinkChip(listTitle(StoryListKind.Classics), actions.openClassics)
                 }

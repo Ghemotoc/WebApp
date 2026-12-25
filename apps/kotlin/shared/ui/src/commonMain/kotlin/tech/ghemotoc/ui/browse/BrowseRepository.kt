@@ -20,17 +20,12 @@ import tech.ghemotoc.data.GenresRepository
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.stories.COOKBOOK_GENRES
-import tech.ghemotoc.ui.stories.SHELF_SIZE
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.stories.StoryShelfContent
 import tech.ghemotoc.ui.stories.StorySort
-import tech.ghemotoc.ui.stories.shelfOf
-
-/** A shelf of fewer cookbooks would look forgotten, so Browse waits for five, as the website does. */
-private const val FEWEST_COOKBOOKS = 5
 
 /** The shelves of Browse, in order. */
 private val BROWSE_SHELVES = listOf(
@@ -51,7 +46,8 @@ private const val NEWEST_CLASSICS = 3
  * Browse.
  *
  * @property featured the story the team put first this week, or null.
- * @property shelves the member's own picks, Trending, Completed, Classics and Cookbooks, without the empty ones.
+ * @property shelves the member's own picks, Trending, Completed, Classics and Cookbooks, without the empty
+ *   ones and without a public one of fewer than five.
  * @property genres the genres of cookbooks and guides, only under their shelf.
  */
 data class BrowseContent(
@@ -85,7 +81,7 @@ class BrowseRepository(
         // Step 2: a shelf that didn't come is a problem for the page, never a silent gap.
         val shelves = when (val answer = shelves(kinds.map { StoryListRequest(it) }, isMember)) {
             is DataResult.Failure -> return@coroutineScope answer
-            is DataResult.Success -> answer.value.filterNot { it.request.kind == StoryListKind.Cookbooks && it.total < FEWEST_COOKBOOKS }
+            is DataResult.Success -> answer.value
         }
         // Step 3: the genres belong to the cookbooks, so without that shelf nobody asks for them.
         val hasCookbooks = shelves.any { it.request.kind == StoryListKind.Cookbooks }
@@ -122,17 +118,13 @@ class BrowseRepository(
         newestAnswer.map { ClassicsContent((shelves as DataResult.Success).value, it.stories) }
     }
 
-    /** The starts of several lists, without the empty ones, or the first problem. */
+    /** The starts of several lists, without the empty and the too small ones, or the first problem. */
     private suspend fun shelves(requests: List<StoryListRequest>, isMember: Boolean): DataResult<List<StoryShelfContent>> =
         coroutineScope {
-            val answers = requests.map { async { shelf(it, isMember) } }.awaitAll()
+            val answers = requests.map { async { lists.shelf(it, isMember) } }.awaitAll()
             val problem = answers.firstOrNull { it is DataResult.Failure }
             if (problem is DataResult.Failure) return@coroutineScope problem
             val read = answers.filterIsInstance<DataResult.Success<StoryShelfContent>>().map { it.value }
-            DataResult.Success(read.filter { it.stories.isNotEmpty() })
+            DataResult.Success(read.filter { it.stories.isNotEmpty() && !it.isTooSmall })
         }
-
-    /** The start of one list. */
-    private suspend fun shelf(request: StoryListRequest, isMember: Boolean): DataResult<StoryShelfContent> =
-        lists.page(request, isMember, size = SHELF_SIZE).map { shelfOf(request, it) }
 }

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,13 +31,13 @@ import tech.ghemotoc.ui.navigation.SideMenu
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** A strip in the bar's colour behind the status bar, as tall as the frame has left free. */
+/** A strip in the bar's colour behind the status bar, as tall as the frame has left free. @param background the bar's colour. */
 @Composable
-fun StatusBarStrip() {
+fun StatusBarStrip(background: Color = plainBarColour()) {
     Box(
         Modifier
             .fillMaxWidth()
-            .background(plainBarColour())
+            .background(background)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
     )
 }

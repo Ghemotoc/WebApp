@@ -77,10 +77,18 @@ fun MenuChip(current: String, spokenName: String, isOn: Boolean = false, onOpen:
     }
 }
 
-/** A chip that opens a page, such as a kind of writing. */
+/** A chip that opens a page, such as a kind of writing. @param spokenName said when the words alone aren't enough. */
 @Composable
-fun LinkChip(words: String, onOpen: () -> Unit) {
-    ChipBox(isOn = false, Modifier.clickable(role = Role.Button, onClick = onOpen), spokenName = null) {
+fun LinkChip(words: String, onOpen: () -> Unit, spokenName: String? = null) {
+    ChipBox(isOn = false, Modifier.clickable(role = Role.Button, onClick = onOpen), spokenName) {
+        Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
+    }
+}
+
+/** A chip that only says something, such as a tag of an entry: it isn't a button. */
+@Composable
+fun WordChip(words: String) {
+    ChipBox(isOn = false, Modifier, spokenName = null) {
         Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
     }
 }

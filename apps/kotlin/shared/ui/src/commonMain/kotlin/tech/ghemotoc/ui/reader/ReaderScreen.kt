@@ -102,7 +102,10 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen:
     val reader = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }.reader
     val state by reader.loader.state.collectAsStateWithLifecycle()
     // Leaving the chapter or the app saves the place at once.
-    LifecycleResumeEffect(reader) { onPauseOrDispose { reader.leaving() } }
+    LifecycleResumeEffect(reader) {
+        reader.returned()
+        onPauseOrDispose { reader.leaving() }
+    }
     ReadingPaperPage(modifier) { look ->
         ReaderBody(onceSettled(state), reader, address, look, onOpen)
         ReaderNoticeLine(reader, Modifier.align(Alignment.BottomCenter))
@@ -265,7 +268,7 @@ private fun GateOver(reader: ReaderLoader, content: ReaderContent.Chapter) {
         isMember = content.isMember,
         asksAgeOnly = chapter.matureGate == null,
     )
-    StoryGate(work, step, GateActions(accept = reader::answerGate, goBack = navigator::back))
+    StoryGate(work, step, GateActions(accept = reader::answerGate, checkAge = { navigator.open(AppRoute.AgeCheck) }, goBack = navigator::back))
 }
 
 /** One line at the foot when a like didn't go through; screen readers read it out. */

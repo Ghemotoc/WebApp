@@ -36,8 +36,9 @@ with APPS-2 and the builders.
 
 `npm run apps:texts` (from the repository root) writes the texts from `src/locales`:
 
-- `shared/ui/src/commonMain/composeResources/values/` holds Romanian, the default, and `values-en/`
-  holds English, one `text_<file>.xml` per locale file. Screens read them with
+- `shared/ui/src/commonMain/composeResources/values/` holds English, the default, and `values-ro/`,
+  `values-sv/` and so on hold the other languages, one `text_<file>.xml` per locale file. The list of
+  languages is `scripts/contracts/app-languages.ts`: its header says how to open one (S1-E18-15). Screens read them with
   `stringResource(Res.string.common__nav__home)` (package `tech.ghemotoc.ui.resources`): the name is
   the locale file and the key path joined by two underscores. Plurals are `Res.plurals.<name>` with
   `pluralStringResource`; an i18next `_zero` text is also its own string, `<name>_zero`, for a count of 0.
@@ -99,8 +100,8 @@ never draws a row of its own.
   screen reader says). With large text the fact moves under the line, so the title keeps its room.
   - `stories/StoryRow.kt`: a story with its cover. `people/PersonRow.kt`: a member with a circle.
   - `components/SettingRow.kt`: a setting with what is chosen, or a button.
-- `covers/StoryCover.kt`: a cover's title is never under 11, and the paper label grows to hold a long
-  word (`PaperLabelRoom.kt`). Words under a cover only show when the cover itself draws no title, or
+- `covers/StoryCover.kt`: a cover's title is 11 or more, and the paper label grows to hold a long word;
+  a title that still doesn't fit gets smaller, and a word never breaks (`PaperLabelRoom.kt`). Words under a cover only show when the cover itself draws no title, or
   with large text.
 - `stories/CoverCells.kt`: a grid of covers from margin to margin, at least three in a line.
 - `stories/ShelfSection.kt`: a section title with one line of covers, for Home and Browse.
@@ -128,8 +129,25 @@ They live in `shared/ui/.../ui/components/`. A screen never uses Material's own.
   in the middle of it are `WindowText`. In a question the main button comes first.
 - `StartMessage`: what stands where a list or a page has nothing to show, with the next step under it.
   `StartPage` puts it in the middle of the room under the bar; `isWholePage` takes the larger title.
+  Its `foot` stays at the bottom of the page, for a row to another page.
 - `ContentCard`: the box with one fill and 16 px corners. A page never paints its own.
 - `Notice`: the bar at the foot that says what happened, with one action such as Undo.
+
+## The form page (S1-E16-18d)
+
+- `FullWindowPage`: a window for steps or a long text, such as a new story or two versions of
+  a chapter. A phone gives it the whole screen (Apple's own sheet on iPhone); a tablet
+  shows a dialog 480 wide. Close is at the start, the title in the middle and the step ("2 of 5")
+  at the end. The buttons stay in sight at the foot; a screen gives them and never places them.
+- `TabsRow`: two or three names over one page, one picked. With large text, names of two words
+  stand one under the other.
+- `LastRow`: around the last row of a short group that isn't drawn with `pageRows`, so it has no line.
+- `TextStyle.centered()`: for any text in the middle; its lines get about the same length.
+- A question or a task of one step is a `WindowPage`, never a `FullWindowPage`.
+- `DayPicker` and `ClockPicker` (S1-E16-14): the phone's own calendar and clock. A row with the picked
+  day or time opens them; put the picker straight after that row, because on iPhone it opens there.
+- `rememberCopyText()`: puts words on the clipboard. `TitleRow(after = …)` takes a control at the end
+  of a row, such as `MoreOptionsButton(name)`, which names what its menu is for.
 
 To see a window in the pictures, give its `Shot` the words to press in `taps`.
 

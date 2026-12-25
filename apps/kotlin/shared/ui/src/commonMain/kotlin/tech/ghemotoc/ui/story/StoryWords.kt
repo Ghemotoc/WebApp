@@ -17,6 +17,7 @@ import tech.ghemotoc.core.api.StoryPageAnswer.Labels.AiDisclosure
 import tech.ghemotoc.core.api.StoryPageAnswer.Labels.Rating
 import tech.ghemotoc.core.api.StoryPageChapterAnswer
 import tech.ghemotoc.core.database.LibraryShelf
+import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.ui.covers.CoverSource
 import tech.ghemotoc.ui.covers.coverWriterName
 import tech.ghemotoc.ui.home.interfaceLanguageFor
@@ -56,16 +57,17 @@ import tech.ghemotoc.ui.resources.writing__rating__all_ages
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.stories.chapterNameInSentence
+import tech.ghemotoc.ui.stories.classicAuthorName
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
 
-/** "en" or "ro", for the values the database sends in both. */
+/** The app's language, such as "sv", for the values the database sends in each. */
 @Composable
 internal fun interfaceLanguage(): String = interfaceLanguageFor(Locale.current.language)
 
 /** The classic author's name, or the writer's pen name or "@username". */
 internal val StoryPageAnswer.shownWriter: String
-    get() = writer.classicAuthor?.name ?: coverWriterName(writer.handle, writer.displayName)
+    @Composable get() = writer.classicAuthor?.let { classicAuthorName(it.name) } ?: coverWriterName(writer.handle, writer.displayName)
 
 /** What the cover rules need. */
 internal val StoryPageAnswer.coverSource: CoverSource
@@ -118,8 +120,9 @@ internal fun shelfName(shelf: LibraryShelf): StringResource = when (shelf) {
     LibraryShelf.FINISHED -> Res.string.library__shelves__finished
 }
 
-/** A mood's name in the app's language. */
-internal fun StoryMoodAnswer.nameIn(language: String): String = if (language == "ro") nameRo else nameEn
+/** A mood's name in [language]; English for a language it has no name in yet. */
+internal fun StoryMoodAnswer.nameIn(language: String): String =
+    if (language == "ro") nameRo else names?.get(language) ?: nameEn
 
 /** The moods' names in the app's language, in the writer's order. */
 @Composable

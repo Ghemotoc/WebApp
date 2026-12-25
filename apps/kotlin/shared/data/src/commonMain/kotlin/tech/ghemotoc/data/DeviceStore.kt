@@ -1,10 +1,12 @@
 /*
- * Small texts kept on this device, for people who aren't signed in (APPS-RS-1).
- * Who calls it: ReadingSettingsKeeper, for a visitor's reading settings.
+ * Texts kept on this device (APPS-RS-1).
+ * Who calls it: ReadingSettingsKeeper, for a visitor's reading settings, and KeptDrafts, for a
+ * chapter's text until the account has it (S1-E16-13).
  * What it calls next: multiplatform-settings, which writes to SharedPreferences on Android and
  * UserDefaults on iPhone (declared in the iPhone app's PrivacyInfo.xcprivacy).
  *
- * Never keep personal data or anything secret here; the session has its own store.
+ * Never keep anything secret here; the session has its own store. A chapter is the only text of a
+ * member's own, and it is removed as soon as it is saved.
  */
 package tech.ghemotoc.data
 
@@ -17,6 +19,9 @@ interface DeviceStore {
 
     /** Keeps [text] under [key], replacing what was there. */
     fun write(key: String, text: String)
+
+    /** Forgets the text under [key]. */
+    fun remove(key: String)
 }
 
 /** [DeviceStore] in the phone's own preferences. */
@@ -27,6 +32,8 @@ internal class PhoneDeviceStore : DeviceStore {
     override fun read(key: String): String? = settings.getStringOrNull(key)
 
     override fun write(key: String, text: String) = settings.putString(key, text)
+
+    override fun remove(key: String) = settings.remove(key)
 }
 
 /** [DeviceStore] that forgets everything when the app closes, for tests and previews. */
@@ -37,5 +44,9 @@ class MemoryDeviceStore : DeviceStore {
 
     override fun write(key: String, text: String) {
         texts[key] = text
+    }
+
+    override fun remove(key: String) {
+        texts.remove(key)
     }
 }

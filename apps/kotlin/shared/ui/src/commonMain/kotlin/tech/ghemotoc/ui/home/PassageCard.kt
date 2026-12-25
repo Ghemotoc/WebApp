@@ -18,6 +18,7 @@ import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.classCompetitions__winner__readChapter
 import tech.ghemotoc.ui.stories.PassageText
+import tech.ghemotoc.ui.stories.classicAuthorName
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -49,7 +50,7 @@ internal fun PassageCard(passage: PassageAnswer, onRead: (storySlug: String, cha
     ContentCard(color = colors.cardSky) {
         PassageText(passage.passage, colors.onCard)
         FactsText(
-            metaLine(passage.storyTitle, passage.author, passage.chapterTitle),
+            metaLine(passage.storyTitle, classicAuthorName(passage.author), passage.chapterTitle),
             style = GhemotocText.meta,
             color = colors.onCard,
         )

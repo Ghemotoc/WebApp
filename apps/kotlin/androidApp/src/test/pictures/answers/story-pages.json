@@ -1,5 +1,5 @@
 {
-    "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\"}": {
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "popular_in": null,
         "stories": [
             {
@@ -150,7 +150,7 @@
         ],
         "total": 5
     },
-    "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\"}": {
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"trending\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "popular_in": null,
         "stories": [
             {
@@ -707,7 +707,7 @@
         ],
         "total": 19
     },
-    "browse_stories {\"list_kind\":\"following\"}": {
+    "browse_stories {\"list_kind\":\"following\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"updated\"}": {
         "popular_in": null,
         "stories": [],
         "total": 0
@@ -2267,5 +2267,222 @@
     "story_follow_state {\"story_slug\":\"cookbook\"}": {
         "follower_count": 3,
         "following": true
+    },
+    "my_age_check {}": {
+        "proof": {
+            "route": null,
+            "sent_at": null,
+            "can_send": false,
+            "guardian": null,
+            "delete_by": null,
+            "ticket_id": null,
+            "deleted_at": null
+        },
+        "method": "facial_estimation",
+        "result": "18_or_over",
+        "outcome": "ok",
+        "can_start": false,
+        "threshold": 18,
+        "checked_at": "2026-12-23T11:26:41.833624+00:00",
+        "is_checking": false,
+        "needs_check": false,
+        "manual_check": null,
+        "can_ask_manual": false,
+        "face_minimum_age": 13
+    },
+    "my_parental_consent {}": {
+        "status": null,
+        "outcome": "ok",
+        "sent_at": null,
+        "can_send": false,
+        "deadline": "2027-01-06T11:26:41.833624+00:00",
+        "language": null,
+        "decided_at": null,
+        "grace_until": null,
+        "parent_email": null,
+        "needs_consent": false
+    },
+    "get_public_story_plan {\"story_slug\":\"historical\"}": {
+        "outcome": "not_found"
+    },
+    "get_public_story_plan {\"story_slug\":\"long\"}": {
+        "outcome": "ok",
+        "story": {
+            "id": "id-5",
+            "slug": "long",
+            "title": "Under the Lift"
+        },
+        "areas": [
+            "characters",
+            "relationship_map",
+            "bible",
+            "timeline"
+        ],
+        "characters": [
+            {
+                "id": "c1",
+                "name": "Mira Dalca",
+                "role": "protagonist",
+                "gender": "she",
+                "sheet": {
+                    "summary": "Repairs lifts at night and listens to what the walls say.",
+                    "also_known_as": "The night mechanic",
+                    "age_or_born": "34",
+                    "life_status": "Alive",
+                    "origin": "Galați",
+                    "occupation": "Lift mechanic",
+                    "appearance": "Tall, grey streak in black hair, oil under the nails.",
+                    "voice": "Short sentences. Never swears, says “weather” instead.",
+                    "wants": "To hear the end of her father’s story.",
+                    "fear_or_wound": "The stairwell on the fourth floor."
+                },
+                "first_appearance": "smp00501",
+                "updated_at": "2026-12-20T10:00:00+00:00"
+            },
+            {
+                "id": "c2",
+                "name": "Anton Dalca",
+                "role": "supporting",
+                "gender": "he",
+                "sheet": {
+                    "summary": "Her father, who built the lift.",
+                    "occupation": "Engineer"
+                },
+                "first_appearance": "smp00502",
+                "updated_at": "2026-12-20T10:00:00+00:00"
+            },
+            {
+                "id": "c3",
+                "name": "Mrs. Petrescu",
+                "role": "antagonist",
+                "gender": "she",
+                "sheet": {
+                    "summary": "Head of the residents’ committee. Has every key."
+                },
+                "first_appearance": "smp00501",
+                "updated_at": "2026-12-20T10:00:00+00:00"
+            }
+        ],
+        "relationships": [
+            {
+                "id": "r1",
+                "from": "c2",
+                "to": "c1",
+                "kind": "parent_of",
+                "custom_label": "",
+                "reverse_label": "",
+                "cousin_degree": null,
+                "cousin_removed": null
+            },
+            {
+                "id": "r2",
+                "from": "c3",
+                "to": "c1",
+                "kind": "resents",
+                "custom_label": "",
+                "reverse_label": "",
+                "cousin_degree": null,
+                "cousin_removed": null
+            }
+        ],
+        "sections": [
+            {
+                "id": "s1",
+                "preset": "world",
+                "name": null,
+                "position": 1,
+                "entries": [
+                    {
+                        "id": "e1",
+                        "section_id": "s1",
+                        "title": "The block on Strada Fabricii",
+                        "tags": [
+                            "place",
+                            "1987"
+                        ],
+                        "body": "Ten floors, one lift, forty lamps. The fourth floor has no light since the winter of 1985.\n\nThe [[Fourth floor]] is where the voices are loudest.",
+                        "updated_at": "2026-12-20T10:00:00+00:00"
+                    },
+                    {
+                        "id": "e2",
+                        "section_id": "s1",
+                        "title": "Fourth floor",
+                        "tags": [
+                            "place"
+                        ],
+                        "body": "Nobody rents here.",
+                        "updated_at": null
+                    }
+                ]
+            },
+            {
+                "id": "s3",
+                "preset": null,
+                "name": "Keys",
+                "position": 3,
+                "entries": [
+                    {
+                        "id": "e4",
+                        "section_id": "s3",
+                        "title": "The key with no door",
+                        "tags": [
+                            "object"
+                        ],
+                        "body": "",
+                        "updated_at": null
+                    }
+                ]
+            }
+        ],
+        "events": [
+            {
+                "id": "v1",
+                "title": "The lift is built",
+                "display_date": "Autumn 1961",
+                "description": "Anton signs the inside of the shaft."
+            },
+            {
+                "id": "v2",
+                "title": "The lights go out on the fourth floor",
+                "display_date": "Winter 1985",
+                "description": ""
+            }
+        ],
+        "chapters": [
+            {
+                "code": "smp00501",
+                "title": "The first Thursday"
+            },
+            {
+                "code": "smp00502",
+                "title": "What the walls said"
+            },
+            {
+                "code": "smp00503",
+                "title": ""
+            },
+            {
+                "code": "smp00504",
+                "title": "Forty lamps"
+            }
+        ]
+    },
+    "get_public_story_plan {\"story_slug\":\"mature\"}": {
+        "outcome": "not_found"
+    },
+    "get_public_story_plan {\"story_slug\":\"mature-by-law\"}": {
+        "outcome": "not_found"
+    },
+    "get_public_story_plan {\"story_slug\":\"not-here\"}": {
+        "outcome": "not_found"
+    },
+    "get_public_story_plan {\"story_slug\":\"poems\"}": {
+        "outcome": "not_found"
+    },
+    "get_public_story_plan {\"story_slug\":\"two-languages\"}": {
+        "outcome": "not_found"
+    },
+    "get_public_story_plan {\"story_slug\":\"cookbook\"}": {
+        "outcome": "not_found"
     }
 }

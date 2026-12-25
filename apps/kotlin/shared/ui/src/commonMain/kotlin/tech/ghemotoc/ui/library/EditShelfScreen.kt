@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.library
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,15 +25,16 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BarLink
-import tech.ghemotoc.ui.components.ChoiceRow
-import tech.ghemotoc.ui.components.HintLine
+import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
+import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -138,13 +137,19 @@ private fun NameOfShelf(shelf: ShelfAnswer, form: EditShelfState, model: EditShe
 /** Only you, or anyone with the link. */
 @Composable
 private fun WhoSeesIt(isPublic: Boolean, onPick: (Boolean) -> Unit) {
-    Column(Modifier.padding(top = GhemotocSpace.section).selectableGroup()) {
-        SectionTitle(stringResource(Res.string.library__lists__page__audienceLabel))
-        ChoiceRow(stringResource(Res.string.library__lists__seenBy__onlyYou), isPicked = !isPublic) { onPick(false) }
-        ChoiceRow(stringResource(Res.string.library__lists__seenBy__public), isPicked = isPublic) { onPick(true) }
-        HintLine(stringResource(Res.string.library__lists__page__audienceHint))
+    SettingsGroup(
+        stringResource(Res.string.library__lists__page__audienceLabel),
+        hint = stringResource(Res.string.library__lists__page__audienceHint),
+        Modifier.padding(top = GhemotocSpace.section),
+    ) {
+        row {
+            ChoiceRows(listOf(false, true), isPublic, { stringResource(audienceName(isPublic = it)) }, onPick = onPick)
+        }
     }
 }
+
+private fun audienceName(isPublic: Boolean): StringResource =
+    if (isPublic) Res.string.library__lists__seenBy__public else Res.string.library__lists__seenBy__onlyYou
 
 /** A story's title and the minus that takes it off. */
 @Composable

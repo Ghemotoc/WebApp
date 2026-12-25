@@ -18,7 +18,9 @@ private val answers = JoinAnswers(
     locale = "ro",
 )
 
-private val fromRomania = ConnectionSource { SignUpConnection("RO", "signed country", "signed connection") }
+private val fromFlorida = ConnectionSource {
+    SignUpConnection("US", "signed country", "FL", regionToken = "signed state", ipToken = "signed connection")
+}
 
 /** A joining repository where throwaway addresses are [isAllowed] and [auth] answers the rest. */
 private fun joining(
@@ -28,7 +30,7 @@ private fun joining(
 ) = SignUpRepository(
     auth,
     DatabaseByName(mapOf("email_domain_allowed" to "$isAllowed")),
-    fromRomania,
+    fromFlorida,
     leakedHashes,
 )
 
@@ -44,6 +46,7 @@ class SignUpRepositoryTest {
             "locale" to "ro",
             "handle" to "lia_writes",
             "signup_context" to "signed country",
+            "signup_region" to "signed state",
             "signup_ip" to "signed connection",
         )
         assertEquals(expected.mapValues { (_, value) -> JsonPrimitive(value) }, auth.signUpData?.toMap())
@@ -96,7 +99,7 @@ class SignUpRepositoryTest {
         )
         expected.forEach { (answer, result) ->
             val calls = DatabaseByName(mapOf("finish_social_sign_up" to answer))
-            val joining = SignUpRepository(FakeAuthCalls(), calls, fromRomania) { null }
+            val joining = SignUpRepository(FakeAuthCalls(), calls, fromFlorida) { null }
             assertEquals(result, joining.finishWithCompany(answers), answer)
         }
     }
@@ -105,7 +108,7 @@ class SignUpRepositoryTest {
     fun decidingNotToJoinSignsTheAccountOut() = runTest {
         val auth = FakeAuthCalls()
         val calls = DatabaseByName(mapOf("cancel_social_sign_up" to ""))
-        assertEquals(DataResult.Success(Unit), SignUpRepository(auth, calls, fromRomania) { null }.cancelWithCompany())
+        assertEquals(DataResult.Success(Unit), SignUpRepository(auth, calls, fromFlorida) { null }.cancelWithCompany())
         assertEquals(listOf("sign out"), auth.made)
     }
 

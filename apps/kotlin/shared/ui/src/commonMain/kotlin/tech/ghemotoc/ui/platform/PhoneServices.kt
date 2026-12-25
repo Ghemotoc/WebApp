@@ -1,6 +1,6 @@
 /*
- * Things only the phone itself can do for a shared screen (APPS-HUB-2): its share menu, the name
- * of a language and whether it can blur a page.
+ * Things only the phone itself can do for a shared screen (APPS-HUB-2): its share menu, the names of
+ * languages and countries, their alphabetical order (S1-E16-30) and whether it can blur a page.
  * Who calls it: the story screens, and later the reader.
  * What it calls next: androidMain and iosMain, one answer per platform.
  */
@@ -24,6 +24,18 @@ expect fun rememberShareText(): (String) -> Unit
  * @return the name, or [languageCode] when the phone doesn't know it.
  */
 expect fun languageName(languageCode: String, inLanguage: String): String
+
+/**
+ * The name of a country, from the phone's own list.
+ *
+ * @param countryCode two capital letters, such as "SE".
+ * @param inLanguage the language to write the name in ("sv" gives "Sverige").
+ * @return the name, or [countryCode] when the phone doesn't know it.
+ */
+expect fun countryName(countryCode: String, inLanguage: String): String
+
+/** The alphabetical order of [language]: "Österreich" is under O in German and "Österrike" last in Swedish. */
+expect fun alphabetOf(language: String): Comparator<String>
 
 /**
  * Whether the phone can blur what is drawn. Android can since version 12; on an older one a page

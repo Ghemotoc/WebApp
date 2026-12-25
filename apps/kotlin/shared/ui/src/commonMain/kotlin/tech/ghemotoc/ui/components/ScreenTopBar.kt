@@ -49,6 +49,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param titleLanguage the language [title] is in, or null for the app's own.
  * @param background the bar's colour; the lilac of the status bar (white beside a side menu) unless the
  *   page has its own.
+ * @param onBack goes back one step inside the screen; null for leaving the screen.
  * @param buttons icon buttons at the end of the bar.
  */
 @Composable
@@ -57,6 +58,7 @@ fun ScreenTopBar(
     subtitle: String? = null,
     titleLanguage: String? = null,
     background: Color = plainBarColour(),
+    onBack: (() -> Unit)? = null,
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
     // A page of the side menu has nothing behind it to go back to.
@@ -65,17 +67,19 @@ fun ScreenTopBar(
         .fillMaxWidth()
         .background(background)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-    CenteredBar(bar, start = { if (drawsBack) BackButton() }, end = buttons) {
-        // Two times its size would cut nearly every name after a word or two.
+    // Two times its size would cut nearly every name after a word or two, and a button in words
+    // such as Publish would be taller than the bar.
+    val end: @Composable RowScope.() -> Unit = { WithTextLimit(LARGEST_BAR_TITLE_SCALE) { buttons() } }
+    CenteredBar(bar, start = { if (drawsBack) BackButton(onBack) }, end = end) {
         if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleLanguage) }
     }
 }
 
 /** Android's Back; on iPhone Apple's bar has it. */
 @Composable
-private fun BackButton() {
+private fun BackButton(onBack: (() -> Unit)?) {
     val navigator = LocalAppNavigator.current
-    IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
+    IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = onBack ?: navigator::back)
 }
 
 /**
@@ -120,13 +124,13 @@ fun BarLink(text: String, onClick: () -> Unit) {
 /**
  * The button that opens a menu: three dots, upright on Android and in a line on iPhone.
  *
- * @param spokenName what a screen reader says instead of "More options", where a page has several.
+ * @param name what a screen reader says; a row's own menu names its row.
  */
 @Composable
-fun MoreOptionsButton(spokenName: String? = null, onClick: () -> Unit) {
+fun MoreOptionsButton(name: String = stringResource(Res.string.appStory__moreOptions), onClick: () -> Unit) {
     // Only Android's screens draw their own Back button, so that tells the two apart.
     val turn = if (LocalDrawsBackButton.current) 90f else 0f
     Box(Modifier.rotate(turn)) {
-        IconButton(GhemotocIcons.More, spokenName ?: stringResource(Res.string.appStory__moreOptions), onClick)
+        IconButton(GhemotocIcons.More, name, onClick)
     }
 }

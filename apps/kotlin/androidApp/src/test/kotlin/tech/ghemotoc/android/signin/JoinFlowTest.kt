@@ -56,6 +56,12 @@ class JoinFlowTest {
     private fun flowWith(
         answer: DataResult<JoinRules> = DataResult.Success(rules),
         isFinishing: Boolean = false,
+    ) = joinPage(answer, isFinishing).apply { openEmailForm() }
+
+    /** The page as it opens, at the ways to join. */
+    private fun joinPage(
+        answer: DataResult<JoinRules> = DataResult.Success(rules),
+        isFinishing: Boolean = false,
     ) = JoinFlow(
         scope = CoroutineScope(Dispatchers.Unconfined),
         signUp = SignUpRepository(auth, database, { SignUpConnection(country = "RO") }, { null }),
@@ -86,6 +92,33 @@ class JoinFlowTest {
         assertEquals(JoinStep.EmailSent("lia@example.com"), flow.shown.step)
         assertEquals(JoinForm(), flow.shown.form)
         assertTrue("sign up" in auth.made)
+    }
+
+    @Test
+    fun thePageStartsAtTheWaysToJoin() {
+        assertEquals(JoinStep.Ways, joinPage().shown.step)
+        // A Google or Apple account has chosen its way, so it starts at the questions.
+        assertEquals(JoinStep.Form, joinPage(isFinishing = true).shown.step)
+    }
+
+    @Test
+    fun goingBackToTheWaysForgetsWhatWasTyped() {
+        val flow = flowWith()
+        flow.fill()
+        flow.backToWays()
+        assertEquals(JoinStep.Ways, flow.shown.step)
+        assertEquals(JoinForm(), flow.shown.form)
+        assertTrue(auth.made.isEmpty())
+    }
+
+    @Test
+    fun changingTheEmailKeepsOnlyTheAddress() {
+        val flow = flowWith()
+        flow.fill()
+        flow.submit()
+        flow.changeEmail()
+        assertEquals(JoinStep.Form, flow.shown.step)
+        assertEquals(JoinForm(email = "lia@example.com"), flow.shown.form)
     }
 
     @Test
@@ -159,9 +192,9 @@ class JoinFlowTest {
     @Test
     fun aCountryWaitingForTheAgeCheckIsClosedBeforeAnythingIsTyped() {
         val waiting = rules.copy(country = "GB", needsAgeCheck = true)
-        assertEquals(JoinStep.ClosedCountry("GB"), flowWith(DataResult.Success(waiting)).shown.step)
+        assertEquals(JoinStep.ClosedCountry("GB"), joinPage(DataResult.Success(waiting)).shown.step)
         val live = waiting.copy(isAgeCheckLive = true)
-        assertEquals(JoinStep.Form, flowWith(DataResult.Success(live)).shown.step)
+        assertEquals(JoinStep.Ways, joinPage(DataResult.Success(live)).shown.step)
     }
 
     @Test

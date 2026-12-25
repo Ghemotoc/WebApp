@@ -36,13 +36,21 @@ private const val WRITERS = """{"total":1,"writers":[{"handle":"saltminer","disp
 
 private const val MOODS = """[
     {"slug":"scary","name_en":"Scary","name_ro":"Înfricoșător","position":3},
-    {"slug":"sad","name_en":"Sad","name_ro":"Trist","position":2}
+    {"slug":"sad","name_en":"Sad","name_ro":"Trist","position":2,"names":{"sv":"Sorglig"}}
 ]"""
 
 /** The moods table, or a lost connection. */
 private class FakeMoods : TableReads {
     var isOffline = false
     var timesAsked = 0
+
+    override suspend fun <R> rowsWhere(
+        table: String,
+        columns: String,
+        column: String,
+        value: String,
+        row: KSerializer<R>,
+    ): DataResult<List<R>> = rows(table, columns, row)
 
     override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> {
         timesAsked++
@@ -176,7 +184,7 @@ class SearchLoaderTest {
         loader.submit("wind")
         assertEquals(1, moods.timesAsked)
         assertEquals(listOf("sad", "scary"), loader.filterChoices.value.moods.map { it.slug })
-        assertEquals(listOf("Trist", "Sad", "Sad"), listOf("ro", "en", "sv").map { loader.filterChoices.value.moods.first().nameIn(it) })
+        assertEquals(listOf("Trist", "Sad", "Sorglig", "Sad"), listOf("ro", "en", "sv", "nb").map { loader.filterChoices.value.moods.first().nameIn(it) })
     }
 
     @Test

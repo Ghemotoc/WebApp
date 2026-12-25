@@ -33,9 +33,11 @@ import kotlinx.coroutines.flow.flowOf
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.shadows.ShadowChoreographer
 import tech.ghemotoc.android.frame.PhoneFrame
 import tech.ghemotoc.android.frame.pushedScreenRoute
+import tech.ghemotoc.android.signin.FakeAuth
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.FileAddresses
 import tech.ghemotoc.data.GhemotocBackend
@@ -70,6 +72,9 @@ private const val TRIES = 40
 private const val PAUSE_MILLIS = 50L
 private val STEP: Duration = Duration.ofMillis(100)
 
+/** Longer than any page waits before it says that an answer takes long. */
+private val LONG_WAIT: Duration = Duration.ofSeconds(90)
+
 /** How long one picture of a moving screen lasts, as on a phone. */
 private val FRAME: Duration = Duration.ofMillis(16)
 
@@ -88,7 +93,10 @@ enum class Device(val qualifiers: String) {
  *
  * @property searchFor typed into the screen's field and sent, for Search's results.
  * @property isAtFoot the page scrolled to its end before the taps.
- * @property isPartsPage the shared parts instead of the app.
+ * @property taps the names of the controls to press before the picture, in order.
+ * @property scrolledTo the control to move to the top of the screen last, for what is below the first screenful.
+ * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
+ * @property testPage a page of shared parts instead of the app.
  * @property hasPhoto waits for a photo, which is read once the page is drawn.
  */
 data class Shot(
@@ -101,12 +109,30 @@ data class Shot(
     val searchFor: String? = null,
     val isAtFoot: Boolean = false,
     val taps: List<String> = emptyList(),
-    val isPartsPage: Boolean = false,
+    val scrolledTo: String? = null,
+    val isAfterAWait: Boolean = false,
+    val testPage: TestPage? = null,
     val hasPhoto: Boolean = false,
 )
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
+    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database, auth = FakeAuth())
+    val app = openApp(shot, backend)
+    shot.searchFor?.let { app.typeAndSend(it) }
+    if (shot.isAtFoot || shot.taps.isNotEmpty()) app.measureParts()
+    if (shot.isAtFoot) app.scrollToFoot()
+    // What came late made the page longer, so its foot is looked for again.
+    shot.taps.forEach { words -> app.tapOn(words, whileWaiting = { if (shot.isAtFoot) app.scrollToFoot() }) }
+    shot.scrolledTo?.let { app.scrollTo(it) }
+    if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
+    if (shot.hasPhoto) app.waitForPhotos()
+    app.savePicture(shot.name)
+    app.close()
+}
+
+/** Starts the app on [shot]'s screen, over [backend]. */
+fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     // Step 1: the device, before the app starts.
     RuntimeEnvironment.setQualifiers("${shot.language}-${shot.device.qualifiers}")
     RuntimeEnvironment.setFontScale(shot.textSize)
@@ -115,17 +141,21 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     ShadowChoreographer.setPaused(true)
     ShadowChoreographer.setFrameDelay(FRAME)
 
-    // Step 2: the app, as MainActivity starts it, over the recorded answers.
-    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database)
+    // Step 2: the app, as MainActivity starts it.
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
-    val activity = controller.get()
     // Each picture is of a phone that remembers nothing, whatever the pictures before it did.
-    activity.getSharedPreferences(DEVICE_NOTES, Context.MODE_PRIVATE).edit().clear().commit()
+    controller.get().getSharedPreferences(DEVICE_NOTES, Context.MODE_PRIVATE).edit().clear().commit()
     lateinit var navigation: NavHostController
-    activity.setContent {
+    controller.get().setContent {
         navigation = rememberNavController()
         CompositionLocalProvider(LocalGhemotocBackend provides backend) {
-            GhemotocTheme { if (shot.isPartsPage) PartsPage() else PhoneFrame(navigation) }
+            GhemotocTheme {
+                when (shot.testPage) {
+                    TestPage.Parts -> PartsPage()
+                    TestPage.Covers -> CoversPage()
+                    null -> PhoneFrame(navigation)
+                }
+            }
         }
     }
     letItSettle()
@@ -134,105 +164,130 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
     shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
+    return OpenApp(controller)
+}
 
-    shot.searchFor?.let { words ->
-        typeAndSend(activity.window.decorView, words)
+/** The running app, ready to be pictured or used. */
+class OpenApp(private val controller: ActivityController<ComponentActivity>) {
+    /** The front window: a sheet or a dialog when one is open, else the screen. */
+    private val window: View get() = WindowInspector.getGlobalWindowViews().last { it.isShown }
+
+    /** Everything a screen reader finds in the front window. */
+    val nodes: Sequence<SemanticsNode> get() = everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode)
+
+    /** Takes the cursor out of a text field, as closing the keyboard does. */
+    fun leaveTheField() {
+        window.clearFocus()
         letItSettle()
     }
 
-    // Robolectric measures a new screen only when it is drawn, so its parts are there after one drawing.
-    val view = activity.window.decorView
-    val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-    view.draw(Canvas(picture))
-    letItSettle()
-    if (shot.isAtFoot) {
-        waitFor({ pageIn(view) != null }) { view.draw(Canvas(picture)) }
-        scrollToFoot(view)
+    /** Draws the screen once: Robolectric measures a new screen only then, so its parts are there after it. */
+    fun measureParts() {
+        val canvas = Canvas(emptyPicture())
+        WindowInspector.getGlobalWindowViews().forEach { it.draw(canvas) }
         letItSettle()
     }
-    shot.taps.forEach { words ->
-        // What came late made the page longer, so its foot is looked for again.
-        waitFor({ controlCalled(words) != null }) {
-            view.draw(Canvas(picture))
-            if (shot.isAtFoot) scrollToFoot(view)
+
+    /**
+     * Saves the screen, with an open window or menu over it. A page that places itself by the size of
+     * its bars is only right the second time it is drawn.
+     */
+    fun savePicture(name: String) {
+        measureParts()
+        val picture = emptyPicture()
+        WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
+        val file = File(PICTURES_FOLDER, "$name.png").apply { parentFile.mkdirs() }
+        file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** As large as the screen. */
+    private fun emptyPicture(): Bitmap {
+        val screen = controller.get().window.decorView
+        return Bitmap.createBitmap(screen.width, screen.height, Bitmap.Config.ARGB_8888)
+    }
+
+    /**
+     * Gives what a screen needs a few moments to arrive. The reader waits for the saved text settings,
+     * which are read in the background, in real time: on a busy computer they come after the first
+     * drawing. New parts are measured, and can be found, only once they are drawn, so it draws again.
+     *
+     * @param isThere whether it has arrived.
+     */
+    private fun waitFor(isThere: () -> Boolean, whileWaiting: () -> Unit = {}) {
+        var triesLeft = TRIES
+        while (!isThere() && triesLeft > 0) {
+            Thread.sleep(PAUSE_MILLIS)
+            letItSettle()
+            measureParts()
+            whileWaiting()
+            triesLeft -= 1
         }
-        tapOn(words)
+    }
+
+    /** Presses the control called [words], in the window on top when it is there twice. */
+    fun tapOn(words: String, whileWaiting: () -> Unit = {}) {
+        waitFor({ controlCalled(words) != null }, whileWaiting)
+        val control = checkNotNull(controlCalled(words)) {
+            "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
+        }
+        control.config[SemanticsActions.OnClick].action?.invoke()
         letItSettle()
         // What the tap brought is measured, and asks for its answers, only once it is drawn.
-        view.draw(Canvas(picture))
+        measureParts()
+    }
+
+    /** Scrolls the page to its end, as a screen reader would. */
+    fun scrollToFoot() {
+        waitFor({ pageIn() != null })
+        pageIn()?.config?.get(SemanticsActions.ScrollBy)?.action?.invoke(0f, LONG_WAY)
         letItSettle()
     }
 
-    // A photo is read from the disk in real time, which the app's own clock doesn't move. Its file is
-    // asked for by one drawing, and what stands under it comes with the next.
-    if (shot.hasPhoto) {
-        repeat(PHOTO_DRAWINGS) {
-            Thread.sleep(PHOTO_LOADS)
-            letItSettle()
-            view.draw(Canvas(picture))
-        }
+    /**
+     * The page that goes up and down, or null while it isn't there yet. A shelf of covers goes sideways,
+     * and a tablet's menu goes up and down too, but the page is wider.
+     */
+    private fun pageIn(): SemanticsNode? =
+        nodes.filter { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
+            .maxByOrNull { it.size.width }
+
+    /**
+     * A photo is read from the disk in real time, which the app's own clock doesn't move. Its file is
+     * asked for by one drawing, and what stands under it comes with the next.
+     */
+    fun waitForPhotos() = repeat(PHOTO_DRAWINGS) {
+        Thread.sleep(PHOTO_LOADS)
+        letItSettle()
+        measureParts()
+    }
+
+    /** Moves the page or window in front until the control called [words] is at its top, or as near as the page goes. */
+    fun scrollTo(words: String) {
+        measureParts()
+        val control = checkNotNull(controlCalled(words)) { "No control called \"$words\" to scroll to" }
+        val page = generateSequence(control.parent) { it.parent }.first { SemanticsActions.ScrollBy in it.config }
+        val distance = control.boundsInRoot.top.takeIf { it > 0 } ?: control.positionInRoot.y
+        page.config[SemanticsActions.ScrollBy].action?.invoke(0f, distance - page.positionInRoot.y)
         letItSettle()
     }
 
-    // Step 4: the picture, drawn over the first one: a page that places itself by the size of its bars
-    // is only right the second time.
-    // A menu or a window from the bottom is a view of its own over the page.
-    WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
-    val file = File(PICTURES_FOLDER, "${shot.name}.png").apply { parentFile.mkdirs() }
-    file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    controller.pause().stop().destroy()
+    /** Types [words] into the one text field on screen and presses the keyboard's Search key. */
+    fun typeAndSend(words: String) {
+        val field = { nodes.first { SemanticsActions.SetText in it.config } }
+        field().config[SemanticsActions.SetText].action?.invoke(AnnotatedString(words))
+        letItSettle()
+        field().config[SemanticsActions.OnImeAction].action?.invoke()
+        letItSettle()
+    }
+
+    /** Leaves the app. */
+    fun close() {
+        controller.pause().stop().destroy()
+    }
 }
 
 /** Runs the app's own clock forward, so loading and page changes finish. */
-private fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).idleFor(STEP) }
-
-/**
- * Gives what a screen needs a few moments to arrive. The reader waits for the saved text settings,
- * which are read in the background, in real time: on a busy computer they come after the first drawing.
- *
- * @param isThere whether it has arrived.
- * @param drawAgain draws the page: new parts are measured, and can be found, only once they are drawn.
- */
-private fun waitFor(isThere: () -> Boolean, drawAgain: () -> Unit) {
-    var triesLeft = TRIES
-    while (!isThere() && triesLeft > 0) {
-        Thread.sleep(PAUSE_MILLIS)
-        letItSettle()
-        drawAgain()
-        letItSettle()
-        triesLeft -= 1
-    }
-}
-
-/** Types [words] into the one text field on screen and presses the keyboard's Search key. */
-private fun typeAndSend(screen: View, words: String) {
-    val field = { everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode).first { SemanticsActions.SetText in it.config } }
-    field().config[SemanticsActions.SetText].action?.invoke(AnnotatedString(words))
-    letItSettle()
-    field().config[SemanticsActions.OnImeAction].action?.invoke()
-}
-
-/** Scrolls the page to its end, as a screen reader would. */
-private fun scrollToFoot(screen: View) {
-    pageIn(screen)?.config?.get(SemanticsActions.ScrollBy)?.action?.invoke(0f, LONG_WAY)
-}
-
-/**
- * The page that goes up and down, or null while it isn't there yet. A shelf of covers goes sideways,
- * and a tablet's menu goes up and down too, but the page is wider.
- */
-private fun pageIn(screen: View): SemanticsNode? =
-    everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode)
-        .filter { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
-        .maxByOrNull { it.size.width }
-
-/** Presses the control called [words], in the window on top when it is there twice. */
-private fun tapOn(words: String) {
-    val control = checkNotNull(controlCalled(words)) {
-        "No control called \"$words\"; there are: ${controlsOnScreen().map(::nameOf)}"
-    }
-    control.config[SemanticsActions.OnClick].action?.invoke()
-}
+internal fun letItSettle() = repeat(STEPS) { shadowOf(Looper.getMainLooper()).idleFor(STEP) }
 
 /** The control called [words], or null while there is none; words that end in "…" are the start of a longer text. */
 private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().lastOrNull { control ->
@@ -265,7 +320,7 @@ private fun everythingIn(node: SemanticsNode): Sequence<SemanticsNode> =
     sequenceOf(node) + node.children.asSequence().flatMap(::everythingIn)
 
 /** A person who is signed in, or not, for the whole picture. */
-private class FixedSession(isSignedIn: Boolean) : SessionRepository {
+internal class FixedSession(isSignedIn: Boolean) : SessionRepository {
     override val signInState: Flow<SignInState> = flowOf(if (isSignedIn) SignInState.SignedIn else SignInState.SignedOut)
 
     override suspend fun signOut(): DataResult<Unit> = DataResult.Success(Unit)

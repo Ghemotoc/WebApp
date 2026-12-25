@@ -48,6 +48,8 @@ fun routeForSitePath(path: String): AppRoute? {
         "spaces" -> spaceRoute(parts)
         "class" -> AppRoute.JoinClass(parts.getOrNull(1)).takeIf { parts.size <= 2 }
         "certificates" -> certificateRoute(parts)
+        // "/prompts#<ID>" names one prompt.
+        "prompts" -> AppRoute.Prompts(place.ifEmpty { null }).takeIf { parts.size == 1 }
         "guides" -> guideRoute(parts)
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null

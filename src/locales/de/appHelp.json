@@ -1,0 +1,16 @@
+{
+  "helpCenter": "Hilfebereich",
+  "topics": "Themen",
+  "about": "Info",
+  "new_one": "{{count}} neue Antwort",
+  "new_few": "{{count}} neue Antworten",
+  "new_other": "{{count}} neue Antworten",
+  "steps": "Schritte (freiwillig)",
+  "deviceDetails": "Angaben zum Gerät hinzufügen",
+  "bugSent": "Fehlerbericht gesendet: {{reference}}",
+  "view": "Ansehen",
+  "authorities": "Behörden und rechtliche Hinweise",
+  "reportThere": "Du willst etwas melden, das du hier siehst? Nutze Melden direkt daneben.",
+  "fullTextOf": "{{part}}: ganzer Text",
+  "closeTextOf": "{{part}}: ganzen Text schließen"
+}

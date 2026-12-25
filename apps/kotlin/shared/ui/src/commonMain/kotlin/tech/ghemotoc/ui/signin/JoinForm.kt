@@ -107,5 +107,5 @@ internal fun problemsIn(form: JoinForm, today: CalendarDay, isFinishing: Boolean
 }
 
 /** Whether [address] looks like an email address; the emailed link is the real check. */
-private fun isEmailAddress(address: String): Boolean =
+internal fun isEmailAddress(address: String): Boolean =
     emailPattern.matches(address) && !address.startsWith(".") && ".." !in address

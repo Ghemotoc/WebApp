@@ -57,6 +57,13 @@ class SitePathTest {
     }
 
     @Test
+    fun `the page of prompts opens in the app, on the prompt a link names`() {
+        assertEquals(AppRoute.Prompts(), routeForSitePath("/prompts"))
+        assertEquals(AppRoute.Prompts("p-1"), routeForSitePath("/prompts#p-1"))
+        for (route in listOf(AppRoute.Prompts(), AppRoute.Prompts("p-1"))) assertEquals(route, AppRoute.fromKey(route.key))
+    }
+
+    @Test
     fun `the writing guides open in the app, and an area's and an author's page on the website`() {
         assertEquals(AppRoute.Guides, routeForSitePath("/guides"))
         assertEquals(AppRoute.Guide("how-to-start-a-story"), routeForSitePath("/guides/start/how-to-start-a-story"))

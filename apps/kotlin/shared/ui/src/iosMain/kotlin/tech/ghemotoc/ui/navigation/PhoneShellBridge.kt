@@ -34,6 +34,7 @@ import tech.ghemotoc.ui.continuing.FollowReading
 import tech.ghemotoc.ui.continuing.storyToContinue
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.data.backendForScreens
+import tech.ghemotoc.ui.platform.returnedFromAddress
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -225,6 +226,8 @@ fun ContinueBoxViewController(openRouteKey: (String) -> Unit): UIViewController 
  * @param routeKey the screen's [AppRoute.key], as Swift keeps it in the stack's path.
  * @param openRouteKey pushes a further screen onto the same stack.
  * @param goBack pops the top screen off the same stack.
+ * @param onWholeScreen hears true while the screen takes the whole phone for a while, such as a new
+ *   series, so SwiftUI hides the tab bar; false when that ends.
  * @return the view controller hosting [RouteScreen]; for a key no route understands (which only a
  *   bug can cause, because Swift drops unknown saved keys first) it shows an empty page instead of
  *   stopping the app.
@@ -233,12 +236,22 @@ fun RouteViewController(
     routeKey: String,
     openRouteKey: (String) -> Unit,
     goBack: () -> Unit,
+    onWholeScreen: (Boolean) -> Unit,
 ): UIViewController {
     // Step 1: turn the key back into a route.
     val route = AppRoute.fromKey(routeKey)
 
     // Step 2: draw it; an unknown key draws nothing rather than crashing.
     return hostedScreen(PhoneNavigator(openRouteKey, goBack), route) {
-        if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
+        CompositionLocalProvider(LocalWholeScreen provides { _, takesIt -> onWholeScreen(takesIt) }) {
+            if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
+        }
     }
 }
+
+/**
+ * iOS opened the app with one of its own addresses, after the age check on the website.
+ *
+ * @param address the whole address; only which page it names is read, never what it says.
+ */
+fun openedWithAddress(address: String) = returnedFromAddress(address)

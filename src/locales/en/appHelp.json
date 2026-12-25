@@ -1,0 +1,16 @@
+{
+  "helpCenter": "Help center",
+  "topics": "Topics",
+  "about": "About",
+  "new_one": "{{count}} new",
+  "new_few": "{{count}} new",
+  "new_other": "{{count}} new",
+  "steps": "Steps (optional)",
+  "deviceDetails": "Add device details",
+  "bugSent": "Bug report sent: {{reference}}",
+  "view": "View",
+  "authorities": "Authorities and legal notices",
+  "reportThere": "To report something seen here, use Report on it.",
+  "fullTextOf": "{{part}}: full text",
+  "closeTextOf": "{{part}}: close the full text"
+}

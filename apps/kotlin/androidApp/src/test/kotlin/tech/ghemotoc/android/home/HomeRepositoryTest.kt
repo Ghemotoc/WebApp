@@ -37,8 +37,8 @@ class HomeRepositoryTest {
         database.answers["following"] = listJson()
         val home = memberHome(database)
         assertNull(home.continueReading)
-        assertEquals(listOf("ferry"), home.shelves?.trending?.stories?.map { it.slug })
-        assertEquals(listOf("ward"), home.shelves?.completed?.stories?.map { it.slug })
+        assertEquals("ferry", home.shelves?.trending?.stories?.first()?.slug)
+        assertEquals("ward", home.shelves?.completed?.stories?.first()?.slug)
         assertEquals("ro,en", database.languages["trending"])
     }
 
@@ -49,6 +49,19 @@ class HomeRepositoryTest {
         database.answers["my_reading_languages"] = """["sv","en"]"""
         memberHome(database)
         assertEquals("sv,en", database.languages["trending"])
+    }
+
+    @Test
+    fun `a shelf with fewer than five stories asks again in every language`() {
+        val database = memberDatabase()
+        database.answers["trending"] = listJson("ferry", "f2", "f3", "f4")
+        val answer = runBlocking { HomeRepository(database).visitorHome("sv") }
+        val home = assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(answer).value)
+        assertEquals(2, database.asked.count { it == "trending" })
+        assertNull(database.languages["trending"], "the second time in every language")
+        assertEquals(1, database.asked.count { it == "completed" })
+        assertTrue(home.shelves.trending.isTooSmall, "four in every language: no shelf")
+        assertFalse(home.shelves.completed.isTooSmall)
     }
 
     @Test
@@ -66,8 +79,8 @@ class HomeRepositoryTest {
         val database = memberDatabase()
         val answer = runBlocking { HomeRepository(database).visitorHome("ro") }
         val home = assertIs<HomeContent.Visitor>(assertIs<DataResult.Success<HomeContent>>(answer).value)
-        assertEquals(listOf("ferry"), home.shelves.trending.stories.map { it.slug })
-        assertEquals(listOf("ward"), home.shelves.completed.stories.map { it.slug })
+        assertEquals("ferry", home.shelves.trending.stories.first().slug)
+        assertEquals("ward", home.shelves.completed.stories.first().slug)
         assertEquals(setOf("landing_passage", "trending", "completed"), database.asked.toSet())
         assertEquals("ro", database.languages["trending"])
     }

@@ -33,6 +33,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -50,6 +52,7 @@ import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalSideMenu
+import tech.ghemotoc.ui.navigation.LocalWholeScreen
 import tech.ghemotoc.ui.navigation.MenuPage
 import tech.ghemotoc.ui.navigation.MenuPageRoot
 import tech.ghemotoc.ui.navigation.RouteScreen
@@ -68,6 +71,11 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
     val openPage = pageForScreen(screenRoute)
     val appNavigator = remember(navController) { NavHostAppNavigator(navController) }
     val routeKey = backStackEntry?.arguments?.getString(ROUTE_KEY_ARGUMENT)
+    // The screen that hides a phone's bar for a while, such as a new series. Leaving it shows the bar at once.
+    var wholeScreenKey by remember { mutableStateOf<String?>(null) }
+    val onWholeScreen = remember<(AppRoute, Boolean) -> Unit> {
+        { route, takesIt -> if (takesIt) wholeScreenKey = route.key else if (wholeScreenKey == route.key) wholeScreenKey = null }
+    }
     val onPageTapped: (MenuPage) -> Unit = { tapped -> navController.openPage(tapped, openPage) }
 
     // Step 2: the reader takes the whole screen; most other screens have the menu or the tabs.
@@ -84,7 +92,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
-                if (isPhone && showsBottomBar(screenRoute, routeKey)) {
+                if (isPhone && showsBottomBar(screenRoute, routeKey, wholeScreenKey)) {
                     PhoneBottomBar(barTabFor(openPage)) { onPageTapped(MenuPage.of(it)) }
                 }
             },
@@ -94,6 +102,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
             CompositionLocalProvider(
                 LocalAppNavigator provides appNavigator,
                 LocalSideMenu provides menu,
+                LocalWholeScreen provides onWholeScreen,
             ) {
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                     if (menu != SideMenu.None) SideMenuBar(menu, menuMarkFor(openPage, route), menuState, memory, onPageTapped)

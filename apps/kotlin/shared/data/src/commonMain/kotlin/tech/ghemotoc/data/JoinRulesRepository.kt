@@ -18,6 +18,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import tech.ghemotoc.core.rules.AgeRule
+import tech.ghemotoc.core.rules.UNKNOWN_REGION
 import tech.ghemotoc.core.rules.ruleFor
 
 /** The countries that need the age check when the setting can't be read (Robert, 12 Dec 2026). */
@@ -29,7 +30,8 @@ private const val FALLBACK_LANGUAGE = "en"
 /**
  * The rules for one person joining now.
  * @property country the country of this connection, or null when it isn't known.
- * @property ageRule the ages of that country, or null when they couldn't be read.
+ * @property ageRule the ages of that country, or of its province or state where it has its own
+ *   (REGION-1); null when they couldn't be read.
  * @property isAdultsOnly true while only adults may join.
  * @property needsAgeCheck true in a country where the law asks for an age check.
  * @property isAgeCheckLive true once that check runs; until then those countries are closed.
@@ -110,7 +112,8 @@ class JoinRulesRepository internal constructor(
                 termsVersionId = terms.id,
                 privacyVersionId = privacy.id,
                 country = country,
-                ageRule = ruleFor(ages, country),
+                // Without a known province or state the strictest ages count, as sign_up_region() does.
+                ageRule = ruleFor(ages, country, place.region ?: UNKNOWN_REGION),
                 isAdultsOnly = flags.isOn("adults_only", otherwise = true),
                 needsAgeCheck = flags.isOn("date_of_birth_rules", otherwise = false) && country in checkCountries,
                 isAgeCheckLive = flags.isOn("didit_live", otherwise = false),

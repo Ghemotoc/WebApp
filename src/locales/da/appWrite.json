@@ -1,5 +1,63 @@
 {
-  "editorOnWebsite": "Skriveværktøjet er på {{siteDomain}}",
-  "sameAccount": "Log ind der med samme konto.",
-  "openEditor": "Åbn skriveværktøjet"
+  "keepWriting": "Fortsæt",
+  "keepWritingLabel": "Fortsæt med {{story}}",
+  "start": {
+    "title": "Her begynder en fortælling, en digtsamling eller et skuespil.",
+    "body": "Kladder er private, indtil et kapitel bliver publiceret."
+  },
+  "kept": {
+    "heading": "På denne enhed",
+    "body": "Disse tekster bliver sendt, når forbindelsen er tilbage."
+  },
+  "note": {
+    "onDevice": "Offline. Gemt på denne enhed.",
+    "conflict": "Vælg den version, du vil beholde.",
+    "notActive": "Denne konto kan ikke skrive lige nu. Teksten bliver på denne enhed.",
+    "gone": "Kapitlet er slettet. Kopiér teksten for at beholde den.",
+    "published": "Ændringer bliver gemt som kladde. Læserne ser dem, når du trykker på Opdater.",
+    "conflictTitle": "Ændret på en anden enhed"
+  },
+  "websitePart": "Denne del ændres på {{siteDomain}}.",
+  "websiteLayout": "Opskrifter og vejledninger åbner på {{siteDomain}}.",
+  "openEditor": "Åbn skriveværktøjet",
+  "emptyText": "Ingen tekst endnu",
+  "off": {
+    "staffTitle": "Teamets konti kan kun læse",
+    "staffBody": "Skriv med en privat konto.",
+    "waitlistBody": "Du kan skrive, når det bliver din tur på ventelisten. Så får du en e-mail.",
+    "suspendedTitle": "Kontoen er midlertidigt lukket",
+    "decision": "Se afgørelsen"
+  },
+  "compare": {
+    "copy": "Kopiér teksten",
+    "other": "Anden enhed",
+    "failedTitle": "Versionen kunne ikke hentes",
+    "failedBody": "Tjek forbindelsen, og prøv igen."
+  },
+  "notPublished": "Ikke publiceret",
+  "empty": {
+    "title": "Ingen fortællinger endnu",
+    "body": "Privat, indtil det første kapitel bliver publiceret."
+  },
+  "dayAndMonth": "{{day}}. {{month}}",
+  "earlierChapters": "Tidligere kapitler",
+  "earlierPoems": "Tidligere digte",
+  "poems": "Digte",
+  "noPoems": "Ingen digte endnu",
+  "publishing": {
+    "time": "Klokkeslæt",
+    "lastChapter": "Sidste kapitel",
+    "tell_one": "Sig det til {{formatted}} følger",
+    "tell_few": "Sig det til {{formatted}} følgere",
+    "tell_other": "Sig det til {{formatted}} følgere",
+    "update": "Opdater",
+    "weekday": "{{weekday}} {{day}}. {{month}}",
+    "at": "{{day}} kl. {{time}}"
+  },
+  "row": {
+    "menu": "Muligheder for {{chapter}}",
+    "moveEarlier": "Flyt tidligere",
+    "moveLater": "Flyt senere",
+    "deleteBody": "Skjules for læserne med det samme. Slettes for altid efter 30 dage. Indtil da kan du gendanne det på {{siteDomain}}."
+  }
 }

@@ -236,7 +236,163 @@
     { "title": "Wendungen", "look": "label", "font": "reading", "expected": 0.92 },
     { "title": "Wendungen", "look": "label", "font": "display", "expected": 0.92 },
     { "title": "Wendungen", "look": "label", "font": "sans", "expected": 0.98 },
-    { "title": "Wendungen", "look": "label", "font": "hand", "expected": 0.8 }
+    { "title": "Wendungen", "look": "label", "font": "hand", "expected": 0.8 },
+    { "title": "Вишневецький", "look": "label", "font": "reading", "expected": 0.66 },
+    { "title": "Вишневецький", "look": "big_title", "font": "hand", "expected": 0.52 },
+    { "title": "Вишневецький", "look": "initial", "font": "sans", "expected": 0.56 },
+    { "title": "Вишневецький", "look": "label", "font": "display", "expected": 0.66 },
+    { "title": "Щоденник мужчини", "look": "label", "font": "reading", "expected": 0.98 },
+    { "title": "Щоденник мужчини", "look": "big_title", "font": "hand", "expected": 0.74 },
+    { "title": "Щоденник мужчини", "look": "initial", "font": "sans", "expected": 0.84 },
+    { "title": "Щоденник мужчини", "look": "label", "font": "display", "expected": 0.98 },
+    { "title": "Η Οδύσσεια του Ομήρου", "look": "label", "font": "reading", "expected": 1 },
+    { "title": "Η Οδύσσεια του Ομήρου", "look": "big_title", "font": "hand", "expected": 0.78 },
+    { "title": "Η Οδύσσεια του Ομήρου", "look": "initial", "font": "sans", "expected": 0.74 },
+    { "title": "Η Οδύσσεια του Ομήρου", "look": "label", "font": "display", "expected": 1 },
+    { "title": "金剛般若波羅蜜經", "look": "label", "font": "reading", "expected": 1 },
+    { "title": "金剛般若波羅蜜經", "look": "big_title", "font": "hand", "expected": 1 },
+    { "title": "金剛般若波羅蜜經", "look": "initial", "font": "sans", "expected": 0.96 },
+    { "title": "金剛般若波羅蜜經", "look": "label", "font": "display", "expected": 1 },
+    {
+      "title": "吾輩は猫である、名前はまだ無い",
+      "look": "label",
+      "font": "reading",
+      "expected": 1
+    },
+    {
+      "title": "吾輩は猫である、名前はまだ無い",
+      "look": "big_title",
+      "font": "hand",
+      "expected": 1
+    },
+    {
+      "title": "吾輩は猫である、名前はまだ無い",
+      "look": "initial",
+      "font": "sans",
+      "expected": 0.76
+    },
+    {
+      "title": "吾輩は猫である、名前はまだ無い",
+      "look": "label",
+      "font": "display",
+      "expected": 1
+    },
+    { "title": "훈민정음해례본이야기", "look": "label", "font": "reading", "expected": 0.58 },
+    { "title": "훈민정음해례본이야기", "look": "big_title", "font": "hand", "expected": 0.46 },
+    { "title": "훈민정음해례본이야기", "look": "initial", "font": "sans", "expected": 0.46 },
+    { "title": "훈민정음해례본이야기", "look": "label", "font": "display", "expected": 0.58 },
+    { "title": "𠮷野家の話", "look": "label", "font": "reading", "expected": 1 },
+    { "title": "𠮷野家の話", "look": "big_title", "font": "hand", "expected": 1 },
+    { "title": "𠮷野家の話", "look": "initial", "font": "sans", "expected": 1 },
+    { "title": "𠮷野家の話", "look": "label", "font": "display", "expected": 1 },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "label",
+      "font": "reading",
+      "expected": 0.68
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "big_title",
+      "font": "hand",
+      "expected": 0.6
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "initial",
+      "font": "sans",
+      "expected": 0.38
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "label",
+      "font": "display",
+      "expected": 0.68
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "label",
+      "font": "reading",
+      "writerHeight": 28.2,
+      "expected": 0.62
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "big_title",
+      "font": "hand",
+      "writerHeight": 28.2,
+      "expected": 0.52
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "initial",
+      "font": "sans",
+      "writerHeight": 28.2,
+      "expected": 0.38
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "label",
+      "font": "display",
+      "writerHeight": 28.2,
+      "expected": 0.62
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "label",
+      "font": "reading",
+      "writerHeight": 45,
+      "expected": 0.56
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "big_title",
+      "font": "hand",
+      "writerHeight": 45,
+      "expected": 0.46
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "initial",
+      "font": "sans",
+      "writerHeight": 45,
+      "expected": 0.38
+    },
+    {
+      "title": "Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron",
+      "look": "label",
+      "font": "display",
+      "writerHeight": 45,
+      "expected": 0.56
+    },
+    {
+      "title": "Yttrandefrihet",
+      "look": "label",
+      "font": "reading",
+      "writerHeight": 28.2,
+      "expected": 0.68
+    },
+    {
+      "title": "Yttrandefrihet",
+      "look": "big_title",
+      "font": "hand",
+      "writerHeight": 28.2,
+      "expected": 0.48
+    },
+    {
+      "title": "Yttrandefrihet",
+      "look": "initial",
+      "font": "sans",
+      "writerHeight": 28.2,
+      "expected": 0.54
+    },
+    {
+      "title": "Yttrandefrihet",
+      "look": "label",
+      "font": "display",
+      "writerHeight": 28.2,
+      "expected": 0.68
+    }
   ],
   "writerFit": [
     { "name": "Lia", "look": "label", "expected": 1 },

@@ -48,6 +48,7 @@ internal data class SignUpData(
     @SerialName("locale") val locale: String,
     @SerialName("handle") val handle: String,
     @SerialName("signup_context") val countryToken: String?,
+    @SerialName("signup_region") val regionToken: String?,
     @SerialName("signup_ip") val connectionToken: String?,
 )
 
@@ -166,6 +167,9 @@ class SignUpRepository(
         return answer
     }
 
+    /** The address of the Google or Apple account that is joining, or null when nobody is signed in. */
+    fun signedInEmail(): String? = auth.signedInEmail()
+
     /** Emails the confirmation again. */
     suspend fun resendConfirmation(email: String): SendEmailResult =
         when (val answer = auth.resendConfirmation(email.trim())) {
@@ -207,7 +211,7 @@ class SignUpRepository(
         }
     }
 
-    /** The answers as the trigger reads them, with the signed country of this connection. */
+    /** The answers as the trigger reads them, with the signed country, and province or state, of this connection. */
     private suspend fun signUpData(answers: JoinAnswers): JsonObject {
         val from = connection.read()
         val data = SignUpData(
@@ -218,6 +222,7 @@ class SignUpRepository(
             locale = answers.locale,
             handle = answers.handle.trim(),
             countryToken = from.token,
+            regionToken = from.regionToken,
             connectionToken = from.ipToken,
         )
         return DataJson.encodeToJsonElement(SignUpData.serializer(), data).jsonObject

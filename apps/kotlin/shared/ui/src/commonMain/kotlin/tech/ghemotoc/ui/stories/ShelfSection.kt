@@ -1,7 +1,7 @@
 /*
  * A named shelf: the list's name with how many it holds, which opens the whole list, and its
  * covers under it (S1-E16-17a; Home and Browse each had their own before).
- * Who calls it: Home, Browse and Classics.
+ * Who calls it: Home, Browse and Classics; the page of writing prompts, for the covers alone.
  * What it calls next: SectionTitle and StoryShelf.
  */
 package tech.ghemotoc.ui.stories
@@ -45,33 +45,62 @@ internal fun ShelfSection(
     onOpenList: (StoryListRequest) -> Unit,
 ) {
     val openList = { onOpenList(content.request) }
-    val margin = GhemotocSpace.pageMargin
-    val isPhone = !hasSideMenu(windowSize())
-    Box(
-        Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
-        contentAlignment = Alignment.TopCenter,
-    ) {
+    ShelfColumn {
         // The title is a button as tall as a finger, with room of its own above its words.
-        Column(Modifier.widthIn(max = GhemotocSize.columnMax + margin * 2).padding(top = GhemotocSpace.medium)) {
-            SectionTitle(title, content.total.toString(), openList, Modifier.padding(horizontal = margin))
-            // The words on a cover can't grow, so with large text the shelf is a short list.
-            if (hasLargeText()) return@Column ShelfRows(content.stories, onOpenStory)
-            StoryShelf(
-                content.stories,
-                // A phone's covers scroll to the screen's edge; a tablet's stay in the page's column.
-                edge = if (isPhone) margin else GhemotocSpace.none,
-                onOpen = onOpenStory,
-                if (isPhone) Modifier else Modifier.padding(horizontal = margin),
-                viewMore = ViewMore(title, content.total, openList).takeIf { content.hasMore },
-            )
+        Column(Modifier.padding(top = GhemotocSpace.medium)) {
+            SectionTitle(title, content.total.toString(), openList, Modifier.padding(horizontal = GhemotocSpace.pageMargin))
+            val viewMore = ViewMore(title, content.total, openList).takeIf { content.hasMore }
+            ShelfCoversInColumn(content.stories, onOpenStory, rowsAtMost = SHELF_ROWS, viewMore)
         }
     }
 }
 
-/** The shelf as rows with title and writer; its name above them still opens the whole list. */
+/** The page's own column, in the middle of a tablet, with room at its sides for the covers of a phone. */
 @Composable
-private fun ShelfRows(stories: List<StoryCardAnswer>, onOpen: (StoryCardAnswer) -> Unit) {
-    val shown = stories.take(SHELF_ROWS)
+private fun ShelfColumn(content: @Composable () -> Unit) {
+    Box(
+        Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Box(Modifier.widthIn(max = GhemotocSize.columnMax + GhemotocSpace.pageMargin * 2).fillMaxWidth()) { content() }
+    }
+}
+
+/** The covers alone, for a page that writes its own words above them. */
+@Composable
+internal fun ShelfCovers(stories: List<StoryCardAnswer>, onOpen: (StoryCardAnswer) -> Unit) =
+    ShelfColumn { ShelfCoversInColumn(stories, onOpen, rowsAtMost = SHELF_SIZE, viewMore = null) }
+
+/**
+ * The covers inside [ShelfColumn].
+ *
+ * The words on a cover can't grow, so with large text they are a list with title and writer.
+ *
+ * @param rowsAtMost how many that list shows: fewer where the shelf's name opens the rest.
+ */
+@Composable
+private fun ShelfCoversInColumn(
+    stories: List<StoryCardAnswer>,
+    onOpen: (StoryCardAnswer) -> Unit,
+    rowsAtMost: Int,
+    viewMore: ViewMore?,
+) {
+    if (hasLargeText()) return ShelfRows(stories.take(rowsAtMost), onOpen)
+    val margin = GhemotocSpace.pageMargin
+    val isPhone = !hasSideMenu(windowSize())
+    StoryShelf(
+        stories,
+        // A phone's covers scroll to the screen's edge; a tablet's stay in the page's column.
+        edge = if (isPhone) margin else GhemotocSpace.none,
+        onOpen = onOpen,
+        if (isPhone) Modifier else Modifier.padding(horizontal = margin),
+        viewMore = viewMore,
+    )
+}
+
+/** The shelf as rows with title and writer. */
+@Composable
+private fun ShelfRows(shown: List<StoryCardAnswer>, onOpen: (StoryCardAnswer) -> Unit) {
     Column(Modifier.padding(horizontal = GhemotocSpace.pageMargin)) {
         shown.forEachIndexed { index, story ->
             CompositionLocalProvider(LocalHasLineUnder provides (index < shown.lastIndex)) {

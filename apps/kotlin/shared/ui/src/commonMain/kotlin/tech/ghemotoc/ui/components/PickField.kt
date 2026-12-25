@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -31,19 +32,30 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param shown the picked value, or what to pick.
  * @param isChosen false while [shown] only says what to pick.
  * @param spokenName the field's name with its value.
+ * @param problem what to fix; it colors the edge and screen readers say it.
  * @param onOpen opens the list.
  */
 @Composable
-fun PickField(shown: String, isChosen: Boolean, spokenName: String, modifier: Modifier = Modifier, onOpen: () -> Unit) {
+fun PickField(
+    shown: String,
+    isChosen: Boolean,
+    spokenName: String,
+    modifier: Modifier = Modifier,
+    problem: String? = null,
+    onOpen: () -> Unit,
+) {
     val colors = GhemotocTokens.colors
     Box(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(GhemotocRadii.field))
             .clickable(role = Role.DropdownList, onClick = onOpen)
-            .semantics { contentDescription = spokenName },
+            .semantics {
+                contentDescription = spokenName
+                if (problem != null) error(problem)
+            },
     ) {
-        FieldFrame(hasProblem = false, isFocused = false) {
+        FieldFrame(hasProblem = problem != null, isFocused = false) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
                 verticalAlignment = Alignment.CenterVertically,
