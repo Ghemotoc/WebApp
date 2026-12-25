@@ -352,6 +352,10 @@ select results_eq(
        ('story_rank_snapshots', 0::bigint),
        ('story_restrictions', 0::bigint),
        ('story_revisions', 0::bigint),
+       -- The copy behind the rows of stories, and when it was written: read only by browse_stories()
+       -- (S1-E5-26).
+       ('story_row_entries', 0::bigint),
+       ('story_row_refreshes', 0::bigint),
        ('story_scores', 0::bigint),
        -- Stored search rows: staff only, visitors search through browse_stories() (QA-2a).
        ('story_search_documents', 0::bigint),
