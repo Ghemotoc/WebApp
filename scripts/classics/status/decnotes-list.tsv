@@ -85,6 +85,12 @@ decnotes	ru-dec-d6fcffce29	2	0	0	1	0	0	1	1913	33
 decnotes	it-the-pirates-of-malaysia	4	0	0	4	0	0	0		126
 decnotes	it-the-two-tigers	7	0	0	7	0	0	0		116
 decnotes	classic-19-the-rime-of-the-ancient-mariner	5	0	0	2	0	0	0		103
+deckidsg	pl-dec-panienka-z-okienka	37	0	0	37	0	0	0		2354
+deckidsg	pl-dec-jozki-jaski-i-franki	1	0	0	1	0	0	0		17
+deckidse	it-dec-ciuffettino	2	0	0	2	0	0	0		41
+deckidse	it-dec-lezioni-e-racconti-per-i-bambini	2	0	0	0	2	0	0		0
+deckidse	it-dec-memorie-di-un-pulcino	1	0	0	1	0	0	0		15
+decrepair	bn-dec-brajendranath-bandyopadhyay-selected-works	14	0	0	6	0	6	2	2 6	96
 # First group, catalogue part (25 Dec 2026): books in their original language, no translator or editor named, the notes the author's. Left out of the group: translations, antiquity, scripture, anthologies and poems, editions with an editor's notes, and false counts (licence points, figure letters, page markers).
 # outside_the_book: the mark stands in text the book does not hold (an editor's preface, a reviewer's appendix). on_a_title_left_out: the mark is on an essay's or chapter's title, which has no place for a mark in our form.
 # Checked again for the coordinator (25 Dec): 33 more original-language books from the 139. None joins the first group: their notes are an editor's or publisher's (Voltaire's B. and K., the pulp magazines' --Ed., Kline's Ace Books, Underhill in Roger Williams, Eddy's later editions), so they go to the second group; others have no notes in the source, or only references to plates we do not show (Micrographia), or labels that are not notes. Hume's Political Discourses has a named editor: second group. Wells's Anticipations already has its 49 notes in decnonfictiona.
@@ -92,3 +98,4 @@ decnotes	classic-19-the-rime-of-the-ancient-mariner	5	0	0	2	0	0	0		103
 # Second group (25 Dec): notes the source marks as the author's ("Note de l'auteur", "Przyp. Aut.", "Author's Note"), on whatever page they stand, when the sign names the book's own author (the coordinator, 25 Dec); every other note of these books stays out. 45 books.
 # Second group, left out and listed: fr-the-capitan (its 12 author's notes mark text the book does not hold); fr-ghosts-and-puppets and ru-dec-000dc200da (the note is on a title).
 # The Rime of the Ancient Mariner (25 Dec): Coleridge's own two notes of the 1817 Sibylline Leaves text (the furrow line, the lines owed to Wordsworth), numbered as the source; Wikisource's three errata notes stay out. The marginal glosses were already in the book.
+# Late sources (25 Dec): waiting books whose source was fetched on 24-25 Dec, under the first group's rules (original language, the author's unmarked notes on scan pages of a lifetime edition); notes go into the book's own waiting pack. Comtesse de Ségur's three books stay out (editions after 1874). Lezioni e racconti: both notes mark text the book does not hold.
