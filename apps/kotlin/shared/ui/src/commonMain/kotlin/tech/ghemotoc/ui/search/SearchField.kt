@@ -1,5 +1,6 @@
 /*
- * The search field on the lilac bar (APPS-HUB-5; boards A07 and A08).
+ * The search field on the lilac bar, with its Search button (APPS-HUB-5; S1-E5-28; boards A07 and
+ * A08).
  * Who calls it: SearchScreen, and the searches of the forums and spaces.
  * What it calls next: LocalAppNavigator for Back; whatever the screen passes for the rest.
  */
@@ -82,17 +83,19 @@ internal fun SearchBar(
     ) {
         val tooShort = words.tooShort.takeIf { isTooShort }
         Column(Modifier.widthIn(max = GhemotocSize.columnMax), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
-            FieldBox(
-                typed,
-                onValueChange = { actions.type(it.take(LONGEST_TERM)) },
-                words.name,
-                modifier,
-                FieldTyping(KeyboardOptions(imeAction = ImeAction.Search), onKeyboardDone = actions.search),
-                problem = tooShort,
-                placeholder = words.placeholder,
-                leading = { LeadingButton() },
-                trailing = if (typed.isEmpty()) null else ({ ClearButton(actions.clear) }),
-            )
+            SearchRow(typed, actions.search) {
+                FieldBox(
+                    typed,
+                    onValueChange = { actions.type(it.take(LONGEST_TERM)) },
+                    words.name,
+                    modifier,
+                    FieldTyping(KeyboardOptions(imeAction = ImeAction.Search), onKeyboardDone = actions.search),
+                    problem = tooShort,
+                    placeholder = words.placeholder,
+                    leading = { LeadingButton() },
+                    trailing = if (typed.isEmpty()) null else ({ ClearButton(actions.clear) }),
+                )
+            }
             if (tooShort != null) ProblemLine(tooShort)
         }
     }

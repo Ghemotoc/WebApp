@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -61,6 +62,7 @@ import tech.ghemotoc.ui.resources.common__website__help__searchResults
 import tech.ghemotoc.ui.resources.common__website__help__searchResults_zero
 import tech.ghemotoc.ui.resources.reading__storyPage__updated
 import tech.ghemotoc.ui.resources.search__form__clearLabel
+import tech.ghemotoc.ui.search.SearchRow
 import tech.ghemotoc.ui.settings.SettingsFrame
 import tech.ghemotoc.ui.settings.SettingsSkeleton
 import tech.ghemotoc.ui.story.interfaceLanguage
@@ -94,40 +96,57 @@ private fun HelpFrame(title: String, modifier: Modifier, content: @Composable Co
 /** Search, the topics and the questions. @param modifier size and padding from the frame. */
 @Composable
 internal fun HelpCenterScreen(modifier: Modifier) {
-    var query by rememberSaveable { mutableStateOf("") }
+    var typed by rememberSaveable { mutableStateOf("") }
+    // What the results are for. It follows the field only on Search (S1-E5-28; Robert, 25 Dec 2026).
+    var searched by rememberSaveable { mutableStateOf("") }
     val navigator = LocalAppNavigator.current
     HelpFrame(stringResource(Res.string.appHelp__helpCenter), modifier) { help ->
-        SearchHelp(query) { query = it }
-        if (query.isBlank()) {
+        SearchHelp(
+            typed,
+            onType = {
+                typed = it
+                // An emptied field brings the topics back.
+                if (it.isEmpty()) searched = ""
+            },
+            onSearch = { searched = typed.trim() },
+        )
+        if (searched.isEmpty()) {
             SettingsGroup(stringResource(Res.string.appHelp__topics)) {
                 help.topics.keys.forEach { topic -> row { SettingRow(topic, { navigator.open(AppRoute.HelpTopic(topic)) }) } }
             }
             Questions(help.questions)
         } else {
-            Results(help.matching(query))
+            Results(help.matching(searched))
         }
     }
 }
 
-/** The search field. */
+/** The search field; the keyboard goes once a search starts, so the results have the page. */
 @Composable
-private fun SearchHelp(query: String, onType: (String) -> Unit) {
+private fun SearchHelp(typed: String, onType: (String) -> Unit, onSearch: () -> Unit) {
+    val focus = LocalFocusManager.current
     val label = stringResource(Res.string.common__website__help__searchLabel)
-    FieldBox(
-        query,
-        onType,
-        label,
-        typing = FieldTyping(KeyboardOptions(imeAction = ImeAction.Search)),
-        placeholder = label,
-        leading = {
-            Icon(GhemotocIcons.Search, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
-        },
-        trailing = if (query.isEmpty()) {
-            null
-        } else {
-            { IconButton(GhemotocIcons.Close, stringResource(Res.string.search__form__clearLabel), { onType("") }) }
-        },
-    )
+    val search = {
+        onSearch()
+        if (typed.isNotBlank()) focus.clearFocus()
+    }
+    SearchRow(typed, search) {
+        FieldBox(
+            typed,
+            onType,
+            label,
+            typing = FieldTyping(KeyboardOptions(imeAction = ImeAction.Search), onKeyboardDone = search),
+            placeholder = label,
+            leading = {
+                Icon(GhemotocIcons.Search, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.meta)
+            },
+            trailing = if (typed.isEmpty()) {
+                null
+            } else {
+                { IconButton(GhemotocIcons.Close, stringResource(Res.string.search__form__clearLabel), { onType("") }) }
+            },
+        )
+    }
 }
 
 /** What the search found; how many is read out, because the list changes under the field. */

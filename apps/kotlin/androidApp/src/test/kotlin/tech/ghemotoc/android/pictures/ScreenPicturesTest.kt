@@ -54,6 +54,7 @@ class ScreenPicturesTest {
         compareOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
+        walkThroughSearch()
     }
 
     /** What a person without an account can open. */
@@ -289,6 +290,9 @@ class ScreenPicturesTest {
         Shot("cookery-large", route = COOKERY, textSize = LARGEST_TEXT, taps = listOf("Recipes")),
         Shot("classics", route = AppRoute.Classics),
         Shot("search", route = AppRoute.Search),
+        Shot("search-typed", route = AppRoute.Search, typed = "salt"),
+        Shot("search-typed-large", route = AppRoute.Search, typed = "salt", textSize = LARGEST_TEXT),
+        Shot("search-typed-fr-small", route = AppRoute.Search, typed = "salt", language = "fr", device = Device.SmallPhone),
         Shot("search-results", route = AppRoute.Search, searchFor = "salt"),
         Shot("search-results-large", route = AppRoute.Search, searchFor = "salt", textSize = LARGEST_TEXT),
         Shot("window-filter", route = AppRoute.Search, searchFor = "salt", taps = listOf("Filter")),
