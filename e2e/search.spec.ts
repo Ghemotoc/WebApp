@@ -15,6 +15,7 @@
  *   filters brings the stories back (S1-E5-16);
  * - the Spaces tab finds a seeded 16+ space by a word of its description, and never the seeded
  *   under-16 space for a visitor (board A08);
+ * - the field shows one ×, ours, and never the browser's beside it (S1-E5-30);
  * - before a search, the Spaces chip under the field makes the search open on the Spaces tab
  *   (board A07);
  * - the Writers tab finds a writer by username and opens their profile;
@@ -236,6 +237,22 @@ test.describe('search (S1-E5-04)', () => {
     } finally {
       runSql("update public.stories set language_code = 'ro' where slug = 'search-e2e-3'");
     }
+  });
+
+  test('the search field shows one ×, ours, never the browser’s too (S1-E5-30)', async ({
+    page,
+  }) => {
+    await page.goto('/search');
+    const field = page.getByRole('main').getByRole('searchbox');
+    await field.fill('drac');
+    await expect(
+      page.getByRole('main').getByRole('button', { name: 'Clear the search' }),
+    ).toHaveCount(1);
+    // The browser's own × would sit just left of ours: a press there must not empty the field.
+    const box = await field.boundingBox();
+    if (!box) throw new Error('The search field is not on the page.');
+    await page.mouse.click(box.x + box.width - 64, box.y + box.height / 2);
+    await expect(field).toHaveValue('drac');
   });
 
   test('typing shows nothing; Search does, on a phone too (S1-E5-28)', async ({ page }) => {
