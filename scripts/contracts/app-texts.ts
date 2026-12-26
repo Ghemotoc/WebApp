@@ -48,6 +48,7 @@ export const websiteOnlyFiles: readonly string[] = [
   'landingPages',
   'llms',
   'pageHeads',
+  'pageNumbers',
   'searchPages',
   'seo',
 ];

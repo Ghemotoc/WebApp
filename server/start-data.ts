@@ -19,6 +19,10 @@
  *    Read's two shelves were always later than that, so Read got slower instead of quicker.)
  * Who gets them: only a browser opening a page, never a robot, and nobody for a minute after the
  * database was slow (start-data-gate.ts). Everyone else gets the same page without the answers.
+ * The page's links (S1-E5-35, 26 Dec 2026): the last lines also hold the links the screen shows, as
+ * plain HTML, for everyone (server/page-links.ts). A crawler never runs the app, so without them it
+ * found no way from the home page to a story. For a robot only the lists of stories are read, and
+ * their answers are kept for the next robot (crawler-list-cache.ts).
  * Security: every read is made as a visitor, with the public key and the visitor's own signed
  * country, so row-level security answers exactly what this visitor's browser would get. The page
  * then holds this visitor's country, so it is marked private and no shared cache may keep it.
@@ -27,11 +31,12 @@
  * does no harm (the browser asks for it), and e2e/start-data.spec.ts says which one it is.
  * Who calls it: the page functions in functions/ (through cloudflareStartData()) and
  * server/pages-functions-plugin.ts locally.
- * What it calls: the database's REST endpoint, start-data-gate.ts, signup-context.ts and
- * signup-ip.ts.
+ * What it calls: the database's REST endpoint, start-data-gate.ts, crawler-list-cache.ts,
+ * page-links.ts, signup-context.ts and signup-ip.ts.
  */
 import { firstVisitLanguageOf } from '../src/lib/browser-language.ts';
 import { landingPageArguments } from '../src/lib/landingPageRead.ts';
+import { pageFromSearch, storiesPerPage } from '../src/lib/pageNumbers.ts';
 import {
   START_DATA_ELEMENT_ID,
   startRequestKey,
@@ -41,11 +46,13 @@ import {
 import { pageLanguageOf, pathWithoutPlace, plainAddressLanguage } from '../src/lib/websitePlace.ts';
 import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages.ts';
 
+import { crawlerListFetch } from './crawler-list-cache.ts';
 import type { DatabaseSettings } from './link-preview.ts';
+import { linkedPageOf, pageLinks, pageLinksHtml, type LinkedPage } from './page-links.ts';
 import { pageReadLimit, readForPage } from './page-read.ts';
 import { countryOfConnection, signupContextOf } from './signup-context.ts';
 import { makeSignupIpToken } from './signup-ip.ts';
-import { noteReadsAhead, shouldReadAhead } from './start-data-gate.ts';
+import { noteReadsAhead, readAheadFor } from './start-data-gate.ts';
 
 /**
  * The longest the page's last lines wait for these reads, counted from its request. A shelf takes
@@ -53,6 +60,18 @@ import { noteReadsAhead, shouldReadAhead } from './start-data-gate.ts';
  * asked for again by the browser and came more than a second later (S1-E4-14).
  */
 const LONGEST_WAIT_MILLISECONDS = 1500;
+
+/**
+ * The same for a robot: it shows nobody a page, so it can wait for a slow list, and a page without
+ * its links would send it nowhere (S1-E5-35).
+ */
+const LONGEST_ROBOT_WAIT_MILLISECONDS = 5000;
+
+/**
+ * A robot's answer that took longer than this is used, but counts as late (start-data-gate.ts): a
+ * robot waits so long that a slow database would otherwise pass for a quick one.
+ */
+const LATE_FOR_ROBOT_MILLISECONDS = 3000;
 
 /** One read of the first screen: a database function with its arguments, or a table's address. */
 interface StartRead {
@@ -81,6 +100,11 @@ interface StartPage {
   language: string;
   /** The visitor's country, two capital letters, or null when it isn't known. */
   country: string | null;
+  /**
+   * The part of a story list the address asks for (src/lib/pageNumbers.ts), 1 when left out; null
+   * while a filter narrows the list, whose stories the app then reads itself.
+   */
+  listPage?: number | null;
 }
 
 /** What the server that runs this knows. */
@@ -178,6 +202,11 @@ const countriesWithMembers: StartRead = {
   body: {},
 };
 
+/** The categories in the order the screens show them (useStoryCategories). */
+const categoriesInOrder: StartRead = {
+  target: 'categories?select=slug,position&order=position.asc',
+};
+
 /** Staff's own search words, read by Read, Together and the help centre (SEO-META-1). */
 const searchWords: StartRead = { target: 'rpc/public_page_search_overrides', body: {} };
 
@@ -191,7 +220,7 @@ function homeReads(page: StartPage): StartRead[] {
     { target: 'rpc/writing_right_now', body: {} },
     { target: 'rpc/landing_classics_count', body: {} },
     { target: 'rpc/home_comment_card', body: {} },
-    { target: 'categories?select=slug,position&order=position.asc' },
+    categoriesInOrder,
     publicShelf('trending', page.language),
     publicShelf('completed', page.language),
     shelf({ list_kind: 'classics', languages_first: page.language }),
@@ -230,6 +259,8 @@ function discoverReads(page: StartPage): StartRead[] {
     countriesWithMembers,
     // The ad place after the first row, asked for as soon as that row shows.
     { target: 'rpc/page_ads', body: { page_key: 'discover', context: {} } },
+    // The genre rows, whose pages the first HTML links to (S1-E5-35).
+    categoriesInOrder,
     // The first row (S1-E4-14), for the reader's own country when it has members.
     {
       ...publicShelf('popular', page.language),
@@ -271,6 +302,78 @@ function promptsReads(page: StartPage): StartRead[] {
   return [{ target: 'rpc/prompts_page', body: { wanted_language: page.language } }];
 }
 
+/** The sort of the named lists that have one of their own (listDefaultSort()); the rest: popular. */
+const ownListSorts: Record<string, string | undefined> = {
+  new: 'newest',
+  updated: 'updated',
+  shared: 'shared',
+};
+
+/** The named lists a visitor may open (discoverListKinds, without a member's own two). */
+const visitorLists = ['popular', 'rising', 'shared', 'updated', 'new', 'completed', 'classics'];
+
+/**
+ * A tag or a category as the address spells it, "%20" read as a space.
+ *
+ * @param name - the last part of the address
+ * @returns the name; the text as it is when it can't be read, which names no list
+ */
+function decodedName(name: string): string {
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return name;
+  }
+}
+
+/**
+ * What a list page's address asks browse_stories() for, as StoryListPage does.
+ *
+ * @param path - the path without its language ("/discover/c/poetry")
+ * @returns the list, its key and its filter; null for an address that is no list of this kind
+ */
+function listWanted(path: string): Record<string, string> | null {
+  const [, area, name] = /^\/discover\/(all|c|g|m|t)\/([^/]+)$/.exec(path) ?? [];
+  if (name === undefined) return null;
+  if (area === 'all') {
+    if (name !== 'cookbooks' && !visitorLists.includes(name)) return null;
+    return { list_kind: name, sort_order: ownListSorts[name] ?? 'popular' };
+  }
+  const others: Record<string, Record<string, string>> = {
+    c: { list_kind: 'category', list_key: decodedName(name) },
+    t: { list_kind: 'tag', list_key: decodedName(name) },
+    // A genre's or a mood's page is the popular list with that one filter.
+    g: { list_kind: 'popular', genre_slug: name },
+    m: { list_kind: 'popular', mood_slug: name },
+  };
+  return { ...others[area ?? ''], sort_order: 'popular' };
+}
+
+/**
+ * A story list (StoryListPage): the part of it the address asks for (S1-E5-35).
+ *
+ * @param path - the path without its language
+ * @param page - the language, the country and the part of the list
+ * @returns the list's reads; null for any other address, and while a filter narrows the list
+ */
+function listReads(path: string, page: StartPage): StartRead[] | null {
+  const wanted = listWanted(path);
+  const { listPage = 1 } = page;
+  if (wanted === null || listPage === null) return null;
+  // Every list but the classics follows the languages someone reads (followsReadingLanguages()).
+  const language = wanted.list_kind === 'classics' ? {} : { language: page.language };
+  const body = {
+    ...wanted,
+    ...language,
+    page_size: storiesPerPage,
+    page_offset: (listPage - 1) * storiesPerPage,
+  };
+  const list: StartRead = { target: 'rpc/browse_stories', body };
+  if (wanted.list_kind !== 'popular' || page.country === null) return [list];
+  // The popular list ranks by the reader's own country when it has members.
+  return [countriesWithMembers, { ...list, popularIn: page.country }];
+}
+
 /** The pages with one fixed address. */
 const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefined> = {
   '/': homeReads,
@@ -309,8 +412,25 @@ function namedPageReads(path: string, page: StartPage): StartRead[] | null {
  */
 export function startReadsFor(page: StartPage): StartRead[] {
   const path = page.path.replace(/\/+$/, '') || '/';
-  const reads = wholePathReads[path]?.(page) ?? namedPageReads(path, page);
+  const reads = wholePathReads[path]?.(page) ?? namedPageReads(path, page) ?? listReads(path, page);
   return reads === null ? [] : [...frameReads(page), ...reads];
+}
+
+/** The reads whose answers hold links: the lists of stories and what they need to be asked. */
+const linkTargets: readonly string[] = [
+  'rpc/browse_stories',
+  countriesWithMembers.target,
+  categoriesInOrder.target,
+];
+
+/**
+ * The reads a robot's page needs for its links (S1-E5-35): the page's lists of stories only.
+ *
+ * @param page - the path, language, country and part of the list
+ * @returns the reads; none for a page without stories
+ */
+export function linkReadsFor(page: StartPage): StartRead[] {
+  return startReadsFor(page).filter((read) => linkTargets.includes(read.target));
 }
 
 /**
@@ -473,6 +593,28 @@ function dataElement(data: StartData): string {
 }
 
 /**
+ * The page's last lines: its links, and the answers when the app will read them.
+ *
+ * @param reads - the page's reads, ended or as far as they got
+ * @returns the HTML that goes before </body>
+ */
+function lastLines(reads: ReadsUnderWay): string {
+  const links = pageLinksHtml(pageLinks(reads.page, reads.data.visitors));
+  return reads.isForApp ? links + dataElement(reads.data) : links;
+}
+
+/**
+ * Where a page's last lines go: before </body>, or at the very end of a page without one.
+ *
+ * @param html - the built page
+ * @returns the place in the text
+ */
+function endOfBody(html: string): number {
+  const bodyEnd = html.lastIndexOf('</body>');
+  return bodyEnd === -1 ? html.length : bodyEnd;
+}
+
+/**
  * Sends a page in two parts: everything up to </body> now, the answers and the last lines once the
  * reads have ended.
  *
@@ -484,15 +626,13 @@ function bodyInTwoParts(html: string, reads: ReadsUnderWay): ReadableStream<Uint
   const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
   const writer = writable.getWriter();
   const bytes = new TextEncoder();
-  // A page without </body> (none of ours) gets the answers at its very end.
-  const bodyEnd = html.lastIndexOf('</body>');
-  const cut = bodyEnd === -1 ? html.length : bodyEnd;
+  const cut = endOfBody(html);
   const send = async () => {
     // Step 1: the page itself, at once.
     await writer.write(bytes.encode(html.slice(0, cut)));
     // Step 2: whatever has arrived when the reads end or the waiting time is up.
     await reads.finished;
-    await writer.write(bytes.encode(dataElement(reads.data) + html.slice(cut)));
+    await writer.write(bytes.encode(lastLines(reads) + html.slice(cut)));
     await writer.close();
   };
   // A visitor who left closes the stream, and then nobody waits for the rest: nothing to do.
@@ -501,11 +641,11 @@ function bodyInTwoParts(html: string, reads: ReadsUnderWay): ReadableStream<Uint
 }
 
 /**
- * Sends the built page with the answers in it.
+ * Sends the built page with its links and the answers in it.
  *
  * @param page - the built page
  * @param reads - the page's reads under way
- * @returns the page, marked private; any other kind of answer unchanged
+ * @returns the page, marked private when it holds answers; any other kind of answer unchanged
  */
 async function pageWithData(page: Response, reads: ReadsUnderWay): Promise<Response> {
   const isHtml = (page.headers.get('Content-Type') ?? '').includes('text/html');
@@ -513,6 +653,13 @@ async function pageWithData(page: Response, reads: ReadsUnderWay): Promise<Respo
   const headers = new Headers(page.headers);
   headers.delete('Content-Length');
   headers.delete('ETag');
+  // A page without reads holds nothing of this visitor's: its links are the same for everyone.
+  if (reads.asked === 0) {
+    const html = await page.text();
+    const cut = endOfBody(html);
+    const whole = html.slice(0, cut) + lastLines(reads) + html.slice(cut);
+    return new Response(whole, { status: page.status, headers });
+  }
   // A page that went out without its words is kept by nobody (standInPage in page-read.ts).
   if (headers.get('Cache-Control') !== 'no-store') {
     headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
@@ -522,18 +669,52 @@ async function pageWithData(page: Response, reads: ReadsUnderWay): Promise<Respo
 
 /** One page's reads while they run. */
 interface ReadsUnderWay {
+  /** The page the links are for. */
+  page: LinkedPage;
+  /** True when the app will read the answers; false for a robot, which gets the links alone. */
+  isForApp: boolean;
   /** The answers that have arrived so far. */
   data: StartData;
   /** How many reads the page makes; 0 for a page not listed in startReadsFor(). */
   asked: number;
-  /** How many were answered so far. */
-  answered: number;
+  /** How many were answered in time so far. */
+  inTime: number;
   /** Ends when every read has ended, or when the page has waited long enough. */
   finished: Promise<unknown>;
 }
 
 /**
- * Begins every read the page's first screen makes.
+ * The reads one request needs.
+ *
+ * @param request - the page's request
+ * @param page - its path, language, country and part of a list
+ * @returns the whole first screen's for a browser, the lists of stories for a robot, none while
+ *   the database is slow
+ */
+function readsNeeded(request: Request, page: StartPage): StartRead[] {
+  const readAhead = readAheadFor(request);
+  if (readAhead === 'nothing') return [];
+  return readAhead === 'links' ? linkReadsFor(page) : startReadsFor(page);
+}
+
+/**
+ * The database for a robot's reads: lists another robot asked for before come from the cache.
+ *
+ * @param settings - the database, with the page's shared fetch and its waiting time
+ * @param country - the country sent along with each read, or null when none is sent
+ * @returns the same settings with the fetch that keeps the lists
+ */
+function settingsForRobot(
+  settings: DatabaseSettings,
+  country: StartCountry | null,
+): DatabaseSettings {
+  // Without a token the database is told no country (keepAnswer), so none belongs to the answer.
+  const toldCountry = country?.token ? country.country : null;
+  return { ...settings, fetch: crawlerListFetch(settings.fetch ?? fetch, toldCountry) };
+}
+
+/**
+ * Begins every read the page's first screen makes, or for a robot the reads of its links.
  *
  * @param request - the page's request
  * @param host - the database, the secrets and Cloudflare's country
@@ -546,20 +727,27 @@ function beginReads(
   settings: DatabaseSettings,
 ): ReadsUnderWay {
   const language = likelyLanguageOf(request);
-  const path = pathWithoutPlace(new URL(request.url).pathname);
+  const url = new URL(request.url);
+  const path = pathWithoutPlace(url.pathname);
   const country = countryOfConnection(request, host.cloudflareCountry);
-  const reads = startReadsFor({ path, language, country });
+  const listPage = pageFromSearch(url.searchParams);
+  const reads = readsNeeded(request, { path, language, country, listPage });
+  const isForApp = readAheadFor(request) === 'first-screen' && reads.length > 0;
   const data: StartData = { language, country: null, everyone: {}, visitors: {} };
-  const underWay = { data, answered: 0 };
+  const underWay = { data, inTime: 0 };
   // The signed country first (worked out here, no trip), then every read at once.
   const allReads = (async () => {
     if (reads.length === 0) return;
     data.country = await countryFor(request, host);
+    const database = isForApp ? settings : settingsForRobot(settings, data.country);
     const keep = async (read: StartRead) => {
-      if (await keepAnswer(read, data, settings)) underWay.answered += 1;
+      const askedAt = Date.now();
+      const isKept = await keepAnswer(read, data, database);
+      const isLate = !isForApp && Date.now() - askedAt > LATE_FOR_ROBOT_MILLISECONDS;
+      if (isKept && !isLate) underWay.inTime += 1;
       // A nearly empty shelf is read once more in every language, as the app does (S1-E5-24).
       const second = fillingRead(read, data);
-      if (second !== null) await keepAnswer(second, data, settings);
+      if (second !== null) await keepAnswer(second, data, database);
     };
     // Read's Popular row needs the list of countries first; every other read starts at once.
     const countriesAreIn = reads.includes(countriesWithMembers)
@@ -575,13 +763,14 @@ function beginReads(
     ]);
   })();
   const longestWait = new Promise((resolve) => {
-    setTimeout(resolve, LONGEST_WAIT_MILLISECONDS);
+    setTimeout(resolve, isForApp ? LONGEST_WAIT_MILLISECONDS : LONGEST_ROBOT_WAIT_MILLISECONDS);
   });
   // How the reads went is noted when the wait is over, whether or not the page used them.
   const finished = Promise.race([allReads, longestWait]).then(() => {
-    noteReadsAhead(reads.length, underWay.answered);
+    noteReadsAhead(isForApp ? 'first-screen' : 'links', reads.length, underWay.inTime);
   });
-  return Object.assign(underWay, { asked: reads.length, finished });
+  const page = linkedPageOf(url, path);
+  return Object.assign(underWay, { page, isForApp, asked: reads.length, finished });
 }
 
 /**
@@ -599,16 +788,12 @@ export function startDataFor(request: Request, host: StartDataHost): StartDataRu
   }
   // One shared fetch and one waiting time for the page's head and for these answers together.
   const settings = { supabaseUrl, anonKey, fetch: sharedFetch(), giveUp: pageReadLimit() };
-  // Step 2: a robot, or anyone while the database is slow, gets the page without the answers.
-  if (!shouldReadAhead(request)) return { settings, intoPage: (answer) => answer };
+  // Step 2: the reads; none for a robot on a page without stories, or while the database is slow.
   const reads = beginReads(request, host, settings);
   return {
     settings,
-    // Step 3: once the page is built it leaves, and the answers follow in its last lines.
-    intoPage: async (answer) => {
-      const page = await answer;
-      return reads.asked === 0 ? page : pageWithData(page, reads);
-    },
+    // Step 3: once the page is built it leaves; its links and the answers follow in its last lines.
+    intoPage: async (answer) => pageWithData(await answer, reads),
   };
 }
 

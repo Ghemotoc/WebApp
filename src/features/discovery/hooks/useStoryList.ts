@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useReadingLanguageFilter } from '@/features/language/hooks/useReadingLanguages';
+import { storiesBefore, storiesPerPage } from '@/lib/pageNumbers';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import {
@@ -23,29 +24,34 @@ import {
 
 import { storyListQueryKey } from './useStoryShelf';
 
-/** Stories per page: four rows of six on a wide screen (board 3.10). */
-export const storiesPerPage = 20;
-
 /**
  * Where the next page starts.
  *
  * @param lastPage - the page just read
- * @param allPages - every page so far
- * @returns the offset of the next page, or undefined when every story is shown
+ * @param _allPages - every page so far (not needed)
+ * @param lastOffset - where the page just read started
+ * @returns the offset of the next page, or undefined when the list ends here
  */
-function nextOffset(lastPage: StoryListPage, allPages: StoryListPage[]): number | undefined {
-  const shown = allPages.reduce((count, page) => count + page.stories.length, 0);
-  return shown < lastPage.total && lastPage.stories.length > 0 ? shown : undefined;
+function nextOffset(
+  lastPage: StoryListPage,
+  _allPages: StoryListPage[],
+  lastOffset: number,
+): number | undefined {
+  const next = lastOffset + lastPage.stories.length;
+  return next < lastPage.total && lastPage.stories.length > 0 ? next : undefined;
 }
 
 /**
  * Follows one list, page by page.
  *
  * @param request - the list, its filters and its sort
+ * @param isReady - false while something the list needs isn't known yet
+ * @param startPage - the page the list starts on, counted from 1 ("?page=3"; S1-E5-35), or null for a list
+ *   without page numbers
  * @returns total (null while loading), every story loaded so far, hasMore, loadMore(),
  *   isLoadingMore, isLoaded and loadFailed
  */
-export function useStoryList(request: ListRequest, isReady = true) {
+export function useStoryList(request: ListRequest, isReady = true, startPage: number | null = 1) {
   const { userId, isKnown } = useSession();
   // The languages the reader reads (MARKETS-2c); null until known, so the list loads once.
   const reading = useReadingLanguageFilter();
@@ -61,9 +67,10 @@ export function useStoryList(request: ListRequest, isReady = true) {
       reading.languages,
       reading.isDefault,
       i18n.language,
+      startPage,
     ],
     enabled: isReady && isKnown && reading.languages !== null,
-    initialPageParam: 0,
+    initialPageParam: storiesBefore(startPage),
     getNextPageParam: nextOffset,
     queryFn: async ({ pageParam }) => {
       const client = await getSupabaseClient();

@@ -970,7 +970,9 @@
    * draws the top bar and grey blocks. Without JavaScript the <noscript> rule in index.html shows
    * the words again, since the app will never replace them.
    */
-  #root > :not(div) {
+  #root > :not(div),
+  /* The page's links, in its last lines until the app draws its own (S1-E5-35). */
+  #start-links {
     position: absolute;
     width: 1px;
     height: 1px;

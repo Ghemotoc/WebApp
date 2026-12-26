@@ -11,7 +11,7 @@
  * story, /u/:handle/stories, is ProfileStoriesPage (board C05).
  * What it shows: StoryListHeader (the title, then a lead with the list's sentence, its count and
  * the rating line), the "Filter and sort" button and its panel, then the stories as a grid with
- * "Show 20 more" (StoryGrid; Popular and Most shared number their cards in their own order), and
+ * "Show 20 more" and the list's page numbers (StoryGrid, PageNumbers; S1-E5-35; Popular and Most shared number their cards in their own order), and
  * beside a list named by its kind alone a side column with "Other lists" (NEWLOOK-4b), with the
  * list's banner across the grid after every two rows (bundle G7e; Robert, 20 Nov 2026; user
  * stories 1.5 and 1.9, boards A05, A06 and A09). Filters
@@ -31,6 +31,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import { pageFromSearch, storiesBefore } from '@/lib/pageNumbers';
 import type { SearchTitleKind } from '@/lib/searchTitleWords';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
@@ -46,6 +47,7 @@ import {
 } from '../hooks/useGenrePage';
 import { useListSearchName } from '../hooks/useListSearchName';
 import { useListTitle } from '../hooks/useListTitle';
+import { useTitleOfListPart } from '../hooks/useTitleOfListPart';
 import { useSavedSearchRoute } from '../hooks/useSavedSearchPage';
 import { useStoryList } from '../hooks/useStoryList';
 import { listDefaultSort, listFromParams, requestFromAddress } from '../lib/listAddresses';
@@ -57,6 +59,7 @@ import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 import { CookbookChipRow } from './CookbookChipRow';
 import { DiscoverShelf } from './DiscoverShelf';
 import { OtherLists } from './OtherLists';
+import { PageNumbers } from './PageNumbers';
 import { StoryGrid, type StoryGridAd } from './StoryGrid';
 import { PopularInNote } from './PopularInNote';
 import { StoryListFilters } from './StoryListFilters';
@@ -158,6 +161,7 @@ function isRankedList(request: ListRequest, sortOrder: SortOrder): boolean {
  * @param request - the list with its filters
  * @param sortOrder - the sort in use (a ranked list numbers its cards only in its own order)
  * @param list - what useStoryList() answered
+ * @param page - the page the address names, or null while a filter narrows the list
  * @param onClearFilters - takes every filter away
  * @returns the grid, an empty state or an error
  */
@@ -165,11 +169,13 @@ function ListResults({
   request,
   sortOrder,
   list,
+  page,
   onClearFilters,
 }: {
   request: ListRequest;
   sortOrder: SortOrder;
   list: ReturnType<typeof useStoryList>;
+  page: number | null;
   onClearFilters: () => void;
 }) {
   const { t } = useDiscoveryTranslation();
@@ -177,15 +183,19 @@ function ListResults({
   if (!list.isLoaded) return <PagePlaceholder shape="list" isInsidePage />;
   if (list.stories.length > 0) {
     return (
-      <StoryGrid
-        stories={list.stories}
-        hasMore={list.hasMore}
-        isLoadingMore={list.isLoadingMore}
-        onLoadMore={list.loadMore}
-        ad={gridAdFor(request)}
-        cardLines={request.kind === 'classics' ? 'writer' : 'reads'}
-        isRanked={isRankedList(request, sortOrder)}
-      />
+      <>
+        <StoryGrid
+          stories={list.stories}
+          hasMore={list.hasMore}
+          isLoadingMore={list.isLoadingMore}
+          onLoadMore={list.loadMore}
+          ad={gridAdFor(request)}
+          cardLines={request.kind === 'classics' ? 'writer' : 'reads'}
+          isRanked={isRankedList(request, sortOrder)}
+          firstPlace={storiesBefore(page) + 1}
+        />
+        <PageNumbers current={page} total={list.total} />
+      </>
     );
   }
   if (hasFilters(request)) {
@@ -289,6 +299,7 @@ function GenreTop({ request, genreName }: { request: ListRequest; genreName: str
  * @param props.request - the list with its filters
  * @param props.sortOrder - the sort in use
  * @param props.list - what useStoryList() answered
+ * @param props.page - the page the address names, or null while a filter narrows the list
  * @param props.genreName - the list's title, used on a genre page
  * @param props.onChange - applies a new set of filters
  * @returns the list's body
@@ -297,12 +308,14 @@ function ListBody({
   request,
   sortOrder,
   list,
+  page,
   genreName,
   onChange,
 }: {
   request: ListRequest;
   sortOrder: SortOrder;
   list: ReturnType<typeof useStoryList>;
+  page: number | null;
   genreName: string;
   onChange: (next: ListRequest) => void;
 }) {
@@ -321,6 +334,7 @@ function ListBody({
         request={request}
         sortOrder={sortOrder}
         list={list}
+        page={page}
         onClearFilters={() => onChange(withoutFilters(request))}
       />
     </>
@@ -393,14 +407,19 @@ function KnownListPage({
   // MARKETS-2d: Popular starts on the reader's country; the list waits until that is known.
   const withCountry = useWithPopularIn({ ...addressRequest, sortOrder });
   const request = withCountry ?? { ...addressRequest, sortOrder };
+  // S1-E5-35: "?page=3" starts the list at its 41st story.
+  const page = pageFromSearch(search);
   // COOK-4e: with a chip on, the stories come from the cookbooks list, genre kept.
-  const list = useStoryList(cookbookListOf(request), withCountry !== null);
+  const list = useStoryList(cookbookListOf(request), withCountry !== null, page);
   const heading = usePinnedLabelTitle(useListTitle(request, list.stories), pinned);
   // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters, as
   // the server writes it; SEARCHWORDS-1 adds the form's words ("Poezie: poezii și versuri ·
   // De citit gratuit · SiteName").
   const searchName = useListSearchName(heading.title, kind, listKey, pinned);
-  const searchTitle = useSearchTitle(searchName, searchTitleKindOf(kind, pinned));
+  const searchTitle = useSearchTitle(
+    useTitleOfListPart(searchName, page),
+    searchTitleKindOf(kind, pinned),
+  );
   // Step 2: a filter change rewrites the address in place (no new history entry per click),
   // or opens another genre's page (SEO-FIX-6).
   const changeRequest = useListChange(sortOrder, pinned);
@@ -430,6 +449,7 @@ function KnownListPage({
             request={request}
             sortOrder={sortOrder}
             list={list}
+            page={page}
             genreName={heading.title}
             onChange={changeRequest}
           />

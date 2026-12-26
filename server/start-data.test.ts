@@ -140,7 +140,9 @@ describe('the answers the server sends along', () => {
 
     const rest = nextPart();
     await vi.advanceTimersByTimeAsync(1500);
-    expect(await rest).toMatch(/^<script .*id="start-data">.*<\/script>\s*<\/body><\/html>$/);
+    expect(await rest).toMatch(
+      /^<nav id="start-links">.*<\/nav>\s*<script .*id="start-data">.*<\/script>\s*<\/body><\/html>$/,
+    );
   });
 
   it('send a question the page and the app both ask only once', async () => {
@@ -229,15 +231,15 @@ describe('the pages that go out without the answers', () => {
     ['a link preview', named('WhatsApp/2.24')],
     ['a request without a name', noName],
     ['a request that is not a browser opening a page', noDocument],
-  ])('%s gets the page as it was built, with no extra read', async (_who, headers) => {
+  ])('%s gets a story page with its links alone, with no extra read', async (_who, headers) => {
     const database = vi.fn(async () => Response.json([]));
     vi.stubGlobal('fetch', database);
-    const built = await builtPage();
 
     const run = startDataFor(pageRequest('/s/a-story', headers), host);
+    const html = await (await run.intoPage(builtPage())).text();
 
-    // The very same answer: its words, its headers and nothing added.
-    expect(await run.intoPage(Promise.resolve(built))).toBe(built);
+    expect(html).toContain('<a href="/discover">');
+    expect(html).not.toContain('start-data');
     expect(database).not.toHaveBeenCalled();
     // The page's own title and words still come from the database.
     await run.settings.fetch?.('https://database.example/rest/v1/rpc/get_link_preview');

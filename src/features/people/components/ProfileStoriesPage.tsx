@@ -31,7 +31,8 @@ import {
   type CompletionStatus,
   type ListRequest,
 } from '@/features/discovery/api/storyLists';
-import { storiesPerPage, useStoryList } from '@/features/discovery/hooks/useStoryList';
+import { useStoryList } from '@/features/discovery/hooks/useStoryList';
+import { storiesPerPage } from '@/lib/pageNumbers';
 
 import type { WriterProfile } from '../api/writerProfile';
 import { useWriterProfile } from '../hooks/useWriterProfile';

@@ -16,7 +16,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PlaceholderShelf } from '@/components/ui/PlaceholderShelf';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
 import { ListedStoryCard } from '@/features/discovery/components/ListedStoryCard';
-import { storiesPerPage } from '@/features/discovery/hooks/useStoryList';
+import { storiesPerPage } from '@/lib/pageNumbers';
 
 import { workKinds, type AuthorPageData, type WorkKind } from '../api/authorPage';
 import { useAuthorWorks } from '../hooks/useAuthorWorks';

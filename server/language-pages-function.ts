@@ -1,7 +1,8 @@
 /**
  * What answers every address that starts with a language, such as "/ro/discover" or "/sv/help".
  *
- * - The app pages (LANG-2; Robert, 17 Dec 2026): "/ro/discover", a category, genre, mood
+ * - The app pages (LANG-2; Robert, 17 Dec 2026): "/ro/discover", a named list
+ *   ("/ro/discover/all/classics", S1-E5-35), a category, genre, mood
  *   (MOODS-3) or tag list ("/ro/discover/g/romance"), a saved search ("/ro/discover/poetry/sad", SAVED-1),
  *   "/ro/forums", "/ro/prompts" (S1-E11-107), a classic writer's page ("/ro/authors/ion-creanga", S1-E5-17),
  *   "/ro/contact" and a legal page ("/ro/legal/terms", S1-E14-10) go to the same
@@ -16,6 +17,7 @@
  */
 import { onRequestGet as authorPage } from '../functions/authors/[slug]';
 import { onRequestGet as contactPage } from '../functions/contact';
+import { onRequestGet as shelfListPage } from '../functions/discover/all/[list]';
 import { onRequestGet as categoryPage } from '../functions/discover/c/[slug]';
 import { onRequestGet as genrePage } from '../functions/discover/g/[genre]';
 import { onRequestGet as discoverPage } from '../functions/discover/index';
@@ -41,6 +43,7 @@ interface LanguageAppPage {
 /** The app pages, matched on the path after the language. */
 const languageAppPages: LanguageAppPage[] = [
   { pattern: /^\/discover\/?$/, answer: discoverPage },
+  { pattern: /^\/discover\/all\/[^/]+\/?$/, answer: shelfListPage },
   { pattern: /^\/discover\/c\/[^/]+\/?$/, answer: categoryPage },
   { pattern: /^\/discover\/g\/[^/]+\/?$/, answer: genrePage },
   { pattern: /^\/discover\/m\/[^/]+\/?$/, answer: moodPage },

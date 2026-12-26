@@ -13,7 +13,7 @@ import { fetchListPageHead, handleListPage } from '../../../../server/list-page-
 import { openLanguagesOf } from '../../../../server/open-languages';
 import { withPageSearchOverride } from '../../../../server/page-search-override';
 import { withSecurityHeaders } from '../../../../server/security-headers';
-import { pageReadLimit } from '../../../../server/page-read';
+import { cloudflareStartData } from '../../../../server/start-data';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -33,13 +33,11 @@ interface PagesContext {
  * @returns the app's page with the list's search and share tags
  */
 export const onRequestGet = async (context: PagesContext): Promise<Response> => {
-  const settings = {
-    supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-    anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-    giveUp: pageReadLimit(),
-  };
+  // S1-E5-35: the list's stories start loading now; the page's links and the first screen's
+  // answers go out with its last lines.
+  const { settings, intoPage } = cloudflareStartData(context);
   // SEO-META-1: staff's own search words over the automatic ones, read at the same time.
-  const answer = await withPageSearchOverride(
+  const answer = withPageSearchOverride(
     context.request,
     settings,
     handleListPage(context.request, {
@@ -52,5 +50,5 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     }),
   );
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
-  return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');
+  return withSecurityHeaders(await intoPage(answer), context.env.VITE_SUPABASE_URL ?? '');
 };
