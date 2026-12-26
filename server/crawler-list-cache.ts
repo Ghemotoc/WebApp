@@ -106,7 +106,7 @@ async function keepList(
  * when it isn't. Every other request is sent as it is.
  *
  * @param ask - the fetch that asks the database
- * @param site - the site's own address ("https://ghemotoc.example")
+ * @param site - the site's own address ("https://site.example")
  * @param country - the country the database is told, two capital letters, or null when it is told none
  * @returns a function that works like fetch
  */
