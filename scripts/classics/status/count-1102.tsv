@@ -1,2 +1,4 @@
 run	home_checks	answers_1102	pr_1088	note
 51930763711	18	5	before	decrating decrepair parts 1 to 12; stopped before part 13 (three 1102s)
+51933199638	56	0	before	decrating decrepair parts 13 to 68 (10:16 to 10:54); count line lost to the cancel, counted from the log: one home check a part, no 1102 or Discover line
+51933199638	211	0	after	parts 69 to 278 (10:54 to 13:16); cancelled at 13:16:20 for the writer-pages release during part 279; no 1102 or Discover line; split run, not a deciding run
