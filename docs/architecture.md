@@ -525,7 +525,7 @@ Three sessions build in parallel from 23 Oct 2026 (Lane A: stories, chapters and
 | `public.reportable_item_summary(item_type reportable_type, item_id uuid) returns text` | One branch per enum value: a few words saying what was reported (a story's title, "chapter 3 of …", a comment's first words), for the moderation queue | S1-E10-01 | the queue (S1-E10-03a) |
 | `public.is_moderated_away(item_type reportable_type, item_id uuid) returns boolean` | Built in S1-E10-06. True when staff hid or removed the item (`moderated_items`); `moderated_state_of()` says which, so a screen can draw "[Removed by the moderation team]". Every public read policy on user content adds `and not public.is_moderated_away('<type>', id)`; the owner and staff still see a hidden item, only staff a removed one (the policy for the owner's own rows stays as it is) | S1-E10-06 | every read policy on stories, chapters, comments, posts |
 
-A new user-content table therefore does four things in its own migration: adds its `reportable_type` value, its branch in both functions, the `is_moderated_away()` clause in its public read policy, and `<ReportButton>` on its screen.
+A new user-content table therefore does five things in its own migration: adds its `reportable_type` value, its branch in both functions, its branch in `case_item_words()` and `case_item_is_deleted()` (the text a case keeps, S1-E10-40), the `is_moderated_away()` clause in its public read policy, and `<ReportButton>` on its screen.
 
 ### 1.8 Admin site and CMS
 

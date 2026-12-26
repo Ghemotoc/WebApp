@@ -1468,6 +1468,52 @@ export type Database = {
           },
         ];
       };
+      case_kept_texts: {
+        Row: {
+          case_id: string;
+          id: string;
+          kept_at: string;
+          report_reference: string;
+          user_id: string;
+          words: NonNullable<Json>;
+          words_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          case_id: string;
+          id?: string;
+          kept_at?: string;
+          report_reference: string;
+          user_id: string;
+          words: NonNullable<Json>;
+          words_hash: string;
+        };
+        Update: {
+          case_id?: string;
+          id?: string;
+          kept_at?: string;
+          report_reference?: string;
+          user_id?: string;
+          words?: NonNullable<Json>;
+          words_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'case_kept_texts_case_id_fkey';
+            columns: ['case_id'];
+            isOneToOne: false;
+            referencedRelation: 'cases';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'case_kept_texts_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       cases: {
         Row: {
           ban_asked_at: string | null;
@@ -1502,6 +1548,10 @@ export type Database = {
             part: Json;
             place: number;
           } | null;
+          case_kept_parts: {
+            part: Json;
+            place: number;
+          } | null;
           case_translation_parts: Json | null;
           end_ban_hold: undefined | null;
           is_child_safety_case: boolean | null;
@@ -1519,6 +1569,7 @@ export type Database = {
           | 'add_copied_work_note'
           | 'case_item_content'
           | 'case_item_parts'
+          | 'case_kept_parts'
           | 'case_translation_parts'
           | 'end_ban_hold'
           | 'is_child_safety_case'
@@ -14020,6 +14071,7 @@ export type Database = {
         }[];
       };
       admin_case_embed: { Args: { target_case_id: string }; Returns: Json };
+      admin_case_kept_text: { Args: { target_case_id: string }; Returns: Json };
       admin_case_message: { Args: { target_case_id: string }; Returns: Json };
       admin_case_notices: {
         Args: { target_case_id: string };
@@ -15997,6 +16049,7 @@ export type Database = {
       atlas_download: { Args: { story_slug: string; whole_series: boolean }; Returns: Json };
       atlas_download_story_rows: { Args: { target_story_id: string }; Returns: Json };
       atlas_fold: { Args: { value: string }; Returns: string };
+      atlas_item_words: { Args: { target_item_id: string }; Returns: Json[] };
       atlas_picture_file_may_go: { Args: { object_name: string }; Returns: boolean };
       atlas_picture_is_public: { Args: { object_name: string }; Returns: boolean };
       atlas_picture_upload_allowed: { Args: { object_name: string }; Returns: boolean };
@@ -16586,7 +16639,27 @@ export type Database = {
         };
         Returns: Json;
       };
+      case_item_is_deleted: {
+        Args: { item_id: string; item_type: Database['public']['Enums']['reportable_type'] };
+        Returns: boolean;
+      };
       case_item_parts: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['cases']['Row'],
+            Database['public']['Tables']['cases']['ComputedFields']
+          >;
+        };
+        Returns: {
+          part: Json;
+          place: number;
+        }[];
+      };
+      case_item_words: {
+        Args: { item_id: string; item_type: Database['public']['Enums']['reportable_type'] };
+        Returns: Json;
+      };
+      case_kept_parts: {
         Args: {
           target: Omit<
             Database['public']['Tables']['cases']['Row'],
@@ -16627,6 +16700,7 @@ export type Database = {
         Returns: Json;
       };
       case_was_overturned: { Args: { target_case_id: string }; Returns: boolean };
+      case_words_hash: { Args: { item_words: Json }; Returns: string };
       cases_by_tier: { Args: { window_days: number }; Returns: Json };
       certificate_class_for_teacher: {
         Args: { slug: string };
@@ -19026,6 +19100,10 @@ export type Database = {
       };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
       keep_abuse_image_addresses: { Args: { target_evidence_id: string }; Returns: undefined };
+      keep_case_text: {
+        Args: { source_reference: string; target_case_id: string };
+        Returns: undefined;
+      };
       keep_chapter_words: {
         Args: {
           kept_body: string;
@@ -19046,6 +19124,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      kept_case_texts_json: { Args: { target_case_id: string }; Returns: Json };
       kept_story_row: {
         Args: {
           first_languages: string[];
@@ -19058,6 +19137,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      kept_word_line: { Args: { field: string; words: string }; Returns: Json };
       landing_about_lines_problems: {
         Args: {
           block: Json;
@@ -21059,6 +21139,7 @@ export type Database = {
       purge_deleted_stories: { Args: Record<PropertyKey, never>; Returns: number };
       purge_expired_age_check_sessions: { Args: Record<PropertyKey, never>; Returns: number };
       purge_expired_exports: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_kept_case_texts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_account_staff_notes: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_age_check_attempts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_age_proofs: { Args: Record<PropertyKey, never>; Returns: number };

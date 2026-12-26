@@ -183,14 +183,14 @@ select is((select sum(total)::integer from public.chapter_reads where chapter_id
 /* ---------- The nightly job and its record ---------- */
 
 select is(public.run_retention_jobs() >= 0, true, 'run_retention_jobs() runs every clean-up');
--- Thirteen clean-ups: the six of S1-E13-04, the audit log, abuse image evidence, moderation records and
+-- Fourteen clean-ups: the six of S1-E13-04, the audit log, abuse image evidence, moderation records and
 -- data requests (S1-E13-07), reading minutes (back since S1-E8-16), class points and staff recent
--- records (S1-E11-42). Certificate names left
+-- records (S1-E11-42), and the text kept with a case (S1-E10-40). Certificate names left
 -- the list in CERT-1: no real name is stored any more.
-select is((select count(*)::integer from public.retention_runs where ran_at = now()), 13, 'each clean-up writes one line of the record');
+select is((select count(*)::integer from public.retention_runs where ran_at = now()), 14, 'each clean-up writes one line of the record');
 
 select pg_temp.sign_in('09');
-select is((select count(*)::integer from public.retention_runs where ran_at = now()), 13,
+select is((select count(*)::integer from public.retention_runs where ran_at = now()), 14,
   'allowed: retention_runs_select_admin: an admin reads the clean-up record');
 select pg_temp.sign_in('01');
 select is((select count(*)::integer from public.retention_runs), 0,

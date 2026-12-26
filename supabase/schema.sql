@@ -5163,6 +5163,10 @@ begin
     'item', jsonb_build_object('type', target.item_type, 'id', target.item_id,
       'summary', public.reportable_item_summary(target.item_type, target.item_id),
       'content', public.case_item_content(target),
+      -- The text as it was when it was reported, each version with its date, and the text of now (S1-E10-40).
+      'kept_texts', public.kept_case_texts_json(target.id),
+      'text_now', jsonb_build_object('read_at', now(), 'is_deleted', public.case_item_is_deleted(target.item_type, target.item_id),
+        'words', public.case_item_words(target.item_type, target.item_id)),
       'moderated_state', public.moderated_state_of(target.item_type, target.item_id)),
     'account', jsonb_build_object('user_id', owner.id, 'handle', owner.handle, 'pen_name', owner.pen_name,
       'email', (select users.email from auth.users where users.id = owner.id),
@@ -5338,6 +5342,49 @@ ALTER FUNCTION "public"."admin_case_embed"("target_case_id" "uuid") OWNER TO "po
 
 
 COMMENT ON FUNCTION "public"."admin_case_embed"("target_case_id" "uuid") IS 'The music or video card an embed case is about, with its link, for the case page (S1-E3-10).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_case_kept_text"("target_case_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.cases;
+  kept_versions jsonb;
+  words_now jsonb;
+begin
+  -- Step 1: staff who may see this case now.
+  select * into target from public.cases where cases.id = target_case_id;
+  if target.id is null or not public.may_see_case(target.is_safeguarding) then
+    raise exception 'You can''t see this case.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: nothing to show while the switch is off, unless words were kept while it was on.
+  kept_versions := public.kept_case_texts_json(target.id);
+  if kept_versions = '[]'::jsonb and not public.is_feature_enabled('keep_reported_text') then
+    return null;
+  end if;
+  -- Step 3: a private message is a sensitive read, logged before anything is returned.
+  if target.item_type = 'message' then
+    perform public.log_staff_action('sensitive_read.case_message', 'messages', target.item_id::text, target.user_id);
+  end if;
+  -- Step 4: the kept words and the words of now.
+  words_now := public.case_item_words(target.item_type, target.item_id);
+  return jsonb_build_object(
+    'kept', kept_versions,
+    'now', words_now,
+    'has_changed', jsonb_array_length(kept_versions) > 0 and (jsonb_array_length(kept_versions) > 1
+      or not exists (select 1 from public.case_kept_texts as kept
+                     where kept.case_id = target.id and kept.words_hash = public.case_words_hash(words_now))),
+    'is_deleted', public.case_item_is_deleted(target.item_type, target.item_id));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_case_kept_text"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_case_kept_text"("target_case_id" "uuid") IS 'Staff who may see the case: its item''s words as they were reported and as they are now (S1-E10-40).';
 
 
 
@@ -19845,6 +19892,43 @@ COMMENT ON FUNCTION "public"."atlas_fold"("value" "text") IS 'Internal: text in 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."atlas_item_words"("target_item_id" "uuid") RETURNS "jsonb"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select array[public.kept_word_line('title', item.title)] || case item.item_kind
+    when 'character' then (
+      select array[public.kept_word_line('text', (
+          -- The sheet's texts, then the writer's own fields, one under the other.
+          select string_agg(sheet_text.words, E'\n' order by sheet_text.part, sheet_text.key)
+          from (select 1 as part, texts.key, texts.value as words from jsonb_each_text(readers_view.sheet -> 'sheet') as texts
+                union all
+                select 2, texts.key, texts.value from jsonb_each_text(readers_view.sheet -> 'custom_values') as texts) as sheet_text)),
+        public.kept_word_line('picture_description', readers_view.sheet ->> 'picture_alt')]
+      from (select public.public_character_json(characters, true, true) as sheet
+            from public.story_characters as characters where characters.id = target_item_id) as readers_view)
+    when 'relationship' then (
+      select array[public.kept_word_line('relationship', links.kind),
+        public.kept_word_line('text', concat_ws(E'\n', nullif(links.custom_label, ''), nullif(links.reverse_label, '')))]
+      from public.story_character_relationships as links where links.id = target_item_id)
+    when 'entry' then (
+      select array[public.kept_word_line('text', entries.body)]
+      from public.story_bible_entries as entries where entries.id = target_item_id)
+    when 'event' then (
+      select array[public.kept_word_line('event_date', events.display_date), public.kept_word_line('text', events.description)]
+      from public.story_events as events where events.id = target_item_id)
+    else '{}'::jsonb[] end
+  from public.plan_item_row(target_item_id) as item;
+$$;
+
+
+ALTER FUNCTION "public"."atlas_item_words"("target_item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."atlas_item_words"("target_item_id" "uuid") IS 'Internal: the words of a reported Story Atlas item, as readers see them (S1-E10-40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."atlas_picture_file_may_go"("object_name" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -23073,6 +23157,9 @@ CREATE OR REPLACE FUNCTION "public"."case_item_content"("target" "public"."cases
         from public.class_competitions as competitions
         join public.spaces on spaces.id = competitions.space_id
         where competitions.id = target.item_id)
+    -- A series: its name (S1-E10-40; until now a reported series gave an empty evidence pack).
+    when 'story_series' then (select jsonb_build_object('name', series.name, 'created_at', series.created_at)
+        from public.story_series as series where series.id = target.item_id)
   end;
 $$;
 
@@ -23081,6 +23168,51 @@ ALTER FUNCTION "public"."case_item_content"("target" "public"."cases") OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."case_item_content"("target" "public"."cases") IS 'Internal: the full content of a case''s item, for the evidence pack (S1-E10-10, GAPS-6).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."case_item_is_deleted"("item_type" "public"."reportable_type", "item_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select not case item_type
+    when 'profile' then exists (select 1 from public.profiles where profiles.id = case_item_is_deleted.item_id and profiles.deleted_at is null)
+    when 'story' then exists (select 1 from public.stories where stories.id = case_item_is_deleted.item_id and stories.deleted_at is null)
+    when 'chapter' then exists (
+      select 1 from public.chapters join public.stories on stories.id = chapters.story_id
+      where chapters.id = case_item_is_deleted.item_id and chapters.deleted_at is null and stories.deleted_at is null)
+    when 'comment' then exists (select 1 from public.comments where comments.id = case_item_is_deleted.item_id and comments.deleted_at is null)
+    when 'message' then exists (select 1 from public.messages where messages.id = case_item_is_deleted.item_id and messages.deleted_at is null)
+    when 'forum_thread' then exists (
+      select 1 from public.forum_threads as threads where threads.id = case_item_is_deleted.item_id and threads.deleted_at is null)
+    when 'forum_post' then exists (
+      select 1 from public.forum_posts as posts where posts.id = case_item_is_deleted.item_id and posts.deleted_at is null)
+    when 'space' then exists (select 1 from public.spaces where spaces.id = case_item_is_deleted.item_id and spaces.deleted_at is null)
+    when 'space_join_note' then exists (
+      select 1 from public.space_join_notes as notes where notes.id = case_item_is_deleted.item_id and notes.deleted_at is null)
+    when 'reading_list' then exists (
+      select 1 from public.reading_lists as lists where lists.id = case_item_is_deleted.item_id and lists.deleted_at is null)
+    when 'class_point_note' then exists (
+      select 1 from public.class_point_gifts as gifts where gifts.id = case_item_is_deleted.item_id and gifts.removed_at is null)
+    when 'class_teacher_note' then exists (select 1 from public.class_teacher_points as marks where marks.id = case_item_is_deleted.item_id)
+    when 'class_competition' then exists (
+      select 1 from public.class_competitions as competitions where competitions.id = case_item_is_deleted.item_id)
+    when 'story_series' then exists (select 1 from public.story_series as series where series.id = case_item_is_deleted.item_id)
+    when 'embed' then exists (
+      select 1 from public.chapter_embeds as embeds where embeds.id = case_item_is_deleted.item_id and embeds.deleted_at is null)
+    when 'picture' then exists (
+      select 1 from public.picture_checks as pictures
+      join storage.objects on objects.bucket_id = pictures.bucket and objects.name = pictures.path
+      where pictures.id = case_item_is_deleted.item_id and pictures.deleted_at is null)
+    when 'atlas_item' then exists (select 1 from public.plan_item_row(case_item_is_deleted.item_id))
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."case_item_is_deleted"("item_type" "public"."reportable_type", "item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_item_is_deleted"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'Internal: whether the item of a case is deleted or its picture''s file is gone (S1-E10-40).';
 
 
 
@@ -23139,6 +23271,130 @@ ALTER FUNCTION "public"."case_item_parts"("target" "public"."cases") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."case_item_parts"("target" "public"."cases") IS 'The words of the reported item for the Translate button, without usernames (S1-E18-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."case_item_words"("item_type" "public"."reportable_type", "item_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(to_jsonb(array_remove(case item_type
+    when 'profile' then (
+      select array[public.kept_word_line('handle', profiles.handle), public.kept_word_line('pen_name', profiles.pen_name),
+        public.kept_word_line('headline', profiles.headline), public.kept_word_line('bio', profiles.bio),
+        public.kept_word_line('website_url', profiles.website_url), public.kept_word_line('signature', profiles.signature)]
+      from public.profiles where profiles.id = case_item_words.item_id)
+    when 'story' then (
+      select array[public.kept_word_line('title', stories.title), public.kept_word_line('blurb', stories.blurb),
+        public.kept_word_line('content_note', stories.content_note), public.kept_word_line('rating', stories.rating::text),
+        public.kept_word_line('play_cast', (
+          select string_agg(concat_ws(': ', role.value ->> 'name', nullif(role.value ->> 'note', '')), E'\n' order by role.ordinality)
+          from jsonb_array_elements(stories.play_cast) with ordinality as role))]
+      from public.stories where stories.id = case_item_words.item_id)
+    when 'chapter' then (
+      select array[public.kept_word_line('title', chapters.published_title), public.kept_word_line('text', chapters.published_body)]
+      from public.chapters where chapters.id = case_item_words.item_id)
+    when 'comment' then (
+      select array[public.kept_word_line('text', comments.body)] from public.comments where comments.id = case_item_words.item_id)
+    when 'message' then (
+      -- The reported message and at most the 20 before it (S1-E9-02), oldest first.
+      select array_agg(jsonb_build_object('field', 'message', 'words', message.value ->> 'text',
+          'from_handle', message.value ->> 'from_handle', 'sent_at', message.value ->> 'sent_at',
+          'is_reported', (message.value ->> 'is_reported')::boolean) order by message.ordinality)
+      from jsonb_array_elements(public.message_with_context(case_item_words.item_id)) with ordinality as message)
+    when 'forum_thread' then (
+      select array[public.kept_word_line('title', threads.title), public.kept_word_line('text', (
+          select first_post.body from public.forum_posts as first_post
+          where first_post.thread_id = threads.id and first_post.post_number = 1))]
+      from public.forum_threads as threads where threads.id = case_item_words.item_id)
+    when 'forum_post' then (
+      select array[public.kept_word_line('text', posts.body)] from public.forum_posts as posts where posts.id = case_item_words.item_id)
+    when 'space' then (
+      select array[public.kept_word_line('name', spaces.name), public.kept_word_line('description', spaces.description),
+        public.kept_word_line('rules', spaces.rules), public.kept_word_line('welcome_note', spaces.welcome_note)]
+      from public.spaces where spaces.id = case_item_words.item_id)
+    when 'space_join_note' then (
+      select array[public.kept_word_line('text', notes.note)]
+      from public.space_join_notes as notes where notes.id = case_item_words.item_id)
+    when 'class_point_note' then (
+      select array[public.kept_word_line('text', gifts.note)]
+      from public.class_point_gifts as gifts where gifts.id = case_item_words.item_id)
+    when 'class_teacher_note' then (
+      select array[public.kept_word_line('text', marks.note)]
+      from public.class_teacher_points as marks where marks.id = case_item_words.item_id)
+    when 'reading_list' then (
+      select array[public.kept_word_line('name', lists.name), public.kept_word_line('stories', (
+          select string_agg(stories.title, E'\n' order by entries.created_at, stories.id)
+          from public.reading_list_stories as entries join public.stories on stories.id = entries.story_id
+          where entries.list_id = lists.id))]
+      from public.reading_lists as lists where lists.id = case_item_words.item_id)
+    when 'class_competition' then (
+      select array[public.kept_word_line('name', competitions.name), public.kept_word_line('criteria', (
+          select string_agg(concat_ws(E'\n', criteria.label, nullif(criteria.description, ''),
+              nullif(array_to_string(criteria.outcomes, E'\n'), '')), E'\n\n' order by criteria.position)
+          from public.class_competition_criteria as criteria where criteria.competition_id = competitions.id))]
+      from public.class_competitions as competitions where competitions.id = case_item_words.item_id)
+    when 'story_series' then (
+      select array[public.kept_word_line('name', series.name)]
+      from public.story_series as series where series.id = case_item_words.item_id)
+    when 'embed' then (
+      select array[public.kept_word_line('title', embeds.title), public.kept_word_line('author_name', embeds.author_name),
+        public.kept_word_line('link', embeds.source_url)]
+      from public.chapter_embeds as embeds where embeds.id = case_item_words.item_id)
+    when 'picture' then (
+      -- The address only: never a second copy of a picture, its fingerprint or an IP address.
+      select array[public.kept_word_line('file_address', pictures.bucket || '/' || pictures.path)]
+      from public.picture_checks as pictures where pictures.id = case_item_words.item_id)
+    when 'atlas_item' then public.atlas_item_words(case_item_words.item_id)
+  end, null)), '[]'::jsonb);
+$$;
+
+
+ALTER FUNCTION "public"."case_item_words"("item_type" "public"."reportable_type", "item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_item_words"("item_type" "public"."reportable_type", "item_id" "uuid") IS 'Internal: the words of a reported item as readers see them, and nothing else; an empty list when it is gone (S1-E10-40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."case_kept_parts"("target" "public"."cases") RETURNS TABLE("place" integer, "part" "jsonb")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with versions as (
+    select newest.words, row_number() over (order by newest.kept_at, newest.id)::integer as version
+    from (select kept.id, kept.words, kept.kept_at from public.case_kept_texts as kept
+          where kept.case_id = target.id order by kept.kept_at desc, kept.id desc limit 3) as newest
+  ),
+  lines as (
+    select versions.version, line.value as item, line.ordinality::integer as line_number,
+      jsonb_array_length(versions.words) as line_count
+    from versions cross join jsonb_array_elements(versions.words) with ordinality as line
+  ),
+  -- The passage a reader selected when reporting copied work.
+  passage as (
+    select reports.reported_passage as words from public.reports
+    where reports.case_id = target.id and reports.reported_passage is not null
+    order by reports.created_at limit 1
+  )
+  select lines.version * 100 + lines.line_number,
+    public.case_translation_part(
+      case when lines.item ->> 'field' in ('title', 'name') then 'title'
+           when lines.item ->> 'field' = 'message' then 'message' else 'text' end,
+      public.text_around_passage(lines.item ->> 'words', (select passage.words from passage)),
+      coalesce((lines.item ->> 'is_reported')::boolean, true),
+      case when lines.item ->> 'field' = 'message' then 2000 else 4000 end)
+  from lines
+  where lines.item ->> 'field' not in ('handle', 'pen_name', 'website_url', 'author_name', 'link', 'file_address',
+      'rating', 'relationship')
+    and (lines.item ->> 'field' <> 'message' or lines.line_number > lines.line_count - 6);
+$$;
+
+
+ALTER FUNCTION "public"."case_kept_parts"("target" "public"."cases") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_kept_parts"("target" "public"."cases") IS 'Internal: the kept words of a case for the Translate button, without names or addresses (S1-E10-40).';
 
 
 
@@ -23229,16 +23485,27 @@ CREATE OR REPLACE FUNCTION "public"."case_translation_parts"("target" "public"."
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+  with kept as (
+    select count(*) > 0 as is_there,
+      coalesce(bool_or(texts.words_hash = public.case_words_hash(public.case_item_words(target.item_type, target.item_id))), false)
+        as is_still_so
+    from public.case_kept_texts as texts where texts.case_id = target.id
+  )
   select coalesce(jsonb_agg(parts.part order by parts.place, parts.written_at), '[]'::jsonb)
   from (
-    select item.place, null::timestamptz as written_at, item.part from public.case_item_parts(target) as item
+    select kept_part.place, null::timestamptz as written_at, kept_part.part from public.case_kept_parts(target) as kept_part
+    union all
+    select 1000 + item.place, null::timestamptz,
+      case when kept.is_there then item.part || '{"is_reported": false}'::jsonb else item.part end
+    from public.case_item_parts(target) as item cross join kept
+    where not kept.is_there or (not kept.is_still_so and target.item_type <> 'message')
     union all
     -- The newest five notes of reporters, never who wrote them.
-    (select 200, reports.created_at, public.case_translation_part('report', reports.details, false, 1000)
+    (select 2000, reports.created_at, public.case_translation_part('report', reports.details, false, 1000)
      from public.reports where reports.case_id = target.id and reports.details is not null
      order by reports.created_at desc limit 5)
     union all
-    select 300, appeals.created_at, public.case_translation_part('appeal', appeals.explanation, false, 4000)
+    select 3000, appeals.created_at, public.case_translation_part('appeal', appeals.explanation, false, 4000)
     from public.appeals
     join public.statements_of_reasons as statements on statements.id = appeals.statement_id
     left join public.sanctions on sanctions.id = statements.sanction_id
@@ -23273,6 +23540,23 @@ COMMENT ON FUNCTION "public"."case_was_overturned"("target_case_id" "uuid") IS '
 
 
 
+CREATE OR REPLACE FUNCTION "public"."case_words_hash"("item_words" "jsonb") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select md5(coalesce(jsonb_agg(jsonb_build_array(line.value -> 'field', line.value -> 'words') order by line.ordinality), '[]'::jsonb)::text)
+  from jsonb_array_elements(item_words) with ordinality as line
+  where (line.value ->> 'is_reported')::boolean is distinct from false;
+$$;
+
+
+ALTER FUNCTION "public"."case_words_hash"("item_words" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."case_words_hash"("item_words" "jsonb") IS 'Internal: the fingerprint of an item''s words, without dates, usernames or the messages around it (S1-E10-40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cases_by_tier"("window_days" integer) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -23299,6 +23583,24 @@ ALTER FUNCTION "public"."cases_by_tier"("window_days" integer) OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."cases_by_tier"("window_days" integer) IS 'Internal: recent moderation cases by tier with the share handled within the time limit (S1-E11-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cases_keep_text"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.keep_case_text(new.id, new.reference);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cases_keep_text"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cases_keep_text"() IS 'Trigger: a new case keeps the words of its item (S1-E10-40).';
 
 
 
@@ -32680,6 +32982,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('brand_assets', false, 'user_id is the staff member who chose a logo, not data about their account'),
     ('case_account_links', false, 'a moderator''s note that two accounts may be one person, kept to spot banned accounts coming back; telling the person would defeat it (GDPR art. 23; lawyer to check)'),
     ('case_actions', false, 'user_id is the staff member who decided; the decisions reach the person as statements of reasons, which are included'),
+    ('case_kept_texts', false, 'the text of something reported, as it was then: it can show an open case or another person''s words; when the person asks for their data, staff add the person''s own words by hand, unless that would harm an investigation (GDPR art. 15(4) and 23; S1-E10-40)'),
     ('cases', false, 'open moderation cases; decisions reach the person as statements of reasons, which are included, and an open case may be held back while it is looked into (GDPR art. 23; lawyer to check)'),
     ('compliance_log_entries', false, 'user_id is the staff member who logged an authority order, not data about their account'),
     ('copied_work_notes', true, null),
@@ -35559,6 +35862,24 @@ ALTER FUNCTION "public"."escalate_on_call_alerts"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."escalate_on_call_alerts"() IS 'Every minute: escalates removal-order alerts nobody acknowledged in time (S1-E10-09).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."evidence_takes_kept_text"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.case_kept_texts where case_kept_texts.case_id = old.case_id;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."evidence_takes_kept_text"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."evidence_takes_kept_text"() IS 'Trigger: the kept words of a case go with its evidence about a sexual image of a child (S1-E10-40).';
 
 
 
@@ -42095,6 +42416,24 @@ COMMENT ON FUNCTION "public"."join_waitlist_at_sign_up"("new_user_id" "uuid", "s
 
 
 
+CREATE OR REPLACE FUNCTION "public"."joined_case_keep_text"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.keep_case_text(new.case_id, new.reference);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."joined_case_keep_text"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."joined_case_keep_text"() IS 'Trigger: a report or notice that joins a case keeps the words of its item, when they changed (S1-E10-40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."jsonb_values_text"("document" "jsonb") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -42288,6 +42627,46 @@ ALTER FUNCTION "public"."keep_birth_year_with_birth_date"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."keep_birth_year_with_birth_date"() IS 'Trigger: refuses a future date of birth, or one that disagrees with the year (and month) given at sign-up unless staff correct it (S1-E2-28), and keeps birth_year and birth_month in step with birth_date (DOB-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_case_text"("target_case_id" "uuid", "source_reference" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.cases;
+  words_now jsonb;
+begin
+  -- Step 1: only while the switch is on. This is inside no safety net on purpose: it can't fail.
+  if not public.is_feature_enabled('keep_reported_text') then
+    return;
+  end if;
+  begin
+    -- Step 2: an open case, and what its item says now.
+    select * into target from public.cases where cases.id = target_case_id and cases.status = 'open';
+    if target.id is null then
+      return;
+    end if;
+    words_now := public.case_item_words(target.item_type, target.item_id);
+    if jsonb_array_length(words_now) = 0 then
+      return;
+    end if;
+    -- Step 3: the words, unless this case has the same ones.
+    insert into public.case_kept_texts (user_id, case_id, report_reference, words, words_hash)
+    values (target.user_id, target.id, source_reference, words_now, public.case_words_hash(words_now))
+    on conflict (case_id, words_hash) do nothing;
+  exception when others then
+    raise warning 'The text of a case could not be kept (%).', sqlstate;
+  end;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_case_text"("target_case_id" "uuid", "source_reference" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_case_text"("target_case_id" "uuid", "source_reference" "text") IS 'Internal: keeps the words of an open case''s item as they are now, once for the same words; never stops a report (S1-E10-40).';
 
 
 
@@ -42609,6 +42988,23 @@ COMMENT ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "tex
 
 
 
+CREATE OR REPLACE FUNCTION "public"."kept_case_texts_json"("target_case_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', kept.id, 'kept_at', kept.kept_at,
+      'reference', kept.report_reference, 'words', kept.words) order by kept.kept_at, kept.id), '[]'::jsonb)
+  from public.case_kept_texts as kept where kept.case_id = target_case_id;
+$$;
+
+
+ALTER FUNCTION "public"."kept_case_texts_json"("target_case_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kept_case_texts_json"("target_case_id" "uuid") IS 'Internal: the kept versions of a case''s text, oldest first, without any check of who asks (S1-E10-40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -42725,6 +43121,21 @@ ALTER FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", 
 
 
 COMMENT ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") IS 'Internal: a row of 21 stories from story_row_entries, each one checked live for this reader (S1-E5-26).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."kept_word_line"("field" "text", "words" "text") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when btrim(coalesce(words, '')) <> '' then jsonb_build_object('field', field, 'words', words) end;
+$$;
+
+
+ALTER FUNCTION "public"."kept_word_line"("field" "text", "words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kept_word_line"("field" "text", "words" "text") IS 'Internal: one named text of a reported item, or null when it is empty (S1-E10-40).';
 
 
 
@@ -57941,6 +58352,37 @@ COMMENT ON FUNCTION "public"."purge_expired_exports"() IS 'Job: deletes expired 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_kept_case_texts"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  deleted_count integer;
+begin
+  delete from public.case_kept_texts
+  using public.cases
+  where cases.id = case_kept_texts.case_id
+    and cases.status = 'decided'
+    and cases.decided_at + make_interval(months => public.keep_setting('kept_case_text_keep_months', 6)) <= now()
+    and (cases.decision = 'no_action' or cases.source = 'authority_order' or public.case_was_overturned(cases.id))
+    and coalesce(cases.preserve_until, now()) <= now()
+    and not exists (select 1 from public.appeals
+                    join public.statements_of_reasons as statements on statements.id = appeals.statement_id
+                    where statements.case_id = cases.id and appeals.status = 'open')
+    and not exists (select 1 from public.abuse_image_evidence as evidence where evidence.case_id = cases.id);
+  get diagnostics deleted_count = row_count;
+  return deleted_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_kept_case_texts"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_kept_case_texts"() IS 'Nightly job: deletes the text kept with a case 6 months after it closed without an action that stands, or after an order (S1-E10-40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_old_account_staff_notes"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -63002,8 +63444,13 @@ begin
       and coalesce(reports.copy_source_reference, '') = coalesce(btrim(copy ->> 'sourceReference'), '')
       and coalesce(reports.copy_source_passage, '') = coalesce(btrim(copy ->> 'sourcePassage'), '')
       and coalesce(reports.reported_passage, '') = coalesce(btrim(copy ->> 'reportedPassage'), '')
+      -- Only while its case is open. After the decision the text may have become worse, so the report
+      -- counts as new and staff look again (Nora, SAFETY, 26 Dec 2026; S1-E10-40).
+      and exists (select 1 from public.cases where cases.id = reports.case_id and cases.status = 'open')
     order by reports.created_at desc limit 1;
   if existing.id is not null then
+    -- The text may have changed since the first report: the new words are kept too (S1-E10-40).
+    perform public.keep_case_text(existing.case_id, existing.reference);
     return query select existing.reference, existing.created_at;
     return;
   end if;
@@ -65739,7 +66186,8 @@ begin
   foreach job_name in array array[
     'purge_unconfirmed_accounts', 'purge_expired_exports', 'purge_deleted_pictures',
     'purge_old_staff_records', 'purge_old_audit_log', 'fold_old_daily_totals',
-    'purge_abuse_image_evidence', 'purge_old_moderation_records', 'purge_old_data_requests',
+    'purge_abuse_image_evidence', 'purge_old_moderation_records', 'purge_kept_case_texts',
+    'purge_old_data_requests',
     'blank_old_scrambled_ips', 'purge_old_reading_minutes', 'purge_class_points',
     'purge_old_staff_recent_records']
   loop
@@ -86154,6 +86602,26 @@ Decisions on cases: the action and the required note, by which staff member; app
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."case_kept_texts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "case_id" "uuid" NOT NULL,
+    "report_reference" "text" NOT NULL,
+    "words" "jsonb" NOT NULL,
+    "words_hash" "text" NOT NULL,
+    "kept_at" timestamp with time zone DEFAULT "clock_timestamp"() NOT NULL,
+    CONSTRAINT "case_kept_texts_words_are_a_list" CHECK ((("jsonb_typeof"("words") = 'array'::"text") AND ("jsonb_array_length"("words") > 0)))
+);
+
+
+ALTER TABLE "public"."case_kept_texts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."case_kept_texts" IS 'kind: staff
+The words of a reported item as they were when it was reported or its case opened (S1-E10-40). There is no link to the item on purpose: the words must stay when the item is deleted. Never an email address, a date of birth or an IP address.';
+
+
+
 CREATE SEQUENCE IF NOT EXISTS "public"."case_reference_seq"
     START WITH 1
     INCREMENT BY 1
@@ -90276,6 +90744,16 @@ ALTER TABLE ONLY "public"."case_actions"
 
 
 
+ALTER TABLE ONLY "public"."case_kept_texts"
+    ADD CONSTRAINT "case_kept_texts_once_for_each_case" UNIQUE ("case_id", "words_hash");
+
+
+
+ALTER TABLE ONLY "public"."case_kept_texts"
+    ADD CONSTRAINT "case_kept_texts_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."cases"
     ADD CONSTRAINT "cases_pkey" PRIMARY KEY ("id");
 
@@ -92110,6 +92588,10 @@ CREATE INDEX "case_actions_case_id_idx" ON "public"."case_actions" USING "btree"
 
 
 
+CREATE INDEX "case_kept_texts_user_id_idx" ON "public"."case_kept_texts" USING "btree" ("user_id");
+
+
+
 CREATE INDEX "cases_ban_asked_by_user_id_fk_idx" ON "public"."cases" USING "btree" ("ban_asked_by_user_id");
 
 
@@ -93638,6 +94120,10 @@ CREATE OR REPLACE TRIGGER "abuse_image_evidence_set_updated_at" BEFORE UPDATE ON
 
 
 
+CREATE OR REPLACE TRIGGER "abuse_image_evidence_takes_kept_text" AFTER DELETE ON "public"."abuse_image_evidence" FOR EACH ROW EXECUTE FUNCTION "public"."evidence_takes_kept_text"();
+
+
+
 CREATE OR REPLACE TRIGGER "abuse_image_notices_refuse_user_id_change" BEFORE UPDATE ON "public"."abuse_image_notices" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"();
 
 
@@ -93762,7 +94248,15 @@ CREATE OR REPLACE TRIGGER "case_account_links_set_updated_at" BEFORE UPDATE ON "
 
 
 
+CREATE OR REPLACE TRIGGER "case_kept_texts_refuse_user_id_change" BEFORE UPDATE ON "public"."case_kept_texts" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"();
+
+
+
 CREATE OR REPLACE TRIGGER "cases_apply_picture_decision" AFTER UPDATE OF "status" ON "public"."cases" FOR EACH ROW EXECUTE FUNCTION "public"."apply_picture_decision"();
+
+
+
+CREATE OR REPLACE TRIGGER "cases_keep_text" AFTER INSERT ON "public"."cases" FOR EACH ROW EXECUTE FUNCTION "public"."cases_keep_text"();
 
 
 
@@ -94550,6 +95044,10 @@ CREATE OR REPLACE TRIGGER "prompt_picks_set_updated_at" BEFORE UPDATE ON "public
 
 
 
+CREATE OR REPLACE TRIGGER "public_notices_keep_text" AFTER UPDATE OF "case_id" ON "public"."public_notices" FOR EACH ROW WHEN ((("new"."case_id" IS NOT NULL) AND ("new"."case_id" IS DISTINCT FROM "old"."case_id"))) EXECUTE FUNCTION "public"."joined_case_keep_text"();
+
+
+
 CREATE OR REPLACE TRIGGER "public_notices_set_updated_at" BEFORE UPDATE ON "public"."public_notices" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -94627,6 +95125,10 @@ CREATE OR REPLACE TRIGGER "report_detail_requests_set_updated_at" BEFORE UPDATE 
 
 
 CREATE OR REPLACE TRIGGER "report_reason_tiers_set_updated_at" BEFORE UPDATE ON "public"."report_reason_tiers" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "reports_keep_text" AFTER UPDATE OF "case_id" ON "public"."reports" FOR EACH ROW WHEN ((("new"."case_id" IS NOT NULL) AND ("new"."case_id" IS DISTINCT FROM "old"."case_id"))) EXECUTE FUNCTION "public"."joined_case_keep_text"();
 
 
 
@@ -95496,6 +95998,16 @@ ALTER TABLE ONLY "public"."case_actions"
 
 ALTER TABLE ONLY "public"."case_actions"
     ADD CONSTRAINT "case_actions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."case_kept_texts"
+    ADD CONSTRAINT "case_kept_texts_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."case_kept_texts"
+    ADD CONSTRAINT "case_kept_texts_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -97996,6 +98508,17 @@ CREATE POLICY "case_actions_select_moderation" ON "public"."case_actions" FOR SE
 
 
 COMMENT ON POLICY "case_actions_select_moderation" ON "public"."case_actions" IS 'Allows the staff who may see a case to read its decisions (S1-E10-03a).';
+
+
+
+ALTER TABLE "public"."case_kept_texts" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "case_kept_texts_no_client" ON "public"."case_kept_texts" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "case_kept_texts_no_client" ON "public"."case_kept_texts" IS 'Allows nobody: every look goes through a function that checks who may see the case (S1-E10-40).';
 
 
 
@@ -100837,6 +101360,11 @@ GRANT ALL ON FUNCTION "public"."admin_case_embed"("target_case_id" "uuid") TO "a
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_case_kept_text"("target_case_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_case_kept_text"("target_case_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_case_message"("target_case_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_case_message"("target_case_id" "uuid") TO "authenticated";
 
@@ -102723,6 +103251,10 @@ REVOKE ALL ON FUNCTION "public"."atlas_fold"("value" "text") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."atlas_item_words"("target_item_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."atlas_picture_file_may_go"("object_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."atlas_picture_file_may_go"("object_name" "text") TO "authenticated";
 
@@ -103132,7 +103664,19 @@ REVOKE ALL ON FUNCTION "public"."case_item_content"("target" "public"."cases") F
 
 
 
+REVOKE ALL ON FUNCTION "public"."case_item_is_deleted"("item_type" "public"."reportable_type", "item_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."case_item_parts"("target" "public"."cases") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."case_item_words"("item_type" "public"."reportable_type", "item_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."case_kept_parts"("target" "public"."cases") FROM PUBLIC;
 
 
 
@@ -103160,7 +103704,15 @@ REVOKE ALL ON FUNCTION "public"."case_was_overturned"("target_case_id" "uuid") F
 
 
 
+REVOKE ALL ON FUNCTION "public"."case_words_hash"("item_words" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cases_by_tier"("window_days" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cases_keep_text"() FROM PUBLIC;
 
 
 
@@ -104960,6 +105512,10 @@ REVOKE ALL ON FUNCTION "public"."escalate_on_call_alerts"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."evidence_takes_kept_text"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."expect_identity_link"("wanted_provider" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."expect_identity_link"("wanted_provider" "text") TO "authenticated";
 
@@ -105910,6 +106466,10 @@ REVOKE ALL ON FUNCTION "public"."join_waitlist_at_sign_up"("new_user_id" "uuid",
 
 
 
+REVOKE ALL ON FUNCTION "public"."joined_case_keep_text"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") FROM PUBLIC;
 
 
@@ -105942,6 +106502,10 @@ REVOKE ALL ON FUNCTION "public"."keep_birth_year_with_birth_date"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_case_text"("target_case_id" "uuid", "source_reference" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_chapter_autosave"() FROM PUBLIC;
 
 
@@ -105971,7 +106535,15 @@ GRANT ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "t
 
 
 
+REVOKE ALL ON FUNCTION "public"."kept_case_texts_json"("target_case_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."kept_story_row"("list_kind" "text", "list_key" "text", "wanted_category_slug" "text", "wanted_completion" "public"."completion_status", "language" "text", "first_languages" "text"[], "ranked_country" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."kept_word_line"("field" "text", "words" "text") FROM PUBLIC;
 
 
 
@@ -108104,6 +108676,10 @@ REVOKE ALL ON FUNCTION "public"."purge_expired_age_check_sessions"() FROM PUBLIC
 
 
 REVOKE ALL ON FUNCTION "public"."purge_expired_exports"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_kept_case_texts"() FROM PUBLIC;
 
 
 
@@ -111803,6 +112379,11 @@ GRANT SELECT ON TABLE "public"."case_account_links" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."case_actions" TO "service_role";
 GRANT SELECT ON TABLE "public"."case_actions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."case_kept_texts" TO "service_role";
+GRANT SELECT ON TABLE "public"."case_kept_texts" TO "authenticated";
 
 
 
