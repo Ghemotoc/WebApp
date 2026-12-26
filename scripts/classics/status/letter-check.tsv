@@ -1,0 +1,22 @@
+group	id	title	what to check	source has the same letters	result
+A	zh-dec-1649bf2026	六臣註文選	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-2e275856a6	樂府詩集	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-ac0761d997	文苑英華	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-c6cc166075	淳化祕閣法帖考正	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-selected-works-157-eba9dfae	管子 (四部叢刊本)	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-selected-works-252	段成式: selected works	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-selected-works-308-b42a3f95	淮海集	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-selected-works-371-9b2f6699	廣弘明集	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-selected-works-43-73cf2bec	資治通鑑考異	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+A	zh-dec-selected-works-43-8d718200	資治通鑑	Burmese letters (ခ ဂ စ and others) inside a Chinese text		
+B	bn-dec-54d7164a30	সারদামঙ্গল	one Khmer letter ឍ		
+C	es-dec-godofredo-daireaux-selected-works	Godofredo Daireaux: selected works	hieroglyph sign 𓇬, probably an ornament		
+C	gu-dec-selected-works-8c28d11a	સૌરાષ્ટ્રની રસધાર ૧	hieroglyph sign 𓅨, probably an ornament		
+D	fa-dec-79b63bcfa8	میهنپرست	old joined-form Arabic letters (presentation forms such as ﺁ ﻻ): check the words read correctly		
+D	fa-dec-bahaism	Baháʼísm	old joined-form Arabic letters (presentation forms such as ﺁ ﻻ): check the words read correctly		
+D	fa-dec-sadegh-hedayat-selected-works	Sadegh Hedayat: selected works	old joined-form Arabic letters (presentation forms such as ﺁ ﻻ): check the words read correctly		
+D	fa-dec-shiism	Shiʿism	old joined-form Arabic letters (presentation forms such as ﺁ ﻻ): check the words read correctly		
+D	fa-one-word-yek-kalameh	رساله موسومه به یک کلمه	old joined-form Arabic letters (presentation forms such as ﺁ ﻻ): check the words read correctly		
+E	ml-dec-selected-works-2-4cb685e4	പവിത്രലേഖകൾ 2nd Ed. (1881)	a Syriac mark ݂		
+E	ml-dec-selected-works-2-a950eca7	സങ്കീർത്തനങ്ങൾ (1881)	a Syriac mark ݂		
+F	grc-dec-new-testament-2	Η Καινή Διαθήκη (Greek Majority Text NT)	Greek Majority Text New Testament: no accents, σ at word ends; if the source file has it so, the text stays		
