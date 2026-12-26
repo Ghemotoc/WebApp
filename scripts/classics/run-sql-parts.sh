@@ -43,10 +43,56 @@ require_whole_number() {
   fi
 }
 
-# Opens the home page once. Succeeds when it answers without an error inside the limit.
+# Takes every IP address (IPv4, and IPv6 with at least three colons) out of a line, because the
+# run's log is public. Input: standard input. Output: the same text with "[address left out]".
+strip_addresses() {
+  sed -E -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/[address left out]/g' \
+    -e 's/([0-9A-Fa-f]{0,4}:){3,7}[0-9A-Fa-f]{0,4}/[address left out]/g'
+}
+
+# The value of one header in the last answer of a saved header file (after redirects), or "none".
+# Inputs: the header file and the header's name (any case).
+header_value() {
+  local value
+  value=$(awk -v name="$2" 'BEGIN { name = tolower(name) }
+    /^HTTP\// { found = "" }
+    { line = $0; sub(/\r$/, "", line); split(line, pair, ":")
+      if (tolower(pair[1]) == name) { found = substr(line, length(pair[1]) + 2); sub(/^ +/, "", found) } }
+    END { print found }' "$1")
+  printf '%s' "${value:-none}" | cut -c1-120 | strip_addresses
+}
+
+# Writes what a home page answer other than 200 said, for the run's log (William, 26 Dec 2026):
+# the status, the cf-ray, server and retry-after headers, the page's title and a Cloudflare error
+# code (such as 1015 or 1020) when the page names one. No IP address is written.
+# Inputs: the status, the saved header file and the saved page.
+describe_answer() {
+  local title code
+  title=$(tr '\r\n' '  ' < "$3" | grep -oiE '<title[^>]*>[^<]*</title>' | head -1 \
+    | sed -E 's/<[^>]*>//g; s/^ +//; s/ +$//' | cut -c1-120 || true)
+  code=$(tr '\r\n' '  ' < "$3" | sed -E 's/<[^>]*>/ /g' \
+    | grep -oiE '(error( code)?|cf-error-code)[: ]+1[0-9]{3}' | grep -oE '1[0-9]{3}' | head -1 || true)
+  echo "Home page answer: status $1; cf-ray $(header_value "$2" cf-ray);" \
+    "server $(header_value "$2" server); retry-after $(header_value "$2" retry-after);" \
+    "title \"$(printf '%s' "${title:-none}" | strip_addresses)\"; Cloudflare error code ${code:-none}."
+}
+
+# Opens the home page once. Succeeds when it answers with a 2xx inside the limit, the same answers
+# curl --fail let through. Anything else is described in the log first.
 site_is_quick() {
-  curl --silent --show-error --fail --location --output /dev/null \
-    --max-time "$SITE_LIMIT_SECONDS" "$SITE_URL/"
+  local headers page status code=0
+  headers=$(mktemp)
+  page=$(mktemp)
+  status=$(curl --silent --show-error --location --output "$page" --dump-header "$headers" \
+    --write-out '%{http_code}' --max-time "$SITE_LIMIT_SECONDS" "$SITE_URL/") || code=$?
+  if [ "$code" -eq 0 ] && [[ "$status" =~ ^2[0-9][0-9]$ ]]; then
+    rm -f "$headers" "$page"
+    return 0
+  fi
+  if [ "$code" -ne 0 ]; then echo "Home page check: curl stopped with code $code."; fi
+  describe_answer "${status:-000}" "$headers" "$page"
+  rm -f "$headers" "$page"
+  return 1
 }
 
 # Waits until the site is quick again, or stops the whole run after three slow answers.
