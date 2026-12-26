@@ -37,6 +37,11 @@ last_was_1102=0
 # Counted for the line at the end of the run (Quinn, 26 Dec 2026): home page checks and 1102 answers.
 home_checks=0
 answers_1102=0
+# A home page check counts only when /robots.txt answers in plain text starting with "User-agent",
+# which shows the site's server part runs (Quinn, 26 Dec 2026). The others are "server part off":
+# written down, not counted, and no reason to stop.
+checks_counted=0
+checks_not_counted=0
 size_every="${SIZE_EVERY:-0}"
 
 # The home page has to answer within this many seconds before a part may run.
@@ -94,6 +99,14 @@ describe_answer() {
   fi
 }
 
+# Asks /robots.txt once, with each home page check. Succeeds when its text starts with "User-agent".
+server_part_is_on() {
+  local robots
+  robots=$(curl --silent --location --max-time 5 "$SITE_URL/robots.txt" 2>/dev/null | head -c 200 || true)
+  robots="${robots#$'\xef\xbb\xbf'}"
+  [[ "$robots" =~ ^[[:space:]]*User-agent ]]
+}
+
 # Opens the home page once. Succeeds when it answers with a 2xx inside the limit, the same answers
 # curl --fail let through. Anything else is described in the log first.
 site_is_quick() {
@@ -106,13 +119,21 @@ site_is_quick() {
     --write-out '%{http_code}' --max-time "$SITE_LIMIT_SECONDS" "$SITE_URL/") || code=$?
   last_site_status="${status:-000}"
   if [ "$code" -ne 0 ]; then last_site_status=000; fi
+  local counted=1
+  if server_part_is_on; then
+    checks_counted=$((checks_counted + 1))
+  else
+    counted=0
+    checks_not_counted=$((checks_not_counted + 1))
+    echo "Home page check: server part off (/robots.txt did not start with \"User-agent\"); not counted."
+  fi
   if [ "$code" -eq 0 ] && [[ "$status" =~ ^2[0-9][0-9]$ ]]; then
     rm -f "$headers" "$page"
     return 0
   fi
   if [ "$code" -ne 0 ]; then echo "Home page check: curl stopped with code $code."; fi
   describe_answer "${status:-000}" "$headers" "$page"
-  if [ "$last_was_1102" = 1 ]; then answers_1102=$((answers_1102 + 1)); fi
+  if [ "$last_was_1102" = 1 ] && [ "$counted" = 1 ]; then answers_1102=$((answers_1102 + 1)); fi
   rm -f "$headers" "$page"
   return 1
 }
@@ -128,7 +149,7 @@ discover_is_quick() {
 
 # The line at the end of every run, finished or stopped.
 print_check_counts() {
-  echo "Home page checks: $home_checks; Cloudflare 1102 answers: $answers_1102."
+  echo "Home page checks: $checks_counted counted, $checks_not_counted not counted (server part off); Cloudflare 1102 answers: $answers_1102."
 }
 trap print_check_counts EXIT
 
