@@ -284,6 +284,7 @@ declare
   added integer := 0;
   total integer := (work ->> 'chapter_total')::integer;
   details jsonb;
+  details_category uuid;
   live_chapter public.chapters;
   published integer := 0;
   saved_chapter public.chapters;
@@ -523,9 +524,12 @@ begin
   details := jsonb_build_object('title', clean_title, 'blurb', coalesce(work ->> 'blurb', ''),
     'language_code', work ->> 'language', 'rating', work ->> 'rating', 'content_note', '',
     'author_id', author_id, 'category_slug', work ->> 'category');
+  -- The form's id, checked on its own line: called inside the query below, the platform's check
+  -- missed an author this call had just added (华严五教止观, a corrected author name, 26 Dec 2026).
+  details_category := public.classic_story_category(details);
   if saved_story_id is not null and exists (select 1 from public.stories where stories.id = saved_story_id
        and (stories.blurb is distinct from details ->> 'blurb'
-            or stories.category_id is distinct from public.classic_story_category(details)
+            or stories.category_id is distinct from details_category
             or stories.classic_author_id is distinct from author_id
             or stories.title is distinct from clean_title)) then
     -- Step 3a: a story already loaded keeps its settings; only a rewritten blurb and a new form
@@ -533,7 +537,7 @@ begin
     -- engines and link previews (CALM-9s).
     -- A title saved with the Romanian swap in another language gets its own letters back
     -- (CLASSICS-ALPHABET); its address (slug) stays, so links keep working.
-    update public.stories set blurb = details ->> 'blurb', category_id = public.classic_story_category(details),
+    update public.stories set blurb = details ->> 'blurb', category_id = details_category,
       title = clean_title, classic_author_id = author_id -- a corrected author name ("was_author")
     where stories.id = saved_story_id;
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
