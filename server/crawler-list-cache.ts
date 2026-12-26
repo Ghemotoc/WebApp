@@ -22,10 +22,11 @@ const CLASSICS_SECONDS = 24 * 60 * 60;
 const OTHER_LISTS_SECONDS = 30 * 60;
 
 /**
- * The start of every kept answer's address. It is no real site, so nobody can open one, and the
- * number changes when the answers' shape does.
+ * The start of every kept answer's path, on the site's own address: then the kept lists can be
+ * emptied by prefix in Cloudflare when a book must leave at once. No page lives there. The number
+ * changes when the answers' shape does.
  */
-const KEPT_ADDRESS = 'https://crawler-lists.invalid/1/';
+const KEPT_PATH = '/crawler-lists/1/';
 
 /** The end of the database address whose answers are kept. */
 const LIST_ADDRESS_END = '/rpc/browse_stories';
@@ -105,10 +106,15 @@ async function keepList(
  * when it isn't. Every other request is sent as it is.
  *
  * @param ask - the fetch that asks the database
+ * @param site - the site's own address ("https://ghemotoc.example")
  * @param country - the country the database is told, two capital letters, or null when it is told none
  * @returns a function that works like fetch
  */
-export function crawlerListFetch(ask: typeof fetch, country: string | null): typeof fetch {
+export function crawlerListFetch(
+  ask: typeof fetch,
+  site: string,
+  country: string | null,
+): typeof fetch {
   return async (input, init) => {
     // Step 1: only a list of stories, and only where there is a cache.
     const cache = cloudflareCache();
@@ -116,7 +122,7 @@ export function crawlerListFetch(ask: typeof fetch, country: string | null): typ
     if (cache === null || typeof body !== 'string') return ask(input, init);
     if (!String(input).endsWith(LIST_ADDRESS_END)) return ask(input, init);
     // Step 2: the same question from the same country has the same answer in every language's page.
-    const address = `${KEPT_ADDRESS}${country ?? 'no-country'}?list=${encodeURIComponent(body)}`;
+    const address = `${site}${KEPT_PATH}${country ?? 'no-country'}?list=${encodeURIComponent(body)}`;
     const kept = await keptAnswer(cache, address);
     if (kept !== undefined) return kept;
     // Step 3: a new question goes to the database, and a good answer stays for the next robot.

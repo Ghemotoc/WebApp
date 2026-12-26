@@ -701,16 +701,18 @@ function readsNeeded(request: Request, page: StartPage): StartRead[] {
  * The database for a robot's reads: lists another robot asked for before come from the cache.
  *
  * @param settings - the database, with the page's shared fetch and its waiting time
+ * @param site - the site's own address, where the kept lists have their place
  * @param country - the country sent along with each read, or null when none is sent
  * @returns the same settings with the fetch that keeps the lists
  */
 function settingsForRobot(
   settings: DatabaseSettings,
+  site: string,
   country: StartCountry | null,
 ): DatabaseSettings {
   // Without a token the database is told no country (keepAnswer), so none belongs to the answer.
   const toldCountry = country?.token ? country.country : null;
-  return { ...settings, fetch: crawlerListFetch(settings.fetch ?? fetch, toldCountry) };
+  return { ...settings, fetch: crawlerListFetch(settings.fetch ?? fetch, site, toldCountry) };
 }
 
 /**
@@ -739,7 +741,7 @@ function beginReads(
   const allReads = (async () => {
     if (reads.length === 0) return;
     data.country = await countryFor(request, host);
-    const database = isForApp ? settings : settingsForRobot(settings, data.country);
+    const database = isForApp ? settings : settingsForRobot(settings, url.origin, data.country);
     const keep = async (read: StartRead) => {
       const askedAt = Date.now();
       const isKept = await keepAnswer(read, data, database);

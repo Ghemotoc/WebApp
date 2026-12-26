@@ -69,6 +69,8 @@ describe('the lists kept for crawlers', () => {
     const german = await open('/de/discover/all/classics?page=3', robot);
 
     expect(listReads()).toBe(1);
+    // The place on our own address lets Cloudflare empty the kept lists by prefix.
+    expect([...kept.keys()][0]).toMatch(/^https:\/\/site\.example\/crawler-lists\/1\/RO\?list=/);
     expect(german).toContain('<a href="/s/the-kite">The Kite</a>');
     // Another part of the list is another question.
     await open('/discover/all/classics?page=4', robot);
