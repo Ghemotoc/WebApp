@@ -49,7 +49,9 @@ export type ListKind =
   | 'reading_list'
   // COOK-4e: books with a published recipe or how-to chapter (the key is the chips: recipes,
   // how_to, vegetarian, quick); the Cookbooks and guides shelf on Read and the cookery chips.
-  | 'cookbooks';
+  | 'cookbooks'
+  // S1-E5-17: the works of one classic writer (the key is the writer's ID, or "<ID>:<kind>").
+  | 'classic_author';
 
 /**
  * The reader's sort choices (S1-E5-02; popular from S1-E5-03; relevance, only for search, from
@@ -271,6 +273,10 @@ export interface ListedStory {
    * null or left out for every other story.
    */
   anthemFlag?: string | null;
+  /** A classic's kind ("novel", "poem"), for the writer's page; null for a member's story (S1-E5-17). */
+  workKind?: string | null;
+  /** The address name of a classic writer's page, null when this reader finds none (S1-E5-17). */
+  classicAuthorSlug?: string | null;
   /**
    * On the cookbooks list only: "recipes" when a published chapter is a recipe, "steps" when
    * the book holds only how-tos, for the card's "Cookbook" or "How-to" line (COOK-4e, board K06;
@@ -308,9 +314,15 @@ export interface ListedStoryRow {
     rank?: WriterRank | null;
     /**
      * A classic's record (story_classic_author()); a card uses the translator and, for an
-     * official national anthem, its flag (ANTHEM-FLAGS-1).
+     * official national anthem, its flag (ANTHEM-FLAGS-1). S1-E5-17: the kind of work and the
+     * writer's page.
      */
-    classic_author?: { translator_name?: string | null; anthem_flag?: string | null } | null;
+    classic_author?: {
+      translator_name?: string | null;
+      anthem_flag?: string | null;
+      work_kind?: string | null;
+      slug?: string | null;
+    } | null;
   };
   category_slug: string;
   language_code: string;
@@ -354,6 +366,24 @@ function drawnCoverOf(cover: ListedStoryRow['cover']): DrawnCoverChoice | null {
 }
 
 /**
+ * What a card says about a classic: the translator, the anthem's flag, the kind of work and the
+ * address name of the writer's page (S1-E5-17).
+ *
+ * @param classic - the classic's author as the database answered it; missing for a member's story
+ * @returns the four facts, null where there is nothing to say
+ */
+function classicFactsOf(
+  classic: ListedStoryRow['writer']['classic_author'],
+): Pick<ListedStory, 'translatorName' | 'anthemFlag' | 'workKind' | 'classicAuthorSlug'> {
+  return {
+    translatorName: classic?.translator_name ?? null,
+    anthemFlag: classic?.anthem_flag ?? null,
+    workKind: classic?.work_kind ?? null,
+    classicAuthorSlug: classic?.slug ?? null,
+  };
+}
+
+/**
  * Turns one row into a ListedStory.
  *
  * @param row - the story as the database answered it
@@ -386,8 +416,7 @@ export function toListedStory(row: ListedStoryRow): ListedStory {
       code: language.language_code,
       isOriginal: language.is_original,
     })),
-    translatorName: row.writer.classic_author?.translator_name ?? null,
-    anthemFlag: row.writer.classic_author?.anthem_flag ?? null,
+    ...classicFactsOf(row.writer.classic_author),
     cookbookKind: row.cookbook_kind,
   };
 }

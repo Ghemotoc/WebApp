@@ -3173,6 +3173,37 @@ export type Database = {
           },
         ];
       };
+      classic_author_totals: {
+        Row: {
+          author_id: string;
+          country_code: string;
+          created_at: string;
+          lowest_rating: Database['public']['Enums']['story_rating'] | null;
+          newest_work_at: string | null;
+          shown_count: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          country_code: string;
+          created_at?: string;
+          lowest_rating?: Database['public']['Enums']['story_rating'] | null;
+          newest_work_at?: string | null;
+          shown_count: number;
+          updated_at?: string;
+        };
+        Update: {
+          author_id?: string;
+          country_code?: string;
+          created_at?: string;
+          lowest_rating?: Database['public']['Enums']['story_rating'] | null;
+          newest_work_at?: string | null;
+          shown_count?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       classic_authors: {
         Row: {
           best_story_id: string | null;
@@ -17301,12 +17332,14 @@ export type Database = {
         Args: { author_id: string; author_name: string; died: number };
         Returns: string;
       };
-      classic_author_line: { Args: { page_language: string; views: Json }; Returns: string };
+      classic_author_has_page: { Args: { target_author_id: string }; Returns: boolean };
       classic_author_merged: {
         Args: { into_author_id: string; merged_author_id: string };
         Returns: undefined;
       };
-      classic_author_page: { Args: { author_slug: string; page_language?: string }; Returns: Json };
+      classic_author_name_is_collection: { Args: { author_name: string }; Returns: boolean };
+      classic_author_page: { Args: { author_slug: string }; Returns: Json };
+      classic_author_page_minimum: { Args: Record<PropertyKey, never>; Returns: number };
       classic_author_slug_base: { Args: { author_name: string }; Returns: string };
       classic_author_slug_taken: {
         Args: { author_id: string; wanted_slug: string };
@@ -17314,6 +17347,20 @@ export type Database = {
       };
       classic_author_source_links_ok: { Args: { links: Json }; Returns: boolean };
       classic_author_text_views_ok: { Args: { longest: number; views: Json }; Returns: boolean };
+      classic_author_texts: {
+        Args: { bio_views: Json; fun_fact_views: Json; hook_views: Json; lede_views: Json };
+        Returns: Json;
+      };
+      classic_author_total_candidates: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          author_id: string;
+          country_code: string;
+          lowest_rating: Database['public']['Enums']['story_rating'];
+          newest_work_at: string;
+          shown_count: number;
+        }[];
+      };
       classic_authors_dying_in: { Args: { died: number }; Returns: Json };
       classic_cover_colour: { Args: { story_id: string }; Returns: string };
       classic_edition_details: {
@@ -17346,6 +17393,7 @@ export type Database = {
       };
       classic_work_json: { Args: { target_story_id: string }; Returns: Json };
       classic_work_kind_group: { Args: { work_story_id: string }; Returns: string };
+      classic_works_count: { Args: { shown_story_ids: string[] }; Returns: number };
       classics_account_id: { Args: Record<PropertyKey, never>; Returns: string };
       clean_bible_tags: { Args: { raw_tags: Json }; Returns: string[] };
       clean_certificate_code: { Args: { typed: string }; Returns: string };
@@ -21485,6 +21533,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      refresh_classic_author_totals: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_row_entries: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_search_document: { Args: { target_story_id: string }; Returns: undefined };

@@ -289,10 +289,14 @@ const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefi
  * @returns the page's reads, or null for any other address
  */
 function namedPageReads(path: string, page: StartPage): StartRead[] | null {
-  const [, area, name] = /^\/(c|help|s)\/([^/]+)$/.exec(path) ?? [];
+  const [, area, name] = /^\/(authors|c|help|s)\/([^/]+)$/.exec(path) ?? [];
   if (name === undefined) return null;
   if (area === 'c') return landingReads(name, page.language);
   if (area === 'help') return helpReads(page);
+  // S1-E5-17: the page of a classic writer.
+  if (area === 'authors') {
+    return [{ target: 'rpc/classic_author_page', body: { author_slug: name } }];
+  }
   return [{ target: 'rpc/get_story_page', body: { story_slug: name } }];
 }
 

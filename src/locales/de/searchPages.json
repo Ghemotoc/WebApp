@@ -104,6 +104,18 @@
       "title": "{{title}}: Figuren, Orte und Karte der Geschichte",
       "titleShort": "{{title}} · Story Atlas",
       "description": "Die Figuren, Orte und Verbindungen in {{title}} von {{author}}, dargestellt im Story Atlas. Lies das ganze Buch kostenlos online auf {{productName}}."
+    },
+    "classicAuthor": {
+      "worksFew": "{{count}} Werke",
+      "worksMany": "{{count}} Werke",
+      "titleLifeAndFact": "{{name}}: Leben, Kurioses und {{works}} kostenlos lesen",
+      "titleLife": "{{name}}: Leben und {{works}} kostenlos lesen",
+      "titleWorks": "{{name}}: {{works}} kostenlos online lesen",
+      "titleShort": "{{name}}: {{works}}",
+      "descriptionLife": "Wer war {{name}}? Lies eine kurze Biografie mit Quellen und dann {{works}} kostenlos online, ohne Download.",
+      "descriptionLiving": "Wer ist {{name}}? Lies eine kurze Biografie mit Quellen und dann {{works}} kostenlos online, ohne Download.",
+      "descriptionWorks": "Lies {{works}} von {{name}} kostenlos online, ohne Download, von der ersten Seite an.",
+      "startWith": "Beginne mit {{best}}."
     }
   }
 }

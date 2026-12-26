@@ -10,9 +10,9 @@
 -- - a portrait is refused for an author with no year of death (living or unknown);
 -- - classic_author_old_slugs: anyone may read an old address (allowed), nobody may write one
 --   (denied);
--- - classic_author_page(): null while no work can be opened, the page with its counts once a work
---   is published, a redirect for an old address, and null again for a reader in a country where
---   the only work is hidden; browse_stories('classic_author') lists the work and its Kind filter
+-- - classic_author_page(): null while no work can be opened, the page with its counts once three
+--   works are published (S1-E5-17: a page needs three), a redirect for an old address, and null again for a reader in a country where
+--   one of the three works is hidden; browse_stories('classic_author') lists the work and its Kind filter
 --   leaves it out of another kind.
 -- Personas: admin (…09), adult_writer (…01); "teacher" stands in for the classics account. Rolled back.
 begin;
@@ -97,23 +97,34 @@ select is(public.classic_author_page('ion-creanga-testul'), null,
 select pg_temp.as_owner();
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
-update saved set story_id = (public.admin_save_classic_work(jsonb_build_object(
-  'title', 'Amintiri de test', 'author_id', (select author_id from saved), 'kind', 'novel',
-  'original_language', 'ro', 'language_code', 'ro', 'category_slug', 'fiction', 'rating', 'all_ages',
-  'source_title', 'Ediția 1892', 'source_url', 'https://example.com/sursa')) ->> 'story_id')::uuid;
-select public.admin_set_classic_chapters((select story_id from saved), '[{"title": "I", "body": "A fost odată."}]'::jsonb);
-select public.admin_publish_classic((select story_id from saved));
+-- Three novels, because a page needs three works (S1-E5-17); the first is the one hidden later.
+create function pg_temp.publish_novel(novel_title text) returns uuid language plpgsql as $$
+declare
+  new_story_id uuid;
+begin
+  new_story_id := (public.admin_save_classic_work(jsonb_build_object(
+    'title', novel_title, 'author_id', (select author_id from saved), 'kind', 'novel',
+    'original_language', 'ro', 'language_code', 'ro', 'category_slug', 'fiction', 'rating', 'all_ages',
+    'source_title', 'Ediția 1892', 'source_url', 'https://example.com/sursa')) ->> 'story_id')::uuid;
+  perform public.admin_set_classic_chapters(new_story_id, '[{"title": "I", "body": "A fost odată."}]'::jsonb);
+  perform public.admin_publish_classic(new_story_id);
+  return new_story_id;
+end;
+$$;
+update saved set story_id = pg_temp.publish_novel('Amintiri de test');
+select pg_temp.publish_novel('Povești de test');
+select pg_temp.publish_novel('Povestiri de test');
 select pg_temp.as_owner();
 
 select pg_temp.visitor();
-select is((public.classic_author_page('ion-creanga-testul', 'ro') ->> 'works_count')::integer, 1,
-  'once a work is published the page counts it');
-select is(public.classic_author_page('ion-creanga-testul', 'ro') ->> 'bio', 'Povestitor din Humulești.',
-  'the page shows the bio in the page''s language');
-select is(public.classic_author_page('ion-creanga-testul', 'ro') -> 'kinds',
-  '[{"kind": "novel", "count": 1}]'::jsonb, 'the page counts the works by kind');
-select is((public.browse_stories('classic_author', (select author_id::text from saved)) ->> 'total')::integer, 1,
-  'the author''s works list holds the work');
+select is((public.classic_author_page('ion-creanga-testul') ->> 'works_count')::integer, 3,
+  'once three works are published the page counts them');
+select is(public.classic_author_page('ion-creanga-testul') #>> '{texts,ro,bio}', 'Povestitor din Humulești.',
+  'the page brings the bio in Romanian');
+select is(public.classic_author_page('ion-creanga-testul') -> 'kinds',
+  '[{"kind": "novel", "count": 2}]'::jsonb, 'the page counts the other works by kind');
+select is((public.browse_stories('classic_author', (select author_id::text from saved)) ->> 'total')::integer, 3,
+  'the author''s works list holds the works');
 select is((public.browse_stories('classic_author', (select author_id::text from saved) || ':poem') ->> 'total')::integer, 0,
   'the Kind filter leaves out works of another kind');
 select pg_temp.as_owner();
@@ -130,12 +141,12 @@ select throws_ok($$ insert into public.classic_author_old_slugs (slug, author_id
   '42501', null, 'denied: classic_author_old_slugs_select_everyone (a visitor can''t add an old address)');
 select pg_temp.as_owner();
 
--- COUNTRY-1: hidden in the reader's country, the only work is gone, and so is the page.
+-- COUNTRY-1: one work hidden in the reader's country leaves two, and so no page.
 update public.stories set hidden_in_countries = array['SE'] where id = (select story_id from saved);
 update public.profiles set country_code = 'SE' where id = '00000000-0000-4000-8000-000000000001';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.classic_author_page('ion-creanga-testul-nou'), null,
-  'a reader where the only work is hidden gets no page');
+  'a reader where one of the three works is hidden gets no page');
 select pg_temp.as_owner();
 
 select * from finish();

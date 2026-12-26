@@ -163,6 +163,9 @@ export function listAddress(request: ListRequest): string {
     reader_library: `/u/${key}/library`,
     // GAPS-6: a reading list has its own page in the Library (ReadingListPage), not a See all page.
     reading_list: `/library/lists/${key}`,
+    // S1-E5-17: a classic writer's works show only on the writer's own page (AuthorWorks), whose
+    // address carries the name; the list's key is an ID, so this opens the classics.
+    classic_author: '/classics',
   };
   // Step 2: the query string carries the search term, the filters and the sort.
   const query = listQuery(request);

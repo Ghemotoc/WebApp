@@ -104,6 +104,18 @@
       "title": "{{title}}: karaktärer, platser och karta över berättelsen",
       "titleShort": "{{title}} · Story Atlas",
       "description": "Karaktärerna, platserna och relationerna i {{title}} av {{author}}, kartlagda i Story Atlas. Läs hela boken gratis på nätet på {{productName}}."
+    },
+    "classicAuthor": {
+      "worksFew": "{{count}} verk",
+      "worksMany": "{{count}} verk",
+      "titleLifeAndFact": "{{name}}: liv, kuriosa och {{works}} att läsa gratis",
+      "titleLife": "{{name}}: liv och {{works}} att läsa gratis",
+      "titleWorks": "{{name}}: {{works}} att läsa gratis på nätet",
+      "titleShort": "{{name}}: {{works}}",
+      "descriptionLife": "Vem var {{name}}? Läs en kort biografi med källor och sedan {{works}} gratis på nätet utan nedladdning.",
+      "descriptionLiving": "Vem är {{name}}? Läs en kort biografi med källor och sedan {{works}} gratis på nätet utan nedladdning.",
+      "descriptionWorks": "Läs {{works}} av {{name}} gratis på nätet utan nedladdning, från första sidan.",
+      "startWith": "Börja med {{best}}."
     }
   }
 }

@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Verk",
+    "lived": "Levde",
+    "born": "Født",
+    "died": "Død",
+    "wroteIn": "Skrev på"
+  },
+  "yearBeforeChrist": "{{year}} f.Kr.",
+  "startWith": "Begynn med {{title}}",
+  "inLanguage": "På {{language}}",
+  "portrait": {
+    "alt": "Portrett av {{name}}",
+    "publicDomain": "Falt i det fri"
+  },
+  "life": {
+    "he": "Livet hans",
+    "she": "Livet hennes",
+    "they": "Livet",
+    "unknown": "Livet",
+    "language": "Språk i biografien",
+    "sources": "Kilder:"
+  },
+  "funFact": "Visste du at",
+  "startHere": "Begynn her",
+  "startReading": "Begynn å lese",
+  "works": {
+    "he": "De andre verkene hans",
+    "she": "De andre verkene hennes",
+    "they": "Andre verk",
+    "unknown": "Andre verk",
+    "filter": "Type verk",
+    "showMore": "Vis {{number}} til",
+    "loadingMore": "Laster flere",
+    "loadFailed": "Verkene kunne ikke lastes inn. Prøv igjen."
+  },
+  "loadFailed": "Siden kunne ikke lastes inn. Prøv igjen.",
+  "kinds": {
+    "novel": "Roman",
+    "short_story": "Novelle",
+    "fairy_tale": "Eventyr",
+    "poem": "Dikt",
+    "play": "Skuespill",
+    "essay": "Essay",
+    "anthem": "Hymne"
+  },
+  "kindGroups": {
+    "novel": "Romaner",
+    "short_story": "Noveller",
+    "fairy_tale": "Eventyr",
+    "poem": "Dikt",
+    "play": "Skuespill",
+    "essay": "Essay",
+    "anthem": "Hymner"
+  }
+}

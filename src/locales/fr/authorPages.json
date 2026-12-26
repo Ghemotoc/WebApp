@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Œuvres",
+    "lived": "Dates",
+    "born": "Naissance",
+    "died": "Mort",
+    "wroteIn": "Langue"
+  },
+  "yearBeforeChrist": "{{year}} av. J.-C.",
+  "startWith": "Commencer par {{title}}",
+  "inLanguage": "En {{language}}",
+  "portrait": {
+    "alt": "Portrait de {{name}}",
+    "publicDomain": "Domaine public"
+  },
+  "life": {
+    "he": "Sa vie",
+    "she": "Sa vie",
+    "they": "Sa vie",
+    "unknown": "Sa vie",
+    "language": "Langue de la biographie",
+    "sources": "Sources :"
+  },
+  "funFact": "Le saviez-vous ?",
+  "startHere": "Commence ici",
+  "startReading": "Commencer la lecture",
+  "works": {
+    "he": "Ses autres œuvres",
+    "she": "Ses autres œuvres",
+    "they": "Ses autres œuvres",
+    "unknown": "Autres œuvres",
+    "filter": "Type d’œuvre",
+    "showMore": "En afficher {{number}} de plus",
+    "loadingMore": "Chargement",
+    "loadFailed": "Impossible de charger les œuvres. Réessaie."
+  },
+  "loadFailed": "Impossible de charger la page. Réessaie.",
+  "kinds": {
+    "novel": "Roman",
+    "short_story": "Nouvelle",
+    "fairy_tale": "Conte",
+    "poem": "Poème",
+    "play": "Pièce de théâtre",
+    "essay": "Essai",
+    "anthem": "Hymne"
+  },
+  "kindGroups": {
+    "novel": "Romans",
+    "short_story": "Nouvelles",
+    "fairy_tale": "Contes",
+    "poem": "Poèmes",
+    "play": "Pièces de théâtre",
+    "essay": "Essais",
+    "anthem": "Hymnes"
+  }
+}

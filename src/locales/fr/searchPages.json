@@ -104,6 +104,18 @@
       "title": "{{title}} : personnages, lieux et carte de l’histoire",
       "titleShort": "{{title}} · Story Atlas",
       "description": "Les personnages, les lieux et les liens de {{title}} de {{author}}, réunis dans le Story Atlas. Lis le livre entier gratuitement en ligne sur {{productName}}."
+    },
+    "classicAuthor": {
+      "worksFew": "{{count}} œuvres",
+      "worksMany": "{{count}} œuvres",
+      "titleLifeAndFact": "{{name}} : vie, anecdote et {{works}} à lire gratis",
+      "titleLife": "{{name}} : vie et {{works}} à lire gratuitement",
+      "titleWorks": "{{name}} : {{works}} à lire gratuitement en ligne",
+      "titleShort": "{{name}} : {{works}}",
+      "descriptionLife": "Qui était {{name}} ? Lis une courte biographie avec ses sources, puis {{works}} en ligne, gratuitement et sans téléchargement.",
+      "descriptionLiving": "Qui est {{name}} ? Lis une courte biographie avec ses sources, puis {{works}} en ligne, gratuitement et sans téléchargement.",
+      "descriptionWorks": "Lis {{works}} de {{name}} en ligne, gratuitement et sans téléchargement, dès la première page.",
+      "startWith": "Commence par {{best}}."
     }
   }
 }

@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  classicAuthorPageHeadWords,
   fillPageHeadWords,
   sampleAtlasPageHeadWords,
   searchPageHeadWords,
@@ -77,5 +78,41 @@ describe('sampleAtlasPageHeadWords', () => {
     expect(words.description).toContain('on Brand');
     const long = sampleAtlasPageHeadWords('en', { title: 'x'.repeat(30), author: 'A' }, 'Brand');
     expect(long.title).toBe(`${'x'.repeat(30)} · Story Atlas`);
+  });
+});
+
+describe('classicAuthorPageHeadWords (S1-E5-17)', () => {
+  const facts = {
+    name: 'Ion Creangă',
+    worksCount: 15,
+    bestTitle: 'Amintiri din copilărie',
+    hasBiography: true,
+    hasFunFact: true,
+    isKnownDead: true,
+  };
+
+  it('promises the life and the fun fact only when the page has them', () => {
+    expect(classicAuthorPageHeadWords('en', facts).title).toBe(
+      'Ion Creangă: life, fun fact and 15 works to read free',
+    );
+    expect(classicAuthorPageHeadWords('en', { ...facts, hasFunFact: false }).title).toBe(
+      'Ion Creangă: life and 15 works to read free',
+    );
+    const works = classicAuthorPageHeadWords('en', { ...facts, hasBiography: false });
+    expect(works.title).toBe('Ion Creangă: 15 works to read free online');
+    expect(works.description).not.toContain('life');
+  });
+
+  it('counts the works in Romanian with "de" from twenty', () => {
+    expect(classicAuthorPageHeadWords('ro', facts).title).toContain('15 opere');
+    expect(classicAuthorPageHeadWords('ro', { ...facts, worksCount: 24 }).title).toContain(
+      '24 de opere',
+    );
+  });
+
+  it('keeps the description within 155 characters by leaving the long title out', () => {
+    const words = classicAuthorPageHeadWords('en', { ...facts, bestTitle: 'x'.repeat(90) });
+    expect(words.description.length).toBeLessThanOrEqual(155);
+    expect(words.description).not.toContain('xxx');
   });
 });

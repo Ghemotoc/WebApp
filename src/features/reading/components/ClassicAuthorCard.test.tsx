@@ -53,6 +53,20 @@ describe('a classic’s author box', () => {
     expect(screen.queryByRole('button', { name: /Follow/ })).toBeNull();
   });
 
+  it('links the count to the author’s page when there is one (S1-E5-17)', () => {
+    renderWithProviders(
+      <MemoryRouter>
+        <ClassicAuthorCard author={author({ pageSlug: 'ion-creanga' })} />
+      </MemoryRouter>,
+      'en',
+    );
+
+    expect(screen.getByRole('link', { name: '12 classics' })).toHaveAttribute(
+      'href',
+      '/authors/ion-creanga',
+    );
+  });
+
   it('leaves out the year for a living or unknown author and the count when it is unknown', () => {
     renderWithProviders(
       <MemoryRouter>

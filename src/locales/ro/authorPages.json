@@ -1,0 +1,56 @@
+{
+  "facts": {
+    "works": "Opere",
+    "lived": "A trăit",
+    "born": "S-a născut",
+    "died": "A murit",
+    "wroteIn": "A scris în"
+  },
+  "yearBeforeChrist": "{{year}} î.Hr.",
+  "startWith": "Începe cu {{title}}",
+  "inLanguage": "În {{language}}",
+  "portrait": {
+    "alt": "Portret: {{name}}",
+    "publicDomain": "Domeniu public"
+  },
+  "life": {
+    "he": "Viața lui",
+    "she": "Viața ei",
+    "they": "Viața",
+    "unknown": "Viața",
+    "language": "Limba biografiei",
+    "sources": "Surse:"
+  },
+  "funFact": "Știai că",
+  "startHere": "Începe de aici",
+  "startReading": "Începe să citești",
+  "works": {
+    "he": "Alte opere ale lui",
+    "she": "Alte opere ale ei",
+    "they": "Alte opere",
+    "unknown": "Alte opere",
+    "filter": "Felul operei",
+    "showMore": "Arată încă {{number}}",
+    "loadingMore": "Se încarcă",
+    "loadFailed": "Operele nu au putut fi încărcate. Încearcă din nou."
+  },
+  "loadFailed": "Pagina nu a putut fi încărcată. Încearcă din nou.",
+  "kinds": {
+    "novel": "Roman",
+    "short_story": "Povestire",
+    "fairy_tale": "Basm",
+    "poem": "Poezie",
+    "play": "Piesă de teatru",
+    "essay": "Eseu",
+    "anthem": "Imn"
+  },
+  "kindGroups": {
+    "novel": "Romane",
+    "short_story": "Povestiri",
+    "fairy_tale": "Basme",
+    "poem": "Poezii",
+    "play": "Piese de teatru",
+    "essay": "Eseuri",
+    "anthem": "Imnuri"
+  }
+}

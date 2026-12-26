@@ -104,6 +104,18 @@
       "title": "{{title}}: karakterer, steder og kort over fortællingen",
       "titleShort": "{{title}} · Story Atlas",
       "description": "Karaktererne, stederne og forbindelserne i {{title}} af {{author}}, samlet i Story Atlas. Læs hele bogen gratis online på {{productName}}."
+    },
+    "classicAuthor": {
+      "worksFew": "{{count}} værker",
+      "worksMany": "{{count}} værker",
+      "titleLifeAndFact": "{{name}}: liv, kuriosa og {{works}} at læse gratis",
+      "titleLife": "{{name}}: liv og {{works}} at læse gratis",
+      "titleWorks": "{{name}}: {{works}} at læse gratis online",
+      "titleShort": "{{name}}: {{works}}",
+      "descriptionLife": "Hvem var {{name}}? Læs en kort biografi med kilder og derefter {{works}} gratis online uden download.",
+      "descriptionLiving": "Hvem er {{name}}? Læs en kort biografi med kilder og derefter {{works}} gratis online uden download.",
+      "descriptionWorks": "Læs {{works}} af {{name}} gratis online uden download, fra første side.",
+      "startWith": "Begynd med {{best}}."
     }
   }
 }
