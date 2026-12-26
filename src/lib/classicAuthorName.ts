@@ -10,7 +10,8 @@
  * who picks "Anonymous" as a pen name keeps it.
  * What it calls: the words in src/locales/<language>/authorNames.json, which arrive with the
  * language's own text, so nobody downloads a language they don't read; Intl.DisplayNames for the
- * language in brackets. English has nothing to translate.
+ * language in brackets. English has nothing to translate. The server gives its own table for the
+ * brackets, server/author-language-names.ts, because Intl is too slow there (S1-E1-20).
  */
 import { rememberedTexts } from './otherLanguageTexts';
 
@@ -63,6 +64,8 @@ function languageNameIn(englishName: string, language: string): string | null {
  *
  * @param name - the author as the database gives it
  * @param language - the page's language; the browser's page itself by default
+ * @param nameOfLanguage - turns the English name in the brackets into the page's language; the
+ *   browser's own names by default
  * @returns "Traditionell (svenska)" for "Traditional (Swedish)" in Swedish; the name as it is for a
  *   real author, in English, and while a language has no words for it. Brackets that hold no language
  *   are English notes, so a translated description leaves them out.
@@ -70,6 +73,7 @@ function languageNameIn(englishName: string, language: string): string | null {
 export function classicAuthorName(
   name: string,
   language: string = document.documentElement.lang,
+  nameOfLanguage: (englishName: string, language: string) => string | null = languageNameIn,
 ): string {
   // Step 1: the language's words. English has none here, because the database is in English.
   const words = rememberedTexts(language, 'authorNames') as Record<string, string> | undefined;
@@ -81,7 +85,7 @@ export function classicAuthorName(
   const translated = words[key ?? ''];
   if (translated === undefined) return name;
   // Step 3: the language in brackets, in the reader's language too.
-  const languageName = brackets === undefined ? null : languageNameIn(brackets, language);
+  const languageName = brackets === undefined ? null : nameOfLanguage(brackets, language);
   return languageName === null ? translated : `${translated} (${languageName})`;
 }
 

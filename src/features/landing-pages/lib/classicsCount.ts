@@ -6,9 +6,10 @@
  *
  * Who calls it: lib/brandWords.ts (landing pages), LandingStay and WebsiteHomePage (the home
  * page's cards and answers) and server/website-head.ts (the home page's first HTML).
- * What it calls: nothing; the number comes from landing_classics_count() through
+ * What it calls: src/lib/whole-number.ts; the number comes from landing_classics_count() through
  * api/landingPages.ts or hooks/useClassicsCount.ts.
  */
+import { wholeNumberWords } from '../../../lib/whole-number';
 
 /** The token staff write in copy where the number goes. */
 export const classicsCountToken = '{{classicsCount}}';
@@ -39,7 +40,7 @@ export function classicsCountWords(count: number | null, language: string): stri
   // Step 1: no number yet: say "thousands of" rather than "0" or a raw token.
   if (count === null || count <= 0) return wordsWithoutANumber[language] ?? 'thousands of';
   // Step 2: the number with the language's thousands separator.
-  const number = new Intl.NumberFormat(language === 'en' ? 'en-GB' : language).format(count);
+  const number = wholeNumberWords(count, language);
   if (language !== 'ro') return number;
   // Step 3: the Romanian "de" (grammar rule for numbers before a noun).
   const lastTwo = count % 100;

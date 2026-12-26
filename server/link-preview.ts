@@ -56,6 +56,7 @@ import romanianSharedLink from '../src/locales/ro/sharedLink.json';
 import romanianWriting from '../src/locales/ro/writing.json';
 
 import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
+import { authorLanguageName } from './author-language-names.ts';
 import { chapterTextHtml } from './chapter-text-html.ts';
 import type { AppPageLanguage, OpenLanguagesHost } from './app-page-language.ts';
 import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
@@ -531,7 +532,7 @@ function genreInWords(preview: LinkPreview): string | null {
  */
 function writerNameInWords(preview: LinkPreview): string | null {
   if (preview.writerName === null || preview.writerHandle !== null) return preview.writerName;
-  return classicAuthorName(preview.writerName, wordsLanguageOf(preview));
+  return classicAuthorName(preview.writerName, wordsLanguageOf(preview), authorLanguageName);
 }
 
 /** The palette's colour names, one picture each in public/link-previews/. */

@@ -33,6 +33,7 @@ import {
   withSearchFields,
 } from '../src/lib/searchWords';
 import { languageNamesIn } from '../src/lib/language-names';
+import { wholeNumberWords } from '../src/lib/whole-number';
 import { fallbackPlace, pathAtPlace } from '../src/lib/websitePlace';
 import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages';
 import type { DatabaseSettings } from './link-preview.ts';
@@ -95,7 +96,7 @@ export function withTokensFilled(
 ): string {
   let filled = text.replaceAll('{{productName}}', input.siteName);
   if (input.classicsCount !== null) {
-    filled = filled.replaceAll('{{classicsCount}}', input.classicsCount.toLocaleString('en-GB'));
+    filled = filled.replaceAll('{{classicsCount}}', wholeNumberWords(input.classicsCount, 'en'));
   }
   return filled.replace(/\{\{\w+\}\}\s?/g, '').trim();
 }
@@ -140,7 +141,7 @@ function factLines({
   const lines = [facts.chapters];
   // The number reads like the landing pages' "4,475" (English number format).
   if (classicsCount !== null && classicsCount > 0) {
-    const count = classicsCount.toLocaleString('en-GB');
+    const count = wholeNumberWords(classicsCount, 'en');
     lines.push(facts.classics.replace('{{count}}', count));
   }
   const languages = languageNamesIn(openLanguages, 'en');
