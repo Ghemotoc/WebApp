@@ -53,6 +53,16 @@ group	classic_id	title	language	author_on_site	author_died	translators (died, Wi
 0 no named translator	en-dec-vargas-speech-june-11th-1940	Vargas speech (June 11th, 1940)	en	Getúlio Vargas	1954				named only as: Departamento de Imprensa, Propaganda	/s/vargas-speech-june-11th-1940-j0jsvb
 0 no named translator	en-dec-vargas-speech-june-29th-1940	Vargas speech (June 29th, 1940)	en	Getúlio Vargas	1954				named only as: Departamento de Imprensa, Propaganda	/s/vargas-speech-june-29th-1940-sh53hv
 0 no named translator	de-dec-ein-fall-aus-der-praxis	Ein Fall aus der Praxis	de	Anton Chekhov	1904				named only as: unbekannt	
+0 no named translator	uk-liament-skvyrskii	Ляментъ сквирській	uk	Володимир Бернатович	1865				"named only as: -->
+<!--, -->"	
+0 no named translator	uk-iak-to-buvalo	Якъ то бувало	uk	Володимир Бучацький	1912				"named only as: -->
+<!--, -->"	
+0 no named translator	uk-o-khto-malym-ne-poliubyv	О хто малымъ не полюбивъ	uk	Ксенофонт Климкович	1881				"named only as: -->
+<!--, -->"	
+0 no named translator	uk-iak-pany-z-khlopa-nasmiialy-sia	Як пани з хлопа насміяли ся	uk	Осип Роздольський	1945				"named only as: -->
+<!--, -->"	
+0 no named translator	uk-no16-2	Спроба на огонь. Редут №16	uk	Олекса Слісаренко	1937				"named only as: -->
+<!--, -->"	
 0 no named translator	en-dec-a-mighty-fortress-is-our-god	A Mighty Fortress Is Our God	en	Martin Luther	1546				named only as: the Pennsylvania Lutheran Church Book	
 0 no named translator	en-dec-come-ye-blessed	Come Ye Blessed	en	Christian scripture	100				named only as: King James Version, the translators of the	
 0 no named translator	nl-dec-de-vlaamse-leeuw	De Vlaamse Leeuw	nl	Hippoliet Van Peene	1864				named only as: Onbekend	
@@ -61,6 +71,7 @@ group	classic_id	title	language	author_on_site	author_died	translators (died, Wi
 1 free everywhere	ml-dec-bad8e3d8de	ആൾമാറാട്ടം	ml	കല്ലൂർ ഉമ്മൻ ഫിലിപ്പോസ്	1880	കല്ലൂർ ഉമ്മൻ ഫിലിപ്പോസ് (1880, Q16134071)	1866			
 1 free everywhere	zh-dec-3a14de8f78	金剛仙論	lzh	菩提流支	535	菩提流支 (535, Q2324914)	535			
 1 free everywhere	en-dec-the-angel-gabriel-from-heaven-came	The angel Gabriel from heaven came	en	Sabine Baring-Gould	1924	Sabine Baring-Gould (1924, Q1242472)	1924			
+1 free everywhere	sv-dec-trygg-i-min-jesu-armar	Trygg i min Jesu armar	sv	Erik Nyström	1907	Erik Nyström (1907, Q6020589)	1907			
 1 free everywhere	ro-dec-ioan-damaschin	Ioan Damaschin	ro	Alexei Konstantinovici Tolstoi	1875	Alexei Mateevici (1917, Q1133441)	1917			
 1 free everywhere	el-hamlet	Αμλέτος	el	Ιάκωβος Πολυλάς	1896	Ιάκωβος Πολυλάς (1896, Q3156518)	1896			
 1 free everywhere	el-the-dove	Η Περιστερά	el	Δημήτριος Κορομηλάς	1898	Δημήτριος Κορομηλάς (1898, Q12875998)	1898			
@@ -111,11 +122,24 @@ group	classic_id	title	language	author_on_site	author_died	translators (died, Wi
 1 free everywhere	en-dec-oh-come-all-ye-faithful-joyful-triumph-raising	Oh, Come, All Ye Faithful, Joyful Triumph Raising	en	Traditional (English)	1900	Basil Woodd (1831, Q18810614)	1821			
 1 free everywhere	en-dec-oh-come-all-ye-faithful	Oh, Come! All Ye Faithful!	en	Traditional (English)	1900	Edward Caswall (1878, Q5342229)	1849			
 1 free everywhere	en-dec-oh-come-ye-faithful-and-your-homage-bring	Oh! Come Ye Faithful, And Your Homage Bring	en	Traditional (English)	1900	John Chandler (1876, Q5606634)	1837			
+1 free everywhere	sv-dec-ack-herre-straffa-icke-mig	Ack Herre straffa icke mig	sv	Cornelius Becker	1604	Jakob Arrhenius (1725, Q5560131)	1725			
+1 free everywhere	sv-dec-den-sonen-haver-haver-livet	Den Sonen haver, haver livet	sv	Ira D. Sankey	1908	Erik Nyström (1907, Q6020589)	1907			
+1 free everywhere	sv-dec-drag-mig-o-herre-kar	Drag mig, o Herre kär	sv	Sarah Fuller Flower Adams	1848	Erik Nyström (1907, Q6020589)	1907			
+1 free everywhere	sv-dec-ett-barn-ar-fott-pa-denna-dag	Ett barn är fött på denna dag	sv	Martin Luther	1546	Olaus Martini (1609, Q3881468)	1609			
 1 free everywhere	sv-dec-far-din-vag-du-onda-varld	Far din väg, du onda värld	sv	Johann Qvirsfeld	1686	Andreas Petri Amnelius (1692, Q5548995)	1692			
+1 free everywhere	sv-dec-hela-varlden-frojdes-herran	Hela världen fröjdes Herran	sv	Johann Franck	1677	Jakob Arrhenius (1725, Q5560131)	1725			
+1 free everywhere	sv-dec-hos-gud-ar-idel-gladje	Hos Gud är idel glädje	sv	Johan Nordahl Brun	1816	Lina Sandell (1903, Q457339)	1903			
 1 free everywhere	sv-dec-in-dich-hab-ich-gehoffet-herr	In dich hab ich gehoffet, Herr	sv	Adam Reusner	1572	Haquinus Magni Ausius (1659, Q5562616)	1659			
+1 free everywhere	sv-dec-jag-vill-sjunga-en-sang	Jag vill sjunga en sång	sv	Ellen Maria Huntington Gates	1920	Lina Sandell (1903, Q457339)	1903			
+1 free everywhere	sv-dec-jesus-allt-mitt-goda-ar	Jesus allt mitt goda är	sv	Ahasverus Fritsch	1701	Jakob Arrhenius (1725, Q5560131)	1725			
 1 free everywhere	sv-dec-o-evighet-din-langd-mig-fast-forskracker	O evighet, din längd mig fast förskräcker	sv	Johann Rist	1667	Lasse Lucidor (1674, Q246699)	1674			
+1 free everywhere	sv-dec-ren-badar-morgonstjarnan	Ren bådar morgonstjärnan	sv	Samuel Francis Smith	1895	Lina Sandell (1903, Q457339)	1903			
+1 free everywhere	sv-dec-ring-i-himlens-klockor	Ring i himlens klockor	sv	William Orcutt Cushing	1902	Erik Nyström (1907, Q6020589)	1907			
+1 free everywhere	sv-dec-sa-hogt-har-gud-oss-till-stor-frojd	Så högt har Gud, oss till stor fröjd	sv	Okänd författare	1700	Israel Kolmodin (1709, Q1674617)	1709			
 1 free everywhere	sv-dec-saleds-ar-var-kyrkogang	Såleds är vår kyrkogång	sv	Hartmann Schenck	1681	Petrus Lagerlöf (1699, Q5931428)	1699			
 1 free everywhere	sv-dec-se-jesus-ar-ett-trostrikt-namn	Se, Jesus är ett tröstrikt namn	sv	Basilius Förtsch	1619	Haquinus Magni Ausius (1659, Q5562616)	1659			
+1 free everywhere	sv-dec-skonaste-jesus	Skönaste Jesus	sv	Okänd författare	1700	Erik Nyström (1907, Q6020589)	1907			
+1 free everywhere	sv-dec-stand-up-stand-up-for-jesus	Stand up, stand up for Jesus!	sv	George Duffield, Jr.	1888	Erik Nyström (1907, Q6020589)	1907			
 1 free everywhere	en-dec-civilization-and-barbarism	Civilization and Barbarism	en	Domingo Faustino Sarmiento	1888	Mary Mann (1887, Q6780869)	1868			
 1 free everywhere	en-dec-iracema-the-honey-lips-a-legend-of-brazil	Iraçéma: the Honey-lips, a Legend of Brazil	en	José de Alencar	1877	Isabel Burton (1896, Q243110)	1886			
 1 free everywhere	en-dec-memoir-on-slavery	Memoir, on Slavery!	en	José Bonifácio de Andrada e Silva	1838	William Walton (1857, Q18009221)	1826			
@@ -160,6 +184,7 @@ group	classic_id	title	language	author_on_site	author_died	translators (died, Wi
 1 free everywhere	en-dec-two-old-men	Two Old Men	en	Leo Tolstoy	1910	Adolphus Norraikow (1892, Q15856287)	1892			
 1 free everywhere	hu-dec-a-koponyegforgato	A köpönyegforgató	hu	Anton Chekhov	1904	Sárváry Elek (1896, Q1315074)	1896			
 1 free everywhere	it-dec-i-masnadieri-fratelli	I masnadieri fratelli	it	Alexander Pushkin	1837	Emilio Teza (1912, Q1337538)	1912			
+1 free everywhere	pl-dec-paszcz-gogol-1903	Płaszcz (Gogol, 1903)	pl	Nikolai Gogol	1852	Piotr Chmielowski (1904, Q5608021)	1903			
 1 free everywhere	pl-dec-z-zapisek-mysliwego	Z „Zapisek myśliwego”	pl	Ivan Turgenev	1883	Klemens Junosza (1898, Q11739963)	1897			
 1 free everywhere	nl-dec-het-ontstaan-der-soorten-van-dieren-en-planten-door-middel-v	Het ontstaan der soorten van dieren en planten door middel van de natuurkeus, of het bewaard blijven van bevoorregte ras	nl	Charles Darwin	1882	Tiberius Cornelis Winkler (1897, Q474547)	1897			
 1 free everywhere	fa-kalila-and-dimna	کلیله و دمنه	fa	Abu'l-Ma'ali Nasrullah Munshi	1187	ابوالمعالی نصراله منشی (1200, Q17001268)	1200			
@@ -223,6 +248,7 @@ group	classic_id	title	language	author_on_site	author_died	translators (died, Wi
 2 free with blocks	zh-dec-rashomon	Rashōmon	zh-TW	Ryūnosuke Akutagawa	1927	魯迅 (1936, Q23114)		AQ CI ER MX SO SS	2036: CI; 2037: AQ ER MX SO SS; US: year of the translation not found (free there if published before 1927)	
 2 free with blocks	zh-dec-the-tyger	The Tyger	lzh	威廉·布莱克	1827	徐志摩 (1931, Q557551)	1794	AQ CI ER MX SO SS	2031: CI; 2032: AQ ER MX SO SS	
 2 free with blocks	en-dec-gesu-bambino	Gesu Bambino	en	Traditional (English)	1900	Frederick H. Martens (1932, Q4282506)		AQ CI ER MX SO SS	2032: CI; 2033: AQ ER MX SO SS; US: year of the translation not found (free there if published before 1927)	
+2 free with blocks	pl-dec-basnie-2	Baśnie	pl	Hans Christian Andersen	1875	Franciszek Mirandola (1930, Q9262740)	1929	AQ CI ER MX SO SS	2030: CI; 2031: AQ ER MX SO SS	
 2 free with blocks	da-dec-nrmere-gud-til-dig	Nærmere, Gud, til dig	da	Sarah Fuller Flower Adams	1848	Henry Ussing (1943, Q6220645)		AQ CI ER MX SO SS	2043: CI; 2044: AQ ER MX SO SS; US: year of the translation not found (free there if published before 1927)	
 2 free with blocks	en-dec-hymn-to-the-mother-of-the-gods	Hymn to the Mother of the Gods	en	Julian	363	Emily Wilmer Cave Wright (1951, Q15278767)		AQ BL CI CO ER ES FR GF GN GP GQ GT HN MF MQ MX NC PF PM RE SO SS TF VC WF WS YT	2027: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2032: CO ES GN GQ; 2051: CI; 2052: AQ ER MX SO SS; US: year of the translation not found (free there if published before 1927)	
 2 free with blocks	ru-dec-i-know-not-why-gods-wondrous-grace	I Know Not Why God's Wondrous Grace	ru	James McGranahan; Daniel Webster Whittle	1907	Иван Степанович Проханов (1935, Q1675999)		AQ CI ER MX SO SS	2035: CI; 2036: AQ ER MX SO SS; US: year of the translation not found (free there if published before 1927)	
@@ -350,7 +376,6 @@ group	classic_id	title	language	author_on_site	author_died	translators (died, Wi
 2 free with blocks	pt-dec-origem-das-especies	Origem das espécies	pt	Charles Darwin	1882	Joaquim Dá Mesquita Paúl (1946, Q115969222)		AQ CI CO ER ES GN GQ MX SO SS	2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS; US: year of the translation not found (free there if published before 1927)	
 2 free with blocks	sv-dec-om-arternas-uppkomst-genom-naturligt-urval-eller-de-bast-utr	Om arternas uppkomst genom naturligt urval eller de bäst utrustade rasernas bestånd i kampen för tillvaron	sv	Charles Darwin	1882	Alfred Mauritz Selling (1932, Q16515302)		AQ CI ER MX SO SS	2032: CI; 2033: AQ ER MX SO SS; US: year of the translation not found (free there if published before 1927)	
 3 not clear	zh-dec-26f6b0ffd4	植物学	lzh	李善蘭	1882	李善蘭 (1882, Q715748); 韋廉臣 (?, no item); 艾約瑟 (1905, Q838073)			no death year found for 韋廉臣	
-3 not clear	sv-dec-trygg-i-min-jesu-armar	Trygg i min Jesu armar	sv	Erik Nyström	1907	Erik Nyström (?, no item)			no death year found for Erik Nyström	
 3 not clear	fa-dec-the-adventures-of-the-lankaran-khans-vizier	The Adventures of the Lankaran Khan's Vizier	fa	Mirza Fatali Akhundov	1878	محمدجعفر قراچه‌داغی (?, Q105966965)			no death year found for محمدجعفر قراچه‌داغی	
 3 not clear	as-dec-c52c87fdcf	গীতগোবিন্দ	as	জয়দেৱ	1245	ৰাম সৰস্বতী (?, Q24945851)			no death year found for ৰাম সৰস্বতী	
 3 not clear	as-dec-e06017ca00	শ্ৰীশ্ৰীস্বামী বিবেকানন্দৰচিকাগো বক্তৃতা	as	স্বামী বিবেকানন্দ	1902	দেবেন্দ্ৰনাথ বেজবৰুৱা (?, no item)			no death year found for দেবেন্দ্ৰনাথ বেজবৰুৱা	
@@ -410,40 +435,10 @@ group	classic_id	title	language	author_on_site	author_died	translators (died, Wi
 3 not clear	zh-dec-d039f82308	初恋	lzh	伊万·谢尔盖耶维奇·屠格涅夫	1883	陳嘏 (?, no item)			no death year found for 陳嘏	
 3 not clear	zh-dec-e55bda73c8	海利根施塔德遗书	zh	路德维希·范·贝多芬	1827	傅雷 (1966, Q3090493)			translator died 1966; no free licence on the source page	
 3 not clear	zh-dec-treatise-on-the-great-man	Treatise on the Great Man	lzh	Aryadeva	250	道泰 (?, no item)			no death year found for 道泰	
-3 not clear	pl-dec-basnie-2	Baśnie	pl	Hans Christian Andersen	1875	Franciszek Mirandola (?, no item)			no death year found for Franciszek Mirandola	
-3 not clear	sv-dec-ack-herre-straffa-icke-mig	Ack Herre straffa icke mig	sv	Cornelius Becker	1604	Jakob Arrhenius (?, no item)			no death year found for Jakob Arrhenius	
-3 not clear	sv-dec-den-sonen-haver-haver-livet	Den Sonen haver, haver livet	sv	Ira D. Sankey	1908	Erik Nyström (?, no item)			no death year found for Erik Nyström	
-3 not clear	sv-dec-drag-mig-o-herre-kar	Drag mig, o Herre kär	sv	Sarah Fuller Flower Adams	1848	Erik Nyström (?, no item)			no death year found for Erik Nyström	
-3 not clear	sv-dec-ett-barn-ar-fott-pa-denna-dag	Ett barn är fött på denna dag	sv	Martin Luther	1546	Olaus Martini (?, no item)			no death year found for Olaus Martini	
-3 not clear	sv-dec-hela-varlden-frojdes-herran	Hela världen fröjdes Herran	sv	Johann Franck	1677	Jakob Arrhenius (?, no item)			no death year found for Jakob Arrhenius	
-3 not clear	sv-dec-hos-gud-ar-idel-gladje	Hos Gud är idel glädje	sv	Johan Nordahl Brun	1816	Lina Sandell (?, no item)			no death year found for Lina Sandell	
-3 not clear	sv-dec-jag-vill-sjunga-en-sang	Jag vill sjunga en sång	sv	Ellen Maria Huntington Gates	1920	Lina Sandell (?, no item)			no death year found for Lina Sandell	
 3 not clear	sv-dec-jesu-lilla-lamm-jag-ar	Jesu lilla lamm jag är	sv	Henriette Louise von Hayn	1782	C. Ahnström (?, no item)			no death year found for C. Ahnström	
-3 not clear	sv-dec-jesus-allt-mitt-goda-ar	Jesus allt mitt goda är	sv	Ahasverus Fritsch	1701	Jakob Arrhenius (?, no item)			no death year found for Jakob Arrhenius	
 3 not clear	sv-dec-pa-gud-var-fader-jag-nu-tror	På Gud, vår Fader, jag nu tror	sv	Martin Luther	1546	Laurentius Jonae Gestritius (?, no item)			no death year found for Laurentius Jonae Gestritius	
-3 not clear	sv-dec-ren-badar-morgonstjarnan	Ren bådar morgonstjärnan	sv	Samuel Francis Smith	1895	Lina Sandell (?, no item)			no death year found for Lina Sandell	
-3 not clear	sv-dec-ring-i-himlens-klockor	Ring i himlens klockor	sv	William Orcutt Cushing	1902	Erik Nyström (?, no item)			no death year found for Erik Nyström	
-3 not clear	sv-dec-sa-hogt-har-gud-oss-till-stor-frojd	Så högt har Gud, oss till stor fröjd	sv	Okänd författare	1700	Israel Kolmodin (?, no item)			no death year found for Israel Kolmodin	
-3 not clear	sv-dec-skonaste-jesus	Skönaste Jesus	sv	Okänd författare	1700	Erik Nyström (?, no item)			no death year found for Erik Nyström	
-3 not clear	sv-dec-stand-up-stand-up-for-jesus	Stand up, stand up for Jesus!	sv	George Duffield, Jr.	1888	Erik Nyström (?, no item)			no death year found for Erik Nyström	
 3 not clear	en-dec-eleven-poems	Eleven Poems	en	Rubén Darío	1916	Thomas Walsh (1928, Q19359303); Salomón de la Selva (1959, Q971004)			translator died 1959; no free licence on the source page	
 3 not clear	en-dec-how-henry-ford-is-regarded-in-brazil	How Henry Ford is regarded in Brazil	en	Monteiro Lobato	1948	Aubrey Stuart (?, Q123531333)			no death year found for Aubrey Stuart	
 3 not clear	en-dec-leon-trotsky-selected-works-6c7f91c8	The Third International After Lenin	en	Leon Trotsky	1940	Max Shachtman (1972, Q919427)			translator died 1972; no free licence on the source page	
 3 not clear	en-dec-leon-trotsky-selected-works-9bb3487a	Lessons of October	en	Leon Trotsky	1940	Joseph Vanzler (1956, Q6287590)			translator died 1956; no free licence on the source page	
 3 not clear	pa-dec-the-chorus-girl	ਗਾਉਣ ਵਾਲੀ ਕੁੜੀ	pa	Anton Chekhov	1904	ਚਰਨ ਗਿੱਲ (?, no item)			no death year found for ਚਰਨ ਗਿੱਲ	
-3 not clear	pl-dec-paszcz-gogol-1903	Płaszcz (Gogol, 1903)	pl	Nikolai Gogol	1852	Piotr Chmielowski (?, no item)			no death year found for Piotr Chmielowski	
-3 not clear	uk-liament-skvyrskii	Ляментъ сквирській	uk	Володимир Бернатович	1865	"-->
-<!-- (?, no item)"			"no death year found for -->
-<!--"	
-3 not clear	uk-iak-to-buvalo	Якъ то бувало	uk	Володимир Бучацький	1912	"-->
-<!-- (?, no item)"			"no death year found for -->
-<!--"	
-3 not clear	uk-o-khto-malym-ne-poliubyv	О хто малымъ не полюбивъ	uk	Ксенофонт Климкович	1881	"-->
-<!-- (?, no item)"			"no death year found for -->
-<!--"	
-3 not clear	uk-iak-pany-z-khlopa-nasmiialy-sia	Як пани з хлопа насміяли ся	uk	Осип Роздольський	1945	"-->
-<!-- (?, no item)"			"no death year found for -->
-<!--"	
-3 not clear	uk-no16-2	Спроба на огонь. Редут №16	uk	Олекса Слісаренко	1937	"-->
-<!-- (?, no item)"			"no death year found for -->
-<!--"	
