@@ -32,6 +32,7 @@
       "dystopian": "dystopian novels and stories",
       "elegies": "elegies, sad poems and poems about loss",
       "epic_fantasy": "epic fantasy novels, long fantasy series and stories",
+      "fables": "short fables and fable examples",
       "fairy_tale_retellings": "fairy tale retellings and twisted fairy tales",
       "fairy_tales": "fairy tales and fairy stories",
       "fantasy": "fantasy stories, fantasy novels, short fantasy stories and books",
@@ -39,7 +40,7 @@
       "flash_fiction": "flash fiction, very short stories and microfiction",
       "free_verse": "free verse poems and modern poetry",
       "ghost_stories": "ghost stories, scary stories and haunted house tales",
-      "haiku": "haiku poems and short poems",
+      "haiku": "haiku poems, haiku examples and short poems",
       "historical_fiction": "historical fiction novels and stories",
       "historical_romance": "historical romance novels and period love stories",
       "horror": "horror stories, scary stories, short horror stories and horror novels",
@@ -60,7 +61,7 @@
       "science_fiction": "sci-fi stories, science fiction novels, short sci-fi and books",
       "screenplays": "screenplays, film scripts and short film scripts",
       "short_stories": "short stories, short story collections and stories to read in one sitting",
-      "sonnets": "sonnets and sonnet poems",
+      "sonnets": "sonnet poems and sonnet examples",
       "spoken_word": "spoken word poems and slam poetry",
       "thriller": "thriller novels, suspense stories and page-turners",
       "true_crime": "true crime stories",
@@ -70,6 +71,11 @@
       "ya_fantasy": "YA fantasy novels and stories",
       "ya_romance": "YA romance novels and teen love stories",
       "young_adult": "YA stories, young adult novels and teen fiction"
+    },
+    "genreTitleWords": {
+      "fables": "stories and examples",
+      "haiku": "poems and examples",
+      "sonnets": "poems and examples"
     },
     "moodFormShort": "stories and poems",
     "moodWords": {

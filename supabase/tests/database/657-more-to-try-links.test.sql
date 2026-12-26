@@ -18,7 +18,9 @@ create temporary table boxes on commit drop as
          jsonb_array_length(live_pages.content -> 'blocks') as block_count
   from live_pages,
     jsonb_array_elements(live_pages.content -> 'blocks') with ordinality as blocks (block, place)
-  where blocks.block ->> 'kind' = 'more_links';
+  where blocks.block ->> 'kind' = 'more_links'
+    -- The page for teachers has a second box, with lists for a lesson (S1-E5-37; test 705).
+    and blocks.block ->> 'id' <> 'teachers-reading';
 
 -- Publish's problems after one text of the Plays page's box is changed in one language.
 create function pg_temp.problems_with(language_code text, new_links text)

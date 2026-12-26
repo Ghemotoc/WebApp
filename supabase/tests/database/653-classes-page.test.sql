@@ -40,7 +40,9 @@ select is(
 select is(
   (select array_agg(blocks.block ->> 'kind' order by blocks.place)
    from classes_live,
-     jsonb_array_elements(classes_live.content -> 'blocks') with ordinality as blocks (block, place)),
+     jsonb_array_elements(classes_live.content -> 'blocks') with ordinality as blocks (block, place)
+   -- The box with lists for a lesson came later (S1-E5-37; test 705).
+   where blocks.block ->> 'id' <> 'teachers-reading'),
   array['hero', 'class_room', 'timeline', 'class_points', 'try_certificate', 'facts_table',
     'questions', 'more_links', 'closing'],
   'the sections are in the drawing''s order');
@@ -54,7 +56,7 @@ select is(
 select ok('blocks.1.en.student_lines.1:bad_line' = any(pg_temp.problems_with('class_room',
     array['en', 'student_lines'], E'Wren Moss | Handed in\nTeo Vale\nInk & Ivy | Draft')),
   'Publish refuses a student without what they did');
-select ok('blocks.3.en.point_lines.0:bad_line' = any(pg_temp.problems_with('class_points',
+select ok('blocks.4.en.point_lines.0:bad_line' = any(pg_temp.problems_with('class_points',
     array['en', 'point_lines'], E'One | A | 4\nTwo | B | 1\nThree | C | 0')),
   'Publish refuses more than 3 points for one chapter');
 select is(
@@ -66,7 +68,7 @@ select is(public.landing_class_problems('{"kind": "words"}'::jsonb, 'blocks.0'),
   'a block of another kind has no such problems');
 
 -- 9. The closing band's own button.
-select ok('blocks.8.link:empty' = any(pg_temp.problems_with('closing', array['link'], '')),
+select ok('blocks.9.link:empty' = any(pg_temp.problems_with('closing', array['link'], '')),
   'Publish refuses a closing button without a link');
 
 select * from finish();

@@ -32,6 +32,7 @@
       "dystopian": "novelas e historias distópicas",
       "elegies": "elegías, poemas tristes y poemas sobre la pérdida",
       "epic_fantasy": "novelas de fantasía épica, sagas de fantasía e historias",
+      "fables": "fábulas cortas y ejemplos de fábulas",
       "fairy_tale_retellings": "cuentos de hadas reinventados y con otra vuelta de tuerca",
       "fairy_tales": "cuentos de hadas y cuentos maravillosos",
       "fantasy": "historias de fantasía, novelas de fantasía, cuentos fantásticos y libros",
@@ -39,7 +40,7 @@
       "flash_fiction": "microrrelatos, minicuentos y microficción",
       "free_verse": "poemas en verso libre y poesía moderna",
       "ghost_stories": "historias de fantasmas, cuentos de miedo y casas embrujadas",
-      "haiku": "haikus y poemas cortos",
+      "haiku": "haikus, ejemplos de haikus y poemas cortos",
       "historical_fiction": "novelas históricas e historias de época",
       "historical_romance": "novelas románticas históricas e historias de amor de época",
       "horror": "historias de terror, cuentos de miedo, relatos cortos de terror y novelas de terror",
@@ -60,7 +61,7 @@
       "science_fiction": "historias de ciencia ficción, novelas de ciencia ficción, relatos cortos y libros",
       "screenplays": "guiones de cine y guiones de cortometrajes",
       "short_stories": "cuentos cortos, colecciones de cuentos y relatos para leer de una sentada",
-      "sonnets": "sonetos y poemas en forma de soneto",
+      "sonnets": "poemas en forma de soneto y ejemplos de sonetos",
       "spoken_word": "poemas de spoken word y poesía slam",
       "thriller": "novelas de suspenso, thrillers y libros que enganchan",
       "true_crime": "historias de crímenes reales",
@@ -70,6 +71,11 @@
       "ya_fantasy": "novelas e historias de fantasía juvenil",
       "ya_romance": "novelas románticas juveniles e historias de amor adolescente",
       "young_adult": "historias juveniles, novelas para jóvenes y ficción adolescente"
+    },
+    "genreTitleWords": {
+      "fables": "cuentos y ejemplos",
+      "haiku": "poemas y ejemplos",
+      "sonnets": "poemas y ejemplos"
     },
     "moodFormShort": "historias y poemas",
     "moodWords": {

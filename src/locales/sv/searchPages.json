@@ -32,6 +32,7 @@
       "dystopian": "dystopiska romaner och berättelser",
       "elegies": "elegier, sorgliga dikter och dikter om förlust",
       "epic_fantasy": "episk fantasy, långa fantasyserier och berättelser",
+      "fables": "korta fabler och exempel på fabler",
       "fairy_tale_retellings": "sagor i ny tappning och omskrivna sagor",
       "fairy_tales": "sagor och folksagor",
       "fantasy": "fantasyberättelser, fantasyromaner, fantasynoveller och böcker",
@@ -39,7 +40,7 @@
       "flash_fiction": "kortprosa, mycket korta berättelser och mikronoveller",
       "free_verse": "dikter på fri vers och modern poesi",
       "ghost_stories": "spökhistorier, läskiga berättelser och historier om hemsökta hus",
-      "haiku": "haiku och korta dikter",
+      "haiku": "haikudikter, exempel på haiku och korta dikter",
       "historical_fiction": "historiska romaner och berättelser",
       "historical_romance": "historisk romance och kärleksberättelser från förr",
       "horror": "skräckberättelser, läskiga berättelser, skräcknoveller och skräckromaner",
@@ -60,7 +61,7 @@
       "science_fiction": "sci-fi-berättelser, science fiction-romaner, sci-fi-noveller och böcker",
       "screenplays": "filmmanus och kortfilmsmanus",
       "short_stories": "noveller, novellsamlingar och berättelser att läsa i ett svep",
-      "sonnets": "sonetter och dikter i sonettform",
+      "sonnets": "dikter i sonettform och exempel på sonetter",
       "spoken_word": "spoken word-dikter och poetry slam",
       "thriller": "thrillrar, spänningsberättelser och bladvändare",
       "true_crime": "sanna kriminalfall",
@@ -70,6 +71,11 @@
       "ya_fantasy": "fantasyromaner och fantasyberättelser för unga vuxna",
       "ya_romance": "romance för unga vuxna och kärleksberättelser för tonåringar",
       "young_adult": "berättelser för unga vuxna, ungdomsromaner och ungdomsböcker"
+    },
+    "genreTitleWords": {
+      "fables": "berättelser och exempel",
+      "haiku": "dikter och exempel",
+      "sonnets": "dikter och exempel"
     },
     "moodFormShort": "berättelser och dikter",
     "moodWords": {

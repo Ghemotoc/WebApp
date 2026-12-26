@@ -69,17 +69,30 @@ export function listPageWordsIn(language: string) {
   }).listPages;
 }
 
+/** A list page, as its search name needs it. */
+export interface NamedListPage {
+  /** The page's name as its screen shows it ("Romance"). */
+  name: string;
+  form: ListPageForm;
+  /** The genre's slug on a genre's own page; null on any other list. */
+  genreSlug: string | null;
+}
+
 /**
- * A list page's name for search results.
+ * A list page's name for search results. Three genres have words of their own, because people
+ * search for "sonnet examples" (S1-E5-36); the rest take their form's.
  *
- * @param name - the page's name as its screen shows it ("Romance")
- * @param form - the page's form
+ * @param page - the page's name, form and genre
  * @param language - the page's language
- * @returns "Romance: stories and novels"; the name alone for "any"
+ * @returns "Romance: stories and novels", "Sonnets: poems and examples"; the name alone for "any"
  */
-export function listSearchName(name: string, form: ListPageForm, language: string): string {
+export function listSearchName(page: NamedListPage, language: string): string {
+  const { name, form, genreSlug } = page;
   if (form === 'any' || name === '') return name;
-  return `${name}: ${listPageWordsIn(language).formWordsShort[form]}`;
+  const words = listPageWordsIn(language);
+  const genreWords: Record<string, string | undefined> = words.genreTitleWords;
+  const ownWords = genreSlug === null ? undefined : genreWords[genreSlug];
+  return `${name}: ${ownWords ?? words.formWordsShort[form]}`;
 }
 
 /**

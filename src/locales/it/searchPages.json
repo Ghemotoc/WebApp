@@ -32,6 +32,7 @@
       "dystopian": "romanzi e storie distopiche",
       "elegies": "elegie, poesie tristi e poesie sulla perdita",
       "epic_fantasy": "romanzi epic fantasy, lunghe saghe fantasy e storie",
+      "fables": "favole brevi ed esempi di favole",
       "fairy_tale_retellings": "fiabe riscritte e fiabe con un finale diverso",
       "fairy_tales": "fiabe e racconti di fate",
       "fantasy": "storie fantasy, romanzi fantasy, racconti brevi fantasy e libri",
@@ -39,7 +40,7 @@
       "flash_fiction": "microracconti, storie brevissime e flash fiction",
       "free_verse": "poesie in versi liberi e poesia moderna",
       "ghost_stories": "storie di fantasmi, racconti di paura e case infestate",
-      "haiku": "haiku e poesie brevi",
+      "haiku": "haiku, esempi di haiku e poesie brevi",
       "historical_fiction": "romanzi storici e storie ambientate nel passato",
       "historical_romance": "romanzi rosa storici e storie d’amore d’epoca",
       "horror": "storie horror, storie di paura, racconti brevi horror e romanzi horror",
@@ -60,7 +61,7 @@
       "science_fiction": "storie di fantascienza, romanzi di fantascienza, racconti brevi e libri",
       "screenplays": "sceneggiature di film e di cortometraggi",
       "short_stories": "racconti brevi, raccolte di racconti e storie da leggere tutte d’un fiato",
-      "sonnets": "sonetti e poesie in forma di sonetto",
+      "sonnets": "poesie in forma di sonetto ed esempi di sonetti",
       "spoken_word": "poesie spoken word e slam poetry",
       "thriller": "romanzi thriller, storie di suspense e libri che non si mollano",
       "true_crime": "storie true crime",
@@ -70,6 +71,11 @@
       "ya_fantasy": "romanzi e storie fantasy per ragazzi",
       "ya_romance": "romanzi rosa per ragazzi e storie d’amore tra adolescenti",
       "young_adult": "storie young adult, romanzi per ragazzi e narrativa per adolescenti"
+    },
+    "genreTitleWords": {
+      "fables": "storie ed esempi",
+      "haiku": "poesie ed esempi",
+      "sonnets": "poesie ed esempi"
     },
     "moodFormShort": "storie e poesie",
     "moodWords": {

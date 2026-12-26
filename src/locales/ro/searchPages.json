@@ -32,6 +32,7 @@
       "dystopian": "romane și povești distopice",
       "elegies": "elegii, poezii triste și poezii despre pierdere",
       "epic_fantasy": "romane fantasy epice, serii lungi și povești",
+      "fables": "fabule scurte și exemple de fabule",
       "fairy_tale_retellings": "basme repovestite și basme întoarse pe dos",
       "fairy_tales": "basme și povești cu zâne",
       "fantasy": "povești fantasy, romane fantasy, povestiri și cărți",
@@ -39,7 +40,7 @@
       "flash_fiction": "proză scurtă, povești foarte scurte și microficțiune",
       "free_verse": "poezii în vers liber și poezie modernă",
       "ghost_stories": "povești cu fantome, povești de groază și case bântuite",
-      "haiku": "haiku și poezii scurte",
+      "haiku": "poezii haiku, exemple de haiku și poezii scurte",
       "historical_fiction": "romane istorice și povești din trecut",
       "historical_romance": "romane de dragoste istorice și povești de iubire de epocă",
       "horror": "povești horror, povești de groază, povestiri și romane horror",
@@ -60,7 +61,7 @@
       "science_fiction": "povești SF, romane științifico-fantastice, povestiri și cărți",
       "screenplays": "scenarii de film și scenarii pentru scurtmetraje",
       "short_stories": "povestiri scurte, volume de povestiri și povești de citit dintr-o suflare",
-      "sonnets": "sonete și poezii",
+      "sonnets": "poezii în formă de sonet și exemple de sonete",
       "spoken_word": "poezie spoken word și slam",
       "thriller": "romane thriller, povești cu suspans și cărți care te țin cu sufletul la gură",
       "true_crime": "povești true crime despre crime reale",
@@ -70,6 +71,11 @@
       "ya_fantasy": "romane și povești fantasy YA",
       "ya_romance": "romane de dragoste YA și povești de iubire pentru adolescenți",
       "young_adult": "povești YA, romane pentru tineri și cărți pentru adolescenți"
+    },
+    "genreTitleWords": {
+      "fables": "povești și exemple",
+      "haiku": "poezii și exemple",
+      "sonnets": "poezii și exemple"
     },
     "moodFormShort": "povești și poezii",
     "moodWords": {

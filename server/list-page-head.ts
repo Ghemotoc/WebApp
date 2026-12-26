@@ -445,7 +445,9 @@ export function listPageSearchName(head: ListPageHead): string {
   if (head.kind === 'saved') return head.searchName ?? listPageName(head);
   // MOODS-3: "Sad: stories and poems", whatever form the stories take.
   if (head.kind === 'mood') return moodSearchName(listPageName(head), head.language);
-  return listSearchName(listPageName(head), head.form, head.language);
+  // S1-E5-36: Sonnets, Fables and Haiku say "examples", as the screen's title does.
+  const genreSlug = head.kind === 'genre' ? head.key : null;
+  return listSearchName({ name: listPageName(head), form: head.form, genreSlug }, head.language);
 }
 
 /**
