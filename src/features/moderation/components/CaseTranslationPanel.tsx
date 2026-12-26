@@ -44,22 +44,31 @@ function Version({ name, words, language }: { name: string; words: string; langu
 }
 
 /**
+ * What a text of the case is called.
+ *
+ * @param text - the text
+ * @returns the key under translation.kinds
+ */
+function nameOf(text: TranslatedText): TranslatedText['kind'] | 'reportedMessage' | 'textNow' {
+  // Of a private chat, only one message is the reported one.
+  if (text.kind === 'message') return text.isReported ? 'reportedMessage' : 'message';
+  // After a change, the reported text comes first and the text of now says so (S1-E10-40).
+  const isItem = text.kind === 'title' || text.kind === 'text';
+  return isItem && !text.isReported ? 'textNow' : text.kind;
+}
+
+/**
  * One text of the case with its two versions.
  *
  * @returns a list item
  */
 function TranslatedItem({ text }: { text: TranslatedText }) {
   const { t } = useTranslation('moderation');
-  // Of a private chat, only one message is the reported one.
-  const isReportedMessage = text.kind === 'message' && text.isReported;
+  const name = nameOf(text);
   return (
     <li className="flex flex-col gap-3 rounded-card border border-border bg-paper p-4">
       <p className="m-0 type-body font-semibold text-ink-heading">
-        {t(
-          isReportedMessage
-            ? 'translation.kinds.reportedMessage'
-            : `translation.kinds.${text.kind}`,
-        )}
+        {t(`translation.kinds.${name}`)}
       </p>
       <div className="grid gap-4 lg:grid-cols-2">
         <Version name={t('translation.original')} words={text.original} />

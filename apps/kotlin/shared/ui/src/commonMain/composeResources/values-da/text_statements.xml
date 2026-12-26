@@ -56,6 +56,8 @@
     <string name="statements__decisions__did__banCanEnd">Kontoen er lukket. Vilkårene, afsnit 15, siger, hvor længe udelukkelsen varer.</string>
     <string name="statements__decisions__why">Hvorfor</string>
     <string name="statements__decisions__noFacts">Der er ikke flere oplysninger fra moderatoren. Skriv til os for at få mere at vide.</string>
+    <!-- %1 = date, %2 = words -->
+    <string name="statements__decisions__earlierText">Denne afgørelse handler om din tekst, som den var den %1$s: »%2$s«</string>
     <string name="statements__decisions__rule">Reglen</string>
     <!-- %1 = rule -->
     <string name="statements__decisions__ruleTerms">Retningslinjer for fællesskabet: %1$s</string>

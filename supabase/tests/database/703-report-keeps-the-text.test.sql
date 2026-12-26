@@ -13,13 +13,15 @@
 -- - the evidence pack has the kept text and the text of now, and Translate gets the kept text first;
 -- - every limit: 6 months after no action, a reversed decision or an order; with the case otherwise;
 --   longer for an open appeal or an authority's request; at once with the evidence.
+-- - a decision can name the earlier words it is about; the person reads them with their day, and words
+--   that aren't in the kept text, a private message or an order's words are refused.
 -- Personas: adult_writer (…01), teen_17 (…02), blocker (…15), blocked (…16), moderator (…10),
 -- support (…11) and owner (…08). Rolled back.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(50);
+select plan(64);
 
 create function pg_temp.member(suffix text) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000000000' || suffix)::uuid;
@@ -292,6 +294,68 @@ select is((select string_agg(part ->> 'text' || '/' || (part ->> 'is_reported'),
     from public.cases, jsonb_array_elements(public.case_translation_parts(cases)) with ordinality as parts (part, place)
     where cases.id = pg_temp.case_of('forum_post')),
   'The second post./true | A new second post./false', 'and after a change the kept text first, then the text of now');
+
+/* ---------- 6b. The words a decision is about ---------- */
+
+-- The profile's first version, with "The first bio.".
+create function pg_temp.first_kept(wanted public.reportable_type) returns uuid language sql security definer as $$
+  select id from public.case_kept_texts where case_id = pg_temp.case_of(wanted) order by kept_at limit 1;
+$$;
+grant execute on function pg_temp.first_kept(public.reportable_type) to authenticated;
+select pg_temp.sign_in('10');
+select throws_ok($$ select public.admin_decide_case(pg_temp.case_of('profile'), 'warn', 'Note.', null, 'Words.',
+    pg_temp.first_kept('profile'), 'Something else.') $$, '23514', 'These words are not in the text that was reported.',
+  'words that were never there can''t be quoted');
+select throws_ok($$ select public.admin_decide_case(pg_temp.case_of('profile'), 'warn', 'Note.', null, 'Words.',
+    pg_temp.first_kept('forum_post'), 'The second post.') $$, '23514', 'These words are not in the text that was reported.',
+  'nor the words of another case');
+select throws_ok($$ select public.admin_decide_case(pg_temp.case_of('profile'), 'warn', 'Note.', null, 'Words.',
+    pg_temp.first_kept('profile'), '  ') $$, '23514', 'These words are not in the text that was reported.',
+  'nor a version without words');
+select throws_ok($$ select public.admin_decide_case(pg_temp.case_of('profile'), 'no_action', 'Note.', null, null,
+    pg_temp.first_kept('profile'), 'The first bio.') $$, '23514', 'Describe these words in the message instead of quoting them.',
+  'no action quotes nothing, because nobody gets a statement');
+select throws_ok($$ select public.admin_decide_case(pg_temp.case_of('message'), 'warn', 'Note.', null, 'Words.',
+    pg_temp.first_kept('message'), 'The reported message.') $$, '23514',
+  'Describe these words in the message instead of quoting them.', 'a private message is never quoted (Vera)');
+select is((select status::text from public.cases where id = pg_temp.case_of('profile')), 'open', 'a refused quote decides nothing');
+select lives_ok($$ select public.admin_decide_case(pg_temp.case_of('profile'), 'warn', 'Note.', null, 'Words.',
+    pg_temp.first_kept('profile'), E' The first\n bio. ') $$, 'the words that were reported can be, whatever their spaces');
+select pg_temp.sign_in('01');
+select is((select (said ->> 'kept_text_words') || ' ' || (said ->> 'kept_text_at' is not null)::text
+    from jsonb_array_elements(public.my_statements()) as said where said ->> 'kept_text_words' is not null),
+  E'The first\n bio. true', 'the person reads those words and their day');
+select ok((select bool_and(said::text !~ '(blocker|teen_17)') from jsonb_array_elements(public.my_statements()) as said),
+  'and nothing says who reported (Laura)');
+select pg_temp.sign_in('10');
+select public.admin_decide_case(pg_temp.case_of('forum_post'), 'warn', 'Note.', null, 'Words.');
+select pg_temp.as_owner();
+select is((select kept_text_words from public.statements_of_reasons where case_id = pg_temp.case_of('forum_post')), null,
+  'a decision without a quote stays as it was');
+update public.cases set source = 'authority_order' where id = pg_temp.case_of('space');
+select pg_temp.sign_in('10');
+select throws_ok($$ select public.admin_decide_case(pg_temp.case_of('space'), 'warn', 'Note.', null, 'Words.',
+    pg_temp.first_kept('space'), 'About boats.') $$, '23514', 'Describe these words in the message instead of quoting them.',
+  'the words of an authority''s order are described, not repeated');
+-- Safeguarding cases (Nora): the check itself, on one case that changes.
+create function pg_temp.may_quote_space() returns boolean language plpgsql as $$
+begin
+  perform public.require_quote_of_kept_text(cases, 'warn', pg_temp.first_kept('space'), 'About boats.')
+  from public.cases where cases.id = pg_temp.case_of('space');
+  return true;
+exception when check_violation then
+  return false;
+end;
+$$;
+select pg_temp.as_owner();
+update public.cases set source = 'report', top_reason = 'harassment' where id = pg_temp.case_of('space');
+select ok(pg_temp.may_quote_space(), 'an ordinary harassment case can be quoted');
+select pg_temp.sign_in('10');
+select public.admin_mark_safeguarding(pg_temp.case_of('space'), 'A child may be at risk.');
+select pg_temp.as_owner();
+select ok(not pg_temp.may_quote_space(), 'the same case can''t once a moderator moved it to safeguarding');
+update public.cases set is_safeguarding = false, top_reason = 'threat_to_minor' where id = pg_temp.case_of('space');
+select ok(not pg_temp.may_quote_space(), 'nor a case about a threat to a minor');
 
 /* ---------- 7. How long it stays ---------- */
 

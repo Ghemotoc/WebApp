@@ -130,7 +130,10 @@ export type ModerationFailure =
   /** Only from api/abuseImageReversal.ts (S1-E10-29): someone else was faster. */
   | 'reversal_changed'
   /** The same file: the police have no report yet, or asked us to wait (S1-E10-29). */
-  | 'police_first';
+  | 'police_first'
+  /** The words a decision quotes: not in the kept text, or not to be repeated (S1-E10-40). */
+  | 'quote_not_found'
+  | 'quote_not_allowed';
 
 /** The error a refused call throws. */
 export class ModerationError extends Error {
@@ -183,6 +186,10 @@ export function refusalFrom(error: DatabaseRefusal): ModerationError {
   }
   // A ban on a translated case asks for a second yes (S1-E18-04).
   if (error.hint === 'second_yes_too_early') return new ModerationError('second_yes_too_early');
+  // The words the decision quotes from the text the case kept (S1-E10-40).
+  if (error.hint === 'quote_not_found' || error.hint === 'quote_not_allowed') {
+    return new ModerationError(error.hint);
+  }
   return new ModerationError(failureFromCode(error.code));
 }
 
@@ -381,6 +388,8 @@ export interface Decision {
   suspensionDays?: number;
   /** What the person reads in their statement of reasons (S1-E10-04); none for no_action. */
   messageToPerson?: string;
+  /** The words of an earlier text the decision is about, with that text's ID (S1-E10-40). */
+  quote?: { textId: string; words: string };
 }
 
 /**
@@ -388,7 +397,8 @@ export interface Decision {
  *
  * @param client - the shared Supabase client
  * @param caseId - the case
- * @param decision - the action, the note, for suspend the days, and the message to the person
+ * @param decision - the action, the note, for suspend the days, the message to the person and
+ *   the earlier words it is about
  * @returns 'decided', or 'held' when it was the first yes to a ban on a translated case: the account is
  *   suspended and the case stays open (S1-E18-04)
  * Errors: throws ModerationError: not_allowed (role, session or safeguarding), refused (a blank
@@ -406,6 +416,8 @@ export async function decideCase(
     note_text: decision.note,
     suspension_days: decision.suspensionDays,
     message_to_person: decision.messageToPerson,
+    kept_text_id: decision.quote?.textId,
+    kept_text_quote: decision.quote?.words,
   });
   if (error !== null) throw refusalFrom(error);
   return data ? 'decided' : 'held';

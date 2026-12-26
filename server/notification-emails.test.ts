@@ -548,6 +548,19 @@ describe('the email about a ban (S1-E13-14)', () => {
     expect(email?.text).not.toContain('/notifications');
   });
 
+  it('names the earlier words a ban is about, with their day, only when there are any (S1-E10-40)', async () => {
+    const earlier = {
+      kept_text_at: '2026-12-26T10:40:00Z',
+      kept_text_words: 'Cruel <b>words</b>.',
+    };
+    const email = await banEmail('en', earlier);
+    expect(email?.text).toContain(
+      'This decision is about your text as it was on 26 December 2026: “Cruel <b>words</b>.”',
+    );
+    expect(email?.html).not.toContain('<b>words</b>');
+    expect((await banEmail('en'))?.text).not.toContain('as it was on');
+  });
+
   it('names a private message without quoting it, in both languages', async () => {
     const message = { item_type: 'message', item_summary: null };
     expect((await banEmail('en', message))?.text).toContain('About: A private message');

@@ -25,6 +25,8 @@
  * Who shows it: the router, inside StaffLayout. The database refuses anyone outside moderation
  * staff, and hides a safeguarding case from staff without the permission (Q6): to them the page
  * says there is no case here.
+ * Reported content opens with the text as it was when it was reported (CaseKeptTextPanel, S1-E10-40), once
+ * the case keeps one; Decide then asks which text the decision is about.
  * What it calls: useCase → api/moderationQueue.ts.
  */
 import type { TFunction } from 'i18next';
@@ -38,8 +40,10 @@ import { RecordPage, type RecordSection } from '@/features/staff/components/reco
 import type { QueueCase } from '../api/moderationQueue';
 import { useAbuseImageStep } from '../hooks/useAbuseImageStep';
 import { useCase } from '../hooks/useCase';
+import { useCaseKeptText, type CaseKeptTextState } from '../hooks/useCaseKeptText';
 import { useCaseTranslation, type CaseTranslation } from '../hooks/useCaseTranslation';
 import { useSanctions } from '../hooks/useSanctions';
+import { quotableTextOf } from '../lib/keptText';
 import { registerModerationTranslations } from '../registerModerationTranslations';
 
 import { AbuseImageDoneNotice } from './AbuseImageDoneNotice';
@@ -49,6 +53,7 @@ import { CaseAccountLinks } from './CaseAccountLinks';
 import { CaseDecisions } from './CaseDecisions';
 import { CaseNotices } from './CaseNotices';
 import { CaseEmbedPanel } from './CaseEmbedPanel';
+import { CaseKeptTextPanel } from './CaseKeptTextPanel';
 import { CaseMessagePanel } from './CaseMessagePanel';
 import { CasePicturePanel } from './CasePicturePanel';
 import { ClaimControl } from './ClaimControl';
@@ -118,11 +123,16 @@ function CaseIntro({ theCase }: { theCase: QueueCase }) {
 function ReportedContent({
   theCase,
   translation,
+  kept,
 }: {
   theCase: QueueCase;
   translation: CaseTranslation;
+  kept: CaseKeptTextState;
 }) {
   const { t, i18n } = useTranslation('moderation');
+  // The kept text of a private message holds the messages before it too, so they show once.
+  const hasNoKeptMessages =
+    !kept.isLoading && !(kept.text !== null && kept.text.versions.length > 0);
   return (
     <>
       <p className="m-0 text-ink-muted">{summaryText(theCase, t, i18n.language)}</p>
@@ -135,9 +145,12 @@ function ReportedContent({
               ageBand: t(`ageBands.${theCase.reportedAgeBand}`),
             })}
       </p>
+      <CaseKeptTextPanel kept={kept} />
       {theCase.itemType === 'picture' && <CasePicturePanel caseId={theCase.id} />}
       {theCase.itemType === 'embed' && <CaseEmbedPanel caseId={theCase.id} />}
-      {theCase.itemType === 'message' && <CaseMessagePanel caseId={theCase.id} />}
+      {theCase.itemType === 'message' && hasNoKeptMessages && (
+        <CaseMessagePanel caseId={theCase.id} />
+      )}
       {theCase.itemType === 'profile' && <CaseAccountLinks caseId={theCase.id} />}
       <CaseTranslationPanel translation={translation} />
     </>
@@ -151,6 +164,7 @@ interface CaseParts {
   sanctions: ReturnType<typeof useSanctions>;
   abuseStep: ReturnType<typeof useAbuseImageStep>;
   translation: CaseTranslation;
+  kept: CaseKeptTextState;
 }
 
 /**
@@ -159,7 +173,8 @@ interface CaseParts {
  *
  * @returns the Decide section's body
  */
-function DecidePart({ theCase, caseState, abuseStep, translation }: Omit<CaseParts, 'sanctions'>) {
+function DecidePart(parts: Omit<CaseParts, 'sanctions'>) {
+  const { theCase, caseState, abuseStep, translation, kept } = parts;
   const { t } = useTranslation('moderation');
   const isOpen = theCase.status === 'open';
   const decision = {
@@ -167,6 +182,7 @@ function DecidePart({ theCase, caseState, abuseStep, translation }: Omit<CasePar
     onDecide: caseState.decide,
     isDeciding: caseState.isDeciding,
     failure: caseState.decideFailure,
+    quotable: quotableTextOf(theCase, kept.text),
   };
   return (
     <>
@@ -201,7 +217,7 @@ function CaseActions({
   theCase,
   caseState,
   sanctions,
-}: Omit<CaseParts, 'abuseStep' | 'translation'>) {
+}: Omit<CaseParts, 'abuseStep' | 'translation' | 'kept'>) {
   const { t } = useTranslation('moderation');
   const isOpen = theCase.status === 'open';
   return (
@@ -239,7 +255,7 @@ function statementSection(caseId: string, t: TFunction<'moderation'>): RecordSec
  * @returns the sections, top to bottom
  */
 function useCaseSections(parts: CaseParts): RecordSection[] {
-  const { theCase, caseState, sanctions, translation } = parts;
+  const { theCase, caseState, sanctions, translation, kept } = parts;
   const { t } = useTranslation('moderation');
   const sections: RecordSection[] = [
     {
@@ -247,7 +263,7 @@ function useCaseSections(parts: CaseParts): RecordSection[] {
       title: t('case.sections.reportedContent'),
       summary: theCase.itemSummary,
       isOpenByDefault: true,
-      content: <ReportedContent theCase={theCase} translation={translation} />,
+      content: <ReportedContent theCase={theCase} translation={translation} kept={kept} />,
     },
     {
       id: 'reporter_note',
@@ -323,7 +339,8 @@ function CaseRecord(parts: CaseParts) {
  *
  * @returns the page's body
  */
-function CaseBody({ caseState, sanctions, abuseStep, translation }: Omit<CaseParts, 'theCase'>) {
+function CaseBody(parts: Omit<CaseParts, 'theCase'>) {
+  const { caseState, abuseStep } = parts;
   const { t } = useTranslation('moderation');
   if (caseState.loadFailure === 'not_allowed') {
     return <p className="m-0 text-ink-muted">{t('case.notAllowed')}</p>;
@@ -335,15 +352,7 @@ function CaseBody({ caseState, sanctions, abuseStep, translation }: Omit<CasePar
   // The step moved the case to safeguarding, so it left a moderator without that permission.
   if (caseState.theCase === null && abuseStep.outcome !== null) return null;
   if (caseState.theCase === null) return <p className="m-0 text-ink-muted">{t('case.notFound')}</p>;
-  return (
-    <CaseRecord
-      theCase={caseState.theCase}
-      caseState={caseState}
-      sanctions={sanctions}
-      abuseStep={abuseStep}
-      translation={translation}
-    />
-  );
+  return <CaseRecord {...parts} theCase={caseState.theCase} />;
 }
 
 /**
@@ -359,6 +368,7 @@ export function CasePage() {
   const caseState = useCase(caseId);
   const abuseStep = useAbuseImageStep();
   const translation = useCaseTranslation(caseId);
+  const kept = useCaseKeptText(caseId);
   const sanctions = useSanctions(caseId, caseState.theCase?.reportedUserId ?? null);
   return (
     <PageContainer className="flex flex-col gap-6 pt-12 pb-6">
@@ -380,6 +390,7 @@ export function CasePage() {
         sanctions={sanctions}
         abuseStep={abuseStep}
         translation={translation}
+        kept={kept}
       />
     </PageContainer>
   );

@@ -56,6 +56,7 @@
     },
     "why": "Warum",
     "noFacts": "Das Moderationsteam hat keine weiteren Einzelheiten angegeben. Schreib uns, wenn du mehr wissen möchtest.",
+    "earlierText": "Diese Entscheidung betrifft deinen Text, wie er am {{date}} war: „{{words}}“",
     "rule": "Die Regel",
     "ruleTerms": "Community-Richtlinien: {{rule}}",
     "ruleLaw": "Das Gesetz: {{rule}}",

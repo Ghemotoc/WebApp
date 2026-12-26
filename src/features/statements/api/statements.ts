@@ -18,6 +18,8 @@ export interface StatementOfReasons {
   itemSummary: string | null;
   /** Staff's words to the person: the facts and circumstances. */
   facts: string | null;
+  /** Their own words the decision is about, as they were on that day (S1-E10-40); null on most. */
+  earlierText: { keptAt: string; words: string } | null;
   /** terms: our community rules; law: an illegal-content rule or an authority order. */
   ground: Enums<'statement_ground'>;
   /** The rule's key: a report reason, authority_order, picture_check, community_rules, … */
@@ -91,6 +93,18 @@ function appealFromJson(json: Json | undefined): StatementAppeal | null {
 }
 
 /**
+ * Reads the earlier words a decision is about (S1-E10-40).
+ *
+ * @param record - the statement
+ * @returns the words and their day, or null for a decision about the text of now
+ */
+function earlierTextFrom(record: Record<string, Json | undefined>) {
+  const keptAt = textOf(record, 'kept_text_at');
+  const words = textOf(record, 'kept_text_words');
+  return keptAt === null || words === null ? null : { keptAt, words };
+}
+
+/**
  * Reads statement_json() into the shape the screens use.
  *
  * @param json - as the database returns it
@@ -104,6 +118,7 @@ export function statementFromJson(json: Json | null): StatementOfReasons | null 
     itemType: textOf(json, 'item_type') as Enums<'reportable_type'> | null,
     itemSummary: textOf(json, 'item_summary'),
     facts: textOf(json, 'facts'),
+    earlierText: earlierTextFrom(json),
     ground: textOf(json, 'ground') === 'law' ? 'law' : 'terms',
     groundKey: textOf(json, 'ground_key') ?? 'community_rules',
     automatedDetection: json.automated_detection === true,
