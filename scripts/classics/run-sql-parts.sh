@@ -15,6 +15,7 @@
 #   SIZE_EVERY     log the database's size after every this many parts; 0 never (0). Only the
 #                  query pg_database_size(current_database()), the same one SIZE-1 runs.
 #   SITE_WAIT_SECONDS  the wait after a slow home page (300; only the tests change it)
+#   SITE_SHORT_WAIT_SECONDS  the wait after a first 503 in a row (60; only the tests change it)
 # Exit codes: 0 every part ran; 64 a setting is wrong; 75 the site stayed slow, nothing is broken
 # and the message says which part to start from; anything else is the failing part's own code.
 # Stopping at any moment is safe: each part is one transaction, so a cut-off part leaves nothing.
@@ -27,6 +28,9 @@ start_part="${START_PART:-1}"
 part_minutes="${PART_MINUTES:-5}"
 pause_seconds="${PAUSE_SECONDS:-20}"
 site_wait_seconds="${SITE_WAIT_SECONDS:-300}"
+site_short_wait_seconds="${SITE_SHORT_WAIT_SECONDS:-60}"
+# The status of the last home page check (000 when there was no answer); site_is_quick sets it.
+last_site_status=000
 size_every="${SIZE_EVERY:-0}"
 
 # The home page has to answer within this many seconds before a part may run.
@@ -75,6 +79,11 @@ describe_answer() {
   echo "Home page answer: status $1; cf-ray $(header_value "$2" cf-ray);" \
     "server $(header_value "$2" server); retry-after $(header_value "$2" retry-after);" \
     "title \"$(printf '%s' "${title:-none}" | strip_addresses)\"; Cloudflare error code ${code:-none}."
+  # The first 300 letters of a 503 page as plain text on one line (Quinn, 26 Dec 2026).
+  if [ "$1" = "503" ]; then
+    echo "Home page 503 text: $(tr '\r\n\t' '   ' < "$3" | sed -E 's/<(script|style)[^>]*>[^<]*<\/(script|style)>/ /g; s/<[^>]*>/ /g; s/&nbsp;/ /g; s/ +/ /g; s/^ //' \
+      | strip_addresses | cut -c1-300)"
+  fi
 }
 
 # Opens the home page once. Succeeds when it answers with a 2xx inside the limit, the same answers
@@ -85,6 +94,8 @@ site_is_quick() {
   page=$(mktemp)
   status=$(curl --silent --show-error --location --output "$page" --dump-header "$headers" \
     --write-out '%{http_code}' --max-time "$SITE_LIMIT_SECONDS" "$SITE_URL/") || code=$?
+  last_site_status="${status:-000}"
+  if [ "$code" -ne 0 ]; then last_site_status=000; fi
   if [ "$code" -eq 0 ] && [[ "$status" =~ ^2[0-9][0-9]$ ]]; then
     rm -f "$headers" "$page"
     return 0
@@ -96,13 +107,20 @@ site_is_quick() {
 }
 
 # Waits until the site is quick again, or stops the whole run after three slow answers.
+# The wait is 60 seconds after a first 503 in a row and 5 minutes after a second one, or after any
+# other failure such as a timeout (Quinn, 26 Dec 2026). The three tries stay the same.
 # Input: the number of the part that is about to run.
 wait_for_quick_site() {
-  local try
+  local try wait in_a_row=0
   for try in $(seq 1 "$TRIES"); do
     if site_is_quick; then return 0; fi
     echo "Home page slow or not answering before part $1 (try $try of $TRIES)."
-    if [ "$try" -lt "$TRIES" ]; then sleep "$site_wait_seconds"; fi
+    if [ "$last_site_status" = "503" ]; then in_a_row=$((in_a_row + 1)); else in_a_row=0; fi
+    if [ "$in_a_row" -eq 1 ]; then wait="$site_short_wait_seconds"; else wait="$site_wait_seconds"; fi
+    if [ "$try" -lt "$TRIES" ]; then
+      echo "Waiting $wait seconds before the next try."
+      sleep "$wait"
+    fi
   done
   echo "Stopped: the live site is slow. Once it is healthy, run again with start_part $1." >&2
   exit 75
@@ -145,6 +163,7 @@ require_whole_number START_PART "$start_part" 1
 require_whole_number PART_MINUTES "$part_minutes" 1
 require_whole_number PAUSE_SECONDS "$pause_seconds" 0
 require_whole_number SITE_WAIT_SECONDS "$site_wait_seconds" 0
+require_whole_number SITE_SHORT_WAIT_SECONDS "$site_short_wait_seconds" 0
 require_whole_number SIZE_EVERY "$size_every" 0
 
 # Step 2: list the parts in run order (sort -V keeps part-1000 after part-999).
