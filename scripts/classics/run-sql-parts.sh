@@ -31,6 +31,11 @@ site_wait_seconds="${SITE_WAIT_SECONDS:-300}"
 site_short_wait_seconds="${SITE_SHORT_WAIT_SECONDS:-60}"
 # The status of the last home page check (000 when there was no answer); site_is_quick sets it.
 last_site_status=000
+# Whether the last home page answer was a 503 naming Cloudflare error 1102; describe_answer sets it.
+last_was_1102=0
+# Counted for the line at the end of the run (Quinn, 26 Dec 2026): home page checks and 1102 answers.
+home_checks=0
+answers_1102=0
 size_every="${SIZE_EVERY:-0}"
 
 # The home page has to answer within this many seconds before a part may run.
@@ -76,6 +81,8 @@ describe_answer() {
     | sed -E 's/<[^>]*>//g; s/^ +//; s/ +$//' | cut -c1-120 || true)
   code=$(tr '\r\n' '  ' < "$3" | sed -E 's/<[^>]*>/ /g' \
     | grep -oiE '(error( code)?|cf-error-code)[: ]+1[0-9]{3}' | grep -oE '1[0-9]{3}' | head -1 || true)
+  last_was_1102=0
+  if [ "$1" = "503" ] && { [ "${code:-}" = "1102" ] || grep -q 'error code: 1102' "$3"; }; then last_was_1102=1; fi
   echo "Home page answer: status $1; cf-ray $(header_value "$2" cf-ray);" \
     "server $(header_value "$2" server); retry-after $(header_value "$2" retry-after);" \
     "title \"$(printf '%s' "${title:-none}" | strip_addresses)\"; Cloudflare error code ${code:-none}."
@@ -90,6 +97,8 @@ describe_answer() {
 # curl --fail let through. Anything else is described in the log first.
 site_is_quick() {
   local headers page status code=0
+  home_checks=$((home_checks + 1))
+  last_was_1102=0
   headers=$(mktemp)
   page=$(mktemp)
   status=$(curl --silent --show-error --location --output "$page" --dump-header "$headers" \
@@ -102,18 +111,40 @@ site_is_quick() {
   fi
   if [ "$code" -ne 0 ]; then echo "Home page check: curl stopped with code $code."; fi
   describe_answer "${status:-000}" "$headers" "$page"
+  if [ "$last_was_1102" = 1 ]; then answers_1102=$((answers_1102 + 1)); fi
   rm -f "$headers" "$page"
   return 1
 }
 
+# After a home page 1102, asks /discover once (Quinn, 26 Dec 2026): it passes with a 200 within 3 s.
+discover_is_quick() {
+  local answer
+  answer=$(curl --silent --location --output /dev/null --write-out '%{http_code} %{time_total}' \
+    --max-time 3 "$SITE_URL/discover" || true)
+  echo "Discover check after the 1102: ${answer:-no answer}."
+  [ "${answer%% *}" = "200" ]
+}
+
+# The line at the end of every run, finished or stopped.
+print_check_counts() {
+  echo "Home page checks: $home_checks; Cloudflare 1102 answers: $answers_1102."
+}
+trap print_check_counts EXIT
+
 # Waits until the site is quick again, or stops the whole run after three slow answers.
 # The wait is 60 seconds after a first 503 in a row and 5 minutes after a second one, or after any
 # other failure such as a timeout (Quinn, 26 Dec 2026). The three tries stay the same.
+# A home page 503 naming Cloudflare error 1102 asks /discover at once: a 200 within 3 s lets the part
+# run; otherwise the round counts as failed: 60 s, then 5 minutes, then the stop (Quinn, 26 Dec 2026).
 # Input: the number of the part that is about to run.
 wait_for_quick_site() {
   local try wait in_a_row=0
   for try in $(seq 1 "$TRIES"); do
     if site_is_quick; then return 0; fi
+    if [ "$last_was_1102" = 1 ] && discover_is_quick; then
+      echo "Home page 1102 before part $1, but /discover answered: going on."
+      return 0
+    fi
     echo "Home page slow or not answering before part $1 (try $try of $TRIES)."
     if [ "$last_site_status" = "503" ]; then in_a_row=$((in_a_row + 1)); else in_a_row=0; fi
     if [ "$in_a_row" -eq 1 ]; then wait="$site_short_wait_seconds"; else wait="$site_wait_seconds"; fi
